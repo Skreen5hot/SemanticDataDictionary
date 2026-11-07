@@ -19,9 +19,13 @@
   <p class="lede">Carry each prompt to your LLM and paste its reply back. This page works offline and sends nothing anywhere. A check that passes covers structure, coverage, terms and categories; what each mapping means is your call.</p>
 </header>
 <main>
+  <section class="step" aria-labelledby="h-project">
+    <h2 id="h-project">Project</h2>
+    <div id="project"></div>
+  </section>
   <section class="step" aria-labelledby="h-files">
     <h2 id="h-files">1. Open</h2>
-    <div class="controls">
+    <div class="controls" id="files-controls">
       <label class="file">Schema <input type="file" id="open-schema" aria-label="Open schema" accept=".json,application/json"></label>
       <label class="file">Previous SDD (optional) <input type="file" id="open-previous" aria-label="Open previous SDD" accept=".jsonld,.json,application/ld+json,application/json"></label>
     </div>
@@ -57,5 +61,6 @@
 </main>
 <div id="message" data-testid="message" role="status" aria-live="polite"></div>
 <div id="dialog-host"></div>
+<div id="pdialog-host"></div>
 </body>
 </html>

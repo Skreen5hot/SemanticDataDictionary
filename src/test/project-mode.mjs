@@ -1,0 +1,423 @@
+// Tests for SDD v1.2 project mode (site/project-mode.mjs, prop-005 §1–§4, M3-2 to M3-6) over the vendored EPS
+// memory backend. Usage: node src/test/project-mode.mjs   (from the repository root). Writes nothing to disk.
+//
+// The expectations come from prop-005 and the EPS contract, not from the code under test: the record's inputs and
+// relations (§2), the EPS evaluation of what was committed (upToDate, heads, status), the SDD bytes against the
+// governed witness minimal/sdd.jsonld, and D1–D6 (§4).
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backend.mjs';
+import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
+import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
+import { openProjectMode, createNewProject, workBytes } from '../../site/project-mode.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p));
+const text = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const RESOURCES = {
+  template: text('spec/prompt-template-v3.txt'),
+  proposalSchema: JSON.parse(text('schemas/proposal-v2.schema.json')),
+  atlassianSchema: JSON.parse(text('vendor/atlassian/assets-import-schema-2021_09_15.json')),
+  termList: JSON.parse(text('ontology/term-list.json')),
+};
+const SCHEMA = new Uint8Array(read('fixtures/jira-assets/minimal-organization.json'));
+const SCHEMA_V2 = new Uint8Array(read('fixtures/jira-assets/minimal-organization-v2.json'));
+const PASTE = text('fixtures/witnesses/minimal/proposal-pasted.txt');
+const PASTE_RERUN = text('fixtures/witnesses/minimal/proposal-rerun.txt');
+const SDD_WITNESS = read('fixtures/witnesses/minimal/sdd.jsonld');
+const AT = '2026-10-27T18:00:00Z'; // the witnesses' masked acceptance time
+const KEYS = ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'];
+const ID = 'urn:uuid:00000000-0000-4000-8000-0000000000aa';
+
+const results = [];
+async function test(name, fn) {
+  try {
+    const r = await fn();
+    results.push({ name, ok: r === true, why: r === true ? '' : String(r) });
+  } catch (e) {
+    results.push({ name, ok: false, why: e.stack || String(e) });
+  }
+}
+const all = (...xs) => { for (const x of xs) if (x !== true) return x; return true; };
+const expect = (c, m) => (c ? true : m);
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const sameBytes = (a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)) === 0;
+
+let ids = 0;
+const randomId = () => `t${String(++ids).padStart(11, '0')}`;
+let clock = Date.parse('2026-11-07T10:00:00Z');
+const now = () => new Date((clock += 1000));
+const cloneTree = (node) => (node.type === 'dir' ? { ...node, entries: new Map([...node.entries].map(([k, v]) => [k, cloneTree(v)])) } : { ...node });
+const removeFrom = (backend) => async (name) => { backend.tree.entries.get('sdd').entries.get('work').entries.delete(name); };
+
+async function newProject(tree) {
+  const backend = memoryBackend(tree ? { tree } : {});
+  if (!tree) await createNewProject(backend, { id: ID, name: 'M3 test', now });
+  return backend;
+}
+const pm = (backend, extra = {}) => openProjectMode(backend, { now, randomId, removeWork: removeFrom(backend), resources: RESOURCES, ...extra });
+const report = async (backend) => evaluate(await loadTree(backend));
+const recordOf = async (backend, p) => parseJson(await backend.read(`${p}.record.jsonld`)).value;
+
+/** A first SDD's whole relay, through the session acts, as the page does it. */
+function relay(s, paste = PASTE, keys = KEYS) {
+  s.act('buildPromptSet', '');
+  s.act('checkPaste', paste);
+  s.act('setName', 'Aaron');
+  s.act('setName', 'Aaron Damiano');
+  for (const k of keys) s.act('decide', k, 'accept', AT);
+}
+const sddOf = (s) => s.op.buildSdd().bytes;
+
+// ---------- M3-2: a first SDD from a source schema ----------
+await test('M3-2: the first SDD from a schema in source/ is committed with the §2 record, and EPS reports it up to date', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  const added = await p.addSchema(SCHEMA);
+  const r0 = await p.evaluate();
+  const c = p.candidates(r0);
+  const s = await p.startSession({ input: c[0] });
+  relay(s);
+  await s.save();
+  const bytes = sddOf(s);
+  const writes = [];
+  const out = await (await pm(backend, { onWrite: (x) => writes.push(x) })).commitSdd(s, { sddBytes: bytes, confirmedHeads: s.doc.basis.heads });
+  const rec = await recordOf(backend, out.sdd.path);
+  const r = await report(backend);
+  const art = r.artifacts.find((a) => a.path === out.sdd.path);
+  return all(
+    expect(eq(c.map((x) => x.path), [added.path]), `candidates ${JSON.stringify(c)}`),
+    expect(sameBytes(bytes, SDD_WITNESS), 'the SDD is not minimal/sdd.jsonld byte for byte (format unchanged, §2)'),
+    expect(rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '1.2.0' }), `record ${JSON.stringify(rec)}`),
+    expect(eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: added.path, sha256: added.sha256 }]), `inputs ${JSON.stringify(rec.inputs)}`),
+    expect(JSON.parse(Buffer.from(bytes).toString()).source.sha256 === rec.inputs[0].sha256, 'SDD source.sha256 ≠ the structure input (§2 cross-check)'),
+    expect(r.stages.sdd.status === 'ok' && r.stages.sdd.heads.length === 1, `sdd stage ${JSON.stringify(r.stages.sdd)}`),
+    expect(art.upToDate === true && art.inStageCurrent === true, `artifact ${JSON.stringify(art)}`),
+    expect(eq(out.superseded, []), 'superseded'),
+    expect(writes.length === 3 && writes[2].startsWith('sdd/revisions/'), `progress writes ${JSON.stringify(writes)}`),
+  );
+});
+
+// ---------- M3-4: resume ----------
+await test('M3-4: a session closed mid-way resumes from sdd/work/ with nothing lost, and commits the same SDD', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  s.act('buildPromptSet', '');
+  s.act('checkPaste', PASTE);
+  s.act('setName', 'Aaron Damiano');
+  s.act('decide', KEYS[0], 'accept', AT);
+  await s.save();
+  // The browser closes. A new page opens the same folder.
+  const p2 = await pm(backend);
+  const { sessions } = await p2.listSessions();
+  const r = await p2.resumeSession(sessions[0].files[0]);
+  const before = { prompts: r.op.state.prompts.length, pastes: r.op.state.pastes.length, items: r.op.items().map((i) => [i.key, i.decision?.decision ?? null]) };
+  for (const k of KEYS.slice(1)) r.act('decide', k, 'accept', AT);
+  await r.save();
+  return all(
+    expect(sessions.length === 1 && !sessions[0].diverged, `sessions ${JSON.stringify(sessions.map((x) => x.id))}`),
+    expect(eq(before, { prompts: 1, pastes: 1, items: [[KEYS[0], 'accept'], [KEYS[1], null], [KEYS[2], null]] }), `restored ${JSON.stringify(before)}`),
+    expect(r.op.state.acceptorName === 'Aaron Damiano', 'name'),
+    expect(sameBytes(sddOf(r), SDD_WITNESS), 'resumed SDD ≠ uninterrupted SDD'),
+  );
+});
+
+await test('M3-4: autosaves never overlap; a failed save keeps every decision and the next save writes it', async () => {
+  const backend = await newProject();
+  let inFlight = 0, maxInFlight = 0, failNext = false;
+  const slow = Object.create(backend);
+  slow.replace = async (pth, bytes) => {
+    inFlight++; maxInFlight = Math.max(maxInFlight, inFlight);
+    await new Promise((d) => setTimeout(d, 5));
+    inFlight--;
+    if (failNext) { failNext = false; throw Object.assign(new Error('locked'), { code: 'EBUSY' }); }
+    return backend.replace(pth, bytes);
+  };
+  const p = await pm(slow);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  s.act('buildPromptSet', '');
+  const saves = [s.save(), s.save(), s.save()];
+  s.act('checkPaste', PASTE);
+  saves.push(s.save());
+  await Promise.all(saves);
+  failNext = true;
+  s.act('setName', 'Aaron Damiano');
+  s.act('decide', KEYS[0], 'accept', AT);
+  await s.save();
+  const failed = s.lastError;
+  const onDiskAfterFail = JSON.parse(Buffer.from(await backend.read(`sdd/work/${s.name}`)).toString()).acts.length;
+  await s.save();
+  const onDisk = JSON.parse(Buffer.from(await backend.read(`sdd/work/${s.name}`)).toString());
+  return all(
+    expect(maxInFlight === 1, `${maxInFlight} saves overlapped`),
+    expect(failed && failed.code === 'EBUSY', `the failure was not reported: ${failed}`),
+    expect(s.op.items().find((i) => i.key === KEYS[0]).decision?.decision === 'accept', 'the decision was lost from memory'),
+    expect(onDiskAfterFail < onDisk.acts.length && s.lastError === null, 'the next save did not write the kept decision'),
+    expect(eq(onDisk.acts.at(-1), ['decide', KEYS[0], 'accept', AT]), `last act ${JSON.stringify(onDisk.acts.at(-1))}`),
+  );
+});
+
+// ---------- M3-3: rerun, previous SDD as history (EX-19), never dependency (EX-20) ----------
+await test('M3-3: a rerun commits an SDD citing the previous one as history; it is up to date; unchanged acceptances are carried', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s1 = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s1);
+  const first = await p.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
+  const v2 = await p.addSchema(SCHEMA_V2);
+  const r1 = await p.evaluate();
+  const prev = p.currentSdd(r1);
+  const s2 = await p.startSession({ input: { path: v2.path }, previous: prev });
+  s2.act('buildPromptSet', '');
+  s2.act('checkPaste', PASTE_RERUN);
+  s2.act('setName', 'Aaron Damiano');
+  s2.act('decide', 'at:Organization/Cost Center', 'accept', AT);
+  const second = await p.commitSdd(s2, { sddBytes: sddOf(s2), confirmedHeads: s2.doc.basis.heads });
+  const rec = await recordOf(backend, second.sdd.path);
+  const r = await report(backend);
+  const art = r.artifacts.find((a) => a.path === second.sdd.path);
+  const sdd2 = JSON.parse(Buffer.from(await backend.read(second.sdd.path)).toString());
+  const sdd1 = JSON.parse(Buffer.from(await backend.read(first.sdd.path)).toString());
+  const carried = ['ot:Organization', 'at:Organization/Name'].every((k) => eq(sdd2.mappings.find((m) => m.key === k), sdd1.mappings.find((m) => m.key === k)));
+  return all(
+    expect(eq(prev, { path: first.sdd.path, sha256: first.sdd.sha256 }), `previous ${JSON.stringify(prev)}`),
+    expect(eq(rec.inputs.map((i) => [i.role, i.relation, i.path]), [['previous', 'history', first.sdd.path], ['structure', 'dependency', v2.path]]), `inputs ${JSON.stringify(rec.inputs)}`),
+    expect(art.upToDate === true && art.historyVerified === true && art.inStageCurrent === true, `artifact ${JSON.stringify(art)}`),
+    expect(carried, 'unchanged acceptances not carried byte for byte (R-S17)'),
+    expect(eq(s2.op.state.plan, JSON.parse(text('fixtures/witnesses/minimal/rerun-plan.jsonld'))), `plan ${JSON.stringify(s2.op.state.plan)} ≠ the W-CS7-N plan`),
+  );
+});
+
+await test('M3-3 (EX-20 regression): with a superseded input, history keeps a rerun SDD up to date where dependency would not; SDD writes history', async () => {
+  // The contract side, with normalized inputs (the case where the previous SDD's own input is superseded): a
+  // normalizer commits v1 then v2; SDD 1 is built on v1; SDD 2 on v2 cites SDD 1. As history it is up to date; as a
+  // dependency it inherits SDD 1's staleness (UPSTREAM-OUT-OF-DATE). Then SDD's own commit is shown to write history.
+  const run = async (relation) => {
+    const backend = await newProject();
+    const norm = await openProject(backend, { tool: 'normalizer-test', version: '0', responsibilities: ['normalizer'], now });
+    const sdd = await openProject(backend, { tool: 'sdd', version: '1.2.0', responsibilities: ['sdd-author'], now });
+    const n1 = (await norm.commit('normalized', { artifacts: [{ kind: 'normalized', ext: 'json', bytes: SCHEMA, generation: 'deterministic', inputs: [] }] })).artifacts[0];
+    const a1 = (await sdd.commit('sdd', { artifacts: [{ kind: 'sdd', ext: 'jsonld', bytes: SDD_WITNESS, generation: 'assisted', inputs: [{ role: 'structure', relation: 'dependency', path: n1.path }] }] })).artifacts[0];
+    const n2 = (await norm.commit('normalized', { artifacts: [{ kind: 'normalized', ext: 'json', bytes: SCHEMA_V2, generation: 'deterministic', inputs: [] }] })).artifacts[0];
+    const a2 = (await sdd.commit('sdd', { artifacts: [{ kind: 'sdd', ext: 'jsonld', bytes: new Uint8Array([...SDD_WITNESS, 10]), generation: 'assisted', inputs: [{ role: 'previous', relation, path: a1.path }, { role: 'structure', relation: 'dependency', path: n2.path }] }] })).artifacts[0];
+    return (await report(backend)).artifacts.find((a) => a.path === a2.path);
+  };
+  const asHistory = await run('history');
+  const asDependency = await run('dependency');
+  return all(
+    expect(asHistory.upToDate === true, `history: ${JSON.stringify(asHistory)}`),
+    expect(asDependency.upToDate === false && asDependency.staleBecause.some((x) => x.code === 'UPSTREAM-OUT-OF-DATE'), `dependency: ${JSON.stringify(asDependency)}`),
+  );
+});
+
+await test('M3-3: SDD never records a dependency on an earlier SDD (every sdd/ input it writes is history)', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  for (const [schema, paste, keys] of [[null, PASTE, KEYS], [SCHEMA_V2, PASTE_RERUN, ['at:Organization/Cost Center']]]) {
+    if (schema) await p.addSchema(schema);
+    const r = await p.evaluate();
+    const s = await p.startSession({ input: p.candidates(r)[0], previous: p.currentSdd(r) });
+    relay(s, paste, keys);
+    await p.commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads });
+  }
+  const r = await report(backend);
+  const recs = await Promise.all(r.artifacts.filter((a) => a.stage === 'sdd').map((a) => recordOf(backend, a.path)));
+  const bad = recs.flatMap((x) => x.inputs).filter((i) => i.path?.startsWith('sdd/') && i.relation !== 'history');
+  return all(expect(recs.length === 2, `${recs.length} SDDs`), expect(bad.length === 0, `dependency on an SDD: ${JSON.stringify(bad)}`));
+});
+
+// ---------- M3-5: D1–D6 ----------
+await test('M3-5 D1: a newer schema in source/ is detected for a session started on the older one', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  const v2 = await p.addSchema(SCHEMA_V2);
+  const f = p.staleness(s.doc, await p.evaluate());
+  return expect(f.length === 1 && f[0].code === 'D1-NEWER-INPUT' && eq(f[0].newer, [v2.path]), `findings ${JSON.stringify(f)}`);
+});
+
+await test('M3-5 D2: a newer SDD head blocks the commit until the person confirms it; nothing is written before', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const r0 = await p.evaluate();
+  const mine = await p.startSession({ input: p.candidates(r0)[0] });
+  const theirs = await p.startSession({ input: p.candidates(r0)[0] });
+  relay(theirs);
+  relay(mine);
+  await p.commitSdd(theirs, { sddBytes: sddOf(theirs), confirmedHeads: theirs.doc.basis.heads });
+  const sddFilesBefore = (await backend.list('sdd')).length;
+  let refused = null;
+  try { await p.commitSdd(mine, { sddBytes: sddOf(mine), confirmedHeads: mine.doc.basis.heads }); } catch (e) { refused = e; }
+  const sddFilesAfterRefusal = (await backend.list('sdd')).length;
+  const staleness = p.staleness(mine.doc, await p.evaluate());
+  const confirmed = await p.commitSdd(mine, { sddBytes: sddOf(mine), confirmedHeads: refused.detail.now });
+  const r = await report(backend);
+  return all(
+    expect(refused?.code === 'D2-HEADS-MOVED', `not refused: ${refused}`),
+    expect(sddFilesAfterRefusal === sddFilesBefore, 'the refused commit wrote files'),
+    expect(staleness.some((x) => x.code === 'D2-HEADS-MOVED'), `staleness ${JSON.stringify(staleness)}`),
+    expect(r.stages.sdd.status === 'ok' && r.stages.sdd.current[0] === confirmed.sdd.path && eq(confirmed.superseded, []), `after confirming ${JSON.stringify(r.stages.sdd)}`),
+  );
+});
+
+// The window around a commit (prop-005 §4). In this project sdd/revisions does not exist before the first commit, so
+// SDD's own pre-check does not list it: the first listing is EPS's `before` (R-W5) and the second its final recheck.
+async function racingCommit(atListing) {
+  const backend = await newProject();
+  const setup = await pm(backend);
+  await setup.addSchema(SCHEMA);
+  const r0 = await setup.evaluate();
+  const mine = await setup.startSession({ input: setup.candidates(r0)[0] });
+  const theirs = await setup.startSession({ input: setup.candidates(r0)[0] });
+  relay(mine); relay(theirs);
+  let armed = false, seen = 0, theirCommit = null;
+  const racing = Object.create(backend);
+  racing.list = async (pth) => {
+    if (armed && pth === 'sdd/revisions' && ++seen === atListing) { armed = false; theirCommit = await setup.commitSdd(theirs, { sddBytes: sddOf(theirs), confirmedHeads: theirs.doc.basis.heads }); }
+    return backend.list(pth);
+  };
+  const p = await pm(racing);
+  armed = true;
+  let out = null, error = null;
+  try { out = await p.commitSdd(mine, { sddBytes: sddOf(mine), confirmedHeads: mine.doc.basis.heads }); } catch (e) { error = e; }
+  return { out, error, theirCommit, after: await report(backend) };
+}
+await test('M3-5 D2 window: a head that arrives after the check by SDD but before EPS starts writing is reported as superseded', async () => {
+  const { out, error, theirCommit } = await racingCommit(1);
+  if (error) return `refused: ${error.code}`;
+  return expect(eq(out.superseded, [theirCommit.revision.split('-').at(-1).replace('.jsonld', '')]), `superseded ${JSON.stringify(out.superseded)}, theirs ${theirCommit.revision}`);
+});
+await test('M3-5 D2 window: a head that arrives while EPS is writing is refused (R-W5 STAGE-CHANGED), and theirs stays current', async () => {
+  const { error, theirCommit, after } = await racingCommit(2);
+  return all(expect(error?.code === 'STAGE-CHANGED', `got ${error?.code ?? 'no error'}`),
+    expect(eq(after.stages.sdd.heads, [theirCommit.revision]) && after.stages.sdd.status === 'ok', `heads ${JSON.stringify(after.stages.sdd)}`));
+});
+
+await test('M3-5 D3: another page saving the same session stops autosave; this page never overwrites; it can save as a new session', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  const other = await (await pm(backend)).resumeSession((await p.listSessions()).sessions[0].files[0]);
+  other.act('buildPromptSet', '');
+  await other.save();
+  const theirs = await backend.read(`sdd/work/${s.name}`);
+  s.act('buildPromptSet', '');
+  await s.save();
+  const stopped = s.stopped;
+  const still = await backend.read(`sdd/work/${s.name}`);
+  const fork = s.forkAsNew();
+  await fork.save();
+  const { sessions } = await p.listSessions();
+  return all(
+    expect(stopped?.code === 'WORK-CHANGED', `not detected: ${stopped}`),
+    expect(sameBytes(still, theirs), 'the other page\'s save was overwritten'),
+    expect(fork.lastError === null && sessions.length === 2, `fork: ${fork.lastError}, ${sessions.length} sessions`),
+  );
+});
+
+await test('M3-5 D4: a OneDrive conflict copy of a session is shown as one diverged session; nothing is merged', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  s.act('buildPromptSet', ''); await s.save();
+  const original = await backend.read(`sdd/work/${s.name}`);
+  const copy = JSON.parse(Buffer.from(original).toString());
+  copy.acts.push(['setName', 'Someone on PC 2']);
+  await backend.replace(`sdd/work/${s.name.replace('.json', '-PC2.json')}`, workBytes(copy));
+  const { sessions } = await p.listSessions();
+  return all(
+    expect(sessions.length === 1 && sessions[0].diverged && sessions[0].files.length === 2, `sessions ${JSON.stringify(sessions.map((x) => [x.id, x.files.map((f) => f.name)]))}`),
+    expect(sessions[0].files.some((f) => f.copy) && sessions[0].files.some((f) => !f.copy), 'the copy is not labelled'),
+    expect(sameBytes(await backend.read(`sdd/work/${s.name}`), original), 'the original was changed'),
+  );
+});
+
+await test('M3-5 D5: a session started under another term list or tool version is detected', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  const doc = { ...s.doc, basis: { ...s.doc.basis, termsSha256: '0'.repeat(64), version: '1.1.0' } };
+  const f = p.staleness(doc, await p.evaluate());
+  return expect(f.length === 1 && f[0].code === 'D5-TOOL-CHANGED', `findings ${JSON.stringify(f)}`);
+});
+
+await test('M3-5 D6: a session file that cannot be read (offline) is listed as unreadable, not lost or fatal', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  const offline = Object.create(backend);
+  offline.read = async (pth) => { if (pth === `sdd/work/${s.name}`) throw Object.assign(new Error('offline'), { name: 'NotReadableError' }); return backend.read(pth); };
+  const { sessions, unreadable } = await (await pm(offline)).listSessions();
+  return expect(sessions.length === 0 && eq(unreadable, [{ name: s.name, error: 'NotReadableError' }]), `got ${JSON.stringify({ sessions, unreadable })}`);
+});
+
+// ---------- M3-6: a fork from two PCs ----------
+await test('M3-6: two PCs committing from the same head make the stage conflicted; a person chooses one and the stage is ok', async () => {
+  const pc1 = await newProject();
+  const p1 = await pm(pc1);
+  await p1.addSchema(SCHEMA);
+  const pc2 = memoryBackend({ tree: cloneTree(pc1.tree) }); // the same folder on another PC
+  const p2 = await pm(pc2);
+  const s1 = await p1.startSession({ input: p1.candidates(await p1.evaluate())[0] });
+  const s2 = await p2.startSession({ input: p2.candidates(await p2.evaluate())[0] });
+  relay(s1); relay(s2, PASTE, KEYS.slice(0, 2));
+  const c1 = await p1.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
+  const c2 = await p2.commitSdd(s2, { sddBytes: sddOf(s2), confirmedHeads: s2.doc.basis.heads });
+  // Synchronization: PC 2's new files arrive on PC 1.
+  for (const [name, node] of pc2.tree.entries.get('sdd').entries) if (name !== 'revisions' && name !== 'work') pc1.tree.entries.get('sdd').entries.set(name, node);
+  for (const [name, node] of pc2.tree.entries.get('sdd').entries.get('revisions').entries) pc1.tree.entries.get('sdd').entries.get('revisions').entries.set(name, node);
+  const r = await p1.evaluate();
+  const s3 = await p1.startSession({ input: p1.candidates(r)[0] });
+  relay(s3);
+  let refused = null;
+  try { await p1.commitSdd(s3, { sddBytes: sddOf(s3), confirmedHeads: s3.doc.basis.heads }); } catch (e) { refused = e; }
+  await p1.mergeChoice(c2.sdd.path);
+  const after = await p1.evaluate();
+  return all(
+    expect(r.stages.sdd.status === 'conflicted' && r.stages.sdd.heads.length === 2, `before ${JSON.stringify(r.stages.sdd)}`),
+    expect(p1.currentSdd(r) === null, 'a conflicted stage must not offer one previous SDD'),
+    expect(refused?.code === 'REFUSED-CONFLICTED', `commit on a conflicted stage: ${refused?.code}`),
+    expect(after.stages.sdd.status === 'ok' && eq(after.stages.sdd.current, [c2.sdd.path]) && c1.sdd.path !== c2.sdd.path, `after ${JSON.stringify(after.stages.sdd)}`),
+  );
+});
+
+// ---------- §3.1: relay material and removal ----------
+await test('§3.1: a committed session is kept until removed; its relay material can be exported first; removal deletes it', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s);
+  await p.commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads });
+  const listed = (await p.listSessions()).sessions;
+  const material = p.relayMaterial(s);
+  await p.removeSession(s.name);
+  const after = (await p.listSessions()).sessions;
+  return all(
+    expect(listed.length === 1 && listed[0].status === 'committed', `kept ${JSON.stringify(listed.map((x) => x.status))}`),
+    expect(material.prompts.length === 1 && material.prompts[0].text === text('fixtures/witnesses/minimal/prompt.txt'), 'prompt text not exported exactly'),
+    expect(material.replies.length === 1 && material.replies[0] === PASTE && material.checkReports[0].status === 'validated', 'reply or report not exported'),
+    expect(after.length === 0, 'not removed'),
+  );
+});
+
+let fails = 0;
+for (const { name, ok, why } of results) {
+  if (!ok) fails++;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  -- ' + why}`);
+}
+console.log(`\n${results.length - fails}/${results.length} passed`);
+process.exitCode = fails ? 1 : 0;

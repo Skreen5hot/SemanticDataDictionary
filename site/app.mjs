@@ -1,15 +1,21 @@
 // site/app: the view (SDD-operator CV-O1–CV-O3) over site/session.mjs. Reads the clock only for the time of an
 // act (acceptance.at at each Accept click) and the download name. No network access of any kind (PR-O2): the
-// resources are bundled into the page; files arrive through file inputs and leave as downloads.
+// resources are bundled into the page.
+//
+// SDD v1.2 (ADR-010): where the browser can open folders, the page works on a project folder (site/project-view.mjs):
+// schemas come from the project, each act is recorded in a work session and autosaved, and Save commits the SDD to
+// the project. Where it cannot, the page says why and files arrive through file inputs and leave as downloads, as in
+// v1.1 (the fallback, prop-005 A4).
 //
 // Every string copied from an artifact is set as text (never markup) inside an element carrying `data-quoted`
 // (RV-O3, RV-O4); every other text is a fixed label or an RV-O1 template.
 
 import { RESOURCES } from 'sdd:resources';
 import { createSession, actTime, saveFileName, bulkConfirmText } from './session.mjs';
+import { createProjectView } from './project-view.mjs';
 
-const session = createSession(RESOURCES);
-const S = session.state;
+let session = createSession(RESOURCES);
+let S = session.state;
 let messageText = '';
 let dialog = null; // {n, name}
 
@@ -156,7 +162,7 @@ function renderItems(o) {
         h('button', { type: 'button', class: 'reject', onclick: () => act(it.key, 'reject') }, 'Reject'),
         it.kind === 'attribute' ? h('label', { class: 'ne' }, 'Null-equivalents ',
           h('input', { type: 'text', 'aria-label': 'Null-equivalents', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. N/A, -',
-            value: it.nullEquivalentsText, oninput: (e) => session.setNullEquivalents(it.key, e.target.value) })) : null) : null,
+            value: it.nullEquivalentsText, oninput: (e) => doAct('setNullEquivalents', it.key, e.target.value) })) : null) : null,
       (itemRows.get(it.key) || []).map(problemRow));
   }));
 }
@@ -179,6 +185,10 @@ function renderDialog() {
 }
 
 function render() {
+  project.renderPanel();
+  const inProject = project.mode === 'project';
+  $('files-controls').hidden = inProject;
+  $('save').textContent = inProject ? 'Save SDD to project' : 'Save SDD';
   renderInventory();
   renderBatches();
   const o = renderOutcome();
@@ -218,8 +228,13 @@ async function onOpenPrevious(e) {
   render();
 }
 
+/** Acts that change the operator session go through the work session in project mode (recorded, autosaved). */
+function doAct(method, ...args) {
+  return project.live ? project.act(method, ...args) : session[method](...args);
+}
+
 function onBuild() {
-  const r = session.buildPromptSet($('budget').value);
+  const r = doAct('buildPromptSet', $('budget').value);
   say(r.message || '');
   render();
 }
@@ -253,7 +268,7 @@ function copyViaAsyncApi(text) {
 }
 
 function copyPrompt(id) {
-  const p = session.activate(id);
+  const p = doAct('activate', id);
   const done = (ok) => { say(ok ? 'Copied to the clipboard.' : 'The browser did not allow copying to the clipboard.'); render(); };
   if (WINDOWS) {
     if (copyViaEvent(p.text)) done(true);
@@ -264,19 +279,19 @@ function copyPrompt(id) {
 }
 
 function onCheck() {
-  const r = session.checkPaste($('paste').value);
+  const r = doAct('checkPaste', $('paste').value);
   say(r.message || '');
   render();
 }
 
 function onRepair() {
-  const r = session.buildRepair();
+  const r = doAct('buildRepair');
   say(r.message || '');
   render();
 }
 
 function act(key, decision) {
-  const r = session.decide(key, decision, actTime(new Date()));
+  const r = doAct('decide', key, decision, actTime(new Date()));
   say(r.message || '');
   render();
 }
@@ -290,14 +305,14 @@ function openDialog(n) {
 
 function confirmBulk() {
   if (!dialog) return;
-  const r = session.acceptAll(dialog.n, actTime(new Date()));
+  const r = doAct('acceptAll', dialog.n, actTime(new Date()));
   dialog = null;
   say(r.message || '');
   render();
 }
 
-function download(name, bytes) {
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/ld+json' }));
+function download(name, bytes, type = 'application/ld+json') {
+  const url = URL.createObjectURL(new Blob([bytes], { type }));
   const a = h('a', { download: name, style: 'display:none' });
   a.href = url;
   document.body.append(a);
@@ -307,6 +322,7 @@ function download(name, bytes) {
 }
 
 function onSave() {
+  if (project.mode === 'project' && !project.live) { say('Open a project folder, then start or resume an SDD first.'); render(); return; }
   const r = session.buildSdd();
   if (!r.bytes) {
     say(r.message || 'Nothing was saved.');
@@ -314,6 +330,7 @@ function onSave() {
     render();
     return;
   }
+  if (project.mode === 'project') { project.save(r.bytes); return; }
   const name = saveFileName(new Date());
   download(name, r.bytes);
   session.recordSaved(name, r.bytes);
@@ -326,15 +343,28 @@ function init() {
   $('open-previous').addEventListener('change', onOpenPrevious);
   $('build').addEventListener('click', onBuild);
   $('check').addEventListener('click', onCheck);
-  $('name').addEventListener('input', (e) => session.setName(e.target.value));
+  $('name').addEventListener('input', (e) => doAct('setName', e.target.value));
   $('save').addEventListener('click', onSave);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && dialog) { dialog = null; render(); }
   });
   // The name field starts empty and is never filled by the tool (PR-O1(c)).
   $('name').value = '';
+  window.addEventListener('beforeunload', (e) => { if (project.beforeUnload()) { e.preventDefault(); e.returnValue = ''; } });
   render();
 }
+
+// The project panel (ADR-010). A resumed session brings its own operator state, including the acceptor's name the
+// person typed in it; a new session starts with the name field empty, as the page does (PR-O1(c)).
+const project = createProjectView({
+  h, q, fill, render, say, download, resources: RESOURCES,
+  setSession(op) {
+    session = op ?? createSession(RESOURCES);
+    S = session.state;
+    $('name').value = S.acceptorName;
+    $('paste').value = '';
+  },
+});
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
