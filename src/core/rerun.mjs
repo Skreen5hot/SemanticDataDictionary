@@ -1,11 +1,12 @@
 // core/rerun (C-S7): new schema bytes + previous SemanticDataDictionary -> Inventory + RerunPlan. Pure.
 // Rules: R-S1, R-S2, R-S16, R-S17, R-S19, R-S23. The inventory is C-S1's parse of the schema, unchanged; each new
-// item's itemSha256 is computed exactly as C-S6 records it in `source.itemSha256` (accept.sourceOf).
+// item's itemSha256 is computed exactly as C-S6 records it in `source.itemSha256` (carry.sourceOf).
 
 import { sha256Hex, toU8, canonicalBytes, cmp, CONTEXT_IRI } from './canonical.mjs';
 import { parseSchema, SOURCE_FORMAT } from './parse.mjs';
 import { buildSlots, UsageError } from './skeleton.mjs';
-import { readPrevious, sourceOf } from './accept.mjs';
+import { readPrevious } from './accept.mjs';
+import { carriedMappings } from './carry.mjs';
 
 /**
  * C-S7. Returns {inventory, plan}: `plan` is null when the new schema has source errors (the errored Inventory is
@@ -21,19 +22,18 @@ export function rerunPlan({ schemaBytes, previousBytes, atlassianSchema, terms }
   const inventory = parseSchema(schemaBytes, atlassianSchema);
   if (inventory.errors.length) return { inventory, plan: null };
 
-  // Current items: one per slot (type, attribute, reference, containment), hashed as C-S6 records them.
-  const current = new Map();
-  for (const slot of buildSlots(inventory)) current.set(slot.key, { kind: slot.kind, itemSha256: sourceOf(slot, inventory).source.itemSha256 });
-
-  // Previous items: the previous SDD's mappings (the accepted items, each with its recorded source.itemSha256).
+  // Current items: one per slot. Previous items: the previous SDD's mappings (the accepted items). A matched item is
+  // `unchanged` only if its acceptance is carried (R-S17: R1-R4, R6, in core/carry); every other match is `changed`.
+  const slots = buildSlots(inventory);
   const prev = new Map(previous.mappings.map((m) => [m.key, m]));
   const termsChanged = previous.environment.termListSha256 !== terms.termsSha256;
+  const carried = carriedMappings({ slots, inventory, previous, terms });
 
   const unchanged = [], changed = [], added = [], removed = [];
-  for (const [key, cur] of current) {
-    const p = prev.get(key);
-    if (!p) added.push(key);
-    else if (!termsChanged && p.kind === cur.kind && p.source.itemSha256 === cur.itemSha256) unchanged.push(key);
+  const current = new Set(slots.map((x) => x.key));
+  for (const { key } of slots) {
+    if (!prev.has(key)) added.push(key);
+    else if (carried.has(key)) unchanged.push(key);
     else changed.push(key);
   }
   for (const key of prev.keys()) if (!current.has(key)) removed.push(key);

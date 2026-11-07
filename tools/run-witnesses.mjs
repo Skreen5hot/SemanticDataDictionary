@@ -312,12 +312,17 @@ for (const [id, schema, prev, inv, plan] of [
   ['W-CS7-N', 'minimal-organization-v2.json', 'minimal/sdd.jsonld', 'minimal/inventory-v2.jsonld', 'minimal/rerun-plan.jsonld'],
   ['W-CS7-Δ1', 'minimal-organization-v3-removed.json', 'minimal/sdd.jsonld', 'minimal/inventory-v3.jsonld', 'minimal/rerun-plan-removed.jsonld'],
   ['W-CS7-Δ2', 'synthetic-it-assets-externalids.json', 'full/sdd.jsonld', 'full/inventory-externalids.jsonld', 'full/rerun-plan-switch.jsonld'],
+  ['W-CS7-Δ5', 'synthetic-it-assets-v2.json', 'full/sdd.jsonld', 'full/inventory-v2.jsonld', 'full/rerun-plan-type-changed.jsonld'],
+  ['W-CS7-Δ6', 'minimal-organization.json', 'minimal/sdd-recheck-previous.jsonld', 'minimal/inventory.jsonld', 'minimal/rerun-plan-recheck.jsonld'],
 ]) check(id, () => {
   const x = rerun(F('jira-assets/' + schema), W(prev)); if (x.r.code !== 0) return exitIs(x.r, 0);
   const parsed = sdd('parse', F('jira-assets/' + schema)).out;
   return all(sameFile(x.inv(), W(inv)), sameFile(x.planText(), W(plan)), x.inv() === parsed ? true : 'rerun inventory differs from sdd parse of the same schema');
 });
 check('W-CS7-Δ2 no silent re-keying', () => { const p = JSON.parse(rd(W('full/rerun-plan-switch.jsonld'))); const prev = JSON.parse(rd(W('full/sdd.jsonld'))); return all(deq([p.unchanged, p.changed], [[], []], 'unchanged/changed'), deq([...p.removed].sort(), prev.mappings.map((m) => m.key).sort(), 'every previous key removed')); });
+// v0.7 (R-S17, prop-005 §2.1): the reopened keys are named by the spec, not only by the witness file.
+check('W-CS7-Δ5 reopening (R3, R4)', () => { const p = JSON.parse(rd(W('full/rerun-plan-type-changed.jsonld'))); return all(deq(p.changed, ['at:Server/Hostname', 'at:Server/IP Address', 'at:Server/Maintenance Window Start', 'at:Server/Ports~1Protocols', 'at:Server/Rack Position', 'ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'], 'changed'), deq([p.added, p.removed, p.unchanged.length], [[], [], 44], 'added/removed/unchanged count')); });
+check('W-CS7-Δ6 recheck (R6)', () => { const p = JSON.parse(rd(W('minimal/rerun-plan-recheck.jsonld'))); return deq([p.unchanged, p.changed, p.added, p.removed], [['at:Organization/Cost Center', 'ot:Organization'], ['at:Organization/Name'], [], []], 'unchanged/changed/added/removed'); });
 check('W-CS7-Δ3', () => {
   const x = rerun(F('jira-assets/minimal-organization-v2.json'), tmp('prev-other-terms.jsonld', OTHER_TERMS(rd(W('minimal/sdd.jsonld'))))); if (x.r.code !== 0) return exitIs(x.r, 0);
   const p = x.plan();

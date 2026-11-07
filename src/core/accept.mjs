@@ -5,6 +5,7 @@
 import { sha256Hex, toU8, fromUtf8, itemSha256, cmp, CONTEXT_IRI } from './canonical.mjs';
 import { readJsonLd, buildSlots, VALUE_TABLE, DomainError, UsageError } from './skeleton.mjs';
 import { extractAnswer } from './check.mjs';
+import { carriedMappings, sourceOf } from './carry.mjs';
 
 export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'indistinguishable'];
 const FIELD_SETS = {
@@ -70,23 +71,6 @@ export function readPrevious(bytes) {
     throw usage(`the previous SDD has sddVersion ${p.sddVersion === undefined ? 'undefined' : JSON.stringify(p.sddVersion)}; this release reads only sddVersion 2`);
   }
   return p;
-}
-
-/** R-S1 item hash of the inventory entry a slot was built from (containment: its FL-CONTAINMENT entry). */
-export function sourceOf(slot, inventory) {
-  if (slot.kind === 'type') {
-    const t = inventory.objectTypes.find((x) => x.key === slot.key);
-    return { source: { name: t.name, externalId: t.externalId, itemSha256: itemSha256(t) } };
-  }
-  if (slot.kind === 'containment') {
-    const f = inventory.flags.find((x) => x.code === 'FL-CONTAINMENT' && 'ct:' + x.key === slot.key);
-    return { source: { child: f.key, container: f.container, selector: f.selector, itemSha256: itemSha256(f) } };
-  }
-  const a = inventory.attributes.find((x) => x.key === slot.key);
-  const source = { name: a.name, externalId: a.externalId, owner: a.owner, jiraType: a.type };
-  if (slot.kind === 'reference') source.target = a.target;
-  source.itemSha256 = itemSha256(a);
-  return { source, jiraType: a.type };
 }
 
 /**
@@ -178,8 +162,8 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   // 5. Build: decided keys from the covering report; undecided keys carried from the previous SDD if unchanged (R-S17).
   // R-S17 (SDD-F72): a previous SDD made under another term list carries no mapping; its keys that are still slots
   // and not decided here become open, and removed keys still move to `retired`.
-  const carryable = previous !== null && previous.environment.termListSha256 === terms.termsSha256;
-  const prevByKey = new Map(carryable ? previous.mappings.map((m) => [m.key, m]) : []);
+  // R-S17 (v0.7): the acceptances carried are exactly the rerun plan's `unchanged` (core/carry).
+  const carried = carriedMappings({ slots, inventory, previous, terms });
   const mappings = [];
   const open = [];
   for (const slot of slots) {
@@ -205,9 +189,8 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
       mappings.push(m);
       continue;
     }
-    const prev = prevByKey.get(slot.key);
-    if (decision === undefined && prev && prev.kind === slot.kind && prev.source.itemSha256 === source.itemSha256) {
-      mappings.push(prev); // unchanged: carried byte-identical, with its own acceptance record
+    if (decision === undefined && carried.has(slot.key)) {
+      mappings.push(carried.get(slot.key)); // carried byte-identical, with its own acceptance record
       continue;
     }
     open.push(slot.key);
