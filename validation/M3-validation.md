@@ -81,7 +81,17 @@ own `eps status` on the result. **Expected:** the rerun's record cites `previous
 File Explorer to see the layout.
 
 Optional, slow: `node tools/mutation-test.mjs` (every planted corruption detected) and
-`node harness/props/v-s.mjs --seed <any>` (the V-S properties, including V-S5 on R-S17).
+`node harness/props/v-s.mjs --seed <any>` (the V-S properties, including V-S5 on R-S17). Read the verdict from
+the `--out` JSON (`pass`/`fail` per property): the script exits 0 even when cases fail.
+
+**Measured here (2026-11-07):**
+- **Mutation test:** 94 corruptions, each detected by its expected check.
+- **V-S2, V-S3, V-S4, V-S6:** all cases pass.
+- **V-S5 (R-S17):** 100 of 100, after its oracle was brought to the v0.7 rule. Before that, it failed exactly where
+  v0.7 reopens more than v0.6 did: an edited type's attributes.
+- **V-S1:** 215 of 217. The 2 failures are the browser filling a 66 KB paste in more than the harness's 30 s on this
+  PC's slow CPU. The same fill takes 36–50 s on `main`'s page, so they are not caused by M3. The release workflow
+  runs V-S on CI's faster runners.
 
 ## Step 2: project mode in the browser, on this PC (about 20 minutes)
 
@@ -158,7 +168,8 @@ These are choices I made while building, within the approved scope. Each is reve
    tool's own (R-P6), so the page calls `removeEntry` itself. Nothing outside `sdd/work/` is ever deleted.
 5. **Normalized schemas are not offered as inputs yet.** SDD has no reader for the Schema service's format, so
    offering one would read it as a Jira schema. The page says they will appear once SDD reads that format.
-6. **Harness changes:**
+6. **Harness changes** (H-O1 and H-O3 below; the property harnesses V-S and V-O likewise run their browser parts
+   with folder access absent, and V-S5's oracle now states the v0.7 R-S17 rule, written from the spec text):
    - H-O1 now runs with folder access absent. Its scenes are the single-file ones, which v0.7 keeps as the fallback.
    - H-O1 waits for a file input to be taken before reading the page. It failed once in three runs on a fast
      schema reopen without this.
@@ -171,6 +182,11 @@ These are choices I made while building, within the approved scope. Each is reve
 8. **Still open (not requested):** a head that arrives between SDD's check and EPS's start is reported after the
    commit, not prevented. Preventing it needs an EPS module option, which is a separate decision. One arriving while
    EPS writes is already refused (`STAGE-CHANGED`).
+
+9. **Found, not changed: a CI gap that predates M3.** `harness/props/v-s.mjs` exits 0 when cases fail, and the
+   release workflow only prints the results as notices and warnings. So a property failure never fails the release
+   job. Making failures fail the job is a small change, but it changes what blocks a release, so it is yours to
+   decide.
 
 ## Known limits
 
@@ -189,6 +205,6 @@ These are choices I made while building, within the approved scope. Each is reve
 | Step 2 (this PC, `file:` page) | ☐ pass ☐ fail — notes: |
 | Step 3 (two PCs) | ☐ pass ☐ fail ☐ not run — notes: |
 | Step 4 (no folder access) | ☐ pass ☐ fail — notes: |
-| Points 1–8 above | ☐ confirmed ☐ changed — notes: |
+| Points 1–9 above | ☐ confirmed ☐ changed — notes: |
 | M3 accepted | ☐ yes ☐ yes, with conditions ☐ no |
 | Registrar, date | |
