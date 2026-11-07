@@ -1,7 +1,9 @@
 # Provenance: edge-project-store (EPS) module
 
-**Source:** <https://github.com/Skreen5hot/edge-project-store>, commit `67bcfe6b7a640681ce0e2d1765f2cdc461d92891`
-(EPS `main` on 2026-11-07, after M2 was validated; contract **EPS v0.2**). **Licence:** MIT ([`LICENSE`](LICENSE),
+**Source:** <https://github.com/Skreen5hot/edge-project-store>, commit `346b88600b44ad5593665f237145e486b76a9fd3`,
+tag **`eps-module-v0.2.0`** (contract **EPS v0.2**; EPS-SDD-2026-11-07-m3-decisions). Re-pinned on 2026-11-07 by the
+registrar's decision, from `67bcfe6` (M2): only `src/project.mjs` differs, adding the optional `expectedHeads` of
+`commit()` and `merge()`. **Licence:** MIT ([`LICENSE`](LICENSE),
 copied from the same commit).
 
 **Why:** SDD v1.2 project mode (ADR-010, prop-005 §7). Each repository is self-contained, so SDD vendors the
@@ -25,6 +27,6 @@ any missing file and any extra file. A re-pin is the registrar's decision (as AD
 | `src/contract.mjs` | `711b3ecd18739de76e591ce73642dcfe88cb6cfda6f29f7ea36c25f7b72d4e2e` | 25701 |
 | `src/jsonschema.mjs` | `4db531aeeb563e90a68de719419e6141ab205e432baf8fbe2037a85d34c3a59a` | 4043 |
 | `src/memory-backend.mjs` | `26200ea02128367dd9f79a8d7f4329f7fe5340a89ed1f15b522da355259ad385` | 2772 |
-| `src/project.mjs` | `425c19482900d4783f1fad13e29431b974a13848770beeb6634336bc5ddb3308` | 20210 |
+| `src/project.mjs` | `eb1ec0dd826bbf98763d316d35df9c08a40a3d6a8921e5847e66a7ad38f0520c` | 21627 |
 | `src/schemas.mjs` | `d5bd17e191bbd9503694fb71f4e6f94cc69d968d21661dbe9f20f0493858d6b8` | 18905 |
 | `src/sha256.mjs` | `d8e80bf477148791f471e35df6fabcebc74685558f00f03f407b4aa1deeb2470` | 2601 |

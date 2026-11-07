@@ -297,9 +297,19 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     }
     const inputs = [{ role: 'structure', relation: 'dependency', path: s.doc.basis.structure.path }];
     if (s.doc.basis.previous) inputs.push({ role: 'previous', relation: 'history', path: s.doc.basis.previous.path });
-    const result = await project.commit('sdd', {
-      artifacts: [{ role: 'sdd', kind: 'sdd', ext: 'jsonld', bytes: sddBytes, generation: 'assisted', inputs }],
-    });
+    // expectedHeads (EPS module v0.2.0, registrar's decision of 2026-11-07): EPS writes nothing unless the heads it
+    // finds are the ones the person confirmed, which closes the window between this check and EPS's own.
+    let result;
+    try {
+      result = await project.commit('sdd', {
+        artifacts: [{ role: 'sdd', kind: 'sdd', ext: 'jsonld', bytes: sddBytes, generation: 'assisted', inputs }],
+        expectedHeads: report.stages.sdd.heads,
+      });
+    } catch (e) {
+      if (e?.code !== 'HEADS-CHANGED') throw e;
+      const fresh = await evaluateNow();
+      throw new ProjectModeError('D2-HEADS-MOVED', 'Another SDD was saved to this project since you started.', { was: confirmed, now: fresh.stages.sdd.heads.map(headHash).sort(compare), current: fresh.stages.sdd.current });
+    }
     // After: the parents EPS wrote are the heads it found when it started writing. A head that arrived in between was
     // superseded by this commit; say so (never silent).
     const revBytes = await backend.read(result.revision);
@@ -312,9 +322,12 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     return { revision: result.revision, sdd: result.artifacts[0], superseded };
   }
 
-  /** R-W3 from the page: the person chose one SDD among the heads of a conflicted stage. */
-  async function mergeChoice(path) {
-    return project.merge('sdd', { current: [{ role: 'sdd', path }] });
+  /**
+   * R-W3 from the page: the person chose one SDD among the heads of a conflicted stage. `expectedHeads` (revision
+   * paths): the heads the person chose among; EPS refuses with HEADS-CHANGED if they differ when it writes.
+   */
+  async function mergeChoice(path, expectedHeads) {
+    return project.merge('sdd', { current: [{ role: 'sdd', path }], ...(expectedHeads ? { expectedHeads } : {}) });
   }
 
   // ---------- prop-006: what the page shows (schemas, SDDs, drafts; an SDD's review) ----------

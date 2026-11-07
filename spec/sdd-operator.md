@@ -150,8 +150,10 @@ step is homed.
   A draft saved on two PCs offers **Continue with this one** on each copy; nothing is merged. **Save SDD to
   project** commits the SDD (SDD-format bytes as CV-O3 would download), showing `Saving to the project: i of 3 (SDD |
   record | revision)…`, then `Saved to the project: <path>`, and the saved SDD opens. If another SDD was saved
-  since the draft started, the commit waits for a confirmation that names it (**Save anyway** or **Cancel**); a head
-  that arrives during the commit is named in the message afterwards. A conflicted SDD stage marks each head's SDD and
+  since the draft started, the commit waits for a confirmation that names it (**Save anyway** or **Cancel**); the
+  commit passes the confirmed heads to EPS (`expectedHeads`), so one that arrives after the confirmation writes
+  nothing and the confirmation is asked again; one that arrives across origins during the write is named in the
+  message afterwards. A conflicted SDD stage marks each head's SDD and
   offers **Keep this SDD**. Scenes: W-PRJ-N, W-PRJ-Δ1–Δ5.
 - Determinism note: masks are `acceptance.at` (property as SDD C-S6) and the download filename timestamp (the pattern
   above, within ±5 s of the save). Everything else on screen is exact.

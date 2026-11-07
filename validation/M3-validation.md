@@ -5,7 +5,7 @@
 | **Milestone** | EPS M3, *SDD project mode (SDD v1.2)*: the SDD tool opens a project, saves SDDs as committed artifacts, resumes unfinished work and reopens a mapping |
 | **Built from** | prop-005 revision 2 ([`../review/proposals/prop-005/prop-005.md`](../review/proposals/prop-005/prop-005.md)), approved in direction by the registrar on 2026-11-06 (ADR-010) |
 | **Delivered in** | Branch `m3-project-mode` of this repository (local, not pushed): spec v0.7 and R-S17 (`408648f`), the vendored EPS module (`35d41ca`), project mode (`c91e2b9`), and the documents and checks after them. `git log main..m3-project-mode` lists them |
-| **EPS pinned at** | `67bcfe6b7a640681ce0e2d1765f2cdc461d92891` (EPS v0.2, after M2's validation), [`../vendor/edge-project-store/PROVENANCE.md`](../vendor/edge-project-store/PROVENANCE.md) |
+| **EPS pinned at** | `346b88600b44ad5593665f237145e486b76a9fd3`, tag `eps-module-v0.2.0` (EPS v0.2; re-pinned on 2026-11-07 from `67bcfe6`, M2, for `expectedHeads`), [`../vendor/edge-project-store/PROVENANCE.md`](../vendor/edge-project-store/PROVENANCE.md) |
 | **Prepared** | 2026-11-07, by Claude (an agent) at the direction of Aaron Damiano, registrar, on Windows 11 with Node v24.11.1 and Chromium 141 |
 | **For** | The registrar's validation and sign-off. As agreed, this document is in the SDD repository; EPS's `MILESTONES.md` links to it |
 
@@ -63,11 +63,11 @@ node harness/h-o3.mjs
 
 | Command | Expected |
 |---|---|
-| `vendor-eps-check` | `ok: 10 vendored EPS files match their pins at 67bcfe6` |
+| `vendor-eps-check` | `ok: 10 vendored EPS files match their pins at 346b886` |
 | `run-witnesses` | `ok: all 119 witnesses pass` (115 before, plus W-CS7-Δ5, W-CS7-Δ6 and their two named outcomes) |
 | `witnesses.mjs` | `100/100 passed` (97 before, plus 3 R-S17 tests) |
 | `schemas.mjs` | `PASS` |
-| `project-mode.mjs` | `25/25 passed` (18 for M3, 7 for prop-006) |
+| `project-mode.mjs` | `26/26 passed` (19 for M3, 7 for prop-006) |
 | `registry-check` | `ok: 166 registry rows recompute …` |
 | `witness-check` | `ok: 54 witness files, 404 embedded digests …` |
 | `citations` | `ok: 109 cross-document citations …` |
@@ -115,7 +115,7 @@ has one of three causes:
   PC's slow CPU. The same fill takes 36–50 s on `main`'s page, so they are not caused by M3. The release workflow
   runs V-S on CI's faster runners.
 
-**Rerun after prop-006 (2026-11-07):** every command above, unchanged, exits 0: 10 vendored files match, 119 witnesses, 100/100, schemas PASS, project-mode 25/25, 166 registry rows, 54 witness files, 109 citations, the oracles, the build (1,077,621 bytes, 23 modules), site 29/29, H-O2 3/3, H-O1 28/28 and H-O3 6/6. The registry and citation checks were run again after operator spec v0.8 was written, and pass. The demo passes (`status: clean`, `DEMO PASSED`). The slow optional runs (mutation test, V-S, V-O) were not rerun. They drive the single-file page, whose code changed only in refactoring (one item renderer shared with the new screen, and deeper flattening of child lists); it renders the same, as H-O1's 28 scenes show. Rerunning V-O before the release is advisable.
+**Rerun after prop-006 and the re-pin to `eps-module-v0.2.0` (2026-11-07):** every command above, unchanged, exits 0: 10 vendored files match at `346b886`, 119 witnesses, 100/100, schemas PASS, project-mode 26/26, 166 registry rows, 54 witness files, 109 citations, the oracles, the build (1,080,369 bytes, 23 modules), site 29/29, H-O2 3/3, H-O1 28/28 and H-O3 6/6. The demo passes (`status: clean`, `DEMO PASSED`). The mutation test and V-S were not rerun. V-O is rerun at n = 300 before the release (registrar's decision): the single-file page it drives renders the same, as H-O1 shows, but its code was refactored (one item renderer shared with the new screen).
 
 ## Step 2: project mode in the browser, on this PC (about 25 minutes)
 
@@ -213,9 +213,14 @@ These are choices I made while building, within the approved scope. Each is reve
    - `build-site.mjs` accepts `export { a, b };`, which the vendored contract uses. The site test checks that the
      vendored modules are bundled unchanged.
    - `tools/lib/spec-blocks.mjs` knows the new `W-PRJ-*` scene IDs.
-8. **Still open (not requested):** a head that arrives between SDD's check and EPS's start is reported after the
-   commit, not prevented. Preventing it needs an EPS module option, which is a separate decision. One arriving while
-   EPS writes is already refused (`STAGE-CHANGED`).
+8. **Closed: a head that arrives between SDD's check and EPS's start** (registrar's decision, 2026-11-07). M3 at
+   first reported such a head after the commit, which had superseded it. EPS module v0.2.0 (tag `eps-module-v0.2.0`,
+   EPS-SDD-2026-11-07-m3-decisions) added `expectedHeads`: EPS writes nothing unless the heads are those the person
+   confirmed. SDD re-pinned to it (only `src/project.mjs` changed) and passes the confirmed heads to `commit()` and to
+   **Keep this SDD**'s `merge()`. When the heads have moved, nothing is written and the page asks again, naming the
+   new SDD. One arriving while EPS writes is still refused (`STAGE-CHANGED`), and the after-commit check stays for the
+   cross-origin case (a website and a saved copy, or two PCs), where the checked level narrows the window but cannot
+   close it (EPS R-W9).
 
 9. **Property failures and the release: corrected.** An earlier version of this point said that
    `harness/props/v-s.mjs` exits 0 when cases fail, so a property failure could never fail the release job. **That

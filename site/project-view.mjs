@@ -244,7 +244,9 @@ export function createProjectView(ui) {
   }
 
   async function onKeep(path) {
-    try { await st.pm.mergeChoice(path); ui.say(`Kept ${path}; the project has one current SDD again.`); } catch (e) { ui.say(`Nothing was changed (${fail(e)}).`); }
+    try { await st.pm.mergeChoice(path, st.report.stages.sdd.heads); ui.say(`Kept ${path}; the project has one current SDD again.`); } catch (e) {
+      ui.say(e?.code === 'HEADS-CHANGED' ? 'Another SDD arrived while you were choosing. Nothing was changed; choose again.' : `Nothing was changed (${fail(e)}).`);
+    }
     await refresh();
     if (st.open?.kind === 'sdd') await openRow('sdd', st.open.key);
   }
@@ -308,6 +310,13 @@ export function createProjectView(ui) {
         ? `Saved to the project: ${out.sdd.path}. Another SDD was saved while this one was being written (revision ${out.superseded.join(', ')}), and this save superseded it. Use New SDD from this on it if both should count.`
         : `Saved to the project: ${out.sdd.path}`);
     } catch (e) {
+      if (e?.code === 'D2-HEADS-MOVED' && e.detail?.now) {
+        // Another SDD arrived after the person confirmed: nothing was written; ask again, naming it (D2).
+        st.saving = null;
+        st.dialog = { kind: 'heads', sddBytes, now: e.detail.now, current: e.detail.current ?? [] };
+        await refresh();
+        return;
+      }
       const why = {
         'D2-HEADS-MOVED': 'Another SDD was saved to this project since you started. Press Save again to choose.',
         'REFUSED-CONFLICTED': 'Two SDDs were saved from the same state, for example on two PCs. Choose which one to keep in the sidebar, then save again.',

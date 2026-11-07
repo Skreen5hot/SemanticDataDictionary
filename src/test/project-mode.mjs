@@ -292,10 +292,42 @@ async function racingCommit(atListing) {
   try { out = await p.commitSdd(mine, { sddBytes: sddOf(mine), confirmedHeads: mine.doc.basis.heads }); } catch (e) { error = e; }
   return { out, error, theirCommit, after: await report(backend) };
 }
-await test('M3-5 D2 window: a head that arrives after the check by SDD but before EPS starts writing is reported as superseded', async () => {
-  const { out, error, theirCommit } = await racingCommit(1);
-  if (error) return `refused: ${error.code}`;
-  return expect(eq(out.superseded, [theirCommit.revision.split('-').at(-1).replace('.jsonld', '')]), `superseded ${JSON.stringify(out.superseded)}, theirs ${theirCommit.revision}`);
+// Before EPS module v0.2.0 this head was superseded and only reported afterwards. With expectedHeads (registrar's
+// decision, 2026-11-07) EPS writes nothing, and SDD asks the person again, naming it.
+await test('M3-5 D2 window: a head that arrives after the check by SDD but before EPS starts writing is refused (expectedHeads); nothing is written and the confirmation names it', async () => {
+  const { out, error, theirCommit, after } = await racingCommit(1);
+  const theirs = theirCommit.revision.split('-').at(-1).replace('.jsonld', '');
+  const mine = after.artifacts.filter((a) => a.stage === 'sdd' && a.path !== theirCommit.sdd.path);
+  return all(
+    expect(out === null && error?.code === 'D2-HEADS-MOVED', `got ${error?.code ?? JSON.stringify(out)}`),
+    expect(eq(error?.detail?.now, [theirs]) && eq(error?.detail?.current, [theirCommit.sdd.path]), `detail ${JSON.stringify(error?.detail)}`),
+    expect(mine.length === 0 && after.diagnostics.length === 0, `written: ${JSON.stringify({ mine, diagnostics: after.diagnostics })}`),
+    expect(eq(after.stages.sdd.heads, [theirCommit.revision]) && after.stages.sdd.status === 'ok', `heads ${JSON.stringify(after.stages.sdd)}`),
+  );
+});
+await test('M3-6: Keep this SDD is refused (HEADS-CHANGED) when the heads the person chose among have changed', async () => {
+  const pc1 = await newProject();
+  const p1 = await pm(pc1);
+  await p1.addSchema(SCHEMA);
+  const pc2 = memoryBackend({ tree: cloneTree(pc1.tree) });
+  const p2 = await pm(pc2);
+  const s1 = await p1.startSession({ input: p1.candidates(await p1.evaluate())[0] });
+  const s2 = await p2.startSession({ input: p2.candidates(await p2.evaluate())[0] });
+  relay(s1); relay(s2, PASTE, KEYS.slice(0, 2));
+  const c1 = await p1.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
+  await p2.commitSdd(s2, { sddBytes: sddOf(s2), confirmedHeads: s2.doc.basis.heads });
+  for (const [name, node] of pc2.tree.entries.get('sdd').entries) if (name !== 'revisions' && name !== 'work') pc1.tree.entries.get('sdd').entries.set(name, node);
+  for (const [name, node] of pc2.tree.entries.get('sdd').entries.get('revisions').entries) pc1.tree.entries.get('sdd').entries.get('revisions').entries.set(name, node);
+  const r = await p1.evaluate();
+  const revisionsBefore = (await pc1.list('sdd/revisions')).length;
+  let refused = null;
+  // The person saw only PC 1's head (the page was read before PC 2's save arrived).
+  try { await p1.mergeChoice(c1.sdd.path, [c1.revision]); } catch (e) { refused = e.code; }
+  const ok = await p1.mergeChoice(c1.sdd.path, r.stages.sdd.heads);
+  return all(
+    expect(r.stages.sdd.status === 'conflicted' && refused === 'HEADS-CHANGED', `status ${r.stages.sdd.status}, got ${refused}`),
+    expect((await pc1.list('sdd/revisions')).length === revisionsBefore + 1 && ok.revision, 'the refused merge wrote a revision, or the confirmed one did not'),
+  );
 });
 await test('M3-5 D2 window: a head that arrives while EPS is writing is refused (R-W5 STAGE-CHANGED), and theirs stays current', async () => {
   const { error, theirCommit, after } = await racingCommit(2);
