@@ -27,6 +27,10 @@
   - a work file that cannot be read offline.
 - **Reruns that do not over-carry** (spec v0.7, R-S17): an acceptance is carried only when nothing it depends on
   changed.
+- **The project screen** (prop-006, built after the registrar's first browser check): a sidebar with the project's
+  schemas, SDDs and drafts, beside one main pane, with a status bar. A saved SDD opens with its full review, read-only:
+  its prompts, replies as pasted, check reports and every item with who decided it. The SDD file is unchanged; the
+  page rebuilds the review from the work file that saved it, and writes nothing to open it.
 - **The fallback:** where the browser cannot open folders, the page says so and keeps the v1.1 single-file workflow.
 - **Unchanged:**
   - the SDD format and `sddVersion` 2;
@@ -63,16 +67,16 @@ node harness/h-o3.mjs
 | `run-witnesses` | `ok: all 119 witnesses pass` (115 before, plus W-CS7-Δ5, W-CS7-Δ6 and their two named outcomes) |
 | `witnesses.mjs` | `100/100 passed` (97 before, plus 3 R-S17 tests) |
 | `schemas.mjs` | `PASS` |
-| `project-mode.mjs` | `18/18 passed` |
+| `project-mode.mjs` | `25/25 passed` (18 for M3, 7 for prop-006) |
 | `registry-check` | `ok: 166 registry rows recompute …` |
 | `witness-check` | `ok: 54 witness files, 404 embedded digests …` |
 | `citations` | `ok: 109 cross-document citations …` |
 | `oracle-check` | `ok: … oracle-b 8, oracle-n 9 …` |
-| `build-site` | `dist/index.html: about 1,035,000 bytes, 23 modules` (under E-O3's 3 MB) |
+| `build-site` | `dist/index.html: about 1,078,000 bytes, 23 modules` (under E-O3's 3 MB) |
 | `site.mjs` | `29/29 passed` |
 | `h-o2` | `ok: all 3 H-O2 checks pass` |
 | `h-o1` | `ok: all 28 H-O1 checks pass` (the v1.1 scenes, in the single-file fallback) |
-| `h-o3` | `ok: all 5 H-O3 checks pass` (project mode in Chromium on a real directory handle) |
+| `h-o3` | `ok: all 6 H-O3 checks pass` (the project screen in Chromium on a real directory handle) |
 
 **The demo** (needs the EPS checkout beside this one): `node demo/m3-demo.mjs --eps ../edge-project-store`. It
 drives project mode against a real folder through EPS's Node backend, makes a first SDD and a rerun, and runs EPS's
@@ -111,25 +115,37 @@ has one of three causes:
   PC's slow CPU. The same fill takes 36–50 s on `main`'s page, so they are not caused by M3. The release workflow
   runs V-S on CI's faster runners.
 
-## Step 2: project mode in the browser, on this PC (about 20 minutes)
+**Rerun after prop-006 (2026-11-07):** every command above, unchanged, exits 0: 10 vendored files match, 119 witnesses, 100/100, schemas PASS, project-mode 25/25, 166 registry rows, 54 witness files, 109 citations, the oracles, the build (1,077,621 bytes, 23 modules), site 29/29, H-O2 3/3, H-O1 28/28 and H-O3 6/6. The registry and citation checks were run again after operator spec v0.8 was written, and pass. The demo passes (`status: clean`, `DEMO PASSED`). The slow optional runs (mutation test, V-S, V-O) were not rerun. They drive the single-file page, whose code changed only in refactoring (one item renderer shared with the new screen, and deeper flattening of child lists); it renders the same, as H-O1's 28 scenes show. Rerunning V-O before the release is advisable.
 
-Build the page (`node tools/build-site.mjs`), copy `dist/index.html` to a folder of your own, and open the copy
-**as a file** in Chrome or Edge. That is the saved copy that enterprise users run (M3-1, `file:` page). Use a new
-empty folder in OneDrive, for example `Documents\SDD-M3`, as the project.
+## Step 2: project mode in the browser, on this PC (about 25 minutes)
+
+*Rewritten for the two-pane screen of prop-006 (2026-11-07).* Build the page (`node tools/build-site.mjs`), copy
+`dist/index.html` to a folder of your own, and open the copy **as a file** in Chrome or Edge. That is the saved copy
+that enterprise users run (M3-1, `file:` page). Use a new empty folder in OneDrive, for example `Documents\SDD-M3`,
+as the project.
 
 | # | Do | Expected |
 |---|---|---|
 | 1 | **Open project folder**, pick the empty folder | `This folder is not a project yet.` with a name field |
-| 2 | Type a name, **Make this folder a project** | The project line with the folder name and a `urn:uuid:…`; seven stage lines, `source empty`, `sdd empty`, … |
-| 3 | **Add schema to project**: `fixtures/jira-assets/minimal-organization.json` | One input, `source/schema-…json`, with **Start a new SDD from this schema** |
-| 4 | Start it. Build, copy, paste `fixtures/witnesses/minimal/proposal-pasted.txt`, type your name, accept two items | After each act, `Work saved hh:mm:ss` |
-| 5 | **Close the browser** completely. Open the copy again, **Reopen** (or **Open project folder**) | One session, `Unfinished`; **Resume** shows two accepted items and your name |
-| 6 | Accept the third, **Save SDD to project** | `Saving to the project: 1 of 3 (SDD)…` through `3 of 3 (revision)`, then `Saved to the project: sdd/sdd-….jsonld`; `sdd ok · 1 head(s)` |
-| 7 | In File Explorer, open the folder | `edge-project.jsonld`, `source\`, `sdd\` with the SDD, its `.record.jsonld`, `revisions\` and `work\` |
-| 8 | Add `minimal-organization-v2.json`; **Rerun from this schema** | The rerun plan: two unchanged, `at:Organization/Cost Center` changed |
-| 9 | Build, copy, paste `fixtures/witnesses/minimal/proposal-rerun.txt`, accept Cost Center, save | A second SDD. Its record has `previous` as `history` and the v2 schema as `structure` |
-| 10 | **Remove session** on the first session | The dialog reads `This discards the prompts, replies and check reports of this session. The SDD keeps only their hashes.`; **Export relay material** first downloads them |
-| 11 | Optional, with Node: `node ../edge-project-store/bin/eps.mjs status <the folder>` | `status: clean`, with the second SDD listed under `sdd` as `[up to date]`. This is the independent EPS check of what SDD wrote |
+| 2 | Type a name, **Make this folder a project** | The screen becomes two panes. The sidebar's header is the folder's name, with **⋯** (**Open another folder**). Three sections: **SCHEMAS**, **SDDS**, **PROJECT DETAILS** (collapsed). The status bar reads `SDD-M3 · 0 schemas, 0 SDDs, 0 drafts` and `nothing unsaved` |
+| 3 | **+** beside SCHEMAS: `fixtures/jira-assets/minimal-organization.json` | A row `◇ Minimal Organization` with the time in lighter text. It opens in the main pane: `Schema · Minimal Organization`, its types and attributes, **New SDD**. Hovering the row shows its `source/schema-…json` path |
+| 4 | **New SDD**. Build, copy, paste `fixtures/witnesses/minimal/proposal-pasted.txt`, type your name, accept two items | `Draft · Minimal Organization`. Accepted items show ✓; the third shows ○ and `undecided`; `2 of 3 decided`. After each act the status bar reads `Draft saved hh:mm:ss` |
+| 5 | **Close the browser** completely. Open the copy again, **Reopen** (or **Open project folder**) | Under SDDS, a draft row `✎ Minimal Organization` reading `○ 1`, with no ⚠. **Click it:** all **three** items, two ✓ with `Accepted by <you>` and the third ○ `undecided`, and your name in the field. **Next undecided** moves to the third. (This is the case reported on 2026-11-07, when the third item was easy to miss) |
+| 6 | Accept the third, **Save SDD to project** | The status bar shows `Saving to the project: 1 of 3 (SDD)…` through `3 of 3 (revision)…`, then `Saved to the project: sdd/sdd-….jsonld`. The draft row is gone; the SDD opens: `SDD · Minimal Organization`, `🔒 read-only`, `Saved … by <you>`, **current** |
+| 7 | Read the opened SDD | **Prompts (1)** and **Replies and checks (1)**, each expandable to the exact text; then every item with ✓ and who accepted it, and no Accept or Reject buttons. **New SDD from this** is greyed out; hovering it reads `All mappings carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.` |
+| 8 | **Close the browser**, reopen the folder, click the SDD row | The same full review as #7: your request of 2026-11-07, the SDD file unchanged and the review loaded with it |
+| 9 | In File Explorer, open the folder | `edge-project.jsonld`, `source\`, `sdd\` with the SDD, its `.record.jsonld`, `revisions\` and `work\` |
+| 10 | **+** beside SCHEMAS: `minimal-organization-v2.json`. Open the SDD, **New SDD from this** | The new schema row reads `Minimal Organization  v2 · hh:mm`. **New SDD from this** is now enabled; it opens a draft on v2 with the rerun plan: two unchanged, `at:Organization/Cost Center` changed. The two carried items show `carried from the previous SDD` |
+| 11 | Build, copy, paste `fixtures/witnesses/minimal/proposal-rerun.txt`, accept Cost Center, save | A second SDD opens, **current**, `SDD · Minimal Organization v2`. The first sits under `▸ earlier (1)`. Its record has `previous` as `history` and the v2 schema as `structure`; **PROJECT DETAILS** reads `sdd ok · 1 head(s)` |
+| 12 | Keyboard only: **Tab** into the sidebar, then the arrow keys, **→**/**←**, **Enter**, and **Shift+F10** (or the Menu key) on an SDD row; **Esc** | The arrows move through the rows; → and ← open and close sections; Enter opens a row; Shift+F10 shows its actions (**New SDD from this**, **Download SDD**); Esc closes them |
+| 13 | Expand `earlier (1)`, open the first SDD, **⋯** → **Remove review details** | The dialog reads `This removes the review details of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.`, with **Export review details** first (it downloads them). **Remove**: the pane then reads `The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.` and lists the three mappings with who accepted them |
+| 14 | Optional, with Node: `node ../edge-project-store/bin/eps.mjs status <the folder>` | `status: clean`, with the second SDD listed under `sdd` as `[up to date]`. This is the independent EPS check of what SDD wrote |
+
+**Known limitation (registrar ruling on prop-006 Q1, 2026-11-07).** An accepted mapping cannot be reopened by hand.
+A rerun carries every mapping whose source did not change (R-S17), so on the newest version of a schema **New SDD
+from this** has nothing to change and is disabled (#7). Changing an accepted mapping therefore needs a new version of
+the schema. Reopening a carried mapping is **required** before P2's promise ("changes go through a new SDD") holds on
+the newest schema. It is recorded as a follow-up service-spec decision, outside M3; sign off knowing it.
 
 ## Step 3: two PCs (M3-5, M3-6; needs the second PC)
 
@@ -138,11 +154,11 @@ Both PCs open the same OneDrive project folder with the saved copy of the page.
 | # | Where | Do | Expected |
 |---|---|---|---|
 | 1 | both | Wait until OneDrive shows the folder synchronized. On each PC, start a rerun (or a new SDD) and save it **before** the other PC's save arrives (for example with one PC offline) | Each save succeeds locally |
-| 2 | both | Reconnect and wait for OneDrive; reopen the folder | The SDD stage is `conflicted · 2 head(s)`, with **Keep this SDD** for each. **Save SDD to project** first shows the newer-SDD dialog; **Save anyway** is then refused with the two-SDDs message, and nothing becomes current |
-| 3 | PC 1 | **Keep this SDD** on one | `sdd ok · 1 head(s)`; on PC 2, after sync, the same |
-| 4 | PC 1 | Start a session, accept one item, close the page. On PC 2, after sync, **Resume** it and accept another; on PC 1, reopen before PC 2's save arrives and accept a third | After sync, the session shows as one diverged session (`This session was saved on two PCs …`), each copy with **Continue with this one**. Nothing is merged. Note what OneDrive named the copy |
-| 5 | PC 2 | With a session started, have PC 1 save an SDD; then **Save SDD to project** on PC 2 | A dialog naming PC 1's SDD; **Cancel** writes nothing |
-| 6 | PC 2 | In File Explorer, **Free up space** on `sdd\work\`, go offline, reopen the folder | The session file is listed as `cannot be read now (…)`, not lost and not fatal. Note the error shown |
+| 2 | both | Reconnect and wait for OneDrive; reopen the folder | Both SDD rows show ⚠, and **PROJECT DETAILS** reads `sdd conflicted · 2 head(s)`. Opening either SDD shows `This project has two current SDDs, saved on two PCs. Choose the one to keep.` and **Keep this SDD**. **Save SDD to project** from a draft first shows the newer-SDD dialog; **Save anyway** is then refused with the two-SDDs message, and nothing becomes current |
+| 3 | PC 1 | **Keep this SDD** on one | That SDD is **current**, the other is under `earlier`, and `sdd ok · 1 head(s)`; on PC 2, after sync, the same |
+| 4 | PC 1 | Start a draft, accept one item, close the page. On PC 2, after sync, open the draft and accept another; on PC 1, reopen before PC 2's save arrives and accept a third | After sync, one draft row with ⚠ (`This draft was saved on two PCs.`). Opening it lists each copy with **Continue with this one**. Nothing is merged. Note what OneDrive named the copy |
+| 5 | PC 2 | With a draft open, have PC 1 save an SDD; then **Save SDD to project** on PC 2 | The draft shows `A newer SDD was saved since this draft started.` after **⟳**; saving shows a dialog naming PC 1's SDD; **Cancel** writes nothing |
+| 6 | PC 2 | In File Explorer, **Free up space** on `sdd\work\`, go offline, reopen the folder | A draft row with ⚠: `A draft cannot be read now (…)`, not lost and not fatal. Note the error shown |
 | 7 | both | Look at every screen above | Note any `.eps-tmp-…` file or other surprise |
 
 ## Step 4: no folder access (M3-7)
@@ -157,10 +173,10 @@ by policy (`DefaultFileSystemWriteGuardSetting` = 2).
 
 | AC | Criterion (prop-005 §10) | Evidence | Status |
 |---|---|---|---|
-| M3-1 | Opens a project (`file:` page and published page), shows each stage's status, lists inputs | H-O3 W-PRJ-N (served from `localhost`); step 2 (`file:`). The published page can be checked once the branch is merged and Pages deploys | built; `file:` and published page **for the registrar** |
+| M3-1 | Opens a project (`file:` page and published page), shows each stage's status, lists inputs | H-O3 W-PRJ-N and W-PRJ-Δ5 (served from `localhost`); step 2 (`file:`). The published page can be checked once the branch is merged and Pages deploys | built; `file:` and published page **for the registrar** |
 | M3-2 | A first SDD from `source/` is committed with the §2 record and is up to date | `project-mode.mjs` M3-2 (record, inputs, EPS evaluation, bytes = `minimal/sdd.jsonld`); the commit interrupted after write 1 and after write 2 (nothing current, session unfinished, a retry commits); H-O3 W-PRJ-N; step 2 #6, #11 | pass (see point 10) |
 | M3-3 | Rerun: `history` (EX-19), the `dependency` regression (EX-20), never `dependency` on an SDD, R1–R6 reopen exactly what §2.1 requires, the rest carried byte for byte | `project-mode.mjs` M3-3 ×3; W-CS7-Δ5 (R3, R4) and W-CS7-Δ6 (R6), from the independent generator and byte-equal to `src/core`; `witnesses.mjs` R-S17 ×3 (R3 on both ends, R6 range, C-S6 = plan); every earlier witness unchanged | pass (see note 1 on R5) |
-| M3-4 | Resume after closing the browser; no overlapping autosaves; a failed save loses nothing; a committed session stays until removed, and removal says what it discards | `project-mode.mjs` M3-4 ×2, §3.1; H-O3 W-PRJ-Δ1, W-PRJ-Δ3; step 2 #5, #10 | pass |
+| M3-4 | Resume after closing the browser; no overlapping autosaves; a failed save loses nothing; a committed session stays until removed, and removal says what it discards | `project-mode.mjs` M3-4 ×2, §3.1, and prop-006's (an opened SDD's review; opening writes nothing; duplicate work files; a work file from the M3 build); H-O3 W-PRJ-Δ1 (every item renders), W-PRJ-Δ3; step 2 #5, #8, #13 | pass |
 | M3-5 | D1–D6 detected; no commit supersedes a newer head without a named confirmation; the after-commit check; D4 as one diverged session | `project-mode.mjs` D1–D6 and both window cases; H-O3 W-PRJ-Δ2; step 3 | pass in tests; **two-PC check for the registrar** |
 | M3-6 | A fork from two PCs is conflicted, and a person resolves it from the page | `project-mode.mjs` M3-6 (the SDD not chosen stays on disk byte for byte with its record; the merge revision names both heads as parents); step 3 #1–#3 | pass in tests; **two-PC check for the registrar** |
 | M3-7 | With folder access disabled, the page explains and the fallback works | H-O3 W-PRJ-Δ4; all 28 H-O1 scenes run in this mode; step 4 | pass; policy case **for the registrar** |
@@ -179,9 +195,9 @@ These are choices I made while building, within the approved scope. Each is reve
    `retired`". The code and R-S17 have always kept `retired` for keys that no longer exist, and changing that would
    change what the SDD format means. The earlier acceptance stays in the previous SDD, which the new one cites as
    `history`. I changed the code and spec, not the format; prop-005's sentence is the one that is wrong.
-3. **PR-O3(c) restated** (operator spec v0.7). "The tool never overwrites or deletes a file" is still true outside
+3. **PR-O3(c) restated** (operator spec v0.7; v0.8 names the acts **Remove review details** and **Discard draft**). "The tool never overwrites or deletes a file" is still true outside
    a project's `sdd/work/`. Inside it, the live session's file is replaced at each autosave, and a session file is
-   deleted only by **Remove session**. Committed files are never overwritten (EPS R-W1).
+   deleted only by **Remove session** (now **Remove review details** or **Discard draft**). Committed files are never overwritten (EPS R-W1).
 4. **Remove session uses the folder handle directly.** The EPS backend interface has no delete, and `work/` is the
    tool's own (R-P6), so the page calls `removeEntry` itself. Nothing outside `sdd/work/` is ever deleted.
 5. **Normalized schemas are not offered as inputs yet.** SDD has no reader for the Schema service's format, so
@@ -234,6 +250,20 @@ These are choices I made while building, within the approved scope. Each is reve
     browser refuses such a name, so nothing outside `sdd/work/` could be deleted, but the pattern now refuses it too,
     and a test tries six names that are not session files. **Registrar, 2026-11-07: accepted.**
 
+12. **The project screen (prop-006), built 2026-11-07.** After the registrar's first browser check found the M3 panel
+    hard to use, prop-006 revision 2 was confirmed with rulings on Q1–Q3 and built on this branch. The SDD format,
+    the EPS contract, the work file format and every witness and service rule are unchanged. Every step 1 check ran
+    unchanged and passes; the new tests are in `project-mode.mjs` (7) and H-O3 (rewritten, 6 scenes). Found and
+    changed while building it:
+    - **An M3 bug: Keep this SDD had no buttons.** For a conflicted stage, EPS reports no current SDDs, and the M3
+      panel listed the conflict's SDDs from that empty list. Step 3 #2 would have shown no **Keep this SDD**. The page
+      now reads each head's revision, and a test covers it.
+    - **A saved draft is closed.** In M3 the session stayed live after its commit, so a later act would have been
+      recorded in a work file that was already committed. Saving now closes the draft and opens the SDD.
+    - **Leaving a draft whose last save failed is refused,** so decisions held only in the page are not dropped.
+    - The draft header says `Last saved`, not `Started`: the work file records no start time, and its format is fixed.
+    - The single-file page is unchanged, as prop-006 §1.4 requires and the V-O3 property checks.
+
 ## External review (2026-11-07)
 
 A review of this document, which the registrar shared, recommended accepting M3 with conditions. What each finding
@@ -269,6 +299,12 @@ SDD's checks and the person who accepts.
   140 characters (EPS M2). A `NotFoundError` on a project file comes with a hint that says so.
 - The website and a saved copy remember their folders separately, and share no lock (EPS M2-d). Use one of them per
   project; a race between them is detected as a conflict or as damage, never silently.
+- **An accepted mapping cannot be reopened by hand** (prop-006 Q1; step 2's known limitation). A required follow-up
+  service-spec decision, outside M3.
+- **An SDD's review is rebuilt with the term list and prompt template bundled in the page.** A later release that
+  changes either cannot rebuild an older SDD byte for byte, so that SDD shows `Review details were found, but they
+  don't rebuild this SDD. This shows what the SDD records.` The work file is not lost, and **Export review details**
+  is not offered for it then. Keeping such reviews would need the earlier term lists bundled: a separate decision.
 - Version 1.2.0 is not released. The release tag, the published page and the EPS milestone update follow your
   sign-off and the merge.
 
@@ -280,6 +316,6 @@ SDD's checks and the person who accepts.
 | Step 2 (this PC, `file:` page) | ☐ pass ☐ fail — notes: |
 | Step 3 (two PCs) | ☐ pass ☐ fail ☐ not run — notes: |
 | Step 4 (no folder access) | ☐ pass ☐ fail — notes: |
-| Points 1–11 above | ☐ confirmed ☐ changed — notes: |
+| Points 1–12 above | ☐ confirmed ☐ changed — notes: |
 | M3 accepted | ☐ yes ☐ yes, with conditions ☐ no |
 | Registrar, date | |

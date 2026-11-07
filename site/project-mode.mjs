@@ -317,6 +317,172 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     return project.merge('sdd', { current: [{ role: 'sdd', path }] });
   }
 
+  // ---------- prop-006: what the page shows (schemas, SDDs, drafts; an SDD's review) ----------
+  // Everything below only reads. Opening an SDD replays its work file without attaching it, so nothing is written:
+  // no draft, no lock, no timestamp (prop-006 added check 1).
+
+  const isoOf = (path) => {
+    const t = parseArtifactName(path.split('/').at(-1))?.time; // 20261107T100002Z
+    return t ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(9, 11)}:${t.slice(11, 13)}:${t.slice(13, 15)}Z` : null;
+  };
+  const nameCache = new Map(); // sha256 → the schema's own name (it is in the bytes, so a hash fixes it)
+  function schemaNameOf(bytes, sha) {
+    if (!nameCache.has(sha)) {
+      const op = createSession(resources);
+      op.openSchema(bytes);
+      nameCache.set(sha, op.state.inventory?.source?.schemaName ?? null);
+    }
+    return nameCache.get(sha);
+  }
+
+  /**
+   * Schemas (prop-006 §1.1, P4): each candidate with its own name, the version among the schemas of that name (in the
+   * order they were added, 1 for the first) and when it was added. Newest first. `newest` is the newest of its name.
+   */
+  async function listSchemas(report) {
+    const out = [];
+    for (const c of [...candidates(report)].reverse()) { // oldest first, to number the versions
+      let name = null;
+      try { name = schemaNameOf(await readArtifact(report, c.path), c.sha256); } catch { /* listed by its path */ }
+      const same = out.filter((x) => x.name === name);
+      out.push({ ...c, name, version: same.length + 1, addedAt: isoOf(c.path) });
+    }
+    for (const s of out) s.newest = out.filter((x) => x.name === s.name).at(-1).path;
+    return out.reverse();
+  }
+
+  /** The SDDs each head of the SDD stage makes current, read from the head revisions (EPS lists none for a conflict). */
+  async function headSdds(report) {
+    const out = [];
+    for (const head of report.stages.sdd.heads) {
+      const parsed = parseJson((await backend.read(head)) ?? new Uint8Array());
+      out.push({ head, sdds: parsed.ok && Array.isArray(parsed.value.current) ? parsed.value.current.map((c) => c.path) : [] });
+    }
+    return out;
+  }
+
+  /**
+   * SDDs (prop-006 §1.1): every committed SDD with its schema (name, version, path), when it was saved, who accepted
+   * its mappings, and whether it is current. A file EPS reports as never committed (W-UNCOMMITTED, a leftover of an
+   * interrupted save) is not an SDD of the project and is not listed. `conflicted`: the stage has two heads; each
+   * head's SDD is then marked `head`. Newest first.
+   */
+  async function listSdds(report) {
+    const schemas = await listSchemas(report);
+    const leftovers = new Set(report.diagnostics.filter((d) => d.code === 'W-UNCOMMITTED').map((d) => d.path));
+    const conflicted = report.stages.sdd.status === 'conflicted';
+    const inHeads = new Set(conflicted ? (await headSdds(report)).flatMap((x) => x.sdds) : []);
+    const sdds = [];
+    for (const a of report.artifacts) {
+      if (a.stage !== 'sdd' || leftovers.has(a.path)) continue;
+      const entry = { path: a.path, sha256: a.sha256, savedAt: isoOf(a.path), current: a.inStageCurrent === true, head: inHeads.has(a.path), upToDate: a.upToDate, schema: null, name: null, acceptors: [] };
+      try {
+        const sdd = JSON.parse(dec.decode(await readArtifact(report, a.path)));
+        entry.name = sdd.source?.schemaName ?? null;
+        const by = (sdd.mappings ?? []).map((m) => m.acceptance).filter(Boolean).sort((x, y) => compare(y.at ?? '', x.at ?? ''));
+        entry.acceptors = [...new Set(by.map((x) => x.by))];
+        const rec = parseJson((await backend.read(`${a.path}.record.jsonld`)) ?? new Uint8Array());
+        const structure = rec.ok ? (rec.value.inputs ?? []).find((i) => i.role === 'structure') : null;
+        const schema = structure ? schemas.find((s) => s.path === structure.path) : null;
+        if (structure) entry.schema = { path: structure.path, version: schema?.version ?? null, newest: schema?.newest ?? null };
+      } catch { /* listed by its path */ }
+      sdds.push(entry);
+    }
+    sdds.sort((x, y) => compare(y.path, x.path));
+    return { sdds, conflicted };
+  }
+
+  /**
+   * Q1 (registrar ruling, 2026-11-07): New SDD from an SDD starts a rerun on the newest version of its schema. When
+   * the SDD is already from that version every mapping would carry over unchanged, so there is nothing to start.
+   */
+  function rerunTarget(entry) {
+    if (!entry?.schema?.newest) return null;
+    return entry.schema.newest === entry.schema.path ? null : entry.schema.newest;
+  }
+
+  /** Starts a draft that reruns `entry` (from listSdds) on the newest version of its schema. */
+  async function newSddFrom(entry) {
+    const target = rerunTarget(entry);
+    if (!target) throw new ProjectModeError('NOTHING-TO-RERUN', 'Every mapping would carry over unchanged.');
+    return startSession({ input: { path: target }, previous: { path: entry.path } });
+  }
+
+  /**
+   * Drafts (prop-006 §3): unfinished sessions, each replayed (never attached) to count its items. Per draft: its
+   * files (more than one when saved on two PCs, D4), its slots, decided and undecided counts, and its findings
+   * (D1, D2, D5). A draft that cannot be replayed carries `error`.
+   */
+  async function listDrafts(report) {
+    const { sessions, unreadable } = await listSessions();
+    const drafts = [];
+    for (const s of sessions.filter((x) => x.status !== 'committed')) {
+      const f = s.files[0];
+      const d = { id: s.id, files: s.files, diverged: s.diverged, savedAt: s.savedAt, startedAt: null, name: null, schemaPath: f.doc.basis.structure.path, slots: 0, decided: 0, undecided: 0, findings: staleness(f.doc, report), error: null };
+      try {
+        const op = await replay(f.doc, report);
+        d.name = op.state.inventory?.source?.schemaName ?? null;
+        d.slots = op.state.skeleton ? op.state.skeleton.slots.length : 0;
+        d.decided = op.items().filter((it) => it.decision).length;
+        d.undecided = d.slots - d.decided;
+      } catch (e) { d.error = e?.code ?? e?.name ?? 'error'; }
+      drafts.push(d);
+    }
+    return { drafts, unreadable };
+  }
+
+  // Q3, condition 1 (registrar ruling): a work file is replayed by the rules of its own format, and it can only show
+  // the review of an SDD of the sddVersion that format was written under. A later format gets its own entry here; an
+  // old entry is never changed (src/test/fixtures/m3-build-project.json holds a project written by the M3 build).
+  const REPLAYERS = { 'sdd-work/1': { sddVersion: 2, replay } };
+
+  /**
+   * Opens an SDD read-only (prop-006 §2). Returns {path, sha256, bytes, sdd, review, copies, found, mismatch}:
+   * - `review` is {file, op}: a work file whose replay rebuilds the SDD byte for byte, or null;
+   * - when several do (copies of one session, D4), the earliest saved, then by file name, and `copies` counts the rest;
+   * - `found` counts work files that name this SDD; `mismatch` is true when some do but none rebuilds it.
+   * Writes nothing.
+   */
+  async function openSdd(path, report) {
+    const bytes = await readArtifact(report, path);
+    const sdd = JSON.parse(dec.decode(bytes));
+    const { sessions } = await listSessions();
+    const files = sessions.flatMap((s) => s.files).filter((f) => f.doc.committed?.sdd === path);
+    const matches = [];
+    for (const f of files) {
+      const r = REPLAYERS[f.doc.format];
+      if (!r || sdd.sddVersion !== r.sddVersion) continue;
+      try {
+        const op = await r.replay(f.doc, report);
+        const built = op.buildSdd().bytes;
+        if (built && sameBytes(built, bytes)) matches.push({ file: f, op });
+      } catch { /* not a review of this SDD */ }
+    }
+    matches.sort((a, b) => compare(a.file.doc.savedAt ?? '', b.file.doc.savedAt ?? '') || compare(a.file.name, b.file.name));
+    return {
+      path, sha256: sha256(bytes), bytes, sdd,
+      review: matches[0] ?? null, copies: Math.max(0, matches.length - 1),
+      found: files.length, mismatch: files.length > 0 && matches.length === 0,
+    };
+  }
+
+  /** Remove review details (prop-006 §3): every work file that names this SDD. The SDD and its record stay. */
+  async function removeReview(path) {
+    const { sessions } = await listSessions();
+    const names = sessions.flatMap((s) => s.files).filter((f) => f.doc.committed?.sdd === path).map((f) => f.name);
+    for (const n of names) await removeSession(n);
+    return names;
+  }
+
+  /** Discard draft (prop-006 §3): every file of an unfinished session. Refuses a session that was saved to the project. */
+  async function discardDraft(id) {
+    const { sessions } = await listSessions();
+    const s = sessions.find((x) => x.id === id);
+    if (!s) throw new ProjectModeError('BAD-ARGUMENT', `no draft ${id}`);
+    if (s.files.some((f) => f.doc.status === 'committed')) throw new ProjectModeError('BAD-ARGUMENT', 'this session was saved to the project');
+    for (const f of s.files) await removeSession(f.name);
+  }
+
   /** The relay material of a session (§3.1): prompts, pasted replies and check reports, for the person to keep. */
   function relayMaterial(s) {
     const st = s.op.state;
@@ -333,6 +499,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     evaluate: evaluateNow, candidates, currentSdd, readArtifact,
     addSchema, listSessions, startSession, resumeSession, removeSession,
     staleness, commitSdd, mergeChoice, relayMaterial,
+    listSchemas, listSdds, headSdds, listDrafts, openSdd, rerunTarget, newSddFrom, removeReview, discardDraft,
     termsSha256,
   };
 }

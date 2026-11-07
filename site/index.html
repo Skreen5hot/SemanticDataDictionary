@@ -14,15 +14,21 @@
 </script>
 </head>
 <body>
+<div id="app" class="app">
+<div class="rail" aria-hidden="true"></div>
+<nav id="sidebar" class="sidebar" aria-label="Project" hidden></nav>
+<div class="workspace">
 <header>
   <h1>Semantic Data Dictionary</h1>
   <p class="lede">Carry each prompt to your LLM and paste its reply back. This page works offline and sends nothing anywhere. A check that passes covers structure, coverage, terms and categories; what each mapping means is your call.</p>
 </header>
-<main>
-  <section class="step" aria-labelledby="h-project">
+<main id="main">
+  <section class="step" id="project-section" aria-labelledby="h-project">
     <h2 id="h-project">Project</h2>
     <div id="project"></div>
   </section>
+  <div id="pane"></div>
+  <div id="draft-steps">
   <section class="step" aria-labelledby="h-files">
     <h2 id="h-files">1. Open</h2>
     <div class="controls" id="files-controls">
@@ -58,9 +64,14 @@
     <div class="controls"><button type="button" id="save">Save SDD</button></div>
     <div id="saved"></div>
   </section>
+  </div>
 </main>
+</div>
+</div>
+<footer id="statusbar" class="statusbar" data-testid="statusbar" hidden></footer>
 <div id="message" data-testid="message" role="status" aria-live="polite"></div>
 <div id="dialog-host"></div>
 <div id="pdialog-host"></div>
+<div id="menu-host"></div>
 </body>
 </html>

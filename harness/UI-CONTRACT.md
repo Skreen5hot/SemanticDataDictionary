@@ -26,19 +26,34 @@ Visible label texts are the spec's own (CV-O1–CV-O3, RV-O1, RV-O4).
 | Quoted text (RV-O3, RV-O4) | every string copied from an artifact (keys, values, names, descriptions, rationales, codes and messages in rows) is inside an element carrying the attribute `data-quoted`. Rationales sit in a region `aria-label="From the LLM's reply"`, source names and descriptions in a region `aria-label="From the source schema"` |
 | Refusal outside a report (e.g. E-CTX-EXTERNAL on open) | a `data-testid="problem-row"` in RV-O4 format |
 
-## Project mode (SDD-operator v0.7, CV-O4; used by `harness/h-o3.mjs`)
+## Project mode (SDD-operator v0.8, CV-O4 as revised by prop-006; used by `harness/h-o3.mjs`)
+
+Two panes and a status bar, only while a project is open. Without folder access the page is the single-file page
+above, with no sidebar and no status bar.
 
 | Thing | Locator |
 |---|---|
-| No folder access | element `data-testid="no-folder-access"`, its text exactly the EPS module's explanation; CV-O3's controls shown |
+| No folder access | element `data-testid="no-folder-access"`, its text exactly the EPS module's explanation; CV-O3's controls shown; no `navigation` "Project"; the status bar hidden |
 | Open a folder | button `Open project folder`; after a restart, button `Reopen <folder name>` |
 | A folder that is not a project | element `data-testid="not-a-project"`, with `<input aria-label="Project name">` and button `Make this folder a project` |
-| An open project | element `data-testid="project-open"`; one `data-testid="stage"` per stage with `data-stage="<stage>"`, text `<stage> <status>` and, when it has heads, ` · <n> head(s)` |
-| Add a schema | `<input type="file" aria-label="Add schema to project">` |
-| Inputs | list `data-testid="inputs"`, one item per schema, its path quoted, with button `Start a new SDD from this schema` or `Rerun from this schema` |
-| Sessions | element `data-testid="sessions"`; each `data-testid="session"` with `data-session="<id>"`, starting `Unfinished` or `Saved to the project`; buttons `Resume` (or `Continue with this one` per copy of a diverged session, marked `data-testid="diverged"`), `Export relay material`, `Remove session` |
-| The live session | element `data-testid="current-session"`; its autosave status in `data-testid="work-status"` (`Work saved hh:mm:ss`, `Saving work…`, `Work not saved …`); stale-work findings as `data-testid="finding"` with `data-code` (D1-…, D2-…, D5-…) |
-| Save | button `Save SDD to project`; progress in `data-testid="saving"`; the result in `data-testid="message"` (`Saved to the project: <path>`) |
+| The sidebar | `navigation` named `Project`; its header holds the folder name (`data-testid="project-name"`) and button `Project menu` (⋯, menu item `Open another folder`) |
+| The tree | `tree` named `Project` (`data-testid="tree"`). Section rows `treeitem` with `aria-expanded`, `data-testid="section-schemas"`, `section-sdds`, `section-details`, in that order. One tab stop: arrow keys move, → and ← expand and collapse, Enter opens a row, the Menu key or Shift+F10 shows its actions |
+| A schema row | `treeitem`, `data-testid="schema"`, `data-key="<path>"`; its name in `.label`, version and time in `.light`; its `title` starts with the path |
+| A draft row | `treeitem`, `data-testid="draft"`, `data-key="<session id>"`; `.light` holds `v<n> · ○ <undecided>` (no `v1`), and an element `.sr` holds `<n> undecided`; a problem adds `data-testid="warning"` (⚠) |
+| A saved SDD row | `treeitem`, `data-testid="sdd"`, `data-key="<path>"`; the current one has `data-testid="badge"` with text `current`; earlier ones follow a row `data-testid="earlier"` (`earlier (n)`) |
+| Row actions | right-click, Menu or Shift+F10 → `menu` of `menuitem`s: schema `New SDD`, `Rerun from current SDD`; draft `Discard draft` (and `Continue with <file>` per copy when diverged); SDD `New SDD from this`, `Download SDD` (and `Keep this SDD` in a conflict). Escape closes the menu |
+| Project details | under `section-details`: `data-testid="project-open"`; one `data-testid="stage"` per stage with `data-stage="<stage>"`, text `<stage> <status>` and, when it has heads, ` · <n> head(s)` |
+| Add a schema | `<input type="file" aria-label="Add schema to project">` in the Schemas section header |
+| The main pane | the `main` landmark, labelled by its title `data-testid="pane-title"`: `Schema · <name>[ v<n>]`, `Draft · …`, `SDD · …`. Its `⋯` button is named `More actions` |
+| A schema open | buttons `New SDD` and `Rerun from current SDD` (disabled without one current SDD); the summary and `From the source schema` region |
+| A draft open | `data-testid="decided"` (`<d> of <n> decided`); button `Next undecided` (focuses the next item with `data-undecided`); findings as `data-testid="finding"`; the operator steps above (`#draft-steps`) |
+| An item in a draft | as above, plus `.mark` (✓, ✗ or ○) and, when undecided, `data-testid="undecided"` with text `undecided` and the attribute `data-undecided`; `data-testid="decision"` stays empty when undecided |
+| An SDD open | `data-testid="read-only"`; buttons `Download SDD` and `New SDD from this` (`data-testid="new-from"`; disabled on the newest schema, its `title` exactly `All mappings carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.`); `More actions` → `Export review details`, `Remove review details` |
+| Its review | `data-testid="review"`: `review-prompts` and `review-replies` (one `details` each), `review-items` (each `data-testid="item"`, no buttons); `data-testid="review-copies"` when other copies rebuild it |
+| No review | `data-testid="sdd-only"`, its text exactly `The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.`, or, when work files name it but none rebuilds it, `Review details were found, but they don't rebuild this SDD. This shows what the SDD records.`; the mappings as `data-testid="item"` in `review-items` |
+| The status bar | `data-testid="statusbar"`: `data-testid="status-left"` (`<folder> · <n> schema(s), <n> SDD(s), <n> draft(s)`); `data-testid="work-status"` (`Draft saved hh:mm:ss`, `Saving draft…`, `Draft not saved …`, `nothing unsaved`) or, during a save, `data-testid="saving"` (`Saving to the project: i of 3 (SDD | record | revision)…`) |
+| Save | button `Save SDD to project`; the result in `data-testid="message"` (`Saved to the project: <path>`), and the saved SDD opens |
 | A newer SDD head | `role="dialog"` with `data-testid="dialog-heads"`, naming the newer SDD; buttons `Save anyway` and `Cancel` |
-| Remove a session | `role="dialog"` with `data-testid="dialog-remove"`, its text exactly CV-O4's; buttons `Remove` and `Cancel` |
-| A conflicted SDD stage | element `data-testid="conflict"`, one button `Keep this SDD` per head |
+| Remove review details | `role="dialog"` with `data-testid="dialog-remove"`, its text exactly `This removes the review details of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.`; buttons `Export review details` (first), `Remove`, `Cancel` |
+| Discard draft | `role="dialog"` with `data-testid="dialog-discard"`, its text exactly `This discards the draft and every decision in it. Nothing from it has been saved to the project.`; buttons `Discard` and `Cancel` |
+| A conflicted SDD stage | each head's SDD row with a warning; opened, the text `This project has two current SDDs, saved on two PCs. Choose the one to keep.` and button `Keep this SDD` |
