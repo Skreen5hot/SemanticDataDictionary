@@ -39,10 +39,11 @@ jobs:
           node -e "const o=JSON.parse(require('fs').readFileSync('bench/results.jsonl','utf8').trim().split('\n').pop()); console.log('::notice title=bench::'+JSON.stringify(o))"
       - name: Properties V-S1–V-S6 (OS-3, full n)
         run: node harness/props/v-s.mjs --seed rc-${{ github.sha }} --out vs-results.json
-      - name: Summarise properties
+      # The run fails the job on any failed case (it exits 1). The verdict tells a violation (a completed case broke a
+      # property) from an incomplete case (a harness exception); either one fails the release (M3 point 9).
+      - name: Property verdict
         if: always()
-        run: |
-          node -e "const r=JSON.parse(require('fs').readFileSync('vs-results.json','utf8')); const s={env:r.environment,props:Object.fromEntries(Object.entries(r.properties).map(([k,v])=>[k,{n:v.n,pass:v.pass,fail:v.fail}]))}; console.log('::notice title=properties::'+JSON.stringify(s)); for (const [k,v] of Object.entries(r.properties)) for (const f of (v.failures||[]).slice(0,5)) console.log('::warning title='+k+' failure::'+JSON.stringify(f).slice(0,900))"
+        run: node tools/props-verdict.mjs vs-results.json --title properties
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -70,10 +71,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Properties V-O1–V-O3 (OO-2, n = 300)
         run: node harness/props/v-o.mjs --n 300 --seed rc-vo-${{ github.sha }} --out v-o-results.json --shots v-o-shots --jobs 3
-      - name: Summarise browser properties
+      - name: Browser property verdict
         if: always()
-        run: |
-          node -e "const r=JSON.parse(require('fs').readFileSync('v-o-results.json','utf8')); const s={env:r.environment,seed:r.seedTag,n:r.nCompleted,cli:{calls:r.cli.calls,netguardLogLines:r.cli.netguardLogLines},props:Object.fromEntries(r.properties.map((p)=>[p.id,{n:p.n,pass:p.pass,fail:p.fail}])),pr3:r.pr3Comparisons,obs:r.observationCounts}; console.log('::notice title=browser properties::'+JSON.stringify(s)); for (const p of r.properties) for (const f of (p.failures||[]).slice(0,5)) console.log('::warning title='+p.id+' failure::'+JSON.stringify({clause:f.clause,seed:f.seed,detail:f.detail}).slice(0,900))"
+        run: node tools/props-verdict.mjs v-o-results.json --title "browser properties"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

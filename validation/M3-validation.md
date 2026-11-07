@@ -82,7 +82,8 @@ File Explorer to see the layout.
 
 Optional, slow: `node tools/mutation-test.mjs` (every planted corruption detected) and
 `node harness/props/v-s.mjs --seed <any>` (the V-S properties, including V-S5 on R-S17). Read the verdict from
-the `--out` JSON (`pass`/`fail` per property): the script exits 0 even when cases fail.
+the `--out` JSON with `node tools/props-verdict.mjs <that file>`, which says `pass`, `incomplete` or `violated`
+(the property script itself exits 1 on any failed case).
 
 **How to read property results.** A property is a rule SDD must obey for every input. The harness generates many
 random inputs (cases) and checks the rule against each one. A **pass** means the rule held for that case. A **fail**
@@ -200,11 +201,18 @@ These are choices I made while building, within the approved scope. Each is reve
    commit, not prevented. Preventing it needs an EPS module option, which is a separate decision. One arriving while
    EPS writes is already refused (`STAGE-CHANGED`).
 
-9. **Found, not changed: a CI gap that predates M3.** `harness/props/v-s.mjs` exits 0 when cases fail, and the
-   release workflow only prints the results as notices and warnings. So a property failure never fails the release
-   job. **Registrar, 2026-11-07: approved, required before release.** A completed case that violates a property fails
-   the release; a harness exception is incomplete validation, which also stops an unqualified pass until it is
-   resolved.
+9. **Property failures and the release: corrected.** An earlier version of this point said that
+   `harness/props/v-s.mjs` exits 0 when cases fail, so a property failure could never fail the release job. **That
+   was wrong.** It has exited 1 on any failed case since it was written (`fbc466c`), and so has `v-o.mjs`. Rerun on
+   2026-11-07, the pre-v0.7 V-S5 check found 1 failing case and exited 1. The 0 I had reported came from a summary
+   command run after the test, not from the test.
+
+   What was really missing is the distinction the registrar asked for (2026-11-07): a **violation** (a completed
+   case broke a property) and an **incomplete** case (a harness exception, or a V-O session that crashed) were
+   reported alike. `tools/props-verdict.mjs` now gives the verdict in the release workflow: `::error` for each
+   violation, `::warning` for each incomplete case, and a summary with the verdict. Either outcome fails the job; an
+   incomplete run fails it until it is resolved, never as a pass. A missing or unreadable results file fails it too.
+   What fails the job is unchanged.
 10. **Found, not changed: an interrupted commit leaves its partial files behind.** If the browser closes after the
     SDD (or the SDD and its record) are written but before the revision, nothing becomes current, the session stays
     unfinished, and saving again commits the SDD. The retry writes a new copy, because the SDD's file name carries
@@ -233,7 +241,7 @@ comes to, checked against the code:
 
 | Finding | What the code does | Change |
 |---|---|---|
-| 1. Property failures do not block a release | True; it is point 9 | Approved, required before release |
+| 1. Property failures do not block a release | Not so: the property scripts exit 1 on a failed case, which fails the job. The point 9 that the review relied on was wrong (corrected there) | The release verdict now tells violations from incomplete cases (point 9) |
 | 2. Does R-S17 notice a change of meaning? | An item's `itemSha256` covers its whole entry, description included, so a description edit reopens it (R1) and, for a type, its attributes and relations (R3, R4). W-CS7-Δ5 is exactly this case: only the Server type's description is revised. V-S2's "keys unchanged by description edits" is about keys, not about carrying | None needed |
 | 3. An interrupted three-write commit | Tested now, after write 1 and after write 2 | Two tests added; point 10 |
 | 4. Remove session loses evidence | True, by design: the page says what is discarded and offers **Export relay material** first. Removal is limited to session files | A scope test added; point 11. Retention policy confirmed (below) |
@@ -243,13 +251,13 @@ comes to, checked against the code:
 
 | Finding | Disposition |
 |---|---|
-| 1. Property failure gating | Approved change; required before release |
+| 1. Property failure gating | Approved: a violation fails the release; an incomplete case is not a pass. Already true of the job; the verdict step now labels the two (point 9) |
 | 2. Meaning-bearing description changes | Closed: the whole-entry item hash and W-CS7-Δ5 cover it |
 | 3. Interrupted three-write save | Closed with a documented limit (point 10) |
 | 4. Session removal and evidence | Closed. **Retention policy confirmed:** the committed SDD keeps the accepted decisions and their traceability (mappings, rationales, source identity, recorded provenance); it does not promise to keep every prompt, reply or check report. The removal warning and the export are sufficient |
 | 5. The SDD not chosen in a conflict | Closed: both SDDs and their records remain, and the resolution names both |
 
-Still required before release: point 9's change, and the registrar's browser (step 2) and two-PC (step 3) checks.
+Still required before release: the registrar's browser (step 2) and two-PC (step 3) checks, and a release-verification run on CI after the merge.
 
 The review also draws a line worth keeping: `eps status` reporting `clean` and `[up to date]` is evidence about the
 project's files, history and freshness. It says nothing about whether a mapping is ontologically right. That is
