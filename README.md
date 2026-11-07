@@ -4,9 +4,11 @@ An edge-canonical service for building **Semantic Data Dictionaries**: machine-r
 existing data schema (object types, attributes, references) onto realist BFO / CCO terms — without restructuring the
 source system.
 
-**Status:** `v1.1.0` (spec v0.6): all seven v1 capabilities are built and independently verified, as a CLI and as an
-offline web page. The registrar accepted v1 after the enterprise pilot; v1.1.0 takes the class hierarchy from
-Ontology-Template (ADR-009). See [`project/PLAN.md`](project/PLAN.md).
+**Status:** `v1.1.0` (spec v0.6) is the current release. **SDD v1.2 (spec v0.7) is built and awaiting the
+registrar's validation** (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)): the page
+works on a shared project folder ([edge-project-store](https://github.com/Skreen5hot/edge-project-store)), and a
+rerun carries an acceptance only when nothing it depends on changed (ADR-010). See
+[`project/PLAN.md`](project/PLAN.md).
 
 ## Use the application
 
@@ -20,7 +22,21 @@ request. Everything runs in your browser, and nothing you open or paste leaves y
 2. Copy that one file to the offline machine and open it in a current Chromium-based browser (Chrome, Edge). It
    needs no server, network or install; it works from `file://`.
 
-**The workflow:**
+**SDD v1.2: project mode.** Where the browser can open folders (Chrome or Edge on a computer), the page works on a
+**project folder** that every tool in the pipeline shares (schema → normalized → SDD → RML → RDF → graph):
+
+1. **Open project folder** and pick a folder (OneDrive is fine; keep its path under about 140 characters). An empty
+   folder can be made a project.
+2. **Add schema to project**, then **Start a new SDD from this schema**. Work through steps 2–4 below as usual: every
+   act is saved as you go in the project's `sdd/work/`, so closing the browser loses nothing (**Resume**).
+3. **Save SDD to project** commits the SDD under `sdd/`, with a record of the exact schema it was built from. When the
+   schema changes, add the new one and **Rerun from this schema**: mappings carry over only when nothing they depend
+   on changed.
+4. Another PC or page saving an SDD in the meantime is detected, never silently overwritten.
+
+Where the browser cannot open folders, the page says so and works with single files, as below.
+
+**The workflow (single files):**
 
 1. **Open schema** (your Jira Assets import schema JSON).
 2. **Build prompt**, then **Copy prompt**. Paste it into your enterprise LLM yourself.

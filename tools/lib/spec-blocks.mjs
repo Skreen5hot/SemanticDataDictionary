@@ -10,12 +10,12 @@
 // (4) Citations: every identifier of the other document the block names; ranges "X1–X4" and "X1-Δ1–Δ4" are expanded.
 // (5) Excluded regions are decided by the callers (reciprocal tables, §11 registry tables, mirrored seam rows).
 export const SDD_ID = /\b(G1|K1|W-JS\d+|W-CS\d+-(?:N|Δ\d+)|R-S\d+|NG-S\d+|S-S\d+|V-S\d+|E-S\d+|J-S\d+|C-S\d+|H-S\d+|OS-\d+)\b/g;
-export const OPR_ID = /\b(G2|K2|WV-1|W-JO\d+|W-PRO\d+-(?:N|Δ\d+)|PR-O\d+|RV-O\d+|NP-O\d+|CV-O\d+|V-O\d+|E-O\d+|J-O\d+|H-O\d+|OO-\d+)\b/g;
+export const OPR_ID = /\b(G2|K2|WV-1|W-JO\d+|W-PRO\d+-(?:N|Δ\d+)|W-PRJ-(?:N|Δ\d+)|PR-O\d+|RV-O\d+|NP-O\d+|CV-O\d+|V-O\d+|E-O\d+|J-O\d+|H-O\d+|OO-\d+)\b/g;
 export const SEAM = /^\| (?:\*\*)?(S-O\d+)(?:\*\*)?(?: \*\([^)|]*\)\*)? \|(.*)$/;
 
 export function expand(t) {
   return t
-    .replace(/\b((?:W-[A-Z]+\d+)-Δ)(\d+)–Δ(\d+)\b/g, (m, pre, a, z) => Array.from({ length: Math.max(0, +z - +a + 1) }, (_, i) => pre + (+a + i)).join(' '))
+    .replace(/\b((?:W-[A-Z]+\d*)-Δ)(\d+)–Δ(\d+)\b/g, (m, pre, a, z) => Array.from({ length: Math.max(0, +z - +a + 1) }, (_, i) => pre + (+a + i)).join(' '))
     .replace(/\b([A-Z]+-[A-Z]*?)(\d+)–\1(\d+)\b/g, (m, pre, a, z) => Array.from({ length: Math.max(0, +z - +a + 1) }, (_, i) => pre + (+a + i)).join(' '));
 }
 export const ids = (text, re) => [...new Set([...expand(text).matchAll(re)].map((m) => m[1]))];
