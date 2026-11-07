@@ -63,7 +63,7 @@ node harness/h-o3.mjs
 | `run-witnesses` | `ok: all 119 witnesses pass` (115 before, plus W-CS7-Δ5, W-CS7-Δ6 and their two named outcomes) |
 | `witnesses.mjs` | `100/100 passed` (97 before, plus 3 R-S17 tests) |
 | `schemas.mjs` | `PASS` |
-| `project-mode.mjs` | `16/16 passed` |
+| `project-mode.mjs` | `18/18 passed` |
 | `registry-check` | `ok: 166 registry rows recompute …` |
 | `witness-check` | `ok: 54 witness files, 404 embedded digests …` |
 | `citations` | `ok: 109 cross-document citations …` |
@@ -84,12 +84,29 @@ Optional, slow: `node tools/mutation-test.mjs` (every planted corruption detecte
 `node harness/props/v-s.mjs --seed <any>` (the V-S properties, including V-S5 on R-S17). Read the verdict from
 the `--out` JSON (`pass`/`fail` per property): the script exits 0 even when cases fail.
 
+**How to read property results.** A property is a rule SDD must obey for every input. The harness generates many
+random inputs (cases) and checks the rule against each one. A **pass** means the rule held for that case. A **fail**
+has one of three causes:
+1. a bug in SDD, which is the one that matters;
+2. an out-of-date expectation in the test (the tool is right; the earlier V-S5 failures were this);
+3. the test could not finish. The output marks these as `harness exception`; it is not a wrong answer.
+
+| Property | The rule, in plain words |
+|---|---|
+| V-S1 | The same input always gives the same bytes, and the browser page gives the same bytes as the CLI. |
+| V-S2 | Every item gets one unique key, unchanged by reordering or description edits; a duplicate key is reported. |
+| V-S3 | The paste check catches every missing, duplicated or renamed item, with the right error. |
+| V-S4 | Source-schema text appears only inside a prompt's data section, so it cannot act as instructions. |
+| V-S5 | Accepted mappings change only on the operator's acts; a rerun keeps an acceptance only as R-S17 allows, byte for byte. |
+| V-S6 | Every term in an SDD is on the approved term list and used where it is permitted. |
+| V-O1–V-O3 | The page: only the operator's acts change decisions, it makes no network requests, and paste text never becomes page content. |
+
 **Measured here (2026-11-07):**
 - **Mutation test:** 94 corruptions, each detected by its expected check.
 - **V-S2, V-S3, V-S4, V-S6:** all cases pass.
 - **V-S5 (R-S17):** 100 of 100, after its oracle was brought to the v0.7 rule. Before that, it failed exactly where
   v0.7 reopens more than v0.6 did: an edited type's attributes.
-- **V-S1:** 215 of 217. The 2 failures are the browser filling a 66 KB paste in more than the harness's 30 s on this
+- **V-S1:** 215 of 217. The 2 failures are harness exceptions (cause 3 above): the browser filling a 66 KB paste in more than the harness's 30 s on this
   PC's slow CPU. The same fill takes 36–50 s on `main`'s page, so they are not caused by M3. The release workflow
   runs V-S on CI's faster runners.
 
@@ -140,11 +157,11 @@ by policy (`DefaultFileSystemWriteGuardSetting` = 2).
 | AC | Criterion (prop-005 §10) | Evidence | Status |
 |---|---|---|---|
 | M3-1 | Opens a project (`file:` page and published page), shows each stage's status, lists inputs | H-O3 W-PRJ-N (served from `localhost`); step 2 (`file:`). The published page can be checked once the branch is merged and Pages deploys | built; `file:` and published page **for the registrar** |
-| M3-2 | A first SDD from `source/` is committed with the §2 record and is up to date | `project-mode.mjs` M3-2 (record, inputs, EPS evaluation, bytes = `minimal/sdd.jsonld`); H-O3 W-PRJ-N; step 2 #6, #11 | pass |
+| M3-2 | A first SDD from `source/` is committed with the §2 record and is up to date | `project-mode.mjs` M3-2 (record, inputs, EPS evaluation, bytes = `minimal/sdd.jsonld`); the commit interrupted after write 1 and after write 2 (nothing current, session unfinished, a retry commits); H-O3 W-PRJ-N; step 2 #6, #11 | pass (see point 10) |
 | M3-3 | Rerun: `history` (EX-19), the `dependency` regression (EX-20), never `dependency` on an SDD, R1–R6 reopen exactly what §2.1 requires, the rest carried byte for byte | `project-mode.mjs` M3-3 ×3; W-CS7-Δ5 (R3, R4) and W-CS7-Δ6 (R6), from the independent generator and byte-equal to `src/core`; `witnesses.mjs` R-S17 ×3 (R3 on both ends, R6 range, C-S6 = plan); every earlier witness unchanged | pass (see note 1 on R5) |
 | M3-4 | Resume after closing the browser; no overlapping autosaves; a failed save loses nothing; a committed session stays until removed, and removal says what it discards | `project-mode.mjs` M3-4 ×2, §3.1; H-O3 W-PRJ-Δ1, W-PRJ-Δ3; step 2 #5, #10 | pass |
 | M3-5 | D1–D6 detected; no commit supersedes a newer head without a named confirmation; the after-commit check; D4 as one diverged session | `project-mode.mjs` D1–D6 and both window cases; H-O3 W-PRJ-Δ2; step 3 | pass in tests; **two-PC check for the registrar** |
-| M3-6 | A fork from two PCs is conflicted, and a person resolves it from the page | `project-mode.mjs` M3-6; step 3 #1–#3 | pass in tests; **two-PC check for the registrar** |
+| M3-6 | A fork from two PCs is conflicted, and a person resolves it from the page | `project-mode.mjs` M3-6 (the SDD not chosen stays on disk byte for byte with its record; the merge revision names both heads as parents); step 3 #1–#3 | pass in tests; **two-PC check for the registrar** |
 | M3-7 | With folder access disabled, the page explains and the fallback works | H-O3 W-PRJ-Δ4; all 28 H-O1 scenes run in this mode; step 4 | pass; policy case **for the registrar** |
 | M3-8 | Vendored module matches its pins; offline; byte-reproducible; works from `file:`; format unchanged; every scene and witness passes; changed witnesses re-issued independently | `vendor-eps-check` (changing a byte fails it); `site.mjs` (determinism, the bundled vendored code equals its source); H-O1 E-O1 (`file:` offline); no witness changed, two added through the generator | pass |
 | M3-9 | Later: the normalized-schema reader's own conformance check | Not built: waits for the Schema service's contract (A2) | not part of M3 sign-off |
@@ -185,8 +202,58 @@ These are choices I made while building, within the approved scope. Each is reve
 
 9. **Found, not changed: a CI gap that predates M3.** `harness/props/v-s.mjs` exits 0 when cases fail, and the
    release workflow only prints the results as notices and warnings. So a property failure never fails the release
-   job. Making failures fail the job is a small change, but it changes what blocks a release, so it is yours to
-   decide.
+   job. **Registrar, 2026-11-07: approved, required before release.** A completed case that violates a property fails
+   the release; a harness exception is incomplete validation, which also stops an unqualified pass until it is
+   resolved.
+10. **Found, not changed: an interrupted commit leaves its partial files behind.** If the browser closes after the
+    SDD (or the SDD and its record) are written but before the revision, nothing becomes current, the session stays
+    unfinished, and saving again commits the SDD. The retry writes a new copy, because the SDD's file name carries
+    the commit time, so the partial files stay and EPS keeps reporting them (`W-UNREGISTERED` or `W-UNCOMMITTED`). They
+    are never mistaken for a committed SDD. **Registrar, 2026-11-07: keep this behavior; no reuse of partial files
+    for M3** (to be evaluated separately if interrupted saves become common).
+
+    **Removing the leftover files.** Only once the retry has succeeded: the page said `Saved to the project:
+    sdd/sdd-….jsonld` and the SDD stage reads `ok`. Then run `node ../edge-project-store/bin/eps.mjs status <the
+    folder>`. Each leftover is listed by path under `diagnostics:`:
+    - `W-UNREGISTERED  sdd/sdd-….jsonld`: an SDD file with no record. Remove that one file.
+    - `W-UNCOMMITTED  sdd/sdd-….jsonld`: an SDD file and its record that no revision lists. Remove that file and the
+      file of the same name ending `.record.jsonld`.
+
+    Remove only the files named on those lines. Never remove a file the SDD stage lists as current, anything under
+    `revisions\`, or any other project file. Leaving them is harmless: EPS goes on reporting them, and nothing uses
+    them.
+11. **Tightened: Remove session.** The name a session file may have allowed a `/` or `\` after the session id. The
+    browser refuses such a name, so nothing outside `sdd/work/` could be deleted, but the pattern now refuses it too,
+    and a test tries six names that are not session files. **Registrar, 2026-11-07: accepted.**
+
+## External review (2026-11-07)
+
+A review of this document, which the registrar shared, recommended accepting M3 with conditions. What each finding
+comes to, checked against the code:
+
+| Finding | What the code does | Change |
+|---|---|---|
+| 1. Property failures do not block a release | True; it is point 9 | Approved, required before release |
+| 2. Does R-S17 notice a change of meaning? | An item's `itemSha256` covers its whole entry, description included, so a description edit reopens it (R1) and, for a type, its attributes and relations (R3, R4). W-CS7-Δ5 is exactly this case: only the Server type's description is revised. V-S2's "keys unchanged by description edits" is about keys, not about carrying | None needed |
+| 3. An interrupted three-write commit | Tested now, after write 1 and after write 2 | Two tests added; point 10 |
+| 4. Remove session loses evidence | True, by design: the page says what is discarded and offers **Export relay material** first. Removal is limited to session files | A scope test added; point 11. Retention policy confirmed (below) |
+| 5. The SDD not chosen in a conflict | EPS never deletes or overwrites a committed file (R-W1); the SDD not chosen keeps its bytes and record, and the merge revision names both heads | M3-6 now checks this |
+
+**Registrar's dispositions (2026-11-07):**
+
+| Finding | Disposition |
+|---|---|
+| 1. Property failure gating | Approved change; required before release |
+| 2. Meaning-bearing description changes | Closed: the whole-entry item hash and W-CS7-Δ5 cover it |
+| 3. Interrupted three-write save | Closed with a documented limit (point 10) |
+| 4. Session removal and evidence | Closed. **Retention policy confirmed:** the committed SDD keeps the accepted decisions and their traceability (mappings, rationales, source identity, recorded provenance); it does not promise to keep every prompt, reply or check report. The removal warning and the export are sufficient |
+| 5. The SDD not chosen in a conflict | Closed: both SDDs and their records remain, and the resolution names both |
+
+Still required before release: point 9's change, and the registrar's browser (step 2) and two-PC (step 3) checks.
+
+The review also draws a line worth keeping: `eps status` reporting `clean` and `[up to date]` is evidence about the
+project's files, history and freshness. It says nothing about whether a mapping is ontologically right. That is
+SDD's checks and the person who accepts.
 
 ## Known limits
 
@@ -205,6 +272,6 @@ These are choices I made while building, within the approved scope. Each is reve
 | Step 2 (this PC, `file:` page) | ☐ pass ☐ fail — notes: |
 | Step 3 (two PCs) | ☐ pass ☐ fail ☐ not run — notes: |
 | Step 4 (no folder access) | ☐ pass ☐ fail — notes: |
-| Points 1–9 above | ☐ confirmed ☐ changed — notes: |
+| Points 1–11 above | ☐ confirmed ☐ changed — notes: |
 | M3 accepted | ☐ yes ☐ yes, with conditions ☐ no |
 | Registrar, date | |

@@ -384,9 +384,18 @@ await test('M3-6: two PCs committing from the same head make the stage conflicte
   relay(s3);
   let refused = null;
   try { await p1.commitSdd(s3, { sddBytes: sddOf(s3), confirmedHeads: s3.doc.basis.heads }); } catch (e) { refused = e; }
-  await p1.mergeChoice(c2.sdd.path);
+  const merged = await p1.mergeChoice(c2.sdd.path);
   const after = await p1.evaluate();
+  // The SDD not chosen stays on disk, unchanged and auditable: its bytes, its record, and the merge revision naming
+  // both heads as parents (EPS R-W1 never deletes or overwrites a committed file; R-W3).
+  const unchosen = await pc1.read(c1.sdd.path);
+  const unchosenRecord = await pc1.read(`${c1.sdd.path}.record.jsonld`);
+  const mergeRev = parseJson(await pc1.read(merged.revision)).value;
+  const unchosenArt = after.artifacts.find((a) => a.path === c1.sdd.path);
   return all(
+    expect(unchosen && sameBytes(unchosen, sddOf(s1)), 'the SDD not chosen is gone or changed'),
+    expect(unchosenRecord !== null && unchosenArt?.inStageCurrent === false, `the SDD not chosen: record ${unchosenRecord !== null}, artifact ${JSON.stringify(unchosenArt)}`),
+    expect(mergeRev.parents.length === 2 && mergeRev.parents.every((h) => r.stages.sdd.heads.some((x) => x.includes(h))), `merge parents ${JSON.stringify(mergeRev.parents)}`),
     expect(r.stages.sdd.status === 'conflicted' && r.stages.sdd.heads.length === 2, `before ${JSON.stringify(r.stages.sdd)}`),
     expect(p1.currentSdd(r) === null, 'a conflicted stage must not offer one previous SDD'),
     expect(refused?.code === 'REFUSED-CONFLICTED', `commit on a conflicted stage: ${refused?.code}`),
@@ -394,8 +403,43 @@ await test('M3-6: two PCs committing from the same head make the stage conflicte
   );
 });
 
+// ---------- M3-2, M3-4: an interrupted commit ----------
+for (const [writes, code] of [[1, 'W-UNREGISTERED'], [2, 'W-UNCOMMITTED']]) {
+  await test(`M3-2/M3-4: a commit interrupted after write ${writes} of 3 makes nothing current, keeps the session unfinished, and a retry commits the same SDD bytes`, async () => {
+    const hooks = {};
+    const backend = memoryBackend({ hooks });
+    await createNewProject(backend, { id: ID, name: 'M3 test', now });
+    const p = await pm(backend);
+    await p.addSchema(SCHEMA);
+    const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+    relay(s);
+    await s.save();
+    let n = 0; // the browser closing: every create after the first `writes` of the commit fails
+    hooks.beforeCreate = (path) => { if (!path.startsWith('sdd/work/') && ++n > writes) throw Object.assign(new Error('interrupted'), { code: 'INTERRUPTED' }); };
+    let failed = null;
+    try { await p.commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads }); } catch (e) { failed = e; }
+    hooks.beforeCreate = undefined;
+    const mid = await report(backend);
+    const midSession = (await (await pm(backend)).listSessions()).sessions;
+    const out = await p.commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads });
+    const r = await report(backend);
+    const art = r.artifacts.find((a) => a.path === out.sdd.path);
+    return all(
+      expect(failed !== null, 'the interrupted commit did not fail'),
+      expect(mid.stages.sdd.heads.length === 0 && mid.stages.sdd.current.length === 0, `after the interruption ${JSON.stringify(mid.stages.sdd)}`),
+      expect(mid.diagnostics.some((d) => d.code === code && d.path.startsWith('sdd/sdd-')), `diagnostics ${JSON.stringify(mid.diagnostics)}`),
+      expect(midSession.length === 1 && midSession[0].status !== 'committed', `session ${JSON.stringify(midSession.map((x) => x.status))}`),
+      expect(r.stages.sdd.status === 'ok' && art?.upToDate === true && art.inStageCurrent === true, `after the retry ${JSON.stringify(r.stages.sdd)}`),
+      expect(sameBytes(await backend.read(out.sdd.path), SDD_WITNESS), 'the retried SDD is not minimal/sdd.jsonld'),
+      // The leftover from the interruption is never current; it stays reported (EPS's own retry would reuse it only at
+      // the same name, and the SDD's name carries the commit time). A person may delete it (EPS §11's table).
+      expect(r.diagnostics.length === 1 && r.diagnostics[0].code === code && r.diagnostics[0].path !== out.sdd.path && !r.stages.sdd.current.includes(r.diagnostics[0].path), `after the retry ${JSON.stringify(r.diagnostics)}`),
+    );
+  });
+}
+
 // ---------- §3.1: relay material and removal ----------
-await test('§3.1: a committed session is kept until removed; its relay material can be exported first; removal deletes it', async () => {
+await test('§3.1: a committed session is kept until removed; its relay material can be exported first; removal deletes it and nothing but a session file', async () => {
   const backend = await newProject();
   const p = await pm(backend);
   await p.addSchema(SCHEMA);
@@ -404,6 +448,10 @@ await test('§3.1: a committed session is kept until removed; its relay material
   await p.commitSdd(s, { sddBytes: sddOf(s), confirmedHeads: s.doc.basis.heads });
   const listed = (await p.listSessions()).sessions;
   const material = p.relayMaterial(s);
+  const refusedNames = [];
+  for (const bad of ['../edge-project.jsonld', `../${s.doc.committed.sdd.split('/').at(-1)}`, 'notes.txt', `${s.name}/x`, 'session-abcdefghijkl/../../edge-project.json', 'session-abcdefghijkl\\..\\x.json']) {
+    try { await p.removeSession(bad); } catch (e) { if (e.code === 'BAD-ARGUMENT') refusedNames.push(bad); }
+  }
   await p.removeSession(s.name);
   const after = (await p.listSessions()).sessions;
   return all(
@@ -411,6 +459,7 @@ await test('§3.1: a committed session is kept until removed; its relay material
     expect(material.prompts.length === 1 && material.prompts[0].text === text('fixtures/witnesses/minimal/prompt.txt'), 'prompt text not exported exactly'),
     expect(material.replies.length === 1 && material.replies[0] === PASTE && material.checkReports[0].status === 'validated', 'reply or report not exported'),
     expect(after.length === 0, 'not removed'),
+    expect(refusedNames.length === 6, `removal accepted a name that is not a session file: refused only ${JSON.stringify(refusedNames)}`),
   );
 });
 

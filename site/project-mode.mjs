@@ -20,7 +20,7 @@ export const TOOL = 'sdd';
 export const TOOL_VERSION = '1.2.0';
 export const WORK_FORMAT = 'sdd-work/1';
 const WORK_DIR = 'sdd/work';
-const SESSION_NAME = /^session-([a-z0-9]{12})(.*)\.json$/;
+const SESSION_NAME = /^session-([a-z0-9]{12})([^/\\]*)\.json$/; // the rest is a OneDrive copy suffix, never a path
 const enc = new TextEncoder();
 const dec = new TextDecoder('utf-8', { fatal: false });
 const sameBytes = (a, b) => a && b && a.length === b.length && a.every((x, i) => x === b[i]);
