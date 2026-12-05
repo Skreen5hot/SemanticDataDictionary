@@ -833,4 +833,4 @@ Granularity: template structure. The one-paragraph summary and §1 are informati
 | E-S1–E-S3 | FC-M | thresholds + `bench/` | bench runs (OS-6) | §10.7 |
 | NG-S\*, witness registry, reciprocal table, core purity | FC-A | audits: registry hashes recompute; core imports no I/O modules; OS-7 reciprocity check | audit | §10.1, §11 |
 
-Orphan clauses: **0**. Named defects at the gate: the v0.8 witnesses are specified and not yet issued or executed (§11 *Pending issue*); until N-2 and N-3 they cannot pass a gate.
+Orphan clauses: **0**. Named defects at the gate: the v0.8 witnesses are issued (§11 *Issued at N-2*). At N-2, W-CS1-N2, W-CS1-Δ14–Δ23, W-CS2-Δ4, W-CS2-Δ5, W-CS3-Δ8, W-CS6-Δ14, W-CS6-Δ15, W-CS7-Δ4, W-CS7-Δ9, W-CS7-Δ13 and every re-issued witness pass under the independent judges (`tools/run-witnesses.mjs` 166 pass, 0 fail, 9 skipped as N-3; `harness/os1_judge.py` 219 checks; V-S1–V-S6 at scale 0.1). W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ10–Δ12, V-S7 and V-S8 wait for N-3 and cannot pass a gate until then.

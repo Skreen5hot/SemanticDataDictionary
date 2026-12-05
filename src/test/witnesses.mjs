@@ -556,7 +556,7 @@ witness('W-CS6-Δ9 (both argument orders)', () => {
 witness('C-S6 R-S9/R-S10: datatype from the value table, no valueProperty; nullEquivalents default []', () => {
   const r = accept(MSK, MIN, ALL3(), [N_PAIR]);
   const v = json(r.stdout), sk = json(read(MSK));
-  return all(expect(r.status === 0, r.stderr), expect(v.sddVersion === 2, 'sddVersion'), ...v.mappings.filter((m) => m.kind === 'attribute').map((m) => {
+  return all(expect(r.status === 0, r.stderr), expect(v.sddVersion === 3, 'sddVersion (R-S24, v0.8)'), expect(JSON.stringify(v.absenceKinds) === JSON.stringify(['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable']), 'absenceKinds (R-S15, v0.8)'), ...v.mappings.filter((m) => m.kind === 'attribute').map((m) => {
     const s = sk.slots.find((x) => x.key === m.key);
     return expect(m.datatype === s.datatype && !('valueProperty' in m) && eq(m.nullEquivalents, []), m.key);
   }));
@@ -750,6 +750,7 @@ witness('C-S7 refusals (exit codes, nothing written, one stderr line, precedence
     at([v2, W('minimal/inventory.jsonld'), '--out-dir', '$D'], 2, 'E-USAGE'), // not an SDD
     at([v2, noEnv, '--out-dir', '$D'], 2, 'E-USAGE'),
     at([v2, otherFormat, '--out-dir', '$D'], 2, 'E-USAGE'),
+    at([v2, W('superseded/v7/minimal/sdd.jsonld'), '--out-dir', '$D'], 2, 'E-USAGE'), // v0.8: a v1.x SDD (sddVersion 2, context sdd-v1), R-S24
     at([v2, put('notjson.jsonld', 'nope'), '--out-dir', '$D'], 2, 'E-IO'));
 });
 witness('W-JS3 (full chain through the CLI: rerun → skeleton → prompt --keys → check → accept --previous)', () => {

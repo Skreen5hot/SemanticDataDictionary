@@ -1,7 +1,13 @@
 // Witness runner for the core (C-S1 parse, C-S2 skeleton, C-S3 prompt, C-S4 check, C-S5 repair, C-S6 accept, C-S7 rerun). It executes an
 // implementation's CLI against every C-S1–C-S7 witness in spec/sdd-service.md and judges the ACTUAL output: byte
 // equality with the witness file where one exists, else the outcome the witness states (exit code, exact codes/keys).
-// The runner is written from the spec text; it shares no code with the implementation under test.
+// The runner is written from the spec text; it shares no code with the implementation under test. For NSC input
+// (spec v0.8) it reads contracts through tools/lib/nsc-spec.mjs, the judge's own reading of R-S25 to R-S33 over the
+// vendored NSC validator.
+//
+// Spec v0.8 (prop-007): C-S6 writing an SDD from NSC input and C-S7 planning for an admitted contract are step N-3.
+// Their witnesses (W-JS5 steps 6-7, W-CS6-Δ13, W-CS7-Δ7, Δ8, Δ10, Δ11, Δ12) are SKIPPED here (reported, never counted
+// as a pass); the content their witness files must have by the spec text is judged statically (`static:` checks).
 //
 //   node tools/run-witnesses.mjs [--impl <path to sdd.mjs>]     default: src/cli/sdd.mjs
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
@@ -10,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import * as NSCSPEC from './lib/nsc-spec.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ia = process.argv.indexOf('--impl');
@@ -31,6 +38,27 @@ const all = (...xs) => { for (const x of xs) if (x !== true) return x; return tr
 const errs = (out) => JSON.parse(out).errors;
 const deq = (a, b, what) => JSON.stringify(a) === JSON.stringify(b) ? true : `${what}: got ${JSON.stringify(a)}, want ${JSON.stringify(b)}`;
 const codeIn = (r, code) => (r.out + r.err).includes(code) ? true : `output does not name ${code}`;
+const skip = (id, why) => results.push({ id, ok: null, why });
+// R-S16 (v0.8): the bundled context and the historical one. Mutations of a witness's bytes are guarded: a literal that
+// is not in the file would make the variant equal the original and the check vacuous.
+const CTX = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld';
+const CTX_V1 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+const swap = (s, from, to) => { if (!s.includes(from)) throw new Error(`variant: ${JSON.stringify(from)} is not in the file`); return s.replace(from, to); };
+const foreignCtx = (s) => swap(s, CTX, 'https://example.org/ctx.jsonld');
+const withVersion = (s, v) => swap(s, '"sddVersion": 3', `"sddVersion": ${v}`);
+// R-S16 and R-S24 details, verbatim from the spec text.
+const RS16_DETAIL = 'the file was made by an earlier release (context sdd-v1.jsonld); this release reads only sdd-v2.jsonld artifacts';
+const RS24_DETAIL = (v) => `the previous SDD has sddVersion ${v}; this release reads only sddVersion 3`;
+// R-S23: when nothing is written, stderr carries one line, a JSON object whose `code` is the error code.
+const stderrIs = (r, code, detail) => {
+  const lines = r.err.split('\n').filter(Boolean);
+  if (lines.length !== 1) return `stderr has ${lines.length} lines, want 1`;
+  let o; try { o = JSON.parse(lines[0]); } catch { return 'stderr is not one JSON object'; }
+  if (o.code !== code) return `stderr code ${o.code}, want ${code}`;
+  return detail === undefined || (typeof o.message === 'string' && o.message.includes(detail)) ? true : `stderr does not carry the detail ${JSON.stringify(detail)}: ${lines[0].slice(0, 200)}`;
+};
+const nothing = (r, p) => all(r.out === '' ? true : 'wrote to stdout', p ? nothingAt(p) : true);
+const nothingAt = (p) => existsSync(p) ? `wrote ${p}` : true;
 
 // ---------------- C-S1 parse ----------------
 check('W-CS1-N', () => { const r = sdd('parse', F('jira-assets/minimal-organization.json')); return all(exitIs(r, 0), sameFile(r.out, W('minimal/inventory.jsonld'))); });
@@ -51,10 +79,168 @@ check('W-CS1-Δ12',() => { const r = sdd('parse', join(TMP, 'missing.json')); re
 for (const [id, fx, w] of [['inventory (W-JS3 v2)', 'minimal-organization-v2.json', 'minimal/inventory-v2.jsonld'], ['inventory (W-CS7-Δ1 v3)', 'minimal-organization-v3-removed.json', 'minimal/inventory-v3.jsonld'], ['inventory (W-CS3-Δ6 hostile)', 'hostile-separators.json', 'hostile/inventory.jsonld']])
   check('C-S1 ' + id, () => { const r = sdd('parse', F('jira-assets/' + fx)); return all(exitIs(r, 0), sameFile(r.out, W(w))); });
 
+// W-CS1-Δ20 (v0.8, R-S27): Jira keys keep R-S2's rule, spaces included. The rule as R-S2 states it: `ot:` + esc(id),
+// `at:` + esc(id) or esc(type) `/` esc(attribute), `ct:` + a type key; esc is RFC 6901 (`~` and `/` only as `~0`, `~1`).
+// The output is judged byte-equal to full/inventory.jsonld, which harness/os1_judge.py validates against inventory-v2.
+const SEG = '([^~/]|~[01])*';
+const JIRA_KEY = new RegExp(`^(ot:${SEG}|at:${SEG}(/${SEG})?|ct:ot:${SEG})$`);
+check('W-CS1-Δ20', () => {
+  const r = sdd('parse', F('jira-assets/synthetic-it-assets.json')); if (r.code !== 0) return exitIs(r, 0);
+  // "its 52 keys": the 50 entries plus the 2 containment slots, which the Inventory records as FL-CONTAINMENT (R-S2, R-S4).
+  const keys = (o) => [...o.objectTypes, ...o.attributes].map((x) => x.key).concat(o.flags.filter((f) => f.code === 'FL-CONTAINMENT').map((f) => 'ct:' + f.key));
+  const got = keys(JSON.parse(r.out)), want = keys(JSON.parse(rd(W('full/inventory.jsonld'))));
+  return all(sameFile(r.out, W('full/inventory.jsonld')), deq(got.length, 52, 'key count'), deq(got.filter((k) => k.includes(' ')).length, 26, 'keys with a space'),
+    deq(got.filter((k) => !JIRA_KEY.test(k)), [], 'keys failing the Jira key rule'), deq([...got].sort(), [...want].sort(), 'key set'));
+});
+
+// ---------------- C-S1 parse, NSC input (v0.8) ----------------
+// Every NSC parse is judged three ways: byte equality with its witness; the general rules recomputed by the judge from
+// the contract and the vendored validator's report (R-S25 source and errors, R-S26 slots, kinds, order and collections,
+// R-S30 findings, R-S31 item hashes, R-S19 flag order); and the content its witness text states.
+const NSC = (p) => join(ROOT, 'fixtures/nsc', p);
+const NW = (p) => W('nsc/' + p);
+const flagsOf = (o, code) => o.flags.filter((f) => f.code === code);
+function nscRules(inv, contractFile) {
+  const bytes = readFileSync(NSC(contractFile)), rep = NSCSPEC.assess(bytes);
+  let ct = null; try { ct = JSON.parse(bytes.toString('utf8')); } catch { /* not admitted */ }
+  const base = [deq(inv['@context'], CTX, '@context'), deq(inv.source, NSCSPEC.expectedSource(bytes, rep, ct), 'source (R-S25)'),
+    deq([...inv.flags].sort(NSCSPEC.flagOrder), inv.flags, 'flag order (R-S19)')];
+  if (!NSCSPEC.admitted(rep)) return all(...base, deq([inv.objectTypes, inv.attributes], [[], []], 'objectTypes/attributes (R-S3)'), deq(inv.errors, NSCSPEC.expectedErrors(rep), 'errors (R-S25)'));
+  const slots = NSCSPEC.slotsOf(ct), h = NSCSPEC.itemHashes(ct);
+  return all(...base, deq(inv.errors, [], 'errors'),
+    deq(inv.objectTypes.map((t) => t.key), slots.filter((s) => s.kind === 'type').map((s) => s.key), 'objectTypes (R-S26)'),
+    deq(inv.attributes.map((a) => [a.key, a.kind, a.owner]), slots.filter((s) => s.kind !== 'type').map((s) => [s.key, s.kind, s.owner]), 'attributes (R-S26)'),
+    deq(inv.objectTypes.map((t) => t.collections), inv.objectTypes.map((t) => NSCSPEC.collectionsOf(ct, t.key)), 'collections (R-S26)'),
+    deq([...inv.objectTypes, ...inv.attributes].filter((x) => x.itemSha256 !== h.get(x.key)).map((x) => x.key), [], 'itemSha256 off R-S31'),
+    deq(flagsOf(inv, 'FL-NSC-FINDING'), NSCSPEC.expectedFindings(rep, ct).sort(NSCSPEC.flagOrder), 'FL-NSC-FINDING (R-S30, V-S8)'),
+    deq(flagsOf(inv, 'FL-CONTAINMENT'), slots.filter((s) => s.kind === 'containment').map((s) => ({ code: 'FL-CONTAINMENT', key: s.key, child: s.child, container: s.container })).sort(NSCSPEC.flagOrder), 'FL-CONTAINMENT (R-S30)'),
+    deq(flagsOf(inv, 'FL-NO-LABEL').map((f) => f.key), ct.entities.filter((e) => e.display == null).map((e) => e.id).sort(), 'FL-NO-LABEL (R-S30)'),
+    deq([...flagsOf(inv, 'FL-OPAQUE-VALUE'), ...flagsOf(inv, 'FL-DATATYPE-PENDING')].map((f) => [f.code, f.key, f.valueKind]),
+      slots.filter((s) => s.kind === 'attribute' && NSCSPEC.DATATYPE[s.valueKind] === null).map((s) => [['binary', 'object'].includes(s.valueKind) ? 'FL-OPAQUE-VALUE' : 'FL-DATATYPE-PENDING', s.key, s.valueKind]).sort((a, b) => NSCSPEC.flagOrder({ code: a[0], key: a[1] }, { code: b[0], key: b[1] })), 'FL-OPAQUE-VALUE/FL-DATATYPE-PENDING (R-S28)'));
+}
+const nscParse = (id, contract, witness, exit, extra) => check(id, () => {
+  const r = sdd('parse', NSC(contract)); if (r.code !== exit) return exitIs(r, exit);
+  const inv = JSON.parse(r.out);
+  return all(sameFile(r.out, NW(witness)), nscRules(inv, contract), extra ? extra(inv) : true);
+});
+const fl = (o) => o.flags.map((f) => [f.code, f.key, f.nscCode ?? f.count ?? null]);
+const contract = (p) => JSON.parse(rd(NSC(p)));
+nscParse('W-CS1-N2', 'teams.contract.json', 'inventory.jsonld', 0, (o) => all(
+  deq([o.source.format, o.source.readiness], ['nsc/1.0', 'ready'], 'format/readiness'),
+  deq(o.objectTypes.map((t) => [t.key, t.collections.map((c) => [c.language, c.expression, c.artifact?.name])]), [['ent:#', [['rows', '*', 'teams.csv']]]], 'type slots'),
+  deq(o.attributes.map((a) => [a.kind, NSCSPEC.DATATYPE[a.valueKind]]), [['attribute', 'xsd:integer'], ...Array(3).fill(['attribute', 'xsd:string'])], 'attribute slots and R-S28 datatypes'),
+  deq(fl(o), [['FL-MULTILINE', 'att:#/App%20Codes', 2], ['FL-NO-LABEL', 'ent:#', null], ['FL-NSC-FINDING', 'ent:#', 'NSC-A05']], 'flags')));
+nscParse('W-CS1-Δ14', 'jira-search.contract.json', 'inventory-jira-search.jsonld', 0, (o) => {
+  const comp = o.attributes.find((a) => a.name === 'fields.components');
+  if (!comp) return 'no attribute fields.components';
+  return all(deq([o.objectTypes.length, o.attributes.filter((a) => a.kind === 'attribute').length, o.attributes.length], [1, 5, 5], 'type/attribute slots'),
+    deq([comp.valueKind, NSCSPEC.DATATYPE[comp.valueKind]], ['object', null], 'fields.components kind/datatype'),
+    deq(flagsOf(o, 'FL-OPAQUE-VALUE').map((f) => f.key), [comp.key], 'FL-OPAQUE-VALUE'),
+    deq(flagsOf(o, 'FL-OMITTED'), [{ code: 'FL-OMITTED', key: null, omitted: ['#/startAt', '#/total', '#/issues/[]/fields/resolution'].sort() }], 'FL-OMITTED'));
+});
+nscParse('W-CS1-Δ15', 'invalid/repeated-id.contract.json', 'inventory-repeated-id.jsonld', 1, (o) => all(deq([o.objectTypes, o.attributes], [[], []], 'objectTypes/attributes'),
+  deq(o.errors.map((e) => [e.code, e.nscCode]), [['E-SRC-NSC-INVALID', 'NSC-R01']], 'errors')));
+nscParse('W-CS1-Δ16', 'two-entities.contract.json', 'inventory-two-entities.jsonld', 0, (o) => {
+  const attrs = contract('two-entities.contract.json').entities.flatMap((e) => e.attributes);
+  const byContainment = (c) => attrs.filter((a) => a.value.kind === 'reference' && a.value.containment === c).map((a) => a.id);
+  const containment = o.attributes.filter((a) => a.kind === 'containment').map((a) => a.key);
+  return all(deq(o.attributes.filter((a) => a.kind === 'reference').map((a) => a.key), byContainment('referenced'), 'reference slots'),
+    deq(containment, byContainment('contained'), 'containment slots'), deq([byContainment('referenced').length, containment.length], [1, 1], 'one of each'),
+    deq(flagsOf(o, 'FL-CONTAINMENT').map((f) => f.key), containment, 'FL-CONTAINMENT'));
+});
+nscParse('W-CS1-Δ17', 'two-collections.contract.json', 'inventory-two-collections.jsonld', 0, (o) => {
+  const ids = contract('two-collections.contract.json').collections.map((c) => c.id);
+  return all(deq(o.objectTypes.length, 1, 'one type'), deq(o.objectTypes[0].collections.map((c) => c.id), [...ids].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), 'collections in id order'), deq(ids.length, 2, 'two collections in the contract'));
+});
+nscParse('W-CS1-Δ18', 'no-artifacts.contract.json', 'inventory-no-artifacts.jsonld', 0, (o) => all(
+  deq(o.objectTypes.flatMap((t) => t.collections.map((c) => c.artifact)).filter((a) => a !== null), [], 'artifacts not null'),
+  deq(o.source.readiness, 'blocked', 'readiness'), flagsOf(o, 'FL-NSC-FINDING').some((f) => f.nscCode === 'NSC-X04') ? true : 'no FL-NSC-FINDING NSC-X04'));
+nscParse('W-CS1-Δ19', 'no-digest.contract.json', 'inventory-no-digest.jsonld', 0, (o) => {
+  const c = contract('no-digest.contract.json'), rep = NSCSPEC.assess(readFileSync(NSC('no-digest.contract.json')));
+  return all(deq(['contractSha256' in c.provenance, 'generatorVersion' in c.provenance], [false, false], 'fixture: provenance.contractSha256/generatorVersion present'),
+    deq(o.source.contractSha256, rep.computedSha256, 'contractSha256 = computedSha256'), deq(o.source.generatorVersion, null, 'generatorVersion'),
+    flagsOf(o, 'FL-NSC-FINDING').some((f) => f.nscCode === 'NSC-A01') ? true : 'no FL-NSC-FINDING NSC-A01');
+});
+check('W-CS1-Δ21', () => {
+  const cases = [['another kind', '{"kind": "something-else"}'], ['another contractVersion', JSON.stringify({ ...contract('teams.contract.json'), contractVersion: '2.0' })],
+    ['an array', '[]'], ['a string', '"normalized-source-contract"']];
+  for (const [what, text] of cases) {
+    const out = join(TMP, `${n++}-never.jsonld`);
+    const r = sdd('parse', tmp('neither.json', text), '--out', out);
+    const v = all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
+    if (v !== true) return `${what}: ${v}`;
+  }
+  return true;
+});
+nscParse('W-CS1-Δ22', 'invalid/duplicate-member.contract.json', 'inventory-duplicate-member.jsonld', 1, (o) => {
+  // The fixture's one factor (spec text): JSON.parse of its bytes is teams.contract.json's value, which the validator,
+  // given that parsed value, admits as valid and ready.
+  const parsed = JSON.parse(rd(NSC('invalid/duplicate-member.contract.json'))), byValue = NSCSPEC.assess(Buffer.from(JSON.stringify(parsed)));
+  return all(deq(parsed, contract('teams.contract.json'), 'fixture: parsed value is not teams.contract.json\'s'),
+    deq([NSCSPEC.admitted(byValue), byValue.readiness?.status], [true, 'ready'], 'fixture: the parsed value is not admitted and ready'),
+    deq([o.objectTypes, o.attributes], [[], []], 'objectTypes/attributes'),
+    deq(o.errors, [{ code: 'E-SRC-NSC-INVALID', nscCode: 'NSC-S00', class: 'validity', path: '', message: 'Duplicate member name in a JSON object.' }], 'errors'));
+});
+const N2 = () => JSON.parse(rd(NW('inventory.jsonld')));
+nscParse('W-CS1-Δ23', 'bad-extension.contract.json', 'inventory-bad-extension.jsonld', 0, (o) => {
+  const n2 = N2(), want = [...n2.flags.filter((f) => f.code !== 'FL-MULTILINE'), { code: 'FL-EXTENSION-IGNORED', key: null, paths: ['/extensions/nsc-gen:generation/multiline', '/extensions/nsc-gen:generation/omitted'] }].sort(NSCSPEC.flagOrder);
+  const ext = contract('bad-extension.contract.json').extensions['nsc-gen:generation'];
+  return all(deq([ext.omitted, ext.multiline], [42, 'bad'], 'fixture: extension members'), deq(o.source.readiness, 'ready', 'readiness'),
+    deq([o.objectTypes, o.attributes], [n2.objectTypes, n2.attributes], 'slots and itemSha256 equal W-CS1-N2\'s'), deq(o.flags, want, 'flags'));
+});
+check('W-CS1-Δ23 C-S2, C-S3 (the contract stays reviewable)', () => {
+  const inv = tmp('inv-bad-ext.jsonld', sdd('parse', NSC('bad-extension.contract.json')).out);
+  const s = sdd('skeleton', inv); if (s.code !== 0) return 'skeleton: ' + exitIs(s, 0);
+  const sk = JSON.parse(s.out), want = JSON.parse(rd(NW('skeleton.jsonld')));
+  const dir = join(TMP, `${n++}-p`); const p = sdd('prompt', tmp('sk-bad-ext.jsonld', s.out), inv, '--out-dir', dir); if (p.code !== 0) return 'prompt: ' + exitIs(p, 0);
+  return all(deq(sk.inventorySha256, createHash('sha256').update(readFileSync(inv)).digest('hex'), 'inventorySha256'),
+    deq({ ...sk, inventorySha256: null }, { ...want, inventorySha256: null }, 'skeleton but for inventorySha256'),
+    deq(dataLines(rd(join(dir, 'prompt-1-of-1.txt'))), dataLines(rd(NW('prompt.txt'))), 'DATA lines'));
+});
+check('C-S1 inventory (W-CS7-Δ7 nsc/inventory-v2)', () => { const r = sdd('parse', NSC('teams-v2.contract.json')); return all(exitIs(r, 0), sameFile(r.out, NW('inventory-v2.jsonld')), nscRules(JSON.parse(r.out), 'teams-v2.contract.json')); });
+
 // ---------------- C-S2 skeleton ----------------
 for (const [id, inv, sk] of [['W-CS2-N', 'minimal/inventory.jsonld', 'minimal/skeleton.jsonld'], ['W-CS2-Δ1', 'full/inventory.jsonld', 'full/skeleton.jsonld'], ['C-S2 skeleton (W-JS3 v2)', 'minimal/inventory-v2.jsonld', 'minimal/skeleton-v2.jsonld'], ['C-S2 skeleton (hostile)', 'hostile/inventory.jsonld', 'hostile/skeleton.jsonld']])
   check(id, () => { const r = sdd('skeleton', W(inv)); return all(exitIs(r, 0), sameFile(r.out, W(sk))); });
-check('W-CS2-Δ2', () => { const p = tmp('foreign.jsonld', rd(W('minimal/inventory.jsonld')).replace('https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld', 'https://example.org/ctx.jsonld')); const r = sdd('skeleton', p); return all(exitIs(r, 1), codeIn(r, 'E-CTX-EXTERNAL')); });
+// W-CS2-Δ2 (v0.8): a foreign IRI, neither the bundled sdd-v2 nor the historical sdd-v1 (that one is W-CS2-Δ5).
+check('W-CS2-Δ2', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('skeleton', tmp('foreign.jsonld', foreignCtx(rd(W('minimal/inventory.jsonld')))), '--out', out); return all(exitIs(r, 1), stderrIs(r, 'E-CTX-EXTERNAL'), nothing(r, out)); });
+// W-CS2-Δ5 (v0.8, R-S16): the historical context is E-USAGE with R-S16's detail, never E-CTX-EXTERNAL.
+check('W-CS2-Δ5', () => {
+  const inv = W('superseded/v7/minimal/inventory.jsonld'), out = join(TMP, `${n++}-never.jsonld`);
+  const r = sdd('skeleton', inv, '--out', out);
+  return all(deq(JSON.parse(rd(inv))['@context'], CTX_V1, 'fixture @context'), exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL),
+    (r.out + r.err).includes('E-CTX-EXTERNAL') ? 'names E-CTX-EXTERNAL' : true, nothing(r, out));
+});
+// R-S34 (v0.8): every Jira Skeleton carries, after @type, source {format: "jira-assets-import/2021_09_15"}.
+check('W-CS2-N R-S34 (Jira skeletons)', () => {
+  for (const f of ['minimal/skeleton.jsonld', 'minimal/skeleton-v2.jsonld', 'full/skeleton.jsonld', 'hostile/skeleton.jsonld', 'hostile/placeholders-skeleton.jsonld']) {
+    const o = JSON.parse(rd(W(f)));
+    const v = all(deq(Object.keys(o).slice(0, 3), ['@context', '@type', 'source'], f + ' member order'), deq(o.source, { format: 'jira-assets-import/2021_09_15' }, f + ' source'),
+      deq(o.slots.filter((s) => 'valueKind' in s).map((s) => s.key), [], f + ' slots with valueKind'));
+    if (v !== true) return v;
+  }
+  return true;
+});
+// W-CS2-Δ4 (v0.8, R-S26, R-S27, R-S28, R-S34): the NSC Skeleton, judged against the contract it came from.
+function nscSkeleton(sk, invFile, contractFile) {
+  const inv = JSON.parse(rd(NW(invFile))), ct = contract(contractFile), slots = NSCSPEC.slotsOf(ct);
+  const want = (s) => s.kind === 'type' ? { key: s.key, kind: 'type', recordClass: null, referentClass: null }
+    : s.kind === 'attribute' ? { key: s.key, kind: 'attribute', valueKind: s.valueKind, datatype: NSCSPEC.DATATYPE[s.valueKind], iceClass: null }
+      : s.kind === 'reference' ? { key: s.key, kind: 'reference', target: s.target, relation: null } : { key: s.key, kind: 'containment', child: s.child, container: s.container, relation: null };
+  return all(deq(Object.keys(sk).slice(0, 3), ['@context', '@type', 'source'], 'member order'), deq(sk.source, { format: 'nsc/1.0', contractId: inv.source.contractId }, 'source (R-S34)'),
+    deq(sk.inventorySha256, createHash('sha256').update(readFileSync(NW(invFile))).digest('hex'), 'inventorySha256'),
+    deq(sk.slots.map((s) => Object.keys(s)), slots.map((s) => NSCSPEC.SLOT_FIELDS[s.kind]), 'slot fields (R-S34)'),
+    deq(sk.slots, slots.map(want), 'slots (R-S26, R-S28, R-S34)'), deq(sk.slots.filter((s) => !NSCSPEC.STABLE_ID.test(s.key)).map((s) => s.key), [], 'keys off the stableId pattern (R-S27)'));
+}
+check('W-CS2-Δ4', () => { const r = sdd('skeleton', NW('inventory.jsonld')); if (r.code !== 0) return exitIs(r, 0); return all(sameFile(r.out, NW('skeleton.jsonld')), nscSkeleton(JSON.parse(r.out), 'inventory.jsonld', 'teams.contract.json')); });
+check('W-CS2-Δ4 (two entities, W-CS7-Δ10 chain)', () => { const r = sdd('skeleton', NW('inventory-two-entities.jsonld')); if (r.code !== 0) return exitIs(r, 0); return all(sameFile(r.out, NW('skeleton-two-entities.jsonld')), nscSkeleton(JSON.parse(r.out), 'inventory-two-entities.jsonld', 'two-entities.contract.json')); });
+check('W-CS2-Δ4 (W-CS1-Δ14 inventory: datatype null)', () => {
+  const r = sdd('skeleton', NW('inventory-jira-search.jsonld')); if (r.code !== 0) return exitIs(r, 0);
+  const sk = JSON.parse(r.out), comp = JSON.parse(rd(NW('inventory-jira-search.jsonld'))).attributes.find((a) => a.name === 'fields.components');
+  return all(deq(sk.slots.find((s) => s.key === comp?.key), { key: comp?.key, kind: 'attribute', valueKind: 'object', datatype: null, iceClass: null }, 'fields.components slot'),
+    nscSkeleton(sk, 'inventory-jira-search.jsonld', 'jira-search.contract.json'));
+});
+check('W-CS2-Δ4 (W-CS1-Δ15 inventory: errored)', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('skeleton', NW('inventory-repeated-id.jsonld'), '--out', out); return all(exitIs(r, 1), stderrIs(r, 'E-SKEL-ERRORED'), nothing(r, out)); });
 // W-CS2-Δ1 judged from the spec text: slot counts, and R-S9's v0.5 table (datatype only; no slot carries valueProperty).
 const RS9 = { text: 'xsd:string', textarea: 'xsd:string', email: 'xsd:string', select: 'xsd:string', ipaddress: 'xsd:string', url: 'xsd:anyURI', integer: 'xsd:integer', double: 'xsd:double', boolean: 'xsd:boolean', date: 'xsd:date', date_time: 'xsd:dateTime', time: 'xsd:string' };
 check('W-CS2-Δ1 R-S9', () => {
@@ -102,6 +288,40 @@ prompt('W-CS3-Δ7', 'hostile/placeholders-skeleton.jsonld', 'hostile/placeholder
     sameFile(text, W('hostile/placeholders-prompt.txt')));
 });
 prompt('C-S3 prompt (W-JS3 rerun subset)', 'minimal/skeleton-v2.jsonld', 'minimal/inventory-v2.jsonld', ['--keys', W('minimal/keys-rerun.json')], (r, d) => all(exitIs(r, 0), sameFile(rd(join(d, 'prompt-1-of-1.txt')), W('minimal/prompt-rerun.txt'))));
+// W-CS3-Δ8 (v0.8, R-S29): DATA lines for NSC input. The DATA block ends at the LF-delimited END line (R-S11).
+function dataLines(text) { const lines = text.split('\n'); const b = lines.findIndex((l) => l.startsWith('-----BEGIN DATA')), e = lines.indexOf('-----END DATA-----'); return lines.slice(b + 1, e); }
+function nscData(text, invFile) {
+  const inv = JSON.parse(rd(NW(invFile))), byKey = new Map([...inv.objectTypes, ...inv.attributes].map((x) => [x.key, x]));
+  const data = dataLines(text).map((l) => JSON.parse(l));
+  const exact = data.filter((o) => JSON.stringify(Object.keys(o)) !== JSON.stringify(NSCSPEC.DATA_FIELDS[o.kind] || [])).map((o) => o.key);
+  const kind = (o) => byKey.get(o.key) ? (inv.objectTypes.includes(byKey.get(o.key)) ? 'type' : byKey.get(o.key).kind) : null;
+  const colls = data.filter((o) => o.kind === 'type').map((o) => [o.collections, byKey.get(o.key)?.collections.map((c) => ({ artifact: c.artifact ? c.artifact.name : null, expression: c.expression }))]);
+  return all(deq(exact, [], 'DATA lines without exactly R-S29\'s fields'), deq(data.filter((o) => o.kind !== kind(o)).map((o) => o.key), [], 'DATA line kind'),
+    deq(data.map((o) => o.key).sort(), [...byKey.keys()].sort(), 'one DATA line per slot'),
+    deq(colls.map((c) => c[0]), colls.map((c) => c[1]), 'collections reduced to {artifact, expression}'),
+    deq(data.flatMap((o) => Object.entries(o).filter(([, v]) => v === undefined).map(([k]) => o.key + '.' + k)), [], 'absent members not null'));
+}
+prompt('W-CS3-Δ8', 'nsc/skeleton.jsonld', 'nsc/inventory.jsonld', [], (r, d) => {
+  if (r.code !== 0) return exitIs(r, 0);
+  const text = rd(join(d, 'prompt-1-of-1.txt')), type = dataLines(text).map((l) => JSON.parse(l)).find((o) => o.kind === 'type');
+  return all(sameFile(text, NW('prompt.txt')), nscData(text, 'inventory.jsonld'), deq(type?.collections, [{ artifact: 'teams.csv', expression: '*' }], 'type line collections'));
+});
+prompt('W-CS3-Δ8 (two entities: reference and containment lines)', 'nsc/skeleton-two-entities.jsonld', 'nsc/inventory-two-entities.jsonld', [], (r, d) => {
+  if (r.code !== 0) return exitIs(r, 0);
+  const text = rd(join(d, 'prompt-1-of-1.txt'));
+  return all(sameFile(text, NW('prompt-two-entities.txt')), nscData(text, 'inventory-two-entities.jsonld'), deq([...new Set(dataLines(text).map((l) => JSON.parse(l).kind))].sort(), ['attribute', 'containment', 'reference', 'type'], 'kinds present'));
+});
+check('W-CS3-Δ8 (enum and lookup are never sent)', () => {
+  const c = contract('enum-and-lookup.contract.json');
+  const secret = c.entities.flatMap((e) => e.attributes).flatMap((a) => [...(a.constraints?.enum || []),
+    ...(a.normalization || []).filter((op) => op.operation === 'lookup').flatMap((op) => Object.entries(op.values || {}).flat())]).filter((s) => typeof s === 'string');
+  if (secret.length < 2) return `fixture: ${secret.length} enum values or lookup entries`;
+  const inv = tmp('inv-enum.jsonld', sdd('parse', NSC('enum-and-lookup.contract.json')).out);
+  const s = sdd('skeleton', inv); if (s.code !== 0) return 'skeleton: ' + exitIs(s, 0);
+  const dir = join(TMP, `${n++}-p`); const p = sdd('prompt', tmp('sk-enum.jsonld', s.out), inv, '--out-dir', dir); if (p.code !== 0) return 'prompt: ' + exitIs(p, 0);
+  const text = readdirSync(dir).filter((f) => f.endsWith('.txt')).map((f) => rd(join(dir, f))).join('\n');
+  return deq(secret.filter((v) => text.includes(v) || text.includes(JSON.stringify(v).slice(1, -1))), [], 'enum values or lookup entries in the prompt');
+});
 
 // ---------------- C-S4 check ----------------
 const chk = (id, sk, pr, paste, expect) => check(id, () => expect(sdd('check', W(sk), W(pr), paste)));
@@ -114,6 +334,10 @@ fileCheck('C-S4 check (W-JS3 rerun)', 'minimal/skeleton-v2.jsonld', 'minimal/pro
 fileCheck('W-CS4-Δ15', 'full/skeleton.jsonld', 'full/prompt.txt', 'full/proposal-valid.txt', 'full/check-report-valid.jsonld', 0);
 fileCheck('W-CS4-Δ5', 'full/skeleton.jsonld', 'full/prompt.txt', 'full/proposal-range.txt', 'full/check-report-range.jsonld', 1);
 fileCheck('W-CS4-Δ16', 'full/skeleton.jsonld', 'full/prompt-2-of-2.txt', 'full/proposal-batch2.txt', 'full/check-report-batch2.jsonld', 0);
+// v0.8 chains through C-S4 on NSC input (W-JS5 step 5; the W-CS7-Δ10 chain's report).
+fileCheck('C-S4 check (W-JS5 step 5, NSC)', 'nsc/skeleton.jsonld', 'nsc/prompt.txt', 'nsc/proposal-pasted.txt', 'nsc/check-report.jsonld', 0);
+fileCheck('C-S4 check (W-CS7-Δ10 chain, NSC two entities)', 'nsc/skeleton-two-entities.jsonld', 'nsc/prompt-two-entities.txt', 'nsc/proposal-two-entities.txt', 'nsc/check-report-two-entities.jsonld', 0);
+check('C-S4 R-S16: a historical-context skeleton', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('check', W('superseded/v7/minimal/skeleton.jsonld'), W('superseded/v7/minimal/prompt.txt'), W('superseded/v7/minimal/proposal-pasted.txt'), '--out', out); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL), nothing(r, out)); });
 // Deltas built from the N proposal
 const P = rd(W('minimal/proposal-pasted.txt'));
 const N = JSON.parse(P.slice(P.indexOf('```json\n') + 8, P.lastIndexOf('```')));
@@ -172,7 +396,6 @@ function repairOf(prompt, report, repair) {
   return back === prompt ? true : 'without its ERRORS block and round, the repair prompt is not the checked prompt' + firstDiff(back, prompt);
 }
 const repair = (...a) => sdd('repair', ...a);
-const nothingAt = (p) => existsSync(p) ? `wrote ${p}` : true;
 check('W-CS5-N', () => {
   const r = repair(W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), W('minimal/bad-check-report.jsonld'), W('minimal/prompt.txt'));
   return all(exitIs(r, 0), repairOf(rd(W('minimal/prompt.txt')), JSON.parse(rd(W('minimal/bad-check-report.jsonld'))), r.out), sameFile(r.out, W('minimal/repair-prompt.txt')));
@@ -188,8 +411,10 @@ for (const [id, args, code, exit] of [
   ['report for another skeleton', [W('full/skeleton.jsonld'), W('full/inventory.jsonld'), W('minimal/bad-check-report.jsonld'), W('minimal/prompt.txt')], 'E-USAGE', 2],
   ['missing argument', [W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), W('minimal/bad-check-report.jsonld')], 'E-USAGE', 2],
   ['unreadable report', [W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), join(TMP, 'missing.jsonld'), W('minimal/prompt.txt')], 'E-IO', 2],
-  ['foreign @context', [W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), tmp('foreign-report.jsonld', rd(W('minimal/bad-check-report.jsonld')).replace('https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld', 'https://example.org/ctx.jsonld')), W('minimal/prompt.txt')], 'E-CTX-EXTERNAL', 1],
+  ['foreign @context', [W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), tmp('foreign-report.jsonld', foreignCtx(rd(W('minimal/bad-check-report.jsonld')))), W('minimal/prompt.txt')], 'E-CTX-EXTERNAL', 1],
 ]) check(`C-S5 refusal (R-S23): ${id}`, () => { const out = join(TMP, `${n++}-never.txt`); const r = repair(...args, '--out', out); return all(exitIs(r, exit), codeIn(r, code), r.out === '' ? true : 'wrote to stdout', nothingAt(out)); });
+// R-S16 (v0.8): every input of a v1.x release (historical context) is E-USAGE with R-S16's detail.
+check('C-S5 R-S16: historical-context inputs', () => { const out = join(TMP, `${n++}-never.txt`); const V7 = (p) => W('superseded/v7/minimal/' + p); const r = repair(V7('skeleton.jsonld'), V7('inventory.jsonld'), V7('bad-check-report.jsonld'), V7('prompt.txt'), '--out', out); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL), nothing(r, out)); });
 check('C-S5 E-OUT-EXISTS (R-S23)', () => { const out = tmp('exists.txt', 'KEEP'); const r = repair(W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), W('minimal/bad-check-report.jsonld'), W('minimal/prompt.txt'), '--out', out); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), rd(out) === 'KEEP' ? true : 'existing file was changed'); });
 
 // End-to-end repair loops, every step through the CLI from the source schema: rejected proposal → repair prompt →
@@ -252,7 +477,17 @@ check('W-CS6-Δ9', () => accept([SK, INV, decisions(ACCEPT3), ...R1, ...R2], KEY
 check('W-CS6-Δ9 (reports in the other order)', () => accept([SK, INV, decisions(ACCEPT3), ...R2, ...R1], KEYS, 'minimal/sdd-round2.jsonld'));
 // W-CS6-Δ11 (R-S5): an accepted mapping with a null iceClass is decided (own acceptance record), not open.
 check('W-CS6-Δ11', () => accept([SK, INV, decisions(ACCEPT3), '--checked', W('minimal/check-report-null.jsonld'), W('minimal/proposal-null.txt')], KEYS, 'minimal/sdd-null.jsonld'));
-check('W-CS6-Δ11 literal', () => { const o = JSON.parse(rd(W('minimal/sdd-null.jsonld'))); const m = o.mappings.find((x) => x.key === KEYS[2]); return all(deq(o.sddVersion, 2, 'sddVersion'), deq([m.iceClass, m.datatype, m.acceptance?.decision, m.acceptance?.by], [null, 'xsd:string', 'accepted', BY], 'Cost Center'), 'valueProperty' in m ? 'mapping carries valueProperty' : true, deq(o.open, [], 'open')); });
+check('W-CS6-Δ11 literal', () => { const o = JSON.parse(rd(W('minimal/sdd-null.jsonld'))); const m = o.mappings.find((x) => x.key === KEYS[2]); return all(deq(o.sddVersion, 3, 'sddVersion'), deq([m.iceClass, m.datatype, m.acceptance?.decision, m.acceptance?.by], [null, 'xsd:string', 'accepted', BY], 'Cost Center'), 'valueProperty' in m ? 'mapping carries valueProperty' : true, deq(o.open, [], 'open')); });
+// R-S15, R-S16, R-S24 (v0.8) on every Jira SDD witness: context sdd-v2, sddVersion 3, absenceKinds with empty_array.
+const ABSENCE = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
+check('W-CS6-N R-S15/R-S24 (every SDD witness)', () => {
+  for (const f of readdirSync(W('minimal')).filter((x) => /^sdd.*\.jsonld$/.test(x)).map((x) => 'minimal/' + x).concat(['full/sdd.jsonld', 'nsc/sdd.jsonld', 'nsc/sdd-two-entities.jsonld'])) {
+    const o = JSON.parse(rd(W(f)));
+    const v = deq([o['@context'], o.sddVersion, o.absenceKinds, o.environment?.contextIri], [CTX, 3, ABSENCE, CTX], f);
+    if (v !== true) return v;
+  }
+  return true;
+});
 check('W-JS3 step 6 (--previous, rerun subset)', () => accept([W('minimal/skeleton-v2.jsonld'), W('minimal/inventory-v2.jsonld'), decisions([[KEYS[2], 'accept']]), '--checked', W('minimal/check-report-rerun.jsonld'), W('minimal/proposal-rerun.txt'), '--previous', W('minimal/sdd.jsonld')], [KEYS[2]], 'minimal/sdd-v2.jsonld'));
 check('W-JS4 step 2 (--previous, open key)', () => accept([SK, INV, decisions([[KEYS[2], 'accept']]), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt'), '--previous', W('minimal/sdd-partial.jsonld')], [KEYS[2]], 'minimal/sdd-j4.jsonld'));
 // Refusals (R-S18, R-S23): exit code and code as the witness states, nothing on stdout, the --out path never created.
@@ -262,13 +497,34 @@ for (const [id, args, code, exit] of [
   ['W-CS6-Δ3', [SK, INV, decisions(ACCEPT3), '--checked', W('minimal/check-report.jsonld'), W('minimal/bad-proposal.txt')], 'E-ACC-MISMATCH', 1],
   ['W-CS6-Δ6', [SK, INV, decisions([[KEYS[0], 'accept']]), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')], 'E-ACC-UNCOVERED', 1],
   ['W-CS6-Δ8', [W('minimal/skeleton-v2.jsonld'), INV, decisions(ACCEPT3), ...R1], 'E-ACC-MISMATCH', 1],
-  // R-S24: a version-1 previous SDD is refused; also the release candidate v1.0.0-rc.1 SDD itself (retained bytes).
-  ['W-CS6-Δ12', [W('minimal/skeleton-v2.jsonld'), W('minimal/inventory-v2.jsonld'), decisions([[KEYS[2], 'accept']]), '--checked', W('minimal/check-report-rerun.jsonld'), W('minimal/proposal-rerun.txt'), '--previous', tmp('prev-v1.jsonld', rd(W('minimal/sdd.jsonld')).replace('"sddVersion": 2', '"sddVersion": 1'))], 'sddVersion 1; this release reads only sddVersion 2', 2],
-  ['C-S6 refusal (R-S24): the rc.1 SDD', [W('minimal/skeleton-v2.jsonld'), W('minimal/inventory-v2.jsonld'), decisions([[KEYS[2], 'accept']]), '--checked', W('minimal/check-report-rerun.jsonld'), W('minimal/proposal-rerun.txt'), '--previous', W('superseded/v4/minimal/sdd.jsonld')], 'E-USAGE', 2],
   ['C-S6 no --checked pair (R-S23)', [SK, INV, decisions(ACCEPT3)], 'E-USAGE', 2],
   ['C-S6 unreadable decisions (R-S23)', [SK, INV, join(TMP, 'missing.json'), ...R1], 'E-IO', 2],
-  ['C-S6 foreign @context report (R-S16)', [SK, INV, decisions(ACCEPT3), '--checked', tmp('foreign.jsonld', rd(W('minimal/check-report.jsonld')).replace('https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld', 'https://example.org/ctx.jsonld')), W('minimal/proposal-pasted.txt')], 'E-CTX-EXTERNAL', 1],
+  ['C-S6 foreign @context report (R-S16)', [SK, INV, decisions(ACCEPT3), '--checked', tmp('foreign.jsonld', foreignCtx(rd(W('minimal/check-report.jsonld')))), W('minimal/proposal-pasted.txt')], 'E-CTX-EXTERNAL', 1],
 ]) check(`${id.startsWith('W-') ? '' : ''}${id}`, () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...args, '--out', out); return all(exitIs(r, exit), codeIn(r, code), r.out === '' ? true : 'wrote to stdout', nothingAt(out)); });
+// R-S24 (v0.8): C-S6 refuses a previous SDD whose sddVersion is not 3: E-USAGE (exit 2) with the detail
+// `the previous SDD has sddVersion {v}; this release reads only sddVersion 3`, {v} the JSON of the value, `undefined`
+// if absent; nothing written. A previous SDD in the historical context gets R-S24's detail, not R-S16's.
+const JS3_6 = [W('minimal/skeleton-v2.jsonld'), W('minimal/inventory-v2.jsonld'), decisions([[KEYS[2], 'accept']]), '--checked', W('minimal/check-report-rerun.jsonld'), W('minimal/proposal-rerun.txt')];
+const prevVariant = (name, fn) => { const o = JSON.parse(rd(W('minimal/sdd.jsonld'))); fn(o); return tmp(name, canon(o)); };
+for (const [id, prev, v] of [
+  ['W-CS6-Δ12', () => tmp('prev-v1.jsonld', withVersion(rd(W('minimal/sdd.jsonld')), 1)), '1'],
+  ['W-CS6-Δ14', () => W('superseded/v7/minimal/sdd.jsonld'), '2'],
+  ['C-S6 refusal (R-S24): the rc.1 SDD', () => W('superseded/v4/minimal/sdd.jsonld'), '1'],
+  ['C-S6 refusal (R-S24): sddVersion absent', () => prevVariant('prev-none.jsonld', (o) => { delete o.sddVersion; }), 'undefined'],
+  ['C-S6 refusal (R-S24): sddVersion "3"', () => prevVariant('prev-str.jsonld', (o) => { o.sddVersion = '3'; }), '"3"'],
+]) check(id, () => {
+  const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...JS3_6, '--previous', prev(), '--out', out);
+  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL(v)), nothing(r, out));
+});
+check('W-CS6-Δ14 fixture (an SDD saved by v1.x)', () => { const o = JSON.parse(rd(W('superseded/v7/minimal/sdd.jsonld'))); return deq([o['@context'], o.sddVersion], [CTX_V1, 2], 'context/sddVersion'); });
+check('C-S6 R-S16: a historical-context report', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', SK, INV, decisions(ACCEPT3), '--checked', W('superseded/v7/minimal/check-report.jsonld'), W('superseded/v7/minimal/proposal-pasted.txt'), '--out', out); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL), nothing(r, out)); });
+// W-CS6-Δ15 (v0.8, R-S34): W-JS5 step 6's inputs with the Inventory replaced by a Jira one.
+const NSC_ALL = () => decisions(JSON.parse(rd(NW('skeleton.jsonld'))).slots.map((s) => [s.key, 'accept']));
+check('W-CS6-Δ15', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', NW('skeleton.jsonld'), W('minimal/inventory.jsonld'), NSC_ALL(), '--checked', NW('check-report.jsonld'), NW('proposal-pasted.txt'), '--out', out); return all(exitIs(r, 1), stderrIs(r, 'E-ACC-MISMATCH'), nothing(r, out)); });
+// N-3: C-S6 writing an SDD from NSC input. The witnesses are skipped; their files are judged statically below.
+skip('W-CS6-Δ13', 'pending N-3 (C-S6 from NSC input); nsc/sdd.jsonld judged statically');
+skip('W-JS5 step 6', 'pending N-3 (C-S6 from NSC input)');
+skip('W-CS7-Δ10 chain: C-S6 → nsc/sdd-two-entities.jsonld', 'pending N-3 (C-S6 from NSC input); judged statically');
 check('W-CS6-Δ6 names the key', () => { const r = sdd('accept', SK, INV, decisions([[KEYS[0], 'accept']]), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')); return codeIn(r, '"ot:Organization"'); });
 check('W-CS6-Δ5', () => { const out = tmp('exists.jsonld', 'KEEP'); const r = sdd('accept', SK, INV, decisions(ACCEPT3), ...R1, '--out', out); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), rd(out) === 'KEEP' ? true : 'existing file was changed'); });
 // Validation is not acceptance (R-S14): a validated report with NO decisions must not yield any accepted mapping.
@@ -330,13 +586,104 @@ check('W-CS7-Δ3', () => {
     deq(p.flags, [{ code: 'FL-TERMS-CHANGED', key: null, previous: '0'.repeat(64), current: TERMS }], 'flags'));
 });
 for (const [id, args, code, exit] of [
-  ['foreign @context previous SDD', [F('jira-assets/minimal-organization-v2.json'), tmp('foreign-sdd.jsonld', rd(W('minimal/sdd.jsonld')).replace('https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld', 'https://example.org/ctx.jsonld'))], 'E-CTX-EXTERNAL', 1],
+  ['foreign @context previous SDD', [F('jira-assets/minimal-organization-v2.json'), tmp('foreign-sdd.jsonld', foreignCtx(rd(W('minimal/sdd.jsonld'))))], 'E-CTX-EXTERNAL', 1],
   ['previous is not an SDD', [F('jira-assets/minimal-organization-v2.json'), W('minimal/check-report.jsonld')], 'E-USAGE', 2],
-  ['W-CS7-Δ4 (R-S24)', [F('jira-assets/minimal-organization-v2.json'), tmp('prev-v1.jsonld', rd(W('minimal/sdd.jsonld')).replace('"sddVersion": 2', '"sddVersion": 1'))], 'sddVersion 1; this release reads only sddVersion 2', 2],
-  ['the rc.1 SDD (R-S24)', [F('jira-assets/minimal-organization-v2.json'), W('superseded/v4/minimal/sdd.jsonld')], 'E-USAGE', 2],
   ['unreadable schema', [join(TMP, 'missing.json'), W('minimal/sdd.jsonld')], 'E-IO', 2],
   ['missing argument', [F('jira-assets/minimal-organization-v2.json')], 'E-USAGE', 2],
 ]) check(`C-S7 refusal (R-S23): ${id}`, () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', ...args, '--out-dir', dir); return all(exitIs(r, exit), codeIn(r, code), r.out === '' ? true : 'wrote to stdout', nothingAt(dir)); });
+// R-S24 (v0.8) on C-S7: E-USAGE with R-S24's detail, nothing written (the out-dir is never created).
+const V2 = F('jira-assets/minimal-organization-v2.json');
+for (const [id, prev, v] of [
+  ['W-CS7-Δ4', () => tmp('prev-v1.jsonld', withVersion(rd(W('minimal/sdd.jsonld')), 1)), '1'],
+  ['C-S7 refusal (R-S24): a v0.7 SDD (superseded/v7)', () => W('superseded/v7/minimal/sdd.jsonld'), '2'],
+  ['C-S7 refusal (R-S24): a v0.7 SDD, full fixture (superseded/v7)', () => W('superseded/v7/full/sdd.jsonld'), '2'],
+  ['C-S7 refusal (R-S24): the rc.1 SDD', () => W('superseded/v4/minimal/sdd.jsonld'), '1'],
+  ['C-S7 refusal (R-S24): sddVersion absent', () => prevVariant('prev-none.jsonld', (o) => { delete o.sddVersion; }), 'undefined'],
+  ['C-S7 refusal (R-S24): sddVersion "3"', () => prevVariant('prev-str.jsonld', (o) => { o.sddVersion = '3'; }), '"3"'],
+]) check(id, () => {
+  const dir = join(TMP, `${n++}-never`); const schema = /full/.test(id) ? F('jira-assets/synthetic-it-assets.json') : V2;
+  const r = sdd('rerun', schema, prev(), '--out-dir', dir);
+  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL(v)), (r.out + r.err).includes('E-CTX-EXTERNAL') ? 'names E-CTX-EXTERNAL' : true, nothing(r, dir));
+});
+// W-CS7-Δ9 (v0.8, R-S17 R5): a change of input format is refused.
+check('W-CS7-Δ9', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', NSC('teams.contract.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, dir)); });
+// W-CS7-Δ13 (v0.8, R-S25, R-S3): a contract that is not admitted; the inventory carries W-CS1-Δ22's errors, no plan.
+check('W-CS7-Δ13', () => {
+  const x = rerun(NSC('invalid/duplicate-member.contract.json'), NW('sdd.jsonld')); if (x.r.code !== 1) return exitIs(x.r, 1);
+  const inv = JSON.parse(x.inv());
+  return all(deq(readdirSync(x.dir), ['inventory.jsonld'], 'files written'), deq(inv.errors, JSON.parse(rd(NW('inventory-duplicate-member.jsonld'))).errors, 'errors = W-CS1-Δ22\'s'),
+    deq([inv.objectTypes, inv.attributes], [[], []], 'objectTypes/attributes'), x.inv() === sdd('parse', NSC('invalid/duplicate-member.contract.json')).out ? true : 'rerun inventory differs from sdd parse of the same contract');
+});
+check('C-S7 R-S16: a historical-context previous SDD gets R-S24\'s detail', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', V2, W('superseded/v7/minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL('2')), (r.err.includes(RS16_DETAIL) ? 'carries R-S16\'s detail' : true), nothing(r, dir)); });
+// N-3: C-S7 planning for an admitted contract. Skipped; the witness files are judged statically below.
+for (const id of ['W-CS7-Δ7', 'W-CS7-Δ8', 'W-CS7-Δ10', 'W-CS7-Δ11', 'W-CS7-Δ12', 'W-JS5 step 7']) skip(id, 'pending N-3 (C-S7 for an admitted contract); plan file judged statically');
+
+// ---------------- static: N-3 witness files, by the spec text (no CLI behaviour asserted) ----------------
+const shaOf = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+const parsedSha = (c) => { const r = sdd('parse', NSC(c)); return r.code === 0 ? createHash('sha256').update(Buffer.from(r.out, 'utf8')).digest('hex') : null; }; // C-S1 (judged above)
+// R-S24/R-S25/R-S31/R-S33: an SDD from NSC input, against the inventory, skeleton, report and contract it names.
+function nscSdd(sddFile, invFile, skFile, repFile, pasteFile, promptFile, contractFile) {
+  const o = JSON.parse(rd(NW(sddFile))), inv = JSON.parse(rd(NW(invFile))), sk = JSON.parse(rd(NW(skFile)));
+  const items = new Map([...inv.objectTypes, ...inv.attributes].map((x) => [x.key, x])), h = NSCSPEC.itemHashes(contract(contractFile));
+  const srcWant = (m) => { const x = items.get(m.key); if (!x) return null;
+    if (m.kind === 'type') return { name: x.name, itemSha256: x.itemSha256 };
+    if (m.kind === 'containment') return { attribute: x.key, child: x.child, container: x.container, itemSha256: x.itemSha256 };
+    return { owner: x.owner, name: x.name, valueKind: x.valueKind, sourceId: x.sourceId, ...(m.kind === 'reference' ? { target: x.target } : {}), itemSha256: x.itemSha256 }; };
+  const kindOf = (k) => inv.objectTypes.some((t) => t.key === k) ? 'type' : items.get(k)?.kind;
+  return all(deq(o.sddVersion, 3, 'sddVersion'), deq(o.absenceKinds, ABSENCE, 'absenceKinds (R-S15)'),
+    deq(Object.keys(o).at(-1), 'entities', 'entities is the last member'),
+    deq(o.source, { ...inv.source, inventorySha256: shaOf(NW(invFile)) }, 'source (R-S24, R-S25)'),
+    deq(o.mappings.map((m) => m.key), sk.slots.map((s) => s.key), 'every slot accepted, in skeleton order'), deq([o.open, o.retired], [[], []], 'open/retired'),
+    deq(o.mappings.filter((m) => m.kind !== kindOf(m.key)).map((m) => m.key), [], 'mapping kind'),
+    deq(o.mappings.map((m) => m.source), o.mappings.map(srcWant), 'mapping source (R-S24, R-S31)'),
+    deq(o.mappings.filter((m) => m.source.itemSha256 !== h.get(m.key)).map((m) => m.key), [], 'itemSha256 off R-S31 (recomputed from the contract)'),
+    deq(o.mappings.filter((m) => m.kind === 'attribute').map((m) => m.datatype), o.mappings.filter((m) => m.kind === 'attribute').map((m) => NSCSPEC.DATATYPE[items.get(m.key).valueKind]), 'datatype (R-S28)'),
+    deq(o.mappings.map((m) => [m.acceptance.decision, m.acceptance.by]), o.mappings.map(() => ['accepted', BY]), 'acceptance'),
+    deq([...new Set(o.mappings.map((m) => JSON.stringify(m.provenance)))].map((p) => JSON.parse(p)), [{ round: 1, batch: '1/1', promptSha256: shaOf(NW(promptFile)), proposalSha256: shaOf(NW(pasteFile)), checkReportSha256: shaOf(NW(repFile)) }], 'provenance'),
+    deq(o.entities, inv.objectTypes.map((t) => ({ key: t.key, identity: t.identity, display: t.display })).sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)), 'entities (R-S33)'));
+}
+check('static: W-CS6-Δ13 nsc/sdd.jsonld', () => all(nscSdd('sdd.jsonld', 'inventory.jsonld', 'skeleton.jsonld', 'check-report.jsonld', 'proposal-pasted.txt', 'prompt.txt', 'teams.contract.json'),
+  deq(JSON.parse(rd(NW('sdd.jsonld'))).entities, [{ key: 'ent:#', identity: JSON.parse(rd(NW('inventory.jsonld'))).objectTypes[0].identity, display: null }], 'entities literal')));
+check('static: W-CS7-Δ10 nsc/sdd-two-entities.jsonld', () => nscSdd('sdd-two-entities.jsonld', 'inventory-two-entities.jsonld', 'skeleton-two-entities.jsonld', 'check-report-two-entities.jsonld', 'proposal-two-entities.txt', 'prompt-two-entities.txt', 'two-entities.contract.json'));
+// RerunPlans (R-S17, R-S31 to R-S33). Item hashes are recomputed from both contracts, so the expected partition is the
+// judge's, not only the witness's.
+const sortJs = (xs) => [...xs].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+function nscPlan(planFile, prevFile, contractFile, prevContract, invSha, expect) {
+  const p = JSON.parse(rd(NW(planFile))), prev = JSON.parse(rd(NW(prevFile)));
+  const hPrev = NSCSPEC.itemHashes(contract(prevContract)), hNow = NSCSPEC.itemHashes(contract(contractFile));
+  const keys = prev.mappings.map((m) => m.key);
+  const changedByHash = sortJs(keys.filter((k) => hNow.has(k) && hNow.get(k) !== hPrev.get(k)));
+  return all(deq([p.previousSddSha256, p.inventorySha256], [shaOf(NW(prevFile)), invSha], 'previousSddSha256/inventorySha256'),
+    ...['unchanged', 'changed', 'added', 'removed'].map((f) => deq(p[f], sortJs(p[f]), f + ' sorted (R-S17)')),
+    deq(sortJs([...p.unchanged, ...p.changed, ...p.removed]), sortJs(keys), 'every previous key accounted for'),
+    expect(p, { keys: sortJs(keys), changedByHash, prev }));
+}
+check('static: W-CS7-Δ7 nsc/rerun-plan-extract.jsonld', () => nscPlan('rerun-plan-extract.jsonld', 'sdd.jsonld', 'teams-v2.contract.json', 'teams.contract.json', shaOf(NW('inventory-v2.jsonld')), (p, x) =>
+  all(deq(x.changedByHash, [], 'item hashes changed by the new extract (R-S31)'), deq(contract('teams-v2.contract.json').contractId, contract('teams.contract.json').contractId, 'fixture: same contractId'),
+    deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [x.keys, [], [], [], []], 'unchanged/changed/added/removed/flags'))));
+check('static: W-CS7-Δ8 nsc/rerun-plan-source.jsonld', () => nscPlan('rerun-plan-source.jsonld', 'sdd.jsonld', 'teams-v2-other-source.contract.json', 'teams.contract.json', parsedSha('teams-v2-other-source.contract.json'), (p, x) =>
+  all(deq([p.unchanged, p.changed, p.added, p.removed], [[], x.keys, [], []], 'unchanged/changed/added/removed'),
+    deq(p.flags, [{ code: 'FL-SOURCE-CHANGED', key: null, previous: x.prev.source.contractId, current: contract('teams-v2-other-source.contract.json').contractId }], 'flags (R-S32)'))));
+check('static: W-CS7-Δ10 nsc/rerun-plan-moved.jsonld', () => {
+  const owner = (c) => new Map(contract(c).entities.flatMap((e) => e.attributes.map((a) => [a.id, e.id])));
+  const before = owner('two-entities.contract.json'), after = owner('two-entities-moved.contract.json');
+  const moved = [...after.keys()].filter((k) => before.get(k) !== after.get(k));
+  return nscPlan('rerun-plan-moved.jsonld', 'sdd-two-entities.jsonld', 'two-entities-moved.contract.json', 'two-entities.contract.json', parsedSha('two-entities-moved.contract.json'), (p, x) =>
+    all(deq(moved.length, 1, 'fixture: one attribute moved'), deq(x.changedByHash, moved, 'item hashes changed (R-S31: owner is projected)'),
+      deq([p.changed, p.unchanged, p.added, p.removed, p.flags], [moved, x.keys.filter((k) => !moved.includes(k)), [], [], []], 'changed/unchanged/added/removed/flags')));
+});
+check('static: W-CS7-Δ11 nsc/rerun-plan-reordered.jsonld', () => nscPlan('rerun-plan-reordered.jsonld', 'sdd.jsonld', 'teams-reordered.contract.json', 'teams.contract.json', parsedSha('teams-reordered.contract.json'), (p, x) =>
+  all(deq(x.changedByHash, [], 'item hashes changed by member order (R-S31, JCS)'), deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [x.keys, [], [], [], []], 'unchanged/changed/added/removed/flags'))));
+check('static: W-CS7-Δ12 nsc/rerun-plan-identity.jsonld', () => {
+  const e = contract('teams-identity-only.contract.json').entities[0];
+  return nscPlan('rerun-plan-identity.jsonld', 'sdd.jsonld', 'teams-identity-only.contract.json', 'teams.contract.json', parsedSha('teams-identity-only.contract.json'), (p, x) => {
+    const was = x.prev.entities.find((y) => y.key === e.id);
+    return all(deq([e.identity.strategy, e.identity.algorithm], ['observation', 'sha256'], 'fixture: identity (the N-2 correction)'), deq(x.changedByHash, [], 'item hashes changed by identity (R-S33)'),
+      deq([p.unchanged, p.changed, p.added, p.removed], [x.keys, [], [], []], 'unchanged/changed/added/removed'),
+      deq(p.flags, [{ code: 'FL-IDENTITY-CHANGED', key: e.id, previous: { identity: was.identity, display: was.display }, current: { identity: e.identity, display: e.display ?? null } }], 'flags (R-S33)'));
+  });
+});
+
 check('C-S7 E-OUT-EXISTS (R-S23)', () => { const dir = join(TMP, `${n++}-exists`); mkdirSync(dir); writeFileSync(join(dir, 'keep.txt'), 'KEEP'); const r = sdd('rerun', F('jira-assets/minimal-organization-v2.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), deq(readdirSync(dir), ['keep.txt'], 'directory contents')); });
 
 // SDD-F72 on the C-S6 side: nothing is carried from a previous SDD built on another term list.
@@ -375,13 +722,15 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
 });
 
 rmSync(TMP, { recursive: true, force: true });
-const caps = { 'C-S1': [], 'C-S2': [], 'C-S3': [], 'C-S4': [], 'C-S5': [], 'C-S6': [], 'C-S7': [], other: [] };
-for (const r of results) (caps[(/W-CS(\d)/.exec(r.id) ? 'C-S' + /W-CS(\d)/.exec(r.id)[1] : /^C-S\d/.exec(r.id)?.[0]) || 'other'] || caps.other).push(r);
+const caps = { 'C-S1': [], 'C-S2': [], 'C-S3': [], 'C-S4': [], 'C-S5': [], 'C-S6': [], 'C-S7': [], other: [], 'static (N-3 witness files)': [], 'pending N-3 (skipped)': [] };
+const capOf = (r) => r.ok === null ? 'pending N-3 (skipped)' : r.id.startsWith('static:') ? 'static (N-3 witness files)' : (/W-CS(\d)/.exec(r.id) ? 'C-S' + /W-CS(\d)/.exec(r.id)[1] : /^C-S\d/.exec(r.id)?.[0]) || 'other';
+for (const r of results) (caps[capOf(r)] || caps.other).push(r);
 for (const [cap, rs] of Object.entries(caps)) {
   if (!rs.length) continue;
+  if (cap.startsWith('pending')) { console.log(`${cap}: ${rs.length}`); for (const r of rs) console.log(`   SKIP ${r.id}: ${r.why}`); continue; }
   console.log(`${cap}: ${rs.filter((r) => r.ok).length}/${rs.length} pass`);
   for (const r of rs) if (!r.ok) console.log(`   FAIL ${r.id}: ${r.why}`);
 }
-const failed = results.filter((r) => !r.ok).length;
-console.log(failed ? `\n${failed} of ${results.length} witnesses failed` : `\nok: all ${results.length} witnesses pass`);
+const failed = results.filter((r) => r.ok === false).length, skipped = results.filter((r) => r.ok === null).length, passed = results.filter((r) => r.ok === true).length;
+console.log(`\n${passed} pass, ${failed} fail, ${skipped} skip (pending N-3)` + (failed ? '' : ' — ok: every executed witness passes'));
 process.exit(failed ? 1 : 0);
