@@ -132,10 +132,12 @@ const SHOT_COUNT = {}; // screenshots: at most 3 per session and 25 per clause o
 let browser, BASE;
 async function runSession(i) {
   const seed = `${TAG}/V-O/${i}`;
-  const seq = g2(seed); const schemas = sessionSchemas(seed); const asg = new Assignment(`${seed}/asg`);
+  // SDD-operator v0.9 §9: every session whose index is a multiple of 10 is a carried-mapping session (g2.mjs CARRY_PREFIX).
+  const carriedSession = i % 10 === 0;
+  const seq = g2(seed, { carried: carriedSession }); const schemas = sessionSchemas(seed, { carried: carriedSession }); const asg = new Assignment(`${seed}/asg`);
   const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true });
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
-  const trace = []; let shotN = 0; const extras = { pastes: {}, unknownTexts: {}, notes: [] };
+  const trace = []; let shotN = 0; const extras = { pastes: {}, unknownTexts: {}, notes: [], carriedSession, bulkWithCarried: 0, carriedKeptByBulk: 0, carriedAccepts: 0 };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   // SDD-operator v0.7: these runs drive the single-file workflow (CV-O3), which the page shows where it cannot open folders.
   await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
@@ -388,6 +390,12 @@ async function runSession(i) {
         else extras.carriedVerified = (extras.carriedVerified || 0) + 1;
       }
     }
+    // Completeness (R-S17): every slot the model expects to be carried (plan unchanged, previous acceptance, no
+    // decision in this session) must be in `mappings`; its bytes are checked above. A dropped carry is a failure.
+    for (const sl of M.skel?.slots || []) {
+      if (dec().has(sl.key) || !carried(sl.key)) continue;
+      if (!ms.some((m) => m.key === sl.key)) problems.push(`${sl.key}: carried (plan unchanged, previously accepted, no act in this session) but missing from mappings${open.includes(sl.key) ? ' (listed in open)' : ''}`);
+    }
     for (const [k, d] of dec()) {
       const slot = M.skel?.slots?.some((x) => x.key === k); if (!slot) continue;
       if (d.d === 'accept' && !ms.some((m) => m.key === k)) problems.push(`${k}: accepted by act (step ${d.step}) but missing from the SDD`);
@@ -484,7 +492,9 @@ async function runSession(i) {
           break;
         }
         case 'accept': case 'reject': {
-          const keys = visibleKeys(a.t); if (!keys.length) { entry.result = 'no decidable item'; break; }
+          let keys = visibleKeys(a.t);
+          if (a.target === 'carried') { keys = keys.filter((k) => carried(k) && !dec().has(k)); entry.target = 'carried'; }
+          if (!keys.length) { entry.result = a.target === 'carried' ? 'no decidable carried item' : 'no decidable item'; break; }
           const key = r.pick(keys); entry.key = key; markCV();
           const before = dec().get(key);
           await page.locator(`[data-testid="item"][data-key="${CSS_escape(key)}"]`).first().getByRole('button', { name: a.t === 'accept' ? 'Accept' : 'Reject', exact: true }).click(); await settle();
@@ -493,6 +503,7 @@ async function runSession(i) {
           const variants = [decText(want), decText({ ...want, by: M.name.trim() })];
           if (variants.includes(now)) { dec().set(key, now === variants[0] ? want : { ...want, by: M.name.trim() }); entry.result = now; }
           else entry.result = `no change (${JSON.stringify(now)})`;
+          if (a.target === 'carried' && variants.includes(now)) extras.carriedAccepts++;
           break;
         }
         case 'acceptAll': {
@@ -506,6 +517,7 @@ async function runSession(i) {
           const dtext = norm(await dlg.first().textContent()); entry.dialog = dtext.slice(0, 80);
           await checkAll({ t: 'acceptAll (dialog open)' }); // the open confirmation is a screen state too
           const beforeItems = lastObs.items;
+          const carriedBefore = beforeItems.filter((x) => carried(x.key) && !dec().has(x.key)); // PR-O1(a): the bulk act must leave these alone
           await dlg.first().getByRole('button', { name: a.confirm ? 'Confirm' : 'Cancel', exact: true }).click(); await settle();
           entry.confirm = a.confirm;
           if (!a.confirm) break;
@@ -516,6 +528,12 @@ async function runSession(i) {
           if (!okAll || changed.length > N) await fail(P1, c1, 'decision texts change only on CV-O2 acts, only for named keys', `Accept all ${N}: ${changed.length} row(s) changed: ${JSON.stringify(changed.slice(0, 4))}`, changed.map((x) => [x.key, x.dec]), `≤ ${N} rows → ${want}`);
           for (const it of changed) if (it.dec === want || it.dec === wantT) dec().set(it.key, { d: 'accept', by: it.dec === want ? M.name : M.name.trim(), step, epoch: M.schemaEpoch });
           entry.result = `${changed.length} accepted`;
+          if (carriedBefore.length) {
+            extras.bulkWithCarried++; entry.carriedPresent = carriedBefore.length;
+            const touched = carriedBefore.filter((b) => (after.find((x) => x.key === b.key)?.dec ?? '') !== (b.dec ?? ''));
+            if (touched.length) await fail(P1, c1, 'decision texts change only on CV-O2 acts, only for named keys', `Accept all ${N} changed ${touched.length} carried mapping(s), which keep their original records (PR-O1(a))`, touched.map((x) => [x.key, x.dec]), 'carried rows unchanged');
+            else extras.carriedKeptByBulk += carriedBefore.length;
+          }
           break;
         }
         case 'name': markCV(); M.corpus.addText('input: typed name', a.value); await page.getByLabel('Your name').fill(a.value); M.name = a.value; entry.value = a.value; break;
@@ -567,6 +585,12 @@ async function runSession(i) {
     return page.evaluate(() => navigator.clipboard.readText());
   }
   await context.close();
+  // A designated carried-mapping session (g2.mjs CARRY_PREFIX) must have exercised its carry: a bulk act with
+  // carried mappings present, a per-item Accept on a carried mapping, and a save with carried mappings verified.
+  if (carriedSession) {
+    const missing = [!extras.bulkWithCarried && 'no Accept all with carried mappings present', !extras.carriedAccepts && 'no per-item Accept on a carried mapping', !extras.carriedVerified && 'no saved carried mapping verified'].filter(Boolean);
+    P1.check(c1, 'designated carried-mapping session exercises bulk, per-item and saved carry', missing.length ? missing.join('; ') : true, { trace: trace.slice(0, 16).map((e) => `${e.t}=${e.result ?? ''}`) });
+  }
   P1.end(c1); P2.end(c2); P3.end(c3);
   if (!KEEP && c1.ok && c2.ok && c3.ok) rmSync(dir, { recursive: true, force: true });
   return { seed, len: seq.len, schemaMaxTypes: schemas.maxTypes, ok: { 'V-O1': c1.ok, 'V-O2': c2.ok, 'V-O3': c3.ok }, trace, extras, saves: saved.length };
@@ -603,7 +627,7 @@ function write(final) {
     pasteMix: sessions.reduce((acc, s) => { for (const [k, v] of Object.entries(s.extras?.pastes || {})) acc[k] = (acc[k] || 0) + v; return acc; }, {}),
     actionMix: sessions.reduce((acc, s) => { for (const e of s.trace || []) acc[e.t] = (acc[e.t] || 0) + 1; return acc; }, {}),
     pr3Comparisons: sessions.reduce((a, s) => a + (s.extras?.pr3 || 0), 0),
-    observationCounts: sessions.reduce((acc, s) => { const o = s.extras?.obs || {}; for (const k of Object.keys(o)) acc[k] = (acc[k] || 0) + o[k]; acc.sddMappingsChecked = (acc.sddMappingsChecked || 0) + (s.extras?.sddMappings || 0); acc.carriedMappingsVerified = (acc.carriedMappingsVerified || 0) + (s.extras?.carriedVerified || 0); acc.noneAssertedTextsGrounded = (acc.noneAssertedTextsGrounded || 0) + (s.extras?.noneAsserted || 0); acc.savedNullIceMappings = (acc.savedNullIceMappings || 0) + (s.extras?.savedNullIce || 0); return acc; }, {}),
+    observationCounts: sessions.reduce((acc, s) => { const o = s.extras?.obs || {}; for (const k of Object.keys(o)) acc[k] = (acc[k] || 0) + o[k]; acc.sddMappingsChecked = (acc.sddMappingsChecked || 0) + (s.extras?.sddMappings || 0); acc.carriedMappingsVerified = (acc.carriedMappingsVerified || 0) + (s.extras?.carriedVerified || 0); acc.carriedScenarioSessions = (acc.carriedScenarioSessions || 0) + (s.extras?.carriedSession ? 1 : 0); acc.sessionsWithCarriedVerified = (acc.sessionsWithCarriedVerified || 0) + (s.extras?.carriedVerified ? 1 : 0); acc.bulkActsWithCarriedPresent = (acc.bulkActsWithCarriedPresent || 0) + (s.extras?.bulkWithCarried || 0); acc.carriedLeftAloneByBulk = (acc.carriedLeftAloneByBulk || 0) + (s.extras?.carriedKeptByBulk || 0); acc.perItemAcceptsOnCarried = (acc.perItemAcceptsOnCarried || 0) + (s.extras?.carriedAccepts || 0); acc.noneAssertedTextsGrounded = (acc.noneAssertedTextsGrounded || 0) + (s.extras?.noneAsserted || 0); acc.savedNullIceMappings = (acc.savedNullIceMappings || 0) + (s.extras?.savedNullIce || 0); return acc; }, {}),
     outcomes: sessions.reduce((acc, s) => { for (const e of s.trace || []) if (e.t === 'paste' || e.t === 'save' || e.t === 'accept' || e.t === 'reject') { const k = `${e.t}: ${String(e.result || e.error || '').replace(/sdd-\d+T\d+Z\.jsonld [0-9a-f]+/, 'file').replace(/by .*/, 'by …').slice(0, 40)}`; acc[k] = (acc[k] || 0) + 1; } return acc; }, {}),
     injectFaults: INJECT,
     sessions: sessions.map((s) => ({ seed: s.seed, len: s.len, schemaMaxTypes: s.schemaMaxTypes, ok: s.ok, crashed: s.crashed, saves: s.saves, notes: s.extras?.notes?.slice(0, 20), trace: s.trace })),
