@@ -13,6 +13,7 @@ One folder per team, named by its code in lowercase, each with a `README.md` say
 | Folder | Code | Team | Repository |
 |---|---|---|---|
 | `eps/` | `EPS` | Edge Project Store | `Skreen5hot/edge-project-store` |
+| `nsc/` | `NSC` | Normalized Source Contract | `Skreen5hot/nsc` |
 | `nscgen/` | `NSCGEN` | NSC-GEN (cism2nsc) | `Skreen5hot/cism2nsc` |
 | `ot/` | `OT` (alias `EXAMPLE`) | Ontology Template | `Skreen5hot/Ontology-Template` |
 
