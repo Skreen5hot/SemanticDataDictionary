@@ -903,3 +903,32 @@ seeds: `rc-d9e8d64…` (V-S), `rc-vo-d9e8d64…` (V-O).
   deprecation warning (unchanged); domain and range still read from `vendor/cco-upstream/` until Ontology-Template
   releases its property files (`SDD-OT-2026-12-05-domain-range-counts`).
 - **Release `v1.2.0`** is tagged on the commit that records this entry; earlier tags are unchanged.
+
+## prop-007 N-1: service v0.8 and operator v0.9 (SDD reads the NSC), and G2 carried-mapping sessions (2026-12-05, appended; sections above unamended)
+
+The registrar accepted prop-007's answers (ADR-011) and directed step N-1: the specs for SDD v2.0, which reads the
+Normalized Source Contract beside the Jira Assets schema.
+
+- **Draft `8e577a3`: changes requested.** Four findings: (P1) the validator must see the contract's original bytes,
+  so that a duplicate member is refused (R-S25; W-CS1-Δ22, W-CS7-Δ13); (P2) the Skeleton's format and slot fields
+  were unstated (new R-S34; W-CS6-Δ15); (P2) producer extensions were read without type checks (R-S30,
+  FL-EXTENSION-IGNORED; W-CS1-Δ23); (P2) W-CS2-Δ2 disagreed with R-S16 on the historical context (W-CS2-Δ2 narrowed,
+  W-CS2-Δ5 added). The registrar also decided the three open points: one `sdd-v2` context for every artifact;
+  validator diagnostics keep code, class, path and message, copied from the pinned validator and shown as quoted
+  text; v1.x users start again from source, with no converter (NG-S11), and old SDDs stay as historical records. And
+  asked for G2 coverage of carried mappings, with counts.
+- **Corrections `6b2a541`: specs approved.** Local checks: citations 124, registry 166 rows, embedded digests,
+  oracles (oracle-b 8, oracle-n 9), term list current, CLI witnesses 119/119. The registrar reproduced them.
+- **Harness `d62d4d2`: two corrections requested (P2).** The saved-SDD check could miss a dropped carried mapping, and
+  a designated carry session could carry nothing (seed `review/V-O/130`: two slots, both changed). **Corrections
+  `e9bd642`:** every expected carried key without an overriding decision must appear in `mappings`, byte-identical;
+  a designated session draws a schema with a changed slot and at least two carried slots, and fails if its bulk,
+  per-item or saved-carry checks never run. Seed `review/V-O/130` passes.
+- **Evidence (author-reported, local, Windows, Playwright Chromium):** mutation with the v1.2.0 **Accept all** defect
+  put back is caught in session 0 (the earlier G2 caught it in 1 of 300); a page that drops a carry into `open` fails
+  V-O1 ("missing from mappings (listed in open)"); a session with no per-item Accept fails the designated clause.
+  Run `g2carry-300b`: V-O1, V-O2, V-O3 300/300; designated clause 30/30; saved-SDD completeness 579/579; 1,199 carried
+  mappings verified byte-identical in 32 sessions; 32 **Accept all** acts with carried mappings present, leaving 577
+  untouched; 30 per-item accepts on carried mappings.
+- **Merged** to `main` at `b1abcdb` at the registrar's direction. No application code changed: v1.2.0 remains the
+  release. Readiness is PENDING for service v0.8 and operator v0.9 until N-2 to N-4 build and verify them.

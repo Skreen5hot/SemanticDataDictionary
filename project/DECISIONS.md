@@ -324,7 +324,10 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
 | Q12 | Admission stays completed, valid, Level 2, without requiring readiness; NSC's confirmation is obtained and pinned (R8) |
 
 **Consequences.**
-- Next is prop-007 §10, step N-1: spec v0.8 (service and operator) from these answers. Implementation starts after it.
+- Step N-1, spec v0.8 (service) and v0.9 (operator) from these answers, was approved by the registrar on 2026-12-05
+  (specs at `6b2a541`, G2 harness corrections at `e9bd642`) and merged at `b1abcdb`. Next is N-2: the vendored NSC
+  validator, C-S1's NSC reader, the new schemas and context, and the witnesses, issued by the independent reference
+  generator.
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.
