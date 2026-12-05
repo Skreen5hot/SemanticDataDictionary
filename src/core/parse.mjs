@@ -1,10 +1,42 @@
-// core/parse (C-S1): Jira Assets import schema bytes -> Inventory. Pure.
-// Rules: R-S1 (canonical), R-S2 (keys), R-S3 (validation), R-S4 (hierarchy vs containment), R-S19 (flags).
+// core/parse (C-S1): source bytes -> Inventory. Pure. v0.8: detects the input format (R-S25) and dispatches to the
+// Jira Assets reader below or to the NSC reader (core/nsc).
+// Rules: R-S1 (canonical), R-S2 (keys), R-S3 (validation), R-S4 (hierarchy vs containment), R-S19 (flags), R-S25.
 
-import { sha256Hex, fromUtf8, toU8, esc, cmp, CONTEXT_IRI } from './canonical.mjs';
+import { sha256Hex, fromUtf8, toU8, esc, cmp, CONTEXT_IRI, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
 import { validate } from './jsonschema.mjs';
+import { readContract, NSC_KIND, NSC_CONTRACT_VERSION } from './nsc.mjs';
+import { UsageError } from './skeleton.mjs';
 
-export const SOURCE_FORMAT = 'jira-assets-import/2021_09_15';
+export const SOURCE_FORMAT = JIRA_FORMAT;
+
+/**
+ * R-S25: the input format, from the bytes. They are parsed only to choose a reader: a top-level object with no member
+ * `kind` is a Jira Assets import schema; one whose `kind` is `normalized-source-contract` and whose `contractVersion`
+ * is `1.0` is an NSC. Anything else (bytes that are not JSON included) is E-USAGE. Detection admits nothing.
+ */
+export function detectFormat(bytes) {
+  let text = fromUtf8(toU8(bytes));
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  let doc;
+  try {
+    doc = JSON.parse(text);
+  } catch {
+    throw new UsageError('E-USAGE', 'the input is not JSON, so it is neither a Jira Assets import schema nor a Normalized Source Contract');
+  }
+  if (doc === null || typeof doc !== 'object' || Array.isArray(doc)) {
+    throw new UsageError('E-USAGE', 'the input is not a JSON object, so it is neither a Jira Assets import schema nor a Normalized Source Contract');
+  }
+  if (!Object.prototype.hasOwnProperty.call(doc, 'kind')) return JIRA_FORMAT;
+  if (doc.kind === NSC_KIND && doc.contractVersion === NSC_CONTRACT_VERSION) return NSC_FORMAT;
+  throw new UsageError('E-USAGE',
+    `the input is neither a Jira Assets import schema (no member "kind") nor a Normalized Source Contract (kind ${NSC_KIND}, contractVersion ${NSC_CONTRACT_VERSION})`);
+}
+
+/** C-S1 (v0.8): detect the format (R-S25, E-USAGE if neither) and read the input. Returns the Inventory value. */
+export function parseInput(bytes, atlassianSchema) {
+  const format = detectFormat(bytes);
+  return format === NSC_FORMAT ? readContract(bytes) : parseSchema(bytes, atlassianSchema);
+}
 
 const FLAG_ORDER = [
   'FL-CONTAINMENT',
@@ -78,7 +110,7 @@ function containmentsOf(resolvedMappings) {
 }
 
 /**
- * C-S1. `schemaBytes`: the source file bytes. `atlassianSchema`: the vendored JSON Schema (parsed value).
+ * C-S1, Jira input (the reader R-S25 chooses for a top-level object with no `kind`). `schemaBytes`: the source file bytes. `atlassianSchema`: the vendored JSON Schema (parsed value).
  * Returns the Inventory value (errors, if any, are inside it; R-S3).
  */
 export function parseSchema(schemaBytes, atlassianSchema) {

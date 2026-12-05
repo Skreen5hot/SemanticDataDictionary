@@ -116,4 +116,12 @@ export function cmp(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-export const CONTEXT_IRI = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+/** R-S16 (v0.8): the bundled context IRI every artifact this release writes names. */
+export const CONTEXT_IRI = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld';
+/** R-S16 (v0.8): the historical context of artifacts made by releases before v2.0; refused with E-USAGE, never fetched. */
+export const CONTEXT_IRI_V1 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+
+/** `source.format` of an artifact made from Jira Assets input (R-S2, R-S34). */
+export const JIRA_FORMAT = 'jira-assets-import/2021_09_15';
+/** `source.format` of an artifact made from NSC input (R-S25, R-S34). */
+export const NSC_FORMAT = 'nsc/1.0';

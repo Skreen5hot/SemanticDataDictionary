@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Conformance** | Authored under *The Falsifiable Spec, Method Specification v0.4* (Specification-Refinement-System). Document pair: this file (`SDD`, substrate, method §4 form) and [`sdd-operator.md`](sdd-operator.md) (`SDD-operator`, experience companion, method §4A form), federated by weave record **WV-1** (housed in SDD-operator §15). |
-| **Status** | **v0.8** (2026-12-05, prop-007 step N-1, ADR-011; **registrar-approved at `6b2a541`, merged at `b1abcdb`**; its rules for NSC input are built at prop-007 N-2 to N-4, and release v1.2.0 runs v0.7 until then): SDD v2.0 reads the Normalized Source Contract (NSC) beside the Jira Assets schema. New rules R-S25 to R-S34 (admission, slots, keys, value table, DATA lines, flags, item hash, source scope, identity snapshot for NSC input, and the Skeleton's format); R-S2, R-S3, R-S4, R-S9 and R-S11's field lists are scoped to Jira input; R-S15, R-S16, R-S17, R-S19 and R-S24 amended (`sddVersion` 3, context `sdd-v2.jsonld`, `absenceKinds` gains `empty_array`). New journey J-S5, witnesses W-CS1-N2, W-CS1-Δ14–Δ23, W-CS2-Δ4, W-CS2-Δ5, W-CS3-Δ8, W-CS6-Δ13–Δ15 and W-CS7-Δ7–Δ13, generator G3 and properties V-S7, V-S8: **specified here, issued at N-2** by the independent reference generator (§11, *Pending issue*). Every existing witness is re-issued at N-2 for the new context and version; its v0.7 bytes are kept under `superseded/v7/`. Revised the same day on the registrar's request for changes to `8e577a3`: R-S25 validates the original bytes (W-CS1-Δ22, W-CS7-Δ13); new R-S34 states the Skeleton's format and slot fields (W-CS6-Δ15); R-S30 reads producer extensions only when well-typed (FL-EXTENSION-IGNORED, W-CS1-Δ23); W-CS2-Δ2 excludes the historical context, which W-CS2-Δ5 covers; the registrar's decisions on the three open points are in §11 (*v0.8 registrar decisions*). v0.7 (2026-11-06, registrar-approved with SDD v1.2 project mode, ADR-010, prop-005 §2.1: R-S17 carries an acceptance only when nothing it depends on changed — its own item, the term list, the types a relation connects or an attribute's owner, and the current checks; witnesses W-CS7-Δ5 and W-CS7-Δ6 added; no earlier witness changed; the SDD format is unchanged, `sddVersion` 2). v0.6 (2026-11-04, registrar-approved re-pin, ADR-009: the class hierarchy comes from Ontology-Template's hierarchy registers and the Ontology-Template pin is `7cfdfbf`, so every SDD's `ontologyTemplateCommit` and the SDD shapes change; terms and `terms_sha256` are unchanged; 10 witness files re-issued, their v0.5 bytes retained under `superseded/v5/`). v0.5 (2026-10-29, registrar-approved contract change after the external ontological review: attribute mappings no longer carry `valueProperty`; `iceClass` is a permitted ICE class or `null`; `sddVersion` 2; release candidate v1.0.0-rc.2. Version-1 artifacts, release candidate v1.0.0-rc.1, are historical; review/register.md). v0.4.1 (targeted correction pass, 2026-10-28: SDD-F67–F70 corrected, SDD-F71 gaps triaged into existing rules; CAP-2 lifted by the registrar, Decision B, on independent verification; registrar Decision C). v0.4 (prop-002, merged 2026-10-28 with registrar Decision A): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` (cycle 2: joint D-1) and v0.3 @ `5e5b4cc` (cycle 3: joint D-2). C-S1–C-S7 built (`src/`); every C-S* witness passes under an independent judge; SDD-F72 added (term-list change never carried silently). |
+| **Status** | **v0.8** (2026-12-05, prop-007 step N-1, ADR-011; **registrar-approved at `6b2a541`, merged at `b1abcdb`**; its rules for NSC input are built at prop-007 N-2 to N-4, and release v1.2.0 runs v0.7 until then): SDD v2.0 reads the Normalized Source Contract (NSC) beside the Jira Assets schema. New rules R-S25 to R-S34 (admission, slots, keys, value table, DATA lines, flags, item hash, source scope, identity snapshot for NSC input, and the Skeleton's format); R-S2, R-S3, R-S4, R-S9 and R-S11's field lists are scoped to Jira input; R-S15, R-S16, R-S17, R-S19 and R-S24 amended (`sddVersion` 3, context `sdd-v2.jsonld`, `absenceKinds` gains `empty_array`). New journey J-S5, witnesses W-CS1-N2, W-CS1-Δ14–Δ23, W-CS2-Δ4, W-CS2-Δ5, W-CS3-Δ8, W-CS6-Δ13–Δ15 and W-CS7-Δ7–Δ13, generator G3 and properties V-S7, V-S8: **specified here, issued at N-2** by the independent reference generator (§11, *Issued at N-2*). Every existing witness is re-issued at N-2 for the new context and version; its v0.7 bytes are kept under `superseded/v7/`. Revised the same day on the registrar's request for changes to `8e577a3`: R-S25 validates the original bytes (W-CS1-Δ22, W-CS7-Δ13); new R-S34 states the Skeleton's format and slot fields (W-CS6-Δ15); R-S30 reads producer extensions only when well-typed (FL-EXTENSION-IGNORED, W-CS1-Δ23); W-CS2-Δ2 excludes the historical context, which W-CS2-Δ5 covers; the registrar's decisions on the three open points are in §11 (*v0.8 registrar decisions*). v0.7 (2026-11-06, registrar-approved with SDD v1.2 project mode, ADR-010, prop-005 §2.1: R-S17 carries an acceptance only when nothing it depends on changed — its own item, the term list, the types a relation connects or an attribute's owner, and the current checks; witnesses W-CS7-Δ5 and W-CS7-Δ6 added; no earlier witness changed; the SDD format is unchanged, `sddVersion` 2). v0.6 (2026-11-04, registrar-approved re-pin, ADR-009: the class hierarchy comes from Ontology-Template's hierarchy registers and the Ontology-Template pin is `7cfdfbf`, so every SDD's `ontologyTemplateCommit` and the SDD shapes change; terms and `terms_sha256` are unchanged; 10 witness files re-issued, their v0.5 bytes retained under `superseded/v5/`). v0.5 (2026-10-29, registrar-approved contract change after the external ontological review: attribute mappings no longer carry `valueProperty`; `iceClass` is a permitted ICE class or `null`; `sddVersion` 2; release candidate v1.0.0-rc.2. Version-1 artifacts, release candidate v1.0.0-rc.1, are historical; review/register.md). v0.4.1 (targeted correction pass, 2026-10-28: SDD-F67–F70 corrected, SDD-F71 gaps triaged into existing rules; CAP-2 lifted by the registrar, Decision B, on independent verification; registrar Decision C). v0.4 (prop-002, merged 2026-10-28 with registrar Decision A): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` (cycle 2: joint D-1) and v0.3 @ `5e5b4cc` (cycle 3: joint D-2). C-S1–C-S7 built (`src/`); every C-S* witness passes under an independent judge; SDD-F72 added (term-list change never carried silently). |
 | **Governing decisions** | [`../project/DECISIONS.md`](../project/DECISIONS.md) ADR-001 to ADR-011. SDD v2.0 ([`../SDD-V2.0-SPEC.md`](../SDD-V2.0-SPEC.md)) is rationale only. Findings and dispositions are in `../review/register.md`. |
 | **Registrar / authority** | Aaron Damiano (author of record). |
 | **Normative language** | BCP 14 keywords (MUST, MUST NOT, SHOULD, MAY …) per RFC 2119 / RFC 8174, uppercase only. |
@@ -44,27 +44,27 @@ SDD-operator H-O2 preloaded. Owner: this document's acceptance runner. Relay ste
 supplied under H-S1 by the literal witness files each chain names (pastes, decisions, key lists), and exercised for
 real by SDD-operator W-JO1–W-JO4 under H-O1. Every file a chain names is in the §11 registry.
 
-**J-S1: first dictionary.** Chain example **W-JS1**: (1) C-S1 on the fixture → `minimal/inventory.jsonld` **`902ab965`**
-(W-CS1-N). (2) C-S2 → `minimal/skeleton.jsonld` **`07eb4b7d`** (W-CS2-N). (3) C-S3 with the inventory → one batch,
-`minimal/prompt.txt` **`8b6516fc`**, round **1** (W-CS3-N). (4) *Relay:* the paste is `minimal/proposal-pasted.txt` **`06d648cb`**.
-(5) C-S4 on (skeleton, prompt, paste) → `minimal/check-report.jsonld` **`f3d22d7f`**, `status: validated` (W-CS4-N).
-(6) C-S6 with decisions *accept ×3* by "Aaron Damiano" → `minimal/sdd.jsonld` **`af4f8a78`** (`acceptance.at` masked)
+**J-S1: first dictionary.** Chain example **W-JS1**: (1) C-S1 on the fixture → `minimal/inventory.jsonld` **`49ec1c87`**
+(W-CS1-N). (2) C-S2 → `minimal/skeleton.jsonld` **`f5fad34d`** (W-CS2-N). (3) C-S3 with the inventory → one batch,
+`minimal/prompt.txt` **`fdadaf05`**, round **1** (W-CS3-N). (4) *Relay:* the paste is `minimal/proposal-pasted.txt` **`029144be`**.
+(5) C-S4 on (skeleton, prompt, paste) → `minimal/check-report.jsonld` **`138c2378`**, `status: validated` (W-CS4-N).
+(6) C-S6 with decisions *accept ×3* by "Aaron Damiano" → `minimal/sdd.jsonld` **`8a510f09`** (`acceptance.at` masked)
 (W-CS6-N). **Whole-journey outcome:** an SDD whose 3 mappings each carry their source element, its item hash, and
 the prompt, proposal and report hashes of steps 3–5.
 
-**J-S2: repair.** Chain example **W-JS2**: steps (1)–(3) of W-JS1. (4) The paste is `minimal/bad-proposal.txt` **`cc37d3fa`**.
-(5) C-S4 → `minimal/bad-check-report.jsonld` **`87b5be26`**: `rejected`, round 1, exactly E-CHK-MISSING
+**J-S2: repair.** Chain example **W-JS2**: steps (1)–(3) of W-JS1. (4) The paste is `minimal/bad-proposal.txt` **`34fc2c8d`**.
+(5) C-S4 → `minimal/bad-check-report.jsonld` **`656ade88`**: `rejected`, round 1, exactly E-CHK-MISSING
 (`at:Organization/Cost Center`) then E-CHK-CATEGORY (`at:Organization/Name`), in R-S20 order (W-CS4-Δ1). (6) C-S5 on that report and
-its prompt → `minimal/repair-prompt.txt` **`7ff61a46`**, round **2**, the same 3 DATA lines plus an ERRORS block holding
+its prompt → `minimal/repair-prompt.txt` **`b9b26c08`**, round **2**, the same 3 DATA lines plus an ERRORS block holding
 those 2 errors (W-CS5-N). (7) The relay returns the complete corrected set, `minimal/proposal-pasted.txt`. (8) C-S4 on
-(skeleton, repair prompt, paste) → `minimal/check-report-round2.jsonld` **`3d61ba4c`**, validated, round 2. (9) C-S6 →
-`minimal/sdd-round2.jsonld` **`1e86807a`**. Outcome: identical to W-JS1's SDD except, in every mapping's `provenance`,
+(skeleton, repair prompt, paste) → `minimal/check-report-round2.jsonld` **`5957db3a`**, validated, round 2. (9) C-S6 →
+`minimal/sdd-round2.jsonld` **`5e59b2bf`**. Outcome: identical to W-JS1's SDD except, in every mapping's `provenance`,
 `round` (2), `promptSha256` and `checkReportSha256`. `proposalSha256` is the same (the same paste). The round-1
 failure leaves no trace in the mappings.
 
 **J-S3: schema changed.** Chain example **W-JS3**: (1) inputs: **`minimal/sdd.jsonld`** (W-JS1) and
 `minimal-organization-v2.json`, where Cost Center's description reads "Finance code". (2) C-S7 →
-`minimal/inventory-v2.jsonld` **`0ea0045b`** and `minimal/rerun-plan.jsonld` **`ead15b2e`**: unchanged
+`minimal/inventory-v2.jsonld` **`230a9019`** and `minimal/rerun-plan.jsonld` **`c5cd1890`**: unchanged
 `["at:Organization/Name", "ot:Organization"]`, changed `["at:Organization/Cost Center"]`, added `[]`, removed `[]`
 (W-CS7-N). (3) C-S2 → `minimal/skeleton-v2.jsonld`. (4) The person forms `minimal/keys-rerun.json` from the plan's `changed` ∪
 `added` (sorted): `["at:Organization/Cost Center"]`. C-S3 with skeleton₂, inventory₂ and `--keys keys-rerun.json` →
@@ -81,7 +81,7 @@ accept, reject* (the reject on `at:Organization/Cost Center`) → `minimal/sdd-p
 → `minimal/sdd-j4.jsonld`: `open: []`, and the 2 earlier mappings byte-identical to `minimal/sdd-partial.jsonld`'s.
 
 **J-S5: a dictionary from a contract, then a new extract (v0.8).** Chain example **W-JS5** (files issued at N-2,
-§11 *Pending issue*): (1) C-S1 on `fixtures/nsc/teams.contract.json` (NSC-GEN's synthetic worked example, vendored
+§11 *Issued at N-2*): (1) C-S1 on `fixtures/nsc/teams.contract.json` (NSC-GEN's synthetic worked example, vendored
 with its hash) → `nsc/inventory.jsonld` (W-CS1-N2). (2) C-S2 → `nsc/skeleton.jsonld` (W-CS2-Δ4). (3) C-S3 → one batch,
 `nsc/prompt.txt`, round 1 (W-CS3-Δ8). (4) *Relay:* `nsc/proposal-pasted.txt`. (5) C-S4 → `nsc/check-report.jsonld`,
 validated. (6) C-S6, every slot accepted by "Aaron Damiano" → `nsc/sdd.jsonld`, `sddVersion` 3, with the `entities`
@@ -132,16 +132,16 @@ no option names it.
 - **W-CS1-Δ13 (one factor: one type under two containers, Decision C):** `invalid/two-containers.json` (`Hard Drive` mapped at `servers.disks` and at `laptops.drives`) → exit 1; `errors` = exactly `[{"code": "E-SRC-KEY-COLLISION", "key": "ct:ot:Hard Drive"}]`; `objectTypes` and `attributes` empty (R-S2, R-S3).
 - **NSC input (v0.8; files issued at N-2, counts confirmed by the reference generator):**
 - **W-CS1-N2:** `fixtures/nsc/teams.contract.json` → exit 0, → `nsc/inventory.jsonld`: `source.format` `nsc/1.0`, `readiness` `ready`; one type slot `ent:#` whose `collections` is one entry (`rows`, `*`, artifact `teams.csv`); 4 attribute slots, datatypes `xsd:integer` then `xsd:string` ×3 (R-S28); `flags` = exactly FL-MULTILINE `att:#/App%20Codes` (count 2), FL-NO-LABEL `ent:#`, FL-NSC-FINDING `ent:#` (`NSC-A05`), in R-S19 order.
-- **W-CS1-Δ14 (one factor: a JSON source with nesting):** `fixtures/nsc/jira-search.contract.json` → exit 0; 1 type slot, 5 attribute slots; the attribute `fields.components` (kind `object`) has datatype `null` and FL-OPAQUE-VALUE; one FL-OMITTED (`key: null`) lists `#/startAt`, `#/total`, `#/issues/[]/fields/resolution`.
-- **W-CS1-Δ15 (one factor: an invalid contract):** `fixtures/nsc/invalid/repeated-id.contract.json` (one attribute id used twice) → exit 1; `objectTypes` and `attributes` empty; `errors` = exactly one E-SRC-NSC-INVALID whose `nscCode` is `NSC-R01` (R-S25).
-- **W-CS1-Δ16 (one factor: references):** `fixtures/nsc/two-entities.contract.json` (two entities; one `referenced` and one `contained` reference attribute) → exit 0; exactly 1 `reference` slot and 1 `containment` slot, each keyed by its attribute id; FL-CONTAINMENT on the containment slot (R-S26).
-- **W-CS1-Δ17 (one factor: several collections):** `fixtures/nsc/two-collections.contract.json` (one entity targeted by two collections) → exit 0; the type's `collections` lists both, in collection-id order (R-S26).
-- **W-CS1-Δ18 (one factor: no source artifact):** `fixtures/nsc/no-artifacts.contract.json` → exit 0; every collection's `artifact` is `null`; `readiness` `blocked`; FL-NSC-FINDING `NSC-X04` (R-S25, R-S26).
-- **W-CS1-Δ19 (one factor: optional provenance absent):** `fixtures/nsc/no-digest.contract.json` (no `provenance.contractSha256`, no `generatorVersion`) → exit 0; `source.contractSha256` = the validator report's `computedSha256`; `source.generatorVersion` `null`; FL-NSC-FINDING `NSC-A01` (R-S25).
+- **W-CS1-Δ14 (one factor: a JSON source with nesting):** `fixtures/nsc/jira-search.contract.json` → exit 0, → `nsc/inventory-jira-search.jsonld`; 1 type slot, 5 attribute slots; the attribute `fields.components` (kind `object`) has datatype `null` and FL-OPAQUE-VALUE; one FL-OMITTED (`key: null`) lists `#/startAt`, `#/total`, `#/issues/[]/fields/resolution`.
+- **W-CS1-Δ15 (one factor: an invalid contract):** `fixtures/nsc/invalid/repeated-id.contract.json` (one attribute id used twice) → exit 1, → `nsc/inventory-repeated-id.jsonld`; `objectTypes` and `attributes` empty; `errors` = exactly one E-SRC-NSC-INVALID whose `nscCode` is `NSC-R01` (R-S25).
+- **W-CS1-Δ16 (one factor: references):** `fixtures/nsc/two-entities.contract.json` (two entities; one `referenced` and one `contained` reference attribute) → exit 0, → `nsc/inventory-two-entities.jsonld`; exactly 1 `reference` slot and 1 `containment` slot, each keyed by its attribute id; FL-CONTAINMENT on the containment slot (R-S26).
+- **W-CS1-Δ17 (one factor: several collections):** `fixtures/nsc/two-collections.contract.json` (one entity targeted by two collections) → exit 0, → `nsc/inventory-two-collections.jsonld`; the type's `collections` lists both, in collection-id order (R-S26).
+- **W-CS1-Δ18 (one factor: no source artifact):** `fixtures/nsc/no-artifacts.contract.json` → exit 0, → `nsc/inventory-no-artifacts.jsonld`; every collection's `artifact` is `null`; `readiness` `blocked`; FL-NSC-FINDING `NSC-X04` (R-S25, R-S26).
+- **W-CS1-Δ19 (one factor: optional provenance absent):** `fixtures/nsc/no-digest.contract.json` (no `provenance.contractSha256`, no `generatorVersion`) → exit 0, → `nsc/inventory-no-digest.jsonld`; `source.contractSha256` = the validator report's `computedSha256`; `source.generatorVersion` `null`; FL-NSC-FINDING `NSC-A01` (R-S25).
 - **W-CS1-Δ20 (one factor: Jira keys under the v0.8 schemas):** `synthetic-it-assets.json` → exit 0; the inventory validates against `inventory-v2`, and every one of its 52 keys, the 26 with a space included, passes the Jira key rule (R-S27). The key set equals `full/inventory.jsonld`'s.
 - **W-CS1-Δ21 (one factor: neither format):** a JSON document that is neither a Jira Assets import schema nor has `kind` `normalized-source-contract` (for example `{"kind": "something-else"}`) → exit 2, `{"code": "E-USAGE"}`, nothing written (R-S25).
-- **W-CS1-Δ22 (one factor: a repeated member; the original bytes are validated):** `fixtures/nsc/invalid/duplicate-member.contract.json` (`teams.contract.json`'s bytes with the entity's `name` member written twice, first `"name": "Teams (draft)"` and then the original, so that `JSON.parse` of the file yields exactly `teams.contract.json`'s value, which the validator, given that parsed value, admits as valid and ready) → exit 1; `objectTypes` and `attributes` empty; `errors` = exactly one E-SRC-NSC-INVALID with `nscCode` `NSC-S00`, `class` `validity`, `path` `""` and the pinned validator's message `Duplicate member name in a JSON object.` (R-S25). An implementation that parses before validating fails this witness.
-- **W-CS1-Δ23 (one factor: malformed producer-extension members):** `fixtures/nsc/bad-extension.contract.json` (`teams.contract.json` with `extensions["nsc-gen:generation"].omitted` = `42` and `.multiline` = `"bad"`, its `provenance.contractSha256` recomputed; the validator does not assess extension contents and admits it) → exit 0; `readiness` `ready`; the slots and every `itemSha256` equal W-CS1-N2's; `flags` = W-CS1-N2's without FL-MULTILINE, plus exactly one FL-EXTENSION-IGNORED with `paths` `["/extensions/nsc-gen:generation/multiline", "/extensions/nsc-gen:generation/omitted"]`, in R-S19 order. The contract stays reviewable: C-S2 on this inventory → exit 0, a skeleton equal to `nsc/skeleton.jsonld` but for `inventorySha256`, and C-S3 → DATA lines equal to `nsc/prompt.txt`'s (R-S30).
+- **W-CS1-Δ22 (one factor: a repeated member; the original bytes are validated):** `fixtures/nsc/invalid/duplicate-member.contract.json` (`teams.contract.json`'s bytes with the entity's `name` member written twice, first `"name": "Teams (draft)"` and then the original, so that `JSON.parse` of the file yields exactly `teams.contract.json`'s value, which the validator, given that parsed value, admits as valid and ready) → exit 1, → `nsc/inventory-duplicate-member.jsonld`; `objectTypes` and `attributes` empty; `errors` = exactly one E-SRC-NSC-INVALID with `nscCode` `NSC-S00`, `class` `validity`, `path` `""` and the pinned validator's message `Duplicate member name in a JSON object.` (R-S25). An implementation that parses before validating fails this witness.
+- **W-CS1-Δ23 (one factor: malformed producer-extension members):** `fixtures/nsc/bad-extension.contract.json` (`teams.contract.json` with `extensions["nsc-gen:generation"].omitted` = `42` and `.multiline` = `"bad"`, its `provenance.contractSha256` recomputed; the validator does not assess extension contents and admits it) → exit 0, → `nsc/inventory-bad-extension.jsonld`; `readiness` `ready`; the slots and every `itemSha256` equal W-CS1-N2's; `flags` = W-CS1-N2's without FL-MULTILINE, plus exactly one FL-EXTENSION-IGNORED with `paths` `["/extensions/nsc-gen:generation/multiline", "/extensions/nsc-gen:generation/omitted"]`, in R-S19 order. The contract stays reviewable: C-S2 on this inventory → exit 0, a skeleton equal to `nsc/skeleton.jsonld` but for `inventorySha256`, and C-S3 → DATA lines equal to `nsc/prompt.txt`'s (R-S30).
 - Determinism note: fully deterministic. No masks. For NSC input the inventory also depends on the vendored validator's build (R-S25), which is pinned.
 
 **C-S2: skeleton.** Inventory → Skeleton: one slot per decision, meaning fields `null`, value fields pre-filled by R-S9.
@@ -222,12 +222,12 @@ no option names it.
 - **W-CS7-Δ5 (one factor: a type's own item changes, v0.7):** `synthetic-it-assets-v2.json` (the full fixture with the Server type's description revised) + `full/sdd.jsonld` → exit 0, → `full/inventory-v2.jsonld` and `full/rerun-plan-type-changed.jsonld`: `changed` = exactly `["at:Server/Hostname", "at:Server/IP Address", "at:Server/Maintenance Window Start", "at:Server/Ports~1Protocols", "at:Server/Rack Position", "ct:ot:Blade Server", "ct:ot:Hard Drive", "ot:Server"]` (the type by R1, its attributes by R4, and the containments it is the container of by R3), the other 44 `unchanged`, `added`, `removed` and `flags` empty.
 - **W-CS7-Δ6 (one factor: a carried mapping fails the current checks, v0.7):** `minimal-organization.json` + `minimal/sdd-recheck-previous.jsonld` (`minimal/sdd.jsonld` with the Name mapping's `iceClass` replaced by `cco:ont00001180`, Organization, which is not information content) → exit 0, → `minimal/inventory.jsonld` and `minimal/rerun-plan-recheck.jsonld`: `unchanged` = `["at:Organization/Cost Center", "ot:Organization"]`, `changed` = `["at:Organization/Name"]` (R6), `added` and `removed` empty.
 - **NSC input (v0.8; files issued at N-2):**
-- **W-CS7-Δ7 (one factor: a new extract of the same source):** `fixtures/nsc/teams-v2.contract.json` (W-JS5: only evidence counts, `provenance.generatedAt`, the artifact's `name` and `sha256` changed; the same `contractId`) + `nsc/sdd.jsonld` → exit 0, → `nsc/rerun-plan-extract.jsonld`: every key `unchanged`; `changed`, `added`, `removed` and `flags` empty (R-S31).
-- **W-CS7-Δ8 (one factor: another source):** the W-CS7-Δ7 contract with another `contractId` + `nsc/sdd.jsonld` → exit 0; `unchanged` empty, every matched key `changed`; `flags` = exactly `[{"code": "FL-SOURCE-CHANGED", "key": null, "previous": "<the SDD's contractId>", "current": "<the new one>"}]` (R-S32).
+- **W-CS7-Δ7 (one factor: a new extract of the same source):** `fixtures/nsc/teams-v2.contract.json` (W-JS5: only evidence counts, `provenance.generatedAt`, the artifact's `name` and `sha256` changed; the same `contractId`) + `nsc/sdd.jsonld` → exit 0, → `nsc/inventory-v2.jsonld` and `nsc/rerun-plan-extract.jsonld`: every key `unchanged`; `changed`, `added`, `removed` and `flags` empty (R-S31).
+- **W-CS7-Δ8 (one factor: another source):** `fixtures/nsc/teams-v2-other-source.contract.json` (the W-CS7-Δ7 contract with another `contractId`) + `nsc/sdd.jsonld` → exit 0, → `nsc/rerun-plan-source.jsonld`; `unchanged` empty, every matched key `changed`; `flags` = exactly `[{"code": "FL-SOURCE-CHANGED", "key": null, "previous": "<the SDD's contractId>", "current": "<the new one>"}]` (R-S32).
 - **W-CS7-Δ9 (one factor: a change of input format):** `fixtures/nsc/teams.contract.json` + `minimal/sdd.jsonld` (made from Jira input) → exit 2, `{"code": "E-USAGE"}`, nothing written (R-S17, R5).
-- **W-CS7-Δ10 (one factor: an attribute moves between entities):** `fixtures/nsc/two-entities-moved.contract.json` (W-CS1-Δ16's contract with one attribute moved to the other entity under the same id) + the SDD accepting every slot of W-CS1-Δ16's contract → that attribute `changed`; both types and every other item `unchanged` (R-S31: `owner` is projected).
-- **W-CS7-Δ11 (one factor: member order):** `fixtures/nsc/teams-reordered.contract.json` (`teams.contract.json` with every object's members in reverse order) + `nsc/sdd.jsonld` → every key `unchanged`; `flags` empty (R-S31, JCS).
-- **W-CS7-Δ12 (one factor: identity only):** `fixtures/nsc/teams-direct-key.contract.json` (the entity's `identity.strategy` changed from `provisional` to `direct`, nothing else) + `nsc/sdd.jsonld` → every key `unchanged`; `flags` = exactly one FL-IDENTITY-CHANGED on `ent:#` with `previous` and `current` (R-S33). C-S6 on the next act writes the new snapshot.
+- **W-CS7-Δ10 (one factor: an attribute moves between entities):** `fixtures/nsc/two-entities-moved.contract.json` (W-CS1-Δ16's contract with one attribute moved to the other entity under the same id) + `nsc/sdd-two-entities.jsonld` (every slot of W-CS1-Δ16's contract accepted, through `nsc/skeleton-two-entities.jsonld`, `nsc/prompt-two-entities.txt`, `nsc/proposal-two-entities.txt` and `nsc/check-report-two-entities.jsonld`) → `nsc/rerun-plan-moved.jsonld`: that attribute `changed`; both types and every other item `unchanged` (R-S31: `owner` is projected).
+- **W-CS7-Δ11 (one factor: member order):** `fixtures/nsc/teams-reordered.contract.json` (`teams.contract.json` with every object's members in reverse order) + `nsc/sdd.jsonld` → `nsc/rerun-plan-reordered.jsonld`: every key `unchanged`; `flags` empty (R-S31, JCS).
+- **W-CS7-Δ12 (one factor: identity only):** `fixtures/nsc/teams-identity-only.contract.json` (the entity's `identity` changed from `provisional` to `observation` with the `algorithm` `sha256` that `observation` requires, nothing else; *N-2 correction:* `direct`, as first written, is refused by the validator, NSC-R09, because a `direct` component must have cardinality 1..1 and Team ID's is 0..1) + `nsc/sdd.jsonld` → `nsc/rerun-plan-identity.jsonld`: every key `unchanged`; `flags` = exactly one FL-IDENTITY-CHANGED on `ent:#` with `previous` and `current` (R-S33). C-S6 on the next act writes the new snapshot.
 - **W-CS7-Δ13 (one factor: a repeated member on rerun):** `fixtures/nsc/invalid/duplicate-member.contract.json` + `nsc/sdd.jsonld` → exit 1; `inventory.jsonld` carries exactly W-CS1-Δ22's `errors`; no `rerun-plan.jsonld` is written (R-S25, R-S3).
 - Determinism note: fully deterministic.
 
@@ -315,21 +315,21 @@ Full hashes of every file named here are in the §11 registry.
 
 | Seam | Producer → Consumer | Contract | Crossing example (literal) | Status |
 |---|---|---|---|---|
-| S-S1 | parse → skeleton, prompt, repair, accept | Inventory | `minimal/inventory.jsonld` (`902ab965`) | filled |
-| S-S2 | skeleton → prompt, check, repair, accept | Skeleton | `minimal/skeleton.jsonld` (`07eb4b7d`) | filled |
+| S-S1 | parse → skeleton, prompt, repair, accept | Inventory | `minimal/inventory.jsonld` (`49ec1c87`) | filled |
+| S-S2 | skeleton → prompt, check, repair, accept | Skeleton | `minimal/skeleton.jsonld` (`f5fad34d`) | filled |
 | S-S3 | terms → prompt, check | term list | `ontology/term-list.json`, `terms_sha256` `a9e01756` | filled |
-| S-S4 | check → repair | rejected CheckReport | `minimal/bad-check-report.jsonld` (`87b5be26`) | filled |
-| S-S5 | check → accept | validated CheckReport | `minimal/check-report.jsonld` (`f3d22d7f`) | filled |
-| S-S6 | rerun → the person (forms the `--keys` list) and accept (`--previous` merge, R-S17) | RerunPlan | `minimal/rerun-plan.jsonld` (`ead15b2e`) | filled |
-| S-S7 | accept → rerun; → consumers | SemanticDataDictionary | `minimal/sdd.jsonld` (`af4f8a78`) | filled |
+| S-S4 | check → repair | rejected CheckReport | `minimal/bad-check-report.jsonld` (`656ade88`) | filled |
+| S-S5 | check → accept | validated CheckReport | `minimal/check-report.jsonld` (`138c2378`) | filled |
+| S-S6 | rerun → the person (forms the `--keys` list) and accept (`--previous` merge, R-S17) | RerunPlan | `minimal/rerun-plan.jsonld` (`c5cd1890`) | filled |
+| S-S7 | accept → rerun; → consumers | SemanticDataDictionary | `minimal/sdd.jsonld` (`8a510f09`) | filled |
 | S-S8 | prompt → person, check | PromptSet | `minimal/prompt-set.jsonld` | filled |
-| S-S9 *(v0.8)* | vendored NSC validator → parse | ValidationReport (NSC-VAL §6.1) | `fixtures/nsc/teams.contract.json` → its report (`valid`, `levelReached` 2, `readiness` `ready`) → `nsc/inventory.jsonld` | open until N-2 |
-| **S-O1** *(cross-document, mirrored in SDD-operator §8)* | SDD C-S3/C-S5 → copy control → clipboard | prompt bytes | `minimal/prompt.txt` → clipboard bytes with sha256 `8b6516fc` | filled |
-| **S-O2** | paste box → SDD C-S4 | pasted bytes | `minimal/proposal-pasted.txt` → C-S4 input with sha256 `06d648cb` | filled |
+| S-S9 *(v0.8)* | vendored NSC validator → parse | ValidationReport (NSC-VAL §6.1) | `fixtures/nsc/teams.contract.json` → its report (`valid`, `levelReached` 2, `readiness` `ready`) → `nsc/inventory.jsonld` (`786f4efb`) | filled |
+| **S-O1** *(cross-document, mirrored in SDD-operator §8)* | SDD C-S3/C-S5 → copy control → clipboard | prompt bytes | `minimal/prompt.txt` → clipboard bytes with sha256 `fdadaf05` | filled |
+| **S-O2** | paste box → SDD C-S4 | pasted bytes | `minimal/proposal-pasted.txt` → C-S4 input with sha256 `029144be` | filled |
 | **S-O3** | CV-O2 → SDD C-S6 | decisions | `{"by": "Aaron Damiano", "decisions": [{"key": "ot:Organization", "decision": "accept"}, {"key": "at:Organization/Name", "decision": "accept"}, {"key": "at:Organization/Cost Center", "decision": "accept"}], "nullEquivalents": {}}` | filled |
-| **S-O4** | SDD C-S4 → rows | CheckReport | `minimal/bad-check-report.jsonld` (`87b5be26`) → the 2 rows of W-PRO5-N | filled |
-| **S-O5** | SDD C-S1 → summary line | Inventory | `minimal/inventory.jsonld` (`902ab965`) → `1 object type · 2 attributes · 0 references · 0 flags` | filled |
-| **S-O6** | SDD C-S6 → download | SemanticDataDictionary | `minimal/sdd.jsonld` (`af4f8a78`) → downloaded bytes, equal except `acceptance.at` | filled |
+| **S-O4** | SDD C-S4 → rows | CheckReport | `minimal/bad-check-report.jsonld` (`656ade88`) → the 2 rows of W-PRO5-N | filled |
+| **S-O5** | SDD C-S1 → summary line | Inventory | `minimal/inventory.jsonld` (`49ec1c87`) → `1 object type · 2 attributes · 0 references · 0 flags` | filled |
+| **S-O6** | SDD C-S6 → download | SemanticDataDictionary | `minimal/sdd.jsonld` (`8a510f09`) → downloaded bytes, equal except `acceptance.at` | filled |
 
 ## SDD §7: Invariants & properties
 
@@ -422,72 +422,118 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/jira-assets/synthetic-it-assets-externalids.json` | 1 | `b6692a952b16c198499c4268938636dcf80f01a8956b66b7b000351e1d59c750` | W-CS1-Δ5, W-CS7-Δ2 |
 | `fixtures/jira-assets/synthetic-it-assets-v2.json` | 7 | `a41188a0df5a440f08630b6ae7062f659945a31a9e9b9831f1ef1d4d7e553209` | W-CS7-Δ5 |
 | `fixtures/jira-assets/synthetic-it-assets.json` | 1 | `2794d08cdf3a87d72151d4c8dc84ac999291010bf04ccc5ca8d22ad736b4eded` | E-S1, E-S3, W-CS1-Δ6, W-CS1-Δ20 |
-| `fixtures/witnesses/full/check-report-batch2.jsonld` | 5 | `039cdd6a44481d92347be48ca45c5c10ede709b9544d9af633df39f089e133b6` | W-CS4-Δ16 |
-| `fixtures/witnesses/full/check-report-range.jsonld` | 5 | `0a6d61a75d0f1f61fd3f4390da0f3d8e101ca013f86f3d8497f24466d97a9bc4` | W-CS4-Δ5 |
-| `fixtures/witnesses/full/check-report-valid.jsonld` | 5 | `d4d76f6daf20a265adfe437419c4ec1e6359de9c856af16c36aa208b2332c3f8` | W-CS4-Δ15 |
-| `fixtures/witnesses/full/inventory-externalids.jsonld` | 4 | `1fe97aa53077bf383800857870731c817df7d806ffa582859217b9d06016d2e0` | W-CS7-Δ2 |
-| `fixtures/witnesses/full/inventory-v2.jsonld` | 7 | `bbbbd8996542b665bbbbc08aa2d92b03c369a2209c294005a8126b7ab3959c4f` | W-CS7-Δ5 |
-| `fixtures/witnesses/full/inventory.jsonld` | 4 | `1db35f4f744fece9e4c018982b182cef3deaf5a7eaeb0274936ac95d16058fd8` | R-S19, W-CS1-Δ6, W-CS1-Δ20 |
-| `fixtures/witnesses/full/prompt-1-of-2.txt` | 5 | `1ae0891c36170156d2eee207419c39202136e168a1b6a11a67550e9a8e61a0ea` | W-CS3-Δ2, W-PRO6-Δ1 |
-| `fixtures/witnesses/full/prompt-2-of-2.txt` | 5 | `461be4e34ee94011c6889b546f35628bf8b2e700e9f3286ac6967d71d45cab35` | W-CS3-Δ2, W-CS4-Δ16, W-PRO6-Δ1 |
-| `fixtures/witnesses/full/prompt.txt` | 5 | `afa7aa601374fc7be9b411f44713b4e61b76e03550027a0d39f0c887ceb7f801` | W-CS4-Δ5, W-CS4-Δ15 |
-| `fixtures/witnesses/full/proposal-batch2.txt` | 5 | `d3edfea3ea23878a2d385f9150a1e601d306dde6cb9cb20e173c6a09841ec7cf` | W-CS4-Δ16 |
-| `fixtures/witnesses/full/proposal-range.txt` | 5 | `48e6a87a58524462018106bef4daa0774dc21ce7c001df81e508e3a712cd6746` | W-CS4-Δ5 |
-| `fixtures/witnesses/full/proposal-valid.txt` | 5 | `7b4b05f4f928da115bb3732f9bd339033ffda6199852d911e5321635791f81c2` | W-CS4-Δ15 |
-| `fixtures/witnesses/full/rerun-plan-switch.jsonld` | 6 | `e597128643c318b38f2580e0c52b896c7ac4519e1cfbffa3b43bd4ad8e9abd86` | W-CS7-Δ2 |
-| `fixtures/witnesses/full/rerun-plan-type-changed.jsonld` | 7 | `b490fa3d4e4efde92d4474b054b1fe90ad4cacdc7720871b9ee9d036b11f5d49` | W-CS7-Δ5 |
-| `fixtures/witnesses/full/sdd.jsonld` | 6 | `57e1478315a20680d3b4bceb70df8e4749500f503bf827ed0ade7d456fbeedc9` | W-CS7-Δ2, W-CS7-Δ5 |
-| `fixtures/witnesses/full/skeleton.jsonld` | 5 | `b407ce87e8d5aceccdf12688e4a4b8da018836206da9768599e5503eac3de29e` | W-CS1-Δ6, W-CS4-Δ5, W-CS4-Δ15 |
-| `fixtures/witnesses/hostile/inventory.jsonld` | 4 | `45287065c3675e5486cfb47e7c3efd40acde59f619a4c19ce8818bc78eac0b89` | W-CS3-Δ6 |
-| `fixtures/witnesses/hostile/placeholders-inventory.jsonld` | 4.1 | `afe3f6e3c3ff35aada713c600070bab33a66ce3a3c23d2ed337ddef45e82961b` | W-CS3-Δ7 |
-| `fixtures/witnesses/hostile/placeholders-prompt.txt` | 5 | `c9f73d5d1d3531d5d353fd3bb7268caefeb27264a00dee1d01da9cfaa5e55903` | W-CS3-Δ7 |
-| `fixtures/witnesses/hostile/placeholders-skeleton.jsonld` | 5 | `5021c53b24aa08fc1c2a1d6115a89798d2c9647d14407b44d7dd002cb0ca1699` | W-CS3-Δ7 |
-| `fixtures/witnesses/hostile/prompt.txt` | 5 | `0fb374b2f3bdc8160d6c17fc2e3fe33b3d40abf64e03eb7b1ced5144dcd88137` | W-CS3-Δ6, W-PRO6-Δ2 |
-| `fixtures/witnesses/hostile/skeleton.jsonld` | 5 | `6bf0431aa949fb9b4750104cd23c6825d21112f5ecca9c1d8b581b4a37d64440` | W-CS3-Δ6 |
-| `fixtures/witnesses/minimal/bad-check-report.jsonld` | 5 | `87b5be266c6f8da955498342a6201ae4759ba212e910f1c890484aca58e3f4f2` | S-O4, S-S4, W-CS4-Δ1, W-CS5-N, W-JS2 |
-| `fixtures/witnesses/minimal/bad-proposal.txt` | 5 | `cc37d3fab922f1959f4dfc6780d844fc8a6d9d6ac5db5287bbd02230122f3d87` | W-CS4-Δ1, W-JO2, W-JS2, W-PRO3-N |
-| `fixtures/witnesses/minimal/check-report-null.jsonld` | 5 | `b3701db4d777694f90e7f85980fb3fb7954ce2a304df21dd4dd506ddf4941b3d` | W-CS4-Δ19 |
-| `fixtures/witnesses/minimal/check-report-open.jsonld` | 5 | `c10ba5357d95b3c76587448e0fdc4412b20cd15d7a8acd492819ce9e2dd77bed` | W-JS4 |
-| `fixtures/witnesses/minimal/check-report-rerun.jsonld` | 5 | `259f9999d71ed4fb945cce3523185a9cf2e3022c361d0fe5ca2be6a0dd5f9cc0` | W-JS3 |
-| `fixtures/witnesses/minimal/check-report-round2.jsonld` | 5 | `3d61ba4cd11754034e01fc3e8fe8264611ea76f0de138c9fc39071c4e2b48475` | W-CS6-Δ9, W-JS2 |
-| `fixtures/witnesses/minimal/check-report.jsonld` | 5 | `f3d22d7f8bc7d2bcf23adba23ebd515f349d4bfc3504b11d0af002c928504233` | S-S5, W-CS4-N, W-CS6-Δ9, W-JS1 |
-| `fixtures/witnesses/minimal/inventory-v2.jsonld` | 2 | `0ea0045b7131f75356dafb2759250e97edeeab52cfec7ba67b6a2be9f6e47613` | W-CS7-N, W-CS7-Δ3, W-JS3 |
-| `fixtures/witnesses/minimal/inventory-v3.jsonld` | 4 | `58ae56066dc8132857d7e62093c6df0c2f05b1c25becdd2dd49a80bd48b20343` | W-CS7-Δ1 |
-| `fixtures/witnesses/minimal/inventory.jsonld` | 1 | `902ab965e1d220a172944d758f2cf3931e8541a8e1c3000a3d82b13487e630ed` | S-O5, S-S1, W-CS1-N, W-CS2-N, W-CS3-N, W-CS6-Δ15, W-CS7-Δ6, W-JS1 |
+| `fixtures/nsc/bad-extension.contract.json` | 8 | `3f4e5307eda80adcca76e8668dd562c1e3d0f567106d0ea3ffd30e8d14b73105` | W-CS1-Δ23 |
+| `fixtures/nsc/enum-and-lookup.contract.json` | 8 | `903fcefcf72184e5b3c22d865f746546ac406b411ce31782208771de4a43d583` | W-CS3-Δ8 |
+| `fixtures/nsc/invalid/duplicate-member.contract.json` | 8 | `ea9952549784f98885e463f498f00f1c6507c0ea35c4cf852941da0e7d3b4101` | W-CS1-Δ22, W-CS7-Δ13 |
+| `fixtures/nsc/invalid/repeated-id.contract.json` | 8 | `1a5add1f890ea38845ea4634c79bf5ab7fcbaff7a47c083739bcb112ff1d7949` | W-CS1-Δ15, W-PRO7-Δ1 |
+| `fixtures/nsc/jira-search.contract.json` | 8 | `e00d935671ea99fcf343fae3a08debcbd83fb5e6e58a04e5b6775ffa7b0009fc` | SDD §11, W-CS1-Δ14 |
+| `fixtures/nsc/no-artifacts.contract.json` | 8 | `814e07a925c7797eef6f1dc52e0112b461db348b7585f3711e96c0020613b29a` | W-CS1-Δ18, W-PRO7-N |
+| `fixtures/nsc/no-digest.contract.json` | 8 | `4d7aaf3df8c9bcdc1a4c16bd1eaaff0aa9c344bd0d288f3ee42ffd22ade946b6` | W-CS1-Δ19 |
+| `fixtures/nsc/teams-identity-only.contract.json` | 8 | `52a9a3ad6663d6cdfda136b9f23196ddd6d4561ca1ec1c8c4116cdd51b1e9e11` | W-CS7-Δ12 |
+| `fixtures/nsc/teams-reordered.contract.json` | 8 | `31b4a067605f1d70401b6f6b641f5b2eb5edae603d218f6db8f8bc613e35467c` | W-CS7-Δ11 |
+| `fixtures/nsc/teams-v2-other-source.contract.json` | 8 | `791f4f728c117a6fbe0a32e6549460df337d2746e3b8779abfa7eed7dc26b272` | W-CS7-Δ8 |
+| `fixtures/nsc/teams-v2.contract.json` | 8 | `c703dac286900b3e92806027d674ac81c5be72d6cdbeb6b50b8dbb0c019349ce` | W-CS7-Δ7, W-JS5 |
+| `fixtures/nsc/teams.contract.json` | 8 | `07f52a5411fd92302180608ca1bbbc94d998631e909b5ddf5a931643f48d0821` | SDD §3, SDD §6, SDD §11, W-CS7-Δ9, W-JS5, W-PRO7-N |
+| `fixtures/nsc/two-collections.contract.json` | 8 | `8f90d61426cca7d33454e5822a379de0db1877c3f6b7e6cacf3ea6521b45aaaa` | W-CS1-Δ17 |
+| `fixtures/nsc/two-entities-moved.contract.json` | 8 | `fa3b5cbb33ef13f2f3ca3d3b683d026911dcb0ce1580a3f8ecd825858a53dc45` | W-CS7-Δ10 |
+| `fixtures/nsc/two-entities.contract.json` | 8 | `39205632dbcf2454ad98255fc80ff37db7f4f59e246e74d62950646a944c2def` | W-CS1-Δ16 |
+| `fixtures/witnesses/full/check-report-batch2.jsonld` | 8 | `7ed442719e3d3984d652efbe7c2ba989f36d86e27e5b4e0f4e32884d431364b1` | W-CS4-Δ16 |
+| `fixtures/witnesses/full/check-report-range.jsonld` | 8 | `b3a3cd3560c65b4ef8af2f23239e9d68c1f2175989307059546f378db23fd28f` | W-CS4-Δ5 |
+| `fixtures/witnesses/full/check-report-valid.jsonld` | 8 | `5325cac7b6e0ca1d21acbc6143eeedb7d87f21c421b4f4a33747202f2b65f4b4` | W-CS4-Δ15 |
+| `fixtures/witnesses/full/inventory-externalids.jsonld` | 8 | `301af13919f9923c8e4e4aa55683a8d1ea08db598c480d13df3fac9dedf0cf76` | W-CS7-Δ2 |
+| `fixtures/witnesses/full/inventory-v2.jsonld` | 8 | `e2d21f2518d9ce9d92e4e6c36b1d8096c282929f4441f72cd3dc1f3b6f4e5ada` | W-CS7-Δ5 |
+| `fixtures/witnesses/full/inventory.jsonld` | 8 | `bf299f40fad25fd88301b2218a74f31fd9ecb28818455e764c0a047478a51031` | R-S19, W-CS1-Δ6, W-CS1-Δ20 |
+| `fixtures/witnesses/full/prompt-1-of-2.txt` | 8 | `2b2a6c0f91f86cbe359b7584d64452a26ffc7be28160e6de16a408e0c8867366` | W-CS3-Δ2, W-PRO6-Δ1 |
+| `fixtures/witnesses/full/prompt-2-of-2.txt` | 8 | `d03c81d455493bd1537599f4a4f3bdef0219015baf3270c35fb5efcac91737ef` | W-CS3-Δ2, W-CS4-Δ16, W-PRO6-Δ1 |
+| `fixtures/witnesses/full/prompt.txt` | 8 | `b7fdaab2f2f0b34156236388b4b246b6b7d77a20707c048bbb483ec544d58f0e` | W-CS4-Δ5, W-CS4-Δ15 |
+| `fixtures/witnesses/full/proposal-batch2.txt` | 8 | `ab1b6d536ff1ff59adc98114518de5820cfee2612210d199ff5ca5273bb989c9` | W-CS4-Δ16 |
+| `fixtures/witnesses/full/proposal-range.txt` | 8 | `995c763c08dcb7dd63da643d28cbe94a413fda762137c1da7e1698ad474ce5ee` | W-CS4-Δ5 |
+| `fixtures/witnesses/full/proposal-valid.txt` | 8 | `3c151d36038a3481dd13cb6102bb69170b490524dafbc7b4b977a641c5a5c55a` | W-CS4-Δ15 |
+| `fixtures/witnesses/full/rerun-plan-switch.jsonld` | 8 | `28279e7e7c7f3031742e7a99865a592a894f342eb30d220f2b5c1eb2a1e77a48` | W-CS7-Δ2 |
+| `fixtures/witnesses/full/rerun-plan-type-changed.jsonld` | 8 | `99c4c238aad7e7d0a610bebb98da1d14296f988a1632b9c1772d97ca0d81dde7` | W-CS7-Δ5 |
+| `fixtures/witnesses/full/sdd.jsonld` | 8 | `4c2db5d7a4b7a230ce372f37cf11ce1203f8023b47c39bd2d3610b03a0e2f330` | W-CS7-Δ2, W-CS7-Δ5 |
+| `fixtures/witnesses/full/skeleton.jsonld` | 8 | `29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1` | W-CS1-Δ6, W-CS4-Δ5, W-CS4-Δ15 |
+| `fixtures/witnesses/hostile/inventory.jsonld` | 8 | `fdf754d29005ffbf22b9ef21d6e851f94fd464a0b8ee2004bc907e91a6259530` | W-CS3-Δ6 |
+| `fixtures/witnesses/hostile/placeholders-inventory.jsonld` | 8 | `065424b25d8712c06861bcb641a14dc81e15a1a05396bd5e6f8accf70a1ca7f0` | W-CS3-Δ7 |
+| `fixtures/witnesses/hostile/placeholders-prompt.txt` | 8 | `77fb5a902808a5111351b564979c37e52bd8ceedb618201ae4420ae7f3c8afe6` | W-CS3-Δ7 |
+| `fixtures/witnesses/hostile/placeholders-skeleton.jsonld` | 8 | `b6eef27e92072c56b653d93bbd2d9d9fdf5a6112b5a99d5c80bc4fc66a4f6149` | W-CS3-Δ7 |
+| `fixtures/witnesses/hostile/prompt.txt` | 8 | `17caad6c0bf1ba5bd1fd9e922c0bb9ce6c72ba170e465b09ad099eae75f11a86` | W-CS3-Δ6, W-PRO6-Δ2 |
+| `fixtures/witnesses/hostile/skeleton.jsonld` | 8 | `4a99f26f3980d4e89091f48e357c2fa9ef2626457e77ff2644ea3cc9766d664d` | W-CS3-Δ6 |
+| `fixtures/witnesses/minimal/bad-check-report.jsonld` | 8 | `656ade88e2232f2b3f74ef095491a79ff6cdfdb05cbb601ecab72b6f3baaf440` | S-O4, S-S4, W-CS4-Δ1, W-CS5-N, W-JS2 |
+| `fixtures/witnesses/minimal/bad-proposal.txt` | 8 | `34fc2c8d2078b7ea9c693ac0be9edf85ebc944b34c58960f7006c274424252fd` | W-CS4-Δ1, W-JO2, W-JS2, W-PRO3-N |
+| `fixtures/witnesses/minimal/check-report-null.jsonld` | 8 | `9ba6945b1cf36c92e44f2930c29d750bcc596f180fe104568dab77fa02898537` | W-CS4-Δ19 |
+| `fixtures/witnesses/minimal/check-report-open.jsonld` | 8 | `e62336a11f53dedc2052f7be66c66edde2a93c4fc4d68983cc28117d8fb32957` | W-JS4 |
+| `fixtures/witnesses/minimal/check-report-rerun.jsonld` | 8 | `89b3e4f65ea8dc2be220c9b23be468ae1bfc7552b64ba79e468328539b9d3256` | W-JS3 |
+| `fixtures/witnesses/minimal/check-report-round2.jsonld` | 8 | `5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8` | W-CS6-Δ9, W-JS2 |
+| `fixtures/witnesses/minimal/check-report.jsonld` | 8 | `138c2378d9c67f2b86d49fd922af9b2682fdf3e5464ab37e29a3dbb462f367fc` | S-S5, W-CS4-N, W-CS6-Δ9, W-JS1 |
+| `fixtures/witnesses/minimal/inventory-v2.jsonld` | 8 | `230a90193551c13b3f07c80c171df9022e80ef513ed805af029a15dd238f6928` | W-CS7-N, W-CS7-Δ3, W-JS3 |
+| `fixtures/witnesses/minimal/inventory-v3.jsonld` | 8 | `8adad413f43ef963e60e9f522ad8c0b550674431f47ce663b8c8bdf1816b479e` | W-CS7-Δ1 |
+| `fixtures/witnesses/minimal/inventory.jsonld` | 8 | `49ec1c8785d06a1b968435de2b484f22f75ccc8dbe6ea1a3392f36b2b8ac15f6` | S-O5, S-S1, W-CS1-N, W-CS2-N, W-CS3-N, W-CS6-Δ15, W-CS7-Δ6, W-JS1 |
 | `fixtures/witnesses/minimal/keys-open.json` | 4 | `865ce456f7c0c708448fed13e267169d171d5fde96c68ea4319908f5152f69e5` | W-JS4 |
 | `fixtures/witnesses/minimal/keys-rerun.json` | 4 | `865ce456f7c0c708448fed13e267169d171d5fde96c68ea4319908f5152f69e5` | W-JS3 |
-| `fixtures/witnesses/minimal/prompt-open.txt` | 5 | `b28de544e556cf7f8df4ac33f57a7e31b38b5e34a65ca9c1fd68983586bb2f28` | W-JS4 |
-| `fixtures/witnesses/minimal/prompt-rerun.txt` | 5 | `bdda9b72ffd6925320df237b335e9f17a576687eec06087bc015fd4a7fc5ff3a` | W-JS3 |
-| `fixtures/witnesses/minimal/prompt-set.jsonld` | 5 | `02fcc9ffbd9c901cefc28516a059fb522d42dc956f4e39ada34c1d9f1db2170c` | S-S8, W-CS3-N |
-| `fixtures/witnesses/minimal/prompt.txt` | 5 | `8b6516fc33d6378ae93b622b9ec8527fea12c7cbaffc2c22ed827f2a090d6d5c` | S-O1, W-CS3-N, W-CS4-N, W-CS4-Δ19, W-CS5-N, W-JO1, W-JS1, W-PRJ-N, W-PRO6-N |
-| `fixtures/witnesses/minimal/proposal-null.txt` | 5 | `203140ac39e7f6503579f5e32b283dfa4c0630e50ec5fee8e126db3abbc4cd75` | W-CS4-Δ19, W-PRO1-Δ7 |
-| `fixtures/witnesses/minimal/proposal-open.txt` | 5 | `f3fb91ec6d5b6ee399189b356aa639c70e0f47dadd0d0b1ce02f8c50f89edcbb` | W-JS4 |
-| `fixtures/witnesses/minimal/proposal-pasted.txt` | 5 | `06d648cb1c0f63ba5d05a8eb3e7b5d68c5db872cd0689819d2f815e3d72ad5e5` | S-O2, W-CS4-N, W-JO1, W-JO2, W-JO4, W-JS1, W-JS2, W-PRO1-Δ2, W-PRO1-Δ8, W-PRO4-Δ2, W-PRO4-Δ3, W-PRO5-Δ1 |
-| `fixtures/witnesses/minimal/proposal-rerun.txt` | 5 | `416aeadc872678b06c015f74a4e10850c31032df39d42e54563efd1d521b9b25` | W-JS3, W-PRO1-Δ6 |
-| `fixtures/witnesses/minimal/repair-prompt.txt` | 5 | `7ff61a4699815602eeaa5ca58cfb125a4d59f8524009b29ef0afd58e65406b88` | W-CS5-N, W-JO2, W-JS2, W-PRO5-N |
-| `fixtures/witnesses/minimal/rerun-plan-recheck.jsonld` | 7 | `9620dd55e555b335416cf45a8779e1836186a0456dc123b54421dc5918255591` | W-CS7-Δ6 |
-| `fixtures/witnesses/minimal/rerun-plan-removed.jsonld` | 6 | `aa7826b7f08136fae8f6a91be2be25b10f05acc5072cde19271e934a89644cdd` | W-CS7-Δ1 |
-| `fixtures/witnesses/minimal/rerun-plan.jsonld` | 6 | `ead15b2e59ec5c39c6ed58a0d473406634d101aa7c2f40e5294694427ed0f3ff` | S-S6, W-CS7-N, W-JS3 |
-| `fixtures/witnesses/minimal/sdd-j4.jsonld` | 6 | `b38b6e4d5d21a2896910c58ffdfef20f899e24302c09264fc2198e509445229b` | W-JS4 |
-| `fixtures/witnesses/minimal/sdd-null.jsonld` | 6 | `42d84556bcb7d6bfd0fafbda449cbca78167d82ebb4790d14cb4501ca6d44a00` | W-CS6-Δ11, W-PRO1-Δ7 |
-| `fixtures/witnesses/minimal/sdd-partial.jsonld` | 6 | `4a57e8b60a3dfe1b79e9ac9ce95e02e49fb18e4509688d7a9cb1b980fd365068` | W-CS6-Δ2, W-JS4, W-PRO1-Δ5, W-PRO1-Δ8 |
-| `fixtures/witnesses/minimal/sdd-recheck-previous.jsonld` | 7 | `7c6d9407562f793038f51f6066ccf872c2f7599f5c3ba25a6f1412a9aafcc9b2` | W-CS7-Δ6 |
-| `fixtures/witnesses/minimal/sdd-round2.jsonld` | 6 | `1e86807a226da1d545cf545ac388acba7f298f91cf852cf4fc83df26a081b98a` | W-CS6-Δ7, W-CS6-Δ9, W-JO2, W-JS2 |
-| `fixtures/witnesses/minimal/sdd-v2.jsonld` | 6 | `7db016c19ec3c119c8ee98a5da778c0def31fa3a08896c00be84743ebeb4cd33` | W-JS3, W-PRO1-Δ6 |
-| `fixtures/witnesses/minimal/sdd.jsonld` | 6 | `af4f8a782d7c478e752955ed72887c01d7cc4b01d0feb3f0504934af058819c1` | OS-1, S-O6, S-S7, W-CS6-N, W-CS6-Δ10, W-CS6-Δ12, W-CS7-N, W-CS7-Δ1, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ6, W-CS7-Δ9, W-JO1, W-JO3, W-JS1, W-JS3, W-PRJ-N, W-PRO1-N, W-PRO1-Δ6, W-PRO2-Δ3 |
-| `fixtures/witnesses/minimal/skeleton-v2.jsonld` | 5 | `8cf448e5bc6d6d9bab2b2b1925063e12502498913b76f90d0c4506239d0b9874` | W-CS6-Δ8, W-JS3 |
-| `fixtures/witnesses/minimal/skeleton.jsonld` | 5 | `07eb4b7dc38cbd90c65556dc906545c68d98ef929e7579507d7bf69ecb81f140` | S-S2, W-CS2-N, W-CS3-N, W-CS4-Δ18, W-JS1 |
+| `fixtures/witnesses/minimal/prompt-open.txt` | 8 | `4cf5f023345475f3e165f7b614c857e600f3549b892caf0e18fa79e36a0c95c5` | W-JS4 |
+| `fixtures/witnesses/minimal/prompt-rerun.txt` | 8 | `e2e5200a6c8d966b76521cae14a37fb8e4b27e84fb9fdbe296e765d0d35003fd` | W-JS3 |
+| `fixtures/witnesses/minimal/prompt-set.jsonld` | 8 | `5a016065b1e1f95879b78a717955152db2579b3b82852438e0559d5c19d4f7e3` | S-S8, W-CS3-N |
+| `fixtures/witnesses/minimal/prompt.txt` | 8 | `fdadaf052e2d2e2d5f99ba6011296462c46ebde33de29b2ca0158a53aadea6fc` | S-O1, W-CS3-N, W-CS4-N, W-CS4-Δ19, W-CS5-N, W-JO1, W-JS1, W-PRJ-N, W-PRO6-N |
+| `fixtures/witnesses/minimal/proposal-null.txt` | 8 | `ee8c602a095b4754d8b5689502e3a68fa0832796a3c208b3a97ead4f02b351ec` | W-CS4-Δ19, W-PRO1-Δ7 |
+| `fixtures/witnesses/minimal/proposal-open.txt` | 8 | `1ce66f9f96cf8fa99416cd2f55c99939dae6cba47934785db5d1c57f0d1609b2` | W-JS4 |
+| `fixtures/witnesses/minimal/proposal-pasted.txt` | 8 | `029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4` | S-O2, W-CS4-N, W-JO1, W-JO2, W-JO4, W-JS1, W-JS2, W-PRO1-Δ2, W-PRO1-Δ8, W-PRO4-Δ2, W-PRO4-Δ3, W-PRO5-Δ1 |
+| `fixtures/witnesses/minimal/proposal-rerun.txt` | 8 | `58c338ed07fa078fac4a8a466cd9cb5794596924b2480895fa4b1b4cf13da3a3` | W-JS3, W-PRO1-Δ6 |
+| `fixtures/witnesses/minimal/repair-prompt.txt` | 8 | `b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69` | W-CS5-N, W-JO2, W-JS2, W-PRO5-N |
+| `fixtures/witnesses/minimal/rerun-plan-recheck.jsonld` | 8 | `3e3a6ca3070075938de4debd9f572c53b7147123572590db27b5221a3d55b433` | W-CS7-Δ6 |
+| `fixtures/witnesses/minimal/rerun-plan-removed.jsonld` | 8 | `3e32d43e111a4cb5144f8168b27824602a04d056953d2d9b1831e04d0a22394c` | W-CS7-Δ1 |
+| `fixtures/witnesses/minimal/rerun-plan.jsonld` | 8 | `c5cd1890142044cd14ac164ef471a34066030f06a5404d74531108212491e16e` | S-S6, W-CS7-N, W-JS3 |
+| `fixtures/witnesses/minimal/sdd-j4.jsonld` | 8 | `0198e4d8a5718d615aa4e41ef442f708aaeae2f77ab2dd19a1130ea7c62c2a86` | W-JS4 |
+| `fixtures/witnesses/minimal/sdd-null.jsonld` | 8 | `f3a5227d7e0c43d4018ad7c90754d41e36dcc37847ea52d552e0b3e80ae7dfcf` | W-CS6-Δ11, W-PRO1-Δ7 |
+| `fixtures/witnesses/minimal/sdd-partial.jsonld` | 8 | `034ce8d2baa65cdecc00b038ba285f483a927de1251598bbe83d4ae22062f088` | W-CS6-Δ2, W-JS4, W-PRO1-Δ5, W-PRO1-Δ8 |
+| `fixtures/witnesses/minimal/sdd-recheck-previous.jsonld` | 8 | `fd94b6a88ec0c41245bd5300b8e92ddc28ea825716863cf911d8eeef9b50f076` | W-CS7-Δ6 |
+| `fixtures/witnesses/minimal/sdd-round2.jsonld` | 8 | `5e59b2bfd497f6b44b56170cfc5a9372ef271602adb6b90552cd281be1322547` | W-CS6-Δ7, W-CS6-Δ9, W-JO2, W-JS2 |
+| `fixtures/witnesses/minimal/sdd-v2.jsonld` | 8 | `985d008e847583188d8144deb4facb73ae284c502e3c77fc229d0f49303876de` | W-JS3, W-PRO1-Δ6 |
+| `fixtures/witnesses/minimal/sdd.jsonld` | 8 | `8a510f0942c89da173d5684c583a753811490a96d9a837cb8871bc51d62c1da7` | OS-1, S-O6, S-S7, W-CS6-N, W-CS6-Δ10, W-CS6-Δ12, W-CS7-N, W-CS7-Δ1, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ6, W-CS7-Δ9, W-JO1, W-JO3, W-JS1, W-JS3, W-PRJ-N, W-PRO1-N, W-PRO1-Δ6, W-PRO2-Δ3 |
+| `fixtures/witnesses/minimal/skeleton-v2.jsonld` | 8 | `4c6ab4d1cacdcab12ec4fd1b0d02943927fcfc51f8e2f4b62aa93342ce5e315a` | W-CS6-Δ8, W-JS3 |
+| `fixtures/witnesses/minimal/skeleton.jsonld` | 8 | `f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77` | S-S2, W-CS2-N, W-CS3-N, W-CS4-Δ18, W-JS1 |
+| `fixtures/witnesses/nsc/check-report-two-entities.jsonld` | 8 | `ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/check-report.jsonld` | 8 | `862a254363cd6960b8eaa2d7b2388347ba3fc3aa5e0b7131601740d7c4ee6a86` | W-JS5 |
+| `fixtures/witnesses/nsc/inventory-bad-extension.jsonld` | 8 | `fe23519795574be5b019e913733ec71a7c826ee63eae8c9879189d5aca836fba` | W-CS1-Δ23 |
+| `fixtures/witnesses/nsc/inventory-duplicate-member.jsonld` | 8 | `e8276f73106cc5f17a5dbf70ea8643153c50829d849a083273438f482b3d6cf3` | W-CS1-Δ22 |
+| `fixtures/witnesses/nsc/inventory-jira-search.jsonld` | 8 | `1588c0f81e4846ce2e54a6a064e84008ab371350c665f1c6a058d0a27bd7302b` | W-CS1-Δ14 |
+| `fixtures/witnesses/nsc/inventory-no-artifacts.jsonld` | 8 | `98bfe10344d921203ef68c091cd83da2ed1d8efb1816b16cc9afa94b1d5fa6f0` | W-CS1-Δ18 |
+| `fixtures/witnesses/nsc/inventory-no-digest.jsonld` | 8 | `fc7044cdfff78b8d58e6cbb046611bbe75d67176f78f0d47f83b44fe6fee23a3` | W-CS1-Δ19 |
+| `fixtures/witnesses/nsc/inventory-repeated-id.jsonld` | 8 | `3d880ecfed990023fcc8cbe313cc7776aed342bf1dbf595f54a823d3c96b3e98` | W-CS1-Δ15 |
+| `fixtures/witnesses/nsc/inventory-two-collections.jsonld` | 8 | `30e3ccac23db37ed7792dfb66cefc7b04bef605d5393d5766bfc45834fc224f3` | W-CS1-Δ17 |
+| `fixtures/witnesses/nsc/inventory-two-entities.jsonld` | 8 | `8bd95bd0ebf0a2c29ba004faaf65193ffbe8ed8d33d9538674139ed36cb4c8f3` | W-CS1-Δ16 |
+| `fixtures/witnesses/nsc/inventory-v2.jsonld` | 8 | `86bd1c21830aa74fa4f55ae89c3bb3cd3c33e4bccaf3c35a4e8a1b2759afb429` | W-CS7-Δ7 |
+| `fixtures/witnesses/nsc/inventory.jsonld` | 8 | `786f4efbcb51e155625a385c3025007cfd7816ca24ae0d02bb6062a70b0c1dc3` | SDD §3, SDD §6, W-CS2-Δ4, W-CS3-Δ8, W-JS5 |
+| `fixtures/witnesses/nsc/prompt-two-entities.txt` | 8 | `5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/prompt.txt` | 8 | `6f26db2a6bb7c35240b756fd947afd289d127a0b6b4981713da46897f4889c4f` | W-CS1-Δ23, W-CS3-Δ8, W-JS5, W-PRO7-N |
+| `fixtures/witnesses/nsc/proposal-pasted.txt` | 8 | `e62e6c4b1d04414f2dc25f0c494b04c9270f61ace712e60802def6895d71cce3` | W-JS5 |
+| `fixtures/witnesses/nsc/proposal-two-entities.txt` | 8 | `a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/rerun-plan-extract.jsonld` | 8 | `e300470a4134c1f088fbf6a0cb063203d574fc3ad5656f956ed5687663fc64e0` | W-CS7-Δ7, W-JS5 |
+| `fixtures/witnesses/nsc/rerun-plan-identity.jsonld` | 8 | `dc4b1045c29262b0f4f22772cb3b96d6228bcc89e114dbbaf41c6a9db0e6496a` | W-CS7-Δ12 |
+| `fixtures/witnesses/nsc/rerun-plan-moved.jsonld` | 8 | `f86f928ab7164f49d635e8e778c5aefe7b672474a8244f025c8ec895c2a67744` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/rerun-plan-reordered.jsonld` | 8 | `53969f12d0dbb0cc79faa0e1c948187949c0d7729eaa3119566ad10660bd6031` | W-CS7-Δ11 |
+| `fixtures/witnesses/nsc/rerun-plan-source.jsonld` | 8 | `7544296503a2020a32fd00e9ed00db8eaeddd8bb82bf5ef08e8f74689da39d46` | W-CS7-Δ8 |
+| `fixtures/witnesses/nsc/sdd-two-entities.jsonld` | 8 | `f669fdf6d92393047e77c89c4d053e2e1a279c25338ef262e888870010b9872c` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/sdd.jsonld` | 8 | `e2f651da28b190b4ae59c2e035b4ccbd0b45ef16b808e66614be99ee49953947` | W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ11, W-CS7-Δ12, W-CS7-Δ13, W-JS5, W-PRO7-Δ2 |
+| `fixtures/witnesses/nsc/skeleton-two-entities.jsonld` | 8 | `60693188f19c6ccdba002f064be3f876f1626dfc00078478be27a1d6bc51cf73` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/skeleton.jsonld` | 8 | `464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d` | W-CS1-Δ23, W-CS2-Δ4, W-CS3-Δ8, W-JS5 |
 | `schemas/check-report-v1.schema.json` | 4.1 | `e1605720e831110077265fd20ccdf2732e0f1c152d5972ce18114b9f2377f7f9` | OS-1 |
 | `schemas/check-report-v2.schema.json` | 5 | `610865ac53f01b05b92f7ebc6105cee6ab67d2446a399a488d1a5ebb36170cca` | OS-1 |
+| `schemas/check-report-v3.schema.json` | 8 | `b5ea7f4de8f42c3a789be1aa6444c0cfed226bc22046da0cca3d9f59f7d7e288` | OS-1, SDD §11 |
 | `schemas/inventory-v1.schema.json` | 4.1 | `d99750e46f7a0ea7e5b5ec7712168cab65b2b5d972580763f87f5daf5c10b080` | OS-1 |
+| `schemas/inventory-v2.schema.json` | 8 | `64374aa3507631adc865ed65cb6c6167853d521445ba0bbc4cc9f3e7fd2c10b0` | OS-1, SDD §11 |
 | `schemas/prompt-set-v1.schema.json` | 4.1 | `6f78b0ca38274d52758ffb691369b1e32176d8eff48d5befc7ec812b65f72b45` | OS-1 |
+| `schemas/prompt-set-v2.schema.json` | 8 | `8c36ff9d8851c6c4973d92d4ed8bac5c7c7e11ebd7e5c18a4f6a71c0f8df25d8` | OS-1, SDD §11 |
 | `schemas/proposal-v1.schema.json` | 2 | `c722a5cc7ba3c04233302698f0efb42701e373ade153e0a87c628ada73f7f631` | OS-1 |
 | `schemas/proposal-v2.schema.json` | 5 | `b7f9b96e464b6b5c248fcda77d41303622d2a896d76281fb8a581a4679eb0aee` | OS-1, R-S13, SDD §11 |
 | `schemas/rerun-plan-v1.schema.json` | 4.1 | `49f3b3bf9ba6c6273061a4fe2f6583995f2b5cee9e52e30428ac4b96a6ad2119` | OS-1 |
+| `schemas/rerun-plan-v2.schema.json` | 8 | `00d049f84387f70a79964299e989796e8d8bb0c4ee9618fdd3ed6faa32e583e6` | OS-1, SDD §11 |
 | `schemas/sdd-v1.schema.json` | 4.1 | `13e207f8e20afe7c5f5174d6ea6451b80fc93a6a8eeb6b7e6aaf9acc025fe2af` | OS-1 |
 | `schemas/sdd-v2.schema.json` | 5 | `2e95d5441f2344d299a3e1451f435af6aeae106815aaa3a7ef9e5846f4c92127` | OS-1 |
+| `schemas/sdd-v3.schema.json` | 8 | `502ce949c85a0d0c414686c0e4b3cc9ad4328d7b883c0e96d663e575ea2f0d1b` | OS-1, R-S24, SDD §11 |
 | `schemas/skeleton-v1.schema.json` | 4.1 | `b0dae470dc9bcb8b3a857d624376287af28d185cf400683e2beea1c2ed7b006d` | OS-1 |
 | `schemas/skeleton-v2.schema.json` | 5 | `bf801bc84943840ed8c4b0ee88c668d335fe094eb9630b9b632a46b7231ed910` | OS-1 |
+| `schemas/skeleton-v3.schema.json` | 8 | `9a24df51aa4074c3c602aab518f605c13dd87e1277c0e3589fc38e423771b21f` | OS-1, R-S34, SDD §11 |
 | `spec/prompt-template-v2.txt` | 2 | `78c0635dd8f2c20de38d3f74a0a39e70d747231b95d81783a06c7ca45914cd59` | OS-1 |
 | `spec/prompt-template-v3.txt` | 5 | `c5b9515519cab1909876f32c119e67bfeb563da0b7f1f48a09dfca5d5842662c` | R-S11 |
 | `ontology/term-list.json` | ADR-005 | `terms_sha256` `a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39` | S-S3, every term-bearing witness |
@@ -576,6 +622,59 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/superseded/v5/minimal/sdd-round2.jsonld` | v0.5 | `6e7e864d3a20665624e3b8e1773d7e0ad76da48ece3e5a80b046c455090d0570` |
 | `fixtures/witnesses/superseded/v5/minimal/sdd-v2.jsonld` | v0.5 | `63242d5b3f015c4452b8a9327b816350ddde088947324fc553875d8c10ef9a0e` |
 | `fixtures/witnesses/superseded/v5/minimal/sdd.jsonld` | v0.5 | `45152cda6876435d3cb92c25d1e936d4c83236c074180cd35fd1b695074ba666` |
+| `fixtures/witnesses/superseded/v7/full/check-report-batch2.jsonld` | v0.7 | `039cdd6a44481d92347be48ca45c5c10ede709b9544d9af633df39f089e133b6` |
+| `fixtures/witnesses/superseded/v7/full/check-report-range.jsonld` | v0.7 | `0a6d61a75d0f1f61fd3f4390da0f3d8e101ca013f86f3d8497f24466d97a9bc4` |
+| `fixtures/witnesses/superseded/v7/full/check-report-valid.jsonld` | v0.7 | `d4d76f6daf20a265adfe437419c4ec1e6359de9c856af16c36aa208b2332c3f8` |
+| `fixtures/witnesses/superseded/v7/full/inventory-externalids.jsonld` | v0.7 | `1fe97aa53077bf383800857870731c817df7d806ffa582859217b9d06016d2e0` |
+| `fixtures/witnesses/superseded/v7/full/inventory-v2.jsonld` | v0.7 | `bbbbd8996542b665bbbbc08aa2d92b03c369a2209c294005a8126b7ab3959c4f` |
+| `fixtures/witnesses/superseded/v7/full/inventory.jsonld` | v0.7 | `1db35f4f744fece9e4c018982b182cef3deaf5a7eaeb0274936ac95d16058fd8` |
+| `fixtures/witnesses/superseded/v7/full/prompt-1-of-2.txt` | v0.7 | `1ae0891c36170156d2eee207419c39202136e168a1b6a11a67550e9a8e61a0ea` |
+| `fixtures/witnesses/superseded/v7/full/prompt-2-of-2.txt` | v0.7 | `461be4e34ee94011c6889b546f35628bf8b2e700e9f3286ac6967d71d45cab35` |
+| `fixtures/witnesses/superseded/v7/full/prompt.txt` | v0.7 | `afa7aa601374fc7be9b411f44713b4e61b76e03550027a0d39f0c887ceb7f801` |
+| `fixtures/witnesses/superseded/v7/full/proposal-batch2.txt` | v0.7 | `d3edfea3ea23878a2d385f9150a1e601d306dde6cb9cb20e173c6a09841ec7cf` |
+| `fixtures/witnesses/superseded/v7/full/proposal-range.txt` | v0.7 | `48e6a87a58524462018106bef4daa0774dc21ce7c001df81e508e3a712cd6746` |
+| `fixtures/witnesses/superseded/v7/full/proposal-valid.txt` | v0.7 | `7b4b05f4f928da115bb3732f9bd339033ffda6199852d911e5321635791f81c2` |
+| `fixtures/witnesses/superseded/v7/full/rerun-plan-switch.jsonld` | v0.7 | `e597128643c318b38f2580e0c52b896c7ac4519e1cfbffa3b43bd4ad8e9abd86` |
+| `fixtures/witnesses/superseded/v7/full/rerun-plan-type-changed.jsonld` | v0.7 | `b490fa3d4e4efde92d4474b054b1fe90ad4cacdc7720871b9ee9d036b11f5d49` |
+| `fixtures/witnesses/superseded/v7/full/sdd.jsonld` | v0.7 | `57e1478315a20680d3b4bceb70df8e4749500f503bf827ed0ade7d456fbeedc9` |
+| `fixtures/witnesses/superseded/v7/full/skeleton.jsonld` | v0.7 | `b407ce87e8d5aceccdf12688e4a4b8da018836206da9768599e5503eac3de29e` |
+| `fixtures/witnesses/superseded/v7/hostile/inventory.jsonld` | v0.7 | `45287065c3675e5486cfb47e7c3efd40acde59f619a4c19ce8818bc78eac0b89` |
+| `fixtures/witnesses/superseded/v7/hostile/placeholders-inventory.jsonld` | v0.7 | `afe3f6e3c3ff35aada713c600070bab33a66ce3a3c23d2ed337ddef45e82961b` |
+| `fixtures/witnesses/superseded/v7/hostile/placeholders-prompt.txt` | v0.7 | `c9f73d5d1d3531d5d353fd3bb7268caefeb27264a00dee1d01da9cfaa5e55903` |
+| `fixtures/witnesses/superseded/v7/hostile/placeholders-skeleton.jsonld` | v0.7 | `5021c53b24aa08fc1c2a1d6115a89798d2c9647d14407b44d7dd002cb0ca1699` |
+| `fixtures/witnesses/superseded/v7/hostile/prompt.txt` | v0.7 | `0fb374b2f3bdc8160d6c17fc2e3fe33b3d40abf64e03eb7b1ced5144dcd88137` |
+| `fixtures/witnesses/superseded/v7/hostile/skeleton.jsonld` | v0.7 | `6bf0431aa949fb9b4750104cd23c6825d21112f5ecca9c1d8b581b4a37d64440` |
+| `fixtures/witnesses/superseded/v7/minimal/bad-check-report.jsonld` | v0.7 | `87b5be266c6f8da955498342a6201ae4759ba212e910f1c890484aca58e3f4f2` |
+| `fixtures/witnesses/superseded/v7/minimal/bad-proposal.txt` | v0.7 | `cc37d3fab922f1959f4dfc6780d844fc8a6d9d6ac5db5287bbd02230122f3d87` |
+| `fixtures/witnesses/superseded/v7/minimal/check-report-null.jsonld` | v0.7 | `b3701db4d777694f90e7f85980fb3fb7954ce2a304df21dd4dd506ddf4941b3d` |
+| `fixtures/witnesses/superseded/v7/minimal/check-report-open.jsonld` | v0.7 | `c10ba5357d95b3c76587448e0fdc4412b20cd15d7a8acd492819ce9e2dd77bed` |
+| `fixtures/witnesses/superseded/v7/minimal/check-report-rerun.jsonld` | v0.7 | `259f9999d71ed4fb945cce3523185a9cf2e3022c361d0fe5ca2be6a0dd5f9cc0` |
+| `fixtures/witnesses/superseded/v7/minimal/check-report-round2.jsonld` | v0.7 | `3d61ba4cd11754034e01fc3e8fe8264611ea76f0de138c9fc39071c4e2b48475` |
+| `fixtures/witnesses/superseded/v7/minimal/check-report.jsonld` | v0.7 | `f3d22d7f8bc7d2bcf23adba23ebd515f349d4bfc3504b11d0af002c928504233` |
+| `fixtures/witnesses/superseded/v7/minimal/inventory-v2.jsonld` | v0.7 | `0ea0045b7131f75356dafb2759250e97edeeab52cfec7ba67b6a2be9f6e47613` |
+| `fixtures/witnesses/superseded/v7/minimal/inventory-v3.jsonld` | v0.7 | `58ae56066dc8132857d7e62093c6df0c2f05b1c25becdd2dd49a80bd48b20343` |
+| `fixtures/witnesses/superseded/v7/minimal/inventory.jsonld` | v0.7 | `902ab965e1d220a172944d758f2cf3931e8541a8e1c3000a3d82b13487e630ed` |
+| `fixtures/witnesses/superseded/v7/minimal/prompt-open.txt` | v0.7 | `b28de544e556cf7f8df4ac33f57a7e31b38b5e34a65ca9c1fd68983586bb2f28` |
+| `fixtures/witnesses/superseded/v7/minimal/prompt-rerun.txt` | v0.7 | `bdda9b72ffd6925320df237b335e9f17a576687eec06087bc015fd4a7fc5ff3a` |
+| `fixtures/witnesses/superseded/v7/minimal/prompt-set.jsonld` | v0.7 | `02fcc9ffbd9c901cefc28516a059fb522d42dc956f4e39ada34c1d9f1db2170c` |
+| `fixtures/witnesses/superseded/v7/minimal/prompt.txt` | v0.7 | `8b6516fc33d6378ae93b622b9ec8527fea12c7cbaffc2c22ed827f2a090d6d5c` |
+| `fixtures/witnesses/superseded/v7/minimal/proposal-null.txt` | v0.7 | `203140ac39e7f6503579f5e32b283dfa4c0630e50ec5fee8e126db3abbc4cd75` |
+| `fixtures/witnesses/superseded/v7/minimal/proposal-open.txt` | v0.7 | `f3fb91ec6d5b6ee399189b356aa639c70e0f47dadd0d0b1ce02f8c50f89edcbb` |
+| `fixtures/witnesses/superseded/v7/minimal/proposal-pasted.txt` | v0.7 | `06d648cb1c0f63ba5d05a8eb3e7b5d68c5db872cd0689819d2f815e3d72ad5e5` |
+| `fixtures/witnesses/superseded/v7/minimal/proposal-rerun.txt` | v0.7 | `416aeadc872678b06c015f74a4e10850c31032df39d42e54563efd1d521b9b25` |
+| `fixtures/witnesses/superseded/v7/minimal/repair-prompt.txt` | v0.7 | `7ff61a4699815602eeaa5ca58cfb125a4d59f8524009b29ef0afd58e65406b88` |
+| `fixtures/witnesses/superseded/v7/minimal/rerun-plan-recheck.jsonld` | v0.7 | `9620dd55e555b335416cf45a8779e1836186a0456dc123b54421dc5918255591` |
+| `fixtures/witnesses/superseded/v7/minimal/rerun-plan-removed.jsonld` | v0.7 | `aa7826b7f08136fae8f6a91be2be25b10f05acc5072cde19271e934a89644cdd` |
+| `fixtures/witnesses/superseded/v7/minimal/rerun-plan.jsonld` | v0.7 | `ead15b2e59ec5c39c6ed58a0d473406634d101aa7c2f40e5294694427ed0f3ff` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd-j4.jsonld` | v0.7 | `b38b6e4d5d21a2896910c58ffdfef20f899e24302c09264fc2198e509445229b` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd-null.jsonld` | v0.7 | `42d84556bcb7d6bfd0fafbda449cbca78167d82ebb4790d14cb4501ca6d44a00` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd-partial.jsonld` | v0.7 | `4a57e8b60a3dfe1b79e9ac9ce95e02e49fb18e4509688d7a9cb1b980fd365068` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd-recheck-previous.jsonld` | v0.7 | `7c6d9407562f793038f51f6066ccf872c2f7599f5c3ba25a6f1412a9aafcc9b2` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd-round2.jsonld` | v0.7 | `1e86807a226da1d545cf545ac388acba7f298f91cf852cf4fc83df26a081b98a` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd-v2.jsonld` | v0.7 | `7db016c19ec3c119c8ee98a5da778c0def31fa3a08896c00be84743ebeb4cd33` |
+| `fixtures/witnesses/superseded/v7/minimal/sdd.jsonld` | v0.7 | `af4f8a782d7c478e752955ed72887c01d7cc4b01d0feb3f0504934af058819c1` |
+| `fixtures/witnesses/superseded/v7/minimal/skeleton-v2.jsonld` | v0.7 | `8cf448e5bc6d6d9bab2b2b1925063e12502498913b76f90d0c4506239d0b9874` |
+| `fixtures/witnesses/superseded/v7/minimal/skeleton.jsonld` | v0.7 | `07eb4b7dc38cbd90c65556dc906545c68d98ef929e7579507d7bf69ecb81f140` |
 
 **Supersession.** Changing any governed file is a supersession event. The superseded file is retained, and every
 citer named in the reciprocal table below and in the "Cited by" column MUST be re-accepted before this document
@@ -663,27 +762,40 @@ embedded digests. **Independent oracle.** `node tools/oracle-check.mjs` re-deriv
 warnings with a checker written from the spec by an isolated rater (`tools/oracle/oracle-b.cjs`, unmodified), so witness
 outputs are not validated only by the generator that produced them.
 
-**Pending issue (v0.8).** These files are named by v0.8's witnesses and journey and do not exist yet. Prop-007 step N-2
-issues them from the independent reference generator, never from `src/core`; each then enters the registry above
-with its hash, and this list shrinks to nothing. Every contract fixture made by editing another recomputes its
-`provenance.contractSha256` (NSC-VAL §6.5) when the original has one, so that only the intended factor differs.
+**Issued at N-2 (v0.8; was *Pending issue*).** These files are named by v0.8's witnesses and journey. Prop-007 step
+N-2 issued them from the independent reference generator (`review/proposals/prop-007/aids/gen.cjs`,
+`schemas-v8.cjs`, `shapes-v8.cjs`), never from `src/core`; each is in the registry above with its hash. Every
+contract fixture made by editing another recomputes its `provenance.contractSha256` (NSC-VAL §6.5) when the original
+has one, so that only the intended factor differs.
 - Contracts: `fixtures/nsc/teams.contract.json` and `fixtures/nsc/jira-search.contract.json` (NSC-GEN's synthetic worked
-  examples, vendored with their hashes from `Skreen5hot/cism2nsc`); `teams-v2`, `teams-reordered`, `teams-direct-key`,
-  `two-entities`, `two-entities-moved`, `two-collections`, `no-artifacts`, `no-digest`, `enum-and-lookup`, `bad-extension`,
-  `invalid/repeated-id` and `invalid/duplicate-member` (`.contract.json`), hand-written and each checked by the vendored
-  validator; `invalid/duplicate-member` is also checked to be admitted, valid and ready when the validator is given
-  its parsed value, so that its one factor is the original bytes.
+  examples, vendored with their hashes from `Skreen5hot/cism2nsc` at `2f60196`); `teams-v2`, `teams-v2-other-source`,
+  `teams-reordered`, `teams-identity-only`, `two-entities`, `two-entities-moved`, `two-collections`, `no-artifacts`,
+  `no-digest`, `enum-and-lookup`, `bad-extension`, `invalid/repeated-id` and `invalid/duplicate-member`
+  (`.contract.json`), hand-written and each checked by the vendored validator; `invalid/duplicate-member` is also
+  checked to be admitted, valid and ready when the validator is given its parsed value, so that its one factor is the
+  original bytes. *(N-2 corrections: `teams-identity-only` replaces `teams-direct-key`, W-CS7-Δ12; `teams-v2-other-source`
+  is W-CS7-Δ8's contract, which the first text described without naming.)*
 - Witnesses under `fixtures/witnesses/nsc/`: `inventory.jsonld`, `skeleton.jsonld`, `prompt.txt`, `proposal-pasted.txt`,
-  `check-report.jsonld`, `sdd.jsonld`, `rerun-plan-extract.jsonld`, and the outputs W-CS1-Δ14–Δ19 and W-CS7-Δ8–Δ12 name.
-- Schemas and context: `schemas/inventory-v2.schema.json`, `schemas/skeleton-v3.schema.json` (R-S34),
-  `schemas/sdd-v3.schema.json`, `context/sdd-v2.jsonld`, `shapes/sdd-v3.shacl.ttl`; every other schema that fixes
-  `@context` (the PromptSet, CheckReport and RerunPlan schemas) re-issued with the `sdd-v2` IRI and nothing else
-  changed. `schemas/proposal-v2.schema.json` is unchanged (R-S27).
+  `check-report.jsonld`, `sdd.jsonld`, `rerun-plan-extract.jsonld`, and the outputs W-CS1-Δ14–Δ19, W-CS1-Δ22,
+  W-CS1-Δ23 and W-CS7-Δ7–Δ12 name.
+- Schemas, context and shapes: `schemas/inventory-v2.schema.json`, `schemas/skeleton-v3.schema.json` (R-S34),
+  `schemas/sdd-v3.schema.json`, `schemas/prompt-set-v2.schema.json`, `schemas/check-report-v3.schema.json`,
+  `schemas/rerun-plan-v2.schema.json`, `context/sdd-v2.jsonld` and `shapes/sdd-v3.shacl.ttl`. *(N-2 correction: the
+  first text re-issued the PromptSet, CheckReport and RerunPlan schemas "with the `sdd-v2` IRI and nothing else
+  changed". That cannot hold: their key patterns admit only Jira keys (R-S2), so NSC keys (R-S27) would fail them, and
+  the RerunPlan's flag list lacks FL-SOURCE-CHANGED and FL-IDENTITY-CHANGED (R-S32, R-S33). Each new version also admits
+  NSC keys, and the RerunPlan's those two flags; nothing else changed.)* `schemas/proposal-v2.schema.json` is unchanged
+  (R-S27).
 - **Re-issue:** every current witness that carries `@context`, `sddVersion` or `absenceKinds`, or embeds the digest of
   one that does (prompts embed the skeleton hash), is re-issued for v0.8. Its v0.7 bytes are kept under
   `fixtures/witnesses/superseded/v7/` with their v0.7 hashes, as v0.5's are under `superseded/v5/`.
 - The vendored validator: `vendor/nsc/`, pinned by commit and per-file sha256 to the build NSC-GEN vendors (prop-007
-  baselines: `Skreen5hot/nsc` at `ecbec9c`, as vendored by NSC-GEN at `44494fb`), checked offline like the EPS module.
+  baselines: `Skreen5hot/nsc` at `ecbec9c`, as vendored by NSC-GEN at `44494fb`), checked offline like the EPS module
+  (`node tools/vendor-check.mjs`).
+- Built at N-2 in `src/core`: C-S1 for NSC input, C-S2 and C-S3 on its Inventory, and the refusals W-CS2-Δ5, W-CS6-Δ14,
+  W-CS6-Δ15, W-CS7-Δ9 and W-CS7-Δ13. C-S6 and C-S7 on an admitted contract are N-3: until then they refuse with
+  E-USAGE, and the witnesses that need them (W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ10–Δ12) are checked against their schemas and
+  shapes only.
 
 **v0.8 registrar decisions** (2026-12-05, with the request for changes to the first draft, `8e577a3`):
 1. **One context.** Every SDD artifact, from either input, uses the one bundled context `sdd-v2.jsonld` (R-S16);
@@ -695,7 +807,7 @@ with its hash, and this list shrinks to nothing. Every contract fixture made by 
    converter in this scope; v1.x SDDs are kept as historical records (R-S24, NG-S11).
 
 **Open items.**
-- **OS-1:** *closed (2026-10-28, milestone 4); amended v0.5:* the SDD, Skeleton, CheckReport and proposal schemas and the SDD shapes are version 2 (`schemas/sdd-v2.schema.json`, `schemas/skeleton-v2.schema.json`, `schemas/check-report-v2.schema.json`, `schemas/proposal-v2.schema.json`, `shapes/sdd-v2.shacl.ttl`); the version-1 files (`schemas/sdd-v1.schema.json`, `schemas/skeleton-v1.schema.json`, `schemas/check-report-v1.schema.json`, `schemas/proposal-v1.schema.json`, `shapes/sdd-v1.shacl.ttl`) and the version-2 prompt template `spec/prompt-template-v2.txt` are retained as historical (release candidate v1.0.0-rc.1). The context `context/sdd-v1.jsonld` and the term list are unchanged. *As closed:* JSON Schemas `schemas/inventory-v1.schema.json`, `schemas/skeleton-v1.schema.json`, `schemas/prompt-set-v1.schema.json`, `schemas/check-report-v1.schema.json`, `schemas/rerun-plan-v1.schema.json`, `schemas/sdd-v1.schema.json` and the SDD shapes `shapes/sdd-v1.shacl.ttl` (term lists pinned to `terms_sha256` `a9e01756`); the context `context/sdd-v1.jsonld` is served at its IRI (milestone 3). Every current witness validates against its schema and every SDD witness conforms to the shapes, under the author's test (`src/test/schemas.mjs`) and an independent judge (`harness/os1_judge.py`: Python jsonschema and pyshacl, with spec-derived corruptions rejected). Was: author `schemas/*.schema.json` for the remaining artifacts (the proposal schema is done and pinned), the bundled `context/sdd-v1.jsonld` (hash-pinned), and **SHACL shapes for the SemanticDataDictionary** (`shapes/sdd-v1.shacl.ttl`, ADR-006), with `minimal/sdd.jsonld` as the conforming witness.
+- **OS-1:** *closed (2026-10-28, milestone 4); amended v0.8 (N-2):* the current schemas are `schemas/inventory-v2.schema.json`, `schemas/skeleton-v3.schema.json`, `schemas/prompt-set-v2.schema.json`, `schemas/check-report-v3.schema.json`, `schemas/rerun-plan-v2.schema.json`, `schemas/sdd-v3.schema.json` and `schemas/proposal-v2.schema.json`, each branching on `source.format` where an artifact has one; the context is `context/sdd-v2.jsonld` and the SDD shapes `shapes/sdd-v3.shacl.ttl`. The earlier versions and `context/sdd-v1.jsonld` are retained as historical (R-S16, R-S24). *Amended v0.5:* the SDD, Skeleton, CheckReport and proposal schemas and the SDD shapes are version 2 (`schemas/sdd-v2.schema.json`, `schemas/skeleton-v2.schema.json`, `schemas/check-report-v2.schema.json`, `schemas/proposal-v2.schema.json`, `shapes/sdd-v2.shacl.ttl`); the version-1 files (`schemas/sdd-v1.schema.json`, `schemas/skeleton-v1.schema.json`, `schemas/check-report-v1.schema.json`, `schemas/proposal-v1.schema.json`, `shapes/sdd-v1.shacl.ttl`) and the version-2 prompt template `spec/prompt-template-v2.txt` are retained as historical (release candidate v1.0.0-rc.1). The context `context/sdd-v1.jsonld` and the term list are unchanged. *As closed:* JSON Schemas `schemas/inventory-v1.schema.json`, `schemas/skeleton-v1.schema.json`, `schemas/prompt-set-v1.schema.json`, `schemas/check-report-v1.schema.json`, `schemas/rerun-plan-v1.schema.json`, `schemas/sdd-v1.schema.json` and the SDD shapes `shapes/sdd-v1.shacl.ttl` (term lists pinned to `terms_sha256` `a9e01756`); the context `context/sdd-v1.jsonld` is served at its IRI (milestone 3). Every current witness validates against its schema and every SDD witness conforms to the shapes, under the author's test (`src/test/schemas.mjs`) and an independent judge (`harness/os1_judge.py`: Python jsonschema and pyshacl, with spec-derived corruptions rejected). Was: author `schemas/*.schema.json` for the remaining artifacts (the proposal schema is done and pinned), the bundled `context/sdd-v1.jsonld` (hash-pinned), and **SHACL shapes for the SemanticDataDictionary** (`shapes/sdd-v1.shacl.ttl`, ADR-006), with `minimal/sdd.jsonld` as the conforming witness.
 - **OS-2:** *closed (v0.3).* The term list carries every named `rdfs:domain` / `rdfs:range` the pins state: of 225 CCO object properties, 112 have at least one named domain and 110 at least one named range; of 40 BFO object properties, 28 and 31 (the rest have none, or only anonymous expressions, NG-S9). In the source files: CCO 148 named domain and 149 named range edges plus 15 and 15 anonymous; BFO 28 and 31. The reader matches rdflib 7.1.1 exactly on all six edge sets (`tools/verify-hierarchy.py`). The new `terms_sha256` superseded every term-bearing witness; the version-2 files are retained under `fixtures/witnesses/superseded/v2/`. W-CS4-Δ5 and Δ15 are literal.
 - **OS-3:** *closed (2026-10-29).* G1 and K1 are implemented in `harness/props/` by an independent verification agent working black-box from §7. V-S1–V-S6 pass at the stated n on the reference runner (workflow run 40886607369: V-S1 217, V-S2 200, V-S3 100, V-S4 200, V-S5 100, V-S6 296; 10,797 CLI calls; network guard empty). Two harness defects found on the first run were fixed and are recorded in the register (H-1, H-2).
 - **OS-4:** *closed (2026-10-29).* The core and CLI are built (C-S1–C-S7). Every witness is executed under H-S1 (see the §10 status).

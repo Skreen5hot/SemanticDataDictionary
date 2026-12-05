@@ -2,8 +2,9 @@
 // Rules: R-S1, R-S2, R-S16, R-S17, R-S19, R-S23. The inventory is C-S1's parse of the schema, unchanged; each new
 // item's itemSha256 is computed exactly as C-S6 records it in `source.itemSha256` (carry.sourceOf).
 
-import { sha256Hex, toU8, canonicalBytes, cmp, CONTEXT_IRI } from './canonical.mjs';
-import { parseSchema, SOURCE_FORMAT } from './parse.mjs';
+import { sha256Hex, toU8, canonicalBytes, cmp, CONTEXT_IRI, NSC_FORMAT } from './canonical.mjs';
+import { parseSchema, detectFormat } from './parse.mjs';
+import { readContract } from './nsc.mjs';
 import { buildSlots, UsageError } from './skeleton.mjs';
 import { readPrevious } from './accept.mjs';
 import { carriedMappings } from './carry.mjs';
@@ -12,11 +13,21 @@ import { carriedMappings } from './carry.mjs';
  * C-S7. Returns {inventory, plan}: `plan` is null when the new schema has source errors (the errored Inventory is
  * the domain report, R-S3/R-S23; no plan can be formed from it). Throws DomainError (E-CTX-EXTERNAL) or
  * UsageError (E-IO, E-USAGE) for a previous file that is not a usable SDD; those are checked before the schema.
+ * v0.8: the input format is detected (R-S25, E-USAGE if neither) and must be the previous SDD's (R-S17, R5). NSC input
+ * is read and, when the contract is not admitted, its errored Inventory is returned with no plan; the plan for an
+ * admitted contract (R-S31 to R-S33) is step N-3 and is refused with E-USAGE until then.
  */
 export function rerunPlan({ schemaBytes, previousBytes, atlassianSchema, terms }) {
   const previous = readPrevious(previousBytes);
-  if (previous.source.format !== SOURCE_FORMAT) {
-    throw new UsageError('E-USAGE', `the previous SDD was made from another source format (${previous.source.format})`);
+  const format = detectFormat(schemaBytes);
+  if (previous.source.format !== format) {
+    throw new UsageError('E-USAGE', `the previous SDD was made from another source format (${previous.source.format}); this input is ${format}`);
+  }
+
+  if (format === NSC_FORMAT) {
+    const nscInventory = readContract(schemaBytes);
+    if (nscInventory.errors.length) return { inventory: nscInventory, plan: null };
+    throw new UsageError('E-USAGE', 'a rerun plan for NSC input is not yet supported (prop-007 N-3)');
   }
 
   const inventory = parseSchema(schemaBytes, atlassianSchema);
