@@ -54,6 +54,10 @@ function serve() {
 let browser, BASE;
 async function session({ url = BASE, offlineFromStart = false } = {}) {
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
+  // SDD-operator v0.7 (ADR-010): where the browser can open folders the page works on a project folder; where it
+  // cannot, it opens and saves single files. These scenes are the single-file ones, so they run with folder access
+  // absent. Project mode has its own scenes (harness/h-o3.mjs).
+  await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
   const page = await context.newPage();
   const requests = []; let loaded = false;
   page.on('request', (r) => { const u = r.url(); if (loaded && !/^(blob|data):/.test(u)) requests.push(u); });
@@ -63,11 +67,14 @@ async function session({ url = BASE, offlineFromStart = false } = {}) {
   await context.setOffline(true); loaded = true;
   const t0 = Date.now();
   const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
+  // A file input is read asynchronously: wait until the page has taken the file (it empties the input once read, then
+  // renders) before settling, so a scene never reads the page from before the file arrived.
+  const taken = (sel) => page.waitForFunction((x) => document.querySelector(x).value === '', sel).then(settle);
   const s = {
     page, context, requests, t0, settle,
     close: () => context.close(),
-    async openSchema(file, name) { await page.setInputFiles('input[aria-label="Open schema"]', typeof file === 'string' ? file : { name: name || 'schema.json', mimeType: 'application/json', buffer: file }); await settle(); },
-    async openPrevious(file, name) { await page.setInputFiles('input[aria-label="Open previous SDD"]', typeof file === 'string' ? file : { name: name || 'previous.jsonld', mimeType: 'application/ld+json', buffer: file }); await settle(); },
+    async openSchema(file, name) { await page.setInputFiles('input[aria-label="Open schema"]', typeof file === 'string' ? file : { name: name || 'schema.json', mimeType: 'application/json', buffer: file }); await taken('input[aria-label="Open schema"]'); },
+    async openPrevious(file, name) { await page.setInputFiles('input[aria-label="Open previous SDD"]', typeof file === 'string' ? file : { name: name || 'previous.jsonld', mimeType: 'application/ld+json', buffer: file }); await taken('input[aria-label="Open previous SDD"]'); },
     async build(budget) { if (budget) await page.getByLabel('Budget (bytes)').fill(String(budget)); await page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle(); },
     batches: () => page.locator('[data-testid="batch"]'),
     async copy(i = 0, name = 'Copy prompt') { await page.evaluate(() => navigator.clipboard.writeText('')); await s.batches().nth(i).getByRole('button', { name, exact: true }).click(); await page.waitForFunction(() => navigator.clipboard.readText().then((t) => t.length > 0)); return Buffer.from(await page.evaluate(() => navigator.clipboard.readText()), 'utf8'); },

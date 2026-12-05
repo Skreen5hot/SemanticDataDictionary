@@ -36,6 +36,9 @@ const readText = (p) => {
 
 const IMPORT_RE = /^import\s*\{([^}]*)\}\s*from\s*'([^']+)';[ \t]*$/gm;
 const EXPORT_DECL_RE = /^export (async function\*?|function\*?|const|let|class) ([A-Za-z_$][A-Za-z0-9_$]*)/gm;
+// `export { a, b };` of names declared in the same module (the vendored EPS contract re-exports sha256 this way).
+// No renaming and no `from`: anything else is refused below as unsupported module syntax.
+const EXPORT_LIST_RE = /^export\s*\{([^}]*)\};[ \t]*$/gm;
 
 function resolveSpecifier(fromId, spec) {
   if (spec === 'sdd:resources') return spec;
@@ -57,6 +60,13 @@ function rewriteModule(id, src) {
   });
   const exported = [];
   out = out.replace(EXPORT_DECL_RE, (m, kw, name) => { exported.push(name); return `${kw} ${name}`; });
+  out = out.replace(EXPORT_LIST_RE, (m, names) => {
+    for (const x of names.split(',').map((y) => y.trim()).filter(Boolean)) {
+      if (!/^[A-Za-z_$][\w$]*$/.test(x)) throw new Error(`${id}: cannot rewrite export binding '${x}'`);
+      exported.push(x);
+    }
+    return '';
+  });
   // Anything left that still looks like module syntax is refused rather than shipped half-rewritten.
   const leftover = /^\s*(import\s|import\{|export\s|export\{)/m.exec(out);
   if (leftover) throw new Error(`${id}: unsupported module syntax: ${out.slice(leftover.index, leftover.index + 60)}`);

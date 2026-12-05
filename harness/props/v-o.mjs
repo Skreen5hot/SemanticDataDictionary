@@ -137,6 +137,8 @@ async function runSession(i) {
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
   const trace = []; let shotN = 0; const extras = { pastes: {}, unknownTexts: {}, notes: [] };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
+  // SDD-operator v0.7: these runs drive the single-file workflow (CV-O3), which the page shows where it cannot open folders.
+  await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
   const page = await context.newPage();
   const requests = []; let loaded = false;
   context.on('request', (r) => { const u = r.url(); if (loaded && !/^(blob|data):/.test(u)) requests.push(u); });

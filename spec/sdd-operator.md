@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Conformance** | *The Falsifiable Spec v0.4*, method §4A form. Companion to [`sdd-service.md`](sdd-service.md) (`SDD`), which delegates its experience level here (NG-S0). Federated by weave record **WV-1** (§15). |
-| **Status** | v0.6 (2026-11-04, with SDD v0.6: the S-O6 witness SDD is re-issued for the new Ontology-Template pin; nothing on the page changes but the bundled term list's source metadata). v0.5 (2026-10-29, with SDD v0.5: an attribute mapping whose `iceClass` is `null` is shown with a fixed text; a version-1 previous SDD is refused; release candidate v1.0.0-rc.2). v0.4.1 (correction pass 2026-10-28: adopts SDD §11's normative citation rule; CAP-2 lifted by the registrar, Decision B). v0.4 (prop-002, merged 2026-10-28): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` and v0.3 @ `5e5b4cc`. The page (`site/`, published by GitHub Pages) is built; every scene is executed by the independent harnesses H-O1 and H-O2, locally and on the reference runner (OO-1 closed). |
+| **Status** | v0.8 (2026-11-07, prop-006, confirmed by the registrar with rulings on Q1–Q3: the project screen shows a project's schemas, SDDs and drafts in a sidebar beside one main pane, with a status bar; an opened SDD shows its full review, read-only, rebuilt from its work file without writing anything; CV-O4 restated; PR-O3(c) reworded for **Remove review details** and **Discard draft**; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 reworded, W-PRJ-Δ5 added. No service-spec change; the SDD format, the work file format and every witness unchanged). v0.7 (2026-11-06, with SDD v0.7 and ADR-010, SDD v1.2 project mode, prop-005: where the browser can open folders, the page works on an edge-project-store project folder (CV-O4); where it cannot, it says so and keeps the single-file workflow (CV-O3); PR-O3(c) restated for a project's own work file; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 under H-O3). v0.6 (2026-11-04, with SDD v0.6: the S-O6 witness SDD is re-issued for the new Ontology-Template pin; nothing on the page changes but the bundled term list's source metadata). v0.5 (2026-10-29, with SDD v0.5: an attribute mapping whose `iceClass` is `null` is shown with a fixed text; a version-1 previous SDD is refused; release candidate v1.0.0-rc.2). v0.4.1 (correction pass 2026-10-28: adopts SDD §11's normative citation rule; CAP-2 lifted by the registrar, Decision B). v0.4 (prop-002, merged 2026-10-28): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` and v0.3 @ `5e5b4cc`. The page (`site/`, published by GitHub Pages) is built; every scene is executed by the independent harnesses H-O1 and H-O2, locally and on the reference runner (OO-1 closed). |
 | **Hash citation convention** | As SDD: 8-hex-character prefixes in prose; full values in the SDD §11 registry only. |
-| **Stable identifiers** | Promises PR-O\*; journeys J-O\*; surface capabilities CV-O\*; rules RV-O\*; scenes W-PRO\*, W-JO\*; seams S-O\* (shared with SDD); invariants V-O\*; envelopes E-O\*; non-promises NP-O\* (NP-O0 is the terminal declaration); harnesses H-O\*; open items OO-\*. |
+| **Stable identifiers** | Promises PR-O\*; journeys J-O\*; surface capabilities CV-O\*; rules RV-O\*; scenes W-PRO\*, W-JO\*, W-PRJ-\* (v0.7); seams S-O\* (shared with SDD); invariants V-O\*; envelopes E-O\*; non-promises NP-O\* (NP-O0 is the terminal declaration); harnesses H-O\*; open items OO-\*. |
 
 **Applicability (P11 semantic test).** The person's work ranges over a *trajectory*: generate a prompt, carry it
 out of the tool, paste a reply, read a report, repair, decide, save, possibly over several rounds and sessions. The
@@ -38,8 +38,10 @@ empty, which is relevant because an attempt is logged even when it fails) · (c)
 SDD NG-S4, R-S16.
 
 **PR-O3: A bad paste never costs you work.** (a) After any rejected paste, everything already accepted in the
-session is byte-identical. (b) A repair round never un-accepts or re-opens an accepted mapping. (c) The tool never
-overwrites or deletes a file. Clause ↔ scene map: (a) → W-PRO3-N, W-PRO3-Δ1 (adversarial), V-O1 · (b) → W-PRO3-Δ3, where
+session is byte-identical. (b) A repair round never un-accepts or re-opens an accepted mapping. (c) The tool never overwrites or deletes a file, with one exception in a project (v0.7, CV-O4): the work file of the
+session being worked on, `sdd/work/session-<id>.json`, is replaced at each autosave, and a session file is deleted only by
+the person's **Remove review details** or **Discard draft** after the confirmation of CV-O4 (v0.8). A committed project file is never overwritten (EPS
+R-W1), and no file outside a project's own `sdd/work/` is replaced or deleted. Clause ↔ scene map: (a) → W-PRO3-N, W-PRO3-Δ1 (adversarial), V-O1 · (b) → W-PRO3-Δ3, where
 2 mappings are accepted *before* a rejected paste and a repair round · (c) → W-PRO3-Δ2 (refusal; L2 empty, §12).
 Cites SDD R-S23.
 
@@ -112,8 +114,47 @@ step is homed.
 - **CV-O2: decide.** Per-item **Accept** / **Reject** (changeable until saved); **Accept all N validated**; the
   acceptor-name field; per-attribute null-equivalents entry (comma-separated; each value trimmed; empty values
   dropped; sorted on save). `acceptance.at` is set at the click on Accept, not at save. Scenes: W-PRO1-N, W-PRO1-Δ1–Δ7.
-- **CV-O3: files.** Open a schema or a previous SDD; save each artifact as a new download named
-  `sdd-YYYYMMDDTHHMMSSZ.jsonld`. The CLI equivalent obeys SDD R-S23. Scenes: W-PRO3-Δ2, W-PRO1-Δ5, W-JO1 step 6, W-JO3.
+- **CV-O3: files.** *(v0.7: the fallback, shown only when the browser cannot open folders; prop-005 A4.)* Open a
+  schema or a previous SDD; save each artifact as a new download named `sdd-YYYYMMDDTHHMMSSZ.jsonld`. The CLI equivalent obeys SDD R-S23. Scenes: W-PRO3-Δ2, W-PRO1-Δ5, W-JO1 step 6, W-JO3.
+- **CV-O4: project (v0.7, ADR-010, prop-005; restated v0.8, prop-006).** Where the browser can open folders (the
+  EPS module's `folderAccess`), the page works on an edge-project-store v0.2 project folder, and CV-O3's controls are
+  not shown; where it cannot, the page shows the module's own explanation and CV-O3, with no sidebar and no status
+  bar. **Open project folder** (and **Reopen** the remembered folder after a restart); **Make this folder a project**
+  for a folder that is not one. With a project open the page has two panes and a status bar:
+  - **The sidebar** names the project (its **⋯** holds **Open another folder**) and shows a tree: **Schemas** (each
+    by its own name, the version among schemas of that name and when it was added; **Add schema**, to `source/`, and
+    **Refresh**), **SDDs** (drafts first, with `○ n` undecided items and the text `n undecided` for screen readers;
+    then the current SDD with a **current** badge and the earlier ones nested under `earlier (n)`) and **Project
+    details** (collapsed: the stage lines, the project id and the folder's guarantee level). ⚠ marks a problem only: a
+    conflict, a draft saved on two PCs, out of date or unreadable. A row's tooltip is its file's path. Clicking a row
+    (or Enter) opens it; its actions are in its right-click menu (Menu key, Shift+F10).
+  - **The main pane** shows one thing, titled `Schema · <name>`, `Draft · <name>` or `SDD · <name>` (with ` v<n>`
+    from the second version). A schema: its types and attributes, **New SDD** and **Rerun from current SDD**. A
+    draft: CV-O1 and CV-O2, each act recorded in its work file and autosaved one save at a time; items carry ✓, ✗ or
+    ○ and the word `undecided`; **Next undecided**. A saved SDD, read-only: when the project holds a work file
+    whose replay, by the rules of its format and the `sddVersion` it was written under, rebuilds the SDD byte for
+    byte, its prompts, replies as pasted, check reports and every item with who decided it (the earliest saved such
+    file, then by name; other copies are counted); else what the SDD records, with `The review details of this SDD
+    are not in the project (removed, or made elsewhere). This shows what the SDD records.` or, when work files name
+    it but none rebuilds it, `Review details were found, but they don't rebuild this SDD. This shows what the SDD
+    records.` Opening an SDD writes nothing. Its header has **Download SDD** and **New SDD from this** (a rerun on
+    the newest version of its schema; disabled when the SDD is from that version, with the tooltip `All mappings
+    carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.`); its **⋯** has **Export
+    review details** and **Remove review details**, whose confirmation reads exactly: `This removes the review details
+    of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.`
+    **Discard draft** confirms: `This discards the draft and every decision in it. Nothing from it has been saved to
+    the project.`
+  - **The status bar** gives the folder and its counts, and the draft's save state (`Draft saved hh:mm:ss`,
+    `Saving draft…`, `Draft not saved …`, or `nothing unsaved`).
+
+  A draft saved on two PCs offers **Continue with this one** on each copy; nothing is merged. **Save SDD to
+  project** commits the SDD (SDD-format bytes as CV-O3 would download), showing `Saving to the project: i of 3 (SDD |
+  record | revision)…`, then `Saved to the project: <path>`, and the saved SDD opens. If another SDD was saved
+  since the draft started, the commit waits for a confirmation that names it (**Save anyway** or **Cancel**); the
+  commit passes the confirmed heads to EPS (`expectedHeads`), so one that arrives after the confirmation writes
+  nothing and the confirmation is asked again; one that arrives across origins during the write is named in the
+  message afterwards. A conflicted SDD stage marks each head's SDD and
+  offers **Keep this SDD**. Scenes: W-PRJ-N, W-PRJ-Δ1–Δ5.
 - Determinism note: masks are `acceptance.at` (property as SDD C-S6) and the download filename timestamp (the pattern
   above, within ±5 s of the save). Everything else on screen is exact.
 
@@ -237,6 +278,35 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 - **W-PRO6-N:** W-JO1 steps 2–3 → the screen shows `8b6516fc`; the clipboard bytes equal `minimal/prompt.txt` (SDD W-CS3-N).
 - **W-PRO6-Δ1 (batches):** full fixture, budget 69,000 → two controls, `Batch 1 of 2` and `Batch 2 of 2`, copying `full/prompt-1-of-2.txt` and `full/prompt-2-of-2.txt` byte for byte (SDD W-CS3-Δ2).
 - **W-PRO6-Δ2 (adversarial: hostile separators):** open `hostile-separators.json` and copy its prompt → the clipboard bytes equal `hostile/prompt.txt` (SDD W-CS3-Δ6), which contains no CR byte and no U+2028 or U+2029 code point (SDD R-S11); the description shows only inside `From the source schema` (RV-O3).
+- **W-PRJ-N (H-O3, CV-O4):** in an empty folder, **Open project folder** → **Make this folder a project** → the
+  sidebar's sections are Schemas, SDDs, Project details; **Add schema** `minimal-organization.json` → a schema row
+  `Minimal Organization` whose tooltip is its `source/` path; open it (`Schema · Minimal Organization`) → **New
+  SDD**; W-JO1 steps 2–5 → the copied prompt equals `minimal/prompt.txt`; **Save SDD to project** → `Saved to the
+  project: sdd/…`, and the file equals `minimal/sdd.jsonld` except `at`; its record has kind `sdd`, generation
+  `assisted`, tool `sdd` 1.2.0 and one input, the schema as a `structure` dependency; one revision; the stage line
+  reads `sdd ok · 1 head(s)`; the SDD opens read-only with the **current** badge and no operator steps; the status
+  bar reads `1 schema, 1 SDD, 0 drafts` and `nothing unsaved`. The request log after load is `[]`.
+- **W-PRJ-Δ1 (resume; every item renders):** accept two items, wait for `Draft saved`, close the page; open the
+  folder in a new page → one draft row reading `○ 1` (for screen readers `1 undecided`), with no warning; open it
+  → exactly the three items, two `Accepted by Aaron Damiano` with ✓ and the third `undecided` with ○; `2 of 3
+  decided`; **Next undecided** focuses the third; the name field holds the typed name; accepting the third and
+  saving gives the W-PRJ-N SDD.
+- **W-PRJ-Δ2 (adversarial: a newer SDD):** two pages on one folder each build an SDD; one saves; the other's
+  **Save SDD to project** → a dialog naming the first page's SDD; **Cancel** writes nothing; **Save anyway** writes
+  one revision.
+- **W-PRJ-Δ3 (an SDD's review; opening writes nothing):** after a save, a new page opens the folder and the SDD →
+  every file of the project has the same sha256, size and modification time as before; one prompt, one reply, and
+  the three items with who decided them and no acts; the work file is kept; **⋯** → `Export review details`,
+  `Remove review details`; **Remove review details** → the confirmation text of CV-O4 exactly, **Export review
+  details** first; **Remove** deletes the work file, keeps the SDD and its record, and the SDD-only text of CV-O4
+  appears with the three mappings.
+- **W-PRJ-Δ4 (no folder access):** with no `showDirectoryPicker`, the page shows the EPS module's text exactly (`This
+  browser cannot open folders: it does not have the File System Access API (Chrome and Edge on a computer have it).
+  A tool such as SDD can still open and save single files instead of a project folder.`), shows **Open schema** and
+  **Save SDD**, offers no folder button, no sidebar and no status bar. Every H-O1 scene runs in this mode.
+- **W-PRJ-Δ5 (keyboard; Q1):** after a save, from the Schemas section row the arrow keys reach the SDD row; Enter
+  opens it; Shift+F10 shows **New SDD from this** (disabled, its tooltip the CV-O4 text) and **Download SDD**;
+  Escape closes the menu; the pane's **New SDD from this** is disabled with the same tooltip.
 - **Anchors:** none, because there is no rated protocol.
 
 ## SDD-operator §14: Acceptance (ordered conjunction, method P7)
@@ -247,6 +317,9 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 4. S-O1–S-O6 exercised (mirrored, WV-1).
 5. V-O1–V-O3 at stated n.
 6. E-O1–E-O3 met.
+7. *(v0.7; v0.8)* CV-O4 via W-PRJ-N and W-PRJ-Δ1–Δ5 under H-O3 (`harness/h-o3.mjs`), and the project-mode tests
+   (`src/test/project-mode.mjs`) for what a browser scene cannot stage (D3–D6, two PCs, the commit window, duplicate
+   work files, a work file written by an earlier build).
 
 **Scene-validation precondition (P10.1):** every scene executed against the built page and CLI in a clean
 environment. *Status: met for every W-PRO\* and W-JO\* scene (H-O1 `harness/h-o1.mjs`, H-O2 `harness/h-o2.mjs`, on `ubuntu-24.04` and against the published page, 2026-10-28). V-O1–V-O3 (OO-2): met (2026-10-29), each 300/300 at n = 300 on `ubuntu-24.04` with fresh seed `rc-vo-12cbb83…` (Release verification run 40911400026), request log and `netguard.log` empty. Re-met for v0.5 at `1a45c57`: every scene, W-PRO1-Δ7 and W-PRO2-Δ3 included (Operator acceptance runs 40943966662 local and 40944067149 published page); V-O1–V-O3 each 300/300 with fresh seed `rc-vo-1a45c57…` (Release verification run 40943966670).*

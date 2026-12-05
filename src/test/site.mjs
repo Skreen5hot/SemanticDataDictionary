@@ -86,14 +86,23 @@ function chunk(id) {
   const body = script.slice(from, end);
   return body.endsWith('};') ? body.slice(0, -2) : null;
 }
-test('core modules: bundled source = file source with only import/export statements rewritten', () => {
+test('core and vendored EPS modules: bundled source = file source with only import/export statements rewritten', () => {
   const ids = fs.readdirSync(path.join(ROOT, 'src', 'core')).filter((f) => f.endsWith('.mjs')).map((f) => `src/core/${f}`);
+  // The vendored EPS files the page bundles (prop-005 §7). Multi-line import lists are joined onto one line first.
+  for (const d of ['src', 'browser']) {
+    for (const f of fs.readdirSync(path.join(ROOT, 'vendor', 'edge-project-store', d)).filter((x) => x.endsWith('.mjs'))) {
+      const id = `vendor/edge-project-store/${d}/${f}`;
+      if (chunk(id) !== null) ids.push(id);
+    }
+  }
   for (const id of ids) {
     const c = chunk(id);
     if (c === null) return `${id} is not in the bundle`;
     const src = fs.readFileSync(path.join(ROOT, id), 'utf8');
-    const norm = (t) => t.split('\n').filter((l) => !/^import \{.*\} from '.*';$/.test(l) && !/^const \{.*\} = __require\(".*"\);$/.test(l) && !/^__exports\.\w+ = \w+;$/.test(l))
-      .map((l) => l.replace(/^export (?=(async function|function|const|let|class) )/, '')).join('\n').replace(/\n+$/, '');
+    const joined = (t) => t.replace(/^import \{([^}]*)\}/gm, (m, names) => `import {${names.replace(/\s*\n\s*/g, ' ')}}`);
+    const norm = (t) => joined(t).split('\n').filter((l) => !/^import \{.*\} from '.*';$/.test(l) && !/^const \{.*\} = __require\(".*"\);$/.test(l) && !/^__exports\.\w+ = \w+;$/.test(l))
+      // An `export { a };` line is bundled as an empty line (the names are assigned at the end), so it compares as one.
+      .map((l) => l.replace(/^export (?=(async function|function|const|let|class) )/, '').replace(/^export \{[^}]*\};$/, '')).join('\n').replace(/\n+$/, '');
     if (norm(src) !== norm(c)) return `${id} differs beyond import/export`;
   }
   return true;

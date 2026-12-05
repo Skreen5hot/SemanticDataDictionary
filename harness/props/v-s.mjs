@@ -13,9 +13,45 @@ import { createServer } from 'node:http';
 import { Rng } from './rng.mjs';
 import { g1, render, toBytes, permute, editDescriptions, withDescriptions, editModel, expected, esc, unesc, validateAtlassian } from './g1.mjs';
 import { K1, k1Description } from './k1.mjs';
-import { Assignment, correctProposal, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
+import { Assignment, correctProposal, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, isOrDescends, iriToCurie, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
 import { sdd, stderrCode, brief, ROOT, setParallelism, stats } from './run.mjs';
 import { sha, canon, isCanonical, rd, rj, wr, CTX, AT_RE, dirFiles, sameDir, firstDiff, mkdirp, Prop, itemHashes } from './common.mjs';
+
+// R-S17 (spec v0.7), from its text: the previous SDD's mappings whose acceptance a rerun on `inv` carries. R1 same kind
+// and item hash; R2 same term list; R6 the mapping's own terms still pass R-S7/R-S5; a type mapped before and not
+// carried is reopened; R4 an attribute whose owner is reopened, and R3 a reference or containment either of whose
+// types is reopened, are not carried; R6 a remaining relation whose named domain or range no longer admits the
+// carried referent classes of its two types is not carried (a type with no carried mapping is not checked).
+function carriedV07(inv, prev, termsSha) {
+  const out = new Set();
+  if (!prev || prev.environment?.termListSha256 !== termsSha) return out;
+  const h = itemHashes(inv);
+  const kind = new Map(), ends = new Map();
+  for (const o of inv.objectTypes || []) kind.set(o.key, 'type');
+  for (const a of inv.attributes || []) {
+    const ref = a.type === 'referenced_object';
+    kind.set(a.key, ref ? 'reference' : 'attribute');
+    ends.set(a.key, ref ? [a.owner, a.target] : [a.owner]);
+  }
+  for (const f of inv.flags || []) if (f.code === 'FL-CONTAINMENT') { kind.set('ct:' + f.key, 'containment'); ends.set('ct:' + f.key, [f.key, f.container]); }
+  const ok = (c, k) => { const t = TERMS.get(c); return Boolean(t && t.permitted && t.kind === k); };
+  const own = (k, m) => k === 'type' ? ok(m.recordClass, 'class') && isIceDescended(m.recordClass) && ok(m.referentClass, 'class')
+    : k === 'attribute' ? m.iceClass === null || (ok(m.iceClass, 'class') && isIceDescended(m.iceClass))
+    : m.relation === 'sdd:NoRelation' ? k === 'containment' : ok(m.relation, 'object_property');
+  const prevBy = new Map(prev.mappings.map((m) => [m.key, m]));
+  for (const [k, m] of prevBy) if (kind.get(k) === m.kind && h.get(k) === m.source?.itemSha256 && own(m.kind, m)) out.add(k);
+  const reopened = (t) => prevBy.get(t)?.kind === 'type' && !out.has(t);
+  for (const k of [...out]) if (prevBy.get(k).kind !== 'type' && ends.get(k).some(reopened)) out.delete(k);
+  for (const k of [...out]) {
+    const m = prevBy.get(k);
+    if ((m.kind !== 'reference' && m.kind !== 'containment') || m.relation === 'sdd:NoRelation') continue;
+    const [d, r] = ends.get(k).map((t) => (out.has(t) ? prevBy.get(t).referentClass : null));
+    if (d === null || r === null) continue;
+    const t = TERMS.get(m.relation);
+    if (!(t.domain || []).every((i) => isOrDescends(d, iriToCurie(i))) || !(t.range || []).every((i) => isOrDescends(r, iriToCurie(i)))) out.delete(k);
+  }
+  return out;
+}
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const SCALE = Number(arg('--scale', '1'));
@@ -180,6 +216,8 @@ async function browserParity(P, items, env) {
     const { c } = it; let context;
     try {
       context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
+      // SDD-operator v0.7: these runs drive the single-file workflow (CV-O3), which the page shows where it cannot open folders.
+      await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
       const page = await context.newPage(); page.on('dialog', (d) => d.dismiss());
       const reqs = []; let loaded = false; page.on('request', (r) => { if (loaded && !/^(blob|data):/.test(r.url())) reqs.push(r.url()); });
       await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); loaded = true;
@@ -574,12 +612,13 @@ async function VS5(results) {
           if (m.kind === 'attribute') { const want = [...new Set(ne[k] || [])].sort(); if (JSON.stringify(m.nullEquivalents) !== JSON.stringify(want)) res.push(`${k} nullEquivalents ${JSON.stringify(m.nullEquivalents)} ≠ ${JSON.stringify(want)}`); }
         }
         const prevAcc = new Map((prev?.obj.mappings || []).map((m) => [m.key, m]));
+        const carried = carriedV07(st.inv, prev?.obj, TERMS_SHA);
         for (const [k, pm] of prevAcc) {
           if (dmap.has(k)) continue;
           const m = nm.get(k);
           if (!slots.has(k)) { const rt = retired.get(k); if (m) res.push(`removed ${k} still mapped`); if (!rt) res.push(`removed ${k} not retired`); else if (JSON.stringify(rt.acceptance) !== JSON.stringify(pm.acceptance)) res.push(`retired ${k} lost its acceptance record`); continue; }
           if (!tlSame) { if (m) res.push(`${k} carried across a term-list change`); if (!open.has(k)) res.push(`${k} not open after term-list change`); continue; }
-          if (hashes.get(k) === pm.source?.itemSha256) { if (!m || canon(m) !== canon(pm)) res.push(`unchanged ${k} not carried byte-identical`); }
+          if (carried.has(k)) { if (!m || canon(m) !== canon(pm)) res.push(`unchanged ${k} not carried byte-identical`); }
           else { if (m) res.push(`changed ${k} carried`); if (!open.has(k)) res.push(`changed ${k} not open`); }
         }
         for (const [k] of nm) if (!(dmap.get(k) === 'accept') && !prevAcc.has(k)) res.push(`${k} mapped but neither decided nor previously mapped`);
@@ -587,7 +626,7 @@ async function VS5(results) {
         const after = new Map((N_.mappings || []).filter((m) => m.acceptance?.decision === 'accepted').map((m) => [m.key, canon(m)]));
         for (const k of new Set([...before.keys(), ...after.keys()])) {
           if (before.get(k) === after.get(k)) continue;
-          const moved = !slots.has(k) || !tlSame || (prevAcc.has(k) && hashes.get(k) !== prevAcc.get(k).source?.itemSha256);
+          const moved = !slots.has(k) || !tlSame || (prevAcc.has(k) && !carried.has(k));
           if (!dmap.has(k) && !moved) res.push(`accepted set changed for ${k}, neither decided nor moved by R-S17`);
         }
         if (prevPath === st.sdd?.path || !st.sdd || tampered) { /* before = state SDD */ }
@@ -615,16 +654,16 @@ async function VS5(results) {
         if (r.code !== 0) { P.check(c, 'harness: rerun succeeds on an edited G1 schema', false, info); return; }
         const inv = rj(join(D, 'inventory.jsonld')), plan = rj(join(D, 'rerun-plan.jsonld'));
         // R-S17 plan for previously mapped keys
-        const h = itemHashes(inv); const res = [];
+        const h = itemHashes(inv); const res = []; const carriedPlan = carriedV07(inv, st.sdd.obj, TERMS_SHA);
         for (const m of st.sdd.obj.mappings) {
-          const where = !h.has(m.key) ? 'removed' : h.get(m.key) === m.source.itemSha256 ? 'unchanged' : 'changed';
+          const where = !h.has(m.key) ? 'removed' : carriedPlan.has(m.key) ? 'unchanged' : 'changed';
           if (!(plan[where] || []).includes(m.key)) res.push(`${m.key} expected in ${where}`);
         }
         for (const k of h.keys()) if (!st.sdd.obj.mappings.some((m) => m.key === k) && !(st.sdd.obj.open || []).includes(k) && !(plan.added || []).includes(k)) res.push(`new ${k} not in added`);
         for (const f of ['unchanged', 'changed', 'added', 'removed']) if (JSON.stringify(plan[f]) !== JSON.stringify([...(plan[f] || [])].sort())) res.push(`${f} not sorted`);
         const prevId = st.sdd.obj.source.identification, curId = inv.source.identification;
         if (prevId !== curId && !(plan.flags || []).some((f) => f.code === 'FL-KEY-SCHEME-CHANGED')) res.push('identification switched without FL-KEY-SCHEME-CHANGED');
-        P.check(c, 'R-S17: rerun plan classifies previously mapped keys by item hash (sorted)', res.length ? res.slice(0, 5).join(' | ') : true, info);
+        P.check(c, 'R-S17 (v0.7): rerun plan classifies previously mapped keys by what they depend on (sorted)', res.length ? res.slice(0, 5).join(' | ') : true, info);
         const K = fp('sk.jsonld'); const k = await run(['skeleton', join(D, 'inventory.jsonld'), '--out', K]);
         if (k.code) { P.check(c, 'harness: skeleton on the rerun inventory', false, { command: k.argv, output: brief(k) }); return; }
         model = e.model; Object.assign(st, { S, I: join(D, 'inventory.jsonld'), K, inv, sk: rj(K), prompts: [], reports: [] });

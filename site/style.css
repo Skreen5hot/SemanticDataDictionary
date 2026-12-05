@@ -63,3 +63,70 @@ ul { margin: 4px 0; padding-left: 20px; }
 #message:empty { display: none; }
 .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .dialog { background: var(--card); color: var(--fg); border-radius: 8px; padding: 20px; max-width: 520px; border: 1px solid var(--line); }
+/* prop-006: the two-pane project screen. Only with a project open (body.project-open); the fallback is unchanged. */
+[hidden] { display: none !important; }
+.rail { display: none; }
+body.project-open { padding-bottom: 32px; }
+body.project-open .app { display: grid; grid-template-columns: 0 minmax(240px, 300px) minmax(0, 1fr); min-height: calc(100vh - 32px); }
+body.project-open .rail { display: block; } /* reserved for later stages' icons (prop-006 change 4): empty, no width */
+body.project-open header, body.project-open main { max-width: 1040px; margin: 0; }
+body.project-open .lede { display: none; }
+body.project-open header { padding-top: 12px; }
+body.project-open h1 { font-size: 1rem; color: var(--muted); }
+.sidebar { border-right: 1px solid var(--line); background: var(--card); font-size: 14px; position: sticky; top: 0; align-self: start; height: calc(100vh - 26px); overflow: auto; }
+/* Quoted text keeps its data-quoted element, without the code look, where it is a name: the sidebar, titles, the status bar. */
+.sidebar .q, .pane-title .q, .statusbar .q { font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0; white-space: nowrap; overflow-wrap: normal; }
+.side-head { display: flex; align-items: center; gap: 4px; padding: 10px 8px 6px 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+.side-head .grow, .sec .grow { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree { list-style: none; margin: 0; padding: 0 0 12px; }
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px calc(12px + var(--depth, 0) * 14px); cursor: pointer; white-space: nowrap; border-left: 2px solid transparent; outline: none; }
+.row:hover { background: var(--quote); }
+.row:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.row[aria-selected="true"] { background: var(--quote); border-left-color: var(--accent); }
+.row .label { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 3em; }
+.row .light { flex: 0 10 auto; min-width: 0; }
+.row .light { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.row .ico { width: 1.1em; text-align: center; flex: none; }
+.row .warn, .sec .warn, .pane-warn .ico { color: var(--bad); }
+.row .tail { margin-left: auto; display: flex; gap: 2px; align-items: center; }
+.row .hover-acts { display: none; gap: 2px; }
+.row:hover .hover-acts, .row:focus-within .hover-acts { display: inline-flex; }
+.sec { display: flex; align-items: center; gap: 4px; padding: 6px 8px 4px 6px; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); cursor: pointer; outline: none; }
+.sec:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.twisty { width: 1em; display: inline-block; text-align: center; }
+.icon-btn { background: transparent; color: var(--fg); border: 1px solid transparent; padding: 0 5px; line-height: 1.4; font-size: 13px; border-radius: 4px; }
+.icon-btn:hover { border-color: var(--line); filter: none; }
+.icon-btn input[type=file] { display: none; }
+label.icon-btn { cursor: pointer; display: inline-flex; }
+.badge { font-size: 11px; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 0 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.details { padding: 4px 12px 8px 24px; font-size: 12px; color: var(--muted); }
+.details .stages { padding-left: 14px; }
+.pane-head { padding: 4px 0 12px; border-bottom: 1px solid var(--line); margin: 0 0 16px; }
+.pane-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pane-title h2 { margin: 0; font-size: 1.15rem; }
+.pane-title .grow { flex: 1; }
+.pane-meta { color: var(--muted); margin: 6px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pane-warn { margin: 6px 0; }
+button:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+.menu { position: fixed; z-index: 10; background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.2); padding: 4px; min-width: 200px; }
+.menu button { display: block; width: 100%; text-align: left; background: transparent; color: var(--fg); border: 0; border-radius: 4px; padding: 5px 10px; }
+.menu button:hover:not(:disabled), .menu button:focus-visible { background: var(--quote); outline: none; }
+.statusbar { position: fixed; left: 0; right: 0; bottom: 0; height: 26px; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12px; background: var(--accent); color: var(--bg); z-index: 5; }
+.statusbar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mark { display: inline-block; width: 1.2em; font-weight: 700; text-align: center; }
+.mark.accept { color: var(--ok); }
+.mark.reject { color: var(--bad); }
+.mark.undecided { color: var(--muted); }
+.undecided-label, .carried { color: var(--muted); }
+.item.undecided[data-undecided] { border-style: dashed; }
+.review-part { margin: 0 0 16px; }
+.review-part details { margin: 4px 0; }
+.review-part pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; font-size: 12px; }
+body.project-open #message { margin-left: 312px; max-width: 900px; bottom: 36px; }
+@media (max-width: 720px) {
+  body.project-open .app { display: block; }
+  .sidebar { position: static; height: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  body.project-open #message { margin-left: 12px; }
+}

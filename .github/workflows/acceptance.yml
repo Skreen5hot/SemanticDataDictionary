@@ -32,6 +32,8 @@ jobs:
           node tools/witness-check.mjs
           node tools/oracle-check.mjs
           node tools/citations.mjs
+          node tools/vendor-eps-check.mjs
+          node src/test/project-mode.mjs
       - name: Build the page
         run: node tools/build-site.mjs
       - name: Install the harness (test-only)
@@ -43,6 +45,8 @@ jobs:
         run: docker run --rm --network none -v "$PWD":/w -w /w node:22 node harness/h-o2.mjs --out h-o2-results.json
       - name: H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)
         run: node harness/h-o1.mjs --out h-o1-results.json
+      - name: H-O3 project mode (Chromium, a real directory handle)
+        run: node harness/h-o3.mjs --out h-o3-results.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -50,6 +54,7 @@ jobs:
           path: |
             h-o1-results.json
             h-o2-results.json
+            h-o3-results.json
 
   published:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'

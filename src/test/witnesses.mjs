@@ -793,6 +793,49 @@ witness('E2E schema→…→accept, accept, reject = minimal/sdd-partial.jsonld'
   return all(expect(c.every((x) => x === 0), `exit codes ${c}`), sddMatches(s6, read(out), 'minimal/sdd-partial.jsonld'));
 });
 
+// ---------- R-S17 v0.7 (prop-005 §2.1): an acceptance is carried only when nothing it depends on changed ----------
+const FULL = json(read(F('synthetic-it-assets.json')));
+const findType = (xs, name) => { for (const x of xs) { if (x.name === name) return x; const y = findType(x.children || [], name); if (y) return y; } return null; };
+const planOf = (d) => json(read(path.join(d, 'rerun-plan.jsonld')));
+witness('R-S17 R3/R4: a type referenced from elsewhere reopens its attributes and every relation that connects it', () => {
+  const v = JSON.parse(JSON.stringify(FULL));
+  const person = findType(v.schema.objectSchema.objectTypes, 'Person');
+  person.description += ' (revised)';
+  const { r, d } = rerun(put('person-revised.json', JSON.stringify(v, null, 2)), W('full/sdd.jsonld'));
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  const inv = json(read(path.join(d, 'inventory.jsonld')));
+  const want = ['ot:Person',
+    ...inv.attributes.filter((a) => a.owner === 'ot:Person' || a.target === 'ot:Person').map((a) => a.key),
+    ...inv.flags.filter((f) => f.code === 'FL-CONTAINMENT' && (f.key === 'ot:Person' || f.container === 'ot:Person')).map((f) => 'ct:' + f.key)].sort();
+  const p = planOf(d);
+  return all(expect(want.includes('at:Hardware/Owner') && want.includes('at:Person/Manager'), `fixture assumption: ${want}`),
+    expect(eq(p.changed, [...new Set(want)].sort()), `changed ${JSON.stringify(p.changed)}, want ${JSON.stringify(want)}`),
+    expect(p.unchanged.length + p.changed.length === json(read(W('full/sdd.jsonld'))).mappings.length, 'every previous key accounted for'));
+});
+witness('R-S17 R6: a carried relation whose domain no longer admits the connected type reopens, alone', () => {
+  const terms = json(read(path.join(ROOT, 'ontology/term-list.json'))).terms;
+  const byIri = new Map(terms.map((t) => [t.iri, t])), byCurie = new Map(terms.map((t) => [t.curie, t]));
+  const ancestors = (iri) => { const s = new Set([iri]), st = [iri]; while (st.length) for (const p of byIri.get(st.pop())?.superclasses || []) if (!s.has(p)) { s.add(p); st.push(p); } return s; };
+  const prev = json(read(W('full/sdd.jsonld')));
+  const hardware = prev.mappings.find((m) => m.key === 'ot:Hardware').referentClass;
+  const bad = terms.find((t) => t.permitted && t.kind === 'object_property' && (t.domain || []).length && !t.domain.every((iri) => ancestors(byCurie.get(hardware).iri).has(iri)));
+  prev.mappings.find((m) => m.key === 'at:Hardware/Owner').relation = bad.curie;
+  const { r, d } = rerun(F('synthetic-it-assets.json'), put('owner-retyped.jsonld', JSON.stringify(prev, null, 2) + '\n'));
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  const p = planOf(d);
+  return expect(eq([p.changed, p.added, p.removed], [['at:Hardware/Owner'], [], []]), `changed ${JSON.stringify(p.changed)} (relation ${bad.curie})`);
+});
+witness('R-S17: C-S6 carries exactly the plan\'s unchanged keys (W-CS7-Δ6 previous, Organization decided again)', () => {
+  const out = tmp('sdd-recheck.jsonld');
+  const s6 = accept(W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), DEC([{ key: 'ot:Organization', decision: 'accept' }]), [[MREP, MPASTE]], '--previous', W('minimal/sdd-recheck-previous.jsonld'), '--out', out);
+  if (s6.status !== 0) return `exit ${s6.status}: ${s6.stderr}`;
+  const v = json(read(out)), prev = json(read(W('minimal/sdd-recheck-previous.jsonld')));
+  const carried = v.mappings.find((m) => m.key === 'at:Organization/Cost Center');
+  return all(expect(eq(v.open, ['at:Organization/Name']), `open ${JSON.stringify(v.open)}: the R6 key must not be carried`),
+    expect(eq(carried, prev.mappings.find((m) => m.key === 'at:Organization/Cost Center')), 'Cost Center not carried byte-identical'),
+    expect(eq(v.retired, []), 'nothing retired: a reopened key is open, not retired'));
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 let fails = 0;
 for (const { id, ok, why } of results) {
