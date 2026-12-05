@@ -402,9 +402,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { ok: true };
   }
 
-  /** Items the bulk act would accept: validated and undecided. */
+  /**
+   * Items the bulk act would accept: validated and undecided. A carried mapping is decided: it keeps its original
+   * acceptance record (PR-O1(a), SDD R-S17), so the bulk act neither counts it in N nor re-accepts it.
+   */
   function bulkKeys() {
-    return items().filter((it) => it.canDecide && !effectiveDecision(it.key)).map((it) => it.key);
+    return items().filter((it) => it.canDecide && !it.decision).map((it) => it.key);
   }
 
   /** Accept all N validated (after the person confirms). `n` must be the N the person was shown. */

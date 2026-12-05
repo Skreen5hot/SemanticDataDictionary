@@ -73,14 +73,30 @@ for t, p, fn, what in [
     ('PromptSet', PS, lambda d: d.update({'@type': 'PromptSets'}), 'wrong @type'),
 ]: mut(t, p, fn, what)
 
-# SHACL: every SDD witness conforms; spec-derived graph-level corruptions do not.
+# SHACL: every SDD witness conforms, except those the spec defines as invalid input; spec-derived graph-level
+# corruptions do not.
 def shacl(d):
     d = copy.deepcopy(d); d['@context'] = CTX
     g = Graph().parse(data=json.dumps(d), format='json-ld')
     return validate(g, shacl_graph=SHAPES, inference='none')[0]
-for f, d in by_type.get('SemanticDataDictionary', []):
-    ok(shacl(d), f'SHACL: witness {os.path.relpath(f, ROOT)} does not conform')
 base = J(SDD)
+# W-CS7-Δ6 (spec v0.7): "minimal/sdd.jsonld with the Name mapping's iceClass replaced by cco:ont00001180,
+# Organization, which is not information content". A previous SDD that fails the current checks (R-S17), so it must
+# be exactly that document and must not conform (R-S5).
+def recheck_previous():
+    d = copy.deepcopy(base)
+    next(m for m in d['mappings'] if m['key'] == 'at:Organization/Name')['iceClass'] = 'cco:ont00001180'
+    return d
+INVALID_BY_SPEC = {'fixtures/witnesses/minimal/sdd-recheck-previous.jsonld': ('W-CS7-Delta6', recheck_previous)}
+for f, d in by_type.get('SemanticDataDictionary', []):
+    rel = os.path.relpath(f, ROOT).replace(os.sep, '/')
+    if rel in INVALID_BY_SPEC:
+        wid, build = INVALID_BY_SPEC[rel]
+        ok(d == build(), f'SHACL: witness {rel} is not the document {wid} describes')
+        ok(not shacl(d), f'SHACL: witness {rel} conforms, but {wid} defines it as invalid (R-S5)')
+    else:
+        ok(shacl(d), f'SHACL: witness {rel} does not conform')
+ok(all(os.path.exists(os.path.join(ROOT, p)) for p in INVALID_BY_SPEC), 'SHACL: a witness the spec defines as invalid is missing')
 for fn, what in [
     (lambda d: d['mappings'][0].update({'recordClass': 'cco:ont00001180'}), 'recordClass not an ICE class (R-S5)'),
     (lambda d: attr(d).update({'iceClass': 'cco:ont99999999'}), 'iceClass not in the term list (R-S6)'),
