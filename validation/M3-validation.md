@@ -310,8 +310,8 @@ SDD's checks and the person who accepts.
   changes either cannot rebuild an older SDD byte for byte, so that SDD shows `Review details were found, but they
   don't rebuild this SDD. This shows what the SDD records.` The work file is not lost, and **Export review details**
   is not offered for it then. Keeping such reviews would need the earlier term lists bundled: a separate decision.
-- Version 1.2.0 is not released. The release tag, the published page and the EPS milestone update follow your
-  sign-off and the merge.
+- Version 1.2.0 was released on 2026-12-05 (tag `v1.2.0`), after the reference runs passed on `d9e8d64`
+  (review/register.md). The EPS milestone update is EPS's.
 
 ## Sign-off
 

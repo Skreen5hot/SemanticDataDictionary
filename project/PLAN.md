@@ -112,6 +112,8 @@ Pilot plan for the enterprise team (draft for team review): [`PILOT-PLAN.md`](PI
 - **Status:** Enterprise pilot run, including the schema-change test. Outcome: fix, then accept. One usability defect
   fixed in `v1.0.0-rc.3`, verified inside the enterprise. The registrar accepted v1 on 2026-11-02; tagged `v1.0.0`.
   On 2026-11-04, `v1.1.0`: the class hierarchy comes from Ontology-Template (ADR-009), verified on the reference runs.
+  On 2026-12-05, `v1.2.0`: project mode (ADR-010, EPS M3), accepted by the registrar and verified on the reference
+  runs after two fixes (review/register.md).
 - **Blockers:** none. Not blocking: the open request to Ontology-Template (CCO hierarchy register); ADR-008 Option B
   is in place.
 

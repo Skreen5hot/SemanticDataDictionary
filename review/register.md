@@ -868,3 +868,38 @@ All evidence is from commit `36a1f6f` on `ubuntu-24.04` (Node 22.23.4, Chromium 
   deprecation warning (unchanged); domain and range still read from `vendor/cco-upstream/` until Ontology-Template
   answers `SDD-OT-2026-11-04-domain-range-register`.
 - **Release `v1.1.0`** is tagged on the commit that records this entry; earlier tags are unchanged.
+
+## v0.7 (service) and v0.8 (operator) verified on the reference environment; release v1.2.0 (2026-12-05, appended; sections above unamended)
+
+The registrar accepted SDD v1.2, project mode (EPS M3), on 2026-12-05 (`validation/M3-validation.md`). The first
+release verification after the merge, run 47519812345 on `af22a36`, failed two checks; both were fixed before release.
+
+- **OS-1 judge (the judge was wrong):** it required every SDD witness to conform to the shapes, but v0.7 added
+  `minimal/sdd-recheck-previous.jsonld` as W-CS7-Δ6's deliberately invalid input. The judge now rebuilds that
+  document from the spec's wording, requires the witness to be exactly it, and requires it not to conform (R-S5)
+  (`8b93f97`). Shapes and witness unchanged.
+- **V-O1, 1 of 300 (a page defect, present since v1.0.0):** seed `rc-vo-af22a36…/V-O/82`. **Accept all N validated**
+  counted and re-accepted a carried mapping when a current validated reply also covered it, replacing its original
+  acceptance record (PR-O1(a), R-S17). The bulk act now takes only items with no decision, in-session or carried
+  (`c4ef592`). The 300 sessions of the failing seed tag then passed locally, 300/300 each. Spec v0.8 is to state the
+  rule and add a scene for it; G2 rarely produces carried mappings (1 verified in each 300-session run).
+
+All evidence below is from the merge commit `d9e8d64` on `ubuntu-24.04` (Node 22.23.5, Chromium 141.0.7390.37). Fresh
+seeds: `rc-d9e8d64…` (V-S), `rc-vo-d9e8d64…` (V-O).
+
+- **Release verification, run 47537694613 (both jobs green):**
+  - OS-1 independent judge: 81 checks, 0 failed.
+  - V-S1 217/217, V-S2 200/200, V-S3 100/100, V-S4 200/200, V-S5 100/100, V-S6 267/267.
+  - E-S1 worst 171 ms (≤ 2 s), E-S2 worst 128 ms on 5,233 slots (≤ 5 s), E-S3 one batch of 71,027 bytes.
+  - **V-O1 300/300, V-O2 300/300, V-O3 300/300** (6,624 screen states, 2,834,616 text nodes, 112,218 item
+    decisions, 1,599 saved mappings of which 150 with a null `iceClass`, 11,386 `iceClass — none asserted` lines
+    grounded, 97 PR-O3(a) comparisons; 3,652 CLI calls; netguard log empty).
+- **Operator acceptance, runs 47537694607 (local) and 47537768616 (published page), both green:** CLI witnesses
+  119/119, registry (166 rows), embedded digests (404), oracles (oracle-b 8, oracle-n 9), citations (109), vendored
+  EPS files match their pins at `346b886` (10); H-O2 3/3; H-O1 28/28 against `dist/` and 27/27 against the published
+  page (as before); H-O3 6/6. The published page's sha256 `3aa7beff…` equals the CI build's.
+- **SDD §10:** gates 1–7 hold. **SDD-operator §14:** gates 1–6 hold. **ACCEPT holds.**
+- Readiness is READY for service v0.7 and operator v0.8. No blocking defect is open. Not blocking: GitHub's Node 20
+  deprecation warning (unchanged); domain and range still read from `vendor/cco-upstream/` until Ontology-Template
+  releases its property files (`SDD-OT-2026-12-05-domain-range-counts`).
+- **Release `v1.2.0`** is tagged on the commit that records this entry; earlier tags are unchanged.
