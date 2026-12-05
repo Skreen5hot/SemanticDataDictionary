@@ -4,11 +4,12 @@ An edge-canonical service for building **Semantic Data Dictionaries**: machine-r
 existing data schema (object types, attributes, references) onto realist BFO / CCO terms — without restructuring the
 source system.
 
-**Status:** `v1.1.0` (spec v0.6) is the current release. **SDD v1.2 (spec v0.7) is built and awaiting the
-registrar's validation** (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)): the page
-works on a shared project folder ([edge-project-store](https://github.com/Skreen5hot/edge-project-store)), and a
-rerun carries an acceptance only when nothing it depends on changed (ADR-010). See
-[`project/PLAN.md`](project/PLAN.md).
+**Status:** `v1.1.0` (spec v0.6) is the current release. **SDD v1.2 (spec v0.7) was accepted by the registrar on
+2026-12-05** (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)) and is on `main`; the
+`v1.2.0` tag is not yet made. The page works on a shared project folder
+([edge-project-store](https://github.com/Skreen5hot/edge-project-store)), and a rerun carries an acceptance only when
+nothing it depends on changed (ADR-010). **Next:** SDD v2.0 reads the Normalized Source Contract (ADR-011,
+[prop-007](review/proposals/prop-007/prop-007.md)). See [`project/PLAN.md`](project/PLAN.md).
 
 ## Use the application
 

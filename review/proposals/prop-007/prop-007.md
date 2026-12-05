@@ -6,7 +6,7 @@
 | **For** | The registrar, for direction. Then, once directed, the NSC and NSC-GEN teams for the requests in §8 |
 | **Builds on** | ADR-010 and prop-005 revision 2 (A1: "SDD's input is a normalized schema"; N1–N9, K1–K4) |
 | **Baselines read** | SDD `main` at `8e83ae4` (spec v0.6, v1.1.0) and branch `m3-project-mode` at `2f15005` (spec v0.7, project mode). NSC validator spec v0.3 and its v0.3.2 build edition, schema `1.0-draft.3` (`Skreen5hot/nsc` at `ecbec9c`; NSC-GEN vendors it at `44494fb`). NSC-GEN spec v0.3.3, as built (`Skreen5hot/cism2nsc` at `2f60196`) |
-| **Status** | **Draft 2**, 2026-12-05. A review of Draft 1 supported the direction, including Q3, Q4, Q6 and Q7, and found seven gaps that needed explicit rules and two claims that needed correcting. This draft closes them (§12). The registrar checked Draft 2 and approved it for merging into the record on 2026-12-05. The answers to §9 are still to be directed. Nothing is implemented |
+| **Status** | **Draft 2**, 2026-12-05. A review of Draft 1 supported the direction, including Q3, Q4, Q6 and Q7, and found seven gaps that needed explicit rules and two claims that needed correcting. This draft closes them (§12). The registrar checked Draft 2 and approved it for merging into the record on 2026-12-05, then **accepted every answer in §9 as recommended** the same day (ADR-011). Request R1 was sent. Nothing is implemented |
 
 ## 0. In one paragraph
 

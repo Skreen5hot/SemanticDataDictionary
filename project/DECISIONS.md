@@ -299,3 +299,32 @@ revision 2 (§12 there):
 - No change to the EPS v0.2 contract is requested or authorized. Any contract or architecture change found during
   implementation returns to the registrar.
 - The normalized-schema reader gets its own conformance check once the Schema service's contract exists (M3-9).
+
+## ADR-011: SDD v2.0 reads the Normalized Source Contract (`sddVersion` 3)
+
+**Date:** 2026-12-05 · **Status:** Accepted (registrar)
+**Proposal:** [`../review/proposals/prop-007/prop-007.md`](../review/proposals/prop-007/prop-007.md), Draft 2. Builds
+on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD reads.
+
+**Decision.** The registrar accepted every answer in prop-007 §9 as recommended:
+
+| # | Decision |
+|---|---|
+| Q1 | SDD v2.0, `sddVersion` 3. Version-2 SDDs are historical records unless a one-off conversion for Jira input is directed |
+| Q2 | Both readers stay, the Jira reader and the NSC reader, with format-specific key and source-field rules (R-N5a), until a Jira-to-NSC producer exists (R3). The Jira reader is then retired by decision |
+| Q3 | SDD consumes the saved NSC. It does not run NSC-GEN or BIBSS; normalization stays a separate service |
+| Q4 | An attribute of kind `object` gets a slot, with datatype `null` and FL-OPAQUE-VALUE |
+| Q5 | `binary` stays opaque. The `date`, `datetime` and `time` rows are not frozen until NSC confirms their lexical forms and XSD binding (R5); until then they take `null` with FL-DATATYPE-PENDING |
+| Q6 | An identity-only change does not reopen a type. The SDD keeps an identity snapshot (R-N9) so that C-S7 can raise FL-IDENTITY-CHANGED |
+| Q7 | An equal `contractId` is necessary for carrying, alongside every other carry check (R-N8). `contractId` is the logical source's stable scope across extracts |
+| Q8 | Null-equivalents stay a person's decision in the SDD (ADR-003 rule 4); the stage at which RML applies them is confirmed with RML (R9) |
+| Q9 | Evidence counts are not sent in prompts; the relevant warnings are shown in the operator view |
+| Q10 | Request R1 is sent now; R2 to R9 follow |
+| Q11 | In project mode the NSC is cited directly in `source/`, with the single-file fallback; EPS is asked about hand-supplied `normalized/` artifacts |
+| Q12 | Admission stays completed, valid, Level 2, without requiring readiness; NSC's confirmation is obtained and pinned (R8) |
+
+**Consequences.**
+- Next is prop-007 §10, step N-1: spec v0.8 (service and operator) from these answers. Implementation starts after it.
+- Requests R2 to R9 (prop-007 §8) are sent through the communications record.
+- The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
+  reference generator, as always.

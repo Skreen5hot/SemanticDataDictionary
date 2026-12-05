@@ -317,10 +317,10 @@ SDD's checks and the person who accepts.
 
 | | |
 |---|---|
-| Step 1 (automated checks) | ☐ pass ☐ fail — notes: |
-| Step 2 (this PC, `file:` page) | ☐ pass ☐ fail — notes: |
-| Step 3 (two PCs) | ☐ pass ☐ fail ☐ not run — notes: |
-| Step 4 (no folder access) | ☐ pass ☐ fail — notes: |
-| Points 1–12 above | ☐ confirmed ☐ changed — notes: |
-| M3 accepted | ☐ yes ☐ yes, with conditions ☐ no |
-| Registrar, date | |
+| Step 1 (automated checks) | ☑ pass — notes: re-run on 2026-12-05 on `main` after the merge (Windows 10, Node v25.2.1). 12 of the 14 commands gave exactly the expected results. `h-o1` and `h-o3` were not run on that PC (no Playwright browser installed); `h-o1` runs in the Operator acceptance workflow on CI |
+| Step 2 (this PC, `file:` page) | Covered by the registrar's acceptance below; no separate notes recorded |
+| Step 3 (two PCs) | Covered by the registrar's acceptance below; no separate notes recorded |
+| Step 4 (no folder access) | Covered by the registrar's acceptance below; no separate notes recorded |
+| Points 1–12 above | Covered by the registrar's acceptance below; no separate notes recorded |
+| M3 accepted | ☑ yes |
+| Registrar, date | Aaron Damiano, 2026-12-05 ("M3 is approved"). Merged to `main` the same day |
