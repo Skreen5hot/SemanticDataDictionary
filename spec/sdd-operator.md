@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Conformance** | *The Falsifiable Spec v0.4*, method §4A form. Companion to [`sdd-service.md`](sdd-service.md) (`SDD`), which delegates its experience level here (NG-S0). Federated by weave record **WV-1** (§15). |
-| **Status** | v0.8 (2026-11-07, prop-006, confirmed by the registrar with rulings on Q1–Q3: the project screen shows a project's schemas, SDDs and drafts in a sidebar beside one main pane, with a status bar; an opened SDD shows its full review, read-only, rebuilt from its work file without writing anything; CV-O4 restated; PR-O3(c) reworded for **Remove review details** and **Discard draft**; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 reworded, W-PRJ-Δ5 added. No service-spec change; the SDD format, the work file format and every witness unchanged). v0.7 (2026-11-06, with SDD v0.7 and ADR-010, SDD v1.2 project mode, prop-005: where the browser can open folders, the page works on an edge-project-store project folder (CV-O4); where it cannot, it says so and keeps the single-file workflow (CV-O3); PR-O3(c) restated for a project's own work file; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 under H-O3). v0.6 (2026-11-04, with SDD v0.6: the S-O6 witness SDD is re-issued for the new Ontology-Template pin; nothing on the page changes but the bundled term list's source metadata). v0.5 (2026-10-29, with SDD v0.5: an attribute mapping whose `iceClass` is `null` is shown with a fixed text; a version-1 previous SDD is refused; release candidate v1.0.0-rc.2). v0.4.1 (correction pass 2026-10-28: adopts SDD §11's normative citation rule; CAP-2 lifted by the registrar, Decision B). v0.4 (prop-002, merged 2026-10-28): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` and v0.3 @ `5e5b4cc`. The page (`site/`, published by GitHub Pages) is built; every scene is executed by the independent harnesses H-O1 and H-O2, locally and on the reference runner (OO-1 closed). |
+| **Status** | **v0.9 draft** (2026-12-05, with SDD v0.8 draft, prop-007 step N-1, ADR-011; **for the registrar's approval, not yet in force**): the page opens a Normalized Source Contract as well as a Jira schema (CV-O1, CV-O3, CV-O4), shows the contract's readiness and its own findings without blocking review (new promise PR-O7, scenes W-PRO7-N, W-PRO7-Δ1, W-PRO7-Δ2), and names the source of a previous SDD from a contract by its `contractId` (RV-O1). PR-O1(a) states that **Accept all N validated** leaves carried mappings out (the v1.2.0 fix), with scene W-PRO1-Δ8. A previous SDD from v1.x (`sddVersion` 2) is refused (SDD R-S24). Scenes citing SDD witnesses take the v0.8 re-issues. v0.8 (2026-11-07, prop-006, confirmed by the registrar with rulings on Q1–Q3: the project screen shows a project's schemas, SDDs and drafts in a sidebar beside one main pane, with a status bar; an opened SDD shows its full review, read-only, rebuilt from its work file without writing anything; CV-O4 restated; PR-O3(c) reworded for **Remove review details** and **Discard draft**; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 reworded, W-PRJ-Δ5 added. No service-spec change; the SDD format, the work file format and every witness unchanged). v0.7 (2026-11-06, with SDD v0.7 and ADR-010, SDD v1.2 project mode, prop-005: where the browser can open folders, the page works on an edge-project-store project folder (CV-O4); where it cannot, it says so and keeps the single-file workflow (CV-O3); PR-O3(c) restated for a project's own work file; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 under H-O3). v0.6 (2026-11-04, with SDD v0.6: the S-O6 witness SDD is re-issued for the new Ontology-Template pin; nothing on the page changes but the bundled term list's source metadata). v0.5 (2026-10-29, with SDD v0.5: an attribute mapping whose `iceClass` is `null` is shown with a fixed text; a version-1 previous SDD is refused; release candidate v1.0.0-rc.2). v0.4.1 (correction pass 2026-10-28: adopts SDD §11's normative citation rule; CAP-2 lifted by the registrar, Decision B). v0.4 (prop-002, merged 2026-10-28): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` and v0.3 @ `5e5b4cc`. The page (`site/`, published by GitHub Pages) is built; every scene is executed by the independent harnesses H-O1 and H-O2, locally and on the reference runner (OO-1 closed). |
 | **Hash citation convention** | As SDD: 8-hex-character prefixes in prose; full values in the SDD §11 registry only. |
 | **Stable identifiers** | Promises PR-O\*; journeys J-O\*; surface capabilities CV-O\*; rules RV-O\*; scenes W-PRO\*, W-JO\*, W-PRJ-\* (v0.7); seams S-O\* (shared with SDD); invariants V-O\*; envelopes E-O\*; non-promises NP-O\* (NP-O0 is the terminal declaration); harnesses H-O\*; open items OO-\*. |
 
@@ -25,10 +25,12 @@ passes, the tool tells me what it checked and that the meaning is still my call.
 
 **PR-O1: Nothing is accepted without your explicit act.** (a) A mapping enters an SDD only through an accept act on
 that mapping: a per-item **Accept**, or **Accept all N validated**, which names N. A mapping carried forward from a
-previous SDD (SDD R-S17) keeps its original acceptance record; that earlier act is its act. (b) No pasted text can
+previous SDD (SDD R-S17) keeps its original acceptance record; that earlier act is its act. A carried mapping is
+decided: **Accept all N validated** counts only items with no decision, in this session or carried, and never
+re-accepts a carried one; only a per-item **Accept** on it is a new act on it (v0.9). (b) No pasted text can
 perform, pre-fill or simulate a decision. (c) The acceptor's name is typed by the person, never taken from an
 artifact (a paste or an opened SDD). Clause ↔ scene map (mechanical, clause-relevant): (a) → W-PRO1-N, W-PRO1-Δ1,
-W-PRO1-Δ5 · (b) → W-PRO1-Δ2 (adversarial) · (c) → W-PRO1-Δ2 (a paste names someone), W-PRO1-Δ5 (an opened SDD
+W-PRO1-Δ5, W-PRO1-Δ8 · (b) → W-PRO1-Δ2 (adversarial) · (c) → W-PRO1-Δ2 (a paste names someone), W-PRO1-Δ5 (an opened SDD
 names someone). Cites SDD R-S17, R-S18, NG-S5.
 
 **PR-O2: Nothing leaves your machine.** (a) After the page has loaded, no network request is attempted in any
@@ -66,6 +68,13 @@ hostile Unicode) · (c) → W-PRO6-Δ1.
 
 NG/NP citations: SDD NG-S4 (PR-O2), NG-S5 (PR-O1, NP-O2); SDD R-S14 (PR-O4), R-S16 (PR-O2), R-S18 (PR-O1),
 R-S21 (RV-O4), R-S23 (PR-O3).
+
+**PR-O7: A contract's own findings are shown, and never block your review (v0.9).** For an opened Normalized Source
+Contract: (a) a contract SDD does not admit opens nothing and lists each reason as one row (SDD R-S25); (b) for an
+admitted one, the summary says whether it is ready for execution, and every finding the validator reported (SDD
+FL-NSC-FINDING) is listed as one row; (c) no finding, and no readiness status, disables a control or changes a
+decision; (d) a rerun on a contract from another source says so and carries nothing (SDD R-S32). Clause ↔ scene map:
+(a) → W-PRO7-Δ1 · (b), (c) → W-PRO7-N · (d) → W-PRO7-Δ2. Cites SDD R-S25, R-S30, R-S32.
 
 ## SDD-operator §3: Posture *(informative)*
 
@@ -108,22 +117,23 @@ step is homed.
 
 ## SDD-operator §5: Surface capabilities
 
-- **CV-O1: relay.** Show the inventory summary (S-O5) and its flags; build prompt(s); copy; accept a paste; show the
+- **CV-O1: relay.** Show the inventory summary (S-O5) and its flags (for a contract, also its readiness and findings,
+  PR-O7); build prompt(s); copy; accept a paste; show the
   check report as rows (S-O4); build and copy a repair prompt. Scenes: W-PRO4-N, W-PRO4-Δ1, W-PRO5-N, W-PRO5-Δ1,
-  W-PRO6-N, W-PRO6-Δ1, W-PRO6-Δ2.
+  W-PRO6-N, W-PRO6-Δ1, W-PRO6-Δ2, W-PRO7-N, W-PRO7-Δ1.
 - **CV-O2: decide.** Per-item **Accept** / **Reject** (changeable until saved); **Accept all N validated**; the
   acceptor-name field; per-attribute null-equivalents entry (comma-separated; each value trimmed; empty values
-  dropped; sorted on save). `acceptance.at` is set at the click on Accept, not at save. Scenes: W-PRO1-N, W-PRO1-Δ1–Δ7.
+  dropped; sorted on save). `acceptance.at` is set at the click on Accept, not at save. **Accept all N validated** takes only undecided items (PR-O1(a)). Scenes: W-PRO1-N, W-PRO1-Δ1–Δ8.
 - **CV-O3: files.** *(v0.7: the fallback, shown only when the browser cannot open folders; prop-005 A4.)* Open a
-  schema or a previous SDD; save each artifact as a new download named `sdd-YYYYMMDDTHHMMSSZ.jsonld`. The CLI equivalent obeys SDD R-S23. Scenes: W-PRO3-Δ2, W-PRO1-Δ5, W-JO1 step 6, W-JO3.
+  schema (a Jira Assets import schema or, v0.9, a Normalized Source Contract, told apart by SDD R-S25) or a previous SDD; save each artifact as a new download named `sdd-YYYYMMDDTHHMMSSZ.jsonld`. The CLI equivalent obeys SDD R-S23. Scenes: W-PRO3-Δ2, W-PRO1-Δ5, W-JO1 step 6, W-JO3, W-PRO7-Δ2.
 - **CV-O4: project (v0.7, ADR-010, prop-005; restated v0.8, prop-006).** Where the browser can open folders (the
   EPS module's `folderAccess`), the page works on an edge-project-store v0.2 project folder, and CV-O3's controls are
   not shown; where it cannot, the page shows the module's own explanation and CV-O3, with no sidebar and no status
   bar. **Open project folder** (and **Reopen** the remembered folder after a restart); **Make this folder a project**
   for a folder that is not one. With a project open the page has two panes and a status bar:
   - **The sidebar** names the project (its **⋯** holds **Open another folder**) and shows a tree: **Schemas** (each
-    by its own name, the version among schemas of that name and when it was added; **Add schema**, to `source/`, and
-    **Refresh**), **SDDs** (drafts first, with `○ n` undecided items and the text `n undecided` for screen readers;
+    by its own name, a contract by its `contractId` (v0.9), the version among schemas of that name and when it was added; **Add schema**, to `source/`, which takes a contract too (v0.9: placed in `source/` until EPS answers
+    SDD OS-10), and **Refresh**), **SDDs** (drafts first, with `○ n` undecided items and the text `n undecided` for screen readers;
     then the current SDD with a **current** badge and the earlier ones nested under `earlier (n)`) and **Project
     details** (collapsed: the stage lines, the project id and the folder's guarantee level). ⚠ marks a problem only: a
     conflict, a draft saved on two PCs, out of date or unreadable. A row's tooltip is its file's path. Clicking a row
@@ -168,9 +178,12 @@ decisions{skeleton → {key → accept|reject}}, acceptorName, nullEquivalents{k
   `Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.`
   · `Rejected: {N} problem(s). Nothing from this reply can be used.` · after an act, per item: `Accepted by {name}` /
   `Rejected by {name}` · `Accept all {N} validated mappings as {name}?` ·
-  `{t} object type{s} · {a} attribute{s} · {r} reference{s} · {f} flag{s}` (where `{s}` is empty for 1) · with a
+  `{t} object type{s} · {a} attribute{s} · {r} reference{s} · {f} flag{s}` (where `{s}` is empty for 1) · for a
+  contract (v0.9), `{t} entit{y|ies} · {a} attribute{s} · {r} reference{s} · {f} flag{s}` followed by `Ready for
+  execution.` or `Not ready for execution. This does not block review.` (from the inventory's `source.readiness`), and
+  above the findings the heading `Contract findings ({n})` (`{n}` the number of FL-NSC-FINDING flags) · with a
   previous SDD open, `Previous SDD open: {name}, {m} mapping(s), {o} open, {r} retired.` (`{name}` is its
-  `source.schemaName`, quoted; `{m}`, `{o}`, `{r}` are the lengths of its `mappings`, `open` and `retired`) · the rerun
+  `source.schemaName`, or for an SDD from a contract its `source.contractId` (v0.9), quoted; `{m}`, `{o}`, `{r}` are the lengths of its `mappings`, `open` and `retired`) · the rerun
   plan's list headings `Unchanged ({n})` · `Changed ({n})` · `Added ({n})` · `Removed ({n})` (`{n}` is the length of the
   RerunPlan's list of that name) · inside `From the LLM's reply`, for an attribute mapping whose `iceClass` is `null`
   (SDD R-S5), the line `iceClass — none asserted` in place of a CURIE and label. Every count comes from that artifact, never from decisions. None contains
@@ -190,7 +203,10 @@ decisions{skeleton → {key → accept|reject}}, acceptorName, nullEquivalents{k
   E-CTX-EXTERNAL when a file is opened) is rendered the same way, with its R-S21 message where R-S21 defines one. Two
   refusals have no R-S21 template and use these fixed messages: E-PROMPT-BUDGET `The budget is smaller than a prompt
   with no DATA lines.` · E-SKEL-ERRORED `The schema has source errors, so no skeleton can be made.` An E-USAGE refusal of an
-  opened file carries the core's detail as its message (SDD R-S24). Witnesses: W-PRO4-Δ1, W-PRO5-N, W-PRO2-Δ2, W-PRO2-Δ3.
+  opened file carries the core's detail as its message (SDD R-S24). *(v0.9)* A refused contract's errors are rows
+  `E-SRC-NSC-INVALID · — · {nscCode} · {path or —} · R-S25 — {message}`, and an admitted contract's findings are rows
+  `FL-NSC-FINDING · {key or —} · {nscCode} · {path or —} · R-S30 — {message}`, every part copied from the inventory
+  (SDD R-S25, R-S30); `{message}` is the validator's own sentence, quoted. Witnesses: W-PRO4-Δ1, W-PRO5-N, W-PRO2-Δ2, W-PRO2-Δ3, W-PRO7-N, W-PRO7-Δ1.
 
 ## SDD-operator §7: Decomposition
 
@@ -261,6 +277,13 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 - **W-PRO1-Δ5 (adversarial: an opened SDD names someone):** in a new session, open `minimal/sdd-partial.jsonld` (accepted by "Aaron Damiano") as the previous SDD, then the minimal schema → the name field is empty; the 2 carried items read `Accepted by Aaron Damiano` from their original records (SDD R-S17); no new decision exists until the person acts.
 - **W-PRO1-Δ6 (adversarial: another skeleton; RV-O2, SDD R-S17/R-S18):** (a) W-JO1 steps 1–5 (3 items accepted by "Aaron Damiano"); open `minimal-organization-v2.json` → no item reads `Accepted by …`; build, paste the correct proposal for its prompt (validated) and click **Accept** on Cost Center; reopen `minimal-organization.json` → the 3 items read `Accepted by Aaron Damiano`; **Save SDD** → equals `minimal/sdd.jsonld` except `at`. (b) In a new session, W-JO1 steps 1–5; open `minimal/sdd.jsonld` as the previous SDD, then `minimal-organization-v2.json` → Organization and Name read `Accepted by Aaron Damiano` (carried, R-S17) and Cost Center is undecided; paste `minimal/proposal-rerun.txt` (validated) → Cost Center is still undecided, and a saved SDD has exactly the 2 carried mappings, byte-identical to `minimal/sdd.jsonld`'s, and `open` = `["at:Organization/Cost Center"]`; **Accept** Cost Center, save → equals `minimal/sdd-v2.jsonld` except `at`. Property: a decision is shown and saved only under its own skeleton; only R-S17 carries across schema versions.
 - **W-PRO1-Δ7 (no specific classification; SDD R-S5, W-CS6-Δ11):** W-JO1 steps 1–3; paste `minimal/proposal-null.txt` → RV-O1(validated) and no row; inside Cost Center's `From the LLM's reply` the line reads `iceClass — none asserted` and no CURIE is shown; all 3 items are undecided. Type "Aaron Damiano"; **Accept** ×3; **Save SDD** → equals `minimal/sdd-null.jsonld` except `at`. Property: a `null` classification is shown, and becomes part of the SDD only by an act.
+- **W-PRO1-Δ8 (bulk act and carried mappings; v0.9):** open `minimal-organization.json`, **Build prompt**, paste
+  `minimal/proposal-pasted.txt` → RV-O1(validated), 3 items undecided, the bulk control reads `Accept all 3 validated`;
+  then open `minimal/sdd-partial.jsonld` as the previous SDD → Organization and Name read `Accepted by Aaron Damiano`
+  (carried) and the bulk control reads `Accept all 1 validated`; type "Dana", confirm → only Cost Center reads
+  `Accepted by Dana`; **Save SDD** → the Organization and Name mappings are byte-identical to
+  `minimal/sdd-partial.jsonld`'s, Cost Center is accepted by "Dana", and `open` is `[]`. Property: the bulk act
+  neither counts nor re-accepts a carried mapping.
 - **W-PRO2-N:** W-JO1 end to end → the request log after load is `[]`.
 - **W-PRO2-Δ1 (H-O2):** SDD W-JS1–W-JS4 via the CLI → every command exits as SDD §3 specifies; `netguard.log` is empty.
 - **W-PRO2-Δ2 (adversarial):** open an SDD whose `@context` is `https://example.org/ctx.jsonld` → exactly one row, `E-CTX-EXTERNAL · — · — · https://example.org/ctx.jsonld · R-S16 — The file's @context is not the bundled SDD context.` (SDD R-S16, R-S21); the request log is `[]`. The IRI is never requested.
@@ -278,6 +301,17 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 - **W-PRO6-N:** W-JO1 steps 2–3 → the screen shows `8b6516fc`; the clipboard bytes equal `minimal/prompt.txt` (SDD W-CS3-N).
 - **W-PRO6-Δ1 (batches):** full fixture, budget 69,000 → two controls, `Batch 1 of 2` and `Batch 2 of 2`, copying `full/prompt-1-of-2.txt` and `full/prompt-2-of-2.txt` byte for byte (SDD W-CS3-Δ2).
 - **W-PRO6-Δ2 (adversarial: hostile separators):** open `hostile-separators.json` and copy its prompt → the clipboard bytes equal `hostile/prompt.txt` (SDD W-CS3-Δ6), which contains no CR byte and no U+2028 or U+2029 code point (SDD R-S11); the description shows only inside `From the source schema` (RV-O3).
+- **W-PRO7-N (a contract; v0.9):** open `fixtures/nsc/teams.contract.json` → the summary reads `1 entity · 4 attributes ·
+  0 references · 3 flags` and `Ready for execution.`; under `Contract findings (1)` exactly one row,
+  `FL-NSC-FINDING · ent:# · NSC-A05 · …` (SDD W-CS1-N2); **Build prompt** copies `nsc/prompt.txt` byte for byte; every
+  control of W-JO1 steps 2–6 is enabled as for a Jira schema. With `fixtures/nsc/no-artifacts.contract.json` the
+  summary reads `Not ready for execution. This does not block review.` and **Build prompt** is enabled (SDD
+  W-CS1-Δ18).
+- **W-PRO7-Δ1 (a contract SDD does not admit):** open `fixtures/nsc/invalid/repeated-id.contract.json` → no summary, no
+  items, no **Build prompt**; exactly one row `E-SRC-NSC-INVALID · — · NSC-R01 · …` (SDD W-CS1-Δ15).
+- **W-PRO7-Δ2 (another source):** open `nsc/sdd.jsonld` as the previous SDD, then the W-CS7-Δ8 contract → the previous-SDD
+  line names its `contractId`; the plan's `Unchanged (0)`; the flag row FL-SOURCE-CHANGED names both `contractId`s; no
+  item reads `Accepted by …` (SDD W-CS7-Δ8, R-S32).
 - **W-PRJ-N (H-O3, CV-O4):** in an empty folder, **Open project folder** → **Make this folder a project** → the
   sidebar's sections are Schemas, SDDs, Project details; **Add schema** `minimal-organization.json` → a schema row
   `Minimal Organization` whose tooltip is its `source/` path; open it (`Schema · Minimal Organization`) → **New
@@ -312,7 +346,7 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 ## SDD-operator §14: Acceptance (ordered conjunction, method P7)
 
 1. Coverage maps clean.
-2. PR-O1–PR-O6 via their scenes, clause maps closed.
+2. PR-O1–PR-O7 via their scenes, clause maps closed (PR-O7 from v0.9).
 3. J-O1–J-O4 via W-JO1–W-JO4 under H-O1/H-O2.
 4. S-O1–S-O6 exercised (mirrored, WV-1).
 5. V-O1–V-O3 at stated n.
@@ -324,7 +358,7 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 **Scene-validation precondition (P10.1):** every scene executed against the built page and CLI in a clean
 environment. *Status: met for every W-PRO\* and W-JO\* scene (H-O1 `harness/h-o1.mjs`, H-O2 `harness/h-o2.mjs`, on `ubuntu-24.04` and against the published page, 2026-10-28). V-O1–V-O3 (OO-2): met (2026-10-29), each 300/300 at n = 300 on `ubuntu-24.04` with fresh seed `rc-vo-12cbb83…` (Release verification run 40911400026), request log and `netguard.log` empty. Re-met for v0.5 at `1a45c57`: every scene, W-PRO1-Δ7 and W-PRO2-Δ3 included (Operator acceptance runs 40943966662 local and 40944067149 published page); V-O1–V-O3 each 300/300 with fresh seed `rc-vo-1a45c57…` (Release verification run 40943966670).*
 
-`Disposition: per method §6` · `Acceptance readiness: READY for v0.8 — §14 gates 1–6 hold on the reference runs (2026-12-05; review/register.md, release v1.2.0); v0.6 was READY as v1.1.0, v0.5 as v1.0.0-rc.2, v0.4.1 as v1.0.0-rc.1`
+`Disposition: per method §6` · `Acceptance readiness: PENDING for v0.9 — a draft for the registrar's approval (prop-007 N-1); its scenes run at N-4. v0.8 was READY as v1.2.0, v0.6 as v1.1.0, v0.5 as v1.0.0-rc.2, v0.4.1 as v1.0.0-rc.1`
 
 ## SDD-operator §15: Change discipline
 
@@ -353,6 +387,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | NG-S4 | PR-O2, SDD-operator §2 |
 | NG-S5 | NP-O2, PR-O1, SDD-operator §2 |
 | OS-7 | SDD-operator §15, SDD-operator §16 |
+| OS-10 | CV-O4 |
 | R-S5 | RV-O1, W-PRO1-Δ7, W-PRO4-Δ1, W-PRO5-N |
 | R-S6 | W-PRO4-Δ3, W-PRO5-N |
 | R-S10 | W-PRO1-Δ2 |
@@ -365,12 +400,18 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | R-S20 | W-PRO5-Δ1 |
 | R-S21 | RV-O4, SDD-operator §2, W-PRO2-Δ2, W-PRO4-Δ1, W-PRO5-N |
 | R-S23 | CV-O3, PR-O3, SDD-operator §2, SDD-operator §12 |
-| R-S24 | RV-O4, W-PRO2-Δ3 |
+| R-S24 | RV-O4, SDD-operator header, W-PRO2-Δ3 |
+| R-S25 | CV-O3, PR-O7, RV-O4 |
+| R-S30 | PR-O7, RV-O4 |
+| R-S32 | PR-O7, W-PRO7-Δ2 |
 | SDD §2 | J-O1, J-O2, J-O3, J-O4, WV-1 |
 | SDD §5 | CV-O1, CV-O2, CV-O3 |
+| SDD §7 | G2 |
 | SDD §10 | H-O2, WV-1 |
-| SDD §11 | G2, K2, WV-1 |
+| SDD §11 | G2, K2, V-O3, WV-1 |
 | SDD header | WV-1 |
+| W-CS1-Δ15 | W-PRO7-Δ1 |
+| W-CS1-Δ18 | W-PRO7-N |
 | W-CS3-N | W-JO1, W-PRO6-N |
 | W-CS3-Δ2 | W-PRO6-Δ1 |
 | W-CS3-Δ6 | W-PRO6-Δ2 |
@@ -384,6 +425,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | W-CS6-Δ7 | W-JO2 |
 | W-CS6-Δ11 | W-PRO1-Δ7 |
 | W-CS6-Δ12 | W-PRO2-Δ3 |
+| W-CS7-Δ8 | W-PRO7-Δ2 |
 | W-JS1 | W-JO1, W-PRO2-Δ1 |
 | W-JS2 | W-JO2, W-PRO2-Δ1 |
 | W-JS3 | W-JO3, W-PRO2-Δ1 |
@@ -412,7 +454,7 @@ below.
 
 | Clauses | Class | Falsifier | Validation | Gate |
 |---|---|---|---|---|
-| PR-O1–PR-O6, clauses (a)–(c) | FC-S | scenes, §13, per each promise's clause map | H-O1/H-O2 runs (OO-1) | §14.2 |
+| PR-O1–PR-O7, clauses (a)–(d) | FC-S | scenes, §13, per each promise's clause map | H-O1/H-O2 runs (OO-1) | §14.2 |
 | RV-O1–RV-O4 | FC-RW | witnessing scenes named in §6 | OO-1 | §14.2 |
 | CV-O1–CV-O3 behaviour (incl. null-equivalents parsing, L1 reversibility, filename pattern) | FC-W (scene form) | W-PRO\* | OO-1 | §14.2–3 |
 | J-O1–J-O4 | FC-C | chain scenes | H-O1/H-O2 | §14.3 |
