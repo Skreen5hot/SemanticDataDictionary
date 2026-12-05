@@ -1,0 +1,26 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "1a5add1f890ea38845ea4634c79bf5ab7fcbaff7a47c083739bcb112ff1d7949",
+    "contractId": "nsc:gen:4a022d9dbb2b84f1",
+    "contractSha256": "891772dfa90d91ce86e8cc0336fd8d84b6f55a282454674070f88ba0ab000ff4",
+    "system": null,
+    "generator": null,
+    "generatorVersion": null,
+    "readiness": null
+  },
+  "objectTypes": [],
+  "attributes": [],
+  "flags": [],
+  "errors": [
+    {
+      "code": "E-SRC-NSC-INVALID",
+      "nscCode": "NSC-R01",
+      "class": "validity",
+      "path": "/entities/0/attributes/3/id",
+      "message": "Duplicate id 'att:#/App%20Codes'."
+    }
+  ]
+}

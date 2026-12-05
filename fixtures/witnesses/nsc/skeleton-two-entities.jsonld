@@ -1,0 +1,72 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "nsc/1.0",
+    "contractId": "nsc:sdd-witness:two-entities"
+  },
+  "inventorySha256": "8bd95bd0ebf0a2c29ba004faaf65193ffbe8ed8d33d9538674139ed36cb4c8f3",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ent:team",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:team/id",
+      "kind": "attribute",
+      "valueKind": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "att:team/name",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:team/notes",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:team/lead",
+      "kind": "reference",
+      "target": "ent:person",
+      "relation": null
+    },
+    {
+      "key": "att:team/members",
+      "kind": "containment",
+      "child": "ent:person",
+      "container": "ent:team",
+      "relation": null
+    },
+    {
+      "key": "ent:person",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:person/id",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:person/name",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    }
+  ]
+}

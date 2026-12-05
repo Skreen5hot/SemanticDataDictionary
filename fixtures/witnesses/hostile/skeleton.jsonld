@@ -1,7 +1,10 @@
 {
-  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld",
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "Skeleton",
-  "inventorySha256": "45287065c3675e5486cfb47e7c3efd40acde59f619a4c19ce8818bc78eac0b89",
+  "source": {
+    "format": "jira-assets-import/2021_09_15"
+  },
+  "inventorySha256": "fdf754d29005ffbf22b9ef21d6e851f94fd464a0b8ee2004bc907e91a6259530",
   "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
   "slots": [
     {

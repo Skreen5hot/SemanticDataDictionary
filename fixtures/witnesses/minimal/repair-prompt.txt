@@ -1,5 +1,5 @@
 SDD MAPPING REQUEST
-skeleton: 07eb4b7dc38cbd90c65556dc906545c68d98ef929e7579507d7bf69ecb81f140
+skeleton: f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77
 terms: a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39
 batch: 1/1
 round: 2
@@ -32,7 +32,7 @@ Reply with exactly one JSON object and nothing else. It has the fields "skeleton
 - reference: {"key": ..., "relation": CURIE, "rationale": ...}
 - containment: {"key": ..., "relation": CURIE or "sdd:NoRelation", "rationale": ...}
 Example (illustrative keys and terms):
-{"skeletonSha256": "07eb4b7dc38cbd90c65556dc906545c68d98ef929e7579507d7bf69ecb81f140", "batch": "1/1", "mappings": [
+{"skeletonSha256": "f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77", "batch": "1/1", "mappings": [
 {"key": "ot:Example", "recordClass": "cco:ont00000853", "referentClass": "cco:ont00001180", "rationale": "The record describes an organization."},
 {"key": "at:Example/Name", "iceClass": "cco:ont00001014", "rationale": "The value is the organization's proper name."}]}
 

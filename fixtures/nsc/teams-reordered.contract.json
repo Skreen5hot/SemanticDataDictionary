@@ -1,0 +1,230 @@
+{
+  "extensions": {
+    "nsc-gen:generation": {
+      "delimiterSource": "detected",
+      "sampling": {
+        "applied": false
+      },
+      "multiline": [
+        {
+          "count": 2,
+          "node": "#/App Codes"
+        }
+      ],
+      "omitted": [],
+      "recordNode": "#",
+      "cismVersion": "1.7"
+    }
+  },
+  "provenance": {
+    "contractSha256": "557f3d3a1e4a07eeabdcd917c425dbb5cd7702e8e23356dd8a87d70aeecd43f2",
+    "generatedAt": "2026-12-02T00:00:00Z",
+    "generatorVersion": "nsc-gen/1.0.0",
+    "generator": "nsc-gen"
+  },
+  "validation": {
+    "accounting": {
+      "classifications": [
+        "observation",
+        "rejected"
+      ],
+      "silentDropAllowed": false,
+      "requireCompleteAccounting": true,
+      "inputUnit": "row"
+    },
+    "failOnUnresolvedReference": true,
+    "failOnUnknownAttribute": false,
+    "failOnUnknownEntity": true
+  },
+  "normalization": {
+    "defaultStringOperations": [
+      {
+        "operation": "trim"
+      }
+    ],
+    "closedOperationVocabulary": true,
+    "deterministic": true
+  },
+  "entities": [
+    {
+      "attributes": [
+        {
+          "evidence": {
+            "typeDistribution": {
+              "integer": 3
+            },
+            "observedValueCount": 3,
+            "occurrences": 3,
+            "sampleSize": 3
+          },
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "null": "no-value",
+            "missing": "no-observation"
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "integer"
+          },
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "Team ID",
+              "language": "column"
+            }
+          },
+          "discoveryStatus": "observed",
+          "name": "Team ID",
+          "id": "att:#/Team%20ID"
+        },
+        {
+          "evidence": {
+            "typeDistribution": {
+              "string": 3
+            },
+            "observedValueCount": 3,
+            "occurrences": 3,
+            "sampleSize": 3
+          },
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "null": "no-value",
+            "missing": "no-observation"
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          },
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "Team Name",
+              "language": "column"
+            }
+          },
+          "discoveryStatus": "observed",
+          "name": "Team Name",
+          "id": "att:#/Team%20Name"
+        },
+        {
+          "evidence": {
+            "typeDistribution": {
+              "string": 2,
+              "null": 1
+            },
+            "observedValueCount": 3,
+            "occurrences": 3,
+            "sampleSize": 3
+          },
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "null": "no-value",
+            "missing": "no-observation"
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          },
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "App Codes",
+              "language": "column"
+            }
+          },
+          "discoveryStatus": "observed",
+          "name": "App Codes",
+          "id": "att:#/App%20Codes"
+        },
+        {
+          "evidence": {
+            "typeDistribution": {
+              "string": 3
+            },
+            "observedValueCount": 3,
+            "occurrences": 3,
+            "sampleSize": 3
+          },
+          "absence": {
+            "emptyArray": "not-applicable",
+            "emptyString": "no-value",
+            "null": "no-value",
+            "missing": "no-observation"
+          },
+          "value": {
+            "cardinality": {
+              "max": 1,
+              "min": 0
+            },
+            "kind": "string"
+          },
+          "source": {
+            "locator": {
+              "confidence": "observed",
+              "expression": "Maintainer",
+              "language": "column"
+            }
+          },
+          "discoveryStatus": "observed",
+          "name": "Maintainer",
+          "id": "att:#/Maintainer"
+        }
+      ],
+      "identity": {
+        "components": [
+          "att:#/Team%20ID"
+        ],
+        "strategy": "provisional"
+      },
+      "discoveryStatus": "observed",
+      "name": "row",
+      "id": "ent:#"
+    }
+  ],
+  "collections": [
+    {
+      "locator": {
+        "confidence": "observed",
+        "expression": "*",
+        "language": "rows"
+      },
+      "discoveryStatus": "observed",
+      "artifact": "art:source",
+      "entity": "ent:#",
+      "id": "col:#"
+    }
+  ],
+  "source": {
+    "artifacts": [
+      {
+        "dialect": {
+          "headerRows": 1,
+          "quoteChar": "\"",
+          "delimiter": ","
+        },
+        "sha256": "4a022d9dbb2b84f18540473a35cd7ef7f6d7406f3dfabee78e5d96813e1f66d4",
+        "mediaType": "text/csv",
+        "name": "teams.csv",
+        "role": "instance-snapshot",
+        "id": "art:source"
+      }
+    ],
+    "extractKind": "csv",
+    "system": "unknown"
+  },
+  "contractId": "nsc:gen:4a022d9dbb2b84f1",
+  "kind": "normalized-source-contract",
+  "contractVersion": "1.0"
+}

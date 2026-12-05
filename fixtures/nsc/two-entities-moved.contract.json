@@ -1,0 +1,277 @@
+{
+  "contractVersion": "1.0",
+  "kind": "normalized-source-contract",
+  "contractId": "nsc:sdd-witness:two-entities",
+  "source": {
+    "system": "synthetic",
+    "extractKind": "json",
+    "artifacts": [
+      {
+        "id": "art:teams",
+        "role": "instance-snapshot",
+        "name": "teams.json",
+        "mediaType": "application/json"
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "col:people",
+      "entity": "ent:person",
+      "artifact": "art:teams",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.people[*]",
+        "confidence": "authoritative"
+      }
+    },
+    {
+      "id": "col:teams",
+      "entity": "ent:team",
+      "artifact": "art:teams",
+      "discoveryStatus": "declared",
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.teams[*]",
+        "confidence": "authoritative"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent:team",
+      "name": "Team",
+      "description": "A team that maintains a set of applications.",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:team/id"
+        ]
+      },
+      "display": {
+        "attribute": "att:team/name"
+      },
+      "attributes": [
+        {
+          "id": "att:team/id",
+          "name": "Team ID",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.id",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "integer",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:team/name",
+          "name": "Team Name",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.name",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:team/lead",
+          "name": "Lead",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.leadId",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "targetEntity": "ent:person",
+            "containment": "referenced",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "description": "The person who leads the team."
+        },
+        {
+          "id": "att:team/members",
+          "name": "Members",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.members[*]",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "reference",
+            "targetEntity": "ent:person",
+            "containment": "contained",
+            "cardinality": {
+              "min": 0,
+              "max": "*"
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "description": "The team's members, recorded inside the team record."
+        }
+      ]
+    },
+    {
+      "id": "ent:person",
+      "name": "Person",
+      "discoveryStatus": "declared",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:person/id"
+        ]
+      },
+      "display": {
+        "attribute": "att:person/name"
+      },
+      "attributes": [
+        {
+          "id": "att:person/id",
+          "name": "Person ID",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.id",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 1,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:person/name",
+          "name": "Name",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.name",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        },
+        {
+          "id": "att:team/notes",
+          "name": "Notes",
+          "discoveryStatus": "declared",
+          "source": {
+            "locator": {
+              "language": "jsonpath",
+              "expression": "$.notes",
+              "confidence": "authoritative"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          }
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "failOnUnknownEntity": true,
+    "failOnUnknownAttribute": false,
+    "failOnUnresolvedReference": true,
+    "accounting": {
+      "inputUnit": "record",
+      "requireCompleteAccounting": true,
+      "silentDropAllowed": false,
+      "classifications": [
+        "observation",
+        "rejected"
+      ]
+    }
+  },
+  "provenance": {
+    "generator": "sdd-reference-generator",
+    "generatorVersion": "prop-007-n2",
+    "generatedAt": "2026-12-05T00:00:00Z",
+    "contractSha256": "0c2adfc3651bd3fffdd6e0408b04b58df1360f0fa2e67355a0058eb088a49c4e"
+  }
+}

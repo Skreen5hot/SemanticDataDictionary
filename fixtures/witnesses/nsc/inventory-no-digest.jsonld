@@ -1,0 +1,151 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "4d7aaf3df8c9bcdc1a4c16bd1eaaff0aa9c344bd0d288f3ee42ffd22ade946b6",
+    "contractId": "nsc:gen:4a022d9dbb2b84f1",
+    "contractSha256": "3a480e003b67f90a9ed0f718ab6d15f6052deb1bd3751c53b6a494c98ab603cd",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": null,
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#",
+      "name": "row",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#",
+          "language": "rows",
+          "expression": "*",
+          "artifact": {
+            "id": "art:source",
+            "name": "teams.csv",
+            "mediaType": "text/csv"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/Team%20ID"
+        ]
+      },
+      "display": null,
+      "itemSha256": "1c5509fb2298e4ba0821fde5e4e3f6b7c0cdc42879d9d62b4bb0994fcefd2542"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/Team%20ID",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Team ID",
+      "description": null,
+      "valueKind": "integer",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Team ID",
+        "confidence": "observed"
+      },
+      "itemSha256": "f01b1b9fea749dbbfd86f4b5a826c520539996e349307112f8cb8ef3d4c5ff6b"
+    },
+    {
+      "key": "att:#/Team%20Name",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Team Name",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Team Name",
+        "confidence": "observed"
+      },
+      "itemSha256": "1a9ae54b2238dbc8134b3836d64319db0c845d753af75b9e8d1e97e8317ef463"
+    },
+    {
+      "key": "att:#/App%20Codes",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "App Codes",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "App Codes",
+        "confidence": "observed"
+      },
+      "itemSha256": "6682dca097cf511192a8ff117e9f0d4caf4bcde98c7563c1221a057a2c2b96bf"
+    },
+    {
+      "key": "att:#/Maintainer",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Maintainer",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Maintainer",
+        "confidence": "observed"
+      },
+      "itemSha256": "ed785e36dd59f8b5938a42021d0c23e472ed5abe9fcbd987ecad18b5d01d49d7"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-MULTILINE",
+      "key": "att:#/App%20Codes",
+      "count": 2
+    },
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#"
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": null,
+      "nscCode": "NSC-A01",
+      "class": "advisory",
+      "path": "/provenance",
+      "message": "The contract records no provenance.contractSha256."
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "ent:#",
+      "nscCode": "NSC-A05",
+      "class": "advisory",
+      "path": "/entities/0/identity",
+      "message": "Entity has provisional identity."
+    }
+  ],
+  "errors": []
+}

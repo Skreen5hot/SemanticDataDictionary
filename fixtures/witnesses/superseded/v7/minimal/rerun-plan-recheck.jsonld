@@ -1,0 +1,16 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld",
+  "@type": "RerunPlan",
+  "previousSddSha256": "7c6d9407562f793038f51f6066ccf872c2f7599f5c3ba25a6f1412a9aafcc9b2",
+  "inventorySha256": "902ab965e1d220a172944d758f2cf3931e8541a8e1c3000a3d82b13487e630ed",
+  "unchanged": [
+    "at:Organization/Cost Center",
+    "ot:Organization"
+  ],
+  "changed": [
+    "at:Organization/Name"
+  ],
+  "added": [],
+  "removed": [],
+  "flags": []
+}

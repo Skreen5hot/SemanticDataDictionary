@@ -1,0 +1,289 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 3,
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "39205632dbcf2454ad98255fc80ff37db7f4f59e246e74d62950646a944c2def",
+    "contractId": "nsc:sdd-witness:two-entities",
+    "contractSha256": "9e19a9e7bbd5bc81d651e167976ca38b99c5d3251f4f5f89479c5266d1def403",
+    "system": "synthetic",
+    "generator": "sdd-reference-generator",
+    "generatorVersion": "prop-007-n2",
+    "readiness": "ready",
+    "inventorySha256": "8bd95bd0ebf0a2c29ba004faaf65193ffbe8ed8d33d9538674139ed36cb4c8f3"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "mappings": [
+    {
+      "key": "ent:team",
+      "kind": "type",
+      "source": {
+        "name": "Team",
+        "itemSha256": "d4b0421383e79ac03fbc5d3fbe5a93d452d030bb04fef9d4d66de57d0556687c"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001180",
+      "rationale": "A record about a team, an organization.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:team/id",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:team",
+        "name": "Team ID",
+        "valueKind": "integer",
+        "sourceId": null,
+        "itemSha256": "3b572285c5df3340bc0cf49e7983389889b7f96fa25d5610fa1e930e939c52f9"
+      },
+      "iceClass": "cco:ont00000649",
+      "datatype": "xsd:integer",
+      "nullEquivalents": [],
+      "rationale": "Identifies the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:team/name",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:team",
+        "name": "Team Name",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "1933a87be865a8fc1be33ffc001af6e252279afa9e887c39ad27f675815c403b"
+      },
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The team's proper name.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:team/notes",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:team",
+        "name": "Notes",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "1832de4cc642a35331e5476dda6efc143e6b7430cb6e2444f2bc4707833c3afd"
+      },
+      "iceClass": "cco:ont00000853",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Free-text notes describe the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:team/lead",
+      "kind": "reference",
+      "source": {
+        "owner": "ent:team",
+        "name": "Lead",
+        "valueKind": "reference",
+        "sourceId": null,
+        "target": "ent:person",
+        "itemSha256": "adc823a43ec255849d485d269a178ddc80415e6427521ba7cc9d01cab29ad181"
+      },
+      "relation": "cco:ont00001977",
+      "rationale": "The team has its lead as an affiliate.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:team/members",
+      "kind": "containment",
+      "source": {
+        "attribute": "att:team/members",
+        "child": "ent:person",
+        "container": "ent:team",
+        "itemSha256": "f11ba7ca2199186b5c2218884ddd66c3aa2994ba01ca1c7d205ff64efe8a9e43"
+      },
+      "relation": "bfo:BFO_0000129",
+      "rationale": "Each member is a member part of the team.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "ent:person",
+      "kind": "type",
+      "source": {
+        "name": "Person",
+        "itemSha256": "f534a1e3a0941051e47bdc2d997dce457dd628bac2d51111cf4c8584ae78b3a7"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001262",
+      "rationale": "A record about a person.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:person/id",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:person",
+        "name": "Person ID",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "634ad64ad5b240bb92f3c39ebbf24fcd64e94b4106fe2bde9615c33e7f4a2667"
+      },
+      "iceClass": "cco:ont00000649",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Identifies the person.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "att:person/name",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:person",
+        "name": "Name",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "1404c940f01e0570835b430d5da1474bdb865a8bd8775b51383ae767415ed9cf"
+      },
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "The person's proper name.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8",
+        "proposalSha256": "a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6",
+        "checkReportSha256": "ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "entities": [
+    {
+      "key": "ent:person",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:person/id"
+        ]
+      },
+      "display": {
+        "attribute": "att:person/name"
+      }
+    },
+    {
+      "key": "ent:team",
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:team/id"
+        ]
+      },
+      "display": {
+        "attribute": "att:team/name"
+      }
+    }
+  ]
+}

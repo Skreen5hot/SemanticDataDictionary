@@ -1,0 +1,46 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "nsc/1.0",
+    "contractId": "nsc:gen:4a022d9dbb2b84f1"
+  },
+  "inventorySha256": "786f4efbcb51e155625a385c3025007cfd7816ca24ae0d02bb6062a70b0c1dc3",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:#/Team%20ID",
+      "kind": "attribute",
+      "valueKind": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/Team%20Name",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/App%20Codes",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/Maintainer",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    }
+  ]
+}
