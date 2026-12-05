@@ -620,6 +620,33 @@ await test('prop-006 Q3 condition 1: a project written by the M3 build still sho
   );
 });
 
+await test('prop-007 N-2: new sessions are sdd-work/2 and commit sddVersion 3; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed', async () => {
+  const frozen = JSON.parse(text('src/test/fixtures/m3-build-project.json'));
+  const W1 = 'sdd/work/session-m3build00001.json';
+  const doc = JSON.parse(Buffer.from(frozen.files[W1], 'base64').toString('utf8'));
+  // The M3 build's committed session, made a draft (another session id), so that it is unfinished work of sdd-work/1.
+  const draft = { ...doc, session: 'm3draft00001', status: 'active', committed: null };
+  const files = { ...frozen.files, 'sdd/work/session-m3draft00001.json': Buffer.from(JSON.stringify(draft, null, 2) + '\n').toString('base64') };
+  const backend = memoryBackend({ tree: treeFrom(files) });
+  const p = await pm(backend);
+  const r = await p.evaluate();
+  const { drafts } = await p.listDrafts(r);
+  const d = drafts.find((x) => x.id === 'm3draft00001');
+  let refused = null;
+  const file = (await p.listSessions()).sessions.find((s) => s.id === 'm3draft00001').files[0];
+  try { await p.resumeSession(file); } catch (e) { refused = e.code; }
+  // A new session on the same schema: sdd-work/2, and the SDD it commits is version 3.
+  const s = await p.startSession({ input: { path: doc.basis.structure.path } });
+  relay(s);
+  const sdd = JSON.parse(Buffer.from(sddOf(s)).toString('utf8'));
+  return all(
+    expect(d && d.error === null && d.slots === 3 && d.decided === 3 && d.resumable === false, `draft ${JSON.stringify(d && { slots: d.slots, decided: d.decided, error: d.error, resumable: d.resumable })}`),
+    expect(refused === 'EARLIER-FORMAT', `resume: ${refused}`),
+    expect(s.doc.format === 'sdd-work/2' && sdd.sddVersion === 3, `format ${s.doc.format}, sddVersion ${sdd.sddVersion}`),
+    expect(sameBytes(sddOf(s), Buffer.from(SDD_WITNESS)), 'the committed SDD is minimal/sdd.jsonld (at masked)'),
+  );
+});
+
 await test('prop-006 Q1: New SDD from an SDD is a rerun on the newest version of its schema; from the newest version there is nothing to start', async () => {
   const backend = await newProject();
   const p = await pm(backend);

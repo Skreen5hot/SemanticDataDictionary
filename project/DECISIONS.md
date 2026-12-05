@@ -329,9 +329,11 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
   validator, C-S1's NSC reader, the new schemas and context, and the witnesses, issued by the independent reference
   generator.
 - N-2 is built on branch `n2-nsc-reader` and awaits the registrar's review; it is not merged. Its done criterion
-  holds under the independent judges (spec v0.8 §10). The site's project mode cannot yet replay a `sdd-work/1` file,
-  because the core now writes `sddVersion` 3 (4 of 26 project-mode tests fail). The page is deployed from `main`, so
-  that must be settled, at N-4 or before N-2 is merged.
+  holds under the independent judges (spec v0.8 §10). The registrar's review of 2026-12-05 asked for a C-S3 correction
+  (a Skeleton and an Inventory of different formats or contracts) and ruled on four ambiguities; both are in the spec.
+  Project mode: new sessions are work format `sdd-work/2`. `sdd-work/1` files are replayed by SDD v1.2.0's session
+  and core, vendored at `vendor/sdd-v1.2.0/` and pinned (prop-006 Q3), and a v1.2 draft is not continued.
+  Opening an NSC in the page is N-4.
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.

@@ -15,10 +15,22 @@
 import { openProject, createProject, loadTree } from '../vendor/edge-project-store/src/project.mjs';
 import { evaluate, sha256, parseJson, compare, parseRevisionName, parseArtifactName } from '../vendor/edge-project-store/src/contract.mjs';
 import { createSession } from './session.mjs';
+// prop-006 Q3, condition 1: a sdd-work/1 file is replayed by the rules it was written under, v1.2.0's session and core,
+// pinned byte for byte (vendor/sdd-v1.2.0/PROVENANCE.md), never by the current core.
+import { createSession as createSessionV1 } from '../vendor/sdd-v1.2.0/site/session.mjs';
 
 export const TOOL = 'sdd';
 export const TOOL_VERSION = '1.2.0';
-export const WORK_FORMAT = 'sdd-work/1';
+export const WORK_FORMAT = 'sdd-work/2'; // prop-007 N-2: sessions of SDD-service v0.8 (sddVersion 3)
+/**
+ * Every work format this build reads: the engine that replays it and the sddVersion of the SDDs it can rebuild. An old
+ * entry is never changed; a later format gets its own. Only the current format is resumed: a sdd-work/1 draft's pasted
+ * replies answer v0.7 skeletons, whose bytes the current core no longer writes, so it is listed with its counts and can be discarded.
+ */
+const WORK_FORMATS = {
+  'sdd-work/1': { sddVersion: 2, createSession: createSessionV1, resumable: false },
+  'sdd-work/2': { sddVersion: 3, createSession, resumable: true },
+};
 const WORK_DIR = 'sdd/work';
 const SESSION_NAME = /^session-([a-z0-9]{12})([^/\\]*)\.json$/; // the rest is a OneDrive copy suffix, never a path
 const enc = new TextEncoder();
@@ -116,7 +128,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       try { bytes = await backend.read(`${WORK_DIR}/${e.name}`); } catch (err) { unreadable.push({ name: e.name, error: err?.name ?? err?.code ?? 'UNKNOWN' }); continue; } // D6
       const parsed = bytes ? parseJson(bytes) : { ok: false };
       const doc = parsed.ok ? parsed.value : null;
-      if (!doc || doc.format !== WORK_FORMAT || doc.project !== project.projectId || typeof doc.session !== 'string') continue;
+      if (!doc || !Object.hasOwn(WORK_FORMATS, doc.format) || doc.project !== project.projectId || typeof doc.session !== 'string') continue;
       if (!byId.has(doc.session)) byId.set(doc.session, []);
       byId.get(doc.session).push({ name: e.name, doc, bytes, copy: SESSION_NAME.exec(e.name)[1] !== doc.session || SESSION_NAME.exec(e.name)[2] !== '' });
     }
@@ -199,7 +211,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
 
   /** Replays a work file's acts through a fresh operator session. The open acts take their bytes from the project. */
   async function replay(doc, report) {
-    const op = createSession(resources);
+    const op = WORK_FORMATS[doc.format].createSession(resources);
     const bytesFor = {};
     for (const role of ['previous', 'structure']) {
       const b = doc.basis[role];
@@ -243,6 +255,9 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
 
   /** Resumes the session in one work file (the person chose it when a session is diverged, D4). */
   async function resumeSession(file) {
+    if (!WORK_FORMATS[file.doc.format]?.resumable) {
+      throw new ProjectModeError('EARLIER-FORMAT', 'it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema', { format: file.doc.format });
+    }
     const report = await evaluateNow();
     const op = await replay(file.doc, report);
     const doc = JSON.parse(JSON.stringify(file.doc));
@@ -431,7 +446,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     const drafts = [];
     for (const s of sessions.filter((x) => x.status !== 'committed')) {
       const f = s.files[0];
-      const d = { id: s.id, files: s.files, diverged: s.diverged, savedAt: s.savedAt, startedAt: null, name: null, schemaPath: f.doc.basis.structure.path, slots: 0, decided: 0, undecided: 0, findings: staleness(f.doc, report), error: null };
+      const d = { id: s.id, files: s.files, diverged: s.diverged, savedAt: s.savedAt, startedAt: null, name: null, schemaPath: f.doc.basis.structure.path, slots: 0, decided: 0, undecided: 0, findings: staleness(f.doc, report), error: null, resumable: WORK_FORMATS[f.doc.format].resumable };
       try {
         const op = await replay(f.doc, report);
         d.name = op.state.inventory?.source?.schemaName ?? null;
@@ -444,10 +459,9 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     return { drafts, unreadable };
   }
 
-  // Q3, condition 1 (registrar ruling): a work file is replayed by the rules of its own format, and it can only show
-  // the review of an SDD of the sddVersion that format was written under. A later format gets its own entry here; an
-  // old entry is never changed (src/test/fixtures/m3-build-project.json holds a project written by the M3 build).
-  const REPLAYERS = { 'sdd-work/1': { sddVersion: 2, replay } };
+  // Q3, condition 1 (registrar ruling): a work file is replayed by the rules of its own format (WORK_FORMATS), and it can
+  // only show the review of an SDD of the sddVersion that format was written under (src/test/fixtures/m3-build-project.json
+  // holds a project written by the M3 build).
 
   /**
    * Opens an SDD read-only (prop-006 §2). Returns {path, sha256, bytes, sdd, review, copies, found, mismatch}:
@@ -463,10 +477,10 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     const files = sessions.flatMap((s) => s.files).filter((f) => f.doc.committed?.sdd === path);
     const matches = [];
     for (const f of files) {
-      const r = REPLAYERS[f.doc.format];
+      const r = WORK_FORMATS[f.doc.format];
       if (!r || sdd.sddVersion !== r.sddVersion) continue;
       try {
-        const op = await r.replay(f.doc, report);
+        const op = await replay(f.doc, report);
         const built = op.buildSdd().bytes;
         if (built && sameBytes(built, bytes)) matches.push({ file: f, op });
       } catch { /* not a review of this SDD */ }

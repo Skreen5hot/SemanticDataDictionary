@@ -147,7 +147,11 @@ step is homed.
     file, then by name; other copies are counted); else what the SDD records, with `The review details of this SDD
     are not in the project (removed, or made elsewhere). This shows what the SDD records.` or, when work files name
     it but none rebuilds it, `Review details were found, but they don't rebuild this SDD. This shows what the SDD
-    records.` Opening an SDD writes nothing. Its header has **Download SDD** and **New SDD from this** (a rerun on
+    records.` Opening an SDD writes nothing. *(N-2 clarification, for the registrar.)* Sessions saved by this release
+    are work format `sdd-work/2`. A `sdd-work/1` file (SDD v1.2) is replayed by v1.2.0's own session and core, pinned
+    in `vendor/sdd-v1.2.0/`, so its saved SDD still shows its review. A v1.2 draft is listed with its counts and can be
+    discarded, but not continued: `This draft cannot be continued: it was started by an earlier release of SDD, whose
+    replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.` Its header has **Download SDD** and **New SDD from this** (a rerun on
     the newest version of its schema; disabled when the SDD is from that version, with the tooltip `All mappings
     carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.`); its **⋯** has **Export
     review details** and **Remove review details**, whose confirmation reads exactly: `This removes the review details

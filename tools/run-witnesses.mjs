@@ -99,15 +99,20 @@ check('W-CS1-Δ20', () => {
 // R-S30 findings, R-S31 item hashes, R-S19 flag order); and the content its witness text states.
 const NSC = (p) => join(ROOT, 'fixtures/nsc', p);
 const NW = (p) => W('nsc/' + p);
+const NSCP = (p) => (/^([A-Za-z]:|\/)/.test(p) ? p : NSC(p));
+const EXT_CODES = ['FL-OMITTED', 'FL-MULTILINE', 'FL-SAMPLED', 'FL-EXTENSION-IGNORED'];
+const C_S1_CODES = ['FL-CONTAINMENT', 'FL-NO-LABEL', 'FL-NSC-FINDING', 'FL-OPAQUE-VALUE', 'FL-DATATYPE-PENDING', ...EXT_CODES];
 const flagsOf = (o, code) => o.flags.filter((f) => f.code === code);
 function nscRules(inv, contractFile) {
-  const bytes = readFileSync(NSC(contractFile)), rep = NSCSPEC.assess(bytes);
+  const bytes = readFileSync(NSCP(contractFile)), rep = NSCSPEC.assess(bytes);
   let ct = null; try { ct = JSON.parse(bytes.toString('utf8')); } catch { /* not admitted */ }
   const base = [deq(inv['@context'], CTX, '@context'), deq(inv.source, NSCSPEC.expectedSource(bytes, rep, ct), 'source (R-S25)'),
     deq([...inv.flags].sort(NSCSPEC.flagOrder), inv.flags, 'flag order (R-S19)')];
   if (!NSCSPEC.admitted(rep)) return all(...base, deq([inv.objectTypes, inv.attributes], [[], []], 'objectTypes/attributes (R-S3)'), deq(inv.errors, NSCSPEC.expectedErrors(rep), 'errors (R-S25)'));
-  const slots = NSCSPEC.slotsOf(ct), h = NSCSPEC.itemHashes(ct);
+  const slots = NSCSPEC.slotsOf(ct), h = NSCSPEC.itemHashes(ct), ext = NSCSPEC.extensionFlags(ct);
   return all(...base, deq(inv.errors, [], 'errors'),
+    deq(inv.flags.filter((f) => !C_S1_CODES.includes(f.code)).map((f) => f.code), [], 'flag codes C-S1 does not write (R-S30)'),
+    ext === null ? true : deq(inv.flags.filter((f) => EXT_CODES.includes(f.code)), ext, 'extension flags (R-S30)'),
     deq(inv.objectTypes.map((t) => t.key), slots.filter((s) => s.kind === 'type').map((s) => s.key), 'objectTypes (R-S26)'),
     deq(inv.attributes.map((a) => [a.key, a.kind, a.owner]), slots.filter((s) => s.kind !== 'type').map((s) => [s.key, s.kind, s.owner]), 'attributes (R-S26)'),
     deq(inv.objectTypes.map((t) => t.collections), inv.objectTypes.map((t) => NSCSPEC.collectionsOf(ct, t.key)), 'collections (R-S26)'),
@@ -196,6 +201,46 @@ check('W-CS1-Δ23 C-S2, C-S3 (the contract stays reviewable)', () => {
   return all(deq(sk.inventorySha256, createHash('sha256').update(readFileSync(inv)).digest('hex'), 'inventorySha256'),
     deq({ ...sk, inventorySha256: null }, { ...want, inventorySha256: null }, 'skeleton but for inventorySha256'),
     deq(dataLines(rd(join(dir, 'prompt-1-of-1.txt'))), dataLines(rd(NW('prompt.txt'))), 'DATA lines'));
+});
+// W-CS1-Δ24 (v0.8, R-S30 N-2 ruling): a present sampling.applied that is not a boolean is listed; no FL-SAMPLED.
+nscParse('W-CS1-Δ24', 'bad-sampling.contract.json', 'inventory-bad-sampling.jsonld', 0, (o) => {
+  const n2 = N2(), want = [...n2.flags, { code: 'FL-EXTENSION-IGNORED', key: null, paths: ['/extensions/nsc-gen:generation/sampling/applied'] }].sort(NSCSPEC.flagOrder);
+  const c = contract('bad-sampling.contract.json'), t = contract('teams.contract.json');
+  const one = JSON.parse(JSON.stringify(c)); one.extensions['nsc-gen:generation'].sampling.applied = false; one.provenance.contractSha256 = t.provenance.contractSha256;
+  return all(deq([c.extensions['nsc-gen:generation'].sampling.applied, t.extensions['nsc-gen:generation'].sampling.applied], ['yes', false], 'fixture: sampling.applied'),
+    deq(one, t, 'fixture: one factor (applied, and the recomputed digest)'),
+    deq(c.provenance.contractSha256, NSCSPEC.assess(readFileSync(NSC('bad-sampling.contract.json'))).computedSha256, 'fixture: provenance.contractSha256 recomputed'),
+    deq([o.objectTypes, o.attributes], [n2.objectTypes, n2.attributes], "slots and itemSha256 equal W-CS1-N2's"),
+    deq(o.flags, want, 'flags'), deq(flagsOf(o, 'FL-SAMPLED'), [], 'FL-SAMPLED'));
+});
+// W-CS1-Δ25 (v0.8, R-S25 N-2 ruling): bytes that are not JSON are E-USAGE, exit 2, with no Inventory.
+check('W-CS1-Δ25', () => {
+  const f = F('invalid-input/not-json.json'), bytes = readFileSync(f);
+  let json = true; try { JSON.parse(bytes.toString('utf8')); } catch { json = false; }
+  const out = join(TMP, `${n++}-never.jsonld`), r = sdd('parse', f, '--out', out), r2 = sdd('parse', f);
+  return all(deq(bytes.equals(readFileSync(F('jira-assets/minimal-organization.json')).subarray(0, 64)), true, 'fixture: the first 64 bytes of minimal-organization.json'),
+    json ? 'fixture: the bytes parse as JSON' : true,
+    exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out), exitIs(r2, 2), stderrIs(r2, 'E-USAGE'), nothing(r2));
+});
+// R-S30 (constructed, the judge's reading): each extension member is read only with its stated type. Each variant is
+// teams.contract.json with one change to extensions["nsc-gen:generation"] and no provenance.contractSha256 (optional,
+// W-CS1-Δ19), so the validator admits it; the inventory is judged by nscRules, which computes R-S30 from the spec text.
+for (const [what, fn] of [
+  ['sampling.applied true → FL-SAMPLED', (x) => { x.sampling = { applied: true }; }],
+  ['sampling.applied absent → nothing', (x) => { x.sampling = {}; }],
+  ['sampling absent → nothing', (x) => { delete x.sampling; }],
+  ['sampling.applied null → listed', (x) => { x.sampling = { applied: null }; }],
+  ['sampling.applied 1 → listed', (x) => { x.sampling = { applied: 1 }; }],
+  ['sampling not an object → /sampling listed', (x) => { x.sampling = 'all'; }],
+  ['multiline entry naming no attribute slot → listed', (x) => { x.multiline = [...x.multiline, { node: '#/No Such Column', count: 3 }]; }],
+  ['multiline entry with count 0 → listed', (x) => { x.multiline = [{ ...x.multiline[0], count: 0 }]; }],
+  ['omitted with a non-string entry → that entry listed', (x) => { x.omitted = ['#/b', 7, '#/a', '#/b']; }],
+]) check(`C-S1 R-S30 extension (constructed): ${what}`, () => {
+  const c = contract('teams.contract.json'); delete c.provenance.contractSha256; fn(c.extensions['nsc-gen:generation']);
+  const f = tmp('ext.contract.json', JSON.stringify(c, null, 2) + '\n'), r = sdd('parse', f);
+  if (r.code !== 0) return exitIs(r, 0);
+  const inv = JSON.parse(r.out), want = NSCSPEC.extensionFlags(c);
+  return all(nscRules(inv, f), deq(inv.flags.filter((x) => EXT_CODES.includes(x.code)), want, 'extension flags'));
 });
 check('C-S1 inventory (W-CS7-Δ7 nsc/inventory-v2)', () => { const r = sdd('parse', NSC('teams-v2.contract.json')); return all(exitIs(r, 0), sameFile(r.out, NW('inventory-v2.jsonld')), nscRules(JSON.parse(r.out), 'teams-v2.contract.json')); });
 
@@ -322,6 +367,44 @@ check('W-CS3-Δ8 (enum and lookup are never sent)', () => {
   const text = readdirSync(dir).filter((f) => f.endsWith('.txt')).map((f) => rd(join(dir, f))).join('\n');
   return deq(secret.filter((v) => text.includes(v) || text.includes(JSON.stringify(v).slice(1, -1))), [], 'enum values or lookup entries in the prompt');
 });
+// W-CS3-Δ9 and Δ10 (v0.8, R-S23 and R-S34, N-2 corrections): a Skeleton whose source.format, or NSC contractId, is not
+// the given Inventory's is a bad argument even when its inventorySha256 names that Inventory. Each check also runs a
+// control: the same kind of edit, with the Inventory edited to agree, is accepted, so the refusal is for the mismatch.
+const NSC_CID = () => JSON.parse(rd(NW('skeleton.jsonld'))).source.contractId;
+const shaHex = (b) => createHash('sha256').update(b).digest('hex');
+const withInvSha = (s, h) => { if (!/"inventorySha256": "[0-9a-f]{64}"/.test(s)) throw new Error('variant: no inventorySha256'); return s.replace(/"inventorySha256": "[0-9a-f]{64}"/, `"inventorySha256": "${h}"`); };
+const OTHER_CID = 'nsc:sdd-witness:another';
+// Δ9: nsc/skeleton.jsonld naming minimal/inventory.jsonld (Jira input). Δ10: nsc/skeleton.jsonld naming another contract.
+const skDelta9 = () => withInvSha(rd(NW('skeleton.jsonld')), shaHex(readFileSync(W('minimal/inventory.jsonld'))));
+const skDelta10 = () => swap(rd(NW('skeleton.jsonld')), `"${NSC_CID()}"`, `"${OTHER_CID}"`);
+// The control pair for Δ10: the inventory with the same contractId, and a skeleton naming it.
+const invOther = () => swap(rd(NW('inventory.jsonld')), `"${NSC_CID()}"`, `"${OTHER_CID}"`);
+const skOther = (inv) => withInvSha(skDelta10(), shaHex(Buffer.from(inv, 'utf8')));
+for (const [id, sk, inv] of [['W-CS3-Δ9', skDelta9, () => W('minimal/inventory.jsonld')], ['W-CS3-Δ10', skDelta10, () => NW('inventory.jsonld')],
+  ['C-S3 R-S23 (constructed): a Jira skeleton naming an NSC inventory', () => withInvSha(rd(W('minimal/skeleton.jsonld')), shaHex(readFileSync(NW('inventory.jsonld')))), () => NW('inventory.jsonld')]])
+  check(id, () => {
+    const dir = join(TMP, `${n++}-never`); const r = sdd('prompt', tmp('sk-mismatch.jsonld', sk()), inv(), '--out-dir', dir);
+    return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, dir));
+  });
+check('W-CS3-Δ9 fixture (the variant names the Jira inventory)', () => { const o = JSON.parse(skDelta9()); return deq([o.source.format, o.inventorySha256], ['nsc/1.0', shaHex(readFileSync(W('minimal/inventory.jsonld')))], 'source.format/inventorySha256'); });
+check('W-CS3-Δ10 control (contractId agrees: accepted)', () => {
+  const inv = invOther(), invP = tmp('inv-other.jsonld', inv), dir = join(TMP, `${n++}-p`);
+  const r = sdd('prompt', tmp('sk-other.jsonld', skOther(inv)), invP, '--out-dir', dir);
+  return all(exitIs(r, 0), deq(dataLines(rd(join(dir, 'prompt-1-of-1.txt'))), dataLines(rd(NW('prompt.txt'))), 'DATA lines'));
+});
+// A consistent NSC chain for a hand-edited skeleton (C-S5 and C-S6 take a prompt, report and paste that cite the
+// skeleton's sha256, so a skeleton edited by hand needs them re-cited): nsc/prompt.txt and nsc/proposal-pasted.txt with
+// the skeleton hash replaced, and a CheckReport (validated, or rejected from a paste with one unknown class) re-cited.
+function nscChain(skText, rejected) {
+  const h0 = shaHex(readFileSync(NW('skeleton.jsonld'))), h = shaHex(Buffer.from(skText, 'utf8'));
+  let paste = rd(NW('proposal-pasted.txt'));
+  if (rejected) paste = swap(paste, '"cco:ont00000649"', '"cco:ont99999999"');
+  const rep = rejected ? sdd('check', NW('skeleton.jsonld'), NW('prompt.txt'), tmp('nsc-bad.txt', paste)) : { code: 0, out: rd(NW('check-report.jsonld')) };
+  if (rep.code !== (rejected ? 1 : 0)) throw new Error('construction: the NSC check did not give the expected report');
+  const prompt = rd(NW('prompt.txt')).split(h0).join(h), paste2 = paste.split(h0).join(h);
+  const o = JSON.parse(rep.out); o.skeletonSha256 = h; o.promptSha256 = shaHex(Buffer.from(prompt, 'utf8')); o.proposalSha256 = shaHex(Buffer.from(paste2, 'utf8'));
+  return { sk: tmp('chain-sk.jsonld', skText), prompt: tmp('chain-prompt.txt', prompt), paste: tmp('chain-paste.txt', paste2), report: tmp('chain-report.jsonld', JSON.stringify(o, null, 2) + '\n') };
+}
 
 // ---------------- C-S4 check ----------------
 const chk = (id, sk, pr, paste, expect) => check(id, () => expect(sdd('check', W(sk), W(pr), paste)));
@@ -415,6 +498,19 @@ for (const [id, args, code, exit] of [
 ]) check(`C-S5 refusal (R-S23): ${id}`, () => { const out = join(TMP, `${n++}-never.txt`); const r = repair(...args, '--out', out); return all(exitIs(r, exit), codeIn(r, code), r.out === '' ? true : 'wrote to stdout', nothingAt(out)); });
 // R-S16 (v0.8): every input of a v1.x release (historical context) is E-USAGE with R-S16's detail.
 check('C-S5 R-S16: historical-context inputs', () => { const out = join(TMP, `${n++}-never.txt`); const V7 = (p) => W('superseded/v7/minimal/' + p); const r = repair(V7('skeleton.jsonld'), V7('inventory.jsonld'), V7('bad-check-report.jsonld'), V7('prompt.txt'), '--out', out); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL), nothing(r, out)); });
+// R-S23 (v0.8, N-2 correction) on C-S5, constructed: the same mismatches as W-CS3-Δ9 and Δ10, with a rejected report and
+// a prompt re-cited to the edited skeleton (nscChain), so the mismatch is the only factor; the control (the inventory
+// edited to agree) is accepted.
+for (const [id, sk, inv] of [['C-S5 R-S23 (constructed): a skeleton of another format (as W-CS3-Δ9)', skDelta9, () => W('minimal/inventory.jsonld')],
+  ['C-S5 R-S23 (constructed): a skeleton of another contract (as W-CS3-Δ10)', skDelta10, () => NW('inventory.jsonld')]])
+  check(id, () => {
+    const c = nscChain(sk(), true), out = join(TMP, `${n++}-never.txt`); const r = repair(c.sk, inv(), c.report, c.prompt, '--out', out);
+    return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
+  });
+check('C-S5 R-S23 control (contractId agrees: accepted)', () => {
+  const inv = invOther(), c = nscChain(skOther(inv), true); const r = repair(c.sk, tmp('inv-other.jsonld', inv), c.report, c.prompt);
+  return all(exitIs(r, 0), r.out.includes('ERRORS IN YOUR PREVIOUS REPLY') ? true : 'no ERRORS block');
+});
 check('C-S5 E-OUT-EXISTS (R-S23)', () => { const out = tmp('exists.txt', 'KEEP'); const r = repair(W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), W('minimal/bad-check-report.jsonld'), W('minimal/prompt.txt'), '--out', out); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), rd(out) === 'KEEP' ? true : 'existing file was changed'); });
 
 // End-to-end repair loops, every step through the CLI from the source schema: rejected proposal → repair prompt →
@@ -503,7 +599,8 @@ for (const [id, args, code, exit] of [
 ]) check(`${id.startsWith('W-') ? '' : ''}${id}`, () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...args, '--out', out); return all(exitIs(r, exit), codeIn(r, code), r.out === '' ? true : 'wrote to stdout', nothingAt(out)); });
 // R-S24 (v0.8): C-S6 refuses a previous SDD whose sddVersion is not 3: E-USAGE (exit 2) with the detail
 // `the previous SDD has sddVersion {v}; this release reads only sddVersion 3`, {v} the JSON of the value, `undefined`
-// if absent; nothing written. A previous SDD in the historical context gets R-S24's detail, not R-S16's.
+// if absent; nothing written. R-S16 (N-2 ruling): a previous SDD in the historical context gets R-S24's detail when its
+// sddVersion is not 3, and R-S16's detail when it claims 3 (W-CS7-Δ15; on C-S6 constructed below).
 const JS3_6 = [W('minimal/skeleton-v2.jsonld'), W('minimal/inventory-v2.jsonld'), decisions([[KEYS[2], 'accept']]), '--checked', W('minimal/check-report-rerun.jsonld'), W('minimal/proposal-rerun.txt')];
 const prevVariant = (name, fn) => { const o = JSON.parse(rd(W('minimal/sdd.jsonld'))); fn(o); return tmp(name, canon(o)); };
 for (const [id, prev, v] of [
@@ -517,10 +614,24 @@ for (const [id, prev, v] of [
   return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL(v)), nothing(r, out));
 });
 check('W-CS6-Δ14 fixture (an SDD saved by v1.x)', () => { const o = JSON.parse(rd(W('superseded/v7/minimal/sdd.jsonld'))); return deq([o['@context'], o.sddVersion], [CTX_V1, 2], 'context/sddVersion'); });
+check('C-S6 R-S16 (constructed, as W-CS7-Δ15): a historical-context previous SDD claiming sddVersion 3', () => {
+  const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...JS3_6, '--previous', tmp('prev-ctx-v1.jsonld', swap(rd(W('minimal/sdd.jsonld')), CTX, CTX_V1)), '--out', out);
+  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL), r.err.includes('has sddVersion') ? "carries R-S24's detail" : true, (r.out + r.err).includes('E-CTX-EXTERNAL') ? 'names E-CTX-EXTERNAL' : true, nothing(r, out));
+});
 check('C-S6 R-S16: a historical-context report', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', SK, INV, decisions(ACCEPT3), '--checked', W('superseded/v7/minimal/check-report.jsonld'), W('superseded/v7/minimal/proposal-pasted.txt'), '--out', out); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL), nothing(r, out)); });
 // W-CS6-Δ15 (v0.8, R-S34): W-JS5 step 6's inputs with the Inventory replaced by a Jira one.
 const NSC_ALL = () => decisions(JSON.parse(rd(NW('skeleton.jsonld'))).slots.map((s) => [s.key, 'accept']));
 check('W-CS6-Δ15', () => { const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', NW('skeleton.jsonld'), W('minimal/inventory.jsonld'), NSC_ALL(), '--checked', NW('check-report.jsonld'), NW('proposal-pasted.txt'), '--out', out); return all(exitIs(r, 1), stderrIs(r, 'E-ACC-MISMATCH'), nothing(r, out)); });
+// The witness text: the Skeleton's inventorySha256 also differs from this Inventory's sha256 (R-S34 takes precedence).
+check('W-CS6-Δ15 fixture (inventorySha256 also differs)', () => JSON.parse(rd(NW('skeleton.jsonld'))).inventorySha256 !== shaHex(readFileSync(W('minimal/inventory.jsonld'))) ? true : 'the skeleton names minimal/inventory.jsonld');
+// R-S34 on C-S6, constructed: the mismatch alone (inventorySha256 matching), as W-CS3-Δ9 and Δ10, is E-ACC-MISMATCH.
+// (No control: C-S6 for NSC input is N-3.)
+for (const [id, sk, inv] of [['C-S6 R-S34 (constructed): a skeleton of another format, inventorySha256 matching', skDelta9, () => W('minimal/inventory.jsonld')],
+  ['C-S6 R-S34 (constructed): a skeleton of another contract, inventorySha256 matching', skDelta10, () => NW('inventory.jsonld')]])
+  check(id, () => {
+    const c = nscChain(sk(), false), out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', c.sk, inv(), NSC_ALL(), '--checked', c.report, c.paste, '--out', out);
+    return all(exitIs(r, 1), stderrIs(r, 'E-ACC-MISMATCH'), nothing(r, out));
+  });
 // N-3: C-S6 writing an SDD from NSC input. The witnesses are skipped; their files are judged statically below.
 skip('W-CS6-Δ13', 'pending N-3 (C-S6 from NSC input); nsc/sdd.jsonld judged statically');
 skip('W-JS5 step 6', 'pending N-3 (C-S6 from NSC input)');
@@ -614,7 +725,17 @@ check('W-CS7-Δ13', () => {
   return all(deq(readdirSync(x.dir), ['inventory.jsonld'], 'files written'), deq(inv.errors, JSON.parse(rd(NW('inventory-duplicate-member.jsonld'))).errors, 'errors = W-CS1-Δ22\'s'),
     deq([inv.objectTypes, inv.attributes], [[], []], 'objectTypes/attributes'), x.inv() === sdd('parse', NSC('invalid/duplicate-member.contract.json')).out ? true : 'rerun inventory differs from sdd parse of the same contract');
 });
-check('C-S7 R-S16: a historical-context previous SDD gets R-S24\'s detail', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', V2, W('superseded/v7/minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL('2')), (r.err.includes(RS16_DETAIL) ? 'carries R-S16\'s detail' : true), nothing(r, dir)); });
+// W-CS7-Δ14 (v0.8, R-S25 N-2 ruling): bytes that are not JSON on rerun: E-USAGE, no Inventory and no plan.
+check('W-CS7-Δ14', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', F('invalid-input/not-json.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, dir)); });
+// W-CS7-Δ15 (v0.8, R-S16 N-2 ruling): the historical context with sddVersion 3 gets R-S16's detail, never R-S24's and
+// never E-CTX-EXTERNAL.
+check('W-CS7-Δ15', () => {
+  const text = swap(rd(W('minimal/sdd.jsonld')), CTX, CTX_V1), dir = join(TMP, `${n++}-never`); const r = sdd('rerun', V2, tmp('prev-ctx-v1.jsonld', text), '--out-dir', dir);
+  return all(deq([JSON.parse(text)['@context'], JSON.parse(text).sddVersion], [CTX_V1, 3], 'variant: context/sddVersion'), exitIs(r, 2), stderrIs(r, 'E-USAGE', RS16_DETAIL),
+    r.err.includes('has sddVersion') ? "carries R-S24's detail" : true, (r.out + r.err).includes('E-CTX-EXTERNAL') ? 'names E-CTX-EXTERNAL' : true, nothing(r, dir));
+});
+// R-S16 (N-2 ruling): a historical-context previous SDD whose sddVersion is not 3 gets R-S24's detail, not R-S16's.
+check('C-S7 R-S16: a historical-context previous SDD with sddVersion 2 gets R-S24\'s detail', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', V2, W('superseded/v7/minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL('2')), (r.err.includes(RS16_DETAIL) ? 'carries R-S16\'s detail' : true), nothing(r, dir)); });
 // N-3: C-S7 planning for an admitted contract. Skipped; the witness files are judged statically below.
 for (const id of ['W-CS7-Δ7', 'W-CS7-Δ8', 'W-CS7-Δ10', 'W-CS7-Δ11', 'W-CS7-Δ12', 'W-JS5 step 7']) skip(id, 'pending N-3 (C-S7 for an admitted contract); plan file judged statically');
 

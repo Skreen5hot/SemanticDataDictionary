@@ -199,6 +199,8 @@ function nscParse(bytesStr) {
     }
     if (has(ext, 'sampling')) {
       if (!isObjV(ext.sampling)) ignored.push(base + '/sampling');
+      // N-2 ruling: a present non-boolean `applied` is listed; missing or false gives neither flag nor listing.
+      else if (has(ext.sampling, 'applied') && typeof ext.sampling.applied !== 'boolean') ignored.push(base + '/sampling/applied');
       else if (ext.sampling.applied === true) flags.push({ code: 'FL-SAMPLED', key: null });
     }
   }
@@ -630,6 +632,11 @@ if (V8) {
   const elS = contract('enum-and-lookup.contract.json', ser(redigest(el)), true);
   const bad = clone(teams); bad.extensions['nsc-gen:generation'].omitted = 42; bad.extensions['nsc-gen:generation'].multiline = 'bad';
   const badS = contract('bad-extension.contract.json', ser(redigest(bad)), true);
+  // W-CS1-Δ24 (N-2 ruling): sampling.applied of the wrong type
+  const badSam = clone(teams); badSam.extensions['nsc-gen:generation'].sampling.applied = 'yes';
+  contract('bad-sampling.contract.json', ser(redigest(badSam)), true);
+  // W-CS1-Δ25, W-CS7-Δ14 (N-2 ruling): bytes that are not JSON, a Jira schema cut short
+  { const nj = read('fixtures/jira-assets/minimal-organization.json').slice(0, 64); let ok = false; try { JSON.parse(nj); } catch { ok = true; } if (!ok || Buffer.byteLength(nj) !== 64) throw new Error('not-json'); write('fixtures/invalid-input/not-json.json', nj); }
   const rep = clone(teams); rep.entities[0].attributes[3].id = rep.entities[0].attributes[2].id;
   const repS = contract('invalid/repeated-id.contract.json', ser(redigest(rep)), false);
   { const d = verdict(repS).r.diagnostics.filter((x) => x.class === 'validity' || x.class === 'fault'); if (d.length !== 1 || d[0].code !== 'NSC-R01') throw new Error('repeated-id: ' + JSON.stringify(d)); }
@@ -684,6 +691,11 @@ if (V8) {
   nscInv('no-digest.contract.json', 'inventory-no-digest.jsonld');
   nscInv('invalid/duplicate-member.contract.json', 'inventory-duplicate-member.jsonld');
   const BADX = nscInv('bad-extension.contract.json', 'inventory-bad-extension.jsonld');
+  { // W-CS1-Δ24: N2's slots, hashes and flags plus one FL-EXTENSION-IGNORED naming sampling/applied; no FL-SAMPLED
+    const BS = nscInv('bad-sampling.contract.json', 'inventory-bad-sampling.jsonld');
+    const want = [...T.inv.flags, { code: 'FL-EXTENSION-IGNORED', key: null, paths: ['/extensions/nsc-gen:generation/sampling/applied'] }].sort(flagOrder);
+    if (JSON.stringify(BS.inv.flags) !== JSON.stringify(want) || JSON.stringify(BS.inv.objectTypes) !== JSON.stringify(T.inv.objectTypes) || JSON.stringify(BS.inv.attributes) !== JSON.stringify(T.inv.attributes)) throw new Error('W-CS1-Δ24');
+  }
   const EL = nscInv('enum-and-lookup.contract.json', null);
   if (detect(Buffer.from('{"kind": "something-else"}')) !== 'usage' || detect(Buffer.from(read('fixtures/jira-assets/synthetic-it-assets.json'))) !== 'jira') throw new Error('W-CS1-Δ21: detection');
   // --- W-CS2-Δ4, W-CS3-Δ8: skeleton and prompt ---

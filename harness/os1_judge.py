@@ -159,6 +159,24 @@ for t, p, fn, what in [
     ('CheckReport', NREP, lambda d: d.update({'status': 'accepted'}), 'NSC report status accepted (R-S14)'),
 ]: mut(t, p, fn, what)
 
+# R-S30 (N-2 ruling, W-CS1-Δ24): the FL-EXTENSION-IGNORED of nsc/inventory-bad-sampling.jsonld keeps its shape.
+NBS = 'fixtures/witnesses/nsc/inventory-bad-sampling.jsonld'
+ign = lambda d: next(f for f in d['flags'] if f['code'] == 'FL-EXTENSION-IGNORED')
+for fn, what in [
+    (lambda d: ign(d).update({'key': 'ent:#'}), 'FL-EXTENSION-IGNORED with a key (R-S30)'),
+    (lambda d: ign(d).update({'paths': []}), 'FL-EXTENSION-IGNORED with no paths (R-S30)'),
+    (lambda d: ign(d).update({'paths': ['/extensions/other:x/sampling/applied']}), 'FL-EXTENSION-IGNORED path outside nsc-gen:generation (R-S30)'),
+]: mut('Inventory', NBS, fn, what)
+ok(ign(J(NBS))['paths'] == ['/extensions/nsc-gen:generation/sampling/applied'], 'W-CS1-Δ24: paths are not exactly sampling/applied')
+
+# W-CS3-Δ9 and Δ10 (N-2 corrections): the Skeleton variants are still valid against skeleton-v3; the refusal is R-S23's,
+# never the schema's.
+import hashlib
+d9 = J(NSK); d9['inventorySha256'] = hashlib.sha256(open(os.path.join(ROOT, INV), 'rb').read()).hexdigest()
+ok(not list(VAL['Skeleton'].iter_errors(d9)), 'W-CS3-Δ9 variant rejected by skeleton-v3 (the witness says it is valid)')
+d10 = J(NSK); d10['source']['contractId'] = 'nsc:sdd-witness:another'
+ok(not list(VAL['Skeleton'].iter_errors(d10)), 'W-CS3-Δ10 variant rejected by skeleton-v3')
+
 # SHACL: every SDD witness conforms, except those the spec defines as invalid input; spec-derived graph-level
 # corruptions do not.
 def shacl(d):

@@ -262,9 +262,11 @@ export function readContract(bytes) {
       if (hasOwn(ext, 'sampling')) {
         const s = ext.sampling;
         if (!isObj(s)) ignored.push(base + '/sampling');
-        // R-S30 lists only the members and entries ignored for their type; `sampling` is well typed here, and an
-        // `applied` that is not the boolean true simply gives no FL-SAMPLED.
-        else if (s.applied === true) flags.push({ code: 'FL-SAMPLED', key: null });
+        // R-S30 (N-2 ruling): a present `applied` that is not a boolean is listed; missing or false gives nothing.
+        else if (hasOwn(s, 'applied')) {
+          if (typeof s.applied !== 'boolean') ignored.push(base + '/sampling/applied');
+          else if (s.applied === true) flags.push({ code: 'FL-SAMPLED', key: null });
+        }
       }
     }
     if (ignored.length) flags.push({ code: 'FL-EXTENSION-IGNORED', key: null, paths: ignored.sort(cmp) });

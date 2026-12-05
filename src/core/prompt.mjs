@@ -3,7 +3,7 @@
 // is the Skeleton's).
 
 import { sha256Hex, toU8, utf8, utf8Length, CONTEXT_IRI, NSC_FORMAT } from './canonical.mjs';
-import { readJsonLd, formatOf, DomainError, UsageError } from './skeleton.mjs';
+import { readJsonLd, formatOf, checkSameSource, DomainError, UsageError } from './skeleton.mjs';
 
 export const DEFAULT_BUDGET = 200000;
 
@@ -131,6 +131,7 @@ export function buildPrompts({ skeletonBytes, inventoryBytes, keys = null, budge
   if (skeleton.inventorySha256 !== sha256Hex(toU8(inventoryBytes))) {
     throw new UsageError('E-USAGE', 'the skeleton was not built from this inventory (inventorySha256 differs)');
   }
+  checkSameSource(skeleton, inventory);
   if (skeleton.termListSha256 !== terms.termsSha256) {
     throw new UsageError('E-USAGE', 'the skeleton cites a different term list (termListSha256 differs)');
   }

@@ -94,6 +94,12 @@ witness('W-CS1-Δ12', () => {
   return all(expect(r.status === 2, `exit ${r.status}`), expect(json(Buffer.from(r.stderr)).code === 'E-IO', r.stderr),
     expect(r.stdout.length === 0 && !fs.existsSync(out), 'something written'));
 });
+witness('W-CS1-Δ25', () => { // v0.8, R-S25 (N-2 ruling): bytes that are not JSON are E-USAGE, exit 2, no Inventory
+  const out = tmp('never.jsonld');
+  const r = sdd('parse', path.join(ROOT, 'fixtures', 'invalid-input', 'not-json.json'), '--out', out);
+  return all(expect(r.status === 2, `exit ${r.status}`), expect(json(Buffer.from(r.stderr)).code === 'E-USAGE', r.stderr),
+    expect(r.stdout.length === 0 && !fs.existsSync(out), 'something written'));
+});
 
 // ---------- C-S2 ----------
 witness('W-CS2-N', () => {
@@ -751,7 +757,9 @@ witness('C-S7 refusals (exit codes, nothing written, one stderr line, precedence
     at([v2, noEnv, '--out-dir', '$D'], 2, 'E-USAGE'),
     at([v2, otherFormat, '--out-dir', '$D'], 2, 'E-USAGE'),
     at([v2, W('superseded/v7/minimal/sdd.jsonld'), '--out-dir', '$D'], 2, 'E-USAGE'), // v0.8: a v1.x SDD (sddVersion 2, context sdd-v1), R-S24
-    at([v2, put('notjson.jsonld', 'nope'), '--out-dir', '$D'], 2, 'E-IO'));
+    at([v2, put('notjson.jsonld', 'nope'), '--out-dir', '$D'], 2, 'E-IO'),
+    at([path.join(ROOT, 'fixtures', 'invalid-input', 'not-json.json'), prev, '--out-dir', '$D'], 2, 'E-USAGE'), // W-CS7-Δ14 (v0.8, R-S25)
+    at([v2, variant('ctx-v1-sdd.jsonld', (v) => { v['@context'] = v['@context'].replace('sdd-v2.jsonld', 'sdd-v1.jsonld'); }), '--out-dir', '$D'], 2, 'E-USAGE')); // W-CS7-Δ15 (v0.8, R-S16)
 });
 witness('W-JS3 (full chain through the CLI: rerun → skeleton → prompt --keys → check → accept --previous)', () => {
   const { r: s2, d } = rerun(F('minimal-organization-v2.json'), W('minimal/sdd.jsonld'));

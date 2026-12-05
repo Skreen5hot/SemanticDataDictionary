@@ -87,6 +87,20 @@ export function formatOf(artifact, what) {
 }
 
 /**
+ * R-S23, R-S34 (N-2 correction): a Skeleton and an Inventory belong together only if the Skeleton's format, and for NSC
+ * input its contractId, are the Inventory's. A matching inventorySha256 alone does not admit the pair. C-S3 and C-S5
+ * refuse a mismatch with E-USAGE; C-S6 refuses it with E-ACC-MISMATCH (R-S34), so it does not call this.
+ */
+export function checkSameSource(skeleton, inventory) {
+  const sf = formatOf(skeleton, 'skeleton');
+  const inf = formatOf(inventory, 'inventory');
+  if (sf !== inf) throw new UsageError('E-USAGE', `the skeleton was made from ${sf} input and the inventory from ${inf} input (source.format differs)`);
+  if (sf === NSC_FORMAT && skeleton.source.contractId !== inventory.source.contractId) {
+    throw new UsageError('E-USAGE', 'the skeleton was made from another contract than the inventory (contractId differs)');
+  }
+}
+
+/**
  * Slots in skeleton order (R-S34 fields). Jira input: per object type, the type slot, its attribute/reference slots,
  * its containment slots. NSC input (R-S26): per entity, the type slot, then its attribute, reference and containment
  * slots in contract order.

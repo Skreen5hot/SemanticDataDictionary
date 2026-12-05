@@ -72,8 +72,11 @@ export function versionDetail(v) {
  */
 export function readPrevious(bytes) {
   const p = readJsonObject(bytes, 'previous SDD');
-  // R-S16: a previous SDD in the historical context gets R-S24's detail (v1.x SDDs are version 1 or 2, NG-S11).
-  if (p['@context'] === CONTEXT_IRI_V1 && p['@type'] === 'SemanticDataDictionary') throw usage(versionDetail(p.sddVersion));
+  // R-S16 (N-2 ruling): a previous SDD in the historical context gets R-S24's detail when its version is unsupported
+  // (v1.x SDDs are version 1 or 2, NG-S11); one that claims version 3 gets R-S16's own detail, from checkContext.
+  if (p['@context'] === CONTEXT_IRI_V1 && p['@type'] === 'SemanticDataDictionary' && p.sddVersion !== SDD_VERSION) {
+    throw usage(versionDetail(p.sddVersion));
+  }
   checkContext(p);
   if (p['@type'] !== 'SemanticDataDictionary') throw usage('the previous file is not a SemanticDataDictionary');
   // R-S24: version-1 and version-2 SDDs are historical; they are neither carried nor migrated.

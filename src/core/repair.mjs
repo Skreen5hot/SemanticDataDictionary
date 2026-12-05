@@ -2,7 +2,7 @@
 // Rules: R-S11 (construction, single-pass fill), R-S16 (context), R-S22 (repair), R-S23 (inputs that belong together).
 
 import { sha256Hex, toU8, utf8 } from './canonical.mjs';
-import { readJsonLd, DomainError, UsageError } from './skeleton.mjs';
+import { readJsonLd, checkSameSource, DomainError, UsageError } from './skeleton.mjs';
 import { renderPrompt, catalogueText, slotLines, dataLine } from './prompt.mjs';
 import { parsePrompt } from './check.mjs';
 
@@ -55,6 +55,7 @@ export function buildRepairPrompt({ skeletonBytes, inventoryBytes, reportBytes, 
   if (skeleton.inventorySha256 !== sha256Hex(toU8(inventoryBytes))) {
     throw mismatch('the skeleton was not built from this inventory (inventorySha256 differs)');
   }
+  checkSameSource(skeleton, inventory);
   if (skeleton.termListSha256 !== terms.termsSha256) {
     throw mismatch('the skeleton cites a different term list (termListSha256 differs)');
   }

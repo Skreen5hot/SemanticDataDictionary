@@ -147,14 +147,15 @@ const proposalSchema = readJson(P('schemas', 'proposal-v2.schema.json'));
 const atlassian = readJson(P('vendor', 'atlassian', 'assets-import-schema-2021_09_15.json'));
 const W = (p) => fs.readFileSync(P('fixtures', 'witnesses', p));
 
-// 2a. errored inventories: every invalid fixture, plus bytes that are not JSON.
+// 2a. errored inventories: every invalid fixture. (v0.8, R-S25 N-2 ruling: bytes that are not JSON are E-USAGE, exit 2,
+// with no Inventory, for either format (W-CS1-Δ25, W-CS7-Δ14). No Inventory from non-JSON bytes is an artifact any
+// more, so none is derived here; tools/run-witnesses.mjs judges the refusal through the CLI.)
 const invalidDir = P('fixtures', 'jira-assets', 'invalid');
 for (const f of fs.readdirSync(invalidDir).filter((x) => x.endsWith('.json')).sort()) {
   const inv = parseSchema(fs.readFileSync(path.join(invalidDir, f)), atlassian);
   if (inv.errors.length === 0) fail(`invalid/${f} parsed without errors`);
   mustPass(`errored inventory from invalid/${f}`, inv, 'derived');
 }
-mustPass('errored inventory from non-JSON bytes', parseSchema(new TextEncoder().encode('{'), atlassian), 'derived');
 for (const f of ['hostile-separators.json', 'synthetic-it-assets.json', 'minimal-organization-v3-removed.json']) {
   mustPass(`inventory from ${f}`, parseSchema(fs.readFileSync(P('fixtures', 'jira-assets', f)), atlassian), 'derived');
 }

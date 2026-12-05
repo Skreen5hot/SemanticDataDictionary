@@ -105,3 +105,47 @@ export const SLOT_FIELDS = {
 };
 // R-S27: NSC's stableId pattern.
 export const STABLE_ID = /^[A-Za-z][A-Za-z0-9+.-]*:[^\s]+$/;
+
+// R-S30 (with its N-2 ruling): the advisory flags read from the producer extension extensions["nsc-gen:generation"].
+// Each member is read only when it has the stated type; a member or entry ignored for its type, or a multiline entry
+// whose node names no attribute slot, is listed by its JSON Pointer in one FL-EXTENSION-IGNORED. A present
+// sampling.applied that is not a boolean is listed; a missing or false one gives neither a flag nor a listing.
+// Returns the flags (FL-OMITTED, FL-MULTILINE, FL-SAMPLED, FL-EXTENSION-IGNORED) in R-S19 order, or null when the
+// extension is present but not an object (the spec says only that it is then not read; whether it is listed is not
+// stated, so the judge does not decide that case).
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+export const multilineKey = (node) => 'att:' + [...node].map((ch) => (/\s/.test(ch) ? [...Buffer.from(ch, 'utf8')].map((b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('') : ch)).join('');
+export function extensionFlags(contract) {
+  const P = '/extensions/nsc-gen:generation', out = [], ignored = [];
+  const ext = contract.extensions?.['nsc-gen:generation'];
+  if (ext === undefined) return [];
+  if (!isObj(ext)) return null;
+  const attrKeys = new Set(slotsOf(contract).filter((s) => s.kind === 'attribute').map((s) => s.key));
+  if (ext.omitted !== undefined) {
+    if (!Array.isArray(ext.omitted)) ignored.push(P + '/omitted');
+    else {
+      const ids = [];
+      ext.omitted.forEach((x, i) => { if (typeof x === 'string') { if (!ids.includes(x)) ids.push(x); } else ignored.push(`${P}/omitted/${i}`); });
+      if (ids.length) out.push({ code: 'FL-OMITTED', key: null, omitted: ids.sort(jsOrder) });
+    }
+  }
+  if (ext.multiline !== undefined) {
+    if (!Array.isArray(ext.multiline)) ignored.push(P + '/multiline');
+    else {
+      const seen = new Set();
+      ext.multiline.forEach((x, i) => {
+        if (!isObj(x) || typeof x.node !== 'string' || !Number.isInteger(x.count) || x.count < 1) { ignored.push(`${P}/multiline/${i}`); return; }
+        const key = multilineKey(x.node);
+        if (!attrKeys.has(key)) { ignored.push(`${P}/multiline/${i}`); return; }
+        if (!seen.has(key)) { seen.add(key); out.push({ code: 'FL-MULTILINE', key, count: x.count }); }
+      });
+    }
+  }
+  if (ext.sampling !== undefined) {
+    if (!isObj(ext.sampling)) ignored.push(P + '/sampling');
+    else if (ext.sampling.applied === true) out.push({ code: 'FL-SAMPLED', key: null });
+    else if (ext.sampling.applied !== undefined && typeof ext.sampling.applied !== 'boolean') ignored.push(P + '/sampling/applied');
+  }
+  if (ignored.length) out.push({ code: 'FL-EXTENSION-IGNORED', key: null, paths: ignored.sort(jsOrder) });
+  return out.sort(flagOrder);
+}

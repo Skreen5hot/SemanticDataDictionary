@@ -4,7 +4,8 @@
 //   node tools/vendor-check.mjs
 //
 // Each folder's PROVENANCE.md lists every vendored file with its SHA-256 and size: vendor/edge-project-store (the EPS
-// module, prop-005 §7, M3-8) and vendor/nsc (the NSC validator, prop-007 N-2, SDD-service R-S25). This recomputes
+// module, prop-005 §7, M3-8), vendor/nsc (the NSC validator, prop-007 N-2, SDD-service R-S25) and vendor/sdd-v1.2.0
+// (SDD v1.2.0's session and core, the pinned replay of sdd-work/1 files, prop-006 Q3). This recomputes
 // each one from the bytes on disk and fails on a changed byte, a missing file or an extra file. The folders are -text,
 // so a checkout never rewrites line endings; the digest is the check (EPS's LICENSE is committed with CRLF, and
 // that is its pinned content). Exit 0 when every pin holds, 1 otherwise. (Was tools/vendor-eps-check.mjs.)
@@ -15,7 +16,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MODULES = [['edge-project-store', 'EPS'], ['nsc', 'NSC validator']];
+const MODULES = [['edge-project-store', 'EPS'], ['nsc', 'NSC validator'], ['sdd-v1.2.0', 'SDD v1.2.0 (sdd-work/1 replay)']];
 const COMMIT = /commit `([0-9a-f]{40})`/;
 const ROW = /^\| `([^`]+)` \| `([0-9a-f]{64})` \| ([0-9]+) \|$/;
 

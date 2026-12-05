@@ -696,18 +696,19 @@ async function VS5(results) {
         if (val) { const DF = fp('d.json'); wr(DF, JSON.stringify({ by: 'X', decisions: [{ key: val.obj.mappings[0].key, decision: 'accept' }], nullEquivalents: {} })); cands.push(['accept', [st.K, st.I, val.path, ...(st.sdd ? [st.sdd.path] : [])], (x) => ['accept', x[0], x[1], DF, '--checked', x[2], val.paste, ...(x[3] ? ['--previous', x[3]] : []), '--out', O]]); }
         if (st.sdd) cands.push(['rerun', [st.sdd.path], (x) => ['rerun', st.S, x[0], '--out-dir', O]]);
         const [name, inputs, mk] = rng.pick(cands); const which = rng.int(0, inputs.length - 1);
-        // R-S16 (v0.8): a previous SDD in the historical context gets R-S24's detail instead; the spec does not say what
-        // that detail is for a v1-context SDD that claims sddVersion 3, so the historical variant never replaces one.
+        // R-S16 (v0.8, N-2 ruling, W-CS7-Δ15): a previous SDD in the historical context that claims sddVersion 3 (every
+        // SDD these sequences write does) gets R-S16's detail, never R-S24's; one whose sddVersion is not 3 would get
+        // R-S24's, but the sequences write none.
         const isPrevious = (name === 'accept' && which === 3) || name === 'rerun';
-        const hist = historical && !isPrevious;
+        const hist = historical;
         const x = inputs.slice(); x[which] = hist ? v1(inputs[which]) : foreign(inputs[which]);
         const before = existsSync(nl) ? readFileSync(nl).length : 0;
         const r = await run(mk(x)); scan(c, r, []);
         const after = existsSync(nl) ? readFileSync(nl).length : 0;
         if (hist) {
           const e = stderrCode(r);
-          P.check(c, 'R-S16 (v0.8): historical @context sdd-v1 ⇒ exit 2, E-USAGE with the R-S16 detail, never E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 2 && e?.code === 'E-USAGE' && typeof e.message === 'string' && e.message.includes(RS16_DETAIL) && !r.stderr.includes('E-CTX-EXTERNAL') && !existsSync(O) && after === before ? true : `${name} (historical input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
-          P.extra.historicalByCommand = P.extra.historicalByCommand || {}; P.extra.historicalByCommand[name] = (P.extra.historicalByCommand[name] || 0) + 1;
+          P.check(c, 'R-S16 (v0.8): historical @context sdd-v1 ⇒ exit 2, E-USAGE with the R-S16 detail (a previous SDD with sddVersion 3 too, never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 2 && e?.code === 'E-USAGE' && typeof e.message === 'string' && e.message.includes(RS16_DETAIL) && !(isPrevious && r.stderr.includes('has sddVersion')) && !r.stderr.includes('E-CTX-EXTERNAL') && !existsSync(O) && after === before ? true : `${name} (historical input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
+          P.extra.historicalByCommand = P.extra.historicalByCommand || {}; P.extra.historicalByCommand[name] = (P.extra.historicalByCommand[name] || 0) + 1; if (isPrevious) P.extra.historicalPrevious = (P.extra.historicalPrevious || 0) + 1;
           return;
         }
         P.check(c, 'R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 1 && stderrCode(r)?.code === 'E-CTX-EXTERNAL' && !existsSync(O) && after === before ? true : `${name} (foreign input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });

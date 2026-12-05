@@ -183,7 +183,7 @@ export function createProjectView(ui) {
 
   async function onContinue(file) {
     try { await begin(await st.pm.resumeSession(file), ''); } catch (e) {
-      ui.say(e?.code === 'BASIS-GONE' ? `This draft cannot be continued: ${e.message}.` : `The draft could not be continued (${fail(e)}).`); ui.render();
+      ui.say(e?.code === 'BASIS-GONE' || e?.code === 'EARLIER-FORMAT' ? `This draft cannot be continued: ${e.message}.` : `The draft could not be continued (${fail(e)}).`); ui.render();
     }
   }
 
