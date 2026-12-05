@@ -30,16 +30,21 @@ export function sessionSchemas(seed, opts = {}) {
   const r = new Rng(`${seed}/schema`);
   const drawn = r.pick([2, 3, 4, 6, 8, 12, 40]);
   const maxTypes = opts.carried ? r.fork('carry-size').pick([3, 4]) : drawn;
-  const base = g1(`${seed}/g1`, { maxTypes });
+  let base = g1(`${seed}/g1`, { maxTypes });
+  // A carry session needs a scalar attribute to revise and at least two other slots to carry: redraw (seeded) until so.
+  const scalar = (t) => t.attrs.some((a) => a.type !== 'referenced_object');
+  const slotCount = (m) => m.types.length + m.types.reduce((n, t) => n + t.attrs.length, 0);
+  for (let k = 1; opts.carried && !(base.model.types.some(scalar) && slotCount(base.model) >= 3); k++) {
+    if (k > 50) throw new Error(`${seed}: no G1 schema with a scalar attribute and 3 slots in 50 draws`);
+    base = g1(`${seed}/g1/carry-${k}`, { maxTypes });
+  }
   const variants = [{ tag: 'g1', bytes: base.bytes, schema: base.schema }];
   const { model } = editModel(base.model, r.fork('edit'));
   const edited = render(model); variants.push({ tag: 'g1-edited', bytes: toBytes(edited), schema: edited });
   const hostile = k2Schema(base.schema, r.fork('k2')); variants.push({ tag: 'k2-source-names', bytes: toBytes(hostile), schema: hostile });
   if (opts.carried) {
     const m = JSON.parse(JSON.stringify(base.model)); const rc = r.fork('carry');
-    const owners = m.types.filter((t) => t.attrs.some((a) => a.type !== 'referenced_object'));
-    if (owners.length) { const t = rc.pick(owners); const a = rc.pick(t.attrs.filter((x) => x.type !== 'referenced_object')); a.desc = `${a.desc || ''} (revised)`; }
-    else { const t = rc.pick(m.types); t.desc = `${t.desc || ''} (revised)`; }
+    const t = rc.pick(m.types.filter(scalar)); const a = rc.pick(t.attrs.filter((x) => x.type !== 'referenced_object')); a.desc = `${a.desc || ''} (revised)`;
     const carry = render(m); variants.push({ tag: 'g1-carry', bytes: toBytes(carry), schema: carry });
   }
   return { maxTypes, base, variants };

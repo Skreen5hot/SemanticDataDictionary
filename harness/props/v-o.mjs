@@ -390,6 +390,12 @@ async function runSession(i) {
         else extras.carriedVerified = (extras.carriedVerified || 0) + 1;
       }
     }
+    // Completeness (R-S17): every slot the model expects to be carried (plan unchanged, previous acceptance, no
+    // decision in this session) must be in `mappings`; its bytes are checked above. A dropped carry is a failure.
+    for (const sl of M.skel?.slots || []) {
+      if (dec().has(sl.key) || !carried(sl.key)) continue;
+      if (!ms.some((m) => m.key === sl.key)) problems.push(`${sl.key}: carried (plan unchanged, previously accepted, no act in this session) but missing from mappings${open.includes(sl.key) ? ' (listed in open)' : ''}`);
+    }
     for (const [k, d] of dec()) {
       const slot = M.skel?.slots?.some((x) => x.key === k); if (!slot) continue;
       if (d.d === 'accept' && !ms.some((m) => m.key === k)) problems.push(`${k}: accepted by act (step ${d.step}) but missing from the SDD`);
@@ -579,6 +585,12 @@ async function runSession(i) {
     return page.evaluate(() => navigator.clipboard.readText());
   }
   await context.close();
+  // A designated carried-mapping session (g2.mjs CARRY_PREFIX) must have exercised its carry: a bulk act with
+  // carried mappings present, a per-item Accept on a carried mapping, and a save with carried mappings verified.
+  if (carriedSession) {
+    const missing = [!extras.bulkWithCarried && 'no Accept all with carried mappings present', !extras.carriedAccepts && 'no per-item Accept on a carried mapping', !extras.carriedVerified && 'no saved carried mapping verified'].filter(Boolean);
+    P1.check(c1, 'designated carried-mapping session exercises bulk, per-item and saved carry', missing.length ? missing.join('; ') : true, { trace: trace.slice(0, 16).map((e) => `${e.t}=${e.result ?? ''}`) });
+  }
   P1.end(c1); P2.end(c2); P3.end(c3);
   if (!KEEP && c1.ok && c2.ok && c3.ok) rmSync(dir, { recursive: true, force: true });
   return { seed, len: seq.len, schemaMaxTypes: schemas.maxTypes, ok: { 'V-O1': c1.ok, 'V-O2': c2.ok, 'V-O3': c3.ok }, trace, extras, saves: saved.length };
