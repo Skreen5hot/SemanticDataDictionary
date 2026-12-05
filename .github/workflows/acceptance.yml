@@ -32,7 +32,7 @@ jobs:
           node tools/witness-check.mjs
           node tools/oracle-check.mjs
           node tools/citations.mjs
-          node tools/vendor-eps-check.mjs
+          node tools/vendor-check.mjs
           node src/test/project-mode.mjs
       - name: Build the page
         run: node tools/build-site.mjs
