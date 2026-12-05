@@ -23,22 +23,50 @@ export const NULL_EQ = [' N/A , -, ', 'none', '', ' , ,', 'NULL,null, n/a', 'unk
 
 // Schema for a session: G1 with a seeded size class (most sessions small so a step is cheap; some at G1's full
 // range of 1–40 types). Some sessions open a K2 source-names variant or an edited model (rerun against a saved SDD).
-export function sessionSchemas(seed) {
+// A carried-mapping session (SDD-operator v0.9 §9) uses a small schema, so that one batch covers every slot, and
+// adds the variant 'g1-carry': G1's schema with exactly one attribute's description revised, so that a rerun
+// against an SDD of 'g1' keeps every other item unchanged (carried, SDD R-S17) and changes that one.
+export function sessionSchemas(seed, opts = {}) {
   const r = new Rng(`${seed}/schema`);
-  const maxTypes = r.pick([2, 3, 4, 6, 8, 12, 40]);
+  const drawn = r.pick([2, 3, 4, 6, 8, 12, 40]);
+  const maxTypes = opts.carried ? r.fork('carry-size').pick([3, 4]) : drawn;
   const base = g1(`${seed}/g1`, { maxTypes });
   const variants = [{ tag: 'g1', bytes: base.bytes, schema: base.schema }];
   const { model } = editModel(base.model, r.fork('edit'));
   const edited = render(model); variants.push({ tag: 'g1-edited', bytes: toBytes(edited), schema: edited });
   const hostile = k2Schema(base.schema, r.fork('k2')); variants.push({ tag: 'k2-source-names', bytes: toBytes(hostile), schema: hostile });
+  if (opts.carried) {
+    const m = JSON.parse(JSON.stringify(base.model)); const rc = r.fork('carry');
+    const owners = m.types.filter((t) => t.attrs.some((a) => a.type !== 'referenced_object'));
+    if (owners.length) { const t = rc.pick(owners); const a = rc.pick(t.attrs.filter((x) => x.type !== 'referenced_object')); a.desc = `${a.desc || ''} (revised)`; }
+    else { const t = rc.pick(m.types); t.desc = `${t.desc || ''} (revised)`; }
+    const carry = render(m); variants.push({ tag: 'g1-carry', bytes: toBytes(carry), schema: carry });
+  }
   return { maxTypes, base, variants };
 }
+
+// The fixed opening of a carried-mapping session. As X: accept every slot of 'g1' and save SDD A. As Y: open
+// 'g1-carry', validate every slot, then open A as the previous SDD, so that the unchanged slots are carried AND covered
+// by a validated report (the state the v1.2.0 Accept-all defect needed). Then Accept all (it must leave the carried
+// mappings out, PR-O1(a)), a per-item Accept on one carried mapping (a new act), and a save (each remaining carried
+// mapping must be byte-identical to A's, SDD R-S17).
+export const CARRY_PREFIX = (y) => [
+  { t: 'name', value: 'Dana' }, { t: 'openSchema', variant: 'g1' }, { t: 'build', budget: null }, { t: 'paste', kind: 'valid' },
+  { t: 'acceptAll', confirm: true }, { t: 'save' },
+  { t: 'name', value: y }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'build', budget: null }, { t: 'paste', kind: 'valid' },
+  { t: 'openPrevious', source: 'saved' }, { t: 'acceptAll', confirm: true }, { t: 'accept', target: 'carried' }, { t: 'save' },
+];
 
 export function g2(seed, opts = {}) {
   const r = new Rng(`${seed}/g2`);
   const maxLen = opts.maxLen ?? 40;
-  const len = r.bool(0.15) ? r.int(1, 12) : r.int(12, maxLen);
+  let len = r.bool(0.15) ? r.int(1, 12) : r.int(12, maxLen);
   const acts = [];
+  if (opts.carried) {
+    const rc = r.fork('carry');
+    acts.push(...CARRY_PREFIX(rc.pick(NAMES.filter((n) => n.trim() && n !== 'Dana'))));
+    len = acts.length + rc.int(0, maxLen - acts.length);
+  }
   const push = (a) => { if (acts.length < len) acts.push(a); };
   // weighted alphabet; sequences start with open schema most of the time (otherwise every act is refused early)
   const W = [['openSchema', 4], ['build', 8], ['copy', 4], ['paste', 18], ['accept', 14], ['reject', 6], ['acceptAll', 5], ['name', 6], ['nullEq', 6], ['save', 9], ['reloadFromSaved', 2], ['openPrevious', 3]];
@@ -59,7 +87,7 @@ export function g2(seed, opts = {}) {
       case 'openPrevious': return { t, source: r.pick(['saved', 'saved', 'saved', 'witness', 'foreign-context']) };
     }
   };
-  if (r.bool(0.92)) { push(mk('openSchema')); if (r.bool(0.9)) push(mk('build')); }
+  if (r.bool(0.92) && !opts.carried) { push(mk('openSchema')); if (r.bool(0.9)) push(mk('build')); }
   while (acts.length < len) {
     const t = pickType(); const a = mk(t);
     // PR-O3(a) probe: an invalid or hostile paste bracketed by saves (V-O1's byte-identity clause needs both saves)
@@ -67,7 +95,7 @@ export function g2(seed, opts = {}) {
     if (t === 'name' && r.bool(0.3)) { push(a); push(mk('accept')); continue; }
     push(a);
   }
-  return { seed: String(seed), len: acts.length, actions: acts };
+  return { seed: String(seed), len: acts.length, carried: !!opts.carried, actions: acts };
 }
 
 // ---------- invalid mutations: each is an error under the spec for a correct base ----------
