@@ -932,3 +932,40 @@ Normalized Source Contract beside the Jira Assets schema.
   untouched; 30 per-item accepts on carried mappings.
 - **Merged** to `main` at `b1abcdb` at the registrar's direction. No application code changed: v1.2.0 remains the
   release. Readiness is PENDING for service v0.8 and operator v0.9 until N-2 to N-4 build and verify them.
+
+## prop-007 N-2: the NSC reader, C-S1 to C-S3, and the v0.8 witnesses issued (2026-12-06, appended; sections above unamended)
+
+Step N-2 on branch `n2-nsc-reader`: the NSC validator vendored (`nsc@44494fb`, as NSC-GEN vendors it; `aff46ae`); the
+independent reference generator's contract fixtures and witnesses, schemas, context `sdd-v2` and shapes `sdd-v3`
+(`33b1f85`); C-S1's NSC reader and C-S2 and C-S3 on its Inventory (`b6c8fc3`); the independent judges brought to v0.8
+(`bfebd8a`). C-S6 and C-S7 on an admitted contract answer E-USAGE until N-3, and their witnesses are skipped.
+
+- **Review of `bfebd8a` (2026-12-05): changes requested.** (P2) C-S3 rendered a prompt from a Skeleton whose format
+  was not the Inventory's when `inventorySha256` matched. Merge blocker: project mode passed 22 of 26 tests, because
+  `sdd-work/1` was registered only for version-2 SDDs. The registrar accepted the author's corrections (W-CS7-Δ12 is an
+  observation, the expanded artifact schemas, the added fixture, W-PRO2-Δ3's version, the N-2 clarifications) and
+  ruled on four ambiguities: a malformed `sampling.applied` is listed in FL-EXTENSION-IGNORED; R-S34 takes precedence
+  over R-S23 at C-S6; an old context claiming `sddVersion` 3 gets R-S16's detail; bytes that are not JSON are
+  E-USAGE, exit 2, with no artifact.
+- **Corrections `310a72c`:** C-S3 and C-S5 refuse a Skeleton whose `source.format`, or NSC `contractId`, is not the
+  Inventory's (E-USAGE, exit 2; W-CS3-Δ9, W-CS3-Δ10); the rulings in the spec with witnesses W-CS1-Δ24, W-CS1-Δ25,
+  W-CS7-Δ14 and W-CS7-Δ15; project mode saves work format `sdd-work/2` and replays `sdd-work/1` with SDD v1.2.0's
+  session and core, vendored at `vendor/sdd-v1.2.0/` and pinned by `tools/vendor-check.mjs` to tag `v1.2.0`; a v1.2
+  draft is listed and can be discarded, not continued. **`f4615c0`:** V-S1 to V-S6 at full scale; V-S4's rejected
+  variant always changes something (a batch of one type slot left it equal to the correct proposal).
+- **Approved at `f4615c0` (2026-12-06).** The registrar approved the old-draft policy and accepted the V-S4 harness
+  correction (reproduced independently), and ruled on four more points: an extension that is not an object is listed
+  as `/extensions/nsc-gen:generation`; a `multiline` entry naming a reference or containment names no eligible
+  attribute slot and is listed; the Inventory schema's legacy keyword `json` is tightened at N-4 (nonblocking); an
+  artifact input that is not a readable JSON object is E-IO (R-S23), while source dispatch keeps R-S25's E-USAGE.
+  The registrar's read-only checks passed (project mode 27/27, schemas, registry, citations, oracles, vendor pins;
+  the 12 frozen replay files and four shared resources match `v1.2.0`).
+- **Evidence (author-reported, local, Windows):** CLI witnesses 191 pass, 0 fail, 9 skipped as N-3;
+  `harness/os1_judge.py` 226 checks; project mode 27/27; page tests 31/31; V-S1 to V-S6 at full scale, seed
+  `n2-full` (V-S1 217, V-S2 200, V-S3 100, V-S4 200, V-S5 100, V-S6 272).
+- **Before the merge**, in the commit that records this entry, two harness lines the review had not seen, so that the push to `main` is judged
+  correctly: H-O2 reads the judge's v0.8 summary line ("ok: every executed witness passes") and fails if W-JS3,
+  W-CS6-Δ5 or the end-to-end chain is among the skipped; V-O's bundled-context constant is `sdd-v2` (R-S16), as
+  H-O1's already was. Locally: H-O2 3/3, H-O1 28/28, H-O3 6/6, bench envelopes pass, V-O1 to V-O3 24/24 (n = 24, seed `n2-merge-vo`, carried-mapping sessions 3).
+- **Merged** to `main` at the registrar's direction. Release v1.2.0 is unchanged and still runs v0.7. Readiness stays
+  PENDING for service v0.8 and operator v0.9 until N-3 and N-4.

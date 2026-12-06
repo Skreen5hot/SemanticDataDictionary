@@ -46,7 +46,7 @@ const DIST = join(ROOT, 'dist');
 const W = (p) => join(ROOT, 'fixtures/witnesses', p);
 const WORK = mkdtempSync(join(tmpdir(), 'sdd-v-o-'));
 const NETLOG = join(WORK, 'netguard.log');
-const CTX = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+const CTX = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld'; // R-S16 (v0.8): the bundled context
 const FORBIDDEN = /\b(correct|approved|accepted|verified)\b/i;
 const VALIDATED = 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.';
 const rejectedText = (n) => `Rejected: ${n} problem(s). Nothing from this reply can be used.`;

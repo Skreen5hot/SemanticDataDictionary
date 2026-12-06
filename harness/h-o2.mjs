@@ -36,7 +36,11 @@ const lines = (log) => (existsSync(log) ? readFileSync(log, 'utf8').split('\n').
   const tail = r.stdout.trim().split('\n').pop();
   const ok = r.status === 0;
   rec('W-PRO2-Δ1 / W-JO3 / W-PRO3-Δ2: every CLI witness and chain (W-JS1–W-JS4, W-CS6-Δ5) passes under the guard', ok, tail);
-  for (const id of ['W-JS3', 'W-CS6-Δ5', 'end-to-end']) if (!r.stdout.includes(id) && !/ok: all \d+ witnesses pass/.test(tail)) rec(`includes ${id}`, false, 'not run');
+  // The judge's summary: "ok: all N witnesses pass" (v0.7), or at v0.8 "ok: every executed witness passes" with the
+  // witnesses pending N-3 listed as SKIP lines; then the three must not be among the skipped.
+  const allPass = /ok: all \d+ witnesses pass/.test(tail) || /ok: every executed witness passes/.test(tail);
+  const skipped = r.stdout.split('\n').filter((l) => /^\s*SKIP /.test(l)).join('\n');
+  for (const id of ['W-JS3', 'W-CS6-Δ5', 'end-to-end']) if ((!r.stdout.includes(id) && !allPass) || skipped.includes(id)) rec(`includes ${id}`, false, skipped.includes(id) ? 'skipped' : 'not run');
   rec('netguard.log is empty (V-O2, PR-O2(b))', lines(log).length === 0, `${lines(log).length} attempts${lines(log).length ? ': ' + lines(log)[0] : ''}`);
 }
 rmSync(T, { recursive: true, force: true });
