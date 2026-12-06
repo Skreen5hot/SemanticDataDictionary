@@ -90,10 +90,13 @@ const promptFiles = (d) => readdirSync(d).filter((f) => /^prompt-\d+-of-\d+\.txt
 // A rejected variant of a correct proposal: drop one key, and (if any attribute) give one iceClass a non-ICE class.
 function rejectedVariant(prop, rng, hostileKey = null) {
   const o = JSON.parse(JSON.stringify(prop));
-  if (o.mappings.length > 1) o.mappings.splice(rng.int(0, o.mappings.length - 1), 1);
-  const at = o.mappings.find((m) => 'iceClass' in m); if (at) at.iceClass = rng.pick(NON_ICE_CLASSES);
-  if (hostileKey && o.mappings.length) { const m = rng.pick(o.mappings); m.key = m.key + hostileKey; }
-  if (!at && o.mappings.length <= 0) o.mappings.push({ key: 'zz:unknown', recordClass: 'cco:ont00000958', referentClass: 'cco:ont00000958', rationale: 'x' });
+  let changed = false;
+  if (o.mappings.length > 1) { o.mappings.splice(rng.int(0, o.mappings.length - 1), 1); changed = true; }
+  const at = o.mappings.find((m) => 'iceClass' in m); if (at) { at.iceClass = rng.pick(NON_ICE_CLASSES); changed = true; }
+  if (hostileKey && o.mappings.length) { const m = rng.pick(o.mappings); m.key = m.key + hostileKey; changed = true; }
+  // A batch of one type slot and no attribute (n2-full/V-S4/33) was left unchanged, so the "rejected" variant was the
+  // correct proposal and C-S4 rightly validated it: always change something.
+  if (!changed) o.mappings.push({ key: 'zz:unknown', recordClass: 'cco:ont00000958', referentClass: 'cco:ont00000958', rationale: 'x' });
   return o;
 }
 
