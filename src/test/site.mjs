@@ -48,13 +48,15 @@ const html = fs.readFileSync(path.join(DIST, 'index.html'));
 const htmlText = text(html);
 
 test('build exits 0 (twice)', () => all(expect(b1.status === 0, b1.stderr), expect(b2.status === 0, b2.stderr)));
-test('E-O3: dist/index.html + context <= 3 MB', () => {
-  const total = html.length + fs.statSync(path.join(DIST, 'context', 'sdd-v1.jsonld')).size;
+// R-S16 (v0.8): sdd-v2 is the bundled context; sdd-v1 stays published for the historical artifacts.
+const CONTEXTS = ['sdd-v1.jsonld', 'sdd-v2.jsonld'];
+test('E-O3: dist/index.html + contexts <= 3 MB', () => {
+  const total = html.length + CONTEXTS.reduce((n, f) => n + fs.statSync(path.join(DIST, 'context', f)).size, 0);
   return expect(total <= 3 * 1024 * 1024, `${total} bytes`);
 });
 test('determinism: two builds give identical bytes', () => all(
   expect(same(html, fs.readFileSync(path.join(TMP, 'dist2', 'index.html'))), 'index.html differs'),
-  expect(same(fs.readFileSync(path.join(DIST, 'context', 'sdd-v1.jsonld')), fs.readFileSync(path.join(TMP, 'dist2', 'context', 'sdd-v1.jsonld'))), 'context differs')));
+  ...CONTEXTS.map((f) => expect(same(fs.readFileSync(path.join(DIST, 'context', f)), fs.readFileSync(path.join(TMP, 'dist2', 'context', f))), `${f} differs`))));
 
 // ---------- self-contained (E-O1, PR-O2) ----------
 test('one file: no external src/href, no url() or @import', () => {
@@ -109,8 +111,9 @@ test('core and vendored EPS modules: bundled source = file source with only impo
 });
 
 // ---------- context document ----------
-test('context/sdd-v1.jsonld names every property and @type of the witness artifacts', () => {
-  const ctxFile = JSON.parse(fs.readFileSync(path.join(DIST, 'context', 'sdd-v1.jsonld'), 'utf8'));
+// The current witnesses are in sdd-v2; the superseded ones (v1.x artifacts) in sdd-v1.
+for (const [file, current] of [['sdd-v2.jsonld', true], ['sdd-v1.jsonld', false]]) test(`context/${file} names every property and @type of the ${current ? 'current' : 'superseded'} witness artifacts`, () => {
+  const ctxFile = JSON.parse(fs.readFileSync(path.join(DIST, 'context', file), 'utf8'));
   const ctx = ctxFile['@context'];
   const NS = 'https://skreen5hot.github.io/SemanticDataDictionary/ns#';
   const missing = new Set();
@@ -124,8 +127,8 @@ test('context/sdd-v1.jsonld names every property and @type of the witness artifa
       visit(x);
     }
   };
-  const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.jsonld')) visit(JSON.parse(fs.readFileSync(p, 'utf8'))); } };
-  walk(path.join(ROOT, 'fixtures', 'witnesses'));
+  const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!current || f !== 'superseded') walk(p); } else if (p.endsWith('.jsonld')) visit(JSON.parse(fs.readFileSync(p, 'utf8'))); } };
+  walk(current ? path.join(ROOT, 'fixtures', 'witnesses') : path.join(ROOT, 'fixtures', 'witnesses', 'superseded'));
   const iriOf = (term) => { const d = ctx[term]; const id = typeof d === 'string' ? d : d['@id']; return id.startsWith('sdd:') ? NS + id.slice(4) : id; };
   const bad = Object.keys(ctx).filter((k) => !k.startsWith('@') && !['sdd', 'bfo', 'cco', 'xsd'].includes(k) && !iriOf(k).startsWith(NS));
   return all(expect(missing.size === 0, `not in context: ${[...missing]}`), expect(ctx['@version'] === 1.1, '@version'),
@@ -133,15 +136,40 @@ test('context/sdd-v1.jsonld names every property and @type of the witness artifa
     expect(ctx.bfo === 'http://purl.obolibrary.org/obo/' && ctx.cco === 'https://www.commoncoreontologies.org/' && ctx.xsd === 'http://www.w3.org/2001/XMLSchema#', 'prefixes'),
     expect(bad.length === 0, `terms outside the namespace: ${bad}`),
     expect(typeof ctx.key === 'string', 'key must stay a plain string-valued term'),
-    expect(same(fs.readFileSync(path.join(ROOT, 'context', 'sdd-v1.jsonld')), fs.readFileSync(path.join(DIST, 'context', 'sdd-v1.jsonld'))), 'dist copy differs'));
+    expect(same(fs.readFileSync(path.join(ROOT, 'context', file)), fs.readFileSync(path.join(DIST, 'context', file))), 'dist copy differs'));
 });
 
 // ---------- the bundled session (code from dist/index.html) ----------
 const sandbox = { TextEncoder, TextDecoder, console };
 vm.createContext(sandbox);
-vm.runInContext(script.replace('__require("site/app.mjs");', 'globalThis.__t = { S: __require("site/session.mjs"), R: __require("sdd:resources").RESOURCES };'), sandbox);
+vm.runInContext(script.replace('__require("site/app.mjs");', 'globalThis.__t = { S: __require("site/session.mjs"), R: __require("sdd:resources").RESOURCES, N: { P: __require("src/core/parse.mjs"), K: __require("src/core/skeleton.mjs"), C: __require("src/core/canonical.mjs") } };'), sandbox);
 const { S: M, R: RES } = sandbox.__t;
 const fresh = () => M.createSession(RES);
+
+// V-S1 platform parity for NSC input (v0.8): the bundled reader (vendored NSC validator included) gives the Node core's
+// bytes for every contract fixture, and the same Skeleton.
+{
+  const B = sandbox.__t.N;
+  const { parseInput } = await import('../core/parse.mjs');
+  const { buildSkeleton } = await import('../core/skeleton.mjs');
+  const { canonicalBytes } = await import('../core/canonical.mjs');
+  const { indexTerms } = await import('../core/terms.mjs');
+  const termsSha = indexTerms(RES.termList).termsSha256;
+  const dir = path.join(ROOT, 'fixtures', 'nsc');
+  const files = [...fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)),
+    ...fs.readdirSync(path.join(dir, 'invalid')).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, 'invalid', f))];
+  test(`V-S1 (NSC): the bundled C-S1 and C-S2 give the Node core's bytes for ${files.length} contracts`, () => {
+    for (const f of files) {
+      const b = new Uint8Array(fs.readFileSync(f));
+      const node = canonicalBytes(parseInput(b, RES.atlassianSchema));
+      const web = B.C.canonicalBytes(B.P.parseInput(b, RES.atlassianSchema));
+      if (!same(node, web)) return `${path.relative(ROOT, f)}: inventory differs`;
+      if (JSON.parse(text(node)).errors.length) continue;
+      if (!same(canonicalBytes(buildSkeleton(node, termsSha)), B.C.canonicalBytes(B.K.buildSkeleton(web, termsSha)))) return `${path.relative(ROOT, f)}: skeleton differs`;
+    }
+    return true;
+  });
+}
 
 const AT_RE = /"at": "([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)"/g;
 const mask = (b) => text(b).replace(AT_RE, '"at": "MASK"');
@@ -163,7 +191,7 @@ function jo1(s) {
 const heldCount = (s) => [...s.state.decisions.values()].reduce((n, m) => n + m.size, 0);
 const decideAll = (s, d = 'accept') => s.items().forEach((it, i) => s.decide(it.key, d, T(i)));
 
-test('W-JO1 / W-PRO1-N / W-PRO6-N: summary, 1 batch 8b6516fc, same bytes, validated, 3 clicks -> minimal/sdd.jsonld (at masked)', () => {
+test('W-JO1 / W-PRO1-N / W-PRO6-N: summary, 1 batch fdadaf05, same bytes, validated, 3 clicks -> minimal/sdd.jsonld (at masked)', () => {
   const s = fresh();
   s.openSchema(minimal());
   const summary = s.summary();
@@ -177,7 +205,7 @@ test('W-JO1 / W-PRO1-N / W-PRO6-N: summary, 1 batch 8b6516fc, same bytes, valida
   const out = s.buildSdd();
   return all(expect(summary === '1 object type · 2 attributes · 0 references · 0 flags', summary),
     expect(prompts.length === 1 && prompts[0].index === 1 && prompts[0].count === 1, 'one batch'),
-    expect(prompts[0].sha256.slice(0, 8) === '8b6516fc', prompts[0].sha256), expect(same(prompts[0].bytes, W('minimal/prompt.txt')), 'prompt bytes'),
+    expect(prompts[0].sha256.slice(0, 8) === 'fdadaf05', prompts[0].sha256), expect(same(prompts[0].bytes, W('minimal/prompt.txt')), 'prompt bytes'),
     expect(prompts[0].text === text(W('minimal/prompt.txt')), 'copied text'),
     expect(o.status === M.VALIDATED_TEXT && o.status === 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', o.status),
     expect(undecided === 3, `undecided ${undecided}`),

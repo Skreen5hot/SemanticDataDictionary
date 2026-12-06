@@ -1,0 +1,248 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "39205632dbcf2454ad98255fc80ff37db7f4f59e246e74d62950646a944c2def",
+    "contractId": "nsc:sdd-witness:two-entities",
+    "contractSha256": "9e19a9e7bbd5bc81d651e167976ca38b99c5d3251f4f5f89479c5266d1def403",
+    "system": "synthetic",
+    "generator": "sdd-reference-generator",
+    "generatorVersion": "prop-007-n2",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:team",
+      "name": "Team",
+      "description": "A team that maintains a set of applications.",
+      "collections": [
+        {
+          "id": "col:teams",
+          "language": "jsonpath",
+          "expression": "$.teams[*]",
+          "artifact": {
+            "id": "art:teams",
+            "name": "teams.json",
+            "mediaType": "application/json"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:team/id"
+        ]
+      },
+      "display": {
+        "attribute": "att:team/name"
+      },
+      "itemSha256": "d4b0421383e79ac03fbc5d3fbe5a93d452d030bb04fef9d4d66de57d0556687c"
+    },
+    {
+      "key": "ent:person",
+      "name": "Person",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:people",
+          "language": "jsonpath",
+          "expression": "$.people[*]",
+          "artifact": {
+            "id": "art:teams",
+            "name": "teams.json",
+            "mediaType": "application/json"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:person/id"
+        ]
+      },
+      "display": {
+        "attribute": "att:person/name"
+      },
+      "itemSha256": "f534a1e3a0941051e47bdc2d997dce457dd628bac2d51111cf4c8584ae78b3a7"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:team/id",
+      "kind": "attribute",
+      "owner": "ent:team",
+      "name": "Team ID",
+      "description": null,
+      "valueKind": "integer",
+      "format": null,
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.id",
+        "confidence": "authoritative"
+      },
+      "itemSha256": "3b572285c5df3340bc0cf49e7983389889b7f96fa25d5610fa1e930e939c52f9"
+    },
+    {
+      "key": "att:team/name",
+      "kind": "attribute",
+      "owner": "ent:team",
+      "name": "Team Name",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.name",
+        "confidence": "authoritative"
+      },
+      "itemSha256": "1933a87be865a8fc1be33ffc001af6e252279afa9e887c39ad27f675815c403b"
+    },
+    {
+      "key": "att:team/notes",
+      "kind": "attribute",
+      "owner": "ent:team",
+      "name": "Notes",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.notes",
+        "confidence": "authoritative"
+      },
+      "itemSha256": "1832de4cc642a35331e5476dda6efc143e6b7430cb6e2444f2bc4707833c3afd"
+    },
+    {
+      "key": "att:team/lead",
+      "kind": "reference",
+      "owner": "ent:team",
+      "name": "Lead",
+      "description": "The person who leads the team.",
+      "valueKind": "reference",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.leadId",
+        "confidence": "authoritative"
+      },
+      "target": "ent:person",
+      "itemSha256": "adc823a43ec255849d485d269a178ddc80415e6427521ba7cc9d01cab29ad181"
+    },
+    {
+      "key": "att:team/members",
+      "kind": "containment",
+      "owner": "ent:team",
+      "name": "Members",
+      "description": "The team's members, recorded inside the team record.",
+      "valueKind": "reference",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": "*"
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.members[*]",
+        "confidence": "authoritative"
+      },
+      "child": "ent:person",
+      "container": "ent:team",
+      "itemSha256": "f11ba7ca2199186b5c2218884ddd66c3aa2994ba01ca1c7d205ff64efe8a9e43"
+    },
+    {
+      "key": "att:person/id",
+      "kind": "attribute",
+      "owner": "ent:person",
+      "name": "Person ID",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.id",
+        "confidence": "authoritative"
+      },
+      "itemSha256": "634ad64ad5b240bb92f3c39ebbf24fcd64e94b4106fe2bde9615c33e7f4a2667"
+    },
+    {
+      "key": "att:person/name",
+      "kind": "attribute",
+      "owner": "ent:person",
+      "name": "Name",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.name",
+        "confidence": "authoritative"
+      },
+      "itemSha256": "1404c940f01e0570835b430d5da1474bdb865a8bd8775b51383ae767415ed9cf"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-CONTAINMENT",
+      "key": "att:team/members",
+      "child": "ent:person",
+      "container": "ent:team"
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": null,
+      "nscCode": "NSC-A06",
+      "class": "advisory",
+      "path": "/source/artifacts/0",
+      "message": "The source artifact records no sha256."
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "att:person/id",
+      "nscCode": "NSC-A03",
+      "class": "advisory",
+      "path": "/entities/1/attributes/0/absence",
+      "message": "A direct or composite identity component uses a lenient absence action."
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "att:team/id",
+      "nscCode": "NSC-A03",
+      "class": "advisory",
+      "path": "/entities/0/attributes/0/absence",
+      "message": "A direct or composite identity component uses a lenient absence action."
+    }
+  ],
+  "errors": []
+}

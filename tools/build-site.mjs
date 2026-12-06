@@ -9,7 +9,8 @@
 // (with the exported names assigned at the end). Nothing else in a module's source is changed. The term list, the
 // prompt template, the proposal schema, the Atlassian schema and the context document are inlined as the virtual
 // module `sdd:resources`. No external resource of any kind.
-// dist/context/sdd-v1.jsonld: copied from context/sdd-v1.jsonld (the context the artifacts' @context IRI names).
+// dist/context/sdd-v2.jsonld: copied from context/sdd-v2.jsonld (the context the artifacts' @context IRI names, v0.8);
+// dist/context/sdd-v1.jsonld: copied from context/sdd-v1.jsonld (the historical context of v1.x artifacts, R-S16).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_BYTES = 3 * 1024 * 1024; // E-O3
+const CONTEXT_FILES = ['sdd-v1.jsonld', 'sdd-v2.jsonld'];
 
 const args = process.argv.slice(2);
 let OUT = path.join(ROOT, 'dist');
@@ -35,10 +37,23 @@ const readText = (p) => {
 // ---------- module rewriting ----------
 
 const IMPORT_RE = /^import\s*\{([^}]*)\}\s*from\s*'([^']+)';[ \t]*$/gm;
+// `import name from '..';`, a default import (the vendored NSC validator imports its generated schema module this way).
+const IMPORT_DEFAULT_RE = /^import\s+([A-Za-z_$][\w$]*)\s+from\s*'([^']+)';[ \t]*$/gm;
 const EXPORT_DECL_RE = /^export (async function\*?|function\*?|const|let|class) ([A-Za-z_$][A-Za-z0-9_$]*)/gm;
-// `export { a, b };` of names declared in the same module (the vendored EPS contract re-exports sha256 this way).
-// No renaming and no `from`: anything else is refused below as unsupported module syntax.
+// `export { a, b };` of names in scope in the same module (the vendored EPS contract re-exports sha256 this way), on a
+// line of its own; `a as b` renames. No `from`: anything else is refused below as unsupported module syntax.
 const EXPORT_LIST_RE = /^export\s*\{([^}]*)\};[ \t]*$/gm;
+// The same list as the last statement of a one-line generated module: vendor/nsc/vendor/nsc-schema-validate.mjs ends
+// with `;export{gen_validate_default as default,validate};`. Matched only at the very end of the file.
+const TRAILING_EXPORT_LIST_RE = /;export\s*\{([^}]*)\};?[ \t]*\n?$/;
+
+function exportBindings(id, names) {
+  return names.split(',').map((y) => y.trim()).filter(Boolean).map((x) => {
+    const mm = /^([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?$/.exec(x);
+    if (!mm) throw new Error(`${id}: cannot rewrite export binding '${x}'`);
+    return [mm[1], mm[2] || mm[1]]; // [local name, exported name]
+  });
+}
 
 function resolveSpecifier(fromId, spec) {
   if (spec === 'sdd:resources') return spec;
@@ -48,7 +63,12 @@ function resolveSpecifier(fromId, spec) {
 
 function rewriteModule(id, src) {
   const deps = [];
-  let out = src.replace(IMPORT_RE, (m, names, spec) => {
+  let out = src.replace(IMPORT_DEFAULT_RE, (m, name, spec) => {
+    const dep = resolveSpecifier(id, spec);
+    deps.push(dep);
+    return `const ${name} = __require(${JSON.stringify(dep)}).default;`;
+  });
+  out = out.replace(IMPORT_RE, (m, names, spec) => {
     const dep = resolveSpecifier(id, spec);
     deps.push(dep);
     const binds = names.split(',').map((x) => x.trim()).filter(Boolean).map((x) => {
@@ -58,20 +78,15 @@ function rewriteModule(id, src) {
     });
     return `const { ${binds.join(', ')} } = __require(${JSON.stringify(dep)});`;
   });
-  const exported = [];
-  out = out.replace(EXPORT_DECL_RE, (m, kw, name) => { exported.push(name); return `${kw} ${name}`; });
-  out = out.replace(EXPORT_LIST_RE, (m, names) => {
-    for (const x of names.split(',').map((y) => y.trim()).filter(Boolean)) {
-      if (!/^[A-Za-z_$][\w$]*$/.test(x)) throw new Error(`${id}: cannot rewrite export binding '${x}'`);
-      exported.push(x);
-    }
-    return '';
-  });
+  const exported = []; // [local name, exported name]
+  out = out.replace(EXPORT_DECL_RE, (m, kw, name) => { exported.push([name, name]); return `${kw} ${name}`; });
+  out = out.replace(EXPORT_LIST_RE, (m, names) => { exported.push(...exportBindings(id, names)); return ''; });
+  out = out.replace(TRAILING_EXPORT_LIST_RE, (m, names) => { exported.push(...exportBindings(id, names)); return ';\n'; });
   // Anything left that still looks like module syntax is refused rather than shipped half-rewritten.
-  const leftover = /^\s*(import\s|import\{|export\s|export\{)/m.exec(out);
+  const leftover = /^\s*(import\s|import\{|export\s|export\{)|;\s*export\s*\{/m.exec(out);
   if (leftover) throw new Error(`${id}: unsupported module syntax: ${out.slice(leftover.index, leftover.index + 60)}`);
   if (/\bimport\s*\(|\bimport\.meta\b/.test(out)) throw new Error(`${id}: dynamic import / import.meta is not allowed`);
-  const tail = exported.map((n) => `__exports.${n} = ${n};`).join('\n');
+  const tail = exported.map(([local, name]) => `__exports.${name} = ${local};`).join('\n');
   return { deps, code: `${out}${out.endsWith('\n') ? '' : '\n'}${tail}\n` };
 }
 
@@ -103,7 +118,7 @@ function resourcesModule() {
     `  template: ${template},`,
     `  proposalSchema: ${json('schemas/proposal-v2.schema.json')},`,
     `  atlassianSchema: ${json('vendor/atlassian/assets-import-schema-2021_09_15.json')},`,
-    `  context: ${json('context/sdd-v1.jsonld')},`,
+    `  context: ${json('context/sdd-v2.jsonld')},`,
     `  termList: ${json('ontology/term-list.json')}`,
     '};',
     '',
@@ -148,13 +163,14 @@ function build() {
   const bytes = Buffer.from(html, 'utf8');
   if (bytes.length > MAX_BYTES) throw new Error(`dist/index.html is ${bytes.length} bytes, over the E-O3 limit of ${MAX_BYTES}`);
 
-  const context = readText('context/sdd-v1.jsonld');
-  JSON.parse(context);
+  // R-S16 (v0.8): sdd-v2 is the bundled context; sdd-v1 stays published for the historical artifacts.
+  const contexts = CONTEXT_FILES.map((f) => [f, readText(`context/${f}`)]);
+  for (const [, t] of contexts) JSON.parse(t);
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, 'context'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'index.html'), bytes);
-  fs.writeFileSync(path.join(OUT, 'context', 'sdd-v1.jsonld'), context);
+  for (const [f, t] of contexts) fs.writeFileSync(path.join(OUT, 'context', f), t);
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   return { bytes: bytes.length, modules };
 }

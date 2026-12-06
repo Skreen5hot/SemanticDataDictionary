@@ -1,23 +1,24 @@
 {
-  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld",
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "SemanticDataDictionary",
-  "sddVersion": 2,
+  "sddVersion": 3,
   "source": {
     "format": "jira-assets-import/2021_09_15",
     "sha256": "3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869",
     "schemaName": "Minimal Organization",
     "identification": "name",
-    "inventorySha256": "902ab965e1d220a172944d758f2cf3931e8541a8e1c3000a3d82b13487e630ed"
+    "inventorySha256": "49ec1c8785d06a1b968435de2b484f22f75ccc8dbe6ea1a3392f36b2b8ac15f6"
   },
   "environment": {
     "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
     "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
-    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld"
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld"
   },
   "absenceKinds": [
     "missing",
     "explicit_null",
     "empty_string",
+    "empty_array",
     "indistinguishable"
   ],
   "mappings": [
@@ -35,9 +36,9 @@
       "provenance": {
         "round": 2,
         "batch": "1/1",
-        "promptSha256": "7ff61a4699815602eeaa5ca58cfb125a4d59f8524009b29ef0afd58e65406b88",
-        "proposalSha256": "06d648cb1c0f63ba5d05a8eb3e7b5d68c5db872cd0689819d2f815e3d72ad5e5",
-        "checkReportSha256": "3d61ba4cd11754034e01fc3e8fe8264611ea76f0de138c9fc39071c4e2b48475"
+        "promptSha256": "b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69",
+        "proposalSha256": "029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4",
+        "checkReportSha256": "5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8"
       },
       "acceptance": {
         "decision": "accepted",
@@ -62,9 +63,9 @@
       "provenance": {
         "round": 2,
         "batch": "1/1",
-        "promptSha256": "7ff61a4699815602eeaa5ca58cfb125a4d59f8524009b29ef0afd58e65406b88",
-        "proposalSha256": "06d648cb1c0f63ba5d05a8eb3e7b5d68c5db872cd0689819d2f815e3d72ad5e5",
-        "checkReportSha256": "3d61ba4cd11754034e01fc3e8fe8264611ea76f0de138c9fc39071c4e2b48475"
+        "promptSha256": "b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69",
+        "proposalSha256": "029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4",
+        "checkReportSha256": "5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8"
       },
       "acceptance": {
         "decision": "accepted",
@@ -89,9 +90,9 @@
       "provenance": {
         "round": 2,
         "batch": "1/1",
-        "promptSha256": "7ff61a4699815602eeaa5ca58cfb125a4d59f8524009b29ef0afd58e65406b88",
-        "proposalSha256": "06d648cb1c0f63ba5d05a8eb3e7b5d68c5db872cd0689819d2f815e3d72ad5e5",
-        "checkReportSha256": "3d61ba4cd11754034e01fc3e8fe8264611ea76f0de138c9fc39071c4e2b48475"
+        "promptSha256": "b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69",
+        "proposalSha256": "029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4",
+        "checkReportSha256": "5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8"
       },
       "acceptance": {
         "decision": "accepted",

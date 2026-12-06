@@ -1,13 +1,17 @@
 // core/accept (C-S6): Skeleton + Inventory + decisions + >= 1 (CheckReport, paste) pair (+ optional previous SDD)
 // -> SemanticDataDictionary. Pure: the caller supplies bytes, the term index and the time of the act.
-// Rules: R-S1, R-S9, R-S10, R-S14, R-S15, R-S16, R-S17 (merge), R-S18, R-S23; seam S-O3 (decisions).
+// Rules: R-S1, R-S9, R-S10, R-S14, R-S15, R-S16, R-S17 (merge), R-S18, R-S23, R-S24, R-S34; seam S-O3 (decisions).
+// v0.8 (prop-007 N-2): an SDD is written from Jira input only; NSC input (R-S24's NSC mapping sources, R-S33's
+// entities) is step N-3 and is refused with E-USAGE until then.
 
-import { sha256Hex, toU8, fromUtf8, itemSha256, cmp, CONTEXT_IRI } from './canonical.mjs';
-import { readJsonLd, buildSlots, VALUE_TABLE, DomainError, UsageError } from './skeleton.mjs';
+import { sha256Hex, toU8, fromUtf8, itemSha256, cmp, CONTEXT_IRI, CONTEXT_IRI_V1, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
+import { readJsonLd, readJsonObject, checkContext, formatOf, buildSlots, VALUE_TABLE, DomainError, UsageError } from './skeleton.mjs';
 import { extractAnswer } from './check.mjs';
 import { carriedMappings, sourceOf } from './carry.mjs';
 
-export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'indistinguishable'];
+export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
+/** R-S24 (v0.8): the only SDD version this release reads and writes. */
+export const SDD_VERSION = 3;
 const FIELD_SETS = {
   type: ['key', 'recordClass', 'referentClass', 'rationale'],
   attribute: ['key', 'iceClass', 'rationale'],
@@ -57,18 +61,33 @@ function readReport(bytes, i) {
   return r;
 }
 
-/** A previous SemanticDataDictionary (C-S6 --previous, C-S7). Context foreign -> E-CTX-EXTERNAL; wrong kind -> E-USAGE. */
+/** R-S24: the detail of the refusal of a previous SDD of another version. */
+export function versionDetail(v) {
+  return `the previous SDD has sddVersion ${v === undefined ? 'undefined' : JSON.stringify(v)}; this release reads only sddVersion ${SDD_VERSION}`;
+}
+
+/**
+ * A previous SemanticDataDictionary (C-S6 --previous, C-S7). Foreign context -> E-CTX-EXTERNAL; an SDD in the historical
+ * sdd-v1 context, or of an sddVersion other than 3 -> E-USAGE with R-S24's detail (R-S16, R-S24); wrong kind -> E-USAGE.
+ */
 export function readPrevious(bytes) {
-  const p = readJsonLd(bytes, 'previous SDD');
-  if (p['@type'] !== 'SemanticDataDictionary' || !Array.isArray(p.mappings) || !Array.isArray(p.open) || !Array.isArray(p.retired) ||
+  const p = readJsonObject(bytes, 'previous SDD');
+  // R-S16 (N-2 ruling): a previous SDD in the historical context gets R-S24's detail when its version is unsupported
+  // (v1.x SDDs are version 1 or 2, NG-S11); one that claims version 3 gets R-S16's own detail, from checkContext.
+  if (p['@context'] === CONTEXT_IRI_V1 && p['@type'] === 'SemanticDataDictionary' && p.sddVersion !== SDD_VERSION) {
+    throw usage(versionDetail(p.sddVersion));
+  }
+  checkContext(p);
+  if (p['@type'] !== 'SemanticDataDictionary') throw usage('the previous file is not a SemanticDataDictionary');
+  // R-S24: version-1 and version-2 SDDs are historical; they are neither carried nor migrated.
+  if (p.sddVersion !== SDD_VERSION) throw usage(versionDetail(p.sddVersion));
+  const format = isObj(p.source) ? p.source.format : undefined;
+  if (!Array.isArray(p.mappings) || !Array.isArray(p.open) || !Array.isArray(p.retired) ||
       !p.mappings.every((m) => isObj(m) && isStr(m.key) && isStr(m.kind) && isObj(m.source) && isStr(m.source.itemSha256)) ||
       !p.retired.every((m) => isObj(m) && isStr(m.key)) ||
-      !isObj(p.source) || !isStr(p.source.identification) || !isObj(p.environment) || !isStr(p.environment.termListSha256)) {
+      !(format === JIRA_FORMAT ? isStr(p.source.identification) : format === NSC_FORMAT ? isStr(p.source.contractId) : false) ||
+      !isObj(p.environment) || !isStr(p.environment.termListSha256)) {
     throw usage('the previous file is not a SemanticDataDictionary');
-  }
-  // R-S24: version-1 SDDs (release candidate v1.0.0-rc.1) are historical; they are neither carried nor migrated.
-  if (p.sddVersion !== 2) {
-    throw usage(`the previous SDD has sddVersion ${p.sddVersion === undefined ? 'undefined' : JSON.stringify(p.sddVersion)}; this release reads only sddVersion 2`);
   }
   return p;
 }
@@ -86,11 +105,13 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   // 1. Each input is readable, of its kind, and in the bundled context (R-S16, R-S23).
   const skeleton = readJsonLd(skeletonBytes, 'skeleton');
   if (skeleton['@type'] !== 'Skeleton' || !Array.isArray(skeleton.slots)) throw usage('skeleton is not a Skeleton');
+  const skeletonFormat = formatOf(skeleton, 'skeleton');
   const inventory = readJsonLd(inventoryBytes, 'inventory');
   if (inventory['@type'] !== 'Inventory' || !Array.isArray(inventory.objectTypes) || !Array.isArray(inventory.attributes) ||
       !Array.isArray(inventory.flags) || !Array.isArray(inventory.errors) || !isObj(inventory.source)) {
     throw usage('inventory is not an Inventory');
   }
+  const inventoryFormat = formatOf(inventory, 'inventory');
   const reports = checked.map((c, i) => readReport(c.reportBytes, i));
   const previous = previousBytes === undefined || previousBytes === null ? null : readPrevious(previousBytes);
   const dec = readDecisions(decisionsBytes);
@@ -112,6 +133,21 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
       throw refuse('E-ACC-MISMATCH', null, r.skeletonSha256, 'R-S18', `Check report ${i + 1} was made against a different skeleton (skeletonSha256 differs).`);
     }
   });
+
+  // R-S34: the Skeleton's format (and, for NSC input, its contractId) is the Inventory's.
+  if (skeletonFormat !== inventoryFormat) {
+    throw refuse('E-ACC-MISMATCH', null, skeletonFormat, 'R-S34',
+      `The skeleton was made from ${skeletonFormat} input and the inventory from ${inventoryFormat} input (source.format differs).`);
+  }
+  if (skeletonFormat === NSC_FORMAT && skeleton.source.contractId !== inventory.source.contractId) {
+    throw refuse('E-ACC-MISMATCH', null, isStr(skeleton.source.contractId) ? skeleton.source.contractId : null, 'R-S34',
+      'The skeleton was made from another contract than the inventory (contractId differs).');
+  }
+  // R-S17 (prop-005 R5): nothing is carried across a change of input format.
+  if (previous && previous.source.format !== inventoryFormat) {
+    throw usage(`the previous SDD was made from another source format (${previous.source.format}); this input is ${inventoryFormat}`);
+  }
+  if (inventoryFormat === NSC_FORMAT) throw usage('writing an SDD from NSC input is not yet supported (prop-007 N-3)');
 
   // 3. R-S23: the remaining inputs belong together.
   if (skeleton.inventorySha256 !== sha256Hex(toU8(inventoryBytes))) throw usage('the skeleton was not built from this inventory (inventorySha256 differs)');
@@ -203,7 +239,7 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   return {
     '@context': CONTEXT_IRI,
     '@type': 'SemanticDataDictionary',
-    sddVersion: 2,
+    sddVersion: SDD_VERSION,
     source: {
       format: inventory.source.format,
       sha256: inventory.source.sha256,

@@ -10,11 +10,19 @@
 //    round; the paste's own skeletonSha256 and batch). An SDD's provenance names a report whose proposal and prompt
 //    are the ones named beside it. A Skeleton names its inventory. A RerunPlan names an SDD and an inventory.
 // 3. Every itemSha256 in an SDD recomputes from the inventory entry (or containment flag) with the same key, in the
-//    inventory the SDD names, or, for a mapping carried forward, in an inventory with the same item hash.
+//    inventory the SDD names, or, for a mapping carried forward, in an inventory with the same item hash. For NSC input
+//    (spec v0.8, R-S31) it recomputes from the contract the SDD names, by the judge's own projection
+//    (tools/lib/nsc-spec.mjs over the vendored validator's JCS).
+//
+// NSC input (spec v0.8): `source.sha256` names a contract under fixtures/nsc/; `contractSha256` is not a file digest but
+// the vendored validator's `computedSha256` of that contract (R-S25), and is recomputed. A RerunPlan's inventorySha256
+// names a governed inventory, except for the NSC plans whose witness text names no inventory file (W-CS7-Δ8, Δ10, Δ11,
+// Δ12: only the plan is a witness); those are listed, and must not name a superseded file.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as NSCSPEC from './lib/nsc-spec.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rel = (p) => relative(ROOT, p).split(sep).join('/');
@@ -40,6 +48,10 @@ const extract = (t) => { try { return JSON.parse(t.trim()); } catch { const m = 
 
 const witnesses = [...current.values()].filter((r) => r.startsWith('fixtures/witnesses/'));
 let embedded = 0;
+// The NSC plans whose witness text names only the plan (spec v0.8 §3, C-S7).
+const PLAN_ONLY = new Set(['fixtures/witnesses/nsc/rerun-plan-source.jsonld', 'fixtures/witnesses/nsc/rerun-plan-moved.jsonld', 'fixtures/witnesses/nsc/rerun-plan-reordered.jsonld', 'fixtures/witnesses/nsc/rerun-plan-identity.jsonld']);
+const unheld = [];
+const contractOf = (o) => { const f = current.get(o?.source?.sha256); return f && f.startsWith('fixtures/nsc/') ? f : null; };
 for (const r of witnesses) {
   const t = text(r);
   if (r.endsWith('.txt') && /^SDD MAPPING REQUEST/.test(t)) {             // a prompt
@@ -58,7 +70,17 @@ for (const r of witnesses) {
       embedded++;
       if (/termListSha256$/.test(path)) { if (v !== TL) problems.push(`${r}${path}: not the term list's terms_sha256`); }
       else if (/itemSha256$/.test(path)) { /* checked in 3 */ }
-      else if (/\.source\.sha256$/.test(path)) { const f = need(r + path, 'source schema', v); if (f && !f.startsWith('fixtures/jira-assets/')) problems.push(`${r}${path}: names ${f}, not a source schema`); }
+      else if (/\.source\.sha256$/.test(path)) {
+        const f = need(r + path, 'source schema', v);
+        const want = o.source?.format === 'nsc/1.0' ? 'fixtures/nsc/' : 'fixtures/jira-assets/';
+        if (f && !f.startsWith(want)) problems.push(`${r}${path}: names ${f}, not a ${want === 'fixtures/nsc/' ? 'contract' : 'source schema'}`);
+      }
+      else if (/\.source\.contractSha256$/.test(path)) { // R-S25: the validator's computedSha256 of the contract named by source.sha256
+        const f = contractOf(o);
+        if (!f) problems.push(`${r}${path}: source.sha256 names no contract to recompute it from`);
+        else if (NSCSPEC.assess(readFileSync(join(ROOT, f))).computedSha256 !== v) problems.push(`${r}${path}: not the validator's computedSha256 of ${f}`);
+      }
+      else if (o['@type'] === 'RerunPlan' && path === '.inventorySha256' && !current.has(v) && !superseded.has(v) && PLAN_ONLY.has(r)) unheld.push(r);
       else need(r + path, path.split('.').pop(), v);
     };
     visit(o, '');
@@ -78,8 +100,11 @@ for (const r of witnesses) {
       const inv = invPath ? JSON.parse(text(invPath)) : null;
       const items = new Map(); const add = (i) => { for (const x of [...i.objectTypes, ...i.attributes]) items.set(x.key + '|' + sha(ser(x)), 1); for (const f of i.flags.filter((x) => x.code === 'FL-CONTAINMENT')) items.set('ct:' + f.key + '|' + sha(ser(f)), 1); };
       for (const ip of [...current.values()].filter((p) => /inventory[^/]*\.jsonld$/.test(p))) add(JSON.parse(text(ip)));
+      const ct = o.source.format === 'nsc/1.0' ? contractOf(o) : null;
+      const nscItems = ct ? NSCSPEC.itemHashes(JSON.parse(text(ct))) : null;
+      if (o.source.format === 'nsc/1.0' && !ct) problems.push(`${r}: an NSC SDD whose source.sha256 names no contract`);
       for (const m of [...o.mappings, ...(o.retired || [])]) {
-        if (!items.has(m.key + '|' + m.source.itemSha256)) problems.push(`${r}: ${m.key} itemSha256 ${m.source.itemSha256.slice(0, 8)} matches no inventory entry with that key`);
+        if (nscItems ? nscItems.get(m.key) !== m.source.itemSha256 : !items.has(m.key + '|' + m.source.itemSha256)) problems.push(`${r}: ${m.key} itemSha256 ${m.source.itemSha256.slice(0, 8)} ${nscItems ? `is not R-S31's hash of ${m.key} in ${ct}` : 'matches no inventory entry with that key'}`);
         const rep = current.get(m.provenance.checkReportSha256);
         if (rep) { const ro = JSON.parse(text(rep)); if (ro.proposalSha256 !== m.provenance.proposalSha256 || ro.promptSha256 !== m.provenance.promptSha256 || ro.round !== m.provenance.round || ro.status !== 'validated') problems.push(`${r}: ${m.key} provenance disagrees with ${rep}`); }
       }
@@ -129,4 +154,5 @@ for (const r of witnesses.filter((x) => x.endsWith('.txt'))) {
   if (fill !== t) problems.push(`${r}: does not equal the template filled from its own header (R-S11)`);
 }
 if (problems.length) { for (const p of problems) console.log(p); process.exit(1); }
-console.log(`ok: ${witnesses.length} witness files, ${embedded} embedded digests; all name current governed files and agree with each other; ${prompts} prompts obey R-S11`);
+console.log(`ok: ${witnesses.length} witness files, ${embedded} embedded digests; all name current governed files (or, for NSC contractSha256, recompute) and agree with each other; ${prompts} prompts obey R-S11`);
+if (unheld.length) console.log(`   ${unheld.length} RerunPlan inventorySha256 name a rerun inventory no witness file holds (the spec names only the plan): ${unheld.map((x) => x.split('/').pop()).join(', ')}`);

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { canonicalBytes, fromUtf8 } from '../core/canonical.mjs';
-import { parseSchema } from '../core/parse.mjs';
+import { parseInput } from '../core/parse.mjs';
 import { buildSkeleton, DomainError, UsageError } from '../core/skeleton.mjs';
 import { buildPrompts, DEFAULT_BUDGET } from '../core/prompt.mjs';
 import { checkProposal } from '../core/check.mjs';
@@ -116,7 +116,7 @@ function run(argv) {
     switch (cmd) {
       case 'parse': {
         const bytes = readInput(positional[0]);
-        const inv = parseSchema(bytes, readResourceJson(RES.atlassian));
+        const inv = parseInput(bytes, readResourceJson(RES.atlassian)); // R-S25: the format is detected from the bytes
         emit(opts['--out'], canonicalBytes(inv));
         return inv.errors.length ? 1 : 0;
       }

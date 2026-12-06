@@ -1,0 +1,26 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "ea9952549784f98885e463f498f00f1c6507c0ea35c4cf852941da0e7d3b4101",
+    "contractId": null,
+    "contractSha256": null,
+    "system": null,
+    "generator": null,
+    "generatorVersion": null,
+    "readiness": null
+  },
+  "objectTypes": [],
+  "attributes": [],
+  "flags": [],
+  "errors": [
+    {
+      "code": "E-SRC-NSC-INVALID",
+      "nscCode": "NSC-S00",
+      "class": "validity",
+      "path": "",
+      "message": "Duplicate member name in a JSON object."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "b407ce87e8d5aceccdf12688e4a4b8da018836206da9768599e5503eac3de29e",
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "afa7aa601374fc7be9b411f44713b4e61b76e03550027a0d39f0c887ceb7f801",
+  "proposalSha256": "48e6a87a58524462018106bef4daa0774dc21ce7c001df81e508e3a712cd6746",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "rejected",
+  "errors": [
+    {
+      "code": "E-CHK-RANGE",
+      "key": "at:Person/Manager",
+      "field": "relation",
+      "value": "bfo:BFO_0000056",
+      "rule": "R-S8",
+      "message": "relation bfo:BFO_0000056 does not admit the referent classes it connects (domain/range)."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "W-CHK-ICE-REFERENT",
+      "key": "ot:Software",
+      "field": "referentClass",
+      "value": "cco:ont00000853",
+      "rule": "R-S5",
+      "message": "referentClass cco:ont00000853 (Descriptive Information Content Entity) is information content; check the record is about information."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld",
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "Inventory",
   "source": {
     "format": "jira-assets-import/2021_09_15",

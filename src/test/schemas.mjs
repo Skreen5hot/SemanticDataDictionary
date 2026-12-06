@@ -1,11 +1,13 @@
 // Artifact schema test (SDD OS-1). Node, no dependencies. Usage: node src/test/schemas.mjs (from anywhere).
 //
-// 1. Every current witness (fixtures/witnesses/**/*.jsonld outside superseded/) validates against the schema for its
-//    @type: schemas/{inventory,prompt-set,rerun-plan}-v1.schema.json and (SDD v0.5) schemas/{skeleton,check-report,sdd}-v2.schema.json.
+// 1. Every current witness (fixtures/witnesses/**/*.jsonld outside superseded/, the NSC ones under nsc/ included)
+//    validates against the schema for its @type. SDD v0.8 (R-S16, R-S24, R-S34): schemas/inventory-v2, skeleton-v3,
+//    prompt-set-v2, check-report-v3, rerun-plan-v2 and sdd-v3 (.schema.json), context sdd-v2.jsonld. Every v0.7
+//    artifact (superseded/v7/) MUST fail them.
 // 2. Artifacts the core emits but no witness file holds (errored inventories, oversize PromptSet warnings, rejected
 //    CheckReports for every R-S21 code family) are produced in-process by src/core and validated too.
 // 3. Corrupted artifacts MUST fail.
-// 4. shapes/sdd-v2.shacl.ttl: its generated term lists equal those re-derived from ontology/term-list.json. (No SHACL
+// 4. shapes/sdd-v3.shacl.ttl: its generated term lists equal those re-derived from ontology/term-list.json. (No SHACL
 //    engine runs here; the shapes are checked by an external engine.)
 //
 // Validation uses the core's own JSON Schema subset (src/core/jsonschema.mjs). The schemas use two keywords it does
@@ -36,8 +38,9 @@ const TYPES = {
   RerunPlan: 'rerun-plan',
   SemanticDataDictionary: 'sdd',
 };
-const VERSION = { skeleton: 2, 'check-report': 2, sdd: 2 }; // SDD v0.5 (R-S24); the rest are unchanged version 1
-const SCHEMAS = Object.fromEntries(Object.entries(TYPES).map(([t, n]) => [t, readJson(P('schemas', `${n}-v${VERSION[n] || 1}.schema.json`))]));
+const VERSION = { inventory: 2, skeleton: 3, 'prompt-set': 2, 'check-report': 3, 'rerun-plan': 2, sdd: 3 }; // SDD v0.8 (prop-007, R-S24, R-S34)
+const SCHEMAS = Object.fromEntries(Object.entries(TYPES).map(([t, n]) => [t, readJson(P('schemas', `${n}-v${VERSION[n]}.schema.json`))]));
+const CTX_V1 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log('FAIL ' + msg); };
@@ -129,23 +132,30 @@ for (const f of witnessFiles.sort()) {
   if (Buffer.compare(Buffer.from(canonicalBytes(doc)), bytes) !== 0) fail(`${path.relative(ROOT, f)} is not R-S1 canonical bytes`);
   mustPass(path.relative(ROOT, f), doc, 'witness');
 }
+// v0.7 artifacts (context sdd-v1, sddVersion 2, Skeletons without source) are historical: none validates now.
+let historical = 0;
+for (const f of fs.readdirSync(P('fixtures', 'witnesses', 'superseded', 'v7'), { recursive: true }).filter((x) => String(x).endsWith('.jsonld'))) {
+  const doc = readJson(P('fixtures', 'witnesses', 'superseded', 'v7', String(f)));
+  if (check(doc).length === 0) fail(`v0.7 artifact superseded/v7/${f} validates against the v0.8 schema`); else historical++;
+}
 
 // ---------- 2. derived artifacts produced by the core ----------
 const termList = readJson(P('ontology', 'term-list.json'));
 const terms = indexTerms(termList);
-const template = fs.readFileSync(P('spec', 'prompt-template-v2.txt'), 'utf8');
+const template = fs.readFileSync(P('spec', 'prompt-template-v3.txt'), 'utf8'); // R-S11 (v0.5 on)
 const proposalSchema = readJson(P('schemas', 'proposal-v2.schema.json'));
 const atlassian = readJson(P('vendor', 'atlassian', 'assets-import-schema-2021_09_15.json'));
 const W = (p) => fs.readFileSync(P('fixtures', 'witnesses', p));
 
-// 2a. errored inventories: every invalid fixture, plus bytes that are not JSON.
+// 2a. errored inventories: every invalid fixture. (v0.8, R-S25 N-2 ruling: bytes that are not JSON are E-USAGE, exit 2,
+// with no Inventory, for either format (W-CS1-Δ25, W-CS7-Δ14). No Inventory from non-JSON bytes is an artifact any
+// more, so none is derived here; tools/run-witnesses.mjs judges the refusal through the CLI.)
 const invalidDir = P('fixtures', 'jira-assets', 'invalid');
 for (const f of fs.readdirSync(invalidDir).filter((x) => x.endsWith('.json')).sort()) {
   const inv = parseSchema(fs.readFileSync(path.join(invalidDir, f)), atlassian);
   if (inv.errors.length === 0) fail(`invalid/${f} parsed without errors`);
   mustPass(`errored inventory from invalid/${f}`, inv, 'derived');
 }
-mustPass('errored inventory from non-JSON bytes', parseSchema(new TextEncoder().encode('{'), atlassian), 'derived');
 for (const f of ['hostile-separators.json', 'synthetic-it-assets.json', 'minimal-organization-v3-removed.json']) {
   mustPass(`inventory from ${f}`, parseSchema(fs.readFileSync(P('fixtures', 'jira-assets', f)), atlassian), 'derived');
 }
@@ -219,6 +229,7 @@ const corruptions = [
     CheckReport: 'minimal/check-report.jsonld', RerunPlan: 'minimal/rerun-plan.jsonld', SemanticDataDictionary: 'minimal/sdd.jsonld' })
     .flatMap(([t, file]) => [
       corrupt(`${t}: foreign @context`, file, (d) => { d['@context'] = 'https://example.org/ctx'; }),
+      corrupt(`${t}: historical @context sdd-v1 (R-S16, v0.8)`, file, (d) => { d['@context'] = CTX_V1; }),
       corrupt(`${t}: extra top-level member`, file, (d) => { d.extra = 1; }),
       corrupt(`${t}: missing member`, file, (d) => { delete d[Object.keys(d)[2]]; }),
       corrupt(`${t}: key order`, file, (d) => { const k = Object.keys(d)[2]; const v = d[k]; delete d[k]; d[k] = v; }),
@@ -280,6 +291,25 @@ const corruptions = [
   corrupt('RerunPlan: terms flag with identification', 'minimal/rerun-plan.jsonld', (d) => { d.flags.push({ code: 'FL-TERMS-CHANGED', key: null, previous: 'name', current: 'externalId' }); }),
   // SemanticDataDictionary
   corrupt('SDD: sddVersion 1 (R-S24)', 'minimal/sdd.jsonld', (d) => { d.sddVersion = 1; }),
+  corrupt('SDD: sddVersion 2 (R-S24, v0.8)', 'minimal/sdd.jsonld', (d) => { d.sddVersion = 2; }),
+  corrupt('SDD: absenceKinds without empty_array (R-S15, v0.8)', 'minimal/sdd.jsonld', (d) => { d.absenceKinds = d.absenceKinds.filter((k) => k !== 'empty_array'); }),
+  corrupt('SDD: Jira SDD with entities (R-S33)', 'minimal/sdd.jsonld', (d) => { d.entities = []; }),
+  // NSC input (v0.8): R-S24 to R-S34
+  corrupt('SDD (NSC): no entities (R-S33)', 'nsc/sdd.jsonld', (d) => { delete d.entities; }),
+  corrupt('SDD (NSC): Jira source (R-S24)', 'nsc/sdd.jsonld', (d) => { d.source = base('minimal/sdd.jsonld').source; }),
+  corrupt('SDD (NSC): attribute source of the Jira shape (R-S24)', 'nsc/sdd.jsonld', (d) => { d.mappings[1].source = base('minimal/sdd.jsonld').mappings[1].source; }),
+  corrupt('SDD (NSC): attribute source without valueKind (R-S24)', 'nsc/sdd.jsonld', (d) => { delete d.mappings[1].source.valueKind; }),
+  corrupt('SDD (NSC): datatype off R-S28', 'nsc/sdd.jsonld', (d) => { d.mappings[1].datatype = 'xsd:string'; }),
+  corrupt('SDD (NSC): key off stableId (R-S27)', 'nsc/sdd.jsonld', (d) => { d.mappings[1].key = 'att #/Team ID'; }),
+  corrupt('SDD (NSC): entities before retired (R-S24 order)', 'nsc/sdd.jsonld', (d) => { const r = d.retired; delete d.retired; d.retired = r; }),
+  corrupt('SDD (NSC): containment source without attribute (R-S24)', 'nsc/sdd-two-entities.jsonld', (d) => { delete find(d.mappings, (x) => x.kind === 'containment').source.attribute; }),
+  corrupt('Skeleton (NSC): no contractId (R-S34)', 'nsc/skeleton.jsonld', (d) => { delete d.source.contractId; }),
+  corrupt('Skeleton (NSC): slot with jiraType (R-S34)', 'nsc/skeleton.jsonld', (d) => { d.slots[1].jiraType = 'text'; }),
+  corrupt('Skeleton: Jira source with contractId (R-S34)', 'minimal/skeleton.jsonld', (d) => { d.source.contractId = 'nsc:x:1'; }),
+  corrupt('Skeleton: no source (R-S34)', 'minimal/skeleton.jsonld', (d) => { delete d.source; }),
+  corrupt('Inventory (NSC): errors with objectTypes (R-S25)', 'nsc/inventory.jsonld', (d) => { d.errors.push(base('nsc/inventory-repeated-id.jsonld').errors[0]); }),
+  corrupt('Inventory (NSC): FL-NSC-FINDING without nscCode (R-S30)', 'nsc/inventory.jsonld', (d) => { delete find(d.flags, (f) => f.code === 'FL-NSC-FINDING').nscCode; }),
+  corrupt('RerunPlan (NSC): FL-SOURCE-CHANGED with a key (R-S32)', 'nsc/rerun-plan-source.jsonld', (d) => { d.flags[0].key = 'ent:#'; }),
   corrupt('SDD: valueProperty present (v0.5, R-S9)', 'minimal/sdd.jsonld', (d) => { d.mappings[1].valueProperty = 'cco:ont00001765'; }),
   corrupt('SDD: attribute without iceClass member (R-S5)', 'minimal/sdd-null.jsonld', (d) => { delete d.mappings[2].iceClass; }),
   corrupt('SDD: iceClass not a CURIE or null', 'minimal/sdd-null.jsonld', (d) => { d.mappings[2].iceClass = 'none'; }),
@@ -313,7 +343,7 @@ for (const [label, doc] of corruptions) {
 
 // ---------- 4. SHACL term lists match the term list ----------
 {
-  const ttl = fs.readFileSync(P('shapes', 'sdd-v2.shacl.ttl'), 'utf8');
+  const ttl = fs.readFileSync(P('shapes', 'sdd-v3.shacl.ttl'), 'utf8');
   const generated = (name) => {
     const mm = ttl.match(new RegExp(`# BEGIN GENERATED ${name} \\((\\d+)\\)\\n[\\s\\S]*?sh:in \\(([\\s\\S]*?)\\) \\.\\n# END GENERATED ${name}`));
     if (!mm) { fail(`shapes: no generated list ${name}`); return []; }
@@ -338,7 +368,7 @@ for (const [label, doc] of corruptions) {
 
 // ---------- report ----------
 for (const [k, n] of Object.entries(counts).sort()) console.log(`valid: ${k} = ${n}`);
-console.log(`witness files: ${witnessFiles.length}; corruptions rejected: ${caught}/${corruptions.length}`);
+console.log(`witness files: ${witnessFiles.length}; v0.7 artifacts rejected: ${historical}; corruptions rejected: ${caught}/${corruptions.length}`);
 console.log(`keywords used: ${[...used].sort().join(' ')} (supplement-checked: ${[...SUPPLEMENT].join(', ')})`);
 console.log(failures === 0 ? 'PASS' : `${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

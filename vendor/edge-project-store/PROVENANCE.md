@@ -15,7 +15,7 @@ folder access and for remembering the folder. Nothing else is copied and **nothi
 byte-identical to the commit above, as committed (`git show <commit>:<path>`, never a working copy). This folder is
 `-text` in `.gitattributes`, so its bytes never change on checkout.
 
-**Checked by:** `node tools/vendor-eps-check.mjs`, which recomputes every SHA-256 below and fails on any difference,
+**Checked by:** `node tools/vendor-check.mjs`, which recomputes every SHA-256 below and fails on any difference,
 any missing file and any extra file. A re-pin is the registrar's decision (as ADR-009 was for Ontology-Template).
 
 | File | sha256 | Bytes |

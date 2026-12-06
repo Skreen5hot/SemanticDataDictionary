@@ -15,7 +15,7 @@ import { g1, render, toBytes, permute, editDescriptions, withDescriptions, editM
 import { K1, k1Description } from './k1.mjs';
 import { Assignment, correctProposal, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, isOrDescends, iriToCurie, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
 import { sdd, stderrCode, brief, ROOT, setParallelism, stats } from './run.mjs';
-import { sha, canon, isCanonical, rd, rj, wr, CTX, AT_RE, dirFiles, sameDir, firstDiff, mkdirp, Prop, itemHashes } from './common.mjs';
+import { sha, canon, isCanonical, rd, rj, wr, CTX, CTX_V1, RS16_DETAIL, AT_RE, dirFiles, sameDir, firstDiff, mkdirp, Prop, itemHashes } from './common.mjs';
 
 // R-S17 (spec v0.7), from its text: the previous SDD's mappings whose acceptance a rerun on `inv` carries. R1 same kind
 // and item hash; R2 same term list; R6 the mapping's own terms still pass R-S7/R-S5; a type mapped before and not
@@ -90,10 +90,13 @@ const promptFiles = (d) => readdirSync(d).filter((f) => /^prompt-\d+-of-\d+\.txt
 // A rejected variant of a correct proposal: drop one key, and (if any attribute) give one iceClass a non-ICE class.
 function rejectedVariant(prop, rng, hostileKey = null) {
   const o = JSON.parse(JSON.stringify(prop));
-  if (o.mappings.length > 1) o.mappings.splice(rng.int(0, o.mappings.length - 1), 1);
-  const at = o.mappings.find((m) => 'iceClass' in m); if (at) at.iceClass = rng.pick(NON_ICE_CLASSES);
-  if (hostileKey && o.mappings.length) { const m = rng.pick(o.mappings); m.key = m.key + hostileKey; }
-  if (!at && o.mappings.length <= 0) o.mappings.push({ key: 'zz:unknown', recordClass: 'cco:ont00000958', referentClass: 'cco:ont00000958', rationale: 'x' });
+  let changed = false;
+  if (o.mappings.length > 1) { o.mappings.splice(rng.int(0, o.mappings.length - 1), 1); changed = true; }
+  const at = o.mappings.find((m) => 'iceClass' in m); if (at) { at.iceClass = rng.pick(NON_ICE_CLASSES); changed = true; }
+  if (hostileKey && o.mappings.length) { const m = rng.pick(o.mappings); m.key = m.key + hostileKey; changed = true; }
+  // A batch of one type slot and no attribute (n2-full/V-S4/33) was left unchanged, so the "rejected" variant was the
+  // correct proposal and C-S4 rightly validated it: always change something.
+  if (!changed) o.mappings.push({ key: 'zz:unknown', recordClass: 'cco:ont00000958', referentClass: 'cco:ont00000958', rationale: 'x' });
   return o;
 }
 
@@ -497,7 +500,7 @@ async function VS4(results) {
 // =====================================================================================================
 const SDDS = [];
 async function VS5(results) {
-  const P = new Prop('V-S5', 'Accepted set changes only at C-S6, only for decided keys or keys moved by R-S17; carried mappings byte-identical; C-S3/C-S4/C-S5 never change it. Same runs: no CLI-composed message contains an R-S14 word; existing --out/--out-dir ⇒ exit 2 E-OUT-EXISTS, unchanged; foreign @context ⇒ exit 1 E-CTX-EXTERNAL, no network attempt. n ≥ 100 sequences, length ≤ 30.');
+  const P = new Prop('V-S5', 'Accepted set changes only at C-S6, only for decided keys or keys moved by R-S17; carried mappings byte-identical; C-S3/C-S4/C-S5 never change it. Same runs: no CLI-composed message contains an R-S14 word; existing --out/--out-dir ⇒ exit 2 E-OUT-EXISTS, unchanged; foreign @context ⇒ exit 1 E-CTX-EXTERNAL, no network attempt; (v0.8) the historical context sdd-v1 ⇒ exit 2 E-USAGE with the R-S16 detail, never E-CTX-EXTERNAL. n ≥ 100 sequences, length ≤ 30.');
   const nl = netlogFor('V-S5');
   const opCount = {}; let msgScanned = 0;
   const NAMES = ['Aaron Damiano', 'Approved Verifier', 'Ж. Тестер \u{1F600}', 'Name "quoted" \\ back', 'Correct Accepted'];
@@ -683,7 +686,10 @@ async function VS5(results) {
         P.extra.outExistsByCommand = P.extra.outExistsByCommand || {}; P.extra.outExistsByCommand[args[0]] = (P.extra.outExistsByCommand[args[0]] || 0) + 1;
       };
       const doForeign = async () => {
-        const foreign = (p) => { const q = fp('foreign-' + basename(p)); wr(q, readFileSync(p, 'utf8').split(CTX).join('https://example.org/ctx.jsonld')); return q; };
+        // The mutation is guarded: an input without the bundled IRI would pass through unchanged and the check be vacuous.
+        const historical = rng.next() < 0.5;
+        const foreign = (p) => { const t = readFileSync(p, 'utf8'); if (!t.includes(CTX)) throw new Error(`${basename(p)} does not carry the bundled context ${CTX}`); const q = fp('foreign-' + basename(p)); wr(q, t.split(CTX).join('https://example.org/ctx.jsonld')); return q; };
+        const v1 = (p) => { const t = readFileSync(p, 'utf8'); if (!t.includes(CTX)) throw new Error(`${basename(p)} does not carry the bundled context ${CTX}`); const q = fp('historical-' + basename(p)); wr(q, t.split(CTX).join(CTX_V1)); return q; };
         const O = fp('out-foreign'); const cands = [];
         cands.push(['skeleton', [st.I], (x) => ['skeleton', x[0], '--out', O]]);
         cands.push(['prompt', [st.K, st.I], (x) => ['prompt', x[0], x[1], '--out-dir', O]]);
@@ -693,10 +699,21 @@ async function VS5(results) {
         if (val) { const DF = fp('d.json'); wr(DF, JSON.stringify({ by: 'X', decisions: [{ key: val.obj.mappings[0].key, decision: 'accept' }], nullEquivalents: {} })); cands.push(['accept', [st.K, st.I, val.path, ...(st.sdd ? [st.sdd.path] : [])], (x) => ['accept', x[0], x[1], DF, '--checked', x[2], val.paste, ...(x[3] ? ['--previous', x[3]] : []), '--out', O]]); }
         if (st.sdd) cands.push(['rerun', [st.sdd.path], (x) => ['rerun', st.S, x[0], '--out-dir', O]]);
         const [name, inputs, mk] = rng.pick(cands); const which = rng.int(0, inputs.length - 1);
-        const x = inputs.slice(); x[which] = foreign(inputs[which]);
+        // R-S16 (v0.8, N-2 ruling, W-CS7-Δ15): a previous SDD in the historical context that claims sddVersion 3 (every
+        // SDD these sequences write does) gets R-S16's detail, never R-S24's; one whose sddVersion is not 3 would get
+        // R-S24's, but the sequences write none.
+        const isPrevious = (name === 'accept' && which === 3) || name === 'rerun';
+        const hist = historical;
+        const x = inputs.slice(); x[which] = hist ? v1(inputs[which]) : foreign(inputs[which]);
         const before = existsSync(nl) ? readFileSync(nl).length : 0;
         const r = await run(mk(x)); scan(c, r, []);
         const after = existsSync(nl) ? readFileSync(nl).length : 0;
+        if (hist) {
+          const e = stderrCode(r);
+          P.check(c, 'R-S16 (v0.8): historical @context sdd-v1 ⇒ exit 2, E-USAGE with the R-S16 detail (a previous SDD with sddVersion 3 too, never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 2 && e?.code === 'E-USAGE' && typeof e.message === 'string' && e.message.includes(RS16_DETAIL) && !(isPrevious && r.stderr.includes('has sddVersion')) && !r.stderr.includes('E-CTX-EXTERNAL') && !existsSync(O) && after === before ? true : `${name} (historical input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
+          P.extra.historicalByCommand = P.extra.historicalByCommand || {}; P.extra.historicalByCommand[name] = (P.extra.historicalByCommand[name] || 0) + 1; if (isPrevious) P.extra.historicalPrevious = (P.extra.historicalPrevious || 0) + 1;
+          return;
+        }
         P.check(c, 'R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 1 && stderrCode(r)?.code === 'E-CTX-EXTERNAL' && !existsSync(O) && after === before ? true : `${name} (foreign input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
         P.extra.foreignByCommand = P.extra.foreignByCommand || {}; P.extra.foreignByCommand[name] = (P.extra.foreignByCommand[name] || 0) + 1;
       };
@@ -730,7 +747,7 @@ async function VS5(results) {
 // V-S6: term closure (on V-S5's SDDs)
 // =====================================================================================================
 function VS6(results) {
-  const P = new Prop('V-S6', 'Every CURIE in the recorded term list, permitted, of its field kind; recordClass and every non-null iceClass ICE-descended; every attribute mapping has an iceClass member and no valueProperty (v0.5); absenceKinds present; nullEquivalents sorted; no ISO-8601 date/time except acceptance.at and copied text. Every SDD of V-S5 (≥ 100).');
+  const P = new Prop('V-S6', 'Every CURIE in the recorded term list, permitted, of its field kind; recordClass and every non-null iceClass ICE-descended; every attribute mapping has an iceClass member and no valueProperty (v0.5); sddVersion 3 and absenceKinds with empty_array (v0.8); nullEquivalents sorted; no ISO-8601 date/time except acceptance.at and copied text. Every SDD of V-S5 (≥ 100).');
   const KIND = { recordClass: 'class', referentClass: 'class', iceClass: 'class', relation: 'object_property' };
   const DATE = /\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|T\d{2}:\d{2}/;
   const EXEMPT = new Set(['at', 'by', 'rationale', 'name', 'key', 'owner', 'target', 'child', 'container', 'externalId', 'selector']);
@@ -753,8 +770,9 @@ function VS6(results) {
     P.check(c, 'every recordClass and every non-null iceClass is ICE-descended', ice.length ? ice.join(' | ') : true, info);
     const shape = [...(o.mappings || []), ...(o.retired || [])].filter((m) => m.kind === 'attribute' && (!('iceClass' in m) || 'valueProperty' in m)).map((m) => m.key);
     P.check(c, 'every attribute mapping has an iceClass member and no valueProperty (R-S5, R-S9, v0.5)', shape.length ? shape.slice(0, 5).join(' | ') : true, info);
-    P.check(c, 'sddVersion is 2 (R-S24)', o.sddVersion === 2 ? true : JSON.stringify(o.sddVersion), info);
-    P.check(c, 'absenceKinds present (R-S15)', JSON.stringify(o.absenceKinds) === JSON.stringify(['missing', 'explicit_null', 'empty_string', 'indistinguishable']) ? true : JSON.stringify(o.absenceKinds), info);
+    P.check(c, 'sddVersion is 3 (R-S24, v0.8)', o.sddVersion === 3 ? true : JSON.stringify(o.sddVersion), info);
+    P.check(c, 'absenceKinds present (R-S15, v0.8: with empty_array)', JSON.stringify(o.absenceKinds) === JSON.stringify(['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable']) ? true : JSON.stringify(o.absenceKinds), info);
+    P.check(c, 'bundled context sdd-v2 (R-S16, v0.8)', o['@context'] === CTX && o.environment?.contextIri === CTX ? true : JSON.stringify([o['@context'], o.environment?.contextIri]), info);
     const ne = (o.mappings || []).filter((m) => m.kind === 'attribute').filter((m) => !Array.isArray(m.nullEquivalents) || JSON.stringify(m.nullEquivalents) !== JSON.stringify([...m.nullEquivalents].sort()));
     P.check(c, 'every attribute mapping carries nullEquivalents, sorted (R-S15)', ne.length ? ne.map((m) => `${m.key} ${JSON.stringify(m.nullEquivalents)}`).join(' | ') : true, info);
     const dates = []; const walk = (v, k) => { if (typeof v === 'string') { if (!EXEMPT.has(k) && DATE.test(v)) dates.push(`${k}=${v}`); } else if (Array.isArray(v)) v.forEach((x) => walk(x, k)); else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walk(vv, kk); };

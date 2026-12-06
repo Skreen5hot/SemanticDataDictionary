@@ -1,8 +1,9 @@
 // core/prompt (C-S3): Skeleton + Inventory (+ key subset) + term list -> prompts + PromptSet. Pure.
-// Rules: R-S11 (construction), R-S12 (batching), R-S16 (context).
+// Rules: R-S11 (construction), R-S12 (batching), R-S16 (context), R-S29 (DATA lines for NSC input), R-S34 (the format
+// is the Skeleton's).
 
-import { sha256Hex, toU8, utf8, utf8Length, CONTEXT_IRI } from './canonical.mjs';
-import { readJsonLd, DomainError, UsageError } from './skeleton.mjs';
+import { sha256Hex, toU8, utf8, utf8Length, CONTEXT_IRI, NSC_FORMAT } from './canonical.mjs';
+import { readJsonLd, formatOf, checkSameSource, DomainError, UsageError } from './skeleton.mjs';
 
 export const DEFAULT_BUDGET = 200000;
 
@@ -11,7 +12,37 @@ export function dataLine(obj) {
   return JSON.stringify(obj).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 }
 
-/** DATA objects per slot kind, fields exactly as R-S11 lists them. */
+const nul = (v) => (v === undefined ? null : v);
+
+/** DATA objects per slot kind for NSC input, fields exactly as R-S29 lists them; an absent member is null. */
+function nscDataObject(slot, typesByKey, attrsByKey) {
+  const item = slot.kind === 'type' ? typesByKey.get(slot.key) : attrsByKey.get(slot.key);
+  if (!item) throw new UsageError('E-USAGE', `slot ${slot.key} is not in the inventory`);
+  switch (slot.kind) {
+    case 'type': {
+      const collections = Array.isArray(item.collections)
+        ? item.collections.map((c) => ({ artifact: c.artifact ? nul(c.artifact.name) : null, expression: nul(c.expression) }))
+        : null;
+      return { key: slot.key, kind: 'type', name: nul(item.name), description: nul(item.description), collections, identity: nul(item.identity) };
+    }
+    case 'attribute':
+      return {
+        key: slot.key, kind: 'attribute', name: nul(item.name), description: nul(item.description), owner: nul(item.owner),
+        valueKind: nul(slot.valueKind), format: nul(item.format), cardinality: nul(item.cardinality),
+      };
+    case 'reference':
+      return {
+        key: slot.key, kind: 'reference', name: nul(item.name), description: nul(item.description), owner: nul(item.owner),
+        target: nul(slot.target), cardinality: nul(item.cardinality),
+      };
+    case 'containment':
+      return { key: slot.key, kind: 'containment', name: nul(item.name), child: nul(slot.child), container: nul(slot.container) };
+    default:
+      throw new UsageError('E-USAGE', `skeleton slot ${slot.key} has unknown kind ${slot.kind}`);
+  }
+}
+
+/** DATA objects per slot kind (Jira input), fields exactly as R-S11 lists them. */
 function dataObject(slot, typesByKey, attrsByKey, containmentSelector) {
   switch (slot.kind) {
     case 'type': {
@@ -68,6 +99,7 @@ export function renderPrompt(template, { skeletonSha256, termsSha256, batch, rou
  * attribute, reference and containment slots).
  */
 export function slotLines(skeleton, inventory) {
+  const nsc = formatOf(skeleton, 'skeleton') === NSC_FORMAT; // R-S34: the format is the Skeleton's
   const typesByKey = new Map(inventory.objectTypes.map((t) => [t.key, t]));
   const attrsByKey = new Map(inventory.attributes.map((a) => [a.key, a]));
   const ctFlags = inventory.flags.filter((f) => f.code === 'FL-CONTAINMENT');
@@ -79,7 +111,7 @@ export function slotLines(skeleton, inventory) {
   const groups = [];
   for (const slot of skeleton.slots) {
     if (slot.kind === 'type' || groups.length === 0) groups.push({ key: slot.key, slots: [] });
-    const obj = dataObject(slot, typesByKey, attrsByKey, containmentSelector);
+    const obj = nsc ? nscDataObject(slot, typesByKey, attrsByKey) : dataObject(slot, typesByKey, attrsByKey, containmentSelector);
     groups[groups.length - 1].slots.push({ key: slot.key, line: dataLine(obj) });
   }
   return groups;
@@ -99,6 +131,7 @@ export function buildPrompts({ skeletonBytes, inventoryBytes, keys = null, budge
   if (skeleton.inventorySha256 !== sha256Hex(toU8(inventoryBytes))) {
     throw new UsageError('E-USAGE', 'the skeleton was not built from this inventory (inventorySha256 differs)');
   }
+  checkSameSource(skeleton, inventory);
   if (skeleton.termListSha256 !== terms.termsSha256) {
     throw new UsageError('E-USAGE', 'the skeleton cites a different term list (termListSha256 differs)');
   }

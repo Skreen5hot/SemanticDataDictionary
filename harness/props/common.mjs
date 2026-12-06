@@ -10,7 +10,11 @@ export const isCanonical = (buf) => { try { return canon(JSON.parse(buf.toString
 export const rd = (p) => readFileSync(p);
 export const rj = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export const wr = (p, b) => writeFileSync(p, b);
-export const CTX = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+// R-S16 (spec v0.8): the bundled context is sdd-v2.jsonld; sdd-v1.jsonld is the historical one (v1.x releases).
+export const CTX = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld';
+export const CTX_V1 = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+// R-S16's detail for a historical-context input, verbatim from the spec text.
+export const RS16_DETAIL = 'the file was made by an earlier release (context sdd-v1.jsonld); this release reads only sdd-v2.jsonld artifacts';
 export const AT_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/;
 export function dirFiles(d) { if (!existsSync(d)) return null; const o = {}; for (const f of readdirSync(d).sort()) { const p = join(d, f); if (statSync(p).isFile()) o[f] = readFileSync(p); } return o; }
 export function sameDir(a, b) {

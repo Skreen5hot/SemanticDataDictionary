@@ -1,0 +1,741 @@
+// prop-007 reference generator (spec v0.8, SDD v2.0, step N-2): prop-005's generator, which shares no code with
+// src/core, extended by (a) the v0.8 format for every artifact (context sdd-v2.jsonld, the Skeleton's source (R-S34),
+// sddVersion 3 and absenceKinds with empty_array), (b) an NSC reader written from the spec text (R-S25 to R-S33),
+// using the vendored NSC validator for admission and its JCS canonicalizer for item hashes, never src/core/nsc.mjs,
+// (c) the hand-written contract fixtures of SDD-service §11 *Pending issue*, each checked by the vendored validator,
+// and (d) the v0.8 witnesses under fixtures/witnesses/nsc/. With --v7 it reproduces every v0.7 witness byte for byte
+// (the baseline check). In v0.8 mode, every witness whose bytes change is first retained under
+// fixtures/witnesses/superseded/v7/ with its bytes at the v0.7 commit V7_COMMIT (read with git, so reruns are safe).
+// Usage: node gen.cjs <repoRoot> [--v7 | --v1]   (writes into <repoRoot>/fixtures/...)
+//
+// prop-005 reference generator (spec v0.7, SDD v1.2): prop-003's generator, unchanged except (a) the R-S17 v0.7 carry
+// rule, written here again from the spec text (prop-005 section 2.1, R1-R4 and R6) without reference to src/core/carry.mjs,
+// used by C-S6's merge and C-S7's plan alike, and (b) the v0.7 witnesses W-CS7-Δ5 (a type's own item changes: its
+// attributes and the containments and references that connect it reopen) and W-CS7-Δ6 (a carried mapping that no
+// longer passes the category check reopens). Every earlier witness must come out byte-identical.
+//
+// prop-003 reference generator (spec v0.5, release candidate v1.0.0-rc.2): prop-002's generator, which shares no code
+// with src/core, extended by (1) the W-CS3-Δ7 placeholder witnesses with single-pass substitution (R-S11, SDD-F69),
+// (2) the v0.5 attribute contract (no valueProperty, iceClass may be null, sddVersion 2, template v3), and
+// (3) the v0.5 witnesses W-CS4-Δ19 and W-CS6-Δ11. Its outputs are cross-checked by independent tools (witness-check,
+// oracle-b, oracle-n, os1_judge). With --v1 it reproduces the version-1 witnesses byte for byte (the baseline check).
+// Usage: node gen.cjs <repoRoot> [--v1]   (writes into <repoRoot>/fixtures/...)
+'use strict';
+const fs = require('fs'), path = require('path'), c = require('crypto');
+const ROOT = path.resolve(process.argv[2]);
+const V1 = process.argv.includes('--v1');
+const V8 = !V1 && !process.argv.includes('--v7');
+const V7_COMMIT = 'b1abcdb'; // main after N-1: the last commit with the v0.7 witnesses
+const NSC_FORMAT = 'nsc/1.0';
+const P = (...a) => path.join(ROOT, ...a);
+const h = (b) => c.createHash('sha256').update(b).digest('hex');
+const ser = (o) => JSON.stringify(o, null, 2) + '\n';
+const CTX = V8 ? 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld' : 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v1.jsonld';
+const AT = '2026-10-27T18:00:00Z';
+const esc = (s) => s.replace(/~/g, '~0').replace(/\//g, '~1');
+const written = [];
+const superseded = [];
+function retainV7(rel, s) { // v0.8: keep a changed witness's v0.7 bytes (from git) under superseded/v7/
+  if (!V8 || !rel.startsWith('fixtures/witnesses/') || rel.startsWith('fixtures/witnesses/superseded/')) return;
+  let old; try { old = require('child_process').execFileSync('git', ['-C', ROOT, 'show', V7_COMMIT + ':' + rel], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return; } // new in v0.8
+  if (old.equals(Buffer.from(s))) return;
+  const to = 'fixtures/witnesses/superseded/v7/' + rel.slice('fixtures/witnesses/'.length);
+  fs.mkdirSync(path.dirname(P(to)), { recursive: true }); fs.writeFileSync(P(to), old); superseded.push([to, h(old), old.length]);
+}
+const write = (rel, s) => { retainV7(rel, s); fs.mkdirSync(path.dirname(P(rel)), { recursive: true }); fs.writeFileSync(P(rel), s); written.push([rel, h(s), Buffer.byteLength(s)]); return s; };
+const read = (rel) => fs.readFileSync(P(rel), 'utf8');
+
+// ---------- terms ----------
+const tl = JSON.parse(read('ontology/term-list.json'));
+const TL = tl.terms_sha256;
+const ICE = 'https://www.commoncoreontologies.org/ont00000958';
+const BFO_NS = 'http://purl.obolibrary.org/obo/BFO_';
+const byIri = Object.fromEntries(tl.terms.map((x) => [x.iri, x]));
+const byCurie = Object.fromEntries(tl.terms.map((x) => [x.curie, x]));
+const anc = (i) => { const s = new Set([i]), st = [i]; while (st.length) { const q = st.pop(); for (const p of (byIri[q] && byIri[q].superclasses) || []) if (!s.has(p)) { s.add(p); st.push(p); } } return s; };
+const isIce = (x) => anc(x.iri).has(ICE);
+const permitted = tl.terms.filter((x) => x.permitted);
+const cmp = (a, b) => (a.curie < b.curie ? -1 : a.curie > b.curie ? 1 : 0);
+const sec = (t, a) => '# ' + t + '\n' + a.slice().sort(cmp).map((x) => x.curie + '\t' + x.label).join('\n') + '\n';
+const CATALOGUE = sec('Information Content Entity classes (recordClass, iceClass)', permitted.filter((x) => x.kind === 'class' && isIce(x)))
+  + sec('Other classes (referentClass)', permitted.filter((x) => x.kind === 'class' && !isIce(x)))
+  + sec('Object properties (relation)', permitted.filter((x) => x.kind === 'object_property'));
+const TEMPLATE = read(V1 ? 'spec/prompt-template-v2.txt' : 'spec/prompt-template-v3.txt');
+// R-S9: v1 = (datatype, valueProperty); v0.5 = datatype only.
+const VALUE = { text: ['xsd:string', 'cco:ont00001765'], textarea: ['xsd:string', 'cco:ont00001765'], email: ['xsd:string', 'cco:ont00001765'], select: ['xsd:string', 'cco:ont00001765'], ipaddress: ['xsd:string', 'cco:ont00001765'], url: ['xsd:anyURI', 'cco:ont00001768'], integer: ['xsd:integer', 'cco:ont00001773'], double: ['xsd:double', 'cco:ont00001770'], boolean: ['xsd:boolean', 'cco:ont00001772'], date: ['xsd:date', 'cco:ont00001771'], date_time: ['xsd:dateTime', 'cco:ont00001767'], time: ['xsd:string', 'cco:ont00001765'] };
+
+// ---------- C-S1 parse (R-S2, R-S19) ----------
+function parse(fxBytes) {
+  const fx = JSON.parse(fxBytes);
+  const types = []; const walk = (ts, parent) => { for (const t of ts) { types.push({ t, parent }); if (t.children) walk(t.children, t); } };
+  walk(fx.schema.objectSchema.objectTypes, null);
+  const tkey = (t) => 'ot:' + esc(t.externalId || t.name);
+  const byName = Object.fromEntries(types.map((e) => [e.t.name, e]));
+  const akey = (t, a) => a.externalId ? 'at:' + esc(a.externalId) : 'at:' + esc(t.name) + '/' + esc(a.name);
+  const chain = (name) => { const r = []; let e = byName[name]; while (e) { r.push(e.t); e = e.parent ? byName[e.parent.name] : null; } return r; };
+  const definer = (attr, typeName) => chain(typeName).find((t) => (t.attributes || []).some((a) => a.name === attr));
+  const maps = Object.fromEntries(fx.mapping.objectTypeMappings.map((m) => [m.objectTypeName, m]));
+  const objectTypes = types.map(({ t, parent }) => {
+    const m = maps[t.name]; const label = (t.attributes || []).find((a) => a.label);
+    const ident = m ? m.attributesMapping.filter((a) => a.externalIdPart).map((a) => { const d = definer(a.attributeName, t.name); return akey(d, d.attributes.find((x) => x.name === a.attributeName)); }) : [];
+    return { key: tkey(t), name: t.name, externalId: t.externalId || null, description: t.description, parent: parent ? tkey(parent) : null, label: label ? akey(t, label) : null, identity: ident, selectors: m ? [m.selector] : [] };
+  });
+  const attributes = [];
+  for (const { t } of types) for (const a of t.attributes || []) {
+    const users = fx.mapping.objectTypeMappings.flatMap((m) => m.attributesMapping.filter((am) => am.attributeName === a.name && definer(a.name, m.objectTypeName) === t));
+    attributes.push({ key: akey(t, a), name: a.name, externalId: a.externalId || null, owner: tkey(t), description: a.description, type: a.type, target: a.type === 'referenced_object' ? tkey(byName[a.referenceObjectTypeName].t) : null, isLabel: !!a.label, isIdentityPart: users.some((u) => u.externalIdPart), locators: users.length ? users[0].attributeLocators : [] });
+  }
+  const flags = [];
+  const sel = Object.fromEntries(fx.mapping.objectTypeMappings.map((m) => [m.selector, m.objectTypeName]));
+  for (const m of fx.mapping.objectTypeMappings) { const i = m.selector.lastIndexOf('.'); if (i > 0 && sel[m.selector.slice(0, i)]) flags.push({ code: 'FL-CONTAINMENT', key: tkey(byName[m.objectTypeName].t), container: tkey(byName[sel[m.selector.slice(0, i)]].t), selector: m.selector }); }
+  for (const m of fx.mapping.objectTypeMappings) { const own = new Set((byName[m.objectTypeName].t.attributes || []).map((a) => a.name)); const inh = m.attributesMapping.map((a) => a.attributeName).filter((n) => !own.has(n)).sort(); if (inh.length) flags.push({ code: 'FL-INHERITED-USE', key: tkey(byName[m.objectTypeName].t), attributes: inh }); }
+  for (const { t } of types) if (!chain(t.name).some((x) => (x.attributes || []).some((a) => a.label))) flags.push({ code: 'FL-NO-LABEL', key: tkey(t) });
+  for (const a of attributes) if (a.type === 'select') flags.push({ code: 'FL-SELECT-VALUES-UNKNOWN', key: a.key });
+  for (const { t } of types) if (!maps[t.name]) flags.push({ code: 'FL-UNMAPPED-TYPE', key: tkey(t) });
+  flags.sort((x, y) => (x.code < y.code ? -1 : x.code > y.code ? 1 : x.key < y.key ? -1 : x.key > y.key ? 1 : 0));
+  const ids = [...types.map((e) => e.t), ...types.flatMap((e) => e.t.attributes || [])];
+  const identification = ids.every((x) => x.externalId) ? 'externalId' : ids.some((x) => x.externalId) ? 'mixed' : 'name';
+  return { '@context': CTX, '@type': 'Inventory', source: { format: 'jira-assets-import/2021_09_15', sha256: h(fxBytes), schemaName: fx.schema.objectSchema.name, identification }, objectTypes, attributes, flags, errors: [] };
+}
+const itemSha = (o) => h(ser(o));
+const ABSENCE = V8 ? ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'] : ['missing', 'explicit_null', 'empty_string', 'indistinguishable']; // R-S15
+
+// ---------- C-S1 for NSC input (v0.8: R-S25 to R-S31), written from the spec text ----------
+const { NSCValidator } = require(path.join(ROOT, 'vendor/nsc/src/nsc-validator.mjs'));
+const { canonicalize } = require(path.join(ROOT, 'vendor/nsc/src/jcs.mjs'));
+const JCS = (v) => canonicalize(v);
+const jcsSha = (v) => h(Buffer.from(JCS(v), 'utf8')); // R-S31
+// R-S28
+const NSC_VALUE = { string: 'xsd:string', integer: 'xsd:integer', decimal: 'xsd:decimal', boolean: 'xsd:boolean', uri: 'xsd:anyURI', date: null, datetime: null, time: null, binary: null, object: null };
+const strCmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const keyCmp = (a, b) => (a === b ? 0 : a === null ? -1 : b === null ? 1 : strCmp(a, b));
+// R-S19 (v0.8): code, then key (null first), then nscCode, then path
+function flagOrder(x, y) { return strCmp(x.code, y.code) || keyCmp(x.key, y.key) || strCmp(x.nscCode || '', y.nscCode || '') || strCmp(x.path || '', y.path || ''); }
+const isObjV = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// R-S25: format detection reads the bytes once, as JSON.parse would; only chooses a reader.
+function detect(bytes) {
+  let v; try { v = JSON.parse(Buffer.from(bytes).toString('utf8').replace(/^\uFEFF/, '')); } catch { return 'usage'; }
+  if (!isObjV(v)) return 'usage';
+  if (!has(v, 'kind')) return 'jira';
+  return v.kind === 'normalized-source-contract' && v.contractVersion === '1.0' ? 'nsc' : 'usage';
+}
+// FR-21, FR-22, FR-57 (as R-S30 restates them): att: + node, each \s character as its UTF-8 bytes in upper-case %XX
+const attIdOf = (node) => 'att:' + [...node].map((ch) => (/\s/u.test(ch) ? [...Buffer.from(ch, 'utf8')].map((b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('') : ch)).join('');
+function nscParse(bytesStr) {
+  const bytes = Buffer.from(bytesStr, 'utf8');
+  const report = NSCValidator.validate(new Uint8Array(bytes), { maxLevel: 2 }); // the original bytes, never a parsed value
+  const admitted = report.assessment === 'completed' && report.valid === true && report.levelReached === 2;
+  const shell = (source) => ({ '@context': CTX, '@type': 'Inventory', source, objectTypes: [], attributes: [], flags: [], errors: [] });
+  if (!admitted) {
+    const inv = shell({ format: NSC_FORMAT, sha256: h(bytes), contractId: report.contractId ?? null, contractSha256: report.computedSha256 ?? null, system: null, generator: null, generatorVersion: null, readiness: null });
+    inv.errors = report.diagnostics.filter((d) => d.class === 'validity' || d.class === 'fault').map((d) => ({ code: 'E-SRC-NSC-INVALID', nscCode: d.code, class: d.class, path: d.path, message: d.message }));
+    return inv;
+  }
+  const c = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+  const artifacts = (c.source.artifacts || []);
+  const bound = (col) => { // NSC-VAL §8.1
+    const a = has(col, 'artifact') ? artifacts.find((x) => x.id === col.artifact) : artifacts.length === 1 ? artifacts[0] : null;
+    return a ? { id: a.id ?? null, name: a.name ?? null, mediaType: a.mediaType ?? null } : null;
+  };
+  const inv = shell({ format: NSC_FORMAT, sha256: h(bytes), contractId: c.contractId, contractSha256: report.computedSha256, system: c.source.system, generator: c.provenance.generator, generatorVersion: c.provenance.generatorVersion ?? null, readiness: report.readiness.status });
+  const slotPtr = []; // [pointer, key], for FL-NSC-FINDING
+  c.entities.forEach((e, i) => {
+    const collections = c.collections.filter((col) => col.entity === e.id).sort((a, b) => strCmp(a.id, b.id)).map((col) => ({ id: col.id, language: col.locator.language, expression: col.locator.expression, artifact: bound(col) }));
+    const proj = { id: e.id, name: e.name }; if (has(e, 'description')) proj.description = e.description;
+    proj.collections = collections.map((x) => ({ id: x.id, language: x.language, expression: x.expression, artifact: x.artifact === null ? null : { id: x.artifact.id, mediaType: x.artifact.mediaType } }));
+    inv.objectTypes.push({ key: e.id, name: e.name, description: e.description ?? null, collections, identity: e.identity ?? null, display: e.display ?? null, itemSha256: jcsSha(proj) });
+    slotPtr.push([`/entities/${i}`, e.id]);
+  });
+  c.entities.forEach((e, i) => e.attributes.forEach((a, j) => {
+    const v = a.value; const isRef = v.kind === 'reference';
+    const kind = !isRef ? 'attribute' : v.containment === 'contained' ? 'containment' : 'reference';
+    const entry = { key: a.id, kind, owner: e.id, name: a.name, description: a.description ?? null, valueKind: v.kind, format: v.format ?? null, cardinality: v.cardinality, sourceId: a.source.sourceId ?? null, locator: a.source.locator };
+    if (kind === 'reference') entry.target = v.targetEntity;
+    if (kind === 'containment') { entry.child = v.targetEntity; entry.container = e.id; }
+    const src = { locator: a.source.locator }; if (has(a.source, 'sourceType')) src.sourceType = a.source.sourceType; if (has(a.source, 'sourceId')) src.sourceId = a.source.sourceId;
+    const proj = { owner: e.id, id: a.id, name: a.name }; if (has(a, 'description')) proj.description = a.description;
+    proj.source = src; proj.value = a.value; for (const k of ['normalization', 'constraints', 'absence']) if (has(a, k)) proj[k] = a[k];
+    entry.itemSha256 = jcsSha(proj);
+    inv.attributes.push(entry);
+    slotPtr.push([`/entities/${i}/attributes/${j}`, a.id]);
+  }));
+  // R-S30 flags
+  const flags = [];
+  for (const a of inv.attributes) if (a.kind === 'containment') flags.push({ code: 'FL-CONTAINMENT', key: a.key, child: a.child, container: a.container });
+  for (const e of inv.objectTypes) if (e.display === null) flags.push({ code: 'FL-NO-LABEL', key: e.key });
+  for (const d of report.diagnostics) if (d.class === 'readiness' || d.class === 'advisory') {
+    let key = null, depth = -1;
+    for (const [p, k] of slotPtr) if ((d.path === p || d.path.startsWith(p + '/')) && p.length > depth) { key = k; depth = p.length; }
+    flags.push({ code: 'FL-NSC-FINDING', key, nscCode: d.code, class: d.class, path: d.path, message: d.message });
+  }
+  for (const a of inv.attributes) if (a.kind === 'attribute') {
+    if (['object', 'binary'].includes(a.valueKind)) flags.push({ code: 'FL-OPAQUE-VALUE', key: a.key, valueKind: a.valueKind });
+    if (['date', 'datetime', 'time'].includes(a.valueKind)) flags.push({ code: 'FL-DATATYPE-PENDING', key: a.key, valueKind: a.valueKind });
+  }
+  const ext = c.extensions && has(c.extensions, 'nsc-gen:generation') ? c.extensions['nsc-gen:generation'] : undefined;
+  const base = '/extensions/nsc-gen:generation';
+  const ignored = [];
+  if (ext !== undefined && !isObjV(ext)) ignored.push(base);
+  if (isObjV(ext)) {
+    if (has(ext, 'omitted')) {
+      if (!Array.isArray(ext.omitted)) ignored.push(base + '/omitted');
+      else {
+        const nodes = []; ext.omitted.forEach((n, i) => { if (typeof n === 'string') { if (!nodes.includes(n)) nodes.push(n); } else ignored.push(`${base}/omitted/${i}`); });
+        if (nodes.length) flags.push({ code: 'FL-OMITTED', key: null, omitted: nodes.sort(strCmp) });
+      }
+    }
+    if (has(ext, 'multiline')) {
+      if (!Array.isArray(ext.multiline)) ignored.push(base + '/multiline');
+      else {
+        const seen = new Set(); const attrKeys = new Set(inv.attributes.filter((a) => a.kind === 'attribute').map((a) => a.key));
+        ext.multiline.forEach((m, i) => {
+          const ok = isObjV(m) && typeof m.node === 'string' && Number.isInteger(m.count) && m.count >= 1 && attrKeys.has(attIdOf(m.node));
+          if (!ok) { ignored.push(`${base}/multiline/${i}`); return; }
+          const k = attIdOf(m.node); if (seen.has(k)) return; seen.add(k);
+          flags.push({ code: 'FL-MULTILINE', key: k, count: m.count });
+        });
+      }
+    }
+    if (has(ext, 'sampling')) {
+      if (!isObjV(ext.sampling)) ignored.push(base + '/sampling');
+      // N-2 ruling: a present non-boolean `applied` is listed; missing or false gives neither flag nor listing.
+      else if (has(ext.sampling, 'applied') && typeof ext.sampling.applied !== 'boolean') ignored.push(base + '/sampling/applied');
+      else if (ext.sampling.applied === true) flags.push({ code: 'FL-SAMPLED', key: null });
+    }
+  }
+  if (ignored.length) flags.push({ code: 'FL-EXTENSION-IGNORED', key: null, paths: ignored.sort(strCmp) });
+  inv.flags = flags.sort(flagOrder);
+  return inv;
+}
+
+// ---------- C-S2 skeleton ----------
+function skeleton(inv, invS) {
+  if (inv.source.format === NSC_FORMAT) { // R-S26, R-S28, R-S34
+    const slots = [];
+    for (const e of inv.objectTypes) {
+      slots.push({ key: e.key, kind: 'type', recordClass: null, referentClass: null });
+      for (const a of inv.attributes.filter((x) => x.owner === e.key)) {
+        if (a.kind === 'attribute') slots.push({ key: a.key, kind: 'attribute', valueKind: a.valueKind, datatype: NSC_VALUE[a.valueKind], iceClass: null });
+        else if (a.kind === 'reference') slots.push({ key: a.key, kind: 'reference', target: a.target, relation: null });
+        else slots.push({ key: a.key, kind: 'containment', child: a.child, container: a.container, relation: null });
+      }
+    }
+    return { '@context': CTX, '@type': 'Skeleton', source: { format: NSC_FORMAT, contractId: inv.source.contractId }, inventorySha256: h(invS), termListSha256: TL, slots };
+  }
+  const slots = [];
+  const cont = inv.flags.filter((f) => f.code === 'FL-CONTAINMENT');
+  for (const t of inv.objectTypes) {
+    slots.push({ key: t.key, kind: 'type', recordClass: null, referentClass: null });
+    for (const a of inv.attributes.filter((x) => x.owner === t.key)) {
+      if (a.type === 'referenced_object') slots.push({ key: a.key, kind: 'reference', target: a.target, relation: null });
+      else if (V1) slots.push({ key: a.key, kind: 'attribute', jiraType: a.type, datatype: VALUE[a.type][0], valueProperty: VALUE[a.type][1], iceClass: null });
+      else slots.push({ key: a.key, kind: 'attribute', jiraType: a.type, datatype: VALUE[a.type][0], iceClass: null });
+    }
+    for (const k of cont.filter((x) => x.key === t.key)) slots.push({ key: 'ct:' + k.key, kind: 'containment', child: k.key, container: k.container, relation: null });
+  }
+  if (V8) return { '@context': CTX, '@type': 'Skeleton', source: { format: inv.source.format }, inventorySha256: h(invS), termListSha256: TL, slots }; // R-S34
+  return { '@context': CTX, '@type': 'Skeleton', inventorySha256: h(invS), termListSha256: TL, slots };
+}
+
+// ---------- C-S3 prompt (R-S11, R-S12; U+2028/U+2029 escaped per SDD-F54) ----------
+const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029);
+const jline = (o) => JSON.stringify(o).split(LS).join("\\u2028").split(PS).join("\\u2029");
+function dataLine(slot, inv) {
+  if (inv.source.format === NSC_FORMAT) { // R-S29
+    if (slot.kind === 'type') { const e = inv.objectTypes.find((x) => x.key === slot.key); return jline({ key: e.key, kind: 'type', name: e.name, description: e.description, collections: e.collections.map((c) => ({ artifact: c.artifact === null ? null : c.artifact.name, expression: c.expression })), identity: e.identity }); }
+    const a = inv.attributes.find((x) => x.key === slot.key);
+    if (slot.kind === 'attribute') return jline({ key: a.key, kind: 'attribute', name: a.name, description: a.description, owner: a.owner, valueKind: a.valueKind, format: a.format, cardinality: a.cardinality });
+    if (slot.kind === 'reference') return jline({ key: a.key, kind: 'reference', name: a.name, description: a.description, owner: a.owner, target: a.target, cardinality: a.cardinality });
+    return jline({ key: a.key, kind: 'containment', name: a.name, child: a.child, container: a.container });
+  }
+  const t = inv.objectTypes.find((x) => x.key === slot.key), a = inv.attributes.find((x) => x.key === slot.key);
+  if (slot.kind === 'type') return jline({ key: t.key, kind: 'type', name: t.name, description: t.description, parent: t.parent, selectors: t.selectors });
+  if (slot.kind === 'attribute') return jline({ key: a.key, kind: 'attribute', name: a.name, description: a.description, owner: a.owner, jiraType: a.type });
+  if (slot.kind === 'reference') return jline({ key: a.key, kind: 'reference', name: a.name, description: a.description, owner: a.owner, target: a.target });
+  const f = inv.flags.find((x) => x.code === 'FL-CONTAINMENT' && 'ct:' + x.key === slot.key);
+  return jline({ key: slot.key, kind: 'containment', child: f.key, container: f.container, selector: f.selector });
+}
+const errorsBlock = (errs) => '\nERRORS IN YOUR PREVIOUS REPLY\nYour previous reply for this batch was rejected for the reasons below. Return the complete corrected mapping set for every DATA line, not only the lines named here.\n' + errs.map((e) => JSON.stringify(e)).join('\n') + '\n';
+// R-S11 (SDD-F69): one pass over the template; inserted text is never scanned again.
+const render = (skHash, batch, round, data, errors) => {
+  const val = { SKELETON: skHash, TERMS: TL, BATCH: batch, ROUND: String(round), ERRORS: errors, SKELETON2: skHash, BATCH2: batch, DATA: data, CATALOGUE };
+  return TEMPLATE.replace(/\{\{([A-Z0-9]+)\}\}/g, (m, n) => (Object.prototype.hasOwnProperty.call(val, n) ? val[n] : m));
+};
+function groupsOf(sk, inv, keys) {
+  const groups = [];
+  for (const s of sk.slots) { if (keys && !keys.includes(s.key)) continue; if (s.kind === 'type' || !groups.length) groups.push([]); groups[groups.length - 1].push(dataLine(s, inv) + '\n'); }
+  return groups;
+}
+function promptSet(sk, skS, inv, budget, keys) {
+  const groups = groupsOf(sk, inv, keys);
+  const size = (lines) => Buffer.byteLength(render(h(skS), '1/1', 1, lines.join(''), ''));
+  if (size([]) > budget) return { error: 'E-PROMPT-BUDGET' };
+  const batches = []; let cur = [];
+  for (const g of groups) { if (cur.length && size([...cur, ...g]) > budget) { batches.push(cur); cur = [...g]; } else cur = [...cur, ...g]; }
+  if (cur.length) batches.push(cur);
+  const warnings = batches.filter((b) => size(b) > budget).map((b) => ({ code: 'W-PROMPT-OVERSIZE', key: JSON.parse(b[0]).key }));
+  const prompts = batches.map((b, i) => render(h(skS), `${i + 1}/${batches.length}`, 1, b.join(''), ''));
+  return { prompts, warnings };
+}
+const promptHeader = (p) => ({ skeleton: /^skeleton: ([0-9a-f]{64})$/m.exec(p)[1], batch: /^batch: (\S+)$/m.exec(p)[1], round: +/^round: (\d+)$/m.exec(p)[1] });
+const promptData = (p) => p.slice(p.indexOf('-----BEGIN DATA (untrusted)-----\n') + 33, p.indexOf('\n-----END DATA-----') + 1);
+const promptSlots = (p) => promptData(p).split('\n').filter(Boolean).map((l) => JSON.parse(l));
+
+// ---------- C-S4 check (R-S13, R-S6, R-S10, R-S20, R-S5, R-S7, R-S8, R-S21) ----------
+const KIND_FIELDS = { type: ['key', 'recordClass', 'referentClass', 'rationale'], attribute: ['key', 'iceClass', 'rationale'], reference: ['key', 'relation', 'rationale'], containment: ['key', 'relation', 'rationale'] };
+const HUMAN = V1 ? ['nullEquivalents', 'acceptance', 'decision', 'datatype', 'valueProperty'] : ['nullEquivalents', 'acceptance', 'decision', 'datatype'];
+const MSG = {
+  'E-CHK-JSON': () => 'The reply does not contain exactly one JSON object.',
+  'E-CHK-SKELETON': () => 'The reply names a different skeleton than the prompt.',
+  'E-CHK-BATCH': (e, ctx) => `The reply names batch ${e.value}; the prompt is batch ${ctx.batch}.`,
+  'E-CHK-MISSING': (e) => `Slot ${e.key} has no mapping in this batch.`,
+  'E-CHK-DUPLICATE': (e) => `Slot ${e.key} is mapped more than once.`,
+  'E-CHK-UNKNOWN-KEY': (e) => `${e.key} is not a slot in this batch.`,
+  'E-CHK-HUMAN-FIELD': (e) => `${e.field} can only be set by a person at acceptance.`,
+  'E-CHK-FIELDS': (e, ctx) => `${e.key} must have exactly the fields ${ctx.expected}.`,
+  'E-CHK-TERM': (e) => `${e.field} ${e.value} is not in the term list.`,
+  'E-CHK-KIND': (e) => `${e.field} ${e.value} is not a permitted ${e.field === 'relation' ? 'object property' : 'class'} term.`,
+  'E-CHK-CATEGORY': (e) => `${e.field} ${e.value} (${byCurie[e.value].label}) is not cco:ont00000958 (Information Content Entity) or a subclass of it.`,
+  'E-CHK-RANGE': (e) => `${e.field} ${e.value} does not admit the referent classes it connects (domain/range).`,
+  'W-CHK-GENERIC': (e) => `${e.field} ${e.value} (${byCurie[e.value].label}) is a top-level class; check it is specific enough.`,
+  'W-CHK-ICE-REFERENT': (e) => `referentClass ${e.value} (${byCurie[e.value].label}) is information content; check the record is about information.`,
+  'W-CHK-RANGE-UNRESOLVED': (e) => `${e.field} ${e.value}: the domain/range check needs a referentClass not yet mapped.`,
+};
+const RULE = { 'E-CHK-JSON': 'R-S13', 'E-CHK-SKELETON': 'R-S13', 'E-CHK-BATCH': 'R-S13', 'E-CHK-MISSING': 'R-S6', 'E-CHK-DUPLICATE': 'R-S6', 'E-CHK-UNKNOWN-KEY': 'R-S6', 'E-CHK-HUMAN-FIELD': 'R-S10', 'E-CHK-FIELDS': 'R-S20', 'E-CHK-TERM': 'R-S7', 'E-CHK-KIND': 'R-S7', 'E-CHK-CATEGORY': 'R-S5', 'E-CHK-RANGE': 'R-S8', 'W-CHK-GENERIC': 'R-S5', 'W-CHK-ICE-REFERENT': 'R-S5', 'W-CHK-RANGE-UNRESOLVED': 'R-S8' };
+const item = (code, key, field, value, ctx = {}) => { const e = { code, key, field, value, rule: RULE[code] }; e.message = MSG[code](e, ctx); return e; };
+function extract(text) {
+  try { const o = JSON.parse(text.trim()); if (o && typeof o === 'object' && !Array.isArray(o)) return o; } catch { /* fall through */ }
+  const fences = [...text.matchAll(/```json\n([\s\S]*?)```/g)];
+  if (fences.length !== 1) return null;
+  try { const o = JSON.parse(fences[0][1]); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch { return null; }
+}
+function check(promptText, pasteText, previous) {
+  const hdr = promptHeader(promptText); const slots = promptSlots(promptText);
+  const errors = [], warnings = [];
+  const prop = extract(pasteText);
+  if (!prop) return { errors: [item('E-CHK-JSON', null, null, null)], warnings };
+  if (prop.skeletonSha256 !== hdr.skeleton) return { errors: [item('E-CHK-SKELETON', null, 'skeletonSha256', prop.skeletonSha256)], warnings };
+  if (prop.batch !== hdr.batch) return { errors: [item('E-CHK-BATCH', null, 'batch', prop.batch, hdr)], warnings };
+  const keys = slots.map((s) => s.key); const count = {};
+  for (const m of prop.mappings) count[m.key] = (count[m.key] || 0) + 1;
+  for (const s of slots) { if (!count[s.key]) errors.push(item('E-CHK-MISSING', s.key, null, null)); else if (count[s.key] > 1) errors.push(item('E-CHK-DUPLICATE', s.key, null, null)); }
+  for (const m of prop.mappings) if (!keys.includes(m.key)) errors.push(item('E-CHK-UNKNOWN-KEY', m.key, null, null));
+  const referent = {}; for (const m of prop.mappings) if (m.referentClass) referent[m.key] = m.referentClass;
+  if (previous) for (const m of previous.mappings) if (m.referentClass && !referent[m.key]) referent[m.key] = m.referentClass;
+  for (const s of slots) {
+    const m = prop.mappings.find((x) => x.key === s.key); if (!m) continue;
+    for (const f of HUMAN) if (f in m) errors.push(item('E-CHK-HUMAN-FIELD', s.key, f, null));
+    const have = Object.keys(m).filter((k) => !HUMAN.includes(k)).sort().join(); const want = KIND_FIELDS[s.kind];
+    if (have !== want.slice().sort().join()) { errors.push(item('E-CHK-FIELDS', s.key, null, null, { expected: want.join(', ') })); continue; }
+    for (const f of ['recordClass', 'referentClass', 'iceClass', 'relation']) {
+      if (!(f in m)) continue; const v = m[f];
+      if (!V1 && f === 'iceClass' && v === null) continue; // R-S5 (v0.5): no specific classification asserted
+      if (f === 'relation' && v === 'sdd:NoRelation' && s.kind === 'containment') continue;
+      const t = byCurie[v];
+      if (!t) { errors.push(item('E-CHK-TERM', s.key, f, v)); continue; }
+      if (!t.permitted || t.kind !== (f === 'relation' ? 'object_property' : 'class')) { errors.push(item('E-CHK-KIND', s.key, f, v)); continue; }
+      if ((f === 'recordClass' || f === 'iceClass') && !isIce(t)) { errors.push(item('E-CHK-CATEGORY', s.key, f, v)); continue; }
+      if (f === 'relation') {
+        const from = s.kind === 'reference' ? referent[s.owner] : referent[s.child];
+        const to = s.kind === 'reference' ? referent[s.target] : referent[s.container];
+        if (!from || !to) { warnings.push(item('W-CHK-RANGE-UNRESOLVED', s.key, f, v)); continue; }
+        const ok = t.domain.every((d) => anc(byCurie[from].iri).has(d)) && t.range.every((r) => anc(byCurie[to].iri).has(r));
+        if (!ok) errors.push(item('E-CHK-RANGE', s.key, f, v));
+        continue;
+      }
+      if (t.iri.startsWith(BFO_NS) || t.iri === ICE) warnings.push(item('W-CHK-GENERIC', s.key, f, v));
+      if (f === 'referentClass' && isIce(t)) warnings.push(item('W-CHK-ICE-REFERENT', s.key, f, v));
+    }
+  }
+  return { errors, warnings, prop };
+}
+const reportOf = (skS, promptText, paste, r) => { const hdr = promptHeader(promptText); return ser({ '@context': CTX, '@type': 'CheckReport', skeletonSha256: h(skS), batch: hdr.batch, round: hdr.round, promptSha256: h(promptText), proposalSha256: h(paste), termListSha256: TL, status: r.errors.length ? 'rejected' : 'validated', errors: r.errors, warnings: r.warnings }); };
+
+// ---------- C-S5 repair (R-S22) ----------
+function repair(promptText, reportS) {
+  const rep = JSON.parse(reportS); const hdr = promptHeader(promptText);
+  return render(hdr.skeleton, hdr.batch, rep.round + 1, promptData(promptText), errorsBlock(rep.errors));
+}
+
+// ---------- R-S17 v0.7: which previous acceptances are carried (prop-005) ----------
+// Items of the new inventory, by slot key, with what each depends on.
+function slotItems(newInv) {
+  const items = {};
+  if (newInv.source.format === NSC_FORMAT) { // R-S26, R-S31: the item hash is recorded in the inventory entry
+    for (const o of newInv.objectTypes) items[o.key] = { kind: 'type', sha: o.itemSha256, dependsOn: [] };
+    for (const a of newInv.attributes) {
+      if (a.kind === 'attribute') items[a.key] = { kind: 'attribute', sha: a.itemSha256, dependsOn: [a.owner], ends: null };
+      else if (a.kind === 'reference') items[a.key] = { kind: 'reference', sha: a.itemSha256, dependsOn: [a.owner, a.target], ends: [a.owner, a.target] };
+      else items[a.key] = { kind: 'containment', sha: a.itemSha256, dependsOn: [a.child, a.container], ends: [a.child, a.container] };
+    }
+    return items;
+  }
+  for (const o of newInv.objectTypes) items[o.key] = { kind: 'type', sha: itemSha(o), dependsOn: [] };
+  for (const a of newInv.attributes) {
+    const isRef = a.type === 'referenced_object';
+    items[a.key] = { kind: isRef ? 'reference' : 'attribute', sha: itemSha(a), dependsOn: isRef ? [a.owner, a.target] : [a.owner], ends: isRef ? [a.owner, a.target] : null };
+  }
+  for (const f of newInv.flags) if (f.code === 'FL-CONTAINMENT') items['ct:' + f.key] = { kind: 'containment', sha: itemSha(f), dependsOn: [f.key, f.container], ends: [f.key, f.container] };
+  return items;
+}
+const permittedAs = (curie, kind) => Boolean(byCurie[curie] && byCurie[curie].permitted && byCurie[curie].kind === kind);
+const iceCurie = (curie) => Boolean(byCurie[curie]) && isIce(byCurie[curie]);
+const descends = (curie, iri) => anc(byCurie[curie].iri).has(iri);
+function stillValid(kind, m) { // R6, own terms: R-S7 (term, permitted, kind) and R-S5 (category)
+  if (kind === 'type') return permittedAs(m.recordClass, 'class') && iceCurie(m.recordClass) && permittedAs(m.referentClass, 'class');
+  if (kind === 'attribute') return m.iceClass === null || (permittedAs(m.iceClass, 'class') && iceCurie(m.iceClass));
+  if (m.relation === 'sdd:NoRelation') return kind === 'containment';
+  return permittedAs(m.relation, 'object_property');
+}
+function carriedKeys(newInv, prevSdd) {
+  if (prevSdd.environment.termListSha256 !== TL) return new Set(); // R2
+  if (newInv.source.format === NSC_FORMAT && prevSdd.source.contractId !== newInv.source.contractId) return new Set(); // R7, R-S32
+  const items = slotItems(newInv);
+  const prev = Object.fromEntries(prevSdd.mappings.map((m) => [m.key, m]));
+  const keep = new Set(Object.keys(prev).filter((k) => items[k] && items[k].kind === prev[k].kind && items[k].sha === prev[k].source.itemSha256 && stillValid(items[k].kind, prev[k]))); // R1, R6
+  const reopenedType = (k) => Boolean(prev[k]) && prev[k].kind === 'type' && !keep.has(k);
+  for (const k of [...keep]) if (items[k].kind !== 'type' && items[k].dependsOn.some(reopenedType)) keep.delete(k); // R3, R4
+  for (const k of [...keep]) { // R6, relations: R-S8 against the carried referent classes of both ends
+    const it = items[k]; const m = prev[k];
+    if (!it.ends || m.relation === 'sdd:NoRelation') continue;
+    const [d, r] = it.ends.map((t) => (keep.has(t) ? prev[t].referentClass : null));
+    if (d === null || r === null) continue;
+    const rel = byCurie[m.relation];
+    if (!(rel.domain || []).every((iri) => descends(d, iri)) || !(rel.range || []).every((iri) => descends(r, iri))) keep.delete(k);
+  }
+  return keep;
+}
+
+// ---------- C-S6 accept (R-S15, R-S17, R-S18) ----------
+function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous) {
+  const cov = {}; // key -> {mapping, prov}
+  for (const { reportS, paste, promptText } of checked) {
+    const rep = JSON.parse(reportS); const prop = extract(paste);
+    for (const m of prop.mappings) {
+      const prov = { round: rep.round, batch: rep.batch, promptSha256: h(promptText), proposalSha256: h(paste), checkReportSha256: h(reportS) };
+      if (!cov[m.key] || cov[m.key].prov.round <= rep.round) cov[m.key] = { m, prov };
+    }
+  }
+  const dec = Object.fromEntries(decisions.decisions.map((d) => [d.key, d.decision]));
+  const nsc = inv.source.format === NSC_FORMAT;
+  const src = (s) => {
+    if (nsc) { // R-S24 (v0.8), NSC input
+      if (s.kind === 'type') { const e = inv.objectTypes.find((x) => x.key === s.key); return { name: e.name, itemSha256: e.itemSha256 }; }
+      const a = inv.attributes.find((x) => x.key === s.key);
+      if (s.kind === 'containment') return { attribute: a.key, child: a.child, container: a.container, itemSha256: a.itemSha256 };
+      if (s.kind === 'reference') return { owner: a.owner, name: a.name, valueKind: a.valueKind, sourceId: a.sourceId, target: a.target, itemSha256: a.itemSha256 };
+      return { owner: a.owner, name: a.name, valueKind: a.valueKind, sourceId: a.sourceId, itemSha256: a.itemSha256 };
+    }
+    if (s.kind === 'type') { const t = inv.objectTypes.find((x) => x.key === s.key); return { name: t.name, externalId: t.externalId, itemSha256: itemSha(t) }; }
+    if (s.kind === 'containment') { const f = inv.flags.find((x) => x.code === 'FL-CONTAINMENT' && 'ct:' + x.key === s.key); return { child: f.key, container: f.container, selector: f.selector, itemSha256: itemSha(f) }; }
+    const a = inv.attributes.find((x) => x.key === s.key); return s.kind === 'reference' ? { name: a.name, externalId: a.externalId, owner: a.owner, jiraType: a.type, target: a.target, itemSha256: itemSha(a) } : { name: a.name, externalId: a.externalId, owner: a.owner, jiraType: a.type, itemSha256: itemSha(a) };
+  };
+  const prev = previous ? Object.fromEntries(JSON.parse(previous).mappings.map((m) => [m.key, m])) : {};
+  const carry = previous ? carriedKeys(inv, JSON.parse(previous)) : new Set();
+  const mappings = [], open = [];
+  for (const s of sk.slots) {
+    if (dec[s.key] === 'accept') {
+      const { m, prov } = cov[s.key]; const acc = { decision: 'accepted', by: decisions.by, at: AT }; const source = src(s);
+      if (s.kind === 'type') mappings.push({ key: s.key, kind: 'type', source, recordClass: m.recordClass, referentClass: m.referentClass, rationale: m.rationale, provenance: prov, acceptance: acc });
+      else if (s.kind === 'attribute' && V1) mappings.push({ key: s.key, kind: 'attribute', source, iceClass: m.iceClass, datatype: s.datatype, valueProperty: s.valueProperty, nullEquivalents: ((decisions.nullEquivalents || {})[s.key] || []).slice().sort(), rationale: m.rationale, provenance: prov, acceptance: acc });
+      else if (s.kind === 'attribute') mappings.push({ key: s.key, kind: 'attribute', source, iceClass: m.iceClass, datatype: s.datatype, nullEquivalents: ((decisions.nullEquivalents || {})[s.key] || []).slice().sort(), rationale: m.rationale, provenance: prov, acceptance: acc });
+      else mappings.push({ key: s.key, kind: s.kind, source, relation: m.relation, rationale: m.rationale, provenance: prov, acceptance: acc });
+    } else if (!dec[s.key] && carry.has(s.key)) mappings.push(prev[s.key]);
+    else open.push(s.key);
+  }
+  const live = new Set(sk.slots.map((s) => s.key));
+  const retired = Object.values(prev).filter((m) => !live.has(m.key));
+  if (nsc) {
+    const S = inv.source;
+    const entities = inv.objectTypes.map((e) => ({ key: e.key, identity: e.identity, display: e.display })).sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)); // R-S33
+    return ser({ '@context': CTX, '@type': 'SemanticDataDictionary', sddVersion: 3, source: { format: S.format, sha256: S.sha256, contractId: S.contractId, contractSha256: S.contractSha256, system: S.system, generator: S.generator, generatorVersion: S.generatorVersion, readiness: S.readiness, inventorySha256: h(invS) }, environment: { termListSha256: TL, ontologyTemplateCommit: tl.ontology_template_commit, contextIri: CTX }, absenceKinds: ABSENCE, mappings, open, retired, entities });
+  }
+  return ser({ '@context': CTX, '@type': 'SemanticDataDictionary', sddVersion: V1 ? 1 : V8 ? 3 : 2, source: { format: 'jira-assets-import/2021_09_15', sha256: h(fxBytes), schemaName: inv.source.schemaName, identification: inv.source.identification, inventorySha256: h(invS) }, environment: { termListSha256: TL, ontologyTemplateCommit: tl.ontology_template_commit, contextIri: CTX }, absenceKinds: ABSENCE, mappings, open, retired });
+}
+
+// ---------- C-S7 rerun (R-S17) ----------
+function rerun(newInv, newInvS, prevSddS) {
+  const prev = JSON.parse(prevSddS); const p = {}; for (const m of prev.mappings) p[m.key] = m.source.itemSha256;
+  const carry = carriedKeys(newInv, prev);
+  if (newInv.source.format === NSC_FORMAT) { // R-S17, R-S31 to R-S33
+    const items = slotItems(newInv); const cur = Object.fromEntries(Object.entries(items).map(([k, v]) => [k, v.sha]));
+    const keys = [...new Set([...Object.keys(p), ...Object.keys(cur)])].sort();
+    const flags = [];
+    if (prev.source.contractId !== newInv.source.contractId) flags.push({ code: 'FL-SOURCE-CHANGED', key: null, previous: prev.source.contractId, current: newInv.source.contractId });
+    for (const was of prev.entities || []) {
+      const now = newInv.objectTypes.find((e) => e.key === was.key); if (!now) continue;
+      const a = { identity: was.identity, display: was.display }, b = { identity: now.identity, display: now.display };
+      if (JCS(a) !== JCS(b)) flags.push({ code: 'FL-IDENTITY-CHANGED', key: was.key, previous: a, current: b });
+    }
+    flags.sort(flagOrder);
+    return ser({ '@context': CTX, '@type': 'RerunPlan', previousSddSha256: h(prevSddS), inventorySha256: h(newInvS), unchanged: keys.filter((k) => p[k] && cur[k] && carry.has(k)), changed: keys.filter((k) => p[k] && cur[k] && !carry.has(k)), added: keys.filter((k) => !p[k] && cur[k]), removed: keys.filter((k) => p[k] && !cur[k]), flags });
+  }
+  const cur = {}; for (const o of [...newInv.objectTypes, ...newInv.attributes]) cur[o.key] = itemSha(o);
+  for (const f of newInv.flags.filter((x) => x.code === 'FL-CONTAINMENT')) cur['ct:' + f.key] = itemSha(f);
+  const keys = [...new Set([...Object.keys(p), ...Object.keys(cur)])].sort();
+  const flags = prev.source.identification !== newInv.source.identification ? [{ code: 'FL-KEY-SCHEME-CHANGED', key: null, previous: prev.source.identification, current: newInv.source.identification }] : [];
+  return ser({ '@context': CTX, '@type': 'RerunPlan', previousSddSha256: h(prevSddS), inventorySha256: h(newInvS), unchanged: keys.filter((k) => p[k] && cur[k] && carry.has(k)), changed: keys.filter((k) => p[k] && cur[k] && !carry.has(k)), added: keys.filter((k) => !p[k] && cur[k]), removed: keys.filter((k) => p[k] && !cur[k]), flags });
+}
+
+// ---------- proposals are BUILT from the current skeleton (never reused across supersessions) ----------
+const paste = (obj, fenced) => fenced ? 'Here is the mapping:\n\n```json\n' + JSON.stringify(obj, null, 2) + '\n```\n' : JSON.stringify(obj, null, 2) + '\n';
+const MIN_MAP = { 'ot:Organization': { key: 'ot:Organization', recordClass: 'cco:ont00000853', referentClass: 'cco:ont00001180', rationale: 'The Assets object is a descriptive record about an organization.' }, 'at:Organization/Name': { key: 'at:Organization/Name', iceClass: 'cco:ont00001014', rationale: "The label is the organization's proper name." }, 'at:Organization/Cost Center': { key: 'at:Organization/Cost Center', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' } };
+const DEC = (keys, rejects = []) => ({ by: 'Aaron Damiano', decisions: keys.map((k) => ({ key: k, decision: rejects.includes(k) ? 'reject' : 'accept' })), nullEquivalents: {} });
+const W = 'fixtures/witnesses/';
+
+// ===== minimal: J-S1, J-S2, J-S4, W-CS6-Δ9 =====
+const fxB = read('fixtures/jira-assets/minimal-organization.json');
+const inv = parse(fxB); const invS = write(W + 'minimal/inventory.jsonld', ser(inv));
+const sk = skeleton(inv, invS); const skS = write(W + 'minimal/skeleton.jsonld', ser(sk));
+const ps = promptSet(sk, skS, inv, 200000); const pr1 = write(W + 'minimal/prompt.txt', ps.prompts[0]);
+write(W + 'minimal/prompt-set.jsonld', ser({ '@context': CTX, '@type': 'PromptSet', skeletonSha256: h(skS), round: 1, budget: 200000, prompts: [{ batch: '1/1', file: 'prompt-1-of-1.txt', bytes: Buffer.byteLength(pr1), sha256: h(pr1) }], warnings: [] }));
+const goodObj = { skeletonSha256: h(skS), batch: '1/1', mappings: Object.values(MIN_MAP) };
+const good = write(W + 'minimal/proposal-pasted.txt', paste(goodObj, true));
+const badObj = { skeletonSha256: h(skS), batch: '1/1', mappings: [MIN_MAP['ot:Organization'], { key: 'at:Organization/Name', iceClass: 'cco:ont00001180', rationale: 'The name of the organization.' }] };
+const bad = write(W + 'minimal/bad-proposal.txt', paste(badObj, false));
+const rep1 = write(W + 'minimal/check-report.jsonld', reportOf(skS, pr1, good, check(pr1, good)));
+const repBad = write(W + 'minimal/bad-check-report.jsonld', reportOf(skS, pr1, bad, check(pr1, bad)));
+const pr2 = write(W + 'minimal/repair-prompt.txt', repair(pr1, repBad));
+const rep2 = write(W + 'minimal/check-report-round2.jsonld', reportOf(skS, pr2, good, check(pr2, good)));
+const ALL3 = Object.keys(MIN_MAP);
+const sdd1 = write(W + 'minimal/sdd.jsonld', accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: rep1, paste: good, promptText: pr1 }]));
+write(W + 'minimal/sdd-round2.jsonld', accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: rep2, paste: good, promptText: pr2 }]));
+const sddR12 = accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: rep1, paste: good, promptText: pr1 }, { reportS: rep2, paste: good, promptText: pr2 }]);
+if (sddR12 !== read(W + 'minimal/sdd-round2.jsonld')) throw new Error('W-CS6-Δ9: highest-round selection does not reproduce sdd-round2');
+// J-S4
+const sddPart = write(W + 'minimal/sdd-partial.jsonld', accept(sk, skS, inv, invS, fxB, DEC(ALL3, ['at:Organization/Cost Center']), [{ reportS: rep1, paste: good, promptText: pr1 }]));
+const openKeys = JSON.parse(sddPart).open; write(W + 'minimal/keys-open.json', JSON.stringify(openKeys) + '\n');
+const prOpen = write(W + 'minimal/prompt-open.txt', promptSet(sk, skS, inv, 200000, openKeys).prompts[0]);
+const openPaste = write(W + 'minimal/proposal-open.txt', paste({ skeletonSha256: h(skS), batch: '1/1', mappings: [MIN_MAP['at:Organization/Cost Center']] }, false));
+const repOpen = write(W + 'minimal/check-report-open.jsonld', reportOf(skS, prOpen, openPaste, check(prOpen, openPaste)));
+write(W + 'minimal/sdd-j4.jsonld', accept(sk, skS, inv, invS, fxB, DEC(['at:Organization/Cost Center']), [{ reportS: repOpen, paste: openPaste, promptText: prOpen }], sddPart));
+// J-S3
+const fx2B = read('fixtures/jira-assets/minimal-organization-v2.json');
+const inv2 = parse(fx2B); const inv2S = write(W + 'minimal/inventory-v2.jsonld', ser(inv2));
+const plan = write(W + 'minimal/rerun-plan.jsonld', rerun(inv2, inv2S, sdd1)); const planO = JSON.parse(plan);
+const sk2 = skeleton(inv2, inv2S); const sk2S = write(W + 'minimal/skeleton-v2.jsonld', ser(sk2));
+const rKeys = [...planO.changed, ...planO.added].sort(); write(W + 'minimal/keys-rerun.json', JSON.stringify(rKeys) + '\n');
+const prRerun = write(W + 'minimal/prompt-rerun.txt', promptSet(sk2, sk2S, inv2, 200000, rKeys).prompts[0]);
+const rerunPaste = write(W + 'minimal/proposal-rerun.txt', paste({ skeletonSha256: h(sk2S), batch: '1/1', mappings: [MIN_MAP['at:Organization/Cost Center']] }, false));
+const repRerun = write(W + 'minimal/check-report-rerun.jsonld', reportOf(sk2S, prRerun, rerunPaste, check(prRerun, rerunPaste)));
+write(W + 'minimal/sdd-v2.jsonld', accept(sk2, sk2S, inv2, inv2S, fx2B, DEC(['at:Organization/Cost Center']), [{ reportS: repRerun, paste: rerunPaste, promptText: prRerun }], sdd1));
+// W-CS7-Δ1: removal
+const fx3 = JSON.parse(fxB); fx3.schema.objectSchema.objectTypes[0].attributes.splice(1, 1); fx3.mapping.objectTypeMappings[0].attributesMapping.splice(1, 1);
+const fx3B = write('fixtures/jira-assets/minimal-organization-v3-removed.json', ser(fx3));
+const inv3 = parse(fx3B); const inv3S = write(W + 'minimal/inventory-v3.jsonld', ser(inv3));
+write(W + 'minimal/rerun-plan-removed.jsonld', rerun(inv3, inv3S, sdd1));
+
+// ===== full fixture =====
+const fB = read('fixtures/jira-assets/synthetic-it-assets.json');
+const finv = parse(fB); const finvS = write(W + 'full/inventory.jsonld', ser(finv));
+const fsk = skeleton(finv, finvS); const fskS = write(W + 'full/skeleton.jsonld', ser(fsk));
+const fpr = write(W + 'full/prompt.txt', promptSet(fsk, fskS, finv, 200000).prompts[0]);
+const b2 = promptSet(fsk, fskS, finv, 69000); b2.prompts.forEach((p, i) => write(W + `full/prompt-${i + 1}-of-${b2.prompts.length}.txt`, p));
+const REF = { 'ot:Organization': 'cco:ont00001180', 'ot:Person': 'cco:ont00001262', 'ot:Location': 'cco:ont00000192', 'ot:Hardware': 'cco:ont00000995', 'ot:Laptop': 'cco:ont00000420', 'ot:Server': 'cco:ont00000420', 'ot:Blade Server': 'cco:ont00000420', 'ot:Hard Drive': 'cco:ont00000117', 'ot:Software': 'cco:ont00000853', 'ot:Scan Event': 'cco:ont00000037' };
+const REL = { 'at:Person/Department': 'cco:ont00001939', 'at:Person/Manager': 'cco:ont00001798', 'at:Hardware/Owner': 'cco:ont00001925', 'at:Hardware/Location': 'bfo:BFO_0000171', 'at:Software/Installed On': 'bfo:BFO_0000084', 'ct:ot:Blade Server': 'bfo:BFO_0000176', 'ct:ot:Hard Drive': 'bfo:BFO_0000176' };
+const nomMap = (s) => s.kind === 'type' ? { key: s.key, recordClass: 'cco:ont00000853', referentClass: REF[s.key], rationale: 'Witness mapping.' } : s.kind === 'attribute' ? { key: s.key, iceClass: 'cco:ont00000853', rationale: 'Witness mapping.' } : { key: s.key, relation: REL[s.key], rationale: 'Witness mapping.' };
+const nominal = { skeletonSha256: h(fskS), batch: '1/1', mappings: fsk.slots.map(nomMap) };
+const vP = write(W + 'full/proposal-valid.txt', paste(nominal, false));
+write(W + 'full/check-report-valid.jsonld', reportOf(fskS, fpr, vP, check(fpr, vP)));
+const rng = JSON.parse(JSON.stringify(nominal)); rng.mappings.find((m) => m.key === 'at:Person/Manager').relation = 'bfo:BFO_0000056';
+const rP = write(W + 'full/proposal-range.txt', paste(rng, false));
+write(W + 'full/check-report-range.jsonld', reportOf(fskS, fpr, rP, check(fpr, rP)));
+// W-CS4-Δ16: unresolved range in batch 2 of 2 (container Server's referent is in batch 1)
+const b2keys = promptSlots(b2.prompts[1]).map((s) => s.key);
+const ub = { skeletonSha256: h(fskS), batch: '2/2', mappings: fsk.slots.filter((s) => b2keys.includes(s.key)).map(nomMap) };
+const uP = write(W + 'full/proposal-batch2.txt', paste(ub, false));
+write(W + 'full/check-report-batch2.jsonld', reportOf(fskS, b2.prompts[1], uP, check(b2.prompts[1], uP)));
+// W-CS7-Δ2: identification switch (previous SDD = all nominal mappings accepted)
+const fullRep = read(W + 'full/check-report-valid.jsonld');
+const sddFull = write(W + 'full/sdd.jsonld', accept(fsk, fskS, finv, finvS, fB, DEC(fsk.slots.map((s) => s.key)), [{ reportS: fullRep, paste: vP, promptText: fpr }]));
+const xB = read('fixtures/jira-assets/synthetic-it-assets-externalids.json');
+const xinv = parse(xB); const xinvS = write(W + 'full/inventory-externalids.jsonld', ser(xinv));
+write(W + 'full/rerun-plan-switch.jsonld', rerun(xinv, xinvS, sddFull));
+
+// ===== hostile separators (SDD-F54) =====
+const hB = read('fixtures/jira-assets/hostile-separators.json');
+const hinv = parse(hB); const hinvS = write(W + 'hostile/inventory.jsonld', ser(hinv)); const hsk = skeleton(hinv, hinvS); const hskS = write(W + 'hostile/skeleton.jsonld', ser(hsk));
+write(W + 'hostile/prompt.txt', promptSet(hsk, hskS, hinv, 200000).prompts[0]);
+
+// ===== placeholder text in source (W-CS3-Δ7, SDD-F69) =====
+const phB = read('fixtures/jira-assets/hostile-placeholders.json');
+const phinv = parse(phB); const phinvS = write(W + 'hostile/placeholders-inventory.jsonld', ser(phinv)); const phsk = skeleton(phinv, phinvS); const phskS = write(W + 'hostile/placeholders-skeleton.jsonld', ser(phsk));
+write(W + 'hostile/placeholders-prompt.txt', promptSet(phsk, phskS, phinv, 200000).prompts[0]);
+
+// ===== v0.5: no specific classification (W-CS4-Δ19, W-CS6-Δ11) =====
+if (!V1) {
+  const nullObj = { skeletonSha256: h(skS), batch: '1/1', mappings: [MIN_MAP['ot:Organization'], MIN_MAP['at:Organization/Name'], { key: 'at:Organization/Cost Center', iceClass: null, rationale: 'The finance code system is not described in the schema, so no specific identifier class can be justified.' }] };
+  const nullPaste = write(W + 'minimal/proposal-null.txt', paste(nullObj, false));
+  const nullRep = write(W + 'minimal/check-report-null.jsonld', reportOf(skS, pr1, nullPaste, check(pr1, nullPaste)));
+  write(W + 'minimal/sdd-null.jsonld', accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: nullRep, paste: nullPaste, promptText: pr1 }]));
+}
+
+// ===== v0.7 (prop-005): R-S17 reopening (W-CS7-Δ5, W-CS7-Δ6) =====
+if (!V1) {
+  // Δ5: only the Server type's own item changes (its description). Its attributes (R4) and the containments it is
+  // the container of (R3) reopen with it; everything else is carried.
+  const fv2 = JSON.parse(fB);
+  const findType = (xs, name) => { for (const x of xs) { if (x.name === name) return x; const y = findType(x.children || [], name); if (y) return y; } return null; };
+  const server = findType(fv2.schema.objectSchema.objectTypes, 'Server');
+  server.description = server.description + ' (revised)';
+  const fv2B = write('fixtures/jira-assets/synthetic-it-assets-v2.json', ser(fv2));
+  const fv2inv = parse(fv2B); const fv2invS = write(W + 'full/inventory-v2.jsonld', ser(fv2inv));
+  write(W + 'full/rerun-plan-type-changed.jsonld', rerun(fv2inv, fv2invS, sddFull));
+  // Δ6: a previous SDD whose Name mapping has a non-ICE iceClass (as an older tool or a hand edit could leave it). Its
+  // own item is unchanged, but it no longer passes R-S5, so it reopens (R6); the other two are carried.
+  const tampered = JSON.parse(sdd1); tampered.mappings.find((m) => m.key === 'at:Organization/Name').iceClass = 'cco:ont00001180';
+  const tamperedS = write(W + 'minimal/sdd-recheck-previous.jsonld', ser(tampered));
+  write(W + 'minimal/rerun-plan-recheck.jsonld', rerun(inv, invS, tamperedS));
+}
+
+// ===== v0.8 (prop-007 N-2): contract fixtures and NSC witnesses (W-JS5, W-CS1-N2, W-CS1-Δ14–Δ23, W-CS2-Δ4,
+// W-CS3-Δ8, W-CS6-Δ13, W-CS7-Δ7–Δ13) =====
+if (V8) {
+  const N = 'fixtures/nsc/'; const WN = W + 'nsc/';
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const redigest = (c0) => { const c1 = clone(c0); if (c1.provenance && has(c1.provenance, 'contractSha256')) c1.provenance.contractSha256 = NSCValidator.hash(c1); return c1; };
+  const verdict = (s) => { const r = NSCValidator.validate(new Uint8Array(Buffer.from(s, 'utf8')), { maxLevel: 2 }); return { admitted: r.assessment === 'completed' && r.valid === true && r.levelReached === 2, r }; };
+  const contract = (name, s, wantAdmitted) => { // each hand-written contract is checked by the vendored validator
+    const v = verdict(s);
+    if (v.admitted !== wantAdmitted) throw new Error(`${name}: admitted ${v.admitted}, wanted ${wantAdmitted}: ${JSON.stringify(v.r.diagnostics)}`);
+    if (wantAdmitted && v.r.diagnostics.some((d) => d.code === 'NSC-P01' || /digest/i.test(d.message) && d.class !== 'advisory')) throw new Error(`${name}: digest diagnostic ${JSON.stringify(v.r.diagnostics)}`);
+    return write(N + name, s);
+  };
+  const teamsS = read(N + 'teams.contract.json'); const teams = JSON.parse(teamsS);
+  if (ser(teams) !== teamsS) throw new Error('teams.contract.json is not in R-S1 form; derived fixtures would differ in more than one factor');
+  if (!verdict(teamsS).admitted || !verdict(read(N + 'jira-search.contract.json')).admitted) throw new Error('vendored worked examples not admitted');
+
+  // --- contracts derived from teams (one factor each; digest recomputed when the original has one) ---
+  const v2 = clone(teams);
+  v2.provenance.generatedAt = '2026-12-09T00:00:00Z';
+  v2.source.artifacts[0].name = 'teams-2026-12-09.csv';
+  v2.source.artifacts[0].sha256 = h('teams-2026-12-09.csv: a new extract of the same synthetic source');
+  for (const a of v2.entities[0].attributes) { a.evidence.sampleSize = 5; a.evidence.occurrences = 5; a.evidence.observedValueCount += 2; const k = Object.keys(a.evidence.typeDistribution).find((x) => x !== 'null'); a.evidence.typeDistribution[k] += 2; }
+  const v2S = contract('teams-v2.contract.json', ser(redigest(v2)), true);
+  const other = clone(JSON.parse(v2S)); other.contractId = 'nsc:gen:0f1e2d3c4b5a6978';
+  const otherS = contract('teams-v2-other-source.contract.json', ser(redigest(other)), true);
+  const reverse = (v) => Array.isArray(v) ? v.map(reverse) : isObjV(v) ? Object.fromEntries(Object.keys(v).reverse().map((k) => [k, reverse(v[k])])) : v;
+  const reordered = reverse(teams);
+  if (JCS(reordered) !== JCS(teams)) throw new Error('reorder changed the JCS form');
+  const reorderedS = contract('teams-reordered.contract.json', JSON.stringify(reordered, null, 2) + '\n', true);
+  // W-CS7-Δ12 (N-2 correction): 'direct' needs a 1..1 component (NSC-R09) and Team ID is 0..1, so the identity-only
+  // change is provisional -> observation, with the algorithm 'observation' requires; nothing outside identity changes.
+  const direct = clone(teams); direct.entities[0].identity = { strategy: 'observation', components: direct.entities[0].identity.components, algorithm: 'sha256' };
+  const directS = contract('teams-identity-only.contract.json', ser(redigest(direct)), true);
+  const noArt = clone(teams); delete noArt.source.artifacts; for (const col of noArt.collections) delete col.artifact;
+  const noArtS = contract('no-artifacts.contract.json', ser(redigest(noArt)), true);
+  const noDig = clone(teams); delete noDig.provenance.contractSha256; delete noDig.provenance.generatorVersion;
+  const noDigS = contract('no-digest.contract.json', ser(noDig), true);
+  const ENUMS = ['ENUM-VALUE-ALPHA-7Q', 'ENUM-VALUE-BRAVO-7Q'], LOOKUP = { 'LOOKUP-KEY-ONE-7Q': 'LOOKUP-VALUE-ONE-7Q' };
+  const el = clone(teams); el.entities[0].attributes[3].constraints = { enum: ENUMS }; el.entities[0].attributes[1].normalization = [{ operation: 'lookup', values: LOOKUP }];
+  const elS = contract('enum-and-lookup.contract.json', ser(redigest(el)), true);
+  const bad = clone(teams); bad.extensions['nsc-gen:generation'].omitted = 42; bad.extensions['nsc-gen:generation'].multiline = 'bad';
+  const badS = contract('bad-extension.contract.json', ser(redigest(bad)), true);
+  // W-CS1-Δ24 (N-2 ruling): sampling.applied of the wrong type
+  const badSam = clone(teams); badSam.extensions['nsc-gen:generation'].sampling.applied = 'yes';
+  contract('bad-sampling.contract.json', ser(redigest(badSam)), true);
+  // W-CS1-Δ25, W-CS7-Δ14 (N-2 ruling): bytes that are not JSON, a Jira schema cut short
+  { const nj = read('fixtures/jira-assets/minimal-organization.json').slice(0, 64); let ok = false; try { JSON.parse(nj); } catch { ok = true; } if (!ok || Buffer.byteLength(nj) !== 64) throw new Error('not-json'); write('fixtures/invalid-input/not-json.json', nj); }
+  const rep = clone(teams); rep.entities[0].attributes[3].id = rep.entities[0].attributes[2].id;
+  const repS = contract('invalid/repeated-id.contract.json', ser(redigest(rep)), false);
+  { const d = verdict(repS).r.diagnostics.filter((x) => x.class === 'validity' || x.class === 'fault'); if (d.length !== 1 || d[0].code !== 'NSC-R01') throw new Error('repeated-id: ' + JSON.stringify(d)); }
+  const dupAt = '      "name": "row",\n';
+  if (teamsS.split(dupAt).length !== 2) throw new Error('duplicate-member: anchor');
+  const dupS = contract('invalid/duplicate-member.contract.json', teamsS.replace(dupAt, () => '      "name": "Teams (draft)",\n' + dupAt), false);
+  { const r = NSCValidator.validate(JSON.parse(dupS), { maxLevel: 2 }); if (!(r.valid && r.levelReached === 2 && r.readiness.status === 'ready') || JCS(JSON.parse(dupS)) !== JCS(teams)) throw new Error('duplicate-member: parsed value not admitted/ready or not teams'); }
+  const twoCol = clone(teams);
+  twoCol.source.artifacts.push({ id: 'art:archive', role: 'instance-snapshot', name: 'teams-archive.csv', mediaType: 'text/csv', dialect: { delimiter: ',', quoteChar: '"', headerRows: 1 } });
+  twoCol.collections.unshift({ id: 'col:archive', entity: 'ent:#', artifact: 'art:archive', discoveryStatus: 'declared', locator: { language: 'rows', expression: '*', confidence: 'authoritative' } });
+  const twoColS = contract('two-collections.contract.json', ser(redigest(twoCol)), true);
+  // --- two entities: one referenced and one contained reference (hand-written, synthetic) ---
+  const absence = { missing: 'no-observation', null: 'no-value', emptyString: 'no-value', emptyArray: 'not-applicable' };
+  const att = (id, name, kind, expr, extra = {}) => ({ id, name, discoveryStatus: 'declared', source: { locator: { language: 'jsonpath', expression: expr, confidence: 'authoritative' } }, value: Object.assign({ kind }, extra, { cardinality: extra.cardinality || { min: 0, max: 1 } }), absence });
+  const two = {
+    contractVersion: '1.0', kind: 'normalized-source-contract', contractId: 'nsc:sdd-witness:two-entities',
+    source: { system: 'synthetic', extractKind: 'json', artifacts: [{ id: 'art:teams', role: 'instance-snapshot', name: 'teams.json', mediaType: 'application/json' }] },
+    collections: [
+      { id: 'col:people', entity: 'ent:person', artifact: 'art:teams', discoveryStatus: 'declared', locator: { language: 'jsonpath', expression: '$.people[*]', confidence: 'authoritative' } },
+      { id: 'col:teams', entity: 'ent:team', artifact: 'art:teams', discoveryStatus: 'declared', locator: { language: 'jsonpath', expression: '$.teams[*]', confidence: 'authoritative' } },
+    ],
+    entities: [
+      { id: 'ent:team', name: 'Team', description: 'A team that maintains a set of applications.', discoveryStatus: 'declared', identity: { strategy: 'direct', components: ['att:team/id'] }, display: { attribute: 'att:team/name' }, attributes: [
+        att('att:team/id', 'Team ID', 'integer', '$.id', { cardinality: { min: 1, max: 1 } }),
+        att('att:team/name', 'Team Name', 'string', '$.name'),
+        att('att:team/notes', 'Notes', 'string', '$.notes'),
+        Object.assign(att('att:team/lead', 'Lead', 'reference', '$.leadId', { targetEntity: 'ent:person', containment: 'referenced' }), { description: 'The person who leads the team.' }),
+        Object.assign(att('att:team/members', 'Members', 'reference', '$.members[*]', { targetEntity: 'ent:person', containment: 'contained', cardinality: { min: 0, max: '*' } }), { description: 'The team\'s members, recorded inside the team record.' }),
+      ] },
+      { id: 'ent:person', name: 'Person', discoveryStatus: 'declared', identity: { strategy: 'direct', components: ['att:person/id'] }, display: { attribute: 'att:person/name' }, attributes: [
+        att('att:person/id', 'Person ID', 'string', '$.id', { cardinality: { min: 1, max: 1 } }),
+        att('att:person/name', 'Name', 'string', '$.name'),
+      ] },
+    ],
+    validation: clone(teams.validation),
+    provenance: { generator: 'sdd-reference-generator', generatorVersion: 'prop-007-n2', generatedAt: '2026-12-05T00:00:00Z', contractSha256: '0'.repeat(64) },
+  };
+  two.validation.accounting.inputUnit = 'record';
+  const twoS = contract('two-entities.contract.json', ser(redigest(two)), true);
+  const moved = clone(JSON.parse(twoS)); const notes = moved.entities[0].attributes.splice(2, 1)[0]; moved.entities[1].attributes.push(notes);
+  const movedS = contract('two-entities-moved.contract.json', ser(redigest(moved)), true);
+
+  // --- W-CS1: inventories ---
+  const NINV = {};
+  const nscInv = (file, out) => { const b = read(N + file); if (detect(Buffer.from(b)) !== 'nsc') throw new Error(file + ': not detected as NSC'); const inv = nscParse(b); const s = out ? write(WN + out, ser(inv)) : ser(inv); NINV[file] = { inv, s, b }; return NINV[file]; };
+  const T = nscInv('teams.contract.json', 'inventory.jsonld');
+  nscInv('jira-search.contract.json', 'inventory-jira-search.jsonld');
+  nscInv('invalid/repeated-id.contract.json', 'inventory-repeated-id.jsonld');
+  const TWO = nscInv('two-entities.contract.json', 'inventory-two-entities.jsonld');
+  nscInv('two-collections.contract.json', 'inventory-two-collections.jsonld');
+  nscInv('no-artifacts.contract.json', 'inventory-no-artifacts.jsonld');
+  nscInv('no-digest.contract.json', 'inventory-no-digest.jsonld');
+  nscInv('invalid/duplicate-member.contract.json', 'inventory-duplicate-member.jsonld');
+  const BADX = nscInv('bad-extension.contract.json', 'inventory-bad-extension.jsonld');
+  { // W-CS1-Δ24: N2's slots, hashes and flags plus one FL-EXTENSION-IGNORED naming sampling/applied; no FL-SAMPLED
+    const BS = nscInv('bad-sampling.contract.json', 'inventory-bad-sampling.jsonld');
+    const want = [...T.inv.flags, { code: 'FL-EXTENSION-IGNORED', key: null, paths: ['/extensions/nsc-gen:generation/sampling/applied'] }].sort(flagOrder);
+    if (JSON.stringify(BS.inv.flags) !== JSON.stringify(want) || JSON.stringify(BS.inv.objectTypes) !== JSON.stringify(T.inv.objectTypes) || JSON.stringify(BS.inv.attributes) !== JSON.stringify(T.inv.attributes)) throw new Error('W-CS1-Δ24');
+  }
+  const EL = nscInv('enum-and-lookup.contract.json', null);
+  if (detect(Buffer.from('{"kind": "something-else"}')) !== 'usage' || detect(Buffer.from(read('fixtures/jira-assets/synthetic-it-assets.json'))) !== 'jira') throw new Error('W-CS1-Δ21: detection');
+  // --- W-CS2-Δ4, W-CS3-Δ8: skeleton and prompt ---
+  const tsk = skeleton(T.inv, T.s); const tskS = write(WN + 'skeleton.jsonld', ser(tsk));
+  const tpr = write(WN + 'prompt.txt', promptSet(tsk, tskS, T.inv, 200000).prompts[0]);
+  { // W-CS1-Δ23: reviewable; W-CS3-Δ8: nothing of the enum or lookup reaches a prompt
+    const bsk = skeleton(BADX.inv, BADX.s); const bpr = promptSet(bsk, ser(bsk), BADX.inv, 200000).prompts[0];
+    if (promptData(bpr) !== promptData(tpr)) throw new Error('W-CS1-Δ23: DATA lines differ');
+    const esk = skeleton(EL.inv, EL.s); const epr = promptSet(esk, ser(esk), EL.inv, 200000).prompts[0];
+    for (const x of [...ENUMS, ...Object.keys(LOOKUP), ...Object.values(LOOKUP)]) if (epr.includes(x)) throw new Error('W-CS3-Δ8: ' + x + ' reaches the prompt');
+  }
+  // --- W-JS5 steps 4–6: relay, check, accept (W-CS6-Δ13) ---
+  const NSC_MAP = { 'ent:#': { recordClass: 'cco:ont00000853', referentClass: 'cco:ont00001180', rationale: 'Each row is a descriptive record about a team, an organization.' }, 'att:#/Team%20ID': { iceClass: 'cco:ont00000649', rationale: 'The team ID identifies the team without naming it.' }, 'att:#/Team%20Name': { iceClass: 'cco:ont00001014', rationale: "The team's proper name." }, 'att:#/App%20Codes': { iceClass: 'cco:ont00000077', rationale: 'Application codes are code identifiers.' }, 'att:#/Maintainer': { iceClass: 'cco:ont00001014', rationale: "The maintainer's proper name." } };
+  const tObj = { skeletonSha256: h(tskS), batch: '1/1', mappings: tsk.slots.map((s) => Object.assign({ key: s.key }, NSC_MAP[s.key])) };
+  const tPaste = write(WN + 'proposal-pasted.txt', paste(tObj, true));
+  const tRep = write(WN + 'check-report.jsonld', reportOf(tskS, tpr, tPaste, check(tpr, tPaste)));
+  if (JSON.parse(tRep).status !== 'validated') throw new Error('nsc/check-report: ' + tRep);
+  const tSdd = write(WN + 'sdd.jsonld', accept(tsk, tskS, T.inv, T.s, T.b, DEC(tsk.slots.map((s) => s.key)), [{ reportS: tRep, paste: tPaste, promptText: tpr }]));
+  // --- W-CS7: reruns ---
+  const rr = (file, out, prevS) => { const x = nscInv(file, null); return write(WN + out, rerun(x.inv, x.s, prevS)); };
+  write(WN + 'inventory-v2.jsonld', ser(nscParse(v2S)));
+  const extract7 = JSON.parse(rr('teams-v2.contract.json', 'rerun-plan-extract.jsonld', tSdd)); // W-CS7-Δ7
+  if (extract7.unchanged.length !== 5 || extract7.changed.length || extract7.flags.length) throw new Error('W-CS7-Δ7: ' + JSON.stringify(extract7));
+  const src8 = JSON.parse(rr('teams-v2-other-source.contract.json', 'rerun-plan-source.jsonld', tSdd)); // W-CS7-Δ8
+  if (src8.unchanged.length || src8.changed.length !== 5 || src8.flags.length !== 1) throw new Error('W-CS7-Δ8');
+  const ro = JSON.parse(rr('teams-reordered.contract.json', 'rerun-plan-reordered.jsonld', tSdd)); // W-CS7-Δ11
+  if (ro.unchanged.length !== 5 || ro.flags.length) throw new Error('W-CS7-Δ11');
+  const dk = JSON.parse(rr('teams-identity-only.contract.json', 'rerun-plan-identity.jsonld', tSdd)); // W-CS7-Δ12
+  if (dk.unchanged.length !== 5 || dk.flags.length !== 1 || dk.flags[0].code !== 'FL-IDENTITY-CHANGED') throw new Error('W-CS7-Δ12');
+  // W-CS7-Δ10: the SDD accepting every slot of W-CS1-Δ16's contract, then the moved attribute
+  const TWO_MAP = { 'ent:team': { recordClass: 'cco:ont00000853', referentClass: 'cco:ont00001180', rationale: 'A record about a team, an organization.' }, 'ent:person': { recordClass: 'cco:ont00000853', referentClass: 'cco:ont00001262', rationale: 'A record about a person.' }, 'att:team/id': { iceClass: 'cco:ont00000649', rationale: 'Identifies the team.' }, 'att:team/name': { iceClass: 'cco:ont00001014', rationale: "The team's proper name." }, 'att:team/notes': { iceClass: 'cco:ont00000853', rationale: 'Free-text notes describe the team.' }, 'att:team/lead': { relation: 'cco:ont00001977', rationale: 'The team has its lead as an affiliate.' }, 'att:team/members': { relation: 'bfo:BFO_0000129', rationale: 'Each member is a member part of the team.' }, 'att:person/id': { iceClass: 'cco:ont00000649', rationale: 'Identifies the person.' }, 'att:person/name': { iceClass: 'cco:ont00001014', rationale: "The person's proper name." } };
+  const wsk = skeleton(TWO.inv, TWO.s); const wskS = write(WN + 'skeleton-two-entities.jsonld', ser(wsk));
+  const wpr = write(WN + 'prompt-two-entities.txt', promptSet(wsk, wskS, TWO.inv, 200000).prompts[0]);
+  const wPaste = write(WN + 'proposal-two-entities.txt', paste({ skeletonSha256: h(wskS), batch: '1/1', mappings: wsk.slots.map((s) => Object.assign({ key: s.key }, TWO_MAP[s.key])) }, false));
+  const wRep = write(WN + 'check-report-two-entities.jsonld', reportOf(wskS, wpr, wPaste, check(wpr, wPaste)));
+  if (JSON.parse(wRep).status !== 'validated') throw new Error('two-entities check: ' + wRep);
+  const wSdd = write(WN + 'sdd-two-entities.jsonld', accept(wsk, wskS, TWO.inv, TWO.s, TWO.b, DEC(wsk.slots.map((s) => s.key)), [{ reportS: wRep, paste: wPaste, promptText: wpr }]));
+  const mv = JSON.parse(rr('two-entities-moved.contract.json', 'rerun-plan-moved.jsonld', wSdd));
+  if (mv.changed.join() !== 'att:team/notes' || mv.unchanged.length !== 8) throw new Error('W-CS7-Δ10: ' + JSON.stringify(mv));
+}
+
+for (const [r, hh, n] of written) console.log(r.replace(W, '').padEnd(46), hh.slice(0, 8), n);
+for (const [r, hh, n] of superseded) console.log('retained', r.replace(W, '').padEnd(37), hh.slice(0, 8), n);

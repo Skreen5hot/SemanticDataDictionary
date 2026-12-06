@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skreen5hot.github.io/SemanticDataDictionary/schemas/skeleton-v3.schema.json",
+  "title": "SDD Skeleton, version 3",
+  "description": "Authoritative shape of a C-S2 Skeleton (SDD v0.8: R-S1, R-S2, R-S4, R-S9, R-S26 to R-S28, R-S34; OS-1): the Skeleton's source (its only format information), then one slot per decision, meaning fields null, value fields pre-filled from the value table of its format. It branches on source.format. Property order is the R-S1 canonical key order.",
+  "type": "object",
+  "required": ["@context", "@type", "source", "inventorySha256", "termListSha256", "slots"],
+  "additionalProperties": false,
+  "properties": {
+    "@context": { "const": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld" },
+    "@type": { "const": "Skeleton" },
+    "source": { "type": "object" },
+    "inventorySha256": { "$ref": "#/$defs/sha256" },
+    "termListSha256": { "$ref": "#/$defs/sha256" },
+    "slots": { "type": "array" }
+  },
+  "if": { "properties": { "source": { "required": ["format"], "properties": { "format": { "const": "nsc/1.0" } } } } },
+  "then": {
+    "properties": {
+      "source": {
+        "type": "object",
+        "required": ["format", "contractId"],
+        "additionalProperties": false,
+        "properties": { "format": { "const": "nsc/1.0" }, "contractId": { "$ref": "#/$defs/stableId" } }
+      },
+      "slots": { "items": { "$ref": "#/$defs/nscSlot" } }
+    }
+  },
+  "else": {
+    "properties": {
+      "source": {
+        "type": "object",
+        "required": ["format"],
+        "additionalProperties": false,
+        "properties": { "format": { "const": "jira-assets-import/2021_09_15" } }
+      },
+      "slots": { "items": { "$ref": "#/$defs/slot" } }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "otKey": { "type": "string", "pattern": "^ot:([^~/]|~[01])*$" },
+    "atKey": { "type": "string", "pattern": "^at:([^~/]|~[01])*(/([^~/]|~[01])*)?$" },
+    "ctKey": { "type": "string", "pattern": "^ct:ot:([^~/]|~[01])*$" },
+    "slot": {
+      "type": "object",
+      "required": ["key", "kind"],
+      "properties": { "kind": { "enum": ["type", "attribute", "reference", "containment"] } },
+      "if": { "properties": { "kind": { "const": "type" } } },
+      "then": {
+        "required": ["key", "kind", "recordClass", "referentClass"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "$ref": "#/$defs/otKey" },
+          "kind": { "const": "type" },
+          "recordClass": { "type": "null" },
+          "referentClass": { "type": "null" }
+        }
+      },
+      "else": {
+        "if": { "properties": { "kind": { "const": "attribute" } } },
+        "then": {
+          "required": ["key", "kind", "jiraType", "datatype", "iceClass"],
+          "additionalProperties": false,
+          "properties": {
+            "key": { "$ref": "#/$defs/atKey" },
+            "kind": { "const": "attribute" },
+            "jiraType": {
+              "enum": [
+                "text",
+                "textarea",
+                "integer",
+                "double",
+                "boolean",
+                "date",
+                "time",
+                "date_time",
+                "url",
+                "email",
+                "select",
+                "ipaddress"
+              ]
+            },
+            "datatype": {
+              "enum": ["xsd:string", "xsd:anyURI", "xsd:integer", "xsd:double", "xsd:boolean", "xsd:date", "xsd:dateTime"]
+            },
+            "iceClass": { "type": "null" }
+          },
+          "$ref": "#/$defs/valueTable"
+        },
+        "else": {
+          "if": { "properties": { "kind": { "const": "reference" } } },
+          "then": {
+            "required": ["key", "kind", "target", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "$ref": "#/$defs/atKey" },
+              "kind": { "const": "reference" },
+              "target": { "$ref": "#/$defs/otKey" },
+              "relation": { "type": "null" }
+            }
+          },
+          "else": {
+            "required": ["key", "kind", "child", "container", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "$ref": "#/$defs/ctKey" },
+              "kind": { "const": "containment" },
+              "child": { "$ref": "#/$defs/otKey" },
+              "container": { "$ref": "#/$defs/otKey" },
+              "relation": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    "valueTable": {
+      "description": "R-S9: the datatype is fixed by the Jira type.",
+      "if": { "properties": { "jiraType": { "enum": ["text", "textarea", "email", "select", "ipaddress", "time"] } } },
+      "then": { "properties": { "datatype": { "const": "xsd:string" } } },
+      "else": {
+        "if": { "properties": { "jiraType": { "const": "url" } } },
+        "then": { "properties": { "datatype": { "const": "xsd:anyURI" } } },
+        "else": {
+          "if": { "properties": { "jiraType": { "const": "integer" } } },
+          "then": { "properties": { "datatype": { "const": "xsd:integer" } } },
+          "else": {
+            "if": { "properties": { "jiraType": { "const": "double" } } },
+            "then": { "properties": { "datatype": { "const": "xsd:double" } } },
+            "else": {
+              "if": { "properties": { "jiraType": { "const": "boolean" } } },
+              "then": { "properties": { "datatype": { "const": "xsd:boolean" } } },
+              "else": {
+                "if": { "properties": { "jiraType": { "const": "date" } } },
+                "then": { "properties": { "datatype": { "const": "xsd:date" } } },
+                "else": { "properties": { "datatype": { "const": "xsd:dateTime" } } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stableId": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$" },
+    "nscSlot": {
+      "type": "object",
+      "required": ["key", "kind"],
+      "properties": { "kind": { "enum": ["type", "attribute", "reference", "containment"] } },
+      "if": { "properties": { "kind": { "const": "type" } } },
+      "then": {
+        "type": "object",
+        "required": ["key", "kind", "recordClass", "referentClass"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "$ref": "#/$defs/stableId" },
+          "kind": { "const": "type" },
+          "recordClass": { "type": "null" },
+          "referentClass": { "type": "null" }
+        }
+      },
+      "else": {
+        "if": { "properties": { "kind": { "const": "attribute" } } },
+        "then": {
+          "type": "object",
+          "required": ["key", "kind", "valueKind", "datatype", "iceClass"],
+          "additionalProperties": false,
+          "properties": {
+            "key": { "$ref": "#/$defs/stableId" },
+            "kind": { "const": "attribute" },
+            "valueKind": {
+              "enum": ["string", "integer", "decimal", "boolean", "date", "datetime", "time", "uri", "binary", "object"]
+            },
+            "datatype": { "enum": ["xsd:string", "xsd:integer", "xsd:decimal", "xsd:boolean", "xsd:anyURI", null] },
+            "iceClass": { "type": "null" }
+          },
+          "$ref": "#/$defs/nscValueTable"
+        },
+        "else": {
+          "if": { "properties": { "kind": { "const": "reference" } } },
+          "then": {
+            "type": "object",
+            "required": ["key", "kind", "target", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "$ref": "#/$defs/stableId" },
+              "kind": { "const": "reference" },
+              "target": { "$ref": "#/$defs/stableId" },
+              "relation": { "type": "null" }
+            }
+          },
+          "else": {
+            "type": "object",
+            "required": ["key", "kind", "child", "container", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "$ref": "#/$defs/stableId" },
+              "kind": { "const": "containment" },
+              "child": { "$ref": "#/$defs/stableId" },
+              "container": { "$ref": "#/$defs/stableId" },
+              "relation": { "type": "null" }
+            }
+          }
+        }
+      }
+    },
+    "nscValueTable": {
+      "description": "R-S28: the datatype is a fixed function of value.kind.",
+      "if": { "properties": { "valueKind": { "enum": ["string"] } } },
+      "then": { "properties": { "datatype": { "const": "xsd:string" } } },
+      "else": {
+        "if": { "properties": { "valueKind": { "enum": ["integer"] } } },
+        "then": { "properties": { "datatype": { "const": "xsd:integer" } } },
+        "else": {
+          "if": { "properties": { "valueKind": { "enum": ["decimal"] } } },
+          "then": { "properties": { "datatype": { "const": "xsd:decimal" } } },
+          "else": {
+            "if": { "properties": { "valueKind": { "enum": ["boolean"] } } },
+            "then": { "properties": { "datatype": { "const": "xsd:boolean" } } },
+            "else": {
+              "if": { "properties": { "valueKind": { "enum": ["uri"] } } },
+              "then": { "properties": { "datatype": { "const": "xsd:anyURI" } } },
+              "else": { "properties": { "datatype": { "type": "null" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

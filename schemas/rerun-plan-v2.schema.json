@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skreen5hot.github.io/SemanticDataDictionary/schemas/rerun-plan-v2.schema.json",
+  "title": "SDD RerunPlan, version 2",
+  "description": "Authoritative shape of a C-S7 RerunPlan (SDD v0.8: R-S1, R-S17, R-S19, R-S27, R-S32, R-S33; OS-1): slot keys of the new inventory (either format) matched by key against the previous SDD's mappings, each list sorted and duplicate-free, plus the C-S7-only flags: FL-KEY-SCHEME-CHANGED and FL-TERMS-CHANGED (key null), and for NSC input FL-SOURCE-CHANGED (key null; the two contractIds) and FL-IDENTITY-CHANGED (an entity key; the two {identity, display}). Property order is the R-S1 canonical key order.",
+  "type": "object",
+  "required": ["@context", "@type", "previousSddSha256", "inventorySha256", "unchanged", "changed", "added", "removed", "flags"],
+  "additionalProperties": false,
+  "properties": {
+    "@context": { "const": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld" },
+    "@type": { "const": "RerunPlan" },
+    "previousSddSha256": { "$ref": "#/$defs/sha256" },
+    "inventorySha256": { "$ref": "#/$defs/sha256" },
+    "unchanged": { "$ref": "#/$defs/keyList" },
+    "changed": { "$ref": "#/$defs/keyList" },
+    "added": { "$ref": "#/$defs/keyList" },
+    "removed": { "$ref": "#/$defs/keyList" },
+    "flags": { "type": "array", "items": { "$ref": "#/$defs/flag" } }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "slotKey": {
+      "type": "string",
+      "pattern": "(^(ot:([^~/]|~[01])*|at:([^~/]|~[01])*(/([^~/]|~[01])*)?|ct:ot:([^~/]|~[01])*)$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)"
+    },
+    "keyList": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/slotKey" } },
+    "identification": { "enum": ["name", "externalId", "mixed"] },
+    "flag": {
+      "type": "object",
+      "required": ["code", "key", "previous", "current"],
+      "properties": {
+        "code": { "enum": ["FL-IDENTITY-CHANGED", "FL-KEY-SCHEME-CHANGED", "FL-SOURCE-CHANGED", "FL-TERMS-CHANGED"] }
+      },
+      "if": { "properties": { "code": { "const": "FL-KEY-SCHEME-CHANGED" } } },
+      "then": {
+        "type": "object",
+        "required": ["code", "key", "previous", "current"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "const": "FL-KEY-SCHEME-CHANGED" },
+          "key": { "type": "null" },
+          "previous": { "$ref": "#/$defs/identification" },
+          "current": { "$ref": "#/$defs/identification" }
+        }
+      },
+      "else": {
+        "if": { "properties": { "code": { "const": "FL-TERMS-CHANGED" } } },
+        "then": {
+          "type": "object",
+          "required": ["code", "key", "previous", "current"],
+          "additionalProperties": false,
+          "properties": {
+            "code": { "const": "FL-TERMS-CHANGED" },
+            "key": { "type": "null" },
+            "previous": { "$ref": "#/$defs/sha256" },
+            "current": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "else": {
+          "if": { "properties": { "code": { "const": "FL-SOURCE-CHANGED" } } },
+          "then": {
+            "type": "object",
+            "required": ["code", "key", "previous", "current"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "const": "FL-SOURCE-CHANGED" },
+              "key": { "type": "null" },
+              "previous": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$" },
+              "current": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$" }
+            }
+          },
+          "else": {
+            "type": "object",
+            "required": ["code", "key", "previous", "current"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "const": "FL-IDENTITY-CHANGED" },
+              "key": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$" },
+              "previous": {
+                "type": "object",
+                "required": ["identity", "display"],
+                "additionalProperties": false,
+                "properties": {
+                  "identity": {
+                    "type": ["object", "null"],
+                    "required": ["strategy", "components"],
+                    "description": "The contract's own object, copied as parsed (R-S26); NSC-VAL governs its members."
+                  },
+                  "display": {
+                    "type": ["object", "null"],
+                    "required": ["attribute"],
+                    "description": "The contract's own object, copied as parsed (R-S26); NSC-VAL governs its members."
+                  }
+                }
+              },
+              "current": {
+                "type": "object",
+                "required": ["identity", "display"],
+                "additionalProperties": false,
+                "properties": {
+                  "identity": {
+                    "type": ["object", "null"],
+                    "required": ["strategy", "components"],
+                    "description": "The contract's own object, copied as parsed (R-S26); NSC-VAL governs its members."
+                  },
+                  "display": {
+                    "type": ["object", "null"],
+                    "required": ["attribute"],
+                    "description": "The contract's own object, copied as parsed (R-S26); NSC-VAL governs its members."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

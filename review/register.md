@@ -903,3 +903,69 @@ seeds: `rc-d9e8d64…` (V-S), `rc-vo-d9e8d64…` (V-O).
   deprecation warning (unchanged); domain and range still read from `vendor/cco-upstream/` until Ontology-Template
   releases its property files (`SDD-OT-2026-12-05-domain-range-counts`).
 - **Release `v1.2.0`** is tagged on the commit that records this entry; earlier tags are unchanged.
+
+## prop-007 N-1: service v0.8 and operator v0.9 (SDD reads the NSC), and G2 carried-mapping sessions (2026-12-05, appended; sections above unamended)
+
+The registrar accepted prop-007's answers (ADR-011) and directed step N-1: the specs for SDD v2.0, which reads the
+Normalized Source Contract beside the Jira Assets schema.
+
+- **Draft `8e577a3`: changes requested.** Four findings: (P1) the validator must see the contract's original bytes,
+  so that a duplicate member is refused (R-S25; W-CS1-Δ22, W-CS7-Δ13); (P2) the Skeleton's format and slot fields
+  were unstated (new R-S34; W-CS6-Δ15); (P2) producer extensions were read without type checks (R-S30,
+  FL-EXTENSION-IGNORED; W-CS1-Δ23); (P2) W-CS2-Δ2 disagreed with R-S16 on the historical context (W-CS2-Δ2 narrowed,
+  W-CS2-Δ5 added). The registrar also decided the three open points: one `sdd-v2` context for every artifact;
+  validator diagnostics keep code, class, path and message, copied from the pinned validator and shown as quoted
+  text; v1.x users start again from source, with no converter (NG-S11), and old SDDs stay as historical records. And
+  asked for G2 coverage of carried mappings, with counts.
+- **Corrections `6b2a541`: specs approved.** Local checks: citations 124, registry 166 rows, embedded digests,
+  oracles (oracle-b 8, oracle-n 9), term list current, CLI witnesses 119/119. The registrar reproduced them.
+- **Harness `d62d4d2`: two corrections requested (P2).** The saved-SDD check could miss a dropped carried mapping, and
+  a designated carry session could carry nothing (seed `review/V-O/130`: two slots, both changed). **Corrections
+  `e9bd642`:** every expected carried key without an overriding decision must appear in `mappings`, byte-identical;
+  a designated session draws a schema with a changed slot and at least two carried slots, and fails if its bulk,
+  per-item or saved-carry checks never run. Seed `review/V-O/130` passes.
+- **Evidence (author-reported, local, Windows, Playwright Chromium):** mutation with the v1.2.0 **Accept all** defect
+  put back is caught in session 0 (the earlier G2 caught it in 1 of 300); a page that drops a carry into `open` fails
+  V-O1 ("missing from mappings (listed in open)"); a session with no per-item Accept fails the designated clause.
+  Run `g2carry-300b`: V-O1, V-O2, V-O3 300/300; designated clause 30/30; saved-SDD completeness 579/579; 1,199 carried
+  mappings verified byte-identical in 32 sessions; 32 **Accept all** acts with carried mappings present, leaving 577
+  untouched; 30 per-item accepts on carried mappings.
+- **Merged** to `main` at `b1abcdb` at the registrar's direction. No application code changed: v1.2.0 remains the
+  release. Readiness is PENDING for service v0.8 and operator v0.9 until N-2 to N-4 build and verify them.
+
+## prop-007 N-2: the NSC reader, C-S1 to C-S3, and the v0.8 witnesses issued (2026-12-06, appended; sections above unamended)
+
+Step N-2 on branch `n2-nsc-reader`: the NSC validator vendored (`nsc@44494fb`, as NSC-GEN vendors it; `aff46ae`); the
+independent reference generator's contract fixtures and witnesses, schemas, context `sdd-v2` and shapes `sdd-v3`
+(`33b1f85`); C-S1's NSC reader and C-S2 and C-S3 on its Inventory (`b6c8fc3`); the independent judges brought to v0.8
+(`bfebd8a`). C-S6 and C-S7 on an admitted contract answer E-USAGE until N-3, and their witnesses are skipped.
+
+- **Review of `bfebd8a` (2026-12-05): changes requested.** (P2) C-S3 rendered a prompt from a Skeleton whose format
+  was not the Inventory's when `inventorySha256` matched. Merge blocker: project mode passed 22 of 26 tests, because
+  `sdd-work/1` was registered only for version-2 SDDs. The registrar accepted the author's corrections (W-CS7-Δ12 is an
+  observation, the expanded artifact schemas, the added fixture, W-PRO2-Δ3's version, the N-2 clarifications) and
+  ruled on four ambiguities: a malformed `sampling.applied` is listed in FL-EXTENSION-IGNORED; R-S34 takes precedence
+  over R-S23 at C-S6; an old context claiming `sddVersion` 3 gets R-S16's detail; bytes that are not JSON are
+  E-USAGE, exit 2, with no artifact.
+- **Corrections `310a72c`:** C-S3 and C-S5 refuse a Skeleton whose `source.format`, or NSC `contractId`, is not the
+  Inventory's (E-USAGE, exit 2; W-CS3-Δ9, W-CS3-Δ10); the rulings in the spec with witnesses W-CS1-Δ24, W-CS1-Δ25,
+  W-CS7-Δ14 and W-CS7-Δ15; project mode saves work format `sdd-work/2` and replays `sdd-work/1` with SDD v1.2.0's
+  session and core, vendored at `vendor/sdd-v1.2.0/` and pinned by `tools/vendor-check.mjs` to tag `v1.2.0`; a v1.2
+  draft is listed and can be discarded, not continued. **`f4615c0`:** V-S1 to V-S6 at full scale; V-S4's rejected
+  variant always changes something (a batch of one type slot left it equal to the correct proposal).
+- **Approved at `f4615c0` (2026-12-06).** The registrar approved the old-draft policy and accepted the V-S4 harness
+  correction (reproduced independently), and ruled on four more points: an extension that is not an object is listed
+  as `/extensions/nsc-gen:generation`; a `multiline` entry naming a reference or containment names no eligible
+  attribute slot and is listed; the Inventory schema's legacy keyword `json` is tightened at N-4 (nonblocking); an
+  artifact input that is not a readable JSON object is E-IO (R-S23), while source dispatch keeps R-S25's E-USAGE.
+  The registrar's read-only checks passed (project mode 27/27, schemas, registry, citations, oracles, vendor pins;
+  the 12 frozen replay files and four shared resources match `v1.2.0`).
+- **Evidence (author-reported, local, Windows):** CLI witnesses 191 pass, 0 fail, 9 skipped as N-3;
+  `harness/os1_judge.py` 226 checks; project mode 27/27; page tests 31/31; V-S1 to V-S6 at full scale, seed
+  `n2-full` (V-S1 217, V-S2 200, V-S3 100, V-S4 200, V-S5 100, V-S6 272).
+- **Before the merge**, in the commit that records this entry, two harness lines the review had not seen, so that the push to `main` is judged
+  correctly: H-O2 reads the judge's v0.8 summary line ("ok: every executed witness passes") and fails if W-JS3,
+  W-CS6-Δ5 or the end-to-end chain is among the skipped; V-O's bundled-context constant is `sdd-v2` (R-S16), as
+  H-O1's already was. Locally: H-O2 3/3, H-O1 28/28, H-O3 6/6, bench envelopes pass, V-O1 to V-O3 24/24 (n = 24, seed `n2-merge-vo`, carried-mapping sessions 3).
+- **Merged** to `main` at the registrar's direction. Release v1.2.0 is unchanged and still runs v0.7. Readiness stays
+  PENDING for service v0.8 and operator v0.9 until N-3 and N-4.
