@@ -336,6 +336,13 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
   core, vendored at `vendor/sdd-v1.2.0/` and pinned (prop-006 Q3). The registrar approved the old-draft policy: v1.2
   drafts are kept and listed and can be discarded, new work starts from the source, and saved v1.2 reviews stay
   readable. Next is N-3: C-S6 and C-S7 for NSC input. Opening an NSC in the page is N-4.
+- N-3 (C-S6 and C-S7 on an admitted contract, generator G3 with NSC-GEN vendored for tests only at `cism2nsc@6754158`,
+  properties V-S7 and V-S8) was approved by the registrar on 2026-12-06 at `2f68819` and merged to `main`, after one
+  judge correction (the RerunPlan judge requires the exact partition). The registrar's rulings, recorded in the spec:
+  the identity snapshot is compared only within one `contractId`; C-S6 carries nothing across a change of source; a
+  key absent from the previous SDD's active mappings, open or retired ones included, is `added`; another source
+  format in `--previous` is E-USAGE for C-S6 and C-S7; G3 draws 1–3 collections per entity plus refused draws with 0.
+  Next is N-4: opening an NSC in the page. The raw-data upload in the page stays on hold.
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.

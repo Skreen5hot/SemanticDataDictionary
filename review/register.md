@@ -969,3 +969,44 @@ independent reference generator's contract fixtures and witnesses, schemas, cont
   H-O1's already was. Locally: H-O2 3/3, H-O1 28/28, H-O3 6/6, bench envelopes pass, V-O1 to V-O3 24/24 (n = 24, seed `n2-merge-vo`, carried-mapping sessions 3).
 - **Merged** to `main` at the registrar's direction. Release v1.2.0 is unchanged and still runs v0.7. Readiness stays
   PENDING for service v0.8 and operator v0.9 until N-3 and N-4.
+
+## prop-007 N-3: C-S6 and C-S7 on NSC input, generator G3, V-S7 and V-S8 (2026-12-06, appended; sections above unamended)
+
+Step N-3 on branch `n3-nsc-accept-rerun`: NSC-GEN vendored for tests only (`cism2nsc@6754158`, v0.3.5; `558fc77`);
+C-S6 and C-S7 on an admitted contract (R-S17 R7, R-S31 to R-S33), built by the core builder agent; the independent
+judge agent (which read neither `src/core` nor the reference generator) executed every N-3 witness and built generator
+G3, V-S7, V-S8 and V-S1 to V-S6 over G3 (`2f68819`).
+
+- **Ruling before review (R-S33):** the identity snapshot is compared only when the `contractId` is the same; across a
+  change of source FL-SOURCE-CHANGED is the plan's only source flag. New witness W-CS7-Δ16, issued by the reference
+  generator (`fixtures/nsc/teams-v2-other-source-identity.contract.json`, `nsc/rerun-plan-source-identity.jsonld`).
+- **Approved at `2f68819` (2026-12-06), one judge correction required before merge.** The registrar approved the
+  NSC-GEN test pin (all 47 files compared with upstream) and ruled: C-S6 across a change of source carries nothing,
+  previously mapped keys still present become `open` unless decided in the act, removed mappings are retired with
+  their records; a key absent from the previous SDD's active `mappings` (open or retired ones included) is `added`,
+  `changed` is for previously mapped keys whose acceptance cannot carry; another source format in `--previous` is
+  E-USAGE for C-S6 and C-S7; G3 draws 1–3 collections per entity plus refused draws with 0. The registrar reproduced a
+  plan that omitted such a key and still passed the judge: `planMatches` must require the exact partition. The
+  registrar's read-only checks passed (two SDDs and six plans byte-equal to their witnesses; the identity-only and
+  source-change merges; the 200-contract G3 composition; project mode 27/27, schemas, registry, citations, oracles,
+  vendor pins).
+- **Correction (judge agent):** `planMatches` requires each list to equal the expected partition exactly and sorted,
+  every current slot once across `unchanged`, `changed` and `added`, every removed key once, no key in two lists and no
+  other key; `expectedPlan` puts previously open and retired keys in `added`. The Jira V-S5 plan judge had the same
+  tolerance and now uses the same partition. New checks: negative checks on W-CS7-Δ10's plan (omission, duplication, a
+  carried key moved), and executed reruns over previously open and previously retired keys. The product already
+  partitioned as ruled, for both formats; no core change.
+- **Evidence (author-reported, local, Windows):** before the correction, at `2f68819`: CLI witnesses 212/0/0;
+  V-S1 to V-S8 at full scale, seed `n3-full-1`, 101 min with 8 jobs (V-S1 434, V-S2 400, V-S3 200, V-S4 400, V-S5 200,
+  V-S6 645, V-S7 200, V-S8 200; no violation, none incomplete); H-O1 28/28, H-O2 3/3, H-O3 6/6; mutant self-test 8 of
+  8 caught. After the correction: CLI witnesses 215/0/0; witness-check, registry, citations, oracles, vendor pins ok;
+  `os1_judge.py` 237 checks; tests 113/113, schemas, project mode 27/27; H-O2 3/3; V-S5 50/50, V-S6 171/171, V-S7
+  50/50 (scale 0.25, seed `n3-ruling-1`); V-S5 mutant re-run on the final harness (scale 0.05, `--g3 6`): unmutated
+  35/35 pass; M2 4, M4 2 and the new mutant M6 (an `added` key dropped) 27 of 35 cases fail; M6 also fails three CLI
+  witness checks.
+- **Rulings left for later (judge's reading):** a retired key that is no longer a slot appears in no plan list; the Jira
+  property judge checks flags only for FL-KEY-SCHEME-CHANGED; a key listed both in `open` and in `mappings` is read by
+  its active mapping.
+- **Merged** to `main` at the registrar's direction. The release job keeps its 240-minute limit for the first
+  reference run with G3; its timing will be assessed. Readiness stays PENDING for service v0.8 and operator v0.9 until
+  N-4 (opening an NSC in the page). Raw-data upload stays on hold.

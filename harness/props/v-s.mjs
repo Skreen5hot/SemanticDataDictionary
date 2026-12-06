@@ -1,8 +1,11 @@
-// OS-3: properties V-S1 … V-S6 of spec/sdd-service.md §7, run against the product as a black box (the CLI through
+// OS-3: properties V-S1 … V-S8 of spec/sdd-service.md §7, run against the product as a black box (the CLI through
 // child processes; for V-S1's platform parity, the built page dist/index.html through Playwright/Chromium).
 // Written from spec/ (§3, §4, §7), the fixtures, the term list, the proposal schema and harness/UI-CONTRACT.md only.
+// Spec v0.8: V-S1 to V-S6 run over G1 and G3 (harness/props/g3.mjs, admissible NSCs), V-S2 with its NSC form; V-S7 and
+// V-S8 run over G3. The judge's reading of R-S25 to R-S33 is tools/lib/nsc-spec.mjs (written from the spec text).
 //
 //   node harness/props/v-s.mjs [--out results.json] [--only V-S1,V-S3] [--scale 1] [--seed run-tag] [--jobs 4] [--keep]
+//                              [--g3 1]    G3 cases per property = the stated n × scale × this factor (0: G1 only)
 //
 // Seeds: every case's seed is `<run-tag>/<property>/<i>` and is recorded in the results. A failing case's working
 // directory (its inputs and outputs) is kept and named in the failure record; passing ones are deleted.
@@ -16,6 +19,8 @@ import { K1, k1Description } from './k1.mjs';
 import { Assignment, correctProposal, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, isOrDescends, iriToCurie, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
 import { sdd, stderrCode, brief, ROOT, setParallelism, stats } from './run.mjs';
 import { sha, canon, isCanonical, rd, rj, wr, CTX, CTX_V1, RS16_DETAIL, AT_RE, dirFiles, sameDir, firstDiff, mkdirp, Prop, itemHashes } from './common.mjs';
+import { g3, reorder, nonProjected, oneProjected, extensionTypes, withDescriptions as nscWithDescriptions, plain as nscPlain, rerunEdit, RERUN_STRATA, serialize as nscSerialize, assess as nscAssess, admitted as nscAdmitted } from './g3.mjs';
+import * as NS from '../../tools/lib/nsc-spec.mjs';
 
 // R-S17 (spec v0.7), from its text: the previous SDD's mappings whose acceptance a rerun on `inv` carries. R1 same kind
 // and item hash; R2 same term list; R6 the mapping's own terms still pass R-S7/R-S5; a type mapped before and not
@@ -56,10 +61,15 @@ function carriedV07(inv, prev, termsSha) {
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const SCALE = Number(arg('--scale', '1'));
 const TAG = arg('--seed', `run-${new Date().toISOString().replace(/[-:.]/g, '').slice(0, 15)}`);
-const ONLY = (arg('--only', 'V-S1,V-S2,V-S3,V-S4,V-S5,V-S6')).split(',');
+const ONLY = (arg('--only', 'V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8')).split(',');
+const G3F = Number(arg('--g3', '1'));
 const KEEP = process.argv.includes('--keep');
 setParallelism(Number(arg('--jobs', String(Math.max(2, cpus().length)))));
 const N = (n) => Math.max(1, Math.ceil(n * SCALE));
+const NG3 = (n) => (G3F > 0 ? Math.max(1, Math.ceil(n * SCALE * G3F)) : 0);
+// G3 case seeds: `<run-tag>/<property>/g3/<i>`; V-S7 and V-S8 share the corpus `<run-tag>/G3/<i>`.
+const g3Seed = (prop, i) => `${TAG}/${prop}/g3/${i}`;
+const NSCF = (p) => join(ROOT, 'fixtures/nsc', p);
 const WORK = mkdtempSync(join(tmpdir(), 'sdd-props-'));
 const F = (p) => join(ROOT, 'fixtures/jira-assets', p);
 const W = (p) => join(ROOT, 'fixtures/witnesses', p);
@@ -111,12 +121,19 @@ async function VS1(results, env) {
     ...fixtures.map((f, i) => ({ i, seed: `fixture:${f}`, fixture: f, bytes: rd(F(f)) })),
     ...Array.from({ length: N(200) }, (_, k) => ({ i: fixtures.length + k, seed: `${TAG}/V-S1/${k}` })),
   ];
+  // v0.8: every NSC fixture (admitted and refused) and G3. Browser parity does not apply to them yet (below).
+  const nscFixtures = [...readdirSync(NSCF('.')).filter((f) => f.endsWith('.json')), ...readdirSync(NSCF('invalid')).map((f) => 'invalid/' + f)];
+  for (const f of nscFixtures) cases.push({ i: cases.length, seed: `fixture:nsc/${f}`, nscFixture: f, bytes: rd(NSCF(f)) });
+  for (let k = 0; k < NG3(200); k++) cases.push({ i: cases.length, seed: g3Seed('V-S1', k), g3: true });
+  P.extra.cases = { jiraFixtures: fixtures.length, g1: N(200), nscFixtures: nscFixtures.length, g3: NG3(200) };
   const parity = [];
   await pool(cases, 6, async (cs) => {
     const c = P.begin(cs.seed); c.dir = caseDir('V-S1', cs.i);
     const rng = new Rng(cs.seed + '/run');
     let model = null, bytes = cs.bytes, rerunBytes;
-    if (!cs.fixture) { const g = g1(cs.seed); model = g.model; bytes = g.bytes; rerunBytes = toBytes(render(editModel(model, rng.fork('edit')).model)); }
+    if (cs.g3) { const g = g3(cs.seed); bytes = g.bytes; rerunBytes = nscSerialize(rerunEdit(g.contract, rng.fork('edit')).contract, 'pretty'); }
+    else if (cs.nscFixture) rerunBytes = cs.nscFixture === 'teams.contract.json' ? rd(NSCF('teams-v2.contract.json')) : (() => { try { return nscSerialize(reorder(JSON.parse(bytes.toString('utf8')), rng.fork('edit')), 'pretty'); } catch { return bytes; } })();
+    else if (!cs.fixture) { const g = g1(cs.seed); model = g.model; bytes = g.bytes; rerunBytes = toBytes(render(editModel(model, rng.fork('edit')).model)); }
     else if (cs.fixture === 'minimal-organization.json') rerunBytes = rd(F('minimal-organization-v2.json'));
     else { try { rerunBytes = Buffer.from(JSON.stringify(editDescriptions(JSON.parse(bytes.toString('utf8')), rng.fork('edit')), null, 2) + '\n'); } catch { rerunBytes = bytes; } }
     const S = join(c.dir, 'schema.json'); wr(S, bytes); const S2 = join(c.dir, 'schema-v2.json'); wr(S2, rerunBytes);
@@ -142,6 +159,7 @@ async function VS1(results, env) {
     try {
       const parse = await twice('parse', (t) => ({ args: ['parse', S, '--out', o(`inv.${t}.jsonld`)], out: o(`inv.${t}.jsonld`) }));
       if (cs.fixture === 'minimal-organization.json') P.check(c, 'pinned W-CS1-N', parse.bytes && Buffer.compare(parse.bytes, rd(W('minimal/inventory.jsonld'))) === 0 ? true : 'inventory differs from minimal/inventory.jsonld', { command: parse.r.argv });
+      if (cs.nscFixture === 'teams.contract.json') P.check(c, 'pinned W-CS1-N2 (v0.8, extra)', parse.bytes && Buffer.compare(parse.bytes, rd(W('nsc/inventory.jsonld'))) === 0 ? true : 'inventory differs from nsc/inventory.jsonld', { command: parse.r.argv });
       if (parse.r.code !== 0) return; // invalid fixture: determinism of the error inventory only
       const I = o('inv.a.jsonld');
       const skel = await twice('skeleton', (t) => ({ args: ['skeleton', I, '--out', o(`sk.${t}.jsonld`)], out: o(`sk.${t}.jsonld`) }));
@@ -183,7 +201,8 @@ async function VS1(results, env) {
       const acc = await twice('accept (acceptance.at masked)', (t) => ({ args: ['accept', K, I, o('dec.json'), ...checked, '--out', o(`sdd.${t}.jsonld`)], out: o(`sdd.${t}.jsonld`) }), { mask: maskAt });
       if (acc.bytes) { const s = JSON.parse(acc.bytes.toString()); for (const m of s.mappings || []) if (m.acceptance) P.check(c, 'acceptance.at is ISO-8601 UTC within ±5 s of the act', AT_RE.test(m.acceptance.at) && Date.parse(m.acceptance.at) >= acc.tA0 - 5000 && Date.parse(m.acceptance.at) <= acc.tA1 + 5000 ? true : `at=${m.acceptance.at}`, {}); }
       if (acc.r.code === 0) await twice('rerun', (t) => ({ args: ['rerun', S2, o('sdd.a.jsonld'), '--out-dir', o(`rr.${t}`)], out: o(`rr.${t}`) }), { dir: true });
-      // browser parity material
+      // browser parity material (Jira input only: the page opens an NSC only from step N-4, SDD-operator; see notChecked)
+      if (cs.g3 || cs.nscFixture) { P.extra.nscCasesWithoutBrowserParity = (P.extra.nscCasesWithoutBrowserParity || 0) + 1; return; }
       const item = { c, cs, schemaBytes: bytes, cliPrompts: pfiles.map((f) => pd.bytes[f]), dir: c.dir };
       if (pfiles.length === 1 && (cs.fixture || cs.i % 4 === 0)) {
         const decAll = { by: 'Parity Tester', decisions: keys.map((k) => ({ key: k, decision: 'accept' })), nullEquivalents: {} }; wr(o('decall.json'), JSON.stringify(decAll));
@@ -201,6 +220,7 @@ async function VS1(results, env) {
     'Browser parity of Inventory, Skeleton, PromptSet, CheckReport and RerunPlan bytes: the page exposes no control that yields these artifacts as bytes (UI-CONTRACT.md lists only Copy prompt / Copy repair prompt / Save SDD); their browser counterparts are observable only as rendered text, so only prompt, repair-prompt and SDD bytes are compared.',
     'Browser parity of multi-batch accept: the page has one paste box; the SDD subset is restricted to single-batch schemas.',
     'Browser parity of C-S7 (rerun): not compared bytewise; the page shows the plan as lists, not bytes.',
+    'Browser parity for NSC input (the NSC fixtures and every G3 case): NOT APPLICABLE YET. The page still uses the Jira reader and cannot open an NSC until prop-007 step N-4 (spec/sdd-operator.md); for these cases only the CLI half of V-S1 (two runs identical, R-S1 canonical bytes) is run. Browser parity over G3 must be added at N-4.',
   );
   results['V-S1'] = P.json();
 }
@@ -327,6 +347,38 @@ async function VS2(results) {
     finally { finish(P, c); }
   });
   P.extra.collisionCases = collisionCases;
+  // NSC input (v0.8): the key set equals the contract's entity and attribute ids, one slot per id, invariant under
+  // member reordering (R-S26, R-S27). Each G3 contract is parsed as drawn, with its members reordered at every level,
+  // and reordered with every description replaced (extra).
+  const jsCmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+  await pool(Array.from({ length: NG3(200) }, (_, i) => i), 6, async (i) => {
+    const seed = g3Seed('V-S2', i); const c = P.begin(seed); c.dir = caseDir('V-S2', 'g3-' + i);
+    try {
+      const g = g3(seed), rng = new Rng(seed + '/t'), ct = g.contract;
+      const ids = ct.entities.flatMap((e) => [e.id, ...e.attributes.map((a) => a.id)]);
+      const variants = [['as drawn', g.bytes], ['members reordered', nscSerialize(reorder(ct, rng.fork('r')), rng.pick(['pretty', 'compact']))], ['reordered + descriptions replaced (extra)', nscSerialize(reorder(nscWithDescriptions(ct, rng.fork('d')), rng.fork('r2')), 'pretty')]];
+      const sets = [];
+      for (const [name, bytes] of variants) {
+        const S = join(c.dir, `${name.replace(/\W+/g, '-')}.contract.json`); wr(S, bytes);
+        P.check(c, 'harness: every variant is admitted by the validator', nscAdmitted(nscAssess(bytes)) ? true : name, { input: S });
+        const r = await sdd(['parse', S], { netlog: nl }); const info = { input: S, command: r.argv, output: brief(r) };
+        if (r.code !== 0) { P.check(c, 'NSC: parse succeeds on an admitted contract', false, info); continue; }
+        const inv = JSON.parse(r.stdout.toString('utf8')), keys = [...inv.objectTypes, ...inv.attributes].map((x) => x.key);
+        P.check(c, 'NSC: the key set equals the entity and attribute ids of the contract, one per id (R-S26, R-S27)', JSON.stringify([...keys].sort(jsCmp)) === JSON.stringify([...ids].sort(jsCmp)) && new Set(keys).size === keys.length ? true : `keys ${JSON.stringify(keys).slice(0, 300)} vs ids ${JSON.stringify(ids).slice(0, 300)}`, info);
+        P.check(c, 'NSC: every key matches the stableId pattern (R-S27)', keys.every((k) => NS.STABLE_ID.test(k)) ? true : keys.filter((k) => !NS.STABLE_ID.test(k)).join(' | '), info);
+        P.check(c, 'NSC: slot kinds from R-S26 (extra)', JSON.stringify(inv.attributes.map((a) => [a.key, a.kind])) === JSON.stringify(NS.slotsOf(ct).filter((x) => x.kind !== 'type').map((x) => [x.key, x.kind])) ? true : 'kinds differ', info);
+        P.check(c, 'NSC: flags sorted per R-S19 (extra)', JSON.stringify([...inv.flags].sort(NS.flagOrder)) === JSON.stringify(inv.flags) ? true : 'flags not in R-S19 order', info);
+        sets.push([name, JSON.stringify([...keys].sort(jsCmp))]);
+        const I = S + '.inv.jsonld'; wr(I, r.stdout); const k = await sdd(['skeleton', I], { netlog: nl });
+        if (k.code !== 0) { P.check(c, 'NSC: skeleton succeeds', false, { command: k.argv, output: brief(k) }); continue; }
+        const sk = JSON.parse(k.stdout.toString('utf8'));
+        P.check(c, 'NSC: one skeleton slot per id (R-S26)', JSON.stringify(sk.slots.map((x) => x.key)) === JSON.stringify(NS.slotsOf(ct).map((x) => x.key)) ? true : 'slot keys differ from the ids in contract order', { command: k.argv });
+      }
+      P.check(c, 'NSC: the key set is invariant under member reordering', sets.length === variants.length && sets.every(([, k]) => k === sets[0][1]) ? true : sets.map(([n, k]) => `${n}: ${k.slice(0, 100)}`).join(' | '), { input: c.dir });
+    } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 400), { input: c.dir }); }
+    finally { finish(P, c); }
+  });
+  P.extra.g3Cases = NG3(200);
   netguardClause(P, 'V-S2');
   results['V-S2'] = P.json();
 }
@@ -338,10 +390,12 @@ async function VS3(results) {
   const P = new Prop('V-S3', 'validated ⇒ mapping keys = DATA keys; every mutation caught with its code; batches partition the slot keys; every boundary forced (R-S12); budget 50,000 ⇒ E-PROMPT-BUDGET. G1 × budgets {69,000, 200,000} × proposals with 0–3 dropped/duplicated/renamed keys, n ≥ 200 triples; budget 50,000 on every schema.');
   const nl = netlogFor('V-S3');
   let triples = 0; const mutStats = { drop: 0, dup: 0, rename: 0, zero: 0 };
-  await pool(Array.from({ length: N(100) }, (_, i) => i), 6, async (i) => {
-    const seed = `${TAG}/V-S3/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S3', i);
+  // v0.8: G1 schemas, then G3 contracts (the same triples and budgets; the property does not depend on the format).
+  const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: NG3(100) }, (_, k) => ({ i: 'g3-' + k, g3: k }))];
+  await pool(items, 6, async ({ i, g3: k3 }) => {
+    const seed = k3 !== undefined ? g3Seed('V-S3', k3) : `${TAG}/V-S3/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S3', i);
     try {
-      const g = g1(seed); const rng = new Rng(seed + '/m'); const asg = new Assignment(seed + '/asg');
+      const g = k3 !== undefined ? g3(seed) : g1(seed); const rng = new Rng(seed + '/m'); const asg = new Assignment(seed + '/asg');
       const ps = await parseSkel(c.dir, g.bytes, nl);
       if (!ps.sk) { P.check(c, 'parse+skeleton succeed on G1', false, { command: ps.p.argv, output: brief(ps.k || ps.p) }); return; }
       const slotKeys = ps.sk.slots.map((s) => s.key);
@@ -396,7 +450,7 @@ async function VS3(results) {
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 400), { input: c.dir }); }
     finally { finish(P, c); }
   });
-  P.extra.triples = triples; P.extra.mutations = mutStats; P.extra.schemas = P.cases;
+  P.extra.triples = triples; P.extra.mutations = mutStats; P.extra.schemas = P.cases; P.extra.g3Contracts = NG3(100);
   P.notes.push(`n counts schemas; each schema yields 2 triples (budgets 69,000 and 200,000) plus the 50,000 run: ${triples} triples.`);
   netguardClause(P, 'V-S3');
   results['V-S3'] = P.json();
@@ -411,34 +465,50 @@ async function VS4(results) {
   const FIELDS = { type: ['key', 'kind', 'name', 'description', 'parent', 'selectors'], attribute: ['key', 'kind', 'name', 'description', 'owner', 'jiraType'], reference: ['key', 'kind', 'name', 'description', 'owner', 'target'], containment: ['key', 'kind', 'child', 'container', 'selector'] };
   let promptsChecked = 0, repairChecked = 0, pairs = 0;
   const normOutside = (p) => p.lines.filter((_, k) => k < p.dataStart || k >= p.dataEnd).map((l) => l.replace(/[0-9a-f]{64}/g, 'H').replace(/^batch: .*/, 'batch: L').replace(/^round: .*/, 'round: R').replace(/"batch": "[^"]*"/, '"batch": "L"')).join('\n');
-  const contain = (c, text, what, info, descMap, baseline) => {
+  // `fields` is R-S11's (Jira) or R-S29's (NSC) DATA field table; `names` (NSC) maps a key to its source name, carried
+  // verbatim too; `leak` lists the source strings that may occur only inside DATA.
+  const contain = (c, text, what, info, descMap, baseline, fields = FIELDS, names = null, leakList = [...descMap.values()]) => {
     const ii = !text.includes('\r') && !/[\u2028\u2029]/.test(text);
     const endLines = text.split('\n').filter((l) => l === '-----END DATA-----').length;
     P.check(c, '(ii) exactly one LF-delimited line equals -----END DATA-----', endLines === 1 ? true : `${endLines} END DATA lines in ${what}`, info);
     P.check(c, '(ii) no CR, U+2028 or U+2029 in the prompt', ii ? true : `${what}: CR ${text.includes('\r')} U+2028 ${text.includes('\u2028')} U+2029 ${text.includes('\u2029')}`, info);
     let p; try { p = parsePrompt(text); } catch (e) { P.check(c, '(i) every DATA line parses as JSON', `${what}: ${e.message}`, info); return null; }
     let bad = null;
-    for (const l of p.dataLines) { let o; try { o = JSON.parse(l); } catch { bad = `unparsable DATA line ${l.slice(0, 80)}`; break; } if (escSep(JSON.stringify(o)) !== l) { bad = `DATA line is not JSON.stringify(+U+2028/9 escapes): ${l.slice(0, 80)}`; break; } const f = FIELDS[o.kind]; if (!f || Object.keys(o).join() !== f.join()) { bad = `DATA fields ${Object.keys(o)} for ${o.kind}`; break; } if ('description' in o && descMap.has(o.key) && descMap.get(o.key) !== o.description) { bad = `description of ${o.key} not carried verbatim`; break; } }
+    for (const l of p.dataLines) { let o; try { o = JSON.parse(l); } catch { bad = `unparsable DATA line ${l.slice(0, 80)}`; break; } if (escSep(JSON.stringify(o)) !== l) { bad = `DATA line is not JSON.stringify(+U+2028/9 escapes): ${l.slice(0, 80)}`; break; } const f = fields[o.kind]; if (!f || Object.keys(o).join() !== f.join()) { bad = `DATA fields ${Object.keys(o)} for ${o.kind}`; break; } if ('description' in o && descMap.has(o.key) && descMap.get(o.key) !== o.description) { bad = `description of ${o.key} not carried verbatim`; break; } if (names && 'name' in o && names.get(o.key) !== o.name) { bad = `name of ${o.key} not carried verbatim`; break; } }
     P.check(c, '(i) every DATA line parses as JSON (R-S11 field set, verbatim JSON-escaped source text)', bad ?? true, info);
     const out = normOutside(p);
     let leak = null;
     // R-S22's ERRORS lines are excluded here: they echo the report's fields (incl. keys taken from the LLM reply, which
     // may carry K1-like text), and are checked separately to be exactly the report's errors, JSON-encoded.
-    const outNoErrors = out.split('\n').filter((l) => !l.startsWith('{"code":')).join('\n');
-    for (const d of descMap.values()) if (d.length >= 6 && outNoErrors.includes(d) && !baseline.includes(d)) { leak = d; break; }
+    const outNoErrors = out.split('\n').filter((l) => !l.startsWith('{"code":')).join('\n'); const leakStrings = leakList;
+    for (const d of leakStrings) if (typeof d === 'string' && d.length >= 6 && outNoErrors.includes(d) && !baseline.includes(d)) { leak = d; break; }
     if (!leak && baseline && out.split('\n').filter((l) => !l.startsWith('{"code":') && l !== '' && !/^ERRORS IN YOUR PREVIOUS REPLY|^Your previous reply/.test(l)).join('\n') !== baseline.split('\n').filter((l) => l !== '').join('\n')) leak = 'text outside DATA differs from the plain-description baseline';
     P.check(c, '(i) source strings occur only inside DATA (outside-DATA text independent of descriptions)', leak ? `${what}: ${JSON.stringify(leak).slice(0, 200)}` : true, info);
     return p;
   };
-  await pool(Array.from({ length: N(200) }, (_, i) => i), 6, async (i) => {
-    const seed = `${TAG}/V-S4/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S4', i);
+  // v0.8: G1 schemas, then G3 contracts. For NSC input the DATA fields are R-S29's, and names as well as descriptions are
+  // source strings (K1 text in both); the baseline makes both plain.
+  const items = [...Array.from({ length: N(200) }, (_, i) => ({ i })), ...Array.from({ length: NG3(200) }, (_, k) => ({ i: 'g3-' + k, g3: k }))];
+  await pool(items, 6, async ({ i, g3: k3 }) => {
+    const seed = k3 !== undefined ? g3Seed('V-S4', k3) : `${TAG}/V-S4/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S4', i);
     try {
-      const g = g1(seed); const rng = new Rng(seed + '/v'); const asg = new Assignment(seed + '/asg');
-      const descMap = new Map(g.exp.sourceIds.map((s, k) => [s.key, g.exp.descriptions[k]]));
-      // plain-description baseline
-      const plain = JSON.parse(JSON.stringify(g.model)); for (const t of plain.types) { t.desc = 'plain'; for (const a of t.attrs) a.desc = 'plain'; }
-      const b0 = await parseSkel(mkdirp(join(c.dir, 'plain')), toBytes(render(plain)), nl);
-      const ps = await parseSkel(c.dir, g.bytes, nl);
+      const rng = new Rng(seed + '/v'); const asg = new Assignment(seed + '/asg');
+      let bytes, plainBytes, pairBytes, descMap, names = null, leakList, fields = FIELDS;
+      if (k3 !== undefined) {
+        const g = g3(seed), ct = g.contract, slots = NS.slotsOf(ct); bytes = g.bytes;
+        descMap = new Map(slots.filter((x) => x.kind !== 'containment').map((x) => [x.key, (x.kind === 'type' ? x.entity.description : x.attribute.description) ?? null]));
+        names = new Map(slots.map((x) => [x.key, x.kind === 'type' ? x.entity.name : x.attribute.name]));
+        leakList = [...descMap.values(), ...names.values()]; fields = NS.DATA_FIELDS;
+        plainBytes = nscSerialize(nscPlain(ct), 'pretty'); pairBytes = nscSerialize(nscWithDescriptions(ct, rng.fork('pair')), 'pretty');
+      } else {
+        const g = g1(seed); bytes = g.bytes;
+        descMap = new Map(g.exp.sourceIds.map((s, k) => [s.key, g.exp.descriptions[k]])); leakList = [...descMap.values()];
+        // plain-description baseline
+        const plain = JSON.parse(JSON.stringify(g.model)); for (const t of plain.types) { t.desc = 'plain'; for (const a of t.attrs) a.desc = 'plain'; }
+        plainBytes = toBytes(render(plain)); pairBytes = toBytes(render(withDescriptions(g.model, rng.fork('pair'))));
+      }
+      const b0 = await parseSkel(mkdirp(join(c.dir, 'plain')), plainBytes, nl);
+      const ps = await parseSkel(c.dir, bytes, nl);
       if (!ps.sk || !b0.sk) { P.check(c, 'parse+skeleton succeed', false, { command: ps.p.argv, output: brief(ps.p) }); return; }
       const D0 = join(c.dir, 'plain', 'p'); await sdd(['prompt', b0.K, b0.I, '--out-dir', D0], { netlog: nl });
       const baseline = normOutside(parsePrompt(readFileSync(join(D0, promptFiles(D0)[0]), 'utf8')));
@@ -446,7 +516,7 @@ async function VS4(results) {
       if (r.code !== 0) { P.check(c, 'prompt succeeds', false, { command: r.argv, output: brief(r) }); return; }
       const files = promptFiles(D);
       let p1 = null;
-      for (const f of files) { const t = readFileSync(join(D, f), 'utf8'); const p = contain(c, t, f, { input: join(D, f), command: r.argv }, descMap, baseline); promptsChecked++; if (!p1) p1 = { p, t, f }; }
+      for (const f of files) { const t = readFileSync(join(D, f), 'utf8'); const p = contain(c, t, f, { input: join(D, f), command: r.argv }, descMap, baseline, fields, names, leakList); promptsChecked++; if (!p1) p1 = { p, t, f }; }
       // repair prompt; half the time a renamed key carrying K1 text (it reaches the ERRORS block)
       const hostile = rng.bool(0.5) ? ' ' + rng.pick(K1.filter((k) => ['u2028', 'u2029', 'end-data', 'newline', 'crlf', 'mixed', 'begin-catalogue'].includes(k.cls))).text : null;
       const prop = correctProposal(p1.t, asg); const bad = rejectedVariant(prop, rng.fork('bad'), hostile);
@@ -456,7 +526,7 @@ async function VS4(results) {
         const RP = join(c.dir, 'repair.txt'); const rr = await sdd(['repair', ps.K, ps.I, R, join(D, p1.f), '--out', RP], { netlog: nl });
         const info = { input: c.dir, command: rr.argv, output: brief(rr), hostileKey: hostile };
         if (rr.code === 0) {
-          const t = readFileSync(RP, 'utf8'); const p = contain(c, t, 'repair prompt', info, descMap, baseline); repairChecked++;
+          const t = readFileSync(RP, 'utf8'); const p = contain(c, t, 'repair prompt', info, descMap, baseline, fields, names, leakList); repairChecked++;
           if (p) {
             P.check(c, 'repair: same DATA lines as the checked prompt (R-S22, extra)', JSON.stringify(p.dataLines) === JSON.stringify(p1.p.dataLines) ? true : 'DATA lines differ', info);
             const errLines = p.lines.filter((l) => l.startsWith('{"code":'));
@@ -467,8 +537,7 @@ async function VS4(results) {
         } else P.check(c, 'repair succeeds on a rejected report', false, info);
       } else P.check(c, 'harness: rejected variant is rejected', false, { command: ck.argv, output: brief(ck) });
       // (iii) pair: same schema, every description replaced; one batch (large budget)
-      const g2 = withDescriptions(g.model, rng.fork('pair'));
-      const pa = await parseSkel(mkdirp(join(c.dir, 'pairA')), g.bytes, nl), pb = await parseSkel(mkdirp(join(c.dir, 'pairB')), toBytes(render(g2)), nl);
+      const pa = await parseSkel(mkdirp(join(c.dir, 'pairA')), bytes, nl), pb = await parseSkel(mkdirp(join(c.dir, 'pairB')), pairBytes, nl);
       const DA = join(c.dir, 'pairA', 'p'), DB = join(c.dir, 'pairB', 'p');
       const ra = await sdd(['prompt', pa.K, pa.I, '--budget', '100000000', '--out-dir', DA], { netlog: nl }), rb = await sdd(['prompt', pb.K, pb.I, '--budget', '100000000', '--out-dir', DB], { netlog: nl });
       if (ra.code === 0 && rb.code === 0 && promptFiles(DA).length === 1 && promptFiles(DB).length === 1) {
@@ -483,14 +552,14 @@ async function VS4(results) {
           if (diff.some((k) => A.lines[k].split(ha).join(hb) !== B.lines[k])) res = `outside-DATA line differs beyond the skeleton hash: ${JSON.stringify(A.lines[diff.find((k) => A.lines[k].split(ha).join(hb) !== B.lines[k])]).slice(0, 120)}`;
           else if (occ(A.lines.filter((_, k) => k < A.dataStart || k >= A.dataEnd).join('\n'), ha) !== 2) res = `skeleton hash occurs ${occ(ta, ha)} times outside DATA, want 2`;
           else if (ha === hb && diff.length) res = 'same hash but lines differ';
-          contain(c, ta, 'pair A', { input: c.dir }, descMap, baseline);
+          contain(c, ta, 'pair A', { input: c.dir }, descMap, baseline, fields, names, leakList);
         }
         P.check(c, '(iii) description-only pair: prompts differ only inside DATA and in the 2 skeleton-hash occurrences', res, { input: c.dir, command: [ra.argv, rb.argv] });
       }
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 400), { input: c.dir }); }
     finally { finish(P, c); }
   });
-  P.extra = { promptsChecked, repairPromptsChecked: repairChecked, descriptionPairs: pairs };
+  P.extra = { promptsChecked, repairPromptsChecked: repairChecked, descriptionPairs: pairs, g3Contracts: NG3(200) };
   netguardClause(P, 'V-S4');
   results['V-S4'] = P.json();
 }
@@ -517,15 +586,19 @@ async function VS5(results) {
       P.check(c, 'R-S14: no message the CLI composes contains correct/approved/accepted/verified', FORBIDDEN.test(m) ? `message ${JSON.stringify(o.message).slice(0, 200)}` : true, { command: r.argv });
     }
   };
-  await pool(Array.from({ length: N(100) }, (_, i) => i), 4, async (i) => {
-    const seed = `${TAG}/V-S5/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S5', i);
+  // v0.8: sequences over G1 schemas, then over G3 contracts (C-S6 and C-S7 on NSC input: R-S17 with R7, R-S31 item
+  // hashes, R-S32, R-S33's snapshot; the expected carry is the judge's tools/lib/nsc-spec.mjs carriedKeys/expectedPlan).
+  const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: NG3(100) }, (_, k) => ({ i: 'g3-' + k, g3: k }))];
+  await pool(items, 4, async ({ i, g3: k3 }) => {
+    const nsc = k3 !== undefined;
+    const seed = nsc ? g3Seed('V-S5', k3) : `${TAG}/V-S5/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S5', i);
     const rng = new Rng(seed + '/ops'); const asg = new Assignment(seed + '/asg');
     let fileNo = 0; const fp = (n) => join(c.dir, `${String(fileNo++).padStart(3, '0')}-${n}`);
     const ops = [];
     const run = async (args) => { const r = await sdd(args, { netlog: nl }); ops.push({ argv: args.map((a) => a.replace(c.dir, '<case>')), exit: r.code }); return r; };
     try {
-      const g = g1(seed); let model = g.model;
-      const st = { prompts: [], reports: [], sdd: null, sddHistory: [] };
+      const g = nsc ? g3(seed) : g1(seed); let model = g.model;
+      const st = { prompts: [], reports: [], sdd: null, sddHistory: [], contract: nsc ? g.contract : null, nscReruns: 0 };
       const load = async (bytes) => {
         const S = fp('schema.json'); wr(S, bytes);
         const I = fp('inv.jsonld'); const p = await run(['parse', S, '--out', I]); if (p.code) throw new Error('parse failed ' + p.stderr);
@@ -598,7 +671,7 @@ async function VS5(results) {
         if (r.code !== 0 || !existsSync(O)) { P.check(c, 'harness: accept succeeds on validated inputs', false, info); return; }
         const N_ = rj(O); const bytes = rd(O); accepts++;
         // expectations (R-S17, R-S18)
-        const hashes = itemHashes(st.inv); const slots = new Set(st.sk.slots.map((s) => s.key));
+        const hashes = nsc ? NS.itemHashes(st.contract) : itemHashes(st.inv); const slots = new Set(st.sk.slots.map((s) => s.key));
         const dmap = new Map(decisions.map((d) => [d.key, d.decision]));
         const nm = new Map((N_.mappings || []).map((m) => [m.key, m])); const open = new Set(N_.open || []); const retired = new Map((N_.retired || []).map((m) => [m.key, m]));
         const tlSame = prev ? prev.obj.environment.termListSha256 === TERMS_SHA : true;
@@ -611,11 +684,16 @@ async function VS5(results) {
           const pv = m.provenance || {}; const wantPv = { round: x.rep.round, batch: x.rep.batch, promptSha256: x.rep.promptSha256, proposalSha256: x.rep.proposalSha256, checkReportSha256: sha(rd(x.path)) };
           if (JSON.stringify(pv) !== JSON.stringify(wantPv)) res.push(`${k} provenance ${JSON.stringify(pv)} ≠ highest-round covering report ${JSON.stringify(wantPv)}`);
           const a = m.acceptance || {}; if (a.decision !== 'accepted' || a.by !== by || !AT_RE.test(a.at || '') || Date.parse(a.at) < t0 - 5000 || Date.parse(a.at) > t1 + 5000) res.push(`${k} acceptance ${JSON.stringify(a)}`);
-          if (m.source?.itemSha256 !== hashes.get(k)) res.push(`${k} source.itemSha256 ≠ R-S1 item hash`);
+          if (m.source?.itemSha256 !== hashes.get(k)) res.push(`${k} source.itemSha256 ≠ ${nsc ? 'R-S31' : 'R-S1'} item hash`);
           if (m.kind === 'attribute') { const want = [...new Set(ne[k] || [])].sort(); if (JSON.stringify(m.nullEquivalents) !== JSON.stringify(want)) res.push(`${k} nullEquivalents ${JSON.stringify(m.nullEquivalents)} ≠ ${JSON.stringify(want)}`); }
         }
         const prevAcc = new Map((prev?.obj.mappings || []).map((m) => [m.key, m]));
-        const carried = carriedV07(st.inv, prev?.obj, TERMS_SHA);
+        const carried = nsc ? (prev ? NS.carriedKeys(prev.obj, st.contract) : new Set()) : carriedV07(st.inv, prev?.obj, TERMS_SHA);
+        if (nsc) { // R-S33 and R-S24: the snapshot and source written afresh from the current inventory on every act
+          if (NS.jcs(N_.entities) !== NS.jcs(NS.entitiesOf(st.contract))) res.push('entities is not the current inventory\'s snapshot (R-S33)');
+          if (JSON.stringify(N_.source) !== JSON.stringify({ ...st.inv.source, inventorySha256: sha(rd(st.I)) })) res.push('source is not the current inventory\'s (R-S24)');
+          if (Object.keys(N_).at(-1) !== 'entities') res.push('entities is not the last member (R-S24)');
+        }
         for (const [k, pm] of prevAcc) {
           if (dmap.has(k)) continue;
           const m = nm.get(k);
@@ -647,8 +725,33 @@ async function VS5(results) {
         const r = await run(args); scan(c, r, []);
         P.check(c, 'refused accept: exit 1, its code, no SDD written (state unchanged)', r.code === 1 && stderrCode(r)?.code === want && !existsSync(O) ? true : `want ${want}; exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)}`, { command: r.argv, output: brief(r) });
       };
+      const doRerunNsc = async () => {
+        // The first rerun of G3 case k is of stratum k mod 8 (RERUN_STRATA), so every kind of edit is drawn at any scale
+        // (a forced draw the validator refuses is redrawn, up to 6 times).
+        const force = st.nscReruns++ === 0 ? RERUN_STRATA[k3 % RERUN_STRATA.length] : undefined;
+        let e, bytes, adm = false;
+        for (let t = 0; t < (force ? 6 : 1) && !adm; t++) {
+          e = rerunEdit(st.contract, rng.fork('edit' + fileNo + (t ? '/' + t : '')), force); bytes = nscSerialize(e.contract, rng.pick(['pretty', 'compact']));
+          adm = nscAdmitted(nscAssess(bytes)); if (!adm) P.extra.nscRerunEditsRefused = (P.extra.nscRerunEditsRefused || 0) + 1;
+        }
+        if (!adm) return doPrompt();
+        const S = fp('contract-edited.json'); wr(S, bytes); const D = fp('rerun');
+        const r = await run(['rerun', S, st.sdd.path, '--out-dir', D]); scan(c, r, existsSync(D) ? Object.values(dirFiles(D)) : []);
+        const info = { command: r.argv, output: brief(r), edit: e.what };
+        if (r.code !== 0) { P.check(c, 'harness: rerun succeeds on an edited G3 contract', false, info); return; }
+        const inv = rj(join(D, 'inventory.jsonld')), plan = rj(join(D, 'rerun-plan.jsonld'));
+        P.check(c, 'R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags): the plan equals the judge\'s', NS.planMatches(plan, NS.expectedPlan(st.sdd.obj, e.contract)), info);
+        P.extra.nscRerunEdits = P.extra.nscRerunEdits || {}; const ek = e.what.split(' ').slice(0, 2).join(' '); P.extra.nscRerunEdits[ek] = (P.extra.nscRerunEdits[ek] || 0) + 1;
+        const K = fp('sk.jsonld'); const k = await run(['skeleton', join(D, 'inventory.jsonld'), '--out', K]);
+        if (k.code) { P.check(c, 'harness: skeleton on the rerun inventory', false, { command: k.argv, output: brief(k) }); return; }
+        Object.assign(st, { S, I: join(D, 'inventory.jsonld'), K, inv, sk: rj(K), prompts: [], reports: [], contract: e.contract });
+        // A stratified rerun is always followed by C-S3, C-S4 and C-S6 with --previous, so that each stratum's carry
+        // (R-S17 R1 to R7) and R-S33's snapshot are judged at any scale.
+        if (force) { await doPrompt(); await doCheck('valid'); await doAccept(); P.extra.stratifiedAccepts = (P.extra.stratifiedAccepts || 0) + 1; }
+      };
       const doRerun = async () => {
         if (!st.sdd) return doPrompt();
+        if (nsc) return doRerunNsc();
         const e = editModel(model, rng.fork('edit' + fileNo)); const bytes = toBytes(render(e.model));
         if (validateAtlassian(JSON.parse(bytes)).length) throw new Error('edited schema invalid');
         const S = fp('schema-edited.json'); wr(S, bytes); const D = fp('rerun');
@@ -656,17 +759,16 @@ async function VS5(results) {
         const info = { command: r.argv, output: brief(r), edits: e.log };
         if (r.code !== 0) { P.check(c, 'harness: rerun succeeds on an edited G1 schema', false, info); return; }
         const inv = rj(join(D, 'inventory.jsonld')), plan = rj(join(D, 'rerun-plan.jsonld'));
-        // R-S17 plan for previously mapped keys
+        // R-S17 plan: the exact partition (registrar's N-3 ruling 3, 2026-12-06): unchanged = carried, changed = previously
+        // mapped and not carried, added = every current item absent from the previous active mappings (keys the previous
+        // SDD lists in `open` or `retired` included), removed = previously mapped and gone; each key once, lists sorted.
+        // Flags other than FL-KEY-SCHEME-CHANGED are not judged here.
         const h = itemHashes(inv); const res = []; const carriedPlan = carriedV07(inv, st.sdd.obj, TERMS_SHA);
-        for (const m of st.sdd.obj.mappings) {
-          const where = !h.has(m.key) ? 'removed' : carriedPlan.has(m.key) ? 'unchanged' : 'changed';
-          if (!(plan[where] || []).includes(m.key)) res.push(`${m.key} expected in ${where}`);
-        }
-        for (const k of h.keys()) if (!st.sdd.obj.mappings.some((m) => m.key === k) && !(st.sdd.obj.open || []).includes(k) && !(plan.added || []).includes(k)) res.push(`new ${k} not in added`);
-        for (const f of ['unchanged', 'changed', 'added', 'removed']) if (JSON.stringify(plan[f]) !== JSON.stringify([...(plan[f] || [])].sort())) res.push(`${f} not sorted`);
+        const part = NS.partition([...h.keys()], st.sdd.obj.mappings.map((m) => m.key), carriedPlan);
+        const pm = NS.planMatches(plan, part); if (pm !== true) res.push(pm);
         const prevId = st.sdd.obj.source.identification, curId = inv.source.identification;
         if (prevId !== curId && !(plan.flags || []).some((f) => f.code === 'FL-KEY-SCHEME-CHANGED')) res.push('identification switched without FL-KEY-SCHEME-CHANGED');
-        P.check(c, 'R-S17 (v0.7): rerun plan classifies previously mapped keys by what they depend on (sorted)', res.length ? res.slice(0, 5).join(' | ') : true, info);
+        P.check(c, 'R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted)', res.length ? res.slice(0, 5).join(' | ') : true, info);
         const K = fp('sk.jsonld'); const k = await run(['skeleton', join(D, 'inventory.jsonld'), '--out', K]);
         if (k.code) { P.check(c, 'harness: skeleton on the rerun inventory', false, { command: k.argv, output: brief(k) }); return; }
         model = e.model; Object.assign(st, { S, I: join(D, 'inventory.jsonld'), K, inv, sk: rj(K), prompts: [], reports: [] });
@@ -724,12 +826,16 @@ async function VS5(results) {
         let x = rng.next() * tot, op; for (const t of table) { x -= t[1]; if (x < 0) { op = t; break; } } op ||= table[0];
         if (k >= L - 3 && accepts === 0) op = table.find((t) => t[0] === (st.reports.some((r) => r.rep.status === 'validated') ? 'accept' : 'check-valid'));
         opCount[op[0]] = (opCount[op[0]] || 0) + 1;
-        const prevAccepted = JSON.stringify([...accepted()]);
+        const prevAccepted = JSON.stringify([...accepted()]), acc0 = accepts;
         await op[2]();
-        if (op[0] !== 'accept') P.check(c, 'the accepted set changes only at C-S6 steps', JSON.stringify([...accepted()]) === prevAccepted ? true : `changed during ${op[0]}`, {});
+        // An op that ran no C-S6 (a stratified G3 rerun runs one after C-S7; see doRerunNsc) leaves the accepted set alone.
+        if (op[0] !== 'accept' && accepts === acc0) P.check(c, 'the accepted set changes only at C-S6 steps', JSON.stringify([...accepted()]) === prevAccepted ? true : `changed during ${op[0]}`, {});
         verifyHistory(op[0]);
       }
       if (!accepts) { await doCheck('valid'); await doAccept(); }
+      // G3 (v0.8): a sequence that drew no C-S7 ends with one (its stratum, above), then C-S3, C-S4 and a C-S6 with
+      // --previous, so that every case checks R-S17's carry (R7, R-S31) and R-S33's snapshot after an edit.
+      if (nsc && st.sdd && st.nscReruns === 0) { await doRerunNsc(); P.extra.closingReruns = (P.extra.closingReruns || 0) + 1; }
       P.extra.sequenceLengths = P.extra.sequenceLengths || []; P.extra.sequenceLengths.push(ops.length);
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 500), { input: c.dir }); }
     finally { if (!c.ok) writeFileSync(join(c.dir, 'ops.json'), JSON.stringify(ops, null, 1)); finish(P, c); }
@@ -750,7 +856,10 @@ function VS6(results) {
   const P = new Prop('V-S6', 'Every CURIE in the recorded term list, permitted, of its field kind; recordClass and every non-null iceClass ICE-descended; every attribute mapping has an iceClass member and no valueProperty (v0.5); sddVersion 3 and absenceKinds with empty_array (v0.8); nullEquivalents sorted; no ISO-8601 date/time except acceptance.at and copied text. Every SDD of V-S5 (≥ 100).');
   const KIND = { recordClass: 'class', referentClass: 'class', iceClass: 'class', relation: 'object_property' };
   const DATE = /\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|T\d{2}:\d{2}/;
-  const EXEMPT = new Set(['at', 'by', 'rationale', 'name', 'key', 'owner', 'target', 'child', 'container', 'externalId', 'selector']);
+  // v0.8 (NSC input): `attribute`, `components` (keys), `contractId`, `sourceId` and `system` are also copied text, and so
+  // are the keys listed in `open` (an NSC key carries the contract's id, which may hold any text, R-S27).
+  const EXEMPT = new Set(['at', 'by', 'rationale', 'name', 'key', 'owner', 'target', 'child', 'container', 'externalId', 'selector', 'attribute', 'components', 'contractId', 'sourceId', 'system', 'open']);
+  let nscSdds = 0;
   for (const s of SDDS) {
     const c = P.begin(`${s.seed}:${basename(s.path)}`); const info = { input: s.path };
     const o = s.obj;
@@ -778,22 +887,189 @@ function VS6(results) {
     const dates = []; const walk = (v, k) => { if (typeof v === 'string') { if (!EXEMPT.has(k) && DATE.test(v)) dates.push(`${k}=${v}`); } else if (Array.isArray(v)) v.forEach((x) => walk(x, k)); else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walk(vv, kk); };
     walk(o, '');
     P.check(c, 'no ISO-8601 date/time value except acceptance.at and copied text (R-S9)', dates.length ? dates.slice(0, 5).join(' | ') : true, info);
+    if (o.source?.format === 'nsc/1.0') { // v0.8: R-S28's datatype, a fixed function of value.kind; R-S33's snapshot sorted by key
+      nscSdds++;
+      const dt = [...(o.mappings || []), ...(o.retired || [])].filter((m) => m.kind === 'attribute' && m.datatype !== NS.DATATYPE[m.source?.valueKind]).map((m) => `${m.key} ${m.source?.valueKind} → ${m.datatype}`);
+      P.check(c, 'NSC: every attribute mapping\'s datatype is R-S28\'s value for its valueKind (v0.8)', dt.length ? dt.slice(0, 5).join(' | ') : true, info);
+      const ks = (o.entities || []).map((e) => e.key);
+      P.check(c, 'NSC: entities present, sorted by key, last member (R-S24, R-S33, v0.8)', Array.isArray(o.entities) && JSON.stringify(ks) === JSON.stringify([...ks].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0))) && Object.keys(o).at(-1) === 'entities' ? true : JSON.stringify(ks).slice(0, 200), info);
+    }
     P.end(c);
   }
   P.notes.push('Copied text exempt from the date scan: members at, by, rationale, name, key, owner, target, child, container, externalId, selector (source names/keys, the acceptor name and the LLM rationale).');
   P.notes.push('datatype values (xsd:*) are not term-list CURIEs and are not checked against it; since v0.5 no artifact carries valueProperty, and its absence is checked.');
+  P.notes.push('v0.8: for SDDs from NSC input (G3 sequences of V-S5) the date scan also exempts attribute, components, contractId, sourceId and system (keys and text copied from the contract).');
+  P.extra.nscSdds = nscSdds;
   results['V-S6'] = P.json();
 }
 
 // =====================================================================================================
+// G3 helpers: an SDD of a contract with every slot accepted (correct proposals for every batch), and inventory hashes.
+// =====================================================================================================
+async function nscSddOf(dir, bytes, nl, seed) {
+  mkdirp(dir);
+  const ps = await parseSkel(dir, bytes, nl);
+  if (!ps.sk) return { ps, err: `parse/skeleton: ${brief(ps.k || ps.p).stderr}` };
+  const D = join(dir, 'p'); const r = await sdd(['prompt', ps.K, ps.I, '--out-dir', D], { netlog: nl });
+  if (r.code) return { ps, err: 'prompt: ' + r.stderr.slice(0, 200) };
+  const asg = new Assignment(seed + '/asg'), checked = [];
+  for (const f of promptFiles(D)) {
+    const PP = join(dir, f + '.paste.txt'), R = join(dir, f + '.report.jsonld'); wr(PP, toPaste(correctProposal(readFileSync(join(D, f), 'utf8'), asg)));
+    const ck = await sdd(['check', ps.K, join(D, f), PP, '--out', R], { netlog: nl });
+    if (ck.code) return { ps, err: `check ${f}: ${existsSync(R) ? JSON.stringify(rj(R).errors.slice(0, 3)) : ck.stderr.slice(0, 200)}` };
+    checked.push('--checked', R, PP);
+  }
+  const DF = join(dir, 'decisions.json'); wr(DF, JSON.stringify({ by: 'G3 Judge', decisions: ps.sk.slots.map((x) => ({ key: x.key, decision: 'accept' })), nullEquivalents: {} }));
+  const O = join(dir, 'sdd.jsonld'); const a = await sdd(['accept', ps.K, ps.I, DF, ...checked, '--out', O], { netlog: nl });
+  if (a.code) return { ps, err: 'accept: ' + a.stderr.slice(0, 200) };
+  return { ps, sddPath: O, sdd: rj(O) };
+}
+const invHashes = (inv) => new Map([...(inv.objectTypes || []), ...(inv.attributes || [])].map((x) => [x.key, x.itemSha256]));
+const mapDiff = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter((k) => a.get(k) !== b.get(k)).sort();
+
+// =====================================================================================================
+// V-S7: item-hash invariance (v0.8)
+// =====================================================================================================
+async function VS7(results) {
+  const P = new Prop('V-S7', 'G3, n ≥ 200, each contract also (a) re-serialized with members reordered at every level, (b) changed only in evidence, provenance.generatedAt, an artifact\'s name or sha256, or discoveryStatus, (c) changed in exactly one projected member of one element (owner included), (d) with members of its nsc-gen extension replaced by values of other JSON types (digest recomputed). (a), (b), (d) change no item hash and C-S7 against an SDD of the original marks every key unchanged; (c) changes exactly that element\'s item hash (R-S31); every (d) contract is admitted and C-S1, C-S2, C-S3 exit 0, every replaced member listed in FL-EXTENSION-IGNORED (R-S30).');
+  const nl = netlogFor('V-S7'); const tally = { origin: {}, b: {}, c: {}, d: {}, cRedraws: 0, bRedraws: 0 };
+  const jsCmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+  await pool(Array.from({ length: NG3(200) }, (_, i) => i), 4, async (i) => {
+    const seed = `${TAG}/G3/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S7', i);
+    try {
+      const g = g3(seed), ct = g.contract, rng = new Rng(seed + '/v7'); tally.origin[g.origin] = (tally.origin[g.origin] || 0) + 1;
+      const base = await nscSddOf(join(c.dir, 'orig'), g.bytes, nl, seed);
+      if (!base.sdd) { P.check(c, 'harness: an SDD of the original (every slot accepted)', base.err, { input: c.dir }); return; }
+      const H0 = invHashes(base.ps.inv), keys = [...H0.keys()].sort(jsCmp);
+      P.check(c, 'the original\'s item hashes equal R-S31 recomputed by the judge (extra)', mapDiff(H0, NS.itemHashes(ct)).length ? `differ: ${mapDiff(H0, NS.itemHashes(ct)).join(', ')}` : true, { input: c.dir });
+      const variant = async (tag, contract, bytes) => {
+        const S = join(c.dir, `${tag}.contract.json`); wr(S, bytes);
+        const rep = nscAssess(bytes); const adm = nscAdmitted(rep);
+        const r = await sdd(['parse', S], { netlog: nl }); const info = { input: S, command: r.argv, output: brief(r) };
+        if (r.code !== 0) return { adm, info, r };
+        const inv = JSON.parse(r.stdout.toString('utf8')); const I = S + '.inv.jsonld'; wr(I, r.stdout);
+        const D = join(c.dir, `${tag}.rerun`); const rr = await sdd(['rerun', S, base.sddPath, '--out-dir', D], { netlog: nl });
+        const plan = rr.code === 0 ? rj(join(D, 'rerun-plan.jsonld')) : null;
+        return { adm, info, r, inv, I, H: invHashes(inv), plan, rr, oracle: NS.expectedPlan(base.sdd, contract) };
+      };
+      const unchangedAll = (v) => v.plan ? (JSON.stringify([v.plan.unchanged, v.plan.changed, v.plan.added, v.plan.removed, v.plan.flags]) === JSON.stringify([keys, [], [], [], []]) ? true : `plan unchanged ${v.plan.unchanged.length}/${keys.length}, changed ${JSON.stringify(v.plan.changed)}, added ${JSON.stringify(v.plan.added)}, removed ${JSON.stringify(v.plan.removed)}, flags ${JSON.stringify(v.plan.flags).slice(0, 200)}`) : `rerun exit ${v.rr?.code}: ${v.rr?.stderr.slice(0, 200)}`;
+      const invariant = async (label, contract, bytes) => {
+        const v = await variant(label[0], contract, bytes);
+        P.check(c, `harness: every (${label[0]}) contract is admitted`, v.adm ? true : 'not admitted', v.info);
+        if (!v.inv) { P.check(c, `(${label[0]}) C-S1 exits 0`, false, v.info); return v; }
+        const d = mapDiff(v.H, H0); P.check(c, `(${label[0]}) no item hash changes (R-S31)`, d.length ? `${label.slice(2)}: changed ${d.join(', ')}` : true, v.info);
+        P.check(c, `(${label[0]}) C-S7 against an SDD of the original marks every key unchanged`, unchangedAll(v), { command: v.rr?.argv });
+        if (v.plan) P.check(c, `(${label[0]}) the plan equals the judge's R-S17 plan (extra)`, NS.planMatches(v.plan, v.oracle), { command: v.rr.argv });
+        return v;
+      };
+      // (a) members reordered at every level
+      await invariant('a members reordered', ct, nscSerialize(reorder(ct, rng.fork('a')), rng.pick(['pretty', 'compact'])));
+      // (b) a change outside the projection
+      let b = null; for (let k = 0; k < 6 && !b; k++) b = nonProjected(ct, rng.fork('b' + k)); if (!b) tally.bRedraws++;
+      if (b) { tally.b[b.what] = (tally.b[b.what] || 0) + 1; await invariant('b ' + b.what, b.contract, nscSerialize(b.contract, 'pretty')); }
+      // (c) exactly one projected member of one element
+      let cv = null;
+      // Every fourth case prefers moving an attribute to another entity (owner), so moves are drawn at any scale.
+      for (let k = 0; k < 12 && !cv; k++) { const x = oneProjected(ct, rng.fork('c' + k), i % 4 === 0 ? 'owner' : undefined); if (x && nscAdmitted(nscAssess(nscSerialize(x.contract, 'pretty')))) cv = x; else tally.cRedraws++; }
+      if (!cv) P.check(c, 'harness: an admitted (c) variant within 12 draws', false, { input: c.dir });
+      else {
+        tally.c[cv.what] = (tally.c[cv.what] || 0) + 1;
+        const v = await variant('c', cv.contract, nscSerialize(cv.contract, 'pretty'));
+        if (!v.inv) P.check(c, '(c) C-S1 exits 0', false, v.info);
+        else {
+          const d = mapDiff(v.H, H0);
+          P.check(c, '(c) one projected member changed: exactly that element\'s item hash changes (R-S31)', JSON.stringify(d) === JSON.stringify([cv.key]) ? true : `${cv.what} on ${cv.key}: hashes changed for ${JSON.stringify(d)}`, v.info);
+          if (v.plan) P.check(c, '(c) the plan equals the judge\'s R-S17 plan (extra)', NS.planMatches(v.plan, v.oracle), { command: v.rr.argv, what: cv.what });
+          else P.check(c, '(c) C-S7 exits 0 (extra)', `exit ${v.rr?.code}: ${v.rr?.stderr.slice(0, 200)}`, v.info);
+        }
+      }
+      // (d) extension members of other JSON types
+      const dv = extensionTypes(ct, rng.fork('d')); for (const p of dv.replaced) tally.d[p] = (tally.d[p] || 0) + 1;
+      const vd = await invariant('d extension members of other types', dv.contract, nscSerialize(dv.contract, rng.pick(['pretty', 'jcs'])));
+      P.check(c, '(d) every (d) contract is admitted (R-S25)', vd.adm ? true : 'not admitted', vd.info);
+      if (vd.inv) {
+        const ign = vd.inv.flags.filter((f) => f.code === 'FL-EXTENSION-IGNORED').flatMap((f) => f.paths);
+        P.check(c, '(d) every replaced member listed in FL-EXTENSION-IGNORED (R-S30)', dv.replaced.every((p) => ign.includes(p)) ? true : `replaced ${JSON.stringify(dv.replaced)}, listed ${JSON.stringify(ign)}`, vd.info);
+        const ext = ['FL-OMITTED', 'FL-MULTILINE', 'FL-SAMPLED', 'FL-EXTENSION-IGNORED'];
+        P.check(c, '(d) the extension flags equal the judge\'s R-S30 reading (extra)', JSON.stringify(vd.inv.flags.filter((f) => ext.includes(f.code))) === JSON.stringify(NS.extensionFlags(dv.contract)) ? true : `got ${JSON.stringify(vd.inv.flags.filter((f) => ext.includes(f.code))).slice(0, 300)} want ${JSON.stringify(NS.extensionFlags(dv.contract)).slice(0, 300)}`, vd.info);
+        const k = await sdd(['skeleton', vd.I, '--out', vd.I + '.sk.jsonld'], { netlog: nl });
+        P.check(c, '(d) C-S2 exits 0', k.code === 0 ? true : brief(k).stderr, { command: k.argv });
+        if (k.code === 0) { const pr = await sdd(['prompt', vd.I + '.sk.jsonld', vd.I, '--out-dir', join(c.dir, 'd.prompts')], { netlog: nl }); P.check(c, '(d) C-S3 exits 0', pr.code === 0 ? true : brief(pr).stderr, { command: pr.argv }); }
+      }
+    } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 500), { input: c.dir }); }
+    finally { finish(P, c); }
+  });
+  P.extra = { ...P.extra, ...tally };
+  P.notes.push('Corpus: the G3 contracts `<run-tag>/G3/<i>` (shared with V-S8). (b) picks one of generatedAt, evidence (added or replaced on one attribute), an artifact\'s name or sha256, a discoveryStatus (entity, attribute or collection). (c) picks an element and one of its projected members (entity: name, description, a collection\'s locator expression; attribute: name, description, locator expression, sourceType, sourceId, value.cardinality, absence, normalization, constraints, or its owner by moving it to another entity); a draw that is not applicable or that the validator does not admit is redrawn. (d) replaces 1–3 of the members R-S30 reads (omitted, multiline, sampling, sampling.applied), adding the extension when absent; members R-S30 does not read (cismVersion, recordNode, …) are not replaced, since R-S30 lists only members it reads.');
+  netguardClause(P, 'V-S7');
+  results['V-S7'] = P.json();
+}
+
+// =====================================================================================================
+// V-S8: findings kept (v0.8)
+// =====================================================================================================
+async function VS8(results) {
+  const P = new Prop('V-S8', 'Every admitted NSC in G3: every validator diagnostic of class readiness or advisory appears as exactly one FL-NSC-FINDING with its nscCode, class, path and message, and no other FL-NSC-FINDING exists; source.readiness equals the report\'s readiness.status (R-S25, R-S30).');
+  const nl = netlogFor('V-S8'); const codes = {}; let refusedDraws = 0;
+  const four = (x) => JSON.stringify([x.nscCode ?? x.code, x.class, x.path, x.message]);
+  await pool(Array.from({ length: NG3(200) }, (_, i) => i), 6, async (i) => {
+    const seed = `${TAG}/G3/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S8', i);
+    try {
+      const g = g3(seed), S = join(c.dir, 'contract.json'); wr(S, g.bytes);
+      const rep = nscAssess(g.bytes);
+      const r = await sdd(['parse', S], { netlog: nl }); const info = { input: S, command: r.argv, output: brief(r) };
+      if (r.code !== 0) { P.check(c, 'C-S1 exits 0 on an admitted contract', false, info); return; }
+      const inv = JSON.parse(r.stdout.toString('utf8'));
+      const want = rep.diagnostics.filter((d) => d.class === 'readiness' || d.class === 'advisory'); for (const d of want) codes[d.code] = (codes[d.code] || 0) + 1;
+      const got = inv.flags.filter((f) => f.code === 'FL-NSC-FINDING');
+      P.check(c, 'every readiness/advisory diagnostic appears as exactly one FL-NSC-FINDING (nscCode, class, path, message), and no other', JSON.stringify(got.map(four).sort()) === JSON.stringify(want.map(four).sort()) ? true : `got ${JSON.stringify(got.map(four)).slice(0, 300)} want ${JSON.stringify(want.map(four)).slice(0, 300)}`, info);
+      P.check(c, 'source.readiness equals the report\'s readiness.status', inv.source?.readiness === rep.readiness.status ? true : `${inv.source?.readiness} vs ${rep.readiness.status}`, info);
+      P.check(c, 'FL-NSC-FINDING keys (the deepest slot containing path) and R-S19 order (extra)', JSON.stringify(got) === JSON.stringify(NS.expectedFindings(rep, g.contract).sort(NS.flagOrder)) ? true : 'differs from the judge\'s R-S30 findings', info);
+      // Draws the validator refused (extra; not in V-S8's scope): C-S1 writes E-SRC-NSC-INVALID per R-S25.
+      for (const [k, x] of g.refused.entries()) {
+        const S2 = join(c.dir, `refused-${k}.json`); wr(S2, x.bytes); const r2 = await sdd(['parse', S2], { netlog: nl }); refusedDraws++;
+        let ok = r2.code === 1; let detail = `exit ${r2.code}`;
+        if (ok) { const o = JSON.parse(r2.stdout.toString('utf8')); ok = JSON.stringify(o.errors) === JSON.stringify(NS.expectedErrors(x.report)) && o.objectTypes.length === 0 && o.attributes.length === 0; detail = JSON.stringify(o.errors).slice(0, 300); }
+        P.check(c, 'refused G3 draws: C-S1 exits 1 with one E-SRC-NSC-INVALID per validity/fault diagnostic, no slots (R-S25, extra)', ok ? true : detail, { input: S2, command: r2.argv });
+      }
+    } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 500), { input: c.dir }); }
+    finally { finish(P, c); }
+  });
+  P.extra = { diagnosticsByCode: codes, refusedDrawsParsed: refusedDraws };
+  netguardClause(P, 'V-S8');
+  results['V-S8'] = P.json();
+}
+
+// G3 composition (recorded with every run): origin, attempts, admission, value kinds, slot kinds.
+function g3Composition(n) {
+  const comp = { contracts: n, origin: {}, attempts: {}, admitted: {}, refusalCodes: {}, valueKinds: {}, slotKinds: {}, readiness: {}, noArtifact: 0, twoArtifacts: 0, noRecordedDigest: 0, withExtension: 0, entities: {}, collectionsPerEntity: {} };
+  for (let i = 0; i < n; i++) {
+    const g = g3(`${TAG}/G3/${i}`), ct = g.contract; comp.origin[g.origin] = (comp.origin[g.origin] || 0) + 1;
+    for (const t of g.attempts) { comp.attempts[t.origin] = (comp.attempts[t.origin] || 0) + 1; if (t.admitted) comp.admitted[t.origin] = (comp.admitted[t.origin] || 0) + 1; for (const x of t.codes) comp.refusalCodes[x] = (comp.refusalCodes[x] || 0) + 1; }
+    for (const s of NS.slotsOf(ct)) { comp.slotKinds[s.kind] = (comp.slotKinds[s.kind] || 0) + 1; if (s.kind === 'attribute') comp.valueKinds[s.valueKind] = (comp.valueKinds[s.valueKind] || 0) + 1; }
+    comp.readiness[g.report.readiness.status] = (comp.readiness[g.report.readiness.status] || 0) + 1;
+    if (!ct.source.artifacts?.length) comp.noArtifact++; if (ct.source.artifacts?.length === 2) comp.twoArtifacts++;
+    if (!('contractSha256' in ct.provenance)) comp.noRecordedDigest++; if (ct.extensions?.['nsc-gen:generation']) comp.withExtension++;
+    comp.entities[ct.entities.length] = (comp.entities[ct.entities.length] || 0) + 1;
+    for (const e of ct.entities) { const k = ct.collections.filter((x) => x.entity === e.id).length; comp.collectionsPerEntity[k] = (comp.collectionsPerEntity[k] || 0) + 1; }
+  }
+  return comp;
+}
+
+// =====================================================================================================
 const results = {}; const t0 = Date.now();
-const env = { node: process.version, os: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model, cpuCount: cpus().length, memoryBytes: totalmem(), chromium: null, jobs: Number(arg('--jobs', String(Math.max(2, cpus().length)))), scale: SCALE, runTag: TAG, workDir: WORK, startedAt: new Date().toISOString(), termsSha256: TERMS_SHA, cliSha256: sha(rd(join(ROOT, 'src/cli/sdd.mjs'))) };
+const env = { node: process.version, os: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model, cpuCount: cpus().length, memoryBytes: totalmem(), chromium: null, jobs: Number(arg('--jobs', String(Math.max(2, cpus().length)))), scale: SCALE, runTag: TAG, workDir: WORK, startedAt: new Date().toISOString(), termsSha256: TERMS_SHA, cliSha256: sha(rd(join(ROOT, 'src/cli/sdd.mjs'))), impl: process.env.SDD_IMPL || 'src/cli/sdd.mjs' };
 log(`OS-3 property run ${TAG}, work dir ${WORK}`);
+if (G3F > 0) env.g3 = g3Composition(NG3(200));
 for (const [id, fn] of [['V-S1', VS1], ['V-S2', VS2], ['V-S3', VS3], ['V-S4', VS4], ['V-S5', VS5]]) {
   if (!ONLY.includes(id) && !(id === 'V-S5' && ONLY.includes('V-S6'))) continue;
   log(`${id} start`); await fn(results, env); const r = results[id]; log(`${id}: n=${r.n} pass=${r.pass} fail=${r.fail} (${Math.round(r.ms / 1000)} s)`);
 }
 if (ONLY.includes('V-S6')) { VS6(results); const r = results['V-S6']; log(`V-S6: n=${r.n} pass=${r.pass} fail=${r.fail}`); }
+for (const [id, fn] of [['V-S7', VS7], ['V-S8', VS8]]) {
+  if (!ONLY.includes(id) || G3F <= 0) continue;
+  log(`${id} start`); await fn(results, env); const r = results[id]; log(`${id}: n=${r.n} pass=${r.pass} fail=${r.fail} (${Math.round(r.ms / 1000)} s)`);
+}
 env.finishedAt = new Date().toISOString(); env.totalMs = Date.now() - t0; env.cliCalls = stats.calls; env.cliMsSum = Math.round(stats.ms);
 const out = arg('--out');
 const doc = { harness: 'OS-3 (harness/props/v-s.mjs)', spec: 'spec/sdd-service.md §7', environment: env, properties: results };

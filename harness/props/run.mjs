@@ -5,7 +5,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const CLI = join(ROOT, 'src/cli/sdd.mjs');
+// SDD_IMPL names another CLI (a mutant for the judge's self-test, as tools/run-witnesses.mjs --impl); default the product's.
+export const CLI = process.env.SDD_IMPL || join(ROOT, 'src/cli/sdd.mjs');
 const GUARD = pathToFileURL(join(ROOT, 'harness/netguard.mjs')).href;
 
 let limit = 4, active = 0; const queue = [];

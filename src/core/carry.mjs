@@ -7,18 +7,23 @@
 //   R3  a reference or containment: neither type it connects is reopened;
 //   R4  an attribute: its owning type is not reopened;
 //   R6  it still passes the term, kind and category checks (R-S7, R-S5) and, for a relation, the domain/range check
-//       (R-S8) against the referent classes of the types it connects, as carried.
+//       (R-S8) against the referent classes of the types it connects, as carried;
+//   R7  NSC input (v0.8, R-S32): the previous SDD's source.contractId is the current contract's (a different
+//       contractId carries nothing, as a term-list change).
 // A type is reopened when it was accepted in the previous SDD and is not carried by R1, R2 or R6. R3 and R4 follow
 // only from a type reopened in this rerun; they do not propagate further. (R5, a change of input format, is the
-// refusal of a previous SDD from another source format: nothing is carried across it.)
+// refusal of a previous SDD from another source format: nothing is carried across it.) For NSC input the item hash
+// compared by R1 is R-S31's, recorded in the Inventory entry (core/nsc); an entity's identity and display are not part
+// of it (R-S33).
 
 import { NO_RELATION } from './terms.mjs';
-import { itemSha256 } from './canonical.mjs';
+import { itemSha256, NSC_FORMAT } from './canonical.mjs';
 
 /** The previous mappings this rerun carries, by key, for the given slots. Empty when there is no previous SDD. */
 export function carriedMappings({ slots, inventory, previous, terms }) {
   const carried = new Map();
   if (!previous || previous.environment.termListSha256 !== terms.termsSha256) return carried; // R2
+  if (inventory.source.format === NSC_FORMAT && previous.source.contractId !== inventory.source.contractId) return carried; // R7
   const prev = new Map(previous.mappings.map((m) => [m.key, m]));
 
   // R1: same kind and item.
@@ -70,8 +75,14 @@ export function carriedMappings({ slots, inventory, previous, terms }) {
   return carried;
 }
 
-/** C-S6 `source` of a mapping, with the R-S1 item hash of the inventory entry a slot was built from (containment: its FL-CONTAINMENT entry). */
+/**
+ * C-S6 `source` of a mapping, with the item hash of the inventory entry a slot was built from. Jira input: the R-S1
+ * item hash (containment: of its FL-CONTAINMENT entry). NSC input (R-S24): type {name, itemSha256}; attribute and
+ * reference {owner, name, valueKind, sourceId, itemSha256}, a reference's adding `target` before `itemSha256`;
+ * containment {attribute, child, container, itemSha256}; each `itemSha256` R-S31's, as the Inventory records it.
+ */
 export function sourceOf(slot, inventory) {
+  if (inventory.source.format === NSC_FORMAT) return nscSourceOf(slot, inventory);
   if (slot.kind === 'type') {
     const t = inventory.objectTypes.find((x) => x.key === slot.key);
     return { source: { name: t.name, externalId: t.externalId, itemSha256: itemSha256(t) } };
@@ -85,4 +96,19 @@ export function sourceOf(slot, inventory) {
   if (slot.kind === 'reference') source.target = a.target;
   source.itemSha256 = itemSha256(a);
   return { source, jiraType: a.type };
+}
+
+function nscSourceOf(slot, inventory) {
+  if (slot.kind === 'type') {
+    const t = inventory.objectTypes.find((x) => x.key === slot.key);
+    return { source: { name: t.name, itemSha256: t.itemSha256 } };
+  }
+  const a = inventory.attributes.find((x) => x.key === slot.key);
+  if (slot.kind === 'containment') {
+    return { source: { attribute: a.key, child: a.child, container: a.container, itemSha256: a.itemSha256 } };
+  }
+  const source = { owner: a.owner, name: a.name, valueKind: a.valueKind, sourceId: a.sourceId };
+  if (slot.kind === 'reference') source.target = a.target;
+  source.itemSha256 = a.itemSha256;
+  return { source, valueKind: a.valueKind };
 }

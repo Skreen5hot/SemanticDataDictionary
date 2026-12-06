@@ -159,6 +159,22 @@ for t, p, fn, what in [
     ('CheckReport', NREP, lambda d: d.update({'status': 'accepted'}), 'NSC report status accepted (R-S14)'),
 ]: mut(t, p, fn, what)
 
+# N-3 (C-S6 and C-S7 on NSC input): the plans with FL-SOURCE-CHANGED and FL-IDENTITY-CHANGED, and the entities snapshot.
+NPLAN_EXT = 'fixtures/witnesses/nsc/rerun-plan-extract.jsonld'
+for t, p, fn, what in [
+    ('RerunPlan', NPLAN_ID, lambda d: d['flags'][0]['previous'].pop('identity'), 'FL-IDENTITY-CHANGED previous without identity (R-S33: each {identity, display})'),
+    ('RerunPlan', NPLAN_ID, lambda d: d['flags'][0]['current'].update({'name': 'row'}), 'FL-IDENTITY-CHANGED current with an extra member (R-S33)'),
+    ('RerunPlan', NPLAN_SRC, lambda d: d['flags'][0].update({'previous': 42}), 'FL-SOURCE-CHANGED previous not a contractId (R-S32)'),
+    ('RerunPlan', NPLAN_SRC, lambda d: d['flags'][0].update({'current': 'not a stable id'}), 'FL-SOURCE-CHANGED current off the stableId pattern (R-S27, R-S32)'),
+    ('RerunPlan', NPLAN_EXT, lambda d: d['unchanged'].append('att #/x'), 'NSC plan key off the stableId pattern (R-S27)'),
+    ('SemanticDataDictionary', NSDD, lambda d: d['entities'][0].update({'display': 'att:#/Team%20Name'}), 'entities display neither the contract object nor null (R-S33)'),
+    ('SemanticDataDictionary', NSDD, lambda d: d['entities'][0].update({'key': 'ent #'}), 'entities key off the stableId pattern (R-S27, R-S33)'),
+    ('SemanticDataDictionary', NSDD, lambda d: d['entities'].append(copy.deepcopy(d['entities'][0])), 'entities with one entity twice (R-S33: one per entity)'),
+]: mut(t, p, fn, what)
+# The shape C-S6's --previous merge writes for NSC input (R-S17): a mapping moved to `retired` with its record is valid.
+retired_nsc = J(NSDD); retired_nsc['retired'] = [retired_nsc['mappings'].pop(1)]
+ok(not list(VAL['SemanticDataDictionary'].iter_errors(retired_nsc)), 'an NSC SDD with a retired mapping (R-S17 merge) rejected by sdd-v3')
+
 # R-S30 (N-2 ruling, W-CS1-Δ24): the FL-EXTENSION-IGNORED of nsc/inventory-bad-sampling.jsonld keeps its shape.
 NBS = 'fixtures/witnesses/nsc/inventory-bad-sampling.jsonld'
 ign = lambda d: next(f for f in d['flags'] if f['code'] == 'FL-EXTENSION-IGNORED')
@@ -217,6 +233,7 @@ for fn, what in [
 ]:
     d = copy.deepcopy(base); fn(d); ok(not shacl(d), f'SHACL: corruption conforms: {what}')
 nbase = J(NSDD); nbase2 = J(NSDD2)
+ok(shacl(retired_nsc), 'SHACL: an NSC SDD with a retired mapping (R-S17 merge) does not conform')
 for b, fn, what in [
     (nbase, lambda d: d.pop('entities'), 'NSC SDD without entities (R-S33)'),
     (nbase, lambda d: d.update({'source': copy.deepcopy(jira_source)}), 'NSC SDD with a Jira source (R-S24)'),

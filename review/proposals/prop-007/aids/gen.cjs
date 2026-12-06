@@ -1,6 +1,7 @@
 // prop-007 reference generator (spec v0.8, SDD v2.0, step N-2): prop-005's generator, which shares no code with
 // src/core, extended by (a) the v0.8 format for every artifact (context sdd-v2.jsonld, the Skeleton's source (R-S34),
-// sddVersion 3 and absenceKinds with empty_array), (b) an NSC reader written from the spec text (R-S25 to R-S33),
+// sddVersion 3 and absenceKinds with empty_array), (b) an NSC reader written from the spec text (R-S25 to R-S33;
+// N-3: R-S33's ruling that identities are compared only under one contractId, W-CS7-Δ16),
 // using the vendored NSC validator for admission and its JCS canonicalizer for item hashes, never src/core/nsc.mjs,
 // (c) the hand-written contract fixtures of SDD-service §11 *Pending issue*, each checked by the vendored validator,
 // and (d) the v0.8 witnesses under fixtures/witnesses/nsc/. With --v7 it reproduces every v0.7 witness byte for byte
@@ -463,7 +464,9 @@ function rerun(newInv, newInvS, prevSddS) {
     const keys = [...new Set([...Object.keys(p), ...Object.keys(cur)])].sort();
     const flags = [];
     if (prev.source.contractId !== newInv.source.contractId) flags.push({ code: 'FL-SOURCE-CHANGED', key: null, previous: prev.source.contractId, current: newInv.source.contractId });
-    for (const was of prev.entities || []) {
+    // R-S33 (N-3 ruling): identities are compared only within one source; across a change of contractId the keys name
+    // another source's entities (R-S27), and FL-SOURCE-CHANGED is the only source flag.
+    for (const was of prev.source.contractId === newInv.source.contractId ? prev.entities || [] : []) {
       const now = newInv.objectTypes.find((e) => e.key === was.key); if (!now) continue;
       const a = { identity: was.identity, display: was.display }, b = { identity: now.identity, display: now.display };
       if (JCS(a) !== JCS(b)) flags.push({ code: 'FL-IDENTITY-CHANGED', key: was.key, previous: a, current: b });
@@ -623,6 +626,9 @@ if (V8) {
   // change is provisional -> observation, with the algorithm 'observation' requires; nothing outside identity changes.
   const direct = clone(teams); direct.entities[0].identity = { strategy: 'observation', components: direct.entities[0].identity.components, algorithm: 'sha256' };
   const directS = contract('teams-identity-only.contract.json', ser(redigest(direct)), true);
+  // W-CS7-Δ16 (N-3 ruling): W-CS7-Δ8's contract with W-CS7-Δ12's identity change as well.
+  const otherId = clone(JSON.parse(otherS)); otherId.entities[0].identity = { strategy: 'observation', components: otherId.entities[0].identity.components, algorithm: 'sha256' };
+  contract('teams-v2-other-source-identity.contract.json', ser(redigest(otherId)), true);
   const noArt = clone(teams); delete noArt.source.artifacts; for (const col of noArt.collections) delete col.artifact;
   const noArtS = contract('no-artifacts.contract.json', ser(redigest(noArt)), true);
   const noDig = clone(teams); delete noDig.provenance.contractSha256; delete noDig.provenance.generatorVersion;
@@ -721,6 +727,8 @@ if (V8) {
   if (extract7.unchanged.length !== 5 || extract7.changed.length || extract7.flags.length) throw new Error('W-CS7-Δ7: ' + JSON.stringify(extract7));
   const src8 = JSON.parse(rr('teams-v2-other-source.contract.json', 'rerun-plan-source.jsonld', tSdd)); // W-CS7-Δ8
   if (src8.unchanged.length || src8.changed.length !== 5 || src8.flags.length !== 1) throw new Error('W-CS7-Δ8');
+  const src16 = JSON.parse(rr('teams-v2-other-source-identity.contract.json', 'rerun-plan-source-identity.jsonld', tSdd)); // W-CS7-Δ16
+  if (src16.unchanged.length || src16.changed.length !== 5 || src16.flags.length !== 1 || src16.flags[0].code !== 'FL-SOURCE-CHANGED' || JCS(src16.flags) !== JCS(src8.flags)) throw new Error('W-CS7-Δ16: ' + JSON.stringify(src16.flags));
   const ro = JSON.parse(rr('teams-reordered.contract.json', 'rerun-plan-reordered.jsonld', tSdd)); // W-CS7-Δ11
   if (ro.unchanged.length !== 5 || ro.flags.length) throw new Error('W-CS7-Δ11');
   const dk = JSON.parse(rr('teams-identity-only.contract.json', 'rerun-plan-identity.jsonld', tSdd)); // W-CS7-Δ12

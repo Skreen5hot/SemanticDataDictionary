@@ -7,6 +7,8 @@ import { NSCValidator } from '../../vendor/nsc/src/nsc-validator.mjs';
 import { canonicalize } from '../../vendor/nsc/src/jcs.mjs';
 
 export const sha = (b) => createHash('sha256').update(b).digest('hex');
+// NSC's own contract digest (provenance.contractSha256), for judges that construct a changed contract.
+export const contractDigest = (c) => NSCValidator.hash(c);
 
 // R-S25: the validator is given the original bytes as read, with maxLevel 2.
 export const assess = (bytes) => NSCValidator.validate(new Uint8Array(bytes), { maxLevel: 2 });
@@ -110,16 +112,15 @@ export const STABLE_ID = /^[A-Za-z][A-Za-z0-9+.-]*:[^\s]+$/;
 // Each member is read only when it has the stated type; a member or entry ignored for its type, or a multiline entry
 // whose node names no attribute slot, is listed by its JSON Pointer in one FL-EXTENSION-IGNORED. A present
 // sampling.applied that is not a boolean is listed; a missing or false one gives neither a flag nor a listing.
-// Returns the flags (FL-OMITTED, FL-MULTILINE, FL-SAMPLED, FL-EXTENSION-IGNORED) in R-S19 order, or null when the
-// extension is present but not an object (the spec says only that it is then not read; whether it is listed is not
-// stated, so the judge does not decide that case).
+// Returns the flags (FL-OMITTED, FL-MULTILINE, FL-SAMPLED, FL-EXTENSION-IGNORED) in R-S19 order. An extension that is
+// present but not an object is not read and is listed as `/extensions/nsc-gen:generation` (R-S30, N-2 ruling).
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const multilineKey = (node) => 'att:' + [...node].map((ch) => (/\s/.test(ch) ? [...Buffer.from(ch, 'utf8')].map((b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('') : ch)).join('');
 export function extensionFlags(contract) {
   const P = '/extensions/nsc-gen:generation', out = [], ignored = [];
   const ext = contract.extensions?.['nsc-gen:generation'];
   if (ext === undefined) return [];
-  if (!isObj(ext)) return null;
+  if (!isObj(ext)) return [{ code: 'FL-EXTENSION-IGNORED', key: null, paths: [P] }];
   const attrKeys = new Set(slotsOf(contract).filter((s) => s.kind === 'attribute').map((s) => s.key));
   if (ext.omitted !== undefined) {
     if (!Array.isArray(ext.omitted)) ignored.push(P + '/omitted');
@@ -148,4 +149,108 @@ export function extensionFlags(contract) {
   }
   if (ignored.length) out.push({ code: 'FL-EXTENSION-IGNORED', key: null, paths: ignored.sort(jsOrder) });
   return out.sort(flagOrder);
+}
+
+// ---------------- N-3: C-S6 and C-S7 on NSC input (R-S17, R-S24, R-S31 to R-S33) ----------------
+// The bundled term list (S-S3), read here for R-S17's R6 (R-S5, R-S7, R-S8 on a carried mapping).
+import { readFileSync } from 'node:fs';
+const TERM_LIST = JSON.parse(readFileSync(new URL('../../ontology/term-list.json', import.meta.url), 'utf8'));
+export const TERMS_SHA256 = TERM_LIST.terms_sha256;
+const TERM = new Map(TERM_LIST.terms.map((t) => [t.curie, t]));
+const curieOf = (iri) => { for (const [p, base] of Object.entries(TERM_LIST.prefixes)) if (iri.startsWith(base)) return `${p}:${iri.slice(base.length)}`; return iri; };
+const ancMemo = new Map();
+function ancestors(c) {
+  if (ancMemo.has(c)) return ancMemo.get(c);
+  const out = new Set(); ancMemo.set(c, out);
+  for (const s of TERM.get(c)?.superclasses || []) { const x = curieOf(s); out.add(x); for (const y of ancestors(x)) out.add(y); }
+  return out;
+}
+const isOrDescends = (c, d) => c === d || ancestors(c).has(d);
+const ICE = 'cco:ont00000958';
+const termOk = (c, kind) => { const t = TERM.get(c); return Boolean(t && t.permitted && t.kind === kind); };
+// R-S6/R-S7/R-S5 on a mapping's own fields (R6, first half).
+function ownTermsPass(m) {
+  if (m.kind === 'type') return termOk(m.recordClass, 'class') && isOrDescends(m.recordClass, ICE) && termOk(m.referentClass, 'class');
+  if (m.kind === 'attribute') return m.iceClass === null || (termOk(m.iceClass, 'class') && isOrDescends(m.iceClass, ICE));
+  if (m.relation === 'sdd:NoRelation') return m.kind === 'containment';
+  return termOk(m.relation, 'object_property');
+}
+const relationAdmits = (rel, owner, target) => { const t = TERM.get(rel); return (t.domain || []).every((i) => isOrDescends(owner, curieOf(i))) && (t.range || []).every((i) => isOrDescends(target, curieOf(i))); };
+
+// R-S33: the identity snapshot an SDD built from `contract` carries: one {key, identity, display} per entity, sorted by
+// key, copied from the inventory (identity and display as parsed, null when absent).
+export const entitiesOf = (contract) => contract.entities.map((e) => ({ key: e.id, identity: e.identity ?? null, display: e.display ?? null })).sort((a, b) => jsOrder(a.key, b.key));
+export const jcs = (v) => canonicalize(v);
+
+// R-S17 for NSC input (R1 to R4, R6, R7; R-S31 item hashes recomputed from the contract): the keys of the previous SDD's
+// mappings whose acceptance is carried onto `contract`.
+export function carriedKeys(prevSdd, contract) {
+  const out = new Set();
+  if (prevSdd.environment?.termListSha256 !== TERMS_SHA256) return out; // R2
+  if (prevSdd.source?.contractId !== contract.contractId) return out; // R7 (R-S32)
+  const slots = new Map(slotsOf(contract).map((s) => [s.key, s])), h = itemHashes(contract);
+  const prev = new Map(prevSdd.mappings.map((m) => [m.key, m]));
+  for (const [k, m] of prev) { const s = slots.get(k); if (s && s.kind === m.kind && h.get(k) === m.source?.itemSha256 && ownTermsPass(m)) out.add(k); } // R1, R6 (own terms)
+  // R6 (range): a relation's named domain and range against the carried referent classes of the two connected types.
+  const ends = (s) => s.kind === 'reference' ? [s.owner, s.target] : s.kind === 'containment' ? [s.child, s.container] : [s.owner];
+  for (const k of [...out]) {
+    const m = prev.get(k); if ((m.kind !== 'reference' && m.kind !== 'containment') || m.relation === 'sdd:NoRelation') continue;
+    const [a, b] = ends(slots.get(k)).map((t) => (out.has(t) && prev.get(t).kind === 'type' ? prev.get(t).referentClass : null));
+    if (a !== null && b !== null && !relationAdmits(m.relation, a, b)) out.delete(k);
+  }
+  // A reopened type: mapped before and not carried by R1, R2 or R6; R3 and R4 follow from it and do not propagate.
+  const reopened = (t) => prev.get(t)?.kind === 'type' && !out.has(t);
+  for (const k of [...out]) { const s = slots.get(k); if (s.kind !== 'type' && ends(s).some(reopened)) out.delete(k); }
+  return out;
+}
+// The RerunPlan C-S7 writes for `contract` against `prevSdd` (R-S17, R-S32, R-S33), less its two hashes. The partition
+// follows the registrar's N-3 ruling 3: `unchanged` = previously mapped keys whose acceptance is carried; `changed` =
+// previously mapped keys still slots whose acceptance cannot carry; `added` = every current slot absent from the
+// previous SDD's active `mappings` (a key it lists in `open` or `retired` included); `removed` = previously mapped keys
+// that are no longer slots.
+export function expectedPlan(prevSdd, contract) {
+  const slots = slotsOf(contract).map((s) => s.key), mapped = prevSdd.mappings.map((m) => m.key), carried = carriedKeys(prevSdd, contract);
+  const flags = [];
+  if (prevSdd.environment?.termListSha256 !== TERMS_SHA256) flags.push({ code: 'FL-TERMS-CHANGED', key: null, previous: prevSdd.environment?.termListSha256, current: TERMS_SHA256 });
+  if (prevSdd.source?.contractId !== contract.contractId) flags.push({ code: 'FL-SOURCE-CHANGED', key: null, previous: prevSdd.source?.contractId, current: contract.contractId });
+  // R-S33 (N-3 ruling): the snapshot is compared only when the contractId is the same; across a change of source,
+  // FL-SOURCE-CHANGED is the plan's only source flag.
+  const now = new Map(prevSdd.source?.contractId === contract.contractId ? entitiesOf(contract).map((e) => [e.key, e]) : []);
+  for (const was of prevSdd.entities || []) {
+    const cur = now.get(was.key); if (!cur) continue;
+    const p = { identity: was.identity, display: was.display }, c = { identity: cur.identity, display: cur.display };
+    if (jcs(p) !== jcs(c)) flags.push({ code: 'FL-IDENTITY-CHANGED', key: was.key, previous: p, current: c });
+  }
+  return { ...partition(slots, mapped, carried), flags: flags.sort(flagOrder) };
+}
+// The four lists of a RerunPlan from the current slot keys, the previous SDD's active mapping keys and the carried keys
+// (R-S17; registrar's N-3 ruling 3). Shared by the NSC and Jira judges.
+export function partition(slots, mapped, carried) {
+  const S = new Set(slots), M = new Set(mapped), sorted = (xs) => [...new Set(xs)].sort(jsOrder);
+  return {
+    unchanged: sorted(mapped.filter((k) => S.has(k) && carried.has(k))),
+    changed: sorted(mapped.filter((k) => S.has(k) && !carried.has(k))),
+    added: sorted(slots.filter((k) => !M.has(k))),
+    removed: sorted(mapped.filter((k) => !S.has(k))),
+  };
+}
+// Compare an actual plan with expectedPlan (registrar's N-3 ruling 3): each list equals the expected list exactly and is
+// sorted; every current slot appears exactly once across unchanged, changed and added; every removed key once; no key in
+// two lists; and the flags are equal.
+export function planMatches(plan, want) {
+  const diffs = [], L = ['unchanged', 'changed', 'added', 'removed'];
+  for (const f of L) if (!Array.isArray(plan[f])) diffs.push(`${f} is not an array`);
+  if (diffs.length) return diffs.join('; ');
+  for (const f of L) if (JSON.stringify(plan[f]) !== JSON.stringify(want[f])) diffs.push(`${f}: got ${JSON.stringify(plan[f])}, want ${JSON.stringify(want[f])}`);
+  for (const f of L) if (JSON.stringify(plan[f]) !== JSON.stringify([...plan[f]].sort(jsOrder))) diffs.push(`${f} not sorted`);
+  const seen = new Map();
+  for (const f of L) for (const k of plan[f]) seen.set(k, [...(seen.get(k) || []), f]);
+  const twice = [...seen].filter(([, fs]) => fs.length > 1).map(([k, fs]) => `${k} in ${fs.join('+')}`);
+  if (twice.length) diffs.push(`keys listed more than once: ${twice.join(', ')}`);
+  const current = [...want.unchanged, ...want.changed, ...want.added], missing = [...current, ...want.removed].filter((k) => !seen.has(k));
+  if (missing.length) diffs.push(`keys omitted from the plan: ${JSON.stringify(missing)}`);
+  const extra = [...seen.keys()].filter((k) => !current.includes(k) && !want.removed.includes(k));
+  if (extra.length) diffs.push(`keys that are neither current slots nor removed: ${JSON.stringify(extra)}`);
+  if (want.flags !== undefined && JSON.stringify(plan.flags) !== JSON.stringify(want.flags)) diffs.push(`flags: got ${JSON.stringify(plan.flags)}, want ${JSON.stringify(want.flags)}`);
+  return diffs.length ? diffs.join('; ') : true;
 }
