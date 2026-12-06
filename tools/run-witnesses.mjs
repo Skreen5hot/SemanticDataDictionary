@@ -890,6 +890,7 @@ function nscReChain(contractF, basePaste) {
   const s = sdd('skeleton', inv); if (s.code !== 0) throw new Error('construction: skeleton ' + s.err.trim());
   const sk = tmp('rc-sk.jsonld', s.out), dir = join(TMP, `${n++}-rc`); const p = sdd('prompt', sk, inv, '--out-dir', dir); if (p.code !== 0) throw new Error('construction: prompt ' + p.err.trim());
   const o = JSON.parse(rd(NW(basePaste)).match(/\{[\s\S]*\}/)[0]); o.skeletonSha256 = shaHex(Buffer.from(s.out, 'utf8'));
+  const skKeys = new Set(JSON.parse(s.out).slots.map((x) => x.key)); o.mappings = o.mappings.filter((m) => skKeys.has(m.key)); // a contract with fewer slots
   const paste = tmp('rc-paste.txt', JSON.stringify(o, null, 2) + '\n'), c = sdd('check', sk, join(dir, 'prompt-1-of-1.txt'), paste);
   if (c.code !== 0) throw new Error('construction: the re-cited paste is not validated: ' + c.out.slice(0, 300));
   return { inv, invText, sk, report: tmp('rc-rep.jsonld', c.out), paste };
@@ -924,6 +925,59 @@ check('C-S7 R-S17 SDD-F72 (constructed): nsc/sdd.jsonld from another term list �
   const p = x.plan();
   return all(sameFile(x.inv(), NW('inventory-v2.jsonld')), deq([p.unchanged, p.changed, p.added, p.removed], [[], TEAM_KEYS(), [], []], 'unchanged/changed/added/removed'),
     deq(p.flags, [{ code: 'FL-TERMS-CHANGED', key: null, previous: '0'.repeat(64), current: TERMS }], 'flags'), NSCSPEC.planMatches(p, NSCSPEC.expectedPlan(JSON.parse(OTHER_TERMS(TEAMS_SDD())), contract('teams-v2.contract.json'))));
+});
+// ---- Registrar's N-3 ruling 3 (2026-12-06): the plan is an exact partition. `added` holds every current slot absent from
+// the previous SDD's active `mappings` (keys it lists in `open` or `retired` included); `changed` only previously mapped
+// keys whose acceptance cannot carry; `unchanged` only carried ones; each key once. The judge's planMatches must reject
+// a plan that omits a key, lists one twice, or puts an undecided key in `changed`.
+const jsSort = (xs) => [...xs].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+const rejects = (label, plan, want) => (NSCSPEC.planMatches(plan, want) === true ? `planMatches accepted ${label}` : true);
+const clonePlan = (p) => JSON.parse(JSON.stringify(p));
+check('R-S17 ruling 3 (negative): planMatches rejects a witness plan with a key omitted or listed twice', () => {
+  const want = NSCSPEC.expectedPlan(JSON.parse(rd(NW('sdd-two-entities.jsonld'))), contract('two-entities-moved.contract.json')), p = JSON.parse(rd(NW('rerun-plan-moved.jsonld')));
+  const omitted = clonePlan(p); omitted.unchanged.splice(1, 1);
+  const omittedChanged = clonePlan(p); omittedChanged.changed = [];
+  const twice = clonePlan(p); twice.changed = jsSort([...twice.changed, twice.unchanged[0]]);
+  const moved = clonePlan(p); moved.added = jsSort([...moved.added, moved.unchanged[0]]); moved.unchanged = moved.unchanged.slice(1);
+  return all(deq(NSCSPEC.planMatches(p, want), true, 'the W-CS7-Δ10 witness plan matches'), rejects('(a) an unchanged key deleted (omission)', omitted, want),
+    rejects('(a) the changed key deleted (omission)', omittedChanged, want), rejects('(b) an unchanged key duplicated into changed', twice, want),
+    rejects('a carried key moved to added', moved, want));
+});
+// A previous NSC SDD whose keys are all `open` (C-S6's merge across a change of source, R-S32): C-S7 on the same source
+// puts every key in `added`, none in `changed` (ruling 3).
+function nscOpenSdd() {
+  const ch = nscReChain('teams-v2-other-source.contract.json', 'proposal-pasted.txt');
+  const r = sdd('accept', ch.sk, ch.inv, decisions([]), '--checked', ch.report, ch.paste, '--previous', tmp('open-prev.jsonld', TEAMS_SDD()));
+  if (r.code !== 0) throw new Error('construction: accept ' + r.err.trim());
+  const o = JSON.parse(r.out); if (o.mappings.length || o.open.length !== TEAM_KEYS().length) throw new Error('construction: the merge is not all open');
+  return r.out;
+}
+check('C-S7 R-S17 ruling 3 (constructed): previously open keys are `added`', () => {
+  const prevText = nscOpenSdd(), x = rerun(NSC('teams-v2-other-source.contract.json'), tmp('prev-open.jsonld', prevText)); if (x.r.code !== 0) return exitIs(x.r, 0);
+  const p = x.plan(), want = NSCSPEC.expectedPlan(JSON.parse(prevText), contract('teams-v2-other-source.contract.json'));
+  const inChanged = clonePlan(p); inChanged.added = inChanged.added.slice(1); inChanged.changed = [p.added[0]];
+  const dropped = clonePlan(p); dropped.added = dropped.added.slice(1);
+  return all(deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [[], [], TEAM_KEYS(), [], []], 'unchanged/changed/added/removed/flags'), NSCSPEC.planMatches(p, want),
+    rejects('(c) a previously open key in changed', inChanged, want), rejects('(a) a previously open key omitted from added', dropped, want));
+});
+// A previous NSC SDD with a `retired` key (C-S6 on an extract without Maintainer, same source, carried otherwise): C-S7 on
+// the extract that has it again puts it in `added`; every other key is carried (`unchanged`).
+check('C-S7 R-S17 ruling 3 (constructed): a previously retired key that is a slot again is `added`', () => {
+  const gone = 'att:#/Maintainer', b = contract('teams-v2.contract.json');
+  b.entities[0].attributes = b.entities[0].attributes.filter((a) => a.id !== gone); if ('contractSha256' in b.provenance) b.provenance.contractSha256 = NSCSPEC.contractDigest(b);
+  if (!NSCSPEC.admitted(NSCSPEC.assess(Buffer.from(JSON.stringify(b, null, 2))))) return 'construction: the contract without Maintainer is not admitted';
+  const bF = tmp('teams-v2-without-maintainer.contract.json', JSON.stringify(b, null, 2) + '\n');
+  const invText = sdd('parse', bF).out, inv = tmp('rt-inv.jsonld', invText), s = sdd('skeleton', inv); if (s.code !== 0) return 'construction: skeleton ' + s.err.trim();
+  const sk = tmp('rt-sk.jsonld', s.out), dir = join(TMP, `${n++}-rt`); if (sdd('prompt', sk, inv, '--out-dir', dir).code !== 0) return 'construction: prompt';
+  const o = JSON.parse(rd(NW('proposal-pasted.txt')).match(/\{[\s\S]*\}/)[0]); o.skeletonSha256 = shaHex(Buffer.from(s.out, 'utf8')); o.mappings = o.mappings.filter((m) => m.key !== gone);
+  const paste = tmp('rt-paste.txt', JSON.stringify(o, null, 2) + '\n'), c = sdd('check', sk, join(dir, 'prompt-1-of-1.txt'), paste); if (c.code !== 0) return 'construction: check ' + c.out.slice(0, 200);
+  const r = sdd('accept', sk, inv, decisions([]), '--checked', tmp('rt-rep.jsonld', c.out), paste, '--previous', NW('sdd.jsonld')); if (r.code !== 0) return 'construction: accept ' + exitIs(r, 0);
+  const mid = JSON.parse(r.out); if (JSON.stringify(mid.retired.map((m) => m.key)) !== JSON.stringify([gone])) return `construction: retired ${JSON.stringify(mid.retired.map((m) => m.key))}`;
+  const x = rerun(NSC('teams-v2.contract.json'), tmp('prev-retired.jsonld', r.out)); if (x.r.code !== 0) return exitIs(x.r, 0);
+  const p = x.plan(), want = NSCSPEC.expectedPlan(mid, contract('teams-v2.contract.json'));
+  const inChanged = clonePlan(p); inChanged.added = []; inChanged.changed = [gone];
+  return all(deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [TEAM_KEYS().filter((k) => k !== gone), [], [gone], [], []], 'unchanged/changed/added/removed/flags'), NSCSPEC.planMatches(p, want),
+    rejects('(c) a previously retired key in changed', inChanged, want));
 });
 // R-S17 R5 the other way: a Jira schema against an SDD made from NSC input (W-CS7-Δ9 reversed), and C-S6's --previous
 // across formats (R-S17: "a previous SDD made from another source format ... is refused with E-USAGE"; the judge's

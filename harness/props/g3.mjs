@@ -3,7 +3,7 @@
 //   (a) NSC-GEN (vendor/nsc-gen, vendored for G3 only; the product never runs it, NG-S12) over random CSV and JSON whose
 //       column names, member names and string values come from corpus K1;
 //   (b) hand-built contracts: 1–5 entities with references (`referenced` and `contained`, self references included),
-//       entities with 0–3 collections, contracts with no artifact, with one, or with two, with and without a recorded
+//       entities with 1–3 collections, plus refused draws with 0 collections (registrar's N-3 ruling 5), contracts with no artifact, with one, or with two, with and without a recorded
 //       digest (`provenance.contractSha256`, recomputed as the fixtures do, NSC-VAL §6.5), attributes of every
 //       `value.kind`, names and descriptions from K1, identities of every strategy, optional display, normalization,
 //       constraints, evidence and the producer extension `nsc-gen:generation`.
@@ -123,7 +123,7 @@ function handBuilt(rng, opts = {}) {
     const e = { id, name: k1Name(rng) };
     if (rng.bool(0.6)) e.description = k1Description(rng);
     e.discoveryStatus = rng.pick(['declared', 'observed', 'assembled']);
-    // 0–3 collections; 0 is refused by the validator (NSC-R06) and drawn only at a small rate.
+    // 1–3 collections, plus refused draws with 0 (NSC-R06; registrar's N-3 ruling 5), drawn only at a small rate.
     const nC = rng.bool(opts.zeroCollectionRate ?? 0.03) ? 0 : rng.int(1, 3);
     for (let k = 0; k < nC; k++) {
       const col = { id: `col:${tags[i]}/${k}${rng.bool(0.3) ? enc(k1Name(rng)) : ''}`, entity: id };

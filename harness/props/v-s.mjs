@@ -745,6 +745,9 @@ async function VS5(results) {
         const K = fp('sk.jsonld'); const k = await run(['skeleton', join(D, 'inventory.jsonld'), '--out', K]);
         if (k.code) { P.check(c, 'harness: skeleton on the rerun inventory', false, { command: k.argv, output: brief(k) }); return; }
         Object.assign(st, { S, I: join(D, 'inventory.jsonld'), K, inv, sk: rj(K), prompts: [], reports: [], contract: e.contract });
+        // A stratified rerun is always followed by C-S3, C-S4 and C-S6 with --previous, so that each stratum's carry
+        // (R-S17 R1 to R7) and R-S33's snapshot are judged at any scale.
+        if (force) { await doPrompt(); await doCheck('valid'); await doAccept(); P.extra.stratifiedAccepts = (P.extra.stratifiedAccepts || 0) + 1; }
       };
       const doRerun = async () => {
         if (!st.sdd) return doPrompt();
@@ -756,17 +759,16 @@ async function VS5(results) {
         const info = { command: r.argv, output: brief(r), edits: e.log };
         if (r.code !== 0) { P.check(c, 'harness: rerun succeeds on an edited G1 schema', false, info); return; }
         const inv = rj(join(D, 'inventory.jsonld')), plan = rj(join(D, 'rerun-plan.jsonld'));
-        // R-S17 plan for previously mapped keys
+        // R-S17 plan: the exact partition (registrar's N-3 ruling 3, 2026-12-06): unchanged = carried, changed = previously
+        // mapped and not carried, added = every current item absent from the previous active mappings (keys the previous
+        // SDD lists in `open` or `retired` included), removed = previously mapped and gone; each key once, lists sorted.
+        // Flags other than FL-KEY-SCHEME-CHANGED are not judged here.
         const h = itemHashes(inv); const res = []; const carriedPlan = carriedV07(inv, st.sdd.obj, TERMS_SHA);
-        for (const m of st.sdd.obj.mappings) {
-          const where = !h.has(m.key) ? 'removed' : carriedPlan.has(m.key) ? 'unchanged' : 'changed';
-          if (!(plan[where] || []).includes(m.key)) res.push(`${m.key} expected in ${where}`);
-        }
-        for (const k of h.keys()) if (!st.sdd.obj.mappings.some((m) => m.key === k) && !(st.sdd.obj.open || []).includes(k) && !(plan.added || []).includes(k)) res.push(`new ${k} not in added`);
-        for (const f of ['unchanged', 'changed', 'added', 'removed']) if (JSON.stringify(plan[f]) !== JSON.stringify([...(plan[f] || [])].sort())) res.push(`${f} not sorted`);
+        const part = NS.partition([...h.keys()], st.sdd.obj.mappings.map((m) => m.key), carriedPlan);
+        const pm = NS.planMatches(plan, part); if (pm !== true) res.push(pm);
         const prevId = st.sdd.obj.source.identification, curId = inv.source.identification;
         if (prevId !== curId && !(plan.flags || []).some((f) => f.code === 'FL-KEY-SCHEME-CHANGED')) res.push('identification switched without FL-KEY-SCHEME-CHANGED');
-        P.check(c, 'R-S17 (v0.7): rerun plan classifies previously mapped keys by what they depend on (sorted)', res.length ? res.slice(0, 5).join(' | ') : true, info);
+        P.check(c, 'R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted)', res.length ? res.slice(0, 5).join(' | ') : true, info);
         const K = fp('sk.jsonld'); const k = await run(['skeleton', join(D, 'inventory.jsonld'), '--out', K]);
         if (k.code) { P.check(c, 'harness: skeleton on the rerun inventory', false, { command: k.argv, output: brief(k) }); return; }
         model = e.model; Object.assign(st, { S, I: join(D, 'inventory.jsonld'), K, inv, sk: rj(K), prompts: [], reports: [] });
@@ -824,15 +826,16 @@ async function VS5(results) {
         let x = rng.next() * tot, op; for (const t of table) { x -= t[1]; if (x < 0) { op = t; break; } } op ||= table[0];
         if (k >= L - 3 && accepts === 0) op = table.find((t) => t[0] === (st.reports.some((r) => r.rep.status === 'validated') ? 'accept' : 'check-valid'));
         opCount[op[0]] = (opCount[op[0]] || 0) + 1;
-        const prevAccepted = JSON.stringify([...accepted()]);
+        const prevAccepted = JSON.stringify([...accepted()]), acc0 = accepts;
         await op[2]();
-        if (op[0] !== 'accept') P.check(c, 'the accepted set changes only at C-S6 steps', JSON.stringify([...accepted()]) === prevAccepted ? true : `changed during ${op[0]}`, {});
+        // An op that ran no C-S6 (a stratified G3 rerun runs one after C-S7; see doRerunNsc) leaves the accepted set alone.
+        if (op[0] !== 'accept' && accepts === acc0) P.check(c, 'the accepted set changes only at C-S6 steps', JSON.stringify([...accepted()]) === prevAccepted ? true : `changed during ${op[0]}`, {});
         verifyHistory(op[0]);
       }
       if (!accepts) { await doCheck('valid'); await doAccept(); }
       // G3 (v0.8): a sequence that drew no C-S7 ends with one (its stratum, above), then C-S3, C-S4 and a C-S6 with
       // --previous, so that every case checks R-S17's carry (R7, R-S31) and R-S33's snapshot after an edit.
-      if (nsc && st.sdd && st.nscReruns === 0) { await doRerunNsc(); await doPrompt(); await doCheck('valid'); await doAccept(); P.extra.closingReruns = (P.extra.closingReruns || 0) + 1; }
+      if (nsc && st.sdd && st.nscReruns === 0) { await doRerunNsc(); P.extra.closingReruns = (P.extra.closingReruns || 0) + 1; }
       P.extra.sequenceLengths = P.extra.sequenceLengths || []; P.extra.sequenceLengths.push(ops.length);
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 500), { input: c.dir }); }
     finally { if (!c.ok) writeFileSync(join(c.dir, 'ops.json'), JSON.stringify(ops, null, 1)); finish(P, c); }

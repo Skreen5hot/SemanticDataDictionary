@@ -7,6 +7,8 @@ import { NSCValidator } from '../../vendor/nsc/src/nsc-validator.mjs';
 import { canonicalize } from '../../vendor/nsc/src/jcs.mjs';
 
 export const sha = (b) => createHash('sha256').update(b).digest('hex');
+// NSC's own contract digest (provenance.contractSha256), for judges that construct a changed contract.
+export const contractDigest = (c) => NSCValidator.hash(c);
 
 // R-S25: the validator is given the original bytes as read, with maxLevel 2.
 export const assess = (bytes) => NSCValidator.validate(new Uint8Array(bytes), { maxLevel: 2 });
@@ -201,12 +203,13 @@ export function carriedKeys(prevSdd, contract) {
   for (const k of [...out]) { const s = slots.get(k); if (s.kind !== 'type' && ends(s).some(reopened)) out.delete(k); }
   return out;
 }
-// The RerunPlan C-S7 writes for `contract` against `prevSdd` (R-S17, R-S32, R-S33), less its two hashes. A key that the
-// previous SDD lists in `open` or `retired` (no carried acceptance) and that is still a slot is reported in `ambiguous`:
-// the spec does not say whether the plan lists it under `added` or `changed`; it is never `unchanged`.
+// The RerunPlan C-S7 writes for `contract` against `prevSdd` (R-S17, R-S32, R-S33), less its two hashes. The partition
+// follows the registrar's N-3 ruling 3: `unchanged` = previously mapped keys whose acceptance is carried; `changed` =
+// previously mapped keys still slots whose acceptance cannot carry; `added` = every current slot absent from the
+// previous SDD's active `mappings` (a key it lists in `open` or `retired` included); `removed` = previously mapped keys
+// that are no longer slots.
 export function expectedPlan(prevSdd, contract) {
   const slots = slotsOf(contract).map((s) => s.key), mapped = prevSdd.mappings.map((m) => m.key), carried = carriedKeys(prevSdd, contract);
-  const undecided = new Set([...(prevSdd.open || []), ...(prevSdd.retired || []).map((m) => m.key)]);
   const flags = [];
   if (prevSdd.environment?.termListSha256 !== TERMS_SHA256) flags.push({ code: 'FL-TERMS-CHANGED', key: null, previous: prevSdd.environment?.termListSha256, current: TERMS_SHA256 });
   if (prevSdd.source?.contractId !== contract.contractId) flags.push({ code: 'FL-SOURCE-CHANGED', key: null, previous: prevSdd.source?.contractId, current: contract.contractId });
@@ -218,23 +221,36 @@ export function expectedPlan(prevSdd, contract) {
     const p = { identity: was.identity, display: was.display }, c = { identity: cur.identity, display: cur.display };
     if (jcs(p) !== jcs(c)) flags.push({ code: 'FL-IDENTITY-CHANGED', key: was.key, previous: p, current: c });
   }
-  const sorted = (xs) => [...xs].sort(jsOrder);
+  return { ...partition(slots, mapped, carried), flags: flags.sort(flagOrder) };
+}
+// The four lists of a RerunPlan from the current slot keys, the previous SDD's active mapping keys and the carried keys
+// (R-S17; registrar's N-3 ruling 3). Shared by the NSC and Jira judges.
+export function partition(slots, mapped, carried) {
+  const S = new Set(slots), M = new Set(mapped), sorted = (xs) => [...new Set(xs)].sort(jsOrder);
   return {
-    unchanged: sorted(mapped.filter((k) => slots.includes(k) && carried.has(k))),
-    changed: sorted(mapped.filter((k) => slots.includes(k) && !carried.has(k))),
-    added: sorted(slots.filter((k) => !mapped.includes(k) && !undecided.has(k))),
-    removed: sorted(mapped.filter((k) => !slots.includes(k))),
-    ambiguous: sorted(slots.filter((k) => !mapped.includes(k) && undecided.has(k))),
-    flags: flags.sort(flagOrder),
+    unchanged: sorted(mapped.filter((k) => S.has(k) && carried.has(k))),
+    changed: sorted(mapped.filter((k) => S.has(k) && !carried.has(k))),
+    added: sorted(slots.filter((k) => !M.has(k))),
+    removed: sorted(mapped.filter((k) => !S.has(k))),
   };
 }
-// Compare an actual plan with expectedPlan: `ambiguous` keys may be in `added` or `changed` (or neither), never elsewhere.
+// Compare an actual plan with expectedPlan (registrar's N-3 ruling 3): each list equals the expected list exactly and is
+// sorted; every current slot appears exactly once across unchanged, changed and added; every removed key once; no key in
+// two lists; and the flags are equal.
 export function planMatches(plan, want) {
-  const strip = (xs) => (xs || []).filter((k) => !want.ambiguous.includes(k));
-  const diffs = [];
-  for (const f of ['unchanged', 'changed', 'added', 'removed']) if (JSON.stringify(strip(plan[f])) !== JSON.stringify(want[f])) diffs.push(`${f}: got ${JSON.stringify(plan[f])}, want ${JSON.stringify(want[f])}`);
-  for (const f of ['unchanged', 'removed']) { const bad = (plan[f] || []).filter((k) => want.ambiguous.includes(k)); if (bad.length) diffs.push(`${f} lists previously undecided keys ${JSON.stringify(bad)}`); }
-  for (const f of ['unchanged', 'changed', 'added', 'removed']) if (JSON.stringify(plan[f]) !== JSON.stringify([...(plan[f] || [])].sort(jsOrder))) diffs.push(`${f} not sorted`);
-  if (JSON.stringify(plan.flags) !== JSON.stringify(want.flags)) diffs.push(`flags: got ${JSON.stringify(plan.flags)}, want ${JSON.stringify(want.flags)}`);
+  const diffs = [], L = ['unchanged', 'changed', 'added', 'removed'];
+  for (const f of L) if (!Array.isArray(plan[f])) diffs.push(`${f} is not an array`);
+  if (diffs.length) return diffs.join('; ');
+  for (const f of L) if (JSON.stringify(plan[f]) !== JSON.stringify(want[f])) diffs.push(`${f}: got ${JSON.stringify(plan[f])}, want ${JSON.stringify(want[f])}`);
+  for (const f of L) if (JSON.stringify(plan[f]) !== JSON.stringify([...plan[f]].sort(jsOrder))) diffs.push(`${f} not sorted`);
+  const seen = new Map();
+  for (const f of L) for (const k of plan[f]) seen.set(k, [...(seen.get(k) || []), f]);
+  const twice = [...seen].filter(([, fs]) => fs.length > 1).map(([k, fs]) => `${k} in ${fs.join('+')}`);
+  if (twice.length) diffs.push(`keys listed more than once: ${twice.join(', ')}`);
+  const current = [...want.unchanged, ...want.changed, ...want.added], missing = [...current, ...want.removed].filter((k) => !seen.has(k));
+  if (missing.length) diffs.push(`keys omitted from the plan: ${JSON.stringify(missing)}`);
+  const extra = [...seen.keys()].filter((k) => !current.includes(k) && !want.removed.includes(k));
+  if (extra.length) diffs.push(`keys that are neither current slots nor removed: ${JSON.stringify(extra)}`);
+  if (want.flags !== undefined && JSON.stringify(plan.flags) !== JSON.stringify(want.flags)) diffs.push(`flags: got ${JSON.stringify(plan.flags)}, want ${JSON.stringify(want.flags)}`);
   return diffs.length ? diffs.join('; ') : true;
 }
