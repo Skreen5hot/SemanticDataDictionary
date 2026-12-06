@@ -1,13 +1,14 @@
 // core/accept (C-S6): Skeleton + Inventory + decisions + >= 1 (CheckReport, paste) pair (+ optional previous SDD)
 // -> SemanticDataDictionary. Pure: the caller supplies bytes, the term index and the time of the act.
 // Rules: R-S1, R-S9, R-S10, R-S14, R-S15, R-S16, R-S17 (merge), R-S18, R-S23, R-S24, R-S34; seam S-O3 (decisions).
-// v0.8 (prop-007 N-2): an SDD is written from Jira input only; NSC input (R-S24's NSC mapping sources, R-S33's
-// entities) is step N-3 and is refused with E-USAGE until then.
+// v0.8 (prop-007 N-3): NSC input writes R-S25's `source` plus `inventorySha256`, R-S24's NSC mapping sources, R-S28's
+// datatypes and R-S33's `entities` snapshot (written afresh on every act); R-S32's contractId scope is core/carry's R7.
 
 import { sha256Hex, toU8, fromUtf8, itemSha256, cmp, CONTEXT_IRI, CONTEXT_IRI_V1, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
 import { readJsonLd, readJsonObject, checkContext, formatOf, buildSlots, VALUE_TABLE, DomainError, UsageError } from './skeleton.mjs';
 import { extractAnswer } from './check.mjs';
 import { carriedMappings, sourceOf } from './carry.mjs';
+import { nscDatatype } from './nsc.mjs';
 
 export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
 /** R-S24 (v0.8): the only SDD version this release reads and writes. */
@@ -86,6 +87,7 @@ export function readPrevious(bytes) {
       !p.mappings.every((m) => isObj(m) && isStr(m.key) && isStr(m.kind) && isObj(m.source) && isStr(m.source.itemSha256)) ||
       !p.retired.every((m) => isObj(m) && isStr(m.key)) ||
       !(format === JIRA_FORMAT ? isStr(p.source.identification) : format === NSC_FORMAT ? isStr(p.source.contractId) : false) ||
+      (format === NSC_FORMAT && !(Array.isArray(p.entities) && p.entities.every((e) => isObj(e) && isStr(e.key)))) ||
       !isObj(p.environment) || !isStr(p.environment.termListSha256)) {
     throw usage('the previous file is not a SemanticDataDictionary');
   }
@@ -147,7 +149,6 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   if (previous && previous.source.format !== inventoryFormat) {
     throw usage(`the previous SDD was made from another source format (${previous.source.format}); this input is ${inventoryFormat}`);
   }
-  if (inventoryFormat === NSC_FORMAT) throw usage('writing an SDD from NSC input is not yet supported (prop-007 N-3)');
 
   // 3. R-S23: the remaining inputs belong together.
   if (skeleton.inventorySha256 !== sha256Hex(toU8(inventoryBytes))) throw usage('the skeleton was not built from this inventory (inventorySha256 differs)');
@@ -203,7 +204,7 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   const mappings = [];
   const open = [];
   for (const slot of slots) {
-    const { source, jiraType } = sourceOf(slot, inventory);
+    const { source, jiraType, valueKind } = sourceOf(slot, inventory);
     const decision = decided.get(slot.key);
     if (decision === 'accept') {
       const { mapping: p, report: r, reportSha256 } = cover.get(slot.key);
@@ -214,7 +215,7 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
       } else if (slot.kind === 'attribute') {
         const ne = [...new Set(dec.nullEquivalents[slot.key] || [])].sort(cmp);
         m.iceClass = p.iceClass;
-        m.datatype = VALUE_TABLE[jiraType];
+        m.datatype = inventoryFormat === NSC_FORMAT ? nscDatatype(valueKind) : VALUE_TABLE[jiraType]; // R-S28 / R-S9
         m.nullEquivalents = ne;
       } else {
         m.relation = p.relation;
@@ -236,17 +237,31 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   retired.sort((a, b) => cmp(a.key, b.key));
   open.sort(cmp);
 
-  return {
+  const inventorySha256 = sha256Hex(toU8(inventoryBytes));
+  const sdd = {
     '@context': CONTEXT_IRI,
     '@type': 'SemanticDataDictionary',
     sddVersion: SDD_VERSION,
-    source: {
-      format: inventory.source.format,
-      sha256: inventory.source.sha256,
-      schemaName: inventory.source.schemaName,
-      identification: inventory.source.identification,
-      inventorySha256: sha256Hex(toU8(inventoryBytes)),
-    },
+    source: inventoryFormat === NSC_FORMAT
+      ? {
+        // R-S24: R-S25's source plus inventorySha256.
+        format: inventory.source.format,
+        sha256: inventory.source.sha256,
+        contractId: inventory.source.contractId,
+        contractSha256: inventory.source.contractSha256,
+        system: inventory.source.system,
+        generator: inventory.source.generator,
+        generatorVersion: inventory.source.generatorVersion,
+        readiness: inventory.source.readiness,
+        inventorySha256,
+      }
+      : {
+        format: inventory.source.format,
+        sha256: inventory.source.sha256,
+        schemaName: inventory.source.schemaName,
+        identification: inventory.source.identification,
+        inventorySha256,
+      },
     environment: {
       termListSha256: terms.termsSha256,
       ontologyTemplateCommit: terms.ontologyTemplateCommit,
@@ -257,4 +272,14 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
     open,
     retired,
   };
+  // R-S33: the identity snapshot, one entry per entity of this inventory (mapped or not), sorted by key, last member.
+  if (inventoryFormat === NSC_FORMAT) sdd.entities = entitySnapshot(inventory);
+  return sdd;
+}
+
+/** R-S33: `{key, identity, display}` per Inventory entity, sorted by key; `identity` and `display` copied (`null` when absent). */
+export function entitySnapshot(inventory) {
+  return inventory.objectTypes
+    .map((t) => ({ key: t.key, identity: t.identity ?? null, display: t.display ?? null }))
+    .sort((a, b) => cmp(a.key, b.key));
 }

@@ -1,7 +1,7 @@
 name: Release verification (V-S properties, envelopes)
 
 # Milestone 4 on the reference environment (bench/config.json): ubuntu-24.04, Node 22, Chromium via Playwright.
-# Runs the independent property suite (OS-3: G1/K1, V-S1–V-S6 at the stated n) and the SDD §8 envelopes (OS-6).
+# Runs the independent property suite (OS-3: G1/K1 and G3, V-S1–V-S8 at the stated n) and the SDD §8 envelopes (OS-6).
 # Results are uploaded as artifacts and summarised as run annotations (::notice::), which are publicly readable.
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
         run: |
           node bench/run.mjs --runs 5 | tee bench-out.json
           node -e "const o=JSON.parse(require('fs').readFileSync('bench/results.jsonl','utf8').trim().split('\n').pop()); console.log('::notice title=bench::'+JSON.stringify(o))"
-      - name: Properties V-S1–V-S6 (OS-3, full n)
+      - name: Properties V-S1–V-S8 (OS-3, full n; G1 and G3)
         run: node harness/props/v-s.mjs --seed rc-${{ github.sha }} --out vs-results.json
       # The run fails the job on any failed case (it exits 1). The verdict tells a violation (a completed case broke a
       # property) from an incomplete case (a harness exception); either one fails the release (M3 point 9).

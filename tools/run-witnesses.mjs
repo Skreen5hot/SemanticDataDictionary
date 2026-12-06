@@ -6,8 +6,10 @@
 // vendored NSC validator.
 //
 // Spec v0.8 (prop-007): C-S6 writing an SDD from NSC input and C-S7 planning for an admitted contract are step N-3.
-// Their witnesses (W-JS5 steps 6-7, W-CS6-Δ13, W-CS7-Δ7, Δ8, Δ10, Δ11, Δ12) are SKIPPED here (reported, never counted
-// as a pass); the content their witness files must have by the spec text is judged statically (`static:` checks).
+// Their witnesses (W-JS5 steps 6-7, W-CS6-Δ13, W-CS7-Δ7, Δ8, Δ10, Δ11, Δ12, and Δ16 from the N-3 ruling) are executed against the CLI and compared
+// with their witness files byte for byte; those files are also judged statically against the spec text (`static:`
+// checks), and the plans against the judge's own R-S17/R-S31-R-S33 computation (tools/lib/nsc-spec.mjs expectedPlan).
+// The skip machinery is kept for a future pending step; at N-3 nothing is skipped.
 //
 //   node tools/run-witnesses.mjs [--impl <path to sdd.mjs>]     default: src/cli/sdd.mjs
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
@@ -547,11 +549,13 @@ const canon = (v) => JSON.stringify(v, null, 2) + '\n';
 // Run accept and judge the SDD: canonical bytes (R-S1); `acceptance.at` of each key decided in THIS run is ISO-8601
 // UTC within ±5 s of the act (then set to the witness's fixed value); every other byte, including the acceptance
 // records of carried mappings, must equal the expected SDD. Only keys decided `accept` here may gain an acceptance.
-function accept(args, decided, expected, edit) {
+// `inspect` (optional) judges the parsed output by the rules, before acceptance.at is set to the witness's value.
+function accept(args, decided, expected, edit, inspect) {
   const t0 = Date.now(); const r = sdd('accept', ...args); const t1 = Date.now();
   if (r.code !== 0) return exitIs(r, 0);
   const o = JSON.parse(r.out);
   if (canon(o) !== r.out) return 'output is not canonical JSON (R-S1)';
+  if (inspect) { const v = inspect(JSON.parse(r.out), r.out); if (v !== true) return v; }
   const want = JSON.parse(rd(W(expected))); if (edit) edit(want);
   for (const m of o.mappings || []) {
     if (!decided.includes(m.key)) continue;
@@ -632,10 +636,7 @@ for (const [id, sk, inv] of [['C-S6 R-S34 (constructed): a skeleton of another f
     const c = nscChain(sk(), false), out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', c.sk, inv(), NSC_ALL(), '--checked', c.report, c.paste, '--out', out);
     return all(exitIs(r, 1), stderrIs(r, 'E-ACC-MISMATCH'), nothing(r, out));
   });
-// N-3: C-S6 writing an SDD from NSC input. The witnesses are skipped; their files are judged statically below.
-skip('W-CS6-Δ13', 'pending N-3 (C-S6 from NSC input); nsc/sdd.jsonld judged statically');
-skip('W-JS5 step 6', 'pending N-3 (C-S6 from NSC input)');
-skip('W-CS7-Δ10 chain: C-S6 → nsc/sdd-two-entities.jsonld', 'pending N-3 (C-S6 from NSC input); judged statically');
+// N-3: C-S6 writing an SDD from NSC input is judged below, after the static checks of its witness files.
 check('W-CS6-Δ6 names the key', () => { const r = sdd('accept', SK, INV, decisions([[KEYS[0], 'accept']]), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')); return codeIn(r, '"ot:Organization"'); });
 check('W-CS6-Δ5', () => { const out = tmp('exists.jsonld', 'KEEP'); const r = sdd('accept', SK, INV, decisions(ACCEPT3), ...R1, '--out', out); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), rd(out) === 'KEEP' ? true : 'existing file was changed'); });
 // Validation is not acceptance (R-S14): a validated report with NO decisions must not yield any accepted mapping.
@@ -736,15 +737,16 @@ check('W-CS7-Δ15', () => {
 });
 // R-S16 (N-2 ruling): a historical-context previous SDD whose sddVersion is not 3 gets R-S24's detail, not R-S16's.
 check('C-S7 R-S16: a historical-context previous SDD with sddVersion 2 gets R-S24\'s detail', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', V2, W('superseded/v7/minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL('2')), (r.err.includes(RS16_DETAIL) ? 'carries R-S16\'s detail' : true), nothing(r, dir)); });
-// N-3: C-S7 planning for an admitted contract. Skipped; the witness files are judged statically below.
-for (const id of ['W-CS7-Δ7', 'W-CS7-Δ8', 'W-CS7-Δ10', 'W-CS7-Δ11', 'W-CS7-Δ12', 'W-JS5 step 7']) skip(id, 'pending N-3 (C-S7 for an admitted contract); plan file judged statically');
+// N-3: C-S7 planning for an admitted contract is judged below, after the static checks of its witness files.
 
-// ---------------- static: N-3 witness files, by the spec text (no CLI behaviour asserted) ----------------
+// ---------------- N-3 witness files, by the spec text (static), then C-S6 and C-S7 on NSC input (executed) ----------------
+// The static checks judge the witness files themselves against the judge's reading of R-S17 and R-S24 to R-S33; the
+// executed checks then require the CLI's output to equal those files byte for byte and to satisfy the same rules.
 const shaOf = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
 const parsedSha = (c) => { const r = sdd('parse', NSC(c)); return r.code === 0 ? createHash('sha256').update(Buffer.from(r.out, 'utf8')).digest('hex') : null; }; // C-S1 (judged above)
 // R-S24/R-S25/R-S31/R-S33: an SDD from NSC input, against the inventory, skeleton, report and contract it names.
 function nscSdd(sddFile, invFile, skFile, repFile, pasteFile, promptFile, contractFile) {
-  const o = JSON.parse(rd(NW(sddFile))), inv = JSON.parse(rd(NW(invFile))), sk = JSON.parse(rd(NW(skFile)));
+  const o = typeof sddFile === 'string' ? JSON.parse(rd(NW(sddFile))) : sddFile, inv = JSON.parse(rd(NW(invFile))), sk = JSON.parse(rd(NW(skFile)));
   const items = new Map([...inv.objectTypes, ...inv.attributes].map((x) => [x.key, x])), h = NSCSPEC.itemHashes(contract(contractFile));
   const srcWant = (m) => { const x = items.get(m.key); if (!x) return null;
     if (m.kind === 'type') return { name: x.name, itemSha256: x.itemSha256 };
@@ -805,6 +807,137 @@ check('static: W-CS7-Δ12 nsc/rerun-plan-identity.jsonld', () => {
   });
 });
 
+// ---- C-S6 on NSC input (N-3): W-CS6-Δ13 = W-JS5 step 6, and the W-CS7-Δ10 chain's SDD. Byte equality with the witness
+// (acceptance.at as for W-CS6-N), and nscSdd's rules on the output itself.
+const nscAll = (skFile) => JSON.parse(rd(NW(skFile))).slots.map((s) => s.key);
+const NSC_TEAMS = ['skeleton.jsonld', 'inventory.jsonld', 'check-report.jsonld', 'proposal-pasted.txt', 'prompt.txt', 'teams.contract.json'];
+const NSC_TWO = ['skeleton-two-entities.jsonld', 'inventory-two-entities.jsonld', 'check-report-two-entities.jsonld', 'proposal-two-entities.txt', 'prompt-two-entities.txt', 'two-entities.contract.json'];
+const nscAccept = ([skF, invF, repF, pasteF, promptF, ctF], sddF, extra) => accept([NW(skF), NW(invF), decisions(nscAll(skF).map((k) => [k, 'accept'])), '--checked', NW(repF), NW(pasteF)], nscAll(skF), 'nsc/' + sddF, null,
+  (o) => all(nscSdd(o, invF, skF, repF, pasteF, promptF, ctF), extra ? extra(o) : true));
+check('W-CS6-Δ13', () => nscAccept(NSC_TEAMS, 'sdd.jsonld', (o) => all(deq(o.entities, [{ key: 'ent:#', identity: JSON.parse(rd(NW('inventory.jsonld'))).objectTypes[0].identity, display: null }], 'entities literal (R-S33)'),
+  deq(Object.keys(o.source), ['format', 'sha256', 'contractId', 'contractSha256', 'system', 'generator', 'generatorVersion', 'readiness', 'inventorySha256'], 'source members (R-S24, R-S25)'),
+  deq(o.mappings.filter((m) => m.kind === 'attribute').map((m) => Object.keys(m.source)), o.mappings.filter((m) => m.kind === 'attribute').map(() => ['owner', 'name', 'valueKind', 'sourceId', 'itemSha256']), 'attribute source members (R-S31, R-S24)'))));
+check('W-CS6-Δ13 (two entities, the W-CS7-Δ10 chain: C-S6 → nsc/sdd-two-entities.jsonld)', () => nscAccept(NSC_TWO, 'sdd-two-entities.jsonld', (o) => {
+  const src = (k) => o.mappings.find((m) => m.kind === k)?.source;
+  return all(deq(src('reference') && Object.keys(src('reference')), ['owner', 'name', 'valueKind', 'sourceId', 'target', 'itemSha256'], 'reference source members (R-S24)'),
+    deq(src('containment') && Object.keys(src('containment')), ['attribute', 'child', 'container', 'itemSha256'], 'containment source members (R-S24)'));
+}));
+// W-JS5 (J-S5): the whole chain through the CLI from the contract, every step byte-equal to its witness file; step 7 on
+// the carried state nsc/sdd.jsonld (bold in the journey), and again on the SDD this run produced.
+check('W-JS5 steps 1-6 (contract → SDD)', () => {
+  const p1 = sdd('parse', NSC('teams.contract.json')); if (p1.code !== 0) return 'step 1: ' + exitIs(p1, 0);
+  const inv = tmp('js5-inv.jsonld', p1.out), p2 = sdd('skeleton', inv); if (p2.code !== 0) return 'step 2: ' + exitIs(p2, 0);
+  const sk = tmp('js5-sk.jsonld', p2.out), dir = join(TMP, `${n++}-js5`), p3 = sdd('prompt', sk, inv, '--out-dir', dir); if (p3.code !== 0) return 'step 3: ' + exitIs(p3, 0);
+  const prompt = join(dir, 'prompt-1-of-1.txt'), p5 = sdd('check', sk, prompt, NW('proposal-pasted.txt')); if (p5.code !== 0) return 'step 5: ' + exitIs(p5, 0);
+  return all(sameFile(p1.out, NW('inventory.jsonld')), sameFile(p2.out, NW('skeleton.jsonld')), deq(readdirSync(dir).sort(), ['prompt-1-of-1.txt', 'prompt-set.jsonld'], 'step 3: one batch'),
+    sameFile(rd(prompt), NW('prompt.txt')), deq(JSON.parse(p5.out).status, 'validated', 'step 5 status'), sameFile(p5.out, NW('check-report.jsonld')),
+    accept([sk, inv, decisions(nscAll('skeleton.jsonld').map((k) => [k, 'accept'])), '--checked', tmp('js5-rep.jsonld', p5.out), NW('proposal-pasted.txt')], nscAll('skeleton.jsonld'), 'nsc/sdd.jsonld', null,
+      (o) => deq(o.sddVersion, 3, 'step 6 sddVersion')));
+});
+// ---- C-S7 on NSC input (N-3): W-CS7-Δ7, Δ8, Δ10, Δ11, Δ12 and W-JS5 step 7. Each: exit 0; exactly the two files; the
+// Inventory equals `sdd parse` of the same contract (and its witness where one is named); the plan equals its witness byte
+// for byte and the judge's own R-S17/R-S31-R-S33 plan, recomputed from both contracts (NSCSPEC.expectedPlan).
+function nscRerun(contractF, prevF, planF, invF, extra) {
+  const x = rerun(NSC(contractF), NW(prevF)); if (x.r.code !== 0) return exitIs(x.r, 0);
+  const files = readdirSync(x.dir).sort(); if (files.join() !== 'inventory.jsonld,rerun-plan.jsonld') return `files written: ${files}`;
+  const p = x.plan(), want = NSCSPEC.expectedPlan(JSON.parse(rd(NW(prevF))), contract(contractF));
+  return all(x.inv() === sdd('parse', NSC(contractF)).out ? true : 'rerun inventory differs from sdd parse of the same contract',
+    invF ? sameFile(x.inv(), NW(invF)) : true, sameFile(x.planText(), NW(planF)),
+    deq([p.previousSddSha256, p.inventorySha256], [shaOf(NW(prevF)), shaHex(Buffer.from(x.inv(), 'utf8'))], 'previousSddSha256/inventorySha256'),
+    NSCSPEC.planMatches(p, want), extra ? extra(p) : true);
+}
+const TEAM_KEYS = () => nscAll('skeleton.jsonld').sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+check('W-CS7-Δ7', () => nscRerun('teams-v2.contract.json', 'sdd.jsonld', 'rerun-plan-extract.jsonld', 'inventory-v2.jsonld', (p) => deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [TEAM_KEYS(), [], [], [], []], 'every key unchanged; changed/added/removed/flags empty')));
+check('W-JS5 step 7 (on the carried nsc/sdd.jsonld)', () => nscRerun('teams-v2.contract.json', 'sdd.jsonld', 'rerun-plan-extract.jsonld', 'inventory-v2.jsonld'));
+check('W-CS7-Δ8', () => nscRerun('teams-v2-other-source.contract.json', 'sdd.jsonld', 'rerun-plan-source.jsonld', null, (p) => all(deq([p.unchanged, p.changed], [[], TEAM_KEYS()], 'unchanged empty, every matched key changed'),
+  deq(p.flags, [{ code: 'FL-SOURCE-CHANGED', key: null, previous: 'nsc:gen:4a022d9dbb2b84f1', current: contract('teams-v2-other-source.contract.json').contractId }], 'flags (R-S32)'))));
+// W-CS7-Δ16 (N-3 ruling, R-S33, R-S32): an identity change together with a source change raises only FL-SOURCE-CHANGED.
+check('W-CS7-Δ16', () => {
+  const ct = contract('teams-v2-other-source-identity.contract.json'), d8 = contract('teams-v2-other-source.contract.json'), d12 = contract('teams-identity-only.contract.json');
+  const fixture = all(deq(ct.contractId, d8.contractId, "fixture: W-CS7-Δ8's contractId"), deq(ct.entities[0].identity, d12.entities[0].identity, "fixture: W-CS7-Δ12's identity"),
+    deq([ct.entities[0].identity.strategy, ct.entities[0].identity.algorithm], ['observation', 'sha256'], 'fixture: identity observation/sha256'));
+  return all(fixture, nscRerun('teams-v2-other-source-identity.contract.json', 'sdd.jsonld', 'rerun-plan-source-identity.jsonld', null, (p) => all(deq([p.unchanged, p.changed], [[], TEAM_KEYS()], 'unchanged empty, every matched key changed'),
+    deq(p.flags, JSON.parse(rd(NW('rerun-plan-source.jsonld'))).flags, "flags = exactly W-CS7-Δ8's single FL-SOURCE-CHANGED"),
+    deq(p.flags.filter((f) => f.code === 'FL-IDENTITY-CHANGED'), [], 'no FL-IDENTITY-CHANGED'))));
+});
+check('static: W-CS7-Δ16 nsc/rerun-plan-source-identity.jsonld', () => nscPlan('rerun-plan-source-identity.jsonld', 'sdd.jsonld', 'teams-v2-other-source-identity.contract.json', 'teams.contract.json', parsedSha('teams-v2-other-source-identity.contract.json'), (p, x) =>
+  all(deq([p.unchanged, p.changed, p.added, p.removed], [[], x.keys, [], []], 'unchanged/changed/added/removed'),
+    deq(p.flags, [{ code: 'FL-SOURCE-CHANGED', key: null, previous: x.prev.source.contractId, current: contract('teams-v2-other-source-identity.contract.json').contractId }], 'flags (R-S32; R-S33 N-3 ruling: no FL-IDENTITY-CHANGED)'))));
+check('W-CS7-Δ10', () => nscRerun('two-entities-moved.contract.json', 'sdd-two-entities.jsonld', 'rerun-plan-moved.jsonld', null, (p) => {
+  const owner = (c) => new Map(contract(c).entities.flatMap((e) => e.attributes.map((a) => [a.id, e.id])));
+  const before = owner('two-entities.contract.json'), after = owner('two-entities-moved.contract.json'), moved = [...after.keys()].filter((k) => before.get(k) !== after.get(k));
+  return all(deq(moved.length, 1, 'fixture: one attribute moved'), deq(p.changed, moved, 'changed = the moved attribute'), deq([p.added, p.removed, p.flags], [[], [], []], 'added/removed/flags'),
+    deq(p.unchanged.includes('ent:team') && p.unchanged.includes('ent:person'), true, 'both types unchanged'));
+}));
+check('W-CS7-Δ11', () => nscRerun('teams-reordered.contract.json', 'sdd.jsonld', 'rerun-plan-reordered.jsonld', null, (p) => deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [TEAM_KEYS(), [], [], [], []], 'every key unchanged; flags empty')));
+check('W-CS7-Δ12', () => nscRerun('teams-identity-only.contract.json', 'sdd.jsonld', 'rerun-plan-identity.jsonld', null, (p) => all(deq([p.unchanged, p.changed, p.added, p.removed], [TEAM_KEYS(), [], [], []], 'every key unchanged'),
+  deq(p.flags.map((f) => [f.code, f.key, Object.keys(f.previous), Object.keys(f.current)]), [['FL-IDENTITY-CHANGED', 'ent:#', ['identity', 'display'], ['identity', 'display']]], 'exactly one FL-IDENTITY-CHANGED on ent:# with previous and current (R-S33)'))));
+// The plan written against the SDD this run produced (W-JS5 end to end): the witness plan with previousSddSha256 = the
+// sha256 of that SDD (its acceptance.at is the act's, not the witness's).
+check('W-JS5 step 7 end-to-end (on the SDD C-S6 just wrote)', () => {
+  const r = sdd('accept', NW('skeleton.jsonld'), NW('inventory.jsonld'), decisions(nscAll('skeleton.jsonld').map((k) => [k, 'accept'])), '--checked', NW('check-report.jsonld'), NW('proposal-pasted.txt'));
+  if (r.code !== 0) return 'step 6: ' + exitIs(r, 0);
+  const prev = tmp('js5-sdd.jsonld', r.out), x = rerun(NSC('teams-v2.contract.json'), prev); if (x.r.code !== 0) return 'step 7: ' + exitIs(x.r, 0);
+  const want = JSON.parse(rd(NW('rerun-plan-extract.jsonld'))); want.previousSddSha256 = shaHex(Buffer.from(r.out, 'utf8'));
+  return all(sameFile(x.inv(), NW('inventory-v2.jsonld')), deq(x.planText(), canon(want), 'plan (the witness with this SDD\'s sha256)'));
+});
+
+// ---- C-S6 --previous merges on NSC input (constructed, from R-S17, R-S31 to R-S33). Each re-proposes the new contract
+// (parse → skeleton → prompt → the witness paste re-cited to the new skeleton → validated report) and accepts with NO
+// decisions and --previous, so every mapping in the result is carried or not by R-S17 alone.
+function nscReChain(contractF, basePaste) {
+  const invText = sdd('parse', NSC(contractF)).out, inv = tmp('rc-inv.jsonld', invText);
+  const s = sdd('skeleton', inv); if (s.code !== 0) throw new Error('construction: skeleton ' + s.err.trim());
+  const sk = tmp('rc-sk.jsonld', s.out), dir = join(TMP, `${n++}-rc`); const p = sdd('prompt', sk, inv, '--out-dir', dir); if (p.code !== 0) throw new Error('construction: prompt ' + p.err.trim());
+  const o = JSON.parse(rd(NW(basePaste)).match(/\{[\s\S]*\}/)[0]); o.skeletonSha256 = shaHex(Buffer.from(s.out, 'utf8'));
+  const paste = tmp('rc-paste.txt', JSON.stringify(o, null, 2) + '\n'), c = sdd('check', sk, join(dir, 'prompt-1-of-1.txt'), paste);
+  if (c.code !== 0) throw new Error('construction: the re-cited paste is not validated: ' + c.out.slice(0, 300));
+  return { inv, invText, sk, report: tmp('rc-rep.jsonld', c.out), paste };
+}
+// The merge R-S17 and R-S33 require: carried mappings byte-identical (in skeleton order), the other previously mapped keys
+// that are still slots `open` (sorted), removed ones `retired` with their record; entities and source from the current
+// inventory.
+function nscMerge(contractF, basePaste, prevText, expectCarried) {
+  const ch = nscReChain(contractF, basePaste), prevP = tmp('rc-prev.jsonld', prevText), prev = JSON.parse(prevText), ct = contract(contractF);
+  const r = sdd('accept', ch.sk, ch.inv, decisions([]), '--checked', ch.report, ch.paste, '--previous', prevP); if (r.code !== 0) return exitIs(r, 0);
+  const o = JSON.parse(r.out), slots = NSCSPEC.slotsOf(ct).map((s) => s.key), carried = NSCSPEC.carriedKeys(prev, ct), inv = JSON.parse(ch.invText);
+  const pm = new Map(prev.mappings.map((m) => [m.key, m]));
+  return all(r.out === canon(o) ? true : 'not canonical (R-S1)', deq([...carried].sort(), [...expectCarried].sort(), "judge's R-S17 carry (fixture sanity)"),
+    deq(o.mappings.map((m) => m.key), slots.filter((k) => carried.has(k)), 'mappings = the carried keys, in skeleton order'),
+    deq(o.mappings.filter((m) => canon(m) !== canon(pm.get(m.key))).map((m) => m.key), [], 'carried mappings byte-identical (R-S17)'),
+    deq(o.open, prev.mappings.map((m) => m.key).filter((k) => slots.includes(k) && !carried.has(k)).sort(), 'open (R-S17)'),
+    deq(o.retired, prev.mappings.filter((m) => !slots.includes(m.key)), 'retired'),
+    deq(o.entities, NSCSPEC.entitiesOf(ct), 'entities written afresh from the current inventory (R-S33)'), deq(Object.keys(o).at(-1), 'entities', 'entities last (R-S24)'),
+    deq(o.source, { ...inv.source, inventorySha256: shaHex(Buffer.from(ch.invText, 'utf8')) }, 'source from the current inventory (R-S24)'));
+}
+const TEAMS_SDD = () => rd(NW('sdd.jsonld'));
+check('C-S6 R-S17 (constructed): --previous nsc/sdd.jsonld on a new extract (W-CS7-Δ7) carries every mapping', () => nscMerge('teams-v2.contract.json', 'proposal-pasted.txt', TEAMS_SDD(), TEAM_KEYS()));
+check('C-S6 R-S17 R7, R-S32 (constructed): --previous nsc/sdd.jsonld on another source (W-CS7-Δ8) carries nothing', () => nscMerge('teams-v2-other-source.contract.json', 'proposal-pasted.txt', TEAMS_SDD(), []));
+check('C-S6 R-S33 (constructed): identity only (W-CS7-Δ12): every mapping carried, the new identity snapshot written', () => nscMerge('teams-identity-only.contract.json', 'proposal-pasted.txt', TEAMS_SDD(), TEAM_KEYS()));
+check('C-S6 R-S31 (constructed): an attribute moved (W-CS7-Δ10): it alone is open', () => {
+  const moved = 'att:team/notes'; if (contract('two-entities-moved.contract.json').entities.find((e) => e.id === 'ent:person').attributes.every((a) => a.id !== moved)) return 'fixture: att:team/notes did not move';
+  return nscMerge('two-entities-moved.contract.json', 'proposal-two-entities.txt', rd(NW('sdd-two-entities.jsonld')), nscAll('skeleton-two-entities.jsonld').filter((k) => k !== moved));
+});
+check('C-S6 R-S17 SDD-F72 (constructed): --previous nsc/sdd.jsonld from another term list carries nothing', () => nscMerge('teams-v2.contract.json', 'proposal-pasted.txt', OTHER_TERMS(TEAMS_SDD()), []));
+check('C-S7 R-S17 SDD-F72 (constructed): nsc/sdd.jsonld from another term list → every key changed, FL-TERMS-CHANGED', () => {
+  const x = rerun(NSC('teams-v2.contract.json'), tmp('prev-other-terms.jsonld', OTHER_TERMS(TEAMS_SDD()))); if (x.r.code !== 0) return exitIs(x.r, 0);
+  const p = x.plan();
+  return all(sameFile(x.inv(), NW('inventory-v2.jsonld')), deq([p.unchanged, p.changed, p.added, p.removed], [[], TEAM_KEYS(), [], []], 'unchanged/changed/added/removed'),
+    deq(p.flags, [{ code: 'FL-TERMS-CHANGED', key: null, previous: '0'.repeat(64), current: TERMS }], 'flags'), NSCSPEC.planMatches(p, NSCSPEC.expectedPlan(JSON.parse(OTHER_TERMS(TEAMS_SDD())), contract('teams-v2.contract.json'))));
+});
+// R-S17 R5 the other way: a Jira schema against an SDD made from NSC input (W-CS7-Δ9 reversed), and C-S6's --previous
+// across formats (R-S17: "a previous SDD made from another source format ... is refused with E-USAGE"; the judge's
+// reading applies the sentence to both commands, since R-S17 governs C-S6's merge as well).
+check('C-S7 R-S17 R5 (constructed): a Jira schema + nsc/sdd.jsonld', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', V2, NW('sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, dir)); });
+check('C-S6 R-S17 R5 (constructed, the judge\'s reading): NSC inputs with --previous minimal/sdd.jsonld', () => {
+  const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', NW('skeleton.jsonld'), NW('inventory.jsonld'), decisions([]), '--checked', NW('check-report.jsonld'), NW('proposal-pasted.txt'), '--previous', W('minimal/sdd.jsonld'), '--out', out);
+  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
+});
+check('C-S6 R-S17 R5 (constructed, the judge\'s reading): Jira inputs with --previous nsc/sdd.jsonld', () => {
+  const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...JS3_6, '--previous', NW('sdd.jsonld'), '--out', out);
+  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
+});
+
 check('C-S7 E-OUT-EXISTS (R-S23)', () => { const dir = join(TMP, `${n++}-exists`); mkdirSync(dir); writeFileSync(join(dir, 'keep.txt'), 'KEEP'); const r = sdd('rerun', F('jira-assets/minimal-organization-v2.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), deq(readdirSync(dir), ['keep.txt'], 'directory contents')); });
 
 // SDD-F72 on the C-S6 side: nothing is carried from a previous SDD built on another term list.
@@ -843,8 +976,8 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
 });
 
 rmSync(TMP, { recursive: true, force: true });
-const caps = { 'C-S1': [], 'C-S2': [], 'C-S3': [], 'C-S4': [], 'C-S5': [], 'C-S6': [], 'C-S7': [], other: [], 'static (N-3 witness files)': [], 'pending N-3 (skipped)': [] };
-const capOf = (r) => r.ok === null ? 'pending N-3 (skipped)' : r.id.startsWith('static:') ? 'static (N-3 witness files)' : (/W-CS(\d)/.exec(r.id) ? 'C-S' + /W-CS(\d)/.exec(r.id)[1] : /^C-S\d/.exec(r.id)?.[0]) || 'other';
+const caps = { 'C-S1': [], 'C-S2': [], 'C-S3': [], 'C-S4': [], 'C-S5': [], 'C-S6': [], 'C-S7': [], other: [], 'static (N-3 witness files)': [], 'pending (skipped)': [] };
+const capOf = (r) => r.ok === null ? 'pending (skipped)' : r.id.startsWith('static:') ? 'static (N-3 witness files)' : (/W-CS(\d)/.exec(r.id) ? 'C-S' + /W-CS(\d)/.exec(r.id)[1] : /^C-S\d/.exec(r.id)?.[0]) || 'other';
 for (const r of results) (caps[capOf(r)] || caps.other).push(r);
 for (const [cap, rs] of Object.entries(caps)) {
   if (!rs.length) continue;
@@ -853,5 +986,5 @@ for (const [cap, rs] of Object.entries(caps)) {
   for (const r of rs) if (!r.ok) console.log(`   FAIL ${r.id}: ${r.why}`);
 }
 const failed = results.filter((r) => r.ok === false).length, skipped = results.filter((r) => r.ok === null).length, passed = results.filter((r) => r.ok === true).length;
-console.log(`\n${passed} pass, ${failed} fail, ${skipped} skip (pending N-3)` + (failed ? '' : ' — ok: every executed witness passes'));
+console.log(`\n${passed} pass, ${failed} fail, ${skipped} skip (pending)` + (failed ? '' : skipped ? ' — ok: every executed witness passes' : ` — ok: all ${passed} witnesses pass`));
 process.exit(failed ? 1 : 0);

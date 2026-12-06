@@ -49,7 +49,8 @@ const extract = (t) => { try { return JSON.parse(t.trim()); } catch { const m = 
 const witnesses = [...current.values()].filter((r) => r.startsWith('fixtures/witnesses/'));
 let embedded = 0;
 // The NSC plans whose witness text names only the plan (spec v0.8 §3, C-S7).
-const PLAN_ONLY = new Set(['fixtures/witnesses/nsc/rerun-plan-source.jsonld', 'fixtures/witnesses/nsc/rerun-plan-moved.jsonld', 'fixtures/witnesses/nsc/rerun-plan-reordered.jsonld', 'fixtures/witnesses/nsc/rerun-plan-identity.jsonld']);
+const PLAN_ONLY = new Set(['fixtures/witnesses/nsc/rerun-plan-source.jsonld', 'fixtures/witnesses/nsc/rerun-plan-moved.jsonld', 'fixtures/witnesses/nsc/rerun-plan-reordered.jsonld', 'fixtures/witnesses/nsc/rerun-plan-identity.jsonld',
+  'fixtures/witnesses/nsc/rerun-plan-source-identity.jsonld']); // W-CS7-Δ16 (N-3 ruling) names only the plan, as W-CS7-Δ8
 const unheld = [];
 const contractOf = (o) => { const f = current.get(o?.source?.sha256); return f && f.startsWith('fixtures/nsc/') ? f : null; };
 for (const r of witnesses) {

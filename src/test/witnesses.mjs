@@ -845,6 +845,67 @@ witness('R-S17: C-S6 carries exactly the plan\'s unchanged keys (W-CS7-Δ6 previ
     expect(eq(v.retired, []), 'nothing retired: a reopened key is open, not retired'));
 });
 
+// ---------- v0.8 (prop-007 N-3): C-S6 and C-S7 on NSC input ----------
+const NSC = (p) => path.join(ROOT, 'fixtures', 'nsc', p);
+const NSK = W('nsc/skeleton.jsonld'), NINV = W('nsc/inventory.jsonld'), NSDD = W('nsc/sdd.jsonld');
+const N_PAIR_NSC = [W('nsc/check-report.jsonld'), W('nsc/proposal-pasted.txt')];
+const ALL_SLOTS = (sk) => DEC(json(read(sk)).slots.map((s) => ({ key: s.key, decision: 'accept' })));
+const masked = (bytes) => put('masked-sdd.jsonld', Buffer.from(bytes).toString('utf8').replace(AT_RE, `"at": "${WITNESS_AT}"`));
+const nscPlan = (contract, prev, planFile) => {
+  const { r, d } = rerun(contract, prev);
+  const files = fs.existsSync(d) ? fs.readdirSync(d).sort() : [];
+  return all(expect(r.status === 0, `exit ${r.status} ${r.stderr}`), expect(eq(files, ['inventory.jsonld', 'rerun-plan.jsonld']), files.join()),
+    expect(same(read(path.join(d, 'inventory.jsonld')), sdd('parse', contract).stdout), 'inventory differs from sdd parse'),
+    expect(same(read(path.join(d, 'rerun-plan.jsonld')), read(W(planFile))), `plan differs from ${planFile}`));
+};
+witness('W-CS6-Δ13 / W-JS5 step 6 (NSC: every slot accepted → nsc/sdd.jsonld, masked)', () => {
+  const out = tmp('sdd.jsonld');
+  const r = accept(NSK, NINV, ALL_SLOTS(NSK), [N_PAIR_NSC], '--out', out);
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  const v = json(read(out));
+  return all(sddMatches(r, read(out), 'nsc/sdd.jsonld'),
+    expect(eq(v.entities, [{ key: 'ent:#', identity: json(read(NINV)).objectTypes[0].identity, display: null }]), 'entities (R-S33)'));
+});
+witness('W-CS7-Δ10 chain: C-S6 → nsc/sdd-two-entities.jsonld (masked)', () => {
+  const sk = W('nsc/skeleton-two-entities.jsonld'), out = tmp('sdd2.jsonld');
+  const r = accept(sk, W('nsc/inventory-two-entities.jsonld'), ALL_SLOTS(sk), [[W('nsc/check-report-two-entities.jsonld'), W('nsc/proposal-two-entities.txt')]], '--out', out);
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  return sddMatches(r, read(out), 'nsc/sdd-two-entities.jsonld');
+});
+witness('W-CS7-Δ7 / W-JS5 step 7 (a new extract: every key unchanged)', () => rerunMatches(NSC('teams-v2.contract.json'), NSDD, 'nsc/inventory-v2.jsonld', 'nsc/rerun-plan-extract.jsonld'));
+witness('W-JS5 steps 6-7 through the CLI (the SDD C-S6 writes, masked, is the previous SDD of C-S7)', () => {
+  const r = accept(NSK, NINV, ALL_SLOTS(NSK), [N_PAIR_NSC]);
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  return nscPlan(NSC('teams-v2.contract.json'), masked(r.stdout), 'nsc/rerun-plan-extract.jsonld');
+});
+witness('W-CS7-Δ8 (another contractId: nothing unchanged, FL-SOURCE-CHANGED)', () => nscPlan(NSC('teams-v2-other-source.contract.json'), NSDD, 'nsc/rerun-plan-source.jsonld'));
+witness('W-CS7-Δ9 (an NSC + an SDD from Jira input: E-USAGE, nothing written)', () => {
+  const { r, d } = rerun(NSC('teams.contract.json'), W('minimal/sdd.jsonld'));
+  return all(expect(r.status === 2 && json(Buffer.from(r.stderr)).code === 'E-USAGE', `${r.status} ${r.stderr}`), expect(!fs.existsSync(d), 'out dir written'));
+});
+witness('W-CS7-Δ10 (an attribute moved between entities: it alone changed)', () => nscPlan(NSC('two-entities-moved.contract.json'), W('nsc/sdd-two-entities.jsonld'), 'nsc/rerun-plan-moved.jsonld'));
+witness('W-CS7-Δ11 (member order: every key unchanged)', () => nscPlan(NSC('teams-reordered.contract.json'), NSDD, 'nsc/rerun-plan-reordered.jsonld'));
+witness('W-CS7-Δ12 (identity only: every key unchanged, FL-IDENTITY-CHANGED)', () => nscPlan(NSC('teams-identity-only.contract.json'), NSDD, 'nsc/rerun-plan-identity.jsonld'));
+witness('W-CS7-Δ13 (a contract that is not admitted: errored inventory, exit 1, no plan)', () => {
+  const { r, d } = rerun(NSC('invalid/duplicate-member.contract.json'), NSDD);
+  const files = fs.existsSync(d) ? fs.readdirSync(d).sort() : [];
+  return all(expect(r.status === 1, `exit ${r.status} ${r.stderr}`), expect(eq(files, ['inventory.jsonld']), files.join()),
+    expect(eq(json(read(path.join(d, 'inventory.jsonld'))).errors, json(read(W('nsc/inventory-duplicate-member.jsonld'))).errors), 'errors differ from W-CS1-Δ22'));
+});
+witness('C-S6 NSC --previous merge: undecided unchanged keys are carried byte-identical; entities written afresh', () => {
+  const r = accept(NSK, NINV, DEC([]), [N_PAIR_NSC], '--previous', NSDD);
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  return expect(same(r.stdout, read(NSDD)), 'not byte-identical to the previous SDD');
+});
+witness('C-S6 NSC --previous with another contractId carries nothing (R-S32)', () => {
+  const prev = put('prev-other.jsonld', read(NSDD).toString('utf8').replace('"contractId": "nsc:gen:4a022d9dbb2b84f1"', '"contractId": "nsc:gen:other"'));
+  const r = accept(NSK, NINV, DEC([]), [N_PAIR_NSC], '--previous', prev);
+  if (r.status !== 0) return `exit ${r.status}: ${r.stderr}`;
+  const v = json(r.stdout);
+  return all(expect(v.mappings.length === 0, 'a mapping was carried'), expect(eq(v.open, json(read(NSK)).slots.map((s) => s.key).sort()), `open ${v.open}`),
+    expect(eq(v.retired, []), 'retired'), expect(eq(v.entities, json(read(NSDD)).entities), 'entities'));
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 let fails = 0;
 for (const { id, ok, why } of results) {
