@@ -155,7 +155,11 @@ export function createProjectView(ui) {
     if (!f) return;
     const bytes = new Uint8Array(await f.arrayBuffer());
     e.target.value = '';
-    try { const a = await st.pm.addSchema(bytes); ui.say(`Added to the project: ${a.path}`); await refresh(); openRow('schema', a.path); } catch (err) { ui.say(`The schema was not added (${fail(err)}).`); await refresh(); }
+    // v0.9 (N-4): a contract is added as kind `nsc`, a Jira schema as kind `schema` (R-S25); bytes that are neither are
+    // refused with the core's E-USAGE detail, and nothing is written.
+    try { const a = await st.pm.addSchema(bytes); ui.say(`Added to the project: ${a.path}`); await refresh(); openRow('schema', a.path); } catch (err) {
+      ui.say(err?.code === 'E-USAGE' ? `The schema was not added (E-USAGE: ${err.message}).` : `The schema was not added (${fail(err)}).`); await refresh();
+    }
   }
 
   async function begin(work, message) {

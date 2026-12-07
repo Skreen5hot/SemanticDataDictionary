@@ -3,6 +3,7 @@
 // Written from spec/ (§3, §4, §7), the fixtures, the term list, the proposal schema and harness/UI-CONTRACT.md only.
 // Spec v0.8: V-S1 to V-S6 run over G1 and G3 (harness/props/g3.mjs, admissible NSCs), V-S2 with its NSC form; V-S7 and
 // V-S8 run over G3. The judge's reading of R-S25 to R-S33 is tools/lib/nsc-spec.mjs (written from the spec text).
+// N-4 (SDD-operator v0.9): V-S1's browser parity covers NSC input too (every NSC fixture and every G3 case).
 //
 //   node harness/props/v-s.mjs [--out results.json] [--only V-S1,V-S3] [--scale 1] [--seed run-tag] [--jobs 4] [--keep]
 //                              [--g3 1]    G3 cases per property = the stated n × scale × this factor (0: G1 only)
@@ -121,7 +122,7 @@ async function VS1(results, env) {
     ...fixtures.map((f, i) => ({ i, seed: `fixture:${f}`, fixture: f, bytes: rd(F(f)) })),
     ...Array.from({ length: N(200) }, (_, k) => ({ i: fixtures.length + k, seed: `${TAG}/V-S1/${k}` })),
   ];
-  // v0.8: every NSC fixture (admitted and refused) and G3. Browser parity does not apply to them yet (below).
+  // v0.8: every NSC fixture (admitted and refused) and G3; from N-4 each also gets browser parity (below).
   const nscFixtures = [...readdirSync(NSCF('.')).filter((f) => f.endsWith('.json')), ...readdirSync(NSCF('invalid')).map((f) => 'invalid/' + f)];
   for (const f of nscFixtures) cases.push({ i: cases.length, seed: `fixture:nsc/${f}`, nscFixture: f, bytes: rd(NSCF(f)) });
   for (let k = 0; k < NG3(200); k++) cases.push({ i: cases.length, seed: g3Seed('V-S1', k), g3: true });
@@ -160,7 +161,10 @@ async function VS1(results, env) {
       const parse = await twice('parse', (t) => ({ args: ['parse', S, '--out', o(`inv.${t}.jsonld`)], out: o(`inv.${t}.jsonld`) }));
       if (cs.fixture === 'minimal-organization.json') P.check(c, 'pinned W-CS1-N', parse.bytes && Buffer.compare(parse.bytes, rd(W('minimal/inventory.jsonld'))) === 0 ? true : 'inventory differs from minimal/inventory.jsonld', { command: parse.r.argv });
       if (cs.nscFixture === 'teams.contract.json') P.check(c, 'pinned W-CS1-N2 (v0.8, extra)', parse.bytes && Buffer.compare(parse.bytes, rd(W('nsc/inventory.jsonld'))) === 0 ? true : 'inventory differs from nsc/inventory.jsonld', { command: parse.r.argv });
-      if (parse.r.code !== 0) return; // invalid fixture: determinism of the error inventory only
+      if (parse.r.code !== 0) { // invalid fixture: determinism of the error inventory; for a refused contract also its rows in the browser (N-4)
+        if (cs.nscFixture && parse.r.code === 1 && parse.bytes) parity.push({ c, cs, schemaBytes: bytes, dir: c.dir, nsc: true, refused: JSON.parse(parse.bytes.toString('utf8')) });
+        return;
+      }
       const I = o('inv.a.jsonld');
       const skel = await twice('skeleton', (t) => ({ args: ['skeleton', I, '--out', o(`sk.${t}.jsonld`)], out: o(`sk.${t}.jsonld`) }));
       const K = o('sk.a.jsonld');
@@ -201,13 +205,16 @@ async function VS1(results, env) {
       const acc = await twice('accept (acceptance.at masked)', (t) => ({ args: ['accept', K, I, o('dec.json'), ...checked, '--out', o(`sdd.${t}.jsonld`)], out: o(`sdd.${t}.jsonld`) }), { mask: maskAt });
       if (acc.bytes) { const s = JSON.parse(acc.bytes.toString()); for (const m of s.mappings || []) if (m.acceptance) P.check(c, 'acceptance.at is ISO-8601 UTC within ±5 s of the act', AT_RE.test(m.acceptance.at) && Date.parse(m.acceptance.at) >= acc.tA0 - 5000 && Date.parse(m.acceptance.at) <= acc.tA1 + 5000 ? true : `at=${m.acceptance.at}`, {}); }
       if (acc.r.code === 0) await twice('rerun', (t) => ({ args: ['rerun', S2, o('sdd.a.jsonld'), '--out-dir', o(`rr.${t}`)], out: o(`rr.${t}`) }), { dir: true });
-      // browser parity material (Jira input only: the page opens an NSC only from step N-4, SDD-operator; see notChecked)
-      if (cs.g3 || cs.nscFixture) { P.extra.nscCasesWithoutBrowserParity = (P.extra.nscCasesWithoutBrowserParity || 0) + 1; return; }
-      const item = { c, cs, schemaBytes: bytes, cliPrompts: pfiles.map((f) => pd.bytes[f]), dir: c.dir };
-      if (pfiles.length === 1 && (cs.fixture || cs.i % 4 === 0)) {
+      // browser parity material. N-4: NSC input too (the page opens a contract from SDD-operator v0.9): every admitted
+      // contract compares its prompts; every single-batch one also its SDD, its repair prompt and a rerun (C-S7, then
+      // C-S3, C-S4 and C-S6 --previous on the rerun's open keys), each against the CLI.
+      const nsc = Boolean(cs.g3 || cs.nscFixture);
+      const item = { c, cs, schemaBytes: bytes, cliPrompts: pfiles.map((f) => pd.bytes[f]), dir: c.dir, nsc, inv: nsc ? rj(I) : null };
+      if (pfiles.length === 1 && (cs.fixture || nsc || cs.i % 4 === 0)) {
         const decAll = { by: 'Parity Tester', decisions: keys.map((k) => ({ key: k, decision: 'accept' })), nullEquivalents: {} }; wr(o('decall.json'), JSON.stringify(decAll));
         const aa = await sdd(['accept', K, I, o('decall.json'), '--checked', o('rep.a.jsonld'), o('paste.txt'), '--out', o('sddall.jsonld')], { netlog: nl });
         if (aa.code === 0 && existsSync(o('repair.a.txt'))) Object.assign(item, { paste, badPaste, cliSdd: rd(o('sddall.jsonld')), cliRepair: rd(o('repair.a.txt')), maskAt });
+        if (nsc && aa.code === 0) Object.assign(item, { rerun: await nscRerunMaterial(c, cs, o, S2, rerunBytes, nl), sddAll: rd(o('sddall.jsonld')), maskAt });
       }
       parity.push(item);
     } catch (e) { P.check(c, 'harness exception', 'exception: ' + e.stack.slice(0, 500), { input: c.dir }); }
@@ -219,11 +226,44 @@ async function VS1(results, env) {
   P.notChecked.push(
     'Browser parity of Inventory, Skeleton, PromptSet, CheckReport and RerunPlan bytes: the page exposes no control that yields these artifacts as bytes (UI-CONTRACT.md lists only Copy prompt / Copy repair prompt / Save SDD); their browser counterparts are observable only as rendered text, so only prompt, repair-prompt and SDD bytes are compared.',
     'Browser parity of multi-batch accept: the page has one paste box; the SDD subset is restricted to single-batch schemas.',
-    'Browser parity of C-S7 (rerun): not compared bytewise; the page shows the plan as lists, not bytes.',
-    'Browser parity for NSC input (the NSC fixtures and every G3 case): NOT APPLICABLE YET. The page still uses the Jira reader and cannot open an NSC until prop-007 step N-4 (spec/sdd-operator.md); for these cases only the CLI half of V-S1 (two runs identical, R-S1 canonical bytes) is run. Browser parity over G3 must be added at N-4.',
+    'Browser parity of C-S7 (rerun): not compared bytewise; the page shows the plan as lists, not bytes. For NSC input (N-4) the plan lists are compared with the CLI RerunPlan\'s, and the rerun\'s prompt and its SDD (C-S6 --previous) bytes are compared.',
+    'NSC input (N-4): C-S1 and C-S2 are observed in the browser only as rendered text: the RV-O4 rows of a refused contract (E-SRC-NSC-INVALID) and of an admitted one\'s findings (FL-NSC-FINDING), and RV-O1\'s readiness text, each against the CLI inventory. A rerun whose plan leaves no key open has no prompt or SDD to compare (the CLI needs one validated reply to accept).',
   );
   results['V-S1'] = P.json();
 }
+
+// N-4: the CLI half of an NSC rerun for browser parity: C-S7 on the rerun contract and the all-accepted SDD, then the
+// rerun's open keys (the skeleton's slots not `unchanged`, in skeleton order) through C-S3, C-S4 and C-S6 --previous.
+async function nscRerunMaterial(c, cs, o, S2, rerunBytes, nl) {
+  const rr = await sdd(['rerun', S2, o('sddall.jsonld'), '--out-dir', o('rrall')], { netlog: nl });
+  if (rr.code !== 0) return null;
+  const plan = rj(join(o('rrall'), 'rerun-plan.jsonld')); const I2 = join(o('rrall'), 'inventory.jsonld');
+  const out = { rerunBytes, plan, cliPrompts: null, paste: null, cliSdd: null };
+  const k2 = await sdd(['skeleton', I2, '--out', o('sk2.jsonld')], { netlog: nl }); if (k2.code !== 0) return out;
+  const unchanged = new Set(plan.unchanged); const open = rj(o('sk2.jsonld')).slots.map((x) => x.key).filter((k) => !unchanged.has(k));
+  out.open = open.length;
+  if (!open.length) return out;
+  wr(o('keys2.json'), JSON.stringify(open));
+  const p2 = await sdd(['prompt', o('sk2.jsonld'), I2, '--keys', o('keys2.json'), '--out-dir', o('pd2')], { netlog: nl }); if (p2.code !== 0) return out;
+  const pf2 = promptFiles(o('pd2')); out.cliPrompts = pf2.map((f) => rd(join(o('pd2'), f)));
+  if (pf2.length !== 1) return out;
+  const prop2 = correctProposal(out.cliPrompts[0].toString('utf8'), new Assignment(cs.seed + '/asg-rerun')); const paste2 = toPaste(prop2); wr(o('paste-rr.txt'), paste2);
+  await sdd(['check', o('sk2.jsonld'), join(o('pd2'), pf2[0]), o('paste-rr.txt'), '--out', o('rep-rr.jsonld')], { netlog: nl });
+  if (!existsSync(o('rep-rr.jsonld')) || rj(o('rep-rr.jsonld')).status !== 'validated') return out;
+  wr(o('dec-rr.json'), JSON.stringify({ by: 'Parity Tester', decisions: prop2.mappings.map((m) => ({ key: m.key, decision: 'accept' })), nullEquivalents: {} }));
+  const a2 = await sdd(['accept', o('sk2.jsonld'), I2, o('dec-rr.json'), '--checked', o('rep-rr.jsonld'), o('paste-rr.txt'), '--previous', o('sddall.jsonld'), '--out', o('sdd-rr.jsonld')], { netlog: nl });
+  if (a2.code === 0) Object.assign(out, { paste: paste2, cliSdd: rd(o('sdd-rr.jsonld')) });
+  return out;
+}
+// RV-O1 / RV-O4 texts for a contract (SDD-operator v0.9), every part from the CLI's inventory. Reading: any readiness
+// other than `ready` reads as not ready.
+const NSC_READY = 'Ready for execution.', NSC_NOT_READY = 'Not ready for execution. This does not block review.';
+// Both sides compared with whitespace runs collapsed (the page's text is read as rendered). Reading: a `path` that is the
+// empty string (the JSON Pointer of the whole document) is a path, so it renders as empty text, not `—`.
+const wsNorm = (t) => t.replace(/\s+/g, ' ').trim();
+const nscFindingRow = (f) => wsNorm(`FL-NSC-FINDING · ${f.key ?? '—'} · ${f.nscCode} · ${f.path ?? '—'} · R-S30 — ${f.class}: ${f.message}`);
+const nscRefusalRow = (e) => wsNorm(`E-SRC-NSC-INVALID · — · ${e.nscCode} · ${e.path ?? '—'} · R-S25 — ${e.class}: ${e.message}`);
+const jsCmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 // ---------- browser ----------
 async function browserParity(P, items, env) {
@@ -236,19 +276,48 @@ async function browserParity(P, items, env) {
   env.chromium = browser.version(); env.pageSha256 = sha(rd(join(DIST, 'index.html')));
   let done = 0;
   await pool(items, 1, async (it) => { // one at a time: the system clipboard is shared by every browser context
-    const { c } = it; let context;
+    const { c } = it; let context; const contexts = [];
     try {
-      context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
-      // SDD-operator v0.7: these runs drive the single-file workflow (CV-O3), which the page shows where it cannot open folders.
-      await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
-      const page = await context.newPage(); page.on('dialog', (d) => d.dismiss());
-      const reqs = []; let loaded = false; page.on('request', (r) => { if (loaded && !/^(blob|data):/.test(r.url())) reqs.push(r.url()); });
-      await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); loaded = true;
-      const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
-      await page.setInputFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: it.schemaBytes }); await settle();
+      const reqs = [];
+      const open = async () => {
+        const ctx = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] }); contexts.push(ctx);
+        // SDD-operator v0.7: these runs drive the single-file workflow (CV-O3), which the page shows where it cannot open folders.
+        await ctx.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
+        const pg = await ctx.newPage(); pg.on('dialog', (d) => d.dismiss());
+        let loaded = false; pg.on('request', (r) => { if (loaded && !/^(blob|data):/.test(r.url())) reqs.push(r.url()); });
+        await pg.goto(BASE, { waitUntil: 'load' }); await ctx.setOffline(true); loaded = true;
+        return { ctx, pg };
+      };
+      let page; ({ ctx: context, pg: page } = await open());
+      const settle = (pg = page) => pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
+      // A file input is read asynchronously: wait until the page has emptied it (it has taken the file), then settle.
+      const openFile = async (pg, label, buffer, name) => { await pg.setInputFiles(`input[aria-label="${label}"]`, { name, mimeType: 'application/json', buffer }); await pg.waitForFunction((l) => document.querySelector(`input[aria-label="${l}"]`).value === '', label, { timeout: 30000 }).catch(() => {}); await settle(pg); };
+      await openFile(page, 'Open schema', it.schemaBytes, 'schema.json');
+      if (it.nsc) {
+        const shown = await page.evaluate(() => {
+          const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+          const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+          const els = [...document.querySelectorAll('[data-testid="problem-row"],[data-testid="flag"],[data-testid="finding"]')].filter(vis);
+          const leaf = els.filter((e) => !els.some((o) => o !== e && e.contains(o))).map((e) => norm(e.innerText));
+          return { rows: leaf.filter((t) => /^(FL-NSC-FINDING|E-SRC-NSC-INVALID) · /.test(t)), body: document.body.innerText, items: document.querySelectorAll('[data-testid="item"]').length };
+        });
+        if (it.refused) {
+          P.check(c, 'browser = CLI (C-S1, refused contract): the E-SRC-NSC-INVALID rows are the CLI inventory\'s errors (RV-O4)', JSON.stringify(shown.rows) === JSON.stringify(it.refused.errors.map(nscRefusalRow)) ? true : `page ${JSON.stringify(shown.rows).slice(0, 400)} vs CLI ${JSON.stringify(it.refused.errors.map(nscRefusalRow)).slice(0, 400)}`, { input: it.dir });
+          P.check(c, 'browser (refused contract): no items (PR-O7(a))', shown.items === 0 ? true : `${shown.items} items`, { input: it.dir });
+          P.extra.browserNscRefused = (P.extra.browserNscRefused || 0) + 1;
+          P.check(c, 'browser: no request after load', reqs.length === 0 ? true : reqs.join(', '), {});
+          return;
+        }
+        const want = it.inv.flags.filter((f) => f.code === 'FL-NSC-FINDING').map(nscFindingRow).sort(jsCmpStr);
+        P.check(c, 'browser = CLI (C-S1): the FL-NSC-FINDING rows are the CLI inventory\'s findings (RV-O4)', JSON.stringify([...shown.rows].sort(jsCmpStr)) === JSON.stringify(want) ? true : `page ${JSON.stringify(shown.rows).slice(0, 400)} vs CLI ${JSON.stringify(want).slice(0, 400)}`, { input: it.dir });
+        const ready = it.inv.source.readiness === 'ready';
+        P.check(c, 'browser = CLI (C-S1): the readiness text is the CLI inventory\'s (RV-O1)', shown.body.includes(ready ? NSC_READY : NSC_NOT_READY) && !shown.body.includes(ready ? NSC_NOT_READY : NSC_READY) ? true : `readiness ${it.inv.source.readiness}: the page does not show exactly ${ready ? NSC_READY : NSC_NOT_READY}`, { input: it.dir });
+        P.extra.browserNsc = (P.extra.browserNsc || 0) + 1;
+      }
       await page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle();
-      const batches = page.locator('[data-testid="batch"]');
-      const copy = async (i, name = 'Copy prompt') => { await page.evaluate(() => navigator.clipboard.writeText('')); await batches.nth(i).getByRole('button', { name, exact: true }).click(); await page.waitForFunction(() => navigator.clipboard.readText().then((t) => t.length > 0), null, { timeout: 30000 }); return Buffer.from(await page.evaluate(() => navigator.clipboard.readText()), 'utf8'); };
+      let batches = page.locator('[data-testid="batch"]');
+      const copyFrom = async (pg, bs, i, name = 'Copy prompt') => { await pg.evaluate(() => navigator.clipboard.writeText('')); await bs.nth(i).getByRole('button', { name, exact: true }).click(); await pg.waitForFunction(() => navigator.clipboard.readText().then((t) => t.length > 0), null, { timeout: 30000 }); return Buffer.from(await pg.evaluate(() => navigator.clipboard.readText()), 'utf8'); };
+      const copy = (i, name) => copyFrom(page, batches, i, name);
       const nb = await batches.count();
       P.check(c, 'browser = CLI: batch count', nb === it.cliPrompts.length ? true : `page ${nb} vs CLI ${it.cliPrompts.length}`, { input: it.dir });
       for (let i = 0; i < Math.min(nb, it.cliPrompts.length); i++) { const b = await copy(i); P.check(c, 'browser = CLI: prompt bytes (Copy prompt)', Buffer.compare(b, it.cliPrompts[i]) === 0 ? true : `batch ${i + 1}: ${firstDiff(b, it.cliPrompts[i])}`, { input: it.dir }); }
@@ -268,10 +337,40 @@ async function browserParity(P, items, env) {
         P.check(c, 'browser = CLI: repair prompt bytes', Buffer.compare(rp, it.cliRepair) === 0 ? true : firstDiff(rp, it.cliRepair), { input: it.dir });
         P.extra.browserSddCompared = (P.extra.browserSddCompared || 0) + 1;
       }
+      if (it.nsc && it.rerun && it.sddAll) { // N-4: C-S7 on NSC input, then the rerun's prompt and SDD, in a fresh page
+        const rr = it.rerun; const { pg } = await open();
+        await openFile(pg, 'Open previous SDD', it.sddAll, 'previous.jsonld');
+        await openFile(pg, 'Open schema', rr.rerunBytes, 'schema-v2.json');
+        const planEl = pg.locator('[data-testid="plan"]'); await planEl.waitFor({ timeout: 30000 });
+        const list = async (id) => (await planEl.locator(`[data-testid="${id}"] [data-quoted]`).allInnerTexts()).map((t) => t.trim()).sort(jsCmpStr);
+        const lists = { unchanged: await list('plan-unchanged'), changed: await list('plan-changed'), added: await list('plan-added'), removed: await list('plan-removed') };
+        const cliLists = Object.fromEntries(['unchanged', 'changed', 'added', 'removed'].map((k) => [k, [...rr.plan[k]].sort(jsCmpStr)]));
+        P.check(c, 'browser = CLI (C-S7, NSC): the plan lists are the CLI RerunPlan\'s', JSON.stringify(lists) === JSON.stringify(cliLists) ? true : `page ${JSON.stringify(lists).slice(0, 300)} vs CLI ${JSON.stringify(cliLists).slice(0, 300)}`, { input: it.dir });
+        const pflags = await planEl.locator('[data-testid="flag"]').count();
+        P.check(c, 'browser = CLI (C-S7, NSC): one plan flag row per RerunPlan flag (extra)', pflags === rr.plan.flags.length ? true : `page ${pflags} vs CLI ${rr.plan.flags.length}`, { input: it.dir });
+        P.extra.browserNscReruns = (P.extra.browserNscReruns || 0) + 1;
+        if (rr.cliPrompts) {
+          await pg.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle(pg);
+          const bs = pg.locator('[data-testid="batch"]'); const n2 = await bs.count();
+          P.check(c, 'browser = CLI (C-S3 after C-S7, NSC): batch count for the open keys', n2 === rr.cliPrompts.length ? true : `page ${n2} vs CLI ${rr.cliPrompts.length}`, { input: it.dir });
+          for (let i = 0; i < Math.min(n2, rr.cliPrompts.length); i++) { const b = await copyFrom(pg, bs, i); P.check(c, 'browser = CLI (C-S3 after C-S7, NSC): prompt bytes', Buffer.compare(b, rr.cliPrompts[i]) === 0 ? true : `batch ${i + 1}: ${firstDiff(b, rr.cliPrompts[i])}`, { input: it.dir }); }
+          if (rr.cliSdd) {
+            await pg.getByLabel('Paste reply').fill(rr.paste); await pg.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(pg); await pg.locator('[data-testid="status"]').waitFor();
+            await pg.getByLabel('Your name').fill('Parity Tester');
+            await pg.getByRole('button', { name: /^Accept all \d+ validated$/ }).click();
+            await pg.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(pg);
+            const [dl] = await Promise.all([pg.waitForEvent('download'), pg.getByRole('button', { name: 'Save SDD', exact: true }).click()]);
+            const saved = readFileSync(await dl.path()); wr(join(it.dir, 'browser-sdd-rerun.jsonld'), saved);
+            const a = it.maskAt(saved), b = it.maskAt(rr.cliSdd);
+            P.check(c, 'browser = CLI (C-S6 --previous after C-S7, NSC): saved SDD bytes (acceptance.at masked)', Buffer.compare(a, b) === 0 ? true : firstDiff(a, b), { input: it.dir });
+            P.extra.browserNscRerunSdds = (P.extra.browserNscRerunSdds || 0) + 1;
+          }
+        }
+      }
       P.check(c, 'browser: no request after load', reqs.length === 0 ? true : reqs.join(', '), {});
       P.extra.browserSchemas = (P.extra.browserSchemas || 0) + 1;
     } catch (e) { P.check(c, 'browser parity harness exception', 'exception: ' + e.message.split('\n')[0], { input: it.dir }); }
-    finally { if (context) await context.close().catch(() => {}); finish(P, c); if (++done % 25 === 0) log(`V-S1 browser ${done}/${items.length}`); }
+    finally { for (const x of contexts) await x.close().catch(() => {}); finish(P, c); if (++done % 25 === 0) log(`V-S1 browser ${done}/${items.length}`); }
   });
   await browser.close(); server.close();
 }

@@ -11,16 +11,23 @@
 //   decisions exactly. Saves are serialized, and a save first checks that the file still holds the bytes this page
 //   last wrote (D3).
 // - Detection (§4): D1–D6 are computed from a fresh evaluation and the session's basis.
+// - v0.9 (prop-007 N-4; EPS's answer to SDD OS-10): Add schema detects the format (R-S25) and adds a Normalized Source
+//   Contract to source/ as kind `nsc`, a Jira schema as kind `schema`. Contracts are candidates, named by `contractId`
+//   and versioned among contracts of that `contractId`; New SDD from this reruns on the newest version.
 
 import { openProject, createProject, loadTree } from '../vendor/edge-project-store/src/project.mjs';
 import { evaluate, sha256, parseJson, compare, parseRevisionName, parseArtifactName } from '../vendor/edge-project-store/src/contract.mjs';
 import { createSession } from './session.mjs';
+import { detectFormat } from '../src/core/parse.mjs';
+import { NSC_FORMAT } from '../src/core/canonical.mjs';
 // prop-006 Q3, condition 1: a sdd-work/1 file is replayed by the rules it was written under, v1.2.0's session and core,
 // pinned byte for byte (vendor/sdd-v1.2.0/PROVENANCE.md), never by the current core.
 import { createSession as createSessionV1 } from '../vendor/sdd-v1.2.0/site/session.mjs';
 
 export const TOOL = 'sdd';
-export const TOOL_VERSION = '1.2.0';
+export const TOOL_VERSION = '2.0.0'; // SDD-operator W-PRJ-N (N-4; 1.2.0 before)
+/** The source/ kind of each input format SDD reads (R-S25; EPS's answer to SDD OS-10). */
+export const SOURCE_KINDS = { schema: 'schema', nsc: 'nsc' };
 export const WORK_FORMAT = 'sdd-work/2'; // prop-007 N-2: sessions of SDD-service v0.8 (sddVersion 3)
 /**
  * Every work format this build reads: the engine that replays it and the sddVersion of the SDDs it can rebuild. An old
@@ -77,24 +84,34 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
   // ---------- §1: inputs ----------
 
   /**
-   * Candidate inputs: registered artifacts SDD has a reader for. In v1.2 that is the Jira stopgap only: source files
-   * of kind `schema` (O4). Normalized schemas become candidates when SDD has a reader for the Schema service's format
-   * (M3-9); until then they are not offered, so a normalized file is never read as if it were a Jira schema. Newest
-   * first. Each says whether it is current and up to date in its own stage.
+   * Candidate inputs: registered artifacts SDD has a reader for: source files of kind `schema` (the Jira stopgap, O4)
+   * and, from v0.9, of kind `nsc` (a Normalized Source Contract, N-4). Normalized schemas become candidates when SDD
+   * has a reader for the Schema service's format (M3-9); until then they are not offered, so a normalized file is
+   * never read as if it were a Jira schema. Newest first. Each says whether it is current and up to date in its own stage.
    */
   function candidates(report) {
     const out = [];
     for (const a of report.artifacts) {
       const kind = parseArtifactName(a.path.split('/').at(-1))?.kind; // the report names the stage; the kind is in the name (R-B3)
-      if (!(a.stage === 'source' && kind === 'schema')) continue;
+      if (!(a.stage === 'source' && (kind === SOURCE_KINDS.schema || kind === SOURCE_KINDS.nsc))) continue;
       out.push({ path: a.path, sha256: a.sha256, stage: a.stage, kind, current: a.inStageCurrent, upToDate: a.upToDate });
     }
-    return out.sort((x, y) => compare(y.path, x.path));
+    // Newest first: by the time in the file name (R-B3), then by path. With one kind this is the path order; with a
+    // contract beside a Jira schema (v0.9) the kind prefix no longer orders them.
+    const timeOf = (p) => parseArtifactName(p.split('/').at(-1))?.time ?? '';
+    return out.sort((x, y) => compare(timeOf(y.path), timeOf(x.path)) || compare(y.path, x.path));
   }
 
-  /** R-W7: adds a schema file to source/ (any tool may). Returns {path, sha256}. */
+  /**
+   * R-W7: adds a schema file to source/ (any tool may). Returns {path, sha256}. v0.9 (N-4): the format is detected as
+   * C-S1 detects it (R-S25): a contract is added as kind `nsc`, a Jira schema as kind `schema`; bytes that are neither
+   * are refused (E-USAGE, with the core's detail) and nothing is written.
+   */
   async function addSchema(bytes) {
-    return project.addSource({ kind: 'schema', ext: 'json', bytes });
+    let format;
+    try { format = detectFormat(bytes); } catch (e) { throw new ProjectModeError(e?.code ?? 'E-USAGE', e?.detail ?? e?.message ?? 'not a schema'); }
+    const kind = format === NSC_FORMAT ? SOURCE_KINDS.nsc : SOURCE_KINDS.schema;
+    return project.addSource({ kind, ext: 'json', bytes });
   }
 
   /** The SDD the stage currently makes current, when the stage has exactly one head with one SDD: a rerun's previous. */
@@ -284,7 +301,10 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     else {
       if (input.inStageCurrent === false) findings.push({ code: 'D1-INPUT-SUPERSEDED', path: input.path });
       if (input.upToDate === false) findings.push({ code: 'D1-INPUT-OUT-OF-DATE', path: input.path, reasons: input.staleBecause });
-      const newer = candidates(report).filter((c) => c.stage === input.stage && c.kind === kindOf(input.path) && c.path > input.path && c.current !== false);
+      // A newer version of the same schema (CV-O4: among schemas of its name; for a contract, among contracts of its
+      // contractId). A name not read yet (no listing since) is not used to tell schemas apart.
+      const sameName = (c) => !nameCache.has(c.sha256) || !nameCache.has(input.sha256) || nameCache.get(c.sha256) === nameCache.get(input.sha256);
+      const newer = candidates(report).filter((c) => c.stage === input.stage && c.kind === kindOf(input.path) && c.path > input.path && c.current !== false && sameName(c));
       if (newer.length) findings.push({ code: 'D1-NEWER-INPUT', path: input.path, newer: newer.map((c) => c.path) });
     }
     const heads = report.stages.sdd.heads.map(headHash).sort(compare);
@@ -311,7 +331,9 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       throw new ProjectModeError('D2-HEADS-MOVED', 'Another SDD was saved to this project since you started.', { was: confirmed, now: heads, current: report.stages.sdd.current });
     }
     const inputs = [{ role: 'structure', relation: 'dependency', path: s.doc.basis.structure.path }];
-    if (s.doc.basis.previous) inputs.push({ role: 'previous', relation: 'history', path: s.doc.basis.previous.path });
+    // A previous SDD that C-S7 refused with this input (for example one from another source format, R-S17) was set
+    // aside by the session: nothing was carried from it, so it is not recorded as this SDD's history.
+    if (s.doc.basis.previous && s.op.state.previousBytes) inputs.push({ role: 'previous', relation: 'history', path: s.doc.basis.previous.path });
     // expectedHeads (EPS module v0.2.0, registrar's decision of 2026-11-07): EPS writes nothing unless the heads it
     // finds are the ones the person confirmed, which closes the window between this check and EPS's own.
     let result;
@@ -354,11 +376,13 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     return t ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(9, 11)}:${t.slice(11, 13)}:${t.slice(13, 15)}Z` : null;
   };
   const nameCache = new Map(); // sha256 → the schema's own name (it is in the bytes, so a hash fixes it)
+  /** An input's name as C-S1 reads it: a Jira schema's `schemaName`, a contract's `contractId` (v0.9). */
   function schemaNameOf(bytes, sha) {
     if (!nameCache.has(sha)) {
       const op = createSession(resources);
       op.openSchema(bytes);
-      nameCache.set(sha, op.state.inventory?.source?.schemaName ?? null);
+      const src = op.state.inventory?.source;
+      nameCache.set(sha, (src?.format === NSC_FORMAT ? src.contractId : src?.schemaName) ?? null);
     }
     return nameCache.get(sha);
   }
@@ -366,16 +390,18 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
   /**
    * Schemas (prop-006 §1.1, P4): each candidate with its own name, the version among the schemas of that name (in the
    * order they were added, 1 for the first) and when it was added. Newest first. `newest` is the newest of its name.
+   * v0.9: a contract is named by its `contractId` and versioned among contracts of that `contractId` (its kind is
+   * part of the group, so a contract and a Jira schema never share versions).
    */
   async function listSchemas(report) {
     const out = [];
     for (const c of [...candidates(report)].reverse()) { // oldest first, to number the versions
       let name = null;
       try { name = schemaNameOf(await readArtifact(report, c.path), c.sha256); } catch { /* listed by its path */ }
-      const same = out.filter((x) => x.name === name);
+      const same = out.filter((x) => x.kind === c.kind && x.name === name);
       out.push({ ...c, name, version: same.length + 1, addedAt: isoOf(c.path) });
     }
-    for (const s of out) s.newest = out.filter((x) => x.name === s.name).at(-1).path;
+    for (const s of out) s.newest = out.filter((x) => x.kind === s.kind && x.name === s.name).at(-1).path;
     return out.reverse();
   }
 
@@ -406,7 +432,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       const entry = { path: a.path, sha256: a.sha256, savedAt: isoOf(a.path), current: a.inStageCurrent === true, head: inHeads.has(a.path), upToDate: a.upToDate, schema: null, name: null, acceptors: [] };
       try {
         const sdd = JSON.parse(dec.decode(await readArtifact(report, a.path)));
-        entry.name = sdd.source?.schemaName ?? null;
+        entry.name = (sdd.source?.format === NSC_FORMAT ? sdd.source?.contractId : sdd.source?.schemaName) ?? null;
         const by = (sdd.mappings ?? []).map((m) => m.acceptance).filter(Boolean).sort((x, y) => compare(y.at ?? '', x.at ?? ''));
         entry.acceptors = [...new Set(by.map((x) => x.by))];
         const rec = parseJson((await backend.read(`${a.path}.record.jsonld`)) ?? new Uint8Array());
@@ -423,6 +449,8 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
   /**
    * Q1 (registrar ruling, 2026-11-07): New SDD from an SDD starts a rerun on the newest version of its schema. When
    * the SDD is already from that version every mapping would carry over unchanged, so there is nothing to start.
+   * v0.9 (N-4): EPS never reports a source/ input superseded (EPS R-E6), so this is how a rerun is offered when a newer
+   * version of a schema or contract is added.
    */
   function rerunTarget(entry) {
     if (!entry?.schema?.newest) return null;
@@ -442,6 +470,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
    * (D1, D2, D5). A draft that cannot be replayed carries `error`.
    */
   async function listDrafts(report) {
+    await listSchemas(report); // the names D1 compares (CV-O4: a newer version of the same schema)
     const { sessions, unreadable } = await listSessions();
     const drafts = [];
     for (const s of sessions.filter((x) => x.status !== 'committed')) {
@@ -449,7 +478,8 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       const d = { id: s.id, files: s.files, diverged: s.diverged, savedAt: s.savedAt, startedAt: null, name: null, schemaPath: f.doc.basis.structure.path, slots: 0, decided: 0, undecided: 0, findings: staleness(f.doc, report), error: null, resumable: WORK_FORMATS[f.doc.format].resumable };
       try {
         const op = await replay(f.doc, report);
-        d.name = op.state.inventory?.source?.schemaName ?? null;
+        const src = op.state.inventory?.source;
+        d.name = (src?.format === NSC_FORMAT ? src.contractId : src?.schemaName) ?? null;
         d.slots = op.state.skeleton ? op.state.skeleton.slots.length : 0;
         d.decided = op.items().filter((it) => it.decision).length;
         d.undecided = d.slots - d.decided;

@@ -1010,3 +1010,29 @@ G3, V-S7, V-S8 and V-S1 to V-S6 over G3 (`2f68819`).
 - **Merged** to `main` at the registrar's direction. The release job keeps its 240-minute limit for the first
   reference run with G3; its timing will be assessed. Readiness stays PENDING for service v0.8 and operator v0.9 until
   N-4 (opening an NSC in the page). Raw-data upload stays on hold.
+
+## prop-007 N-4: the operator page reads the NSC (2026-12-07, appended; sections above unamended)
+
+Step N-4 on branch `n4-operator-page`: specs `67e7d06` (OS-8 and OS-10 closed; CV-O4 adds a contract as kind `nsc`,
+versioned by `contractId`, and offers the rerun; scene W-PRJ-Δ6); the page and project mode built by the builder
+agent; scenes W-PRO7-N, W-PRO7-Δ1, W-PRO7-Δ2 (H-O1), W-PRJ-Δ6 (H-O3) and V-S1's NSC browser parity built by the
+independent judge agent, which read none of the page's code (`ef60bc8`).
+
+- **Spec correction during the build (builder agent):** W-PRJ-Δ6 asked for a save that C-S6 cannot make (no open
+  slot, so no prompt and no validated reply). The scene now shows the carried draft and does not save it; no core
+  change.
+- **Evidence (author-reported, local, Windows, at `ef60bc8`):** CLI witnesses 215/0/0; witness-check, registry (270),
+  citations (127), oracles, vendor pins ok; `os1_judge.py` 237 checks; tests 113/113, schemas, project mode 32/32,
+  site 40/40; H-O1 32/32, H-O2 3/3, H-O3 7/7; V-S1 at full scale 434/434 (seed `n4-full-1`); V-O1 to V-O3 at n = 300
+  pass (seed `n4-vo-1`); the judge's mutant builds of the page, 17 of 17 caught.
+- **Approved at `ef60bc8` (2026-12-07), no blocking defect.** The registrar accepted the W-PRJ-Δ6 correction and
+  opened SDD OS-11 (an all-carried rerun should be savable: recheck carry eligibility, keep acceptance and provenance
+  records byte for byte, update source metadata and identity snapshot, explicit save; a C-S6 change with witnesses,
+  not blocking N-4). Accepted the six readings of the page (SDD-operator §15). Of the three N-3 readings: a retired
+  key no longer a slot is in no plan list (accepted); an active mapping takes precedence over `open` when reading a
+  previous SDD, and new SDDs keep the sets disjoint (accepted; every current SDD witness does); the Jira property
+  judge's restriction to FL-KEY-SCHEME-CHANGED is recorded as a verification limitation, R-S17's flag requirements
+  standing in full (SDD §11, *N-4 registrar rulings*).
+- **Merged** to `main` at the registrar's direction (2026-12-07).
+- Readiness stays PENDING for service v0.8 and operator v0.9 until the reference-environment run and a release.
+  Raw-data upload stays on hold until after N-4.

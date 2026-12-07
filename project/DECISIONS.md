@@ -343,6 +343,14 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
   key absent from the previous SDD's active mappings, open or retired ones included, is `added`; another source
   format in `--previous` is E-USAGE for C-S6 and C-S7; G3 draws 1–3 collections per entity plus refused draws with 0.
   Next is N-4: opening an NSC in the page. The raw-data upload in the page stays on hold.
+- N-4 (the operator page opens, refuses, shows findings and reruns an NSC; project mode adds a contract as kind `nsc`,
+  versioned by its `contractId`, tool `sdd` 2.0.0) was approved by the registrar on 2026-12-07 at `ef60bc8`, with no
+  blocking defect, and merged to `main`. The registrar accepted the corrected scene W-PRJ-Δ6 (an all-carried rerun is not saved, as C-S6
+  requires) and asked that it become savable later (SDD OS-11, a C-S6 change with witnesses, outside N-4); accepted
+  the page's six readings; and, of the N-3 readings, accepted two (a retired key no longer a slot is in no plan list;
+  an active mapping takes precedence over `open`, and new SDDs keep the two disjoint) and recorded the third (the
+  Jira property judge compares only FL-KEY-SCHEME-CHANGED) as a verification limitation. Next are N-5 (a pilot) and
+  the raw-data upload, held until after N-4.
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.
