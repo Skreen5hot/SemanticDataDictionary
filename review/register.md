@@ -1036,3 +1036,24 @@ independent judge agent, which read none of the page's code (`ef60bc8`).
 - **Merged** to `main` at the registrar's direction (2026-12-07).
 - Readiness stays PENDING for service v0.8 and operator v0.9 until the reference-environment run and a release.
   Raw-data upload stays on hold until after N-4.
+
+## Service v0.8 and operator v0.9 verified on the reference environment; release candidate v2.0.0-rc.1 (2026-12-07, appended; sections above unamended)
+
+At the registrar's direction (before N-5): once the reference verification passes, produce `v2.0.0-rc.1` from the
+verified source, with a downloadable HTML asset and its SHA-256, for the pilot.
+
+- **Reference runs on `ubuntu-24.04` at `4e8245a`** (the N-4 merge): Release verification run 47813350432:
+  `os1_judge.py` 237 checks, 0 failed; envelopes E-S1 (worst 288 ms of 2,000), E-S2 (200 ms of 5,000, 5,233 slots)
+  and E-S3 (one batch, 71,027 bytes); V-S1 to V-S8 at full n over G1 and G3, seed `rc-4e8245a…` (V-S1 434, V-S2 400,
+  V-S3 200, V-S4 400, V-S5 200, V-S6 660, V-S7 200, V-S8 200; no violation, none incomplete); V-O1 to V-O3 at
+  n = 300, seed `rc-vo-4e8245a…`, no violation. Operator acceptance runs 47813350431 (215 CLI witnesses under the
+  network guard, 113 tests, registry, digests, oracles, citations, every vendor pin, project mode 32/32, H-O1 32/32,
+  H-O2 3/3, H-O3 7/7) and 47813478852 (H-O1 31/31 against the published page).
+- **Timing (the N-3 ruling asked for it).** The first reference run with G3 took 26 min (verify job) and 30 min
+  (browser properties job), well inside the 240-minute limit; the limit can stay and no split is needed.
+- **Release candidate `v2.0.0-rc.1`** is tagged at `4e8245a`, the verified commit itself, and published as a
+  prerelease with asset `sdd-v2.0.0-rc.1.html`, sha256 `fc5a0009f999042f6ad2fa6295a5e19530df9a3717d404fffa81cbffab12317f`
+  (1,471,243 bytes). The asset was rebuilt from `4e8245a` and is byte-identical to the page Pages published from it.
+  v1.2.0 remains the current release.
+- Readiness is READY for service v0.8 and operator v0.9. Final acceptance of v2.0 follows the N-5 pilot
+  (`project/PILOT-PLAN-v2.md`), which runs on the saved asset.

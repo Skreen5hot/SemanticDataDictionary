@@ -386,7 +386,7 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 **Scene-validation precondition (P10.1):** every scene executed against the built page and CLI in a clean
 environment. *Status: met for every W-PRO\* and W-JO\* scene (H-O1 `harness/h-o1.mjs`, H-O2 `harness/h-o2.mjs`, on `ubuntu-24.04` and against the published page, 2026-10-28). V-O1–V-O3 (OO-2): met (2026-10-29), each 300/300 at n = 300 on `ubuntu-24.04` with fresh seed `rc-vo-12cbb83…` (Release verification run 40911400026), request log and `netguard.log` empty. Re-met for v0.5 at `1a45c57`: every scene, W-PRO1-Δ7 and W-PRO2-Δ3 included (Operator acceptance runs 40943966662 local and 40944067149 published page); V-O1–V-O3 each 300/300 with fresh seed `rc-vo-1a45c57…` (Release verification run 40943966670).*
 
-`Disposition: per method §6` · `Acceptance readiness: PENDING for v0.9 — registrar-approved (prop-007 N-1, `6b2a541` and `e9bd642`); its scenes run at N-4 (built 2026-12-07: W-PRO7-N, W-PRO7-Δ1, W-PRO7-Δ2 under H-O1 and W-PRJ-Δ6 under H-O3; registrar-approved at `ef60bc8`; READY awaits the reference-environment run and a release). v0.8 was READY as v1.2.0, v0.6 as v1.1.0, v0.5 as v1.0.0-rc.2, v0.4.1 as v1.0.0-rc.1`
+`Disposition: per method §6` · `Acceptance readiness: READY for v0.9 — §14 gates 1–6 hold on the reference runs (2026-12-07, at `4e8245a`; review/register.md, release candidate v2.0.0-rc.1, tagged at that commit); its N-4 scenes (W-PRO7-N, W-PRO7-Δ1, W-PRO7-Δ2 under H-O1, W-PRJ-Δ6 under H-O3) registrar-approved at `ef60bc8`; final acceptance follows the N-5 pilot. v0.8 was READY as v1.2.0, v0.6 as v1.1.0, v0.5 as v1.0.0-rc.2, v0.4.1 as v1.0.0-rc.1`
 
 ## SDD-operator §15: Change discipline
 

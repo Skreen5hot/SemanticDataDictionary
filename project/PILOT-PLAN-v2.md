@@ -1,8 +1,7 @@
 # SDD v2.0 pilot plan (prop-007 N-5)
 
-Semantic Data Dictionary, release candidate `v2.0.0-rc.1`. **Status:** draft for team review, prepared before the
-candidate exists. The candidate is produced only after SDD's reference verification passes. Its file name and SHA-256
-are filled in below when it is tagged.
+Semantic Data Dictionary, release candidate `v2.0.0-rc.1` (tagged 2026-12-07 at `4e8245a`, after SDD's reference
+verification passed there). **Status:** draft for team review.
 
 Run the SDD page on a real **Normalized Source Contract** (NSC) inside the enterprise, with our own reviewers and our
 approved LLM. The pilot shows whether SDD v2.0 is usable, and whether its acceptance and rerun rules hold, on a real
@@ -100,7 +99,7 @@ Get-FileHash .\sdd-v2.0.0-rc.1.html -Algorithm SHA256
 The hash must equal the release asset's:
 
 ```
-(filled in when v2.0.0-rc.1 is tagged)
+fc5a0009f999042f6ad2fa6295a5e19530df9a3717d404fffa81cbffab12317f
 ```
 
 The same bytes can be rebuilt from the repository: check out tag `v2.0.0-rc.1` and run `node tools/build-site.mjs`;
@@ -222,4 +221,4 @@ that the workbench's traceability chain is complete; those wait on RML.
 
 ---
 
-Source and specifications: <https://github.com/Skreen5hot/SemanticDataDictionary> (tag `v2.0.0-rc.1`, once tagged).
+Source and specifications: <https://github.com/Skreen5hot/SemanticDataDictionary> (tag `v2.0.0-rc.1`).
