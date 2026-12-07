@@ -351,6 +351,16 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
   an active mapping takes precedence over `open`, and new SDDs keep the two disjoint) and recorded the third (the
   Jira property judge compares only FL-KEY-SCHEME-CHANGED) as a verification limitation. Next are N-5 (a pilot) and
   the raw-data upload, held until after N-4.
+- Before N-5 (registrar's direction, 2026-12-07): the pilot is prepared now and run on a verified release candidate.
+  Once SDD's reference verification passes, `v2.0.0-rc.1` is produced from the verified source with a downloadable
+  HTML asset and its SHA-256, and that saved file is used throughout the pilot, which records the contract's producer
+  and version and its `contractId` (`project/PILOT-PLAN-v2.md`). Project mode stays as it is for the pilot: SPW-Q11
+  does not call for an immediate refactor. The registrar's proposed split, recorded in SPW-ARCH v0.4.1 and not yet
+  decided: EPS owns persistence and integrity, the workbench owns folder access and cross-stage coordination, and SDD
+  owns its semantic session, replay and acceptance rules; a future mounted SDD step uses the host's project
+  interface. Raw-data intake stays outside N-5 until SPW-Q12 is settled. OS-11 is among the pilot's stated limits.
+  N-5 establishes SDD's usability and acceptance; it establishes neither bundle readiness nor SPW traceability, for
+  which RML is the bottleneck.
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.

@@ -1,45 +1,53 @@
 # Semantic Data Dictionary (SDD)
 
 An edge-canonical service for building **Semantic Data Dictionaries**: machine-readable JSON artifacts that map an
-existing data schema (object types, attributes, references) onto realist BFO / CCO terms — without restructuring the
-source system.
+existing data schema (object types, attributes, references), a Jira Assets schema or a Normalized Source Contract,
+onto realist BFO / CCO terms — without restructuring the source system.
 
 **Status:** `v1.2.0` (service spec v0.7, operator spec v0.8) is the current release: SDD v1.2, project mode, accepted
-by the registrar on 2026-12-05 (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)) and
-verified on the reference runs. The page works on a shared project folder
-([edge-project-store](https://github.com/Skreen5hot/edge-project-store)), and a rerun carries an acceptance only when
-nothing it depends on changed (ADR-010). **Next:** SDD v2.0 reads the Normalized Source Contract (ADR-011,
-[prop-007](review/proposals/prop-007/prop-007.md)). See [`project/PLAN.md`](project/PLAN.md).
+by the registrar on 2026-12-05 (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)).
+**Release candidate `v2.0.0-rc.1`** (service spec v0.8, operator spec v0.9; ADR-011,
+[prop-007](review/proposals/prop-007/prop-007.md)) reads the **Normalized Source Contract** (NSC) beside the Jira
+Assets schema. It passed the reference runs on 2026-12-07 and is being piloted inside the enterprise
+([`project/PILOT-PLAN-v2.md`](project/PILOT-PLAN-v2.md)); its final acceptance follows the pilot. The `main` branch,
+and the online page, are v2.0, which this README describes. See [`project/PLAN.md`](project/PLAN.md).
 
 ## Use the application
 
-**Online:** <https://skreen5hot.github.io/SemanticDataDictionary/>. The page loads once and then makes no network
-request. Everything runs in your browser, and nothing you open or paste leaves your machine.
+**Online:** <https://skreen5hot.github.io/SemanticDataDictionary/>. It serves the `main` branch (today the same bytes
+as `v2.0.0-rc.1`) and changes when `main` does. The page loads once and then makes no network request. Everything
+runs in your browser, and nothing you open or paste leaves your machine.
 
 **Offline (recommended inside an enterprise):**
 
-1. Get the page as a single file. Either open the URL above and save it (*Save page as… → Webpage, HTML only*), or
-   build it yourself with `node tools/build-site.mjs` and take `dist/index.html`.
+1. Download one release's page from [Releases](https://github.com/Skreen5hot/SemanticDataDictionary/releases):
+   `sdd-v1.2.0.html` (the current release) or `sdd-v2.0.0-rc.1.html` (the release candidate). Check its SHA-256
+   against the release notes (`Get-FileHash <file> -Algorithm SHA256`). The same bytes can be built from the release's
+   tag with `node tools/build-site.mjs` (`dist/index.html`).
 2. Copy that one file to the offline machine and open it in a current Chromium-based browser (Chrome, Edge). It
    needs no server, network or install; it works from `file://`.
 
-**SDD v1.2: project mode.** Where the browser can open folders (Chrome or Edge on a computer), the page works on a
-**project folder** that every tool in the pipeline shares (schema → normalized → SDD → RML → RDF → graph):
+**Project mode.** Where the browser can open folders (Chrome or Edge on a computer), the page works on a **project
+folder** ([edge-project-store](https://github.com/Skreen5hot/edge-project-store)) that every tool in the pipeline
+shares (schema → normalized → SDD → RML → RDF → graph):
 
 1. **Open project folder** and pick a folder (OneDrive is fine; keep its path under about 140 characters). An empty
-   folder can be made a project.
-2. **Add schema to project**, then **Start a new SDD from this schema**. Work through steps 2–4 below as usual: every
-   act is saved as you go in the project's `sdd/work/`, so closing the browser loses nothing (**Resume**).
-3. **Save SDD to project** commits the SDD under `sdd/`, with a record of the exact schema it was built from. When the
-   schema changes, add the new one and **Rerun from this schema**: mappings carry over only when nothing they depend
-   on changed.
+   folder can be made a project (**Make this folder a project**).
+2. **Add schema** with a Jira Assets schema or a contract (a contract is added as kind `nsc` and listed by its
+   `contractId`), then **New SDD**. Work through steps 2–4 below as usual: every act is saved as you go in the
+   project's `sdd/work/`, so closing the browser loses nothing. Open the draft from the sidebar to continue.
+3. **Save SDD to project** commits the SDD under `sdd/`, with a record of the exact schema or contract it was built
+   from. When it changes, add the newer version and use **New SDD from this** on the saved SDD; or open a schema and
+   use **Rerun from current SDD**. Mappings carry over only when nothing they depend on changed (ADR-010).
 4. Another PC or page saving an SDD in the meantime is detected, never silently overwritten.
 
 Where the browser cannot open folders, the page says so and works with single files, as below.
 
 **The workflow (single files):**
 
-1. **Open schema** (your Jira Assets import schema JSON).
+1. **Open schema**: your Jira Assets import schema JSON, or a Normalized Source Contract (`nsc/1.0`). A contract is
+   admitted only if it is complete and valid. The page then shows whether it is ready for execution, and its own
+   findings; neither blocks review.
 2. **Build prompt**, then **Copy prompt**. Paste it into your enterprise LLM yourself.
 3. Paste the LLM's reply into **Paste reply** and press **Check reply**. You get one of two results:
    - *Validated* means only that its structure, coverage, terms and categories passed the checks. The meaning is
@@ -57,8 +65,12 @@ Where the browser cannot open folders, the page says so and works with single fi
    2. Only the changed and added items go back to the LLM.
    3. Unchanged mappings keep their original acceptance.
 
-   A different term list re-opens everything for your decision. An SDD saved by release candidate `v1.0.0-rc.1`
-   (`sddVersion` 1) cannot be opened as the previous SDD: start a new dictionary.
+   A different term list re-opens everything for your decision, and so does a contract for another source (another
+   `contractId`). An SDD saved by v1.x (`sddVersion` 1 or 2) cannot be opened as the previous SDD in v2.0: start
+   again from the source.
+
+   **Known limit (v2.0, OS-11):** a rerun in which every mapping carries over, or a change that only removes items,
+   makes no prompt and cannot be saved yet.
 
 **CLI (Node 22+), same core:** `node src/cli/sdd.mjs parse | skeleton | prompt | check | repair | accept | rerun …`.
 The commands are listed in [`spec/sdd-service.md`](spec/sdd-service.md) §3.
@@ -68,13 +80,16 @@ The commands are listed in [`spec/sdd-service.md`](spec/sdd-service.md) §3.
 - `node tools/run-witnesses.mjs`: the independent judge for every CLI witness.
 - `node harness/h-o2.mjs`: the CLI under a network guard.
 - `node harness/h-o1.mjs`: every operator scene, in Chromium via Playwright (`cd harness && npm ci` first).
-- The Operator acceptance workflow runs all three on `ubuntu-24.04` with Node 22 (see
-  [`bench/config.json`](bench/config.json)), and again against the published page.
+- `node harness/h-o3.mjs`: the project-mode scenes.
+- The Operator acceptance workflow runs these on `ubuntu-24.04` with Node 22 (see
+  [`bench/config.json`](bench/config.json)), and H-O1 again against the published page. The Release verification
+  workflow adds the property runs (V-S1–V-S8, V-O1–V-O3) and the envelopes.
 
 ## Specification
 
-The v1 contract is the spec pair [`spec/sdd-service.md`](spec/sdd-service.md) and [`spec/sdd-operator.md`](spec/sdd-operator.md),
-governed by the decisions in [`project/DECISIONS.md`](project/DECISIONS.md). Its commitments:
+The contract is the spec pair [`spec/sdd-service.md`](spec/sdd-service.md) (v0.8) and
+[`spec/sdd-operator.md`](spec/sdd-operator.md) (v0.9), governed by the decisions in
+[`project/DECISIONS.md`](project/DECISIONS.md). Its commitments:
 
 - **Record and referent are distinct.** Each object type maps to the class of the source record (an information
   content entity) and, separately, to the class of the thing the record is about (ADR-001).
@@ -82,16 +97,18 @@ governed by the decisions in [`project/DECISIONS.md`](project/DECISIONS.md). Its
   parthood; a nested selector only asks the person to accept or reject a containment relation (R-S4).
 - **Open world.** A missing value asserts nothing about the referent: no placeholder, no negation, no latent role.
   The SDD records only which forms of absence a source uses (ADR-003, R-S15).
-- **Scalar attributes carry a W3C XML Schema datatype.** An information content entity class is recorded when one
-  is justified; otherwise `iceClass` is `null`, meaning no specific classification is asserted. No value property
-  and no RDF projection is prescribed (R-S5, R-S9).
+- **Scalar attributes carry a W3C XML Schema datatype**, fixed by the source's value type and never chosen by the LLM;
+  where none is fixed yet (a contract's dates and times, opaque values) it is `null`, with a flag (R-S9, R-S28). An
+  information content entity class is recorded when one is justified; otherwise `iceClass` is `null`, meaning no
+  specific classification is asserted. No value property and no RDF projection is prescribed (R-S5).
 - **Validated is not accepted.** Mechanical checks establish structure, coverage, terms and categories; only a
   named person accepts a mapping (ADR-004, R-S14).
-- **A mapping contract, not instance data.** v1 creates no RDF individuals, information bearers or
+- **A mapping contract, not instance data.** SDD creates no RDF individuals, information bearers or
   assertion-process individuals (ADR-007, NG-S1, NG-S7).
 
-**Historical background (not the v1 contract):** [`SDD-V2.0-SPEC.md`](SDD-V2.0-SPEC.md) — *Formalizing Semantic
-Data Dictionaries for Realist Star Schemas, Version 2.0* (Draft, January 2026), moved from the FNSR spec library
+**Historical background (not SDD's contract):** [`SDD-V2.0-SPEC.md`](SDD-V2.0-SPEC.md) — *Formalizing Semantic
+Data Dictionaries for Realist Star Schemas, Version 2.0* (Draft, January 2026; its "Version 2.0" is that paper's own
+numbering, unrelated to SDD v2.0), moved from the FNSR spec library
 (`Skreen5hot/ariadne` → `docs/03-specifications/semantic-data-dictionary.md`, introduced in `e10529d`, copied
 byte-identical from ariadne `10eef18`). It is kept as a record; only a historical banner was added at
 the top (v0.5). Several of its positions were not adopted
