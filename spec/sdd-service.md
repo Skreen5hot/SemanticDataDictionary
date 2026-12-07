@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Conformance** | Authored under *The Falsifiable Spec, Method Specification v0.4* (Specification-Refinement-System). Document pair: this file (`SDD`, substrate, method §4 form) and [`sdd-operator.md`](sdd-operator.md) (`SDD-operator`, experience companion, method §4A form), federated by weave record **WV-1** (housed in SDD-operator §15). |
-| **Status** | **v0.8** (2026-12-05, prop-007 step N-1, ADR-011; **registrar-approved at `6b2a541`, merged at `b1abcdb`**; its rules for NSC input are built at prop-007 N-2 to N-4, and release v1.2.0 runs v0.7 until then; **N-2 registrar-approved at `f4615c0` (2026-12-06) and merged**, §11 *Issued at N-2*; **N-3 (C-S6 and C-S7 on NSC input, generator G3, V-S7 and V-S8) registrar-approved at `2f68819` (2026-12-06) and merged**, with the N-3 rulings on R-S17, R-S32, R-S33 and G3; N-4 (the page) built 2026-12-07 and awaiting the registrar's review): SDD v2.0 reads the Normalized Source Contract (NSC) beside the Jira Assets schema. New rules R-S25 to R-S34 (admission, slots, keys, value table, DATA lines, flags, item hash, source scope, identity snapshot for NSC input, and the Skeleton's format); R-S2, R-S3, R-S4, R-S9 and R-S11's field lists are scoped to Jira input; R-S15, R-S16, R-S17, R-S19 and R-S24 amended (`sddVersion` 3, context `sdd-v2.jsonld`, `absenceKinds` gains `empty_array`). New journey J-S5, witnesses W-CS1-N2, W-CS1-Δ14–Δ23, W-CS2-Δ4, W-CS2-Δ5, W-CS3-Δ8, W-CS6-Δ13–Δ15 and W-CS7-Δ7–Δ13, generator G3 and properties V-S7, V-S8: **specified here, issued at N-2** by the independent reference generator (§11, *Issued at N-2*). Every existing witness is re-issued at N-2 for the new context and version; its v0.7 bytes are kept under `superseded/v7/`. Revised the same day on the registrar's request for changes to `8e577a3`: R-S25 validates the original bytes (W-CS1-Δ22, W-CS7-Δ13); new R-S34 states the Skeleton's format and slot fields (W-CS6-Δ15); R-S30 reads producer extensions only when well-typed (FL-EXTENSION-IGNORED, W-CS1-Δ23); W-CS2-Δ2 excludes the historical context, which W-CS2-Δ5 covers; the registrar's decisions on the three open points are in §11 (*v0.8 registrar decisions*). v0.7 (2026-11-06, registrar-approved with SDD v1.2 project mode, ADR-010, prop-005 §2.1: R-S17 carries an acceptance only when nothing it depends on changed — its own item, the term list, the types a relation connects or an attribute's owner, and the current checks; witnesses W-CS7-Δ5 and W-CS7-Δ6 added; no earlier witness changed; the SDD format is unchanged, `sddVersion` 2). v0.6 (2026-11-04, registrar-approved re-pin, ADR-009: the class hierarchy comes from Ontology-Template's hierarchy registers and the Ontology-Template pin is `7cfdfbf`, so every SDD's `ontologyTemplateCommit` and the SDD shapes change; terms and `terms_sha256` are unchanged; 10 witness files re-issued, their v0.5 bytes retained under `superseded/v5/`). v0.5 (2026-10-29, registrar-approved contract change after the external ontological review: attribute mappings no longer carry `valueProperty`; `iceClass` is a permitted ICE class or `null`; `sddVersion` 2; release candidate v1.0.0-rc.2. Version-1 artifacts, release candidate v1.0.0-rc.1, are historical; review/register.md). v0.4.1 (targeted correction pass, 2026-10-28: SDD-F67–F70 corrected, SDD-F71 gaps triaged into existing rules; CAP-2 lifted by the registrar, Decision B, on independent verification; registrar Decision C). v0.4 (prop-002, merged 2026-10-28 with registrar Decision A): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` (cycle 2: joint D-1) and v0.3 @ `5e5b4cc` (cycle 3: joint D-2). C-S1–C-S7 built (`src/`); every C-S* witness passes under an independent judge; SDD-F72 added (term-list change never carried silently). |
+| **Status** | **v0.8** (2026-12-05, prop-007 step N-1, ADR-011; **registrar-approved at `6b2a541`, merged at `b1abcdb`**; its rules for NSC input are built at prop-007 N-2 to N-4, and release v1.2.0 runs v0.7 until then; **N-2 registrar-approved at `f4615c0` (2026-12-06) and merged**, §11 *Issued at N-2*; **N-3 (C-S6 and C-S7 on NSC input, generator G3, V-S7 and V-S8) registrar-approved at `2f68819` (2026-12-06) and merged**, with the N-3 rulings on R-S17, R-S32, R-S33 and G3; **N-4 (the page) registrar-approved at `ef60bc8` (2026-12-07)**, with the N-4 rulings, §11): SDD v2.0 reads the Normalized Source Contract (NSC) beside the Jira Assets schema. New rules R-S25 to R-S34 (admission, slots, keys, value table, DATA lines, flags, item hash, source scope, identity snapshot for NSC input, and the Skeleton's format); R-S2, R-S3, R-S4, R-S9 and R-S11's field lists are scoped to Jira input; R-S15, R-S16, R-S17, R-S19 and R-S24 amended (`sddVersion` 3, context `sdd-v2.jsonld`, `absenceKinds` gains `empty_array`). New journey J-S5, witnesses W-CS1-N2, W-CS1-Δ14–Δ23, W-CS2-Δ4, W-CS2-Δ5, W-CS3-Δ8, W-CS6-Δ13–Δ15 and W-CS7-Δ7–Δ13, generator G3 and properties V-S7, V-S8: **specified here, issued at N-2** by the independent reference generator (§11, *Issued at N-2*). Every existing witness is re-issued at N-2 for the new context and version; its v0.7 bytes are kept under `superseded/v7/`. Revised the same day on the registrar's request for changes to `8e577a3`: R-S25 validates the original bytes (W-CS1-Δ22, W-CS7-Δ13); new R-S34 states the Skeleton's format and slot fields (W-CS6-Δ15); R-S30 reads producer extensions only when well-typed (FL-EXTENSION-IGNORED, W-CS1-Δ23); W-CS2-Δ2 excludes the historical context, which W-CS2-Δ5 covers; the registrar's decisions on the three open points are in §11 (*v0.8 registrar decisions*). v0.7 (2026-11-06, registrar-approved with SDD v1.2 project mode, ADR-010, prop-005 §2.1: R-S17 carries an acceptance only when nothing it depends on changed — its own item, the term list, the types a relation connects or an attribute's owner, and the current checks; witnesses W-CS7-Δ5 and W-CS7-Δ6 added; no earlier witness changed; the SDD format is unchanged, `sddVersion` 2). v0.6 (2026-11-04, registrar-approved re-pin, ADR-009: the class hierarchy comes from Ontology-Template's hierarchy registers and the Ontology-Template pin is `7cfdfbf`, so every SDD's `ontologyTemplateCommit` and the SDD shapes change; terms and `terms_sha256` are unchanged; 10 witness files re-issued, their v0.5 bytes retained under `superseded/v5/`). v0.5 (2026-10-29, registrar-approved contract change after the external ontological review: attribute mappings no longer carry `valueProperty`; `iceClass` is a permitted ICE class or `null`; `sddVersion` 2; release candidate v1.0.0-rc.2. Version-1 artifacts, release candidate v1.0.0-rc.1, are historical; review/register.md). v0.4.1 (targeted correction pass, 2026-10-28: SDD-F67–F70 corrected, SDD-F71 gaps triaged into existing rules; CAP-2 lifted by the registrar, Decision B, on independent verification; registrar Decision C). v0.4 (prop-002, merged 2026-10-28 with registrar Decision A): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` (cycle 2: joint D-1) and v0.3 @ `5e5b4cc` (cycle 3: joint D-2). C-S1–C-S7 built (`src/`); every C-S* witness passes under an independent judge; SDD-F72 added (term-list change never carried silently). |
 | **Governing decisions** | [`../project/DECISIONS.md`](../project/DECISIONS.md) ADR-001 to ADR-011. SDD v2.0 ([`../SDD-V2.0-SPEC.md`](../SDD-V2.0-SPEC.md)) is rationale only. Findings and dispositions are in `../review/register.md`. |
 | **Registrar / authority** | Aaron Damiano (author of record). |
 | **Normative language** | BCP 14 keywords (MUST, MUST NOT, SHOULD, MAY …) per RFC 2119 / RFC 8174, uppercase only. |
@@ -402,7 +402,7 @@ Every W-\* is executed against the implementation by the independent judge `tool
 container with networking disabled and the H-O2 network guard preloaded (H-S1; the Operator acceptance workflow on
 `ubuntu-24.04`), with an empty guard log. Re-met for v0.5 at `1a45c57` (Operator acceptance run 40943966662; Release verification run 40943966670).*
 
-`Disposition: per method §6` · `Acceptance readiness: PENDING for v0.8 — registrar-approved (N-1, `6b2a541`); N-2 (the NSC reader, C-S1 to C-S3, and the witnesses issued) registrar-approved at `f4615c0`; C-S6 and C-S7 on NSC input (N-3) registrar-approved at `2f68819`; the page (N-4) built and awaiting the registrar's review. v0.7 was READY as v1.2.0, v0.6 as v1.1.0, v0.5 as v1.0.0-rc.2, v0.4.1 as v1.0.0-rc.1`
+`Disposition: per method §6` · `Acceptance readiness: PENDING for v0.8 — registrar-approved (N-1, `6b2a541`); N-2 (the NSC reader, C-S1 to C-S3, and the witnesses issued) registrar-approved at `f4615c0`; C-S6 and C-S7 on NSC input (N-3) registrar-approved at `2f68819`; the page (N-4) registrar-approved at `ef60bc8`; READY awaits the reference-environment run and a release. v0.7 was READY as v1.2.0, v0.6 as v1.1.0, v0.5 as v1.0.0-rc.2, v0.4.1 as v1.0.0-rc.1`
 
 ## SDD §11: Change discipline
 
@@ -707,7 +707,7 @@ enumerated from both documents:
 | C-S3 | SDD-operator §4, W-JO3 |
 | C-S4 | NP-O5, SDD-operator §4, W-JO3 |
 | C-S5 | PR-O5 |
-| C-S6 | SDD-operator §4, SDD-operator §5, W-JO3, W-PRJ-Δ6 |
+| C-S6 | SDD-operator §4, SDD-operator §5, SDD-operator §15, W-JO3, W-PRJ-Δ6 |
 | C-S7 | RV-O2, SDD-operator §4, W-JO3 |
 | G1 | G2 |
 | H-S1 | H-O1, H-O2, SDD-operator §15, W-JO1, W-JO2, W-JO3, W-JO4 |
@@ -717,6 +717,7 @@ enumerated from both documents:
 | NG-S5 | NP-O2, PR-O1, SDD-operator §2 |
 | OS-7 | SDD-operator §15, SDD-operator §16 |
 | OS-10 | CV-O4 |
+| OS-11 | SDD-operator §15, W-PRJ-Δ6 |
 | R-S5 | RV-O1, W-PRO1-Δ7, W-PRO4-Δ1, W-PRO5-N |
 | R-S6 | W-PRO4-Δ3, W-PRO5-N |
 | R-S10 | W-PRO1-Δ2 |
@@ -737,7 +738,7 @@ enumerated from both documents:
 | SDD §5 | CV-O1, CV-O2, CV-O3 |
 | SDD §7 | G2 |
 | SDD §10 | H-O2, WV-1 |
-| SDD §11 | G2, K2, RV-O4, WV-1 |
+| SDD §11 | G2, K2, RV-O4, W-PRJ-Δ6, WV-1 |
 | SDD header | WV-1 |
 | W-CS1-Δ15 | W-PRO7-Δ1 |
 | W-CS1-Δ18 | W-PRO7-N |
@@ -815,6 +816,16 @@ has one, so that only the intended factor differs.
   `6754158`, v0.3.5, checked by `node tools/vendor-check.mjs`; the pin registrar-approved for tests only, N-3) beside
   hand-built contracts.
 
+**N-4 registrar rulings** (2026-12-07, approval at `ef60bc8`; the page's readings are in SDD-operator §15):
+1. **An all-carried rerun is not saved at N-4.** C-S6 needs at least one validated reply (§3), and with no open slot
+   no prompt is made, so SDD-operator W-PRJ-Δ6 shows the carried draft and does not save it. That it should become
+   savable is OS-11.
+2. **N-3 readings.** (a) A retired key that is no longer a slot appears in no plan list (R-S17). (b) Reading a
+   previous SDD that lists a key both in `open` and in `mappings`, the active mapping takes precedence; every SDD that
+   C-S6 writes keeps the two sets disjoint (every current SDD witness does). (c) The Jira property judge (V-S5) compares
+   plan flags only for FL-KEY-SCHEME-CHANGED: a limitation of the verification, recorded as such. R-S17's flag
+   requirements stand in full, and the CLI witnesses compare each plan, its flags included, byte for byte.
+
 **N-3 registrar rulings** (2026-12-06, approval at `2f68819`):
 1. **R-S33 across a change of source.** The identity snapshot is compared only when the `contractId` is the same;
    across a change of source FL-SOURCE-CHANGED is the plan's only source flag (W-CS7-Δ16).
@@ -845,6 +856,7 @@ has one, so that only the intended factor differs.
 - **OS-7:** *tool built (v0.3), corrected and mutation-tested (v0.4); independent verification pending.* `tools/citations.mjs` extracts every cross-document citation (explicit-identifier rule, with section-level attribution for blocks that define no identifier) and checks both tables and the mirrored seam rows.
 - **OS-8 (v0.8):** *closed (2026-12-07, N-4).* NSC confirmed SDD's admission rule (R-S25; request R8): `NSC-SDD-2026-12-07-sdd-reads-nsc-answer`, recorded in `communications/nsc/incoming/` (its `source` block holds the original's sha256). The rule stands as NSC-VAL v0.3 §1.3 states it; the v0.3.2 build edition changes nothing behind it; NSC's next validator edition restates SDD's row. SDD calls the validator at level 2, as R-S25 requires.
 - **OS-9 (v0.8):** *open.* The lexical forms and XSD binding of NSC's `date`, `datetime` and `time` (request R5). Until then R-S28 gives them datatype `null` with FL-DATATYPE-PENDING.
+- **OS-11 (v0.8):** *open (registrar, 2026-12-07, N-4 review).* An all-carried rerun should be savable: a refreshed contract needs an SDD bound to its current source and lineage even when no semantic decision changes. To be specified as a C-S6 change, with witnesses: recheck carry eligibility (R-S17); keep each carried mapping's acceptance and provenance records byte for byte; update the source metadata and identity snapshot (R-S32, R-S33); require an explicit save. Until then C-S6 needs at least one validated reply (§3) and SDD-operator W-PRJ-Δ6 does not save. Not part of N-4.
 - **OS-10 (v0.8):** *closed (2026-12-07, N-4).* EPS answered (`EPS-SDD-2026-12-06-hand-supplied-normalized-answer`, EPS decision D18, recorded in `communications/eps/incoming/` with the original's sha256): a hand-supplied contract is added to `source/` by intake (`generation: received`), and the SDD cites it as a `structure` dependency. The kind is SDD's to choose: `nsc` (SDD-operator CV-O4). EPS never reports a `source/` input superseded (EPS R-E6), so noticing a newer contract and offering a rerun is SDD's (SDD-operator CV-O4).
 
 ## SDD §12: Closure report (method P2)
