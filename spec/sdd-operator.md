@@ -132,8 +132,10 @@ step is homed.
   bar. **Open project folder** (and **Reopen** the remembered folder after a restart); **Make this folder a project**
   for a folder that is not one. With a project open the page has two panes and a status bar:
   - **The sidebar** names the project (its **⋯** holds **Open another folder**) and shows a tree: **Schemas** (each
-    by its own name, a contract by its `contractId` (v0.9), the version among schemas of that name and when it was added; **Add schema**, to `source/`, which takes a contract too (v0.9: placed in `source/` until EPS answers
-    SDD OS-10), and **Refresh**), **SDDs** (drafts first, with `○ n` undecided items and the text `n undecided` for screen readers;
+    by its own name, a contract by its `contractId` (v0.9), the version among schemas of that name (for a contract, among
+    contracts of that `contractId`) and when it was added; **Add schema**, to `source/`, which takes a contract too
+    (v0.9; N-4, EPS's answer to SDD OS-10: added by intake, a Jira schema as kind `schema` and a contract as kind `nsc`),
+    and **Refresh**), **SDDs** (drafts first, with `○ n` undecided items and the text `n undecided` for screen readers;
     then the current SDD with a **current** badge and the earlier ones nested under `earlier (n)`) and **Project
     details** (collapsed: the stage lines, the project id and the folder's guarantee level). ⚠ marks a problem only: a
     conflict, a draft saved on two PCs, out of date or unreadable. A row's tooltip is its file's path. Clicking a row
@@ -153,7 +155,9 @@ step is homed.
     discarded, but not continued: `This draft cannot be continued: it was started by an earlier release of SDD, whose
     replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.` Its header has **Download SDD** and **New SDD from this** (a rerun on
     the newest version of its schema; disabled when the SDD is from that version, with the tooltip `All mappings
-    carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.`); its **⋯** has **Export
+    carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.`); *(N-4)* EPS never
+    reports a `source/` input superseded (EPS R-E6), so this control is how SDD offers the rerun when a newer version
+    of a schema or contract is added, and a draft started from an older version shows `Its schema has a newer version.`; its **⋯** has **Export
     review details** and **Remove review details**, whose confirmation reads exactly: `This removes the review details
     of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.`
     **Discard draft** confirms: `This discards the draft and every decision in it. Nothing from it has been saved to
@@ -168,7 +172,7 @@ step is homed.
   commit passes the confirmed heads to EPS (`expectedHeads`), so one that arrives after the confirmation writes
   nothing and the confirmation is asked again; one that arrives across origins during the write is named in the
   message afterwards. A conflicted SDD stage marks each head's SDD and
-  offers **Keep this SDD**. Scenes: W-PRJ-N, W-PRJ-Δ1–Δ5.
+  offers **Keep this SDD**. Scenes: W-PRJ-N, W-PRJ-Δ1–Δ6.
 - Determinism note: masks are `acceptance.at` (property as SDD C-S6) and the download filename timestamp (the pattern
   above, within ±5 s of the save). Everything else on screen is exact.
 
@@ -330,7 +334,7 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
   `Minimal Organization` whose tooltip is its `source/` path; open it (`Schema · Minimal Organization`) → **New
   SDD**; W-JO1 steps 2–5 → the copied prompt equals `minimal/prompt.txt`; **Save SDD to project** → `Saved to the
   project: sdd/…`, and the file equals `minimal/sdd.jsonld` except `at`; its record has kind `sdd`, generation
-  `assisted`, tool `sdd` 1.2.0 and one input, the schema as a `structure` dependency; one revision; the stage line
+  `assisted`, tool `sdd` 2.0.0 (N-4; 1.2.0 before) and one input, the schema as a `structure` dependency; one revision; the stage line
   reads `sdd ok · 1 head(s)`; the SDD opens read-only with the **current** badge and no operator steps; the status
   bar reads `1 schema, 1 SDD, 0 drafts` and `nothing unsaved`. The request log after load is `[]`.
 - **W-PRJ-Δ1 (resume; every item renders):** accept two items, wait for `Draft saved`, close the page; open the
@@ -354,6 +358,16 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 - **W-PRJ-Δ5 (keyboard; Q1):** after a save, from the Schemas section row the arrow keys reach the SDD row; Enter
   opens it; Shift+F10 shows **New SDD from this** (disabled, its tooltip the CV-O4 text) and **Download SDD**;
   Escape closes the menu; the pane's **New SDD from this** is disabled with the same tooltip.
+- **W-PRJ-Δ6 (a contract in a project, and the rerun offered; v0.9, N-4):** in an empty project, **Add schema**
+  `fixtures/nsc/teams.contract.json` → a schema row reading its `contractId` `nsc:gen:4a022d9dbb2b84f1`, whose file
+  in `source/` has kind `nsc`; open it → **New SDD**; **Build prompt** copies `nsc/prompt.txt` byte for byte; paste
+  `nsc/proposal-pasted.txt` (validated); type "Aaron Damiano", **Accept all 5 validated**; **Save SDD to project** →
+  the file equals `nsc/sdd.jsonld` except `at`, and its record has the contract as its one `structure` dependency.
+  The SDD's **New SDD from this** is disabled (its tooltip the CV-O4 text). **Add schema**
+  `fixtures/nsc/teams-v2.contract.json` (the same `contractId`) → the same row, now version 2; the SDD's **New SDD from
+  this** is enabled; click it → a draft whose plan reads `Unchanged (5)`, `Changed (0)`, `Added (0)`, `Removed (0)` (SDD
+  W-CS7-Δ7), every item reads `Accepted by Aaron Damiano` (carried, SDD R-S17), and saving it gives an SDD whose
+  mappings are byte-identical to the first SDD's. The request log after load is `[]`.
 - **Anchors:** none, because there is no rated protocol.
 
 ## SDD-operator §14: Acceptance (ordered conjunction, method P7)
@@ -364,7 +378,7 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 4. S-O1–S-O6 exercised (mirrored, WV-1).
 5. V-O1–V-O3 at stated n.
 6. E-O1–E-O3 met.
-7. *(v0.7; v0.8)* CV-O4 via W-PRJ-N and W-PRJ-Δ1–Δ5 under H-O3 (`harness/h-o3.mjs`), and the project-mode tests
+7. *(v0.7; v0.8; v0.9)* CV-O4 via W-PRJ-N and W-PRJ-Δ1–Δ6 under H-O3 (`harness/h-o3.mjs`), and the project-mode tests
    (`src/test/project-mode.mjs`) for what a browser scene cannot stage (D3–D6, two PCs, the commit window, duplicate
    work files, a work file written by an earlier build).
 
@@ -408,7 +422,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | R-S13 | W-PRO3-Δ1 |
 | R-S14 | NP-O3, PR-O4, RV-O3, RV-O4, SDD-operator §2 |
 | R-S16 | PR-O2, SDD-operator §2, W-PRO2-Δ2 |
-| R-S17 | G2, PR-O1, RV-O2, W-PRO1-Δ5, W-PRO1-Δ6 |
+| R-S17 | G2, PR-O1, RV-O2, W-PRJ-Δ6, W-PRO1-Δ5, W-PRO1-Δ6 |
 | R-S18 | PR-O1, RV-O2, SDD-operator §2, W-PRO1-Δ6 |
 | R-S20 | W-PRO5-Δ1 |
 | R-S21 | RV-O4, SDD-operator §2, W-PRO2-Δ2, W-PRO4-Δ1, W-PRO5-N |
@@ -438,6 +452,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | W-CS6-Δ7 | W-JO2 |
 | W-CS6-Δ11 | W-PRO1-Δ7 |
 | W-CS6-Δ12 | W-PRO2-Δ3 |
+| W-CS7-Δ7 | W-PRJ-Δ6 |
 | W-CS7-Δ8 | W-PRO7-Δ2 |
 | W-JS1 | W-JO1, W-PRO2-Δ1 |
 | W-JS2 | W-JO2, W-PRO2-Δ1 |
