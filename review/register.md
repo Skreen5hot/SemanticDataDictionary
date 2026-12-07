@@ -1033,5 +1033,6 @@ independent judge agent, which read none of the page's code (`ef60bc8`).
   previous SDD, and new SDDs keep the sets disjoint (accepted; every current SDD witness does); the Jira property
   judge's restriction to FL-KEY-SCHEME-CHANGED is recorded as a verification limitation, R-S17's flag requirements
   standing in full (SDD §11, *N-4 registrar rulings*).
+- **Merged** to `main` at the registrar's direction (2026-12-07).
 - Readiness stays PENDING for service v0.8 and operator v0.9 until the reference-environment run and a release.
   Raw-data upload stays on hold until after N-4.
