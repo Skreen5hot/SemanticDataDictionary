@@ -1057,3 +1057,9 @@ verified source, with a downloadable HTML asset and its SHA-256, for the pilot.
   v1.2.0 remains the current release.
 - Readiness is READY for service v0.8 and operator v0.9. Final acceptance of v2.0 follows the N-5 pilot
   (`project/PILOT-PLAN-v2.md`), which runs on the saved asset.
+- **Registrar's check (2026-12-07):** the tag resolves to `4e8245a`, the reference verification passed, and an
+  independent in-memory rebuild produced the published asset's hash. Four corrections to the pilot plan were made
+  before merge: the source-scope and unfinished-review reruns use project-mode routes (**Rerun from current SDD**); each
+  rerun has a defined baseline (a partial Baseline P and a fully accepted Baseline F, hashes recorded), and the changed
+  extract must add or change a surviving item (a removal-only change cannot be saved, OS-11); RML's Python stand-in is
+  stated, its contract compatibility unreviewed; the prompt disclosure lists R-S29's fields by slot kind.

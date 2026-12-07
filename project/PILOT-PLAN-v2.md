@@ -20,9 +20,9 @@ SDD v2.0 has passed its acceptance checks on synthetic contracts. The pilot answ
 hold up on a real contract, with our LLM, in the hands of the people who will use it?
 
 **In scope**
-- A complete dictionary for one real contract: first save.
+- A complete dictionary for one real contract, saved twice: a partial baseline, then a fully accepted one.
 - Resuming a draft after the browser is closed.
-- Four reruns: changed mappings, a change of source scope, an unchanged extract, and continuing an unfinished review.
+- Four reruns: continuing an unfinished review, an unchanged extract, changed mappings, and a change of source scope.
 - Logging every problem, including confusing steps, and reviewer judgement on the LLM's proposals.
 
 **Out of scope**
@@ -31,7 +31,8 @@ hold up on a real contract, with our LLM, in the hands of the people who will us
 - **Changes to project mode.** The page's project folders work as in v1.2, standalone. Who should own folder handling
   in the end is an open workbench question (SPW-Q11). It changes nothing in this pilot.
 - **RDF, bundles and traceability.** Nothing here generates RDF. The pilot cannot show that a release bundle is ready,
-  or that a graph traces back to its source. That needs an RML implementation, which does not exist yet.
+  or that a graph traces back to its source. RML has a Python stand-in implementation (registrar, 2026-12-07), whose
+  compatibility with the SDD-RML contract has not been reviewed; RDF stays outside this pilot either way.
 - **OS-11.** Saving a rerun in which every mapping carries over is not possible in this release (see §10).
 - New features, or changes to the agreed contract. During the pilot only demonstrated defects get fixed.
 
@@ -47,9 +48,11 @@ requests after it loads. Nothing we open or paste into it leaves the machine.
 3. **Paste reply, then check.** A rejected reply produces a repair prompt for another round.
 4. **Review.** A named reviewer accepts or rejects each proposed mapping. Nothing is accepted automatically.
 5. **Save SDD.** In a project folder, **Save SDD to project**; otherwise a new file `sdd-YYYYMMDDTHHMMSSZ.jsonld`.
-6. **When the contract changes.** Add the newer contract (same `contractId`) to the project, then **New SDD from
-   this** on the saved SDD. In single-file mode, open the saved SDD as the previous SDD, then the new contract. Only
-   changed and added items go back to the LLM.
+6. **Reruns.** When a newer version of the contract (same `contractId`) is added, **New SDD from this** on the saved
+   SDD starts the rerun. Otherwise, open a contract and use **Rerun from current SDD**: the project's current SDD is
+   the previous SDD. Only changed and added items go back to the LLM. (Where the browser cannot open folders, the page
+   offers single files instead: open the saved SDD as the previous SDD, then the contract. The pilot uses project
+   folders throughout, so it does not use this route.)
 
 A reply that passes the checks is *validated*, not correct. Only the reviewer decides whether a mapping means the
 right thing.
@@ -72,15 +75,22 @@ One person may hold more than one role. Names are filled in at kickoff.
 - [ ] **A real contract.** A Normalized Source Contract (`nsc/1.0`) for one enterprise source, produced inside the
   enterprise. It must be complete and pass the NSC validator; it need not be ready for execution. Record its
   `contractId`, its producer and the producer's version (`generator` and `generatorVersion`), and its SHA-256.
-- [ ] **A plan for its later versions.** The reruns in phase 3 need a changed extract from the same source, an
-  unchanged extract, and a contract for another source (or another `contractId`). Agree with the contract producer
-  how each is made.
+- [ ] **A plan for its later versions.** The reruns in phase 3 need, from the contract producer:
+  - an **unchanged extract**: a new extract of the same source, same `contractId`, with nothing mapped changed;
+  - a **changed extract**: same `contractId`, in which at least one entity or attribute that survives is added or
+    changed (a change that only removes items leaves nothing to prompt, and cannot be saved: OS-11);
+  - a **contract for another source**, with another `contractId`.
 - [ ] **Security approval** to open a single local HTML file in Chrome or Edge. No install and no server; its
   content-security policy forbids network connections.
-- [ ] **LLM approval** to send contract text to the enterprise LLM. Prompts carry, for each entity, attribute and
-  reference: its key, name, description, owner, value kind, format, cardinality and identity, and each collection's
-  artifact name and expression. They carry no data values, enum values, lookup tables, normalization arguments,
-  evidence or validator findings.
+- [ ] **LLM approval** to send contract text to the enterprise LLM. From our contract, prompts carry these fields
+  and no others (SDD R-S29):
+  - each **entity**: key, kind, name, description, collections (each one's artifact name and expression), identity;
+  - each **attribute**: key, kind, name, description, owner, value kind, format, cardinality;
+  - each **reference**: key, kind, name, description, owner, target, cardinality;
+  - each **containment**: key, kind, name, child, container.
+
+  They carry no data values, enum values, lookup tables, normalization arguments, evidence, absence policies or
+  validator findings. The rest of each prompt is the tool's fixed instructions and the BFO/CCO term list.
 - [ ] **The verified release candidate** (below), saved once and used for the whole pilot.
 - [ ] **Named reviewers**, each with time booked.
 - [ ] **A project folder inside the enterprise** (keep its path under about 140 characters), plus a copy of the
@@ -117,27 +127,36 @@ The same bytes can be rebuilt from the repository: check out tag `v2.0.0-rc.1` a
 
 **Done when** the dry run produced a saved SDD and every prerequisite is checked off.
 
-### Phase 2 — First dictionary (weeks 1–2)
+### Phase 2 — First dictionary and its two baselines (weeks 1–2)
+
+The reruns need two saved SDDs, each a known starting point. Record each one's SHA-256 and its counts (accepted,
+rejected, open).
 
 - **Add schema** with the contract. Record the summary line, the readiness line and the number of contract findings.
 - Relay each prompt batch to the LLM. Check each reply and use repair prompts until it validates. Log the rounds.
 - **Resume.** Partway through, close the browser. Reopen the page and the project folder, and **Resume** the draft.
   Confirm that every decision made before closing is still there.
-- Reviewers accept or reject every mapping. Then **Save SDD to project** (the first save).
+- **Baseline P (partial).** With some items accepted and some still undecided or rejected, **Save SDD to project**.
+- **Continuing an unfinished review.** Open the same contract and use **Rerun from current SDD** (**New SDD from
+  this** is disabled while the contract has no newer version). Expected: the accepted mappings are unchanged and keep
+  their acceptance; the open items are listed under Added and go back to the LLM.
+- **Baseline F (fully accepted).** Accept every item, so that none is rejected or open, and **Save SDD to project**.
+  If the reviewers cannot accept every item, log which and why; the unchanged-extract case then cannot be run as
+  designed, and the report says so.
 
-**Done when** every item is accepted, or deliberately left open with a logged reason, and the SDD is saved.
+**Done when** Baselines P and F are saved and their hashes recorded.
 
 ### Phase 3 — Reruns (weeks 2–3)
 
-Run each case from the saved SDD, and compare the page's plan (unchanged, changed, added and removed) with what
-actually changed.
+Run the cases in this order. Cases 1 and 2 start from Baseline F, the project's current SDD; case 3 starts from the
+SDD saved in case 2, which is then the current one. For each case, record the previous SDD's SHA-256 and compare the page's plan (unchanged, changed,
+added and removed) with what actually changed.
 
 | Case | How | Expected |
 |---|---|---|
-| **Changed mappings** | Add a changed extract of the same source (same `contractId`, some attributes added, changed or removed), then **New SDD from this** | Only changed and added items go back to the LLM; unchanged mappings keep their original acceptance. The merged SDD saves |
-| **Source-scope change** | In single-file mode, open the saved SDD as the previous SDD, then a contract with another `contractId` | Nothing carries over: the plan shows the source change, and every item is reviewed again |
-| **Unchanged extract** | Add a new extract of the same source with no change to what is mapped, then **New SDD from this** | Every mapping is unchanged and keeps its acceptance. **The draft cannot be saved** (OS-11, §10). Record that it happened; it is a known limitation, not a defect |
-| **Continuing an unfinished review** | Leave a few items rejected or open in a saved SDD, then rerun on the same contract | Open items are listed under Added and go back to the LLM |
+| **1. Unchanged extract** | **Add schema** with the unchanged extract (a newer version of the contract), then **New SDD from this** on Baseline F | Every mapping is unchanged and keeps its acceptance; nothing goes to the LLM. **The draft cannot be saved** (OS-11, §10): record that it happened, then **Discard draft**. It is a known limitation, not a defect |
+| **2. Changed mappings** | **Add schema** with the changed extract (at least one surviving item added or changed), then **New SDD from this** on Baseline F | Only changed and added items go back to the LLM; unchanged mappings keep their original acceptance; removed ones are retired. The merged SDD saves |
+| **3. Source-scope change** | **Add schema** with the contract for another source, select it, then **Rerun from current SDD** | Nothing carries over: the plan shows the source change, and every item is reviewed again |
 
 **Done when** each case is run and logged, and every SDD that can be saved is saved.
 
@@ -164,6 +183,7 @@ contract:
 - The contract: `contractId`, producer and its version, SHA-256, readiness, number of findings; entities,
   attributes, references, containments; flags.
 - The page: the release candidate's SHA-256.
+- Baselines P and F: each one's SHA-256 and counts; for each rerun, the previous SDD's SHA-256.
 - Prompt batches, and relay rounds per batch; share of replies validated on the first round.
 - Mappings accepted, accepted without a specific classification, rejected and left open.
 - Person-time per phase.
@@ -194,8 +214,8 @@ the files involved, never their content; the workaround used.
 
 These are deliberate in this release. They are not defects, but log any that cause real trouble.
 
-- **OS-11: an all-carried rerun cannot be saved.** When every mapping carries over, no prompt is made, and saving needs
-  at least one validated reply. The carried draft is shown and is not saved. The SDD therefore cannot yet be re-bound
+- **OS-11: an all-carried rerun cannot be saved.** When every mapping carries over, or a change only removes items, no
+  prompt is made, and saving needs at least one validated reply. The carried draft is shown and is not saved. The SDD therefore cannot yet be re-bound
   to a refreshed extract when no mapping changed. The registrar has asked for this to be specified and fixed later.
 - **Dates and times.** An attribute whose value kind is `date`, `datetime` or `time` gets no datatype yet, with a
   flag, until NSC states their formats (OS-9).
@@ -206,7 +226,7 @@ These are deliberate in this release. They are not defects, but log any that cau
 
 ## 11. Exit criteria
 
-The pilot is complete when the first dictionary is saved, every rerun case is run and logged, every blocking event is
+The pilot is complete when Baselines P and F are saved, every rerun case is run and logged, every blocking event is
 resolved or ruled on, and the report is with the registrar. The report recommends one of three outcomes; the
 registrar decides.
 
@@ -217,7 +237,7 @@ registrar decides.
 | **Stop and reassess** | A problem goes beyond fixing defects, for example no real contract can be produced. This goes back to the registrar as a scope decision. |
 
 The pilot establishes SDD's usability and acceptance only. It does not establish that a release bundle is ready, or
-that the workbench's traceability chain is complete; those wait on RML.
+that the workbench's traceability chain is complete; those wait on a reviewed RML implementation.
 
 ---
 
