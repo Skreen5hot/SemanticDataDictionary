@@ -165,7 +165,6 @@
           "pointer": { "type": "string", "pattern": "^(/([^~/]|~[01])*)*$" },
           "keyword": {
             "enum": [
-              "json",
               "type",
               "enum",
               "const",
@@ -183,7 +182,7 @@
         "if": { "properties": { "keyword": { "enum": ["required", "type", "additionalProperties"] } } },
         "then": { "properties": { "detail": { "type": "string" } } },
         "else": {
-          "if": { "properties": { "keyword": { "enum": ["json", "false schema"] } } },
+          "if": { "properties": { "keyword": { "enum": ["false schema"] } } },
           "then": { "properties": { "detail": { "type": "null" } } }
         }
       },

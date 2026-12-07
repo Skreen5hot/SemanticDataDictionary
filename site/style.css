@@ -27,7 +27,8 @@ button:hover { filter: brightness(1.1); }
 button.reject { background: transparent; color: var(--accent); }
 .q { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: var(--quote); color: var(--quote-fg);
   border-radius: 4px; padding: 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.summary { font-weight: 600; }
+.summary, .readiness { font-weight: 600; }
+.findings h4 { margin: 12px 0 4px; }
 .note { color: var(--muted); }
 ul { margin: 4px 0; padding-left: 20px; }
 .flags { list-style: none; padding: 0; }

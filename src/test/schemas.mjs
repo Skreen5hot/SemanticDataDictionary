@@ -239,6 +239,8 @@ const corruptions = [
   corrupt('Inventory: errors with objectTypes', 'minimal/inventory.jsonld', (d) => { d.errors.push({ code: 'E-SRC-DUP-TYPE', key: 'ot:Organization' }); }),
   corrupt('Inventory: unknown error code', 'minimal/inventory.jsonld', (d) => { d.objectTypes = []; d.attributes = []; d.errors.push({ code: 'E-SRC-OTHER', key: 'ot:X' }); }),
   corrupt('Inventory: E-SRC-SHAPE without pointer', 'minimal/inventory.jsonld', (d) => { d.objectTypes = []; d.attributes = []; d.errors.push({ code: 'E-SRC-SHAPE', keyword: 'required', detail: 'type' }); }),
+  // N-4 (SDD §11 note on inventory-v2): C-S1 no longer writes E-SRC-SHAPE `keyword` `json` (R-S25: E-USAGE), and the page reads every input through C-S1.
+  corrupt('Inventory: E-SRC-SHAPE keyword json (N-4)', 'minimal/inventory.jsonld', (d) => { d.objectTypes = []; d.attributes = []; d.errors.push({ code: 'E-SRC-SHAPE', pointer: '', keyword: 'json', detail: null }); }),
   corrupt('Inventory: bad source sha256', 'minimal/inventory.jsonld', (d) => { d.source.sha256 = d.source.sha256.toUpperCase(); }),
   corrupt('Inventory: unknown jira type', 'minimal/inventory.jsonld', (d) => { d.attributes[0].type = 'currency'; }),
   corrupt('Inventory: target on non-reference', 'minimal/inventory.jsonld', (d) => { d.attributes[0].target = 'ot:Organization'; }),

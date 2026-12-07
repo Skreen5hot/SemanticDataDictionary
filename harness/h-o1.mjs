@@ -4,23 +4,25 @@
 //
 //   node harness/h-o1.mjs                      serve dist/ on 127.0.0.1 (as Pages would), run every scene
 //   node harness/h-o1.mjs --url <https://…/>   run every scene against a published page (e.g. GitHub Pages)
-//   options: --out <results.json>  --headed
+//   options: --out <results.json>  --headed  --dist <dir> (serve another build, e.g. a mutant)  --only <regex> (scene ids)
 // E-O1 (file:// saved copy, offline throughout), E-O2 (paste-to-rows timer) and E-O3 (payload) run in every mode
 // where they apply. Results, with the measured environment, go to --out.
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdtempSync, copyFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
-import { join, dirname, extname } from 'node:path';
+import { join, dirname, extname, resolve } from 'node:path';
 import { tmpdir, cpus, totalmem, release, platform, arch } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Assignment, correctProposal, toPaste } from './props/proposal.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+const DIST = arg('--dist') ? resolve(arg('--dist')) : join(ROOT, 'dist');
+const ONLY = arg('--only') ? new RegExp(arg('--only')) : null;
 const W = (p) => join(ROOT, 'fixtures/witnesses', p);
 const F = (p) => join(ROOT, 'fixtures/jira-assets', p);
+const NSC = (p) => join(ROOT, 'fixtures/nsc', p);
 const rdb = (p) => readFileSync(p);
 const rd = (p) => readFileSync(p, 'utf8');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -30,6 +32,22 @@ const KEYS = ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost C
 const VALIDATED = 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.';
 const REJECTED = (n) => `Rejected: ${n} problem(s). Nothing from this reply can be used.`;
 const FORBIDDEN = /\b(correct|approved|accepted|verified)\b/i;
+// SDD-operator v0.9 (prop-007 N-4): RV-O1's readiness texts and RV-O4's rows for a Normalized Source Contract.
+const READY = 'Ready for execution.';
+const NOT_READY = 'Not ready for execution. This does not block review.';
+const NO_API = 'This browser cannot open folders: it does not have the File System Access API (Chrome and Edge on a computer have it). A tool such as SDD can still open and save single files instead of a project folder.';
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// RV-O1 for a contract: `{t} entit{y|ies} · {a} attribute{s} · {r} reference{s} · {f} flag{s}`, every count from the
+// inventory. Reading (recorded): {a} counts slots of kind `attribute`, {r} the other slots of the attributes array; the
+// fixtures used here have no reference or containment slot, so the reading is not load-bearing.
+const contractSummary = (inv) => `${plural(inv.objectTypes.length, 'entity', 'entities')} · ${plural(inv.attributes.filter((a) => a.kind === 'attribute').length, 'attribute', 'attributes')} · ${plural(inv.attributes.filter((a) => a.kind !== 'attribute').length, 'reference', 'references')} · ${plural(inv.flags.length, 'flag', 'flags')}`;
+const findings = (inv) => inv.flags.filter((f) => f.code === 'FL-NSC-FINDING');
+// RV-O4 (v0.9), every part from the inventory witness: an admitted contract's findings and a refused contract's errors.
+const findingRow = (f) => norm(`FL-NSC-FINDING · ${f.key ?? '—'} · ${f.nscCode} · ${f.path ?? '—'} · R-S30 — ${f.class}: ${f.message}`);
+const refusalRow = (e) => norm(`E-SRC-NSC-INVALID · — · ${e.nscCode} · ${e.path ?? '—'} · R-S25 — ${e.class}: ${e.message}`);
+// The parts RV-O4 copies from the inventory, each of which must be a quoted element of its row.
+const quotedParts = (x) => [x.key, x.nscCode, x.path, x.class, x.message].filter((v) => v != null);
+const norm = (t) => t.replace(/\s+/g, ' ').trim();
 
 const results = [];
 const timings = {};
@@ -105,8 +123,99 @@ async function session({ url = BASE, offlineFromStart = false } = {}) {
         return hits;
       }, FORBIDDEN.source);
     },
+    // ----- v0.9 (prop-007 N-4): what a contract shows, read from the visible DOM only -----
+    /** The summary, the readiness texts and the rows under the heading `heading` (rows: problem-row, flag or finding
+     *  elements after the heading in document order and before the next heading element; the innermost of nested ones). */
+    contractView: (heading) => page.evaluate(({ heading, READY, NOT_READY }) => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+      const all = [...document.body.querySelectorAll('*')].filter(vis);
+      const leaves = (xs) => xs.filter((e) => !xs.some((o) => o !== e && e.contains(o)));
+      const exact = (t) => leaves(all.filter((e) => norm(e.innerText) === t));
+      const after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const summary = [...document.querySelectorAll('[data-testid="summary"]')].filter(vis).map((e) => norm(e.innerText));
+      const h = heading ? exact(heading)[0] || null : null;
+      let rows = null;
+      if (h) {
+        const isHeading = (e) => /^H[1-6]$/.test(e.tagName) || e.getAttribute('role') === 'heading';
+        const next = all.find((e) => e !== h && !h.contains(e) && !e.contains(h) && isHeading(e) && after(h, e));
+        const cands = [...document.querySelectorAll('[data-testid="problem-row"],[data-testid="flag"],[data-testid="finding"]')].filter(vis)
+          .filter((e) => after(h, e) && (!next || after(e, next)));
+        rows = leaves(cands).map((e) => ({ text: norm(e.innerText), quoted: [...e.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)) }));
+      }
+      const body = document.body.innerText;
+      const headings = all.filter((e) => /^Contract findings \(\d+\)$/.test(norm(e.innerText))).length;
+      return { summary, heading: !!h, anyFindingsHeading: headings > 0, ready: exact(READY).length, notReady: exact(NOT_READY).length, bodyReady: body.includes(READY), bodyNotReady: body.includes(NOT_READY), rows };
+    }, { heading, READY, NOT_READY }),
+    /** The innermost visible element whose text starts with `prefix`: its text and its quoted parts. */
+    line: (prefix) => page.evaluate((prefix) => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+      const xs = [...document.body.querySelectorAll('*')].filter(vis).filter((e) => norm(e.innerText).startsWith(prefix));
+      const leaf = xs.filter((e) => !xs.some((o) => o !== e && e.contains(o)));
+      return leaf.map((e) => ({ text: norm(e.innerText), quoted: [...e.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)) }));
+    }, prefix),
+    /** Whether a visible element's whole text is exactly `t`. */
+    shows: (t) => page.evaluate((t) => {
+      const norm = (x) => (x || '').replace(/\s+/g, ' ').trim();
+      const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+      return [...document.body.querySelectorAll('*')].some((e) => vis(e) && norm(e.innerText) === t);
+    }, t),
+    /** Every visible control by its accessible name (digits as N), `enabled`, `disabled` or `mixed` (same name, both). */
+    controls: () => page.evaluate(() => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+      const out = {};
+      for (const e of document.querySelectorAll('button, input, textarea, select')) {
+        if (!vis(e)) continue;
+        const name = norm(e.getAttribute('aria-label') || (e.tagName === 'BUTTON' ? e.innerText : e.labels?.[0]?.innerText) || '').replace(/\d+/g, 'N');
+        if (!name) continue;
+        const st = e.disabled ? 'disabled' : 'enabled';
+        out[name] = out[name] && out[name] !== st ? 'mixed' : st;
+      }
+      return out;
+    }),
+    itemKeys: () => page.locator('[data-testid="item"]').evaluateAll((els) => [...new Set(els.map((e) => e.dataset.key))]),
   };
   return s;
+}
+// PR-O7(c) and W-PRO7-N's "every control of W-JO1 steps 2–6 is enabled as for a Jira schema": the relay of W-JO1
+// steps 1–6 through the page, recording every visible control's state after each step.
+const RELAY_REQUIRED = { opened: ['Build prompt'], built: ['Copy prompt'], copied: ['Paste reply', 'Check reply'], named: ['Your name', 'Accept', 'Reject', 'Accept all N validated'], accepted: ['Save SDD'] };
+async function relaySteps(s, schema, replyFor, onOpen) {
+  const st = {};
+  await s.openSchema(schema); const opened = onOpen ? await onOpen() : null; st.opened = await s.controls();
+  await s.build(); st.built = await s.controls();
+  const labels = await s.batches().allInnerTexts();
+  const clip = await s.copy(0); st.copied = await s.controls();
+  await s.paste(replyFor(clip.toString('utf8'))); const status = await s.status(); st.pasted = await s.controls();
+  const keys = await s.itemKeys(); const before = await Promise.all(keys.map((k) => s.decision(k)));
+  await s.name(BY); st.named = await s.controls();
+  for (const k of keys) await s.accept(k);
+  st.accepted = await s.controls();
+  const decisions = await Promise.all(keys.map((k) => s.decision(k)));
+  const saved = await s.save();
+  return { st, opened, labels, clip, status, keys, before, decisions, saved };
+}
+function sameControls(ref, got, what) {
+  for (const [step, req] of Object.entries(RELAY_REQUIRED)) for (const n of req) if (got.st[step]?.[n] !== 'enabled') return `${what}: after step "${step}" the control "${n}" is ${got.st[step]?.[n] ?? 'absent'} (PR-O7(c))`;
+  for (const step of Object.keys(ref.st)) for (const [n, v] of Object.entries(ref.st[step])) if (n in got.st[step] && got.st[step][n] !== v) return `${what}: after step "${step}" the control "${n}" is ${got.st[step][n]}, for a Jira schema ${v} (PR-O7(c))`;
+  return true;
+}
+/** RV-O1's summary and readiness for a contract, RV-O4's finding rows under `Contract findings ({n})` (W-PRO7-N). */
+function contractShown(v, inv, what) {
+  const line = contractSummary(inv); const ready = inv.source.readiness === 'ready';
+  const want = ready ? READY : NOT_READY, other = ready ? NOT_READY : READY;
+  const fs = findings(inv);
+  const rowsWant = fs.map(findingRow).sort(); const rowsGot = (v.rows || []).map((r) => r.text).sort();
+  const quotedOk = (v.rows || []).every((r) => { const f = fs.find((x) => findingRow(x) === r.text); return !f || quotedParts(f).every((p) => r.quoted.includes(p)); });
+  return all(eq(v.summary.length, 1, `${what}: one summary`),
+    v.summary[0] === line || v.summary[0] === `${line} ${want}` ? true : `${what}: summary reads ${JSON.stringify(v.summary[0])}, want ${JSON.stringify(line)} (RV-O1)`,
+    v.summary[0] === `${line} ${want}` || (ready ? v.ready : v.notReady) > 0 ? true : `${what}: the readiness text ${JSON.stringify(want)} is not shown (RV-O1)`,
+    (ready ? v.bodyNotReady : v.bodyReady) ? `${what}: the other readiness text ${JSON.stringify(other)} is shown` : true,
+    v.heading ? true : `${what}: no heading ${JSON.stringify(`Contract findings (${fs.length})`)} (RV-O1)`,
+    eq(rowsGot, rowsWant, `${what}: the rows under Contract findings (${fs.length}) (RV-O4, every part from the inventory)`),
+    quotedOk ? true : `${what}: a finding row does not render key, nscCode, path, class and message as quoted elements (RV-O4)`);
 }
 // A saved SDD: canonical bytes; every acceptance.at made in this session is ISO-8601 UTC within the session window
 // (then masked to the witness value); everything else must equal the expected SDD byte for byte.
@@ -127,8 +236,15 @@ function sddEquals(saved, expectedPath, s, edit) {
   return canon(got) === canon(want) ? true : bytesEq(Buffer.from(canon(got)), Buffer.from(canon(want)), `SDD vs ${expectedPath.replace(ROOT, '')}`);
 }
 async function scene(id, fn, opts) {
+  if (ONLY && !ONLY.test(id)) return;
   let s;
-  try { s = await session(opts); const r = await fn(s); rec(id, r === true, r === true ? '' : r); }
+  try {
+    s = await session(opts);
+    // W-PRJ-Δ4 (v0.8): every H-O1 scene runs with no folder access; the page must say so (the EPS module's text).
+    const banner = s.page.locator('[data-testid="no-folder-access"]');
+    const mode = (await banner.count()) && (await banner.isVisible()) && norm(await banner.innerText()) === NO_API ? true : 'W-PRJ-Δ4: the page does not show the no-folder-access text, so this scene is not in that mode';
+    const r = all(mode, await fn(s)); rec(id, r === true, r === true ? '' : r);
+  }
   catch (e) { rec(id, false, 'error: ' + e.message.split('\n')[0]); }
   finally { if (s) { if (s.requests.length) rec(`${id}: request log after load is []`, false, s.requests.join(', ')); await s.close(); } }
 }
@@ -326,6 +442,72 @@ async function scenes() {
     const outside = await s.page.evaluate(() => { const hits = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const el = n.parentElement; if (!el || el.closest('[aria-label="From the source schema"], script, style, textarea')) continue; if (n.nodeValue.includes('-----END DATA-----')) hits.push(n.nodeValue.slice(0, 60)); } return hits; });
     const txt = c.toString('utf8');
     return all(bytesEq(c, rdb(W('hostile/prompt.txt')), 'clipboard vs hostile/prompt.txt'), !c.includes(13) && !/[\u2028\u2029]/.test(txt) ? true : 'CR or U+2028/U+2029 in the copied prompt', eq(outside, [], 'description text outside "From the source schema"'));
+  });
+  // ----- SDD-operator v0.9 (prop-007 N-4): a Normalized Source Contract (PR-O7, RV-O1, RV-O4) -----
+  // The Jira reference for "every control ... enabled as for a Jira schema": W-JO1 steps 1–6 on the minimal schema.
+  const jiraRelay = async () => { const j = await session(); try { return await relaySteps(j, F('minimal-organization.json'), () => pasted); } finally { await j.close(); } };
+  await scene('W-PRO7-N: a contract opens; summary, readiness and every finding shown; no finding or readiness disables a control (PR-O7(b), (c))', async (s) => {
+    const inv = JSON.parse(rd(W('nsc/inventory.jsonld')));
+    const ref = await jiraRelay();
+    const got = await relaySteps(s, NSC('teams.contract.json'), () => rd(W('nsc/proposal-pasted.txt')), () => s.contractView(`Contract findings (${findings(inv).length})`));
+    const promptSha8 = sha(rdb(W('nsc/prompt.txt'))).slice(0, 8);
+    return all(eq(contractSummary(inv), '1 entity · 4 attributes · 0 references · 3 flags', 'harness: the summary computed from nsc/inventory.jsonld'),
+      eq(findings(inv).map(findingRow), ['FL-NSC-FINDING · ent:# · NSC-A05 · /entities/0/identity · R-S30 — advisory: Entity has provisional identity.'], 'harness: the expected row'),
+      contractShown(got.opened, inv, 'teams.contract.json'),
+      eq(got.labels.length, 1, 'batch controls'), got.labels[0]?.includes('Batch 1 of 1') && got.labels[0]?.includes(promptSha8) ? true : `batch label ${JSON.stringify(got.labels[0])} lacks "Batch 1 of 1" or ${promptSha8}`,
+      bytesEq(got.clip, rdb(W('nsc/prompt.txt')), 'clipboard vs nsc/prompt.txt'), eq(got.status, VALIDATED, 'status after nsc/proposal-pasted.txt'),
+      eq(got.before, got.keys.map(() => ''), 'undecided before acts'), eq(got.decisions, got.keys.map(() => `Accepted by ${BY}`), 'decision texts after Accept ×5'),
+      sameControls(ref, got, 'teams.contract.json'), sddEquals(got.saved, W('nsc/sdd.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO7-N (not ready): a contract not ready for execution is reviewed like any other (PR-O7(b), (c); SDD W-CS1-Δ18)', async (s) => {
+    const inv = JSON.parse(rd(W('nsc/inventory-no-artifacts.jsonld')));
+    const ref = await jiraRelay();
+    const got = await relaySteps(s, NSC('no-artifacts.contract.json'), (prompt) => toPaste(correctProposal(prompt, new Assignment('W-PRO7-N not ready'))), async () => ({ ...(await s.contractView(`Contract findings (${findings(inv).length})`)), build: await s.page.getByRole('button', { name: 'Build prompt', exact: true }).isEnabled() }));
+    return all(eq(inv.source.readiness, 'blocked', 'harness: the witness is not ready'),
+      contractShown(got.opened, inv, 'no-artifacts.contract.json'), eq(got.opened.build, true, 'Build prompt enabled'),
+      eq(got.status, VALIDATED, 'status after a correct reply'), eq(got.decisions, got.keys.map(() => `Accepted by ${BY}`), 'decisions after Accept on every item'),
+      eq([got.saved.json.source?.readiness, got.saved.json.mappings?.length, got.saved.json.open], ['blocked', got.keys.length, []], 'the saved SDD: readiness, mappings, open'),
+      sameControls(ref, got, 'no-artifacts.contract.json'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO7-Δ1: a contract SDD does not admit opens nothing; one row per reason (PR-O7(a); SDD W-CS1-Δ15)', async (s) => {
+    const inv = JSON.parse(rd(W('nsc/inventory-repeated-id.jsonld')));
+    await s.openSchema(NSC('invalid/repeated-id.contract.json'));
+    await s.page.locator('[data-testid="problem-row"]').first().waitFor();
+    const rows = await s.rows();
+    const quoted = await s.page.locator('[data-testid="problem-row"]').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('[data-quoted]')].map((q) => q.textContent.replace(/\s+/g, ' ').trim())));
+    const summary = await s.page.locator('[data-testid="summary"]').evaluateAll((els) => els.filter((e) => e.getClientRects().length && e.innerText.trim()).length);
+    const items = await s.page.locator('[data-testid="item"]').count();
+    const build = await s.page.getByRole('button', { name: 'Build prompt', exact: true }).evaluateAll((els) => els.filter((e) => e.getClientRects().length).length);
+    const v = await s.contractView(null);
+    return all(eq(inv.errors.map(refusalRow), ["E-SRC-NSC-INVALID · — · NSC-R01 · /entities/0/attributes/3/id · R-S25 — validity: Duplicate id 'att:#/App%20Codes'."], 'harness: the expected row'),
+      eq(rows, inv.errors.map(refusalRow), 'rows (RV-O4, every part from the inventory)'),
+      quotedParts(inv.errors[0]).every((p) => quoted[0]?.includes(p)) ? true : `the row's nscCode, path, class and message are not each a quoted element: ${JSON.stringify(quoted[0])}`,
+      eq(summary, 0, 'no summary'), eq(items, 0, 'no items'), eq(build, 0, 'no Build prompt (reading: not shown)'),
+      eq([v.bodyReady, v.bodyNotReady, v.anyFindingsHeading], [false, false, false], 'no readiness text and no Contract findings heading for a refused contract'),
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO7-Δ2: a previous SDD from another source: named by contractId, nothing carried (PR-O7(d); SDD W-CS7-Δ8, R-S32)', async (s) => {
+    const prev = JSON.parse(rd(W('nsc/sdd.jsonld'))); const plan = JSON.parse(rd(W('nsc/rerun-plan-source.jsonld')));
+    await s.openPrevious(W('nsc/sdd.jsonld'));
+    await s.openSchema(NSC('teams-v2-other-source.contract.json'));
+    const planEl = s.page.locator('[data-testid="plan"]'); await planEl.waitFor();
+    const want = `Previous SDD open: ${prev.source.contractId}, ${prev.mappings.length} mapping(s), ${prev.open.length} open, ${prev.retired.length} retired.`;
+    const lines = await s.line('Previous SDD open:');
+    const list = async (id) => (await planEl.locator(`[data-testid="${id}"] [data-quoted]`).allInnerTexts()).map((t) => t.trim()).sort();
+    const lists = { unchanged: await list('plan-unchanged'), changed: await list('plan-changed'), added: await list('plan-added'), removed: await list('plan-removed') };
+    const heads = {}; for (const [k, h] of [['unchanged', 'Unchanged'], ['changed', 'Changed'], ['added', 'Added'], ['removed', 'Removed']]) heads[k] = await s.shows(`${h} (${plan[k].length})`);
+    const flags = (await planEl.locator('[data-testid="flag"]').evaluateAll((els) => els.map((e) => ({ text: e.innerText.replace(/\s+/g, ' ').trim(), quoted: [...e.querySelectorAll('[data-quoted]')].map((q) => q.textContent.trim()) })))).filter((f) => f.text.includes('FL-SOURCE-CHANGED'));
+    const [fl] = plan.flags;
+    const accepted = (await s.page.locator('[data-testid="item"] [data-testid="decision"]').allInnerTexts()).filter((t) => t.trim().startsWith('Accepted by'));
+    return all(eq(want, 'Previous SDD open: nsc:gen:4a022d9dbb2b84f1, 5 mapping(s), 0 open, 0 retired.', 'harness: the expected line'),
+      eq(lines.map((l) => l.text), [want], 'the previous-SDD line (RV-O1: its source.contractId)'),
+      lines[0]?.quoted.includes(prev.source.contractId) ? true : `the contractId is not a quoted element of the previous-SDD line: ${JSON.stringify(lines[0]?.quoted)}`,
+      eq(heads, { unchanged: true, changed: true, added: true, removed: true }, `the plan headings Unchanged (0), Changed (${plan.changed.length}), Added (0), Removed (0) (RV-O1)`),
+      eq(lists, { unchanged: plan.unchanged, changed: plan.changed, added: plan.added, removed: plan.removed }, 'the plan lists vs nsc/rerun-plan-source.jsonld'),
+      eq(flags.length, 1, 'one FL-SOURCE-CHANGED flag row in the plan'),
+      flags[0] && flags[0].text.includes(fl.previous) && flags[0].text.includes(fl.current) ? true : `the FL-SOURCE-CHANGED row does not name both contractIds ${fl.previous} and ${fl.current}: ${JSON.stringify(flags[0]?.text)}`,
+      flags[0] && flags[0].quoted.includes(fl.previous) && flags[0].quoted.includes(fl.current) ? true : `the contractIds are not quoted elements of the FL-SOURCE-CHANGED row (RV-O3): ${JSON.stringify(flags[0]?.quoted)}`,
+      eq(accepted, [], 'items reading Accepted by …'), eq(s.requests, [], 'request log'));
   });
   await scene('Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)', async (s) => {
     await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));

@@ -2,13 +2,16 @@
 // randomness. The view supplies bytes, the person's acts and the time of each act; every artifact comes from
 // src/core exactly as the CLI makes it (same functions, same canonical bytes).
 //
+// v0.9 (prop-007 N-4): every opened input is read by C-S1's reader (R-S25: a Jira Assets import schema or a Normalized
+// Source Contract, told apart by the core's format detection), and a previous SDD by C-S7, for either format.
+//
 // State (§6): schema/inventory/skeleton, prompts[], pastes[] and reports[] (append-only),
 // decisions{skeletonSha -> {key -> record}},
 // acceptorName, nullEquivalents{key -> text}, savedFiles[]. Only the CV-O2 methods (setName, decide, acceptAll,
 // setNullEquivalents) write decisions, acceptorName or nullEquivalents (RV-O2).
 
-import { canonicalBytes, fromUtf8, utf8, sha256Hex, toU8 } from '../src/core/canonical.mjs';
-import { parseSchema, SOURCE_FORMAT } from '../src/core/parse.mjs';
+import { canonicalBytes, fromUtf8, utf8, sha256Hex, toU8, NSC_FORMAT } from '../src/core/canonical.mjs';
+import { parseInput, detectFormat } from '../src/core/parse.mjs';
 import { buildSkeleton, DomainError, UsageError } from '../src/core/skeleton.mjs';
 import { buildPrompts, DEFAULT_BUDGET } from '../src/core/prompt.mjs';
 import { checkProposal, extractAnswer } from '../src/core/check.mjs';
@@ -26,6 +29,14 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 /** RV-O1 summary template. */
 export const summaryText = (t, a, r, f) =>
   `${plural(t, 'object type')} · ${plural(a, 'attribute')} · ${plural(r, 'reference')} · ${plural(f, 'flag')}`;
+/** RV-O1 summary template for a contract (v0.9). */
+export const contractSummaryText = (t, a, r, f) =>
+  `${t} ${t === 1 ? 'entity' : 'entities'} · ${plural(a, 'attribute')} · ${plural(r, 'reference')} · ${plural(f, 'flag')}`;
+/** RV-O1 readiness texts (v0.9), from the inventory's `source.readiness`. */
+export const READY_TEXT = 'Ready for execution.';
+export const NOT_READY_TEXT = 'Not ready for execution. This does not block review.';
+/** RV-O1 heading above a contract's findings (v0.9); `n` is the number of FL-NSC-FINDING flags. */
+export const findingsHeading = (n) => `Contract findings (${n})`;
 
 // Refusals whose core error carries no message (R-S21 defines none): fixed tool texts.
 const FIXED_MESSAGES = {
@@ -46,19 +57,37 @@ export function refusalRow(e) {
   throw e;
 }
 
-/** RV-O4 row text (the view renders the same parts, each artifact part as a quoted element). */
+/**
+ * RV-O4 row text (the view renders the same parts, each artifact part as a quoted element). A row from a contract's
+ * validator (v0.9) also has `class`: its message part is `{class}: {message}`, the `: ` being the tool's separator.
+ */
 export function rowText(row) {
   const part = (v) => (v === null || v === undefined ? '—' : typeof v === 'string' ? v : JSON.stringify(v));
-  return [row.code, row.key, row.field, row.value, row.rule].map(part).join(' · ') + ' — ' + part(row.message);
+  const message = row.class !== undefined ? `${part(row.class)}: ${part(row.message)}` : part(row.message);
+  return [row.code, row.key, row.field, row.value, row.rule].map(part).join(' · ') + ' — ' + message;
 }
 
-/** An Inventory source error (R-S3) as an RV-O4 row. */
+/**
+ * An Inventory source error as an RV-O4 row: R-S3 for a Jira schema; for a contract that is not admitted (v0.9),
+ * `E-SRC-NSC-INVALID · — · {nscCode} · {path or —} · R-S25 — {class}: {message}`, every part copied from the inventory.
+ */
 function sourceErrorRow(err) {
+  if (err.code === 'E-SRC-NSC-INVALID') {
+    return { code: err.code, key: null, field: err.nscCode ?? null, value: err.path ?? null, rule: 'R-S25', class: err.class ?? null, message: err.message ?? null };
+  }
   return {
     code: err.code, key: err.key ?? null, field: err.keyword ?? null,
     value: err.value !== undefined ? err.value : err.detail ?? null,
     rule: 'R-S3', message: err.pointer ? err.pointer : null,
   };
+}
+
+/**
+ * An admitted contract's finding (FL-NSC-FINDING, R-S30) as an RV-O4 row (v0.9):
+ * `FL-NSC-FINDING · {key or —} · {nscCode} · {path or —} · R-S30 — {class}: {message}`, every part copied from the inventory.
+ */
+export function findingRow(flag) {
+  return { code: flag.code, key: flag.key ?? null, field: flag.nscCode ?? null, value: flag.path ?? null, rule: 'R-S30', class: flag.class ?? null, message: flag.message ?? null };
 }
 
 /** CV-O2 null-equivalents entry: comma-separated, each value trimmed, empty values dropped (sorted by C-S6 on save). */
@@ -105,11 +134,13 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       try {
         ({ inventory, plan } = rerunPlan({ schemaBytes: bytes, previousBytes, atlassianSchema, terms }));
       } catch (e) {
+        // C-S7 refuses the pair (for example a previous SDD from another source format, R-S17): the previous SDD is
+        // set aside and the input is read alone (the row says why).
         rows = [refusalRow(e)];
         previousRefused = true;
       }
     }
-    if (!inventory) inventory = parseSchema(bytes, atlassianSchema);
+    if (!inventory) inventory = parseInput(bytes, atlassianSchema); // C-S1, R-S25 (detection already passed)
     const inventoryBytes = canonicalBytes(inventory);
     let skeleton = null, skeletonBytes = null;
     if (inventory.errors.length === 0) {
@@ -121,9 +152,17 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { inventory, inventoryBytes, skeleton, skeletonBytes, plan, rows, previousRefused };
   }
 
-  /** Open a schema. With a previous SDD open, this is C-S7 (rerun plan). */
+  /**
+   * Open a schema or a contract (C-S1; R-S25 tells them apart). With a previous SDD open, this is C-S7 (rerun plan).
+   * Bytes that are neither format are refused with E-USAGE and the core's detail (RV-O4); a refused file changes nothing.
+   */
   function openSchema(bytes) {
     bytes = toU8(bytes);
+    try {
+      detectFormat(bytes);
+    } catch (e) {
+      return refuse([refusalRow(e)]);
+    }
     const r = loadSchema(bytes, s.previousBytes);
     s.schemaBytes = bytes;
     s.inventory = r.inventory;
@@ -141,16 +180,17 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { rows: r.rows || [] };
   }
 
-  /** Open a previous SDD (R-S16: a foreign @context is refused, never fetched). A refused file changes nothing. */
+  /**
+   * Open a previous SDD of either source format (R-S16: a foreign @context is refused, never fetched; R-S24). With an
+   * input open, this is C-S7, which refuses a previous SDD from another source format (E-USAGE, R-S17) with its own
+   * detail. A refused file changes nothing.
+   */
   function openPrevious(bytes) {
     bytes = toU8(bytes);
     let previous, plan = null;
     try {
       previous = readPrevious(bytes);
-      if (previous.source.format !== SOURCE_FORMAT) {
-        throw new UsageError('E-USAGE', `the previous SDD was made from another source format (${previous.source.format})`);
-      }
-      if (s.schemaBytes && s.inventory && s.inventory.errors.length === 0) {
+      if (s.schemaBytes && s.inventory) {
         plan = rerunPlan({ schemaBytes: s.schemaBytes, previousBytes: bytes, atlassianSchema, terms }).plan;
       }
     } catch (e) {
@@ -247,11 +287,54 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     });
   }
 
+  const isContract = () => Boolean(s.inventory && s.inventory.source && s.inventory.source.format === NSC_FORMAT);
+  /** An input was opened but not admitted (source errors; for a contract, R-S25): it opens nothing. */
+  const notAdmitted = () => Boolean(s.inventory && s.inventory.errors.length > 0);
+
+  /**
+   * RV-O1 summary (S-O5). Jira: object types, attributes, references (`referenced_object` attributes), flags. A
+   * contract (v0.9): entities, attribute slots, reference slots (R-S26 kinds; a containment is counted by its
+   * FL-CONTAINMENT flag, as for Jira), flags. None for an input that was not admitted (PR-O7(a)).
+   */
   function summary() {
     const inv = s.inventory;
-    if (!inv) return null;
+    if (!inv || notAdmitted()) return null;
+    if (isContract()) {
+      const count = (kind) => inv.attributes.filter((a) => a.kind === kind).length;
+      return contractSummaryText(inv.objectTypes.length, count('attribute'), count('reference'), inv.flags.length);
+    }
     const refs = inv.attributes.filter((a) => a.type === 'referenced_object').length;
     return summaryText(inv.objectTypes.length, inv.attributes.length - refs, refs, inv.flags.length);
+  }
+
+  /** RV-O1 readiness line for an admitted contract (from `source.readiness`), else null (PR-O7(b)). */
+  function readiness() {
+    if (!isContract() || notAdmitted()) return null;
+    return s.inventory.source.readiness === 'ready' ? READY_TEXT : NOT_READY_TEXT;
+  }
+
+  /**
+   * An admitted contract's findings (PR-O7(b)): {heading, rows}, one RV-O4 row per FL-NSC-FINDING flag in inventory
+   * order; null for any other input. They never change a control or a decision (PR-O7(c)).
+   */
+  function contractFindings() {
+    if (!isContract() || notAdmitted()) return null;
+    const rows = s.inventory.flags.filter((f) => f.code === 'FL-NSC-FINDING').map(findingRow);
+    return { heading: findingsHeading(rows.length), rows };
+  }
+
+  /** The inventory's flags other than a contract's findings (which are rows, above). */
+  const otherFlags = () => (s.inventory ? s.inventory.flags.filter((f) => f.code !== 'FL-NSC-FINDING') : []);
+
+  /**
+   * RV-O1 previous-SDD line parts: {name, m, o, r}; `name` is `source.schemaName`, or for an SDD from a contract its
+   * `source.contractId` (v0.9).
+   */
+  function previousLine() {
+    const p = s.previous;
+    if (!p) return null;
+    const name = p.source.format === NSC_FORMAT ? p.source.contractId : p.source.schemaName;
+    return { name: name ?? null, m: p.mappings.length, o: p.open.length, r: p.retired.length };
   }
 
   function outcomeView() {
@@ -496,7 +579,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   return {
     state: s, terms,
     openSchema, openPrevious,
-    summary, items, carried, openKeys, outcomeView, batches,
+    summary, readiness, contractFindings, otherFlags, previousLine, isContract, notAdmitted, items, carried, openKeys, outcomeView, batches,
     buildPromptSet, activate, checkPaste, buildRepair,
     setName, decide, bulkKeys, acceptAll, setNullEquivalents,
     buildSdd, recordSaved,

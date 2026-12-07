@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backend.mjs';
 import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
 import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, workBytes } from '../../site/project-mode.mjs';
+import { openProjectMode, createNewProject, workBytes, TOOL_VERSION } from '../../site/project-mode.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p));
@@ -91,7 +91,8 @@ await test('M3-2: the first SDD from a schema in source/ is committed with the �
   return all(
     expect(eq(c.map((x) => x.path), [added.path]), `candidates ${JSON.stringify(c)}`),
     expect(sameBytes(bytes, SDD_WITNESS), 'the SDD is not minimal/sdd.jsonld byte for byte (format unchanged, §2)'),
-    expect(rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '1.2.0' }), `record ${JSON.stringify(rec)}`),
+    // SDD-operator W-PRJ-N (N-4): tool `sdd` 2.0.0 (1.2.0 before).
+    expect(TOOL_VERSION === '2.0.0' && rec.kind === 'sdd' && rec.generation === 'assisted' && eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '2.0.0' }), `record ${JSON.stringify(rec)}`),
     expect(eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: added.path, sha256: added.sha256 }]), `inputs ${JSON.stringify(rec.inputs)}`),
     expect(JSON.parse(Buffer.from(bytes).toString()).source.sha256 === rec.inputs[0].sha256, 'SDD source.sha256 ≠ the structure input (§2 cross-check)'),
     expect(r.stages.sdd.status === 'ok' && r.stages.sdd.heads.length === 1, `sdd stage ${JSON.stringify(r.stages.sdd)}`),
@@ -696,6 +697,130 @@ await test('prop-006: a conflicted stage lists each head\'s SDD (EPS gives no cu
     expect(refusedCommitted === 'BAD-ARGUMENT', `discarding a saved session: ${refusedCommitted}`),
     expect(eq(removed, [s1.name]) && eq(gone.sort(), [`sdd/work/${draft.name}`, `sdd/work/${s1.name}`].sort()), `removed ${JSON.stringify(removed)}, gone ${JSON.stringify(gone)}`),
     expect(Object.keys(after).every((k) => after[k] === before[k]), 'a file that stayed was changed'),
+  );
+});
+
+// ---------- prop-007 N-4: a Normalized Source Contract in a project (CV-O4 v0.9, W-PRJ-Δ6) ----------
+const NSC = (p) => new Uint8Array(read(`fixtures/nsc/${p}`));
+const NSC_PASTE = text('fixtures/witnesses/nsc/proposal-pasted.txt');
+const NSC_SDD = read('fixtures/witnesses/nsc/sdd.jsonld');
+const CONTRACT_ID = 'nsc:gen:4a022d9dbb2b84f1';
+const kindOfPath = (p) => p.split('/').at(-1).split('-')[0];
+/** A first SDD from a contract, as W-PRJ-Δ6 makes it: build, paste, name, Accept all 5 validated. */
+function relayNsc(s) {
+  s.act('buildPromptSet', '');
+  s.act('checkPaste', NSC_PASTE);
+  s.act('setName', 'Aaron Damiano');
+  return s.act('acceptAll', s.op.bulkKeys().length, AT);
+}
+
+await test('N-4: Add schema detects the format (R-S25): a contract goes to source/ as kind nsc, a Jira schema as kind schema; bytes that are neither are refused and nothing is written', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  const c = await p.addSchema(NSC('teams.contract.json'));
+  const j = await p.addSchema(SCHEMA);
+  const before = hashTree(backend.tree);
+  let refused = null;
+  try { await p.addSchema(new TextEncoder().encode('{"kind": "something-else"}')); } catch (e) { refused = e; }
+  let notJson = null;
+  try { await p.addSchema(new Uint8Array(read('fixtures/invalid-input/not-json.json'))); } catch (e) { notJson = e; }
+  const r = await p.evaluate();
+  const recC = await recordOf(backend, c.path);
+  return all(
+    expect(kindOfPath(c.path) === 'nsc' && c.path.startsWith('source/') && recC.kind === 'nsc', `contract ${c.path} ${JSON.stringify(recC)}`),
+    expect(kindOfPath(j.path) === 'schema', `schema ${j.path}`),
+    expect(eq(p.candidates(r).map((x) => x.path).sort(), [c.path, j.path].sort()) && p.candidates(r).every((x) => x.kind === kindOfPath(x.path)), `candidates ${JSON.stringify(p.candidates(r))}`),
+    expect(refused?.code === 'E-USAGE' && refused.message.startsWith('the input is neither'), `refused ${refused?.code} ${refused?.message}`),
+    expect(notJson?.code === 'E-USAGE' && notJson.message.startsWith('the input is not JSON'), `not JSON ${notJson?.code} ${notJson?.message}`),
+    expect(eq(hashTree(backend.tree), before), 'a refused file wrote something'),
+  );
+});
+
+await test('N-4 / CV-O4: contracts are listed by contractId and versioned among contracts of that contractId; another contractId and a Jira schema are their own', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  const v1 = await p.addSchema(NSC('teams.contract.json'));
+  const j = await p.addSchema(SCHEMA);
+  const v2 = await p.addSchema(NSC('teams-v2.contract.json'));
+  const other = await p.addSchema(NSC('teams-v2-other-source.contract.json'));
+  const schemas = await p.listSchemas(await p.evaluate());
+  const row = (x) => [x.path, x.kind, x.name, x.version, x.newest];
+  return expect(eq(schemas.map(row), [
+    [other.path, 'nsc', 'nsc:gen:0f1e2d3c4b5a6978', 1, other.path],
+    [v2.path, 'nsc', CONTRACT_ID, 2, v2.path],
+    [j.path, 'schema', 'Minimal Organization', 1, j.path],
+    [v1.path, 'nsc', CONTRACT_ID, 1, v2.path],
+  ]), `schemas ${JSON.stringify(schemas.map(row))}`);
+});
+
+await test('W-PRJ-Δ6 (project side): an SDD from a contract is nsc/sdd.jsonld (at masked) with the contract as its one structure dependency; New SDD from this reruns on the newer version, every mapping carried', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  const v1 = await p.addSchema(NSC('teams.contract.json'));
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  const bulk = relayNsc(s);
+  const bytes = sddOf(s);
+  const out = await p.commitSdd(s, { sddBytes: bytes, confirmedHeads: s.doc.basis.heads });
+  const rec = await recordOf(backend, out.sdd.path);
+  const e1 = (await p.listSdds(await p.evaluate())).sdds[0];
+  const target1 = p.rerunTarget(e1);
+  const v2 = await p.addSchema(NSC('teams-v2.contract.json'));
+  const e2 = (await p.listSdds(await p.evaluate())).sdds[0];
+  const d = await p.newSddFrom(e2);
+  const plan = d.op.state.plan;
+  const items = d.op.items().map((it) => [it.key, it.decision?.by ?? null, it.decision?.carried ?? null]);
+  return all(
+    expect(bulk.ok && bulk.keys.length === 5, `bulk ${JSON.stringify(bulk)}`),
+    expect(sameBytes(bytes, NSC_SDD), 'the SDD is not nsc/sdd.jsonld byte for byte'),
+    expect(eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '2.0.0' }) && eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: v1.path, sha256: v1.sha256 }]), `record ${JSON.stringify(rec)}`),
+    expect(e1.name === CONTRACT_ID && target1 === null, `before v2: name ${e1.name}, target ${target1}`),
+    expect(e2.schema?.path === v1.path && e2.schema?.newest === v2.path && p.rerunTarget(e2) === v2.path, `after v2 ${JSON.stringify(e2.schema)}`),
+    expect(d.doc.basis.structure.path === v2.path && d.doc.basis.previous.path === out.sdd.path, `draft basis ${JSON.stringify(d.doc.basis)}`),
+    expect(eq([plan.unchanged.length, plan.changed.length, plan.added.length, plan.removed.length], [5, 0, 0, 0]) && eq(plan.flags, []), `plan ${JSON.stringify(plan)}`),
+    expect(items.length === 5 && items.every(([, by, carried]) => by === 'Aaron Damiano' && carried === true), `items ${JSON.stringify(items)}`),
+  );
+});
+
+await test('N-4 / CV-O4: a draft from an older contract version shows D1-NEWER-INPUT (Its schema has a newer version.); another contractId or a Jira schema is not a newer version of it', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(NSC('teams.contract.json'));
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  await p.addSchema(NSC('teams-v2-other-source.contract.json'));
+  await p.addSchema(SCHEMA);
+  const r1 = await p.evaluate();
+  await p.listSchemas(r1);
+  const f1 = p.staleness(s.doc, r1);
+  const v2 = await p.addSchema(NSC('teams-v2.contract.json'));
+  const r2 = await p.evaluate();
+  const { drafts } = await p.listDrafts(r2);
+  const f2 = drafts.find((d) => d.id === s.doc.session).findings;
+  return all(
+    expect(eq(f1, []), `other contractId / Jira schema: ${JSON.stringify(f1)}`),
+    expect(f2.length === 1 && f2[0].code === 'D1-NEWER-INPUT' && eq(f2[0].newer, [v2.path]), `newer version: ${JSON.stringify(f2)}`),
+    expect(drafts.find((d) => d.id === s.doc.session).name === CONTRACT_ID, 'draft named by its contractId'),
+  );
+});
+
+await test('N-4 / R-S17: a rerun across source formats carries nothing, and the SDD it commits does not record the refused SDD as its history', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s1 = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s1);
+  await p.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
+  const c = await p.addSchema(NSC('teams.contract.json'));
+  const r = await p.evaluate();
+  const s2 = await p.startSession({ input: { path: c.path }, previous: p.currentSdd(r) });
+  const rows = s2.op.outcomeView()?.rows.map((x) => [x.code, x.message]);
+  relayNsc(s2);
+  const out = await p.commitSdd(s2, { sddBytes: sddOf(s2), confirmedHeads: s2.doc.basis.heads });
+  const rec = await recordOf(backend, out.sdd.path);
+  return all(
+    expect(eq(rows, [['E-USAGE', 'the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0']]), `rows ${JSON.stringify(rows)}`),
+    expect(s2.op.state.previous === null && s2.op.state.plan === null, 'the previous SDD was used'),
+    expect(sameBytes(sddOf(s2), NSC_SDD), 'the SDD is not nsc/sdd.jsonld'),
+    expect(eq(rec.inputs.map((i) => [i.role, i.relation, i.path]), [['structure', 'dependency', c.path]]), `inputs ${JSON.stringify(rec.inputs)}`),
   );
 });
 

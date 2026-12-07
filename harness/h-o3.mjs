@@ -6,17 +6,19 @@
 // origin-private file system: a real FileSystemDirectoryHandle, written by the page's real browser backend. The page
 // loads, then the context goes offline; every request after load is logged and must be none.
 //
-//   node harness/h-o3.mjs [--out <results.json>] [--headed]
+//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>]
 
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { join, dirname, extname } from 'node:path';
+import { join, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+const DIST = arg('--dist') ? resolve(arg('--dist')) : join(ROOT, 'dist');
+const ONLY = arg('--only') ? new RegExp(arg('--only')) : null;
+const NSC = (p) => join(ROOT, 'fixtures/nsc', p);
 const W = (p) => join(ROOT, 'fixtures/witnesses', p);
 const F = (p) => join(ROOT, 'fixtures/jira-assets', p);
 const rd = (p) => readFileSync(p, 'utf8');
@@ -149,8 +151,17 @@ const sddMatchesWitness = (text) => {
   for (const m of [...got.mappings, ...want.mappings]) m.acceptance.at = '—'; // the act time is the person's click
   return eq(got, want, 'committed SDD vs minimal/sdd.jsonld (acceptance.at masked)');
 };
+/** v0.9: a committed SDD equals a witness byte for byte except acceptance.at (canonical bytes, R-S1). */
+const sddBytesMatch = (text, witness) => {
+  const canon = (v) => JSON.stringify(v, null, 2) + '\n';
+  const got = JSON.parse(text), want = JSON.parse(rd(W(witness)));
+  if (canon(got) !== text) return 'committed SDD is not canonical JSON (R-S1)';
+  for (const m of [...got.mappings, ...want.mappings]) if (m.acceptance) m.acceptance.at = '—';
+  return canon(got) === canon(want) ? true : eq(got, want, `committed SDD vs ${witness} (acceptance.at masked)`);
+};
 
 async function scene(id, fn) {
+  if (ONLY && !ONLY.test(id)) return;
   try { const r = await fn(); rec(id, r === true, r === true ? '' : String(r)); } catch (e) { rec(id, false, e.stack?.split('\n').slice(0, 3).join(' | ') ?? String(e)); }
 }
 
@@ -159,7 +170,7 @@ BASE = `http://127.0.0.1:${server.address().port}/`;
 browser = await chromium.launch({ headless: !process.argv.includes('--headed') });
 console.log(`H-O3 against ${BASE} (Chromium ${browser.version()})`);
 
-await scene('W-PRJ-N (M3-1/M3-2): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only', async () => {
+await scene('W-PRJ-N (M3-1/M3-2; tool sdd 2.0.0 from N-4): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only', async () => {
   const c = await computer(); const s = await page(c);
   await s.openFolder();
   const notProject = await s.p.locator('[data-testid="not-a-project"]').count();
@@ -189,7 +200,7 @@ await scene('W-PRJ-N (M3-1/M3-2): make a project, add a schema, build an SDD and
     eq(schemaTitle, 'Schema · Minimal Organization', 'schema pane title'),
     eq(prompt, rd(W('minimal/prompt.txt')), 'the prompt is the governed prompt'),
     sddMatchesWitness(sdd),
-    eq([record.kind, record.generation, record.producedBy.tool, record.producedBy.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'assisted', 'sdd', '1.2.0', [['structure', 'dependency', schemaTip]]], 'record'),
+    eq([record.kind, record.generation, record.producedBy.tool, record.producedBy.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'assisted', 'sdd', '2.0.0', [['structure', 'dependency', schemaTip]]], 'record (tool sdd 2.0.0 from N-4)'),
     eq(revisions.length, 1, 'one revision'), eq(stage, 'sdd ok · 1 head(s)', 'stage line after the save'),
     eq(await s.title(), 'SDD · Minimal Organization', 'the saved SDD opens'),
     eq(await s.p.getByTestId('read-only').count(), 1, 'read-only'),
@@ -328,6 +339,77 @@ await scene('prop-006 change 7 and Q1: the sidebar tree by keyboard (arrows, Ent
     eq(opened, 'SDD · Minimal Organization', 'Enter opens it'),
     eq(items, [['New SDD from this', true, NO_RERUN_TEXT], ['Download SDD', false, '']], 'its actions (Q1: disabled, with the reason)'),
     eq(closed, 0, 'Escape closes the menu'), eq(pane, [true, NO_RERUN_TEXT], 'the pane button (Q1)'),
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this offered once a newer version is added, and the rerun draft carries every mapping', async () => {
+  const CID = 'nsc:gen:4a022d9dbb2b84f1';
+  const c = await computer(); const s = await page(c);
+  await s.openFolder(); await s.makeProject('N4 contract');
+  await s.addSchema(NSC('teams.contract.json'));
+  const rows = s.tree.locator('[data-testid="schema"]');
+  const first = rows.first();
+  const label1 = (await first.locator('.label').innerText()).trim();
+  const src = await first.getAttribute('data-key');
+  const tip = await first.getAttribute('title');
+  const srcRecord = JSON.parse(await s.readFile(src + '.record.jsonld'));
+  const srcBytes = await s.readFile(src);
+  await s.openSchema();
+  const schemaTitle = await s.title();
+  await s.start();
+  await s.build();
+  const prompt = await s.copy();
+  await s.paste(rd(W('nsc/proposal-pasted.txt')));
+  const status = (await s.p.locator('[data-testid="status"]').innerText()).trim();
+  await s.name(BY);
+  await s.p.getByRole('button', { name: 'Accept all 5 validated', exact: true }).click();
+  await s.p.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await s.settle();
+  await s.waitSaved();
+  await s.save();
+  const sddPath = await s.waitCommitted();
+  const sddText = await s.readFile(sddPath);
+  const record = JSON.parse(await s.readFile(sddPath + '.record.jsonld'));
+  const paneButton = s.p.getByRole('main').getByTestId('new-from');
+  const before = [await paneButton.isDisabled(), await paneButton.getAttribute('title')];
+  // A newer extract of the same source (the same contractId). Reading of "the same row, now version 2": a schema row
+  // reading the contractId shows version 2 and no schema row reads anything else; whether the first version keeps a
+  // row of its own is not asserted. Wait for the file in source/, then for a row reading v2.
+  const nSrc = (await s.list('source')).length;
+  await s.p.setInputFiles('input[aria-label="Add schema to project"]', NSC('teams-v2.contract.json'));
+  await s.p.waitForFunction(async (n) => { let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('M3 project'); d = await d.getDirectoryHandle('source'); let k = 0; for await (const _ of d.keys()) k++; return k > n; }, nSrc);
+  await s.p.waitForFunction(() => [...document.querySelectorAll('[data-testid="schema"] .light')].some((e) => /\bv2\b/.test(e.textContent)), null, { timeout: 15000 }).catch(() => {});
+  await s.settle();
+  const after = await rows.evaluateAll((els) => els.map((e) => [e.querySelector('.label')?.textContent.trim(), e.querySelector('.light')?.textContent.trim() ?? '', e.dataset.key]));
+  const v2Row = after.find(([l, light]) => l === CID && /\bv2\b/.test(light));
+  const v2Record = v2Row ? JSON.parse(await s.readFile(v2Row[2] + '.record.jsonld')) : null;
+  await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click();
+  await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  const enabled = await paneButton.isEnabled();
+  await paneButton.click();
+  await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  const heads = await s.p.getByRole('main').evaluate((m) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); return ['Unchanged (5)', 'Changed (0)', 'Added (0)', 'Removed (0)'].map((w) => [...m.querySelectorAll('*')].some((e) => e.getClientRects().length && norm(e.innerText) === w)); });
+  // "none reads `undecided`": no item has the undecided marker (`data-testid="undecided"`, `data-undecided`) or the word.
+  const items = await s.p.locator('#items [data-testid="item"]').evaluateAll((els) => els.map((e) => [e.dataset.key, e.querySelector('[data-testid="decision"]')?.textContent.trim(), Boolean(e.querySelector('[data-testid="undecided"]') || e.hasAttribute('data-undecided') || /\bundecided\b/.test(e.innerText))]));
+  // Spec correction (builder, N-4): the rerun draft is not saved (C-S6 needs a validated reply; no slot is open).
+  const r = all(eq(label1, CID, 'the schema row reads the contractId'),
+    eq([src?.startsWith('source/'), tip?.startsWith(src)], [true, true], 'the contract is in source/, its path the row tooltip'),
+    eq([srcRecord.kind, srcRecord.generation], ['nsc', 'received'], 'the source record: kind nsc, added by intake (EPS D18)'),
+    eq(srcBytes, rd(NSC('teams.contract.json')), 'the file in source/ holds the contract as added (extra)'),
+    eq(schemaTitle.startsWith('Schema · '), true, 'the schema pane opens'),
+    eq(prompt, rd(W('nsc/prompt.txt')), 'Build prompt copies nsc/prompt.txt'),
+    eq(status, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', 'nsc/proposal-pasted.txt is validated'),
+    sddBytesMatch(sddText, 'nsc/sdd.jsonld'),
+    eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '2.0.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency'),
+    eq(before, [true, NO_RERUN_TEXT], 'New SDD from this before a newer version: disabled, with the CV-O4 tooltip'),
+    eq(after.every(([l]) => l === CID), true, `every schema row reads the contractId: ${JSON.stringify(after)}`),
+    v2Row ? true : `no schema row reading ${CID} shows version 2: ${JSON.stringify(after)}`,
+    eq(v2Record?.kind, 'nsc', 'the second version in source/ also has kind nsc'),
+    eq(enabled, true, 'New SDD from this after teams-v2 is added: enabled'),
+    eq(heads, [true, true, true, true], 'the rerun draft plan headings Unchanged (5), Changed (0), Added (0), Removed (0) (RV-O1; SDD W-CS7-Δ7)'),
+    eq(items.length, 5, 'five items in the rerun draft'),
+    eq(items.every(([, d]) => d === `Accepted by ${BY}`), true, `every item reads Accepted by ${BY} (carried, R-S17): ${JSON.stringify(items)}`),
+    eq(items.filter(([, , u]) => u).map(([k]) => k), [], 'items reading undecided in the rerun draft'),
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });

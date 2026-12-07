@@ -9,6 +9,10 @@
 //
 // Every string copied from an artifact is set as text (never markup) inside an element carrying `data-quoted`
 // (RV-O3, RV-O4); every other text is a fixed label or an RV-O1 template.
+//
+// v0.9 (prop-007 N-4): the input may be a Normalized Source Contract (R-S25). For an admitted one the page shows its
+// summary, its readiness line and its findings as rows (PR-O7(b)); none of them disables a control (PR-O7(c)). An input
+// that is not admitted opens nothing: no summary, no items, no Build prompt, only its rows (PR-O7(a)).
 
 import { RESOURCES } from 'sdd:resources';
 import { createSession, actTime, saveFileName, bulkConfirmText } from './session.mjs';
@@ -43,36 +47,70 @@ const sep = (list, s) => list.flatMap((x, i) => (i ? [s, x] : [x]));
 const $ = (id) => document.getElementById(id);
 const fill = (id, ...children) => { const el = $(id); el.replaceChildren(...children.flat(Infinity).filter(Boolean)); return el; };
 
-/** RV-O4: `{code} · {key} · {field or —} · {value or —} · {rule} — {message}`. */
+/**
+ * RV-O4: `{code} · {key} · {field or —} · {value or —} · {rule} — {message}`. A row from a contract's validator (v0.9)
+ * has `class` too, and its message part is `{class}: {message}`, each part quoted; the tool adds only separators.
+ */
 function problemRow(row) {
   return h('div', { 'data-testid': 'problem-row', class: 'problem-row' },
     sep([qOrDash(row.code), qOrDash(row.key), qOrDash(row.field), qOrDash(row.value), qOrDash(row.rule)], ' · '),
-    ' — ', qOrDash(row.message));
+    ' — ', row.class !== undefined ? [qOrDash(row.class), ': '] : null, qOrDash(row.message));
+}
+
+/**
+ * A flag's value, every leaf quoted: a list item by item, and an object (FL-IDENTITY-CHANGED's `previous` and
+ * `current`, v0.9) member by member, each member name quoted beside its value, so that no text is composed from it.
+ */
+function valueEl(v) {
+  if (v === null || v === undefined) return '—';
+  if (Array.isArray(v)) return v.length ? sep(v.map(valueEl), ' ') : '—';
+  if (typeof v === 'object') {
+    const members = Object.entries(v);
+    return members.length ? sep(members.map(([k, x]) => h('span', { class: 'flag-field' }, q(k, 'field-name'), ' ', valueEl(x))), ' ') : '—';
+  }
+  return q(v);
 }
 
 function flagEl(flag) {
   const parts = [q(flag.code), qOrDash(flag.key)];
   for (const [k, v] of Object.entries(flag)) {
     if (k === 'code' || k === 'key') continue;
-    const values = Array.isArray(v) ? v.map((x) => q(x)) : [qOrDash(v)];
-    parts.push(h('span', { class: 'flag-field' }, q(k, 'field-name'), ' ', sep(values, ' ')));
+    parts.push(h('span', { class: 'flag-field' }, q(k, 'field-name'), ' ', valueEl(v)));
   }
   return h('li', { 'data-testid': 'flag', class: 'flag' }, sep(parts, ' · '));
 }
 
 // ---------- rendering ----------
 
+/**
+ * An operator session's opened input: the RV-O1 summary, for a contract its readiness line, its flags, and for a
+ * contract `Contract findings ({n})` with one RV-O4 row per finding (PR-O7(b)). Nothing for an input not admitted.
+ */
+function inventoryParts(op) {
+  const summary = op.summary();
+  if (summary === null) return [];
+  const readiness = op.readiness();
+  const findings = op.contractFindings();
+  const flags = op.otherFlags();
+  return [
+    h('p', { 'data-testid': 'summary', class: 'summary' }, summary),
+    readiness ? h('p', { 'data-testid': 'readiness', class: 'readiness' }, readiness) : null,
+    flags.length ? h('ul', { class: 'flags' }, flags.map(flagEl)) : null,
+    findings ? h('div', { 'data-testid': 'contract-findings', class: 'findings' },
+      h('h4', {}, findings.heading),
+      findings.rows.length ? h('div', { class: 'rows' }, findings.rows.map(problemRow)) : null) : null,
+  ];
+}
+
 function renderInventory() {
   const inv = S.inventory;
   const out = [];
-  if (S.previous) {
-    out.push(h('p', { class: 'note' }, 'Previous SDD open: ', q(S.previous.source.schemaName ?? '—'), ', ',
-      `${S.previous.mappings.length} mapping(s), ${S.previous.open.length} open, ${S.previous.retired.length} retired.`));
+  const prev = session.previousLine();
+  if (prev) {
+    out.push(h('p', { class: 'note', 'data-testid': 'previous' }, 'Previous SDD open: ', qOrDash(prev.name), ', ',
+      `${prev.m} mapping(s), ${prev.o} open, ${prev.r} retired.`));
   }
-  if (inv) {
-    out.push(h('p', { 'data-testid': 'summary', class: 'summary' }, session.summary()));
-    if (inv.flags.length) out.push(h('ul', { class: 'flags' }, inv.flags.map(flagEl)));
-  }
+  if (inv) out.push(inventoryParts(session));
   if (S.plan) out.push(renderPlan(S.plan));
   if (inv && (inv.objectTypes.length || inv.attributes.length)) out.push(renderSource(inv));
   fill('inventory', out);
@@ -91,16 +129,24 @@ function renderPlan(plan) {
     plan.flags.length ? h('ul', { class: 'flags' }, plan.flags.map(flagEl)) : null);
 }
 
+/**
+ * The opened input's types and attributes, as source text (RV-O3). A Jira attribute shows its `type`; a contract's
+ * (v0.9) its slot kind and `valueKind`, and a reference's `target` or a containment's `child`. The heading names the
+ * schema by its `schemaName`, a contract by its `contractId`.
+ */
 function renderSource(inv) {
   const attrsOf = (t) => inv.attributes.filter((a) => a.owner === t.key);
+  const contract = inv.source.format === 'nsc/1.0';
+  const kindOf = (a) => (contract ? [q(a.kind), ' ', q(a.valueKind)] : q(a.type));
+  const toOf = (a) => a.target ?? (contract ? a.child : null);
   return h('section', { 'aria-label': 'From the source schema', class: 'source' },
     h('h3', {}, 'From the source schema'),
-    h('p', {}, q(inv.source.schemaName ?? '—')),
+    h('p', {}, qOrDash(contract ? inv.source.contractId : inv.source.schemaName)),
     h('ul', { class: 'source-types' }, inv.objectTypes.map((t) => h('li', {},
       h('div', {}, q(t.name, 'name'), ' ', q(t.key, 'key')),
       t.description ? h('div', { class: 'desc' }, q(t.description)) : null,
       h('ul', {}, attrsOf(t).map((a) => h('li', {},
-        q(a.name, 'name'), ' ', q(a.type), a.target ? [' → ', q(a.target)] : null,
+        q(a.name, 'name'), ' ', kindOf(a), toOf(a) ? [' → ', q(toOf(a))] : null,
         a.description ? [' ', q(a.description, 'desc')] : null)))))));
 }
 
@@ -204,6 +250,9 @@ function render() {
   // prop-006: in project mode the operator steps are the main pane of an open draft, and nothing else.
   $('draft-steps').hidden = inProject && !project.live;
   $('save').textContent = inProject ? 'Save SDD to project' : 'Save SDD';
+  // PR-O7(a): an input that is not admitted opens nothing, so no prompt can be built from it. Readiness and findings
+  // never hide or disable a control (PR-O7(c)).
+  $('prompt-controls').hidden = session.notAdmitted();
   renderInventory();
   renderBatches();
   const o = renderOutcome();
@@ -375,12 +424,20 @@ const project = createProjectView({
   h, q, fill, render, say, download, resources: RESOURCES, problemRow,
   /** An opened SDD's review (prop-006 §2): every item of a replayed session, read-only, with its mark. */
   itemsView: (op) => op.items().map((it) => itemEl(op, it, { readOnly: true, marks: true })),
-  /** A schema's types and attributes, as the Open step shows them (prop-006 §1.2). */
+  /**
+   * A schema's or contract's types and attributes, as the Open step shows them (prop-006 §1.2); for a contract its
+   * readiness and findings too, and for an input that is not admitted its rows only (PR-O7).
+   */
   sourceView(bytes) {
     const op = createSession(RESOURCES);
     op.openSchema(bytes);
     const inv = op.state.inventory;
-    return inv ? [h('p', { 'data-testid': 'summary', class: 'summary' }, op.summary()), inv.flags.length ? h('ul', { class: 'flags' }, inv.flags.map(flagEl)) : null, renderSource(inv)] : [];
+    const o = op.outcomeView();
+    return [
+      o && o.rows.length ? h('div', { class: 'rows' }, o.rows.map(problemRow)) : null,
+      inventoryParts(op),
+      inv && (inv.objectTypes.length || inv.attributes.length) ? renderSource(inv) : null,
+    ];
   },
   setSession(op) {
     session = op ?? createSession(RESOURCES);

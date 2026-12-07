@@ -474,6 +474,114 @@ test('budget refusal (E-PROMPT-BUDGET) and bad budget text', () => {
   return all(expect(r.rows && r.rows[0].code === 'E-PROMPT-BUDGET' && M.rowText(r.rows[0]) === 'E-PROMPT-BUDGET · — · — · 50000 · R-S12 — The budget is smaller than a prompt with no DATA lines.', JSON.stringify(r)),
     expect(typeof bad.message === 'string', 'bad budget'));
 });
+// ---------- v0.9 (prop-007 N-4): a Normalized Source Contract on the page (PR-O7, RV-O1, RV-O4, R-S17, R-S25) ----------
+const NSC = (p) => fs.readFileSync(path.join(ROOT, 'fixtures', 'nsc', p));
+const NW = (p) => W(`nsc/${p}`);
+const nscPrompt = (s) => { const { prompts } = s.buildPromptSet(''); s.activate(prompts[0].id); return prompts; };
+
+test('W-PRO7-N: a contract opens through C-S1: summary, Ready for execution., Contract findings (1) with its one row; prompt = nsc/prompt.txt; accept all 5 -> nsc/sdd.jsonld (at masked)', () => {
+  const s = fresh();
+  s.openSchema(NSC('teams.contract.json'));
+  const f = s.contractFindings();
+  const flags = s.otherFlags().map((x) => x.code);
+  const prompts = nscPrompt(s);
+  s.checkPaste(text(NW('proposal-pasted.txt')));
+  const o = s.outcomeView();
+  s.setName(NAME);
+  const n = s.bulkKeys().length;
+  s.acceptAll(n, T(1));
+  const out = s.buildSdd();
+  return all(expect(s.summary() === '1 entity · 4 attributes · 0 references · 3 flags', s.summary()),
+    expect(s.readiness() === 'Ready for execution.' && s.readiness() === M.READY_TEXT, s.readiness()),
+    expect(f.heading === 'Contract findings (1)', f.heading),
+    expect(eq(f.rows.map(M.rowText), ['FL-NSC-FINDING · ent:# · NSC-A05 · /entities/0/identity · R-S30 — advisory: Entity has provisional identity.']), f.rows.map(M.rowText).join('|')),
+    expect(eq(flags, ['FL-MULTILINE', 'FL-NO-LABEL']), `other flags ${flags}`),
+    expect(eq(s.state.inventory, JSON.parse(text(NW('inventory.jsonld')))), 'inventory is not nsc/inventory.jsonld'),
+    expect(prompts.length === 1 && same(prompts[0].bytes, NW('prompt.txt')), 'prompt bytes'),
+    expect(o.status === M.VALIDATED_TEXT && o.rows.length === 0, o.status), expect(n === 5, `bulk N ${n}`),
+    expect(mask(out.bytes) === mask(NW('sdd.jsonld')), 'SDD differs from nsc/sdd.jsonld (masked)'));
+});
+test('W-PRO7-N / PR-O7(c): a blocked contract reads Not ready for execution. This does not block review.; every act stays available', () => {
+  const s = fresh();
+  s.openSchema(NSC('no-artifacts.contract.json'));
+  const f = s.contractFindings();
+  const r = s.buildPromptSet('');
+  return all(expect(s.readiness() === 'Not ready for execution. This does not block review.' && s.readiness() === M.NOT_READY_TEXT, s.readiness()),
+    expect(s.summary() === '1 entity · 4 attributes · 0 references · 4 flags', s.summary()),
+    expect(f.heading === 'Contract findings (2)' && eq(f.rows.map((x) => x.field), ['NSC-X04', 'NSC-A05']), JSON.stringify(f)),
+    expect(M.rowText(f.rows[0]) === 'FL-NSC-FINDING · — · NSC-X04 · /collections/0 · R-S30 — readiness: Source lists no artifact for this collection.', M.rowText(f.rows[0])),
+    expect(!s.notAdmitted() && r.prompts && r.prompts.length === 1, 'Build prompt refused for a blocked contract'));
+});
+test('W-PRO7-Δ1: a contract that is not admitted opens nothing: no summary, no items, no skeleton; exactly one E-SRC-NSC-INVALID row from the inventory', () => {
+  const s = fresh();
+  const r = s.openSchema(NSC('invalid/repeated-id.contract.json'));
+  const o = s.outcomeView();
+  return all(expect(s.summary() === null && s.readiness() === null && s.contractFindings() === null, 'summary shown'),
+    expect(s.notAdmitted() && s.state.skeleton === null && s.items().length === 0, 'opened'),
+    expect(eq(o.rows.map(M.rowText), ["E-SRC-NSC-INVALID · — · NSC-R01 · /entities/0/attributes/3/id · R-S25 — validity: Duplicate id 'att:#/App%20Codes'."]), o.rows.map(M.rowText).join('|')),
+    expect(eq(r.rows.map((x) => [x.code, x.field, x.value, x.class, x.message]), JSON.parse(text(NW('inventory-repeated-id.jsonld'))).errors.map((e) => [e.code, e.nscCode, e.path, e.class, e.message])), 'row parts not copied from the inventory'),
+    expect(typeof s.buildPromptSet('').message === 'string', 'a prompt was built'));
+});
+test('W-PRO7-Δ2: previous nsc/sdd.jsonld + another source -> the previous-SDD line names its contractId; plan = rerun-plan-source; nothing carried', () => {
+  const s = fresh();
+  s.openPrevious(NW('sdd.jsonld'));
+  s.openSchema(NSC('teams-v2-other-source.contract.json'));
+  const p = s.previousLine();
+  return all(expect(eq(p, { name: 'nsc:gen:4a022d9dbb2b84f1', m: 5, o: 0, r: 0 }), JSON.stringify(p)),
+    expect(eq(s.state.plan, JSON.parse(text(NW('rerun-plan-source.jsonld')))), JSON.stringify(s.state.plan)),
+    expect(s.state.plan.unchanged.length === 0 && s.items().length === 0, 'carried'),
+    expect(nscPrompt(s).length === 1, 'every key prompted'));
+});
+test('W-CS7-Δ7 in the page: previous nsc/sdd.jsonld + a new extract of the same contract -> plan = rerun-plan-extract; all 5 carried with their records', () => {
+  const s = fresh();
+  s.openPrevious(NW('sdd.jsonld'));
+  s.openSchema(NSC('teams-v2.contract.json'));
+  const items = s.items();
+  const prev = JSON.parse(text(NW('sdd.jsonld')));
+  return all(expect(eq(s.state.plan, JSON.parse(text(NW('rerun-plan-extract.jsonld')))), JSON.stringify(s.state.plan)),
+    expect(eq(s.state.inventory, JSON.parse(text(NW('inventory-v2.jsonld')))), 'inventory-v2'),
+    expect(items.length === 5 && items.every((it) => it.decision && it.decision.carried && it.decision.by === NAME), 'carried items'),
+    expect(eq(items.map((it) => it.decision.record), prev.mappings.slice().sort((a, b) => items.findIndex((i) => i.key === a.key) - items.findIndex((i) => i.key === b.key))), 'carried records'),
+    expect(s.bulkKeys().length === 0 && s.openKeys().length === 0, 'a carried mapping is undecided'));
+});
+test('FL-IDENTITY-CHANGED in the page: the plan (with its flag) is C-S7\'s, nothing more', () => {
+  const s = fresh();
+  s.openPrevious(NW('sdd.jsonld'));
+  s.openSchema(NSC('teams-identity-only.contract.json'));
+  return expect(eq(s.state.plan, JSON.parse(text(NW('rerun-plan-identity.jsonld')))), JSON.stringify(s.state.plan));
+});
+test('R-S17: a previous SDD from another source format is refused with E-USAGE and the core\'s detail, in either order; nothing is carried', () => {
+  const detail = 'the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15';
+  const a = fresh();
+  a.openSchema(minimal());
+  const ra = a.openPrevious(NW('sdd.jsonld'));
+  const b = fresh();
+  b.openPrevious(NW('sdd.jsonld'));
+  const rb = b.openSchema(minimal());
+  const c = fresh();
+  c.openSchema(NSC('teams.contract.json'));
+  const rc = c.openPrevious(W('minimal/sdd.jsonld'));
+  return all(expect(eq(ra.rows.map(M.rowText), [`E-USAGE · — · — · — · — — ${detail}`]) && a.state.previous === null && a.state.plan === null, ra.rows.map(M.rowText).join('|')),
+    expect(eq(rb.rows.map(M.rowText), [`E-USAGE · — · — · — · — — ${detail}`]) && b.state.previous === null && b.state.plan === null, rb.rows.map(M.rowText).join('|')),
+    expect(b.summary() === '1 object type · 2 attributes · 0 references · 0 flags' && b.items().length === 0, 'schema after the refusal'),
+    expect(eq(rc.rows.map((x) => [x.code, x.message]), [['E-USAGE', 'the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0']]) && c.state.previous === null, rc.rows.map(M.rowText).join('|')));
+});
+test('R-S25 in the page: bytes that are neither format (not JSON included) are refused with E-USAGE and the core\'s detail; the open input is unchanged', () => {
+  const s = fresh();
+  s.openSchema(minimal());
+  const before = s.state.inventoryBytes;
+  const r1 = s.openSchema(fs.readFileSync(path.join(ROOT, 'fixtures', 'invalid-input', 'not-json.json')));
+  const r2 = s.openSchema(Buffer.from('{"kind": "normalized-source-contract", "contractVersion": "2.0"}'));
+  return all(expect(eq(r1.rows.map(M.rowText), ['E-USAGE · — · — · — · — — the input is not JSON, so it is neither a Jira Assets import schema nor a Normalized Source Contract']), r1.rows.map(M.rowText).join('|')),
+    expect(r2.rows.length === 1 && r2.rows[0].code === 'E-USAGE' && r2.rows[0].message.startsWith('the input is neither'), JSON.stringify(r2.rows)),
+    expect(s.state.inventoryBytes === before && s.summary() === '1 object type · 2 attributes · 0 references · 0 flags', 'the open schema changed'));
+});
+test('PR-O4(b) / RV-O1 (v0.9): the contract texts are the templates and carry none of the words', () => {
+  const texts = [M.READY_TEXT, M.NOT_READY_TEXT, M.findingsHeading(1), M.contractSummaryText(1, 4, 0, 3), M.contractSummaryText(2, 1, 1, 1)];
+  return all(expect(eq(texts.slice(2), ['Contract findings (1)', '1 entity · 4 attributes · 0 references · 3 flags', '2 entities · 1 attribute · 1 reference · 1 flag']), texts.join('|')),
+    expect(!texts.some((t) => words.test(t)), 'a PR-O4(b) word'));
+});
+
 test('PR-O4(b): no fixed tool text contains correct/approved/accepted/verified (except "Accepted by")', () => {
   const shell = fs.readFileSync(path.join(ROOT, 'site', 'index.html'), 'utf8').replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>|<[^>]*>/g, ' ');
   const literals = (file) => fs.readFileSync(path.join(ROOT, 'site', file), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l))
