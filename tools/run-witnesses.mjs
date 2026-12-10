@@ -125,10 +125,18 @@ function nscRules(inv, contractFile) {
     deq([...flagsOf(inv, 'FL-OPAQUE-VALUE'), ...flagsOf(inv, 'FL-DATATYPE-PENDING')].map((f) => [f.code, f.key, f.valueKind]),
       slots.filter((s) => s.kind === 'attribute' && NSCSPEC.DATATYPE[s.valueKind] === null).map((s) => [['binary', 'object'].includes(s.valueKind) ? 'FL-OPAQUE-VALUE' : 'FL-DATATYPE-PENDING', s.key, s.valueKind]).sort((a, b) => NSCSPEC.flagOrder({ code: a[0], key: a[1] }, { code: b[0], key: b[1] })), 'FL-OPAQUE-VALUE/FL-DATATYPE-PENDING (R-S28)'));
 }
+// R-S30's sum's range (2026-12-10): a `count` shown is exact, never rounded, at most 9007199254740991. JSON.parse
+// would round a written 9007199254740993 to 9007199254740992 and read 9007199254740991.0 as 9007199254740991, so each
+// `count` is first judged as written: a plain decimal integer within the range, then compared parsed (exact there).
+const ML_LIMIT = 9007199254740991n;
+const exactCounts = (text) => {
+  const bad = [...text.matchAll(/"count"\s*:\s*([^,}\s\]]*)/g)].map((m) => m[1]).filter((t) => !/^(0|[1-9][0-9]*)$/.test(t) || BigInt(t) > ML_LIMIT);
+  return bad.length ? `a count written past 9007199254740991 or not as a plain integer: ${bad.join(', ')} (R-S30, the sum's range)` : true;
+};
 const nscParse = (id, contract, witness, exit, extra) => check(id, () => {
   const r = sdd('parse', NSC(contract)); if (r.code !== exit) return exitIs(r, exit);
   const inv = JSON.parse(r.out);
-  return all(sameFile(r.out, NW(witness)), nscRules(inv, contract), extra ? extra(inv) : true);
+  return all(exactCounts(r.out), sameFile(r.out, NW(witness)), nscRules(inv, contract), extra ? extra(inv) : true);
 });
 const fl = (o) => o.flags.map((f) => [f.code, f.key, f.nscCode ?? f.count ?? null]);
 const contract = (p) => JSON.parse(rd(NSC(p)));
@@ -238,6 +246,10 @@ const JU_ML = {
   'jira-users-multiline-mixed.contract.json': [{ node: 'user/displayName', count: 9 }, { node: '#/issues/[]/fields/assignee/displayName', attribute: 'att:user/displayName', count: 3 },
     { node: '#/issues/[]/fields/assignee/displayName', attribute: 'att:user/displayName', count: 4 }, { node: '#/issues/[]/fields/reporter/displayName', attribute: 'att:user/displayName', count: 2 },
     { node: '#/issues/[]/fields/summary', count: 1 }, { node: '#/issues/[]/fields/assignee/accountId', attribute: 'att:user/accountId', count: 1 }],
+  // W-CS1-Δ31 (the sum's range, registrar's review 2026-12-10). The counts are within 2^53 - 1, so exact as JS numbers.
+  'jira-users-multiline-limit.contract.json': [{ node: '#/issues/[]/fields/assignee/displayName', attribute: 'att:user/displayName', count: 9007199254740990 },
+    { node: '#/issues/[]/fields/reporter/displayName', attribute: 'att:user/displayName', count: 2 }, { node: '#/issues/[]/fields/reporter/displayName', attribute: 'att:user/displayName', count: 1 },
+    { node: '#/issues/[]/fields/creator/displayName', attribute: 'att:user/displayName', count: 1 }],
 };
 // The fixture's one factor: its `multiline` is the witness text's list; with the base's list and digest put back it is
 // the base contract (JCS-equal); same contractId; its recorded digest is the validator's computedSha256; admitted.
@@ -298,6 +310,22 @@ nscParse('W-CS1-Δ29', 'jira-users-multiline-invalid.contract.json', 'inventory-
 nscParse('W-CS1-Δ30', 'jira-users-multiline-mixed.contract.json', 'inventory-jira-users-multiline-mixed.jsonld', 0, (o) => all(juFixture('jira-users-multiline-mixed.contract.json'),
   sameSlotsAs26(o), flags26Plus(o, ML('att:#/issues/[]/fields/summary', 1), ML('att:user/accountId', 1), ML('att:user/displayName', 5), IGN(0, 2)),
   deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [{ code: 'FL-EXTENSION-IGNORED', key: null, paths: [`${JU_EXT}/multiline/0`, `${JU_EXT}/multiline/2`] }], 'FL-EXTENSION-IGNORED paths')));
+// W-CS1-Δ31: one factor, a sum that would pass 9007199254740991. The second entry would carry the sum to 2^53 and is
+// listed; the third repeats the second's pair, which the second still holds, and is listed though it would fit; the
+// fourth fits and the sum reaches the limit exactly. The fixture's counts are also checked as written in its bytes
+// (exact), and the judge's model is checked against the witness text's statement.
+nscParse('W-CS1-Δ31', 'jira-users-multiline-limit.contract.json', 'inventory-jira-users-multiline-limit.jsonld', 0, (o) => {
+  const file = 'jira-users-multiline-limit.contract.json', text = rd(NSC(file));
+  const written = [...text.matchAll(/"count"\s*:\s*([0-9]+)/g)].map((m) => m[1]);
+  const want = [ML('att:user/displayName', 9007199254740991), IGN(1, 2)];
+  return all(juFixture(file), deq(written, ['9007199254740990', '2', '1', '1'], 'fixture: the counts as written'),
+    deq((BigInt(written[0]) + 1n).toString(), '9007199254740991', 'witness text: 9007199254740990 + 1 is the limit'),
+    deq(NSCSPEC.extensionFlags(contract(file)).filter((f) => f.code === 'FL-MULTILINE' || f.code === 'FL-EXTENSION-IGNORED'), [...want].sort(NSCSPEC.flagOrder), "judge's model against the witness text"),
+    sameSlotsAs26(o), flags26Plus(o, ...want),
+    deq(flagsOf(o, 'FL-MULTILINE'), [{ code: 'FL-MULTILINE', key: 'att:user/displayName', count: 9007199254740991 }], 'exactly one FL-MULTILINE, count 9007199254740991 (not 9007199254740992)'),
+    deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [{ code: 'FL-EXTENSION-IGNORED', key: null, paths: [`${JU_EXT}/multiline/1`, `${JU_EXT}/multiline/2`] }], 'exactly one FL-EXTENSION-IGNORED, paths /multiline/1 and /2'));
+});
+const MAX = 9007199254740991; // 2^53 - 1, exact as a JS number
 // R-S30 (constructed, the judge's reading): each extension member is read only with its stated type. Each variant is
 // teams.contract.json with one change to extensions["nsc-gen:generation"] and no provenance.contractSha256 (optional,
 // W-CS1-Δ19), so the validator admits it; the inventory is judged by nscRules, which computes R-S30 from the spec text.
@@ -323,6 +351,18 @@ for (const [what, fn, MLW] of [
   ['multiline legacy entry before an explicit one for its slot → the legacy entry listed, not counted', (x) => { x.multiline = [{ node: '#/App Codes', count: 9 }, { node: '#/x', attribute: 'att:#/App%20Codes', count: 4 }]; }, [ML('att:#/App%20Codes', 4), IGN(0)]],
   ['multiline legacy entry after an explicit one → listed; another slot\'s legacy entries keep the first', (x) => { x.multiline = [{ node: '#/x', attribute: 'att:#/App%20Codes', count: 4 }, { node: '#/App Codes', count: 9 }, { node: '#/Maintainer', count: 2 }, { node: '#/Maintainer', count: 5 }]; }, [ML('att:#/App%20Codes', 4), ML('att:#/Maintainer', 2), IGN(1)]],
   ['multiline attribute with whitespace-escaped key and an unescaped one → the unescaped is no key', (x) => { x.multiline = [{ node: '#/App Codes', attribute: 'att:#/App%20Codes', count: 1 }, { node: '#/Team ID', attribute: 'att:#/Team ID', count: 1 }]; }, [ML('att:#/App%20Codes', 1), IGN(1)]],
+  // The sum's range (R-S30, registrar's review 2026-12-10): a sum stays at most 9007199254740991 (MAX below). Every
+  // count here is within MAX, so exact as a JS number; the expected sums are stated as literals, not computed.
+  ['range: MAX + 2 → the second listed, the sum stays MAX', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: MAX }, { node: '#/b', attribute: 'att:#/Maintainer', count: 2 }]; }, [ML('att:#/Maintainer', 9007199254740991), IGN(1)]],
+  ['range: MAX + 1 → the second listed (one past the limit)', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: MAX }, { node: '#/b', attribute: 'att:#/Maintainer', count: 1 }]; }, [ML('att:#/Maintainer', 9007199254740991), IGN(1)]],
+  ['range: reaching MAX exactly → added', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: 9007199254740000 }, { node: '#/b', attribute: 'att:#/Maintainer', count: 991 }]; }, [ML('att:#/Maintainer', 9007199254740991)]],
+  ['range: MAX - 1 + 2 listed, a later 1 still added (reaches MAX)', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Team%20ID', count: 9007199254740990 }, { node: '#/b', attribute: 'att:#/Team%20ID', count: 2 }, { node: '#/c', attribute: 'att:#/Team%20ID', count: 1 }]; }, [ML('att:#/Team%20ID', 9007199254740991), IGN(1)]],
+  ['range: a later fitting entry added below the limit', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Team%20ID', count: 9007199254740000 }, { node: '#/b', attribute: 'att:#/Team%20ID', count: 5000 }, { node: '#/c', attribute: 'att:#/Team%20ID', count: 3 }]; }, [ML('att:#/Team%20ID', 9007199254740003), IGN(1)]],
+  ['range: a range-listed entry holds its pair → a later fitting entry with that pair listed as a repeat', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: 9007199254740990 }, { node: '#/b', attribute: 'att:#/Maintainer', count: 5 }, { node: '#/b', attribute: 'att:#/Maintainer', count: 1 }, { node: '#/c', attribute: 'att:#/Maintainer', count: 1 }]; }, [ML('att:#/Maintainer', 9007199254740991), IGN(1, 2)]],
+  ['range: per slot (another slot\'s sum is its own)', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: MAX }, { node: '#/a', attribute: 'att:#/Team%20ID', count: MAX }, { node: '#/b', attribute: 'att:#/Team%20Name', count: 9007199254740990 }, { node: '#/c', attribute: 'att:#/Team%20Name', count: 1 }, { node: '#/d', attribute: 'att:#/Maintainer', count: 1 }]; }, [ML('att:#/Maintainer', 9007199254740991), ML('att:#/Team%20ID', 9007199254740991), ML('att:#/Team%20Name', 9007199254740991), IGN(4)]],
+  ['range: the same node under two attributes is two pairs, each within its own slot', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: MAX }, { node: '#/a', attribute: 'att:#/App%20Codes', count: 7 }, { node: '#/a', attribute: 'att:#/Maintainer', count: 1 }]; }, [ML('att:#/App%20Codes', 7), ML('att:#/Maintainer', 9007199254740991), IGN(2)]],
+  ['range: a legacy entry for a slot whose explicit entries reach MAX → listed; a legacy MAX on another slot kept', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: MAX }, { node: '#/Maintainer', count: MAX }, { node: '#/Team ID', count: MAX }, { node: '#/Team ID', count: 1 }]; }, [ML('att:#/Maintainer', 9007199254740991), ML('att:#/Team%20ID', 9007199254740991), IGN(1)]],
+  ['range: many small entries after a large one, sum past 2^53 only in floating point', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: 9007199254740990 }, { node: '#/b', attribute: 'att:#/Maintainer', count: 1 }, { node: '#/c', attribute: 'att:#/Maintainer', count: 1 }, { node: '#/d', attribute: 'att:#/Maintainer', count: 1 }]; }, [ML('att:#/Maintainer', 9007199254740991), IGN(2, 3)]],
 ]) check(`C-S1 R-S30 extension (constructed): ${what}`, () => {
   const c = contract('teams.contract.json'); delete c.provenance.contractSha256; fn(c.extensions['nsc-gen:generation']);
   const f = tmp('ext.contract.json', JSON.stringify(c, null, 2) + '\n'), r = sdd('parse', f);
@@ -330,7 +370,19 @@ for (const [what, fn, MLW] of [
   const model = MLW ? deq(ml, [...MLW].sort(NSCSPEC.flagOrder), "judge's model against the amended text (FL-MULTILINE, FL-EXTENSION-IGNORED)") : true;
   if (r.code !== 0) return all(model, exitIs(r, 0));
   const inv = JSON.parse(r.out);
-  return all(model, nscRules(inv, f), deq(inv.flags.filter((x) => EXT_CODES.includes(x.code)), want, 'extension flags'));
+  return all(model, exactCounts(r.out), nscRules(inv, f), deq(inv.flags.filter((x) => EXT_CODES.includes(x.code)), want, 'extension flags'));
+});
+// R-S30's range rests on admission: "NSC-S00 refuses any larger integer at admission, so each count alone is within it".
+// A count of 2^53 (and 2^53 + 1, which JSON.parse would read as 2^53) in the extension: the vendored validator must
+// refuse it, and C-S1 then writes what R-S25 gives for a contract not admitted (judged by nscRules), never a flag.
+for (const big of ['9007199254740992', '9007199254740993']) check(`C-S1 R-S30 range (constructed): a count of ${big} is refused at admission (NSC-S00)`, () => {
+  const c = contract('teams.contract.json'); delete c.provenance.contractSha256;
+  c.extensions['nsc-gen:generation'].multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: 7 }];
+  const text = swap(JSON.stringify(c, null, 2) + '\n', '"count": 7', `"count": ${big}`), f = tmp('big.contract.json', text), rep = NSCSPEC.assess(Buffer.from(text, 'utf8'));
+  const model = all(deq(NSCSPEC.admitted(rep), false, 'the vendored validator admits the count'), deq(NSCSPEC.expectedErrors(rep).map((e) => e.nscCode), ['NSC-S00'], "the validator's refusal is NSC-S00"));
+  const r = sdd('parse', f); if (r.code !== 1) return all(model, exitIs(r, 1));
+  const inv = JSON.parse(r.out);
+  return all(model, exactCounts(r.out), nscRules(inv, f), deq(flagsOf(inv, 'FL-MULTILINE'), [], 'no FL-MULTILINE'));
 });
 check('C-S1 inventory (W-CS7-Δ7 nsc/inventory-v2)', () => { const r = sdd('parse', NSC('teams-v2.contract.json')); return all(exitIs(r, 0), sameFile(r.out, NW('inventory-v2.jsonld')), nscRules(JSON.parse(r.out), 'teams-v2.contract.json')); });
 

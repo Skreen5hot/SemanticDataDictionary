@@ -13,7 +13,8 @@
 // draws are never admitted; they are kept as refused draws (C-S1 must then write E-SRC-NSC-INVALID, R-S25).
 // Also the variants V-S2, V-S4, V-S5 and V-S7 need: member reordering, evidence-only edits, one-projected-member edits,
 // extension members of other JSON types, multiline lists with and without `attribute` (V-S7 (e)), description
-// replacement, and rerun edits.
+// replacement, and rerun edits. V-S7 (e) also draws counts near 2^53 - 1 whose sum for one slot passes it (R-S30's
+// sum's range, 2026-12-10).
 //
 //   node harness/props/g3.mjs --selftest [--n 300] [--seed tag]    composition and admission report
 import { Rng } from './rng.mjs';
@@ -355,8 +356,50 @@ export function multilineList(c0, rng) {
   for (let k = 0; k < n; k++) { const [cls, e] = draw(); classes.push(cls); list.push(e); }
   // A legacy entry placed before the explicit entries it yields to, at times (R-S30: "wherever it stands in the array").
   if (rng.bool(0.3) && explicit().length) { const x = rng.pick(explicit()); list.unshift({ node: nodeOf(x.attribute), count: cnt() }); classes.push('legacy reaching an explicit slot (first)'); }
+  // The sum's range (R-S30, registrar's review 2026-12-10): at times a block of entries with `attribute` for one slot,
+  // the first with a count near 2^53 - 1 (at most it: NSC-S00 refuses larger), then small ones, near-limit ones, one
+  // that reaches the limit exactly, and repeats of the block's pairs; spliced into the list in order at random places.
+  for (let nb = A.length && rng.bool(0.45) ? (rng.bool(0.25) ? 2 : 1) : 0; nb > 0; nb--) {
+    const a = rng.pick(A), first = ML_LIMIT - rng.int(0, 3), block = [{ node: freeNode(), attribute: a, count: first }];
+    for (let k = rng.int(1, 4); k > 0; k--) {
+      const r = rng.next();
+      if (r < 0.2) block.push({ node: freeNode(), attribute: a, count: ML_LIMIT - rng.int(0, 3) });
+      else if (r < 0.4) block.push({ node: freeNode(), attribute: a, count: ML_LIMIT - first || 1 }); // reaches the limit exactly when nothing else was added
+      else if (r < 0.6) { const p = rng.pick(block); block.push({ node: p.node, attribute: a, count: rng.int(1, 3) }); }
+      else block.push({ node: freeNode(), attribute: a, count: rng.int(1, 4) });
+    }
+    let at = 0; for (const e of block) { at = rng.int(at, list.length); list.splice(at, 0, e); at++; }
+    classes.push('range block (counts near 2^53 - 1 for one slot)');
+  }
+  // Classes of the range rule the list draws, worked out here with BigInt over the spec's words (independently of
+  // tools/lib/nsc-spec.mjs), and each explicit slot's exact sum, which V-S7 compares with the judge's model.
+  const range = rangeOf(list, A);
+  for (const k of range.classes) classes.push(k);
   c.extensions['nsc-gen:generation'].multiline = list;
-  return { contract: redigest(c, had), list, classes };
+  return { contract: redigest(c, had), list, classes, sums: range.sums };
+}
+export const ML_LIMIT = 9007199254740991;
+// R-S30 "The sum's range", in BigInt: the read entries with `attribute`; of each (attribute, node) pair the first is
+// taken; taken entries are added in array order; one whose count would carry its slot's sum past 2^53 - 1 is listed and
+// still holds its pair. Returns the drawn classes and the slots' sums (as decimal strings).
+function rangeOf(list, A) {
+  const LIM = BigInt(ML_LIMIT), sums = new Map(), held = new Map(), listedPairs = new Set(), raw = new Map(), classes = new Set();
+  for (const x of list) {
+    if (!(x && typeof x === 'object' && !Array.isArray(x) && Object.prototype.hasOwnProperty.call(x, 'attribute'))) continue;
+    if (!(typeof x.attribute === 'string' && A.includes(x.attribute) && typeof x.node === 'string' && Number.isInteger(x.count) && x.count >= 1)) continue;
+    const pair = JSON.stringify([x.attribute, x.node]);
+    if (held.has(pair)) { if (listedPairs.has(pair)) classes.add('range: a repeat of a pair a range-listed entry holds'); continue; }
+    held.set(pair, true);
+    raw.set(x.attribute, (raw.get(x.attribute) || 0n) + BigInt(x.count));
+    const s = sums.get(x.attribute) || 0n;
+    if (s + BigInt(x.count) > LIM) { listedPairs.add(pair); classes.add('range: an entry listed for the range'); if (!sums.has(x.attribute)) sums.set(x.attribute, 0n); continue; }
+    if (listedPairs.size && [...listedPairs].some((p) => JSON.parse(p)[0] === x.attribute)) classes.add('range: a later taken entry that fits is added');
+    sums.set(x.attribute, s + BigInt(x.count));
+  }
+  for (const [a, t] of raw) if (t > LIM) classes.add('counts whose sum for one slot passes 9007199254740991');
+  for (const [, s] of sums) if (s === LIM) classes.add('range: a sum that reaches the limit exactly');
+  if (sums.size > 1 && [...sums.values()].filter((s) => s > LIM / 2n).length > 1) classes.add('range: two slots near the limit (per slot)');
+  return { classes: [...classes], sums: new Map([...sums].map(([k, v]) => [k, v.toString()])) };
 }
 // Every entity and attribute description replaced by new K1 text (V-S4 (iii)); ids, names and everything else kept.
 export function withDescriptions(c0, rng) {
