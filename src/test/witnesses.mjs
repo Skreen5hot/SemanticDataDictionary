@@ -965,6 +965,20 @@ witness('R-S30 amended: an ignored entry with `attribute` does not displace an e
 witness('R-S30 amended: listed paths are sorted in JavaScript string order', () => mlCase([
   ...Array.from({ length: 12 }, (_, i) => (i === 2 || i === 10 ? { node: AS, attribute: 'att:user/nope', count: 1 } : { node: `n${i}`, attribute: DN, count: 1 })),
 ], [[DN, 10]], [10, 2]));
+// The sum's range (registrar's review, 2026-12-10): never past 2^53 - 1, never rounded.
+const MAX = Number.MAX_SAFE_INTEGER;
+witness('R-S30 range: 9007199254740991 + 2 is not rounded: the second entry is listed', () => mlCase([
+  { node: AS, attribute: DN, count: MAX }, { node: RE, attribute: DN, count: 2 },
+], [[DN, MAX]], [1]));
+witness('R-S30 range: a sum that reaches 9007199254740991 exactly is shown', () => mlCase([
+  { node: AS, attribute: DN, count: MAX - 1 }, { node: RE, attribute: DN, count: 1 },
+], [[DN, MAX]], []));
+witness('R-S30 range: a later entry that fits is still added; a listed entry still holds its pair', () => mlCase([
+  { node: AS, attribute: DN, count: MAX - 1 }, { node: RE, attribute: DN, count: 2 }, { node: RE, attribute: DN, count: 1 }, { node: 'n3', attribute: DN, count: 1 },
+], [[DN, MAX]], [1, 2]));
+witness('R-S30 range: the range is per slot', () => mlCase([
+  { node: AS, attribute: DN, count: MAX }, { node: 'n1', attribute: 'att:user/accountId', count: MAX }, { node: 'n2', attribute: 'att:user/accountId', count: 1 },
+], [['att:user/accountId', MAX], [DN, MAX]], [2]));
 witness('R-S30 amended: the flag is advisory: skeleton (but inventorySha256) and DATA lines unchanged', () => {
   const inv0 = put('ju-inv.jsonld', sdd('parse', JU).stdout), inv1 = put('ml-inv.jsonld', sdd('parse', mlContract([{ node: AS, attribute: DN, count: 3 }, { node: RE, attribute: DN, count: 2 }])).stdout);
   const sk0 = sdd('skeleton', inv0), sk1 = sdd('skeleton', inv1);
@@ -979,7 +993,7 @@ witness('R-S30 amended: the flag is advisory: skeleton (but inventorySha256) and
 // The issued witnesses (§11): C-S1's inventories and C-S7's plans, compared byte for byte.
 for (const [id, contract, out] of [['W-CS1-Δ26', 'jira-users', 'inventory-jira-users'], ['W-CS1-Δ27', 'jira-users-multiline', 'inventory-jira-users-multiline'],
   ['W-CS1-Δ28', 'jira-users-multiline-legacy', 'inventory-jira-users-multiline-legacy'], ['W-CS1-Δ29', 'jira-users-multiline-invalid', 'inventory-jira-users-multiline-invalid'],
-  ['W-CS1-Δ30', 'jira-users-multiline-mixed', 'inventory-jira-users-multiline-mixed']]) {
+  ['W-CS1-Δ30', 'jira-users-multiline-mixed', 'inventory-jira-users-multiline-mixed'], ['W-CS1-Δ31', 'jira-users-multiline-limit', 'inventory-jira-users-multiline-limit']]) {
   witness(`${id} (R-S30 amended: ${out})`, () => {
     const r = sdd('parse', NSC(`${contract}.contract.json`));
     return all(expect(r.status === 0, `exit ${r.status} ${r.stderr}`), expect(same(r.stdout, read(W(`nsc/${out}.jsonld`))), 'bytes differ'));

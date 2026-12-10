@@ -270,14 +270,19 @@ export function readContract(bytes) {
             else ignored.push(`${base}/multiline/${i}`);
           });
           // A slot named by read entries with `attribute`: one flag, the sum of their counts; each (attribute, node)
-          // pair counted once, from its first entry in array order; each later entry with an equal pair is listed.
+          // pair taken once, from its first entry in array order; each later entry with an equal pair is listed.
+          // The sum's range (2026-12-10): an entry whose count would carry its slot's sum past 2^53 - 1 is listed and
+          // not added, so the count shown is exact; it still holds its pair. Each count is already a safe integer
+          // (NSC-S00), so `sum > MAX - count` decides it without ever forming an inexact sum.
           const sums = new Map();
           const pairs = new Set();
           for (const e of named) {
             const pair = JSON.stringify([e.key, e.node]);
             if (pairs.has(pair)) { ignored.push(`${base}/multiline/${e.i}`); continue; }
             pairs.add(pair);
-            sums.set(e.key, (sums.get(e.key) ?? 0) + e.count);
+            const sum = sums.get(e.key) ?? 0;
+            if (sum > Number.MAX_SAFE_INTEGER - e.count) { ignored.push(`${base}/multiline/${e.i}`); continue; }
+            sums.set(e.key, sum + e.count);
           }
           for (const [key, count] of sums) flags.push({ code: 'FL-MULTILINE', key, count });
           // Read entries without `attribute`: listed when their slot is named above, wherever they stand; otherwise
