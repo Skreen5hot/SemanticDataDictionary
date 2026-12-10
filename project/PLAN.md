@@ -15,7 +15,7 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
   (see [`../CLAUDE.md`](../CLAUDE.md)).
 - Method: *The Falsifiable Spec v0.4* (Specification-Refinement-System).
 
-## Where things stand (2026-12-09)
+## Where things stand (2026-12-10)
 
 | | Version | State |
 |---|---|---|
@@ -25,11 +25,15 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 
 prop-007 steps N-1 to N-4 are done and merged. **N-5, the enterprise pilot, is prepared and not started.**
 
-**Branch `nsc-multiline-attribute`** (2026-12-09, not merged): R-S30 amended so a multi-line entry may name its
-attribute (ADR-011, agreed with NSC-GEN for its v0.4.1), and context `sdd-v2` gains an explicit `collisionPolicy` term (`@vocab` already mapped it, so rc.1 loses nothing). Built and
-independently judged; every local check and V-S1 to V-S8 at full size pass, and the final compatibility check on
-built NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) passes (`review/register.md`). It waits for the registrar's review. After merge and reference
-verification, a new candidate (rc.2) replaces rc.1 for any pilot that needs the fix.
+**R-S30 amended, merged at `16f81de`** (2026-12-10, registrar-approved at `16c0be1`): a multi-line entry may name its
+attribute (ADR-011, agreed with NSC-GEN for its v0.4.1), and a slot's sum stays at most 2^53 − 1. Context `sdd-v2`
+gains an explicit `collisionPolicy` term (`@vocab` already mapped it, so rc.1 loses nothing). Final compatibility on
+built NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) passes (`review/register.md`).
+
+**The registrar's sequence to rc.2** (2026-12-10): (1) merge, done; (2) permanent witnesses from real v0.4.1 output, on
+branch `nsc-v041-witnesses`, through the generator and judge; (3) full reference verification, every suite, on the
+exact commit intended for rc.2; (4) publish rc.2 with the paired NSC-GEN version and the asset's hash, rc.1 kept;
+(5) a results notice to NSC-GEN, brought to the registrar before it is sent.
 
 ## Next steps, when work resumes
 

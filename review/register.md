@@ -1165,3 +1165,42 @@ judge 248/248, registry, citations, embedded digests, schemas, oracles and vendo
   one: `9007199254740991.4` reads as 9007199254740991, `1.0000000000000001` as 1 (while `4503599627370495.5` stays
   fractional and is listed). For such a token the count shown is exact for the parsed value, not for the text. This
   applies to entries with and without `attribute` alike. No check was added either way.
+
+## R-S30 amendment merged; the registrar's ruling on fractional counts (2026-12-10, appended; sections above unamended)
+
+The registrar reviewed `16c0be1` and recommended it for merge with no blocking finding, after independently checking
+the 23 added cases, 200 fresh generated contracts against the exact-count model, the boundary rerun (all nine
+accepted mappings preserved) and the schema and SHACL judge (249 checks). Merged at `16f81de`; its tree is identical
+to `16c0be1`.
+
+- **Ruling on the open point above (fractional number text):** leave the behaviour unchanged for rc.2; it affects
+  advisory counts, and NSC-GEN supplies integers. R-S30 now states that "exact" means exact for the value after JSON
+  parsing, and that unusual fractional text may already have rounded in parsing (branch `nsc-v041-witnesses`).
+- **The registrar's sequence:** merge (done); permanent witnesses from real v0.4.1 output on a separate branch,
+  through the generator and judge; full reference verification, including the suites omitted locally, on the exact
+  commit intended for rc.2; rc.2 published with the producer pairing and asset hash, rc.1 kept; the NSC-GEN results
+  notice brought back for review before sending.
+
+## Permanent witnesses from real NSC-GEN v0.4.1 output (2026-12-10, appended; sections above unamended)
+
+The registrar's step 2 before rc.2, on branch `nsc-v041-witnesses`; not merged.
+
+- **Spec** (`b062b38`, `7ea9b1b`): W-CS1-Δ32 (NSC-GEN's own example: counts 1 and 3), Δ33 (the shared User at both
+  paths: one FL-MULTILINE, count 5), Δ34 (Annex B with the assignee declared: a null object at a declared path,
+  admitted and `ready`), W-CS7-Δ19 (the shared User as the next extract: all 9 accepted mappings `unchanged`) and
+  W-CS7-Δ20 (v0.4.1's Annex C contract, the producer's version alone: all 9 `unchanged`); §11 records each vendored
+  contract's source and producer command.
+- **Generator** (`0ecf9ae`): five files under `fixtures/nsc/v041/`, each contract reproduced byte for byte with
+  `cism2nsc` at `effddf0` and admitted by the vendored validator; the five outputs computed from the spec, every
+  stated expectation asserted, every earlier file byte-identical. **Builder** (`a8f0067`): the five witnesses in
+  `src/test`, 141/141. **Judge** (`e23763c`), reading neither `src/` nor the generator: hashes, admission and stated
+  values of each contract, the outputs byte for byte and against its model, Δ20's one factor on bytes; it reproduced
+  all four contracts independently with the build. Its reading corrected two texts (`7ea9b1b`): Δ32's collections
+  carry the example's own artifact name (item hashes are unaffected), and §11's quoted names lost their escapes.
+- **Correction to "The shared User, count 5" above:** that input also adds a `displayName` (`"C\nD"`) to the third
+  issue's assignee, which Annex C's input lacks, and the contract was generated with `--generated-at
+  2026-12-09T00:00:00Z`. Neither changes a result: the added member changes only evidence counts, which item hashes
+  exclude. §11 now states both.
+- **Checks (local, at `7ea9b1b`):** `run-witnesses` 258 pass, 0 fail; witness-check (99 files, 724 digests),
+  registry (299 rows), citations, oracles, vendor pins: ok; `src/test` witnesses 141/141, schemas pass, project mode
+  32/32, site 40/40; `os1_judge.py` 254 checks, 0 failed. No product code changed on this branch.
