@@ -1,7 +1,8 @@
 # SDD v2.0 pilot plan (prop-007 N-5)
 
-Semantic Data Dictionary, release candidate `v2.0.0-rc.1` (tagged 2026-12-07 at `4e8245a`, after SDD's reference
-verification passed there). **Status:** draft for team review.
+Semantic Data Dictionary, release candidate `v2.0.0-rc.2` (tagged 2026-12-10 at `55ac58f`, after SDD's reference
+verification passed there), paired with the contract producer NSC-GEN v0.4.1 (`nsc-gen/1.2.0`). It replaces rc.1
+(2026-12-07, `4e8245a`) for this pilot. **Status:** draft for team review.
 
 Run the SDD page on a real **Normalized Source Contract** (NSC) inside the enterprise, with our own reviewers and our
 approved LLM. The pilot shows whether SDD v2.0 is usable, and whether its acceptance and rerun rules hold, on a real
@@ -102,17 +103,17 @@ Download the release asset once, check its hash, and use that saved file for the
 page: it follows the repository's main branch and can change during the pilot.
 
 ```powershell
-Invoke-WebRequest https://github.com/Skreen5hot/SemanticDataDictionary/releases/download/v2.0.0-rc.1/sdd-v2.0.0-rc.1.html -OutFile sdd-v2.0.0-rc.1.html
-Get-FileHash .\sdd-v2.0.0-rc.1.html -Algorithm SHA256
+Invoke-WebRequest https://github.com/Skreen5hot/SemanticDataDictionary/releases/download/v2.0.0-rc.2/sdd-v2.0.0-rc.2.html -OutFile sdd-v2.0.0-rc.2.html
+Get-FileHash .\sdd-v2.0.0-rc.2.html -Algorithm SHA256
 ```
 
 The hash must equal the release asset's:
 
 ```
-fc5a0009f999042f6ad2fa6295a5e19530df9a3717d404fffa81cbffab12317f
+8f805ee9d5a8fd1c06206814f8a1908c31a41cb7c16b666c52f6e1928b56f836
 ```
 
-The same bytes can be rebuilt from the repository: check out tag `v2.0.0-rc.1` and run `node tools/build-site.mjs`;
+The same bytes can be rebuilt from the repository: check out tag `v2.0.0-rc.2` and run `node tools/build-site.mjs`;
 `dist/index.html` is the asset.
 
 ## 5. Phases
@@ -241,4 +242,4 @@ that the workbench's traceability chain is complete; those wait on a reviewed RM
 
 ---
 
-Source and specifications: <https://github.com/Skreen5hot/SemanticDataDictionary> (tag `v2.0.0-rc.1`).
+Source and specifications: <https://github.com/Skreen5hot/SemanticDataDictionary> (tag `v2.0.0-rc.2`).
