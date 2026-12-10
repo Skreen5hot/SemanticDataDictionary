@@ -1,6 +1,7 @@
 // core/nsc (v0.8, prop-007 N-2): a Normalized Source Contract's bytes -> Inventory. Pure. Shared by C-S1 and C-S7.
 // Rules: R-S25 (admission by the vendored validator, on the original bytes), R-S26 (slots and Inventory entries),
-// R-S27 (keys are the contract's ids), R-S28 (value table), R-S30 (flags), R-S31 (item hash), R-S19 (flag order).
+// R-S27 (keys are the contract's ids), R-S28 (value table), R-S30 (flags; its multi-line entries as amended
+// 2026-12-09, ADR-011), R-S31 (item hash), R-S19 (flag order).
 // The vendored validator (vendor/nsc, §11 pin) is pure: no file, network, clock or randomness access.
 
 import { sha256Hex, utf8, toU8, fromUtf8, esc, cmp, CONTEXT_IRI, NSC_FORMAT } from './canonical.mjs';
@@ -54,7 +55,10 @@ function inventoryShell(source) {
   };
 }
 
-/** R-S30: an NSC-GEN `node` as an attribute key: `att:` + node, each ECMAScript `\s` character as upper-case %XX of its UTF-8 bytes. */
+/**
+ * R-S30: an NSC-GEN `node` as an attribute key: `att:` + node, each ECMAScript `\s` character as upper-case %XX of its
+ * UTF-8 bytes. Used only for a multi-line entry without `attribute` (amended 2026-12-09, ADR-011).
+ */
 export function multilineKey(node) {
   return 'att:' + node.replace(/\s/g, (ch) => Array.from(utf8(ch), (b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join(''));
 }
@@ -247,16 +251,44 @@ export function readContract(bytes) {
       if (hasOwn(ext, 'multiline')) {
         if (!Array.isArray(ext.multiline)) ignored.push(base + '/multiline');
         else {
+          // R-S30 (amended 2026-12-09, ADR-011): an entry is read one of two ways, chosen by whether it is an object
+          // with an own member `attribute` (whatever its value). Without it (NSC-GEN v0.4 and earlier) the slot is
+          // `att:` + node; with it (v0.4.1 on) the slot is the one `attribute` names, never found from `node`.
           const attributeSlots = new Set(inv.attributes.filter((a) => a.kind === 'attribute').map((a) => a.key));
-          const seen = new Set();
+          const wellTyped = (x) => typeof x.node === 'string' && Number.isInteger(x.count) && x.count >= 1;
+          const legacy = []; // read entries without `attribute`: { i, key, count }
+          const named = []; // read entries with `attribute`: { i, key, node, count }
           ext.multiline.forEach((x, i) => {
-            const ok = isObj(x) && typeof x.node === 'string' && Number.isInteger(x.count) && x.count >= 1;
-            const key = ok ? multilineKey(x.node) : null;
-            if (!ok || !attributeSlots.has(key)) { ignored.push(`${base}/multiline/${i}`); return; }
-            if (seen.has(key)) return; // one flag per slot, from the first entry that names it
-            seen.add(key);
-            flags.push({ code: 'FL-MULTILINE', key, count: x.count });
+            if (isObj(x) && hasOwn(x, 'attribute')) {
+              // No fallback to `node`: an `attribute` that is not an attribute slot's key is ignored and listed.
+              if (wellTyped(x) && typeof x.attribute === 'string' && attributeSlots.has(x.attribute)) named.push({ i, key: x.attribute, node: x.node, count: x.count });
+              else ignored.push(`${base}/multiline/${i}`);
+              return;
+            }
+            const key = isObj(x) && wellTyped(x) ? multilineKey(x.node) : null;
+            if (key !== null && attributeSlots.has(key)) legacy.push({ i, key, count: x.count });
+            else ignored.push(`${base}/multiline/${i}`);
           });
+          // A slot named by read entries with `attribute`: one flag, the sum of their counts; each (attribute, node)
+          // pair counted once, from its first entry in array order; each later entry with an equal pair is listed.
+          const sums = new Map();
+          const pairs = new Set();
+          for (const e of named) {
+            const pair = JSON.stringify([e.key, e.node]);
+            if (pairs.has(pair)) { ignored.push(`${base}/multiline/${e.i}`); continue; }
+            pairs.add(pair);
+            sums.set(e.key, (sums.get(e.key) ?? 0) + e.count);
+          }
+          for (const [key, count] of sums) flags.push({ code: 'FL-MULTILINE', key, count });
+          // Read entries without `attribute`: listed when their slot is named above, wherever they stand; otherwise
+          // one flag per slot from the first of them, as before (later ones neither counted nor listed).
+          const seen = new Set();
+          for (const e of legacy) {
+            if (sums.has(e.key)) { ignored.push(`${base}/multiline/${e.i}`); continue; }
+            if (seen.has(e.key)) continue;
+            seen.add(e.key);
+            flags.push({ code: 'FL-MULTILINE', key: e.key, count: e.count });
+          }
         }
       }
       if (hasOwn(ext, 'sampling')) {
