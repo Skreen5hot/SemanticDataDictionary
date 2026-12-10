@@ -224,10 +224,84 @@ check('W-CS1-Δ25', () => {
     json ? 'fixture: the bytes parse as JSON' : true,
     exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out), exitIs(r2, 2), stderrIs(r2, 'E-USAGE'), nothing(r2));
 });
+// ---- R-S30 amended 2026-12-09 (ADR-011): multi-line entries that name their attribute (W-CS1-Δ26 to Δ30). The base is
+// NSC-GEN v0.4's Annex C contract (§11); each of Δ27–Δ30 replaces only its `multiline` list (the list below, verbatim
+// from the witness text), keeps its contractId and recomputes provenance.contractSha256.
+const JU = 'jira-users.contract.json';
+const JU_EXT = '/extensions/nsc-gen:generation';
+const JU_ML = {
+  'jira-users-multiline.contract.json': [{ node: '#/issues/[]/fields/assignee/displayName', attribute: 'att:user/displayName', count: 3 }, { node: '#/issues/[]/fields/reporter/displayName', attribute: 'att:user/displayName', count: 2 }],
+  'jira-users-multiline-legacy.contract.json': [{ node: '#/issues/[]/fields/assignee/displayName', count: 3 }, { node: '#/issues/[]/fields/reporter/displayName', count: 2 }, { node: '#/issues/[]/fields/summary', count: 1 }, { node: '#/issues/[]/fields/summary', count: 4 }],
+  'jira-users-multiline-invalid.contract.json': [{ node: '#/issues/[]/fields/summary', attribute: 'att:user/nope', count: 2 }, { node: '#/issues/[]/fields/assignee', attribute: 'att:#/issues/[]/fields/assignee', count: 1 },
+    { node: '#/issues/[]/fields/assignee/displayName', attribute: 42, count: 1 }, { node: '#/issues/[]/fields/assignee/displayName', attribute: null, count: 1 }, { attribute: 'att:user/displayName', count: 2 },
+    { node: '#/issues/[]/fields/reporter/displayName', attribute: 'att:user/displayName', count: 0 }, { node: '#/issues/[]/fields/reporter', attribute: 'ent:user', count: 1 }],
+  'jira-users-multiline-mixed.contract.json': [{ node: 'user/displayName', count: 9 }, { node: '#/issues/[]/fields/assignee/displayName', attribute: 'att:user/displayName', count: 3 },
+    { node: '#/issues/[]/fields/assignee/displayName', attribute: 'att:user/displayName', count: 4 }, { node: '#/issues/[]/fields/reporter/displayName', attribute: 'att:user/displayName', count: 2 },
+    { node: '#/issues/[]/fields/summary', count: 1 }, { node: '#/issues/[]/fields/assignee/accountId', attribute: 'att:user/accountId', count: 1 }],
+};
+// The fixture's one factor: its `multiline` is the witness text's list; with the base's list and digest put back it is
+// the base contract (JCS-equal); same contractId; its recorded digest is the validator's computedSha256; admitted.
+function juFixture(file) {
+  const bytes = readFileSync(NSC(file)), c = JSON.parse(bytes.toString('utf8')), b = contract(JU), rep = NSCSPEC.assess(bytes);
+  const one = JSON.parse(JSON.stringify(c)); one.extensions['nsc-gen:generation'].multiline = b.extensions['nsc-gen:generation'].multiline; one.provenance.contractSha256 = b.provenance.contractSha256;
+  return all(deq(NSCSPEC.jcs(c.extensions['nsc-gen:generation'].multiline), NSCSPEC.jcs(JU_ML[file]), `fixture ${file}: multiline is the witness text's list`),
+    deq(NSCSPEC.jcs(one), NSCSPEC.jcs(b), `fixture ${file}: one factor (multiline and the recomputed digest)`), deq(c.contractId, b.contractId, `fixture ${file}: contractId kept`),
+    deq(c.provenance.contractSha256, rep.computedSha256, `fixture ${file}: provenance.contractSha256 recomputed`), deq(NSCSPEC.admitted(rep), true, `fixture ${file}: admitted`));
+}
+const D26 = () => JSON.parse(rd(NW('inventory-jira-users.jsonld')));
+const IGN = (...is) => ({ code: 'FL-EXTENSION-IGNORED', key: null, paths: is.map((i) => `${JU_EXT}/multiline/${i}`).sort() });
+const ML = (key, count) => ({ code: 'FL-MULTILINE', key, count });
+const sameSlotsAs26 = (o) => { const d = D26(); return deq([o.objectTypes, o.attributes], [d.objectTypes, d.attributes], "slots and every itemSha256 equal W-CS1-Δ26's"); };
+const flags26Plus = (o, ...extra) => deq(o.flags, [...D26().flags, ...extra].sort(NSCSPEC.flagOrder), "flags = W-CS1-Δ26's plus the stated flags, in R-S19 order");
+nscParse('W-CS1-Δ26', JU, 'inventory-jira-users.jsonld', 0, (o) => {
+  const c = contract(JU), slot = (k) => o.attributes.find((a) => a.key === k);
+  const user = o.objectTypes.find((t) => t.key === 'ent:user');
+  return all(deq(NSCSPEC.sha(readFileSync(NSC(JU))), '37914f6c05ffa43f8e9b7bd2c0afe9153d4925ae13ba11a25fe0568cb2998ac7', 'fixture: SHA-256 of the vendored Annex C contract (§11)'),
+    deq(c.extensions['nsc-gen:generation'].multiline, [], 'fixture: multiline is empty'),
+    deq(o.source.readiness, 'ready', 'readiness'),
+    deq([o.source.contractId, o.source.contractSha256, o.source.generatorVersion], ['nsc:gen:2b22a7edca2c6535', '22f48dc5173836951525a612c0d0319a09881e410093c3324822e8bdee8095c6', 'nsc-gen/1.1.0'], 'source contractId/contractSha256/generatorVersion'),
+    deq(o.objectTypes.map((t) => t.key), ['ent:#/issues/[]', 'ent:user'], 'objectTypes'),
+    deq(user?.collections.map((x) => x.id), ['col:#/issues/[]/fields/assignee', 'col:#/issues/[]/fields/reporter'], "the User's collections"),
+    deq(o.attributes.filter((a) => a.kind === 'attribute').map((a) => a.key), ['att:#/issues/[]/key', 'att:#/issues/[]/fields/summary', 'att:user/accountId', 'att:user/displayName', 'att:user/active'], 'attribute slots'),
+    deq(o.attributes.filter((a) => a.kind === 'reference').map((a) => [a.key, a.target]), [['att:#/issues/[]/fields/assignee', 'ent:user'], ['att:#/issues/[]/fields/reporter', 'ent:user']], 'reference slots and targets'),
+    deq(o.attributes.filter((a) => a.kind === 'containment'), [], 'no containment slot'), slot('att:user/displayName') ? true : 'no slot att:user/displayName',
+    deq(o.flags.map((f) => [f.code, f.key, f.nscCode ?? f.omitted ?? null]), [['FL-NO-LABEL', 'ent:#/issues/[]', null], ['FL-NO-LABEL', 'ent:user', null], ['FL-NSC-FINDING', 'ent:#/issues/[]', 'NSC-A05'], ['FL-OMITTED', null, ['#/startAt', '#/total']]], 'flags exactly (no FL-MULTILINE, no FL-EXTENSION-IGNORED)'));
+});
+// C-S2 and C-S3 on an inventory: the skeleton (and its inventorySha256) and the DATA lines; `skWant`/`promptWant` name
+// the witness files whose content (skeleton but for inventorySha256; DATA lines) must be equal, or byte-equal when `exact`.
+function juReview(invText, exact) {
+  const inv = tmp('ju-inv.jsonld', invText), s = sdd('skeleton', inv); if (s.code !== 0) return 'skeleton: ' + exitIs(s, 0);
+  const sk = JSON.parse(s.out), want = JSON.parse(rd(NW('skeleton-jira-users.jsonld')));
+  const dir = join(TMP, `${n++}-p`), p = sdd('prompt', tmp('ju-sk.jsonld', s.out), inv, '--out-dir', dir); if (p.code !== 0) return 'prompt: ' + exitIs(p, 0);
+  const files = readdirSync(dir).sort(); if (files.join() !== 'prompt-1-of-1.txt,prompt-set.jsonld') return `prompt files: ${files}`;
+  const text = rd(join(dir, 'prompt-1-of-1.txt'));
+  return all(deq(sk.inventorySha256, NSCSPEC.sha(Buffer.from(invText, 'utf8')), 'inventorySha256'),
+    exact ? all(sameFile(s.out, NW('skeleton-jira-users.jsonld')), sameFile(text, NW('prompt-jira-users.txt'))) : true,
+    deq({ ...sk, inventorySha256: null }, { ...want, inventorySha256: null }, 'skeleton equal to nsc/skeleton-jira-users.jsonld but for inventorySha256'),
+    deq(dataLines(text), dataLines(rd(NW('prompt-jira-users.txt'))), "DATA lines equal nsc/prompt-jira-users.txt's"));
+}
+check('W-CS1-Δ26 C-S2 → nsc/skeleton-jira-users.jsonld, C-S3 → nsc/prompt-jira-users.txt', () => {
+  const r = sdd('skeleton', NW('inventory-jira-users.jsonld')); if (r.code !== 0) return exitIs(r, 0);
+  return all(juReview(rd(NW('inventory-jira-users.jsonld')), true), nscSkeleton(JSON.parse(r.out), 'inventory-jira-users.jsonld', JU),
+    nscData(rd(NW('prompt-jira-users.txt')), 'inventory-jira-users.jsonld'));
+});
+nscParse('W-CS1-Δ27', 'jira-users-multiline.contract.json', 'inventory-jira-users-multiline.jsonld', 0, (o) => all(juFixture('jira-users-multiline.contract.json'),
+  sameSlotsAs26(o), flags26Plus(o, ML('att:user/displayName', 5)),
+  deq(flagsOf(o, 'FL-MULTILINE'), [{ code: 'FL-MULTILINE', key: 'att:user/displayName', count: 5 }], 'exactly one FL-MULTILINE {code, key, count}'),
+  deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [], 'no FL-EXTENSION-IGNORED')));
+check('W-CS1-Δ27 C-S2, C-S3 (the flag is advisory)', () => { const r = sdd('parse', NSC('jira-users-multiline.contract.json')); if (r.code !== 0) return exitIs(r, 0); return juReview(r.out, false); });
+nscParse('W-CS1-Δ28', 'jira-users-multiline-legacy.contract.json', 'inventory-jira-users-multiline-legacy.jsonld', 0, (o) => all(juFixture('jira-users-multiline-legacy.contract.json'),
+  sameSlotsAs26(o), flags26Plus(o, ML('att:#/issues/[]/fields/summary', 1), IGN(0, 1)),
+  deq(flagsOf(o, 'FL-MULTILINE'), [ML('att:#/issues/[]/fields/summary', 1)], 'FL-MULTILINE from the first entry for the slot only')));
+nscParse('W-CS1-Δ29', 'jira-users-multiline-invalid.contract.json', 'inventory-jira-users-multiline-invalid.jsonld', 0, (o) => all(juFixture('jira-users-multiline-invalid.contract.json'),
+  sameSlotsAs26(o), flags26Plus(o, IGN(0, 1, 2, 3, 4, 5, 6)), deq(flagsOf(o, 'FL-MULTILINE'), [], 'no FL-MULTILINE (no fallback to node)')));
+nscParse('W-CS1-Δ30', 'jira-users-multiline-mixed.contract.json', 'inventory-jira-users-multiline-mixed.jsonld', 0, (o) => all(juFixture('jira-users-multiline-mixed.contract.json'),
+  sameSlotsAs26(o), flags26Plus(o, ML('att:#/issues/[]/fields/summary', 1), ML('att:user/accountId', 1), ML('att:user/displayName', 5), IGN(0, 2)),
+  deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [{ code: 'FL-EXTENSION-IGNORED', key: null, paths: [`${JU_EXT}/multiline/0`, `${JU_EXT}/multiline/2`] }], 'FL-EXTENSION-IGNORED paths')));
 // R-S30 (constructed, the judge's reading): each extension member is read only with its stated type. Each variant is
 // teams.contract.json with one change to extensions["nsc-gen:generation"] and no provenance.contractSha256 (optional,
 // W-CS1-Δ19), so the validator admits it; the inventory is judged by nscRules, which computes R-S30 from the spec text.
-for (const [what, fn] of [
+for (const [what, fn, MLW] of [
   ['sampling.applied true → FL-SAMPLED', (x) => { x.sampling = { applied: true }; }],
   ['sampling.applied absent → nothing', (x) => { x.sampling = {}; }],
   ['sampling absent → nothing', (x) => { delete x.sampling; }],
@@ -237,12 +311,26 @@ for (const [what, fn] of [
   ['multiline entry naming no attribute slot → listed', (x) => { x.multiline = [...x.multiline, { node: '#/No Such Column', count: 3 }]; }],
   ['multiline entry with count 0 → listed', (x) => { x.multiline = [{ ...x.multiline[0], count: 0 }]; }],
   ['omitted with a non-string entry → that entry listed', (x) => { x.omitted = ['#/b', 7, '#/a', '#/b']; }],
+  // R-S30 amended 2026-12-09 (ADR-011). teams.contract.json's attribute slots are att:#/Team%20ID, att:#/Team%20Name,
+  // att:#/App%20Codes and att:#/Maintainer; its own list is [{node: "#/App Codes", count: 2}]. Each case also states the
+  // multi-line flags the amended text gives (MLW), so the judge's model is itself checked against the text.
+  ['multiline entries with attribute → one FL-MULTILINE, counts summed', (x) => { x.multiline = [{ node: '#/a', attribute: 'att:#/Maintainer', count: 2 }, { node: '#/b', attribute: 'att:#/Maintainer', count: 3 }]; }, [ML('att:#/Maintainer', 5)]],
+  ['multiline attribute names no slot, node names one → listed, no fallback to node', (x) => { x.multiline = [{ node: '#/App Codes', attribute: 'att:#/App Codes', count: 2 }]; }, [IGN(0)]],
+  ['multiline attribute null / number / absent node → listed, no fallback', (x) => { x.multiline = [{ node: '#/App Codes', attribute: null, count: 2 }, { node: '#/App Codes', attribute: 7, count: 2 }, { attribute: 'att:#/App%20Codes', count: 2 }]; }, [IGN(0, 1, 2)]],
+  ['multiline attribute names the entity → listed', (x) => { x.multiline = [{ node: '#', attribute: 'ent:#', count: 1 }]; }, [IGN(0)]],
+  ['multiline repeated (attribute, node) pair → the later listed, the first counted', (x) => { x.multiline = [{ node: '#/App Codes', attribute: 'att:#/App%20Codes', count: 2 }, { node: '#/App Codes', attribute: 'att:#/App%20Codes', count: 7 }, { node: '#/Other', attribute: 'att:#/App%20Codes', count: 1 }]; }, [ML('att:#/App%20Codes', 3), IGN(1)]],
+  ['multiline repeated pair whose later count is 0 → listed, not counted', (x) => { x.multiline = [{ node: '#/A', attribute: 'att:#/Team%20ID', count: 4 }, { node: '#/A', attribute: 'att:#/Team%20ID', count: 0 }]; }, [ML('att:#/Team%20ID', 4), IGN(1)]],
+  ['multiline legacy entry before an explicit one for its slot → the legacy entry listed, not counted', (x) => { x.multiline = [{ node: '#/App Codes', count: 9 }, { node: '#/x', attribute: 'att:#/App%20Codes', count: 4 }]; }, [ML('att:#/App%20Codes', 4), IGN(0)]],
+  ['multiline legacy entry after an explicit one → listed; another slot\'s legacy entries keep the first', (x) => { x.multiline = [{ node: '#/x', attribute: 'att:#/App%20Codes', count: 4 }, { node: '#/App Codes', count: 9 }, { node: '#/Maintainer', count: 2 }, { node: '#/Maintainer', count: 5 }]; }, [ML('att:#/App%20Codes', 4), ML('att:#/Maintainer', 2), IGN(1)]],
+  ['multiline attribute with whitespace-escaped key and an unescaped one → the unescaped is no key', (x) => { x.multiline = [{ node: '#/App Codes', attribute: 'att:#/App%20Codes', count: 1 }, { node: '#/Team ID', attribute: 'att:#/Team ID', count: 1 }]; }, [ML('att:#/App%20Codes', 1), IGN(1)]],
 ]) check(`C-S1 R-S30 extension (constructed): ${what}`, () => {
   const c = contract('teams.contract.json'); delete c.provenance.contractSha256; fn(c.extensions['nsc-gen:generation']);
   const f = tmp('ext.contract.json', JSON.stringify(c, null, 2) + '\n'), r = sdd('parse', f);
-  if (r.code !== 0) return exitIs(r, 0);
-  const inv = JSON.parse(r.out), want = NSCSPEC.extensionFlags(c);
-  return all(nscRules(inv, f), deq(inv.flags.filter((x) => EXT_CODES.includes(x.code)), want, 'extension flags'));
+  const want = NSCSPEC.extensionFlags(c), ml = want.filter((x) => x.code === 'FL-MULTILINE' || x.code === 'FL-EXTENSION-IGNORED');
+  const model = MLW ? deq(ml, [...MLW].sort(NSCSPEC.flagOrder), "judge's model against the amended text (FL-MULTILINE, FL-EXTENSION-IGNORED)") : true;
+  if (r.code !== 0) return all(model, exitIs(r, 0));
+  const inv = JSON.parse(r.out);
+  return all(model, nscRules(inv, f), deq(inv.flags.filter((x) => EXT_CODES.includes(x.code)), want, 'extension flags'));
 });
 check('C-S1 inventory (W-CS7-Δ7 nsc/inventory-v2)', () => { const r = sdd('parse', NSC('teams-v2.contract.json')); return all(exitIs(r, 0), sameFile(r.out, NW('inventory-v2.jsonld')), nscRules(JSON.parse(r.out), 'teams-v2.contract.json')); });
 
@@ -872,6 +960,27 @@ check('W-CS7-Δ10', () => nscRerun('two-entities-moved.contract.json', 'sdd-two-
 check('W-CS7-Δ11', () => nscRerun('teams-reordered.contract.json', 'sdd.jsonld', 'rerun-plan-reordered.jsonld', null, (p) => deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [TEAM_KEYS(), [], [], [], []], 'every key unchanged; flags empty')));
 check('W-CS7-Δ12', () => nscRerun('teams-identity-only.contract.json', 'sdd.jsonld', 'rerun-plan-identity.jsonld', null, (p) => all(deq([p.unchanged, p.changed, p.added, p.removed], [TEAM_KEYS(), [], [], []], 'every key unchanged'),
   deq(p.flags.map((f) => [f.code, f.key, Object.keys(f.previous), Object.keys(f.current)]), [['FL-IDENTITY-CHANGED', 'ent:#', ['identity', 'display'], ['identity', 'display']]], 'exactly one FL-IDENTITY-CHANGED on ent:# with previous and current (R-S33)'))));
+// ---- R-S30 amended 2026-12-09 (ADR-011): W-CS7-Δ17 and Δ18, and the chain that makes nsc/sdd-jira-users.jsonld
+// (every slot of W-CS1-Δ26's contract accepted through its skeleton, prompt, proposal and check report).
+const NSC_JU = ['skeleton-jira-users.jsonld', 'inventory-jira-users.jsonld', 'check-report-jira-users.jsonld', 'proposal-jira-users.txt', 'prompt-jira-users.txt', JU];
+const JU_KEYS = () => sortJs(nscAll('skeleton-jira-users.jsonld'));
+check('W-CS7-Δ17 chain: C-S4 → nsc/check-report-jira-users.jsonld', () => { const r = sdd('check', NW('skeleton-jira-users.jsonld'), NW('prompt-jira-users.txt'), NW('proposal-jira-users.txt')); return all(exitIs(r, 0), sameFile(r.out, NW('check-report-jira-users.jsonld')), deq(JSON.parse(r.out).status, 'validated', 'status')); });
+check('W-CS7-Δ17 chain: C-S6 → nsc/sdd-jira-users.jsonld (every slot accepted)', () => nscAccept(NSC_JU, 'sdd-jira-users.jsonld'));
+check('static: W-CS7-Δ17 nsc/sdd-jira-users.jsonld', () => nscSdd('sdd-jira-users.jsonld', 'inventory-jira-users.jsonld', 'skeleton-jira-users.jsonld', 'check-report-jira-users.jsonld', 'proposal-jira-users.txt', 'prompt-jira-users.txt', JU));
+// Both plans: every key unchanged; changed, added, removed and flags empty. The fixtures keep the contractId and change
+// the contract's digest (R-S32: an equal contractId is necessary, the digest is not compared).
+const juPlanFacts = (contractF) => {
+  const prev = JSON.parse(rd(NW('sdd-jira-users.jsonld'))), c = contract(contractF), rep = NSCSPEC.assess(readFileSync(NSC(contractF)));
+  return all(deq(prev.source.contractId, c.contractId, 'fixture: the same contractId as the previous SDD'),
+    prev.source.contractSha256 !== rep.computedSha256 ? true : 'fixture: the contract digest equals the previous SDD\'s', deq(prev.mappings.map((m) => m.key), nscAll('skeleton-jira-users.jsonld'), 'fixture: every slot of W-CS1-Δ26 accepted'));
+};
+const allUnchanged = (p) => deq([p.unchanged, p.changed, p.added, p.removed, p.flags], [JU_KEYS(), [], [], [], []], 'every key unchanged; changed, added, removed and flags empty');
+for (const [id, ctF, planF, invF] of [['W-CS7-Δ17', 'jira-users-multiline.contract.json', 'rerun-plan-jira-users-multiline.jsonld', 'inventory-jira-users-multiline.jsonld'],
+  ['W-CS7-Δ18', 'jira-users-multiline-invalid.contract.json', 'rerun-plan-jira-users-multiline-invalid.jsonld', 'inventory-jira-users-multiline-invalid.jsonld']]) {
+  check(id, () => all(juPlanFacts(ctF), nscRerun(ctF, 'sdd-jira-users.jsonld', planF, invF, allUnchanged)));
+  check(`static: ${id} nsc/${planF}`, () => nscPlan(planF, 'sdd-jira-users.jsonld', ctF, JU, shaOf(NW(invF)), (p, x) =>
+    all(deq(x.changedByHash, [], 'item hashes changed by the multiline list (R-S31)'), allUnchanged(p), NSCSPEC.planMatches(p, NSCSPEC.expectedPlan(x.prev, contract(ctF))))));
+}
 // The plan written against the SDD this run produced (W-JS5 end to end): the witness plan with previousSddSha256 = the
 // sha256 of that SDD (its acceptance.at is the act's, not the witness's).
 check('W-JS5 step 7 end-to-end (on the SDD C-S6 just wrote)', () => {

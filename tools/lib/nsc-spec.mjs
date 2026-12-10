@@ -109,8 +109,9 @@ export const SLOT_FIELDS = {
 export const STABLE_ID = /^[A-Za-z][A-Za-z0-9+.-]*:[^\s]+$/;
 
 // R-S30 (with its N-2 ruling): the advisory flags read from the producer extension extensions["nsc-gen:generation"].
-// Each member is read only when it has the stated type; a member or entry ignored for its type, or a multiline entry
-// whose node names no attribute slot, is listed by its JSON Pointer in one FL-EXTENSION-IGNORED. A present
+// Each member is read only when it has the stated type; a member or entry ignored for its type, a multiline entry whose
+// `attribute` (or, without `attribute`, whose node) names no attribute slot, or one ignored under the counting rules of
+// the 2026-12-09 amendment, is listed by its JSON Pointer in one FL-EXTENSION-IGNORED. A present
 // sampling.applied that is not a boolean is listed; a missing or false one gives neither a flag nor a listing.
 // Returns the flags (FL-OMITTED, FL-MULTILINE, FL-SAMPLED, FL-EXTENSION-IGNORED) in R-S19 order. An extension that is
 // present but not an object is not read and is listed as `/extensions/nsc-gen:generation` (R-S30, N-2 ruling).
@@ -133,13 +134,34 @@ export function extensionFlags(contract) {
   if (ext.multiline !== undefined) {
     if (!Array.isArray(ext.multiline)) ignored.push(P + '/multiline');
     else {
-      const seen = new Set();
+      // R-S30 as amended 2026-12-09 (ADR-011). Each entry is read one of two ways, chosen by whether it is an object with
+      // an own member `attribute`, whatever its value. Pass 1 decides which entries are read and their slot; pass 2
+      // applies the counting rules.
+      const read = []; // {i, key, count, node, explicit}
       ext.multiline.forEach((x, i) => {
-        if (!isObj(x) || typeof x.node !== 'string' || !Number.isInteger(x.count) || x.count < 1) { ignored.push(`${P}/multiline/${i}`); return; }
-        const key = multilineKey(x.node);
-        if (!attrKeys.has(key)) { ignored.push(`${P}/multiline/${i}`); return; }
-        if (!seen.has(key)) { seen.add(key); out.push({ code: 'FL-MULTILINE', key, count: x.count }); }
+        const ok = isObj(x) && typeof x.node === 'string' && Number.isInteger(x.count) && x.count >= 1;
+        if (isObj(x) && Object.prototype.hasOwnProperty.call(x, 'attribute')) {
+          // With `attribute`: its slot is the one `attribute` names; `node` is never used to find a slot, no fallback.
+          if (ok && typeof x.attribute === 'string' && attrKeys.has(x.attribute)) read.push({ i, key: x.attribute, count: x.count, node: x.node, explicit: true });
+          else ignored.push(`${P}/multiline/${i}`);
+        } else {
+          // Without `attribute` (NSC-GEN v0.4 and earlier): read as before, through `att:` + node.
+          const key = ok ? multilineKey(x.node) : null;
+          if (ok && attrKeys.has(key)) read.push({ i, key, count: x.count, node: x.node, explicit: false });
+          else ignored.push(`${P}/multiline/${i}`);
+        }
       });
+      const explicitSlots = new Set(read.filter((r) => r.explicit).map((r) => r.key));
+      const sums = new Map(), pairs = new Set(), legacyFirst = new Map();
+      for (const r of read) {
+        if (r.explicit) {
+          const pair = JSON.stringify([r.key, r.node]);
+          if (pairs.has(pair)) { ignored.push(`${P}/multiline/${r.i}`); continue; } // a repeated (attribute, node) pair
+          pairs.add(pair); sums.set(r.key, (sums.get(r.key) || 0) + r.count);
+        } else if (explicitSlots.has(r.key)) ignored.push(`${P}/multiline/${r.i}`); // yields to entries with `attribute`
+        else if (!legacyFirst.has(r.key)) legacyFirst.set(r.key, r.count); // later ones: neither counted nor listed
+      }
+      for (const [key, count] of [...sums, ...legacyFirst]) out.push({ code: 'FL-MULTILINE', key, count });
     }
   }
   if (ext.sampling !== undefined) {
