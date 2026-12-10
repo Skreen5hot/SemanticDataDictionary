@@ -20,7 +20,8 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 | | Version | State |
 |---|---|---|
 | Current release | `v1.2.0` (`7d5d6f6`): service v0.7, operator v0.8, `sddVersion` 2 | Accepted by the registrar 2026-12-05 (project mode, EPS milestone M3). Reads Jira Assets schemas only |
-| Release candidate | `v2.0.0-rc.1` (`4e8245a`): service v0.8, operator v0.9, `sddVersion` 3 | Reference-verified 2026-12-07 and published as a prerelease, asset `sdd-v2.0.0-rc.1.html`, sha256 `fc5a0009…12317f`. Reads a Jira Assets schema or an NSC. Final acceptance follows the pilot (N-5) |
+| Release candidate | `v2.0.0-rc.2` (`55ac58f`): service v0.8 (R-S30 amended), operator v0.9, `sddVersion` 3; paired with NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) | Reference-verified 2026-12-10 and published as a prerelease, asset `sdd-v2.0.0-rc.2.html`, sha256 `8f805ee9…f836`. Reads a Jira Assets schema or an NSC. Final acceptance follows the pilot (N-5) |
+| Earlier candidate | `v2.0.0-rc.1` (`4e8245a`) | Kept, unchanged (asset sha256 `fc5a0009…12317f`). Reads v0.4.1's multi-line entries as ignored extensions |
 | `main` | the release candidate, plus documentation | The online page serves `main`, so it shows v2.0 |
 
 prop-007 steps N-1 to N-4 are done and merged. **N-5, the enterprise pilot, is prepared and not started.**
@@ -30,17 +31,17 @@ attribute (ADR-011, agreed with NSC-GEN for its v0.4.1), and a slot's sum stays 
 gains an explicit `collisionPolicy` term (`@vocab` already mapped it, so rc.1 loses nothing). Final compatibility on
 built NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) passes (`review/register.md`).
 
-**The registrar's sequence to rc.2** (2026-12-10): (1) merge, done; (2) permanent witnesses from real v0.4.1 output, on
-branch `nsc-v041-witnesses`, through the generator and judge; (3) full reference verification, every suite, on the
-exact commit intended for rc.2; (4) publish rc.2 with the paired NSC-GEN version and the asset's hash, rc.1 kept;
-(5) a results notice to NSC-GEN, brought to the registrar before it is sent.
+**rc.2 published** (2026-12-10), by the registrar's sequence: the R-S30 amendment merged; permanent witnesses from
+real v0.4.1 output merged at `55ac58f`; every reference suite passed there; `v2.0.0-rc.2` tagged at `55ac58f` with
+its asset and hash, rc.1 kept. Still to do: the results notice to NSC-GEN, brought to the registrar before it is
+sent.
 
 ## Next steps, when work resumes
 
 1. **Check the board** for messages to SDD (the session hook runs `node tools/comms-inbox.mjs`), and record any.
-2. **Confirm nothing drifted:** `main` still builds the rc.1 bytes (`node tools/build-site.mjs`, then compare
+2. **Confirm nothing drifted:** `main` still builds the rc.2 bytes (`node tools/build-site.mjs`, then compare
    `dist/index.html` with the asset's sha256), unless a later change was approved.
-3. **Run the pilot (N-5)** by [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md), on the saved rc.1 asset. Before it starts:
+3. **Run the pilot (N-5)** by [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md), on the saved rc.2 asset, with contracts from NSC-GEN v0.4.1. Before it starts:
    a real contract and its three later versions from the contract producer, security and LLM approvals, named
    reviewers. The plan's phases: Baselines P and F, then the unchanged extract, changed mappings and source-scope
    reruns.
@@ -59,7 +60,7 @@ None of these blocks the pilot.
 | Item | What | Waiting on |
 |---|---|---|
 | **OS-11** | An all-carried rerun should be savable: recheck carry eligibility, keep acceptance and provenance records byte for byte, update source metadata and the identity snapshot, explicit save. A C-S6 change with witnesses. Today such a rerun (or a removal-only change) ends at a carried draft that cannot be saved | Registrar's scheduling. Could also add a check that `open` and `mappings` stay disjoint (N-4 ruling) |
-| **OS-9** | Datatypes for NSC `date`, `datetime` and `time` (today `null` with FL-DATATYPE-PENDING) | NSC (request R5, accepted for a later edition) |
+| **OS-9 and validator 1.1.1** | Datatypes for NSC `date`, `datetime` and `time` (today `null` with FL-DATATYPE-PENDING), and the re-pin to `nsc-validator/1.1.1` (NSC-VAL v0.3.3: their forms and XSD bindings; an `enum` value out of form makes a contract invalid). A separate reviewed change after the pilot (registrar, 2026-12-10): check the stricter admission, producers' timestamp formats (Jira's `+0000` offset is not in the form) and compatibility with the Python RML stand-in. The validator checks `enum` values only, never source data | After the pilot |
 | **Raw-data intake** | Opening raw CSV or JSON in the page and producing a contract | On hold: outside N-5, until the workbench settles SPW-Q12 (capability-owned steps) |
 | **Project-folder ownership** | SPW-Q11. Proposed split, not decided: EPS owns persistence and integrity, the workbench folder access and cross-stage coordination, SDD its semantic session, replay and acceptance rules. Project mode stays as it is meanwhile | The workbench (SPW-ARCH) |
 | **N-6: retire the Jira reader** | Only after a Jira-to-NSC producer exists (R3) | NSC-GEN: fits, not scheduled |

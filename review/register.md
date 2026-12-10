@@ -1204,3 +1204,30 @@ The registrar's step 2 before rc.2, on branch `nsc-v041-witnesses`; not merged.
 - **Checks (local, at `7ea9b1b`):** `run-witnesses` 258 pass, 0 fail; witness-check (99 files, 724 digests),
   registry (299 rows), citations, oracles, vendor pins: ok; `src/test` witnesses 141/141, schemas pass, project mode
   32/32, site 40/40; `os1_judge.py` 254 checks, 0 failed. No product code changed on this branch.
+
+## Release candidate v2.0.0-rc.2 (2026-12-10, appended; sections above unamended)
+
+The registrar approved `f425269` for merge (permanent witnesses from real NSC-GEN v0.4.1 output), after
+independently reproducing all four producer contracts byte for byte, matching all five new witness outputs and both
+reruns (all nine accepted mappings preserved), and running the independent judge (254/254) with the schema,
+registry, citation, digest and vendor-pin checks. Merged at `55ac58f`; its tree is identical to `f425269`.
+
+- **Ruling on the validator pin:** keep `nsc-validator/1.0.0` for rc.2. `nsc-validator/1.1.1` (NSC-VAL v0.3.3,
+  `NSC-SDD-2026-12-10-validator-v0-3-3-committed`) and OS-9 are scheduled as a separate reviewed change after the
+  pilot: check the stricter admission, producers' timestamp formats and compatibility with the Python RML stand-in.
+  The new validator checks `enum` values; it does not verify source data.
+- **Reference runs on `ubuntu-24.04` at `55ac58f`**, the tagged commit. Release verification run 48594124771:
+  `os1_judge.py` 254 checks, 0 failed; envelopes E-S1 (worst 198 ms of 2,000), E-S2 (147 ms of 5,000, 5,233 slots),
+  E-S3 (one batch, 71,027 bytes); V-S1 to V-S8 at full n over G1 and G3, seed `rc-55ac58f…` (V-S1 440, V-S2 400,
+  V-S3 200, V-S4 400, V-S5 200, V-S6 654, V-S7 200, V-S8 200); V-O1 to V-O3 at n = 300, seed `rc-vo-55ac58f…`; no
+  violation, none incomplete. Operator acceptance run 48594124794: 258 CLI witnesses under the network guard, 141
+  tests, registry, digests, oracles, citations, every vendor pin, project mode 32/32, H-O1 32/32, H-O2 3/3, H-O3 7/7.
+- **The published page.** The Pages deploy for `55ac58f` timed out on GitHub's side three times (run 48594124804,
+  two attempts, and dispatched run 48602268814), so the acceptance run against the published page was skipped each
+  time. The page did not change: `59a2056` and `55ac58f` both build `8f805ee9…f836` (the only `src/` change between
+  them is `src/test/witnesses.mjs`), which is what the site serves. H-O1 against the published page passed 31/31 on
+  the reference environment at `59a2056` (run 48564571287) and again locally against the live page.
+- **Release candidate `v2.0.0-rc.2`** is tagged at `55ac58f` and published as a prerelease with asset
+  `sdd-v2.0.0-rc.2.html`, sha256 `8f805ee9d5a8fd1c06206814f8a1908c31a41cb7c16b666c52f6e1928b56f836` (1,473,921
+  bytes), rebuilt from `55ac58f` and byte-identical to the served page. **Paired producer:** NSC-GEN v0.4.1,
+  `Skreen5hot/cism2nsc` at `effddf0`, `nsc-gen/1.2.0`. rc.1 is kept unchanged. v1.2.0 remains the current release.

@@ -6,22 +6,23 @@ onto realist BFO / CCO terms — without restructuring the source system.
 
 **Status:** `v1.2.0` (service spec v0.7, operator spec v0.8) is the current release: SDD v1.2, project mode, accepted
 by the registrar on 2026-12-05 (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)).
-**Release candidate `v2.0.0-rc.1`** (service spec v0.8, operator spec v0.9; ADR-011,
+**Release candidate `v2.0.0-rc.2`** (service spec v0.8, operator spec v0.9; ADR-011,
 [prop-007](review/proposals/prop-007/prop-007.md)) reads the **Normalized Source Contract** (NSC) beside the Jira
-Assets schema. It passed the reference runs on 2026-12-07 and is being piloted inside the enterprise
+Assets schema, paired with the contract producer NSC-GEN v0.4.1. It passed the reference runs on 2026-12-10 (rc.1,
+2026-12-07, stays available) and is being piloted inside the enterprise
 ([`project/PILOT-PLAN-v2.md`](project/PILOT-PLAN-v2.md)); its final acceptance follows the pilot. The `main` branch,
 and the online page, are v2.0, which this README describes. See [`project/PLAN.md`](project/PLAN.md).
 
 ## Use the application
 
 **Online:** <https://skreen5hot.github.io/SemanticDataDictionary/>. It serves the `main` branch (today the same bytes
-as `v2.0.0-rc.1`) and changes when `main` does. The page loads once and then makes no network request. Everything
+as `v2.0.0-rc.2`) and changes when `main` does. The page loads once and then makes no network request. Everything
 runs in your browser, and nothing you open or paste leaves your machine.
 
 **Offline (recommended inside an enterprise):**
 
 1. Download one release's page from [Releases](https://github.com/Skreen5hot/SemanticDataDictionary/releases):
-   `sdd-v1.2.0.html` (the current release) or `sdd-v2.0.0-rc.1.html` (the release candidate). Check its SHA-256
+   `sdd-v1.2.0.html` (the current release) or `sdd-v2.0.0-rc.2.html` (the release candidate). Check its SHA-256
    against the release notes (`Get-FileHash <file> -Algorithm SHA256`). The same bytes can be built from the release's
    tag with `node tools/build-site.mjs` (`dist/index.html`).
 2. Copy that one file to the offline machine and open it in a current Chromium-based browser (Chrome, Edge). It
