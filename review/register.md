@@ -1099,3 +1099,30 @@ At the registrar's direction (ADR-011, 2026-12-09), after NSC-GEN agreed the fie
   whose names are multi-line at both paths: one FL-MULTILINE with `count` 5, every mapping carried); then review
   before merge. rc.1 is kept; a new candidate follows merge and reference verification, recording the paired
   NSC-GEN version and the asset's hash.
+
+## R-S30 amendment: final compatibility on built NSC-GEN v0.4.1 (2026-12-09, appended; sections above unamended)
+
+NSC-GEN announced v0.4.1 built (`NSCGEN-SDD-2026-12-09-nsc-gen-v0-4-1-built`, recorded on `main` at `3955782`):
+`Skreen5hot/cism2nsc` at `effddf0`, `nsc-gen/1.2.0`. Every check below ran that build's CLI and this branch's reader
+at `b985aa0`.
+
+- **NSC-GEN's example** (input `docs/examples/v0.4.1/jira-users-multiline.json` at `9eaf3a5`, sha256 `a6911136…84d7`;
+  Annex C's declaration, `--entity-name issue`, `--generated-at 2026-12-02T00:00:00Z`): the build's `--pretty` output
+  is byte-identical to their contract (sha256 `1f651bf2…8d0e`, `contractSha256` `e16bf529…9130`). SDD: admitted,
+  `ready`; FL-MULTILINE `att:#/issues/[]/fields/summary` count 1 and `att:user/displayName` count 3 (1 + 2), as
+  NSC-GEN predicted; no FL-EXTENSION-IGNORED. (rc.1's reader lists the two declared entries in FL-EXTENSION-IGNORED and
+  gives the same slots.)
+- **The shared User, count 5:** Annex C's input with assignee names `"Ana\nB"`, `"C\nD"`, `"C\nD"` and reporter names
+  `"Ana\nB"`, `"E\r\nF"`, `"plain"` (NSC-GEN's test values; sha256 `5252b219…74a2`), run with
+  `--contract-id nsc:gen:2b22a7edca2c6535` as the next extract of the same source. The build writes counts 3 and 2;
+  SDD gives one FL-MULTILINE `att:user/displayName` with `count` 5, and every item hash equals W-CS1-Δ26's. C-S7
+  against `nsc/sdd-jira-users.jsonld` (9 mappings, every slot accepted): all 9 `unchanged`; nothing changed, added
+  or removed; no flags.
+- **Digest change alone:** v0.4.1's Annex C contract (`test/fixtures/jira-users.contract.json`, sha256
+  `cf7f04b0…fe9b`, only `generatorVersion` and `contractSha256` differ from v0.4's) against the same SDD: all 9
+  `unchanged`, no flags.
+- **Null object at a declared path (NSC D22):** v0.4.1's Annex B contract with the assignee declared
+  (`test/fixtures/jira-search-users.contract.json`, sha256 `a5aa41bc…ebb0`), which v0.4 refused, is admitted and
+  `ready` (`contractSha256` `2e293e4e…26b2`, as NSC-GEN stated).
+
+Final compatibility passes. The branch is ready for the registrar's review.
