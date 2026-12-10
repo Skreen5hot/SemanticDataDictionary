@@ -1165,3 +1165,18 @@ judge 248/248, registry, citations, embedded digests, schemas, oracles and vendo
   one: `9007199254740991.4` reads as 9007199254740991, `1.0000000000000001` as 1 (while `4503599627370495.5` stays
   fractional and is listed). For such a token the count shown is exact for the parsed value, not for the text. This
   applies to entries with and without `attribute` alike. No check was added either way.
+
+## R-S30 amendment merged; the registrar's ruling on fractional counts (2026-12-10, appended; sections above unamended)
+
+The registrar reviewed `16c0be1` and recommended it for merge with no blocking finding, after independently checking
+the 23 added cases, 200 fresh generated contracts against the exact-count model, the boundary rerun (all nine
+accepted mappings preserved) and the schema and SHACL judge (249 checks). Merged at `16f81de`; its tree is identical
+to `16c0be1`.
+
+- **Ruling on the open point above (fractional number text):** leave the behaviour unchanged for rc.2; it affects
+  advisory counts, and NSC-GEN supplies integers. R-S30 now states that "exact" means exact for the value after JSON
+  parsing, and that unusual fractional text may already have rounded in parsing (branch `nsc-v041-witnesses`).
+- **The registrar's sequence:** merge (done); permanent witnesses from real v0.4.1 output on a separate branch,
+  through the generator and judge; full reference verification, including the suites omitted locally, on the exact
+  commit intended for rc.2; rc.2 published with the producer pairing and asset hash, rc.1 kept; the NSC-GEN results
+  notice brought back for review before sending.
