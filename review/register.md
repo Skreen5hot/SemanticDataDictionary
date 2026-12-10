@@ -1126,3 +1126,23 @@ at `b985aa0`.
   `ready` (`contractSha256` `2e293e4e…26b2`, as NSC-GEN stated).
 
 Final compatibility passes. The branch is ready for the registrar's review.
+
+## R-S30 amendment: the registrar's review (2026-12-10, appended; sections above unamended)
+
+The registrar reviewed the branch at `1dc3f5d`: the implementation and both counting rules match the agreement; merge
+is recommended after one correction to this record. The registrar's independent checks: the 18 new cases through the
+core APIs, the new inventory and rerun witnesses byte for byte, site 40/40, project mode 32/32, the schema and SHACL
+judge 248/248, registry, citations, embedded digests, schemas, oracles and vendor pins, and the pinned v0.4.1 example
+(warning counts 1 and 3). Not rerun: the producer CLI, the full property suite, the browser harnesses.
+
+- **Correction to "Finding outside the rule (`11f9215`)" above.** That entry says a JSON-LD processor drops
+  `collisionPolicy` under rc.1's context. It does not: the context's `@vocab` is
+  `https://skreen5hot.github.io/SemanticDataDictionary/ns#`, the same IRI as its `sdd:` prefix, so `collisionPolicy`
+  already expanded to `sdd:collisionPolicy` (JSON-LD 1.1, §4.1.2 *Default Vocabulary*). The registrar expanded both
+  contexts with RDFLib: the property survives and the graphs are equivalent. **rc.1 does not suffer the reported data
+  loss.** The explicit term stays, for completeness; it changes no expanded graph.
+- **Finding: a sum could round (SDD's own).** The reader added counts as floating point, so two counts the validator
+  admits, 9007199254740991 and 2, gave 9007199254740992 rather than 9007199254740993. The flag is advisory and no pilot
+  count comes near it, but the number was silently wrong. *Disposition:* R-S30 states the sum's range (at most
+  9007199254740991, the largest integer NSC admits exactly): an entry that would carry its slot's sum past it is
+  ignored and listed, so a `count` shown is always exact. Boundary witness W-CS1-Δ31; V-S7 (e) draws such sums.
