@@ -33,6 +33,7 @@
     "class": "sdd:class",
     "code": "sdd:code",
     "collections": "sdd:collections",
+    "collisionPolicy": "sdd:collisionPolicy",
     "components": "sdd:components",
     "confidence": "sdd:confidence",
     "container": "sdd:container",

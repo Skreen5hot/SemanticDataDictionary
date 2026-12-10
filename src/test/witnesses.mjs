@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { contractDigest } from '../../vendor/nsc/src/rules-provenance.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CLI = path.join(ROOT, 'src', 'cli', 'sdd.mjs');
@@ -905,6 +906,116 @@ witness('C-S6 NSC --previous with another contractId carries nothing (R-S32)', (
   return all(expect(v.mappings.length === 0, 'a mapping was carried'), expect(eq(v.open, json(read(NSK)).slots.map((s) => s.key).sort()), `open ${v.open}`),
     expect(eq(v.retired, []), 'retired'), expect(eq(v.entities, json(read(NSDD)).entities), 'entities'));
 });
+
+// ---------- R-S30 amended 2026-12-09 (ADR-011): multi-line entries that name their attribute ----------
+// Each case replaces only the multiline list of NSC-GEN v0.4's Annex C contract (provenance.contractSha256 recomputed)
+// and checks the FL-MULTILINE and FL-EXTENSION-IGNORED flags R-S30 gives; slots and item hashes never change.
+const JU = NSC('jira-users.contract.json');
+const ML = '/extensions/nsc-gen:generation/multiline/';
+const DN = 'att:user/displayName', AS = '#/issues/[]/fields/assignee/displayName', RE = '#/issues/[]/fields/reporter/displayName';
+const SUMMARY = '#/issues/[]/fields/summary';
+const mlContract = (entries) => {
+  const v = json(read(JU));
+  v.extensions['nsc-gen:generation'].multiline = entries;
+  v.provenance.contractSha256 = contractDigest(v);
+  return put('ml.contract.json', JSON.stringify(v, null, 2) + '\n');
+};
+// expected: [key, count] per FL-MULTILINE (key order), and the listed indexes (in the order expected after sorting).
+const mlCase = (entries, multiline, ignoredIdx) => {
+  const base = json(sdd('parse', JU).stdout);
+  const r = sdd('parse', mlContract(entries));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout);
+  const want = [
+    ...(ignoredIdx.length ? [{ code: 'FL-EXTENSION-IGNORED', key: null, paths: ignoredIdx.map((i) => ML + i) }] : []),
+    ...multiline.map(([key, count]) => ({ code: 'FL-MULTILINE', key, count })),
+    ...base.flags, // FL-NO-LABEL, FL-NSC-FINDING, FL-OMITTED: after both codes in R-S19 order
+  ];
+  return all(expect(eq(v.objectTypes, base.objectTypes), 'objectTypes (or an entity itemSha256) changed'),
+    expect(eq(v.attributes, base.attributes), 'attribute slots (or an attribute itemSha256) changed'),
+    expect(eq(v.errors, []), 'errors'), expect(eq(v.flags, want), `flags ${JSON.stringify(v.flags)}`));
+};
+witness('R-S30 amended: entries without `attribute` are read as before (first per slot; other entries listed)', () => mlCase([
+  { node: SUMMARY, count: 2 }, { node: SUMMARY, count: 7 }, { node: AS, count: 3 }, { node: '#/issues/[]/fields/assignee', count: 1 },
+  'x', { node: 'user/displayName', count: 1 }, { node: 'user/accountId', count: 0 },
+], [['att:' + SUMMARY, 2], [DN, 1]], [2, 3, 4, 6]));
+witness('R-S30 amended: two entries name one attribute: one FL-MULTILINE, 3 + 2 = 5', () => mlCase([
+  { node: AS, attribute: DN, count: 3 }, { node: RE, attribute: DN, count: 2 },
+], [[DN, 5]], []));
+witness('R-S30 amended: an `attribute` that names no attribute slot is listed, never a fallback to `node`', () => mlCase([
+  { node: SUMMARY, attribute: 'att:user/nope', count: 2 }, { node: SUMMARY, attribute: 'att:#/issues/[]/fields/assignee', count: 1 },
+  { node: SUMMARY, attribute: 42, count: 1 }, { node: 'user/displayName', attribute: null, count: 1 },
+  { node: 'user/displayName', attribute: 'ent:user', count: 1 }, { node: SUMMARY, attribute: 'user/displayName', count: 1 },
+], [], [0, 1, 2, 3, 4, 5]));
+witness('R-S30 amended: with `attribute`, a missing or non-string `node` and a bad `count` are listed', () => mlCase([
+  { attribute: DN, count: 2 }, { node: 5, attribute: DN, count: 2 }, { node: RE, attribute: DN, count: 0 },
+  { node: RE, attribute: DN, count: 1.5 }, { node: RE, attribute: DN, count: '2' }, { node: RE, attribute: DN },
+], [], [0, 1, 2, 3, 4, 5]));
+witness('R-S30 amended: a repeated (attribute, node) pair is counted once, from its first entry, whatever its count', () => mlCase([
+  { node: AS, attribute: DN, count: 3 }, { node: AS, attribute: DN, count: 4 }, { node: RE, attribute: DN, count: 2 },
+  { node: AS, attribute: 'att:user/accountId', count: 1 }, { node: RE, attribute: DN, count: 2 },
+], [['att:user/accountId', 1], [DN, 5]], [1, 4]));
+witness('R-S30 amended: an entry without `attribute` for a slot entries with `attribute` name is listed, before or after', () => mlCase([
+  { node: 'user/displayName', count: 9 }, { node: AS, attribute: DN, count: 3 }, { node: 'user/displayName', count: 1 },
+  { node: SUMMARY, count: 1 },
+], [['att:' + SUMMARY, 1], [DN, 3]], [0, 2]));
+witness('R-S30 amended: an ignored entry with `attribute` does not displace an entry without it', () => mlCase([
+  { node: 'user/displayName', count: 9 }, { node: RE, attribute: DN, count: 0 },
+], [[DN, 9]], [1]));
+witness('R-S30 amended: listed paths are sorted in JavaScript string order', () => mlCase([
+  ...Array.from({ length: 12 }, (_, i) => (i === 2 || i === 10 ? { node: AS, attribute: 'att:user/nope', count: 1 } : { node: `n${i}`, attribute: DN, count: 1 })),
+], [[DN, 10]], [10, 2]));
+// The sum's range (registrar's review, 2026-12-10): never past 2^53 - 1, never rounded.
+const MAX = Number.MAX_SAFE_INTEGER;
+witness('R-S30 range: 9007199254740991 + 2 is not rounded: the second entry is listed', () => mlCase([
+  { node: AS, attribute: DN, count: MAX }, { node: RE, attribute: DN, count: 2 },
+], [[DN, MAX]], [1]));
+witness('R-S30 range: a sum that reaches 9007199254740991 exactly is shown', () => mlCase([
+  { node: AS, attribute: DN, count: MAX - 1 }, { node: RE, attribute: DN, count: 1 },
+], [[DN, MAX]], []));
+witness('R-S30 range: a later entry that fits is still added; a listed entry still holds its pair', () => mlCase([
+  { node: AS, attribute: DN, count: MAX - 1 }, { node: RE, attribute: DN, count: 2 }, { node: RE, attribute: DN, count: 1 }, { node: 'n3', attribute: DN, count: 1 },
+], [[DN, MAX]], [1, 2]));
+witness('R-S30 range: the range is per slot', () => mlCase([
+  { node: AS, attribute: DN, count: MAX }, { node: 'n1', attribute: 'att:user/accountId', count: MAX }, { node: 'n2', attribute: 'att:user/accountId', count: 1 },
+], [['att:user/accountId', MAX], [DN, MAX]], [2]));
+witness('R-S30 amended: the flag is advisory: skeleton (but inventorySha256) and DATA lines unchanged', () => {
+  const inv0 = put('ju-inv.jsonld', sdd('parse', JU).stdout), inv1 = put('ml-inv.jsonld', sdd('parse', mlContract([{ node: AS, attribute: DN, count: 3 }, { node: RE, attribute: DN, count: 2 }])).stdout);
+  const sk0 = sdd('skeleton', inv0), sk1 = sdd('skeleton', inv1);
+  if (sk0.status !== 0 || sk1.status !== 0) return `skeleton exit ${sk0.status} ${sk1.status}`;
+  const strip = (b) => { const v = json(b); delete v.inventorySha256; return v; };
+  const p0 = promptDir(put('sk0.jsonld', sk0.stdout), inv0), p1 = promptDir(put('sk1.jsonld', sk1.stdout), inv1);
+  const lines = (d) => dataLinesOf(read(path.join(d, 'prompt-1-of-1.txt')).toString('utf8'));
+  return all(expect(eq(strip(sk0.stdout), strip(sk1.stdout)), 'skeletons differ beyond inventorySha256'),
+    expect(p0.r.status === 0 && p1.r.status === 0, `prompt exit ${p0.r.status} ${p1.r.status}`),
+    expect(eq(lines(p0.d), lines(p1.d)), 'DATA lines differ'));
+});
+// The issued witnesses (§11): C-S1's inventories and C-S7's plans, compared byte for byte.
+for (const [id, contract, out] of [['W-CS1-Δ26', 'jira-users', 'inventory-jira-users'], ['W-CS1-Δ27', 'jira-users-multiline', 'inventory-jira-users-multiline'],
+  ['W-CS1-Δ28', 'jira-users-multiline-legacy', 'inventory-jira-users-multiline-legacy'], ['W-CS1-Δ29', 'jira-users-multiline-invalid', 'inventory-jira-users-multiline-invalid'],
+  ['W-CS1-Δ30', 'jira-users-multiline-mixed', 'inventory-jira-users-multiline-mixed'], ['W-CS1-Δ31', 'jira-users-multiline-limit', 'inventory-jira-users-multiline-limit']]) {
+  witness(`${id} (R-S30 amended: ${out})`, () => {
+    const r = sdd('parse', NSC(`${contract}.contract.json`));
+    return all(expect(r.status === 0, `exit ${r.status} ${r.stderr}`), expect(same(r.stdout, read(W(`nsc/${out}.jsonld`))), 'bytes differ'));
+  });
+}
+witness('W-CS1-Δ26 chain: C-S2 → nsc/skeleton-jira-users.jsonld; C-S3 → nsc/prompt-jira-users.txt', () => {
+  const inv = W('nsc/inventory-jira-users.jsonld'), sk = sdd('skeleton', inv);
+  const { r, d } = promptDir(W('nsc/skeleton-jira-users.jsonld'), inv);
+  return all(expect(sk.status === 0, `skeleton exit ${sk.status}`), expect(same(sk.stdout, read(W('nsc/skeleton-jira-users.jsonld'))), 'skeleton bytes differ'),
+    expect(r.status === 0, `prompt exit ${r.status}`), expect(same(read(path.join(d, 'prompt-1-of-1.txt')), read(W('nsc/prompt-jira-users.txt'))), 'prompt bytes differ'));
+});
+witness('W-CS1-Δ27 chain: the skeleton equals W-CS1-Δ26\'s but for inventorySha256; DATA lines equal', () => {
+  const inv = W('nsc/inventory-jira-users-multiline.jsonld'), sk = sdd('skeleton', inv);
+  if (sk.status !== 0) return `skeleton exit ${sk.status}`;
+  const strip = (b) => { const v = json(b); delete v.inventorySha256; return v; };
+  const { r, d } = promptDir(put('sk-ml.jsonld', sk.stdout), inv);
+  return all(expect(eq(strip(sk.stdout), strip(read(W('nsc/skeleton-jira-users.jsonld')))), 'skeleton differs beyond inventorySha256'),
+    expect(r.status === 0, `prompt exit ${r.status}`),
+    expect(eq(dataLinesOf(read(path.join(d, 'prompt-1-of-1.txt')).toString('utf8')), dataLinesOf(read(W('nsc/prompt-jira-users.txt')).toString('utf8'))), 'DATA lines differ'));
+});
+witness('W-CS7-Δ17 (multi-line entries added to the next extract: every key unchanged)', () => nscPlan(NSC('jira-users-multiline.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-jira-users-multiline.jsonld'));
+witness('W-CS7-Δ18 (multi-line entries SDD ignores: every key unchanged)', () => nscPlan(NSC('jira-users-multiline-invalid.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-jira-users-multiline-invalid.jsonld'));
 
 fs.rmSync(TMP, { recursive: true, force: true });
 let fails = 0;

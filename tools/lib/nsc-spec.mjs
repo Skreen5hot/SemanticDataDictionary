@@ -109,13 +109,16 @@ export const SLOT_FIELDS = {
 export const STABLE_ID = /^[A-Za-z][A-Za-z0-9+.-]*:[^\s]+$/;
 
 // R-S30 (with its N-2 ruling): the advisory flags read from the producer extension extensions["nsc-gen:generation"].
-// Each member is read only when it has the stated type; a member or entry ignored for its type, or a multiline entry
-// whose node names no attribute slot, is listed by its JSON Pointer in one FL-EXTENSION-IGNORED. A present
+// Each member is read only when it has the stated type; a member or entry ignored for its type, a multiline entry whose
+// `attribute` (or, without `attribute`, whose node) names no attribute slot, or one ignored under the counting rules of
+// the 2026-12-09 amendment and its range (2026-12-10), is listed by its JSON Pointer in one FL-EXTENSION-IGNORED. A present
 // sampling.applied that is not a boolean is listed; a missing or false one gives neither a flag nor a listing.
 // Returns the flags (FL-OMITTED, FL-MULTILINE, FL-SAMPLED, FL-EXTENSION-IGNORED) in R-S19 order. An extension that is
 // present but not an object is not read and is listed as `/extensions/nsc-gen:generation` (R-S30, N-2 ruling).
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const multilineKey = (node) => 'att:' + [...node].map((ch) => (/\s/.test(ch) ? [...Buffer.from(ch, 'utf8')].map((b) => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('') : ch)).join('');
+// R-S30's sum's range: 2^53 - 1, the largest integer NSC admits exactly (NSC-S00).
+export const MULTILINE_LIMIT = 9007199254740991;
 export function extensionFlags(contract) {
   const P = '/extensions/nsc-gen:generation', out = [], ignored = [];
   const ext = contract.extensions?.['nsc-gen:generation'];
@@ -133,13 +136,40 @@ export function extensionFlags(contract) {
   if (ext.multiline !== undefined) {
     if (!Array.isArray(ext.multiline)) ignored.push(P + '/multiline');
     else {
-      const seen = new Set();
+      // R-S30 as amended 2026-12-09 (ADR-011). Each entry is read one of two ways, chosen by whether it is an object with
+      // an own member `attribute`, whatever its value. Pass 1 decides which entries are read and their slot; pass 2
+      // applies the counting rules.
+      const read = []; // {i, key, count, node, explicit}
       ext.multiline.forEach((x, i) => {
-        if (!isObj(x) || typeof x.node !== 'string' || !Number.isInteger(x.count) || x.count < 1) { ignored.push(`${P}/multiline/${i}`); return; }
-        const key = multilineKey(x.node);
-        if (!attrKeys.has(key)) { ignored.push(`${P}/multiline/${i}`); return; }
-        if (!seen.has(key)) { seen.add(key); out.push({ code: 'FL-MULTILINE', key, count: x.count }); }
+        const ok = isObj(x) && typeof x.node === 'string' && Number.isInteger(x.count) && x.count >= 1;
+        if (isObj(x) && Object.prototype.hasOwnProperty.call(x, 'attribute')) {
+          // With `attribute`: its slot is the one `attribute` names; `node` is never used to find a slot, no fallback.
+          if (ok && typeof x.attribute === 'string' && attrKeys.has(x.attribute)) read.push({ i, key: x.attribute, count: x.count, node: x.node, explicit: true });
+          else ignored.push(`${P}/multiline/${i}`);
+        } else {
+          // Without `attribute` (NSC-GEN v0.4 and earlier): read as before, through `att:` + node.
+          const key = ok ? multilineKey(x.node) : null;
+          if (ok && attrKeys.has(key)) read.push({ i, key, count: x.count, node: x.node, explicit: false });
+          else ignored.push(`${P}/multiline/${i}`);
+        }
       });
+      const explicitSlots = new Set(read.filter((r) => r.explicit).map((r) => r.key));
+      const sums = new Map(), pairs = new Set(), legacyFirst = new Map();
+      for (const r of read) {
+        if (r.explicit) {
+          const pair = JSON.stringify([r.key, r.node]);
+          if (pairs.has(pair)) { ignored.push(`${P}/multiline/${r.i}`); continue; } // a repeated (attribute, node) pair
+          pairs.add(pair); // taken: it holds its pair even when the range rule below ignores it
+          // The sum's range (registrar's review, 2026-12-10): a taken entry whose count would carry its slot's sum past
+          // 9007199254740991 is ignored and listed, the sum left as it was. Computed exactly: `sum` stays within
+          // [0, LIMIT], so LIMIT - sum is exact, and no sum past LIMIT is ever formed.
+          const sum = sums.get(r.key) || 0;
+          if (r.count > MULTILINE_LIMIT - sum) { ignored.push(`${P}/multiline/${r.i}`); if (!sums.has(r.key)) sums.set(r.key, 0); continue; } // (0 only for a count past the limit alone, which NSC-S00 refuses)
+          sums.set(r.key, sum + r.count);
+        } else if (explicitSlots.has(r.key)) ignored.push(`${P}/multiline/${r.i}`); // yields to entries with `attribute`
+        else if (!legacyFirst.has(r.key)) legacyFirst.set(r.key, r.count); // later ones: neither counted nor listed
+      }
+      for (const [key, count] of [...sums, ...legacyFirst]) out.push({ code: 'FL-MULTILINE', key, count });
     }
   }
   if (ext.sampling !== undefined) {

@@ -1,0 +1,253 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "c4eb54247120fe15d388b69d6f392e5c6b7f967677402381417c92f9bae65139",
+    "contractId": "nsc:gen:2b22a7edca2c6535",
+    "contractSha256": "a1e05cee39a9e0bdb025ba6dc2453130cff0d45c32287ced4ccae5fc8bb66ce7",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.1.0",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#/issues/[]",
+      "name": "issue",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#/issues/[]",
+          "language": "jsonpath",
+          "expression": "$.issues[*]",
+          "artifact": {
+            "id": "art:source",
+            "name": "jira-users.json",
+            "mediaType": "application/json"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/issues/[]/key"
+        ]
+      },
+      "display": null,
+      "itemSha256": "11d98c4b03152f98741d3c97912b4d10e17137bb77a8f5aed2851eb07d4728c7"
+    },
+    {
+      "key": "ent:user",
+      "name": "User",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#/issues/[]/fields/assignee",
+          "language": "jsonpath",
+          "expression": "$.issues[*].fields.assignee",
+          "artifact": {
+            "id": "art:source",
+            "name": "jira-users.json",
+            "mediaType": "application/json"
+          }
+        },
+        {
+          "id": "col:#/issues/[]/fields/reporter",
+          "language": "jsonpath",
+          "expression": "$.issues[*].fields.reporter",
+          "artifact": {
+            "id": "art:source",
+            "name": "jira-users.json",
+            "mediaType": "application/json"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:user/accountId"
+        ],
+        "collisionPolicy": "error"
+      },
+      "display": null,
+      "itemSha256": "6182356ac74d6d1533b0701315140b033d226acb56648f899824d5f80db1df72"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/issues/[]/key",
+      "kind": "attribute",
+      "owner": "ent:#/issues/[]",
+      "name": "key",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.key",
+        "confidence": "observed"
+      },
+      "itemSha256": "abea704ba18b84469a7f3a539300a21ccc5bb1d5e6ec78dcab073ca8fc2d7155"
+    },
+    {
+      "key": "att:#/issues/[]/fields/summary",
+      "kind": "attribute",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.summary",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.summary",
+        "confidence": "observed"
+      },
+      "itemSha256": "4402f74de2d2b3d62f1d30ea6645d9229edc4c2b8cc8adceaed66200ce062f2f"
+    },
+    {
+      "key": "att:#/issues/[]/fields/assignee",
+      "kind": "reference",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.assignee",
+      "description": null,
+      "valueKind": "reference",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.assignee.accountId",
+        "confidence": "observed"
+      },
+      "target": "ent:user",
+      "itemSha256": "a9e7ecfa702f74878bb802ea96f418b2edca1428a95d9df060f25f3429e9e229"
+    },
+    {
+      "key": "att:#/issues/[]/fields/reporter",
+      "kind": "reference",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.reporter",
+      "description": null,
+      "valueKind": "reference",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.reporter.accountId",
+        "confidence": "observed"
+      },
+      "target": "ent:user",
+      "itemSha256": "1eea00b4f6f653b0752cd4974a329bd814db56d923849d9d687fe7041d58ae66"
+    },
+    {
+      "key": "att:user/accountId",
+      "kind": "attribute",
+      "owner": "ent:user",
+      "name": "accountId",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.accountId",
+        "confidence": "observed"
+      },
+      "itemSha256": "a2314e98ffb97e5e446aba2af2e5c29d19f33fa593ee7f3ed75e7e8196be3379"
+    },
+    {
+      "key": "att:user/displayName",
+      "kind": "attribute",
+      "owner": "ent:user",
+      "name": "displayName",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.displayName",
+        "confidence": "observed"
+      },
+      "itemSha256": "7adb6e0fca498bd3e47ec33bec30f58f029a81837cf75281fd3e4a2d8355a760"
+    },
+    {
+      "key": "att:user/active",
+      "kind": "attribute",
+      "owner": "ent:user",
+      "name": "active",
+      "description": null,
+      "valueKind": "boolean",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.active",
+        "confidence": "observed"
+      },
+      "itemSha256": "952d17c85b8614deda34afd47db7c0abd0fc0669824f0186be4dc0e7514c5e6a"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-MULTILINE",
+      "key": "att:user/displayName",
+      "count": 5
+    },
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#/issues/[]"
+    },
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:user"
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "ent:#/issues/[]",
+      "nscCode": "NSC-A05",
+      "class": "advisory",
+      "path": "/entities/0/identity",
+      "message": "Entity has provisional identity."
+    },
+    {
+      "code": "FL-OMITTED",
+      "key": null,
+      "omitted": [
+        "#/startAt",
+        "#/total"
+      ]
+    }
+  ],
+  "errors": []
+}

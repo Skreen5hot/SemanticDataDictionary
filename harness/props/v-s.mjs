@@ -20,7 +20,7 @@ import { K1, k1Description } from './k1.mjs';
 import { Assignment, correctProposal, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, isOrDescends, iriToCurie, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
 import { sdd, stderrCode, brief, ROOT, setParallelism, stats } from './run.mjs';
 import { sha, canon, isCanonical, rd, rj, wr, CTX, CTX_V1, RS16_DETAIL, AT_RE, dirFiles, sameDir, firstDiff, mkdirp, Prop, itemHashes } from './common.mjs';
-import { g3, reorder, nonProjected, oneProjected, extensionTypes, withDescriptions as nscWithDescriptions, plain as nscPlain, rerunEdit, RERUN_STRATA, serialize as nscSerialize, assess as nscAssess, admitted as nscAdmitted } from './g3.mjs';
+import { g3, reorder, nonProjected, oneProjected, extensionTypes, multilineList, withDescriptions as nscWithDescriptions, plain as nscPlain, rerunEdit, RERUN_STRATA, serialize as nscSerialize, assess as nscAssess, admitted as nscAdmitted } from './g3.mjs';
 import * as NS from '../../tools/lib/nsc-spec.mjs';
 
 // R-S17 (spec v0.7), from its text: the previous SDD's mappings whose acceptance a rerun on `inv` carries. R1 same kind
@@ -1030,8 +1030,8 @@ const mapDiff = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter((k) =>
 // V-S7: item-hash invariance (v0.8)
 // =====================================================================================================
 async function VS7(results) {
-  const P = new Prop('V-S7', 'G3, n ≥ 200, each contract also (a) re-serialized with members reordered at every level, (b) changed only in evidence, provenance.generatedAt, an artifact\'s name or sha256, or discoveryStatus, (c) changed in exactly one projected member of one element (owner included), (d) with members of its nsc-gen extension replaced by values of other JSON types (digest recomputed). (a), (b), (d) change no item hash and C-S7 against an SDD of the original marks every key unchanged; (c) changes exactly that element\'s item hash (R-S31); every (d) contract is admitted and C-S1, C-S2, C-S3 exit 0, every replaced member listed in FL-EXTENSION-IGNORED (R-S30).');
-  const nl = netlogFor('V-S7'); const tally = { origin: {}, b: {}, c: {}, d: {}, cRedraws: 0, bRedraws: 0 };
+  const P = new Prop('V-S7', 'G3, n ≥ 200, each contract also (a) re-serialized with members reordered at every level, (b) changed only in evidence, provenance.generatedAt, an artifact\'s name or sha256, or discoveryStatus, (c) changed in exactly one projected member of one element (owner included), (d) with members of its nsc-gen extension replaced by values of other JSON types (digest recomputed), (e) with its multiline list replaced by a random list of entries with and without attribute, read and ignored ones, repeated pairs, pairs whose slot entries without attribute also reach, and counts whose sum for one slot passes 9007199254740991 (R-S30 amended 2026-12-09, its range 2026-12-10; digest recomputed). (a), (b), (d), (e) change no item hash and C-S7 against an SDD of the original marks every key unchanged; (e)\'s FL-MULTILINE and FL-EXTENSION-IGNORED flags are those R-S30 gives; (c) changes exactly that element\'s item hash (R-S31); every (d) contract is admitted and C-S1, C-S2, C-S3 exit 0, every replaced member listed in FL-EXTENSION-IGNORED (R-S30).');
+  const nl = netlogFor('V-S7'); const tally = { origin: {}, b: {}, c: {}, d: {}, e: {}, eFlags: { multiline: 0, ignored: 0, atLimit: 0 }, cRedraws: 0, bRedraws: 0 };
   const jsCmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
   await pool(Array.from({ length: NG3(200) }, (_, i) => i), 4, async (i) => {
     const seed = `${TAG}/G3/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S7', i);
@@ -1095,11 +1095,30 @@ async function VS7(results) {
         P.check(c, '(d) C-S2 exits 0', k.code === 0 ? true : brief(k).stderr, { command: k.argv });
         if (k.code === 0) { const pr = await sdd(['prompt', vd.I + '.sk.jsonld', vd.I, '--out-dir', join(c.dir, 'd.prompts')], { netlog: nl }); P.check(c, '(d) C-S3 exits 0', pr.code === 0 ? true : brief(pr).stderr, { command: pr.argv }); }
       }
+      // (e) the multiline list replaced by entries with and without `attribute` (R-S30 amended 2026-12-09, ADR-011)
+      const erng = rng.fork('e'), ev = multilineList(ct, erng); for (const k of ev.classes) tally.e[k] = (tally.e[k] || 0) + 1;
+      const ve = await invariant('e multiline list replaced', ev.contract, nscSerialize(ev.contract, erng.pick(['pretty', 'compact', 'jcs'])));
+      P.check(c, '(e) every (e) contract is admitted (R-S25)', ve.adm ? true : 'not admitted', ve.info);
+      if (ve.inv) {
+        const two = ['FL-MULTILINE', 'FL-EXTENSION-IGNORED'], got = ve.inv.flags.filter((f) => two.includes(f.code)), want = NS.extensionFlags(ev.contract).filter((f) => two.includes(f.code));
+        tally.eFlags.multiline += want.filter((f) => f.code === 'FL-MULTILINE').length; tally.eFlags.ignored += want.some((f) => f.code === 'FL-EXTENSION-IGNORED') ? 1 : 0;
+        tally.eFlags.atLimit += want.filter((f) => f.code === 'FL-MULTILINE' && f.count === NS.MULTILINE_LIMIT).length;
+        // R-S30's sum's range: each `count` as written in the output bytes is a plain decimal integer within 2^53 - 1
+        // (JSON.parse would read 9007199254740993 as 9007199254740992 and 9007199254740991.0 as 9007199254740991), so
+        // the parsed comparison below is exact.
+        const counts = [...ve.r.stdout.toString('utf8').matchAll(/"count"\s*:\s*([^,}\s\]]*)/g)].map((m) => m[1]).filter((t) => !/^(0|[1-9][0-9]*)$/.test(t) || BigInt(t) > BigInt(NS.MULTILINE_LIMIT));
+        P.check(c, "(e) every count is written exactly, at most 9007199254740991 (R-S30, the sum's range)", counts.length ? `written: ${counts.join(', ')}` : true, ve.info);
+        P.check(c, "(e) FL-MULTILINE and FL-EXTENSION-IGNORED are those R-S30 gives (the judge's reading)", JSON.stringify(got) === JSON.stringify(want) ? true : `list ${JSON.stringify(ev.list).slice(0, 400)}; got ${JSON.stringify(got).slice(0, 300)} want ${JSON.stringify(want).slice(0, 300)}`, ve.info);
+        // The judge's model against G3's own BigInt reading of the range (harness self-check).
+        const off = [...ev.sums].filter(([k, s]) => String(want.find((f) => f.code === 'FL-MULTILINE' && f.key === k)?.count) !== s);
+        P.check(c, "harness: the judge's model's sums equal G3's BigInt sums (the sum's range)", off.length ? `off: ${JSON.stringify(off)}` : true, ve.info);
+      }
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 500), { input: c.dir }); }
     finally { finish(P, c); }
   });
   P.extra = { ...P.extra, ...tally };
   P.notes.push('Corpus: the G3 contracts `<run-tag>/G3/<i>` (shared with V-S8). (b) picks one of generatedAt, evidence (added or replaced on one attribute), an artifact\'s name or sha256, a discoveryStatus (entity, attribute or collection). (c) picks an element and one of its projected members (entity: name, description, a collection\'s locator expression; attribute: name, description, locator expression, sourceType, sourceId, value.cardinality, absence, normalization, constraints, or its owner by moving it to another entity); a draw that is not applicable or that the validator does not admit is redrawn. (d) replaces 1–3 of the members R-S30 reads (omitted, multiline, sampling, sampling.applied), adding the extension when absent; members R-S30 does not read (cismVersion, recordNode, …) are not replaced, since R-S30 lists only members it reads.');
+  P.notes.push('(e) (R-S30 amended 2026-12-09): the multiline list is replaced by 0–8 entries (plus, at times, an entry without attribute placed first for a slot an entry with attribute names): with attribute and read; without attribute and read; repeated (attribute, node) pairs (any count, 0 included); entries without attribute reaching a slot that an entry with attribute names; entries with attribute ignored (no such slot, a reference or containment slot, an entity key, null, a number, an unescaped key, count 0 or not an integer, no node, a node that is not a string, no count); entries without attribute ignored (no such slot, a reference slot, count 0, not an object); and {}. At times (p 0.45; one or two slots) a block of entries with attribute for one slot is spliced in, in order: a first count within 3 of 2^53 - 1, then 1–4 of: another near-limit count, the count that brings the first to the limit exactly, a repeat of a pair of the block, a small count; so the slot\'s sum passes 9007199254740991 (R-S30\'s sum\'s range, 2026-12-10). The range classes (an entry listed for the range, a later taken entry that fits, a repeat of a pair a range-listed entry holds, a sum reaching the limit exactly, two slots near the limit, and counts whose sum for one slot passes 9007199254740991) are worked out by G3 in BigInt and tallied in extra.e; extra.eFlags.atLimit counts FL-MULTILINE at exactly 9007199254740991. Entry classes drawn are in extra.e. An entry with attribute never carries a node that would name a reference or containment slot (one sentence of R-S30 could be read either way for it; reported to the registrar).');
   netguardClause(P, 'V-S7');
   results['V-S7'] = P.json();
 }

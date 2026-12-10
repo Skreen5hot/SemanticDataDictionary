@@ -12,7 +12,9 @@
 // collections is drawn on purpose at a small rate: the pinned validator refuses it (NSC-R06, a validity error), so such
 // draws are never admitted; they are kept as refused draws (C-S1 must then write E-SRC-NSC-INVALID, R-S25).
 // Also the variants V-S2, V-S4, V-S5 and V-S7 need: member reordering, evidence-only edits, one-projected-member edits,
-// extension members of other JSON types, description replacement, and rerun edits.
+// extension members of other JSON types, multiline lists with and without `attribute` (V-S7 (e)), description
+// replacement, and rerun edits. V-S7 (e) also draws counts near 2^53 - 1 whose sum for one slot passes it (R-S30's
+// sum's range, 2026-12-10).
 //
 //   node harness/props/g3.mjs --selftest [--n 300] [--seed tag]    composition and admission report
 import { Rng } from './rng.mjs';
@@ -298,6 +300,106 @@ export function extensionTypes(c0, rng) {
     ext[m] = rng.pick(m === 'sampling' ? others.object : others.array)(); replaced.push(P + '/' + m);
   }
   return { contract: redigest(c, had), replaced: replaced.sort() };
+}
+// (e) (R-S30 amended 2026-12-09, ADR-011) the extension's `multiline` list replaced by a random list of entries with
+// and without `attribute`: read ones and ignored ones, repeated (attribute, node) pairs, and slots that entries without
+// `attribute` reach as well as entries with it; the extension is added when absent. Returns the list and the drawn entry
+// classes (for the composition tally). An entry with `attribute` never carries a `node` that would name a reference or
+// containment slot: R-S30 says its node is never used to find a slot, and the judge does not draw the one sentence
+// ("An entry whose `node`, or whose `attribute`, names a reference or containment slot ...") that could be read otherwise.
+export function multilineList(c0, rng) {
+  const c = clone(c0), had = 'contractSha256' in (c.provenance || {});
+  c.extensions ||= {}; const ext = (c.extensions['nsc-gen:generation'] ||= {});
+  if (!ext || typeof ext !== 'object' || Array.isArray(ext)) c.extensions['nsc-gen:generation'] = {};
+  const slots = NS.slotsOf(c), A = slots.filter((s) => s.kind === 'attribute').map((s) => s.key);
+  const R = slots.filter((s) => s.kind === 'reference' || s.kind === 'containment').map((s) => s.key), E = slots.filter((s) => s.kind === 'type').map((s) => s.key);
+  const nodeOf = (key) => decodeNode(key); // the node whose `att:` form is `key` (whitespace written as %XX)
+  const freeNode = () => `#/~ml-${rng.int(0, 999)}`; // names no slot
+  const cnt = () => rng.int(1, 5);
+  const list = [], classes = [];
+  const explicit = () => list.filter((x) => x && typeof x === 'object' && !Array.isArray(x) && 'attribute' in x && typeof x.attribute === 'string' && A.includes(x.attribute) && typeof x.node === 'string');
+  const draw = () => {
+    const r = rng.next();
+    // Another node for a slot an earlier entry with `attribute` names: the counts are summed (R-S30 "One FL-MULTILINE per slot").
+    if (r < 0.3 && explicit().length && rng.bool(0.45)) { const x = rng.pick(explicit()); let node = freeNode(); if (node === x.node) node += '/b'; return ['explicit read, a slot already named (another node)', { node, attribute: x.attribute, count: cnt() }]; }
+    if (A.length && r < 0.3) { const a = rng.pick(A); return ['explicit read', { node: rng.bool(0.6) ? nodeOf(a) : rng.bool() ? nodeOf(rng.pick(A)) : freeNode(), attribute: a, count: cnt() }]; }
+    if (A.length && r < 0.45) return ['legacy read', { node: nodeOf(rng.pick(A)), count: cnt() }];
+    if (r < 0.55 && explicit().length) { const x = rng.pick(explicit()); return ['repeated pair', { node: x.node, attribute: x.attribute, count: rng.int(0, 9) }]; }
+    if (r < 0.65 && explicit().length) return ['legacy reaching an explicit slot', { node: nodeOf(rng.pick(explicit()).attribute), count: cnt() }];
+    if (r < 0.85) {
+      const bad = rng.pick(['no such slot', 'reference slot', 'entity key', 'null', 'number', 'unescaped', 'count 0', 'count not integer', 'no node', 'node not string', 'no count']);
+      const a = A.length ? rng.pick(A) : 'att:none';
+      const e = { node: A.length ? nodeOf(a) : freeNode(), attribute: a, count: cnt() };
+      if (bad === 'no such slot') e.attribute = `att:~nope/${rng.int(0, 99)}`;
+      else if (bad === 'reference slot') { if (!R.length) e.attribute = 'att:~nope'; else e.attribute = rng.pick(R); }
+      else if (bad === 'entity key') e.attribute = rng.pick(E);
+      else if (bad === 'null') e.attribute = null;
+      else if (bad === 'number') e.attribute = rng.int(0, 9);
+      else if (bad === 'unescaped') { const u = A.find((k) => /%[0-9A-F]{2}/.test(k)); e.attribute = u ? 'att:' + nodeOf(u) : { k: 1 }; }
+      else if (bad === 'count 0') e.count = rng.pick([0, -1]);
+      else if (bad === 'count not integer') e.count = rng.pick([1.5, '2', null]);
+      else if (bad === 'no node') delete e.node;
+      else if (bad === 'node not string') e.node = rng.pick([7, null, ['#/x']]);
+      else delete e.count;
+      return ['explicit ignored: ' + bad, e];
+    }
+    if (r < 0.95) {
+      const bad = rng.pick(['no such slot', 'reference slot', 'count 0', 'not an object']);
+      if (bad === 'not an object') return ['legacy ignored: not an object', rng.pick(['x', 3, null, []])];
+      if (bad === 'reference slot' && R.length) return ['legacy ignored: reference slot', { node: nodeOf(rng.pick(R)), count: cnt() }];
+      if (bad === 'count 0' && A.length) return ['legacy ignored: count 0', { node: nodeOf(rng.pick(A)), count: 0 }];
+      return ['legacy ignored: no such slot', { node: freeNode(), count: cnt() }];
+    }
+    return ['empty object', {}];
+  };
+  const n = rng.int(0, 8);
+  for (let k = 0; k < n; k++) { const [cls, e] = draw(); classes.push(cls); list.push(e); }
+  // A legacy entry placed before the explicit entries it yields to, at times (R-S30: "wherever it stands in the array").
+  if (rng.bool(0.3) && explicit().length) { const x = rng.pick(explicit()); list.unshift({ node: nodeOf(x.attribute), count: cnt() }); classes.push('legacy reaching an explicit slot (first)'); }
+  // The sum's range (R-S30, registrar's review 2026-12-10): at times a block of entries with `attribute` for one slot,
+  // the first with a count near 2^53 - 1 (at most it: NSC-S00 refuses larger), then small ones, near-limit ones, one
+  // that reaches the limit exactly, and repeats of the block's pairs; spliced into the list in order at random places.
+  for (let nb = A.length && rng.bool(0.45) ? (rng.bool(0.25) ? 2 : 1) : 0; nb > 0; nb--) {
+    const a = rng.pick(A), first = ML_LIMIT - rng.int(0, 3), block = [{ node: freeNode(), attribute: a, count: first }];
+    for (let k = rng.int(1, 4); k > 0; k--) {
+      const r = rng.next();
+      if (r < 0.2) block.push({ node: freeNode(), attribute: a, count: ML_LIMIT - rng.int(0, 3) });
+      else if (r < 0.4) block.push({ node: freeNode(), attribute: a, count: ML_LIMIT - first || 1 }); // reaches the limit exactly when nothing else was added
+      else if (r < 0.6) { const p = rng.pick(block); block.push({ node: p.node, attribute: a, count: rng.int(1, 3) }); }
+      else block.push({ node: freeNode(), attribute: a, count: rng.int(1, 4) });
+    }
+    let at = 0; for (const e of block) { at = rng.int(at, list.length); list.splice(at, 0, e); at++; }
+    classes.push('range block (counts near 2^53 - 1 for one slot)');
+  }
+  // Classes of the range rule the list draws, worked out here with BigInt over the spec's words (independently of
+  // tools/lib/nsc-spec.mjs), and each explicit slot's exact sum, which V-S7 compares with the judge's model.
+  const range = rangeOf(list, A);
+  for (const k of range.classes) classes.push(k);
+  c.extensions['nsc-gen:generation'].multiline = list;
+  return { contract: redigest(c, had), list, classes, sums: range.sums };
+}
+export const ML_LIMIT = 9007199254740991;
+// R-S30 "The sum's range", in BigInt: the read entries with `attribute`; of each (attribute, node) pair the first is
+// taken; taken entries are added in array order; one whose count would carry its slot's sum past 2^53 - 1 is listed and
+// still holds its pair. Returns the drawn classes and the slots' sums (as decimal strings).
+function rangeOf(list, A) {
+  const LIM = BigInt(ML_LIMIT), sums = new Map(), held = new Map(), listedPairs = new Set(), raw = new Map(), classes = new Set();
+  for (const x of list) {
+    if (!(x && typeof x === 'object' && !Array.isArray(x) && Object.prototype.hasOwnProperty.call(x, 'attribute'))) continue;
+    if (!(typeof x.attribute === 'string' && A.includes(x.attribute) && typeof x.node === 'string' && Number.isInteger(x.count) && x.count >= 1)) continue;
+    const pair = JSON.stringify([x.attribute, x.node]);
+    if (held.has(pair)) { if (listedPairs.has(pair)) classes.add('range: a repeat of a pair a range-listed entry holds'); continue; }
+    held.set(pair, true);
+    raw.set(x.attribute, (raw.get(x.attribute) || 0n) + BigInt(x.count));
+    const s = sums.get(x.attribute) || 0n;
+    if (s + BigInt(x.count) > LIM) { listedPairs.add(pair); classes.add('range: an entry listed for the range'); if (!sums.has(x.attribute)) sums.set(x.attribute, 0n); continue; }
+    if (listedPairs.size && [...listedPairs].some((p) => JSON.parse(p)[0] === x.attribute)) classes.add('range: a later taken entry that fits is added');
+    sums.set(x.attribute, s + BigInt(x.count));
+  }
+  for (const [a, t] of raw) if (t > LIM) classes.add('counts whose sum for one slot passes 9007199254740991');
+  for (const [, s] of sums) if (s === LIM) classes.add('range: a sum that reaches the limit exactly');
+  if (sums.size > 1 && [...sums.values()].filter((s) => s > LIM / 2n).length > 1) classes.add('range: two slots near the limit (per slot)');
+  return { classes: [...classes], sums: new Map([...sums].map(([k, v]) => [k, v.toString()])) };
 }
 // Every entity and attribute description replaced by new K1 text (V-S4 (iii)); ids, names and everything else kept.
 export function withDescriptions(c0, rng) {

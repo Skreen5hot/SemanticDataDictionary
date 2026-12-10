@@ -361,6 +361,21 @@ on ADR-010 A1: the Normalized Source Contract (NSC) is the normalized schema SDD
   interface. Raw-data intake stays outside N-5 until SPW-Q12 is settled. OS-11 is among the pilot's stated limits.
   N-5 establishes SDD's usability and acceptance; it establishes neither bundle readiness nor SPW traceability, for
   which RML is the bottleneck.
+- Multi-line entries name their attribute (registrar's decision, 2026-12-09). NSC-GEN v0.4 declares an entity reached
+  through several paths, so a `multiline` entry's `node` no longer locates the attribute it became. The registrar
+  chose NSC-GEN's first option (`NSCGEN-SDD-2026-12-09-nsc-gen-v0-4-declared-entities`, point 4): each entry names the
+  attribute explicitly in a member `attribute` and keeps its `node` for traceability. SDD proposed the shape and the
+  counting (`SDD-NSCGEN-2026-12-09-multiline-attribute`) and NSC-GEN agreed to all of it
+  (`NSCGEN-SDD-2026-12-09-multiline-attribute-answer`): `attribute` arrives in NSC-GEN v0.4.1, on every entry;
+  v0.4 (build `6293440`, `nsc-gen/1.1.0`) and every earlier edition keep the old format `{node, count}`. `count` is
+  of source occurrences, so one FL-MULTILINE per attribute sums its entries' counts, and each `(attribute, node)` pair
+  is written once. SDD amends R-S30 to read `attribute` when present: it must name an existing attribute slot, or the
+  entry is listed in FL-EXTENSION-IGNORED, with no fallback to `node`; an entry without `attribute` is read as before.
+  The flags stay advisory: they change no admission, slot, key, item hash, mapping or carry. Built and judged on its
+  own branch with hand-made fixtures; final compatibility waits until built NSC-GEN v0.4.1's output passes (the shared
+  User gives one FL-MULTILINE with `count` 5 and carries every mapping), then the branch returns for review. rc.1 is
+  kept; once this is merged and reference-verified, a new candidate is published for any pilot that needs the fix,
+  recording the paired NSC-GEN version and the SDD asset's hash.
 - Requests R2 to R9 (prop-007 §8) are sent through the communications record.
 - The rules of prop-007 §4 (R-N1 to R-N9) become spec rules in v0.8; their witnesses are issued by the independent
   reference generator, as always.

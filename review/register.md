@@ -1063,3 +1063,105 @@ verified source, with a downloadable HTML asset and its SHA-256, for the pilot.
   rerun has a defined baseline (a partial Baseline P and a fully accepted Baseline F, hashes recorded), and the changed
   extract must add or change a surviving item (a removal-only change cannot be saved, OS-11); RML's Python stand-in is
   stated, its contract compatibility unreviewed; the prompt disclosure lists R-S29's fields by slot kind.
+
+## R-S30 amended: multi-line entries name their attribute (2026-12-09, appended; sections above unamended)
+
+At the registrar's direction (ADR-011, 2026-12-09), after NSC-GEN agreed the field and the counting
+(`SDD-NSCGEN-2026-12-09-multiline-attribute`, `NSCGEN-SDD-2026-12-09-multiline-attribute-answer`). Branch
+`nsc-multiline-attribute`; not merged.
+
+- **Built NSC-GEN v0.4 checked first.** `Skreen5hot/cism2nsc` at `6293440` (`nsc-gen/1.1.0`), run on Annex C's input
+  (469 bytes, sha256 `2b22a7ed…18aa`) with `--entities test/fixtures/jira-users.entities.json --entity-name issue
+  --generated-at 2026-12-02T00:00:00Z`: its `--pretty` output is byte-identical to NSC-GEN's committed
+  `jira-users.contract.json` (sha256 `37914f6c…98ac7`; `contractId` `nsc:gen:2b22a7edca2c6535`, `contractSha256`
+  `22f48dc5…95c6`). SDD's reader as released in rc.1 gives the inventory reported to NSC-GEN, sha256 `c21612cb…5e6e`.
+  Its `multiline` list is empty, so this verifies declared-entity compatibility, not the new flags. *Observation:* the
+  CLI's compact output orders `identity`'s members differently; the Inventory keeps the order (R-S1), and R-S33
+  compares canonical forms, so nothing is flagged or reopened.
+- **Spec:** R-S30 amended (`a049b39`), with two clarifications from the judge's reading (`c2b49c2`): an entry with
+  `attribute` is read by it alone, its `node` checked only to be a string; pairs compare strings as written.
+  Witnesses W-CS1-Δ26 (the built v0.4 contract, vendored as the base) to Δ30, W-CS7-Δ17 and Δ18; V-S7 (e).
+- **Independent split.** Reference generator (`71e8eb7`): 17 files, every earlier fixture byte-identical, rerun
+  reproducible. Builder (`ec405c6`): `src/core/nsc.mjs` and 18 tests. Judge (`63336e7`): its model, the witness checks,
+  nine constructed extension cases and V-S7 (e); it read neither `src/` nor the generator. Black-box mutants of the
+  reader (fall back to `node`; the last count wins; a pair counted twice; a legacy entry counted beside explicit ones)
+  are each killed by the witnesses and by V-S7 (e).
+- **Finding outside the rule (`11f9215`).** `context/sdd-v2.jsonld` had no term for `collisionPolicy`, which every
+  `direct` identity carries (NSC-GEN writes one whenever a key is selected) and which R-S26 and R-S33 copy into the
+  Inventory and the SDD. The page and the schemas accept it, but a JSON-LD processor drops it. The term is added; the
+  change is additive. rc.1 publishes the context without it.
+- **Checks (local, at `11f9215`):** `run-witnesses` 238 pass, 0 fail; witness-check (93 files, 677 digests),
+  registry (287 rows), citations, oracles, vendor pins, term list: ok; `src/test` witnesses 131/131, schemas pass,
+  project mode 32/32, site 40/40; H-O1 32/32, H-O2 3/3, H-O3 7/7; `os1_judge.py` 248 checks, 0 failed. V-S1 to V-S8
+  at full size, seed `r-s30-full`: V-S1 439, V-S2 400, V-S3 200, V-S4 400, V-S5 200, V-S6 673, V-S7 200 (every (e)
+  entry class drawn), V-S8 200; no violation.
+- **Pending, by the registrar's direction:** final compatibility on built NSC-GEN v0.4.1's output (a declared User
+  whose names are multi-line at both paths: one FL-MULTILINE with `count` 5, every mapping carried); then review
+  before merge. rc.1 is kept; a new candidate follows merge and reference verification, recording the paired
+  NSC-GEN version and the asset's hash.
+
+## R-S30 amendment: final compatibility on built NSC-GEN v0.4.1 (2026-12-09, appended; sections above unamended)
+
+NSC-GEN announced v0.4.1 built (`NSCGEN-SDD-2026-12-09-nsc-gen-v0-4-1-built`, recorded on `main` at `3955782`):
+`Skreen5hot/cism2nsc` at `effddf0`, `nsc-gen/1.2.0`. Every check below ran that build's CLI and this branch's reader
+at `b985aa0`.
+
+- **NSC-GEN's example** (input `docs/examples/v0.4.1/jira-users-multiline.json` at `9eaf3a5`, sha256 `a6911136…84d7`;
+  Annex C's declaration, `--entity-name issue`, `--generated-at 2026-12-02T00:00:00Z`): the build's `--pretty` output
+  is byte-identical to their contract (sha256 `1f651bf2…8d0e`, `contractSha256` `e16bf529…9130`). SDD: admitted,
+  `ready`; FL-MULTILINE `att:#/issues/[]/fields/summary` count 1 and `att:user/displayName` count 3 (1 + 2), as
+  NSC-GEN predicted; no FL-EXTENSION-IGNORED. (rc.1's reader lists the two declared entries in FL-EXTENSION-IGNORED and
+  gives the same slots.)
+- **The shared User, count 5:** Annex C's input with assignee names `"Ana\nB"`, `"C\nD"`, `"C\nD"` and reporter names
+  `"Ana\nB"`, `"E\r\nF"`, `"plain"` (NSC-GEN's test values; sha256 `5252b219…74a2`), run with
+  `--contract-id nsc:gen:2b22a7edca2c6535` as the next extract of the same source. The build writes counts 3 and 2;
+  SDD gives one FL-MULTILINE `att:user/displayName` with `count` 5, and every item hash equals W-CS1-Δ26's. C-S7
+  against `nsc/sdd-jira-users.jsonld` (9 mappings, every slot accepted): all 9 `unchanged`; nothing changed, added
+  or removed; no flags.
+- **Digest change alone:** v0.4.1's Annex C contract (`test/fixtures/jira-users.contract.json`, sha256
+  `cf7f04b0…fe9b`, only `generatorVersion` and `contractSha256` differ from v0.4's) against the same SDD: all 9
+  `unchanged`, no flags.
+- **Null object at a declared path (NSC D22):** v0.4.1's Annex B contract with the assignee declared
+  (`test/fixtures/jira-search-users.contract.json`, sha256 `a5aa41bc…ebb0`), which v0.4 refused, is admitted and
+  `ready` (`contractSha256` `2e293e4e…26b2`, as NSC-GEN stated).
+
+Final compatibility passes. The branch is ready for the registrar's review.
+
+## R-S30 amendment: the registrar's review (2026-12-10, appended; sections above unamended)
+
+The registrar reviewed the branch at `1dc3f5d`: the implementation and both counting rules match the agreement; merge
+is recommended after one correction to this record. The registrar's independent checks: the 18 new cases through the
+core APIs, the new inventory and rerun witnesses byte for byte, site 40/40, project mode 32/32, the schema and SHACL
+judge 248/248, registry, citations, embedded digests, schemas, oracles and vendor pins, and the pinned v0.4.1 example
+(warning counts 1 and 3). Not rerun: the producer CLI, the full property suite, the browser harnesses.
+
+- **Correction to "Finding outside the rule (`11f9215`)" above.** That entry says a JSON-LD processor drops
+  `collisionPolicy` under rc.1's context. It does not: the context's `@vocab` is
+  `https://skreen5hot.github.io/SemanticDataDictionary/ns#`, the same IRI as its `sdd:` prefix, so `collisionPolicy`
+  already expanded to `sdd:collisionPolicy` (JSON-LD 1.1, §4.1.2 *Default Vocabulary*). The registrar expanded both
+  contexts with RDFLib: the property survives and the graphs are equivalent. **rc.1 does not suffer the reported data
+  loss.** The explicit term stays, for completeness; it changes no expanded graph.
+- **Finding: a sum could round (SDD's own).** The reader added counts as floating point, so two counts the validator
+  admits, 9007199254740991 and 2, gave 9007199254740992 rather than 9007199254740993. The flag is advisory and no pilot
+  count comes near it, but the number was silently wrong. *Disposition:* R-S30 states the sum's range (at most
+  9007199254740991, the largest integer NSC admits exactly): an entry that would carry its slot's sum past it is
+  ignored and listed, so a `count` shown is always exact. Boundary witness W-CS1-Δ31; V-S7 (e) draws such sums.
+- **The sum's range, built.** Spec and this correction `94f1ec5`. Reference generator `4457295`: the hand-written
+  `jira-users-multiline-limit.contract.json` (sha256 `0ebae5ca…84c7`, admitted by the vendored validator) and
+  W-CS1-Δ31's inventory (`40644f87…f9cd`), every earlier file byte-identical. Builder `2a6202b`: the reader adds an
+  entry only when `count ≤ 9007199254740991 − sum`, so no inexact sum is formed; four range cases and Δ31 in
+  `src/test`. Judge `da8def7`, reading neither `src/` nor the generator: an exact model, a check of every `count` in
+  the raw output bytes (BigInt, before parsing), Δ31, ten constructed range cases, two admission cases (counts
+  9007199254740992 and 9007199254740993 are refused, NSC-S00), and range blocks drawn in V-S7 (e). Black-box mutants
+  (floating-point sum; exact sum past the limit; a range-listed entry not holding its pair; nothing added after a
+  listed entry; the sum clamped, nothing listed) are each killed.
+- **Checks (local, at `da8def7`):** `run-witnesses` 251 pass, 0 fail; witness-check (94 files, 688 digests),
+  registry (289 rows), citations, oracles, vendor pins: ok; `src/test` witnesses 136/136, schemas pass, project mode
+  32/32, site 40/40; H-O1 32/32, H-O3 7/7; `os1_judge.py` 249 checks, 0 failed. V-S7 at full size, seed
+  `r-s30-range`: 200 contracts, no violation; 82 had a slot whose sum would pass the limit, 57 reached it exactly.
+  Not rerun since `11f9215`: V-S1 to V-S6, V-S8 and H-O2 (the change touches only the multi-line reader).
+- **Open, for the registrar (the judge's reading; older than the amendment).** R-S30 reads a `count` that is "an
+  integer ≥ 1" after JSON parsing. The validator admits number tokens that are not integers as written but parse to
+  one: `9007199254740991.4` reads as 9007199254740991, `1.0000000000000001` as 1 (while `4503599627370495.5` stays
+  fractional and is listed). For such a token the count shown is exact for the parsed value, not for the text. This
+  applies to entries with and without `attribute` alike. No check was added either way.

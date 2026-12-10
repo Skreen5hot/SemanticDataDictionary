@@ -15,7 +15,7 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
   (see [`../CLAUDE.md`](../CLAUDE.md)).
 - Method: *The Falsifiable Spec v0.4* (Specification-Refinement-System).
 
-## Where things stand (2026-12-07)
+## Where things stand (2026-12-09)
 
 | | Version | State |
 |---|---|---|
@@ -24,6 +24,12 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 | `main` | the release candidate, plus documentation | The online page serves `main`, so it shows v2.0 |
 
 prop-007 steps N-1 to N-4 are done and merged. **N-5, the enterprise pilot, is prepared and not started.**
+
+**Branch `nsc-multiline-attribute`** (2026-12-09, not merged): R-S30 amended so a multi-line entry may name its
+attribute (ADR-011, agreed with NSC-GEN for its v0.4.1), and context `sdd-v2` gains an explicit `collisionPolicy` term (`@vocab` already mapped it, so rc.1 loses nothing). Built and
+independently judged; every local check and V-S1 to V-S8 at full size pass, and the final compatibility check on
+built NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) passes (`review/register.md`). It waits for the registrar's review. After merge and reference
+verification, a new candidate (rc.2) replaces rc.1 for any pilot that needs the fix.
 
 ## Next steps, when work resumes
 
