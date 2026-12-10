@@ -1,0 +1,223 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "a5aa41bc11ea5a00cb6a8330c7fab64ac334fa49284228c2465bc0fd3f4eebb0",
+    "contractId": "nsc:gen:b1bfbe3941c010a4",
+    "contractSha256": "2e293e4eefe47712da536460c77947f88516b70f1a5a605cbd91084e54e726b2",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#/issues/[]",
+      "name": "record",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#/issues/[]",
+          "language": "jsonpath",
+          "expression": "$.issues[*]",
+          "artifact": {
+            "id": "art:source",
+            "name": "jira-search.json",
+            "mediaType": "application/json"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/issues/[]/key"
+        ]
+      },
+      "display": null,
+      "itemSha256": "c091fb8bfb83743c7e454bbfc3dcbaa8326d2d020327b6f9b6db2469caa0c854"
+    },
+    {
+      "key": "ent:user",
+      "name": "user",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#/issues/[]/fields/assignee",
+          "language": "jsonpath",
+          "expression": "$.issues[*].fields.assignee",
+          "artifact": {
+            "id": "art:source",
+            "name": "jira-search.json",
+            "mediaType": "application/json"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "direct",
+        "components": [
+          "att:user/accountId"
+        ],
+        "collisionPolicy": "error"
+      },
+      "display": null,
+      "itemSha256": "eabb52611f1cca028137c2fcda32d23b9f6792b860f5a421fe7ad24ee92895a6"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/issues/[]/key",
+      "kind": "attribute",
+      "owner": "ent:#/issues/[]",
+      "name": "key",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.key",
+        "confidence": "observed"
+      },
+      "itemSha256": "abea704ba18b84469a7f3a539300a21ccc5bb1d5e6ec78dcab073ca8fc2d7155"
+    },
+    {
+      "key": "att:#/issues/[]/fields/summary",
+      "kind": "attribute",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.summary",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.summary",
+        "confidence": "observed"
+      },
+      "itemSha256": "4402f74de2d2b3d62f1d30ea6645d9229edc4c2b8cc8adceaed66200ce062f2f"
+    },
+    {
+      "key": "att:#/issues/[]/fields/labels",
+      "kind": "attribute",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.labels",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": "*"
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.labels[*]",
+        "confidence": "observed"
+      },
+      "itemSha256": "a979cad43d284e9953f224c5f780b7469b714604cd90c60cb61ca94017dd106d"
+    },
+    {
+      "key": "att:#/issues/[]/fields/assignee",
+      "kind": "reference",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.assignee",
+      "description": null,
+      "valueKind": "reference",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.assignee.accountId",
+        "confidence": "observed"
+      },
+      "target": "ent:user",
+      "itemSha256": "a9e7ecfa702f74878bb802ea96f418b2edca1428a95d9df060f25f3429e9e229"
+    },
+    {
+      "key": "att:#/issues/[]/fields/components",
+      "kind": "attribute",
+      "owner": "ent:#/issues/[]",
+      "name": "fields.components",
+      "description": null,
+      "valueKind": "object",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": "*"
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.fields.components[*]",
+        "confidence": "observed"
+      },
+      "itemSha256": "0d24719cbff0adb7df88adb23f65ef3fa1270c94260875791779ed70ade824fc"
+    },
+    {
+      "key": "att:user/accountId",
+      "kind": "attribute",
+      "owner": "ent:user",
+      "name": "accountId",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 1,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "jsonpath",
+        "expression": "$.accountId",
+        "confidence": "observed"
+      },
+      "itemSha256": "a2314e98ffb97e5e446aba2af2e5c29d19f33fa593ee7f3ed75e7e8196be3379"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#/issues/[]"
+    },
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:user"
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "ent:#/issues/[]",
+      "nscCode": "NSC-A05",
+      "class": "advisory",
+      "path": "/entities/0/identity",
+      "message": "Entity has provisional identity."
+    },
+    {
+      "code": "FL-OMITTED",
+      "key": null,
+      "omitted": [
+        "#/issues/[]/fields/resolution",
+        "#/startAt",
+        "#/total"
+      ]
+    },
+    {
+      "code": "FL-OPAQUE-VALUE",
+      "key": "att:#/issues/[]/fields/components",
+      "valueKind": "object"
+    }
+  ],
+  "errors": []
+}

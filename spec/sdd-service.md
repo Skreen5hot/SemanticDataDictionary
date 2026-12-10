@@ -456,7 +456,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/nsc/jira-users-multiline-limit.contract.json` | 8 | `0ebae5ca8ad2eec891fbe532cb5579574ffed86f3556ecd46012b340f98884c7` | W-CS1-Δ31 |
 | `fixtures/nsc/jira-users-multiline-mixed.contract.json` | 8 | `8303552b3b9dd14d23b3a7a6edd0de2d229febb7abc58a19b1cb51955a125b15` | W-CS1-Δ30 |
 | `fixtures/nsc/jira-users-multiline.contract.json` | 8 | `c4eb54247120fe15d388b69d6f392e5c6b7f967677402381417c92f9bae65139` | W-CS1-Δ27, W-CS7-Δ17 |
-| `fixtures/nsc/jira-users.contract.json` | 8 | `37914f6c05ffa43f8e9b7bd2c0afe9153d4925ae13ba11a25fe0568cb2998ac7` | SDD §3, SDD §11, W-CS1-Δ26 |
+| `fixtures/nsc/jira-users.contract.json` | 8 | `37914f6c05ffa43f8e9b7bd2c0afe9153d4925ae13ba11a25fe0568cb2998ac7` | SDD §3, SDD §11, W-CS1-Δ26, W-CS7-Δ20 |
 | `fixtures/nsc/no-artifacts.contract.json` | 8 | `814e07a925c7797eef6f1dc52e0112b461db348b7585f3711e96c0020613b29a` | W-CS1-Δ18, W-PRO7-N |
 | `fixtures/nsc/no-digest.contract.json` | 8 | `4d7aaf3df8c9bcdc1a4c16bd1eaaff0aa9c344bd0d288f3ee42ffd22ade946b6` | W-CS1-Δ19 |
 | `fixtures/nsc/teams-identity-only.contract.json` | 8 | `52a9a3ad6663d6cdfda136b9f23196ddd6d4561ca1ec1c8c4116cdd51b1e9e11` | W-CS7-Δ12 |
@@ -468,6 +468,11 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/nsc/two-collections.contract.json` | 8 | `8f90d61426cca7d33454e5822a379de0db1877c3f6b7e6cacf3ea6521b45aaaa` | W-CS1-Δ17 |
 | `fixtures/nsc/two-entities-moved.contract.json` | 8 | `fa3b5cbb33ef13f2f3ca3d3b683d026911dcb0ce1580a3f8ecd825858a53dc45` | W-CS7-Δ10 |
 | `fixtures/nsc/two-entities.contract.json` | 8 | `39205632dbcf2454ad98255fc80ff37db7f4f59e246e74d62950646a944c2def` | W-CS1-Δ16 |
+| `fixtures/nsc/v041/jira-search-users.contract.json` | 8 | `a5aa41bc11ea5a00cb6a8330c7fab64ac334fa49284228c2465bc0fd3f4eebb0` | W-CS1-Δ34 |
+| `fixtures/nsc/v041/jira-users-multiline.contract.json` | 8 | `1f651bf2893f38a42428f40d03490c7f6b7655a8167d394a23071f7f468b8d0e` | W-CS1-Δ32 |
+| `fixtures/nsc/v041/jira-users-shared-user.contract.json` | 8 | `5a5f6784abba36b869f93bdcf0728bde09bd9b8e1e9ed1bdd2669d6d3e5279d7` | W-CS1-Δ33, W-CS7-Δ19 |
+| `fixtures/nsc/v041/jira-users.contract.json` | 8 | `cf7f04b084d6d0c2c1dfed7e018a694a1f8de2ff5d178367cdb99cb94100fe9b` | W-CS7-Δ20 |
+| `fixtures/nsc/v041/shared-user/jira-users.json` | 8 | `5252b219dd9c29c1de20d54db9f12c8a01e2f1277c5552432e42b29aeb5374a2` | SDD §11 |
 | `fixtures/witnesses/full/check-report-batch2.jsonld` | 8 | `7ed442719e3d3984d652efbe7c2ba989f36d86e27e5b4e0f4e32884d431364b1` | W-CS4-Δ16 |
 | `fixtures/witnesses/full/check-report-range.jsonld` | 8 | `b3a3cd3560c65b4ef8af2f23239e9d68c1f2175989307059546f378db23fd28f` | W-CS4-Δ5 |
 | `fixtures/witnesses/full/check-report-valid.jsonld` | 8 | `5325cac7b6e0ca1d21acbc6143eeedb7d87f21c421b4f4a33747202f2b65f4b4` | W-CS4-Δ15 |
@@ -541,6 +546,9 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/nsc/inventory-repeated-id.jsonld` | 8 | `3d880ecfed990023fcc8cbe313cc7776aed342bf1dbf595f54a823d3c96b3e98` | W-CS1-Δ15 |
 | `fixtures/witnesses/nsc/inventory-two-collections.jsonld` | 8 | `30e3ccac23db37ed7792dfb66cefc7b04bef605d5393d5766bfc45834fc224f3` | W-CS1-Δ17 |
 | `fixtures/witnesses/nsc/inventory-two-entities.jsonld` | 8 | `8bd95bd0ebf0a2c29ba004faaf65193ffbe8ed8d33d9538674139ed36cb4c8f3` | W-CS1-Δ16 |
+| `fixtures/witnesses/nsc/inventory-v041-jira-search-users.jsonld` | 8 | `8396a036f45f0744164ca1fb2fa0ff4d845045813887fcbf742b232be8f33d8e` | W-CS1-Δ34 |
+| `fixtures/witnesses/nsc/inventory-v041-jira-users-multiline.jsonld` | 8 | `c6978bbbe8213d8878949b1f5677bf62f22bbe6abdf8b368de69fdcc91196582` | W-CS1-Δ32 |
+| `fixtures/witnesses/nsc/inventory-v041-jira-users-shared-user.jsonld` | 8 | `a403260ed6ccc80002cc2b7017c1b78d3d6b4be68d6d30c14aebeda65747e404` | W-CS1-Δ33 |
 | `fixtures/witnesses/nsc/inventory-v2.jsonld` | 8 | `86bd1c21830aa74fa4f55ae89c3bb3cd3c33e4bccaf3c35a4e8a1b2759afb429` | W-CS7-Δ7 |
 | `fixtures/witnesses/nsc/inventory.jsonld` | 8 | `786f4efbcb51e155625a385c3025007cfd7816ca24ae0d02bb6062a70b0c1dc3` | SDD §3, SDD §6, W-CS2-Δ4, W-CS3-Δ8, W-CS3-Δ10, W-JS5 |
 | `fixtures/witnesses/nsc/prompt-jira-users.txt` | 8 | `384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2` | W-CS1-Δ26, W-CS1-Δ27, W-CS7-Δ17 |
@@ -557,7 +565,9 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/nsc/rerun-plan-reordered.jsonld` | 8 | `53969f12d0dbb0cc79faa0e1c948187949c0d7729eaa3119566ad10660bd6031` | W-CS7-Δ11 |
 | `fixtures/witnesses/nsc/rerun-plan-source-identity.jsonld` | 8 | `3eef7c6dbdca3efd36f15b7fc6c441758548cdcac8e1b2e4dbb9ca730c148000` | W-CS7-Δ16 |
 | `fixtures/witnesses/nsc/rerun-plan-source.jsonld` | 8 | `7544296503a2020a32fd00e9ed00db8eaeddd8bb82bf5ef08e8f74689da39d46` | W-CS7-Δ8 |
-| `fixtures/witnesses/nsc/sdd-jira-users.jsonld` | 8 | `6d110168e0453e26990ba7e6718f6fcdd0895339eedbc4007198ad54d5026c6c` | W-CS7-Δ17, W-CS7-Δ18 |
+| `fixtures/witnesses/nsc/rerun-plan-v041-jira-users-shared-user.jsonld` | 8 | `5368ba22ecaead5407ff6f1716a687b2e18646c1b9cffc51d247f11ba981ea3c` | W-CS7-Δ19 |
+| `fixtures/witnesses/nsc/rerun-plan-v041-jira-users.jsonld` | 8 | `84c1f27faea683094a4be9beb2e367fcb50b94e42aba1cd2baef50f4cae356a8` | W-CS7-Δ20 |
+| `fixtures/witnesses/nsc/sdd-jira-users.jsonld` | 8 | `6d110168e0453e26990ba7e6718f6fcdd0895339eedbc4007198ad54d5026c6c` | W-CS7-Δ17, W-CS7-Δ18, W-CS7-Δ19, W-CS7-Δ20 |
 | `fixtures/witnesses/nsc/sdd-two-entities.jsonld` | 8 | `f669fdf6d92393047e77c89c4d053e2e1a279c25338ef262e888870010b9872c` | W-CS7-Δ10 |
 | `fixtures/witnesses/nsc/sdd.jsonld` | 8 | `e2f651da28b190b4ae59c2e035b4ccbd0b45ef16b808e66614be99ee49953947` | W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ11, W-CS7-Δ12, W-CS7-Δ13, W-CS7-Δ16, W-JS5, W-PRJ-Δ6, W-PRO7-Δ2 |
 | `fixtures/witnesses/nsc/skeleton-jira-users.jsonld` | 8 | `3bf762f539f7f05e8bb1f11800ce352d2199a3652c04d3b9f3f7d17a908953f6` | W-CS1-Δ26, W-CS1-Δ27, W-CS7-Δ17 |
@@ -859,6 +869,30 @@ has one, so that only the intended factor differs.
   W-CS7-Δ17, Δ18 name. At the registrar's review (2026-12-10), for the sum's range: the hand-written `jira-users-multiline-limit.contract.json`, checked by the vendored validator, and the output W-CS1-Δ31 names. Built NSC-GEN v0.4 writes no `attribute`; v0.4.1 does. Final compatibility waits until a
   contract built by v0.4.1, with a declared User whose names are multi-line at both paths, gives one FL-MULTILINE with
   the summed count and carries every mapping (ADR-011).
+- **Issued from real NSC-GEN v0.4.1 output** (2026-12-10, at the registrar's direction; branch `nsc-v041-witnesses`), by
+  the same independent reference generator, which reproduces each vendored contract byte for byte with
+  `Skreen5hot/cism2nsc` at `effddf0` (`nsc-gen/1.2.0`, `node cli/nsc-gen.mjs … --pretty`) and checks it with the
+  vendored validator. Under `fixtures/nsc/v041/`: `jira-users-multiline.contract.json`, NSC-GEN's own example
+  (`docs/examples/v0.4.1/jira-users-multiline.contract.json` at `9eaf3a5`, SHA-256
+  `1f651bf2893f38a42428f40d03490c7f6b7655a8167d394a23071f7f468b8d0e`; from that commit's `jira-users-multiline.json`
+  with `--entities jira-users-multiline.entities.json --entity-name issue --generated-at 2026-12-02T00:00:00Z`);
+  `jira-users.contract.json`, Annex C's contract as v0.4.1 writes it (`test/fixtures/jira-users.contract.json` at
+  `effddf0`, SHA-256 `cf7f04b084d6d0c2c1dfed7e018a694a1f8de2ff5d178367cdb99cb94100fe9b`; Annex C's arguments);
+  `jira-search-users.contract.json`, Annex B with the assignee declared (`test/fixtures/jira-search-users.contract.json`
+  at `effddf0`, SHA-256 `a5aa41bc11ea5a00cb6a8330c7fab64ac334fa49284228c2465bc0fd3f4eebb0`; from `test/fixtures/jira-search.json`
+  with `--entities test/fixtures/jira-search.entities.json --generated-at 2026-12-02T00:00:00Z`, no `--entity-name`);
+  the hand-made input `fixtures/nsc/v041/shared-user/jira-users.json` (SHA-256
+  `5252b219dd9c29c1de20d54db9f12c8a01e2f1277c5552432e42b29aeb5374a2`): Annex C's input with assignee names `"Ana
+B"`,
+  `"C
+D"`, `"C
+D"` (the third added where Annex C's input has none) and reporter names `"Ana
+B"`, `"E
+F"`,
+  `"plain"`, NSC-GEN's test values; and `jira-users-shared-user.contract.json`, the build's output for it, run under the
+  name `jira-users.json` with Annex C's `--entities` and `--entity-name`, `--generated-at 2026-12-09T00:00:00Z` and
+  `--contract-id nsc:gen:2b22a7edca2c6535` (SHA-256 `5a5f6784abba36b869f93bdcf0728bde09bd9b8e1e9ed1bdd2669d6d3e5279d7`).
+  The outputs W-CS1-Δ32–Δ34, W-CS7-Δ19 and Δ20 name are computed by the generator from this specification.
 
 **N-4 registrar rulings** (2026-12-07, approval at `ef60bc8`; the page's readings are in SDD-operator §15):
 1. **An all-carried rerun is not saved at N-4.** C-S6 needs at least one validated reply (§3), and with no open slot

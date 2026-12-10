@@ -17,6 +17,10 @@
 // The sum's range (registrar's review, 2026-12-10): taken entries are added in array order and one whose count would
 // carry its slot's sum past 9007199254740991 is ignored and listed, the sum unchanged; it still holds its pair. Adds
 // jira-users-multiline-limit.contract.json and the witness W-CS1-Δ31. Every earlier file is unchanged.
+// Real output of built NSC-GEN v0.4.1 (registrar's direction, 2026-12-10): the four contracts under fixtures/nsc/v041/,
+// reproduced byte for byte with cism2nsc's CLI at effddf0 (nsc-gen/1.2.0), and the hand-made input
+// fixtures/nsc/v041/shared-user/jira-users.json are hash-checked here and never written; the input is checked to be
+// Annex C's input but for the names. Adds the witnesses W-CS1-Δ32–Δ34, W-CS7-Δ19 and Δ20. Every earlier file is unchanged.
 //
 // prop-005 reference generator (spec v0.7, SDD v1.2): prop-003's generator, unchanged except (a) the R-S17 v0.7 carry
 // rule, written here again from the spec text (prop-005 section 2.1, R1-R4 and R6) without reference to src/core/carry.mjs,
@@ -848,6 +852,81 @@ if (V8) {
   if (JSON.parse(jSdd).open.length || JSON.parse(jSdd).mappings.length !== jsk.slots.length) throw new Error('sdd-jira-users: not every slot accepted');
   const allKeys = jsk.slots.map((s) => s.key).sort().join();
   for (const [file, out, label] of [['jira-users-multiline.contract.json', 'rerun-plan-jira-users-multiline.jsonld', 'W-CS7-Δ17'], ['jira-users-multiline-invalid.contract.json', 'rerun-plan-jira-users-multiline-invalid.jsonld', 'W-CS7-Δ18']]) {
+    const pl = JSON.parse(rr(file, out, jSdd));
+    if (NINV[file].inv.source.contractId !== JU.inv.source.contractId || NINV[file].inv.source.contractSha256 === JU.inv.source.contractSha256) throw new Error(label + ': same contractId and another digest expected');
+    if (pl.unchanged.join() !== allKeys || pl.changed.length || pl.added.length || pl.removed.length || pl.flags.length) throw new Error(label + ': ' + JSON.stringify(pl));
+  }
+
+  // ===== Real output of built NSC-GEN v0.4.1 (registrar's direction, 2026-12-10): W-CS1-Δ32–Δ34, W-CS7-Δ19, Δ20 =====
+  // The contracts under fixtures/nsc/v041/ are vendored as Skreen5hot/cism2nsc's CLI at effddf0 (nsc-gen/1.2.0) writes
+  // them with --pretty; each is hash-checked here and never written. So is the hand-made input of the shared-User extract.
+  const V041 = {
+    'v041/jira-users-multiline.contract.json': '1f651bf2893f38a42428f40d03490c7f6b7655a8167d394a23071f7f468b8d0e', // cism2nsc 9eaf3a5 docs/examples/v0.4.1/
+    'v041/jira-users.contract.json': 'cf7f04b084d6d0c2c1dfed7e018a694a1f8de2ff5d178367cdb99cb94100fe9b', // cism2nsc effddf0 test/fixtures/
+    'v041/jira-search-users.contract.json': 'a5aa41bc11ea5a00cb6a8330c7fab64ac334fa49284228c2465bc0fd3f4eebb0', // cism2nsc effddf0 test/fixtures/
+    'v041/jira-users-shared-user.contract.json': '5a5f6784abba36b869f93bdcf0728bde09bd9b8e1e9ed1bdd2669d6d3e5279d7', // the effddf0 CLI on the input below
+  };
+  for (const [f, sha] of Object.entries(V041)) {
+    const s = read(N + f);
+    if (h(s) !== sha) throw new Error(f + ': not the vendored bytes');
+    const v = verdict(s); if (!v.admitted) throw new Error(f + ': not admitted by the vendored validator: ' + JSON.stringify(v.r.diagnostics));
+    if (v.r.computedSha256 !== JSON.parse(s).provenance.contractSha256) throw new Error(f + ': its contractSha256 is not the validator\'s');
+  }
+  // The shared-User input: Annex C's input (its bytes' sha256 is the Annex C contract's artifact hash) with the
+  // assignee names "Ana\nB", "C\nD", "C\nD" and the reporter names "Ana\nB", "E\r\nF", "plain", nothing else.
+  const SU_IN = 'v041/shared-user/jira-users.json';
+  const suInS = read(N + SU_IN);
+  if (h(suInS) !== '5252b219dd9c29c1de20d54db9f12c8a01e2f1277c5552432e42b29aeb5374a2') throw new Error(SU_IN + ': not the issued bytes');
+  {
+    const x = JSON.parse(suInS); const is = x.issues;
+    if (JSON.stringify(x) + '\n' !== suInS) throw new Error(SU_IN + ': not compact JSON and a newline');
+    const want = [['Ana\nB', 'Ana\nB'], ['C\nD', 'E\r\nF'], ['C\nD', 'plain']];
+    if (is.length !== 3 || is.some((it, i) => it.fields.assignee.displayName !== want[i][0] || it.fields.reporter.displayName !== want[i][1])) throw new Error(SU_IN + ': the names');
+    // put Annex C's names back (its third assignee has no displayName): the bytes must be Annex C's input exactly
+    is[0].fields.assignee.displayName = 'Ana'; is[0].fields.reporter.displayName = 'Ben';
+    is[1].fields.assignee.displayName = 'Ben'; is[1].fields.reporter.displayName = 'Ana';
+    delete is[2].fields.assignee.displayName; is[2].fields.reporter.displayName = 'Ana';
+    const annexCIn = JSON.stringify(x) + '\n';
+    if (h(annexCIn) !== ju.source.artifacts[0].sha256 || ju.source.artifacts[0].name !== 'jira-users.json') throw new Error(SU_IN + ': differs from Annex C\'s input in more than the names');
+    const su = JSON.parse(read(N + 'v041/jira-users-shared-user.contract.json'));
+    if (su.source.artifacts.length !== 1 || su.source.artifacts[0].sha256 !== h(suInS) || su.source.artifacts[0].name !== 'jira-users.json') throw new Error('jira-users-shared-user: its artifact is not the input');
+  }
+  { // W-CS7-Δ20's contract: only generatorVersion and provenance.contractSha256 differ from the v0.4 Annex C contract
+    const a = clone(ju), b = JSON.parse(read(N + 'v041/jira-users.contract.json'));
+    if (a.provenance.generatorVersion === b.provenance.generatorVersion || a.provenance.contractSha256 === b.provenance.contractSha256) throw new Error('v041/jira-users: generatorVersion and contractSha256 should differ');
+    for (const o of [a, b]) { delete o.provenance.generatorVersion; delete o.provenance.contractSha256; }
+    if (JCS(a) !== JCS(b)) throw new Error('v041/jira-users: differs from jira-users.contract.json in more than generatorVersion and contractSha256');
+  }
+  const src41 = (X, label, id, sha) => {
+    const s = X.inv.source;
+    if (s.readiness !== 'ready' || s.contractId !== id || s.contractSha256 !== sha || s.generatorVersion !== 'nsc-gen/1.2.0' || X.inv.errors.length) throw new Error(label + ': ' + JSON.stringify(s));
+  };
+  // "the slots and every itemSha256 equal W-CS1-Δ26's": every slot field, an artifact's name aside (R-S31 leaves it out)
+  const slotView = (inv) => JSON.stringify({ o: inv.objectTypes.map((e) => Object.assign({}, e, { collections: e.collections.map((col) => Object.assign({}, col, { artifact: col.artifact && { id: col.artifact.id, mediaType: col.artifact.mediaType } })) })), a: inv.attributes });
+  const sameSlots41 = (X, label) => { if (slotView(X.inv) !== slotView(JU.inv)) throw new Error(label + ': slots or item hashes differ'); };
+  const noIgn = (X, label) => { if (X.inv.flags.some((f) => f.code === 'FL-EXTENSION-IGNORED')) throw new Error(label + ': FL-EXTENSION-IGNORED'); };
+  const ML32 = nscInv('v041/jira-users-multiline.contract.json', 'inventory-v041-jira-users-multiline.jsonld'); // W-CS1-Δ32
+  src41(ML32, 'W-CS1-Δ32', 'nsc:gen:a691113668898ac7', 'e16bf529829e774db7f6a843a3f5ef96926a91fdeda104d943a5f236c0379130');
+  sameSlots41(ML32, 'W-CS1-Δ32'); wantFlags(ML32, [MLF('att:#/issues/[]/fields/summary', 1), MLF('att:user/displayName', 3)], 'W-CS1-Δ32'); noIgn(ML32, 'W-CS1-Δ32');
+  const SU33 = nscInv('v041/jira-users-shared-user.contract.json', 'inventory-v041-jira-users-shared-user.jsonld'); // W-CS1-Δ33
+  src41(SU33, 'W-CS1-Δ33', 'nsc:gen:2b22a7edca2c6535', 'f71907930eec3c988132fc05efe3ad93c92d8f3f98b6263c8569341fe9510f85');
+  sameSlots41(SU33, 'W-CS1-Δ33'); wantFlags(SU33, [MLF('att:user/displayName', 5)], 'W-CS1-Δ33'); noIgn(SU33, 'W-CS1-Δ33');
+  if (SU33.inv.flags.filter((f) => f.code === 'FL-MULTILINE').length !== 1) throw new Error('W-CS1-Δ33: exactly one FL-MULTILINE');
+  { // W-CS1-Δ34: a null object at a declared path (NSC-GEN D22)
+    const X = nscInv('v041/jira-search-users.contract.json', 'inventory-v041-jira-search-users.jsonld');
+    src41(X, 'W-CS1-Δ34', 'nsc:gen:b1bfbe3941c010a4', '2e293e4eefe47712da536460c77947f88516b70f1a5a605cbd91084e54e726b2');
+    const nk = (xs) => xs.map((x) => x.key).join('|');
+    const flagsWant = [{ code: 'FL-NO-LABEL', key: 'ent:#/issues/[]' }, { code: 'FL-NO-LABEL', key: 'ent:user' }, { code: 'FL-NSC-FINDING', key: 'ent:#/issues/[]', nscCode: 'NSC-A05' }, { code: 'FL-OMITTED', key: null, omitted: ['#/issues/[]/fields/resolution', '#/startAt', '#/total'] }, { code: 'FL-OPAQUE-VALUE', key: 'att:#/issues/[]/fields/components', valueKind: 'object' }];
+    const ok = nk(X.inv.objectTypes) === 'ent:#/issues/[]|ent:user'
+      && X.inv.attributes.filter((a) => a.kind === 'reference').map((a) => a.key + '>' + a.target).join('|') === 'att:#/issues/[]/fields/assignee>ent:user'
+      && nk(X.inv.attributes.filter((a) => a.kind === 'attribute')) === 'att:#/issues/[]/key|att:#/issues/[]/fields/summary|att:#/issues/[]/fields/labels|att:#/issues/[]/fields/components|att:user/accountId'
+      && !X.inv.attributes.some((a) => a.kind === 'containment')
+      && X.inv.flags.length === flagsWant.length && flagsWant.every((w, i) => Object.keys(w).every((k) => JSON.stringify(X.inv.flags[i][k]) === JSON.stringify(w[k])))
+      && JSON.stringify(X.inv.flags) === JSON.stringify([...X.inv.flags].sort(flagOrder));
+    if (!ok) throw new Error('W-CS1-Δ34: ' + JSON.stringify({ objectTypes: nk(X.inv.objectTypes), attributes: X.inv.attributes.map((a) => a.kind + ' ' + a.key), flags: X.inv.flags }));
+  }
+  // W-CS7-Δ19, Δ20: reruns against W-CS7-Δ17's SDD: same contractId, another digest; every key unchanged, no flags
+  for (const [file, out, label] of [['v041/jira-users-shared-user.contract.json', 'rerun-plan-v041-jira-users-shared-user.jsonld', 'W-CS7-Δ19'], ['v041/jira-users.contract.json', 'rerun-plan-v041-jira-users.jsonld', 'W-CS7-Δ20']]) {
     const pl = JSON.parse(rr(file, out, jSdd));
     if (NINV[file].inv.source.contractId !== JU.inv.source.contractId || NINV[file].inv.source.contractSha256 === JU.inv.source.contractSha256) throw new Error(label + ': same contractId and another digest expected');
     if (pl.unchanged.join() !== allKeys || pl.changed.length || pl.added.length || pl.removed.length || pl.flags.length) throw new Error(label + ': ' + JSON.stringify(pl));
