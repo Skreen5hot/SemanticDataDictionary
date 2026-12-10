@@ -14,6 +14,9 @@
 // (attribute, node) pair counted once, and an entry without `attribute` read as before unless an entry with `attribute`
 // names its slot. Adds NSC-GEN v0.4's vendored Annex C contract jira-users.contract.json (hash-checked, never written),
 // four hand-written variants of it, and the witnesses W-CS1-Δ26–Δ30, W-CS7-Δ17 and Δ18. Every earlier file is unchanged.
+// The sum's range (registrar's review, 2026-12-10): taken entries are added in array order and one whose count would
+// carry its slot's sum past 9007199254740991 is ignored and listed, the sum unchanged; it still holds its pair. Adds
+// jira-users-multiline-limit.contract.json and the witness W-CS1-Δ31. Every earlier file is unchanged.
 //
 // prop-005 reference generator (spec v0.7, SDD v1.2): prop-003's generator, unchanged except (a) the R-S17 v0.7 carry
 // rule, written here again from the spec text (prop-005 section 2.1, R1-R4 and R6) without reference to src/core/carry.mjs,
@@ -208,10 +211,17 @@ function nscParse(bytesStr) {
           else ignored.push(`${base}/multiline/${i}`);
         });
         const sums = new Map(), pairs = new Set(); // one FL-MULTILINE per slot named by an entry with `attribute`
+        const LIMIT = 9007199254740991; // R-S30's range (registrar's review, 2026-12-10): 2^53 - 1, NSC's exact integers
         for (const [i, k, m] of explicit) {
+          if (!sums.has(k)) sums.set(k, 0); // the slot is named by a read entry with `attribute`
           const pair = JSON.stringify([m.attribute, m.node]);
           if (pairs.has(pair)) { ignored.push(`${base}/multiline/${i}`); continue; } // a repeated (attribute, node) pair
-          pairs.add(pair); sums.set(k, (sums.get(k) || 0) + m.count);
+          pairs.add(pair); // taken: it holds its pair even when the range rule lists it below
+          const sum = sums.get(k);
+          // taken entries added in array order; one whose count would carry the sum past LIMIT is ignored and listed,
+          // the sum left as it was. LIMIT - sum is exact (both are integers within 2^53 - 1), so no rounded sum is formed.
+          if (m.count > LIMIT - sum) { ignored.push(`${base}/multiline/${i}`); continue; }
+          sums.set(k, sum + m.count);
         }
         const firstLegacy = new Map();
         for (const [i, k, m] of legacy) {
@@ -779,6 +789,8 @@ if (V8) {
   ML('jira-users-multiline-legacy.contract.json', [{ node: AN, count: 3 }, { node: RN, count: 2 }, { node: SUM, count: 1 }, { node: SUM, count: 4 }]);
   ML('jira-users-multiline-invalid.contract.json', [{ node: SUM, attribute: 'att:user/nope', count: 2 }, { node: '#/issues/[]/fields/assignee', attribute: 'att:#/issues/[]/fields/assignee', count: 1 }, { node: AN, attribute: 42, count: 1 }, { node: AN, attribute: null, count: 1 }, { attribute: 'att:user/displayName', count: 2 }, { node: RN, attribute: 'att:user/displayName', count: 0 }, { node: '#/issues/[]/fields/reporter', attribute: 'ent:user', count: 1 }]);
   ML('jira-users-multiline-mixed.contract.json', [{ node: 'user/displayName', count: 9 }, { node: AN, attribute: 'att:user/displayName', count: 3 }, { node: AN, attribute: 'att:user/displayName', count: 4 }, { node: RN, attribute: 'att:user/displayName', count: 2 }, { node: SUM, count: 1 }, { node: '#/issues/[]/fields/assignee/accountId', attribute: 'att:user/accountId', count: 1 }]);
+  const LIM31 = ML('jira-users-multiline-limit.contract.json', [{ node: AN, attribute: 'att:user/displayName', count: 9007199254740990 }, { node: RN, attribute: 'att:user/displayName', count: 2 }, { node: RN, attribute: 'att:user/displayName', count: 1 }, { node: '#/issues/[]/fields/creator/displayName', attribute: 'att:user/displayName', count: 1 }]);
+  if (!LIM31.includes('"count": 9007199254740990')) throw new Error('jira-users-multiline-limit: the count is not written exactly');
   // W-CS1-Δ26: the base
   const JU = nscInv('jira-users.contract.json', 'inventory-jira-users.jsonld');
   {
@@ -813,6 +825,9 @@ if (V8) {
   sameSlots(ML29, 'W-CS1-Δ29'); wantFlags(ML29, [IGN(0, 1, 2, 3, 4, 5, 6)], 'W-CS1-Δ29');
   const ML30 = nscInv('jira-users-multiline-mixed.contract.json', 'inventory-jira-users-multiline-mixed.jsonld'); // W-CS1-Δ30
   sameSlots(ML30, 'W-CS1-Δ30'); wantFlags(ML30, [MLF('att:#/issues/[]/fields/summary', 1), MLF('att:user/accountId', 1), MLF('att:user/displayName', 5), IGN(0, 2)], 'W-CS1-Δ30');
+  const ML31 = nscInv('jira-users-multiline-limit.contract.json', 'inventory-jira-users-multiline-limit.jsonld'); // W-CS1-Δ31
+  sameSlots(ML31, 'W-CS1-Δ31'); wantFlags(ML31, [MLF('att:user/displayName', 9007199254740991), IGN(1, 2)], 'W-CS1-Δ31');
+  if (!ML31.s.includes('"count": 9007199254740991') || ML31.s.includes('9007199254740992')) throw new Error('W-CS1-Δ31: the sum is not exact');
   // W-CS7-Δ17, Δ18: every slot of W-CS1-Δ26's contract accepted, then reruns on the multi-line variants
   const JU_MAP = {
     'ent:#/issues/[]': { recordClass: 'cco:ont00000853', referentClass: 'cco:ont00000228', rationale: 'Each issue is a descriptive record about a planned act, the work it tracks.' },

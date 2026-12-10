@@ -447,6 +447,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/nsc/jira-search.contract.json` | 8 | `e00d935671ea99fcf343fae3a08debcbd83fb5e6e58a04e5b6775ffa7b0009fc` | SDD §11, W-CS1-Δ14 |
 | `fixtures/nsc/jira-users-multiline-invalid.contract.json` | 8 | `21e66c43f1648cf40dadbaff937d7109eb808d1bf8812ebe792e3f7928a908c0` | W-CS1-Δ29, W-CS7-Δ18 |
 | `fixtures/nsc/jira-users-multiline-legacy.contract.json` | 8 | `57c84fcc6411a1a2ecfed60f40b4b7c492a0a152b15fb0131d36ea8fb112a9c8` | W-CS1-Δ28 |
+| `fixtures/nsc/jira-users-multiline-limit.contract.json` | 8 | `0ebae5ca8ad2eec891fbe532cb5579574ffed86f3556ecd46012b340f98884c7` | W-CS1-Δ31 |
 | `fixtures/nsc/jira-users-multiline-mixed.contract.json` | 8 | `8303552b3b9dd14d23b3a7a6edd0de2d229febb7abc58a19b1cb51955a125b15` | W-CS1-Δ30 |
 | `fixtures/nsc/jira-users-multiline.contract.json` | 8 | `c4eb54247120fe15d388b69d6f392e5c6b7f967677402381417c92f9bae65139` | W-CS1-Δ27, W-CS7-Δ17 |
 | `fixtures/nsc/jira-users.contract.json` | 8 | `37914f6c05ffa43f8e9b7bd2c0afe9153d4925ae13ba11a25fe0568cb2998ac7` | SDD §3, SDD §11, W-CS1-Δ26 |
@@ -525,6 +526,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/nsc/inventory-jira-search.jsonld` | 8 | `1588c0f81e4846ce2e54a6a064e84008ab371350c665f1c6a058d0a27bd7302b` | W-CS1-Δ14 |
 | `fixtures/witnesses/nsc/inventory-jira-users-multiline-invalid.jsonld` | 8 | `670e571c3e79b706d4b8a623dc30084ebc33da31b635f11626c09e95689ad87f` | W-CS1-Δ29 |
 | `fixtures/witnesses/nsc/inventory-jira-users-multiline-legacy.jsonld` | 8 | `afcd78e0aa24f2a2cade30fa4f53374847766d60a8aa239e60908c008409274a` | W-CS1-Δ28 |
+| `fixtures/witnesses/nsc/inventory-jira-users-multiline-limit.jsonld` | 8 | `40644f87448840e014bdc317f39ae4ea329c1b648b4235aa56ac98a8a73bf9cd` | W-CS1-Δ31 |
 | `fixtures/witnesses/nsc/inventory-jira-users-multiline-mixed.jsonld` | 8 | `f751e4cd94366701fb615f8141671b601ab3d21b8897240445a6a9c2e3c20461` | W-CS1-Δ30 |
 | `fixtures/witnesses/nsc/inventory-jira-users-multiline.jsonld` | 8 | `4942de355bae17539b063ac1d6c5b3f171679a8983658586d510ccb804af0d35` | W-CS1-Δ27 |
 | `fixtures/witnesses/nsc/inventory-jira-users.jsonld` | 8 | `c21612cb09d250e15d8c8133dd611f268e549ff594621b940a84760a0a615e6e` | W-CS1-Δ26 |
