@@ -1146,3 +1146,22 @@ judge 248/248, registry, citations, embedded digests, schemas, oracles and vendo
   count comes near it, but the number was silently wrong. *Disposition:* R-S30 states the sum's range (at most
   9007199254740991, the largest integer NSC admits exactly): an entry that would carry its slot's sum past it is
   ignored and listed, so a `count` shown is always exact. Boundary witness W-CS1-Δ31; V-S7 (e) draws such sums.
+- **The sum's range, built.** Spec and this correction `94f1ec5`. Reference generator `4457295`: the hand-written
+  `jira-users-multiline-limit.contract.json` (sha256 `0ebae5ca…84c7`, admitted by the vendored validator) and
+  W-CS1-Δ31's inventory (`40644f87…f9cd`), every earlier file byte-identical. Builder `2a6202b`: the reader adds an
+  entry only when `count ≤ 9007199254740991 − sum`, so no inexact sum is formed; four range cases and Δ31 in
+  `src/test`. Judge `da8def7`, reading neither `src/` nor the generator: an exact model, a check of every `count` in
+  the raw output bytes (BigInt, before parsing), Δ31, ten constructed range cases, two admission cases (counts
+  9007199254740992 and 9007199254740993 are refused, NSC-S00), and range blocks drawn in V-S7 (e). Black-box mutants
+  (floating-point sum; exact sum past the limit; a range-listed entry not holding its pair; nothing added after a
+  listed entry; the sum clamped, nothing listed) are each killed.
+- **Checks (local, at `da8def7`):** `run-witnesses` 251 pass, 0 fail; witness-check (94 files, 688 digests),
+  registry (289 rows), citations, oracles, vendor pins: ok; `src/test` witnesses 136/136, schemas pass, project mode
+  32/32, site 40/40; H-O1 32/32, H-O3 7/7; `os1_judge.py` 249 checks, 0 failed. V-S7 at full size, seed
+  `r-s30-range`: 200 contracts, no violation; 82 had a slot whose sum would pass the limit, 57 reached it exactly.
+  Not rerun since `11f9215`: V-S1 to V-S6, V-S8 and H-O2 (the change touches only the multi-line reader).
+- **Open, for the registrar (the judge's reading; older than the amendment).** R-S30 reads a `count` that is "an
+  integer ≥ 1" after JSON parsing. The validator admits number tokens that are not integers as written but parse to
+  one: `9007199254740991.4` reads as 9007199254740991, `1.0000000000000001` as 1 (while `4503599627370495.5` stays
+  fractional and is listed). For such a token the count shown is exact for the parsed value, not for the text. This
+  applies to entries with and without `attribute` alike. No check was added either way.
