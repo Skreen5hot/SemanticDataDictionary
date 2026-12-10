@@ -9,6 +9,12 @@
 // fixtures/witnesses/superseded/v7/ with its bytes at the v0.7 commit V7_COMMIT (read with git, so reruns are safe).
 // Usage: node gen.cjs <repoRoot> [--v7 | --v1]   (writes into <repoRoot>/fixtures/...)
 //
+// R-S30 amendment (2026-12-09, ADR-011): the multiline reader, written again from the amended spec text: an entry with
+// an own `attribute` is read by the slot it names (never by `node`), counts summed per slot with a repeated
+// (attribute, node) pair counted once, and an entry without `attribute` read as before unless an entry with `attribute`
+// names its slot. Adds NSC-GEN v0.4's vendored Annex C contract jira-users.contract.json (hash-checked, never written),
+// four hand-written variants of it, and the witnesses W-CS1-Δ26–Δ30, W-CS7-Δ17 and Δ18. Every earlier file is unchanged.
+//
 // prop-005 reference generator (spec v0.7, SDD v1.2): prop-003's generator, unchanged except (a) the R-S17 v0.7 carry
 // rule, written here again from the spec text (prop-005 section 2.1, R1-R4 and R6) without reference to src/core/carry.mjs,
 // used by C-S6's merge and C-S7's plan alike, and (b) the v0.7 witnesses W-CS7-Δ5 (a type's own item changes: its
@@ -189,13 +195,30 @@ function nscParse(bytesStr) {
     if (has(ext, 'multiline')) {
       if (!Array.isArray(ext.multiline)) ignored.push(base + '/multiline');
       else {
-        const seen = new Set(); const attrKeys = new Set(inv.attributes.filter((a) => a.kind === 'attribute').map((a) => a.key));
+        // R-S30 amended 2026-12-09 (ADR-011): an entry is read one of two ways, by whether it is an object with an own
+        // member `attribute` (whatever its value). With `attribute`: its slot is the one `attribute` names, never `node`.
+        const attrKeys = new Set(inv.attributes.filter((a) => a.kind === 'attribute').map((a) => a.key));
+        const goodNodeCount = (m) => typeof m.node === 'string' && Number.isInteger(m.count) && m.count >= 1;
+        const explicit = [], legacy = []; // read entries: [index, slot, entry]
         ext.multiline.forEach((m, i) => {
-          const ok = isObjV(m) && typeof m.node === 'string' && Number.isInteger(m.count) && m.count >= 1 && attrKeys.has(attIdOf(m.node));
-          if (!ok) { ignored.push(`${base}/multiline/${i}`); return; }
-          const k = attIdOf(m.node); if (seen.has(k)) return; seen.add(k);
-          flags.push({ code: 'FL-MULTILINE', key: k, count: m.count });
+          if (isObjV(m) && has(m, 'attribute')) {
+            if (typeof m.attribute === 'string' && attrKeys.has(m.attribute) && goodNodeCount(m)) explicit.push([i, m.attribute, m]);
+            else ignored.push(`${base}/multiline/${i}`);
+          } else if (isObjV(m) && goodNodeCount(m) && attrKeys.has(attIdOf(m.node))) legacy.push([i, attIdOf(m.node), m]);
+          else ignored.push(`${base}/multiline/${i}`);
         });
+        const sums = new Map(), pairs = new Set(); // one FL-MULTILINE per slot named by an entry with `attribute`
+        for (const [i, k, m] of explicit) {
+          const pair = JSON.stringify([m.attribute, m.node]);
+          if (pairs.has(pair)) { ignored.push(`${base}/multiline/${i}`); continue; } // a repeated (attribute, node) pair
+          pairs.add(pair); sums.set(k, (sums.get(k) || 0) + m.count);
+        }
+        const firstLegacy = new Map();
+        for (const [i, k, m] of legacy) {
+          if (sums.has(k)) ignored.push(`${base}/multiline/${i}`); // its slot is named by an entry with `attribute`
+          else if (!firstLegacy.has(k)) firstLegacy.set(k, m.count); // later ones: neither counted nor listed, as before
+        }
+        for (const [k, n] of [...sums, ...firstLegacy]) flags.push({ code: 'FL-MULTILINE', key: k, count: n });
       }
     }
     if (has(ext, 'sampling')) {
@@ -743,6 +766,77 @@ if (V8) {
   const wSdd = write(WN + 'sdd-two-entities.jsonld', accept(wsk, wskS, TWO.inv, TWO.s, TWO.b, DEC(wsk.slots.map((s) => s.key)), [{ reportS: wRep, paste: wPaste, promptText: wpr }]));
   const mv = JSON.parse(rr('two-entities-moved.contract.json', 'rerun-plan-moved.jsonld', wSdd));
   if (mv.changed.join() !== 'att:team/notes' || mv.unchanged.length !== 8) throw new Error('W-CS7-Δ10: ' + JSON.stringify(mv));
+
+  // ===== R-S30 amendment (2026-12-09, ADR-011): multi-line entries that name their attribute (W-CS1-Δ26–Δ30,
+  // W-CS7-Δ17, Δ18) =====
+  const JU_SHA = '37914f6c05ffa43f8e9b7bd2c0afe9153d4925ae13ba11a25fe0568cb2998ac7'; // cism2nsc 6293440, vendored as is
+  const juS = read(N + 'jira-users.contract.json'); const ju = JSON.parse(juS);
+  if (h(juS) !== JU_SHA) throw new Error('jira-users.contract.json: not the vendored bytes');
+  if (ser(ju) !== juS) throw new Error('jira-users.contract.json is not in R-S1 form; derived fixtures would differ in more than one factor');
+  const ML = (name, multiline) => { const x = clone(ju); x.extensions['nsc-gen:generation'].multiline = multiline; return contract(name, ser(redigest(x)), true); };
+  const AN = '#/issues/[]/fields/assignee/displayName', RN = '#/issues/[]/fields/reporter/displayName', SUM = '#/issues/[]/fields/summary';
+  ML('jira-users-multiline.contract.json', [{ node: AN, attribute: 'att:user/displayName', count: 3 }, { node: RN, attribute: 'att:user/displayName', count: 2 }]);
+  ML('jira-users-multiline-legacy.contract.json', [{ node: AN, count: 3 }, { node: RN, count: 2 }, { node: SUM, count: 1 }, { node: SUM, count: 4 }]);
+  ML('jira-users-multiline-invalid.contract.json', [{ node: SUM, attribute: 'att:user/nope', count: 2 }, { node: '#/issues/[]/fields/assignee', attribute: 'att:#/issues/[]/fields/assignee', count: 1 }, { node: AN, attribute: 42, count: 1 }, { node: AN, attribute: null, count: 1 }, { attribute: 'att:user/displayName', count: 2 }, { node: RN, attribute: 'att:user/displayName', count: 0 }, { node: '#/issues/[]/fields/reporter', attribute: 'ent:user', count: 1 }]);
+  ML('jira-users-multiline-mixed.contract.json', [{ node: 'user/displayName', count: 9 }, { node: AN, attribute: 'att:user/displayName', count: 3 }, { node: AN, attribute: 'att:user/displayName', count: 4 }, { node: RN, attribute: 'att:user/displayName', count: 2 }, { node: SUM, count: 1 }, { node: '#/issues/[]/fields/assignee/accountId', attribute: 'att:user/accountId', count: 1 }]);
+  // W-CS1-Δ26: the base
+  const JU = nscInv('jira-users.contract.json', 'inventory-jira-users.jsonld');
+  {
+    const s = JU.inv.source, nk = (xs) => xs.map((x) => x.key).join('|');
+    const flagsWant = [{ code: 'FL-NO-LABEL', key: 'ent:#/issues/[]' }, { code: 'FL-NO-LABEL', key: 'ent:user' }, { code: 'FL-NSC-FINDING', key: 'ent:#/issues/[]', nscCode: 'NSC-A05' }, { code: 'FL-OMITTED', key: null, omitted: ['#/startAt', '#/total'] }];
+    const ok = s.readiness === 'ready' && s.contractId === 'nsc:gen:2b22a7edca2c6535' && s.contractSha256 === '22f48dc5173836951525a612c0d0319a09881e410093c3324822e8bdee8095c6' && s.contractSha256 === ju.provenance.contractSha256 && s.generatorVersion === 'nsc-gen/1.1.0'
+      && nk(JU.inv.objectTypes) === 'ent:#/issues/[]|ent:user'
+      && JU.inv.objectTypes[1].collections.map((x) => x.id).join('|') === 'col:#/issues/[]/fields/assignee|col:#/issues/[]/fields/reporter'
+      && nk(JU.inv.attributes.filter((a) => a.kind === 'attribute')) === 'att:#/issues/[]/key|att:#/issues/[]/fields/summary|att:user/accountId|att:user/displayName|att:user/active'
+      && JU.inv.attributes.filter((a) => a.kind === 'reference').map((a) => a.key + '>' + a.target).join('|') === 'att:#/issues/[]/fields/assignee>ent:user|att:#/issues/[]/fields/reporter>ent:user'
+      && !JU.inv.attributes.some((a) => a.kind === 'containment')
+      && JU.inv.flags.length === flagsWant.length && flagsWant.every((w, i) => Object.keys(w).every((k) => JSON.stringify(JU.inv.flags[i][k]) === JSON.stringify(w[k])));
+    if (!ok) throw new Error('W-CS1-Δ26: ' + JSON.stringify({ source: s, flags: JU.inv.flags }));
+  }
+  const P0 = '/extensions/nsc-gen:generation/multiline/';
+  const sameSlots = (X, label) => { if (JSON.stringify(X.inv.objectTypes) !== JSON.stringify(JU.inv.objectTypes) || JSON.stringify(X.inv.attributes) !== JSON.stringify(JU.inv.attributes) || X.inv.source.readiness !== 'ready') throw new Error(label + ': slots or item hashes differ'); };
+  const wantFlags = (X, extra, label) => { const want = [...JU.inv.flags, ...extra].sort(flagOrder); if (JSON.stringify(X.inv.flags) !== JSON.stringify(want)) throw new Error(label + ': ' + JSON.stringify(X.inv.flags)); };
+  const MLF = (key, count) => ({ code: 'FL-MULTILINE', key, count });
+  const IGN = (...n) => ({ code: 'FL-EXTENSION-IGNORED', key: null, paths: n.map((i) => P0 + i).sort(strCmp) });
+  const jsk = skeleton(JU.inv, JU.s); const jskS = write(WN + 'skeleton-jira-users.jsonld', ser(jsk));
+  const jpr = write(WN + 'prompt-jira-users.txt', promptSet(jsk, jskS, JU.inv, 200000).prompts[0]);
+  const ML27 = nscInv('jira-users-multiline.contract.json', 'inventory-jira-users-multiline.jsonld'); // W-CS1-Δ27
+  sameSlots(ML27, 'W-CS1-Δ27'); wantFlags(ML27, [MLF('att:user/displayName', 5)], 'W-CS1-Δ27');
+  { // the flag is advisory: the skeleton equals but for inventorySha256, and the DATA lines are equal
+    const sk27 = skeleton(ML27.inv, ML27.s);
+    if (sk27.inventorySha256 === jsk.inventorySha256 || ser(Object.assign({}, sk27, { inventorySha256: jsk.inventorySha256 })) !== jskS) throw new Error('W-CS1-Δ27: skeleton');
+    if (promptData(promptSet(sk27, ser(sk27), ML27.inv, 200000).prompts[0]) !== promptData(jpr)) throw new Error('W-CS1-Δ27: DATA lines differ');
+  }
+  const ML28 = nscInv('jira-users-multiline-legacy.contract.json', 'inventory-jira-users-multiline-legacy.jsonld'); // W-CS1-Δ28
+  sameSlots(ML28, 'W-CS1-Δ28'); wantFlags(ML28, [MLF('att:#/issues/[]/fields/summary', 1), IGN(0, 1)], 'W-CS1-Δ28');
+  const ML29 = nscInv('jira-users-multiline-invalid.contract.json', 'inventory-jira-users-multiline-invalid.jsonld'); // W-CS1-Δ29
+  sameSlots(ML29, 'W-CS1-Δ29'); wantFlags(ML29, [IGN(0, 1, 2, 3, 4, 5, 6)], 'W-CS1-Δ29');
+  const ML30 = nscInv('jira-users-multiline-mixed.contract.json', 'inventory-jira-users-multiline-mixed.jsonld'); // W-CS1-Δ30
+  sameSlots(ML30, 'W-CS1-Δ30'); wantFlags(ML30, [MLF('att:#/issues/[]/fields/summary', 1), MLF('att:user/accountId', 1), MLF('att:user/displayName', 5), IGN(0, 2)], 'W-CS1-Δ30');
+  // W-CS7-Δ17, Δ18: every slot of W-CS1-Δ26's contract accepted, then reruns on the multi-line variants
+  const JU_MAP = {
+    'ent:#/issues/[]': { recordClass: 'cco:ont00000853', referentClass: 'cco:ont00000228', rationale: 'Each issue is a descriptive record about a planned act, the work it tracks.' },
+    'att:#/issues/[]/key': { iceClass: 'cco:ont00000649', rationale: 'The issue key identifies the issue without naming it.' },
+    'att:#/issues/[]/fields/summary': { iceClass: 'cco:ont00000853', rationale: 'The summary describes the work.' },
+    'att:#/issues/[]/fields/assignee': { relation: 'cco:ont00001833', rationale: 'The assignee is the agent of the planned work.' },
+    'att:#/issues/[]/fields/reporter': { relation: 'bfo:BFO_0000057', rationale: 'The reporter takes part in the work by reporting it.' },
+    'ent:user': { recordClass: 'cco:ont00000853', referentClass: 'cco:ont00001262', rationale: 'A record about a user, a person.' },
+    'att:user/accountId': { iceClass: 'cco:ont00000649', rationale: 'The account ID identifies the user without naming them.' },
+    'att:user/displayName': { iceClass: 'cco:ont00001014', rationale: "The user's proper name." },
+    'att:user/active': { iceClass: 'cco:ont00000853', rationale: 'Whether the account is active describes the user.' },
+  };
+  if (jsk.slots.map((s) => s.key).sort().join() !== Object.keys(JU_MAP).sort().join()) throw new Error('jira-users: slots ' + jsk.slots.map((s) => s.key));
+  const jPaste = write(WN + 'proposal-jira-users.txt', paste({ skeletonSha256: h(jskS), batch: '1/1', mappings: jsk.slots.map((s) => Object.assign({ key: s.key }, JU_MAP[s.key])) }, false));
+  const jRep = write(WN + 'check-report-jira-users.jsonld', reportOf(jskS, jpr, jPaste, check(jpr, jPaste)));
+  if (JSON.parse(jRep).status !== 'validated') throw new Error('jira-users check: ' + jRep);
+  const jSdd = write(WN + 'sdd-jira-users.jsonld', accept(jsk, jskS, JU.inv, JU.s, JU.b, DEC(jsk.slots.map((s) => s.key)), [{ reportS: jRep, paste: jPaste, promptText: jpr }]));
+  if (JSON.parse(jSdd).open.length || JSON.parse(jSdd).mappings.length !== jsk.slots.length) throw new Error('sdd-jira-users: not every slot accepted');
+  const allKeys = jsk.slots.map((s) => s.key).sort().join();
+  for (const [file, out, label] of [['jira-users-multiline.contract.json', 'rerun-plan-jira-users-multiline.jsonld', 'W-CS7-Δ17'], ['jira-users-multiline-invalid.contract.json', 'rerun-plan-jira-users-multiline-invalid.jsonld', 'W-CS7-Δ18']]) {
+    const pl = JSON.parse(rr(file, out, jSdd));
+    if (NINV[file].inv.source.contractId !== JU.inv.source.contractId || NINV[file].inv.source.contractSha256 === JU.inv.source.contractSha256) throw new Error(label + ': same contractId and another digest expected');
+    if (pl.unchanged.join() !== allKeys || pl.changed.length || pl.added.length || pl.removed.length || pl.flags.length) throw new Error(label + ': ' + JSON.stringify(pl));
+  }
 }
 
 for (const [r, hh, n] of written) console.log(r.replace(W, '').padEnd(46), hh.slice(0, 8), n);
