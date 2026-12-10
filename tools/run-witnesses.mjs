@@ -325,6 +325,74 @@ nscParse('W-CS1-Δ31', 'jira-users-multiline-limit.contract.json', 'inventory-ji
     deq(flagsOf(o, 'FL-MULTILINE'), [{ code: 'FL-MULTILINE', key: 'att:user/displayName', count: 9007199254740991 }], 'exactly one FL-MULTILINE, count 9007199254740991 (not 9007199254740992)'),
     deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [{ code: 'FL-EXTENSION-IGNORED', key: null, paths: [`${JU_EXT}/multiline/1`, `${JU_EXT}/multiline/2`] }], 'exactly one FL-EXTENSION-IGNORED, paths /multiline/1 and /2'));
 });
+// ---- Real output of built NSC-GEN v0.4.1 (registrar's direction, 2026-12-10): W-CS1-Δ32 to Δ34. The contracts under
+// fixtures/nsc/v041/ are kept as the build wrote them (none is edited), so the fixture checks are: the SHA-256 §11 records,
+// admitted by the vendored validator, the recorded provenance.contractSha256 = the validator's computedSha256, and the
+// judge's own R-S30 model (NSCSPEC.extensionFlags) giving exactly the extension flags the witness text states.
+const V041 = (f) => 'v041/' + f;
+const V041_SHA = { // §11, "Issued from real NSC-GEN v0.4.1 output"
+  'jira-users-multiline.contract.json': '1f651bf2893f38a42428f40d03490c7f6b7655a8167d394a23071f7f468b8d0e',
+  'jira-users.contract.json': 'cf7f04b084d6d0c2c1dfed7e018a694a1f8de2ff5d178367cdb99cb94100fe9b',
+  'jira-search-users.contract.json': 'a5aa41bc11ea5a00cb6a8330c7fab64ac334fa49284228c2465bc0fd3f4eebb0',
+  'jira-users-shared-user.contract.json': '5a5f6784abba36b869f93bdcf0728bde09bd9b8e1e9ed1bdd2669d6d3e5279d7',
+};
+function v041Fixture(file, cid, csha) {
+  const bytes = readFileSync(NSC(V041(file))), c = JSON.parse(bytes.toString('utf8')), rep = NSCSPEC.assess(bytes);
+  return all(deq(NSCSPEC.sha(bytes), V041_SHA[file], `fixture ${file}: SHA-256 (§11)`), deq(NSCSPEC.admitted(rep), true, `fixture ${file}: admitted by the vendored validator`),
+    deq([c.contractId, c.provenance.contractSha256, rep.computedSha256, c.provenance.generatorVersion], [cid, csha, csha, 'nsc-gen/1.2.0'], `fixture ${file}: contractId, recorded and computed contractSha256, generatorVersion`));
+}
+const v041Source = (o, cid, csha) => deq([o.source.readiness, o.source.contractId, o.source.contractSha256, o.source.generatorVersion], ['ready', cid, csha, 'nsc-gen/1.2.0'], 'readiness, source.contractId/contractSha256/generatorVersion');
+const v041Model = (file, want) => deq(NSCSPEC.extensionFlags(contract(V041(file))).filter((f) => f.code === 'FL-MULTILINE' || f.code === 'FL-EXTENSION-IGNORED'), [...want].sort(NSCSPEC.flagOrder), "judge's R-S30 model against the witness text");
+const mlEntries = (file) => contract(V041(file)).extensions['nsc-gen:generation'].multiline.map((e) => [e.node, e.attribute, e.count]);
+// W-CS1-Δ32's slots, read as the witness text can hold: the example's input is `jira-users-multiline.json`, which the contract
+// records as its artifact's `name` (source.artifacts) and C-S1 copies into each collection's `artifact`, so the slots equal
+// W-CS1-Δ26's but for that name (reported to the registrar as a discrepancy in the witness text); every itemSha256 equal
+// (R-S31 does not project the artifact).
+const sameSlotsAs26But = (o, artifactName) => {
+  const d = D26(), rename = (ts) => ts.map((t) => ({ ...t, collections: t.collections.map((c) => (c.artifact ? { ...c, artifact: { ...c.artifact, name: artifactName } } : c)) }));
+  return all(deq(contract(V041('jira-users-multiline.contract.json')).source.artifacts.map((a) => a.name), [artifactName], 'fixture: the artifact name the contract records'),
+    deq([...d.objectTypes, ...d.attributes].map((x) => [x.key, x.itemSha256]), [...o.objectTypes, ...o.attributes].map((x) => [x.key, x.itemSha256]), "every slot key and itemSha256 equal W-CS1-Δ26's"),
+    deq([o.objectTypes, o.attributes], [rename(d.objectTypes), d.attributes], "slots equal W-CS1-Δ26's but for the collections' artifact name"));
+};
+// W-CS1-Δ32: NSC-GEN's own v0.4.1 example. Its entries for the User's two paths (1 at the assignee's, 2 at the reporter's)
+// sum to 3; the summary's entry names the summary's slot.
+{
+  const f = 'jira-users-multiline.contract.json', cid = 'nsc:gen:a691113668898ac7', csha = 'e16bf529829e774db7f6a843a3f5ef96926a91fdeda104d943a5f236c0379130';
+  const want = [ML('att:#/issues/[]/fields/summary', 1), ML('att:user/displayName', 3)];
+  nscParse('W-CS1-Δ32', V041(f), 'inventory-v041-jira-users-multiline.jsonld', 0, (o) => all(v041Fixture(f, cid, csha),
+    deq(mlEntries(f).filter((e) => e[1] === 'att:user/displayName').map((e) => [e[0], e[2]]), [['#/issues/[]/fields/assignee/displayName', 1], ['#/issues/[]/fields/reporter/displayName', 2]], "fixture: the entries for the User's two paths"),
+    v041Model(f, want), v041Source(o, cid, csha), sameSlotsAs26But(o, 'jira-users-multiline.json'), flags26Plus(o, ...want),
+    deq(flagsOf(o, 'FL-MULTILINE'), [...want].sort(NSCSPEC.flagOrder), 'FL-MULTILINE summary 1 and user/displayName 3'),
+    deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [], 'no FL-EXTENSION-IGNORED')));
+}
+// W-CS1-Δ33: the shared User's names multi-line at both paths (the build writes 3 at the assignee's path and 2 at the
+// reporter's), in the next extract of Annex C's source: Annex C's contractId, one FL-MULTILINE with the sum 5.
+{
+  const f = 'jira-users-shared-user.contract.json', cid = 'nsc:gen:2b22a7edca2c6535', csha = 'f71907930eec3c988132fc05efe3ad93c92d8f3f98b6263c8569341fe9510f85';
+  const want = [ML('att:user/displayName', 5)];
+  nscParse('W-CS1-Δ33', V041(f), 'inventory-v041-jira-users-shared-user.jsonld', 0, (o) => {
+    const inBytes = readFileSync(NSC('v041/shared-user/jira-users.json')), input = JSON.parse(inBytes.toString('utf8'));
+    const names = (role) => input.issues.map((i) => i.fields[role]?.displayName);
+    return all(v041Fixture(f, cid, csha), deq(cid, contract(JU).contractId, "fixture: Annex C's contractId"),
+      deq(NSCSPEC.sha(inBytes), '5252b219dd9c29c1de20d54db9f12c8a01e2f1277c5552432e42b29aeb5374a2', 'fixture: SHA-256 of the hand-made input (§11)'),
+      deq(names('assignee'), ['Ana\nB', 'C\nD', 'C\nD'], 'fixture: assignee names (§11)'),
+      deq([names('reporter')[0], /[\r\n]/.test(names('reporter')[1] ?? ''), names('reporter')[2]], ['Ana\nB', true, 'plain'], 'fixture: reporter names (§11)'),
+      deq(mlEntries(f), [['#/issues/[]/fields/assignee/displayName', 'att:user/displayName', 3], ['#/issues/[]/fields/reporter/displayName', 'att:user/displayName', 2]], 'fixture: the build writes 3 at the assignee\'s path and 2 at the reporter\'s'),
+      v041Model(f, want), v041Source(o, cid, csha), sameSlotsAs26(o), flags26Plus(o, ...want),
+      deq(flagsOf(o, 'FL-MULTILINE'), [{ code: 'FL-MULTILINE', key: 'att:user/displayName', count: 5 }], 'exactly one FL-MULTILINE {code, key, count}'),
+      deq(flagsOf(o, 'FL-EXTENSION-IGNORED'), [], 'no FL-EXTENSION-IGNORED'));
+  });
+}
+// W-CS1-Δ34: a null object at a declared path (NSC-GEN D22): Annex B's input with the assignee declared as a User.
+{
+  const f = 'jira-search-users.contract.json', cid = 'nsc:gen:b1bfbe3941c010a4', csha = '2e293e4eefe47712da536460c77947f88516b70f1a5a605cbd91084e54e726b2';
+  nscParse('W-CS1-Δ34', V041(f), 'inventory-v041-jira-search-users.jsonld', 0, (o) => all(v041Fixture(f, cid, csha), v041Model(f, []), v041Source(o, cid, csha),
+    deq(o.objectTypes.map((t) => t.key), ['ent:#/issues/[]', 'ent:user'], 'objectTypes'),
+    deq(o.attributes.filter((a) => a.kind === 'reference').map((a) => [a.key, a.target]), [['att:#/issues/[]/fields/assignee', 'ent:user']], 'reference slot and target'),
+    deq(o.attributes.filter((a) => a.kind === 'attribute').map((a) => a.key), ['att:#/issues/[]/key', 'att:#/issues/[]/fields/summary', 'att:#/issues/[]/fields/labels', 'att:#/issues/[]/fields/components', 'att:user/accountId'], 'attribute slots'),
+    deq(o.flags.map((f) => [f.code, f.key, f.nscCode ?? f.omitted ?? f.valueKind ?? null]), [['FL-NO-LABEL', 'ent:#/issues/[]', null], ['FL-NO-LABEL', 'ent:user', null], ['FL-NSC-FINDING', 'ent:#/issues/[]', 'NSC-A05'],
+      ['FL-OMITTED', null, ['#/issues/[]/fields/resolution', '#/startAt', '#/total']], ['FL-OPAQUE-VALUE', 'att:#/issues/[]/fields/components', 'object']], 'flags exactly, in R-S19 order')));
+}
 const MAX = 9007199254740991; // 2^53 - 1, exact as a JS number
 // R-S30 (constructed, the judge's reading): each extension member is read only with its stated type. Each variant is
 // teams.contract.json with one change to extensions["nsc-gen:generation"] and no provenance.contractSha256 (optional,
@@ -1033,6 +1101,33 @@ for (const [id, ctF, planF, invF] of [['W-CS7-Δ17', 'jira-users-multiline.contr
   check(`static: ${id} nsc/${planF}`, () => nscPlan(planF, 'sdd-jira-users.jsonld', ctF, JU, shaOf(NW(invF)), (p, x) =>
     all(deq(x.changedByHash, [], 'item hashes changed by the multiline list (R-S31)'), allUnchanged(p), NSCSPEC.planMatches(p, NSCSPEC.expectedPlan(x.prev, contract(ctF))))));
 }
+// ---- Real output of built NSC-GEN v0.4.1 (2026-12-10): W-CS7-Δ19 (W-CS1-Δ33's contract, the next extract of Annex C's
+// source) and Δ20 (Annex C's contract as v0.4.1 writes it). Both against nsc/sdd-jira-users.jsonld: every key unchanged;
+// changed, added, removed and flags empty. Δ19's plan names W-CS1-Δ33's inventory; Δ20 names only the plan (as W-CS7-Δ8),
+// so its inventorySha256 is judged against `sdd parse` of the contract.
+// W-CS7-Δ20's one factor: only generatorVersion and provenance.contractSha256 differ from fixtures/nsc/jira-users.contract.json,
+// as parsed values (JCS) and as bytes (the two values put back give the base's bytes).
+const d20OneFactor = () => {
+  const base = contract(JU), c = contract(V041('jira-users.contract.json')), one = JSON.parse(JSON.stringify(c));
+  one.provenance.generatorVersion = base.provenance.generatorVersion; one.provenance.contractSha256 = base.provenance.contractSha256;
+  const text = swap(swap(rd(NSC(V041('jira-users.contract.json'))), `"generatorVersion": "${c.provenance.generatorVersion}"`, `"generatorVersion": "${base.provenance.generatorVersion}"`),
+    `"contractSha256": "${c.provenance.contractSha256}"`, `"contractSha256": "${base.provenance.contractSha256}"`);
+  return all(deq([base.provenance.generatorVersion, c.provenance.generatorVersion], ['nsc-gen/1.1.0', 'nsc-gen/1.2.0'], 'fixture: generatorVersion 1.1.0 → 1.2.0'),
+    c.provenance.contractSha256 !== base.provenance.contractSha256 ? true : 'fixture: provenance.contractSha256 unchanged',
+    deq(NSCSPEC.jcs(one), NSCSPEC.jcs(base), 'fixture: only generatorVersion and provenance.contractSha256 differ (parsed)'),
+    text === rd(NSC(JU)) ? true : 'fixture: only generatorVersion and provenance.contractSha256 differ (bytes)',
+    v041Fixture('jira-users.contract.json', base.contractId, c.provenance.contractSha256));
+};
+check('W-CS7-Δ19', () => all(juPlanFacts(V041('jira-users-shared-user.contract.json')),
+  nscRerun(V041('jira-users-shared-user.contract.json'), 'sdd-jira-users.jsonld', 'rerun-plan-v041-jira-users-shared-user.jsonld', 'inventory-v041-jira-users-shared-user.jsonld', allUnchanged)));
+check('static: W-CS7-Δ19 nsc/rerun-plan-v041-jira-users-shared-user.jsonld', () => nscPlan('rerun-plan-v041-jira-users-shared-user.jsonld', 'sdd-jira-users.jsonld', V041('jira-users-shared-user.contract.json'), JU,
+  shaOf(NW('inventory-v041-jira-users-shared-user.jsonld')), (p, x) => all(deq(x.changedByHash, [], 'item hashes changed by the next extract (R-S31)'), allUnchanged(p),
+    NSCSPEC.planMatches(p, NSCSPEC.expectedPlan(x.prev, contract(V041('jira-users-shared-user.contract.json')))))));
+check('W-CS7-Δ20', () => all(d20OneFactor(), juPlanFacts(V041('jira-users.contract.json')),
+  nscRerun(V041('jira-users.contract.json'), 'sdd-jira-users.jsonld', 'rerun-plan-v041-jira-users.jsonld', null, allUnchanged)));
+check('static: W-CS7-Δ20 nsc/rerun-plan-v041-jira-users.jsonld', () => nscPlan('rerun-plan-v041-jira-users.jsonld', 'sdd-jira-users.jsonld', V041('jira-users.contract.json'), JU,
+  parsedSha(V041('jira-users.contract.json')), (p, x) => all(deq(x.changedByHash, [], 'item hashes changed by the producer\'s version (R-S31)'), allUnchanged(p),
+    NSCSPEC.planMatches(p, NSCSPEC.expectedPlan(x.prev, contract(V041('jira-users.contract.json')))))));
 // The plan written against the SDD this run produced (W-JS5 end to end): the witness plan with previousSddSha256 = the
 // sha256 of that SDD (its acceptance.at is the act's, not the witness's).
 check('W-JS5 step 7 end-to-end (on the SDD C-S6 just wrote)', () => {
