@@ -993,7 +993,10 @@ witness('R-S30 amended: the flag is advisory: skeleton (but inventorySha256) and
 // The issued witnesses (§11): C-S1's inventories and C-S7's plans, compared byte for byte.
 for (const [id, contract, out] of [['W-CS1-Δ26', 'jira-users', 'inventory-jira-users'], ['W-CS1-Δ27', 'jira-users-multiline', 'inventory-jira-users-multiline'],
   ['W-CS1-Δ28', 'jira-users-multiline-legacy', 'inventory-jira-users-multiline-legacy'], ['W-CS1-Δ29', 'jira-users-multiline-invalid', 'inventory-jira-users-multiline-invalid'],
-  ['W-CS1-Δ30', 'jira-users-multiline-mixed', 'inventory-jira-users-multiline-mixed'], ['W-CS1-Δ31', 'jira-users-multiline-limit', 'inventory-jira-users-multiline-limit']]) {
+  ['W-CS1-Δ30', 'jira-users-multiline-mixed', 'inventory-jira-users-multiline-mixed'], ['W-CS1-Δ31', 'jira-users-multiline-limit', 'inventory-jira-users-multiline-limit'],
+  // Real output of built NSC-GEN v0.4.1 (effddf0), vendored under fixtures/nsc/v041/.
+  ['W-CS1-Δ32', 'v041/jira-users-multiline', 'inventory-v041-jira-users-multiline'], ['W-CS1-Δ33', 'v041/jira-users-shared-user', 'inventory-v041-jira-users-shared-user'],
+  ['W-CS1-Δ34', 'v041/jira-search-users', 'inventory-v041-jira-search-users']]) {
   witness(`${id} (R-S30 amended: ${out})`, () => {
     const r = sdd('parse', NSC(`${contract}.contract.json`));
     return all(expect(r.status === 0, `exit ${r.status} ${r.stderr}`), expect(same(r.stdout, read(W(`nsc/${out}.jsonld`))), 'bytes differ'));
@@ -1016,6 +1019,8 @@ witness('W-CS1-Δ27 chain: the skeleton equals W-CS1-Δ26\'s but for inventorySh
 });
 witness('W-CS7-Δ17 (multi-line entries added to the next extract: every key unchanged)', () => nscPlan(NSC('jira-users-multiline.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-jira-users-multiline.jsonld'));
 witness('W-CS7-Δ18 (multi-line entries SDD ignores: every key unchanged)', () => nscPlan(NSC('jira-users-multiline-invalid.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-jira-users-multiline-invalid.jsonld'));
+witness('W-CS7-Δ19 (built v0.4.1, the shared User multi-line at both paths: every key unchanged)', () => nscPlan(NSC('v041/jira-users-shared-user.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-v041-jira-users-shared-user.jsonld'));
+witness('W-CS7-Δ20 (built v0.4.1, the producer version alone: every key unchanged)', () => nscPlan(NSC('v041/jira-users.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-v041-jira-users.jsonld'));
 
 fs.rmSync(TMP, { recursive: true, force: true });
 let fails = 0;
