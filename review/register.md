@@ -1063,3 +1063,39 @@ verified source, with a downloadable HTML asset and its SHA-256, for the pilot.
   rerun has a defined baseline (a partial Baseline P and a fully accepted Baseline F, hashes recorded), and the changed
   extract must add or change a surviving item (a removal-only change cannot be saved, OS-11); RML's Python stand-in is
   stated, its contract compatibility unreviewed; the prompt disclosure lists R-S29's fields by slot kind.
+
+## R-S30 amended: multi-line entries name their attribute (2026-12-09, appended; sections above unamended)
+
+At the registrar's direction (ADR-011, 2026-12-09), after NSC-GEN agreed the field and the counting
+(`SDD-NSCGEN-2026-12-09-multiline-attribute`, `NSCGEN-SDD-2026-12-09-multiline-attribute-answer`). Branch
+`nsc-multiline-attribute`; not merged.
+
+- **Built NSC-GEN v0.4 checked first.** `Skreen5hot/cism2nsc` at `6293440` (`nsc-gen/1.1.0`), run on Annex C's input
+  (469 bytes, sha256 `2b22a7ed…18aa`) with `--entities test/fixtures/jira-users.entities.json --entity-name issue
+  --generated-at 2026-12-02T00:00:00Z`: its `--pretty` output is byte-identical to NSC-GEN's committed
+  `jira-users.contract.json` (sha256 `37914f6c…98ac7`; `contractId` `nsc:gen:2b22a7edca2c6535`, `contractSha256`
+  `22f48dc5…95c6`). SDD's reader as released in rc.1 gives the inventory reported to NSC-GEN, sha256 `c21612cb…5e6e`.
+  Its `multiline` list is empty, so this verifies declared-entity compatibility, not the new flags. *Observation:* the
+  CLI's compact output orders `identity`'s members differently; the Inventory keeps the order (R-S1), and R-S33
+  compares canonical forms, so nothing is flagged or reopened.
+- **Spec:** R-S30 amended (`a049b39`), with two clarifications from the judge's reading (`c2b49c2`): an entry with
+  `attribute` is read by it alone, its `node` checked only to be a string; pairs compare strings as written.
+  Witnesses W-CS1-Δ26 (the built v0.4 contract, vendored as the base) to Δ30, W-CS7-Δ17 and Δ18; V-S7 (e).
+- **Independent split.** Reference generator (`71e8eb7`): 17 files, every earlier fixture byte-identical, rerun
+  reproducible. Builder (`ec405c6`): `src/core/nsc.mjs` and 18 tests. Judge (`63336e7`): its model, the witness checks,
+  nine constructed extension cases and V-S7 (e); it read neither `src/` nor the generator. Black-box mutants of the
+  reader (fall back to `node`; the last count wins; a pair counted twice; a legacy entry counted beside explicit ones)
+  are each killed by the witnesses and by V-S7 (e).
+- **Finding outside the rule (`11f9215`).** `context/sdd-v2.jsonld` had no term for `collisionPolicy`, which every
+  `direct` identity carries (NSC-GEN writes one whenever a key is selected) and which R-S26 and R-S33 copy into the
+  Inventory and the SDD. The page and the schemas accept it, but a JSON-LD processor drops it. The term is added; the
+  change is additive. rc.1 publishes the context without it.
+- **Checks (local, at `11f9215`):** `run-witnesses` 238 pass, 0 fail; witness-check (93 files, 677 digests),
+  registry (287 rows), citations, oracles, vendor pins, term list: ok; `src/test` witnesses 131/131, schemas pass,
+  project mode 32/32, site 40/40; H-O1 32/32, H-O2 3/3, H-O3 7/7; `os1_judge.py` 248 checks, 0 failed. V-S1 to V-S8
+  at full size, seed `r-s30-full`: V-S1 439, V-S2 400, V-S3 200, V-S4 400, V-S5 200, V-S6 673, V-S7 200 (every (e)
+  entry class drawn), V-S8 200; no violation.
+- **Pending, by the registrar's direction:** final compatibility on built NSC-GEN v0.4.1's output (a declared User
+  whose names are multi-line at both paths: one FL-MULTILINE with `count` 5, every mapping carried); then review
+  before merge. rc.1 is kept; a new candidate follows merge and reference verification, recording the paired
+  NSC-GEN version and the asset's hash.
