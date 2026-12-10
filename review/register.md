@@ -1231,3 +1231,9 @@ registry, citation, digest and vendor-pin checks. Merged at `55ac58f`; its tree 
   `sdd-v2.0.0-rc.2.html`, sha256 `8f805ee9d5a8fd1c06206814f8a1908c31a41cb7c16b666c52f6e1928b56f836` (1,473,921
   bytes), rebuilt from `55ac58f` and byte-identical to the served page. **Paired producer:** NSC-GEN v0.4.1,
   `Skreen5hot/cism2nsc` at `effddf0`, `nsc-gen/1.2.0`. rc.1 is kept unchanged. v1.2.0 remains the current release.
+- **Registrar's rulings (2026-12-10):** the N-5 pilot runs on rc.2, with contracts from NSC-GEN v0.4.1. The registrar
+  confirmed release verification and operator acceptance at `55ac58f`, and that the rebuilt page, the downloaded
+  asset and the live page match the recorded hash, as does the served context. The published-page check stays
+  recorded as **skipped at `55ac58f`**; given byte identity and the earlier passing check, it does not block the
+  offline pilot. The release notes now say that aggregation preserves exact parsed integer counts, with the agreed
+  JSON-parsing limitation.

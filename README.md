@@ -9,7 +9,7 @@ by the registrar on 2026-12-05 (EPS milestone M3, [`validation/M3-validation.md`
 **Release candidate `v2.0.0-rc.2`** (service spec v0.8, operator spec v0.9; ADR-011,
 [prop-007](review/proposals/prop-007/prop-007.md)) reads the **Normalized Source Contract** (NSC) beside the Jira
 Assets schema, paired with the contract producer NSC-GEN v0.4.1. It passed the reference runs on 2026-12-10 (rc.1,
-2026-12-07, stays available) and is being piloted inside the enterprise
+2026-12-07, stays available) and is prepared for the enterprise pilot
 ([`project/PILOT-PLAN-v2.md`](project/PILOT-PLAN-v2.md)); its final acceptance follows the pilot. The `main` branch,
 and the online page, are v2.0, which this README describes. See [`project/PLAN.md`](project/PLAN.md).
 
