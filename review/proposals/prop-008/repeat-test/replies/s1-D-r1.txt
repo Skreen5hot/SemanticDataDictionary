@@ -1,0 +1,10 @@
+{"skeletonSha256": "464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d", "batch": "1/1", "things": [
+{"id": "t1", "class": "cco:ont00000300", "label": "a team", "evidence": ["ent:#", "att:#/Team%20ID", "att:#/Team%20Name"], "rationale": "Each row is about one team, which is a group of agents; the source does not say whether the members are only persons, so the group class is used."},
+{"id": "t2", "class": "bfo:BFO_0000031", "label": "the applications a team is responsible for", "evidence": ["att:#/App%20Codes"], "rationale": "The column holds codes for applications, which are software systems; the catalogue has no software class, so the top-level generically dependent continuant is used as a last resort. The missing evidence is a software or application class."},
+{"id": "t3", "class": "cco:ont00001017", "label": "the maintainer of a team's applications", "evidence": ["att:#/Maintainer"], "rationale": "The column names whoever maintains; it could be a person or an organization, so the agent class that covers both is used."}],
+"mappings": [
+{"key": "ent:#", "referent": "t1", "referentClass": "cco:ont00000300", "recordClass": "cco:ont00000853", "rationale": "Each row of teams.csv describes one team."},
+{"key": "att:#/Team%20ID", "about": "t1", "role": "designates", "iceClass": "cco:ont00000923", "rationale": "The integer identifies the team and is the provisional identity of the row."},
+{"key": "att:#/Team%20Name", "about": "t1", "role": "designates", "iceClass": "cco:ont00001014", "rationale": "The value is the name of the team."},
+{"key": "att:#/App%20Codes", "about": "t2", "role": "designates", "iceClass": "cco:ont00000077", "rationale": "The value holds codes that identify applications; several records could hold the same code because they point at the same application. Whether one cell holds one or many codes is not stated."},
+{"key": "att:#/Maintainer", "about": "t3", "role": "designates", "iceClass": "cco:ont00000003", "rationale": "The value names the maintainer, who is a separate agent that could appear in more than one record."}]}

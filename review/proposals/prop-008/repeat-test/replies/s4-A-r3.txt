@@ -1,0 +1,9 @@
+{"skeletonSha256": "7efcb535f936a6d27dbe0bb57c37e1eb2705f25d385871088517464a971df80b", "batch": "1/1", "mappings": [
+{"key": "ent:#/issues/[]", "recordClass": "cco:ont00000853", "referentClass": "cco:ont00000228", "rationale": "Each record is a descriptive information content entity (an issue ticket) about a unit of work to be done, which is best approximated as a planned act; a reviewer should confirm this."},
+{"key": "att:#/issues/[]/key", "iceClass": "cco:ont00000923", "rationale": "The issue key is an arbitrary identifier assigned to distinguish the issue and is not a name."},
+{"key": "att:#/issues/[]/fields/summary", "iceClass": "cco:ont00000853", "rationale": "The summary is a free-text description of what the issue concerns, which makes it a descriptive information content entity."},
+{"key": "att:#/issues/[]/fields/assignee/accountId", "iceClass": "cco:ont00000923", "rationale": "The account ID is an arbitrary system-assigned identifier for the assignee's user account."},
+{"key": "att:#/issues/[]/fields/assignee/displayName", "iceClass": "cco:ont00000003", "rationale": "The display name designates the assignee, but it may not be a legal or proper name, so a general designative name is used."},
+{"key": "att:#/issues/[]/fields/reporter/accountId", "iceClass": "cco:ont00000923", "rationale": "The account ID is an arbitrary system-assigned identifier for the reporter's user account."},
+{"key": "att:#/issues/[]/fields/reporter/displayName", "iceClass": "cco:ont00000003", "rationale": "The display name designates the reporter, but it may not be a legal or proper name, so a general designative name is used."},
+{"key": "att:#/issues/[]/fields/reporter/active", "iceClass": null, "rationale": "This is a boolean flag for whether the reporter's account is active, and no catalogue ICE class fits an account-status flag, so no specific classification is asserted."}]}

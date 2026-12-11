@@ -95,6 +95,8 @@ Run `node review/proposals/prop-008/repeat-test/score.mjs`. It prints one table,
 
 ## Run sheet and log
 
+**2026-12-11:** all 39 runs were performed by SDD at the registrar's direction, on Claude Sonnet 5.5, one fresh agent per run (see `RESULTS.md`). The sheet below is kept for runs on another model.
+
 | # | Prompt | Tier | Saved as | When, and the model shown |
 |---|---|---|---|---|
 | 1 | s1-A | 1 | s1-A-r1 | |

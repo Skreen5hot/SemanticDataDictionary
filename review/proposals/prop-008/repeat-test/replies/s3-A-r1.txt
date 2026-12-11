@@ -1,0 +1,15 @@
+{"skeletonSha256": "f1d4f72916b28010e78622f2397a92fa4540ef97ac1c358d75a0d620d067d15a", "batch": "1/1", "mappings": [
+{"key": "ent:#", "recordClass": "cco:ont00000853", "referentClass": "bfo:BFO_0000031", "rationale": "Each row is a descriptive record about one application, and software is best treated as a generically dependent continuant since the catalogue has no software class."},
+{"key": "att:#/App%20ID", "iceClass": "cco:ont00000923", "rationale": "The value is an identifier for the application that carries no name content, which is what an arbitrary identifier is."},
+{"key": "att:#/App%20Name", "iceClass": "cco:ont00000003", "rationale": "The value is the name that designates the application."},
+{"key": "att:#/Business%20Owner", "iceClass": null, "rationale": "The value names a person or organization other than the application, so no ICE class that describes the application is justified, and a name class here would be about the owner rather than the application."},
+{"key": "att:#/Technical%20Lead", "iceClass": null, "rationale": "The value names a person related to the application and not a property of it, so no specific class is asserted."},
+{"key": "att:#/Support%20Group", "iceClass": null, "rationale": "The value names a group that supports the application, and it is unclear whether it is a name, code or other label, so no specific class is asserted."},
+{"key": "att:#/Vendor", "iceClass": null, "rationale": "The value names a supplying organization, which is a different thing from the application, so no specific class is asserted."},
+{"key": "att:#/Hosting%20Site", "iceClass": null, "rationale": "The value names or labels a site where the application is hosted, and the catalogue has no class that fits whether it is a name or a code, so no specific class is asserted."},
+{"key": "att:#/Cost%20Center", "iceClass": null, "rationale": "The value refers to an accounting unit that may be a code or a name, and it is about that unit rather than the application, so no specific class is asserted."},
+{"key": "att:#/Criticality", "iceClass": "cco:ont00001010", "rationale": "The value is a ranked level of importance such as high or low, which is an ordinal measurement."},
+{"key": "att:#/Go-Live%20Date", "iceClass": "cco:ont00001340", "rationale": "The value is a calendar date on which the application went live."},
+{"key": "att:#/Last%20Reviewed", "iceClass": "cco:ont00001340", "rationale": "The value is a calendar date identifying when the application was last reviewed."},
+{"key": "att:#/Reviewed%20By", "iceClass": null, "rationale": "The value names the person or party who did the review, which is not a property of the application, so no specific class is asserted."},
+{"key": "att:#/Row%20Updated", "iceClass": "cco:ont00001340", "rationale": "The value is a calendar date for when the row itself was last changed."}]}

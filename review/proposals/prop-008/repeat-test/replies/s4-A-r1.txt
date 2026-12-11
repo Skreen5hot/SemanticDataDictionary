@@ -1,0 +1,9 @@
+{"skeletonSha256": "7efcb535f936a6d27dbe0bb57c37e1eb2705f25d385871088517464a971df80b", "batch": "1/1", "mappings": [
+{"key": "ent:#/issues/[]", "recordClass": "cco:ont00000853", "referentClass": "bfo:BFO_0000001", "rationale": "Each record is a descriptive information content entity about a tracked issue; the catalogue has no issue or work-item class, so the broad class entity is used rather than guessing a narrower one."},
+{"key": "att:#/issues/[]/key", "iceClass": "cco:ont00000649", "rationale": "The value is an identifier string that labels the issue but is not a name of it."},
+{"key": "att:#/issues/[]/fields/summary", "iceClass": "cco:ont00000853", "rationale": "The summary is free text that describes what the issue is about."},
+{"key": "att:#/issues/[]/fields/assignee/accountId", "iceClass": "cco:ont00000649", "rationale": "The value is an account identifier for the assignee, which is about a person and not the issue itself, and it is not a name."},
+{"key": "att:#/issues/[]/fields/assignee/displayName", "iceClass": "cco:ont00000003", "rationale": "The value is the name by which the assignee is designated; it is about a person, not the issue."},
+{"key": "att:#/issues/[]/fields/reporter/accountId", "iceClass": "cco:ont00000649", "rationale": "The value is an account identifier for the reporter, which is about a person and not the issue itself, and it is not a name."},
+{"key": "att:#/issues/[]/fields/reporter/displayName", "iceClass": "cco:ont00000003", "rationale": "The value is the name by which the reporter is designated; it is about a person, not the issue."},
+{"key": "att:#/issues/[]/fields/reporter/active", "iceClass": null, "rationale": "This boolean flags whether the reporter's account is active, and no catalogue class fits an account-status flag, so no specific classification is asserted."}]}
