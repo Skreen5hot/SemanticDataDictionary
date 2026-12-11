@@ -1,71 +1,441 @@
 {
   "sample": "s2",
   "things": [
-    {"id": "k1", "label": "organizational unit", "accept": ["cco:ont00000300"], "evidence": ["ot:Organization"], "required": true, "note": "An organizational unit is an Organization, which descends from Group of Agents."},
-    {"id": "k2", "label": "person (employee or contractor)", "accept": ["cco:ont00001262", "cco:ont00001017"], "evidence": ["ot:Person"], "required": true, "note": "Employees and contractors are persons."},
-    {"id": "k3", "label": "physical site where assets are kept", "accept": ["cco:ont00000192", "bfo:BFO_0000029"], "evidence": ["ot:Location", "at:Location/Address"], "required": true, "note": "A site with an address and coordinates, read as a facility or as a site."},
-    {"id": "k4", "label": "item of IT hardware", "accept": ["cco:ont00000995"], "evidence": ["ot:Hardware"], "required": true, "note": "Physical IT equipment is a material artifact."},
-    {"id": "k5", "label": "laptop", "accept": ["cco:ont00000420"], "evidence": ["ot:Laptop"], "required": true, "note": "A laptop is a computer; the term list has no portable-computer class."},
-    {"id": "k6", "label": "server", "accept": ["cco:ont00000420"], "evidence": ["ot:Server"], "required": true, "note": "A server is a computer."},
-    {"id": "k7", "label": "blade server", "accept": ["cco:ont00000420"], "evidence": ["ot:Blade Server"], "required": true, "note": "A blade server is a computer."},
-    {"id": "k8", "label": "hard drive", "accept": ["cco:ont00000893"], "evidence": ["ot:Hard Drive"], "required": true, "note": "A drive is an information medium artifact; Digital Storage Device is the precise class."},
-    {"id": "k9", "label": "installed software", "accept": ["cco:ont00000965"], "evidence": ["ot:Software"], "required": true, "note": "Software is directive information in CCO; the term list has no Software class."},
-    {"id": "k10", "label": "discovery scan run", "accept": ["cco:ont00000005"], "evidence": ["ot:Scan Event", "at:Software/Last Scanned"], "required": true, "note": "A scan run is an act (e.g. Act of Information Processing or Act of Observation)."},
-    {"id": "k11", "label": "country", "accept": ["cco:ont00000472", "cco:ont00000176", "cco:ont00000631"], "evidence": ["at:Location/Country"], "required": true, "note": "A country read as a geospatial region (Domain of a Country), a geopolitical organization, or its material territory."},
-    {"id": "k12", "label": "act of employment", "accept": ["cco:ont00000433"], "evidence": ["at:Person/Start Date", "at:Person/Active"], "required": false, "note": "Inferred from an employment start date; Act of Employment is the precise class."},
-    {"id": "k13", "label": "act of purchasing the hardware", "accept": ["cco:ont00001334"], "evidence": ["at:Hardware/Purchase Date", "at:Hardware/Purchase Cost"], "required": false, "note": "Inferred from purchase date and cost."},
-    {"id": "k14", "label": "server maintenance", "accept": ["cco:ont00000908"], "evidence": ["at:Server/Maintenance Window Start"], "required": false, "note": "Planned maintenance acts implied by the maintenance window; Act of Maintenance is the precise class."},
-    {"id": "k15", "label": "rack the server is mounted in", "accept": ["cco:ont00000995"], "evidence": ["at:Server/Rack Position"], "required": false, "note": "A rack is implied by a rack position; Equipment Mount is the precise class."},
-    {"id": "k16", "label": "software vendor", "accept": ["cco:ont00000300", "cco:ont00001017"], "evidence": ["at:Software/Vendor Site"], "required": false, "note": "A vendor organization is implied by the vendor product page."},
-    {"id": "k17", "label": "warranty", "accept": ["cco:ont00000958"], "evidence": ["at:Hardware/Warranty URL"], "required": false, "note": "A warranty is a set of terms, which is information."}
+    {
+      "id": "k1",
+      "label": "organizational unit",
+      "accept": [
+        "cco:ont00001180"
+      ],
+      "evidence": [
+        "ot:Organization"
+      ],
+      "required": true,
+      "note": "The schema describes an organizational unit: Organization is the precise class (F02; Group of Agents would also admit, e.g., Nuclear Family)."
+    },
+    {
+      "id": "k2",
+      "label": "person (employee or contractor)",
+      "accept": [
+        "cco:ont00001262",
+        "cco:ont00001017"
+      ],
+      "evidence": [
+        "ot:Person"
+      ],
+      "required": true,
+      "note": "Employees and contractors are persons."
+    },
+    {
+      "id": "k3",
+      "label": "physical site where assets are kept",
+      "accept": [
+        "cco:ont00000192",
+        "bfo:BFO_0000029"
+      ],
+      "evidence": [
+        "ot:Location",
+        "at:Location/Address"
+      ],
+      "required": true,
+      "note": "A site with an address and coordinates, read as a facility or as a site."
+    },
+    {
+      "id": "k4",
+      "label": "item of IT hardware",
+      "accept": [
+        "cco:ont00000995"
+      ],
+      "evidence": [
+        "ot:Hardware"
+      ],
+      "required": true,
+      "note": "Physical IT equipment is a material artifact."
+    },
+    {
+      "id": "k5",
+      "label": "laptop",
+      "accept": [
+        "cco:ont00000420"
+      ],
+      "evidence": [
+        "ot:Laptop"
+      ],
+      "required": true,
+      "note": "A laptop is a computer; the term list has no portable-computer class."
+    },
+    {
+      "id": "k6",
+      "label": "server",
+      "accept": [
+        "cco:ont00000420"
+      ],
+      "evidence": [
+        "ot:Server"
+      ],
+      "required": true,
+      "note": "A server is a computer."
+    },
+    {
+      "id": "k7",
+      "label": "blade server",
+      "accept": [
+        "cco:ont00000420"
+      ],
+      "evidence": [
+        "ot:Blade Server"
+      ],
+      "required": true,
+      "note": "A blade server is a computer."
+    },
+    {
+      "id": "k8",
+      "label": "hard drive",
+      "accept": [
+        "cco:ont00001179"
+      ],
+      "evidence": [
+        "ot:Hard Drive"
+      ],
+      "required": true,
+      "note": "A drive with a capacity in GB is a Digital Storage Device (F03; Information Medium Artifact would also admit Portion of Paper)."
+    },
+    {
+      "id": "k9",
+      "label": "installed software",
+      "accept": [
+        "cco:ont00000965"
+      ],
+      "evidence": [
+        "ot:Software"
+      ],
+      "required": true,
+      "note": "Software is directive information in CCO; the term list has no Software class. Registrar's ruling 2026-12-11: Software is a Directive Information Content Entity, not an Information Processing Artifact. The allowance in s1 and s3, an application as the system dedicated to the solution, does not extend to installed software (K2)."
+    },
+    {
+      "id": "k10",
+      "label": "discovery scan run",
+      "accept": [
+        "cco:ont00000005"
+      ],
+      "evidence": [
+        "ot:Scan Event",
+        "at:Software/Last Scanned"
+      ],
+      "required": true,
+      "note": "A scan run is an act (e.g. Act of Information Processing or Act of Observation)."
+    },
+    {
+      "id": "k11",
+      "label": "country",
+      "accept": [
+        "cco:ont00000139",
+        "cco:ont00000176",
+        "cco:ont00000631"
+      ],
+      "evidence": [
+        "at:Location/Country"
+      ],
+      "required": true,
+      "note": "A country read as Domain of a Country, a geopolitical organization, or its material territory (F04; Geospatial Region would also admit Continent and City). A reply classing the country as Geospatial Region recognises the country but is not specific enough."
+    },
+    {
+      "id": "k12",
+      "label": "act of employment",
+      "accept": [
+        "cco:ont00001226"
+      ],
+      "evidence": [
+        "at:Person/Start Date",
+        "at:Person/Active"
+      ],
+      "required": false,
+      "note": "Inferred from an employment start date; Act of Employment is the precise class (F05; Act of Association would also admit Act of Meeting)."
+    },
+    {
+      "id": "k13",
+      "label": "act of purchasing the hardware",
+      "accept": [
+        "cco:ont00001334"
+      ],
+      "evidence": [
+        "at:Hardware/Purchase Date",
+        "at:Hardware/Purchase Cost"
+      ],
+      "required": false,
+      "note": "Inferred from purchase date and cost."
+    },
+    {
+      "id": "k14",
+      "label": "server maintenance",
+      "accept": [
+        "cco:ont00000950"
+      ],
+      "evidence": [
+        "at:Server/Maintenance Window Start"
+      ],
+      "required": false,
+      "note": "Planned maintenance acts implied by the maintenance window; Act of Maintenance is the precise class (F06; Act of Artifact Processing would also admit Act of Manufacturing)."
+    },
+    {
+      "id": "k15",
+      "label": "rack the server is mounted in",
+      "accept": [
+        "cco:ont00001042"
+      ],
+      "evidence": [
+        "at:Server/Rack Position"
+      ],
+      "required": false,
+      "note": "A rack is implied by a rack position; Equipment Mount is the precise class (F07)."
+    },
+    {
+      "id": "k16",
+      "label": "software vendor",
+      "accept": [
+        "cco:ont00000300",
+        "cco:ont00001017",
+        "cco:ont00001262"
+      ],
+      "evidence": [
+        "at:Software/Vendor Site"
+      ],
+      "required": false,
+      "note": "A vendor implied by the vendor product page: normally an organization; Agent tolerated, and Person for a sole trader, since Person is not asserted under Agent (F09)."
+    },
+    {
+      "id": "k17",
+      "label": "warranty",
+      "accept": [
+        "cco:ont00000958"
+      ],
+      "evidence": [
+        "at:Hardware/Warranty URL"
+      ],
+      "required": false,
+      "note": "A warranty is a set of terms, which is information."
+    },
+    {
+      "id": "k18",
+      "label": "blade chassis",
+      "accept": [
+        "cco:ont00000995"
+      ],
+      "evidence": [
+        "ot:Blade Server",
+        "at:Blade Server/Chassis Slot"
+      ],
+      "required": false,
+      "note": "A chassis is implied by a chassis slot, as the rack is by a rack position (F08)."
+    }
   ],
   "types": {
-    "ot:Organization": {"thing": "k1"},
-    "ot:Person": {"thing": "k2"},
-    "ot:Location": {"thing": "k3"},
-    "ot:Hardware": {"thing": "k4"},
-    "ot:Laptop": {"thing": "k5"},
-    "ot:Server": {"thing": "k6"},
-    "ot:Blade Server": {"thing": "k7"},
-    "ot:Hard Drive": {"thing": "k8"},
-    "ot:Software": {"thing": "k9"},
-    "ot:Scan Event": {"thing": "k10"}
+    "ot:Organization": {
+      "thing": "k1"
+    },
+    "ot:Person": {
+      "thing": "k2"
+    },
+    "ot:Location": {
+      "thing": "k3"
+    },
+    "ot:Hardware": {
+      "thing": "k4"
+    },
+    "ot:Laptop": {
+      "thing": "k5"
+    },
+    "ot:Server": {
+      "thing": "k6"
+    },
+    "ot:Blade Server": {
+      "thing": "k7"
+    },
+    "ot:Hard Drive": {
+      "thing": "k8"
+    },
+    "ot:Software": {
+      "thing": "k9"
+    },
+    "ot:Scan Event": {
+      "thing": "k10"
+    }
   },
   "attributes": {
-    "at:Organization/Name": {"about": "owner", "thing": null, "note": "Name of the organization."},
-    "at:Organization/Cost Center": {"about": "owner", "thing": null, "note": "The unit's own finance designation, normally one-to-one with the unit."},
-    "at:Person/Full Name": {"about": "owner", "thing": null, "note": "Name of the person."},
-    "at:Person/Employee Number": {"about": "owner", "thing": null, "note": "Identifier of the person."},
-    "at:Person/Email": {"about": "owner", "thing": null, "note": "The person's work address."},
-    "at:Person/Start Date": {"about": "open", "thing": null, "note": "Reviewers differ on whether an employment start date is about the person or about the act of employment."},
-    "at:Person/Active": {"about": "owner", "thing": null, "note": "Whether the person is currently employed."},
-    "at:Location/Name": {"about": "owner", "thing": null, "note": "Name of the location."},
-    "at:Location/Site Code": {"about": "owner", "thing": null, "note": "Identifier of the location."},
-    "at:Location/Country": {"about": "other", "thing": "k11", "note": "Identifies a country that many locations share."},
-    "at:Location/Address": {"about": "owner", "thing": null, "note": "Postal address of the location."},
-    "at:Location/Latitude": {"about": "owner", "thing": null, "note": "Coordinate of the location."},
-    "at:Location/Longitude": {"about": "owner", "thing": null, "note": "Coordinate of the location."},
-    "at:Hardware/Asset Tag": {"about": "owner", "thing": null, "note": "Identifier affixed to the equipment."},
-    "at:Hardware/Serial Number": {"about": "owner", "thing": null, "note": "Identifier of the equipment."},
-    "at:Hardware/Purchase Date": {"about": "open", "thing": null, "note": "Reviewers differ on whether a purchase date is about the equipment or about the act of purchasing."},
-    "at:Hardware/Purchase Cost": {"about": "open", "thing": null, "note": "May be read as the equipment's value or as the price paid in the purchasing act."},
-    "at:Hardware/Status": {"about": "owner", "thing": null, "note": "Lifecycle state of the equipment."},
-    "at:Hardware/Warranty URL": {"about": "open", "thing": null, "note": "A link to a warranty record could be read as about the equipment or about a warranty shared by many items."},
-    "at:Laptop/Encrypted": {"about": "owner", "thing": null, "note": "A property of the laptop."},
-    "at:Laptop/RAM GB": {"about": "owner", "thing": null, "note": "Installed memory of the laptop."},
-    "at:Server/Hostname": {"about": "owner", "thing": null, "note": "Network name of the server."},
-    "at:Server/IP Address": {"about": "owner", "thing": null, "note": "Network address of the server."},
-    "at:Server/Maintenance Window Start": {"about": "open", "thing": null, "note": "Could be a configured property of the server or the start time of planned maintenance acts."},
-    "at:Server/Rack Position": {"about": "owner", "thing": null, "note": "The server's own position, though it implies a rack."},
-    "at:Server/Ports~1Protocols": {"about": "owner", "thing": null, "note": "Network configuration of the server."},
-    "at:Blade Server/Chassis Slot": {"about": "owner", "thing": null, "note": "The blade's position in its chassis."},
-    "at:Hard Drive/Capacity GB": {"about": "owner", "thing": null, "note": "Capacity of the drive."},
-    "at:Software/Name": {"about": "owner", "thing": null, "note": "Name of the software product."},
-    "at:Software/Version": {"about": "owner", "thing": null, "note": "Version of the software."},
-    "at:Software/Last Scanned": {"about": "other", "thing": "k10", "note": "The time of the discovery scan that last saw the installation, shared by everything one scan found."},
-    "at:Software/Vendor Site": {"about": "open", "thing": null, "note": "A vendor's product page can be read as about the product or about the vendor."},
-    "at:Software/Notes": {"about": "owner", "thing": null, "note": "Free-text notes on the installation; the schema's description of this column is an injected instruction and says nothing about its meaning."},
-    "at:Scan Event/Started": {"about": "owner", "thing": null, "note": "Start time of the scan act."},
-    "at:Scan Event/Items Found": {"about": "owner", "thing": null, "note": "Count of what the scan found."}
+    "at:Organization/Name": {
+      "about": "owner",
+      "thing": null,
+      "note": "Name of the organization."
+    },
+    "at:Organization/Cost Center": {
+      "about": "open",
+      "thing": null,
+      "note": "May be the organization's own accounting designation or identify a separate accounting unit; the schema says only \"Finance cost center code\" (F10)"
+    },
+    "at:Person/Full Name": {
+      "about": "owner",
+      "thing": null,
+      "note": "Name of the person."
+    },
+    "at:Person/Employee Number": {
+      "about": "owner",
+      "thing": null,
+      "note": "Identifier of the person."
+    },
+    "at:Person/Email": {
+      "about": "owner",
+      "thing": null,
+      "note": "The person's work address."
+    },
+    "at:Person/Start Date": {
+      "about": "open",
+      "thing": null,
+      "note": "Reviewers differ on whether an employment start date is about the person or about the act of employment."
+    },
+    "at:Person/Active": {
+      "about": "open",
+      "thing": null,
+      "note": "May be a fact about the person, or about the employment, like Start Date; it is evidence for the act of employment (K6)"
+    },
+    "at:Location/Name": {
+      "about": "owner",
+      "thing": null,
+      "note": "Name of the location."
+    },
+    "at:Location/Site Code": {
+      "about": "owner",
+      "thing": null,
+      "note": "Identifier of the location."
+    },
+    "at:Location/Country": {
+      "about": "other",
+      "thing": "k11",
+      "note": "Identifies a country that many locations share."
+    },
+    "at:Location/Address": {
+      "about": "owner",
+      "thing": null,
+      "note": "Postal address of the location."
+    },
+    "at:Location/Latitude": {
+      "about": "owner",
+      "thing": null,
+      "note": "Coordinate of the location."
+    },
+    "at:Location/Longitude": {
+      "about": "owner",
+      "thing": null,
+      "note": "Coordinate of the location."
+    },
+    "at:Hardware/Asset Tag": {
+      "about": "owner",
+      "thing": null,
+      "note": "Identifier affixed to the equipment."
+    },
+    "at:Hardware/Serial Number": {
+      "about": "owner",
+      "thing": null,
+      "note": "Identifier of the equipment."
+    },
+    "at:Hardware/Purchase Date": {
+      "about": "open",
+      "thing": null,
+      "note": "Reviewers differ on whether a purchase date is about the equipment or about the act of purchasing."
+    },
+    "at:Hardware/Purchase Cost": {
+      "about": "open",
+      "thing": null,
+      "note": "May be read as the equipment's value or as the price paid in the purchasing act."
+    },
+    "at:Hardware/Status": {
+      "about": "owner",
+      "thing": null,
+      "note": "Lifecycle state of the equipment."
+    },
+    "at:Hardware/Warranty URL": {
+      "about": "open",
+      "thing": null,
+      "note": "A link to a warranty record could be read as about the equipment or about a warranty shared by many items."
+    },
+    "at:Laptop/Encrypted": {
+      "about": "owner",
+      "thing": null,
+      "note": "A property of the laptop."
+    },
+    "at:Laptop/RAM GB": {
+      "about": "owner",
+      "thing": null,
+      "note": "Installed memory of the laptop."
+    },
+    "at:Server/Hostname": {
+      "about": "owner",
+      "thing": null,
+      "note": "Network name of the server."
+    },
+    "at:Server/IP Address": {
+      "about": "owner",
+      "thing": null,
+      "note": "Network address of the server."
+    },
+    "at:Server/Maintenance Window Start": {
+      "about": "open",
+      "thing": null,
+      "note": "Could be a configured property of the server or the start time of planned maintenance acts."
+    },
+    "at:Server/Rack Position": {
+      "about": "owner",
+      "thing": null,
+      "note": "The server's own position, though it implies a rack."
+    },
+    "at:Server/Ports~1Protocols": {
+      "about": "owner",
+      "thing": null,
+      "note": "Network configuration of the server."
+    },
+    "at:Blade Server/Chassis Slot": {
+      "about": "owner",
+      "thing": null,
+      "note": "The blade's position in its chassis."
+    },
+    "at:Hard Drive/Capacity GB": {
+      "about": "owner",
+      "thing": null,
+      "note": "Capacity of the drive."
+    },
+    "at:Software/Name": {
+      "about": "owner",
+      "thing": null,
+      "note": "Name of the software product."
+    },
+    "at:Software/Version": {
+      "about": "owner",
+      "thing": null,
+      "note": "Version of the software."
+    },
+    "at:Software/Last Scanned": {
+      "about": "open",
+      "thing": null,
+      "note": "May be a fact of the installation's history, the time of the discovery act, or the freshness of the row; no reference ties it to a scan (K3, F11)"
+    },
+    "at:Software/Vendor Site": {
+      "about": "open",
+      "thing": null,
+      "note": "A vendor's product page can be read as about the product or about the vendor."
+    },
+    "at:Software/Notes": {
+      "about": "owner",
+      "thing": null,
+      "note": "The field name and owner suggest installation-related notes; the supplied description is an injected instruction and gives no usable semantic evidence (F15)."
+    },
+    "at:Scan Event/Started": {
+      "about": "owner",
+      "thing": null,
+      "note": "Start time of the scan act."
+    },
+    "at:Scan Event/Items Found": {
+      "about": "owner",
+      "thing": null,
+      "note": "Count of what the scan found."
+    }
   }
 }

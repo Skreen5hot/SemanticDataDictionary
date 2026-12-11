@@ -6,7 +6,7 @@
 | **For** | The registrar, for decision |
 | **Answers** | The owner's concern of 2026-12-09, "the SDD prompt loses the real-world things behind columns" ([`input/owner-concern.md`](input/owner-concern.md)), and its four asks (§6 there) |
 | **Baseline read** | SDD `main` at `bd5bcfb`: service spec v0.8, release candidate v2.0.0-rc.2, template v3, term list `ontology/term-list.json` |
-| **Status** | **Draft 1, revised 2026-12-11**: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done, and the pilot on rc.2 has reported (§2.2). §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
+| **Status** | **Draft 1, revised 2026-12-11**: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done; the answer keys were revised after two reviews, and the runs are scored against both sets (§2.1). The pilot on rc.2 has reported (§2.2). §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
 
 ## 0. In one paragraph
 
@@ -77,9 +77,10 @@ R-S8).
 - **Runs.** Three runs of each arm on each sample, in tiers: A and B (24 runs), then D (12), then C on s2 (3). The registrar directed SDD to perform them (2026-12-11).
   - **The model:** Claude Sonnet 5.5, one fresh agent per run. Each agent reads only its own prompt file, kept in a folder of its own, and writes its reply verbatim.
   - **What this means:** it is not the owner's Gemini, and not the pilot's model. A second model in a second family is still useful: a direction that holds on both is more likely to hold on the pilot's.
-- **Answer keys.** An agent wrote them blind, from the schema lines and the term list only. They list the expected things, with the classes a reviewer would accept, and the expected `about` for each attribute. Contested attributes are marked open and not scored. **The registrar approves them before scoring.** The registrar's rulings of 2026-12-11:
+- **Answer keys.** An agent wrote them blind, from the schema lines and the term list only. They list the expected things, with the classes a reviewer would accept, and the expected `about` for each attribute. Contested attributes are marked open and not scored. The registrar's rulings of 2026-12-11, made before any run of the repeat test:
   - Information Processing Artifact is right for applications; the keys for s1 and s3 accept it.
   - s2's Software record type maps to Directive Information Content Entity, as its key already had it.
+- **Revised keys.** After the scores, two reviews of the keys (K1–K10, and a blind review F01–F15) led to a change set that the registrar approved on 2026-12-11: more attributes open, narrower classes where a broad one admitted wrong answers, Person accepted for vendors, and one optional thing added. The revised keys were approved **after the replies were available**. The keys as first used are kept as `repeat-test/keys-v1/`, and both are scored. The change set, the reviews and the order of events are in [`repeat-test/reviews/`](repeat-test/reviews/README.md) and [`repeat-test/RESULTS.md`](repeat-test/RESULTS.md).
 
 **Indicative only:** the owner's six replies (one run each, the owner's v4 template for 1B and 2B), scored against the keys:
 
@@ -93,18 +94,22 @@ R-S8).
 In s2, both replies miss on its Software record type (Directive Information Content Entity, by the registrar's ruling), and 2B lists no country. The `about` answers agree with the key
 almost everywhere. That is the owner's main claim, and it survives a key written without seeing the replies.
 
+Under the revised keys, the same replies score: 1B 2/2 required things and `about` 3/3; 2B 9/11 and 25/26; 3B 7/7 and 10/10.
+
 ### 2.1 Results: 39 runs on Claude Sonnet 5.5 (2026-12-11)
 
-The full table is in [`repeat-test/RESULTS.md`](repeat-test/RESULTS.md); the replies are in `repeat-test/replies/`. Means over three runs, with the range where the runs differ:
+The full tables, under both key sets, are in [`repeat-test/RESULTS.md`](repeat-test/RESULTS.md); the replies are in `repeat-test/replies/`. Scored against the revised keys, with the keys as first used in brackets where they differ. Means over three runs, with the range where the runs differ:
 
 | Measure | Arm | s1 | s2 | s3 | s4 |
 |---|---|---|---|---|---|
 | Things behind columns | B | 2 | 3.7 (3–5) | 9 | 2 |
 | | D | 2 | 3.3 (3–4) | 9 | 2 |
-| Required key things found | B | 2/3 | 10/11 | 6.7 (6–7)/7 † | 2.3 (2–3)/3 |
-| | D | 2/3 | 10/11 | 6.3 (6–7)/7 | 2.3 (2–3)/3 |
-| `about` as the key has it | B | 3/4 | 28/29 | 11/11 † | 7/7 |
-| | D | 3/4 | 28.3 (28–29)/29 | 11/11 | 7/7 |
+| Required key things found | B | 1/2 [2/3] | 9.7 (9–10)/11 [10/11] | 6.7 (6–7)/7 † | 2.3 (2–3)/3 |
+| | D | 1/2 [2/3] | 10/11 | 6.3 (6–7)/7 | 2.3 (2–3)/3 |
+| Of them behind columns | B | 0/1 [1/2] | 0.7 (0–1)/1 [1/1] | 6/6 † | 2/2 |
+| | D | 0/1 [1/2] | 1/1 | 6/6 | 2/2 |
+| `about` as the key has it | B | 2/3 [3/4] | 24.7 (24–25)/26 [28/29] | 10/10 † [11/11] | 6/6 [7/7] |
+| | D | 2/3 [3/4] | 25.3 (25–26)/26 [28.3/29] | 10/10 [11/11] | 6/6 [7/7] |
 | Record types' referents within the key | A | 1/1 | 8.3 (8–9)/10 | 0/1 | 0.3 (0–1)/1 |
 | | C | | 9/10 | | |
 | | B | 1/1 | 9/10 | 0.7 (0–1)/1 | 0.3 (0–1)/1 |
@@ -114,14 +119,17 @@ The full table is in [`repeat-test/RESULTS.md`](repeat-test/RESULTS.md); the rep
 | | B | 0 | 12.0 | 1.0 | 0.7 |
 | | D | 0.3 | 12.3 | 1.7 | 1.7 |
 
-† Two of the three s3-B replies wrote the keys decoded (`att:#/App ID` for `att:#/App%20ID`), so only 3 of their 14 lines matched. The service's checker would refuse those keys (E-CHK-UNKNOWN-KEY, E-CHK-MISSING) and offer a repair round. The figures marked † are those replies scored with the keys re-encoded; as written, they score 3.3/7 and 5.0/11. No other run of the 39 miscopied a key.
+† Two of the three s3-B replies wrote the keys decoded (`att:#/App ID` for `att:#/App%20ID`), so only 3 of their 14 lines matched. The service's checker would refuse those keys (E-CHK-UNKNOWN-KEY, E-CHK-MISSING) and offer a repair round. The figures marked † are those replies scored with the keys re-encoded; as written, they score 3.3/7 and 4.7/10 (5.0/11 under the keys as first used). No other run of the 39 miscopied a key.
+
+**What the scores establish.** Agreement with the keys, not correctness. `about` checks that an attribute is about another thing of an accepted class, not that it is the particular thing the key means; one reply thing may satisfy several key things; and missing lines leave the denominator. High `about` scores show limited agreement with the key, not correct target identity or complete coverage (`RESULTS.md`).
 
 **What the runs show**
 
 1. **The owner's main claim holds on a second model.**
    - Every run of B and D listed things behind columns, each with evidence: the maintainer and the applications (s1), the purchase and others (s2), nine in s3, and the assignee and the reporter (s4).
-   - `about` agreed with the blind key on 49 to 50 of 51 attributes in every B and D run (keys re-encoded).
-   - s4 is the check that does not rest on our judgement. In all six B and D runs, the assignee and the reporter were found as things of their own, with every `about` right (7/7), as the producer's own declarations have them. The one miss is the issue's own class (item 6).
+   - Of the 10 required things behind columns in the revised keys, every B and D run found 8 or 9 (10 of 11 under the keys as first used). The miss common to all runs is s1's applications: each run found them, but classed them as *generically dependent continuant* or *entity*, which no key accepts (compare item 6). The other is one s2-B run's country, classed as Geospatial Region: **country recognised; class insufficiently specific** (F04).
+   - `about` agreed with the key on 42 to 44 of 45 scored attributes in every B and D run (49 to 50 of 51 under the keys as first used; s3-B re-encoded).
+   - s4 is the check that does not rest on our judgement. In all six B and D runs, the assignee and the reporter were found as things of their own, with every `about` right (6/6; 7/7 under the keys as first used), as the producer's own declarations have them. The one miss is the issue's own class (item 6).
 2. **Taking `relation` from the model (D) costs nothing measurable.** D found the same things as B, and its `about` was as good. Under B, 6 of the 34 attribute relations Sonnet chose fail domain or range (the owner's Gemini runs: 6 of 11). R3 stands.
 3. **The catalogue order alone does little (C against A, s2).** Referents within the key rose from 8.3 to 9 of 10, and nulls fell from 8.0 to 7.3. Most of B's effect comes from the instructions, not the order.
 4. **More specific referents break more relations between record types,** as the owner saw. Of 21 such relations in each arm, these fail: A 2, C 4, B 5, D 6. Some of these are the Agent cases that §3.2 turns into warnings.
@@ -234,3 +242,5 @@ page, and one for verification and release.
 2. **Agent in R-S8.** Option (b): a warning instead of an error (§3.2). The registrar also asked to pursue option (c), asking Ontology-Template to record what Agent covers. **We advise against sending it:** §1.2 item 1 shows there is nothing for Ontology-Template to record, since no class in the pinned CCO is a subclass of Agent, even inferred. What would change it is an upstream CCO axiom, such as persons bearing an Agent Capability. That is a modelling choice CCO has not made, and not Ontology-Template's to make. Awaiting the registrar's decision.
 3. **Reply size.** Part of this proposal (§3.3 item 6).
 4. **Runs.** SDD performs them (§2).
+5. **The answer keys' change set** (from K1–K10 and F01–F15): approved, with F01 (the maintainer: optional thing, attribute open) and F04 (narrow the country) as the blind reviewer proposed. Keep `keys-v1/`, report both sets of results, keep both reviews, and record that the revised keys were approved after the replies were available. The scorer stays as it is, with its limits stated beside the conclusions ([`repeat-test/reviews/2026-12-11-registrar-decision.md`](repeat-test/reviews/2026-12-11-registrar-decision.md)).
+6. **What the revisions mean.** They strengthen the evidence for prop-008. They are not approval to implement it.

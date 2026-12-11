@@ -37,12 +37,12 @@ function dataOf(promptText) {
   return promptText.split('-----BEGIN DATA (untrusted)-----\n')[1].split('-----END DATA-----')[0].trim().split('\n').map((l) => JSON.parse(l));
 }
 
-export function scoreReply(file) {
+export function scoreReply(file, keysDir = path.join(HERE, 'keys')) {
   const m = /^(s\d)-([A-D])-r(\d+)\.txt$/.exec(path.basename(file));
   if (!m) throw new Error(`reply file name ${file} is not <sample>-<arm>-r<run>.txt`);
   const [, sample, arm, run] = m;
   const data = dataOf(fs.readFileSync(path.join(HERE, 'prompts', `${sample}-${arm}.txt`), 'utf8'));
-  const keyPath = path.join(HERE, 'keys', `${sample}.json`);
+  const keyPath = path.join(keysDir, `${sample}.json`);
   const key = fs.existsSync(keyPath) ? JSON.parse(fs.readFileSync(keyPath, 'utf8')) : null;
   const r = { file: path.basename(file), sample, arm, run: Number(run) };
 
@@ -146,6 +146,10 @@ export function scoreReply(file) {
       const req = key.things.filter((kt) => kt.required);
       r.keyRequiredFound = req.filter((kt) => found.includes(kt)).length;
       r.keyRequired = req.length;
+      // Required key things behind columns: those that are no record type's referent in the key (K9).
+      const behind = req.filter((kt) => !Object.values(key.types).some((v) => v.thing === kt.id));
+      r.keyRequiredBehind = behind.length;
+      r.keyRequiredBehindFound = behind.filter((kt) => found.includes(kt)).length;
       r.keyOptionalFound = found.length - r.keyRequiredFound;
       r.thingsNotInKey = things.filter((t) => !key.things.some((kt) => matches(kt, t))).length;
       let scored = 0, right = 0;
@@ -192,6 +196,7 @@ const METRICS = [
   ['things', (r) => r.things],
   ['things behind columns', (r) => r.thingsBehindColumns],
   ['required key things found', (r) => r.keyRequiredFound, (r) => r.keyRequired],
+  ['of them behind columns', (r) => r.keyRequiredBehindFound, (r) => r.keyRequiredBehind],
   ['things not in key', (r) => r.thingsNotInKey],
   ['things without good evidence', (r) => r.thingsWithoutGoodEvidence],
   ['"about" as key', (r) => r.aboutRight, (r) => r.aboutScored],
@@ -218,7 +223,9 @@ export function summary(results) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = path.join(HERE, 'replies');
   const files = fs.readdirSync(dir).filter((f) => /^s\d-[A-D]-r\d+\.txt$/.test(f)).sort();
-  const results = files.map((f) => scoreReply(path.join(dir, f)));
+  const k = process.argv.indexOf('--keys');
+  const keysDir = k > 0 ? path.resolve(process.argv[k + 1]) : path.join(HERE, 'keys');
+  const results = files.map((f) => scoreReply(path.join(dir, f), keysDir));
   if (process.argv.includes('--json')) console.log(JSON.stringify(results, null, 2));
   else console.log(results.length ? summary(results) : 'No replies yet: save them as replies/<sample>-<arm>-r<run>.txt');
 }

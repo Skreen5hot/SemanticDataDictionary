@@ -38,8 +38,8 @@
       "evidence": [
         "att:#/Maintainer"
       ],
-      "required": true,
-      "note": "The value names an agent that may be a person or a group; Person and Group of Agents are listed because neither is asserted under Agent in the term list."
+      "required": false,
+      "note": "The value names an agent that may be a person or a group; Person and Group of Agents are listed because neither is asserted under Agent in the term list. Optional: the input does not establish that the maintainer differs from the team, which may maintain its own assets (F01, registrar 2026-12-11)."
     }
   ],
   "types": {
@@ -64,9 +64,9 @@
       "note": "Codes identify applications; two teams holding the same code point at the same application."
     },
     "att:#/Maintainer": {
-      "about": "other",
-      "thing": "k3",
-      "note": "Names an agent distinct from the team, whether it maintains the team's assets or the record."
+      "about": "open",
+      "thing": null,
+      "note": "Names a maintaining agent, which may be the team itself or another agent; the input does not say which (F01)"
     }
   }
 }

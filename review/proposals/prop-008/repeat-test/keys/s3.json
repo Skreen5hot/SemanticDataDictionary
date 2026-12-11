@@ -27,7 +27,7 @@
         "att:#/Business%20Owner"
       ],
       "required": true,
-      "note": "A business owner may be a named person or a business unit; Person and Group of Agents are listed because neither is asserted under Agent."
+      "note": "A business owner may be a named person or a business unit; Person and Group of Agents are listed because neither is asserted under Agent. One reply thing may satisfy this and k3 and k7, when the reply reads them as one kind in several roles; the scorer allows it, so counts of things are not compared between replies (K8)."
     },
     {
       "id": "k3",
@@ -40,7 +40,7 @@
         "att:#/Technical%20Lead"
       ],
       "required": true,
-      "note": "A lead is a person."
+      "note": "A lead is a person. One reply thing may satisfy this and k2 and k7, when the reply reads them as one kind in several roles; the scorer allows it, so counts of things are not compared between replies (K8)."
     },
     {
       "id": "k4",
@@ -59,13 +59,14 @@
       "label": "vendor",
       "accept": [
         "cco:ont00000300",
-        "cco:ont00001017"
+        "cco:ont00001017",
+        "cco:ont00001262"
       ],
       "evidence": [
         "att:#/Vendor"
       ],
       "required": true,
-      "note": "A vendor is normally an organization, Agent tolerated for a sole supplier."
+      "note": "A vendor is normally an organization; Agent tolerated, and Person for a sole supplier, since Person is not asserted under Agent (F12)."
     },
     {
       "id": "k6",
@@ -91,7 +92,7 @@
         "att:#/Reviewed%20By"
       ],
       "required": true,
-      "note": "The agent who carried out the review, normally a person."
+      "note": "The agent who carried out the review, normally a person. One reply thing may satisfy this and k2 and k3, when the reply reads them as one kind in several roles; the scorer allows it, so counts of things are not compared between replies (K8)."
     },
     {
       "id": "k8",
@@ -173,9 +174,9 @@
       "note": "Names a place shared by every application hosted there."
     },
     "att:#/Cost%20Center": {
-      "about": "other",
-      "thing": "k8",
-      "note": "Identifies the unit charged; many applications share one cost center."
+      "about": "open",
+      "thing": null,
+      "note": "May identify a separate unit charged (k8) or be an accounting code of the application; k8 is optional, so the attribute is not scored (K1, F13)"
     },
     "att:#/Criticality": {
       "about": "owner",

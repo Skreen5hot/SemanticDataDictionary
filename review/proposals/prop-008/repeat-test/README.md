@@ -63,7 +63,7 @@ To rebuild every prompt, run `node review/proposals/prop-008/repeat-test/build.m
 
 ## Scoring
 
-Run `node review/proposals/prop-008/repeat-test/score.mjs`. It prints one table, with one column for each sample and arm (mean, with the range across runs). `--json` prints each reply's detail.
+Run `node review/proposals/prop-008/repeat-test/score.mjs`. It prints one table, with one column for each sample and arm (mean, with the range across runs). `--json` prints each reply's detail. `--keys keys-v1` scores against the keys as first used.
 
 **What it measures:**
 - **Checks the service already makes:**
@@ -75,7 +75,7 @@ Run `node review/proposals/prop-008/repeat-test/score.mjs`. It prints one table,
 - **Things:** how many, how many sit behind columns, whether each has evidence, and whether its class is top-level or information.
 - **Against the answer key** (`keys/<sample>.json`):
   - whether each record type's referent class falls within the key's accepted classes;
-  - how many of the key's required things were found;
+  - how many of the key's required things were found, and how many of those sit behind columns rather than being a record type's referent;
   - how many things the key does not list;
   - whether each attribute's `about` matches the key: the owner's referent, another thing (within its accepted classes), the record itself, or open (not scored).
 - **Relations:**
@@ -84,14 +84,16 @@ Run `node review/proposals/prop-008/repeat-test/score.mjs`. It prints one table,
 
 **The answer keys:**
 - An agent wrote them blind: it saw the schema lines and the term list, never a reply.
-- The registrar approves them before any reply is scored.
+- The registrar ruled on two points in them before any reply of the repeat test existed. Approval of the keys came later.
+- After the scores, two reviews led to a revised set, which the registrar approved on 2026-12-11, after the replies were available. `keys/` holds the revised keys and `keys-v1/` the keys as first used. Both are scored in [`RESULTS.md`](RESULTS.md), with the order of events; the reviews are in [`reviews/`](reviews/).
 - A thing the key does not list is not counted as wrong. A reviewer reads it.
 
 ## Limits
 
 - **The model is not pinned.** The owner's test used Gemini in its "Auto" mode, which picks a model itself. Record the date and whatever the chat shows, and read differences between days with care.
-- **The samples are small.** s3's column names were written to make things easy to see. The pilot's own reviewer notes (`project/PILOT-PLAN-v2.md` §6) are the real-data check.
+- **The samples are small.** s3's column names were written to make things easy to see. The pilot on rc.2 is the real-data check (`project/PILOT-RESULT.md`).
 - **What the test can show:** a direction and its spread across runs, not a measured size.
+- **What the scores establish:** agreement with the keys, not correct target identity or complete coverage (`RESULTS.md`).
 
 ## Run sheet and log
 
