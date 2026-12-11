@@ -4,7 +4,7 @@
 // read-only. A status bar runs along the bottom. It drives site/project-mode.mjs over a folder the person picked.
 //
 // The page shows a person's terms: a draft is an unfinished work session, review details are a saved SDD's prompts,
-// replies and check reports. The files are unchanged: an SDD's review is found by replaying the work file that
+// replies, check reports and (v0.10) acts. The files are unchanged: an SDD's review is found by replaying the work file that
 // committed it, never attached and never written (prop-006 §2).
 //
 // Text rules as in app.mjs: every string from a file (paths, names, codes) is set as text inside a `data-quoted`
@@ -226,7 +226,7 @@ export function createProjectView(ui) {
   function exportReview(op, session) {
     const material = st.pm.relayMaterial({ op, doc: session });
     ui.download(`sdd-review-${session.session}.json`, new TextEncoder().encode(JSON.stringify(material, null, 2) + '\n'), 'application/json');
-    ui.say('Review details downloaded: the prompts, replies and check reports.');
+    ui.say('Review details downloaded: the prompts, replies, check reports and acts.');
     ui.render();
   }
 

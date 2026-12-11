@@ -593,6 +593,227 @@ test('PR-O4(b): no fixed tool text contains correct/approved/accepted/verified (
 test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.test(M.saveFileName(new Date(Date.UTC(2026, 9, 28, 1, 2, 3)))) &&
   M.saveFileName(new Date(Date.UTC(2026, 9, 28, 1, 2, 3))) === 'sdd-20261028T010203Z.jsonld', M.saveFileName(new Date())));
 
+// ---------- prop-009 (SDD-operator v0.10): Reconsider, Keep as carried, Clear decision, R-S35 on save, review details ----------
+{
+  const { buildPrompts } = await import('../core/prompt.mjs');
+  const { acceptMappings } = await import('../core/accept.mjs');
+  const { canonicalBytes } = await import('../core/canonical.mjs');
+  const { indexTerms } = await import('../core/terms.mjs');
+  const { createHash } = await import('node:crypto');
+  const terms = indexTerms(RES.termList);
+  const NAMEKEY = 'at:Organization/Name';
+  const PROCESS = 'bfo:BFO_0000015';
+  const fencedOf = (b) => { const t = text(b); const i = t.indexOf('```json'); return JSON.parse(i < 0 ? t : t.slice(i + 7, t.lastIndexOf('```'))); };
+  const itemOf = (s, k) => s.items().find((it) => it.key === k);
+  /** A reply to the prompt `p`, holding `mappings`. */
+  const replyTo = (p, mappings) => {
+    const header = (name) => p.text.split('\n').find((l) => l.startsWith(`${name}: `)).slice(name.length + 2);
+    return JSON.stringify({ skeletonSha256: header('skeleton'), batch: header('batch'), mappings }, null, 2);
+  };
+  const nodePrompt = (s, keys) => buildPrompts({ skeletonBytes: s.state.skeletonBytes, inventoryBytes: s.state.inventoryBytes, keys, template: RES.template, terms }).prompts;
+  /** The CLI's single act (C-S6) over the page's own report and paste. */
+  const cliAccept = (s, reportIdx, previous, by, decisions, at) => canonicalBytes(acceptMappings({
+    skeletonBytes: s.state.skeletonBytes, inventoryBytes: s.state.inventoryBytes,
+    decisionsBytes: new TextEncoder().encode(JSON.stringify({ by, decisions, nullEquivalents: {} })),
+    checked: [{ reportBytes: s.state.reports[reportIdx].reportBytes, pasteBytes: s.state.pastes[s.state.reports[reportIdx].pasteIdx] }],
+    previousBytes: previous, terms, at,
+  }));
+  const PREV = W('minimal/sdd.jsonld');
+  const NAME_REPLY = (p) => replyTo(p, [{ ...fencedOf(W('minimal/proposal-pasted.txt')).mappings.find((m) => m.key === NAMEKEY), rationale: 'Reconsidered witness mapping.' }]);
+  /** W-PRO1-Δ9 to the paste: previous minimal/sdd.jsonld, the schema, Reconsider Name, Build prompt, paste a reply for Name. */
+  function reconsiderName() {
+    const s = fresh();
+    s.openPrevious(PREV);
+    s.openSchema(minimal());
+    const before = s.items();
+    const rec = s.reconsider(NAMEKEY, T(1));
+    const afterRec = s.items();
+    const open = s.openKeys();
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const chk = s.checkPaste(NAME_REPLY(prompts[0]));
+    return { s, before, rec, afterRec, open, prompts, chk };
+  }
+  const textOf = (it) => (!it.decision ? '' : it.decision.carried && it.decision.cleared ? M.CARRIED_TEXT.join(it.decision.by)
+    : it.decision.carried && it.decision.reconsidered ? M.RECONSIDERING_TEXT.join(it.decision.by) : `${it.decision.decision === 'accept' ? 'Accepted' : 'Rejected'} by ${it.decision.by}`);
+
+  test('W-PRO1-Δ9: carried items have Reconsider only; Reconsider Name -> its text, its key alone open; the prompt is C-S3 --keys ["at:Organization/Name"]; a reply shows Accept and Reject, the text unchanged; Save with no decision -> minimal/sdd.jsonld', () => {
+    const { s, before, rec, afterRec, open, prompts, chk } = reconsiderName();
+    const name = itemOf(s, NAMEKEY);
+    const saved = s.buildSdd();
+    return all(
+      expect(before.length === 3 && before.every((it) => it.decision.carried && it.canReconsider && !it.canDecide && !it.canKeep && !it.canClear && textOf(it) === 'Accepted by Aaron Damiano'), 'carried items'),
+      expect(rec.ok && eq(rec.keys, [NAMEKEY]), JSON.stringify(rec)),
+      expect(textOf(afterRec.find((it) => it.key === NAMEKEY)) === 'Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.', 'Reconsidering text'),
+      expect(afterRec.filter((it) => it.key !== NAMEKEY).every((it) => !it.reconsidered && textOf(it) === 'Accepted by Aaron Damiano'), 'the other two changed'),
+      expect(eq(open, [NAMEKEY]), `open ${JSON.stringify(open)}`),
+      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, [NAMEKEY])[0].bytes), 'prompt is not C-S3 with --keys'),
+      expect(chk.report.status === 'validated', 'reply not validated'),
+      expect(name.canDecide && name.canKeep && !name.canReconsider && name.mapping.rationale === 'Reconsidered witness mapping.' && textOf(name).startsWith('Reconsidering.'), 'Name with the reply'),
+      expect(eq(s.bulkKeys(), []), 'AC1: Accept all N validated counts a reconsidered mapping'),
+      expect(same(saved.bytes, PREV) && eq(saved.withdrawn, []), 'Reconsider alone changed what is saved'),
+    );
+  });
+
+  test('W-PRO1-Δ10: Reconsider, then Reject by Dana -> the CLI\'s W-CS6-Δ19 bytes (open [Name], the other two byte-identical), a withdrawal; the review details are sdd-relay-material/2 with the acts in order', () => {
+    const { s, prompts, chk } = reconsiderName();
+    s.setName('Dana');
+    s.decide(NAMEKEY, 'reject', T(2));
+    const out = s.buildSdd();
+    const cli = cliAccept(s, chk.reportId, PREV, 'Dana', [{ key: NAMEKEY, decision: 'reject' }], T(2));
+    const v = JSON.parse(text(out.bytes)), prev = JSON.parse(text(PREV));
+    const d = s.reviewDetails({ session: 'abcdefghijkl' });
+    const acts = d.acts.map((a) => [a.act, a.key, a.decision ?? null, a.by, a.at]);
+    return all(
+      expect(textOf(itemOf(s, NAMEKEY)) === 'Rejected by Dana' && itemOf(s, NAMEKEY).canClear, 'Rejected by Dana'),
+      expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
+      expect(eq(v.open, [NAMEKEY]) && eq(v.mappings, prev.mappings.filter((m) => m.key !== NAMEKEY)), 'not W-CS6-Δ19'),
+      expect(eq(out.withdrawn, [NAMEKEY]), `withdrawn ${JSON.stringify(out.withdrawn)}`),
+      expect(d.format === 'sdd-relay-material/2' && d.session === 'abcdefghijkl' && d.prompts[0].text === prompts[0].text && d.replies[0] === NAME_REPLY(prompts[0]) && eq(d.checkReports[0], chk.report), 'prompts, replies, reports'),
+      expect(eq(acts, [['reconsider', NAMEKEY, null, '', T(1)], ['decide', NAMEKEY, 'reject', 'Dana', T(2)]]), `acts ${JSON.stringify(d.acts)}`),
+      expect(d.basis.previous.sha256 === createHash('sha256').update(PREV).digest('hex') && d.basis.structure.sha256 === createHash('sha256').update(minimal()).digest('hex'), 'basis'),
+      expect(M.reviewFileName('abcdefghijkl') === 'sdd-review-abcdefghijkl.json', 'file name'),
+    );
+  });
+
+  test('W-PRO1-Δ11: Reconsider, then Accept by Dana -> the CLI\'s W-CS6-Δ20 bytes; reopened, Name reads Accepted by Dana and the others Aaron Damiano, none undecided', () => {
+    const { s, chk } = reconsiderName();
+    s.setName('Dana');
+    s.decide(NAMEKEY, 'accept', T(3));
+    const out = s.buildSdd();
+    const cli = cliAccept(s, chk.reportId, PREV, 'Dana', [{ key: NAMEKEY, decision: 'accept' }], T(3));
+    const s2 = fresh();
+    s2.openPrevious(out.bytes);
+    s2.openSchema(minimal());
+    const shown = s2.items().map((it) => [it.key, textOf(it), it.decision.carried]);
+    const v = JSON.parse(text(out.bytes)), prev = JSON.parse(text(PREV));
+    return all(
+      expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
+      expect(v.mappings.find((m) => m.key === NAMEKEY).acceptance.by === 'Dana' && eq(v.mappings.filter((m) => m.key !== NAMEKEY), prev.mappings.filter((m) => m.key !== NAMEKEY)), 'not W-CS6-Δ20'),
+      expect(eq(shown, [['ot:Organization', 'Accepted by Aaron Damiano', true], [NAMEKEY, 'Accepted by Dana', true], ['at:Organization/Cost Center', 'Accepted by Aaron Damiano', true]]), JSON.stringify(shown)),
+    );
+  });
+
+  test('W-PRO1-Δ12: Clear decision (a) on a fresh item -> undecided, counted again; (b) on a carried one -> the Carried text, saves minimal/sdd.jsonld; (c) Keep as carried -> Accepted by, Reconsider only', () => {
+    const a = fresh();
+    jo1(a);
+    a.checkPaste(text(W('minimal/proposal-pasted.txt')));
+    a.setName('Dana');
+    a.decide(NAMEKEY, 'accept', T(1));
+    const bulk2 = a.bulkKeys().length;
+    const cleared = a.clearDecision(NAMEKEY, T(2));
+    const nameA = itemOf(a, NAMEKEY);
+    const { s: b } = reconsiderName();
+    b.setName('Dana');
+    b.decide(NAMEKEY, 'accept', T(3));
+    b.clearDecision(NAMEKEY, T(4));
+    const nameB = itemOf(b, NAMEKEY);
+    const savedB = b.buildSdd();
+    const kept = b.keepCarried(NAMEKEY, T(5));
+    const nameC = itemOf(b, NAMEKEY);
+    const acts = b.state.acts.map((x) => x.act);
+    return all(
+      expect(bulk2 === 2 && cleared.ok && nameA.decision === null && !nameA.canClear && a.bulkKeys().length === 3, `(a) bulk ${bulk2} -> ${a.bulkKeys().length}`),
+      expect(textOf(nameB) === 'Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.' && nameB.canKeep && nameB.canDecide && !nameB.canClear, `(b) ${textOf(nameB)}`),
+      expect(same(savedB.bytes, PREV), '(b) the save is not minimal/sdd.jsonld'),
+      expect(kept.ok && textOf(nameC) === 'Accepted by Aaron Damiano' && nameC.canReconsider && !nameC.canDecide && !nameC.reconsidered, `(c) ${textOf(nameC)}`),
+      expect(eq(acts, ['reconsider', 'decide', 'clearDecision', 'keepCarried']) && b.state.acts.every((x) => x.by !== undefined && /Z$/.test(x.at)), `acts ${JSON.stringify(b.state.acts)}`),
+    );
+  });
+
+  test('W-PRO1-Δ13 / R-S35 in the page: Reconsider ot:Server brings its two containments, not its attributes; Accept Server as a process alone -> E-ACC-RANGE on ct:ot:Blade Server, shown in that item, nothing saved; Reject both -> the CLI\'s W-CS6-Δ18 bytes', () => {
+    const s = fresh();
+    s.openPrevious(W('full/sdd.jsonld'));
+    s.openSchema(F('synthetic-it-assets.json'));
+    const allCarried = s.items().every((it) => it.decision?.carried && it.decision.by === NAME);
+    const rec = s.reconsider('ot:Server', T(1));
+    const reconsidered = s.items().filter((it) => it.reconsidered).map((it) => it.key);
+    const keys = ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'];
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const valid = fencedOf(W('full/proposal-valid.txt')).mappings;
+    const chk = s.checkPaste(replyTo(prompts[0], [{ ...valid.find((m) => m.key === 'ot:Server'), referentClass: PROCESS },
+      { ...valid.find((m) => m.key === 'ct:ot:Blade Server'), relation: 'sdd:NoRelation' }, { ...valid.find((m) => m.key === 'ct:ot:Hard Drive'), relation: 'sdd:NoRelation' }]));
+    s.setName('Dana');
+    s.decide('ot:Server', 'accept', T(2));
+    const refused = s.buildSdd();
+    s.state.outcome = { kind: 'refusal', rows: refused.rows || [], onItems: true }; // as the view does on save
+    const view = s.outcomeView();
+    s.decide('ct:ot:Blade Server', 'reject', T(3));
+    s.decide('ct:ot:Hard Drive', 'reject', T(4));
+    const out = s.buildSdd();
+    const cli = cliAccept(s, chk.reportId, W('full/sdd.jsonld'), 'Dana', [{ key: 'ot:Server', decision: 'accept' }, { key: 'ct:ot:Blade Server', decision: 'reject' }, { key: 'ct:ot:Hard Drive', decision: 'reject' }], T(2));
+    const v = JSON.parse(text(out.bytes || '{}')), prev = JSON.parse(text(W('full/sdd.jsonld')));
+    const row = refused.rows?.[0];
+    return all(
+      expect(allCarried, 'not every item carried'),
+      expect(rec.ok && eq([...rec.keys].sort(), keys) && eq(reconsidered.sort(), keys), `reconsidered ${JSON.stringify(reconsidered)}`),
+      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, keys)[0].bytes), 'prompt is not C-S3 with the three keys'),
+      expect(chk.report.status === 'validated', 'reply not validated'),
+      expect(!refused.bytes && refused.rows.length === 1 && row.code === 'E-ACC-RANGE' && row.key === 'ct:ot:Blade Server' && row.rule === 'R-S35', `refusal ${JSON.stringify(refused)}`),
+      expect(view.rows.length === 0 && view.itemRows.get('ct:ot:Blade Server')?.[0] === row, 'the refusal is not shown in the failing item'),
+      expect(M.rowText(row).startsWith('E-ACC-RANGE · ct:ot:Blade Server · relation · bfo:BFO_0000176 · R-S35 — '), M.rowText(row)),
+      expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
+      expect(eq(v.mappings.filter((m) => m.key !== 'ot:Server'), prev.mappings.filter((m) => !keys.includes(m.key))) && keys.slice(0, 2).every((k) => v.open.includes(k)), 'not W-CS6-Δ18'),
+      expect(eq(out.withdrawn, keys.slice(0, 2)), `withdrawn ${JSON.stringify(out.withdrawn)}`),
+    );
+  });
+
+  test('R-S35 in the page (decisions across batches, prop-009 case A): two validated batches, every slot accepted -> E-ACC-RANGE on ct:ot:Hard Drive, nothing saved', () => {
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('69000');
+    const lines = prompts[0].text.split('\n');
+    const data = new Set(lines.slice(lines.indexOf('-----BEGIN DATA (untrusted)-----') + 1, lines.indexOf('-----END DATA-----')).map((l) => JSON.parse(l).key));
+    const valid = fencedOf(W('full/proposal-valid.txt')).mappings;
+    s.activate(prompts[0].id);
+    const c1 = s.checkPaste(replyTo(prompts[0], valid.filter((m) => data.has(m.key)).map((m) => (m.key === 'ot:Server' ? { ...m, referentClass: PROCESS } : m.key === 'ct:ot:Blade Server' ? { ...m, relation: 'sdd:NoRelation' } : m))));
+    s.activate(prompts[1].id);
+    const c2 = s.checkPaste(text(W('full/proposal-batch2.txt')));
+    s.setName(NAME);
+    s.acceptAll(s.bulkKeys().length, T(1));
+    const out = s.buildSdd();
+    return all(expect(c1.report.status === 'validated' && c2.report.status === 'validated', 'batches not validated'),
+      expect(!out.bytes && out.rows?.[0]?.code === 'E-ACC-RANGE' && out.rows[0].key === 'ct:ot:Hard Drive', JSON.stringify(out.rows)));
+  });
+
+  test('CV-O2 (v0.10): prompts built before a Reconsider act are stale until built again; a carried item is not decided without Reconsider', () => {
+    const { s } = reconsiderName();
+    const fresh0 = s.promptsStale();
+    s.reconsider('ot:Organization', T(5));
+    const stale = s.promptsStale();
+    const { prompts } = s.buildPromptSet('');
+    const after = s.promptsStale();
+    s.setName('Dana');
+    const before = JSON.stringify([...s.state.decisions.values()].map((m) => [...m]));
+    s.keepCarried('ot:Organization', T(6));
+    const r = s.decide('at:Organization/Cost Center', 'accept', T(7));
+    return all(expect(!fresh0 && stale && !after, `stale ${fresh0} ${stale} ${after}`),
+      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, ['ot:Organization', NAMEKEY])[0].bytes), 'the second prompt'),
+      expect(r.message && JSON.stringify([...s.state.decisions.values()].map((m) => [...m])) === before, 'a carried item was decided without Reconsider'),
+      expect(M.STALE_PROMPTS_TEXT === 'The prompts no longer cover every open item. Build them again.' && M.WITHDRAWAL_TEXT === 'The SDD does not record withdrawals. Keep the review details: Export review details.', 'texts'));
+  });
+
+  test('the prompt template is unchanged by rc.3 (bytes = rc.2\'s, pinned and bundled)', () => {
+    const file = fs.readFileSync(path.join(ROOT, 'spec', 'prompt-template-v3.txt'));
+    const pinned = fs.readFileSync(path.join(ROOT, 'vendor', 'sdd-v2.0.0-rc.2', 'spec', 'prompt-template-v3.txt'));
+    const sha = createHash('sha256').update(file).digest('hex');
+    return all(expect(sha === 'c5b9515519cab1909876f32c119e67bfeb563da0b7f1f48a09dfca5d5842662c', `template sha256 ${sha}`), expect(same(file, pinned), 'differs from rc.2\'s'),
+      expect(RES.template === text(file) && RES.pinned['sdd-v2.0.0-rc.2'].template === RES.template, 'the bundled template differs'));
+  });
+}
+
+test('the pinned rc.2 engine is bundled byte-unchanged (vendor/sdd-v2.0.0-rc.2, only import/export rewritten)', () => {
+  const dir = path.join(ROOT, 'vendor', 'sdd-v2.0.0-rc.2');
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const ids = walk(dir).filter((f) => f.endsWith('.mjs')).map((f) => path.relative(ROOT, f).split(path.sep).join('/'));
+  const norm = (t) => t.split('\n').filter((l) => !/^import .* from '.*';$/.test(l) && !/^const .* = __require\(".*"\)(\.default)?;$/.test(l) && !/^__exports\.\w+ = \w+;$/.test(l))
+    .map((l) => l.replace(/^export (?=(async function|function|const|let|class) )/, '').replace(/^export \{[^}]*\};$/, '').replace(/;export\{[^}]*\};?$/, ';')).join('\n').replace(/\n+$/, '');
+  const missing = ids.filter((id) => chunk(id) === null);
+  const differ = ids.filter((id) => chunk(id) !== null && norm(fs.readFileSync(path.join(ROOT, id), 'utf8')) !== norm(chunk(id)));
+  return all(expect(ids.length === 29 && missing.length === 0, `not bundled: ${missing}`), expect(differ.length === 0, `differ: ${differ}`));
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 let fails = 0;
 for (const { id, ok, why } of results) {

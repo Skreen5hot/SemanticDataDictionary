@@ -13,15 +13,26 @@
 // v0.9 (prop-007 N-4): the input may be a Normalized Source Contract (R-S25). For an admitted one the page shows its
 // summary, its readiness line and its findings as rows (PR-O7(b)); none of them disables a control (PR-O7(c)). An input
 // that is not admitted opens nothing: no summary, no items, no Build prompt, only its rows (PR-O7(a)).
+//
+// v0.10 (prop-009): Reconsider and Keep as carried on a carried item, Clear decision on an item decided in this session
+// (CV-O2); the stale-prompts notice; R-S35's refusal on save shown in the failing item, with nothing downloaded; Export
+// review details beside Save SDD in the single-file page, and the withdrawal notice after a save (CV-O3).
 
 import { RESOURCES } from 'sdd:resources';
-import { createSession, actTime, saveFileName, bulkConfirmText } from './session.mjs';
+import {
+  createSession, actTime, saveFileName, bulkConfirmText, reviewFileName,
+  RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT,
+} from './session.mjs';
 import { createProjectView } from './project-view.mjs';
 
 let session = createSession(RESOURCES);
 let S = session.state;
 let messageText = '';
 let dialog = null; // {n, name}
+let withdrawalNote = false; // CV-O3 (v0.10): the last single-file save rejected a carried acceptance
+/** The single-file page's session id (the review details' file name, CV-O3 v0.10): 12 lowercase alphanumerics. */
+const newSessionId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');
+let pageSession = newSessionId();
 
 // ---------- DOM helpers (text only; no innerHTML anywhere) ----------
 
@@ -153,6 +164,7 @@ function renderSource(inv) {
 function renderBatches() {
   const { prompts, warnings } = session.batches();
   fill('batches',
+    session.promptsStale() ? h('p', { 'data-testid': 'prompts-stale', class: 'note stale' }, STALE_PROMPTS_TEXT) : null,
     prompts.map((p) => {
       const repair = p.kind === 'repair';
       return h('div', { 'data-testid': 'batch', class: repair ? 'batch repair' : 'batch' },
@@ -189,14 +201,30 @@ const FIELDS = ['recordClass', 'referentClass', 'iceClass', 'relation'];
 function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false } = {}) {
   const m = it.mapping || (it.decision && it.decision.carried ? it.decision.record : null);
   const d = it.decision ? it.decision.decision : null;
-  const decisionText = it.decision
-    ? [d === 'accept' ? 'Accepted by ' : 'Rejected by ', q(it.decision.by ?? '—')]
-    : [];
-  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${d ?? 'undecided'}`, 'data-undecided': marks && !d ? true : null, tabindex: marks ? '-1' : null },
+  const by = q(it.decision?.by ?? '—');
+  // CV-O2 (v0.10): a carried acceptance being reconsidered, or whose decision in this session was cleared, says that it
+  // is what will be saved; otherwise the decision and its name.
+  const decisionText = !it.decision ? []
+    : it.decision.carried && it.decision.cleared ? [CARRIED_TEXT[0], by, CARRIED_TEXT[1]]
+      : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
+        : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
+  const acts = readOnly ? [] : [
+    it.canDecide ? h('button', { type: 'button', class: 'accept', onclick: () => act(it.key, 'accept') }, 'Accept') : null,
+    it.canDecide ? h('button', { type: 'button', class: 'reject', onclick: () => act(it.key, 'reject') }, 'Reject') : null,
+    it.canReconsider ? h('button', { type: 'button', onclick: () => itemAct('reconsider', it.key) }, 'Reconsider') : null,
+    it.canKeep ? h('button', { type: 'button', onclick: () => itemAct('keepCarried', it.key) }, 'Keep as carried') : null,
+    it.canClear ? h('button', { type: 'button', onclick: () => itemAct('clearDecision', it.key) }, 'Clear decision') : null,
+    it.canDecide && it.kind === 'attribute' ? h('label', { class: 'ne' }, 'Null-equivalents ',
+      h('input', { type: 'text', 'aria-label': 'Null-equivalents', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. N/A, -',
+        value: it.nullEquivalentsText, oninput: (e) => doAct('setNullEquivalents', it.key, e.target.value) })) : null,
+  ].filter(Boolean);
+  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
+    'data-reconsidered': it.reconsidered ? true : null, tabindex: marks ? '-1' : null },
     h('div', { class: 'item-head' },
       marks ? h('span', { class: `mark ${d ?? 'undecided'}`, 'aria-hidden': 'true' }, d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
       q(it.key, 'key'), ' ', q(it.kind, 'kind'),
-      marks && !d ? h('span', { class: 'undecided-label', 'data-testid': 'undecided' }, 'undecided') : null,
+      // CV-O2 (v0.10): an undecided item reads `undecided` (in the single-file page too, e.g. after Clear decision).
+      !d && (marks || !readOnly) ? h('span', { class: 'undecided-label', 'data-testid': 'undecided' }, 'undecided') : null,
       marks && it.decision && it.decision.carried ? h('span', { class: 'carried', 'data-testid': 'carried' }, 'carried from the previous SDD') : null,
       h('span', { 'data-testid': 'decision', class: 'decision' }, decisionText)),
     m ? h('div', { role: 'region', 'aria-label': "From the LLM's reply", class: 'reply' },
@@ -208,12 +236,7 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false 
         return h('div', { class: 'field' }, q(f, 'field-name'), ' ', q(m[f]), label ? [' ', q(label, 'label')] : null);
       }),
       typeof m.rationale === 'string' ? h('p', { 'data-quoted': true, class: 'q rationale' }, m.rationale) : null) : null,
-    !readOnly && it.canDecide ? h('div', { class: 'acts' },
-      h('button', { type: 'button', class: 'accept', onclick: () => act(it.key, 'accept') }, 'Accept'),
-      h('button', { type: 'button', class: 'reject', onclick: () => act(it.key, 'reject') }, 'Reject'),
-      it.kind === 'attribute' ? h('label', { class: 'ne' }, 'Null-equivalents ',
-        h('input', { type: 'text', 'aria-label': 'Null-equivalents', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. N/A, -',
-          value: it.nullEquivalentsText, oninput: (e) => doAct('setNullEquivalents', it.key, e.target.value) })) : null) : null,
+    acts.length ? h('div', { class: 'acts' }, acts) : null,
     (itemRows.get(it.key) || []).map(problemRow));
 }
 
@@ -227,7 +250,9 @@ function renderItems(o) {
 }
 
 function renderSaved() {
-  fill('saved', S.savedFiles.length ? h('ul', {}, S.savedFiles.map((f) => h('li', {}, f.name, ' ', h('code', { class: 'hash' }, f.sha256.slice(0, 8))))) : null);
+  fill('saved',
+    withdrawalNote && project.mode !== 'project' ? h('p', { 'data-testid': 'withdrawal-note', class: 'note withdrawal' }, WITHDRAWAL_TEXT) : null,
+    S.savedFiles.length ? h('ul', {}, S.savedFiles.map((f) => h('li', {}, f.name, ' ', h('code', { class: 'hash' }, f.sha256.slice(0, 8))))) : null);
 }
 
 function renderDialog() {
@@ -250,6 +275,8 @@ function render() {
   // prop-006: in project mode the operator steps are the main pane of an open draft, and nothing else.
   $('draft-steps').hidden = inProject && !project.live;
   $('save').textContent = inProject ? 'Save SDD to project' : 'Save SDD';
+  // CV-O3 (v0.10): Export review details beside Save SDD in the single-file page; a project keeps them (More actions).
+  $('export-review').hidden = inProject;
   // PR-O7(a): an input that is not admitted opens nothing, so no prompt can be built from it. Readiness and findings
   // never hide or disable a control (PR-O7(c)).
   $('prompt-controls').hidden = session.notAdmitted();
@@ -280,6 +307,7 @@ async function onOpenSchema(e) {
   const bytes = await readFile(e.target);
   if (!bytes) return;
   session.openSchema(bytes);
+  withdrawalNote = false;
   say('');
   render();
 }
@@ -360,6 +388,13 @@ function act(key, decision) {
   render();
 }
 
+/** CV-O2 (v0.10): Reconsider, Keep as carried, Clear decision, each recorded with the name at the act and its time. */
+function itemAct(method, key) {
+  const r = doAct(method, key, actTime(new Date()));
+  say(r.message || '');
+  render();
+}
+
 function openDialog(n) {
   const name = S.acceptorName;
   if (name.trim().length === 0) { say('Type your name first.'); render(); return; }
@@ -390,15 +425,26 @@ function onSave() {
   const r = session.buildSdd();
   if (!r.bytes) {
     say(r.message || 'Nothing was saved.');
-    if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows };
+    // CV-O3 (v0.10): a C-S6 refusal (R-S35's E-ACC-RANGE) is shown on the item it names; nothing is downloaded.
+    if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true };
     render();
     return;
   }
+  if (S.outcome && S.outcome.onItems) S.outcome = null; // an earlier refusal on save no longer holds
   if (project.mode === 'project') { project.save(r.bytes); return; }
   const name = saveFileName(new Date());
   download(name, r.bytes);
   session.recordSaved(name, r.bytes);
+  withdrawalNote = r.withdrawn.length > 0;
   say(`Saved as a new download: ${name}`);
+  render();
+}
+
+/** CV-O3 (v0.10): the single-file session's review details, `sdd-relay-material/2`, as a download. */
+function onExportReview() {
+  const material = session.reviewDetails({ session: pageSession });
+  download(reviewFileName(pageSession), new TextEncoder().encode(JSON.stringify(material, null, 2) + '\n'), 'application/json');
+  say('Review details downloaded: the prompts, replies, check reports and acts.');
   render();
 }
 
@@ -409,6 +455,7 @@ function init() {
   $('check').addEventListener('click', onCheck);
   $('name').addEventListener('input', (e) => doAct('setName', e.target.value));
   $('save').addEventListener('click', onSave);
+  $('export-review').addEventListener('click', onExportReview);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && dialog) { dialog = null; render(); }
   });

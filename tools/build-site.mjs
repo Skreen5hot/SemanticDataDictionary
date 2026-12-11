@@ -8,7 +8,9 @@
 // in a function; its `import {..} from '..'` statements become registry lookups and its `export` keywords are removed
 // (with the exported names assigned at the end). Nothing else in a module's source is changed. The term list, the
 // prompt template, the proposal schema, the Atlassian schema and the context document are inlined as the virtual
-// module `sdd:resources`. No external resource of any kind.
+// module `sdd:resources`, with (v0.10, prop-009 §4.3) `pinned['sdd-v2.0.0-rc.2']`: the resources rc.2's pinned engine
+// replays sdd-work/2 files with, from vendor/sdd-v2.0.0-rc.2/. A pinned resource whose content is the current one's is
+// the same value (no bytes twice); one that differs is inlined from its pinned copy. No external resource of any kind.
 // dist/context/sdd-v2.jsonld: copied from context/sdd-v2.jsonld (the context the artifacts' @context IRI names, v0.8);
 // dist/context/sdd-v1.jsonld: copied from context/sdd-v1.jsonld (the historical context of v1.x artifacts, R-S16).
 
@@ -110,19 +112,39 @@ function collectModules(entry) {
 const LT_ESCAPE = String.fromCharCode(92) + 'u003c'; // backslash-u003c
 const scriptSafe = (jsonText) => jsonText.replace(/</g, () => LT_ESCAPE);
 
+/** The resources the operator session is given: [name, repository path, 'json' | 'text']. */
+const SESSION_RESOURCES = [
+  ['template', 'spec/prompt-template-v3.txt', 'text'],
+  ['proposalSchema', 'schemas/proposal-v2.schema.json', 'json'],
+  ['atlassianSchema', 'vendor/atlassian/assets-import-schema-2021_09_15.json', 'json'],
+  ['termList', 'ontology/term-list.json', 'json'],
+];
+/** Engines pinned with their own resources (site/project-mode.mjs ENGINES); each folder holds them at their repository paths. */
+const PINNED_ENGINES = [['sdd-v2.0.0-rc.2', 'vendor/sdd-v2.0.0-rc.2']];
+
 function resourcesModule() {
-  const json = (p) => scriptSafe(JSON.stringify(JSON.parse(readText(p))));
-  const template = scriptSafe(JSON.stringify(readText('spec/prompt-template-v3.txt')));
-  return [
+  const literal = (p, kind) => scriptSafe(JSON.stringify(kind === 'json' ? JSON.parse(readText(p)) : readText(p)));
+  const current = new Map(SESSION_RESOURCES.map(([name, p, kind]) => [name, literal(p, kind)]));
+  const lines = SESSION_RESOURCES.map(([name]) => `var __${name} = ${current.get(name)};`);
+  lines.push(
     '__exports.RESOURCES = {',
-    `  template: ${template},`,
-    `  proposalSchema: ${json('schemas/proposal-v2.schema.json')},`,
-    `  atlassianSchema: ${json('vendor/atlassian/assets-import-schema-2021_09_15.json')},`,
-    `  context: ${json('context/sdd-v2.jsonld')},`,
-    `  termList: ${json('ontology/term-list.json')}`,
-    '};',
-    '',
-  ].join('\n');
+    '  template: __template,',
+    '  proposalSchema: __proposalSchema,',
+    '  atlassianSchema: __atlassianSchema,',
+    `  context: ${literal('context/sdd-v2.jsonld', 'json')},`,
+    '  termList: __termList,',
+    '  pinned: {',
+  );
+  for (const [engine, dir] of PINNED_ENGINES) {
+    // The same content is the same value; different content is inlined from the pinned copy.
+    const members = SESSION_RESOURCES.map(([name, p, kind]) => {
+      const pinned = literal(`${dir}/${p}`, kind);
+      return `${name}: ${pinned === current.get(name) ? `__${name}` : pinned}`;
+    });
+    lines.push(`    ${JSON.stringify(engine)}: { ${members.join(', ')} },`);
+  }
+  lines.push('  },', '};', '');
+  return lines.join('\n');
 }
 
 // ---------- assemble ----------
