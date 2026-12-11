@@ -76,15 +76,15 @@ review screen (Your name, Accept, Reject, Save) was therefore not exercised.
 - **Open (2):** two attributes' ICE classes need clarification.
 - **Accepted (11):** most ICE classes were judged reasonable.
 
-## E. About another thing?
+### About another thing?
 
 The reviewer reports that multiple attributes are about something other than what the record is about. The count by
-kind that section E of the form asks for was not returned.
+kind that section D of the form asks for was not returned.
 
 The session guide asked this question for each reviewed attribute, so the finding was prompted. Ranking it as the
 principal limitation was the reviewer's own judgment.
 
-## F. The reviewer's view
+## E. The reviewer's view
 
 - **Mostly right?** At the level of ICE classes, yes. The weakness is incomplete referent modelling, including the
   rejected record referent.
@@ -101,7 +101,7 @@ The reviewer recommends three separately governed dimensions:
 
 A known referent class must not imply that the thing has been identified.
 
-## G. Problems and observations
+## F. Problems and observations
 
 | Finding | Severity | Partner's recommendation |
 |---|---|---|
@@ -113,7 +113,7 @@ A known referent class must not imply that the thing has been identified.
 
 No failure of the page was reported.
 
-## H. Time
+## G. Time
 
 The prompt and reply took 2 minutes. Preparation, contract generation, review and reporting were not measured.
 

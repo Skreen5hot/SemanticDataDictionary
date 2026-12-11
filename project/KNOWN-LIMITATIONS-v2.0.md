@@ -35,7 +35,7 @@ planned.
    - What happens: the domain and range check (R-S8) uses asserted superclasses only. In the pinned CCO, Agent is
      defined by bearing an Agent Capability, so no class is asserted or inferred to be under it. A relation whose
      domain or range is Agent is rejected (E-CHK-RANGE) for Person or Organization.
-   - Meanwhile: choose a relation without that restriction, or leave the mapping open.
+   - Meanwhile: use another relation only when its meaning is correct; otherwise leave the mapping open.
    - Planned: prop-008 replaces the error with the warning W-CHK-RANGE-AGENT in that case (the registrar's ruling,
      option b), and leaves the decision to the reviewer.
 
@@ -45,9 +45,10 @@ planned.
 ## NSC input
 
 6. **Dates and times have no datatype yet.**
-   - What happens: NSC `date`, `datetime` and `time` values get `null` with FL-DATATYPE-PENDING (R-S28), because NSC
-     does not yet state their lexical forms.
-   - Planned: OS-9, with the re-pin to `nsc-validator/1.1.1`, after the release.
+   - What happens: NSC `date`, `datetime` and `time` values get `null` with FL-DATATYPE-PENDING (R-S28). NSC now
+     defines their lexical forms and XSD bindings (NSC-VAL v0.3.3, `nsc-validator/1.1.1`), but SDD v2.0 is still
+     pinned to the earlier edition (`nsc-validator/1.0.0`, NSC-VAL v0.3.2) and has not adopted them.
+   - Planned: OS-9, with the re-pin to `nsc-validator/1.1.1`, after the release, as a separate reviewed change.
 
 7. **SDD reads contracts, not raw files.** A CSV or JSON extract needs NSC-GEN first. Raw-data intake in the page is
    on hold until the workbench settles who owns that step.
@@ -62,7 +63,8 @@ planned.
    - Planned: prop-008 adds a lines-per-batch limit (`--max-lines`, default 120).
 
 9. **The prompt says "the Assets record" for every source.** The template's wording comes from the Jira Assets reader
-   and also appears for NSC sources. It does not change the checks. To be fixed after the release.
+   and also appears for NSC sources. It does not change the checks. Scheduled for `v2.0.0-rc.3` ("the source record"),
+   so it leaves this list when rc.3 is accepted.
 
 ## Reruns
 
