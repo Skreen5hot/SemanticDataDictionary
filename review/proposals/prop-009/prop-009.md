@@ -78,7 +78,7 @@ Before writing, C-S6 checks every reference and containment mapping of the SDD i
 or carried, whose relation is not `sdd:NoRelation`, by R-S8's domain and range rule against the `referentClass` of the
 two connected types **in that same SDD**: the final accepted referent classes, whichever act, batch or report each
 came from. A connected type with no mapping in that SDD is not checked (R-S8's unresolved case). If any check fails,
-C-S6 refuses with **E-ACC-RANGE**: nothing is written; `key` is the first failing key in key order, and the message
+C-S6 refuses with **E-ACC-RANGE**: nothing is written; `key` is the first failing key in code-unit order, and the message
 names the relation, the side and the type. The refusal does not choose between the relation and the type; the person
 does, by deciding again.
 
