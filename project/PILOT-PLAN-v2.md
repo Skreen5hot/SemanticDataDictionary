@@ -1,5 +1,7 @@
 # SDD v2.0 pilot plan (prop-007 N-5)
 
+> **Superseded by the session guide** ([`PILOT-SESSION.md`](PILOT-SESSION.md)), 2026-12-11. The partner organization can give hours, not weeks, so the pilot is now one sitting with a [return form](PILOT-RETURN-FORM.md). This three-week plan is kept for reference.
+
 Semantic Data Dictionary, release candidate `v2.0.0-rc.2` (tagged 2026-12-10 at `55ac58f`, after SDD's reference
 verification passed there), paired with the contract producer NSC-GEN v0.4.1 (`nsc-gen/1.2.0`). It replaces rc.1
 (2026-12-07, `4e8245a`) for this pilot. **Status:** draft for team review.

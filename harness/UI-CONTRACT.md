@@ -25,6 +25,13 @@ Visible label texts are the spec's own (CV-O1–CV-O3, RV-O1, RV-O4).
 | An item | element `data-testid="item"` with `data-key="<slot key>"`; buttons `Accept` and `Reject`; decision text in `data-testid="decision"` (`Accepted by {name}` / `Rejected by {name}`, empty when undecided); for attributes `<input aria-label="Null-equivalents">` |
 | Bulk accept | button named `Accept all {N} validated`; confirmation `role="dialog"` with the RV-O1 text and buttons `Confirm` and `Cancel` |
 | Save | button `Save SDD`, a download named `sdd-YYYYMMDDTHHMMSSZ.jsonld` |
+| Reconsider (v0.10, CV-O2) | on a carried item, a button `Reconsider`; on a reconsidered item with no decision in this session, a button `Keep as carried`; a carried, not reconsidered item has neither `Accept` nor `Reject` |
+| Clear decision (v0.10, CV-O2) | on an item decided in this session, a button `Clear decision` |
+| Carried and reconsidered texts (v0.10, CV-O2) | in the item's `data-testid="decision"`: exactly `Reconsidering. The acceptance by {name} from the previous SDD is what will be saved unless you decide again.`, or after **Clear decision** on a carried item `Carried. The acceptance by {name} from the previous SDD is what will be saved.`; `{name}` is a quoted element. The item carries `data-reconsidered` while reconsidered |
+| Stale prompts (v0.10, CV-O2) | element `data-testid="prompts-stale"`, its text exactly `The prompts no longer cover every open item. Build them again.` |
+| Export review details (v0.10, CV-O3) | button `Export review details` beside `Save SDD`; a download named `sdd-review-{session}.json` |
+| Withdrawal notice (v0.10, CV-O3) | element `data-testid="withdrawal-note"`, its text exactly `The SDD does not record withdrawals. Keep the review details: Export review details.` |
+| A refusal on save (v0.10, R-S35) | a `data-testid="problem-row"` inside the failing item, in RV-O4 format, with code `E-ACC-RANGE`; no download |
 | Unclassified attribute (RV-O1, SDD v0.5) | inside an item's `From the LLM's reply` region, an element `data-testid="none-asserted"` whose text is `iceClass — none asserted` (the field name quoted), shown when the reply or carried record has `"iceClass": null` |
 | Quoted text (RV-O3, RV-O4) | every string copied from an artifact (keys, values, names, descriptions, rationales, codes and messages in rows) is inside an element carrying the attribute `data-quoted`. Rationales sit in a region `aria-label="From the LLM's reply"`, source names and descriptions in a region `aria-label="From the source schema"` |
 | Refusal outside a report (e.g. E-CTX-EXTERNAL on open) | a `data-testid="problem-row"` in RV-O4 format |
