@@ -14,6 +14,11 @@
 // - v0.9 (prop-007 N-4; EPS's answer to SDD OS-10): Add schema detects the format (R-S25) and adds a Normalized Source
 //   Contract to source/ as kind `nsc`, a Jira schema as kind `schema`. Contracts are candidates, named by `contractId`
 //   and versioned among contracts of that `contractId`; New SDD from this reruns on the newest version.
+// - v0.10 (prop-009 §4.3, SDD-operator CV-O4): sessions are saved as `sdd-work/3`. A format names the engine that wrote
+//   it: a `sdd-work/2` file (rc.1, rc.2) is replayed by rc.2's session, core and resources, pinned in
+//   vendor/sdd-v2.0.0-rc.2/, to list a draft and to rebuild a committed review; an unfinished `sdd-work/2` draft can be
+//   continued by the current engine, and its file becomes `sdd-work/3` at its first write, every earlier act unchanged.
+//   The review details (`sdd-relay-material/2`) carry the session's acts.
 
 import { openProject, createProject, loadTree } from '../vendor/edge-project-store/src/project.mjs';
 import { evaluate, sha256, parseJson, compare, parseRevisionName, parseArtifactName } from '../vendor/edge-project-store/src/contract.mjs';
@@ -23,20 +28,40 @@ import { NSC_FORMAT } from '../src/core/canonical.mjs';
 // prop-006 Q3, condition 1: a sdd-work/1 file is replayed by the rules it was written under, v1.2.0's session and core,
 // pinned byte for byte (vendor/sdd-v1.2.0/PROVENANCE.md), never by the current core.
 import { createSession as createSessionV1 } from '../vendor/sdd-v1.2.0/site/session.mjs';
+// prop-009 §4.3: a sdd-work/2 file is replayed by rc.2's session and core, with rc.2's resources, pinned byte for byte
+// (vendor/sdd-v2.0.0-rc.2/PROVENANCE.md), never by the current core or resources.
+import { createSession as createSessionRc2 } from '../vendor/sdd-v2.0.0-rc.2/site/session.mjs';
+import { actsFromWork } from './session.mjs';
 
 export const TOOL = 'sdd';
 export const TOOL_VERSION = '2.0.0'; // SDD-operator W-PRJ-N (N-4; 1.2.0 before)
 /** The source/ kind of each input format SDD reads (R-S25; EPS's answer to SDD OS-10). */
 export const SOURCE_KINDS = { schema: 'schema', nsc: 'nsc' };
-export const WORK_FORMAT = 'sdd-work/2'; // prop-007 N-2: sessions of SDD-service v0.8 (sddVersion 3)
+export const WORK_FORMAT = 'sdd-work/3'; // prop-009 (v0.10): sessions with Reconsider, Keep as carried, Clear decision
+/** The release whose engine and resources replay `sdd-work/2` files (vendor/sdd-v2.0.0-rc.2/). */
+export const RC2_ENGINE = 'sdd-v2.0.0-rc.2';
 /**
- * Every work format this build reads: the engine that replays it and the sddVersion of the SDDs it can rebuild. An old
- * entry is never changed; a later format gets its own. Only the current format is resumed: a sdd-work/1 draft's pasted
- * replies answer v0.7 skeletons, whose bytes the current core no longer writes, so it is listed with its counts and can be discarded.
+ * rc.2's resources, by content: the sha256 of the prompt template's UTF-8 bytes and of each JSON resource's
+ * JSON.stringify (vendor/sdd-v2.0.0-rc.2/). Used only when a caller supplies no pinned resources: the current ones then
+ * replay sdd-work/2 files only if they are exactly rc.2's.
+ */
+const RC2_RESOURCES_SHA256 = {
+  template: 'c5b9515519cab1909876f32c119e67bfeb563da0b7f1f48a09dfca5d5842662c',
+  proposalSchema: 'e705b5181f246017db1db22f52ece7a056404e2e4e3340563752ffb03453b86b',
+  atlassianSchema: 'f10acc92b2499d6947076fa5bda1be212ed863687858bd60917f3fc34a4263b1',
+  termList: 'f31d2403ffb5f6edd734f270fac6516ea791f0914afa0d48a2a64843daa95560',
+};
+/**
+ * Every work format this build reads: the engine that replays it (to list a draft and rebuild a committed review), the
+ * sddVersion of the SDDs it can rebuild, and whether a draft can be continued. An old entry is never changed; a later
+ * format gets its own. A sdd-work/1 draft's pasted replies answer v0.7 skeletons, whose bytes the current core no longer
+ * writes, so it is listed with its counts and can be discarded. A sdd-work/2 draft is continued by the current engine
+ * (its acts are acts of this release too) and is written as the current format from then on.
  */
 const WORK_FORMATS = {
-  'sdd-work/1': { sddVersion: 2, createSession: createSessionV1, resumable: false },
-  'sdd-work/2': { sddVersion: 3, createSession, resumable: true },
+  'sdd-work/1': { sddVersion: 2, engine: 'v1.2.0', resumable: false },
+  'sdd-work/2': { sddVersion: 3, engine: RC2_ENGINE, resumable: true },
+  'sdd-work/3': { sddVersion: 3, engine: 'current', resumable: true },
 };
 const WORK_DIR = 'sdd/work';
 const SESSION_NAME = /^session-([a-z0-9]{12})([^/\\]*)\.json$/; // the rest is a OneDrive copy suffix, never a path
@@ -68,7 +93,8 @@ export const workBytes = (doc) => enc.encode(JSON.stringify(doc, null, 2) + '\n'
 /**
  * Opens project mode over `backend`. Options: `now()` (a Date), `randomId()` (12 lowercase alphanumerics),
  * `removeWork(name)` (deletes a work file; the EPS backend interface has no delete), `resources` (bundled SDD
- * resources for the operator session), `onWrite(path)` (called before each file the commit creates).
+ * resources for the operator session; `resources.pinned['sdd-v2.0.0-rc.2']` holds rc.2's, for sdd-work/2 replay),
+ * `onWrite(path)` (called before each file the commit creates).
  */
 export async function openProjectMode(backend, { now = () => new Date(), randomId, removeWork, resources, onWrite = () => {} }) {
   if (typeof randomId !== 'function') throw new TypeError('randomId');
@@ -80,6 +106,31 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
 
   const evaluateNow = async () => evaluate(await loadTree(backend));
   const termsSha256 = createSession(resources).terms.termsSha256;
+
+  /**
+   * rc.2's resources for sdd-work/2 replay: the pinned ones the caller supplies (the page bundles them,
+   * tools/build-site.mjs), else the current ones if, and only if, their content is rc.2's. Otherwise there is no rc.2
+   * engine, and a sdd-work/2 file cannot be replayed (a draft is listed with an error; a review is not shown).
+   */
+  let rc2Resources;
+  function rc2() {
+    if (rc2Resources === undefined) {
+      const pinned = resources.pinned?.[RC2_ENGINE];
+      const fingerprint = (r) => ({
+        template: sha256(enc.encode(r.template)), proposalSchema: sha256(enc.encode(JSON.stringify(r.proposalSchema))),
+        atlassianSchema: sha256(enc.encode(JSON.stringify(r.atlassianSchema))), termList: sha256(enc.encode(JSON.stringify(r.termList))),
+      });
+      rc2Resources = pinned ?? (JSON.stringify(fingerprint(resources)) === JSON.stringify(RC2_RESOURCES_SHA256) ? resources : null);
+    }
+    if (!rc2Resources) throw new ProjectModeError('NO-ENGINE', 'this page does not hold the resources of v2.0.0-rc.2, which wrote this file');
+    return rc2Resources;
+  }
+  /** The operator session that replays a work file of `format` (WORK_FORMATS), with that engine's own resources. */
+  const ENGINES = {
+    'v1.2.0': () => createSessionV1(resources), // v1.2.0's resources are unchanged (vendor/sdd-v1.2.0/PROVENANCE.md)
+    [RC2_ENGINE]: () => createSessionRc2(rc2()),
+    current: () => createSession(resources),
+  };
 
   // ---------- §1: inputs ----------
 
@@ -172,6 +223,8 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
 
     async function writeNow() {
       if (stopped) throw stopped;
+      // prop-009 §4.3: a continued sdd-work/2 draft is written as the current format; its earlier acts are unchanged.
+      doc.format = WORK_FORMAT;
       const existing = await backend.read(`${WORK_DIR}/${name}`).catch(() => undefined);
       if (lastWritten !== null && existing !== undefined && !sameBytes(existing, lastWritten)) {
         stopped = new ProjectModeError('WORK-CHANGED', 'This session was saved from another page or PC since this page last saved it.', { name });
@@ -226,9 +279,12 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
 
   const OPENERS = { openSchema: 'structure', openPrevious: 'previous' };
 
-  /** Replays a work file's acts through a fresh operator session. The open acts take their bytes from the project. */
-  async function replay(doc, report) {
-    const op = WORK_FORMATS[doc.format].createSession(resources);
+  /**
+   * Replays a work file's acts through a fresh operator session: by default the engine of the file's format
+   * (WORK_FORMATS); `engine` 'current' to continue a draft. The open acts take their bytes from the project.
+   */
+  async function replay(doc, report, engine = WORK_FORMATS[doc.format].engine) {
+    const op = ENGINES[engine]();
     const bytesFor = {};
     for (const role of ['previous', 'structure']) {
       const b = doc.basis[role];
@@ -276,7 +332,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       throw new ProjectModeError('EARLIER-FORMAT', 'it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema', { format: file.doc.format });
     }
     const report = await evaluateNow();
-    const op = await replay(file.doc, report);
+    const op = await replay(file.doc, report, 'current');
     const doc = JSON.parse(JSON.stringify(file.doc));
     doc.writer = randomId(); // this page is a new writer of the same session (D3 compares bytes, not writers)
     return attach(doc, file.name, op, file.bytes);
@@ -540,14 +596,19 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     for (const f of s.files) await removeSession(f.name);
   }
 
-  /** The relay material of a session (§3.1): prompts, pasted replies and check reports, for the person to keep. */
+  /**
+   * The relay material of a session (§3.1), for the person to keep: prompts, pasted replies, check reports and (v0.10,
+   * `sdd-relay-material/2`) the acts, each with its name and time (site/session.mjs `actLog`). A session of an engine
+   * that kept no act log (sdd-work/1, sdd-work/2 replayed by its own engine) has its acts read from its work file.
+   */
   function relayMaterial(s) {
     const st = s.op.state;
     return {
-      format: 'sdd-relay-material/1', project: project.projectId, session: s.doc.session, basis: s.doc.basis,
+      format: 'sdd-relay-material/2', project: project.projectId, session: s.doc.session, basis: s.doc.basis,
       prompts: st.prompts.map((p) => ({ kind: p.kind, batch: p.batch, round: p.round, sha256: p.sha256, text: p.text })),
       replies: st.pastes.map((b) => dec.decode(b)),
       checkReports: st.reports.map((r) => r.report),
+      acts: Array.isArray(st.acts) ? st.acts : actsFromWork(s.doc.acts),
     };
   }
 

@@ -5,10 +5,16 @@
 // v0.9 (prop-007 N-4): every opened input is read by C-S1's reader (R-S25: a Jira Assets import schema or a Normalized
 // Source Contract, told apart by the core's format detection), and a previous SDD by C-S7, for either format.
 //
+// v0.10 (prop-009, CV-O2, CV-O3): a carried acceptance can be reconsidered (its key is open for Build prompt until it
+// is decided again; a type brings its carried references and containments), a decision made in this session can be
+// cleared, and the save applies SDD R-S35 to the SDD it would write. Every CV-O2 act is logged with the name in Your
+// name at the act and its time, for the review details (`sdd-relay-material/2`).
+//
 // State (§6): schema/inventory/skeleton, prompts[], pastes[] and reports[] (append-only),
-// decisions{skeletonSha -> {key -> record}},
-// acceptorName, nullEquivalents{key -> text}, savedFiles[]. Only the CV-O2 methods (setName, decide, acceptAll,
-// setNullEquivalents) write decisions, acceptorName or nullEquivalents (RV-O2).
+// decisions{skeletonSha -> {key -> record}}, reconsidered{skeletonSha -> keys}, cleared{skeletonSha -> keys},
+// acceptorName, nullEquivalents{key -> text}, acts[] (append-only), savedFiles[]. Only the CV-O2 methods (setName,
+// decide, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision) write decisions, reconsidered,
+// cleared, acceptorName, nullEquivalents or acts (RV-O2).
 
 import { canonicalBytes, fromUtf8, utf8, sha256Hex, toU8, NSC_FORMAT } from '../src/core/canonical.mjs';
 import { parseInput, detectFormat } from '../src/core/parse.mjs';
@@ -17,8 +23,9 @@ import { buildPrompts, DEFAULT_BUDGET } from '../src/core/prompt.mjs';
 import { checkProposal, extractAnswer } from '../src/core/check.mjs';
 import { buildRepairPrompt } from '../src/core/repair.mjs';
 import { indexTerms } from '../src/core/terms.mjs';
-import { acceptMappings, readPrevious } from '../src/core/accept.mjs';
+import { acceptMappings, readPrevious, relationRangeFailure, rangeRefusal } from '../src/core/accept.mjs';
 import { rerunPlan } from '../src/core/rerun.mjs';
+import { sourceOf } from '../src/core/carry.mjs';
 
 /** RV-O1 status texts. */
 export const VALIDATED_TEXT =
@@ -37,6 +44,18 @@ export const READY_TEXT = 'Ready for execution.';
 export const NOT_READY_TEXT = 'Not ready for execution. This does not block review.';
 /** RV-O1 heading above a contract's findings (v0.9); `n` is the number of FL-NSC-FINDING flags. */
 export const findingsHeading = (n) => `Contract findings (${n})`;
+/**
+ * CV-O2 texts (v0.10), each around the carried acceptor's name, which the view quotes: [before, after]. A reconsidered
+ * carried item with no decision in this session; a carried item whose decision in this session was cleared.
+ */
+export const RECONSIDERING_TEXT = ['Reconsidering. The acceptance by ', ' from the previous SDD is what will be saved unless you decide again.'];
+export const CARRIED_TEXT = ['Carried. The acceptance by ', ' from the previous SDD is what will be saved.'];
+/** CV-O2 (v0.10): prompts built before a Reconsider act no longer cover every open item. */
+export const STALE_PROMPTS_TEXT = 'The prompts no longer cover every open item. Build them again.';
+/** CV-O3 (v0.10): after a save in which a carried acceptance was rejected. */
+export const WITHDRAWAL_TEXT = 'The SDD does not record withdrawals. Keep the review details: Export review details.';
+/** The review details' format (CV-O3, CV-O4 v0.10): prompts, replies, check reports and the acts. */
+export const RELAY_MATERIAL_FORMAT = 'sdd-relay-material/2';
 
 // Refusals whose core error carries no message (R-S21 defines none): fixed tool texts.
 const FIXED_MESSAGES = {
@@ -103,6 +122,26 @@ export function actTime(date) {
 export function saveFileName(date) {
   return `sdd-${actTime(date).replace(/[-:]/g, '')}.jsonld`;
 }
+/** CV-O3 (v0.10) download name of a session's review details. */
+export const reviewFileName = (session) => `sdd-review-${session}.json`;
+
+/**
+ * The act log (v0.10, `sdd-relay-material/2` `acts`) of a work file's recorded acts ([method, ...args]), for a session
+ * whose engine kept none (sdd-work/1, and sdd-work/2 replayed by rc.2's engine): each CV-O2 act with the name typed
+ * before it and its time, in order. It lists the acts as recorded, including any the session refused.
+ */
+export function actsFromWork(workActs) {
+  let by = '';
+  const out = [];
+  for (const [method, ...a] of workActs || []) {
+    if (method === 'setName') by = String(a[0]);
+    else if (method === 'decide') out.push({ act: 'decide', key: a[0], decision: a[1], by, at: a[2] });
+    else if (method === 'acceptAll') out.push({ act: 'acceptAll', n: a[0], by, at: a[1] });
+    else if (method === 'setNullEquivalents') out.push({ act: 'setNullEquivalents', key: a[0], text: a[1] });
+    else if (method === 'reconsider' || method === 'keepCarried' || method === 'clearDecision') out.push({ act: method, key: a[0], by, at: a[1] });
+  }
+  return out;
+}
 
 export function createSession({ termList, template, proposalSchema, atlassianSchema }) {
   const terms = indexTerms(termList);
@@ -118,8 +157,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     pastes: [], // Uint8Array, append-only
     reports: [], // {id, report, reportBytes, pasteIdx, promptId, answer}, append-only
     decisions: new Map(), // skeletonSha -> Map(key -> {decision, by, at, reportId}); RV-O2: one skeleton's acts never touch another's
+    reconsidered: new Map(), // skeletonSha -> Set(key): carried acceptances being reconsidered (v0.10)
+    cleared: new Map(), // skeletonSha -> Set(key): carried items whose decision in this session was cleared (v0.10)
     acceptorName: '',
     nullEquivalents: new Map(), // key -> entered text
+    acts: [], // the CV-O2 acts, in order, each with the name at the act and its time (v0.10), append-only
     savedFiles: [],
     outcome: null, // {kind: 'check', reportId} | {kind: 'refusal', rows}
   };
@@ -226,6 +268,18 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return s.decisions.get(s.skeletonSha);
   }
 
+  /** A per-skeleton set (reconsidered, cleared) under the current skeleton; `forAct` creates it. */
+  const keySet = (map, forAct = false) => {
+    if (s.skeletonSha === null) return new Set();
+    if (forAct && !map.has(s.skeletonSha)) map.set(s.skeletonSha, new Set());
+    return map.get(s.skeletonSha) || new Set();
+  };
+  /** Keys of carried acceptances being reconsidered under the current skeleton (only carried keys count). */
+  function reconsideredKeys() {
+    const carry = carried();
+    return new Set([...keySet(s.reconsidered)].filter((k) => carry.has(k)));
+  }
+
   /** Decisions that apply to the current skeleton (each is bound to the report it was made on). */
   function effectiveDecision(key) {
     const d = held().get(key);
@@ -254,8 +308,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return latestValidatedFor(key);
   }
 
+  /**
+   * The items shown. v0.10: a carried item is decidable (Accept, Reject) only while it is reconsidered and a validated
+   * reply covers it; `decision.reconsidered` and `decision.cleared` choose its text (CV-O2). `canReconsider` on a carried
+   * item not reconsidered; `canKeep` on a reconsidered item with no decision in this session; `canClear` on an item
+   * decided in this session.
+   */
   function items() {
     const carry = carried();
+    const rec = reconsideredKeys();
+    const clr = keySet(s.cleared);
     const out = [];
     for (const slot of slots()) {
       const key = slot.key;
@@ -263,28 +325,49 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       const reportId = proposalReportFor(key);
       const c = carry.get(key);
       if (!d && reportId === null && !c) continue;
+      const reconsidered = rec.has(key);
       let decision = null;
       if (d) decision = { decision: d.decision, by: d.by, carried: false };
-      else if (c) decision = { decision: 'accept', by: c.acceptance && c.acceptance.by, carried: true, record: c };
+      else if (c) decision = { decision: 'accept', by: c.acceptance && c.acceptance.by, carried: true, record: c, reconsidered, cleared: clr.has(key) };
       out.push({
         key, kind: slot.kind, slot,
         reportId, mapping: reportId === null ? null : mappingIn(reportId, key),
         decision,
-        canDecide: reportId !== null,
+        carriedRecord: c ?? null,
+        reconsidered,
+        canDecide: reportId !== null && (!c || reconsidered || Boolean(d)),
+        canReconsider: Boolean(c) && !reconsidered,
+        canKeep: reconsidered && !d,
+        canClear: Boolean(d),
         nullEquivalentsText: s.nullEquivalents.get(key) ?? '',
       });
     }
     return out;
   }
 
-  /** Keys still open: slots that are neither carried nor accepted in this session. */
+  /**
+   * Keys still open (C-S3 `--keys` for Build prompt): slots that are neither carried nor accepted in this session.
+   * v0.10: a reconsidered carried key with no acceptance in this session counts as open.
+   */
   function openKeys() {
     const carry = carried();
+    const rec = reconsideredKeys();
     return slots().map((x) => x.key).filter((k) => {
       const d = effectiveDecision(k);
       if (d && d.decision === 'accept') return false;
-      return !(carry.has(k) && !d);
+      return !(carry.has(k) && !d && !rec.has(k));
     });
+  }
+
+  /**
+   * CV-O2 (v0.10): prompts were built for the current skeleton, and some open key is neither in the latest prompt set
+   * nor covered by a validated reply (a Reconsider act since the prompts were built).
+   */
+  function promptsStale() {
+    const set = s.promptSets.length ? s.promptSets[s.promptSets.length - 1] : null;
+    if (!set || set.skeletonSha !== s.skeletonSha) return false;
+    const inSet = new Set(set.keys);
+    return openKeys().some((k) => !inSet.has(k) && latestValidatedFor(k) === null);
   }
 
   const isContract = () => Boolean(s.inventory && s.inventory.source && s.inventory.source.format === NSC_FORMAT);
@@ -339,7 +422,19 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
 
   function outcomeView() {
     if (!s.outcome) return null;
-    if (s.outcome.kind === 'refusal') return { status: null, rows: s.outcome.rows, itemRows: new Map(), report: null };
+    if (s.outcome.kind === 'refusal') {
+      // A refusal on save (C-S6, e.g. R-S35's E-ACC-RANGE; CV-O3 v0.10) is shown on the item it names.
+      const itemRows = new Map();
+      const rows = [];
+      const shown = s.outcome.onItems ? new Set(items().map((it) => it.key)) : new Set();
+      for (const r of s.outcome.rows) {
+        if (r.key !== null && shown.has(r.key)) {
+          if (!itemRows.has(r.key)) itemRows.set(r.key, []);
+          itemRows.get(r.key).push(r);
+        } else rows.push(r);
+      }
+      return { status: null, rows, itemRows, report: null };
+    }
     const r = reportOf(s.outcome.reportId);
     const rep = r.report;
     const itemRows = new Map();
@@ -400,7 +495,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       kind: 'prompt', setId, batch: p.batch, index: i + 1, count: n, round: 1,
       text: p.text, bytes: p.bytes, sha256: p.sha256, skeletonSha: s.skeletonSha,
     }).id);
-    s.promptSets.push({ id: setId, promptIds: ids, warnings: result.promptSet.warnings, skeletonSha: s.skeletonSha, promptSet: result.promptSet });
+    s.promptSets.push({ id: setId, promptIds: ids, warnings: result.promptSet.warnings, skeletonSha: s.skeletonSha, promptSet: result.promptSet, keys: open });
     s.repairIds = [];
     return { prompts: ids.map((id) => s.prompts[id]) };
   }
@@ -480,8 +575,62 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const reportId = proposalReportFor(key);
     if (reportId === null) return { message: 'This item has no validated mapping to decide on.' };
     const prev = effectiveDecision(key);
+    // v0.10 (PR-O1(a)): a carried acceptance is decided again only after Reconsider.
+    if (!prev && carried().has(key) && !reconsideredKeys().has(key)) return { message: 'This mapping is carried from the previous SDD. Reconsider it first.' };
     if (prev && prev.decision === decision && prev.by === s.acceptorName && prev.reportId === reportId) return { unchanged: true };
     heldForAct().set(key, { decision, by: s.acceptorName, at, reportId });
+    keySet(s.cleared).delete(key);
+    s.acts.push({ act: 'decide', key, decision, by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /**
+   * CV-O2 (v0.10) Reconsider, on a carried item: its key counts as open for Build prompt until it is decided again; the
+   * carried record is what will be saved unless it is. A type brings every carried reference and containment that
+   * connects it (owner or target; contained type or container), not its attributes. The name may be empty.
+   */
+  function reconsider(key, at) {
+    const carry = carried();
+    if (!carry.has(key)) return { message: 'Only a mapping carried from the previous SDD can be reconsidered.' };
+    const rec = reconsideredKeys();
+    if (rec.has(key)) return { unchanged: true };
+    const keys = [key];
+    const slot = slots().find((x) => x.key === key);
+    if (slot.kind === 'type') {
+      for (const x of slots()) {
+        if ((x.kind !== 'reference' && x.kind !== 'containment') || !carry.has(x.key) || rec.has(x.key)) continue;
+        const src = sourceOf(x, s.inventory).source;
+        const sides = x.kind === 'containment' ? [src.child, src.container] : [src.owner, src.target];
+        if (sides.includes(key)) keys.push(x.key);
+      }
+    }
+    const set = keySet(s.reconsidered, true);
+    const clr = keySet(s.cleared);
+    for (const k of keys) { set.add(k); clr.delete(k); }
+    s.acts.push({ act: 'reconsider', key, keys, by: s.acceptorName, at });
+    return { ok: true, keys };
+  }
+
+  /** CV-O2 (v0.10) Keep as carried: undoes Reconsider on an item with no decision in this session (that item only). */
+  function keepCarried(key, at) {
+    if (!reconsideredKeys().has(key)) return { message: 'This mapping is not being reconsidered.' };
+    if (effectiveDecision(key)) return { message: 'Clear the decision on this item first.' };
+    keySet(s.reconsidered).delete(key);
+    keySet(s.cleared).delete(key);
+    s.acts.push({ act: 'keepCarried', key, by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /**
+   * CV-O2 (v0.10) Clear decision, on an item decided in this session: removes that decision. A carried item then reads
+   * that its earlier acceptance is what will be saved; any other item is undecided again (Accept all N counts it).
+   */
+  function clearDecision(key, at) {
+    const d = effectiveDecision(key);
+    if (!d) return { message: 'This item has no decision in this session to clear.' };
+    held().delete(key);
+    if (carried().has(key)) keySet(s.cleared, true).add(key);
+    s.acts.push({ act: 'clearDecision', key, decision: d.decision, by: s.acceptorName, at });
     return { ok: true };
   }
 
@@ -500,11 +649,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     if (keys.length !== n) return { message: 'The list changed; nothing was done.' };
     const h = keys.length ? heldForAct() : null;
     for (const k of keys) h.set(k, { decision: 'accept', by: s.acceptorName, at, reportId: proposalReportFor(k) });
+    if (keys.length) s.acts.push({ act: 'acceptAll', keys, by: s.acceptorName, at });
     return { ok: true, keys };
   }
 
   function setNullEquivalents(key, text) {
     s.nullEquivalents.set(key, String(text));
+    // Typing is one act per keystroke; the log keeps the last of a run on the same item.
+    const last = s.acts.at(-1);
+    if (last && last.act === 'setNullEquivalents' && last.key === key) s.acts.pop();
+    s.acts.push({ act: 'setNullEquivalents', key, text: String(text) });
   }
 
   // ---------- CV-O3: save ----------
@@ -520,6 +674,19 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const slotKind = new Map(slots().map((x) => [x.key, x.kind]));
     const effective = [];
     for (const [key, d] of held()) if (slotKind.has(key) && effectiveDecision(key)) effective.push({ key, ...d });
+
+    // SDD R-S35 (v0.10, CV-O3): the SDD this save would write, judged as one act: every acceptance made in this session
+    // (whichever reply, batch or act) and every carried acceptance not decided again. On a failure nothing is saved.
+    const carry = carried();
+    const final = new Map();
+    for (const slot of slots()) {
+      const d = effectiveDecision(slot.key);
+      if (d && d.decision === 'accept') final.set(slot.key, { ...mappingIn(d.reportId, slot.key), kind: slot.kind });
+      else if (!d && carry.has(slot.key)) final.set(slot.key, carry.get(slot.key));
+    }
+    const failure = relationRangeFailure({ slots: slots(), inventory: s.inventory, mappings: final, terms });
+    if (failure) return { rows: [refusalRow(rangeRefusal(failure, terms))] };
+    const withdrawn = effective.filter((d) => d.decision === 'reject' && carry.has(d.key)).map((d) => d.key);
 
     const groups = new Map();
     for (const d of effective) {
@@ -551,20 +718,41 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       steps.push({ decisionsBytes: utf8(JSON.stringify({ by: '-', decisions: [], nullEquivalents: {} })), checked: [pair(v)], at: '1970-01-01T00:00:00Z' });
     }
 
+    // R-S35 is applied by C-S6 to the step that is written (the last); the earlier steps' SDDs are only inputs to the
+    // next step, and a relation may hold only once a later step's decision is in (the check above judged the whole).
     let previousBytes = s.previousBytes || undefined;
     let value;
     try {
-      for (const st of steps) {
+      steps.forEach((st, i) => {
         value = acceptMappings({
           skeletonBytes: s.skeletonBytes, inventoryBytes: s.inventoryBytes, decisionsBytes: st.decisionsBytes,
-          checked: st.checked, previousBytes, terms, at: st.at,
+          checked: st.checked, previousBytes, terms, at: st.at, checkRelations: i === steps.length - 1,
         });
         previousBytes = canonicalBytes(value);
-      }
+      });
     } catch (e) {
       return { rows: [refusalRow(e)] };
     }
-    return { bytes: previousBytes, value };
+    return { bytes: previousBytes, value, withdrawn };
+  }
+
+  /**
+   * The session's review details (CV-O3 v0.10, `sdd-relay-material/2`): its prompts, the pasted replies, the check
+   * reports and the CV-O2 acts with their names and times. `extra` (the session id) comes first; `basis` names the
+   * opened files by sha256 (the schema or contract, and the previous SDD or null).
+   */
+  function reviewDetails(extra = {}) {
+    return {
+      format: RELAY_MATERIAL_FORMAT, ...extra,
+      basis: {
+        structure: s.schemaBytes ? { sha256: sha256Hex(s.schemaBytes) } : null,
+        previous: s.previousBytes ? { sha256: sha256Hex(s.previousBytes) } : null,
+      },
+      prompts: s.prompts.map((p) => ({ kind: p.kind, batch: p.batch, round: p.round, sha256: p.sha256, text: p.text })),
+      replies: s.pastes.map((b) => fromUtf8(b)),
+      checkReports: s.reports.map((r) => r.report),
+      acts: s.acts.map((a) => ({ ...a })),
+    };
   }
 
   function latestValidated() {
@@ -580,8 +768,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     state: s, terms,
     openSchema, openPrevious,
     summary, readiness, contractFindings, otherFlags, previousLine, isContract, notAdmitted, items, carried, openKeys, outcomeView, batches,
+    promptsStale,
     buildPromptSet, activate, checkPaste, buildRepair,
-    setName, decide, bulkKeys, acceptAll, setNullEquivalents,
-    buildSdd, recordSaved,
+    setName, decide, bulkKeys, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision,
+    buildSdd, recordSaved, reviewDetails,
   };
 }
