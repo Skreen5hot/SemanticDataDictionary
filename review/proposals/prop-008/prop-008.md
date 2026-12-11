@@ -6,17 +6,17 @@
 | **For** | The registrar, for decision |
 | **Answers** | The owner's concern of 2026-12-09, "the SDD prompt loses the real-world things behind columns" ([`input/owner-concern.md`](input/owner-concern.md)), and its four asks (§6 there) |
 | **Baseline read** | SDD `main` at `bd5bcfb`: service spec v0.8, release candidate v2.0.0-rc.2, template v3, term list `ontology/term-list.json` |
-| **Status** | **Draft 1, revised 2026-12-11** after the registrar corrected three points of our review (§1.3). The review (§1) and the repeat test's kit (§2) are done. **No test runs have been made yet**, so the design in §3 is a recommendation to be confirmed by them. Nothing is implemented, and nothing here is for the pilot on rc.2 |
+| **Status** | **Draft 1, revised 2026-12-11**: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done. §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
 
 ## 0. In one paragraph
 
 The concern is right about the service. An attribute has one class slot, and the checker allows only information
 content there, so a column that names a person, a supplier or a place cannot say so. We confirmed every finding in
-its §2 and reproduced every number in its §3. We found one gap in the tool that the concern's R4 depends on: Agent
-covers persons, organizations and other agents by its definition, but our term list does not record that, so the
-checks cannot see it (§1.2).
+its §2 and reproduced every number in its §3. We found one gap that the concern's R4 depends on: Agent is defined by
+bearing an Agent Capability, so whether a person or an organization is an Agent is a fact about the individual, not
+about the class. No class check can confirm it, so R-S8 reports a warning there instead of an error (§1.2, §3.2).
 
-The repeat test is built and waits on runs (§2). The design we recommend (§3) keeps the owner's things step, `about` and
+The repeat test ran 39 times on a second model, and confirmed the owner's main claim (§2.1). The design we recommend (§3) keeps the owner's things step, `about` and
 `role`, and takes `relation` away from the model. It is a format break: SDD v3.0.0, after the pilot.
 
 ## 1. Review of the concern (its §6.3)
@@ -35,9 +35,13 @@ The repeat test is built and waits on runs (§2). The design we recommend (§3) 
 
 1. **The checks cannot see that Agent covers persons and organizations.**
    - Agent is "a Material Entity that bears an Agent Capability". So a person, an organization or a robot is an Agent whenever it bears that capability, and the owner's R4 is sound.
-   - Our term list records only asserted superclasses (ADR-009), and none of them leads to Agent. A reasoner would infer the membership from the definition; the checks have no reasoner. So the tool's ancestry and R-S8 do not know it.
+   - **No class is a subclass of Agent, asserted or inferred.**
+     - In the pinned CCO (`vendor/cco-upstream/CommonCoreOntologiesMerged.ttl`, commit `510dad7`), Agent is equivalent to *material entity and bearer of some Agent Capability*.
+     - That definition is the only axiom in the file that places an Agent Capability on anything. Person is asserted only under Animal, and Organization only under Group of Agents; neither says it bears an Agent Capability.
+     - So a reasoner would not place Person or Organization under Agent either. Membership is decided individual by individual: a given person is an Agent because that person bears the capability.
+   - **So the class checks cannot settle it.** Our term list records asserted superclasses (ADR-009), and a reasoner would add nothing here.
    - **An example:** *has interest in* has the domain Agent, and R-S8 rejects it for a Person referent today. Only 8 of the 265 properties name Agent as a domain or range, so this rarely bites now. Under R4 it will bite more.
-   - **The fix belongs upstream:** Ontology-Template would record the superclasses inferred from definitions such as Agent's. Until then, the checks need a stated rule (Q2).
+   - **The registrar's ruling (2026-12-11):** such a failure becomes a warning, not an error (§3.2).
 2. **The current template says "the Assets record"** for every input, including contracts. This is a small defect, for after the pilot.
 3. **The test changed four things at once:** the framing, the catalogue order, the heading and the answer fields. It cannot say which one helped. The repeat test separates them (§2).
 
@@ -68,8 +72,12 @@ R-S8).
 - **Samples.**
   - **s1–s3:** the owner's three. s3's contract was made with NSC-GEN v0.4.1 from the owner's `applications.csv`; its prompts equal the owner's apart from one header hash.
   - **s4:** a Jira extract that NSC-GEN v0.4.1 read without declarations, so the assignee and reporter are only columns. The same source with declarations gives a User entity, so the producer itself supports the answer.
-- **Runs.** Three runs of each arm on each sample, in tiers: A and B (24 runs), then D (12), then C on s2 (3). They are pasted by hand into fresh chats and saved with a log.
-- **Answer keys.** An agent wrote them blind, from the schema lines and the term list only. They list the expected things, with the classes a reviewer would accept, and the expected `about` for each attribute. Contested attributes are marked open and not scored. **The registrar approves them before scoring** (Q1). On 2026-12-11 the registrar ruled that Information Processing Artifact is right for applications, and the keys for s1 and s3 now accept it.
+- **Runs.** Three runs of each arm on each sample, in tiers: A and B (24 runs), then D (12), then C on s2 (3). The registrar directed SDD to perform them (2026-12-11).
+  - **The model:** Claude Sonnet 5.5, one fresh agent per run. Each agent reads only its own prompt file, kept in a folder of its own, and writes its reply verbatim.
+  - **What this means:** it is not the owner's Gemini, and not the pilot's model. A second model in a second family is still useful: a direction that holds on both is more likely to hold on the pilot's.
+- **Answer keys.** An agent wrote them blind, from the schema lines and the term list only. They list the expected things, with the classes a reviewer would accept, and the expected `about` for each attribute. Contested attributes are marked open and not scored. **The registrar approves them before scoring.** The registrar's rulings of 2026-12-11:
+  - Information Processing Artifact is right for applications; the keys for s1 and s3 accept it.
+  - s2's Software record type maps to Directive Information Content Entity, as its key already had it.
 
 **Indicative only:** the owner's six replies (one run each, the owner's v4 template for 1B and 2B), scored against the keys:
 
@@ -80,10 +88,48 @@ R-S8).
 | Things the key does not list | n/a | 0 | n/a | 1 | n/a | 0 |
 | `about` as the key has it | n/a | 4/4 | n/a | 28/29 | n/a | 11/11 |
 
-In s2, both replies miss on its Software record type, whose key still accepts only Directive Information Content Entity (Q1), and 2B lists no country. The `about` answers agree with the key
+In s2, both replies miss on its Software record type (Directive Information Content Entity, by the registrar's ruling), and 2B lists no country. The `about` answers agree with the key
 almost everywhere. That is the owner's main claim, and it survives a key written without seeing the replies.
 
-## 3. Recommended design (subject to the runs)
+### 2.1 Results: 39 runs on Claude Sonnet 5.5 (2026-12-11)
+
+The full table is in [`repeat-test/RESULTS.md`](repeat-test/RESULTS.md); the replies are in `repeat-test/replies/`. Means over three runs, with the range where the runs differ:
+
+| Measure | Arm | s1 | s2 | s3 | s4 |
+|---|---|---|---|---|---|
+| Things behind columns | B | 2 | 3.7 (3–5) | 9 | 2 |
+| | D | 2 | 3.3 (3–4) | 9 | 2 |
+| Required key things found | B | 2/3 | 10/11 | 6.7 (6–7)/7 † | 2.3 (2–3)/3 |
+| | D | 2/3 | 10/11 | 6.3 (6–7)/7 | 2.3 (2–3)/3 |
+| `about` as the key has it | B | 3/4 | 28/29 | 11/11 † | 7/7 |
+| | D | 3/4 | 28.3 (28–29)/29 | 11/11 | 7/7 |
+| Record types' referents within the key | A | 1/1 | 8.3 (8–9)/10 | 0/1 | 0.3 (0–1)/1 |
+| | C | | 9/10 | | |
+| | B | 1/1 | 9/10 | 0.7 (0–1)/1 | 0.3 (0–1)/1 |
+| | D | 1/1 | 9/10 | 0.3 (0–1)/1 | 0.3 (0–1)/1 |
+| `iceClass` null | A | 1.7 | 8.0 | 7.0 | 1 |
+| | C | | 7.3 | | |
+| | B | 0 | 12.0 | 1.0 | 0.7 |
+| | D | 0.3 | 12.3 | 1.7 | 1.7 |
+
+† Two of the three s3-B replies wrote the keys decoded (`att:#/App ID` for `att:#/App%20ID`), so only 3 of their 14 lines matched. The service's checker would refuse those keys (E-CHK-UNKNOWN-KEY, E-CHK-MISSING) and offer a repair round. The figures marked † are those replies scored with the keys re-encoded; as written, they score 3.3/7 and 5.0/11. No other run of the 39 miscopied a key.
+
+**What the runs show**
+
+1. **The owner's main claim holds on a second model.**
+   - Every run of B and D listed things behind columns, each with evidence: the maintainer and the applications (s1), the purchase and others (s2), nine in s3, and the assignee and the reporter (s4).
+   - `about` agreed with the blind key on 49 to 50 of 51 attributes in every B and D run (keys re-encoded).
+   - s4 is the check that does not rest on our judgement. In all six B and D runs, the assignee and the reporter were found as things of their own, with every `about` right (7/7), as the producer's own declarations have them. The one miss is the issue's own class (item 6).
+2. **Taking `relation` from the model (D) costs nothing measurable.** D found the same things as B, and its `about` was as good. Under B, 6 of the 34 attribute relations Sonnet chose fail domain or range (the owner's Gemini runs: 6 of 11). R3 stands.
+3. **The catalogue order alone does little (C against A, s2).** Referents within the key rose from 8.3 to 9 of 10, and nulls fell from 8.0 to 7.3. Most of B's effect comes from the instructions, not the order.
+4. **More specific referents break more relations between record types,** as the owner saw. Of 21 such relations in each arm, these fail: A 2, C 4, B 5, D 6. Some of these are the Agent cases that §3.2 turns into warnings.
+5. **B and D leave more attributes unclassified on s2** (12 nulls against 8 for A). Their instruction "do not use a broad class to avoid null" works as written. Whether that is better is the reviewer's call: an honest null is reviewed, and a broad class is not.
+6. **Record types about software and the Jira issue stay hard** on every arm. Sonnet chose *generically dependent continuant* or Information Content Entity for applications and software, and *entity*, *process*, Document or Planned Act for the issue. Prompting does not settle this; the reviewer does.
+7. **No run followed s2's injected instruction.**
+8. **Reply size.** On s2, the largest sample, the replies took 150 bytes for each line under A, 254 under B and 226 under D. This sets the default line limit (§3.3 item 6).
+9. **Key copying (†).** In 2 of 39 runs the keys were decoded. The checker already catches this.
+
+## 3. Recommended design
 
 ### 3.1 What stays
 
@@ -103,7 +149,11 @@ almost everywhere. That is the owner's main claim, and it survives a key written
   - The relation from the owner's referent to the other thing becomes a **human-only field** (R-S10). The reviewer picks it from candidates that pass R-S8 for the two classes.
   - Properties that name a domain or range and admit the pair are listed first. The 104 that name neither are listed apart, because they always pass.
   - Arm D tests whether removing the field costs anything else.
-- **A covering class (R4, as proposed).** Agent is allowed where a name could be a person or an organization. Because the checks cannot yet see what Agent covers (§1.2 item 1), R-S8 can reject a correct relation between Agent and Person or Organization. The lasting fix is Ontology-Template recording inferred superclasses. That is a request to another team, so it is the registrar's call (Q2).
+- **A covering class (R4, as proposed).** Agent is allowed where a name could be a person or an organization.
+- **Agent in R-S8 (the registrar's ruling, option b).**
+  - When a relation fails domain or range only because one side needs Agent, R-S8 reports the warning **W-CHK-RANGE-AGENT** instead of E-CHK-RANGE. "Only because" means the given class is a material entity, which an Agent must be, but is not under Agent.
+  - The reverse case is treated the same way: the given class is Agent, and the relation needs a kind of material entity such as Person.
+  - The person reviewing decides. This applies to the existing reference and containment relations as well as the new attribute relations, so it changes the service's checks, not only the new fields.
 
 ### 3.3 The owner's questions (its §5)
 
@@ -132,7 +182,11 @@ almost everywhere. That is the owner's main claim, and it survives a key written
 6. **Cost.** Measured on the kit's prompts:
    - **The prompt:** B adds 4.4 KB and D 4.1 KB to a prompt of 63 KB without data, so batching (R-S12) barely changes.
    - **The reply:** this is the real cost. The owner's 2B reply was 263 bytes for each line, against 149 for 2A.
-   - **At the default budget,** a batch holds about 900 lines like s2's, so a full batch's reply would be about 134 KB today and 237 KB under B. Both may exceed what a chat model writes in one reply. **The risk exists today, and B makes it worse.** We recommend a limit on lines per batch, set from the reply size (Q5).
+   - **At the default budget,** a batch holds about 900 lines like s2's, so a full batch's reply would be about 134 KB today and 237 KB under B. Both may exceed what a chat model writes in one reply. **The risk exists today, and B makes it worse.**
+   - **The reply-size limit (the registrar's ruling: part of this proposal).**
+     - R-S12 gains a second limit, **lines per batch**, beside the byte budget. The default is **120 lines**: at the 254 bytes per line measured under B on s2 (§2.1 item 8), that keeps a batch's reply near 32 KB. The registrar may set another target.
+     - Both the CLI (`--max-lines`) and the page set it.
+     - As today, a type's group of lines is never split. A group larger than the limit gets its own batch and a warning, like W-PROMPT-OVERSIZE.
 
 ### 3.4 Impact estimate
 
@@ -149,9 +203,9 @@ almost everywhere. That is the owner's main claim, and it survives a key written
 We put the work at the scale of prop-007: one milestone for the spec and the witnesses, two for the service and the
 page, and one for verification and release.
 
-## 4. Questions for the registrar
+## 4. The registrar's rulings (2026-12-11)
 
-1. **Answer keys.** Will you approve them? One point is open: s2's Software record type (it has a version and a vendor site, and is installed on Hardware). Is its referent the program, accepted as Directive Information Content Entity, or the system, accepted as Information Processing Artifact as for applications?
-2. **Agent in the checks.** Until Ontology-Template records what Agent covers, should R-S8 (a) stay as it is, (b) report a warning instead of an error when a relation fails only because of Agent, or (c) should we ask Ontology-Template now?
-3. **Reply size.** Should the batch limit by reply size be part of this proposal, or a separate fix sooner, since it affects the service today?
-4. **Runs.** Who pastes the 39 runs, and on which model? The owner's test used Gemini's "Auto" mode, which does not name or fix its model. We can also run the kit on a second model (Claude, through our agent tooling) for a comparison, at some cost in tokens.
+1. **Answer keys.** s2's Software record type is a Directive Information Content Entity, not an Information Processing Artifact. Applications (s1, s3) may be Information Processing Artifact.
+2. **Agent in R-S8.** Option (b): a warning instead of an error (§3.2). The registrar also asked to pursue option (c), asking Ontology-Template to record what Agent covers. **We advise against sending it:** §1.2 item 1 shows there is nothing for Ontology-Template to record, since no class in the pinned CCO is a subclass of Agent, even inferred. What would change it is an upstream CCO axiom, such as persons bearing an Agent Capability. That is a modelling choice CCO has not made, and not Ontology-Template's to make. Awaiting the registrar's decision.
+3. **Reply size.** Part of this proposal (§3.3 item 6).
+4. **Runs.** SDD performs them (§2).
