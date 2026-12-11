@@ -1,7 +1,7 @@
 # SDD v2.0.0: known limitations (draft)
 
-**Status:** draft for the registrar's release decision (2026-12-11). When v2.0.0 is released, this list goes into
-its release notes and the README.
+**Status:** draft (2026-12-11). The registrar chose *fix, then release*: whatever `v2.0.0-rc.3` fixes leaves this list,
+and the rest goes into v2.0.0's release notes and the README.
 **Drafted by:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar).
 
 These are limits of what v2.0 does, not defects in how it does it. Each one says what to do meanwhile and what is
