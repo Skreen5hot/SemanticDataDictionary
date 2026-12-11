@@ -1,0 +1,106 @@
+# SDD v2.0.0-rc.3: the registrar's hands-on check
+
+**For:** Aaron Damiano, registrar, in one sitting (about 40 minutes).
+**From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano).
+**Status:** draft, waiting for the rc.3 build. The page hash is filled in when rc.3 is built.
+
+## Why
+
+rc.3 adds two acts:
+- **Reconsider**, to correct an accepted mapping after reopening;
+- **Clear decision**, to undo a decision before saving.
+
+It also adds rule R-S35, so no relation is saved against a referent class it fails
+([prop-009](../review/proposals/prop-009/prop-009.md)). The judge's scenes check all of this on the public fixtures.
+This check is a person's run of the same paths.
+
+**The partner did not test rc.3.** Its pilot and save-and-reopen check were on rc.2
+([`PILOT-RESULT.md`](PILOT-RESULT.md)). This check uses only the public fixtures in this repository. You may paste
+the fixture replies given below, or use an LLM on the built prompts; public fixtures may be sent to an LLM.
+
+## Before you start
+
+1. **The page:** `dist/sdd-v2.0.0-rc.3.html`, built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
+   must be `<filled in at the build>`.
+2. **The files:**
+   - from `fixtures/jira-assets/`: `minimal-organization.json` and `synthetic-it-assets.json`;
+   - from `fixtures/witnesses/`: the `minimal/` and `full/` files named below.
+3. Open the page directly from disk, not in a project folder, for checks 1 to 4. Check 5 uses a project.
+
+## Check 1. Reconsider, then reject (about 8 minutes)
+
+1. In **1. Open**, choose `minimal/sdd.jsonld` under **Previous SDD (optional)**, then `minimal-organization.json`
+   under **Schema**.
+   - Expected: all three items read **Accepted by Aaron Damiano**.
+   - Expected: each has **Reconsider** and no Accept or Reject.
+2. Press **Reconsider** on Name.
+   - Expected: Name reads `Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be
+     saved unless you decide again.`
+3. Press **Build prompt**.
+   - Expected: one batch containing Name only.
+   - Paste `minimal/proposal-name.txt` (or an LLM's reply) and press **Check reply**.
+   - Expected: validated, and Name shows Accept and Reject.
+4. Type your name. Press **Reject** on Name, then **Save SDD**.
+   - Expected: the page says `The SDD does not record withdrawals. Keep the review details: Export review details.`
+   - Record the saved file's SHA-256. With the fixture reply, it should equal `minimal/sdd-withdrawn.jsonld`'s.
+5. Press **Export review details**.
+   - Expected: a file `sdd-review-….json` whose `acts` show the Reconsider and the reject on Name, with your name and
+     the times.
+
+## Check 2. Reconsider, accept, reopen (about 8 minutes)
+
+1. Reload the page and repeat check 1 steps 1 to 3.
+2. Type your name. Press **Accept** on Name, then **Save SDD**.
+3. Reload. Choose the file you just saved under **Previous SDD**, then `minimal-organization.json`.
+   - Expected: Name reads **Accepted by** your name.
+   - Expected: the other two read **Accepted by Aaron Damiano**.
+
+## Check 3. Clear decision (about 5 minutes)
+
+1. Reload. Open `minimal-organization.json` alone, build the prompt, and paste `minimal/proposal-pasted.txt`.
+2. Type your name and **Accept** Name.
+   - Expected: the bulk control reads **Accept all 2 validated**.
+3. Press **Clear decision** on Name.
+   - Expected: Name reads `undecided`.
+   - Expected: the bulk control reads **Accept all 3 validated**.
+4. Reload. Do check 2 steps 1 and 2 up to **Accept**, then press **Clear decision** on Name instead of saving.
+   - Expected: `Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.`
+
+## Check 4. A record type reconsidered (about 10 minutes)
+
+1. Reload. Choose `full/sdd.jsonld` under **Previous SDD**, then `synthetic-it-assets.json` under **Schema**.
+2. Press **Reconsider** on `ot:Server`.
+   - Expected: `ot:Server`, `ct:ot:Blade Server` and `ct:ot:Hard Drive` read Reconsidering.
+   - Expected: Server's attributes do not.
+3. **Build prompt**, then paste `full/proposal-server-ct.txt`.
+   - This reply classes Server as a process. The carried containments say a part is a *continuant part of* Server,
+     which needs Server to be a continuant.
+4. Type your name. **Accept** `ot:Server` only, then **Save SDD**.
+   - Expected: nothing downloads.
+   - Expected: `ct:ot:Blade Server` shows a problem row with `E-ACC-RANGE`.
+5. **Reject** both containments, then **Save SDD**.
+   - Expected: it saves. Record the SHA-256.
+
+## Check 5. An rc.2 draft continued (optional, about 10 minutes)
+
+1. With the **rc.2** page (`sdd-v2.0.0-rc.2.html`, hash `8f805ee9…f836`), open an empty folder and make it a project.
+2. Add `minimal-organization.json` and start a new SDD. Build the prompt, paste the reply, and accept one item.
+3. Close the page without saving the SDD.
+4. Open the same folder with the **rc.3** page and continue the draft.
+   - Expected: the accepted item still reads **Accepted by** your name.
+5. Save the SDD to the project.
+   - Expected: the session file under `sdd/work/` now says `"format": "sdd-work/3"`.
+   - Expected: its first acts are the ones rc.2 wrote.
+
+## Return form
+
+| | |
+|---|---|
+| Date; page hash matched (yes / no) | |
+| Check 1: texts as expected; saved hash; export has the acts (yes / no) | |
+| Check 2: reopened names as expected (yes / no) | |
+| Check 3: counts and texts as expected (yes / no) | |
+| Check 4: refused with E-ACC-RANGE; then saved; hash | |
+| Check 5 (optional): draft continued; format became `sdd-work/3` (yes / no) | |
+| Anything that differed, any error, anything confusing | |
+| Time taken | |
