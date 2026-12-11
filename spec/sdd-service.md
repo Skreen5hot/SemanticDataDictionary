@@ -895,6 +895,8 @@ enumerated from both documents:
 | W-CS3-N | W-JO1, W-PRO6-N |
 | W-CS3-Δ2 | W-PRO6-Δ1 |
 | W-CS3-Δ6 | W-PRO6-Δ2 |
+| W-CS3-Δ11 | W-PRO6-Δ3 |
+| W-CS3-Δ13 | W-PRO6-Δ3 |
 | W-CS4-Δ1 | W-JO2, W-PRO3-N, W-PRO5-N |
 | W-CS4-Δ8 | W-PRO4-Δ1 |
 | W-CS4-Δ21 | W-PRO8-N |
