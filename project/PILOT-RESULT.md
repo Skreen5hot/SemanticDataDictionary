@@ -117,8 +117,37 @@ No failure of the page was reported.
 
 The prompt and reply took 2 minutes. Preparation, contract generation, review and reporting were not measured.
 
+## The save-and-reopen check (2026-12-11)
+
+The first session's reviewer ran [`PILOT-RECHECK.md`](PILOT-RECHECK.md) the same day, in 20 minutes, on the same page
+and contract. **Result: passed.** There were no errors.
+
+| Field | Result |
+|---|---|
+| Page hash; contract hash; summary line | matched; matched; the same as the first session |
+| Batches; first-round check; repair rounds | 1; validated; 0 |
+| Record type | rejected |
+| Attributes: accepted / rejected / left undecided | 12 / 0 / 1 |
+| Saved SDD's SHA-256 | `e83763bbf5029a5239bc7b46894cbb566f6e79e626741bd9d05a9643ac149c38` |
+| After reopening: accepted mappings read **Accepted by** the reviewer | all |
+| After reopening: the rejected and the undecided show as undecided | yes |
+
+A second reply from the same LLM on the same prompt also validated on the first round. SDD does not hold the saved
+file; its hash is the reviewer's.
+
+The reviewer's observations, and what they mean:
+
+1. **Saving and reopening worked.** All 12 accepted mappings came back. This closes the gap the first session left.
+2. **One mapping was accepted by mistake, and the saved SDD kept it.** The page did what it was told. Before saving, a
+   decision can be changed by pressing the other button, since Accept and Reject stay on a decided item. It cannot be
+   put back to undecided. Not a defect; a usability note for the release notes.
+3. **A reviewer can accept or reject, but cannot enter a corrected mapping.** This is by design: the LLM proposes
+   and the person decides, and a rejected mapping stays open for a later reply. Added to the known limitations
+   (item 11).
+4. **Attribute ICE classes do not say what they describe or designate.** The same finding as the first session's
+   review: known limitation 1, prop-008's work.
+
 ## What the pilot did not test
 
-- Saving decisions in the page, and the saved SDD.
 - Reruns (covered by the witnesses, as planned).
 - RDF generation, entity resolution and graph traceability, which are outside SDD v2.0.

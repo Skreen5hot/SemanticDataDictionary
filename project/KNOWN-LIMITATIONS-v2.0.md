@@ -75,3 +75,13 @@ planned.
       carried draft that cannot be saved (OS-11).
     - Meanwhile: discard the draft. The saved SDD from before stays valid.
     - Planned: OS-11, a C-S6 change with witnesses.
+
+## The review
+
+11. **A reviewer accepts or rejects a mapping, but cannot enter a corrected one.**
+    - What happens: the LLM proposes and the person decides. A rejected mapping is not stored; it stays open for a
+      later reply. Before saving, a decision can be changed by pressing the other button, but not put back to
+      undecided.
+    - Shown by: the save-and-reopen check ([`PILOT-RESULT.md`](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)).
+    - Meanwhile: reject the mapping and note the correct one outside SDD; a rerun asks for open items again.
+    - Planned: none decided.
