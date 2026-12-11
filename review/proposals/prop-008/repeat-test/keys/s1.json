@@ -1,17 +1,72 @@
 {
   "sample": "s1",
   "things": [
-    {"id": "k1", "label": "team", "accept": ["cco:ont00000300"], "evidence": ["ent:#", "att:#/Team%20Name"], "required": true, "note": "A team is a group of agents (an Organization or Group of Persons both descend from Group of Agents)."},
-    {"id": "k2", "label": "application the team is responsible for", "accept": ["cco:ont00000965"], "evidence": ["att:#/App%20Codes"], "required": true, "note": "App codes name software applications, which CCO treats as directive information; the term list has no Software class."},
-    {"id": "k3", "label": "maintainer (person or group)", "accept": ["cco:ont00001017", "cco:ont00001262", "cco:ont00000300"], "evidence": ["att:#/Maintainer"], "required": true, "note": "The value names an agent that may be a person or a group; Person and Group of Agents are listed because neither is asserted under Agent in the term list."}
+    {
+      "id": "k1",
+      "label": "team",
+      "accept": [
+        "cco:ont00000300"
+      ],
+      "evidence": [
+        "ent:#",
+        "att:#/Team%20Name"
+      ],
+      "required": true,
+      "note": "A team is a group of agents (an Organization or Group of Persons both descend from Group of Agents)."
+    },
+    {
+      "id": "k2",
+      "label": "application the team is responsible for",
+      "accept": [
+        "cco:ont00000117",
+        "cco:ont00000965"
+      ],
+      "evidence": [
+        "att:#/App%20Codes"
+      ],
+      "required": true,
+      "note": "App codes name software applications, which CCO treats as directive information; the term list has no Software class. Registrar 2026-12-11: Information Processing Artifact is accepted, as the system dedicated to the solution."
+    },
+    {
+      "id": "k3",
+      "label": "maintainer (person or group)",
+      "accept": [
+        "cco:ont00001017",
+        "cco:ont00001262",
+        "cco:ont00000300"
+      ],
+      "evidence": [
+        "att:#/Maintainer"
+      ],
+      "required": true,
+      "note": "The value names an agent that may be a person or a group; Person and Group of Agents are listed because neither is asserted under Agent in the term list."
+    }
   ],
   "types": {
-    "ent:#": {"thing": "k1"}
+    "ent:#": {
+      "thing": "k1"
+    }
   },
   "attributes": {
-    "att:#/Team%20ID": {"about": "owner", "thing": null, "note": "Identifier of the team."},
-    "att:#/Team%20Name": {"about": "owner", "thing": null, "note": "Name of the team."},
-    "att:#/App%20Codes": {"about": "other", "thing": "k2", "note": "Codes identify applications; two teams holding the same code point at the same application."},
-    "att:#/Maintainer": {"about": "other", "thing": "k3", "note": "Names an agent distinct from the team, whether it maintains the team's assets or the record."}
+    "att:#/Team%20ID": {
+      "about": "owner",
+      "thing": null,
+      "note": "Identifier of the team."
+    },
+    "att:#/Team%20Name": {
+      "about": "owner",
+      "thing": null,
+      "note": "Name of the team."
+    },
+    "att:#/App%20Codes": {
+      "about": "other",
+      "thing": "k2",
+      "note": "Codes identify applications; two teams holding the same code point at the same application."
+    },
+    "att:#/Maintainer": {
+      "about": "other",
+      "thing": "k3",
+      "note": "Names an agent distinct from the team, whether it maintains the team's assets or the record."
+    }
   }
 }
