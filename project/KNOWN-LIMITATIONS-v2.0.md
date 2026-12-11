@@ -75,3 +75,32 @@ planned.
       carried draft that cannot be saved (OS-11).
     - Meanwhile: discard the draft. The saved SDD from before stays valid.
     - Planned: OS-11, a C-S6 change with witnesses.
+
+## The review
+
+Usability gaps found by the save-and-reopen check
+([`PILOT-RESULT.md`](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)), in priority order. Each is planned in
+[prop-009](../review/proposals/prop-009/) (draft, pending the registrar's review). Which of them v2.0.0 waits for is
+the registrar's scope decision.
+
+11. **Priority 1. A mistaken acceptance cannot be reconsidered after reopening.**
+    - What happens: when a saved SDD is opened as the previous SDD, each accepted mapping is carried and shows no
+      Accept or Reject. A new prompt never includes it, so no reply can cover it. The mistaken acceptance stays in
+      every later SDD.
+    - Meanwhile: open the contract without the previous SDD and review every item again from a new reply. This
+      also redoes the decisions that were right, and the new reply may propose them differently.
+    - Planned: prop-009 §3.1, a **Reconsider** act that puts the mapping back into the next prompt, so a fresh
+      validated proposal can be accepted or rejected.
+
+12. **Priority 2. Before saving, a decision cannot be returned to undecided.**
+    - What happens: Accept and Reject stay on a decided item, so a decision can be switched, but not cleared.
+    - Meanwhile: press **Reject** to undo a mistaken Accept. The saved SDD is the same: a rejected and an undecided
+      mapping are both listed as open. The page and the review details show it as rejected, not undecided.
+    - Planned: prop-009 §3.2, a **Clear decision** act.
+
+13. **Priority 3. An expert cannot enter a corrected mapping.**
+    - What happens: the LLM proposes and the person accepts or rejects. A rejected mapping stays open until a later
+      reply proposes something acceptable.
+    - Meanwhile: reject the mapping, note the correct one outside SDD, and ask for it again in a later reply.
+    - Planned: prop-009 §3.3, assessed separately: an expert's corrected proposal, checked by the existing checks
+      and explicitly accepted, with its origin recorded. It changes the SDD format, so it is not for v2.0.

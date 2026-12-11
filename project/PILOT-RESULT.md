@@ -117,8 +117,48 @@ No failure of the page was reported.
 
 The prompt and reply took 2 minutes. Preparation, contract generation, review and reporting were not measured.
 
+## The save-and-reopen check (2026-12-11)
+
+The first session's reviewer ran [`PILOT-RECHECK.md`](PILOT-RECHECK.md) the same day, in 20 minutes, on the same page
+and contract. **Result: passed.** There were no errors.
+
+| Field | Result |
+|---|---|
+| Page hash; contract hash; summary line | matched; matched; the same as the first session |
+| Batches; first-round check; repair rounds | 1; validated; 0 |
+| Record type | rejected |
+| Attributes: accepted / rejected / left undecided | 12 / 0 / 1 |
+| Saved SDD's SHA-256 | `e83763bbf5029a5239bc7b46894cbb566f6e79e626741bd9d05a9643ac149c38` |
+| After reopening: accepted mappings read **Accepted by** the reviewer | all |
+| After reopening: the rejected and the undecided show as undecided | yes |
+
+A second reply from the same LLM on the same prompt also validated on the first round. SDD does not hold the saved
+file; its hash is the reviewer's.
+
+**Accepted is not the same as judged correct.** The saved SDD holds 12 acceptance decisions. The reviewer reports that
+one of them was made by mistake, so at most 11 are mappings the reviewer judged correct. The persistence check
+passed; the review it saved contains a decision the reviewer knows is wrong.
+
+The reviewer's observations:
+
+1. **Saving and reopening worked.** All 12 accepted mappings came back with the reviewer's name. This closes the
+   gap the first session left.
+2. **Observed usability gap: a mistaken acceptance cannot be recovered after saving.** The page saved the mistaken
+   acceptance as it was told to. We confirmed in the code what the registrar also found: after reopening, an
+   accepted mapping is carried from the saved SDD and shows no Accept or Reject, so the page cannot reconsider it.
+   It stays in every later SDD unless the review starts again without the previous SDD, which redoes every other
+   decision as well. Before saving, a decision can be switched (Accept and Reject stay on a decided item), but it
+   cannot be returned to undecided.
+3. **Observed usability gap: an expert cannot enter a corrected mapping.** The reviewer can accept or reject the
+   LLM's proposal only. A rejected mapping stays open until a later reply proposes something acceptable.
+4. **Attribute ICE classes do not say what they describe or designate.** The same finding as the first session's
+   review: known limitation 1, prop-008's work.
+
+Observations 2 and 3 are recorded as known limitations 11 to 13, by priority, and a correction-workflow proposal,
+[prop-009](../review/proposals/prop-009/), goes to the registrar for a scope decision. The release waits on that
+decision.
+
 ## What the pilot did not test
 
-- Saving decisions in the page, and the saved SDD.
 - Reruns (covered by the witnesses, as planned).
 - RDF generation, entity resolution and graph traceability, which are outside SDD v2.0.

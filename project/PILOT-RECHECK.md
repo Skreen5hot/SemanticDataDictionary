@@ -2,6 +2,7 @@
 
 **For:** the reviewer who took part in the first session, in one short sitting (about 30 minutes).
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar).
+**Done 2026-12-11; passed.** The result is in [`PILOT-RESULT.md`](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11).
 
 ## Why
 
