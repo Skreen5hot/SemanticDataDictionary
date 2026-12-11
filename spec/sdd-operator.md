@@ -438,7 +438,9 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 - **W-PRO8-Δ4 (the relation chooser; v1.0, SDD R-S42, V-S10):** in W-PRO8-N's review, Cost Center's `<select
   aria-label="Relation">` → its selected option is `No relation`; its option groups are, in order, `Admitted by domain
   and range ({a})`, `Admitted only with an Agent warning ({b})` and `No domain or range (104)`, with {a} and {b} the
-  counts SDD's reference generator states at M2 for an Organization-to-Organization pair; `bfo:BFO_0000178 (has
+  counts for an Organization-to-Organization pair (the author's computation on the bundled term list: 12 and 4, the
+  four being `cco:ont00001844`, `cco:ont00001922`, `cco:ont00001978` and `cco:ont00001993`; SDD's reference generator
+  confirms them at M2); `bfo:BFO_0000178 (has
   continuant part)` is in the first group and `cco:ont00001798 (is supervised by)` in none. With nothing chosen,
   **Save SDD** gives Cost Center `relation` `null`; Name, about its own type's referent, has no chooser.
 - **W-PRO8-Δ5 (adversarial: a reply that decides; v1.0, SDD R-S10, R-S13):** paste `minimal/proposal-things.txt` with
