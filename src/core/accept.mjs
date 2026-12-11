@@ -1,13 +1,16 @@
 // core/accept (C-S6): Skeleton + Inventory + decisions + >= 1 (CheckReport, paste) pair (+ optional previous SDD)
 // -> SemanticDataDictionary. Pure: the caller supplies bytes, the term index and the time of the act.
-// Rules: R-S1, R-S9, R-S10, R-S14, R-S15, R-S16, R-S17 (merge), R-S18, R-S23, R-S24, R-S34; seam S-O3 (decisions).
+// Rules: R-S1, R-S9, R-S10, R-S14, R-S15, R-S16, R-S17 (merge), R-S18, R-S23, R-S24, R-S34, R-S35; seam S-O3 (decisions).
 // v0.8 (prop-007 N-3): NSC input writes R-S25's `source` plus `inventorySha256`, R-S24's NSC mapping sources, R-S28's
 // datatypes and R-S33's `entities` snapshot (written afresh on every act); R-S32's contractId scope is core/carry's R7.
+// v0.8.1 (prop-009): R-S35, the relations of the SDD to be written hold against that SDD's own referent classes, or
+// nothing is written (E-ACC-RANGE).
 
 import { sha256Hex, toU8, fromUtf8, itemSha256, cmp, CONTEXT_IRI, CONTEXT_IRI_V1, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
 import { readJsonLd, readJsonObject, checkContext, formatOf, buildSlots, VALUE_TABLE, DomainError, UsageError } from './skeleton.mjs';
 import { extractAnswer } from './check.mjs';
 import { carriedMappings, sourceOf } from './carry.mjs';
+import { NO_RELATION } from './terms.mjs';
 import { nscDatatype } from './nsc.mjs';
 
 export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
@@ -95,12 +98,61 @@ export function readPrevious(bytes) {
 }
 
 /**
+ * R-S35 (v0.8.1): the first relation of an SDD's mappings, in key order, whose domain or range (R-S8's rule) does not
+ * admit the `referentClass` of a type it connects, as that type is mapped in the same mappings; or null. `mappings` is
+ * a Map key -> mapping (a reference or containment with `relation`, a type with `referentClass`); `slots` and
+ * `inventory` give each relation's two types (owner and target; contained type and container). `sdd:NoRelation` is
+ * exempt; a connected type with no mapping, or whose `referentClass` is not a permitted class, is not checked (R-S8's
+ * unresolved case). Domain before range. Returns {key, relation, side: 'domain' | 'range', type, referentClass}.
+ */
+export function relationRangeFailure({ slots, inventory, mappings, terms }) {
+  const referentOf = (typeKey) => {
+    const m = mappings.get(typeKey);
+    const rc = m && m.kind === 'type' ? m.referentClass : undefined;
+    const t = typeof rc === 'string' ? terms.get(rc) : undefined;
+    return t && t.permitted && t.kind === 'class' ? rc : null;
+  };
+  const relations = slots
+    .filter((s) => (s.kind === 'reference' || s.kind === 'containment') && mappings.has(s.key))
+    .sort((a, b) => cmp(a.key, b.key));
+  for (const slot of relations) {
+    const relation = mappings.get(slot.key).relation;
+    if (relation === NO_RELATION || typeof relation !== 'string') continue;
+    const term = terms.get(relation);
+    if (!term) continue;
+    const src = sourceOf(slot, inventory).source;
+    const [domainType, rangeType] = slot.kind === 'containment' ? [src.child, src.container] : [src.owner, src.target];
+    const d = referentOf(domainType);
+    const r = referentOf(rangeType);
+    if (d === null || r === null) continue;
+    if (!(term.domain || []).every((iri) => terms.isOrDescendsIri(d, iri))) {
+      return { key: slot.key, relation, side: 'domain', type: domainType, referentClass: d };
+    }
+    if (!(term.range || []).every((iri) => terms.isOrDescendsIri(r, iri))) {
+      return { key: slot.key, relation, side: 'range', type: rangeType, referentClass: r };
+    }
+  }
+  return null;
+}
+
+/** R-S35's refusal (exit 1, E-ACC-RANGE) for a failure from relationRangeFailure: it names the relation, side and type. */
+export function rangeRefusal(f, terms) {
+  const label = terms.label(f.relation);
+  return new DomainError('E-ACC-RANGE', {
+    key: f.key, field: 'relation', value: f.relation, rule: 'R-S35',
+    message: `The ${f.side} of ${f.relation}${label ? ` (${label})` : ''} does not admit ${f.type}, whose referentClass is ${f.referentClass} in this SDD. Decide the relation or the type again.`,
+  });
+}
+
+/**
  * C-S6. `checked` is [{reportBytes, pasteBytes}] (>= 1); `previousBytes` optional; `at` is the time of the act
  * (ISO-8601 UTC, seconds, "Z"), supplied by the caller. Returns the SemanticDataDictionary value.
- * Throws DomainError (exit 1: E-CTX-EXTERNAL, E-ACC-UNVALIDATED, E-ACC-MISMATCH, E-ACC-UNCOVERED) or
- * UsageError (exit 2: E-USAGE, E-IO).
+ * Throws DomainError (exit 1: E-CTX-EXTERNAL, E-ACC-UNVALIDATED, E-ACC-MISMATCH, E-ACC-UNCOVERED, E-ACC-RANGE) or
+ * UsageError (exit 2: E-USAGE, E-IO). `checkRelations` (default true; not a CLI option) is R-S35: the page passes
+ * false only for the intermediate steps of a save that folds several acts, each step's SDD being an input to the next
+ * and never written; the step it writes is always checked (site/session.mjs `buildSdd`).
  */
-export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, checked, previousBytes, terms, at }) {
+export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, checked, previousBytes, terms, at, checkRelations = true }) {
   if (!isStr(at) || !AT_FORMAT.test(at)) throw new TypeError('at must be YYYY-MM-DDTHH:MM:SSZ');
   if (!Array.isArray(checked) || checked.length === 0) throw usage('accept needs at least one --checked <report> <paste> pair');
 
@@ -236,6 +288,13 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   const retired = previous ? [...previous.retired, ...previous.mappings.filter((m) => !slotByKey.has(m.key))] : [];
   retired.sort((a, b) => cmp(a.key, b.key));
   open.sort(cmp);
+
+  // R-S35 (v0.8.1): before anything is written, every relation of this SDD, accepted in this act or carried, holds
+  // against the referent classes this SDD gives the types it connects, whichever act or report each came from.
+  if (checkRelations) {
+    const failure = relationRangeFailure({ slots, inventory, mappings: new Map(mappings.map((m) => [m.key, m])), terms });
+    if (failure) throw rangeRefusal(failure, terms);
+  }
 
   const inventorySha256 = sha256Hex(toU8(inventoryBytes));
   const sdd = {
