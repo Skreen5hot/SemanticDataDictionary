@@ -8,7 +8,7 @@ You are proposing ontology mappings for a data schema. A program will check your
 
 TASK
 For every line in the DATA block, choose terms from the CATALOGUE block:
-- kind "type": "recordClass" (the class of the Assets record itself; an Information Content Entity class) and "referentClass" (the class of the thing the record is about).
+- kind "type": "recordClass" (the class of the source record itself; an Information Content Entity class) and "referentClass" (the class of the thing the record is about).
 - kind "attribute": "iceClass" (the Information Content Entity class that carries the attribute's value), or null when no specific class can be justified. null means no specific classification is asserted; the rationale must say why.
 - kind "reference": "relation" (an object property from the referent of the owner type to the referent of the target type).
 - kind "containment": "relation" (an object property from the contained referent to the containing referent), or "sdd:NoRelation" if they should not be related.
