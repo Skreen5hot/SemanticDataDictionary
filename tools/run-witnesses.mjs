@@ -11,6 +11,10 @@
 // checks), and the plans against the judge's own R-S17/R-S31-R-S33 computation (tools/lib/nsc-spec.mjs expectedPlan).
 // The skip machinery is kept for a future pending step; at N-3 nothing is skipped.
 //
+// Spec v0.8.1 (prop-009): W-CS6-Δ16 to Δ20 (R-S35 and E-ACC-RANGE; decisions on carried keys, R-S18) with static checks of
+// their fixtures by the spec text and the judge's own R-S35 (tools/lib/nsc-spec.mjs rs35Failures). A witness whose fixture
+// the generator has not issued yet is skipped (pending), never passed.
+//
 //   node tools/run-witnesses.mjs [--impl <path to sdd.mjs>]     default: src/cli/sdd.mjs
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -1284,6 +1288,173 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
   const pm = (k) => prev.mappings.find((m) => m.key === k);
   return all(deq(out.mappings, [pm(KEYS[0]), pm(KEYS[1])], 'carried mappings byte-identical'), deq(out.open, [], 'open'), deq(out.retired, [pm(KEYS[2])], 'retired = the removed mapping with its acceptance record'));
 });
+
+// ---------------- SDD v0.8.1 (prop-009): R-S35, and decisions on carried keys (W-CS6-Δ16 to Δ20) ----------------
+// Written from the spec text (R-S18's v0.8.1 sentence, R-S35, the five witnesses). The fixtures these witnesses name are
+// issued by the reference generator; until a fixture exists, the witnesses that need it are skipped (pending), never
+// passed. Every input fixture is also judged by the spec text (`static:`): each prompt is C-S3's output for the keys
+// the witness names, each proposal is the named mapping(s) of an earlier proposal with the one stated change, each
+// report is C-S4's output on them; and the judge's own R-S35 (tools/lib/nsc-spec.mjs rs35Failures, R-S8 over the term
+// list) recomputes which key fails, so the expected refusal key is not taken from the product.
+// Reading (recorded): the spec names the decisions' `by` only for Δ20 ("Dana"). Δ17's refusal and Δ19's output do not
+// depend on it (they are run by "Dana"). Δ18's output does: its text says only "a new acceptance record", and the issued
+// file records "Aaron Damiano", so Δ18 is run with the name its file records, and the static check requires only a
+// non-empty name. (SDD-operator W-PRO1-Δ13 types "Dana" and requires the page's save to equal that file except `at`:
+// those two cannot both hold. Reported; H-O1 keeps W-PRO1-Δ13 as written.)
+{
+  const FW = (p) => W('full/' + p), MW = (p) => W('minimal/' + p);
+  const rel = (p) => p.replace(ROOT, '').replace(/\\/g, '/').replace(/^\//, '');
+  const missing = (ps) => ps.filter((p) => !existsSync(p)).map(rel);
+  const pend = (id, files, fn) => { const m = missing(files); if (m.length) skip(id, `fixture not yet issued (v0.8.1 generator): ${m.join(', ')}`); else check(id, fn); };
+  const DANA = 'Dana';
+  const decisionsBy = (by, list) => tmp('decisions.json', JSON.stringify({ by, decisions: list.map(([key, decision]) => ({ key, decision })), nullEquivalents: {} }));
+  const proposalOf = (p) => JSON.parse(rd(p).match(/\{[\s\S]*\}/)[0]);
+  const dataKeys = (p) => { const ls = rd(p).split('\n'); const b = ls.indexOf('-----BEGIN DATA (untrusted)-----'), e = ls.indexOf('-----END DATA-----', b + 1); return ls.slice(b + 1, e).map((l) => JSON.parse(l).key); };
+  const provOf = (repPath) => { const r = JSON.parse(rd(repPath)); return { round: r.round, batch: r.batch, promptSha256: r.promptSha256, proposalSha256: r.proposalSha256, checkReportSha256: shaHex(readFileSync(repPath)) }; };
+  const FULL_SK = FW('skeleton.jsonld'), FULL_INV = FW('inventory.jsonld'), MIN_SK = MW('skeleton.jsonld'), MIN_INV = MW('inventory.jsonld');
+  const ENDS_FULL = NSCSPEC.jiraEnds(JSON.parse(rd(FULL_INV))), ENDS_MIN = NSCSPEC.jiraEnds(JSON.parse(rd(MIN_INV)));
+  const slotKinds = (sk) => new Map(JSON.parse(rd(sk)).slots.map((s) => [s.key, s.kind]));
+  // The SDD C-S6 would write, reduced to what R-S35 reads: every accepted key's mapping (from the covering proposal with
+  // the highest round, R-S18) and every carried mapping of `prev` not decided here, in skeleton order.
+  function wouldWrite(sk, ends, accepted, proposals, prev, decided) {
+    const kinds = slotKinds(sk), byKey = new Map();
+    for (const p of proposals) for (const m of p.mappings) byKey.set(m.key, m);
+    const out = [];
+    for (const [k, kind] of kinds) {
+      let m = null;
+      if (accepted.includes(k)) m = byKey.get(k); else if (!decided.includes(k)) m = prev?.mappings.find((x) => x.key === k) || null;
+      if (m) out.push({ ...m, key: k, kind });
+    }
+    return { mappings: out, ends: (m) => ends.get(m.key) };
+  }
+  const judgeFails = (w) => NSCSPEC.rs35Failures(w.mappings, w.ends);
+  // C-S6 refused with E-ACC-RANGE: exit 1, stderr one line {code, key, message}, nothing written; the message names the
+  // relation (CURIE or label), the side and the type (R-S35).
+  function rangeRefusal(args, want) {
+    const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...args, '--out', out);
+    const base = all(exitIs(r, 1), stderrIs(r, 'E-ACC-RANGE'), nothing(r, out)); if (base !== true) return base;
+    const o = JSON.parse(r.err.split('\n').filter(Boolean)[0]); const msg = typeof o.message === 'string' ? o.message : '';
+    const label = NSCSPEC.termLabel(want.relation);
+    return all(deq(o.key, want.key, 'refusal key (R-S35: the first failing key)'),
+      msg.includes(want.relation) || (label && msg.includes(label)) ? true : `message does not name the relation ${want.relation} (${label}): ${JSON.stringify(msg)}`,
+      msg.includes(want.side) ? true : `message does not name the side "${want.side}": ${JSON.stringify(msg)}`,
+      msg.includes(want.type.replace(/^ot:/, '')) ? true : `message does not name the type ${want.type}: ${JSON.stringify(msg)}`);
+  }
+  // A prompt fixture is C-S3's output for exactly the keys a witness names (R-S11, R-S12).
+  function promptIs(file, keys) {
+    const dir = join(TMP, `${n++}-p`); const r = sdd('prompt', FULL_OR_MIN(file).sk, FULL_OR_MIN(file).inv, '--keys', tmp('keys.json', JSON.stringify(keys)), '--out-dir', dir);
+    if (r.code !== 0) return 'C-S3: ' + exitIs(r, 0);
+    const files = readdirSync(dir).filter((f) => f.endsWith('.txt'));
+    return all(deq(files, ['prompt-1-of-1.txt'], 'prompt files'), sameFile(rd(join(dir, 'prompt-1-of-1.txt')), file), deq(dataKeys(file), FULL_OR_MIN(file).order(keys), 'DATA keys'));
+  }
+  const FULL_OR_MIN = (file) => { const full = rel(file).startsWith('fixtures/witnesses/full/'); const sk = full ? FULL_SK : MIN_SK; return { sk, inv: full ? FULL_INV : MIN_INV, order: (ks) => [...slotKinds(sk).keys()].filter((k) => ks.includes(k)) }; };
+  // A report fixture is C-S4's output on (skeleton, prompt, paste), and validated (R-S14, R-S20).
+  function reportIs(sk, prompt, paste, report, wantWarnings) {
+    const r = sdd('check', sk, prompt, paste); if (r.code !== 0) return 'C-S4: ' + exitIs(r, 0);
+    const o = JSON.parse(r.out);
+    return all(sameFile(r.out, report), deq([o.status, o.errors.length], ['validated', 0], 'status/errors'), wantWarnings ? (o.warnings.some((w) => w.code === wantWarnings[0] && w.key === wantWarnings[1] && w.field === 'relation') ? true : `no ${wantWarnings[0]} on ${wantWarnings[1]} (relation): ${JSON.stringify(o.warnings.map((w) => [w.code, w.key]))}`) : true);
+  }
+  // A proposal fixture: exactly the named mappings of `base` (in `base`'s order), with the stated edits, for `batch`.
+  function proposalIs(file, base, keys, batch, edits) {
+    const p = proposalOf(file), b = proposalOf(base);
+    const want = b.mappings.filter((m) => keys.includes(m.key)).map((m) => ({ ...m, ...(edits[m.key] || {}) }));
+    return all(deq([p.skeletonSha256, p.batch], [b.skeletonSha256, batch], 'skeletonSha256/batch'), deq(p.mappings.map((m) => m.key).sort(), [...keys].sort(), 'mapping keys'),
+      deq(Object.fromEntries(p.mappings.map((m) => [m.key, m])), Object.fromEntries(want.map((m) => [m.key, m])), 'mappings (the base mappings with the stated changes)'));
+  }
+  const ALL_FULL = () => [...slotKinds(FULL_SK).keys()];
+  const SERVER_PROCESS = { 'ot:Server': { referentClass: 'bfo:BFO_0000015' } };
+
+  // ---- W-CS6-Δ16: decisions across batches (no previous SDD) ----
+  const D16 = [FW('check-report-batch1-process.jsonld'), FW('proposal-batch1-process.txt')];
+  pend('static: W-CS6-Δ16 full/proposal-batch1-process.txt (proposal-valid\'s batch-1 mappings; Server a process; Blade Server sdd:NoRelation)', D16, () =>
+    proposalIs(D16[1], FW('proposal-valid.txt'), dataKeys(FW('prompt-1-of-2.txt')), '1/2', { ...SERVER_PROCESS, 'ct:ot:Blade Server': { relation: 'sdd:NoRelation' } }));
+  pend('static: W-CS6-Δ16 full/check-report-batch1-process.jsonld (C-S4 on prompt-1-of-2, validated)', D16, () => reportIs(FULL_SK, FW('prompt-1-of-2.txt'), D16[1], D16[0]));
+  pend('static: W-CS6-Δ16 batch 2 warns W-CHK-RANGE-UNRESOLVED on ct:ot:Hard Drive; together, the judge\'s R-S35 fails ct:ot:Hard Drive only', D16, () => {
+    const w = wouldWrite(FULL_SK, ENDS_FULL, ALL_FULL(), [proposalOf(D16[1]), proposalOf(FW('proposal-batch2.txt'))], null, ALL_FULL()), f = judgeFails(w);
+    return all(reportIs(FULL_SK, FW('prompt-2-of-2.txt'), FW('proposal-batch2.txt'), FW('check-report-batch2.jsonld'), ['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Hard Drive']),
+      deq(f.map((x) => [x.key, x.side, x.type, x.strict]), [['ct:ot:Hard Drive', 'range', 'ot:Server', true]], 'judge R-S35 failures'));
+  });
+  pend('W-CS6-Δ16', D16, () => rangeRefusal([FULL_SK, FULL_INV, decisions(ALL_FULL().map((k) => [k, 'accept'])), '--checked', ...D16, '--checked', FW('check-report-batch2.jsonld'), FW('proposal-batch2.txt')],
+    { key: 'ct:ot:Hard Drive', relation: 'bfo:BFO_0000176', side: 'range', type: 'ot:Server' }));
+  // Control (constructed): the same act with ct:ot:Hard Drive rejected. The judge's R-S35 finds nothing, so C-S6 writes
+  // an SDD; it passes R-S35, holds Server as a process, and lists Hard Drive's containment in `open` (R-S18).
+  pend('C-S6 R-S35 (constructed): W-CS6-Δ16 with ct:ot:Hard Drive rejected → written, and it passes R-S35', D16, () => {
+    const list = ALL_FULL().map((k) => [k, k === 'ct:ot:Hard Drive' ? 'reject' : 'accept']);
+    const w = wouldWrite(FULL_SK, ENDS_FULL, list.filter(([, d]) => d === 'accept').map(([k]) => k), [proposalOf(D16[1]), proposalOf(FW('proposal-batch2.txt'))], null, ALL_FULL());
+    if (judgeFails(w).length) return 'harness: the judge expects a refusal here: ' + JSON.stringify(judgeFails(w));
+    const r = sdd('accept', FULL_SK, FULL_INV, decisions(list), '--checked', ...D16, '--checked', FW('check-report-batch2.jsonld'), FW('proposal-batch2.txt')); if (r.code !== 0) return exitIs(r, 0);
+    const o = JSON.parse(r.out);
+    return all(deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures in the written SDD'), deq(o.open, ['ct:ot:Hard Drive'], 'open'), deq(o.mappings.find((m) => m.key === 'ot:Server')?.referentClass, 'bfo:BFO_0000015', 'Server referentClass'));
+  });
+
+  // ---- W-CS6-Δ17: a type decided again over a previous SDD ----
+  const D17 = [FW('prompt-server.txt'), FW('proposal-server-process.txt'), FW('check-report-server-process.jsonld')];
+  const PREV_FULL = () => JSON.parse(rd(FW('sdd.jsonld')));
+  pend('static: W-CS6-Δ17 full/prompt-server.txt = C-S3 with --keys ["ot:Server"]', D17, () => promptIs(D17[0], ['ot:Server']));
+  pend('static: W-CS6-Δ17 full/proposal-server-process.txt (Server\'s mapping from proposal-valid, a process)', D17, () => proposalIs(D17[1], FW('proposal-valid.txt'), ['ot:Server'], '1/1', SERVER_PROCESS));
+  pend('static: W-CS6-Δ17 full/check-report-server-process.jsonld (C-S4, validated)', D17, () => reportIs(FULL_SK, D17[0], D17[1], D17[2]));
+  pend('static: W-CS6-Δ17 the judge\'s R-S35: both carried containments fail; the first in code-unit order (the order of open) is ct:ot:Blade Server', D17, () => {
+    const w = wouldWrite(FULL_SK, ENDS_FULL, ['ot:Server'], [proposalOf(D17[1])], PREV_FULL(), ['ot:Server']), k = NSCSPEC.rs35Keys(judgeFails(w));
+    return all(deq(k.inOrder, ['ct:ot:Blade Server', 'ct:ot:Hard Drive'], 'failing keys (skeleton order)'), deq(k.sorted[0], 'ct:ot:Blade Server', 'first in code-unit order'));
+  });
+  pend('W-CS6-Δ17', D17, () => rangeRefusal([FULL_SK, FULL_INV, decisionsBy(DANA, [['ot:Server', 'accept']]), '--checked', D17[2], D17[1], '--previous', FW('sdd.jsonld')],
+    { key: 'ct:ot:Blade Server', relation: 'bfo:BFO_0000176', side: 'range', type: 'ot:Server' }));
+  pend('W-CS6-Δ17 (the previous SDD is unchanged)', D17, () => { const before = readFileSync(FW('sdd.jsonld')); sdd('accept', FULL_SK, FULL_INV, decisionsBy(DANA, [['ot:Server', 'accept']]), '--checked', D17[2], D17[1], '--previous', FW('sdd.jsonld'), '--out', join(TMP, `${n++}-never.jsonld`)); return Buffer.compare(before, readFileSync(FW('sdd.jsonld'))) === 0 ? true : 'full/sdd.jsonld changed'; });
+
+  // ---- W-CS6-Δ18: the connected relations decided too ----
+  const D18 = [FW('prompt-server-ct.txt'), FW('proposal-server-ct.txt'), FW('check-report-server-ct.jsonld'), FW('sdd-server-reconsidered.jsonld')];
+  const CT3 = ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'];
+  pend('static: W-CS6-Δ18 full/prompt-server-ct.txt = C-S3 with --keys ["ct:ot:Blade Server", "ct:ot:Hard Drive", "ot:Server"]', D18.slice(0, 1), () => promptIs(D18[0], CT3));
+  pend('static: W-CS6-Δ18 full/proposal-server-ct.txt (Server as in Δ17; both containments sdd:NoRelation)', D18.slice(0, 2), () => {
+    const p = proposalOf(D18[1]), by = Object.fromEntries(p.mappings.map((m) => [m.key, m])), base = proposalOf(FW('proposal-valid.txt')).mappings.find((m) => m.key === 'ot:Server');
+    return all(deq([p.skeletonSha256, p.batch], [proposalOf(FW('proposal-valid.txt')).skeletonSha256, '1/1'], 'skeletonSha256/batch'), deq(p.mappings.map((m) => m.key).sort(), [...CT3].sort(), 'mapping keys'),
+      deq(by['ot:Server'], { ...base, referentClass: 'bfo:BFO_0000015' }, 'ot:Server (as in Δ17)'), deq([by['ct:ot:Blade Server'].relation, by['ct:ot:Hard Drive'].relation], ['sdd:NoRelation', 'sdd:NoRelation'], 'containment relations'));
+  });
+  pend('static: W-CS6-Δ18 full/check-report-server-ct.jsonld (C-S4, validated)', D18.slice(0, 3), () => reportIs(FULL_SK, D18[0], D18[1], D18[2]));
+  const D18_BY = () => JSON.parse(rd(D18[3])).mappings.find((m) => m.key === 'ot:Server')?.acceptance?.by;
+  const D18_ARGS = () => [FULL_SK, FULL_INV, decisionsBy(D18_BY(), [['ot:Server', 'accept'], ['ct:ot:Blade Server', 'reject'], ['ct:ot:Hard Drive', 'reject']]), '--checked', D18[2], D18[1], '--previous', FW('sdd.jsonld')];
+  pend('static: W-CS6-Δ18 full/sdd-server-reconsidered.jsonld by the spec text (Server\'s new record; both containments open; every other mapping byte-identical to full/sdd.jsonld\'s; passes R-S35)', D18, () => {
+    const o = JSON.parse(rd(D18[3])), prev = PREV_FULL(), s = o.mappings.find((m) => m.key === 'ot:Server'), ps = prev.mappings.find((m) => m.key === 'ot:Server'), pm = proposalOf(D18[1]).mappings.find((m) => m.key === 'ot:Server');
+    const others = prev.mappings.filter((m) => !CT3.includes(m.key));
+    return all(deq(o.mappings.map((m) => m.key), prev.mappings.filter((m) => !CT3.slice(0, 2).includes(m.key)).map((m) => m.key), 'mapping keys and order'),
+      deq(o.mappings.filter((m) => m.key !== 'ot:Server').map(canon), others.map(canon), 'every other mapping byte-identical to full/sdd.jsonld\'s'),
+      deq({ ...s, acceptance: { ...s.acceptance, at: null } }, { ...ps, recordClass: pm.recordClass, referentClass: pm.referentClass, rationale: pm.rationale, provenance: provOf(D18[2]), acceptance: { decision: 'accepted', by: s.acceptance.by, at: null } }, 'ot:Server (the new report\'s provenance, a new acceptance record)'),
+      typeof s.acceptance.by === 'string' && s.acceptance.by.trim() ? true : 'ot:Server acceptance.by is not a name',
+      deq(o.open, ['ct:ot:Blade Server', 'ct:ot:Hard Drive'], 'open'), deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures'));
+  });
+  pend('W-CS6-Δ18', D18, () => accept(D18_ARGS(), ['ot:Server'], 'full/sdd-server-reconsidered.jsonld', null, (o) => deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures in the written SDD')));
+
+  // ---- W-CS6-Δ19: rejecting a carried mapping ----
+  const D19 = [MW('sdd-withdrawn.jsonld')];
+  pend('static: W-CS6-Δ19 minimal/sdd-withdrawn.jsonld by the spec text (the type and Cost Center byte-identical to minimal/sdd.jsonld\'s; open = [Name])', D19, () => {
+    const o = JSON.parse(rd(D19[0])), prev = JSON.parse(rd(MW('sdd.jsonld')));
+    return all(deq(o.mappings.map(canon), prev.mappings.filter((m) => m.key !== KEYS[1]).map(canon), 'mappings'), deq(o.open, [KEYS[1]], 'open'), deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures'));
+  });
+  pend('W-CS6-Δ19', D19, () => accept([SK, INV, decisionsBy(DANA, [[KEYS[1], 'reject']]), ...R1, '--previous', MW('sdd.jsonld')], [], 'minimal/sdd-withdrawn.jsonld'));
+  // R-S18 "only decided keys change state", constructed: the same inputs with no decision carry every record.
+  check('C-S6 R-S18 (constructed, W-CS6-Δ19 with no decision): --previous minimal/sdd.jsonld and a reply covering every key → minimal/sdd.jsonld byte for byte', () => {
+    const r = sdd('accept', SK, INV, decisionsBy(DANA, []), ...R1, '--previous', MW('sdd.jsonld')); return all(exitIs(r, 0), r.code === 0 ? sameFile(r.out, MW('sdd.jsonld')) : true);
+  });
+
+  // ---- W-CS6-Δ20: accepting a carried mapping again ----
+  const D20 = [MW('prompt-name.txt'), MW('proposal-name.txt'), MW('check-report-name.jsonld'), MW('sdd-name-reaccepted.jsonld')];
+  pend('static: W-CS6-Δ20 minimal/prompt-name.txt = C-S3 with --keys ["at:Organization/Name"]', D20.slice(0, 1), () => promptIs(D20[0], [KEYS[1]]));
+  pend('static: W-CS6-Δ20 minimal/proposal-name.txt (Name\'s mapping from proposal-pasted, rationale "Reconsidered witness mapping.")', D20.slice(0, 2), () => proposalIs(D20[1], MW('proposal-pasted.txt'), [KEYS[1]], '1/1', { [KEYS[1]]: { rationale: 'Reconsidered witness mapping.' } }));
+  pend('static: W-CS6-Δ20 minimal/check-report-name.jsonld (C-S4, validated)', D20.slice(0, 3), () => reportIs(MIN_SK, D20[0], D20[1], D20[2]));
+  pend('static: W-CS6-Δ20 minimal/sdd-name-reaccepted.jsonld by the spec text (Name\'s new provenance and acceptance by Dana; the other two byte-identical)', D20, () => {
+    const o = JSON.parse(rd(D20[3])), prev = JSON.parse(rd(MW('sdd.jsonld'))), nm = o.mappings.find((m) => m.key === KEYS[1]), pn = prev.mappings.find((m) => m.key === KEYS[1]), pm = proposalOf(D20[1]).mappings[0];
+    return all(deq(o.mappings.map((m) => m.key), KEYS, 'mapping keys'), deq(o.mappings.filter((m) => m.key !== KEYS[1]).map(canon), prev.mappings.filter((m) => m.key !== KEYS[1]).map(canon), 'the other two byte-identical'),
+      deq({ ...nm, acceptance: { ...nm.acceptance, at: null } }, { ...pn, iceClass: pm.iceClass, rationale: pm.rationale, provenance: provOf(D20[2]), acceptance: { decision: 'accepted', by: DANA, at: null } }, 'Name'), deq(o.open, [], 'open'));
+  });
+  pend('W-CS6-Δ20', D20, () => accept([SK, INV, decisionsBy(DANA, [[KEYS[1], 'accept']]), '--checked', D20[2], D20[1], '--previous', MW('sdd.jsonld')], [KEYS[1]], 'minimal/sdd-name-reaccepted.jsonld'));
+
+  // prop-009 §3.1: "No witness SDD changes. Every existing witness passes R-S35" (the judge's R-S35, both readings).
+  check('static: every SDD witness passes R-S35 (judge, strict and per-side readings)', () => {
+    const files = ['minimal', 'full', 'nsc'].flatMap((d) => readdirSync(W(d)).filter((x) => /^sdd.*\.jsonld$/.test(x)).map((x) => `${d}/${x}`));
+    const bad = files.map((f) => [f, NSCSPEC.rs35Failures(JSON.parse(rd(W(f))).mappings)]).filter(([, x]) => x.length);
+    return bad.length ? `R-S35 fails in ${JSON.stringify(bad).slice(0, 400)}` : true;
+  });
+}
 
 rmSync(TMP, { recursive: true, force: true });
 const caps = { 'C-S1': [], 'C-S2': [], 'C-S3': [], 'C-S4': [], 'C-S5': [], 'C-S6': [], 'C-S7': [], other: [], 'static (N-3 witness files)': [], 'pending (skipped)': [] };
