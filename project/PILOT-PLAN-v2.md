@@ -177,6 +177,10 @@ contract:
   findings; they describe the contract, not your mappings.
 - **Identity is the producer's.** An entity's identity and display come from the contract. A change to them alone does
   not reopen a mapping.
+- **Note what each attribute is about.** For each attribute, note whether its values name or describe something other
+  than what the record is about, such as a person, an organization, a place, a system or an event. Answer *yes*, *no*
+  or *unsure*, and for *yes* give the kind of thing in a few general words. This is evidence for a later change
+  (prop-008). It does not affect whether you accept the mapping.
 
 ## 7. What we record
 
@@ -187,6 +191,8 @@ contract:
 - Baselines P and F: each one's SHA-256 and counts; for each rerun, the previous SDD's SHA-256.
 - Prompt batches, and relay rounds per batch; share of replies validated on the first round.
 - Mappings accepted, accepted without a specific classification, rejected and left open.
+- Attributes whose values are about another thing: counts of *yes*, *no* and *unsure*, and for *yes* a count per
+  kind of thing (person, organization, place, system, event, other). Counts only, never the attribute names.
 - Person-time per phase.
 - Each rerun: items in each list, and whether each list was right.
 
