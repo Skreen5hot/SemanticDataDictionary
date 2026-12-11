@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **From** | SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar) |
-| **For** | The registrar, for decision |
+| **For** | The registrar, for decision; from Draft 2, the build's design record |
 | **Answers** | The owner's concern of 2026-12-09, "the SDD prompt loses the real-world things behind columns" ([`input/owner-concern.md`](input/owner-concern.md)), and its four asks (§6 there) |
 | **Baseline read** | SDD `main` at `bd5bcfb`: service spec v0.8, release candidate v2.0.0-rc.2, template v3, term list `ontology/term-list.json` |
-| **Status** | **Draft 1, revised 2026-12-11**: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done; the answer keys were revised after two reviews, and the runs are scored against both sets (§2.1). The pilot on rc.2 has reported (§2.2). §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
+| **Status** | **Draft 2, 2026-12-11. The build is authorized** (the product owner's direction, §4 ruling 7): specification, independent witnesses, service, page and verification, on this branch, toward application **v3.0.0** writing **`sddVersion` 4**. Draft 2 records that direction, removes the contradiction about information-content things (§3.2), and adds identity, merging and splitting, carry-over, formats and versions, historical replay and downstream compatibility (§3.3, §3.5–§3.7) and the build plan (§5). Nothing is implemented yet. Draft 1, revised 2026-12-11: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done; the answer keys were revised after two reviews, and the runs are scored against both sets (§2.1). The pilot on rc.2 has reported (§2.2). §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
 
 ## 0. In one paragraph
 
@@ -173,7 +173,9 @@ the finding was prompted. The count by kind was not returned. It is one source, 
 
 - **Things (R1, as the owner proposes).**
   - `things` lists each kind of real-world thing, with `class`, `label`, `evidence` (slot keys) and `rationale`.
-  - A thing's class may be any term that is not information content: a person or an organization, but also a role, a place or an event. None of the kit's samples tested a role.
+  - A thing's class may be any permitted class: a person or an organization, but also a role, a place or an event, and **information content where the source supports that interpretation** (for example, records about documents, contracts or software). None of the kit's samples tested a role.
+  - **The rule for information-content things** (the product owner's ruling, Draft 2): allow them when the source supports that interpretation; show an advisory review warning (**W-CHK-THING-ICE**); and require the reviewer to assess the evidence and rationale before accepting. Draft 1's "not information content" is withdrawn.
+  - A thing's class says what kind of thing the attributes are about. It never establishes that a particular individual has been identified (ADR-007).
   - Each record type's referent is a thing.
   - Things come before mappings in the reply.
 - **`about` on each attribute (R2, as proposed):** a thing's id, `"record"`, or null with a reason (R5).
@@ -195,6 +197,7 @@ the finding was prompted. The count by kind was not returned. It is one source, 
      - a referent's key is its type's key;
      - a thing behind columns is `th:` plus the first of its evidence keys in canonical order, fixed when a person accepts it.
    - Acceptance still carries per slot under R-S17 (ADR-010). A thing carries when every attribute that is about it carries; otherwise it is reopened with them.
+   - **Stable identifiers.** A key, once accepted, does not change on a rerun even when the attributes that were its evidence change, as long as one attribute about it still carries. A thing with no remaining attribute is retired. A key is never reused for another thing.
    - No new matching unit is needed.
 2. **Checks.**
    - **Errors:**
@@ -203,13 +206,15 @@ the finding was prompted. The count by kind was not returned. It is one source, 
      - every `about` names a listed thing, `"record"` or null;
      - a referent's thing and the type's `referentClass` agree.
    - **Warnings:**
-     - a thing classed as information content (allowed, as the owner's v4.2 allows it, but flagged);
+     - **W-CHK-THING-ICE:** a thing classed as information content (allowed when the source supports it, as the owner's v4.2 allows; advisory). Before accepting, the reviewer confirms they have assessed the thing's evidence and rationale; that confirmation is an act, recorded in the review details;
      - a top-level `bfo:` class.
 3. **Review.**
    - The page shows the things first, each with the attributes that are about it.
    - A person accepts or rejects each attribute's mapping as today; the thing's class is accepted with the first of them.
    - Rejecting a thing reopens every attribute that is about it.
-   - Merging two things keeps one class and one key.
+   - **Merging** two things keeps one class and one key, the survivor's: the key accepted first, or the earlier in key order if neither is accepted. Every attribute that was about the other thing is re-pointed to the survivor and needs a fresh acceptance. The merged key is retired with its last acceptance record and the key it merged into.
+   - **Splitting** a thing moves a chosen set of its attributes to a new thing. The original keeps its key, because a key is fixed at acceptance. The new thing's key is `th:` plus the first of its evidence keys in key order. Each moved attribute, and the new thing, need a fresh acceptance.
+   - Merge and split are acts. They are recorded in the review details, never inferred, and checked: after either, every `about` names a listed thing.
 4. **Relations.** The reviewer alone, from checked candidates (§3.2).
 5. **Upstream.** An accepted thing behind columns is a candidate entity declaration for NSC-GEN's `--entities`. Offering it back is a request to the NSC-GEN team and a new export. We suggest raising it after this proposal is decided, not in it.
 6. **Cost.** Measured on the kit's prompts:
@@ -236,6 +241,47 @@ the finding was prompted. The count by kind was not returned. It is one source, 
 We put the work at the scale of prop-007: one milestone for the spec and the witnesses, two for the service and the
 page, and one for verification and release.
 
+### 3.5 Formats and versions (the product owner's ruling, Draft 2)
+
+| | Version |
+|---|---|
+| Application | **v3.0.0** (prop-007's v2.0.0 closes first, with prop-009's correction workflow) |
+| SDD | **`sddVersion` 4**, one coordinated contract: things (with retired and merged things), `about`, `role` and the human-only attribute relation. W-CHK-RANGE-AGENT changes the checks, not the format |
+| Proposal, check report | proposal v3, check report v4 |
+| Prompt template | `spec/prompt-template-v4.txt` |
+| Work format | `sdd-work/4` |
+
+prop-009's P3 (an expert's corrected proposal) is assessed separately. It must not publish a format of its own called
+version 4. It may join `sddVersion` 4 only through an approved amendment made before the format is final. An
+incompatible addition after that needs another format version.
+
+### 3.6 Historical replay, pinned from the outset
+
+Every format replays with the engine and resources that wrote it. That means the session, the core, the prompt
+template, the term list and the schemas, each pinned under `vendor/`. A new template or term list then never reaches
+an old review. This is the template-pinning backlog item, solved for v3.0.0 from the start:
+
+| Work format | Replayed by |
+|---|---|
+| `sdd-work/1` | v1.2.0, pinned (as today) |
+| `sdd-work/2` | v2.0.0-rc.2, pinned (prop-009) |
+| `sdd-work/3` | v2.0.0, pinned at its release |
+| `sdd-work/4` | the current engine |
+
+Version-3 SDDs stay readable. They are opened read-only with their review, and a rerun over one starts from its
+mappings as if they were open: no carry across `sddVersion` 3 to 4, as for 2 to 3 (R-S24). That last point is for the
+registrar to confirm at the specification step.
+
+### 3.7 Downstream compatibility
+
+- **The RML consumer** (the Python stand-in) reads SDDs. v3.0.0's return includes version-4 example SDDs from the
+  public fixtures, each beside its version-3 counterpart, and a note on what `about`, `role` and things mean for what
+  RML projects. The consumer's team assesses them before the format is final.
+- **NSC-GEN.** An accepted thing behind columns is a candidate entity declaration (§3.3 item 5). It is raised with
+  that team after the format is final, not in this build.
+- **EPS.** A project's SDD revisions and work files keep their paths. A new work format is a new file format in the
+  same place.
+
 ## 4. The registrar's rulings (2026-12-11)
 
 1. **Answer keys.** s2's Software record type is a Directive Information Content Entity, not an Information Processing Artifact. Applications (s1, s3) may be Information Processing Artifact.
@@ -244,3 +290,24 @@ page, and one for verification and release.
 4. **Runs.** SDD performs them (§2).
 5. **The answer keys' change set** (from K1–K10 and F01–F15): approved, with F01 (the maintainer: optional thing, attribute open) and F04 (narrow the country) as the blind reviewer proposed. Keep `keys-v1/`, report both sets of results, keep both reviews, and record that the revised keys were approved after the replies were available. The scorer stays as it is, with its limits stated beside the conclusions ([`repeat-test/reviews/2026-12-11-registrar-decision.md`](repeat-test/reviews/2026-12-11-registrar-decision.md)).
 6. **What the revisions mean.** They strengthen the evidence for prop-008. They are not approval to implement it.
+7. **The build (the product owner's direction, later the same day).** Start the build now, on this branch. Record the
+   rule for information-content things consistently through the proposal and the specifications, and remove the
+   contradictory prohibition (§3.2). Use the completed evidence study (§2). Proceed through specification, independent
+   witnesses, service implementation, page implementation and verification. Cover stable thing identifiers, merging
+   and splitting, acceptance carry-over and downstream compatibility (§3.3, §3.7). Pin historical replay code and
+   resources from the outset (§3.6). The versions are as in §3.5. Return the completed work for review before merging,
+   with the verification evidence, the historical replay results and version-4 examples for the RML consumer.
+   prop-008 progresses independently of prop-009's rc.3.
+
+## 5. Build plan
+
+| Milestone | What | Who |
+|---|---|---|
+| **M1. Specification** | Service spec v1.0 (v3.0.0): the reply's things, `about` and `role`; checks, including W-CHK-THING-ICE and W-CHK-RANGE-AGENT; the human-only relation; things in C-S6 and C-S7 (identity, merge, split, carry); the lines-per-batch limit; formats (proposal v3, check report v4, SDD v4, template v4) with their schemas and shapes; R-S24 for version 3. Operator spec v1.0: things first, the confirmation for information-content things, merge and split, the relation chooser, `sdd-work/4` and pinned replay. Every rule with its witnesses named | SDD, for the registrar's review |
+| **M2. Witnesses** | The reference generator extended from the M1 text, sharing no code with the service; every v0.8.1 witness kept, the v4 witnesses issued; the judge's runners and scenes from the spec | Generator, judge |
+| **M3. Service** | `src/core` and the CLI; `vendor/sdd-v2.0.0/` pinned | Builder |
+| **M4. Page** | The review screen, merge and split, the relation chooser, saving and opening v4, replay of every earlier format | Builder |
+| **M5. Verification** | Every check; property suites; mutant builds; the historical replay results; the v4 examples and the note for the RML consumer; a re-run of the repeat test's B arm on the built prompt, scored with both key sets | SDD, judge |
+
+The evidence study's numbers are the baseline M5 compares against (§2.1): `about` right on 42–44 of 45 attributes,
+8–9 of 10 required things behind columns found, under the revised keys.
