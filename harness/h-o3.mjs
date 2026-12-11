@@ -6,10 +6,17 @@
 // origin-private file system: a real FileSystemDirectoryHandle, written by the page's real browser backend. The page
 // loads, then the context goes offline; every request after load is logged and must be none.
 //
-//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>]
+//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>] [--rc2-dist <dir>]
+//
+// SDD-operator v0.10 (prop-009): W-PRJ-Δ7 to Δ9 at the end. W-PRJ-Δ7 and Δ8 compare with rc.2's own page on the frozen
+// projects: --rc2-dist names a built rc.2 page; by default it is built once from git tag v2.0.0-rc.2 into the temp
+// directory. A scene whose frozen project or SDD v0.8.1 fixture is not in the tree yet is reported SKIP (pending).
 
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { exportJudged } from './relay-material.mjs';
 import { createServer } from 'node:http';
 import { join, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,15 +40,16 @@ const NO_API = 'This browser cannot open folders: it does not have the File Syst
 
 const results = [];
 const rec = (id, ok, detail = '') => { results.push({ id, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}${detail && !ok ? ': ' + detail : ''}`); };
+const skipRec = (id, why) => { if (ONLY && !ONLY.test(id)) return; results.push({ id, ok: null, detail: why }); console.log(`SKIP  ${id}: ${why}`); };
 const all = (...xs) => { for (const x of xs) if (x !== true) return x; return true; };
 const eq = (a, b, what) => (JSON.stringify(a) === JSON.stringify(b) ? true : `${what}: got ${JSON.stringify(a)?.slice(0, 400)}, want ${JSON.stringify(b)?.slice(0, 400)}`);
 const MIME = { '.html': 'text/html; charset=utf-8', '.jsonld': 'application/ld+json', '.json': 'application/json' };
 
-function serve() {
+function serve(dir = DIST) {
   return new Promise((res) => {
     const s = createServer((req, rsp) => {
       let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
-      const f = join(DIST, p); if (!f.startsWith(DIST) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; }
+      const f = join(dir, p); if (!f.startsWith(dir) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; }
       rsp.writeHead(200, { 'content-type': MIME[extname(f)] || 'application/octet-stream' }); rsp.end(readFileSync(f));
     }).listen(0, '127.0.0.1', () => res(s));
   });
@@ -62,13 +70,13 @@ async function computer({ folderAccess = true } = {}) {
   return context;
 }
 
-async function page(context) {
+async function page(context, base = BASE) {
   const p = await context.newPage();
   const requests = []; let loaded = false;
   p.on('request', (r) => { const u = r.url(); if (loaded && !/^(blob|data):/.test(u)) requests.push(u); });
   p.on('dialog', (d) => d.dismiss());
   await context.setOffline(false); // each page loads once, then the whole context is offline again
-  await p.goto(BASE, { waitUntil: 'load' });
+  await p.goto(base, { waitUntil: 'load' });
   loaded = true;
   await context.setOffline(true);
   const settle = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
@@ -425,8 +433,176 @@ await scene('W-PRJ-Δ4 (M3-7): with no folder access the page says so and the si
   await c.close(); return r;
 });
 
-await browser.close(); server.close();
-const failed = results.filter((x) => !x.ok).length;
-console.log(failed ? `\n${failed} of ${results.length} H-O3 checks failed` : `\nok: all ${results.length} H-O3 checks pass`);
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD-operator v0.10 (prop-009 AC5, CV-O4): W-PRJ-Δ7 to Δ9.
+// The frozen rc.2 project `src/test/fixtures/rc2-build-project.json` (test data written by v2.0.0-rc.2, not product code)
+// is read in the shape of `m3-build-project.json`: `about`, `sdd`, `files` {path: base64}. W-PRJ-Δ8 needs, beside each
+// draft, the SDD bytes rc.2 saved from it; the judge expects a top-level `draftSaves` {work-file path: base64 SDD bytes}
+// (assumed shape, to be reconciled with the builder). "Every draft is listed with the counts rc.2 listed" and "every item
+// shows the decision rc.2 recorded" are judged against rc.2 itself: the page of tag v2.0.0-rc.2, built from git
+// (`git archive` + its own tools/build-site.mjs) or given with --rc2-dist <dir>, opens the same frozen project in its
+// own origin, and what it shows is the reference. Independently of rc.2, each committed SDD's items are judged against
+// the SDD's own acceptance records.
+const FROZEN_RC2 = join(ROOT, 'src/test/fixtures/rc2-build-project.json');
+const FROZEN_M3 = join(ROOT, 'src/test/fixtures/m3-build-project.json');
+let rc2Base = null;
+async function rc2Page() {
+  if (rc2Base) return rc2Base;
+  let dir = arg('--rc2-dist') ? resolve(arg('--rc2-dist')) : null;
+  if (!dir) {
+    const tag = 'v2.0.0-rc.2'; const commit = spawnSync('git', ['-C', ROOT, 'rev-parse', `${tag}^{commit}`], { encoding: 'utf8' }).stdout.trim();
+    if (!commit) throw new Error(`git tag ${tag} not found: give --rc2-dist <dir>`);
+    const base = join(tmpdir(), `sdd-judge-rc2-${commit.slice(0, 12)}`); dir = join(base, 'dist');
+    if (!existsSync(join(dir, 'index.html'))) {
+      mkdirSync(join(base, 'src'), { recursive: true }); const tar = join(base, 'src.tar');
+      let r = spawnSync('git', ['-C', ROOT, 'archive', '--format=tar', '-o', tar, commit], { encoding: 'utf8' }); if (r.status) throw new Error('git archive: ' + r.stderr);
+      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); // relative paths: GNU tar reads `C:` as a host if (r.status) throw new Error('tar: ' + r.stderr);
+      r = spawnSync(process.execPath, [join(base, 'src/tools/build-site.mjs'), '--out', dir], { encoding: 'utf8' }); if (r.status) throw new Error('rc.2 build: ' + r.stderr);
+    }
+  }
+  const srv = await serve(dir); rc2Base = { url: `http://127.0.0.1:${srv.address().port}/`, srv, dir };
+  return rc2Base;
+}
+/** Write a frozen project's files into the context's project folder (OPFS 'M3 project'), byte for byte. */
+const loadProject = (s, files) => s.p.evaluate(async (files) => {
+  const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('M3 project', { create: true });
+  for (const [path, b64] of Object.entries(files)) {
+    let d = root; const parts = path.split('/');
+    for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true });
+    const w = await (await d.getFileHandle(parts.at(-1), { create: true })).createWritable();
+    await w.write(Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0))); await w.close();
+  }
+}, files);
+const b64text = (b) => Buffer.from(b, 'base64').toString('utf8');
+/** What a page shows for an opened frozen project: draft rows, SDD rows, and each SDD's review (items and decisions). */
+async function captureProject(s) {
+  const earlier = s.tree.locator('[data-testid="earlier"]');
+  if ((await earlier.count()) && (await earlier.first().getAttribute('aria-expanded')) === 'false') { await earlier.first().click(); await s.settle(); }
+  const drafts = await s.tree.locator('[data-testid="draft"]').evaluateAll((els) => els.map((e) => ({ key: e.dataset.key, light: e.querySelector('.light')?.textContent.trim() ?? '', sr: e.querySelector('.sr')?.textContent.trim() ?? '', warning: e.querySelectorAll('[data-testid="warning"]').length })));
+  const sddKeys = await s.tree.locator('[data-testid="sdd"]').evaluateAll((els) => els.map((e) => e.dataset.key));
+  const sdds = {};
+  for (const k of sddKeys) {
+    await s.p.evaluate(() => { for (const e of document.querySelectorAll('[data-testid="review"], [data-testid="sdd-only"]')) e.dataset.judgeSeen = '1'; });
+    await s.tree.locator(`[data-testid="sdd"][data-key="${k}"]`).click();
+    await s.p.waitForFunction(() => [...document.querySelectorAll('[data-testid="review"], [data-testid="sdd-only"]')].some((e) => !e.dataset.judgeSeen), null, { timeout: 8000 }).catch(() => {});
+    await s.settle();
+    sdds[k] = await s.p.evaluate(() => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), only: document.querySelector('[data-testid="sdd-only"]') ? norm(document.querySelector('[data-testid="sdd-only"]').textContent) : null,
+        prompts: document.querySelectorAll('[data-testid="review-prompts"] details').length, replies: document.querySelectorAll('[data-testid="review-replies"] details').length,
+        items: [...document.querySelectorAll('[data-testid="review-items"] [data-testid="item"]')].map((e) => [e.dataset.key, norm(e.querySelector('[data-testid="decision"]')?.textContent), e.querySelectorAll('button').length]) };
+    });
+  }
+  return { drafts, sdds };
+}
+/** A draft's items as shown when it is opened (resumed): key, decision text, undecided marker. */
+async function openDraft(s, sessionId) {
+  await s.tree.locator(`[data-testid="draft"][data-key="${sessionId}"]`).click();
+  await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  return s.p.locator('#items [data-testid="item"]').evaluateAll((els) => els.map((e) => [e.dataset.key, e.querySelector('[data-testid="decision"]')?.textContent.trim() ?? '', e.querySelector('[data-testid="undecided"]') ? 'undecided' : '']));
+}
+/** A frozen project opened on a page (rc.3 under test, or rc.2's own): its capture and the snapshots around it. */
+async function openFrozen(frozen, base) {
+  const c = await computer(); const s = await page(c, base);
+  await loadProject(s, frozen.files); const before = await s.snapshot();
+  await s.openFolder(); const cap = await captureProject(s); const after = await s.snapshot();
+  return { c, s, cap, before, after };
+}
+const committedSdds = (frozen) => Object.keys(frozen.files).filter((p) => /^sdd\/[^/]+\.jsonld$/.test(p) && !p.endsWith('.record.jsonld'));
+/** Independent of rc.2: every committed SDD shows its review (not the SDD-only view), and every mapping it records is an
+ *  item reading `Accepted by {acceptance.by}` (W-PRJ-Δ3's rule). */
+function reviewsShown(frozen, cap, what) {
+  const out = [];
+  for (const p of committedSdds(frozen)) {
+    const v = cap.sdds[p]; if (!v) { out.push(`${what}: no SDD row for ${p}`); continue; }
+    if (v.only !== null) out.push(`${what}: ${p} shows "${v.only}" instead of its review`);
+    if (!v.prompts || !v.replies) out.push(`${what}: ${p} review has ${v.prompts} prompt(s), ${v.replies} reply(ies)`);
+    const sdd = JSON.parse(b64text(frozen.files[p])); const shown = new Map(v.items.map(([k, d]) => [k, d]));
+    for (const m of sdd.mappings || []) if (m.acceptance && shown.get(m.key) !== `Accepted by ${m.acceptance.by}`) out.push(`${what}: ${p} item ${m.key} reads ${JSON.stringify(shown.get(m.key))}, want "Accepted by ${m.acceptance.by}"`);
+    if (v.items.some(([, , b]) => b)) out.push(`${what}: ${p} review items carry buttons`);
+  }
+  return out.length ? out.slice(0, 6).join(' | ') : true;
+}
+const pendingFrozen = (id) => { if (existsSync(FROZEN_RC2)) return false; skipRec(id, 'the frozen project src/test/fixtures/rc2-build-project.json is not in this tree yet (builder, prop-009 step 1)'); return true; };
+
+await scene('W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every committed SDD shows its review as rc.2 showed it; every draft listed with rc.2\'s counts; opening writes nothing. The M3 project (sdd-work/1) still shows its review', async () => {
+  const id = 'W-PRJ-Δ7'; const res = [];
+  for (const [file, name] of [[FROZEN_RC2, 'rc.2 project'], [FROZEN_M3, 'M3 project']]) {
+    if (!existsSync(file)) { if (file === FROZEN_RC2 && pendingFrozen(`${id}: the frozen rc.2 project`)) continue; res.push(`${name}: ${file} missing`); continue; }
+    const frozen = JSON.parse(readFileSync(file, 'utf8'));
+    const cur = await openFrozen(frozen, BASE); const ref = await openFrozen(frozen, (await rc2Page()).url);
+    res.push(all(reviewsShown(frozen, cur.cap, name), eq(cur.after, cur.before, `${name}: opening the project and every SDD changed a file (sha256, size or time)`),
+      eq(cur.cap.drafts, ref.cap.drafts, `${name}: draft rows (counts) vs rc.2's`), eq(Object.keys(cur.cap.sdds).sort(), Object.keys(ref.cap.sdds).sort(), `${name}: SDD rows vs rc.2's`),
+      eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, v.items])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, v.items])), `${name}: every review's items and decisions vs rc.2's`),
+      eq([cur.s.requests, ref.s.requests], [[], []], `${name}: requests after load`)));
+    await cur.c.close(); await ref.c.close();
+  }
+  return all(...res);
+});
+
+if (!existsSync(FROZEN_RC2)) pendingFrozen('W-PRJ-Δ8 (v0.10, AC5): an rc.2 draft continued');
+else await scene('W-PRJ-Δ8 (v0.10, AC5): an rc.2 draft continued: rc.2\'s decisions shown; with no new act the save gives the bytes rc.2 saved (except at); the work file becomes sdd-work/3 with the draft\'s acts first, unchanged', async () => {
+  const frozen = JSON.parse(readFileSync(FROZEN_RC2, 'utf8'));
+  if (!frozen.draftSaves || typeof frozen.draftSaves !== 'object' || !Object.keys(frozen.draftSaves).length) return 'the frozen project has no draftSaves {work-file path: base64 SDD bytes} (the shape the judge assumed; see the header of this section)';
+  const res = [];
+  for (const [wp, saveB64] of Object.entries(frozen.draftSaves)) {
+    if (!frozen.files[wp]) { res.push(`draftSaves names ${wp}, which is not in files`); continue; }
+    const work = JSON.parse(b64text(frozen.files[wp])); const sid = work.session;
+    const rc2 = await computer(); const r2 = await page(rc2, (await rc2Page()).url); await loadProject(r2, frozen.files); await r2.openFolder(); const want = await openDraft(r2, sid); await rc2.close();
+    const c = await computer(); const s = await page(c); await loadProject(s, frozen.files); await s.openFolder();
+    const shown = await openDraft(s, sid);
+    await s.save();
+    const heads = s.p.locator('[data-testid="dialog-heads"]');
+    await s.p.waitForFunction(() => document.querySelector('[data-testid="dialog-heads"]') || /^Saved to the project: sdd\//.test(document.querySelector('[data-testid="message"]')?.textContent ?? ''), null, { timeout: 15000 });
+    if (await heads.count()) await heads.getByRole('button', { name: 'Save anyway', exact: true }).click(); // a newer head in the frozen project: not this scene's subject
+    const path = await s.waitCommitted(); const text = await s.readFile(path);
+    const after = JSON.parse(await s.readFile(wp));
+    const want2 = JSON.parse(b64text(saveB64)); const got = JSON.parse(text);
+    const at = (o) => (o.mappings || []).map((m) => m.acceptance?.at).filter(Boolean);
+    const okAt = at(got).every((x) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)) ? true : `${wp}: a malformed acceptance.at`;
+    for (const o of [got, want2]) for (const m of o.mappings || []) if (m.acceptance) m.acceptance.at = '—';
+    const canon = (v) => JSON.stringify(v, null, 2) + '\n';
+    res.push(all(eq(shown, want, `${wp}: the items and decisions vs rc.2's`), canon(JSON.parse(text)) === text ? true : `${wp}: saved SDD is not canonical (R-S1)`, okAt,
+      eq(got, want2, `${wp}: saved SDD vs the bytes rc.2 saved from the draft (acceptance.at masked)`), eq(after.format, 'sdd-work/3', `${wp}: work format after the save`),
+      eq((after.acts || []).slice(0, (work.acts || []).length), work.acts || [], `${wp}: the draft's acts first and unchanged`), eq(s.requests, [], `${wp}: requests after load`)));
+    await c.close();
+  }
+  return all(...res);
+});
+
+const P9_NEED = ['minimal/prompt-name.txt', 'minimal/proposal-name.txt', 'minimal/check-report-name.jsonld', 'minimal/sdd-withdrawn.jsonld'].filter((f) => !existsSync(W(f)));
+if (P9_NEED.length) skipRec('W-PRJ-Δ9 (v0.10): Reconsider in a project', `fixture not yet issued (SDD v0.8.1 generator): ${P9_NEED.join(', ')}`);
+else await scene('W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10\'s acts on a rerun of the minimal schema) → the SDD saved equals minimal/sdd-withdrawn.jsonld; the previous SDD unchanged; work file sdd-work/3; Export review details has the acts', async () => {
+  const c = await computer(); const s = await page(c); const t0 = Date.now();
+  await s.openFolder(); await s.makeProject('P9 reconsider');
+  await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
+  const prevPath = await s.waitCommitted(); const prevText = await s.readFile(prevPath);
+  await s.openSchema();
+  await s.p.getByRole('main').getByRole('button', { name: 'Rerun from current SDD', exact: true }).click();
+  await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  const rb = s.p.locator(`#items [data-testid="item"][data-key="${KEYS[1]}"]`).getByRole('button', { name: 'Reconsider', exact: true });
+  if (!(await rb.count())) { await c.close(); return `no Reconsider button on ${KEYS[1]} in the rerun draft`; }
+  await rb.click(); await s.settle();
+  await s.build(); const prompt = await s.copy();
+  const paste = rd(W('minimal/proposal-name.txt')); await s.paste(paste); await s.name('Dana');
+  await s.p.locator(`#items [data-testid="item"][data-key="${KEYS[1]}"]`).getByRole('button', { name: 'Reject', exact: true }).click(); await s.settle();
+  await s.waitSaved(); await s.save(); const path = await s.waitCommitted(); const text = await s.readFile(path);
+  const prev = JSON.parse(prevText), got = JSON.parse(text);
+  const carriedSame = eq(got.mappings.map((m) => JSON.stringify(m)), prev.mappings.filter((m) => m.key !== KEYS[1]).map((m) => JSON.stringify(m)), 'carried mappings byte-identical to the project\'s previous SDD');
+  const works = []; for (const f of await s.list('sdd/work')) { const w = JSON.parse(await s.readFile(`sdd/work/${f}`)); if (JSON.stringify(w).includes(path)) works.push(w); }
+  await s.p.getByRole('main').getByRole('button', { name: 'More actions' }).click();
+  const [dl] = await Promise.all([s.p.waitForEvent('download'), s.p.getByRole('menuitem', { name: 'Export review details' }).click()]);
+  const ex = { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) };
+  const r = all(eq(prompt, rd(W('minimal/prompt-name.txt')), 'the prompt vs minimal/prompt-name.txt'),
+    sddBytesMatch(text, 'minimal/sdd-withdrawn.jsonld'), carriedSame, eq(await s.readFile(prevPath), prevText, 'the previous SDD\'s file in the project'),
+    eq(works.map((w) => w.format), ['sdd-work/3'], 'the session\'s work file (naming the saved SDD) and its format'),
+    exportJudged(ex, { prompt, paste, report: W('minimal/check-report-name.jsonld'), t0, acts: [['reconsider', KEYS[1], null], ['reject', KEYS[1], 'Dana']] }),
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close();
+const failed = results.filter((x) => x.ok === false).length, skipped = results.filter((x) => x.ok === null).length;
+console.log((failed ? `\n${failed} of ${results.length - skipped} H-O3 checks failed` : `\nok: all ${results.length - skipped} H-O3 checks pass`) + (skipped ? `; ${skipped} skipped (pending fixtures)` : ''));
 const out = arg('--out'); if (out) writeFileSync(out, JSON.stringify({ chromium: browser.version(), results }, null, 2) + '\n');
 process.exitCode = failed ? 1 : 0;
