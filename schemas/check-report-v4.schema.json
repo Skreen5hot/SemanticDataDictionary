@@ -1,0 +1,968 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skreen5hot.github.io/SemanticDataDictionary/schemas/check-report-v4.schema.json",
+  "title": "SDD CheckReport, version 4",
+  "description": "Authoritative shape of a C-S4 CheckReport (SDD R-S1, R-S5-R-S8, R-S10, R-S13, R-S14, R-S20, R-S21, R-S36-R-S38; OS-1). status is 'validated' iff errors is empty (R-S14). Every error and warning is {code, key, field, value, rule, message}; per code, the rule, which members are null, the admissible fields and the R-S21 message template are fixed. An entry about a thing of the reply has key = the thing's id. Property order is the R-S1 canonical key order. Version 4 (SDD v1.0, prop-008): things (E-CHK-THING-ID, E-CHK-EVIDENCE, W-CHK-THING-ICE), referents (E-CHK-REFERENT, E-CHK-REFERENT-CLASS), about and role (E-CHK-ABOUT, E-CHK-ROLE), W-CHK-RANGE-AGENT; W-CHK-ICE-REFERENT is no longer raised. Every slot key admits both formats, correcting version 3, whose E-CHK-CATEGORY, W-CHK-GENERIC, W-CHK-ICE-REFERENT, E-CHK-RANGE and W-CHK-RANGE-UNRESOLVED keys admitted only Jira keys.",
+  "type": "object",
+  "required": [
+    "@context",
+    "@type",
+    "skeletonSha256",
+    "batch",
+    "round",
+    "promptSha256",
+    "proposalSha256",
+    "termListSha256",
+    "status",
+    "errors",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "@context": {
+      "const": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld"
+    },
+    "@type": {
+      "const": "CheckReport"
+    },
+    "skeletonSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "batch": {
+      "$ref": "#/$defs/batch"
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "promptSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "proposalSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "termListSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "status": {
+      "enum": [
+        "validated",
+        "rejected"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/error"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/warning"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "errors": {
+        "items": false
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "status": {
+        "const": "validated"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "status": {
+        "const": "rejected"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+    },
+    "curie": {
+      "type": "string",
+      "pattern": "^(bfo:BFO_[0-9]{7}|cco:ont[0-9]{8})$"
+    },
+    "slotKey": {
+      "type": "string",
+      "pattern": "(^(ot:([^~/]|~[01])*|at:([^~/]|~[01])*(/([^~/]|~[01])*)?|ct:ot:([^~/]|~[01])*)$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)"
+    },
+    "thingId": {
+      "type": "string",
+      "pattern": "^t[1-9][0-9]*$"
+    },
+    "termField": {
+      "enum": [
+        "recordClass",
+        "referentClass",
+        "iceClass",
+        "relation",
+        "class"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "code",
+        "key",
+        "field",
+        "value",
+        "rule",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule": {
+          "enum": [
+            "R-S5",
+            "R-S6",
+            "R-S7",
+            "R-S8",
+            "R-S10",
+            "R-S13",
+            "R-S20",
+            "R-S36",
+            "R-S37",
+            "R-S38"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "error": {
+      "$ref": "#/$defs/entry",
+      "properties": {
+        "code": {
+          "enum": [
+            "E-CHK-JSON",
+            "E-CHK-SHAPE",
+            "E-CHK-SKELETON",
+            "E-CHK-BATCH",
+            "E-CHK-MISSING",
+            "E-CHK-DUPLICATE",
+            "E-CHK-UNKNOWN-KEY",
+            "E-CHK-THING-ID",
+            "E-CHK-EVIDENCE",
+            "E-CHK-HUMAN-FIELD",
+            "E-CHK-FIELDS",
+            "E-CHK-REFERENT",
+            "E-CHK-REFERENT-CLASS",
+            "E-CHK-ABOUT",
+            "E-CHK-ROLE",
+            "E-CHK-TERM",
+            "E-CHK-KIND",
+            "E-CHK-CATEGORY",
+            "E-CHK-RANGE"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-JSON"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "type": "null"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "rule": {
+                "const": "R-S13"
+              },
+              "message": {
+                "const": "The reply does not contain exactly one JSON object."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-SHAPE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "type": "null"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^(/([^~/]|~[01])*)*$"
+              },
+              "rule": {
+                "const": "R-S13"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^The reply does not match the proposal schema at (/([^~/]|~[01])*)* \\([A-Za-z ]+\\)\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-SKELETON"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "type": "null"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "$ref": "#/$defs/sha256"
+              },
+              "rule": {
+                "const": "R-S13"
+              },
+              "message": {
+                "const": "The reply names a different skeleton than the prompt."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-BATCH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "type": "null"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "$ref": "#/$defs/batch"
+              },
+              "rule": {
+                "const": "R-S13"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^The reply names batch [1-9][0-9]*/[1-9][0-9]*; the prompt is batch [1-9][0-9]*/[1-9][0-9]*\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-MISSING"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "rule": {
+                "const": "R-S6"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^Slot [\\s\\S]+ has no mapping in this batch\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-DUPLICATE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "rule": {
+                "const": "R-S6"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^Slot [\\s\\S]+ is mapped more than once\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-UNKNOWN-KEY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "rule": {
+                "const": "R-S6"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^[\\s\\S]+ is not a slot in this batch\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-THING-ID"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/thingId"
+              },
+              "field": {
+                "const": "id"
+              },
+              "value": {
+                "$ref": "#/$defs/thingId"
+              },
+              "rule": {
+                "const": "R-S36"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^Thing t[1-9][0-9]* is listed more than once\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-EVIDENCE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/thingId"
+              },
+              "field": {
+                "const": "evidence"
+              },
+              "value": {
+                "type": "string"
+              },
+              "rule": {
+                "const": "R-S36"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^Thing t[1-9][0-9]* names evidence [\\s\\S]*, which is not a line of this batch\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-HUMAN-FIELD"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "enum": [
+                  "nullEquivalents",
+                  "acceptance",
+                  "decision",
+                  "datatype",
+                  "relation"
+                ]
+              },
+              "value": {
+                "type": "null"
+              },
+              "rule": {
+                "const": "R-S10"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^(nullEquivalents|acceptance|decision|datatype|relation) can only be set by a person at acceptance\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-FIELDS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "rule": {
+                "const": "R-S20"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^[\\s\\S]+ must have exactly the fields (key, referent, referentClass, recordClass, rationale|key, about, role, iceClass, rationale|key, relation, rationale)\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-REFERENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "referent"
+              },
+              "value": {
+                "type": "string"
+              },
+              "rule": {
+                "const": "R-S36"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^[\\s\\S]+ must name as referent a thing of this reply, or its own known key, that no other type names; it names [\\s\\S]*\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-REFERENT-CLASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "referentClass"
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S36"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^referentClass (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) differs from the class of the thing [\\s\\S]+ names as its referent\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-ABOUT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "about"
+              },
+              "value": {
+                "type": "string"
+              },
+              "rule": {
+                "const": "R-S37"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^about [\\s\\S]* is not a thing of this reply, a known thing, \"record\" or null\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-ROLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "role"
+              },
+              "value": {
+                "enum": [
+                  "designates",
+                  "describes",
+                  "prescribes",
+                  null
+                ]
+              },
+              "rule": {
+                "const": "R-S37"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^[\\s\\S]+: role must be null exactly when about is \"record\" or null\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-TERM"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/slotKey"
+                  },
+                  {
+                    "$ref": "#/$defs/thingId"
+                  }
+                ]
+              },
+              "field": {
+                "$ref": "#/$defs/termField"
+              },
+              "value": {
+                "type": "string"
+              },
+              "rule": {
+                "const": "R-S7"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^(recordClass|referentClass|iceClass|relation|class) [\\s\\S]* is not in the term list\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-KIND"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/slotKey"
+                  },
+                  {
+                    "$ref": "#/$defs/thingId"
+                  }
+                ]
+              },
+              "field": {
+                "$ref": "#/$defs/termField"
+              },
+              "value": {
+                "type": "string"
+              },
+              "rule": {
+                "const": "R-S7"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^((recordClass|referentClass|iceClass|class) [\\s\\S]* is not a permitted class term|relation [\\s\\S]* is not a permitted object property term)\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-CATEGORY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "enum": [
+                  "recordClass",
+                  "iceClass"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S5"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^(recordClass|iceClass) (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) is not cco:ont00000958 \\(Information Content Entity\\) or a subclass of it\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "E-CHK-RANGE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "relation"
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S8"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^relation (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) does not admit the referent classes it connects \\(domain/range\\)\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/thingId"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "field": {
+                "enum": [
+                  "id",
+                  "class",
+                  "evidence"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "warning": {
+      "$ref": "#/$defs/entry",
+      "properties": {
+        "code": {
+          "enum": [
+            "W-CHK-GENERIC",
+            "W-CHK-THING-ICE",
+            "W-CHK-RANGE-AGENT",
+            "W-CHK-RANGE-UNRESOLVED"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "W-CHK-GENERIC"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/slotKey"
+                  },
+                  {
+                    "$ref": "#/$defs/thingId"
+                  }
+                ]
+              },
+              "field": {
+                "enum": [
+                  "recordClass",
+                  "iceClass",
+                  "class"
+                ]
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S5"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^(recordClass|iceClass|class) (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) is a top-level class; check it is specific enough\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "W-CHK-THING-ICE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/thingId"
+              },
+              "field": {
+                "const": "class"
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S38"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^class (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) is information content; assess the thing's evidence and rationale before accepting it\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "W-CHK-RANGE-AGENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "relation"
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S8"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^relation (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) fails domain/range only because Agent membership cannot be shown by class; decide whether the thing is an agent\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "W-CHK-RANGE-UNRESOLVED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/slotKey"
+              },
+              "field": {
+                "const": "relation"
+              },
+              "value": {
+                "$ref": "#/$defs/curie"
+              },
+              "rule": {
+                "const": "R-S8"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^relation (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}): the domain/range check needs a referentClass not yet mapped\\.$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/thingId"
+              }
+            },
+            "required": [
+              "key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "field": {
+                "enum": [
+                  "id",
+                  "class",
+                  "evidence"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

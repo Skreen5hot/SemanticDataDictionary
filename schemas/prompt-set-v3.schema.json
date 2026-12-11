@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skreen5hot.github.io/SemanticDataDictionary/schemas/prompt-set-v3.schema.json",
+  "title": "SDD PromptSet, version 3",
+  "description": "Authoritative shape of a C-S3 PromptSet (SDD R-S1, R-S11, R-S12, R-S41; OS-1): the round-1 prompts written for one skeleton, the previous SDD whose things they list (or null), their batch labels, byte sizes (UTF-8), DATA line counts and sha256, the budget and line limit, and the W-PROMPT-OVERSIZE and W-PROMPT-LINES warnings in group order (OVERSIZE first for a group over both limits). Property order is the R-S1 canonical key order. Version 3 (SDD v1.0, prop-008): previousSddSha256, maxLines, each prompt's lines, and W-PROMPT-LINES.",
+  "type": "object",
+  "required": [
+    "@context",
+    "@type",
+    "skeletonSha256",
+    "previousSddSha256",
+    "round",
+    "budget",
+    "maxLines",
+    "prompts",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "@context": {
+      "const": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld"
+    },
+    "@type": {
+      "const": "PromptSet"
+    },
+    "skeletonSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "previousSddSha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "round": {
+      "const": 1
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maxLines": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "prompts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "batch",
+          "file",
+          "bytes",
+          "lines",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "batch": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^prompt-[1-9][0-9]*-of-[1-9][0-9]*\\.txt$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "code",
+              "key",
+              "bytes",
+              "budget"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "const": "W-PROMPT-OVERSIZE"
+              },
+              "key": {
+                "$ref": "#/$defs/typeKey"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "budget": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "code",
+              "key",
+              "lines",
+              "maxLines"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "const": "W-PROMPT-LINES"
+              },
+              "key": {
+                "$ref": "#/$defs/typeKey"
+              },
+              "lines": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "maxLines": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "typeKey": {
+      "type": "string",
+      "pattern": "(^ot:([^~/]|~[01])*$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)"
+    }
+  }
+}
