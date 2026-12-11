@@ -1,7 +1,7 @@
 # SDD v2.0.0: known limitations (draft)
 
-**Status:** draft (2026-12-11). The registrar chose *fix, then release*: whatever `v2.0.0-rc.3` fixes leaves this list,
-and the rest goes into v2.0.0's release notes and the README.
+**Status:** draft (2026-12-11). The registrar's decision: v2.0.0 keeps rc.2's behaviour, so every item below goes into
+its release notes and the README.
 **Drafted by:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar).
 
 These are limits of what v2.0 does, not defects in how it does it. Each one says what to do meanwhile and what is
@@ -63,8 +63,10 @@ planned.
    - Planned: prop-008 adds a lines-per-batch limit (`--max-lines`, default 120).
 
 9. **The prompt says "the Assets record" for every source.** The template's wording comes from the Jira Assets reader
-   and also appears for NSC sources. It does not change the checks. Scheduled for `v2.0.0-rc.3` ("the source record"),
-   so it leaves this list when rc.3 is accepted.
+   and also appears for NSC sources. It does not change the checks.
+   - Meanwhile: read "the Assets record" as the source's record, whatever the source is.
+   - Planned: "the source record", but only after template pinning. Changing the template today would stop saved
+     reviews from rebuilding, so the wording waits for that separate change.
 
 ## Reruns
 
