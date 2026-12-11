@@ -2,164 +2,198 @@
 
 | | |
 |---|---|
-| **From** | SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar) |
-| **For** | The registrar, for review and a scope decision against v2.0.0 |
-| **Answers** | The save-and-reopen check of 2026-12-11 ([`PILOT-RESULT.md`](../../../project/PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)) and the registrar's direction the same day: bring back a focused correction-workflow proposal, recovery from a mistaken acceptance first |
-| **Baseline read** | SDD `main` at `ebad494`: service spec v0.8, operator spec v0.9, release candidate v2.0.0-rc.2 (page `8f805ee9…f836`), work format `sdd-work/2` |
-| **Status** | **Draft 1**, 2026-12-11. Nothing is implemented. Final release approval is held for the scope decision (§6). Separate from prop-008, which changes what a mapping says; this proposal changes only how a person corrects a decision |
+| **From** | SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar and product owner) |
+| **For** | The registrar: the record of the direction, and the design the rc.3 build follows |
+| **Answers** | The save-and-reopen check of 2026-12-11 ([`PILOT-RESULT.md`](../../../project/PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)) |
+| **Baseline read** | SDD `main` at `ebad494`: service spec v0.8, operator spec v0.9, release candidate v2.0.0-rc.2 (`src/` and `site/` identical to the tag), work format `sdd-work/2` |
+| **Status** | **Draft 2**, 2026-12-11. The registrar reviewed Draft 1 and directed **option B**: P1 and P2 for v2.0.0-rc.3, with the rulings in §2. This draft records them and the gap reproduction (§1.2), and states the design the build follows (§3, §4). Final release approval stays held until the correction workflow passes review. P3 is assessed separately (§6) |
 
 ## 0. In one paragraph
 
-The check showed that decisions persist, including a mistaken one. Once saved, a mistaken acceptance cannot be
-recovered in the page. When the SDD is reopened, every accepted mapping is carried and shows no Accept or Reject. A
-new prompt never includes a carried mapping, so no reply can cover it. The only way out is to review every item
-again without the previous SDD, which also redoes the decisions that were right. The engine already supports the
-recovery: a decision on a carried key, covered by a validated reply, replaces the carried record, and every other
-record stays as it was. We confirmed this on the witness fixtures (§1). The page is missing a way to put a carried
-mapping back in front of the LLM. This proposal adds that (P1), a way to return a decision to undecided before
-saving (P2), and, assessed separately, an expert's own corrected proposal (P3). P1 and P2 change the page and the
-operator spec only. P3 changes the SDD format.
+The save-and-reopen check showed that decisions persist, including a mistaken one, and that the page cannot then
+reconsider it. P1 lets a reviewer **reconsider** an accepted mapping after reopening; P2 lets a reviewer **clear** a
+decision before saving. While designing P1 we found, and have now reproduced, a gap in C-S6: it can save an SDD in
+which a relation fails its domain or range against the referent classes that SDD finally holds. New rule R-S35 closes
+it, and P1 is not enabled without it. rc.3 writes `sddVersion` 3 and keeps application version 2.0.0; its new acts are
+written in work format `sdd-work/3`; committed `sdd-work/2` reviews replay with the rc.2 engine, pinned.
 
-## 1. What the page does today (verified)
+## 1. What the page and the engine do today (verified)
+
+### 1.1 The page
 
 | | Today | Where |
 |---|---|---|
-| Before saving, change a decision | Accept and Reject stay on a decided item; pressing the other one replaces the decision | `site/app.mjs` `itemEl`; operator spec CV-O2 ("changeable until saved") |
-| Before saving, clear a decision | Not possible. A rejected and an undecided mapping both end in `open`, so the saved SDD is the same, but the page and the review details show "Rejected" | `site/session.mjs` `decide` |
+| Before saving, change a decision | Accept and Reject stay on a decided item; pressing the other replaces the decision | `site/app.mjs` `itemEl`; CV-O2 ("changeable until saved") |
+| Before saving, clear a decision | Not possible. A rejected and an undecided mapping both end in `open`, so the saved SDD is the same, but the page and the review details say "Rejected" | `site/session.mjs` `decide` |
 | After reopening, reconsider an accepted mapping | Not possible. A carried mapping is decided and has no buttons. An item is decidable only when a validated reply covers it, and the page's prompts cover open keys only | `site/session.mjs` `items`, `openKeys`, `buildPromptSet` |
-| The engine, given a reply that covers a carried key | A decision on that key replaces the carried record; every other carried record is kept as it was (R-S17, R-S18: "only decided keys change state") | `src/core/accept.mjs`, step 5 |
-| Enter a corrected mapping | Not possible as such. Editing the LLM's reply before pasting it would pass the checks, and the SDD would then record the edit as the LLM's proposal (see Q6) | C-S4, R-S13 |
+| The engine, given a reply that covers a carried key | A decision on that key replaces the carried record; every other carried record is kept byte for byte (R-S17; R-S18 "only decided keys change state"). Shown on the witness fixtures: **Reject** `at:Organization/Name` over `minimal/sdd.jsonld` moves it to `open` and leaves the other two records identical | `src/core/accept.mjs` step 5 |
+| Review history in the single-file page | None is kept. Only project mode has a work file and **Export review details** | `site/project-view.mjs` `exportReview` |
 
-**The engine check.** With the witness fixtures (`fixtures/witnesses/minimal/`): the earlier SDD `sdd.jsonld`
-accepts all three items; the same schema reopened with it carries all three. With a validated reply covering
-the three keys and one decision, **Reject** `at:Organization/Name` by a second reviewer, `sdd accept --previous`
-gives `mappings` = the type and Cost Center, each identical to the earlier SDD's record, and `open` =
-`["at:Organization/Name"]`. The earlier SDD's file is not touched. So P1 needs no change to C-S6 or the SDD format.
+### 1.2 The C-S6 gap, reproduced
 
-**A gap found while designing P1.** When a record type is decided again in the same act, C-S6 does not re-check the
-carried references and containments that connect it against the type's new referent (R-S8). Their carry was checked
-against the type *as carried* (R-S17 R6). This is reachable today only from the command line, or in the page when a
-reply happens to cover a carried type. P1 would make it reachable in the page, so §3.1 handles it. We found it by
-reading the code; no witness shows it yet.
+[`aids/cs6-gap-repro.py`](aids/cs6-gap-repro.py) runs the rc.2 CLI on the public `full` witness fixtures; its output
+is [`aids/cs6-gap-repro.out.txt`](aids/cs6-gap-repro.out.txt). In both cases `sdd accept` exits 0 and writes an SDD
+whose containment `continuant part of` needs a continuant container, while the SDD's own `ot:Server` is a process.
 
-## 2. Priorities
+- **Case A, decisions across batches (no previous SDD).** Batch 1's reply classes `ot:Server` as a process; batch 2's
+  reply has `ct:ot:Hard Drive` as `continuant part of`. C-S4 checks each reply alone, so batch 2 only warns
+  W-CHK-RANGE-UNRESOLVED (its container is in batch 1). C-S6 checks nothing across replies.
+- **Case B, a type decided again over a previous SDD.** A reply covering only `ot:Server`, accepted over the witness
+  `full/sdd.jsonld`: both containments of Server are carried byte for byte, and both now fail. The next rerun (R-S17
+  R6) reopens them, but the invalid SDD has already been written and can be passed on.
 
-| | Gap | Why this order |
+The same path is open in the page today whenever a reply covers a carried type, and P1 would make it the normal path.
+**So R-S35 (§3.1) is part of rc.3, and P1 is not enabled without it.**
+
+## 2. The registrar's direction (2026-12-11)
+
+1. **Option B.** P1 (reconsider) and P2 (clear) for rc.3, as requirements arising from observed usability gaps. P3 is
+   assessed separately.
+2. **A reconsidered record type** also reconsiders its connected references and containments. Attributes stay as they
+   are unless another dependency rule requires otherwise (R-S17's R3 and R4 already apply on a rerun).
+3. **Before saving,** relations are checked against the **final accepted referent classes**, including decisions made
+   across batches. No workflow may save the invalid state the gap shows.
+4. **Clear** removes the current session's decision. Where that restores a carried acceptance, the page says
+   explicitly that the earlier acceptance is what will be saved.
+5. **Compatibility.** The new acts are written in `sdd-work/3`. Unchanged replay is proved with frozen historical
+   drafts and committed reviews, rc.2's among them.
+6. **History.** Earlier SDDs and decisions stay intact. Withdrawals are recorded in the review details, and
+   single-file users are told how to keep or export them.
+7. **Authorship.** The documents say that the checks validate the pasted proposal and do not authenticate its
+   authorship.
+8. **Versions.** rc.3 is a candidate for application **v2.0.0** and still writes **`sddVersion` 3**. prop-008 is
+   application **v3.0.0** and writes the coordinated **`sddVersion` 4**. P3 must not publish a format of its own called
+   version 4: it may join prop-008's version 4 only through an approved amendment before that format is final, and an
+   incompatible addition after that needs another format version. Under P3, the same expert may propose and accept,
+   with authorship and acceptance recorded separately.
+9. **Review before merge.** Generator, builder and judge stay separate. The return includes the verification
+   evidence and the historical replay results. rc.3's check is scripted public-fixture checks plus the registrar's
+   hands-on check, recording that the partner did not test this candidate.
+
+## 3. Service: SDD-service v0.8.1
+
+### 3.1 R-S35: relations hold in the SDD written
+
+Before writing, C-S6 checks every reference and containment mapping of the SDD it would write, accepted in this act
+or carried, whose relation is not `sdd:NoRelation`, by R-S8's domain and range rule against the `referentClass` of the
+two connected types **in that same SDD**: the final accepted referent classes, whichever act, batch or report each
+came from. A connected type with no mapping in that SDD is not checked (R-S8's unresolved case). If any check fails,
+C-S6 refuses with **E-ACC-RANGE**: nothing is written; `key` is the first failing key in key order, and the message
+names the relation, the side and the type. The refusal does not choose between the relation and the type; the person
+does, by deciding again.
+
+- R-S17's carry rule is unchanged: carry is decided against the types *as carried*; R-S35 judges the SDD as written.
+- No witness SDD changes. Every existing witness passes R-S35 (the script's baseline line).
+
+### 3.2 Witnesses (issued by the reference generator)
+
+| Witness | Inputs | Expected |
 |---|---|---|
-| **P1** | Reconsider an accepted mapping after reopening | The case the check found: an acceptance the reviewer already knows is wrong, after saving. Today's way out redoes every other decision, and a new reply may propose those differently |
-| **P2** | Return a decision to undecided before saving | Reject already gives the same saved SDD, so this is about an honest state in the page and in the review details. Small |
-| **P3** | An expert's corrected proposal, checked and explicitly accepted | The reviewer's observation 3. It changes who proposes, so it changes the SDD format and needs its own review |
+| **W-CS6-Δ16** (one factor: decisions across batches; case A) | `full/` skeleton and inventory; new `full/proposal-batch1-process.txt` (batch 1/2: `proposal-valid.txt`'s batch-1 mappings, `ot:Server`'s `referentClass` `bfo:BFO_0000015`, `ct:ot:Blade Server`'s relation `sdd:NoRelation`) with its report `full/check-report-batch1-process.jsonld` (validated); W-CS4's batch-2 pair; every slot accepted | exit 1, `{"code": "E-ACC-RANGE", "key": "ct:ot:Hard Drive"}`, no SDD |
+| **W-CS6-Δ17** (one factor: a type decided again over a previous SDD; case B) | `--previous full/sdd.jsonld`; new `full/prompt-server.txt` (`--keys ["ot:Server"]`), `full/proposal-server-process.txt` (Server's mapping, `referentClass` `bfo:BFO_0000015`), `full/check-report-server-process.jsonld`; accept `ot:Server` | exit 1, `{"code": "E-ACC-RANGE", "key": "ct:ot:Blade Server"}`, no SDD |
+| **W-CS6-Δ18** (one factor: deciding the connected relations too) | as Δ17, but the prompt, proposal and report cover `ot:Server`, `ct:ot:Blade Server` and `ct:ot:Hard Drive` (`full/prompt-server-ct.txt`, `full/proposal-server-ct.txt` with both relations `sdd:NoRelation`, `full/check-report-server-ct.jsonld`); accept Server, reject both containments | exit 0, `full/sdd-server-reconsidered.jsonld`: Server's new record; both containment keys in `open`; every other mapping byte-identical to `full/sdd.jsonld`'s |
+| **W-CS6-Δ19** (one factor: rejecting a carried mapping; P1) | `--previous minimal/sdd.jsonld`; W-CS4-N's report and paste; decisions: reject `at:Organization/Name` | exit 0, `minimal/sdd-withdrawn.jsonld`: `open` = `["at:Organization/Name"]`; the other two mappings byte-identical to `minimal/sdd.jsonld`'s |
+| **W-CS6-Δ20** (one factor: accepting a carried mapping again; P1) | `--previous minimal/sdd.jsonld`; new `minimal/prompt-name.txt` (`--keys ["at:Organization/Name"]`), `minimal/proposal-name.txt`, `minimal/check-report-name.jsonld`; accept Name as "Dana" | exit 0, `minimal/sdd-name-reaccepted.jsonld`: Name's new record; the other two byte-identical |
 
-## 3. Design
+V-S5 (the C-S6 properties) gains: every SDD C-S6 writes passes R-S35, and every refusal names a failing key.
 
-### 3.1 P1: Reconsider an accepted mapping
+## 4. Page: SDD-operator v0.10
 
-- **The act.** A carried item gets a **Reconsider** button. The item then reads "Reconsidering: accepted by <name> in
-  the previous SDD. It needs a new reply." Until a new decision is made, the carried record is what gets saved.
-  **Keep as carried** undoes the act.
-- **The prompt.** A reconsidered key counts as open for **Build prompt**, so the next prompt includes it. If prompts
-  were built before the act, the page says that they no longer cover every open key.
-- **The decision.** When a validated reply covers the key, the item shows the new proposal with Accept and Reject:
-  - **Accept** writes a new acceptance record, with the new reply's provenance and the acceptor's name and time;
-  - **Reject** leaves the key in `open`;
-  - **no decision** keeps the carried record, byte for byte.
+### 4.1 Acts (CV-O2)
 
-  This is C-S6 as it is today (§1).
-- **A record type.** Reconsidering a type also reconsiders every carried reference and containment that connects it,
-  so they go into the same prompt and the reply's own R-S8 check covers them. One that is left undecided keeps its
-  carried record only while it still passes R-S8 against the type as decided. Otherwise the page asks for a decision
-  on it before saving. Attributes are not reconsidered with their type: an ICE class does not depend on the type's
-  referent (Q2).
-- **The earlier record.** The previous SDD is never written. In project mode it stays as the earlier revision. The
-  new SDD does not say that an acceptance was withdrawn; the review details do (the act, with the name and time).
-  Recording it in the SDD itself needs a format change (Q4).
-- **Not here.** Withdrawing without a new reply. R-S18 needs a covering reply for every decided key, and C-S6 needs at
-  least one validated reply before it saves anything (the constraint behind OS-11). Lifting either is a service
-  change, left to OS-11.
+- **Reconsider** on a carried item.
+  - The item reads `Reconsidering. The acceptance by {name} from the previous SDD is what will be saved unless you
+    decide again.`
+  - Its key counts as open for **Build prompt**, so the next prompt includes it.
+  - Reconsidering a **type** also reconsiders every carried reference and containment that connects it (as owner,
+    target, child or container). Its attributes are not reconsidered.
+  - **Keep as carried** undoes Reconsider on an item that has no decision in this session.
+- **Clear decision** on an item decided in this session removes that decision. **Accept all N validated** counts the
+  item again.
+  - On a carried item, the item then reads `Carried. The acceptance by {name} from the previous SDD is what will be
+    saved.`
+  - On any other item, it reads `undecided`.
+- A reconsidered item that a validated reply covers shows that reply's proposal and **Accept** and **Reject**, as
+  today:
+  - **Accept** writes a new acceptance record;
+  - **Reject** leaves its key in `open`;
+  - no decision keeps the carried record byte for byte.
+- If prompts were built before a Reconsider act, the page says `The prompts no longer cover every open item. Build
+  them again.`
 
-### 3.2 P2: Clear a decision before saving
+### 4.2 Saving (CV-O3)
 
-- **The act.** **Clear decision** on an item decided in this session. The item becomes undecided again, and **Accept
-  all N validated** counts it again. A carried item uses **Reconsider** (§3.1) instead.
-- **The saved SDD.** It is the same as if the item had never been decided.
-- **The review details.** They keep the earlier act and the clear act, in order.
+- Before saving, the page applies R-S35 to the SDD it would save. On a failure, it saves nothing and shows the
+  refusal as a problem row (RV-O4) on the failing item, as for any C-S6 refusal.
+- In the single-file page, **Export review details** sits beside **Save SDD**. It downloads the session's prompts,
+  replies, check reports and, new, the acts (format `sdd-relay-material/2`), including every Reconsider and Clear
+  act with its name and time. Project mode's export gains the acts too.
+- After a save in which a carried acceptance was withdrawn, the page says `The SDD does not record withdrawals. Keep
+  the review details: Export review details.` In project mode they are kept in the project.
 
-### 3.3 P3: An expert's corrected proposal (assessed separately)
+### 4.3 Work format and replay
 
-- **The act.** **Propose a correction** opens a form for the item's fields, chosen from the permitted catalogue rather
-  than typed, with a rationale that the expert writes.
-- **The check.** The page runs the existing per-mapping checks on it:
-  - fields (R-S20);
-  - terms, permitted and kind (R-S7);
-  - category (R-S5);
-  - domain and range against the types as they stand (R-S8).
+| Format | Written by | Replayed by | Resumed |
+|---|---|---|---|
+| `sdd-work/1` | v1.2.x | v1.2.0's engine, pinned (as today) | no (as today) |
+| `sdd-work/2` | v2.0.0-rc.1 and rc.2 | **rc.2's engine and resources, pinned** in `vendor/sdd-v2.0.0-rc.2/` | yes, by the current engine; the file becomes `sdd-work/3` at its first write, its earlier acts unchanged |
+| `sdd-work/3` | rc.3 and later | the current engine | yes |
 
-  Batch-level checks (coverage, skeleton hash, batch label) do not apply. So C-S4 needs a correction mode, and the
-  CheckReport needs to say which kind it is.
-- **The acceptance.** The correction is never accepted by being entered. It takes an explicit **Accept**, which gives
-  it a fresh acceptance record (Q5).
-- **The record.** The mapping's provenance must say that a reviewer proposed it and who, and it has no prompt. The
-  SDD schema allows no extra fields (`additionalProperties: false`), so this is a new format: `sddVersion` 4, a new
-  context, and readers of version 3 (C-S7, `--previous`, RML) to consider.
-- **Why separately.** It changes the rule that the LLM proposes and the person decides (NP-O3, R-S14), and the format.
-  That is v2.1 work at the earliest, and independent of prop-008.
+- A format names the engine that wrote it, so a committed rc.2 review always rebuilds by rc.2's rules, whatever rc.3
+  changes.
+- An older page lists no `sdd-work/3` file, rather than failing on an act it does not know.
 
-## 4. Acceptance conditions
+### 4.4 Scenes (H-O1, H-O3; written by the judge)
 
-| | Condition | How it is shown |
+New scenes, W-PRO1-Δ9 to Δ13 and W-PRJ-Δ7 to Δ9:
+- reconsider, reply, and each of no decision, Accept and Reject (AC1);
+- reconsidering a type brings its containments (`full/`);
+- Clear on a fresh item and on a carried one (the text above);
+- an E-ACC-RANGE refusal in the page;
+- the single-file export;
+- replay of the frozen projects (§5).
+
+G2's carried-mapping sessions gain Reconsider and Clear acts. V-O1 is extended so that every carried record the acts
+did not touch is byte-identical (AC3).
+
+## 5. Acceptance conditions and how they are shown
+
+| | Condition | Evidence |
 |---|---|---|
-| **AC1** | **Corrections require validation and fresh acceptance.** A reconsidered or corrected mapping enters an SDD only by an Accept act on a validated proposal that covers it. Its acceptance record is new: name, time and the new report's provenance | Scenes: reconsider, then reply, then (a) no decision, giving the carried record byte-identical; (b) Reject, giving the key in `open`; (c) Accept, giving a new record. A witness in C-S6 for (b), which no witness pins today |
-| **AC2** | **Earlier records remain intact.** The previous SDD's bytes and its project revision are unchanged, and a work file's earlier acts are unchanged (acts are only appended) | The scenes compare hashes before and after |
-| **AC3** | **Unrelated accepted mappings stay unchanged.** Every carried mapping not reconsidered (and not connected to a reconsidered type, §3.1) is saved byte-identical to the previous SDD's record | V-O1 extended: the carried-mapping sessions of G2 gain Reconsider and Clear acts, and every untouched carried record is compared byte for byte |
-| **AC4** | **Saving and reopening preserve the resulting state.** After saving and reopening, a freshly accepted mapping reads "Accepted by" its new acceptor; a withdrawn or cleared one is undecided; every other one is as before | A scene that saves, reopens and compares what the page shows. It does not re-save, because an all-carried rerun cannot be saved (OS-11) |
-| **AC5** | **Replay is unchanged.** Every existing `sdd-work/1` and `sdd-work/2` file replays to identical bytes, and the prompt template is not touched | `src/test/site.mjs` and the project-mode replay tests (prop-006 Q3 condition 1), the two that failed on `rc3-template-wording`, pass unchanged |
+| **AC1** | A reconsidered mapping enters an SDD only by an Accept on a validated proposal that covers it, with a new acceptance record | W-CS6-Δ18–Δ20; scenes W-PRO1-Δ9–Δ11, W-PRJ-Δ9 |
+| **AC2** | Earlier records stay intact: the previous SDD's bytes and project revision, and a work file's earlier acts | Hashes before and after in the scenes; the conversion from `/2` to `/3` keeps every act |
+| **AC3** | Unrelated accepted mappings stay byte-identical | V-O1 extended; W-CS6-Δ18's "every other mapping" |
+| **AC4** | Saving and reopening keep the resulting state | Scene W-PRO1-Δ11: save, reopen, compare what the page shows (no re-save; OS-11) |
+| **AC5** | Replay is unchanged | Scenes W-PRJ-Δ7, W-PRJ-Δ8. **Frozen before any code change**, from the rc.2 code: a project with committed `sdd-work/2` reviews (Jira and contract input, a carried rerun) and unfinished `sdd-work/2` drafts, with the SDD bytes rc.2 saves from each draft; the existing M3 `sdd-work/1` project. rc.3 must rebuild every committed review byte for byte, list every draft with the same counts, and, when an rc.2 draft is resumed with no new act, save the bytes rc.2 saved |
+| **AC6** | No workflow saves the gap's state | W-CS6-Δ16, Δ17; scene W-PRO1-Δ13; V-S5 extended |
 
-## 5. What changes where
+## 6. P3, assessed separately
 
-| | P1 and P2 | P3 |
+As in Draft 1 (an expert's corrected proposal, checked by the existing per-mapping checks and explicitly accepted),
+with the registrar's rulings: the same expert may propose and accept, with authorship and acceptance recorded
+separately; and P3 joins `sddVersion` 4 only through an approved amendment to prop-008's format before it is final.
+
+**Authorship (documented now, item 7 of §2).** The checks validate the pasted proposal. They do not authenticate who
+wrote it: a reply edited before pasting passes the same checks, and the SDD records it as the reply. The known
+limitations and the operator spec say so.
+
+## 7. Plan
+
+| Step | Who | What |
 |---|---|---|
-| Service spec, C-S6 | No rule change. One new witness (AC1 b) | C-S4 correction mode; provenance origin |
-| SDD format | None (`sddVersion` 3) | `sddVersion` 4 |
-| Operator spec | v0.10: CV-O2 gains Reconsider and Clear decision; PR-O1(a) says a reconsidered mapping needs a new Accept; new scenes; G2 and V-O1 extended | Correction form, scenes |
-| Work file | New acts. Files that contain them are written as `sdd-work/3`, so an older page skips them rather than failing on an unknown act (Q3); `/2` files replay as today | The same |
-| Prompt template | Unchanged | Unchanged |
-| Who does what | Builder: `site/`, `src/`, tests, spec drafts. Judge: scenes in `harness/`. Generator: the C-S6 witness. Neither side edits the other's files | The same |
+| 1 | Builder | Freeze the rc.2 projects and drafts (AC5) from the rc.2 code, before any change |
+| 2 | SDD (spec) | Service v0.8.1 (R-S35, E-ACC-RANGE, W-CS6-Δ16–Δ20) and operator v0.10 (§4) |
+| 3 | Generator | Extend the reference generator from the spec text; issue the new fixtures and witnesses; every earlier witness byte-identical |
+| 4 | Judge | `tools/run-witnesses.mjs` for W-CS6-Δ16–Δ20; the scenes and the extended G2, V-O1 and V-S5; the UI contract additions |
+| 5 | Builder | R-S35 in `src/core/accept.mjs`; the acts, texts and export in `site/`; `sdd-work/3`; the pinned rc.2 engine; tests |
+| 6 | SDD | Every check of PLAN.md; mutant builds; the replay results; the rc.3 page and its hash; the scripted public-fixture check; a guide for the registrar's hands-on check |
+| 7 | Registrar | Review, then the merge and the release decision |
 
-## 6. Scope against v2.0.0 (the registrar decides)
+## 8. Changes from Draft 1
 
-- **A. Release v2.0.0 now.** Known limitations 11 to 13 with their workarounds; P1 and P2 come first after the
-  release. The cost: v2.0.0 ships with no way to recover a known-wrong acceptance except a full re-review.
-- **B. rc.3 with P1 and P2, then release (recommended).** P3 stays separate. This touches no service rule, SDD
-  format or template. The engine already does the recovery (§1). The risk that withdrew the last rc.3 (replay) is
-  gated by AC5.
-
-  The cost is a full cycle: operator spec v0.10 for approval, the judge's scenes, the build, a new page hash, and a
-  hands-on check. The partner has closed its engagement, so this check cannot be on the real contract. We propose a
-  scripted scene on the public fixtures, plus one hands-on run by the registrar on a public contract. Whether that
-  replaces the real-contract check is the registrar's call.
-- **C. All three before release.** Not recommended. P3 changes the SDD format and who proposes, and needs its own
-  review.
-
-## 7. Questions for the registrar
-
-1. **Q1. Scope.** A, B or C (§6)? We recommend B.
-2. **Q2. A reconsidered type.** Should it bring its connected references and containments with it, and leave its
-   attributes alone (§3.1)? We recommend yes.
-3. **Q3. Work format.** Should files with the new acts be written as `sdd-work/3`? We recommend yes.
-4. **Q4. Recording a withdrawal.** Should a withdrawal be recorded only in the review details for now, and in the SDD
-   itself only when P3 changes the format? We recommend this.
-5. **Q5. P3, self-acceptance.** May the expert who enters a correction also accept it? Names are not authenticated
-   (NG-S5), so a second-person rule would be nominal. We suggest allowing it and recording the author and the
-   acceptor separately.
-6. **Q6. Editing a reply before pasting it.** Should the known limitations warn against this? The checks would pass
-   and the SDD would record the edit as the LLM's proposal. We recommend the warning, under item 13.
-7. **Q7. The C-S6 gap in §1.** Should it go to the backlog as a service change with a witness? It is needed whatever
-   is decided on P1 here. We recommend yes.
-
-## 8. Not in this proposal
-
-- prop-008 (what an attribute is about).
-- The Agent warning.
-- Template pinning.
-- OS-9.
-- OS-11. Withdrawing without a new reply waits for OS-11 (§3.1).
+- Option B chosen; Q2–Q7 settled by the registrar's direction (§2). Q4: withdrawals in the review details.
+- The C-S6 gap is reproduced (§1.2). It is broader than Draft 1 said: decisions across batches reach it with no
+  previous SDD. It needs a service rule (R-S35), not a page rule alone, so "no service rule change" no longer holds.
+- `sdd-work/2` is now replayed by a pinned rc.2 engine (§4.3), so that R-S35 cannot change how a committed rc.2 review
+  rebuilds.
+- Single-file users get **Export review details**.

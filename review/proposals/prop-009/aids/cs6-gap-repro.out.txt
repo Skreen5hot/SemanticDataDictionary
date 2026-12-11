@@ -1,0 +1,15 @@
+Baseline: the witness SDD full/sdd.jsonld: no R-S8 violation
+
+Case A: decisions across batches (two replies, no previous SDD)
+  batch 1 reply (ot:Server referent = process): sdd check exit 0, status validated, warnings ['W-CHK-GENERIC ot:Server']
+  batch 2 reply (the witness): status validated, warnings ['W-CHK-RANGE-UNRESOLVED ct:ot:Hard Drive', 'W-CHK-ICE-REFERENT ot:Software', 'W-CHK-RANGE-UNRESOLVED at:Software/Installed On']
+  sdd accept (every slot accepted): exit 0 
+  SAVED, R-S8 VIOLATION: ct:ot:Hard Drive (bfo:BFO_0000176 continuant part of): range needs ['continuant'], but ot:Server's referentClass is bfo:BFO_0000015 (process)
+
+Case B: a record type decided again over a previous SDD (the relations that connect it are carried)
+  reply covering ot:Server only (referent = process): sdd check exit 0, status validated, warnings ['W-CHK-GENERIC']
+  sdd accept --previous full/sdd.jsonld (accept ot:Server): exit 0 
+  carried unchanged from the previous SDD: ['ct:ot:Blade Server', 'ct:ot:Hard Drive']
+  SAVED, R-S8 VIOLATION: ct:ot:Blade Server (bfo:BFO_0000176 continuant part of): range needs ['continuant'], but ot:Server's referentClass is bfo:BFO_0000015 (process)
+  SAVED, R-S8 VIOLATION: ct:ot:Hard Drive (bfo:BFO_0000176 continuant part of): range needs ['continuant'], but ot:Server's referentClass is bfo:BFO_0000015 (process)
+  next rerun of the same schema over the saved SDD: changed = ['ct:ot:Blade Server', 'ct:ot:Hard Drive']

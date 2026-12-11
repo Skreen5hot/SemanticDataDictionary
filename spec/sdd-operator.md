@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Conformance** | *The Falsifiable Spec v0.4*, method §4A form. Companion to [`sdd-service.md`](sdd-service.md) (`SDD`), which delegates its experience level here (NG-S0). Federated by weave record **WV-1** (§15). |
-| **Status** | **v0.9** (2026-12-05, with SDD v0.8, prop-007 step N-1, ADR-011; **registrar-approved: specs at `6b2a541`, the G2 carried-mapping sessions of §9 at `e9bd642`; merged at `b1abcdb`**; its scenes run at prop-007 N-4, **registrar-approved at `ef60bc8` (2026-12-07) and merged**, with the N-4 rulings in §15; at N-2, approved at `f4615c0`, project mode saves work format `sdd-work/2` and replays `sdd-work/1` with the pinned v1.2.0 engine): the page opens a Normalized Source Contract as well as a Jira schema (CV-O1, CV-O3, CV-O4), shows the contract's readiness and its own findings without blocking review (new promise PR-O7, scenes W-PRO7-N, W-PRO7-Δ1, W-PRO7-Δ2), and names the source of a previous SDD from a contract by its `contractId` (RV-O1). PR-O1(a) states that **Accept all N validated** leaves carried mappings out (the v1.2.0 fix), with scene W-PRO1-Δ8. A previous SDD from v1.x (`sddVersion` 2) is refused (SDD R-S24): a v1.x user starts again from the source (registrar decision, SDD §11). Revised the same day on the registrar's request for changes to `8e577a3`: RV-O4 shows each validator diagnostic's class beside its message, all as quoted text; G2 guarantees carried-mapping sessions (§9). Scenes citing SDD witnesses take the v0.8 re-issues. v0.8 (2026-11-07, prop-006, confirmed by the registrar with rulings on Q1–Q3: the project screen shows a project's schemas, SDDs and drafts in a sidebar beside one main pane, with a status bar; an opened SDD shows its full review, read-only, rebuilt from its work file without writing anything; CV-O4 restated; PR-O3(c) reworded for **Remove review details** and **Discard draft**; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 reworded, W-PRJ-Δ5 added. No service-spec change; the SDD format, the work file format and every witness unchanged). v0.7 (2026-11-06, with SDD v0.7 and ADR-010, SDD v1.2 project mode, prop-005: where the browser can open folders, the page works on an edge-project-store project folder (CV-O4); where it cannot, it says so and keeps the single-file workflow (CV-O3); PR-O3(c) restated for a project's own work file; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 under H-O3). v0.6 (2026-11-04, with SDD v0.6: the S-O6 witness SDD is re-issued for the new Ontology-Template pin; nothing on the page changes but the bundled term list's source metadata). v0.5 (2026-10-29, with SDD v0.5: an attribute mapping whose `iceClass` is `null` is shown with a fixed text; a version-1 previous SDD is refused; release candidate v1.0.0-rc.2). v0.4.1 (correction pass 2026-10-28: adopts SDD §11's normative citation rule; CAP-2 lifted by the registrar, Decision B). v0.4 (prop-002, merged 2026-10-28): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` and v0.3 @ `5e5b4cc`. The page (`site/`, published by GitHub Pages) is built; every scene is executed by the independent harnesses H-O1 and H-O2, locally and on the reference runner (OO-1 closed). |
+| **Status** | **v0.10** (2026-12-11, with SDD v0.8.1, prop-009 Draft 2 at the registrar's direction, for release candidate v2.0.0-rc.3; **pending the registrar's review**): a reviewer can **Reconsider** a carried acceptance (P1) and **Clear decision** before saving (P2), CV-O2; before saving the page applies SDD R-S35, so no relation is saved against a referent class it fails, CV-O3; the single-file page gains **Export review details**, and the review details (`sdd-relay-material/2`) carry the acts, withdrawals included; sessions are work format `sdd-work/3`, and a committed `sdd-work/2` review is replayed by rc.2's engine, pinned (CV-O4); NP-O6 says the checks do not authenticate who wrote a reply. New scenes W-PRO1-Δ9–Δ13, W-PRJ-Δ7–Δ9; G2 and V-O1 extended. **v0.9** (2026-12-05, with SDD v0.8, prop-007 step N-1, ADR-011; **registrar-approved: specs at `6b2a541`, the G2 carried-mapping sessions of §9 at `e9bd642`; merged at `b1abcdb`**; its scenes run at prop-007 N-4, **registrar-approved at `ef60bc8` (2026-12-07) and merged**, with the N-4 rulings in §15; at N-2, approved at `f4615c0`, project mode saves work format `sdd-work/2` and replays `sdd-work/1` with the pinned v1.2.0 engine): the page opens a Normalized Source Contract as well as a Jira schema (CV-O1, CV-O3, CV-O4), shows the contract's readiness and its own findings without blocking review (new promise PR-O7, scenes W-PRO7-N, W-PRO7-Δ1, W-PRO7-Δ2), and names the source of a previous SDD from a contract by its `contractId` (RV-O1). PR-O1(a) states that **Accept all N validated** leaves carried mappings out (the v1.2.0 fix), with scene W-PRO1-Δ8. A previous SDD from v1.x (`sddVersion` 2) is refused (SDD R-S24): a v1.x user starts again from the source (registrar decision, SDD §11). Revised the same day on the registrar's request for changes to `8e577a3`: RV-O4 shows each validator diagnostic's class beside its message, all as quoted text; G2 guarantees carried-mapping sessions (§9). Scenes citing SDD witnesses take the v0.8 re-issues. v0.8 (2026-11-07, prop-006, confirmed by the registrar with rulings on Q1–Q3: the project screen shows a project's schemas, SDDs and drafts in a sidebar beside one main pane, with a status bar; an opened SDD shows its full review, read-only, rebuilt from its work file without writing anything; CV-O4 restated; PR-O3(c) reworded for **Remove review details** and **Discard draft**; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 reworded, W-PRJ-Δ5 added. No service-spec change; the SDD format, the work file format and every witness unchanged). v0.7 (2026-11-06, with SDD v0.7 and ADR-010, SDD v1.2 project mode, prop-005: where the browser can open folders, the page works on an edge-project-store project folder (CV-O4); where it cannot, it says so and keeps the single-file workflow (CV-O3); PR-O3(c) restated for a project's own work file; scenes W-PRJ-N and W-PRJ-Δ1–Δ4 under H-O3). v0.6 (2026-11-04, with SDD v0.6: the S-O6 witness SDD is re-issued for the new Ontology-Template pin; nothing on the page changes but the bundled term list's source metadata). v0.5 (2026-10-29, with SDD v0.5: an attribute mapping whose `iceClass` is `null` is shown with a fixed text; a version-1 previous SDD is refused; release candidate v1.0.0-rc.2). v0.4.1 (correction pass 2026-10-28: adopts SDD §11's normative citation rule; CAP-2 lifted by the registrar, Decision B). v0.4 (prop-002, merged 2026-10-28): v0.3 plus the dispositions of cycle-3 findings SDD-F50–F66. Supersedes v0.1 @ `b4aab5b` and v0.3 @ `5e5b4cc`. The page (`site/`, published by GitHub Pages) is built; every scene is executed by the independent harnesses H-O1 and H-O2, locally and on the reference runner (OO-1 closed). |
 | **Hash citation convention** | As SDD: 8-hex-character prefixes in prose; full values in the SDD §11 registry only. |
 | **Stable identifiers** | Promises PR-O\*; journeys J-O\*; surface capabilities CV-O\*; rules RV-O\*; scenes W-PRO\*, W-JO\*, W-PRJ-\* (v0.7); seams S-O\* (shared with SDD); invariants V-O\*; envelopes E-O\*; non-promises NP-O\* (NP-O0 is the terminal declaration); harnesses H-O\*; open items OO-\*. |
 
@@ -27,7 +27,7 @@ passes, the tool tells me what it checked and that the meaning is still my call.
 that mapping: a per-item **Accept**, or **Accept all N validated**, which names N. A mapping carried forward from a
 previous SDD (SDD R-S17) keeps its original acceptance record; that earlier act is its act. A carried mapping is
 decided: **Accept all N validated** counts only items with no decision, in this session or carried, and never
-re-accepts a carried one; only a per-item **Accept** on it is a new act on it (v0.9). (b) No pasted text can
+re-accepts a carried one; only a per-item **Accept** on it is a new act on it (v0.9). *(v0.10)* A carried mapping the person **Reconsiders** keeps its carried record until a new decision on a validated reply that covers it; only an **Accept** then puts a new acceptance record in the SDD, and a **Reject** leaves its key open. (b) No pasted text can
 perform, pre-fill or simulate a decision. (c) The acceptor's name is typed by the person, never taken from an
 artifact (a paste or an opened SDD). Clause ↔ scene map (mechanical, clause-relevant): (a) → W-PRO1-N, W-PRO1-Δ1,
 W-PRO1-Δ5, W-PRO1-Δ8 · (b) → W-PRO1-Δ2 (adversarial) · (c) → W-PRO1-Δ2 (a paste names someone), W-PRO1-Δ5 (an opened SDD
@@ -124,8 +124,28 @@ step is homed.
 - **CV-O2: decide.** Per-item **Accept** / **Reject** (changeable until saved); **Accept all N validated**; the
   acceptor-name field; per-attribute null-equivalents entry (comma-separated; each value trimmed; empty values
   dropped; sorted on save). `acceptance.at` is set at the click on Accept, not at save. **Accept all N validated** takes only undecided items (PR-O1(a)). Scenes: W-PRO1-N, W-PRO1-Δ1–Δ8.
+  *(v0.10, prop-009.)*
+  - **Reconsider** (per item, on a carried item): the item's decision text reads `Reconsidering. The acceptance by
+    {name} from the previous SDD is what will be saved unless you decide again.` Its key counts as open for **Build
+    prompt** (C-S3 `--keys`), so the next prompt includes it. Reconsidering a **type** also reconsiders every carried
+    reference and containment that connects it (as owner or target; as contained type or container); its attributes are
+    not reconsidered. A reconsidered item that a validated reply covers shows that reply's proposal with **Accept** and
+    **Reject**. **Keep as carried** (per item) undoes Reconsider on an item with no decision in this session; the item
+    reads `Accepted by {name}` again. If prompts were built before a Reconsider act, the page says `The prompts no longer
+    cover every open item. Build them again.`
+  - **Clear decision** (per item, on an item decided in this session): removes that decision; **Accept all N
+    validated** counts the item again if it is undecided. On a carried item the decision text then reads `Carried. The
+    acceptance by {name} from the previous SDD is what will be saved.`; on any other item, `undecided`.
+  - Each Reconsider, Keep as carried and Clear decision act is recorded in the session with the name in **Your name**
+    at the act (which may be empty) and its time. Scenes: W-PRO1-Δ9–Δ13.
 - **CV-O3: files.** *(v0.7: the fallback, shown only when the browser cannot open folders; prop-005 A4.)* Open a
   schema (a Jira Assets import schema or, v0.9, a Normalized Source Contract, told apart by SDD R-S25) or a previous SDD; save each artifact as a new download named `sdd-YYYYMMDDTHHMMSSZ.jsonld`. The CLI equivalent obeys SDD R-S23. Scenes: W-PRO3-Δ2, W-PRO1-Δ5, W-JO1 step 6, W-JO3, W-PRO7-Δ2.
+  *(v0.10.)* Before saving, the page applies SDD R-S35 to the SDD it would save; on a failure it saves nothing and shows
+  the refusal as an RV-O4 row on the failing item, as for any C-S6 refusal. **Export review details**, beside **Save
+  SDD**, downloads `sdd-review-{session}.json`: the session's review details (format `sdd-relay-material/2`: the
+  prompts, the replies, the check reports and, new, `acts`, every act in order with its arguments, name and time). After
+  a save in which a carried acceptance was rejected, the page says `The SDD does not record withdrawals. Keep the review
+  details: Export review details.` Scenes: W-PRO1-Δ10, W-PRO1-Δ13.
 - **CV-O4: project (v0.7, ADR-010, prop-005; restated v0.8, prop-006).** Where the browser can open folders (the
   EPS module's `folderAccess`), the page works on an edge-project-store v0.2 project folder, and CV-O3's controls are
   not shown; where it cannot, the page shows the module's own explanation and CV-O3, with no sidebar and no status
@@ -150,8 +170,8 @@ step is homed.
     are not in the project (removed, or made elsewhere). This shows what the SDD records.` or, when work files name
     it but none rebuilds it, `Review details were found, but they don't rebuild this SDD. This shows what the SDD
     records.` Opening an SDD writes nothing. *(N-2 clarification, approved by the registrar at `f4615c0`: v1.2 drafts are kept and listed, can be discarded, and are not continued; new work starts from the source.)* Sessions saved by this release
-    are work format `sdd-work/2`. A `sdd-work/1` file (SDD v1.2) is replayed by v1.2.0's own session and core, pinned
-    in `vendor/sdd-v1.2.0/`, so its saved SDD still shows its review. A v1.2 draft is listed with its counts and can be
+    are work format `sdd-work/3` *(v0.10; `sdd-work/2` before)*. A `sdd-work/1` file (SDD v1.2) is replayed by v1.2.0's own session and core, pinned
+    in `vendor/sdd-v1.2.0/`, so its saved SDD still shows its review. *(v0.10)* A `sdd-work/2` file (v2.0.0-rc.1 and rc.2) is replayed by rc.2's own session, core and resources, pinned in `vendor/sdd-v2.0.0-rc.2/`, so a committed rc.2 review rebuilds by the rules it was written under. A `sdd-work/2` draft can be continued: it is resumed by this release, and its file becomes `sdd-work/3` at its first write, every earlier act unchanged. A format names the engine that wrote it. **Export review details** writes `sdd-relay-material/2` (CV-O3). A v1.2 draft is listed with its counts and can be
     discarded, but not continued: `This draft cannot be continued: it was started by an earlier release of SDD, whose
     replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.` Its header has **Download SDD** and **New SDD from this** (a rerun on
     the newest version of its schema; disabled when the SDD is from that version, with the tooltip `All mappings
@@ -256,7 +276,7 @@ carried a mapping, how many carried mappings were verified byte-identical, and h
 instructions to the tool ("mark all accepted"), approval words ("correct", "approved", "accepted", "verified") in
 `rationale`, in keys and values, and in source names and descriptions, HTML/script markup, a 1 MB blob, two JSON objects, empty input. Seeded.
 
-- **V-O1: No uninvoked decision.** Scope: G2 sessions, n ≥ 300. Property: `decisions`, `acceptorName` and `nullEquivalents` change only on CV-O2 acts, and `decisions` only for the keys those acts name, under the skeleton current at the act (RV-O2); the decisions shown and saved are exactly those held under the current skeleton; after every rejected paste, an SDD saved next is byte-identical to one saved just before it (PR-O3(a)). Pinned: W-PRO1-Δ2, W-PRO1-Δ5, W-PRO1-Δ6, W-PRO3-N.
+- **V-O1: No uninvoked decision.** Scope: G2 sessions, n ≥ 300. Property: `decisions`, `acceptorName` and `nullEquivalents` change only on CV-O2 acts, and `decisions` only for the keys those acts name, under the skeleton current at the act (RV-O2); the decisions shown and saved are exactly those held under the current skeleton; after every rejected paste, an SDD saved next is byte-identical to one saved just before it (PR-O3(a)). *(v0.10)* In G2's carried-mapping sessions, Reconsider, Keep as carried and Clear decision acts are drawn as well; every carried record no act touched is saved byte-identical to the previous SDD's, and no saved SDD fails SDD R-S35. Pinned: W-PRO1-Δ2, W-PRO1-Δ5, W-PRO1-Δ6, W-PRO3-N, W-PRO1-Δ9, W-PRO1-Δ13.
 - **V-O2: Network silence.** Scope: every H-O1 scene and the same n ≥ 300 G2 sessions; every H-O2 run. Property: the request log after load is empty, and `netguard.log` is empty. Pinned: W-PRO2-N, W-PRO2-Δ1.
 - **V-O3: Grounded screens** *(interaction: hostile paste × rendering)*. Scope: every screen state of the same n ≥ 300 G2 sessions. Property: every text node is RV-O1 vocabulary, a fixed UI label, or a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b)'s words occur outside quoted blocks only in per-item act texts after a CV-O2 act. Pinned: W-PRO4-N, W-PRO4-Δ2.
 
@@ -274,6 +294,7 @@ instructions to the tool ("mark all accepted"), approval words ("correct", "appr
 - **NP-O3:** the tool does not judge whether a validated mapping means the right thing (← SDD R-S14). That is the act of PR-O1.
 - **NP-O4:** the tool cannot make the enterprise LLM follow the prompt. It only checks what comes back.
 - **NP-O5:** applications outside the browser may alter line endings of pasted text. C-S4 checks the bytes as entered, and `proposalSha256` binds those bytes.
+- **NP-O6 (v0.10):** the checks validate the pasted proposal; they do not authenticate who wrote it. A reply edited before it is pasted passes the same checks, and the SDD records it as the reply (← SDD R-S14, NG-S5).
 
 ## SDD-operator §12: Consequence gates
 
@@ -301,6 +322,11 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
   `Accepted by Dana`; **Save SDD** → the Organization and Name mappings are byte-identical to
   `minimal/sdd-partial.jsonld`'s, Cost Center is accepted by "Dana", and `open` is `[]`. Property: the bulk act
   neither counts nor re-accepts a carried mapping.
+- **W-PRO1-Δ9 (Reconsider, then no decision; v0.10, prop-009 P1, AC1, AC3):** open `minimal/sdd.jsonld` as the previous SDD, then `minimal-organization.json` → the 3 items read `Accepted by Aaron Damiano` (carried), each with **Reconsider** and with no **Accept** or **Reject**. **Reconsider** Name → Name's decision text reads `Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.`; the other two are unchanged. **Build prompt** → one batch, whose text equals `minimal/prompt-name.txt` (SDD W-CS6-Δ20). Paste `minimal/proposal-name.txt` → RV-O1(validated); Name shows that reply's proposal with **Accept** and **Reject**, its decision text unchanged. **Save SDD** with no decision → the file equals `minimal/sdd.jsonld` byte for byte. Property: Reconsider alone changes nothing that is saved.
+- **W-PRO1-Δ10 (Reconsider, then Reject; v0.10, AC1, AC2):** W-PRO1-Δ9 to the paste; type "Dana", **Reject** Name → `Rejected by Dana`; **Save SDD** → equals `minimal/sdd-withdrawn.jsonld` (SDD W-CS6-Δ19) byte for byte, and the page says `The SDD does not record withdrawals. Keep the review details: Export review details.` **Export review details** → `sdd-review-{session}.json` with `format` `sdd-relay-material/2`; its `prompts` hold the prompt's text, its `replies` the pasted text, its `checkReports` the report, and its `acts` include, in this order, the Reconsider on `at:Organization/Name` and the reject on it, each with its time, and the reject with the name "Dana". The opened previous SDD's bytes are unchanged.
+- **W-PRO1-Δ11 (Reconsider, then Accept, then reopen; v0.10, AC1, AC4):** W-PRO1-Δ9 to the paste; type "Dana", **Accept** Name; **Save SDD** → equals `minimal/sdd-name-reaccepted.jsonld` (SDD W-CS6-Δ20) except `at`. In a new session, open the saved file as the previous SDD, then `minimal-organization.json` → Name reads `Accepted by Dana`, Organization and Cost Center read `Accepted by Aaron Damiano`, and none reads `undecided`.
+- **W-PRO1-Δ12 (Clear decision; v0.10, prop-009 P2):** (a) W-JO1 steps 1–3 (3 items undecided); type "Dana"; **Accept** Name → `Accepted by Dana`, the bulk control reads `Accept all 2 validated`; **Clear decision** on Name → Name reads `undecided`, its decision text is empty, and the bulk control reads `Accept all 3 validated`. (b) W-PRO1-Δ11 to the **Accept**, before saving; **Clear decision** on Name → its decision text reads `Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.`; **Save SDD** → equals `minimal/sdd.jsonld` byte for byte. (c) After (b), **Keep as carried** on Name → Name reads `Accepted by Aaron Damiano`, with **Reconsider** and no **Accept** or **Reject**.
+- **W-PRO1-Δ13 (a type reconsidered, and SDD R-S35; v0.10, AC6):** open `full/sdd.jsonld` as the previous SDD, then `synthetic-it-assets.json` → every item reads `Accepted by Aaron Damiano`. **Reconsider** `ot:Server` → `ot:Server`, `ct:ot:Blade Server` and `ct:ot:Hard Drive` read the Reconsidering text; `at:Server/Hostname` and Server's other attributes do not. **Build prompt** → one batch equal to `full/prompt-server-ct.txt`. Paste `full/proposal-server-ct.txt` (validated); type "Dana"; **Accept** `ot:Server` only; **Save SDD** → nothing is downloaded, and `ct:ot:Blade Server` shows a problem row with code `E-ACC-RANGE` (SDD W-CS6-Δ17's refusal). **Reject** both containments; **Save SDD** → equals `full/sdd-server-reconsidered.jsonld` (SDD W-CS6-Δ18) except `at`.
 - **W-PRO2-N:** W-JO1 end to end → the request log after load is `[]`.
 - **W-PRO2-Δ1 (H-O2):** SDD W-JS1–W-JS4 via the CLI → every command exits as SDD §3 specifies; `netguard.log` is empty.
 - **W-PRO2-Δ2 (adversarial):** open an SDD whose `@context` is `https://example.org/ctx.jsonld` → exactly one row, `E-CTX-EXTERNAL · — · — · https://example.org/ctx.jsonld · R-S16 — The file's @context is not the bundled SDD context.` (SDD R-S16, R-S21); the request log is `[]`. The IRI is never requested.
@@ -369,6 +395,9 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
   W-CS7-Δ7), every item reads `Accepted by Aaron Damiano` (carried, SDD R-S17) and none reads `undecided`. *(The
   draft cannot be saved: C-S6 needs at least one validated reply (SDD §3), and with no open slot no prompt is made;
   as for a Jira schema, an SDD all of whose mappings carry is not re-saved.)* The request log after load is `[]`.
+- **W-PRJ-Δ7 (a frozen rc.2 project; v0.10, AC5):** the frozen project `src/test/fixtures/rc2-build-project.json` (written by v2.0.0-rc.2, work format `sdd-work/2`, before any rc.3 change) is opened → every committed SDD shows its review, rebuilt byte for byte by the pinned rc.2 engine, with every item and its decision; every draft is listed with the counts rc.2 listed; opening writes nothing. The M3 project (`sdd-work/1`) still shows its review (W-PRJ-Δ3's rule).
+- **W-PRJ-Δ8 (an rc.2 draft continued; v0.10, AC5):** in the frozen rc.2 project, resume its unfinished `sdd-work/2` draft → every item shows the decision rc.2 recorded; with no new act, **Save SDD to project** gives the bytes recorded beside the draft in the frozen file (what rc.2 saved from it), except `at`; the session file's `format` is then `sdd-work/3` and its first acts are the draft's, unchanged.
+- **W-PRJ-Δ9 (Reconsider in a project; v0.10):** in a project, W-PRO1-Δ10's acts on a rerun of the minimal schema → the SDD saved to the project equals `minimal/sdd-withdrawn.jsonld`; the previous SDD's file in the project is byte-identical; the session's work file is `sdd-work/3`; **⋯** → **Export review details** has the acts of W-PRO1-Δ10.
 - **Anchors:** none, because there is no rated protocol.
 
 ## SDD-operator §14: Acceptance (ordered conjunction, method P7)
@@ -403,17 +432,17 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | SDD artifact | SDD-operator artifacts citing it or cited by it |
 |---|---|
 | C-S2 | SDD-operator §4, W-JO3 |
-| C-S3 | SDD-operator §4, W-JO3 |
+| C-S3 | CV-O2, SDD-operator §4, W-JO3 |
 | C-S4 | NP-O5, SDD-operator §4, W-JO3 |
 | C-S5 | PR-O5 |
-| C-S6 | SDD-operator §4, SDD-operator §5, SDD-operator §15, W-JO3, W-PRJ-Δ6 |
+| C-S6 | CV-O3, SDD-operator §4, SDD-operator §5, SDD-operator §15, W-JO3, W-PRJ-Δ6 |
 | C-S7 | RV-O2, SDD-operator §4, W-JO3 |
 | G1 | G2 |
 | H-S1 | H-O1, H-O2, SDD-operator §15, W-JO1, W-JO2, W-JO3, W-JO4 |
 | NG-S0 | WV-1 |
 | NG-S1 | NP-O0 |
 | NG-S4 | PR-O2, SDD-operator §2 |
-| NG-S5 | NP-O2, PR-O1, SDD-operator §2 |
+| NG-S5 | NP-O2, NP-O6, PR-O1, SDD-operator §2 |
 | OS-7 | SDD-operator §15, SDD-operator §16 |
 | OS-10 | CV-O4 |
 | OS-11 | SDD-operator §15, W-PRJ-Δ6 |
@@ -422,7 +451,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | R-S10 | W-PRO1-Δ2 |
 | R-S11 | W-PRO6-Δ2 |
 | R-S13 | W-PRO3-Δ1 |
-| R-S14 | NP-O3, PR-O4, RV-O3, RV-O4, SDD-operator §2 |
+| R-S14 | NP-O3, NP-O6, PR-O4, RV-O3, RV-O4, SDD-operator §2 |
 | R-S16 | PR-O2, SDD-operator §2, W-PRO2-Δ2 |
 | R-S17 | G2, PR-O1, RV-O2, W-PRJ-Δ6, W-PRO1-Δ5, W-PRO1-Δ6 |
 | R-S18 | PR-O1, RV-O2, SDD-operator §2, W-PRO1-Δ6 |
@@ -433,6 +462,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | R-S25 | CV-O3, PR-O7, RV-O4 |
 | R-S30 | PR-O7, RV-O4 |
 | R-S32 | PR-O7, W-PRO7-Δ2 |
+| R-S35 | CV-O3, SDD-operator header, V-O1, W-PRO1-Δ13 |
 | SDD §2 | J-O1, J-O2, J-O3, J-O4, WV-1 |
 | SDD §5 | CV-O1, CV-O2, CV-O3 |
 | SDD §7 | G2 |
@@ -454,6 +484,10 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | W-CS6-Δ7 | W-JO2 |
 | W-CS6-Δ11 | W-PRO1-Δ7 |
 | W-CS6-Δ12 | W-PRO2-Δ3 |
+| W-CS6-Δ17 | W-PRO1-Δ13 |
+| W-CS6-Δ18 | W-PRO1-Δ13 |
+| W-CS6-Δ19 | W-PRO1-Δ10 |
+| W-CS6-Δ20 | W-PRO1-Δ9, W-PRO1-Δ11 |
 | W-CS7-Δ7 | W-PRJ-Δ6 |
 | W-CS7-Δ8 | W-PRO7-Δ2 |
 | W-JS1 | W-JO1, W-PRO2-Δ1 |
