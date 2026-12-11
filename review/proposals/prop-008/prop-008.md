@@ -6,7 +6,7 @@
 | **For** | The registrar, for decision |
 | **Answers** | The owner's concern of 2026-12-09, "the SDD prompt loses the real-world things behind columns" ([`input/owner-concern.md`](input/owner-concern.md)), and its four asks (§6 there) |
 | **Baseline read** | SDD `main` at `bd5bcfb`: service spec v0.8, release candidate v2.0.0-rc.2, template v3, term list `ontology/term-list.json` |
-| **Status** | **Draft 1, revised 2026-12-11**: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done. §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
+| **Status** | **Draft 1, revised 2026-12-11**: the registrar corrected three points of our review (§1.3) and ruled on four questions (§4). The review (§1) and the repeat test (§2: 39 runs) are done, and the pilot on rc.2 has reported (§2.2). §3 is the recommended design. Nothing is implemented, and nothing here is for the pilot on rc.2 |
 
 ## 0. In one paragraph
 
@@ -18,6 +18,8 @@ about the class. No class check can confirm it, so R-S8 reports a warning there 
 
 The repeat test ran 39 times on a second model, and confirmed the owner's main claim (§2.1). The design we recommend (§3) keeps the owner's things step, `about` and
 `role`, and takes `relation` away from the model. It is a format break: SDD v3.0.0, after the pilot.
+
+The pilot on rc.2 reached the same finding on real data, with another organization's reviewer and LLM (§2.2).
 
 ## 1. Review of the concern (its §6.3)
 
@@ -129,18 +131,41 @@ The full table is in [`repeat-test/RESULTS.md`](repeat-test/RESULTS.md); the rep
 8. **Reply size.** On s2, the largest sample, the replies took 150 bytes for each line under A, 254 under B and 226 under D. This sets the default line limit (§3.3 item 6).
 9. **Key copying (†).** In 2 of 39 runs the keys were decoded. The checker already catches this.
 
+### 2.2 The pilot on rc.2 (2026-12-11)
+
+The pilot is recorded in generic terms in [`project/PILOT-RESULT.md`](../../../project/PILOT-RESULT.md): one real CSV
+extract, one record type with 13 attributes, the partner's approved LLM, and a reviewer who knows the data.
+
+**What it shows for this proposal:**
+
+1. **The same gap, found on real data.** The reviewer found several attributes whose information is about something
+   other than what the record is about, and ranked this as the pilot's principal finding. v2.0 has no place to record
+   it.
+2. **The record's referent needs evidence.** The reviewer rejected the model's referent for the record type as
+   unsupported by the data. Under §3.2 that referent is a thing with evidence, which the reviewer accepts or rejects.
+3. **Three dimensions, two of them in this proposal.** The reviewer asks for the ICE class, the referent class and
+   referent resolution to be governed separately, and says that a known referent class must not imply that the thing
+   has been identified. The first two are `iceClass` and the things with `about`. The third is outside SDD by design
+   (§3.1).
+4. **The technical path held.** One batch passed on its first round with no repair. The reply-size limit (§3.3
+   item 6) is still needed for larger sources; this source was small.
+
+**What it does not show.** The session guide asked the reviewer about each attribute, "is it about another thing?", so
+the finding was prompted. The count by kind was not returned. It is one source, one model and 14 mappings.
+
 ## 3. Recommended design
 
 ### 3.1 What stays
 
 - ADR-001's record and referent, ADR-003's null rule, and ADR-004: a person accepts everything.
-- ADR-007: definitions, not instances.
+- ADR-007: definitions, not instances. A thing is a kind of thing in the schema. Its class says what kind of thing an attribute is about, and never that a particular thing has been identified. SDD does no referent resolution; that belongs to later stages (§2.2 item 3).
 - The pinned term list and the seven capabilities.
 
 ### 3.2 The reply
 
 - **Things (R1, as the owner proposes).**
   - `things` lists each kind of real-world thing, with `class`, `label`, `evidence` (slot keys) and `rationale`.
+  - A thing's class may be any term that is not information content: a person or an organization, but also a role, a place or an event. None of the kit's samples tested a role.
   - Each record type's referent is a thing.
   - Things come before mappings in the reply.
 - **`about` on each attribute (R2, as proposed):** a thing's id, `"record"`, or null with a reason (R5).
