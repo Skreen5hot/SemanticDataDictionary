@@ -571,7 +571,7 @@ async function scenes() {
     const others = keys.filter((k) => !['ot:Server', ...CT].includes(k)); const othersDec = []; for (const k of others) othersDec.push(await s.decision(k));
     await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
     await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status();
-    await s.name('Dana'); await s.accept('ot:Server');
+    await s.name(BY); await s.accept('ot:Server'); // amended at 19f2ec5: "Aaron Damiano", the acceptor SDD W-CS6-Δ18 records
     const none = await s.saveNone();
     const rows = await s.item('ct:ot:Blade Server').locator('[data-testid="problem-row"]').allInnerTexts();
     for (const k of CT) await s.reject(k);

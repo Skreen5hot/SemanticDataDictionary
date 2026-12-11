@@ -1296,11 +1296,8 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
 // the witness names, each proposal is the named mapping(s) of an earlier proposal with the one stated change, each
 // report is C-S4's output on them; and the judge's own R-S35 (tools/lib/nsc-spec.mjs rs35Failures, R-S8 over the term
 // list) recomputes which key fails, so the expected refusal key is not taken from the product.
-// Reading (recorded): the spec names the decisions' `by` only for Δ20 ("Dana"). Δ17's refusal and Δ19's output do not
-// depend on it (they are run by "Dana"). Δ18's output does: its text says only "a new acceptance record", and the issued
-// file records "Aaron Damiano", so Δ18 is run with the name its file records, and the static check requires only a
-// non-empty name. (SDD-operator W-PRO1-Δ13 types "Dana" and requires the page's save to equal that file except `at`:
-// those two cannot both hold. Reported; H-O1 keeps W-PRO1-Δ13 as written.)
+// The decisions' `by`: Δ18's are by "Aaron Damiano" and Δ20's by "Dana", as the witness texts say (Δ18 amended at
+// 19f2ec5). Δ17's refusal and Δ19's output do not depend on it; they are run by "Dana".
 {
   const FW = (p) => W('full/' + p), MW = (p) => W('minimal/' + p);
   const rel = (p) => p.replace(ROOT, '').replace(/\\/g, '/').replace(/^\//, '');
@@ -1411,15 +1408,14 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
       deq(by['ot:Server'], { ...base, referentClass: 'bfo:BFO_0000015' }, 'ot:Server (as in Δ17)'), deq([by['ct:ot:Blade Server'].relation, by['ct:ot:Hard Drive'].relation], ['sdd:NoRelation', 'sdd:NoRelation'], 'containment relations'));
   });
   pend('static: W-CS6-Δ18 full/check-report-server-ct.jsonld (C-S4, validated)', D18.slice(0, 3), () => reportIs(FULL_SK, D18[0], D18[1], D18[2]));
-  const D18_BY = () => JSON.parse(rd(D18[3])).mappings.find((m) => m.key === 'ot:Server')?.acceptance?.by;
+  const D18_BY = () => 'Aaron Damiano';
   const D18_ARGS = () => [FULL_SK, FULL_INV, decisionsBy(D18_BY(), [['ot:Server', 'accept'], ['ct:ot:Blade Server', 'reject'], ['ct:ot:Hard Drive', 'reject']]), '--checked', D18[2], D18[1], '--previous', FW('sdd.jsonld')];
   pend('static: W-CS6-Δ18 full/sdd-server-reconsidered.jsonld by the spec text (Server\'s new record; both containments open; every other mapping byte-identical to full/sdd.jsonld\'s; passes R-S35)', D18, () => {
     const o = JSON.parse(rd(D18[3])), prev = PREV_FULL(), s = o.mappings.find((m) => m.key === 'ot:Server'), ps = prev.mappings.find((m) => m.key === 'ot:Server'), pm = proposalOf(D18[1]).mappings.find((m) => m.key === 'ot:Server');
     const others = prev.mappings.filter((m) => !CT3.includes(m.key));
     return all(deq(o.mappings.map((m) => m.key), prev.mappings.filter((m) => !CT3.slice(0, 2).includes(m.key)).map((m) => m.key), 'mapping keys and order'),
       deq(o.mappings.filter((m) => m.key !== 'ot:Server').map(canon), others.map(canon), 'every other mapping byte-identical to full/sdd.jsonld\'s'),
-      deq({ ...s, acceptance: { ...s.acceptance, at: null } }, { ...ps, recordClass: pm.recordClass, referentClass: pm.referentClass, rationale: pm.rationale, provenance: provOf(D18[2]), acceptance: { decision: 'accepted', by: s.acceptance.by, at: null } }, 'ot:Server (the new report\'s provenance, a new acceptance record)'),
-      typeof s.acceptance.by === 'string' && s.acceptance.by.trim() ? true : 'ot:Server acceptance.by is not a name',
+      deq({ ...s, acceptance: { ...s.acceptance, at: null } }, { ...ps, recordClass: pm.recordClass, referentClass: pm.referentClass, rationale: pm.rationale, provenance: provOf(D18[2]), acceptance: { decision: 'accepted', by: D18_BY(), at: null } }, 'ot:Server (the new report\'s provenance, a new acceptance record by Aaron Damiano)'),
       deq(o.open, ['ct:ot:Blade Server', 'ct:ot:Hard Drive'], 'open'), deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures'));
   });
   pend('W-CS6-Δ18', D18, () => accept(D18_ARGS(), ['ot:Server'], 'full/sdd-server-reconsidered.jsonld', null, (o) => deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures in the written SDD')));

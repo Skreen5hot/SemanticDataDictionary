@@ -71,12 +71,16 @@ export const CARRY_PREFIX = (y) => [
 // does not admit (kind 'alt'; the type's relations in that reply are made admissible so the check validates), accept
 // the type only and save (R-S35 refuses while a failing carried relation stays), reject the reconsidered relations and
 // save, Clear decision on a decided reconsidered item, Keep as carried on a reconsidered one, Reconsider a carried item the shown
-// prompts do not hold (the stale notice is then required), save.
+// prompts do not hold, Clear decision on an item that is not carried (so Accept all has one to take), Accept all (it must
+// neither count nor take a reconsidered item, CV-O2 as amended), save. Then reload from SDD A, the first save (no
+// validated reply in the new session; the revised attribute is open), open 'g1-carry', build, and Reconsider a carried
+// item the prompts do not hold: no validated reply covers it, so the stale notice is required.
 export const V010_SEGMENT = () => [
   { t: 'reconsider', target: 'type' }, { t: 'build', budget: null }, { t: 'paste', kind: 'alt' },
   { t: 'accept', target: 'alt-type' }, { t: 'save' },
   { t: 'reject', target: 'reconsidered' }, { t: 'reject', target: 'reconsidered' }, { t: 'save' },
-  { t: 'clear', target: 'reconsidered' }, { t: 'keep', target: 'reconsidered' }, { t: 'reconsider', target: 'uncovered' }, { t: 'save' },
+  { t: 'clear', target: 'reconsidered' }, { t: 'keep', target: 'reconsidered' }, { t: 'reconsider', target: 'uncovered' }, { t: 'clear', target: 'fresh' }, { t: 'acceptAll', confirm: true }, { t: 'save' },
+  { t: 'reloadFromSaved', pick: 'first' }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'build', budget: null }, { t: 'reconsider', target: 'uncovered' },
 ];
 
 export function g2(seed, opts = {}) {

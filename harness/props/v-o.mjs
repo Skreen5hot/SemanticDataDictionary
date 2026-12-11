@@ -411,7 +411,7 @@ async function runSession(i) {
     if (s.json && M.inv) { // v0.10: no saved SDD fails SDD R-S35 (strict reading: both connected types mapped)
       const fl = rs35(s.json.mappings || []); const strict = fl.filter((x) => x.strict); extras.rs35.saves++;
       if (strict.length) await fail(P1, c1, '(v0.10) no saved SDD fails SDD R-S35', `${s.name}: ${strict.slice(0, 3).map((x) => `${x.key} ${x.relation} ${x.side} ${x.type} = ${x.referentClass}, needs ${x.needs.join('|')}`).join('; ')}`, strict, []);
-      else { pass(P1, c1, '(v0.10) no saved SDD fails SDD R-S35'); if (fl.length) extras.rs35.perSideOnlySaved++; }
+      else { pass(P1, c1, '(v0.10) no saved SDD fails SDD R-S35'); if (NS.rs35Failures(s.json.mappings || [], (m) => ends().get(m.key) || [], { perSide: true }).length) extras.rs35.perSideOnlySaved++; }
     }
     // PR-O3(a)
     if (M.pendingSave && M.pendingSave.rejected > 0) {
@@ -631,15 +631,24 @@ async function runSession(i) {
         case 'acceptAll': {
           markCV();
           const btn = page.getByRole('button', { name: /^Accept all \d+ validated$/ });
-          if (!(await btn.count())) { entry.result = 'no bulk button'; break; }
+          // v0.10 (CV-O2 as amended at 19f2ec5): a reconsidered item with no decision in this session is decided by its
+          // carried record; Accept all N validated neither counts nor takes it. Counted against the rows before the click:
+          // N may not exceed the undecided rows that show Accept and are not reconsidered (no button: N = 0).
+          const pre = lastObs?.items || []; const reconPre = pre.filter((x) => reconOpen(x.key) && x.acts.accept).map((x) => x.key);
+          const eligible = pre.filter((x) => x.acts.accept && !dec().has(x.key) && !recon().has(x.key)).length;
+          if (!(await btn.count())) { entry.result = 'no bulk button'; if (reconPre.length) { extras.bulkWithReconsidered = (extras.bulkWithReconsidered || 0) + 1; pass(P1, c1, '(v0.10) Accept all N validated does not count a reconsidered item with no decision'); } break; }
           const label = (await btn.first().textContent()).trim(); const N = Number(label.match(/\d+/)[0]); entry.N = N;
+          if (reconPre.length) {
+            extras.bulkWithReconsidered = (extras.bulkWithReconsidered || 0) + 1; const cl = '(v0.10) Accept all N validated does not count a reconsidered item with no decision';
+            if (N > eligible) await fail(P1, c1, cl, `label ${JSON.stringify(label)}: ${eligible} undecided, not reconsidered row(s) show Accept; reconsidered with no decision: ${reconPre.join(', ')}`, N, `≤ ${eligible}`); else pass(P1, c1, cl);
+          }
           await btn.first().click(); await settle();
           const dlg = page.getByRole('dialog');
           if (!(await dlg.count())) { entry.result = 'no dialog'; break; }
           const dtext = norm(await dlg.first().textContent()); entry.dialog = dtext.slice(0, 80);
           await checkAll({ t: 'acceptAll (dialog open)' }); // the open confirmation is a screen state too
           const beforeItems = lastObs.items;
-          const carriedBefore = beforeItems.filter((x) => carried(x.key) && !dec().has(x.key) && !recon().has(x.key)); // PR-O1(a): the bulk act must leave these alone (v0.10: a reconsidered item may be taken or left: not stated)
+          const carriedBefore = beforeItems.filter((x) => carried(x.key) && !dec().has(x.key)); // PR-O1(a): the bulk act must leave these alone (v0.10 as amended: reconsidered ones too)
           await dlg.first().getByRole('button', { name: a.confirm ? 'Confirm' : 'Cancel', exact: true }).click(); await settle();
           entry.confirm = a.confirm;
           if (!a.confirm) break;
@@ -654,6 +663,8 @@ async function runSession(i) {
             extras.bulkWithCarried++; entry.carriedPresent = carriedBefore.length;
             const touched = carriedBefore.filter((b) => (after.find((x) => x.key === b.key)?.dec ?? '') !== (b.dec ?? ''));
             if (touched.length) await fail(P1, c1, 'decision texts change only on CV-O2 acts, only for named keys', `Accept all ${N} changed ${touched.length} carried mapping(s), which keep their original records (PR-O1(a))`, touched.map((x) => [x.key, x.dec]), 'carried rows unchanged');
+            const rt = carriedBefore.filter((b) => recon().has(b.key));
+            if (rt.length) { const cl = '(v0.10) Accept all N validated does not take a reconsidered item with no decision'; const took = touched.filter((x) => recon().has(x.key)); if (took.length) await fail(P1, c1, cl, `took ${took.map((x) => x.key).join(', ')}`, took.map((x) => [x.key, x.dec]), 'unchanged'); else pass(P1, c1, cl); }
             else extras.carriedKeptByBulk += carriedBefore.length;
           }
           break;
@@ -689,8 +700,11 @@ async function runSession(i) {
             // longer cover every open item"); CV-O2's sentence ("if prompts were built before a Reconsider act") read
             // literally would require it always. Where the prompts already hold every reconsidered key, either is
             // accepted and counted (extras.staleWhenCovered / quietWhenCovered).
-            const uncovered = set.filter((k) => !inPrompts.has(k));
-            if (hadPrompts && uncovered.length) { const cl = '(v0.10) prompts built before a Reconsider act that do not hold a reconsidered key are marked stale'; if (norm(o.stale || '') === STALE) pass(P1, c1, cl); else await fail(P1, c1, cl, `after Reconsider ${key} (${uncovered.length} reconsidered key(s) not in the shown prompts; covered by an earlier validated reply: ${uncovered.map((k) => `${k} ${lastValid().has(k) ? 'yes' : 'no'}`).join(', ')}): prompts-stale ${JSON.stringify(o.stale)}`, o.stale, STALE); }
+            // CV-O2 as amended at 19f2ec5: the notice is required when the prompts built before the act do not include a
+            // reconsidered key that no validated reply of this session covers. Otherwise either is accepted and counted
+            // (extras.staleWhenCovered / quietWhenCovered).
+            const uncovered = set.filter((k) => !inPrompts.has(k) && !lastValid().has(k));
+            if (hadPrompts && uncovered.length) { const cl = '(v0.10) prompts built before a Reconsider act that lack a reconsidered key no validated reply covers are marked stale'; extras.staleRequired = (extras.staleRequired || 0) + 1; if (norm(o.stale || '') === STALE) pass(P1, c1, cl); else await fail(P1, c1, cl, `after Reconsider ${key} (${uncovered.join(', ')}: not in the shown prompts, no validated reply): prompts-stale ${JSON.stringify(o.stale)}`, o.stale, STALE); }
             else if (hadPrompts) { const k2 = norm(o.stale || '') === STALE ? 'staleWhenCovered' : 'quietWhenCovered'; extras[k2] = (extras[k2] || 0) + 1; }
           } else entry.result = `no change (${JSON.stringify(it?.dec ?? null)})`;
           break;
@@ -706,7 +720,7 @@ async function runSession(i) {
         }
         case 'clear': { // v0.10 CV-O2: removes this session's decision on the item
           const keys = visibleKeys('clear'); if (!keys.length) { entry.result = 'no Clear decision button'; break; }
-          const rk = a.target === 'reconsidered' ? keys.filter((k) => recon().has(k)) : []; const key = r.pick(rk.length ? rk : keys); entry.target = a.target; entry.key = key; markCV();
+          const rk = a.target === 'reconsidered' ? keys.filter((k) => recon().has(k)) : a.target === 'fresh' ? keys.filter((k) => !carried(k)) : []; const key = r.pick(rk.length ? rk : keys); entry.target = a.target; entry.key = key; markCV();
           await page.locator(`[data-testid="item"][data-key="${CSS_escape(key)}"]`).first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await settle();
           const it = (await observe()).items.find((x) => x.key === key); const cm = carried(key);
           if (norm(it?.dec ?? '') === norm(cm ? carriedText(cm.acceptance.by) : '')) { dec().delete(key); if (cm) recon().set(key, 'cleared'); extras.clears++; entry.result = 'cleared'; }
@@ -716,7 +730,7 @@ async function runSession(i) {
         case 'reloadFromSaved': {
           await load(true); const keepSaved = saved.length;
           M = fresh(); seedCorpus(); entry.result = 'reloaded';
-          if (keepSaved) { const s = r.pick(saved); entry.file = s.name; await openPrev(s.bytes, s.name, s.json, s.path); }
+          if (keepSaved) { const s = a.pick === 'first' ? saved[0] : r.pick(saved); entry.file = s.name; await openPrev(s.bytes, s.name, s.json, s.path); }
           else entry.result = 'reloaded (no saved file yet)';
           break;
         }
@@ -798,7 +812,7 @@ function write(final) {
     pasteMix: sessions.reduce((acc, s) => { for (const [k, v] of Object.entries(s.extras?.pastes || {})) acc[k] = (acc[k] || 0) + v; return acc; }, {}),
     actionMix: sessions.reduce((acc, s) => { for (const e of s.trace || []) acc[e.t] = (acc[e.t] || 0) + 1; return acc; }, {}),
     pr3Comparisons: sessions.reduce((a, s) => a + (s.extras?.pr3 || 0), 0),
-    observationCounts: sessions.reduce((acc, s) => { const o = s.extras?.obs || {}; for (const k of Object.keys(o)) acc[k] = (acc[k] || 0) + o[k]; acc.sddMappingsChecked = (acc.sddMappingsChecked || 0) + (s.extras?.sddMappings || 0); acc.carriedMappingsVerified = (acc.carriedMappingsVerified || 0) + (s.extras?.carriedVerified || 0); acc.carriedScenarioSessions = (acc.carriedScenarioSessions || 0) + (s.extras?.carriedSession ? 1 : 0); acc.sessionsWithCarriedVerified = (acc.sessionsWithCarriedVerified || 0) + (s.extras?.carriedVerified ? 1 : 0); acc.bulkActsWithCarriedPresent = (acc.bulkActsWithCarriedPresent || 0) + (s.extras?.bulkWithCarried || 0); acc.carriedLeftAloneByBulk = (acc.carriedLeftAloneByBulk || 0) + (s.extras?.carriedKeptByBulk || 0); acc.perItemAcceptsOnCarried = (acc.perItemAcceptsOnCarried || 0) + (s.extras?.carriedAccepts || 0); acc.noneAssertedTextsGrounded = (acc.noneAssertedTextsGrounded || 0) + (s.extras?.noneAsserted || 0); acc.savedNullIceMappings = (acc.savedNullIceMappings || 0) + (s.extras?.savedNullIce || 0); for (const k of ['reconsiders', 'keeps', 'clears', 'bulkTookReconsidered', 'staleWhenCovered', 'quietWhenCovered']) acc[k] = (acc[k] || 0) + (s.extras?.[k] || 0); for (const [k, v] of Object.entries(s.extras?.rs35 || {})) acc['rs35.' + k] = (acc['rs35.' + k] || 0) + v; return acc; }, {}),
+    observationCounts: sessions.reduce((acc, s) => { const o = s.extras?.obs || {}; for (const k of Object.keys(o)) acc[k] = (acc[k] || 0) + o[k]; acc.sddMappingsChecked = (acc.sddMappingsChecked || 0) + (s.extras?.sddMappings || 0); acc.carriedMappingsVerified = (acc.carriedMappingsVerified || 0) + (s.extras?.carriedVerified || 0); acc.carriedScenarioSessions = (acc.carriedScenarioSessions || 0) + (s.extras?.carriedSession ? 1 : 0); acc.sessionsWithCarriedVerified = (acc.sessionsWithCarriedVerified || 0) + (s.extras?.carriedVerified ? 1 : 0); acc.bulkActsWithCarriedPresent = (acc.bulkActsWithCarriedPresent || 0) + (s.extras?.bulkWithCarried || 0); acc.carriedLeftAloneByBulk = (acc.carriedLeftAloneByBulk || 0) + (s.extras?.carriedKeptByBulk || 0); acc.perItemAcceptsOnCarried = (acc.perItemAcceptsOnCarried || 0) + (s.extras?.carriedAccepts || 0); acc.noneAssertedTextsGrounded = (acc.noneAssertedTextsGrounded || 0) + (s.extras?.noneAsserted || 0); acc.savedNullIceMappings = (acc.savedNullIceMappings || 0) + (s.extras?.savedNullIce || 0); for (const k of ['reconsiders', 'keeps', 'clears', 'bulkTookReconsidered', 'bulkWithReconsidered', 'staleRequired', 'staleWhenCovered', 'quietWhenCovered']) acc[k] = (acc[k] || 0) + (s.extras?.[k] || 0); for (const [k, v] of Object.entries(s.extras?.rs35 || {})) acc['rs35.' + k] = (acc['rs35.' + k] || 0) + v; return acc; }, {}),
     outcomes: sessions.reduce((acc, s) => { for (const e of s.trace || []) if (e.t === 'paste' || e.t === 'save' || e.t === 'accept' || e.t === 'reject') { const k = `${e.t}: ${String(e.result || e.error || '').replace(/sdd-\d+T\d+Z\.jsonld [0-9a-f]+/, 'file').replace(/by .*/, 'by …').slice(0, 40)}`; acc[k] = (acc[k] || 0) + 1; } return acc; }, {}),
     injectFaults: INJECT,
     sessions: sessions.map((s) => ({ seed: s.seed, len: s.len, schemaMaxTypes: s.schemaMaxTypes, ok: s.ok, crashed: s.crashed, saves: s.saves, notes: s.extras?.notes?.slice(0, 20), trace: s.trace })),
