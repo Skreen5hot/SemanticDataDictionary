@@ -24,7 +24,7 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 | Earlier candidate | `v2.0.0-rc.1` (`4e8245a`) | Kept, unchanged (asset sha256 `fc5a0009…12317f`). Reads v0.4.1's multi-line entries as ignored extensions |
 | `main` | the release candidate, plus documentation | The online page serves `main`, so it shows v2.0 |
 
-prop-007 steps N-1 to N-4 are done and merged. **N-5, the pilot, was run on 2026-12-11** ([`PILOT-RESULT.md`](PILOT-RESULT.md)): the technical path worked first time; the review found that attributes are not classified by what they are about (prop-008). **The registrar's decision (2026-12-11): fix, then release** (step 4): `v2.0.0-rc.3`, then v2.0.0 with its [known limitations](KNOWN-LIMITATIONS-v2.0.md). **rc.3's scope (registrar, 2026-12-11):** the template's "the Assets record" becomes "the source record", with the affected witnesses re-issued through the generator and judge, and reference verification; nothing else. Then a short re-check by the partner on the same contract, which also covers entering review decisions, saving and reopening. The Agent warning stays separate, for its own review, and rc.3 does not approve prop-008's implementation.
+prop-007 steps N-1 to N-4 are done and merged. **N-5, the pilot, was run on 2026-12-11** ([`PILOT-RESULT.md`](PILOT-RESULT.md)): the technical path worked first time; the review found that attributes are not classified by what they are about (prop-008). **The registrar's decision (2026-12-11, revised the same day):** release v2.0.0 with rc.2's behaviour unchanged and its [known limitations](KNOWN-LIMITATIONS-v2.0.md), the template wording among them, after a short save-and-reopen check by the partner on the unchanged rc.2 page ([`PILOT-RECHECK.md`](PILOT-RECHECK.md)). No rc.3. The decision was first *fix, then release*, with the template wording as rc.3's only fix; building it showed that a template change breaks the replay of saved reviews (backlog: *Template pinning*), so the registrar withdrew it. The Agent warning stays separate, for its own review, and none of this approves prop-008's implementation.
 
 **R-S30 amended, merged at `16f81de`** (2026-12-10, registrar-approved at `16c0be1`): a multi-line entry may name its
 attribute (ADR-011, agreed with NSC-GEN for its v0.4.1), and a slot's sum stays at most 2^53 − 1. Context `sdd-v2`
@@ -46,9 +46,9 @@ sent.
    and has a domain expert review a sample. Its [return form](PILOT-RETURN-FORM.md) comes back to the registrar. The
    rerun cases are covered by the witnesses, not the pilot. *Done 2026-12-11:* [`PILOT-RESULT.md`](PILOT-RESULT.md).
 4. **On the pilot's outcome** (the registrar decides):
-   - *Release v2.0:* record the acceptance (specs' status lines, ADR-011, register), tag `v2.0.0` with its HTML asset
+   - *Release v2.0* (**chosen, 2026-12-11**, after the save-and-reopen check): record the acceptance (specs' status lines, ADR-011, register), tag `v2.0.0` with its HTML asset
      and sha256, update the README's status, and tell EPS and the other teams by message.
-   - *Fix, then release* (**chosen, 2026-12-11**): fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.3`
+   - *Fix, then release* (chosen first on 2026-12-11, then withdrawn; see above): fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.3`
      after the reference runs pass; re-check it on the real contract.
    - *Stop and reassess:* a scope decision for the registrar.
 5. **After v2.0:** the backlog below, in the order the registrar sets.
@@ -59,6 +59,7 @@ None of these blocks the pilot.
 
 | Item | What | Waiting on |
 |---|---|---|
+| **Template pinning** | Any change to the prompt template breaks the replay of saved reviews, because every work format's replay receives the current template. Found while building rc.3 (branch `rc3-template-wording`, kept unmerged for reference) and confirmed by the registrar: a v1.2 review no longer rebuilds; an unfinished rc.2 draft resumes without an error but with the changed prompt and different SDD bytes; a committed rc.2 SDD stays readable but its review details become unavailable. Needs explicit template selection for each work format and version, with tests for both unfinished drafts and committed reviews. Only then the template wording ("the source record") | Its own design and review (registrar, 2026-12-11) |
 | **OS-11** | An all-carried rerun should be savable: recheck carry eligibility, keep acceptance and provenance records byte for byte, update source metadata and the identity snapshot, explicit save. A C-S6 change with witnesses. Today such a rerun (or a removal-only change) ends at a carried draft that cannot be saved | Registrar's scheduling. Could also add a check that `open` and `mappings` stay disjoint (N-4 ruling) |
 | **OS-9 and validator 1.1.1** | Datatypes for NSC `date`, `datetime` and `time` (today `null` with FL-DATATYPE-PENDING), and the re-pin to `nsc-validator/1.1.1` (NSC-VAL v0.3.3: their forms and XSD bindings; an `enum` value out of form makes a contract invalid). A separate reviewed change after the pilot (registrar, 2026-12-10): check the stricter admission, producers' timestamp formats (Jira's `+0000` offset is not in the form) and compatibility with the Python RML stand-in. The validator checks `enum` values only, never source data | After the pilot |
 | **Raw-data intake** | Opening raw CSV or JSON in the page and producing a contract | On hold: outside N-5, until the workbench settles SPW-Q12 (capability-owned steps) |
