@@ -1,0 +1,524 @@
+{
+  "contractVersion": "1.0",
+  "kind": "normalized-source-contract",
+  "contractId": "nsc:gen:eb5ab160d3e0aec7",
+  "source": {
+    "system": "unknown",
+    "extractKind": "csv",
+    "artifacts": [
+      {
+        "id": "art:source",
+        "role": "instance-snapshot",
+        "name": "applications.csv",
+        "mediaType": "text/csv",
+        "sha256": "eb5ab160d3e0aec718a40d861be26269f1acaac7e35db59f347623709b12c732",
+        "dialect": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "headerRows": 1
+        }
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "col:#",
+      "entity": "ent:#",
+      "artifact": "art:source",
+      "discoveryStatus": "observed",
+      "locator": {
+        "language": "rows",
+        "expression": "*",
+        "confidence": "observed"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent:#",
+      "name": "row",
+      "discoveryStatus": "observed",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/App%20ID"
+        ]
+      },
+      "attributes": [
+        {
+          "id": "att:#/App%20ID",
+          "name": "App ID",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "App ID",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/App%20Name",
+          "name": "App Name",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "App Name",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Business%20Owner",
+          "name": "Business Owner",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Business Owner",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Technical%20Lead",
+          "name": "Technical Lead",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Technical Lead",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Support%20Group",
+          "name": "Support Group",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Support Group",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Vendor",
+          "name": "Vendor",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Vendor",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "null": 1,
+              "string": 4
+            }
+          }
+        },
+        {
+          "id": "att:#/Hosting%20Site",
+          "name": "Hosting Site",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Hosting Site",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Cost%20Center",
+          "name": "Cost Center",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Cost Center",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Criticality",
+          "name": "Criticality",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Criticality",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Go-Live%20Date",
+          "name": "Go-Live Date",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Go-Live Date",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        },
+        {
+          "id": "att:#/Last%20Reviewed",
+          "name": "Last Reviewed",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Last Reviewed",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "null": 1,
+              "string": 4
+            }
+          }
+        },
+        {
+          "id": "att:#/Reviewed%20By",
+          "name": "Reviewed By",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Reviewed By",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "null": 1,
+              "string": 4
+            }
+          }
+        },
+        {
+          "id": "att:#/Row%20Updated",
+          "name": "Row Updated",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Row Updated",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 5,
+            "occurrences": 5,
+            "observedValueCount": 5,
+            "typeDistribution": {
+              "string": 5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "normalization": {
+    "deterministic": true,
+    "closedOperationVocabulary": true,
+    "defaultStringOperations": [
+      {
+        "operation": "trim"
+      }
+    ]
+  },
+  "validation": {
+    "failOnUnknownEntity": true,
+    "failOnUnknownAttribute": false,
+    "failOnUnresolvedReference": true,
+    "accounting": {
+      "inputUnit": "row",
+      "requireCompleteAccounting": true,
+      "silentDropAllowed": false,
+      "classifications": [
+        "observation",
+        "rejected"
+      ]
+    }
+  },
+  "provenance": {
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "generatedAt": "2026-12-10T00:00:00Z",
+    "contractSha256": "c8e77f9c80bf8eca10c5b26dd40bc78878b80c417a38915bc3b18a4ccd0342e0"
+  },
+  "extensions": {
+    "nsc-gen:generation": {
+      "cismVersion": "1.7",
+      "recordNode": "#",
+      "omitted": [],
+      "multiline": [],
+      "sampling": {
+        "applied": false
+      },
+      "delimiterSource": "detected"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "prompts": [
+    {
+      "file": "s1-A.txt",
+      "sample": "s1",
+      "arm": "A",
+      "bytes": 63959,
+      "sha256": "6f26db2a6bb7c35240b756fd947afd289d127a0b6b4981713da46897f4889c4f"
+    },
+    {
+      "file": "s1-B.txt",
+      "sample": "s1",
+      "arm": "B",
+      "bytes": 68324,
+      "sha256": "be50157b495135be4713b9b90152b2947caba8518bf2161415e814f33d93622a"
+    },
+    {
+      "file": "s1-C.txt",
+      "sample": "s1",
+      "arm": "C",
+      "bytes": 63983,
+      "sha256": "3b39531a4d96ba8b4b9beddeee1d9715107a0576de0225d322896382345badf9"
+    },
+    {
+      "file": "s1-D.txt",
+      "sample": "s1",
+      "arm": "D",
+      "bytes": 68040,
+      "sha256": "ca1d367759a8de1c4313052cf0873c4fc0ba23983cf618cd7a3ee0a8ab2f9cbf"
+    },
+    {
+      "file": "s2-A.txt",
+      "sample": "s2",
+      "arm": "A",
+      "bytes": 71027,
+      "sha256": "b7fdaab2f2f0b34156236388b4b246b6b7d77a20707c048bbb483ec544d58f0e"
+    },
+    {
+      "file": "s2-B.txt",
+      "sample": "s2",
+      "arm": "B",
+      "bytes": 75392,
+      "sha256": "b9b06db66dd62ea0e0b5aeb153974681b36b289aa87d2560abf62555ee42bce6"
+    },
+    {
+      "file": "s2-C.txt",
+      "sample": "s2",
+      "arm": "C",
+      "bytes": 71051,
+      "sha256": "c5da9364e9655b0958eaeebbd5f77e2d78545d1e324ea8cd523a330c67a65a02"
+    },
+    {
+      "file": "s2-D.txt",
+      "sample": "s2",
+      "arm": "D",
+      "bytes": 75108,
+      "sha256": "7d85f1c2d4cf3c98ee596d9ef319c3d1942e73ac85cd83f60fe8aaa209aee755"
+    },
+    {
+      "file": "s3-A.txt",
+      "sample": "s3",
+      "arm": "A",
+      "bytes": 65526,
+      "sha256": "0343483ceb3b360aaa1c956b8594428937dd318ad22524a58981becfb3f7aa70"
+    },
+    {
+      "file": "s3-B.txt",
+      "sample": "s3",
+      "arm": "B",
+      "bytes": 69891,
+      "sha256": "d20ebe2964cd1347fb954c0b6f662f35be9d95f1a9ff82098c67fba8d7b98ab4"
+    },
+    {
+      "file": "s3-C.txt",
+      "sample": "s3",
+      "arm": "C",
+      "bytes": 65550,
+      "sha256": "548fec3ab4743e512c7fe805f3f1d235ed05e55eed2262bc00379654446b0ae7"
+    },
+    {
+      "file": "s3-D.txt",
+      "sample": "s3",
+      "arm": "D",
+      "bytes": 69607,
+      "sha256": "67d78f9cc338419ff8a752b17a775f79509404dd12490474ff1f6d974b2d8051"
+    },
+    {
+      "file": "s4-A.txt",
+      "sample": "s4",
+      "arm": "A",
+      "bytes": 64786,
+      "sha256": "48f1106ef389d3e32be65d62845f9a5ad26b361eaf700358902ff569926b3efc"
+    },
+    {
+      "file": "s4-B.txt",
+      "sample": "s4",
+      "arm": "B",
+      "bytes": 69151,
+      "sha256": "38c511355d05856d7b7032103d0197a7fb0faf862dc46b7e573ff8569d7d0efd"
+    },
+    {
+      "file": "s4-C.txt",
+      "sample": "s4",
+      "arm": "C",
+      "bytes": 64810,
+      "sha256": "8caf8b1607b2cf8e3aa71f85e6196b4ef27dfd1baf1a07510f6e81b459909eb0"
+    },
+    {
+      "file": "s4-D.txt",
+      "sample": "s4",
+      "arm": "D",
+      "bytes": 68867,
+      "sha256": "0b1370c86c6361a44f4a2103f194f6f9d02e734789fd19df904e41c8b6fa29df"
+    }
+  ]
+}

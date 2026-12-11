@@ -1,0 +1,318 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "16ecca229e6a22353e3872e3e6c73e50c67183dd6a3cb26bff16445590743d91",
+    "contractId": "nsc:gen:eb5ab160d3e0aec7",
+    "contractSha256": "c8e77f9c80bf8eca10c5b26dd40bc78878b80c417a38915bc3b18a4ccd0342e0",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.2.0",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#",
+      "name": "row",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#",
+          "language": "rows",
+          "expression": "*",
+          "artifact": {
+            "id": "art:source",
+            "name": "applications.csv",
+            "mediaType": "text/csv"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/App%20ID"
+        ]
+      },
+      "display": null,
+      "itemSha256": "1c5509fb2298e4ba0821fde5e4e3f6b7c0cdc42879d9d62b4bb0994fcefd2542"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/App%20ID",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "App ID",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "App ID",
+        "confidence": "observed"
+      },
+      "itemSha256": "21c31d3111a8ca043672faf44e55403b862f13456ffea75da688c14ab754aa34"
+    },
+    {
+      "key": "att:#/App%20Name",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "App Name",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "App Name",
+        "confidence": "observed"
+      },
+      "itemSha256": "f6fb4257bd08b255fbb4878f8aa475e3c32bbf336a0cfc798d9df0b5245af532"
+    },
+    {
+      "key": "att:#/Business%20Owner",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Business Owner",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Business Owner",
+        "confidence": "observed"
+      },
+      "itemSha256": "4ce6299b243f4bc3406acb69194e4002afd605907c49aa66f856b4fce3e4c950"
+    },
+    {
+      "key": "att:#/Technical%20Lead",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Technical Lead",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Technical Lead",
+        "confidence": "observed"
+      },
+      "itemSha256": "53c05f69662de22501904cc7a8f360f9cf03e5dd2b8add31badbbdce78f4201f"
+    },
+    {
+      "key": "att:#/Support%20Group",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Support Group",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Support Group",
+        "confidence": "observed"
+      },
+      "itemSha256": "edba4956f3c4da073e84228be0cd9985f1cbdca5898df193a4635c0ec0ea5523"
+    },
+    {
+      "key": "att:#/Vendor",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Vendor",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Vendor",
+        "confidence": "observed"
+      },
+      "itemSha256": "2eaac5cd212345aa4951127a61543ecdaf4d4189c72e1de46e9adf727964b2bd"
+    },
+    {
+      "key": "att:#/Hosting%20Site",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Hosting Site",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Hosting Site",
+        "confidence": "observed"
+      },
+      "itemSha256": "9ba7e6c1dac9d73438c262ce56c6e2fc6bb20069e5e4d01236e3bed50481e88d"
+    },
+    {
+      "key": "att:#/Cost%20Center",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Cost Center",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Cost Center",
+        "confidence": "observed"
+      },
+      "itemSha256": "52d9de988a963134c8eb13b215a30ff0c5f569ade80f87a3e99f81eca185fb0c"
+    },
+    {
+      "key": "att:#/Criticality",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Criticality",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Criticality",
+        "confidence": "observed"
+      },
+      "itemSha256": "c3ae6336cef88b175348c7c039009358c29ed688baf0ad47495ae23469bbcfd3"
+    },
+    {
+      "key": "att:#/Go-Live%20Date",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Go-Live Date",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Go-Live Date",
+        "confidence": "observed"
+      },
+      "itemSha256": "37098080655810647cabf4c1593ba38f47dfd95cfbc0b9492bc947baf9b16f2a"
+    },
+    {
+      "key": "att:#/Last%20Reviewed",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Last Reviewed",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Last Reviewed",
+        "confidence": "observed"
+      },
+      "itemSha256": "096e33718d01f037ad98f9d62e6824813c7d94d6b425de6122eacc7e1eb02557"
+    },
+    {
+      "key": "att:#/Reviewed%20By",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Reviewed By",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Reviewed By",
+        "confidence": "observed"
+      },
+      "itemSha256": "bedfd65faf6cddf07a528974362b6eab4d1af94212be0188520c4b62be1d986e"
+    },
+    {
+      "key": "att:#/Row%20Updated",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Row Updated",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Row Updated",
+        "confidence": "observed"
+      },
+      "itemSha256": "5d78a1e2f132c6528613ee43d5149f6b82b8c5f90a59fcc87e87921204875a57"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#"
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "ent:#",
+      "nscCode": "NSC-A05",
+      "class": "advisory",
+      "path": "/entities/0/identity",
+      "message": "Entity has provisional identity."
+    }
+  ],
+  "errors": []
+}

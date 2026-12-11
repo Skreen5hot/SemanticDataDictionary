@@ -1,0 +1,6 @@
+App ID,App Name,Business Owner,Technical Lead,Support Group,Vendor,Hosting Site,Cost Center,Criticality,Go-Live Date,Last Reviewed,Reviewed By,Row Updated
+APP-001,Ledger Portal,Dana Lee,Sam Ortiz,Finance Apps Support,Alder Software,East Data Hall,CC-4100,High,2021-03-15,2026-06-02,Kim Park,2026-06-02T14:10:00Z
+APP-002,Field Scheduler,Operations Office,Kim Park,Field Systems Support,Brightline Tools,West Data Hall,CC-5200,Medium,2019-11-04,2026-05-20,Dana Lee,2026-05-21T09:02:00Z
+APP-003,Policy Library,Dana Lee,Lee Okafor,Content Platforms,,East Data Hall,CC-4100,Low,2023-01-09,2026-04-11,Sam Ortiz,2026-04-11T16:45:00Z
+APP-004,Claims Intake,Rosa Mendez,Sam Ortiz,Finance Apps Support,Alder Software,Cloud Region North,CC-6300,High,2022-08-22,2026-06-18,Rosa Mendez,2026-06-19T08:30:00Z
+APP-005,Badge Reader Hub,Facilities Team,Lee Okafor,Field Systems Support,Cedar Devices,West Data Hall,CC-5200,Medium,2020-05-30,,,2026-02-03T11:15:00Z

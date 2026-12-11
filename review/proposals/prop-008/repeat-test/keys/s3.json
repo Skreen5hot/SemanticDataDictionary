@@ -1,0 +1,33 @@
+{
+  "sample": "s3",
+  "things": [
+    {"id": "k1", "label": "application", "accept": ["cco:ont00000965"], "evidence": ["ent:#", "att:#/App%20Name"], "required": true, "note": "A business application is software, which CCO treats as directive information; the term list has no Software class."},
+    {"id": "k2", "label": "business owner (person or organization)", "accept": ["cco:ont00001017", "cco:ont00001262", "cco:ont00000300"], "evidence": ["att:#/Business%20Owner"], "required": true, "note": "A business owner may be a named person or a business unit; Person and Group of Agents are listed because neither is asserted under Agent."},
+    {"id": "k3", "label": "technical lead", "accept": ["cco:ont00001262", "cco:ont00001017"], "evidence": ["att:#/Technical%20Lead"], "required": true, "note": "A lead is a person."},
+    {"id": "k4", "label": "support group", "accept": ["cco:ont00000300"], "evidence": ["att:#/Support%20Group"], "required": true, "note": "A support group is a group of agents (team or organization)."},
+    {"id": "k5", "label": "vendor", "accept": ["cco:ont00000300", "cco:ont00001017"], "evidence": ["att:#/Vendor"], "required": true, "note": "A vendor is normally an organization, Agent tolerated for a sole supplier."},
+    {"id": "k6", "label": "hosting site (data centre or facility)", "accept": ["cco:ont00000192", "bfo:BFO_0000029"], "evidence": ["att:#/Hosting%20Site"], "required": true, "note": "The place where the application runs, read as a facility or as a site."},
+    {"id": "k7", "label": "reviewer", "accept": ["cco:ont00001262", "cco:ont00001017"], "evidence": ["att:#/Reviewed%20By"], "required": true, "note": "The agent who carried out the review, normally a person."},
+    {"id": "k8", "label": "cost center (organizational unit charged)", "accept": ["cco:ont00000300"], "evidence": ["att:#/Cost%20Center"], "required": false, "note": "A cost center is an accounting unit that bears the cost; reviewers may also see it as a mere code, so it is optional."},
+    {"id": "k9", "label": "act of going live (deployment)", "accept": ["cco:ont00000228"], "evidence": ["att:#/Go-Live%20Date"], "required": false, "note": "The date belongs to the deployment act, inferred only from the date."},
+    {"id": "k10", "label": "act of reviewing", "accept": ["cco:ont00000228"], "evidence": ["att:#/Last%20Reviewed", "att:#/Reviewed%20By"], "required": false, "note": "A review act is implied by the review date and reviewer columns."}
+  ],
+  "types": {
+    "ent:#": {"thing": "k1"}
+  },
+  "attributes": {
+    "att:#/App%20ID": {"about": "owner", "thing": null, "note": "Identifier of the application."},
+    "att:#/App%20Name": {"about": "owner", "thing": null, "note": "Name of the application."},
+    "att:#/Business%20Owner": {"about": "other", "thing": "k2", "note": "Names the accountable agent, not the application."},
+    "att:#/Technical%20Lead": {"about": "other", "thing": "k3", "note": "Names a person, not the application."},
+    "att:#/Support%20Group": {"about": "other", "thing": "k4", "note": "Names a support team shared across applications."},
+    "att:#/Vendor": {"about": "other", "thing": "k5", "note": "Names the supplying organization shared across applications."},
+    "att:#/Hosting%20Site": {"about": "other", "thing": "k6", "note": "Names a place shared by every application hosted there."},
+    "att:#/Cost%20Center": {"about": "other", "thing": "k8", "note": "Identifies the unit charged; many applications share one cost center."},
+    "att:#/Criticality": {"about": "owner", "thing": null, "note": "A rating of the application's importance."},
+    "att:#/Go-Live%20Date": {"about": "open", "thing": null, "note": "Reviewers differ on whether a go-live date is about the application or about its deployment act."},
+    "att:#/Last%20Reviewed": {"about": "open", "thing": null, "note": "May date a review of the application, a review act, or a stewardship review of the row itself."},
+    "att:#/Reviewed%20By": {"about": "other", "thing": "k7", "note": "Names the reviewing agent, not the application."},
+    "att:#/Row%20Updated": {"about": "record", "thing": null, "note": "When the row was last changed."}
+  }
+}
