@@ -41,14 +41,14 @@ sent.
 1. **Check the board** for messages to SDD (the session hook runs `node tools/comms-inbox.mjs`), and record any.
 2. **Confirm nothing drifted:** `main` still builds the rc.2 bytes (`node tools/build-site.mjs`, then compare
    `dist/index.html` with the asset's sha256), unless a later change was approved.
-3. **Run the pilot (N-5)** by [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md), on the saved rc.2 asset, with contracts from NSC-GEN v0.4.1. Before it starts:
-   a real contract and its three later versions from the contract producer, security and LLM approvals, named
-   reviewers. The plan's phases: Baselines P and F, then the unchanged extract, changed mappings and source-scope
-   reruns.
+3. **Run the pilot (N-5)** as one sitting by [`PILOT-SESSION.md`](PILOT-SESSION.md), on the saved rc.2 asset (2026-12-11; it supersedes
+   [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md)). The partner organization makes one contract with NSC-GEN v0.4.1, makes one pass with its approved LLM,
+   and has a domain expert review a sample. Its [return form](PILOT-RETURN-FORM.md) comes back to the registrar. The
+   rerun cases are covered by the witnesses, not the pilot.
 4. **On the pilot's outcome** (the registrar decides):
    - *Release v2.0:* record the acceptance (specs' status lines, ADR-011, register), tag `v2.0.0` with its HTML asset
      and sha256, update the README's status, and tell EPS and the other teams by message.
-   - *Fix, then release:* fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.2`
+   - *Fix, then release:* fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.3`
      after the reference runs pass; re-check it on the real contract.
    - *Stop and reassess:* a scope decision for the registrar.
 5. **After v2.0:** the backlog below, in the order the registrar sets.

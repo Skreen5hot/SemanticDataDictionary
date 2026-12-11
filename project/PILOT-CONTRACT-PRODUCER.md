@@ -1,5 +1,7 @@
 # SDD v2.0 pilot: what the contract producer provides
 
+> **Superseded by the session guide** ([`PILOT-SESSION.md`](PILOT-SESSION.md)), 2026-12-11. The partner organization can give hours, not weeks, so the pilot is now one sitting with a [return form](PILOT-RETURN-FORM.md). This four-contract brief is kept for reference.
+
 This note is for the person who produces the source contracts for the SDD v2.0 pilot. It says which tool to use,
 which four contracts are needed, what to record, and how to keep the source's data where it is. The full pilot plan
 is [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md); you need only this page to do your part.
