@@ -12,17 +12,19 @@ import { fileURLToPath } from 'node:url';
 import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backend.mjs';
 import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
 import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject, workBytes, TOOL_VERSION } from '../../site/project-mode.mjs';
+import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT } from '../../site/project-mode.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p));
 const text = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const RESOURCES = {
-  template: text('spec/prompt-template-v3.txt'),
-  proposalSchema: JSON.parse(text('schemas/proposal-v2.schema.json')),
-  atlassianSchema: JSON.parse(text('vendor/atlassian/assets-import-schema-2021_09_15.json')),
-  termList: JSON.parse(text('ontology/term-list.json')),
-};
+const resourcesAt = (dir) => ({
+  template: text(`${dir}spec/prompt-template-v3.txt`),
+  proposalSchema: JSON.parse(text(`${dir}schemas/proposal-v2.schema.json`)),
+  atlassianSchema: JSON.parse(text(`${dir}vendor/atlassian/assets-import-schema-2021_09_15.json`)),
+  termList: JSON.parse(text(`${dir}ontology/term-list.json`)),
+});
+// As the page bundles them (tools/build-site.mjs): the current resources, and rc.2's pinned ones for sdd-work/2 replay.
+const RESOURCES = { ...resourcesAt(''), pinned: { 'sdd-v2.0.0-rc.2': resourcesAt('vendor/sdd-v2.0.0-rc.2/') } };
 const SCHEMA = new Uint8Array(read('fixtures/jira-assets/minimal-organization.json'));
 const SCHEMA_V2 = new Uint8Array(read('fixtures/jira-assets/minimal-organization-v2.json'));
 const PASTE = text('fixtures/witnesses/minimal/proposal-pasted.txt');
@@ -621,7 +623,7 @@ await test('prop-006 Q3 condition 1: a project written by the M3 build still sho
   );
 });
 
-await test('prop-007 N-2: new sessions are sdd-work/2 and commit sddVersion 3; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed', async () => {
+await test('prop-007 N-2 (prop-009: sdd-work/3): new sessions are sdd-work/3 and commit sddVersion 3; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed', async () => {
   const frozen = JSON.parse(text('src/test/fixtures/m3-build-project.json'));
   const W1 = 'sdd/work/session-m3build00001.json';
   const doc = JSON.parse(Buffer.from(frozen.files[W1], 'base64').toString('utf8'));
@@ -643,7 +645,7 @@ await test('prop-007 N-2: new sessions are sdd-work/2 and commit sddVersion 3; a
   return all(
     expect(d && d.error === null && d.slots === 3 && d.decided === 3 && d.resumable === false, `draft ${JSON.stringify(d && { slots: d.slots, decided: d.decided, error: d.error, resumable: d.resumable })}`),
     expect(refused === 'EARLIER-FORMAT', `resume: ${refused}`),
-    expect(s.doc.format === 'sdd-work/2' && sdd.sddVersion === 3, `format ${s.doc.format}, sddVersion ${sdd.sddVersion}`),
+    expect(s.doc.format === 'sdd-work/3' && WORK_FORMAT === 'sdd-work/3' && sdd.sddVersion === 3, `format ${s.doc.format}, sddVersion ${sdd.sddVersion}`),
     expect(sameBytes(sddOf(s), Buffer.from(SDD_WITNESS)), 'the committed SDD is minimal/sdd.jsonld (at masked)'),
   );
 });
@@ -821,6 +823,144 @@ await test('N-4 / R-S17: a rerun across source formats carries nothing, and the 
     expect(s2.op.state.previous === null && s2.op.state.plan === null, 'the previous SDD was used'),
     expect(sameBytes(sddOf(s2), NSC_SDD), 'the SDD is not nsc/sdd.jsonld'),
     expect(eq(rec.inputs.map((i) => [i.role, i.relation, i.path]), [['structure', 'dependency', c.path]]), `inputs ${JSON.stringify(rec.inputs)}`),
+  );
+});
+
+// ---------- prop-009 (SDD-operator v0.10): the frozen rc.2 project (AC5), sdd-work/3, Reconsider in a project ----------
+const RC2 = JSON.parse(text('src/test/fixtures/rc2-build-project.json'));
+const rc2Backend = () => memoryBackend({ tree: treeFrom(RC2.files) });
+const docAt = async (backend, p) => JSON.parse(Buffer.from(await backend.read(p)).toString('utf8'));
+const frozenDoc = (p) => JSON.parse(Buffer.from(RC2.files[p], 'base64').toString('utf8'));
+const itemsOf = (op) => op.items().map((it) => [it.key, it.decision?.decision ?? null, it.decision?.by ?? null, it.decision?.carried ?? null]);
+const T9 = (n) => `2026-12-11T12:00:${String(n).padStart(2, '0')}Z`;
+/** A reply to the session's latest prompt, holding `mappings`. */
+const replyTo = (op, mappings) => {
+  const header = (name) => op.state.prompts.at(-1).text.split('\n').find((l) => l.startsWith(`${name}: `)).slice(name.length + 2);
+  return JSON.stringify({ skeletonSha256: header('skeleton'), batch: header('batch'), mappings }, null, 2);
+};
+const pastedMapping = (key) => JSON.parse(PASTE.slice(PASTE.indexOf('```json') + 7, PASTE.lastIndexOf('```'))).mappings.find((m) => m.key === key);
+
+await test('W-PRJ-Δ7 (AC5): the frozen rc.2 project: every committed review rebuilds byte for byte by the pinned rc.2 engine, with rc.2\'s items; every draft is listed with rc.2\'s counts; nothing is written', async () => {
+  const backend = rc2Backend();
+  const before = hashTree(backend.tree);
+  const p = await pm(backend);
+  const r = await p.evaluate();
+  const problems = [];
+  for (const x of RC2.sdds) {
+    const o = await p.openSdd(x.path, r);
+    if (!o.review || `sdd/work/${o.review.file.name}` !== x.review || o.copies !== 0 || o.sha256 !== x.sha256) { problems.push(`${x.path}: no review`); continue; }
+    if (typeof o.review.op.reconsider !== 'undefined') problems.push(`${x.path}: not replayed by the rc.2 engine`);
+    if (!eq(itemsOf(o.review.op), x.items)) problems.push(`${x.path}: items ${JSON.stringify(itemsOf(o.review.op))}`);
+    if (!sameBytes(o.review.op.buildSdd().bytes, Buffer.from(RC2.files[x.path], 'base64'))) problems.push(`${x.path}: not rebuilt byte for byte`);
+  }
+  const { drafts } = await p.listDrafts(r);
+  const counts = Object.fromEntries(drafts.map((d) => [`sdd/work/${d.files[0].name}`, { session: d.id, slots: d.slots, decided: d.decided, undecided: d.undecided }]));
+  const { sdds } = await p.listSdds(r);
+  return all(
+    expect(problems.length === 0, problems.join('; ')),
+    expect(eq(Object.keys(counts).sort(), Object.keys(RC2.draftCounts).sort()) && Object.entries(RC2.draftCounts).every(([k, v]) => eq(counts[k], v)), `drafts ${JSON.stringify(counts)}`),
+    expect(drafts.every((d) => d.error === null && d.resumable === true && d.findings.every((f) => f.code !== 'D5-TOOL-CHANGED')), `draft findings ${JSON.stringify(drafts.map((d) => [d.error, d.findings]))}`),
+    expect(sdds.length === 3, `sdds ${sdds.length}`),
+    expect(eq(hashTree(backend.tree), before), 'opening the frozen project wrote something'),
+  );
+});
+
+await test('prop-009 §4.3: sdd-work/2 replay depends only on rc.2\'s pinned resources, never on the current ones', async () => {
+  const changed = { ...RESOURCES, template: `${RESOURCES.template}A changed template.\n` };
+  const run = async (resources) => {
+    const backend = rc2Backend();
+    const p = await openProjectMode(backend, { now, randomId, removeWork: removeFrom(backend), resources });
+    const r = await p.evaluate();
+    const o = await p.openSdd(RC2.sdds[0].path, r);
+    const { drafts } = await p.listDrafts(r);
+    return { review: Boolean(o.review), mismatch: o.mismatch, draftErrors: drafts.map((d) => d.error) };
+  };
+  const withPinned = await run(changed); // the current template changed; the pinned resources supplied
+  const { pinned: _a, ...unpinned } = RESOURCES;
+  const sameContent = await run(unpinned); // no pinned resources, but the current ones are rc.2's: they may replay
+  const { pinned: _b, ...unpinnedChanged } = changed;
+  const neither = await run(unpinnedChanged); // no pinned resources and other current ones: no rc.2 engine
+  return all(
+    expect(withPinned.review && withPinned.draftErrors.every((e) => e === null), `with pinned resources ${JSON.stringify(withPinned)}`),
+    expect(sameContent.review && sameContent.draftErrors.every((e) => e === null), `with rc.2's content unpinned ${JSON.stringify(sameContent)}`),
+    expect(!neither.review && neither.mismatch && neither.draftErrors.every((e) => e === 'NO-ENGINE'), `without ${JSON.stringify(neither)}`),
+  );
+});
+
+await test('W-PRJ-Δ8 (AC5): each rc.2 draft resumed and saved with no new act gives the bytes rc.2 saved (draftSaves); its file becomes sdd-work/3 with its acts unchanged', async () => {
+  const problems = [];
+  for (const [workPath, b64] of Object.entries(RC2.draftSaves)) {
+    const backend = rc2Backend();
+    const p = await pm(backend);
+    const before = frozenDoc(workPath);
+    const listed = (await p.listDrafts(await p.evaluate())).drafts.find((d) => d.id === before.session);
+    const file = (await p.listSessions()).sessions.find((x) => x.id === before.session).files[0];
+    const s = await p.resumeSession(file);
+    const decided = s.op.items().filter((it) => it.decision).length;
+    const bytes = s.op.buildSdd().bytes;
+    const out = await p.commitSdd(s, { sddBytes: bytes, confirmedHeads: s.doc.basis.heads });
+    const after = await docAt(backend, workPath);
+    if (!sameBytes(await backend.read(out.sdd.path), Buffer.from(b64, 'base64'))) problems.push(`${workPath}: saved bytes differ from rc.2's`);
+    if (decided !== listed.decided || decided !== RC2.draftCounts[workPath].decided) problems.push(`${workPath}: ${decided} decided, rc.2 listed ${RC2.draftCounts[workPath].decided}`);
+    if (before.format !== 'sdd-work/2' || after.format !== 'sdd-work/3') problems.push(`${workPath}: format ${before.format} -> ${after.format}`);
+    if (!eq(after.acts, before.acts)) problems.push(`${workPath}: acts changed`);
+    if (after.status !== 'committed' || after.session !== before.session || !eq(after.basis, before.basis)) problems.push(`${workPath}: session ${JSON.stringify([after.status, after.session])}`);
+  }
+  return expect(problems.length === 0, problems.join('; '));
+});
+
+await test('prop-009 §4.3: an rc.2 draft continued with a new act is written as sdd-work/3 at its first write, every earlier act unchanged', async () => {
+  const backend = rc2Backend();
+  const p = await pm(backend);
+  const [workPath] = Object.entries(RC2.draftCounts).find(([, c]) => c.slots === 3 && c.undecided === 0); // D3, the rerun with carried mappings
+  const before = frozenDoc(workPath);
+  const s = await p.resumeSession((await p.listSessions()).sessions.find((x) => x.id === before.session).files[0]);
+  const unwritten = await docAt(backend, workPath);
+  s.act('reconsider', 'at:Organization/Name', T9(1));
+  await s.save();
+  const after = await docAt(backend, workPath);
+  const { drafts } = await p.listDrafts(await p.evaluate());
+  return all(
+    expect(unwritten.format === 'sdd-work/2', 'resuming alone wrote the file'),
+    expect(after.format === 'sdd-work/3' && eq(after.acts.slice(0, before.acts.length), before.acts) && eq(after.acts.at(-1), ['reconsider', 'at:Organization/Name', T9(1)]), `after ${JSON.stringify([after.format, after.acts.length])}`),
+    expect(drafts.find((d) => d.id === before.session)?.error === null, 'the converted draft is not listed'),
+  );
+});
+
+await test('W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> the SDD is W-CS6-Δ19\'s (open [Name], the other two byte-identical); the previous SDD is unchanged; sdd-work/3; the export holds the acts', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s1 = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s1);
+  const first = await p.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
+  const prevBefore = Buffer.from(await backend.read(first.sdd.path));
+  const s = await p.startSession({ input: { path: s1.doc.basis.structure.path }, previous: p.currentSdd(await p.evaluate()) });
+  const carriedFirst = s.op.items().every((it) => it.decision?.carried && it.canReconsider && !it.canDecide);
+  const rec = s.act('reconsider', 'at:Organization/Name', T9(1));
+  s.act('buildPromptSet', '');
+  const promptKeys = s.op.state.promptSets.at(-1).keys;
+  s.act('checkPaste', replyTo(s.op, [{ ...pastedMapping('at:Organization/Name'), rationale: 'Reconsidered witness mapping.' }]));
+  s.act('setName', 'Dana');
+  s.act('decide', 'at:Organization/Name', 'reject', T9(2));
+  const built = s.op.buildSdd();
+  const second = await p.commitSdd(s, { sddBytes: built.bytes, confirmedHeads: s.doc.basis.heads });
+  const sdd = JSON.parse(Buffer.from(await backend.read(second.sdd.path)).toString('utf8'));
+  const prev = JSON.parse(prevBefore.toString('utf8'));
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  const material = p.relayMaterial(s);
+  const acts = material.acts.map((a) => [a.act, a.key, a.decision ?? null, a.by, a.at]);
+  const o = await p.openSdd(second.sdd.path, await p.evaluate());
+  return all(
+    expect(carriedFirst, 'the rerun\'s items are not all carried with Reconsider only'),
+    expect(rec.ok && eq(rec.keys, ['at:Organization/Name']) && eq(promptKeys, ['at:Organization/Name']), `reconsider ${JSON.stringify(rec)}; prompt keys ${JSON.stringify(promptKeys)}`),
+    expect(eq(sdd.open, ['at:Organization/Name']) && eq(sdd.mappings, prev.mappings.filter((m) => m.key !== 'at:Organization/Name')), 'not W-CS6-Δ19\'s SDD'),
+    expect(eq(built.withdrawn, ['at:Organization/Name']), `withdrawn ${JSON.stringify(built.withdrawn)}`),
+    expect(sameBytes(await backend.read(first.sdd.path), prevBefore), 'the previous SDD changed'),
+    expect(work.format === 'sdd-work/3' && work.acts.some((a) => a[0] === 'reconsider'), `work ${work.format}`),
+    expect(material.format === 'sdd-relay-material/2' && eq(acts, [['reconsider', 'at:Organization/Name', null, '', T9(1)], ['decide', 'at:Organization/Name', 'reject', 'Dana', T9(2)]]), `acts ${JSON.stringify(material.acts)}`),
+    expect(material.replies.length === 1 && material.prompts.length === 1 && material.checkReports[0].status === 'validated', 'prompts, replies, reports'),
+    expect(o.review !== null && o.review.file.name === s.name, 'the saved SDD does not show its review'),
   );
 });
 
