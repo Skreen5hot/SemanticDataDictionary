@@ -21,6 +21,16 @@
 // reproduced byte for byte with cism2nsc's CLI at effddf0 (nsc-gen/1.2.0), and the hand-made input
 // fixtures/nsc/v041/shared-user/jira-users.json are hash-checked here and never written; the input is checked to be
 // Annex C's input but for the names. Adds the witnesses W-CS1-Δ32–Δ34, W-CS7-Δ19 and Δ20. Every earlier file is unchanged.
+// SDD-service v0.8.1 (prop-009 Draft 2, 2026-12-11): R-S35 written from the spec text. Before accept() returns an SDD
+// it checks every reference and containment of that SDD, accepted in this act or carried, whose relation is not
+// sdd:NoRelation, by R-S8's rule (is or descends from every named domain and range, by the term list's superclasses)
+// against the referentClass of the two connected types as mappings of the same SDD (a type with no mapping there is not
+// checked), and throws a Refusal E-ACC-RANGE naming the first failing key in key order, the relation, the side and the
+// type; nothing is written. Every earlier SDD goes through it and passes. Adds W-CS6-Δ16 and Δ17 (refusals: the
+// generator asserts the code, the key and the failing keys and prints the expected stderr line; they issue no file) and
+// W-CS6-Δ18 to Δ20 (decisions over a previous SDD: a type decided again with its containments rejected, a carried
+// mapping rejected, one accepted again by another person). Every earlier file is unchanged; --v7 and --v1 output is
+// unchanged (R-S35 and the new witnesses run in v0.8 mode only).
 //
 // prop-005 reference generator (spec v0.7, SDD v1.2): prop-003's generator, unchanged except (a) the R-S17 v0.7 carry
 // rule, written here again from the spec text (prop-005 section 2.1, R1-R4 and R6) without reference to src/core/carry.mjs,
@@ -49,6 +59,7 @@ const AT = '2026-10-27T18:00:00Z';
 const esc = (s) => s.replace(/~/g, '~0').replace(/\//g, '~1');
 const written = [];
 const superseded = [];
+const refused = []; // v0.8.1: refusal witnesses issue no file; their expected stderr line is listed
 function retainV7(rel, s) { // v0.8: keep a changed witness's v0.7 bytes (from git) under superseded/v7/
   if (!V8 || !rel.startsWith('fixtures/witnesses/') || rel.startsWith('fixtures/witnesses/superseded/')) return;
   let old; try { old = require('child_process').execFileSync('git', ['-C', ROOT, 'show', V7_COMMIT + ':' + rel], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return; } // new in v0.8
@@ -445,7 +456,37 @@ function carriedKeys(newInv, prevSdd) {
   return keep;
 }
 
-// ---------- C-S6 accept (R-S15, R-S17, R-S18) ----------
+// ---------- R-S35 (v0.8.1): relations hold in the SDD written ----------
+// A refusal: exit 1, nothing written, stderr one JSON line {code, key, message} (R-S23). The generator throws it from
+// accept(), so an SDD that fails R-S35 can never be written by write().
+class Refusal extends Error { constructor(code, key, message, failures) { super(`${code} ${key}: ${message}`); this.code = code; this.key = key; this.detail = message; this.failures = failures; } }
+const termName = (iri) => (byIri[iri] ? `${byIri[iri].curie} (${byIri[iri].label})` : iri);
+// Every reference and containment mapping of the SDD about to be written, accepted in this act or carried, whose relation
+// is not sdd:NoRelation, by R-S8's rule against the referentClass of the two connected types as mappings of that same
+// SDD; a connected type with no mapping in it is not checked. Returns the failures in key order (code-unit order, as
+// every other key ordering here), each naming the relation, the side and the type.
+function rs35(inv, mappings) {
+  const items = slotItems(inv);
+  const referent = Object.fromEntries(mappings.filter((m) => m.kind === 'type').map((m) => [m.key, m.referentClass]));
+  const out = [];
+  for (const m of mappings) {
+    if ((m.kind !== 'reference' && m.kind !== 'containment') || m.relation === 'sdd:NoRelation') continue;
+    const [from, to] = items[m.key].ends; // owner and target; contained type and container
+    if (!referent[from] || !referent[to]) continue;
+    const rel = byCurie[m.relation];
+    for (const [side, type, need] of [['domain', from, rel.domain || []], ['range', to, rel.range || []]]) {
+      const miss = need.filter((iri) => !descends(referent[type], iri));
+      if (!miss.length) continue;
+      out.push({ key: m.key, side, type, message: `${m.key}: the relation ${termName(byCurie[m.relation].iri)} needs its ${side} to be or descend from ${miss.map(termName).join(' and ')}, and ${type}'s referentClass in this dictionary is ${termName(byCurie[referent[type]].iri)}. Decide the relation or the type again.` });
+      break; // one failure per key: the first side that fails
+    }
+  }
+  return out.sort((a, b) => strCmp(a.key, b.key));
+}
+// Run fn, which must end in a refusal; return the refusal.
+function refusalOf(fn, label) { try { fn(); } catch (e) { if (e instanceof Refusal) return e; throw e; } throw new Error(label + ': no refusal'); }
+
+// ---------- C-S6 accept (R-S15, R-S17, R-S18; v0.8.1: R-S35) ----------
 function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous) {
   const cov = {}; // key -> {mapping, prov}
   for (const { reportS, paste, promptText } of checked) {
@@ -482,6 +523,7 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous) {
     } else if (!dec[s.key] && carry.has(s.key)) mappings.push(prev[s.key]);
     else open.push(s.key);
   }
+  if (V8) { const f = rs35(inv, mappings); if (f.length) throw new Refusal('E-ACC-RANGE', f[0].key, f[0].message, f); } // v0.8.1
   const live = new Set(sk.slots.map((s) => s.key));
   const retired = Object.values(prev).filter((m) => !live.has(m.key));
   if (nsc) {
@@ -933,5 +975,81 @@ if (V8) {
   }
 }
 
+// ===== v0.8.1 (prop-009 Draft 2): R-S35, and decisions over a previous SDD (W-CS6-Δ16–Δ20) =====
+// Every SDD above was written through accept(), so each passes R-S35 (V-S5's v0.8.1 sentence on the witness SDDs).
+if (V8) {
+  const PROCESS = 'bfo:BFO_0000015'; // process: a permitted class, not a continuant
+  const CPO = 'bfo:BFO_0000176'; // continuant part of: domain and range continuant
+  if (!permittedAs(PROCESS, 'class') || descends(PROCESS, 'http://purl.obolibrary.org/obo/BFO_0000002') || JSON.stringify(byCurie[CPO].range) !== JSON.stringify(['http://purl.obolibrary.org/obo/BFO_0000002'])) throw new Error('v0.8.1: the term list does not give the case');
+  const validMaps = JSON.parse(vP).mappings; // full/proposal-valid.txt
+  const vm = (k) => validMaps.find((m) => m.key === k);
+  const validated = (s, label) => { if (JSON.parse(s).status !== 'validated') throw new Error(label + ': ' + s); return s; };
+  const refusal = (label, key, failing, fn) => {
+    const r = refusalOf(fn, label); refused.push([label, r]);
+    if (r.code !== 'E-ACC-RANGE' || r.key !== key || r.failures.map((f) => f.key).join() !== failing.join()) throw new Error(label + ': ' + JSON.stringify({ code: r.code, key: r.key, failures: r.failures }));
+    if (!r.detail.includes(CPO) || !r.detail.includes('range') || !r.detail.includes('ot:Server')) throw new Error(label + ': the message does not name the relation, the side and the type: ' + r.detail);
+    return r;
+  };
+  const allFull = fsk.slots.map((s) => s.key);
+
+  // W-CS6-Δ16: decisions across batches. Batch 1 of full/prompt-1-of-2.txt with Server a process (Blade Server's
+  // containment sdd:NoRelation, so batch 1 validates alone) and the W-CS4-Δ16 batch-2 pair; every slot accepted.
+  if (b2.prompts.length !== 2) throw new Error('W-CS6-Δ16: the 69000-byte prompt set is not two batches');
+  const b1keys = promptSlots(b2.prompts[0]).map((s) => s.key);
+  if (!b1keys.includes('ot:Server') || !b1keys.includes('ct:ot:Blade Server') || b1keys.includes('ct:ot:Hard Drive')) throw new Error('W-CS6-Δ16: batch 1 ' + b1keys);
+  const p16 = { skeletonSha256: h(fskS), batch: '1/2', mappings: validMaps.filter((m) => b1keys.includes(m.key)).map((m) => (m.key === 'ot:Server' ? Object.assign({}, m, { referentClass: PROCESS }) : m.key === 'ct:ot:Blade Server' ? Object.assign({}, m, { relation: 'sdd:NoRelation' }) : m)) };
+  if (p16.mappings.length !== b1keys.length) throw new Error('W-CS6-Δ16: batch 1 coverage');
+  const p16P = write(W + 'full/proposal-batch1-process.txt', paste(p16, false));
+  const r16 = write(W + 'full/check-report-batch1-process.jsonld', validated(reportOf(fskS, b2.prompts[0], p16P, check(b2.prompts[0], p16P)), 'W-CS6-Δ16 batch 1'));
+  const r16b = validated(read(W + 'full/check-report-batch2.jsonld'), 'W-CS6-Δ16 batch 2');
+  if (!JSON.parse(r16b).warnings.some((w) => w.code === 'W-CHK-RANGE-UNRESOLVED' && w.key === 'ct:ot:Hard Drive')) throw new Error('W-CS6-Δ16: batch 2 does not warn on ct:ot:Hard Drive');
+  refusal('W-CS6-Δ16', 'ct:ot:Hard Drive', ['ct:ot:Hard Drive'], () => accept(fsk, fskS, finv, finvS, fB, DEC(allFull), [{ reportS: r16, paste: p16P, promptText: b2.prompts[0] }, { reportS: r16b, paste: uP, promptText: b2.prompts[1] }]));
+
+  // W-CS6-Δ17: Server decided again over full/sdd.jsonld; both containments of Server are carried (R-S17) and fail.
+  const prevFull = JSON.parse(sddFull);
+  const carried17 = carriedKeys(finv, prevFull);
+  if (!carried17.has('ct:ot:Blade Server') || !carried17.has('ct:ot:Hard Drive') || carried17.size !== allFull.length) throw new Error('W-CS6-Δ17: carry');
+  const ps17 = promptSet(fsk, fskS, finv, 200000, ['ot:Server']);
+  if (ps17.prompts.length !== 1) throw new Error('W-CS6-Δ17: prompt set');
+  const pr17 = write(W + 'full/prompt-server.txt', ps17.prompts[0]);
+  const srv = Object.assign({}, vm('ot:Server'), { referentClass: PROCESS });
+  const p17P = write(W + 'full/proposal-server-process.txt', paste({ skeletonSha256: h(fskS), batch: '1/1', mappings: [srv] }, false));
+  const r17 = write(W + 'full/check-report-server-process.jsonld', validated(reportOf(fskS, pr17, p17P, check(pr17, p17P)), 'W-CS6-Δ17'));
+  refusal('W-CS6-Δ17', 'ct:ot:Blade Server', ['ct:ot:Blade Server', 'ct:ot:Hard Drive'], () => accept(fsk, fskS, finv, finvS, fB, DEC(['ot:Server']), [{ reportS: r17, paste: p17P, promptText: pr17 }], sddFull));
+
+  // W-CS6-Δ18: as Δ17, with both containments in the reply (sdd:NoRelation) and rejected.
+  const k18 = ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'];
+  const ps18 = promptSet(fsk, fskS, finv, 200000, k18);
+  if (ps18.prompts.length !== 1) throw new Error('W-CS6-Δ18: prompt set');
+  const pr18 = write(W + 'full/prompt-server-ct.txt', ps18.prompts[0]);
+  const m18 = promptSlots(pr18).map((s) => (s.key === 'ot:Server' ? srv : Object.assign({}, vm(s.key), { relation: 'sdd:NoRelation' })));
+  const p18P = write(W + 'full/proposal-server-ct.txt', paste({ skeletonSha256: h(fskS), batch: '1/1', mappings: m18 }, false));
+  const r18 = write(W + 'full/check-report-server-ct.jsonld', validated(reportOf(fskS, pr18, p18P, check(pr18, p18P)), 'W-CS6-Δ18'));
+  const sdd18 = write(W + 'full/sdd-server-reconsidered.jsonld', accept(fsk, fskS, finv, finvS, fB, DEC(k18, ['ct:ot:Blade Server', 'ct:ot:Hard Drive']), [{ reportS: r18, paste: p18P, promptText: pr18 }], sddFull));
+  { const d = JSON.parse(sdd18), was = Object.fromEntries(prevFull.mappings.map((m) => [m.key, m]));
+    const s = d.mappings.find((m) => m.key === 'ot:Server');
+    if (JSON.stringify(d.open) !== JSON.stringify(['ct:ot:Blade Server', 'ct:ot:Hard Drive']) || d.mappings.length !== prevFull.mappings.length - 2 || s.referentClass !== PROCESS || s.provenance.checkReportSha256 !== h(r18) || d.retired.length) throw new Error('W-CS6-Δ18: ' + sdd18.slice(0, 400));
+    for (const m of d.mappings) if (m.key !== 'ot:Server' && ser(m) !== ser(was[m.key])) throw new Error('W-CS6-Δ18: not byte-identical: ' + m.key); }
+
+  // W-CS6-Δ19: Name rejected over minimal/sdd.jsonld; W-CS4-N's report and paste.
+  const sdd19 = write(W + 'minimal/sdd-withdrawn.jsonld', accept(sk, skS, inv, invS, fxB, DEC(['at:Organization/Name'], ['at:Organization/Name']), [{ reportS: rep1, paste: good, promptText: pr1 }], sdd1));
+  { const d = JSON.parse(sdd19), was = JSON.parse(sdd1).mappings;
+    if (JSON.stringify(d.open) !== JSON.stringify(['at:Organization/Name']) || d.mappings.map((m) => ser(m)).join() !== was.filter((m) => m.key !== 'at:Organization/Name').map((m) => ser(m)).join() || d.retired.length) throw new Error('W-CS6-Δ19: ' + sdd19); }
+
+  // W-CS6-Δ20: Name accepted again, by Dana, over minimal/sdd.jsonld.
+  const ps20 = promptSet(sk, skS, inv, 200000, ['at:Organization/Name']);
+  if (ps20.prompts.length !== 1) throw new Error('W-CS6-Δ20: prompt set');
+  const pr20 = write(W + 'minimal/prompt-name.txt', ps20.prompts[0]);
+  const nameMap = extract(good).mappings.find((m) => m.key === 'at:Organization/Name'); // minimal/proposal-pasted.txt
+  const p20P = write(W + 'minimal/proposal-name.txt', paste({ skeletonSha256: h(skS), batch: '1/1', mappings: [Object.assign({}, nameMap, { rationale: 'Reconsidered witness mapping.' })] }, false));
+  const r20 = write(W + 'minimal/check-report-name.jsonld', validated(reportOf(skS, pr20, p20P, check(pr20, p20P)), 'W-CS6-Δ20'));
+  const sdd20 = write(W + 'minimal/sdd-name-reaccepted.jsonld', accept(sk, skS, inv, invS, fxB, { by: 'Dana', decisions: [{ key: 'at:Organization/Name', decision: 'accept' }], nullEquivalents: {} }, [{ reportS: r20, paste: p20P, promptText: pr20 }], sdd1));
+  { const d = JSON.parse(sdd20), was = Object.fromEntries(JSON.parse(sdd1).mappings.map((m) => [m.key, m]));
+    const n = d.mappings.find((m) => m.key === 'at:Organization/Name');
+    if (d.open.length || d.mappings.length !== 3 || n.acceptance.by !== 'Dana' || n.acceptance.at !== AT || n.provenance.checkReportSha256 !== h(r20) || n.rationale !== 'Reconsidered witness mapping.') throw new Error('W-CS6-Δ20: ' + sdd20);
+    for (const m of d.mappings) if (m.key !== 'at:Organization/Name' && ser(m) !== ser(was[m.key])) throw new Error('W-CS6-Δ20: not byte-identical: ' + m.key); }
+}
+
 for (const [r, hh, n] of written) console.log(r.replace(W, '').padEnd(46), hh.slice(0, 8), n);
 for (const [r, hh, n] of superseded) console.log('retained', r.replace(W, '').padEnd(37), hh.slice(0, 8), n);
+for (const [label, r] of refused) console.log('refused', label.padEnd(38), JSON.stringify({ code: r.code, key: r.key, message: r.detail }));
