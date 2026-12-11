@@ -24,7 +24,7 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 | Earlier candidate | `v2.0.0-rc.1` (`4e8245a`) | Kept, unchanged (asset sha256 `fc5a0009…12317f`). Reads v0.4.1's multi-line entries as ignored extensions |
 | `main` | the release candidate, plus documentation | The online page serves `main`, so it shows v2.0 |
 
-prop-007 steps N-1 to N-4 are done and merged. **N-5, the enterprise pilot, is prepared and not started.**
+prop-007 steps N-1 to N-4 are done and merged. **N-5, the pilot, was run on 2026-12-11** ([`PILOT-RESULT.md`](PILOT-RESULT.md)): the technical path worked first time; the review found that attributes are not classified by what they are about (prop-008). **The registrar's decision (2026-12-11): fix, then release** (step 4): `v2.0.0-rc.3`, then v2.0.0 with its [known limitations](KNOWN-LIMITATIONS-v2.0.md). **rc.3's scope (registrar, 2026-12-11):** the template's "the Assets record" becomes "the source record", with the affected witnesses re-issued through the generator and judge, and reference verification; nothing else. Then a short re-check by the partner on the same contract, which also covers entering review decisions, saving and reopening. The Agent warning stays separate, for its own review, and rc.3 does not approve prop-008's implementation.
 
 **R-S30 amended, merged at `16f81de`** (2026-12-10, registrar-approved at `16c0be1`): a multi-line entry may name its
 attribute (ADR-011, agreed with NSC-GEN for its v0.4.1), and a slot's sum stays at most 2^53 − 1. Context `sdd-v2`
@@ -44,11 +44,11 @@ sent.
 3. **Run the pilot (N-5)** as one sitting by [`PILOT-SESSION.md`](PILOT-SESSION.md), on the saved rc.2 asset (2026-12-11; it supersedes
    [`PILOT-PLAN-v2.md`](PILOT-PLAN-v2.md)). The partner organization makes one contract with NSC-GEN v0.4.1, makes one pass with its approved LLM,
    and has a domain expert review a sample. Its [return form](PILOT-RETURN-FORM.md) comes back to the registrar. The
-   rerun cases are covered by the witnesses, not the pilot.
+   rerun cases are covered by the witnesses, not the pilot. *Done 2026-12-11:* [`PILOT-RESULT.md`](PILOT-RESULT.md).
 4. **On the pilot's outcome** (the registrar decides):
    - *Release v2.0:* record the acceptance (specs' status lines, ADR-011, register), tag `v2.0.0` with its HTML asset
      and sha256, update the README's status, and tell EPS and the other teams by message.
-   - *Fix, then release:* fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.3`
+   - *Fix, then release* (**chosen, 2026-12-11**): fix only demonstrated defects, through the usual builder and judge split; tag `v2.0.0-rc.3`
      after the reference runs pass; re-check it on the real contract.
    - *Stop and reassess:* a scope decision for the registrar.
 5. **After v2.0:** the backlog below, in the order the registrar sets.
