@@ -615,3 +615,116 @@ cross-document citations, recorded identically in both tables; 6 mirrored seam r
 tools/witness-check.mjs` → `ok: 214 witness files, 4633 embedded digests; all name current governed files (or, for NSC
 contractSha256, recompute) and agree with each other; 25 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
 before).
+
+## 15. Generator run on the registrar's review of `758f7cb` (2026-12-12)
+
+Written by Claude (an agent, the SDD project's independent witness generator, at the direction of Aaron Damiano,
+registrar), on branch `p8-gen3` from `6b63cc3`, from the specification text only: the status line's and the rules' notes
+dated "(2026-12-12, on the registrar's review of `758f7cb`.)" (R-S17, R-S18, R-S35, V-S5), §11 *Prop-008 M3 acceptance
+review* and *Pending issue at M2*, the witnesses W-CS6-Δ69–Δ77 and the restated W-CS6-Δ65, Δ66 and W-CS7-Δ9, and the
+issued fixtures they name. Nothing under `src/`, `site/`, `harness/`, `tools/run-witnesses.mjs`, `tools/lib/` or
+`tools/oracle/` was read, and `src/cli/sdd.mjs` was not run.
+
+**What changed in the generator.**
+- *R-S17's source-format detail.* Before, C-S6's E-USAGE details were this generator's own `the previous SDD was made from
+  another source format` and `the known SDD was made from another source format` (§14, reading 2), and C-S7's the first
+  of these; neither named a format. Now all three give R-S17's fixed text, `the {which} SDD was made from another source
+  format ({sddFormat}); this input is {inputFormat}`: at C-S6 `{which}` is `previous` for `--previous` and `known` for
+  `--known`, checked in that order, and `{inputFormat}` the Skeleton's `source.format` (R-S34 has already made it the
+  inventory's); at C-S7 `{which}` is `previous` and `{inputFormat}` the format the inventory was read as. The order of
+  C-S6's checks is unchanged (malformed inputs, R-S18's refusals and the known binding, then the format).
+- *R-S35's side for a reference or containment.* No change. `rs35` already named the first failure that is not an Agent
+  case in domain-then-range order (§14, reading 3), which is the rule now stated: the domain when it fails by an error,
+  else the range when it does, never a side whose failures are all Agent cases, and no refusal when every failure is an
+  Agent case. A comment now says so. Three mutants were run and discarded: naming the range first for references and
+  containments fails W-CS6-Δ69 (a) (the message names `ot:Organization`); naming the first failure, Agent cases included,
+  fails W-CS6-Δ72 (the message names `ot:Hardware`); the old format detail fails W-CS6-Δ65.
+- *No issued file changes bytes.* After the run, `git status` lists no changed file under `fixtures/`, only the four new
+  ones; two runs give the same files, log and manifest.
+
+**Files issued** (`fixtures/witnesses/full/`, Ver `1.0`, registry rows added; "Cited by" from `registry-check --write`;
+§11's paragraph that listed them as pending now says they are issued):
+
+| File | sha256 | Bytes | Witness |
+|---|---|---|---|
+| `proposal-person-sides.txt` | `5ecd16635cffe5bccb6de3ff5be19698a4f8adbe7153004226cca477c1fb9e6b` | 704 | W-CS6-Δ69, Δ72, Δ74 |
+| `check-report-person-sides.jsonld` | `4c18b4f70cc2264ff26835eea351f1f32cd7f73c83261900827726b06b38dc33` | 1,657 | W-CS6-Δ69, Δ72, Δ74 |
+| `proposal-server-sides.txt` | `c7e919bdc2a7379c13ded590a005f7fc9928a2168bc9063fc3a51b84c1ff3af9` | 579 | W-CS6-Δ71, Δ73 |
+| `check-report-server-sides.jsonld` | `557b412f9f7f51d5f504f7c9a4b839eec7e317787a4069a4f5b476924c9c20f1` | 1,206 | W-CS6-Δ71, Δ73 |
+
+**Asserted, as the witnesses state.**
+- *The pastes:* `skeletonSha256` the full skeleton's, `batch` `"1/1"`, `things` `[]`, every `rationale` `Witness
+  mapping.`, the mappings in the stated order with the stated members; the top-level and type-mapping member order equal
+  `full/proposal-server-known.txt`'s, and each file is its parse re-serialised (two-space JSON, one final LF). The term
+  list gives each relation's stated domain and range (precedes: occurrent, occurrent; sends: Agent, none; has interest in:
+  Agent, process; is interest of: process, Agent; has participant: process, none).
+- *The checks:* each `validated`, `errors` `[]`, `previousSddSha256` the sha256 of `full/sdd.jsonld`; `warnings` exactly
+  W-CHK-RANGE-UNRESOLVED on Department, W-CHK-RANGE-AGENT on Manager (its `message` compared whole), W-CHK-RANGE-UNRESOLVED
+  on Owner (person-sides), and W-CHK-RANGE-UNRESOLVED on Blade Server, then Hard Drive (server-sides).
+- *The refusals* (exit 1, E-ACC-RANGE, the stated key, the `message` compared exactly; recorded in the manifest's
+  `refused`): W-CS6-Δ69 (a) Department, the domain, `ot:Person`; (b) on reply b, `ot:Person` accepted: Manager, the domain,
+  `ot:Person` with `bfo:BFO_0000015 (process)`; W-CS6-Δ70 (W-CS6-Δ17's command) Blade Server, the range, `ot:Server`;
+  W-CS6-Δ71 Hard Drive, the domain, `ot:Hard Drive`; W-CS6-Δ72 Owner, the range, `ot:Person`; W-CS6-Δ73 Blade Server, the
+  domain, `ot:Blade Server`. The generator's own R-S8 gives each side as the text states it (domain/range: error/error,
+  error/error, pass/error, error/pass, Agent/error, error/Agent; W-CS6-Δ74's sends on Person: Agent/pass).
+- *The controls:* each reject control (W-CS6-Δ69 (a), Δ71, Δ72, Δ73) writes exactly `full/sdd.jsonld` without that key's
+  mapping and with `open` that key (compared as a whole file, which is stronger than the text's list); W-CS6-Δ69 (b)'s
+  control (Person and Manager accepted) gives Person's `referentClass` process and Manager's `relation` precedes, both
+  with reply b's provenance and this act's acceptance, the thing `ot:Person` of class process with reply b's rationale and
+  provenance, every other mapping and thing byte-identical, `open`, `retired` and `retiredThings` empty; W-CS6-Δ70's
+  control gives `full/sdd-server-reconsidered.jsonld` byte for byte. W-CS6-Δ74 writes: Manager `relation` sends,
+  person-sides' provenance, this act's acceptance; every other mapping, `things`, `open`, `retired` and `retiredThings`
+  byte-identical to `full/sdd.jsonld`'s.
+- *The source format:* W-CS6-Δ65's second command and W-CS6-Δ66 give `the previous SDD was made from another source format
+  (nsc/1.0); this input is jira-assets-import/2021_09_15`; W-CS6-Δ75 `the known SDD …` and (b) the `previous` text;
+  W-CS7-Δ9 `the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0`.
+  W-CS6-Δ76 E-ACC-MISMATCH. W-CS6-Δ77 (a) `confirmations must be an array`, (b) `the previous SDD has sddVersion 3; this
+  release reads only sddVersion 4`; its control is W-CS6-Δ65's first command (E-ACC-MISMATCH). Controls: W-CS6-Δ66's and
+  W-CS6-Δ75's give `minimal/sdd.jsonld` byte for byte, W-CS6-Δ76's `minimal/sdd-v2.jsonld`.
+
+**G4 (`props.cjs`).** The rule needed a draw G4 did not make: G4 runs without a previous SDD, so a reference or
+containment C-S6 refuses with E-ACC-RANGE was almost never reached (one in §14's run). `props.cjs` adds `sides` (R-S35's
+side, judged per side with its own R-S8 and Agent rule) and `g4Sides`: a reply to `full/prompt-person.txt` or
+`full/prompt-server-ct.txt` whose one type names its own known key (known class) or a new thing of a drawn class that is
+not information content (half of them material entities, so Agent cases arise), whose references and containments carry
+drawn relations (a third naming Agent; a reference from the type to itself drawn mostly from the pair's groups), and
+decisions accepting a drawn subset; the oracle computes the outcome over the SDD as written (every reference and
+containment of `full/sdd.jsonld`, accepted or carried). The runner requires C-S4 to refuse exactly the self-reference the
+oracle judges an error, and otherwise C-S6 to refuse with exactly the oracle's key and message, or to write when the
+oracle expects no refusal. Own seeds (from 20961212), so every other draw and count is unchanged. Run: 400 replies, 23
+refused by C-S4 as expected, 271 E-ACC-RANGE refusals and 106 SDDs written, all as the oracle says. By the first refused
+key's sides: error/error, the domain 118 (and 18 more on a reference from a type to itself); pass/error, the range 51;
+Agent/error, the range 30; error/pass, the domain 29 (and 1 to itself); error/Agent, the domain 24; written with Agent
+cases only 39, with none 67.
+
+**Counts.** `node review/proposals/prop-008/aids/gen.cjs .` → **248 files written** (244 + the 4 new), 82 retained under
+`superseded/v8/` (unchanged), **61 refusals** (50 + W-CS6-Δ69's two, Δ70–Δ73, Δ75's two, Δ76 and Δ77's two; Δ65's,
+Δ66's and W-CS7-Δ9's now with their stated messages), **14 figures** (13 + G4 sides), none differing from the text. G4's
+own figure is §14's, unchanged.
+
+**Validation.** `python -I review/proposals/prop-008/aids/validate.py` → `ok`: check-report-v4 **41** (was 39),
+inventory-v2 31, prompt-set-v3 2, proposal-v3 **39** (was 37; and the 2 fenced pastes, not one JSON value),
+rerun-plan-v2 19, sdd-v4 47, skeleton-v3 11; 47 of 47 SDD v4 files as expected against `shapes/sdd-v4.shacl.ttl`.
+
+**Readings taken (narrowest; recorded, not changed in the text).**
+1. **`{inputFormat}` at C-S6** is read from the Skeleton, as R-S17 says; R-S34 refuses a skeleton whose format differs from
+   the inventory's before, so the inventory's would give the same text.
+2. **W-CS6-Δ77 (b)'s SDD** fails two of R-S24's checks (`sddVersion` 3 and the context `sdd-v2.jsonld`); the generator
+   reads the version first, as for W-CS6-Δ34 on `superseded/v8/minimal/sdd.jsonld`, which gives the stated detail.
+3. **The reject controls** are compared as whole files (the text lists `mappings`, `open`, `things`, `retired` and
+   `retiredThings`; `source`, `environment` and `absenceKinds` are also unchanged).
+4. **§11's paragraph** listing the four files is changed from "pending issue … no hash is given until then" to "issued";
+   the status line and §11 *Prop-008 M3 acceptance review* item 1, which also say "pending issue", are the spec
+   delegate's record and are left for the delegate.
+5. **G4 sides** pins R-S35's side for single acts over `full/sdd.jsonld`; V-S5's sequences are the product's property test.
+
+No discrepancy: every outcome W-CS6-Δ69–Δ77 states, and the restated W-CS6-Δ65, Δ66 and W-CS7-Δ9, is what the generator
+computes. Nothing in the specification could not be followed.
+
+**Checks** (after the registry rows): `node tools/registry-check.mjs --write`, then `node tools/registry-check.mjs` →
+`ok: 513 registry rows recompute (current and superseded), the term-list hash matches, all 511 governed files are listed,
+every cited prefix resolves, every "Cited by" cell matches the rule`; `node tools/citations.mjs` → `ok: 230
+cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`; `node
+tools/witness-check.mjs` → `ok: 218 witness files, 4645 embedded digests; all name current governed files (or, for NSC
+contractSha256, recompute) and agree with each other; 25 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
+before). The judge's check of these files is not the generator's and was not run here.

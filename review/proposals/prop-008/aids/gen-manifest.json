@@ -1006,6 +1006,26 @@
       "bytes": 956
     },
     {
+      "file": "fixtures/witnesses/full/proposal-person-sides.txt",
+      "sha256": "5ecd16635cffe5bccb6de3ff5be19698a4f8adbe7153004226cca477c1fb9e6b",
+      "bytes": 704
+    },
+    {
+      "file": "fixtures/witnesses/full/check-report-person-sides.jsonld",
+      "sha256": "4c18b4f70cc2264ff26835eea351f1f32cd7f73c83261900827726b06b38dc33",
+      "bytes": 1657
+    },
+    {
+      "file": "fixtures/witnesses/full/proposal-server-sides.txt",
+      "sha256": "c7e919bdc2a7379c13ded590a005f7fc9928a2168bc9063fc3a51b84c1ff3af9",
+      "bytes": 579
+    },
+    {
+      "file": "fixtures/witnesses/full/check-report-server-sides.jsonld",
+      "sha256": "557b412f9f7f51d5f504f7c9a4b839eec7e317787a4069a4f5b476924c9c20f1",
+      "bytes": 1206
+    },
+    {
       "file": "fixtures/witnesses/full/proposal-things.txt",
       "sha256": "c76301c8dd9dff4ee16c15388c86f8814bc477d9d32ffa6eaf0c8d01e57b826c",
       "bytes": 11120
@@ -1797,6 +1817,42 @@
       "message": "--max-lines x is not a positive integer"
     },
     {
+      "witness": "W-CS6-Δ69 (a)",
+      "code": "E-ACC-RANGE",
+      "key": "at:Person/Department",
+      "message": "The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again."
+    },
+    {
+      "witness": "W-CS6-Δ69 (b)",
+      "code": "E-ACC-RANGE",
+      "key": "at:Person/Manager",
+      "message": "The domain of cco:ont00001798 (is supervised by) does not admit ot:Person, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."
+    },
+    {
+      "witness": "W-CS6-Δ70",
+      "code": "E-ACC-RANGE",
+      "key": "ct:ot:Blade Server",
+      "message": "The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."
+    },
+    {
+      "witness": "W-CS6-Δ71",
+      "code": "E-ACC-RANGE",
+      "key": "ct:ot:Hard Drive",
+      "message": "The domain of bfo:BFO_0000057 (has participant) does not admit ot:Hard Drive, whose referentClass is cco:ont00000117 (Information Processing Artifact) in this SDD. Decide the relation or the type again."
+    },
+    {
+      "witness": "W-CS6-Δ72",
+      "code": "E-ACC-RANGE",
+      "key": "at:Hardware/Owner",
+      "message": "The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again."
+    },
+    {
+      "witness": "W-CS6-Δ73",
+      "code": "E-ACC-RANGE",
+      "key": "ct:ot:Blade Server",
+      "message": "The domain of cco:ont00001866 (is interest of) does not admit ot:Blade Server, whose referentClass is cco:ont00000420 (Computer) in this SDD. Decide the relation or the type again."
+    },
+    {
       "witness": "W-CS6-Δ33",
       "code": "E-ACC-THING-ACT",
       "key": "th:at:Hardware/Purchase Cost",
@@ -1866,13 +1922,43 @@
       "witness": "W-CS6-Δ65 (--known minimal/sdd.jsonld)",
       "code": "E-USAGE",
       "key": null,
-      "message": "the previous SDD was made from another source format"
+      "message": "the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"
     },
     {
       "witness": "W-CS6-Δ66",
       "code": "E-USAGE",
       "key": null,
-      "message": "the previous SDD was made from another source format"
+      "message": "the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"
+    },
+    {
+      "witness": "W-CS6-Δ75",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the known SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"
+    },
+    {
+      "witness": "W-CS6-Δ75 (b)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"
+    },
+    {
+      "witness": "W-CS6-Δ76",
+      "code": "E-ACC-MISMATCH",
+      "key": null,
+      "message": "The report was checked against the things of another previous SDD."
+    },
+    {
+      "witness": "W-CS6-Δ77 (a)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations must be an array"
+    },
+    {
+      "witness": "W-CS6-Δ77 (b)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the previous SDD has sddVersion 3; this release reads only sddVersion 4"
     },
     {
       "witness": "W-CS7-Δ4",
@@ -1902,7 +1988,7 @@
       "witness": "W-CS7-Δ9",
       "code": "E-USAGE",
       "key": null,
-      "message": "the previous SDD was made from another source format"
+      "message": "the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0"
     },
     {
       "witness": "W-CS6-Δ1",
@@ -2000,6 +2086,11 @@
       "label": "G4 (seeds from 20261212): replies, mutations, accepts",
       "stated": null,
       "computed": "{\"replies\":540,\"mutations\":2962,\"accepts\":789,\"refused\":{\"merge E-ACC-RELATION\":62,\"drawn E-ACC-THING-ACT\":162,\"drawn E-USAGE\":29,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":7,\"merge E-ACC-RANGE\":1},\"written\":523,\"reversed\":164,\"confirmed\":503,\"confirmedApart\":473,\"mergeSplit\":69,\"mergeSplitNoPair\":171,\"referentClaims\":120}"
+    },
+    {
+      "label": "G4 sides (seeds from 20961212): R-S35's side for references and containments",
+      "stated": null,
+      "computed": "{\"replies\":400,\"cs4Rejected\":23,\"refused\":271,\"written\":106,\"categories\":{\"error/error: domain\":118,\"agent/error: range\":30,\"error/error (a type to itself): domain\":18,\"pass/error: range\":51,\"agent only: written\":39,\"error/pass: domain\":29,\"error/pass (a type to itself): domain\":1,\"pass: written\":67,\"error/agent: domain\":24}}"
     }
   ]
 }

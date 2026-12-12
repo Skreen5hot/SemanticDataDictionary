@@ -27,6 +27,9 @@
 // Revised 2026-12-12 on the registrar's review of M3 (spec at de7ad99): R-S17/R-S40 retired history kept in every act
 // (before, the previous SDD's retired entries were dropped), R-S18's refusal order (the source format after the known
 // binding; --known's format checked), R-S39's confirmation details, R-S35's messages; W-CS4-Δ42, Δ43, W-CS6-Δ61–Δ68.
+// Revised 2026-12-12 on the registrar's review of 758f7cb (spec at 6b63cc3): R-S17's fixed source-format detail (C-S6's
+// --previous and --known, C-S7); R-S35's side for a reference or containment checked (rs35 already named it so);
+// W-CS6-Δ69–Δ77 with their controls, W-CS6-Δ65, Δ66 and W-CS7-Δ9 with their detail; G4 sides (props.cjs g4Sides).
 // Every witness file the specs name for v1.0 is issued (inputs and expected outputs). For each witness the generator
 // asserts what the spec text states about it (codes, keys, counts, byte facts); a stated figure that the computation
 // does not give is recorded, not changed (review/proposals/prop-008/M2-NOTES.md). Refusal and usage witnesses issue no
@@ -667,6 +670,9 @@ function rs35(inv, mappings, things) {
     // the failures that are not Agent cases (R-S8); R-S35's message templates (v0.8.1 with labels; 2026-12-12, on the
     // registrar's review of M3, for an attribute's relation the range side, the thing, is judged first). Before, this
     // generator gave a wording of its own ("{key}: the relation ... needs its {side} to be or descend from ...").
+    // For a reference or containment (2026-12-12, on the registrar's review of 758f7cb, R-S35), real[0] is the side R-S35
+    // names: the domain when it has a failure that is not an Agent case, else the range; a side whose failures are all
+    // Agent cases is never named. This was M2-NOTES §14's reading 3, unchanged here; W-CS6-Δ69–Δ74 and G4 sides check it.
     const real = j.fails.filter((x) => { const g = anc(byCurie[x.given].iri), r = anc(x.required); return !((r.has(AGENT) && g.has(MATERIAL)) || (g.has(AGENT) && r.has(MATERIAL))); });
     const f = (m.kind === 'attribute' && real.find((x) => x.side === 'range')) || real[0];
     const rel = termName(byCurie[m.relation].iri), given = termName(byCurie[f.given].iri);
@@ -725,8 +731,12 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
   // R-S17 R5 (2026-12-12, on the registrar's review of M3, R-S18's refusal order): the source format of --previous and
   // --known is checked after R-S18's refusals (the known binding included) and before E-ACC-UNCOVERED; before, this
   // generator checked --previous's format before R-S34 and R-S18, and --known's not at all
-  if (prevO && prevO.source.format !== inv.source.format) throw new Usage('the previous SDD was made from another source format');
-  if (known && JSON.parse(known).source.format !== inv.source.format) throw new Usage('the known SDD was made from another source format');
+  // (2026-12-12, on the registrar's review of 758f7cb) R-S17's fixed detail, naming the SDD refused (previous, then
+  // known), its source.format and the input's (the Skeleton's source.format, R-S34). Before, this generator's details
+  // named neither format (M2-NOTES §14, reading 2).
+  const fmtUsage = (which, f) => new Usage(`the ${which} SDD was made from another source format (${f}); this input is ${sk.source.format}`);
+  if (prevO && prevO.source.format !== sk.source.format) throw fmtUsage('previous', prevO.source.format);
+  if (known && JSON.parse(known).source.format !== sk.source.format) throw fmtUsage('known', JSON.parse(known).source.format);
   const cov = {}; // key -> {m, prov, r}
   for (const r of reps) for (const m of r.prop.mappings) {
     const prov = { round: r.rep.round, batch: r.rep.batch, promptSha256: h(r.promptText), proposalSha256: h(r.paste), checkReportSha256: r.sha };
@@ -915,7 +925,9 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
 // ---------- C-S7 rerun (R-S17 with R8, R-S40) ----------
 function rerun(newInv, newInvS, prevSddS) {
   const prev = readSdd(prevSddS); const p = {}; for (const m of prev.mappings) p[m.key] = m.source.itemSha256;
-  if (prev.source.format !== newInv.source.format) throw new Usage('the previous SDD was made from another source format');
+  // R-S17's fixed detail (2026-12-12, on the registrar's review of 758f7cb): the input's format is the one the schema or
+  // contract given is read as (R-S25)
+  if (prev.source.format !== newInv.source.format) throw new Usage(`the previous SDD was made from another source format (${prev.source.format}); this input is ${newInv.source.format}`);
   const carry = carriedKeys(newInv, prev);
   if (newInv.source.format === NSC_FORMAT) { // R-S17, R-S31 to R-S33
     const items = slotItems(newInv); const cur = Object.fromEntries(Object.entries(items).map(([k, v]) => [k, v.sha]));
@@ -2001,6 +2013,78 @@ for (const [pf, rf, label, obj, wrong, named] of [
   const r = write(W + 'full/' + rf, reportOf(fskS, prOP, p, check(prOP, p))); const o = JSON.parse(r);
   assert(o.status === 'rejected' && o.previousSddSha256 === h(sddFull) && !o.warnings.length && JSON.stringify(o.errors) === JSON.stringify([{ code: 'E-CHK-REFERENT', key: wrong, field: 'referent', value: named, rule: 'R-S36',
     message: `${wrong} must name as referent a thing of this reply, or its own known key, that no other type names; it names ${named}.` }]), label, o.errors); }
+// W-CS6-Δ69–Δ74 (2026-12-12, on the registrar's review of 758f7cb): which side R-S35's message names for a reference or
+// containment. Each act: C-S6 on the full skeleton and inventory, --previous full/sdd.jsonld (the SDD both prompts name,
+// so it is also the known SDD), decisions by Aaron Damiano. Each refusal has the reject control: the refused key decided
+// reject gives full/sdd.jsonld without that key's mapping and with open exactly that key.
+{
+  const prPerson = read(W + 'full/prompt-person.txt'), prSct = read(W + 'full/prompt-server-ct.txt');
+  assert(promptHeader(prPerson).previous === h(sddFull) && promptHeader(prSct).previous === h(sddFull), 'W-CS6-Δ69/Δ71: the prompts name full/sdd.jsonld');
+  const PRECEDES = 'bfo:BFO_0000063', SENDS = 'cco:ont00001993', HAS_INTEREST_IN = 'cco:ont00001984', IS_INTEREST_OF = 'cco:ont00001866', HAS_PARTICIPANT = 'bfo:BFO_0000057';
+  const curies = (xs) => (xs || []).map((x) => byIri[x].curie).join();
+  assert(curies(byCurie[PRECEDES].domain) === 'bfo:BFO_0000003' && curies(byCurie[PRECEDES].range) === 'bfo:BFO_0000003' && curies(byCurie[SENDS].domain) === 'cco:ont00001017' && curies(byCurie[SENDS].range) === ''
+    && curies(byCurie[HAS_INTEREST_IN].domain) === 'cco:ont00001017' && curies(byCurie[HAS_INTEREST_IN].range) === 'bfo:BFO_0000015' && curies(byCurie[IS_INTEREST_OF].domain) === 'bfo:BFO_0000015' && curies(byCurie[IS_INTEREST_OF].range) === 'cco:ont00001017'
+    && curies(byCurie[HAS_PARTICIPANT].domain) === 'bfo:BFO_0000015' && curies(byCurie[HAS_PARTICIPANT].range) === '', 'W-CS6-Δ69–Δ73: the relations\' domains and ranges');
+  const typeMap = (key, cls) => ({ key, referent: key, recordClass: 'cco:ont00000853', referentClass: cls, rationale: 'Witness mapping.' });
+  const relMap = (key, relation) => ({ key, relation, rationale: 'Witness mapping.' });
+  const reply = (mappings) => ({ skeletonSha256: h(fskS), batch: '1/1', things: [], mappings });
+  // the layout of full/proposal-server-known.txt: the same members in the same order, two-space JSON, one final LF
+  const layoutOf = (s) => { const o = JSON.parse(s); return JSON.stringify([Object.keys(o), Object.keys(o.mappings[0])]); };
+  const unresolved = (key, value) => ['W-CHK-RANGE-UNRESOLVED', key, 'relation', value];
+  // W-CS6-Δ69 (a): the paste and its check
+  const pPS = write(W + 'full/proposal-person-sides.txt', paste(reply([typeMap('ot:Person', 'cco:ont00001262'), relMap('at:Person/Department', PRECEDES), relMap('at:Person/Manager', SENDS), relMap('at:Hardware/Owner', HAS_INTEREST_IN)]), false));
+  assert(layoutOf(pPS) === layoutOf(read(W + 'full/proposal-server-known.txt')) && pPS === JSON.stringify(JSON.parse(pPS), null, 2) + '\n', 'W-CS6-Δ69: the layout of full/proposal-server-known.txt');
+  const rPS = write(W + 'full/check-report-person-sides.jsonld', validated(reportOf(fskS, prPerson, pPS, check(prPerson, pPS)), 'W-CS6-Δ69 check'));
+  { const o = expectReport('W-CS6-Δ69 check', rPS, [], [unresolved('at:Person/Department', PRECEDES), ['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'relation', SENDS], unresolved('at:Hardware/Owner', HAS_INTEREST_IN)]);
+    assert(o.previousSddSha256 === h(sddFull) && o.warnings[1].message === 'relation cco:ont00001993 (sends) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.', 'W-CS6-Δ69 check: previousSddSha256 and the Agent message', o.warnings[1]); }
+  // W-CS6-Δ71: the paste and its check
+  const pSS = write(W + 'full/proposal-server-sides.txt', paste(reply([typeMap('ot:Server', 'cco:ont00000420'), relMap('ct:ot:Blade Server', IS_INTEREST_OF), relMap('ct:ot:Hard Drive', HAS_PARTICIPANT)]), false));
+  assert(layoutOf(pSS) === layoutOf(read(W + 'full/proposal-server-known.txt')) && pSS === JSON.stringify(JSON.parse(pSS), null, 2) + '\n', 'W-CS6-Δ71: the layout of full/proposal-server-known.txt');
+  const rSS = write(W + 'full/check-report-server-sides.jsonld', validated(reportOf(fskS, prSct, pSS, check(prSct, pSS)), 'W-CS6-Δ71 check'));
+  { const o = expectReport('W-CS6-Δ71 check', rSS, [], [unresolved('ct:ot:Blade Server', IS_INTEREST_OF), unresolved('ct:ot:Hard Drive', HAS_PARTICIPANT)]);
+    assert(o.previousSddSha256 === h(sddFull), 'W-CS6-Δ71 check: previousSddSha256'); }
+  const onPS = [{ reportS: rPS, paste: pPS, promptText: prPerson }], onSS = [{ reportS: rSS, paste: pSS, promptText: prSct }];
+  const prevF = JSON.parse(sddFull);
+  const rejectControl = (label, key, on) => { // R-S18: only decided keys change state
+    const want = ser(Object.assign({}, prevF, { mappings: prevF.mappings.filter((m) => m.key !== key), open: [key] }));
+    assert(accept(fsk, fskS, finv, finvS, fB, DEC([key], [key]), on, sddFull) === want, label + ': the reject control');
+  };
+  const sides = (label, key, on, message) => { refusal(label, 'E-ACC-RANGE', key, () => accept(fsk, fskS, finv, finvS, fB, DEC([key]), on, sddFull), message); rejectControl(label, key, on); };
+  sides('W-CS6-Δ69 (a)', 'at:Person/Department', onPS, 'The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.');
+  // W-CS6-Δ69 (b): a reference from a type to itself, on W-PRO1-Δ14's reply b (ot:Person a process)
+  { const pB = read(W + 'full/proposal-person-b.txt'), rB = read(W + 'full/check-report-person-b.jsonld'), onB = [{ reportS: rB, paste: pB, promptText: prPerson }];
+    assert(JSON.parse(rB).status === 'validated' && JSON.parse(rB).previousSddSha256 === h(sddFull) && extract(pB).things.find((t) => t.id === extract(pB).mappings.find((m) => m.key === 'ot:Person').referent).class === 'bfo:BFO_0000015', 'W-CS6-Δ69 (b): reply b');
+    refusal('W-CS6-Δ69 (b)', 'E-ACC-RANGE', 'at:Person/Manager', () => accept(fsk, fskS, finv, finvS, fB, DEC(['ot:Person']), onB, sddFull),
+      'The domain of cco:ont00001798 (is supervised by) does not admit ot:Person, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.');
+    const s = accept(fsk, fskS, finv, finvS, fB, DEC(['ot:Person', 'at:Person/Manager']), onB, sddFull); const d = sddOf(s);
+    const prov = JSON.stringify({ round: 1, batch: '1/1', promptSha256: h(prPerson), proposalSha256: h(pB), checkReportSha256: h(rB) });
+    const acc = JSON.stringify({ decision: 'accepted', by: 'Aaron Damiano', at: AT });
+    const ps = mapOf(s, 'ot:Person'), mg = mapOf(s, 'at:Person/Manager'), tp = thingOf(s, 'ot:Person');
+    const bThing = extract(pB).things.find((t) => t.id === extract(pB).mappings.find((m) => m.key === 'ot:Person').referent);
+    assert(ps.referentClass === 'bfo:BFO_0000015' && mg.relation === PRECEDES && JSON.stringify(ps.provenance) === prov && JSON.stringify(mg.provenance) === prov && JSON.stringify(ps.acceptance) === acc && JSON.stringify(mg.acceptance) === acc
+      && tp.class === 'bfo:BFO_0000015' && tp.rationale === bThing.rationale && JSON.stringify(tp.provenance) === prov && !d.open.length, 'W-CS6-Δ69 (b): control', { ps, mg, tp, open: d.open });
+    for (const m of d.mappings) if (m.key !== 'ot:Person' && m.key !== 'at:Person/Manager') assert(ser(m) === ser(prevF.mappings.find((x) => x.key === m.key)), 'W-CS6-Δ69 (b): control: not byte-identical: ' + m.key);
+    for (const t of d.things) if (t.key !== 'ot:Person') assert(ser(t) === ser(prevF.things.find((x) => x.key === t.key)), 'W-CS6-Δ69 (b): control: thing not byte-identical: ' + t.key);
+    assert(d.mappings.length === prevF.mappings.length && d.things.length === prevF.things.length && !d.retired.length && !d.retiredThings.length, 'W-CS6-Δ69 (b): control: counts'); }
+  // W-CS6-Δ70: W-CS6-Δ17's command; the range alone; control W-CS6-Δ18
+  refusal('W-CS6-Δ70', 'E-ACC-RANGE', 'ct:ot:Blade Server', () => accept(fsk, fskS, finv, finvS, fB, DEC(['ot:Server']), [{ reportS: read(W + 'full/check-report-server-process.jsonld'), paste: read(W + 'full/proposal-server-process.txt'), promptText: read(W + 'full/prompt-server.txt') }], sddFull),
+    'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.');
+  assert(accept(fsk, fskS, finv, finvS, fB, DEC(['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'], ['ct:ot:Blade Server', 'ct:ot:Hard Drive']), [{ reportS: read(W + 'full/check-report-server-ct.jsonld'), paste: read(W + 'full/proposal-server-ct.txt'), promptText: prSct }], sddFull) === read(W + 'full/sdd-server-reconsidered.jsonld'), 'W-CS6-Δ70: control (W-CS6-Δ18)');
+  sides('W-CS6-Δ71', 'ct:ot:Hard Drive', onSS, 'The domain of bfo:BFO_0000057 (has participant) does not admit ot:Hard Drive, whose referentClass is cco:ont00000117 (Information Processing Artifact) in this SDD. Decide the relation or the type again.');
+  sides('W-CS6-Δ72', 'at:Hardware/Owner', onPS, 'The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.');
+  sides('W-CS6-Δ73', 'ct:ot:Blade Server', onSS, 'The domain of cco:ont00001866 (is interest of) does not admit ot:Blade Server, whose referentClass is cco:ont00000420 (Computer) in this SDD. Decide the relation or the type again.');
+  // the Agent cases the witnesses state, by this generator's R-S8 (judge)
+  { const sideOf = (rel, d, r) => { const j = judge(rel, d, r); const agentCase = (f) => { const g = anc(byCurie[f.given].iri), q = anc(f.required); return (q.has(AGENT) && g.has(MATERIAL)) || (g.has(AGENT) && q.has(MATERIAL)); };
+      const s = (side) => { const fs_ = j.fails.filter((f) => f.side === side); return !fs_.length ? 'pass' : fs_.every(agentCase) ? 'agent' : 'error'; }; return s('domain') + '/' + s('range'); };
+    assert(sideOf(PRECEDES, 'cco:ont00001262', 'cco:ont00001180') === 'error/error' && sideOf('cco:ont00001798', 'bfo:BFO_0000015', 'bfo:BFO_0000015') === 'error/error' && sideOf('bfo:BFO_0000176', 'cco:ont00000420', 'bfo:BFO_0000015') === 'pass/error'
+      && sideOf(HAS_PARTICIPANT, 'cco:ont00000117', 'cco:ont00000420') === 'error/pass' && sideOf(HAS_INTEREST_IN, 'cco:ont00000995', 'cco:ont00001262') === 'agent/error' && sideOf(IS_INTEREST_OF, 'cco:ont00000420', 'cco:ont00000420') === 'error/agent'
+      && sideOf(SENDS, 'cco:ont00001262', 'cco:ont00001262') === 'agent/pass', 'W-CS6-Δ69–Δ74: the sides as the witnesses state them'); }
+  // W-CS6-Δ74: Agent cases only, no refusal
+  { const s = accept(fsk, fskS, finv, finvS, fB, DEC(['at:Person/Manager']), onPS, sddFull); const d = sddOf(s); const mg = mapOf(s, 'at:Person/Manager');
+    assert(mg.relation === SENDS && JSON.stringify(mg.provenance) === JSON.stringify({ round: 1, batch: '1/1', promptSha256: h(prPerson), proposalSha256: h(pPS), checkReportSha256: h(rPS) }) && JSON.stringify(mg.acceptance) === JSON.stringify({ decision: 'accepted', by: 'Aaron Damiano', at: AT }), 'W-CS6-Δ74', mg);
+    for (const m of d.mappings) if (m.key !== 'at:Person/Manager') assert(ser(m) === ser(prevF.mappings.find((x) => x.key === m.key)), 'W-CS6-Δ74: not byte-identical: ' + m.key);
+    assert(d.mappings.length === prevF.mappings.length && ser(d.things) === ser(prevF.things) && ser(d.open) === ser(prevF.open) && ser(d.retired) === ser(prevF.retired) && ser(d.retiredThings) === ser(prevF.retiredThings), 'W-CS6-Δ74: things, open, retired, retiredThings'); }
+}
 // W-CS4-Δ38: an act behind two columns
 const PD = 'at:Hardware/Purchase Date', PCo = 'at:Hardware/Purchase Cost', THPC = 'th:at:Hardware/Purchase Cost', THPD = 'th:at:Hardware/Purchase Date';
 const fThingsObj = vT((o) => { o.things.push({ id: 't11', class: 'cco:ont00001334', label: 'the purchase of the equipment', evidence: [PD, PCo], rationale: 'The purchase date and cost are facts about the act of purchasing the equipment.' }); for (const k of [PD, PCo]) Object.assign(mOf(o, k), { about: 't11', role: 'describes' }); });
@@ -2202,14 +2286,32 @@ refusal('W-CS6-Δ34', 'E-USAGE', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B
 { const nscSdd = read(W + 'nsc/sdd.jsonld');
   assert(JSON.parse(nscSdd).source.format === NSC_FORMAT && JSON.parse(repRerun).previousSddSha256 === h(sdd1) && h(nscSdd) !== h(sdd1), 'W-CS6-Δ65: the inputs');
   refusal('W-CS6-Δ65 (no --known)', 'E-ACC-MISMATCH', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC]), js3(), nscSdd));
-  refusal('W-CS6-Δ65 (--known minimal/sdd.jsonld)', 'E-USAGE', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC]), js3(), nscSdd, sdd1));
+  // (restated 2026-12-12 on the registrar's review of 758f7cb: the detail, R-S17)
+  const prevJira = 'the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15';
+  const knownJira = 'the known SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15';
+  refusal('W-CS6-Δ65 (--known minimal/sdd.jsonld)', 'E-USAGE', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC]), js3(), nscSdd, sdd1), prevJira);
   assert(JSON.parse(rep1).previousSddSha256 === null, 'W-CS6-Δ66: the report binds nothing');
-  refusal('W-CS6-Δ66', 'E-USAGE', null, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: rep1, paste: good, promptText: pr1 }], nscSdd)); }
+  const onN66 = () => [{ reportS: rep1, paste: good, promptText: pr1 }];
+  refusal('W-CS6-Δ66', 'E-USAGE', null, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3), onN66(), nscSdd), prevJira);
+  assert(accept(sk, skS, inv, invS, fxB, DEC(ALL3), onN66(), sdd1) === sdd1, 'W-CS6-Δ66: control (--previous minimal/sdd.jsonld) gives minimal/sdd.jsonld');
+  // W-CS6-Δ75 (2026-12-12, on the registrar's review of 758f7cb): the known SDD's source format alone; (b) both differ,
+  // --previous is named; control: both minimal/sdd.jsonld
+  refusal('W-CS6-Δ75', 'E-USAGE', null, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3), onN66(), sdd1, nscSdd), knownJira);
+  refusal('W-CS6-Δ75 (b)', 'E-USAGE', null, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3), onN66(), nscSdd, nscSdd), prevJira);
+  assert(accept(sk, skS, inv, invS, fxB, DEC(ALL3), onN66(), sdd1, sdd1) === sdd1, 'W-CS6-Δ75: control gives minimal/sdd.jsonld');
+  // W-CS6-Δ76: the binding before the known SDD's source format; control: --known minimal/sdd.jsonld → minimal/sdd-v2.jsonld
+  refusal('W-CS6-Δ76', 'E-ACC-MISMATCH', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC]), js3(), sdd1, nscSdd));
+  assert(accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC]), js3(), sdd1, sdd1) === sddV2, 'W-CS6-Δ76: control gives minimal/sdd-v2.jsonld');
+  // W-CS6-Δ77: malformed inputs before the binding and the source format (W-CS6-Δ65's first command, its control)
+  const v8nsc = read(W + 'superseded/v8/nsc/sdd.jsonld');
+  assert(JSON.parse(v8nsc).sddVersion === 3 && JSON.parse(v8nsc).source.format === NSC_FORMAT && h(v8nsc) !== JSON.parse(repRerun).previousSddSha256, 'W-CS6-Δ77: superseded/v8/nsc/sdd.jsonld');
+  refusal('W-CS6-Δ77 (a)', 'E-USAGE', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC], [], { confirmations: 'none' }), js3(), nscSdd), 'confirmations must be an array');
+  refusal('W-CS6-Δ77 (b)', 'E-USAGE', null, () => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC]), js3(), v8nsc), v3detail); }
 refusal('W-CS7-Δ4', 'E-USAGE', null, () => rerun(inv2, inv2S, withVersion(sdd1, 1)));
 refusal('W-CS7-Δ15', 'E-USAGE', null, () => rerun(inv2, inv2S, withCtx(sdd1, CTX1)), 'the file was made by an earlier release (context sdd-v1.jsonld); this release reads SDDs only in context sdd-v3.jsonld');
 refusal('W-CS7-Δ21', 'E-USAGE', null, () => rerun(inv2, inv2S, SDD_V8), v3detail);
 refusal('W-CS7-Δ26', 'E-USAGE', null, () => rerun(inv2, inv2S, withCtx(sdd1, CTX, true)), 'the file was made by an earlier release (context sdd-v2.jsonld); this release reads SDDs only in context sdd-v3.jsonld');
-refusal('W-CS7-Δ9', 'E-USAGE', null, () => rerun(NSCX.T.inv, NSCX.T.s, sdd1));
+refusal('W-CS7-Δ9', 'E-USAGE', null, () => rerun(NSCX.T.inv, NSCX.T.s, sdd1), 'the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0'); // restated 2026-12-12 (758f7cb)
 refusal('W-CS6-Δ1', 'E-ACC-UNVALIDATED', null, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: repBad, paste: bad, promptText: pr1 }]));
 refusal('W-CS6-Δ3', 'E-ACC-MISMATCH', null, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3), [{ reportS: rep1, paste: good + ' ', promptText: pr1 }]));
 refusal('W-CS6-Δ6', 'E-ACC-UNCOVERED', CC, () => accept(sk, skS, inv, invS, fxB, DEC([CC]), [{ reportS: read(W + 'minimal/check-report-name.jsonld'), paste: read(W + 'minimal/proposal-name.txt'), promptText: read(W + 'minimal/prompt-name.txt') }], sdd1));
@@ -2324,6 +2426,26 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     }
   }
   figure('G4 (seeds from ' + SEED + '): replies, mutations, accepts', null, JSON.stringify(tally));
+  // G4 sides (2026-12-12, on the registrar's review of 758f7cb): R-S35's side for a reference or containment, the
+  // oracle's (props.cjs g4Sides) against this file's C-S4 and C-S6, over the two prompts of W-CS6-Δ69 and Δ71 with
+  // --previous full/sdd.jsonld; own seeds, so no draw above moves
+  const st = { replies: 0, cs4Rejected: 0, refused: 0, written: 0, categories: {} };
+  for (const [i, pText] of [read(W + 'full/prompt-person.txt'), read(W + 'full/prompt-server-ct.txt')].entries()) {
+    const hd = promptHeader(pText); const prompt = { skeleton: hd.skeleton, batch: hd.batch, slots: promptSlots(pText), known: promptKnown(pText) };
+    for (let s = 0; s < 200; s++) {
+      const seed = SEED + 700000 + 1000 * i + s;
+      const g = PR.g4Sides(seed, prompt); const text = paste(g.reply, false); const res = check(pText, text); st.replies++;
+      if (g.cs4Error) { assert(res.errors.length === 1 && res.errors[0].code === 'E-CHK-RANGE' && res.errors[0].key === g.cs4Error, `G4 sides seed ${seed}: C-S4 must refuse ${g.cs4Error}`, res.errors); st.cs4Rejected++; continue; }
+      assert(!res.errors.length, `G4 sides seed ${seed}: a correct reply is rejected`, res.errors);
+      const rep = reportOf(fskS, pText, text, res);
+      let out = null, err = null;
+      try { out = accept(fsk, fskS, finv, finvS, fB, g.decisions, [{ reportS: rep, paste: text, promptText: pText }], sddFull); } catch (e) { if (!(e instanceof Refusal)) throw e; err = e; }
+      if (g.expected) { assert(err && err.code === 'E-ACC-RANGE' && err.key === g.expected.key && err.detail === g.expected.message, `G4 sides seed ${seed}: R-S35's side`, { want: g.expected, got: err && { code: err.code, key: err.key, detail: err.detail } }); st.refused++; }
+      else { assert(out !== null, `G4 sides seed ${seed}: refused ${err && err.code}`, err && err.detail); st.written++; }
+      st.categories[g.category] = (st.categories[g.category] || 0) + 1;
+    }
+  }
+  figure('G4 sides (seeds from ' + (SEED + 700000) + '): R-S35\'s side for references and containments', null, JSON.stringify(st));
 }
 
 for (const [r, hh, n] of written) console.log(r.replace(W, '').padEnd(46), hh.slice(0, 8), n);
