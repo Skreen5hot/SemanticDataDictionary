@@ -148,3 +148,74 @@ Others:
 - Project mode in a real browser (W-PRJ-Δ10 to Δ12 need a folder picker): covered over EPS's memory backend only.
 - W-PRO8-Δ5 to Δ8, Δ10, Δ11 are checked on the bundled session (`site.mjs`), not in the browser.
 - Finding 1 (`context/`) is left for the registrar.
+
+## Spec author's delegate (M4 scene restatements)
+
+Written by Claude (an agent), the specification author's delegate, at the direction of Aaron Damiano (registrar and
+product owner). Branch `p8-spec4`, worktree `p8s4`, from prop-008 at `664eeb3`. Only `spec/sdd-operator.md` and these
+notes were edited; `harness/UI-CONTRACT.md` needed no new locator. `src/`, `site/`, the independent harness,
+`tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/` and `review/proposals/prop-008/aids/` were not read. The
+CLI (`node src/cli/sdd.mjs`) was run only as a black box. Nothing was pushed or merged.
+
+The builder's readings 13 to 20 were taken as evidence. Each outcome below is restated from SDD-service v1.0's rules
+and witnesses and from SDD-operator v1.0's CV-O\* text, and each change is marked *(2026-12-12, on the builder's M4
+notes.)*.
+
+### 1. Scenes restated (old outcome → new outcome)
+
+- **W-PRO6-Δ1** (reading 13): budget 69,000 → budget 73,805. SDD W-CS3-Δ2 v1.0 gives the two batches at 69,000 + Δ_T,
+  and R-S12 gives Δ_T = 4,805. CLI check: `sdd prompt` on `full/skeleton.jsonld` and `full/inventory.jsonld` with
+  `--budget 73805` writes `prompt-1-of-2.txt` and `prompt-2-of-2.txt`, byte-identical to the issued files. With
+  `--budget 69000` it writes 9 batches.
+- **W-PRO1-Δ10** (reading 14): export `format` `sdd-relay-material/2` → `sdd-relay-material/3` (CV-O3 v1.0).
+- **W-PRJ-Δ9** (reading 14): work file `sdd-work/3` → `sdd-work/4` (CV-O4 v1.0), and the export is
+  `sdd-relay-material/3`. The builder's notes named only the export, but the scene also stated the rc.3 work format.
+- **W-PRJ-Δ8** (reading 15): an rc.2 draft resumed and saved with rc.2's bytes, becoming `sdd-work/3` → the draft is
+  listed with rc.2's counts. Opening it shows CV-O4's v1.2 text and **Discard draft**, and no control continues it.
+  Opening writes nothing. CV-O4's v0.10 sentence on continuing a `sdd-work/2` draft (prop-009 §4.3, AC5's "resumed")
+  is marked superseded in place. `review/proposals/prop-009/prop-009.md` is not mine to edit, and its §4.3 table
+  still says "Resumed: yes" for `sdd-work/2`.
+- **W-PRJ-Δ7** (reading 16): "the current engine would refuse it with E-ACC-RANGE" → the current engine makes nothing
+  from that review, because it validates none of the replies. They name no things, so proposal v3's shape check fails
+  (E-CHK-SHAPE). CLI check: the v0.8.1 `proposal-batch1-process.txt`, checked against `full/prompt-1-of-2.txt`, is
+  `rejected` with one E-CHK-SHAPE. The committed SDD still fails R-S35. A second correction to the same scene: the
+  frozen project's replies are the v0.8.1 issues of `full/proposal-batch1-process.txt` and `full/proposal-batch2.txt`.
+  Their bytes are now at `superseded/v8/full/`, and `full/` holds the v1.0 re-issues. Checked by sha256 at `0243f0b`,
+  where the scene was written.
+- **W-PRO7-Δ2** (reading 17): Build prompt was not stated, and until v1.0 every key was prompted → **Build prompt**
+  gives one E-USAGE row and no batch. CV-O3 v1.0 passes the open previous SDD to C-S3, and R-S41 refuses one from
+  another `contractId`. CLI check: `sdd prompt` on that contract's skeleton with `--previous nsc/sdd.jsonld` exits 2
+  with E-USAGE. Without `--previous` it builds one batch. The way forward: the text names no control within the
+  session, and its only route is a new session (OO-8).
+- **CV-O4, Rerun from current SDD** (reading 20): read for a version-3 SDD, the rc.3 sentence "Rerun from current
+  SDD … starts the same draft with the same text" ("Every mapping is carried …") said the opposite of v1.0. It now
+  says that over a version-3 SDD, the rerun carries nothing, just as **New SDD from this** carries nothing: every
+  item is open, no previous SDD is open, and the `earlier-release-sdd` text shows. The basis is R-S24 and prop-008
+  §3.6.
+- **Reading 19** (D5-TOOL-CHANGED on rc.2 drafts): no scene or CV-O\* text says that an rc.2 draft shows no D5.
+  N-4 ruling (4), "a draft from tool 1.2.0 shows D5", already reads the same way. No change was made.
+
+### 2. Left open for the registrar (§15, OO-3 to OO-8)
+
+- OO-3: the refused-save notice and **Go to** for a thing key.
+- OO-4: several validated replies.
+- OO-5: where reference and containment items are shown (and carried items no reply covers).
+- OO-6: the merged-away thing's block.
+- OO-7: Cancel and Escape on the Merge and Split dialogs.
+- OO-8: what the person can do after W-PRO7-Δ2's refused Build prompt. No control was invented.
+
+These were also found and not changed, because the files are outside this delegate's remit:
+
+- R-S41's `contractId` branch has no service witness. W-CS3-Δ16 covers only the other-format branch (a Jira
+  skeleton with a contract's SDD). W-PRO7-Δ2's refusal is now the only scene that reaches it. The CLI's detail for
+  it, `the previous SDD was made from another contract than this skeleton (contractId differs)`, is not in the
+  service text. The scene therefore states only the code.
+- `harness/UI-CONTRACT.md`'s "Reopened draft" row gives `Every mapping is carried. …` after New SDD from this or Rerun
+  from current SDD "on the SDD's own version". It does not exclude a version-3 SDD, which under CV-O4 v1.0 (above)
+  shows the `earlier-release-sdd` text instead. This is not a locator change, so it was left for the coordinator.
+- prop-009 §4.3 and AC5 still describe continuing an rc.2 draft. CV-O4 v1.0 supersedes them.
+
+### 3. Checks
+
+`node tools/citations.mjs`: ok, 230 cross-document citations. `node tools/registry-check.mjs`: ok, 513 rows. No new
+cross-document citation was added, so the service specification's mirrored table is unchanged.
