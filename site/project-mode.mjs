@@ -494,7 +494,15 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
         const rec = parseJson((await backend.read(`${a.path}.record.jsonld`)) ?? new Uint8Array());
         const structure = rec.ok ? (rec.value.inputs ?? []).find((i) => i.role === 'structure') : null;
         const schema = structure ? schemas.find((s) => s.path === structure.path) : null;
-        if (structure) entry.schema = { path: structure.path, version: schema?.version ?? null, newest: schema?.newest ?? null };
+        // CV-O4 (rc.3, W-PRJ-Δ14): a version of the SDD's schema is one of the same kind and name. When the SDD's own
+        // file is no longer in the project (deleted outside the page), another version of it, re-added or newer, is.
+        const kind = sdd.source?.format === NSC_FORMAT ? SOURCE_KINDS.nsc : SOURCE_KINDS.schema;
+        const ofName = schema ?? (entry.name !== null ? schemas.find((s) => s.kind === kind && s.name === entry.name) : null);
+        const newest = ofName ? schemas.find((s) => s.path === ofName.newest) : null;
+        if (structure) {
+          entry.schema = { path: structure.path, sha256: schema?.sha256 ?? sdd.source?.sha256 ?? null, version: schema?.version ?? null,
+            newest: ofName?.newest ?? null, newestSha256: newest?.sha256 ?? null };
+        }
       } catch { /* listed by its path */ }
       sdds.push(entry);
     }

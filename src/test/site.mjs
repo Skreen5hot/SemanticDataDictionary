@@ -753,6 +753,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(!refused.bytes && refused.rows.length === 1 && row.code === 'E-ACC-RANGE' && row.key === 'ct:ot:Blade Server' && row.rule === 'R-S35', `refusal ${JSON.stringify(refused)}`),
       expect(view.rows.length === 0 && view.itemRows.get('ct:ot:Blade Server')?.[0] === row, 'the refusal is not shown in the failing item'),
       expect(M.rowText(row).startsWith('E-ACC-RANGE · ct:ot:Blade Server · relation · bfo:BFO_0000176 · R-S35 — '), M.rowText(row)),
+      // rc.3 UX review: the reason is readable, each class with its term-list label (SDD R-S35).
+      expect(row.message === 'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.', row.message),
       expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
       expect(eq(v.mappings.filter((m) => m.key !== 'ot:Server'), prev.mappings.filter((m) => !keys.includes(m.key))) && keys.slice(0, 2).every((k) => v.open.includes(k)), 'not W-CS6-Δ18'),
       expect(eq(out.withdrawn, keys.slice(0, 2)), `withdrawn ${JSON.stringify(out.withdrawn)}`),
@@ -814,7 +816,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     s.checkPaste(NAME_REPLY(prompts[0]));
     const covered = s.reconsiderPending();
     return all(expect(eq(none, []) && eq(pending, [NAMEKEY]) && eq(covered, []), `${JSON.stringify([none, pending, covered])}`),
-      expect(M.RECONSIDER_NEXT_TEXT.includes('Build prompt') && M.SAVE_REFUSED_TEXT.length === 3, 'texts'));
+      expect(M.RECONSIDER_NEXT_TEXT.includes('Build prompt') && M.SAVE_REFUSED_TEXT.length === 4 && M.SAVE_REFUSED_NO_MESSAGE_TEXT.length === 3, 'texts'));
   });
   test('W-PRO1-Δ14 with the issued fixtures: the saved SDD equals full/sdd-person-two-replies.jsonld except at', () => {
     const s = fresh();

@@ -9,7 +9,7 @@
 //   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>] [--rc2-dist <dir>]
 //
 // SDD-operator v0.10 (prop-009): W-PRJ-Δ7 to Δ9 at the end; revised again on the registrar's rc.3 UX review, W-PRJ-Δ13
-// (one route to reopen an SDD) after them, and W-PRJ-Δ5 and W-PRJ-Δ6 restated (New SDD from this enabled on the SDD's
+// (one route to reopen an SDD) and W-PRJ-Δ14 (New SDD from this with no version of its schema) after them, and W-PRJ-Δ5 and W-PRJ-Δ6 restated (New SDD from this enabled on the SDD's
 // own version). W-PRJ-Δ7 and Δ8 compare with rc.2's own page on the frozen
 // projects: --rc2-dist names a built rc.2 page; by default it is built once from git tag v2.0.0-rc.2 into the temp
 // directory. A scene whose frozen project or SDD v0.8.1 fixture is not in the tree yet is reported SKIP (pending).
@@ -704,6 +704,95 @@ await scene('W-PRJ-Δ13 (rc.3 UX review, CV-O4): one route to reopen an SDD: New
     preRerun === REOPENED ? 'harness: the message already read the reopened text before Rerun from current SDD, so the message of the rerun is not observed' : true,
     b ? reopenedOk(b, 'Rerun from current SDD') : 'no draft from Rerun from current SDD',
     a && b ? eq(b, a, 'Rerun from current SDD vs New SDD from this: the same draft (title, message, items, texts and controls)') : true,
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+// W-PRJ-Δ14 (rc.3, CV-O4): New SDD from this with no version of its schema in the project. The schema's file is deleted
+// "outside the page": from a page of the same origin that is not the app (a 404 path of the test server), through OPFS,
+// with the app's page closed. Locators: the pane's `new-from` (UI contract); the row's right-click menu (UI contract);
+// the row's hover actions (spec text; the UI contract names no locator: a visible button named "New SDD from this"
+// inside the SDD's row while the pointer is on it).
+const NO_SCHEMA_TEXT = 'The schema this SDD was made from is not in this project. Add it to start a new SDD from this one.';
+/** The SDD's New SDD from this, in the pane, in the row's hover actions and in the row's menu: [enabled, title]. */
+async function newFromStates(s, sddPath) {
+  const pane = s.p.getByRole('main').getByTestId('new-from');
+  const paneState = (await pane.count()) ? [await pane.isEnabled(), await pane.getAttribute('title')] : null;
+  const row = s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`);
+  await row.hover(); await s.settle();
+  const hb = row.getByRole('button', { name: 'New SDD from this', exact: true });
+  const hoverState = (await hb.count()) && (await hb.first().isVisible()) ? [await hb.first().isEnabled(), await hb.first().getAttribute('title')] : null;
+  await row.click({ button: 'right' }); const menu = s.p.getByRole('menu'); let menuState = null;
+  if (await menu.count()) { const mi = menu.getByRole('menuitem', { name: 'New SDD from this', exact: true }); if (await mi.count()) menuState = [await mi.isEnabled(), await mi.getAttribute('title')]; await s.p.keyboard.press('Escape'); await s.settle(); }
+  await s.p.mouse.move(0, 0); await s.settle();
+  return { pane: paneState, hover: hoverState, menu: menuState };
+}
+await scene('W-PRJ-Δ14 (rc.3, CV-O4): the SDD\'s schema file deleted from source/ outside the page → New SDD from this (pane and row hover action) disabled with its exact title, starting nothing and writing nothing; Add schema again → enabled with no title, and it starts a draft on the re-added schema with every mapping carried and the reopened-draft text', async () => {
+  const c = await computer(); let s = await page(c);
+  // W-PRJ-N to its save
+  await s.openFolder(); await s.makeProject('No schema');
+  await s.addSchema(F('minimal-organization.json'));
+  const schemaPath = await s.tree.locator('[data-testid="schema"]').first().getAttribute('data-key');
+  await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
+  const sddPath = await s.waitCommitted();
+  await s.p.close();
+  // outside the page: delete the schema's file, keeping every other file
+  await c.setOffline(false); const q = await c.newPage(); await q.goto(BASE + 'judge-not-the-app'); await c.setOffline(true);
+  const removed = await q.evaluate(async (path) => {
+    let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('M3 project'); const parts = path.split('/');
+    for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x);
+    await d.removeEntry(parts.at(-1)); const left = []; for await (const [n] of d.entries()) left.push(n); return left;
+  }, schemaPath);
+  await q.close();
+  s = await page(c);
+  await s.openFolder();
+  const listed = await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).count();
+  await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click();
+  await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle();
+  const opened = await s.title();
+  const off = await newFromStates(s, sddPath);
+  // clicking it (a disabled control: forced, as a pointer would press it) starts no draft and writes nothing
+  const before = await s.snapshot();
+  const pane = s.p.getByRole('main').getByTestId('new-from');
+  if (await pane.count()) await pane.click({ force: true }).catch(() => {});
+  await s.settle(); await s.p.waitForTimeout(1000);
+  const afterClick = { title: await s.title(), drafts: await s.tree.locator('[data-testid="draft"]').count(), same: JSON.stringify(await s.snapshot()) === JSON.stringify(before) };
+  // Add schema minimal-organization.json again
+  await s.addSchema(F('minimal-organization.json'));
+  if (!/^SDD · /.test(await s.rawTitle())) { await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click(); await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle(); }
+  const on = await newFromStates(s, sddPath);
+  // (spec, restated) click it → a draft on the re-added schema, with the reopened-draft text, every item carried
+  const newSchema = (await s.tree.locator('[data-testid="schema"]').evaluateAll((els) => els.map((e) => e.dataset.key))).filter((k) => k !== schemaPath);
+  const worksBefore = new Set(await s.list('sdd/work').catch(() => []));
+  let draft = null;
+  const paneBtn = s.p.getByRole('main').getByTestId('new-from');
+  if (on.pane && on.pane[0]) {
+    await paneBtn.click();
+    await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle();
+    await s.waitSaved().catch(() => {});
+    const newWorks = (await s.list('sdd/work').catch(() => [])).filter((n) => !worksBefore.has(n));
+    const workTexts = []; for (const n of newWorks) workTexts.push(await s.readFile(`sdd/work/${n}`));
+    draft = { title: await s.rawTitle(), view: await draftView(s), works: newWorks.length,
+      onNew: workTexts.some((t) => newSchema.some((k) => t.includes(k))), onOld: workTexts.some((t) => t.includes(schemaPath)) };
+  }
+  const r = all(eq(removed.includes(schemaPath.split('/').at(-1)), false, 'harness: the schema file was deleted'),
+    eq(removed.some((n) => n.endsWith('.record.jsonld')), true, 'harness: every other file kept (the schema\'s record is still in source/)'),
+    eq(listed, 1, 'the SDD is listed'), eq(opened, 'SDD · Minimal Organization', 'the SDD opens'),
+    eq(off.pane, [false, NO_SCHEMA_TEXT], 'the pane\'s New SDD from this with no schema: disabled, with its title'),
+    eq(off.hover, [false, NO_SCHEMA_TEXT], 'the row\'s hover action New SDD from this with no schema: disabled, with its title'),
+    off.menu === null || off.menu[0] === false ? true : `the row menu's New SDD from this is enabled with no schema: ${JSON.stringify(off.menu)}`,
+    eq(afterClick, { title: 'SDD · Minimal Organization', drafts: 0, same: true }, 'clicking the disabled New SDD from this: no draft, nothing written'),
+    eq(on.pane, [true, null], 'the pane\'s New SDD from this after Add schema: enabled, with no title'),
+    // Reading (recorded): "enabled with no title" binds the pane's control (UI contract, "An SDD open"); the row's hover
+    // action is an icon control that may carry its own name as its tooltip, but never the "not in this project" text.
+    on.hover && on.hover[0] === true && (on.hover[1] === null || on.hover[1] === 'New SDD from this') ? true : `the row's hover action New SDD from this after Add schema: want enabled, with no title or only its own name, got ${JSON.stringify(on.hover)}`,
+    draft ? true : 'no draft from New SDD from this after Add schema',
+    eq(newSchema.length, 1, `harness: one re-added schema row: ${JSON.stringify(newSchema)}`),
+    draft ? eq(/^Draft · /.test(draft.title), true, `a draft opens: ${draft.title}`) : true,
+    draft ? eq(draft.view.message, REOPENED, `the draft's message (CV-O4: a copy with the SDD's own bytes counts as its own version)`) : true,
+    draft ? eq([draft.view.items.length, draft.view.items.filter((x) => x.decision !== `Accepted by ${BY}`).map((x) => x.key)], [KEYS.length, []], 'every item reads Accepted by Aaron Damiano') : true,
+    draft ? eq([draft.works >= 1, draft.onNew, draft.onOld], [true, true, false], `the draft is on the re-added schema (its work file names the re-added schema's path, not the deleted one)`) : true,
+    on.menu === null || on.menu[0] === true ? true : `the row menu's New SDD from this after Add schema: ${JSON.stringify(on.menu)}`,
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });

@@ -33,8 +33,9 @@
 //         texts after a CV-O2 act.
 //         rc.3 UX review (spec v0.10 revised again 2026-12-12): CV-O2's reconsider-next note and CV-O4's reopened-draft
 //         message are fixed texts; CV-O3's refused-save notice is grounded only when its whole text is CV-O3's template
-//         followed by its link `Go to {key}`, filled with the key and code of a problem row on the page (for "would not
-//         record", with the key of an item on the page). How many sessions showed each is in `rc3UxTexts`
+//         followed by its link `Go to {key}`, filled with the key, message and code of a problem row on the page (the
+//         message, quoted, is the row's own; a row with no message gives the `has a problem` form; for "would not
+//         record", the key of an item on the page). How many sessions showed each is in `rc3UxTexts`
 //         (`saveRefusalRowGone`: steps showing a problem notice whose row is not on the page).
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
@@ -82,6 +83,18 @@ const REOPENED = 'Every mapping is carried. To change one, press Reconsider on i
 const refusalProblem = (key, code) => `Nothing was saved. ${key} has a problem (${code}); its row is on the item.`;
 const refusalNotRecorded = (key) => `This save would not record your decisions as made, on ${key}. Nothing was saved, and your decisions are kept.`;
 const refusalLink = (key) => `Go to ${key}`;
+// Revised on the registrar's review of the save explanation: the notice gives the refusal row's own message (quoted);
+// a row with no message keeps refusalProblem's form.
+const refusalReason = (key, message, code) => `Nothing was saved. ${key}: ${message} (${code}; its row is on the item.)`;
+/** An RV-O4 row's parts: `{code} · {key} · {field} · {value} · {rule} — {message}`. */
+const rowParts = (r) => { const ps = norm(r).split(' · '); const rest = ps.slice(4).join(' · '); const i = rest.indexOf(' — '); return { code: ps[0], key: ps[1], message: i < 0 ? '' : rest.slice(i + 3).trim() }; };
+/** The notice texts (with their link) that the problem rows and items on the page ground (CV-O3). */
+const refusalWholes = (o) => {
+  const out = new Set(o.items.map((it) => refusalNotRecorded(it.key) + refusalLink(it.key)));
+  for (const r of o.allRows) { const p = rowParts(r); if (!p.key) continue; out.add((p.message ? refusalReason(p.key, p.message, p.code) : refusalProblem(p.key, p.code)) + refusalLink(p.key)); }
+  return [...out];
+};
+const flatWs = (z) => String(z).replace(/\s+/g, '');
 const FREE_PROPS = OBJECT_PROPERTIES.filter((p) => !p.domain.length && !p.range.length);
 const rowText = (e) => `${e.code} · ${e.key ?? '—'} · ${e.field ?? '—'} · ${e.value ?? '—'} · ${e.rule} — ${e.message}`;
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
@@ -357,8 +370,8 @@ async function runSession(i) {
     }
     const o = await observe(); lastObs = o;
     extras.obs = extras.obs || { itemDecisions: 0, nullEqFields: 0, textNodes: 0, steps: 0 };
-    for (const [k, v] of [['saveRefusal', o.ux.refusal], ['reconsiderNext', o.ux.reconsiderNext], ['reopened', norm(o.message) === REOPENED ? o.message : null]]) if (v != null) { extras.ux[k] = (extras.ux[k] || 0) + 1; if (k === 'saveRefusal') { const kind = /^Nothing was saved\. .+ has a problem \(/.test(norm(v)) ? 'saveRefusalProblem' : /^This save would not record your decisions as made, on /.test(norm(v)) ? 'saveRefusalNotRecorded' : 'saveRefusalOther'; extras.ux[kind] = (extras.ux[kind] || 0) + 1; extras.ux.refusalTexts[norm(v).slice(0, 160)] = 1;
-      const m = norm(v).match(/^Nothing was saved\. (.+) has a problem \(([^)]+)\); its row is on the item\./); if (m && !o.allRows.some((r) => { const [c, k2] = norm(r).split(' · '); return c === m[2] && k2 === m[1]; })) extras.ux.saveRefusalRowGone = (extras.ux.saveRefusalRowGone || 0) + 1; } }
+    for (const [k, v] of [['saveRefusal', o.ux.refusal], ['reconsiderNext', o.ux.reconsiderNext], ['reopened', norm(o.message) === REOPENED ? o.message : null]]) if (v != null) { extras.ux[k] = (extras.ux[k] || 0) + 1; if (k === 'saveRefusal') { const nv = norm(v); const kind = /^Nothing was saved\. .+ (has a problem \(|\([A-Z][A-Z0-9-]*; its row is on the item\.\))/.test(nv) ? 'saveRefusalProblem' : /^This save would not record your decisions as made, on /.test(nv) ? 'saveRefusalNotRecorded' : 'saveRefusalOther'; extras.ux[kind] = (extras.ux[kind] || 0) + 1; extras.ux.refusalTexts[nv.slice(0, 200)] = 1;
+      if (kind === 'saveRefusalProblem' && !refusalWholes(o).some((w) => flatWs(w) === flatWs(nv))) extras.ux.saveRefusalRowGone = (extras.ux.saveRefusalRowGone || 0) + 1; } }
     extras.obs.steps++; extras.obs.itemDecisions += o.items.length; extras.obs.nullEqFields += o.items.filter((x) => x.ne != null).length; extras.obs.textNodes += o.texts.length;
     // H-4: the shown batches, matched by sha prefix against every prompt the core built in this session (the page
     // re-shows a skeleton's prompt set when that schema is reopened, and keeps it when a rebuild is refused)
@@ -416,25 +429,18 @@ async function runSession(i) {
       if (ok) extras.noneAsserted = (extras.noneAsserted || 0) + 1;
       return ok;
     }
-    // rc.3 UX review (CV-O3): inside the refused-save notice, an unquoted text node is part of the whole notice, and the
-    // whole is one of CV-O3's templates followed by the link `Go to {key}`: for a problem, {key} and {code} those of a
-    // problem row on the page; for "would not record", {key} an item on the page. CV-O3 (revised on the judge's V-O3
-    // finding) promises the notice is never shown after the item's problem row has gone or for a schema no longer open,
-    // so a notice whose row or item is gone is ungrounded. Any other refusal shows the refusal's own text: classified
-    // below as before.
+    // rc.3 UX review (CV-O3, revised on the registrar's review of the save explanation): inside the refused-save notice,
+    // an unquoted text node is part of the whole notice, and the whole is one of CV-O3's templates followed by the link
+    // `Go to {key}`: for a problem, {key}, {message} and {code} those of a problem row on the page (a row with no message:
+    // the `has a problem` form); for "would not record", {key} an item on the page. CV-O3 promises the notice is never
+    // shown after the item's problem row has gone or for a schema no longer open, so a notice whose row or item is gone
+    // is ungrounded. Quoted parts (the reason) are grounded as any quoted text, in the reliance set. Any other refusal
+    // shows the refusal's own text: classified below as before.
     if (x.hostTag === 'save-refusal' && !x.quoted) {
-      const h = norm(x.hostText || ''); const flat = (z) => z.replace(/\s+/g, '');
-      const keys = new Set(o.items.map((it) => it.key));
-      for (const key of keys) {
-        const wholes = [refusalNotRecorded(key) + refusalLink(key)];
-        for (const r of o.allRows) { const [code, rowKey] = norm(r).split(' · '); if (rowKey === key) wholes.push(refusalProblem(key, code) + refusalLink(key)); }
-        // the notice's text and its link may join with or without a space in textContent: compared without whitespace
-        const hit = wholes.find((w) => flat(w) === flat(h));
-        if (hit && flat(hit).includes(flat(t))) {
-          extras.ux.groundedRefusalNodes = (extras.ux.groundedRefusalNodes || 0) + 1;
-          return true;
-        }
-      }
+      const h = norm(x.hostText || '');
+      const hit = refusalWholes(o).find((w) => flatWs(w) === flatWs(h));
+      // the notice's text and its link may join with or without a space in textContent: compared without whitespace
+      if (hit && flatWs(hit).includes(flatWs(t))) { extras.ux.groundedRefusalNodes = (extras.ux.groundedRefusalNodes || 0) + 1; return true; }
     }
     if (!x.quoted) {
       { const m = t.match(PREV_COUNTS); if (m) { const j = M.prevFile?.json; return !!j && [j.mappings, j.open, j.retired].every((l, i) => (l || []).length === Number(m[i + 1])); } }
@@ -1008,7 +1014,7 @@ function write(final) {
     environment: { ...env, finishedAt: new Date().toISOString(), runtimeSeconds: Math.round((Date.now() - t0) / 1000) },
     command: `node harness/props/v-o.mjs ${process.argv.slice(2).join(' ')}`, seedTag: TAG, nRequested: N, nCompleted: done, final,
     cli: { calls: stats.calls, ms: Math.round(stats.ms), netguardLogLines: netlog.length, netguardLog: netlog.slice(0, 20) },
-    fixedLabelsBeyondRvO1: { pageMessages: [...PAGE_MESSAGES], contractLabels: [...CONTRACT_LABELS], rvO1CountTemplates: 'checked against the previous SDD and RerunPlan list lengths (D2)', rvO4FixedMessages: RVO4_FIXED, v010: { decisionTemplates: [reconText('{name}'), carriedText('{name}')], notices: [STALE, WITHDRAWN] }, rc3UxReview: { reconsiderNext: RECONSIDER_NEXT, saveRefusal: [refusalProblem('{key}', '{code}') + ' + link ' + refusalLink('{key}'), refusalNotRecorded('{key}') + ' + link ' + refusalLink('{key}')], reopened: REOPENED }, templates: ['Batch {i} of {n}', 'Accept all {N} validated', '{8 hex} (prompt or saved-file sha256 prefix)', '{n} bytes (prompt byte count)', 'sdd-YYYYMMDDTHHMMSSZ.jsonld', 'Saved as a new download: {filename}'], staticPage: 'every text node of the page as loaded' },
+    fixedLabelsBeyondRvO1: { pageMessages: [...PAGE_MESSAGES], contractLabels: [...CONTRACT_LABELS], rvO1CountTemplates: 'checked against the previous SDD and RerunPlan list lengths (D2)', rvO4FixedMessages: RVO4_FIXED, v010: { decisionTemplates: [reconText('{name}'), carriedText('{name}')], notices: [STALE, WITHDRAWN] }, rc3UxReview: { reconsiderNext: RECONSIDER_NEXT, saveRefusal: [refusalReason('{key}', '{message}', '{code}') + ' + link ' + refusalLink('{key}'), refusalProblem('{key}', '{code}') + ' (a row with no message) + link ' + refusalLink('{key}'), refusalNotRecorded('{key}') + ' + link ' + refusalLink('{key}')], reopened: REOPENED }, templates: ['Batch {i} of {n}', 'Accept all {N} validated', '{8 hex} (prompt or saved-file sha256 prefix)', '{n} bytes (prompt byte count)', 'sdd-YYYYMMDDTHHMMSSZ.jsonld', 'Saved as a new download: {filename}'], staticPage: 'every text node of the page as loaded' },
     properties: [P1.json(), P2.json(), P3.json()],
     unknownTexts: sessions.reduce((acc, s) => { for (const [k, v] of Object.entries(s.extras?.unknownTexts || {})) acc[k] = (acc[k] || 0) + v; return acc; }, {}),
     pasteMix: sessions.reduce((acc, s) => { for (const [k, v] of Object.entries(s.extras?.pastes || {})) acc[k] = (acc[k] || 0) + v; return acc; }, {}),
