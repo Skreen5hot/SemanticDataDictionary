@@ -107,7 +107,7 @@ Others:
 1. **`context/sdd-v2.jsonld` does not name `maxLines` and `lines`**, which PromptSet v3 uses
    (`minimal/prompt-set.jsonld`, `full/prompt-set-lines.jsonld` name `sdd-v2.jsonld`); `sdd-v3.jsonld` does not name
    them either. The terms still expand by `@vocab`. The site test that every term a witness uses is in the context it
-   names fails on this one (68/69). `context/` is not mine to change; for the registrar.
+   names fails on this one (68/69). `context/` is not mine to change; for the registrar. *(Closed by the orchestrator at `664eeb3`: the context names both terms; `site.mjs` 69/69.)*
 2. **No way forward in the single-file page after W-PRO7-Δ2.** With another contract's SDD open as the previous SDD,
    **Build prompt** is refused (Reading 17) and the page offers no control to set the previous SDD aside; only a reload
    does. The spec is silent; the narrowest reading was taken.
@@ -119,7 +119,7 @@ Others:
 
 ### 4. Tests
 
-- `node src/test/site.mjs`: **68/69** (the failure is Finding 1). rc.3-encoded tests restated from the spec, each with
+- `node src/test/site.mjs`: **68/69** at the builder's handback (the failure is Finding 1; **69/69** since `664eeb3`). rc.3-encoded tests restated from the spec, each with
   a comment: contexts checked per artifact against the context it names; the prompt hash `e6a50e31`; mapping `at`s
   separately from thing `at`s (Reading 6); DATA lines counted between the DATA markers; W-PRO3-Δ3 against C-S3 with no
   previous and a v1.0 reply; W-PRO4-Δ1 on t1's block; W-PRO6-Δ1 (Reading 13); W-PRO7-Δ2 (Reading 17); the prop-009
