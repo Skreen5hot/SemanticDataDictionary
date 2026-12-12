@@ -17,6 +17,8 @@ import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'no
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { exportJudged } from './relay-material.mjs';
+import { createHash } from 'node:crypto';
+import * as NSCSPEC from '../tools/lib/nsc-spec.mjs';
 import { createServer } from 'node:http';
 import { join, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -445,6 +447,31 @@ await scene('W-PRJ-Δ4 (M3-7): with no folder access the page says so and the si
 // the SDD's own acceptance records.
 const FROZEN_RC2 = join(ROOT, 'src/test/fixtures/rc2-build-project.json');
 const FROZEN_M3 = join(ROOT, 'src/test/fixtures/m3-build-project.json');
+// Added to W-PRJ-Δ7 after the mutant runs (spec at 0243f0b): a frozen rc.2 project whose one committed review of
+// synthetic-it-assets.json (replies full/proposal-batch1-process.txt and full/proposal-batch2.txt, every item accepted)
+// fails SDD R-S35 (prop-009 §1.2 case A). Judged like the first one against rc.2's own page, with the review's prompts,
+// replies and items compared, and independently: its replies are those two files (proposalSha256), and the judge's own
+// R-S35 (tools/lib/nsc-spec.mjs, strict, ends from full/inventory.jsonld) fails it on ct:ot:Hard Drive (W-CS6-Δ16's key).
+const FROZEN_GAP = join(ROOT, 'src/test/fixtures/rc2-gap-project.json');
+function gapFixture(frozen) {
+  const out = []; const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+  const want = [sha(W('full/proposal-batch1-process.txt')), sha(W('full/proposal-batch2.txt'))].sort();
+  const ends = NSCSPEC.jiraEnds(JSON.parse(readFileSync(W('full/inventory.jsonld'), 'utf8')));
+  const sdds = committedSdds(frozen); let failing = 0;
+  for (const p of sdds) {
+    const o = JSON.parse(b64text(frozen.files[p]));
+    const got = [...new Set((o.mappings || []).map((m) => m.provenance?.proposalSha256).filter(Boolean))].sort();
+    const keys = NSCSPEC.rs35Keys(NSCSPEC.rs35Failures(o.mappings || [], (m) => ends.get(m.key) || [])).sorted;
+    if (keys.length) failing++;
+    if (JSON.stringify(got) === JSON.stringify(want)) {
+      if (!keys.includes('ct:ot:Hard Drive')) out.push(`${p}: the judge's R-S35 finds ${JSON.stringify(keys)}, want ct:ot:Hard Drive among them`);
+      if ((o.open || []).length) out.push(`${p}: open ${JSON.stringify(o.open)}, want every item accepted`);
+    }
+  }
+  if (!sdds.some((p) => JSON.stringify([...new Set((JSON.parse(b64text(frozen.files[p])).mappings || []).map((m) => m.provenance?.proposalSha256).filter(Boolean))].sort()) === JSON.stringify(want))) out.push(`no committed SDD whose replies are full/proposal-batch1-process.txt and full/proposal-batch2.txt (${sdds.length} committed)`);
+  if (!failing) out.push('no committed SDD fails R-S35 (judge)');
+  return out.length ? 'rc.2 gap project: ' + out.join(' | ') : true;
+}
 let rc2Base = null;
 async function rc2Page() {
   if (rc2Base) return rc2Base;
@@ -525,15 +552,21 @@ function reviewsShown(frozen, cap, what) {
 }
 const pendingFrozen = (id) => { if (existsSync(FROZEN_RC2)) return false; skipRec(id, 'the frozen project src/test/fixtures/rc2-build-project.json is not in this tree yet (builder, prop-009 step 1)'); return true; };
 
-await scene('W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every committed SDD shows its review as rc.2 showed it; every draft listed with rc.2\'s counts; opening writes nothing. The M3 project (sdd-work/1) still shows its review', async () => {
+await scene('W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every committed SDD shows its review as rc.2 showed it; every draft listed with rc.2\'s counts; opening writes nothing. The rc.2 gap project (a committed SDD that fails R-S35) shows its review as rc.2 did. The M3 project (sdd-work/1) still shows its review', async () => {
   const id = 'W-PRJ-Δ7'; const res = [];
-  for (const [file, name] of [[FROZEN_RC2, 'rc.2 project'], [FROZEN_M3, 'M3 project']]) {
-    if (!existsSync(file)) { if (file === FROZEN_RC2 && pendingFrozen(`${id}: the frozen rc.2 project`)) continue; res.push(`${name}: ${file} missing`); continue; }
+  for (const [file, name] of [[FROZEN_RC2, 'rc.2 project'], [FROZEN_GAP, 'rc.2 gap project'], [FROZEN_M3, 'M3 project']]) {
+    if (!existsSync(file)) {
+      if (file === FROZEN_RC2 && pendingFrozen(`${id}: the frozen rc.2 project`)) continue;
+      if (file === FROZEN_GAP) { skipRec(`${id}: the frozen rc.2 gap project (a committed review that fails R-S35)`, 'src/test/fixtures/rc2-gap-project.json is not in this tree yet (builder, after the mutant runs)'); continue; }
+      res.push(`${name}: ${file} missing`); continue;
+    }
     const frozen = JSON.parse(readFileSync(file, 'utf8'));
+    if (file === FROZEN_GAP) res.push(gapFixture(frozen));
     const cur = await openFrozen(frozen, BASE); const ref = await openFrozen(frozen, (await rc2Page()).url);
     res.push(all(reviewsShown(frozen, cur.cap, name), eq(cur.after, cur.before, `${name}: opening the project and every SDD changed a file (sha256, size or time)`),
       eq(cur.cap.drafts, ref.cap.drafts, `${name}: draft rows (counts) vs rc.2's`), eq(Object.keys(cur.cap.sdds).sort(), Object.keys(ref.cap.sdds).sort(), `${name}: SDD rows vs rc.2's`),
       eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, v.items])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, v.items])), `${name}: every review's items and decisions vs rc.2's`),
+      file === FROZEN_GAP ? eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, [v.only, v.prompts, v.replies]])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, [v.only, v.prompts, v.replies]])), `${name}: every review's prompts and replies vs rc.2's`) : true,
       eq([cur.s.requests, ref.s.requests], [[], []], `${name}: requests after load`)));
     await cur.c.close(); await ref.c.close();
   }
