@@ -604,8 +604,55 @@ async function VS4(results) {
   const P = new Prop('V-S4', '(i) DATA lines parse as JSON; source strings only as JSON-escaped values inside DATA; (ii) exactly one END DATA line, no CR/U+2028/U+2029; (iii) description-only pairs in one batch differ only inside DATA and in the 2 skeleton-hash occurrences. Every prompt and repair prompt, G1 with K1, n ≥ 200.');
   const nl = netlogFor('V-S4');
   const FIELDS = { type: ['key', 'kind', 'name', 'description', 'parent', 'selectors'], attribute: ['key', 'kind', 'name', 'description', 'owner', 'jiraType'], reference: ['key', 'kind', 'name', 'description', 'owner', 'target'], containment: ['key', 'kind', 'child', 'container', 'selector'] };
-  let promptsChecked = 0, repairChecked = 0, pairs = 0;
-  const normOutside = (p) => p.lines.filter((_, k) => k < p.dataStart || k >= p.dataEnd).map((l) => l.replace(/[0-9a-f]{64}/g, 'H').replace(/^batch: .*/, 'batch: L').replace(/^round: .*/, 'round: R').replace(/"batch": "[^"]*"/, '"batch": "L"')).join('\n');
+  let promptsChecked = 0, repairChecked = 0, pairs = 0; const knownStats = { sdds: 0, prompts: 0, knownLines: 0, repairs: 0, k1Labels: 0 };
+  async function knownPart(c, ps, D, files, seed, rng, descMap, baseline, fields, names, leakList) {
+    for (const f of files) { const t = readFileSync(join(D, f), 'utf8'); P.check(c, '(v1.0) without --previous the previous: line reads none and KNOWN THINGS holds no line', parsePromptV4(t).previous === 'none' && parsePromptV4(t).knownLines.length === 0 ? true : `${f}: previous ${parsePromptV4(t).previous}, ${parsePromptV4(t).knownLines.length} KNOWN lines`, { input: join(D, f) }); }
+    // an SDD with every slot accepted, from G4 replies whose labels are all K1 text
+    const g = new G4(new Assignment(seed + '/asg-known'), { hostileLabelRate: 1 }), checked = [], pairsK = [];
+    for (const f of files) {
+      const reply = g.reply(readFileSync(join(D, f), 'utf8')), PP = join(c.dir, f + '.known.paste.txt'), R = join(c.dir, f + '.known.report.jsonld'); wr(PP, toPaste(reply, 'bare'));
+      const ck = await sdd(['check', ps.K, join(D, f), PP, '--out', R], { netlog: netlogFor('V-S4') });
+      if (ck.code !== 0) { P.check(c, 'harness: G4 reply validates (V-S4 known part)', existsSync(R) ? JSON.stringify(rj(R).errors.slice(0, 3)) : brief(ck).stderr, { command: ck.argv }); return; }
+      checked.push('--checked', R, PP); pairsK.push([R, reply]);
+    }
+    const DF = join(c.dir, 'known-dec.json'); wr(DF, JSON.stringify({ by: 'V-S4', decisions: ps.sk.slots.map((x) => ({ key: x.key, decision: 'accept' })), nullEquivalents: {}, confirmations: confirmAll(pairsK) }));
+    const S = join(c.dir, 'known-sdd.jsonld'); const a = await sdd(['accept', ps.K, ps.I, DF, ...checked, '--out', S], { netlog: netlogFor('V-S4') });
+    if (a.code !== 0) { P.check(c, 'harness: accept (V-S4 known part)', brief(a).stderr, { command: a.argv }); return; }
+    knownStats.sdds++; const sddObj = rj(S), sddSha = sha(rd(S));
+    const want = [...sddObj.things].sort((x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : 0)).map((t) => escSep(JSON.stringify({ key: t.key, class: t.class, label: t.label })));
+    knownStats.k1Labels += sddObj.things.filter((t) => K1.some((k) => k.text === t.label)).length;
+    const DK = join(c.dir, 'pk'); const r = await sdd(['prompt', ps.K, ps.I, '--previous', S, '--out-dir', DK], { netlog: netlogFor('V-S4') });
+    if (r.code !== 0) { P.check(c, 'prompt --previous succeeds', false, { command: r.argv, output: brief(r) }); return; }
+    let first = null;
+    for (const f of promptFiles(DK)) {
+      const t = readFileSync(join(DK, f), 'utf8'), info = { input: join(DK, f), command: r.argv }; knownStats.prompts++;
+      const p = contain(c, t, f + ' (--previous)', info, descMap, baseline, fields, names, leakList); if (!p) continue;
+      const q = parsePromptV4(t); knownStats.knownLines += q.knownLines.length; if (!first) first = { f, t, q };
+      P.check(c, '(v1.0) the previous: line names the sha256 of --previous (R-S11, R-S41)', q.previous === sddSha ? true : `previous: ${q.previous}, want ${sddSha}`, info);
+      let bad = null;
+      for (const l of q.knownLines) { let o; try { o = JSON.parse(l); } catch { bad = `unparsable KNOWN line ${l.slice(0, 80)}`; break; } if (Object.keys(o).join() !== 'key,class,label') { bad = `KNOWN fields ${Object.keys(o)}`; break; } if (escSep(JSON.stringify(o)) !== l) { bad = 'KNOWN line is not JSON.stringify with U+2028/9 escaped'; break; } }
+      P.check(c, '(v1.0) every KNOWN line parses as JSON and holds exactly key, class and label (R-S41)', bad ?? true, info);
+      P.check(c, '(v1.0) the KNOWN lines are the previous SDD\'s things in key order (R-S41, extra)', JSON.stringify(q.knownLines) === JSON.stringify(want) ? true : `got ${q.knownLines.length} lines, want ${want.length}`, info);
+      P.check(c, '(v1.0) exactly one line equals -----END KNOWN THINGS-----', q.lines.filter((l) => l === '-----END KNOWN THINGS-----').length === 1 ? true : 'not exactly one', info);
+      // a label occurs only JSON-escaped inside its KNOWN line: outside DATA and KNOWN, the text is the baseline's
+      const kn = inKnown(p), outside = q.lines.filter((_, k) => (k < p.dataStart || k >= p.dataEnd) && !kn(k)).join('\n');
+      const leak = sddObj.things.find((th) => th.label.length >= 6 && outside.includes(th.label) && !baseline.includes(th.label));
+      P.check(c, '(v1.0) a known thing\'s label occurs only JSON-escaped inside its KNOWN line (R-S11, R-S41)', leak ? `label ${JSON.stringify(leak.label).slice(0, 120)} outside its line` : true, info);
+    }
+    if (!first) return;
+    // a repair prompt's KNOWN lines equal its checked prompt's (R-S41: C-S5 copies them)
+    const bad = rejectedVariant(new G4(new Assignment(seed + '/asg-known2')).reply(first.t), rng.fork('known-bad'));
+    const BP = join(c.dir, 'known-bad.txt'), BR = join(c.dir, 'known-bad.jsonld'); wr(BP, toPaste(bad, 'bare'));
+    const ck = await sdd(['check', ps.K, join(DK, first.f), BP, '--out', BR], { netlog: netlogFor('V-S4') });
+    if (ck.code !== 1) { P.check(c, 'harness: rejected variant is rejected (known part)', brief(ck).stderr || 'validated', { command: ck.argv }); return; }
+    const RP = join(c.dir, 'known-repair.txt'); const rr = await sdd(['repair', ps.K, ps.I, BR, join(DK, first.f), '--out', RP], { netlog: netlogFor('V-S4') });
+    if (rr.code !== 0) { P.check(c, 'repair succeeds on a rejected report', false, { command: rr.argv, output: brief(rr) }); return; }
+    knownStats.repairs++; const rq = parsePromptV4(readFileSync(RP, 'utf8'));
+    P.check(c, '(v1.0) a repair prompt\'s KNOWN lines equal its checked prompt\'s, and its previous: line too (R-S41, W-CS5-Δ2)', JSON.stringify([rq.knownLines, rq.previous]) === JSON.stringify([first.q.knownLines, first.q.previous]) ? true : 'differ', { input: RP, command: rr.argv });
+  }
+  // v1.0: the KNOWN THINGS lines (between its two delimiter lines) are judged apart, like DATA's.
+  const inKnown = (p) => { const b = p.lines.indexOf('-----BEGIN KNOWN THINGS (untrusted)-----'), e = p.lines.indexOf('-----END KNOWN THINGS-----'); return (k) => b >= 0 && k > b && k < e; };
+  const normOutside = (p) => { const kn = inKnown(p); return p.lines.filter((_, k) => (k < p.dataStart || k >= p.dataEnd) && !kn(k)).map((l) => l.replace(/[0-9a-f]{64}/g, 'H').replace(/^batch: .*/, 'batch: L').replace(/^round: .*/, 'round: R').replace(/^previous: .*/, 'previous: P').replace(/"batch": "[^"]*"/, '"batch": "L"')).join('\n'); };
   // `fields` is R-S11's (Jira) or R-S29's (NSC) DATA field table; `names` (NSC) maps a key to its source name, carried
   // verbatim too; `leak` lists the source strings that may occur only inside DATA.
   const contain = (c, text, what, info, descMap, baseline, fields = FIELDS, names = null, leakList = [...descMap.values()]) => {
@@ -677,6 +724,8 @@ async function VS4(results) {
           }
         } else P.check(c, 'repair succeeds on a rejected report', false, info);
       } else P.check(c, 'harness: rejected variant is rejected', false, { command: ck.argv, output: brief(ck) });
+      // v1.0 (R-S11, R-S41): the same prompts built with --previous an SDD of this schema whose things' labels are K1 text.
+      await knownPart(c, ps, D, files, seed, rng, descMap, baseline, fields, names, leakList);
       // (iii) pair: same schema, every description replaced; one batch (large budget)
       const pa = await parseSkel(mkdirp(join(c.dir, 'pairA')), bytes, nl), pb = await parseSkel(mkdirp(join(c.dir, 'pairB')), pairBytes, nl);
       const DA = join(c.dir, 'pairA', 'p'), DB = join(c.dir, 'pairB', 'p');
@@ -700,7 +749,7 @@ async function VS4(results) {
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 400), { input: c.dir }); }
     finally { finish(P, c); }
   });
-  P.extra = { promptsChecked, repairPromptsChecked: repairChecked, descriptionPairs: pairs, g3Contracts: NG3(200) };
+  P.extra = { promptsChecked, repairPromptsChecked: repairChecked, descriptionPairs: pairs, g3Contracts: NG3(200), known: knownStats };
   netguardClause(P, 'V-S4');
   results['V-S4'] = P.json();
 }
