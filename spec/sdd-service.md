@@ -619,6 +619,8 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/check-report-person-a.jsonld` | 1.0 | `6e0b701610ff8cda4bed8b46be8f924ccaabb7c59dfc2784d5afb7658cf99f4f` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/check-report-person-b.jsonld` | 1.0 | `12a7cd94fddfc86c74233bc892bb555348a333af7f5f03720ed074d603189e90` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/check-report-range.jsonld` | 1.0 | `56a40306768a96edd7a6b5cb3dfb4574ef3103da296f4fcd7ba46e7252d5eefa` | W-CS4-Δ5 |
+| `fixtures/witnesses/full/check-report-referent-claimed-after.jsonld` | 1.0 | `e3001b8ae6501411b3f5fdeb2e63171487f8cf044f9c92ec0204742eff2b367d` | W-CS4-Δ43 |
+| `fixtures/witnesses/full/check-report-referent-claimed.jsonld` | 1.0 | `c2fb18696679fa15418ad5c07b8282a2bb5531b1ac59a0189d65dc23968f50ed` | W-CS4-Δ42 |
 | `fixtures/witnesses/full/check-report-server-ct.jsonld` | 1.0 | `8d7ad88049b943b8bbc6eb30d655975379e0c772e4f681e5fb2306692e2d6db8` | W-CS6-Δ18 |
 | `fixtures/witnesses/full/check-report-server-known.jsonld` | 1.0 | `518ee065632868eb66aad926e536966133290f760f997950607a6da9a5916927` | W-CS4-Δ35 |
 | `fixtures/witnesses/full/check-report-server-process.jsonld` | 1.0 | `b63f4b2804a75842f91e03ee7ad7ef7c6916e57466efc2a51b0101e1cf6d88b8` | W-CS6-Δ17 |
@@ -635,6 +637,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/prompt-2-of-2.txt` | 1.0 | `2eaf2fb0ac4b8e1653dbbaaa43a28ab9d8af07d2d68bcf20a04be63c186a3959` | W-CS3-Δ2, W-CS4-Δ16, W-PRO6-Δ1 |
 | `fixtures/witnesses/full/prompt-lines-1-of-2.txt` | 1.0 | `30dbe5ab47c78ef899d8eff6e9363758a68c77c96498d82809e06e4c9f775b18` | W-CS3-Δ11, W-PRO6-Δ3 |
 | `fixtures/witnesses/full/prompt-lines-2-of-2.txt` | 1.0 | `2eaf2fb0ac4b8e1653dbbaaa43a28ab9d8af07d2d68bcf20a04be63c186a3959` | W-CS3-Δ11, W-PRO6-Δ3 |
+| `fixtures/witnesses/full/prompt-org-person.txt` | 1.0 | `9cb032490d4259340ed5bf5654854acd50b3f32f8ce1e15b750b9ca17165b26d` | W-CS4-Δ42, W-CS4-Δ43 |
 | `fixtures/witnesses/full/prompt-person.txt` | 1.0 | `d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/prompt-server-ct.txt` | 1.0 | `4f2d89e9ce0ed5607e9810f0c59187410be00eebf746d9aeda9269085abfd3b7` | W-CS6-Δ18, W-PRO1-Δ13 |
 | `fixtures/witnesses/full/prompt-server.txt` | 1.0 | `7427341f82c0abf92018ecccc6023f72d15e8f13bf98c25ec3b85b501ec0bafb` | W-CS4-Δ35, W-CS4-Δ42, W-CS6-Δ17 |
@@ -648,6 +651,8 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/proposal-person-a.txt` | 1.0 | `607eacddc748e7a3f81bb3ae4e383ec3a95ad0f4dff406b681bf427445350cff` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/proposal-person-b.txt` | 1.0 | `39a4222312779c38f95f3368f0c194f3c92b1b45d51651898f824a9d6b8b93b6` | W-PRO1-Δ14, W-PRO1-Δ15 |
 | `fixtures/witnesses/full/proposal-range.txt` | 1.0 | `7eca33ea1f6a41c9306568d72b7d2cfe9c3b8851ef45d5638a36d93e34fb2e56` | W-CS4-Δ5 |
+| `fixtures/witnesses/full/proposal-referent-claimed-after.txt` | 1.0 | `29554c3ab1be2c28f0fddbba4671b1456e1ae6c4573dd62fe178a23413103e49` | W-CS4-Δ43 |
+| `fixtures/witnesses/full/proposal-referent-claimed.txt` | 1.0 | `a1be5e6c0cb807de8ccae4d2128477b9b8c9609e336a8fc943d7a7ab3bcacdc4` | W-CS4-Δ42 |
 | `fixtures/witnesses/full/proposal-server-ct.txt` | 1.0 | `8d92fccccffac50a3f9cd010d7be4dd191cdd83274e28742912e94b69fd90326` | W-CS6-Δ18, W-PRO1-Δ13, W-PRO1-Δ16 |
 | `fixtures/witnesses/full/proposal-server-known.txt` | 1.0 | `cfc50b608483d51ee5df8b9e93de9d20bc1c3118eca2e87b20bead038d34cdc6` | SDD §11, W-CS4-Δ35, W-CS4-Δ42 |
 | `fixtures/witnesses/full/proposal-server-process.txt` | 1.0 | `843c5a5136a41a6aed5aafa57ccbe8d8ac23f4cd6b43ca66c088a1d6d8345514` | W-CS6-Δ17 |
@@ -665,7 +670,9 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/sdd-merged-tie.jsonld` | 1.0 | `f03988a2ece475f5ea6234bb2f0f710ae83dbdeb6081e48f1d0cd27fcaac1f29` | W-CS6-Δ48 |
 | `fixtures/witnesses/full/sdd-person-two-replies.jsonld` | 1.0 | `434bcdce3a6685153f5649b18eac7e3c7e8e62057bd4457925c4ece62ef4980c` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/sdd-purchase-kept.jsonld` | 1.0 | `99886a98d8a20208832a628dd168196d99c1a11527bdd2da50d69b83dc4264ec` | W-CS6-Δ36 |
+| `fixtures/witnesses/full/sdd-purchase-restored.jsonld` | 1.0 | `cca28d4f3802943c7d4db0029a1c17ea564eb33c408b77b47d2b629c2f1389b9` | W-CS6-Δ64 |
 | `fixtures/witnesses/full/sdd-purchase-retired.jsonld` | 1.0 | `958d6bc6707ca743e51848dac96b4705aba63c01cf9179a8f45e99a017db8415` | SDD §11, W-CS6-Δ35, W-CS6-Δ63, W-CS6-Δ64 |
+| `fixtures/witnesses/full/sdd-retired-kept.jsonld` | 1.0 | `c78f659daff4e79253209fb3d66c759f6de2bb091b4d235fb85c79a42e4e4e7a` | W-CS6-Δ63 |
 | `fixtures/witnesses/full/sdd-server-reconsidered.jsonld` | 1.0 | `5b32872f284f75fa5b0d4749f064127ac70ced9ee9f53cfcb84b6d56993e347b` | W-CS6-Δ18, W-PRO1-Δ13 |
 | `fixtures/witnesses/full/sdd-split-carried.jsonld` | 1.0 | `d5330bae94976da0d03988398bd0b2a5ddd8ed48d632d6f525176cfdcb4c409d` | W-CS6-Δ50 |
 | `fixtures/witnesses/full/sdd-split-ice.jsonld` | 1.0 | `83d277bfaf94a310215aadd814b7cfdd9aee42e3488da46a4b670e070fb7d515` | W-CS6-Δ53 |
@@ -749,6 +756,8 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/minimal/sdd-merged-new.jsonld` | 1.0 | `d99dfd892f5dc99732fcbd1ff3a7ce68ddf6c669a2210768591cde6145fadc45` | W-CS6-Δ24, W-PRO8-Δ2 |
 | `fixtures/witnesses/minimal/sdd-merged-previous.jsonld` | 1.0 | `38b930bcb8cc0f5f72c082f18cbe9e815e01644b22992c403f5d5d99232814d7` | W-CS6-Δ43, W-CS6-Δ45 |
 | `fixtures/witnesses/minimal/sdd-merged-split-ice.jsonld` | 1.0 | `11c311488683d241df219c574805bbbb0484335d715ec49412238c131e52ce4d` | W-CS6-Δ60 |
+| `fixtures/witnesses/minimal/sdd-merged-split-reserved.jsonld` | 1.0 | `b87ffe63991d6872d472d8e1e999f35c9c5f8934dda98609c547e22e9684008a` | W-CS6-Δ62 |
+| `fixtures/witnesses/minimal/sdd-merged-split-reuse.jsonld` | 1.0 | `8b3bcc5b6e746be5ac74a3d9fc74c671824e6fb236f5875f24e913329c155fd6` | W-CS6-Δ61 |
 | `fixtures/witnesses/minimal/sdd-merged-two-new-tie.jsonld` | 1.0 | `5ad35e8dc628dad33e0bd9651dcd8ecdd6a2cfb858cf3acd49ee2a2046e11102` | W-CS6-Δ47 |
 | `fixtures/witnesses/minimal/sdd-merged-two-new.jsonld` | 1.0 | `8c653b4db33a7c44b7f586117fd237edd7fc7517859085c8be17f0b045b1c1d9` | W-CS6-Δ46 |
 | `fixtures/witnesses/minimal/sdd-merged.jsonld` | 1.0 | `7429d37c252db0c97d71f64db25d9f39063e2e8619ba516b32d94799ddb0980c` | W-CS6-Δ25 |

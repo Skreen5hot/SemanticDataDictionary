@@ -1,0 +1,23 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": "0e81e7a6d839cd2d0f043277a8b78ab197f18edac7feede62f70a07451ac1147",
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "9cb032490d4259340ed5bf5654854acd50b3f32f8ce1e15b750b9ca17165b26d",
+  "proposalSha256": "29554c3ab1be2c28f0fddbba4671b1456e1ae6c4573dd62fe178a23413103e49",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "rejected",
+  "errors": [
+    {
+      "code": "E-CHK-REFERENT",
+      "key": "ot:Person",
+      "field": "referent",
+      "value": "ot:Organization",
+      "rule": "R-S36",
+      "message": "ot:Person must name as referent a thing of this reply, or its own known key, that no other type names; it names ot:Organization."
+    }
+  ],
+  "warnings": []
+}
