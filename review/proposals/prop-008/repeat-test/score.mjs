@@ -31,6 +31,7 @@ const FIELDS = {
     attribute: ['key', 'about', 'role', 'iceClass', 'rationale'] },
 };
 FIELDS.C = FIELDS.A;
+FIELDS.V = FIELDS.D; // prop-008 M5: the built prompt (template v4, proposal v3), whose attributes carry no relation
 for (const a of Object.values(FIELDS)) { a.reference = ['key', 'relation', 'rationale']; a.containment = a.reference; }
 
 function dataOf(promptText) {
@@ -38,7 +39,7 @@ function dataOf(promptText) {
 }
 
 export function scoreReply(file, keysDir = path.join(HERE, 'keys')) {
-  const m = /^(s\d)-([A-D])-r(\d+)\.txt$/.exec(path.basename(file));
+  const m = /^(s\d)-([A-DV])-r(\d+)\.txt$/.exec(path.basename(file));
   if (!m) throw new Error(`reply file name ${file} is not <sample>-<arm>-r<run>.txt`);
   const [, sample, arm, run] = m;
   const data = dataOf(fs.readFileSync(path.join(HERE, 'prompts', `${sample}-${arm}.txt`), 'utf8'));
@@ -222,7 +223,7 @@ export function summary(results) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = path.join(HERE, 'replies');
-  const files = fs.readdirSync(dir).filter((f) => /^s\d-[A-D]-r\d+\.txt$/.test(f)).sort();
+  const files = fs.readdirSync(dir).filter((f) => /^s\d-[A-DV]-r\d+\.txt$/.test(f)).sort();
   const k = process.argv.indexOf('--keys');
   const keysDir = k > 0 ? path.resolve(process.argv[k + 1]) : path.join(HERE, 'keys');
   const results = files.map((f) => scoreReply(path.join(dir, f), keysDir));

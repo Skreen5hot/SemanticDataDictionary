@@ -1,0 +1,35 @@
+{
+  "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "template": "spec/prompt-template-v4.txt",
+  "templateSha256": "47e45d8553dce8d8353bfb8584eec665afe95f06a0199a4190ee3a2c310f4e6a",
+  "prompts": [
+    {
+      "file": "s1-V.txt",
+      "sample": "s1",
+      "arm": "V",
+      "bytes": 68764,
+      "sha256": "7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229"
+    },
+    {
+      "file": "s2-V.txt",
+      "sample": "s2",
+      "arm": "V",
+      "bytes": 75832,
+      "sha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30"
+    },
+    {
+      "file": "s3-V.txt",
+      "sample": "s3",
+      "arm": "V",
+      "bytes": 70331,
+      "sha256": "f5d7eea3414f00a25ddfccfd76128d007239d8d438834a2972019b409c77b037"
+    },
+    {
+      "file": "s4-V.txt",
+      "sample": "s4",
+      "arm": "V",
+      "bytes": 69591,
+      "sha256": "eec88b3e6517c6e2c7842cbca5bc5f51279453f91133b71d8cae5c2258b82ce3"
+    }
+  ]
+}
