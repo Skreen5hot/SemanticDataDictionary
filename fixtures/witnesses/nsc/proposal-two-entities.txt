@@ -1,25 +1,52 @@
 {
   "skeletonSha256": "60693188f19c6ccdba002f064be3f876f1626dfc00078478be27a1d6bc51cf73",
   "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00001180",
+      "label": "Team",
+      "evidence": [
+        "ent:team"
+      ],
+      "rationale": "A record about a team, an organization."
+    },
+    {
+      "id": "t2",
+      "class": "cco:ont00001262",
+      "label": "Person",
+      "evidence": [
+        "ent:person"
+      ],
+      "rationale": "A record about a person."
+    }
+  ],
   "mappings": [
     {
       "key": "ent:team",
+      "referent": "t1",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00001180",
       "rationale": "A record about a team, an organization."
     },
     {
       "key": "att:team/id",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00000649",
       "rationale": "Identifies the team."
     },
     {
       "key": "att:team/name",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00001014",
       "rationale": "The team's proper name."
     },
     {
       "key": "att:team/notes",
+      "about": "t1",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Free-text notes describe the team."
     },
@@ -35,17 +62,22 @@
     },
     {
       "key": "ent:person",
+      "referent": "t2",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00001262",
       "rationale": "A record about a person."
     },
     {
       "key": "att:person/id",
+      "about": "t2",
+      "role": "designates",
       "iceClass": "cco:ont00000649",
       "rationale": "Identifies the person."
     },
     {
       "key": "att:person/name",
+      "about": "t2",
+      "role": "designates",
       "iceClass": "cco:ont00001014",
       "rationale": "The person's proper name."
     }

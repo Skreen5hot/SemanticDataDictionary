@@ -1,0 +1,14 @@
+{
+  "skeletonSha256": "4c6ab4d1cacdcab12ec4fd1b0d02943927fcfc51f8e2f4b62aa93342ce5e315a",
+  "batch": "1/1",
+  "things": [],
+  "mappings": [
+    {
+      "key": "at:Organization/Cost Center",
+      "about": "t9",
+      "role": "designates",
+      "iceClass": "cco:ont00000077",
+      "rationale": "A cost center is a code identifier assigned by finance."
+    }
+  ]
+}

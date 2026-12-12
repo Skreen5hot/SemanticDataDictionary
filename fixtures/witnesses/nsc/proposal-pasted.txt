@@ -4,30 +4,50 @@ Here is the mapping:
 {
   "skeletonSha256": "464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d",
   "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00001180",
+      "label": "row",
+      "evidence": [
+        "ent:#"
+      ],
+      "rationale": "Each row is a descriptive record about a team, an organization."
+    }
+  ],
   "mappings": [
     {
       "key": "ent:#",
+      "referent": "t1",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00001180",
       "rationale": "Each row is a descriptive record about a team, an organization."
     },
     {
       "key": "att:#/Team%20ID",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00000649",
       "rationale": "The team ID identifies the team without naming it."
     },
     {
       "key": "att:#/Team%20Name",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00001014",
       "rationale": "The team's proper name."
     },
     {
       "key": "att:#/App%20Codes",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00000077",
       "rationale": "Application codes are code identifiers."
     },
     {
       "key": "att:#/Maintainer",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00001014",
       "rationale": "The maintainer's proper name."
     }

@@ -1,0 +1,72 @@
+{
+  "skeletonSha256": "464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d",
+  "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000300",
+      "label": "a team",
+      "evidence": [
+        "att:#/Team%20ID",
+        "att:#/Team%20Name",
+        "ent:#"
+      ],
+      "rationale": "Each row is about one team, a group of people, identified and named by its columns."
+    },
+    {
+      "id": "t2",
+      "class": "cco:ont00000117",
+      "label": "the applications the team maintains",
+      "evidence": [
+        "att:#/App%20Codes"
+      ],
+      "rationale": "The App Codes column lists software applications, which run on information processing artifacts."
+    },
+    {
+      "id": "t3",
+      "class": "cco:ont00001017",
+      "label": "the maintainer of the team's applications",
+      "evidence": [
+        "att:#/Maintainer"
+      ],
+      "rationale": "The Maintainer column names whoever maintains the applications; it could be a person or a group, so it is classed as an agent."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ent:#",
+      "referent": "t1",
+      "referentClass": "cco:ont00000300",
+      "recordClass": "cco:ont00000853",
+      "rationale": "Each row is a descriptive record about a team."
+    },
+    {
+      "key": "att:#/Team%20ID",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000923",
+      "rationale": "The team ID is an arbitrary identifier of the team."
+    },
+    {
+      "key": "att:#/Team%20Name",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00001014",
+      "rationale": "The team's proper name."
+    },
+    {
+      "key": "att:#/App%20Codes",
+      "about": "t2",
+      "role": "designates",
+      "iceClass": "cco:ont00000077",
+      "rationale": "Application codes are code identifiers of the applications."
+    },
+    {
+      "key": "att:#/Maintainer",
+      "about": "t3",
+      "role": "designates",
+      "iceClass": "cco:ont00000003",
+      "rationale": "The value names the maintainer."
+    }
+  ]
+}

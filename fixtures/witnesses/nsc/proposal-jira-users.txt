@@ -1,20 +1,45 @@
 {
   "skeletonSha256": "3bf762f539f7f05e8bb1f11800ce352d2199a3652c04d3b9f3f7d17a908953f6",
   "batch": "1/1",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000228",
+      "label": "issue",
+      "evidence": [
+        "ent:#/issues/[]"
+      ],
+      "rationale": "Each issue is a descriptive record about a planned act, the work it tracks."
+    },
+    {
+      "id": "t2",
+      "class": "cco:ont00001262",
+      "label": "User",
+      "evidence": [
+        "ent:user"
+      ],
+      "rationale": "A record about a user, a person."
+    }
+  ],
   "mappings": [
     {
       "key": "ent:#/issues/[]",
+      "referent": "t1",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00000228",
       "rationale": "Each issue is a descriptive record about a planned act, the work it tracks."
     },
     {
       "key": "att:#/issues/[]/key",
+      "about": "t1",
+      "role": "designates",
       "iceClass": "cco:ont00000649",
       "rationale": "The issue key identifies the issue without naming it."
     },
     {
       "key": "att:#/issues/[]/fields/summary",
+      "about": "t1",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "The summary describes the work."
     },
@@ -30,22 +55,29 @@
     },
     {
       "key": "ent:user",
+      "referent": "t2",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00001262",
       "rationale": "A record about a user, a person."
     },
     {
       "key": "att:user/accountId",
+      "about": "t2",
+      "role": "designates",
       "iceClass": "cco:ont00000649",
       "rationale": "The account ID identifies the user without naming them."
     },
     {
       "key": "att:user/displayName",
+      "about": "t2",
+      "role": "designates",
       "iceClass": "cco:ont00001014",
       "rationale": "The user's proper name."
     },
     {
       "key": "att:user/active",
+      "about": "t2",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Whether the account is active describes the user."
     }

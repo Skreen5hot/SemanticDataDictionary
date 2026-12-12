@@ -1,0 +1,53 @@
+{
+  "skeletonSha256": "3bf762f539f7f05e8bb1f11800ce352d2199a3652c04d3b9f3f7d17a908953f6",
+  "batch": "1/1",
+  "mappings": [
+    {
+      "key": "ent:#/issues/[]",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00000228",
+      "rationale": "Each issue is a descriptive record about a planned act, the work it tracks."
+    },
+    {
+      "key": "att:#/issues/[]/key",
+      "iceClass": "cco:ont00000649",
+      "rationale": "The issue key identifies the issue without naming it."
+    },
+    {
+      "key": "att:#/issues/[]/fields/summary",
+      "iceClass": "cco:ont00000853",
+      "rationale": "The summary describes the work."
+    },
+    {
+      "key": "att:#/issues/[]/fields/assignee",
+      "relation": "cco:ont00001833",
+      "rationale": "The assignee is the agent of the planned work."
+    },
+    {
+      "key": "att:#/issues/[]/fields/reporter",
+      "relation": "bfo:BFO_0000057",
+      "rationale": "The reporter takes part in the work by reporting it."
+    },
+    {
+      "key": "ent:user",
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001262",
+      "rationale": "A record about a user, a person."
+    },
+    {
+      "key": "att:user/accountId",
+      "iceClass": "cco:ont00000649",
+      "rationale": "The account ID identifies the user without naming them."
+    },
+    {
+      "key": "att:user/displayName",
+      "iceClass": "cco:ont00001014",
+      "rationale": "The user's proper name."
+    },
+    {
+      "key": "att:user/active",
+      "iceClass": "cco:ont00000853",
+      "rationale": "Whether the account is active describes the user."
+    }
+  ]
+}

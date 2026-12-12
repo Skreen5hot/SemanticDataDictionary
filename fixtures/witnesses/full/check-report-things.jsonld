@@ -1,0 +1,23 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": null,
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+  "proposalSha256": "c76301c8dd9dff4ee16c15388c86f8814bc477d9d32ffa6eaf0c8d01e57b826c",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t9",
+      "field": "class",
+      "value": "cco:ont00000853",
+      "rule": "R-S38",
+      "message": "class cco:ont00000853 (Descriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    }
+  ]
+}

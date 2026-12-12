@@ -1,7 +1,7 @@
 {
-  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
   "@type": "SemanticDataDictionary",
-  "sddVersion": 3,
+  "sddVersion": 4,
   "source": {
     "format": "nsc/1.0",
     "sha256": "37914f6c05ffa43f8e9b7bd2c0afe9153d4925ae13ba11a25fe0568cb2998ac7",
@@ -16,7 +16,7 @@
   "environment": {
     "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
     "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
-    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld"
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
   },
   "absenceKinds": [
     "missing",
@@ -24,6 +24,54 @@
     "empty_string",
     "empty_array",
     "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ent:#/issues/[]",
+      "class": "cco:ont00000228",
+      "label": "issue",
+      "evidence": [
+        "ent:#/issues/[]"
+      ],
+      "rationale": "Each issue is a descriptive record about a planned act, the work it tracks.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "ent:user",
+      "class": "cco:ont00001262",
+      "label": "User",
+      "evidence": [
+        "ent:user"
+      ],
+      "rationale": "A record about a user, a person.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    }
   ],
   "mappings": [
     {
@@ -39,9 +87,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -59,6 +107,9 @@
         "sourceId": null,
         "itemSha256": "abea704ba18b84469a7f3a539300a21ccc5bb1d5e6ec78dcab073ca8fc2d7155"
       },
+      "about": "ent:#/issues/[]",
+      "role": "designates",
+      "relation": null,
       "iceClass": "cco:ont00000649",
       "datatype": "xsd:string",
       "nullEquivalents": [],
@@ -66,9 +117,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -86,6 +137,9 @@
         "sourceId": null,
         "itemSha256": "4402f74de2d2b3d62f1d30ea6645d9229edc4c2b8cc8adceaed66200ce062f2f"
       },
+      "about": "ent:#/issues/[]",
+      "role": "describes",
+      "relation": null,
       "iceClass": "cco:ont00000853",
       "datatype": "xsd:string",
       "nullEquivalents": [],
@@ -93,9 +147,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -119,9 +173,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -145,9 +199,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -168,9 +222,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -188,6 +242,9 @@
         "sourceId": null,
         "itemSha256": "a2314e98ffb97e5e446aba2af2e5c29d19f33fa593ee7f3ed75e7e8196be3379"
       },
+      "about": "ent:user",
+      "role": "designates",
+      "relation": null,
       "iceClass": "cco:ont00000649",
       "datatype": "xsd:string",
       "nullEquivalents": [],
@@ -195,9 +252,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -215,6 +272,9 @@
         "sourceId": null,
         "itemSha256": "7adb6e0fca498bd3e47ec33bec30f58f029a81837cf75281fd3e4a2d8355a760"
       },
+      "about": "ent:user",
+      "role": "designates",
+      "relation": null,
       "iceClass": "cco:ont00001014",
       "datatype": "xsd:string",
       "nullEquivalents": [],
@@ -222,9 +282,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -242,6 +302,9 @@
         "sourceId": null,
         "itemSha256": "952d17c85b8614deda34afd47db7c0abd0fc0669824f0186be4dc0e7514c5e6a"
       },
+      "about": "ent:user",
+      "role": "describes",
+      "relation": null,
       "iceClass": "cco:ont00000853",
       "datatype": "xsd:boolean",
       "nullEquivalents": [],
@@ -249,9 +312,9 @@
       "provenance": {
         "round": 1,
         "batch": "1/1",
-        "promptSha256": "384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2",
-        "proposalSha256": "d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03",
-        "checkReportSha256": "c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2"
+        "promptSha256": "0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2",
+        "proposalSha256": "42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc",
+        "checkReportSha256": "372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629"
       },
       "acceptance": {
         "decision": "accepted",
@@ -262,6 +325,7 @@
   ],
   "open": [],
   "retired": [],
+  "retiredThings": [],
   "entities": [
     {
       "key": "ent:#/issues/[]",

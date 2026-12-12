@@ -1,9 +1,12 @@
 {
   "skeletonSha256": "f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77",
   "batch": "1/1",
+  "things": [],
   "mappings": [
     {
       "key": "at:Organization/Name",
+      "about": "ot:Organization",
+      "role": "designates",
       "iceClass": "cco:ont00001014",
       "rationale": "Reconsidered witness mapping."
     }

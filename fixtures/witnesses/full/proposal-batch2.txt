@@ -1,15 +1,47 @@
 {
   "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
   "batch": "2/2",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000117",
+      "label": "Hard Drive",
+      "evidence": [
+        "ot:Hard Drive"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t2",
+      "class": "cco:ont00000853",
+      "label": "Software",
+      "evidence": [
+        "ot:Software"
+      ],
+      "rationale": "Witness mapping."
+    },
+    {
+      "id": "t3",
+      "class": "cco:ont00000037",
+      "label": "Scan Event",
+      "evidence": [
+        "ot:Scan Event"
+      ],
+      "rationale": "Witness mapping."
+    }
+  ],
   "mappings": [
     {
       "key": "ot:Hard Drive",
+      "referent": "t1",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00000117",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Hard Drive/Capacity GB",
+      "about": "t1",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
@@ -20,27 +52,36 @@
     },
     {
       "key": "ot:Software",
+      "referent": "t2",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Software/Name",
+      "about": "t2",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Software/Version",
+      "about": "t2",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Software/Last Scanned",
+      "about": "t2",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Software/Vendor Site",
+      "about": "t2",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
@@ -51,22 +92,29 @@
     },
     {
       "key": "at:Software/Notes",
+      "about": "t2",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
     {
       "key": "ot:Scan Event",
+      "referent": "t3",
       "recordClass": "cco:ont00000853",
       "referentClass": "cco:ont00000037",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Scan Event/Started",
+      "about": "t3",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     },
     {
       "key": "at:Scan Event/Items Found",
+      "about": "t3",
+      "role": "describes",
       "iceClass": "cco:ont00000853",
       "rationale": "Witness mapping."
     }

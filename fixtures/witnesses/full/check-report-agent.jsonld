@@ -1,0 +1,31 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": null,
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+  "proposalSha256": "8730778e1ea483f9ca7eed62e099dcce5e1a903bdf88643badf3f682b8a3dc4a",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t9",
+      "field": "class",
+      "value": "cco:ont00000853",
+      "rule": "R-S38",
+      "message": "class cco:ont00000853 (Descriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    },
+    {
+      "code": "W-CHK-RANGE-AGENT",
+      "key": "at:Person/Manager",
+      "field": "relation",
+      "value": "cco:ont00001798",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001798 (is supervised by) is admitted with an Agent warning: the term list does not state that cco:ont00001017 (Agent) is a subclass of cco:ont00001262 (Person). Membership of Agent is not shown by class; decide whether the relation holds for these things."
+    }
+  ]
+}

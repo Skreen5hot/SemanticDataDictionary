@@ -1,7 +1,7 @@
 {
   "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
   "@type": "RerunPlan",
-  "previousSddSha256": "4c2db5d7a4b7a230ce372f37cf11ce1203f8023b47c39bd2d3610b03a0e2f330",
+  "previousSddSha256": "0e81e7a6d839cd2d0f043277a8b78ab197f18edac7feede62f70a07451ac1147",
   "inventorySha256": "e2d21f2518d9ce9d92e4e6c36b1d8096c282929f4441f72cd3dc1f3b6f4e5ada",
   "unchanged": [
     "at:Blade Server/Chassis Slot",
