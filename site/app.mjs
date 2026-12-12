@@ -619,7 +619,7 @@ function onSave() {
   render();
 }
 
-/** CV-O3 (v0.10): the single-file session's review details, `sdd-relay-material/2`, as a download. */
+/** CV-O3 (v0.10; v1.0: `sdd-relay-material/3`, its acts on things included): the single-file session's review details, as a download. */
 function onExportReview() {
   const material = session.reviewDetails({ session: pageSession });
   download(reviewFileName(pageSession), new TextEncoder().encode(JSON.stringify(material, null, 2) + '\n'), 'application/json');
