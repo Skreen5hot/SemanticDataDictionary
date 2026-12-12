@@ -138,6 +138,31 @@ Others:
   `tools/vendor-check.mjs`, `witness-check.mjs`, `registry-check.mjs`, `citations.mjs`, `build-term-list.mjs --check`:
   ok.
 
+**Addendum (flaky `browser-scenes.mjs`, after merging prop-008 at `664eeb3`).** The coordinator saw W-PRO8-Δ3
+("Accept all 52 validated differs") and the W-PRO8-Δ1 refused save ("nothing downloaded") fail on some runs. Cause:
+the test, not the page. It found "the download" by scanning the download folder for the first new file that did not
+end in `.crdownload`, and checked the refused save by comparing the folder's file count before and after fixed sleeps.
+Chrome keeps a download in progress for about a second after its last byte. In some runs the folder also gained files
+not asked for by any Save SDD (`downloads.htm`, HTML, growing). One diagnostic run read such a file as the Δ3 SDD,
+hence "differs"; a `.crdownload` being renamed, or such a stray file arriving, changes the count, hence the Δ1
+failure. Two reproduction runs of the old test that logged every download event from the page saw only the page's own
+`sdd-*.jsonld` downloads, so the stray files did not come from the page. No race in the page was found: Save SDD,
+Build prompt, Check reply, the bulk acts and the refusal notice all update synchronously in their click handlers, and
+the failing runs showed the right labels and states. `site/` is unchanged.
+
+Fix (test only):
+- Downloads are counted from Chrome's own download events (`Browser.setDownloadBehavior` with `allowAndName` and
+  events on). Each download is tied to the step that was running and is read by its guid, only once it is complete.
+- Each Save SDD waits for no download to be in progress, clicks, and then waits on the page's own answer: the message
+  "Saved as a new download: <name>" or the `save-refusal` notice. A save must give exactly one new download, with that
+  name, completed. A refused save must give none.
+- Navigation and the other steps wait on the page's state (summary, batch, status, the buttons present), not on
+  sleeps. The only waits left are a 25 ms poll interval and the connect retry.
+- New final check: exactly one download per successful Save SDD, and no other download in the whole run.
+
+Nothing the scenes check was removed or loosened. Result: **22/22** (21 + the downloads check), five runs in a row:
+22/22, 22/22, 22/22, 22/22, 22/22. `site.mjs` 69/69, `project-mode.mjs` 42/42.
+
 ### 5. The page
 
 `node tools/build-site.mjs` → `dist/index.html`, 2,411,346 bytes, 111 modules, sha256
