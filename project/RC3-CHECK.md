@@ -5,7 +5,8 @@
 **Status:** ready, revised 2026-12-12 on the registrar's review: the save fix, a sixth check for it, and your name
 typed before any Reconsider. Revised again the same day on the UX review: the three fixes, their expected texts in
 checks 1 and 4, and the new page hash. Revised a third time the same day: your hand results on `097f947d…`, the
-save explanation with its reason, and check 7 for it.
+save explanation with its reason, and check 7 for it. Revised a fourth time the same day: your partial pass of check 7
+on `47a82a54…` (the reason beside **Save SDD**); its link and clearing steps remain.
 
 ## What was tested by hand (recorded 2026-12-12)
 
@@ -14,7 +15,9 @@ save explanation with its reason, and check 7 for it.
 | `0234de81…` | The main walkthrough in **project mode**: the functional paths, the two-reply save (check 6's case), a refused save and its recovery (check 4's case) | passed |
 | `097f947d…` | **Reopening an SDD**: **New SDD from this** and **Rerun from current SDD** reach the same draft, with its message | passed |
 | `097f947d…` | **The Reconsider guidance**: the note that a reconsidered item needs a replacement prompt | passed |
-| `097f947d…` | **The save explanation** beside **Save SDD** | **open**: an item key and error code alone are not enough. The current build shows the reason (check 7) |
+| `097f947d…` | **The save explanation** beside **Save SDD** | not passed: an item key and error code alone are not enough. Fixed in `47a82a54…` |
+| `47a82a54…` | **The save explanation**, check 7 steps 1 and 2: the actual refusal reason beside **Save SDD**, visible and clear | passed |
+| `47a82a54…` | Check 7 steps 3 and 4: the **Go to** link, and the notice clearing at the next checked reply | **open**: not yet confirmed by hand |
 
 **Not tested by hand:** the single-file page (checks 1 to 4 and 6 as written here, which open the page from disk) and
 the continuation of an rc.2 draft (check 5). They are covered only by the judge's scenes (H-O1, H-O3) and the
@@ -138,10 +141,15 @@ This is the case from your review: a relation accepted on one reply, then the ty
      accepted by you; `open` is empty.
    - Record the SHA-256. With its two `at` times masked, the file equals `full/sdd-person-two-replies.jsonld`.
 
-## Check 7. The save explanation (about 5 minutes; open)
+## Check 7. The save explanation (steps 3 and 4 open)
 
-This is the check still open from your review. Open the page from disk, as for checks 1 to 4: the case needs
-`full/sdd.jsonld` as the previous SDD, which a project cannot take from outside.
+**Steps 1 and 2 passed by hand on `47a82a54…`** (recorded 2026-12-12): the reason is visible and clear beside
+**Save SDD**. They are not to be judged again. Only steps 3 and 4 remain. They need the refused-save notice on the
+screen: if your page still shows it, start at step 3; if not, repeat step 1 and step 2's **Accept** and **Save SDD**
+only to bring the notice back (about 2 minutes), then do steps 3 and 4.
+
+Open the page from disk, as for checks 1 to 4: the case needs `full/sdd.jsonld` as the previous SDD, which a project
+cannot take from outside.
 
 1. Do check 4's steps 1 to 3: `full/sdd.jsonld` as the previous SDD, `synthetic-it-assets.json` as the schema,
    your name, **Reconsider** `ot:Server`, **Build prompt**, paste `full/proposal-server-ct.txt`, **Check reply**.
@@ -166,6 +174,8 @@ This is the check still open from your review. Open the page from disk, as for c
 | Check 4: refused with E-ACC-RANGE; then saved; hash | |
 | Check 5 (optional): draft continued; format became `sdd-work/3` (yes / no) | |
 | Check 6: Manager saved accepted by Dana, Person by you, `open` empty (yes / no); hash | |
-| Check 7: the reason readable beside Save SDD without scrolling (yes / no); decisions kept; link and clearing as expected | |
+| Check 7 steps 1–2: the reason readable beside Save SDD | passed on `47a82a54…`, 2026-12-12 |
+| Check 7 step 3: Go to moves to `ct:ot:Blade Server`, same message (yes / no) | |
+| Check 7 step 4: notice gone after the next Check reply (yes / no) | |
 | Anything that differed, any error, anything confusing | |
 | Time taken | |
