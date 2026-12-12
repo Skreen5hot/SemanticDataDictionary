@@ -15,8 +15,9 @@ const provOf = (r) => ({ round: r.rep.round, batch: r.rep.batch, promptSha256: r
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const refStr = (ref) => (ref && typeof ref === 'object' ? (typeof ref.key === 'string' && Object.keys(ref).length === 1 ? 'k:' + ref.key : 'r:' + ref.report + '|' + ref.id) : 'bad');
 
-// R-S35's message for a reference or containment: the side and the type. When both sides fail, which side is named is
-// not stated in v1.0 as issued (M3-NOTES "still open" 1); `bothSides` gives the reading the caller takes.
+// R-S35's message for a reference or containment: the side and the type. `sides` are the sides that fail by an error (a
+// failure that is not an Agent case). Restated on the registrar's review of `758f7cb`: both sides → the domain (the owner
+// or contained type); the range alone → the range; the domain alone → the domain.
 export function relationRangeMessage(rel, sides, types, bothSides = 'domain') {
   const L = (c) => (T.label(c) ? `${c} (${T.label(c)})` : c);
   const side = sides.has('domain') && sides.has('range') ? bothSides : sides.has('domain') ? 'domain' : 'range';
@@ -246,7 +247,7 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   rangeBad.sort((p, q) => jsOrder(p.k, q.k));
   if (aboutBad.length && rangeBad.length) ambiguous.push('both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)');
   if (aboutBad.length) return refuse('E-ACC-ABOUT', aboutBad[0]);
-  if (rangeBad.length) { if (rangeBad[0].both) ambiguous.push('E-ACC-RANGE on a relation failing both sides (the side named is open in v1.0 as issued)'); return refuse('E-ACC-RANGE', rangeBad[0].k, 1, rangeBad[0].msg); }
+  if (rangeBad.length) return refuse('E-ACC-RANGE', rangeBad[0].k, 1, rangeBad[0].msg);
   // ---- R-S38: confirmations
   const entries = dec.confirmations || [];
   const unconfirmed = [];
