@@ -19,6 +19,8 @@
 //   expectedConfirmation(d, id) R-S38's selected entry's {by, at} for the reply thing id, or null.
 //   g4MergeSplit(r, ...)      (2026-12-12, V-S9) a merge, then a split of its survivor (information content), the
 //                             pair's only confirmation entry naming the thing merged away (W-CS6-Δ60's case).
+//                             Review of M3 (2026-12-12): g4 adds R-S36's mutation, a type naming another type's known
+//                             key before and after it, only the wrong type refused.
 //
 //   node review/proposals/prop-008/aids/props.cjs [seed]   prints V-S10's verdict counts and group sizes
 'use strict';
@@ -134,6 +136,19 @@ function g4(seed, prompt) {
   { const o = clone(); const m = typeMaps(o).find((x) => /^t\d+$/.test(x.referent)); if (m) { const other = THING_CLASSES.find((c) => c !== m.referentClass); m.referentClass = other; mutations.push(['a referent of another class', o, 'E-CHK-REFERENT-CLASS']); } }
   if (attrMaps(reply).length) { const o = clone(); attrMaps(o)[0].about = 'x9'; mutations.push(['a bad about', o, 'E-CHK-ABOUT']); }
   if (attrMaps(reply).length) { const o = clone(); const m = attrMaps(o)[0]; if (m.role === null) m.role = 'describes'; else m.role = null; mutations.push(['a role that does not fit', o, 'E-CHK-ROLE']); }
+  // (2026-12-12, on the registrar's review of M3, R-S36) a type naming another type's known key, before and after that
+  // type in skeleton order: the other type names its own known key, and only the wrong type has E-CHK-REFERENT. Drawn
+  // without the generator's numbers (the nearest other type on each side of each known type), so no other draw moves.
+  for (const [bi, B] of types.entries()) {
+    if (!knownKeys.has(B.key)) continue;
+    const cls = knownKeys.get(B.key).class;
+    for (const A of [types[bi - 1], types[bi + 1]]) {
+      if (!A) continue;
+      const o = clone(); const mB = typeMaps(o).find((m) => m.key === B.key), mA = typeMaps(o).find((m) => m.key === A.key);
+      mB.referent = B.key; mB.referentClass = cls; mA.referent = B.key; mA.referentClass = cls;
+      mutations.push([`${A.key} names ${B.key}'s known key (${types.indexOf(A) < bi ? 'before' : 'after'} it)`, o, 'E-CHK-REFERENT', { only: A.key, value: B.key }]);
+    }
+  }
   return { reply, mutations, rng: r, classOf, refClass };
 }
 
