@@ -13,6 +13,10 @@ import { memoryBackend } from '../../vendor/edge-project-store/src/memory-backen
 import { openProject, loadTree } from '../../vendor/edge-project-store/src/project.mjs';
 import { evaluate, parseJson } from '../../vendor/edge-project-store/src/contract.mjs';
 import { openProjectMode, createNewProject, workBytes, TOOL_VERSION, WORK_FORMAT } from '../../site/project-mode.mjs';
+import { createSession } from '../../site/session.mjs';
+import { relationRangeFailure } from '../core/accept.mjs';
+import { buildSlots } from '../core/skeleton.mjs';
+import { indexTerms } from '../core/terms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p));
@@ -961,6 +965,51 @@ await test('W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> the SDD i
     expect(material.format === 'sdd-relay-material/2' && eq(acts, [['reconsider', 'at:Organization/Name', null, '', T9(1)], ['decide', 'at:Organization/Name', 'reject', 'Dana', T9(2)]]), `acts ${JSON.stringify(material.acts)}`),
     expect(material.replies.length === 1 && material.prompts.length === 1 && material.checkReports[0].status === 'validated', 'prompts, replies, reports'),
     expect(o.review !== null && o.review.file.name === s.name, 'the saved SDD does not show its review'),
+  );
+});
+
+// The second frozen rc.2 project (W-PRJ-Δ7 as amended after the mutant runs): a committed review that rc.2 saved
+// although its SDD fails R-S35 (prop-009 §1.2, case A). Only the pinned rc.2 engine rebuilds it.
+const GAP = JSON.parse(text('src/test/fixtures/rc2-gap-project.json'));
+
+await test('W-PRJ-Δ7 (amended): the frozen rc.2 SDD that fails R-S35 (ct:ot:Hard Drive) shows its review, rebuilt byte for byte by the pinned rc.2 engine; the current engine refuses it with E-ACC-RANGE; nothing is written', async () => {
+  const [x] = GAP.sdds;
+  const sddBytes = Buffer.from(GAP.files[x.path], 'base64');
+  const work = JSON.parse(Buffer.from(GAP.files[x.review], 'base64').toString('utf8'));
+
+  // (1) The committed SDD fails R-S35: the relation of ct:ot:Hard Drive does not hold against the referent classes
+  // the SDD gives its types (checked here on the SDD itself, against the inventory it names).
+  const sdd = JSON.parse(sddBytes.toString('utf8'));
+  const inventoryBytes = read('fixtures/witnesses/full/inventory.jsonld');
+  const inventory = JSON.parse(inventoryBytes.toString('utf8'));
+  const terms = indexTerms(RESOURCES.termList);
+  const failure = relationRangeFailure({ slots: buildSlots(inventory), inventory, mappings: new Map(sdd.mappings.map((m) => [m.key, m])), terms });
+
+  // (2) The current engine, replaying the same acts over the same bytes, refuses to build it (the mutant: replaying
+  // sdd-work/2 with the current engine instead of the pinned one).
+  const current = createSession(RESOURCES);
+  for (const [method, ...args] of work.acts) {
+    if (method === 'openSchema') current.openSchema(new Uint8Array(Buffer.from(GAP.files[work.basis.structure.path], 'base64')));
+    else current[method](...args);
+  }
+  const refused = current.buildSdd();
+
+  // (3) rc.3 opens it with its review, replayed by the pinned rc.2 engine, and writes nothing.
+  const backend = memoryBackend({ tree: treeFrom(GAP.files) });
+  const before = hashTree(backend.tree);
+  const p = await pm(backend);
+  const o = await p.openSdd(x.path, await p.evaluate());
+  return all(
+    expect(work.format === 'sdd-work/2' && work.status === 'committed', `work ${work.format} ${work.status}`),
+    expect(createHash('sha256').update(inventoryBytes).digest('hex') === sdd.source.inventorySha256, 'the inventory is not the one the SDD names'),
+    expect(failure !== null && failure.key === 'ct:ot:Hard Drive', `R-S35 on the committed SDD: ${JSON.stringify(failure)}`),
+    expect(!refused.bytes && refused.rows?.length === 1 && refused.rows[0].code === 'E-ACC-RANGE' && refused.rows[0].key === 'ct:ot:Hard Drive' && refused.rows[0].rule === 'R-S35', `the current engine: ${JSON.stringify(refused.rows ?? refused.message ?? 'built')}`),
+    expect(o.review !== null && `sdd/work/${o.review.file.name}` === x.review && o.sha256 === x.sha256 && !o.mismatch, `open: review ${Boolean(o.review)} mismatch ${o.mismatch}`),
+    expect(o.review === null || typeof o.review.op.reconsider === 'undefined', 'not replayed by the rc.2 engine'),
+    expect(o.review === null || eq(itemsOf(o.review.op), x.items), 'items differ from rc.2\'s'),
+    expect(o.review === null || x.items.every(([, d]) => d === 'accept'), 'not every item accepted'),
+    expect(o.review === null || sameBytes(o.review.op.buildSdd().bytes, sddBytes), 'not rebuilt byte for byte'),
+    expect(eq(hashTree(backend.tree), before), 'opening the frozen project wrote something'),
   );
 });
 
