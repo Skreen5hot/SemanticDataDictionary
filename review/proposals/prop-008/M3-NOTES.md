@@ -378,3 +378,146 @@ and none was a product defect. After the runner fixes (`89d0cb2`): 429 pass, 0 f
    (V-S9, the shapes' comment), W-CS6-Δ35's re-accepted known thing, R-S13 naming proposal-v3.
 6. **Not done in M3** (M4 and M5): the page; the property suites V-S9 and V-S10 against the product; mutant builds;
    H-S1's network guard over the v1.0 CLI.
+
+## Judge (M3 corrections)
+
+Written by the independent judge, an agent (Claude) acting at the direction of the registrar, Aaron Damiano, on
+2026-12-12. The work was done on branch `p8-fix-judge` from `de7ad99`, which holds the spec text dated "2026-12-12, on
+the registrar's review of M3". The same independence rules held as before. `src/cli/sdd.mjs` was only run as a program,
+never read, and `src/`, `site/` and `aids/` were not read.
+
+### 1. Why the runner passed the product on the registrar's two points
+
+1. **The referent claim (W-CS4-Δ42).** The case: one type wrongly names another type's known key, and the other type
+   names it validly.
+   - The runner judged only the witnesses the spec stated. Its E-CHK-REFERENT expectations were entries copied from the
+     witness text: W-CS4-Δ25, Δ26 and Δ36. None of those puts two type mappings in one batch where one claims the
+     other's known key.
+   - The runner had no code of its own for R-S36's reservation rule, and it ran no G4 property suite over replies.
+   - So the product's second error, on the type that was valid, was never provoked.
+
+   The runner now has its own rule (`things-spec.mjs`, `referentErrors`): a referent is reserved only once its type's
+   `referent` check passes. It runs this rule on both orders of the two types.
+2. **Retired history across a later act (W-CS6-Δ63).**
+   - No witness ran an act whose `--previous` already held a non-empty `retired`. W-CS6-Δ35 and Δ36 create `retired`
+     from an SDD that had none, and the chains W-CS6-Δ55 and Δ59 retire nothing.
+   - The runner compared each SDD only with its expected file. `sddProblems` looks at a single SDD, so no check compared
+     an act's output with its `--previous`.
+
+   The runner now checks every C-S6 run that has a `--previous` (`historyProblems`):
+   - every previous `retired` entry whose key is not a slot again must be written byte-identical, and none whose key is
+     a slot again;
+   - the same for `retiredThings`, against type slots;
+   - both lists must be sorted by key;
+   - no key the previous SDD retired may key a thing, except a restored type's key.
+
+   The product kept the history on the registrar's case: W-CS6-Δ63 passes. The new check finds the opposite fault
+   instead (defect 3 in §3).
+
+### 2. What was added (all from the spec text)
+
+The rule code is new in `tools/lib/things-spec.mjs`:
+- `referentErrors` (R-S20, R-S36);
+- `splitKey`: a key a merge of this act took from a new thing is free; a retired thing's key, from the previous SDD or
+  from this act's merge, is taken (R-S39);
+- `confirmationsDetail` (R-S39's detail order);
+- `attributeRangeMessage` (R-S35: the range side is judged first, and the type is named only when the domain side alone
+  fails);
+- `historyProblems` (R-S17, R-S40).
+
+`stderrIs` now compares the stderr line's `message` exactly wherever a witness gives it (R-S23).
+
+The witnesses added to `tools/run-witnesses.mjs`:
+- **W-CS4-Δ42 and Δ43.** The judge builds the prompt: `full/prompt-server.txt` with its DATA block replaced by the
+  two type lines of `full/prompt.txt`. It builds the two pastes in `proposal-server-known.txt`'s layout, and the reports.
+  These run against the CLI now. The issued files will be compared with the judge's constructions once they exist.
+- **W-CS6-Δ61 and Δ62.** The expected SDDs are built from Δ46's and Δ25's issued SDDs, with the judge's split key.
+- **W-CS6-Δ63.**
+  - Act 2 is built from S1: Status and `ot:Hardware` are accepted by Dana, and everything else is byte-identical.
+  - It is also run as a real chain, with act 1's output as act 2's `--previous`.
+- **W-CS6-Δ64.** Built from `sdd-purchase-retired.jsonld` by the witness text.
+- **W-CS6-Δ65**, in both forms.
+- **W-CS6-Δ66.** This replaces the judge's former constructed R5 reading.
+- **W-CS6-Δ67 (a) to (d)**, each with its control.
+- **W-CS6-Δ68**, with its exact message.
+- **W-CS6-Δ27, Δ57 and Δ58 restated.** Each message is computed by the judge's rule, checked against the stated text,
+  and then compared exactly with the CLI's. Δ57 and Δ58 now have controls. This answers the judge's earlier finding
+  that Δ57 and Δ58 could not tell a broken CLI from a correct one.
+
+**Pending until issued.** Nine files are issued in parallel by the generator (branch `p8-fix-gen`):
+- `full/prompt-org-person.txt`, `proposal-referent-claimed.txt` and `proposal-referent-claimed-after.txt`;
+- `check-report-referent-claimed.jsonld` and `check-report-referent-claimed-after.jsonld`;
+- `full/sdd-retired-kept.jsonld` and `full/sdd-purchase-restored.jsonld`;
+- `minimal/sdd-merged-split-reuse.jsonld` and `minimal/sdd-merged-split-reserved.jsonld`.
+
+16 checks wait on them: the byte comparisons with the judge's constructions, and the runs against the issued files.
+
+### 3. Results against the M3 product (the CLI in this worktree)
+
+448 pass, 9 fail, 16 pending.
+
+| Capability | Pass |
+|---|---|
+| C-S1 | 70/70 |
+| C-S2 | 14/14 |
+| C-S3 | 40/40 |
+| C-S4 | 55/56 |
+| C-S5 | 15/15 |
+| C-S6 | 121/129 |
+| C-S7 | 57/57 |
+| W-JS | 9/9 |
+| other | 2/2 |
+| static | 65/65 |
+
+The product already does these correctly: W-CS4-Δ43, W-CS6-Δ61, Δ62, Δ63 (the direct run and the chain), Δ65, Δ66, Δ68,
+and every control.
+
+Product defects, each with the rule it breaks:
+
+1. **W-CS4-Δ42 (R-S20, R-S36).**
+   - Command: `sdd check full/skeleton.jsonld <prompt> <paste>`.
+     - The prompt is `sdd prompt full/skeleton.jsonld full/inventory.jsonld --keys '["ot:Organization","ot:Person"]' --previous full/sdd.jsonld`.
+       It is byte-equal to the judge's prompt, and that check passes.
+     - The paste is the witness's: `ot:Organization` with referent `ot:Person`, then `ot:Person` with referent
+       `ot:Person`.
+   - Expected: exit 1, exactly one error, E-CHK-REFERENT on `ot:Organization` (value `ot:Person`).
+   - Got: a second E-CHK-REFERENT, on `ot:Person` (value `ot:Person`).
+2. **W-CS6-Δ27 (R-S35 as restated).**
+   - Command: W-CS6-Δ21's inputs with `"relations": {"at:Organization/Cost Center": "cco:ont00001798"}`.
+   - Expected stderr `message`: `The range of cco:ont00001798 (is supervised by) does not admit th:at:Organization/Cost Center, whose class is cco:ont00001180 (Organization) in this SDD. Decide the relation or the thing again.`
+   - Got: `The domain of cco:ont00001798 (is supervised by) does not admit ot:Organization, whose referentClass is cco:ont00001180 (Organization) in this SDD. Decide the relation or the type again.`
+   - So the product judges the domain side first. It names the type even when the range side, the thing, also fails.
+3. **W-CS6-Δ64 (R-S17 as restated).**
+   - Command: `sdd accept full/skeleton.jsonld full/inventory.jsonld <decisions: by "Aaron Damiano", decisions []> --checked full/check-report-valid.jsonld full/proposal-valid.txt --previous full/sdd-purchase-retired.jsonld`.
+   - Expected `retired`: `[]`. Purchase Cost and Purchase Date are slots again, are listed in `open`, and are not written
+     to `retired`.
+   - Got: `retired` holds both entries of S1 while they are also in `open`.
+   - This breaks R-S17's "mappings, open and retired disjoint". Everything else checked matches: 49 mappings, the three
+     open keys, the ten things, and `retiredThings`.
+4. **W-CS6-Δ57, Δ58 and Δ67 (a) to (d) (R-S39, R-S23 as restated).**
+   - Each refusal gives exit 2 and E-USAGE as required.
+   - But every one carries the same `message`:
+     `decisions: "confirmations" must be an array of {"thing": <thing reference>, "by": <name>, "at": "YYYY-MM-DDTHH:MM:SSZ"}`.
+   - The spec requires R-S39's fixed detail naming the index of the first faulty entry:
+
+     | Witness | Required `message` |
+     |---|---|
+     | Δ57 | `confirmations[0].by must be a non-empty string` |
+     | Δ58 | `confirmations[0].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ` |
+     | Δ67 (a) | `confirmations[0] must be an object whose only members are thing, by and at` |
+     | Δ67 (b) | `confirmations[0].thing must be a thing reference` |
+     | Δ67 (c) | `confirmations must be an array` |
+     | Δ67 (d) | `confirmations[1].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ` |
+
+### 4. Findings and readings
+
+1. **Δ61–Δ64 were judged before their files existed.** The judge built each expected SDD from an issued SDD of the same
+   act without the new factor (Δ46's, Δ25's and S1), changing only what the witness text changes. This reads "the
+   survivor's class, label and rationale" for the split's new thing as the survivor's whole record, with `key`,
+   `evidence` and `splitFrom` replaced. The new thing has the same provenance and this act's acceptance, as R-S39 states.
+2. **Δ64's `source` is read as the full fixture's `source`**, taken from `full/sdd-things.jsonld`. The runner checks it
+   equals `full/sdd.jsonld`'s.
+3. **When both sides of an attribute's relation fail only as Agent cases,** R-S35 and R-S42 make it a warning, so the
+   judge's message function ignores Agent failures. No witness puts an Agent case in an E-ACC-RANGE message.
+4. **R-S17's disjointness was not checked before.** The `historyProblems` check made the Δ64 defect visible. Without it,
+   only the issued file would show it.
