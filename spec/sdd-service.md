@@ -447,7 +447,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/jira-assets/invalid/unknown-reference-target.json` | 1 | `ef2337610680a27c2d00e1e9dd80bba8e99c94d666d4ec11fb445706c059c398` | W-CS1-Δ2 |
 | `fixtures/jira-assets/minimal-organization-v2.json` | 2 | `e86ef883322aa194ed10bda51118d02a9b0ddc51892d09d781514e9b11f5373b` | H-S1, W-CS7-N, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ15, W-JS3, W-PRO1-Δ6 |
 | `fixtures/jira-assets/minimal-organization-v3-removed.json` | 4 | `0ced1f7e469fd90db9aaec1bd4cb317c871129341822836c84c90f8b16144ad7` | W-CS7-Δ1 |
-| `fixtures/jira-assets/minimal-organization.json` | 1 | `3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869` | H-S1, SDD §11, W-CS1-N, W-CS1-Δ25, W-CS7-Δ6, W-JO1, W-PRJ-N, W-PRO1-Δ6, W-PRO1-Δ8, W-PRO1-Δ9, W-PRO1-Δ11 |
+| `fixtures/jira-assets/minimal-organization.json` | 1 | `3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869` | H-S1, SDD §11, W-CS1-N, W-CS1-Δ25, W-CS7-Δ6, W-JO1, W-PRJ-N, W-PRO1-Δ6, W-PRO1-Δ8, W-PRO1-Δ9, W-PRO1-Δ11, W-PRO1-Δ16 |
 | `fixtures/jira-assets/synthetic-it-assets-externalids.json` | 1 | `b6692a952b16c198499c4268938636dcf80f01a8956b66b7b000351e1d59c750` | W-CS1-Δ5, W-CS7-Δ2 |
 | `fixtures/jira-assets/synthetic-it-assets-v2.json` | 7 | `a41188a0df5a440f08630b6ae7062f659945a31a9e9b9831f1ef1d4d7e553209` | W-CS7-Δ5 |
 | `fixtures/jira-assets/synthetic-it-assets.json` | 1 | `2794d08cdf3a87d72151d4c8dc84ac999291010bf04ccc5ca8d22ad736b4eded` | E-S1, E-S3, W-CS1-Δ6, W-CS1-Δ20, W-PRJ-Δ7, W-PRO1-Δ13, W-PRO1-Δ14 |
@@ -501,7 +501,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/proposal-person-a.txt` | 8.1 | `44d5d457b23815876398431736451dc32542bcfdbad50d11318bace738048753` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/proposal-person-b.txt` | 8.1 | `6105f53f42dfd546296ea92ce5404f1d30e2a1518363e5623efe6f0079192542` | W-PRO1-Δ14, W-PRO1-Δ15 |
 | `fixtures/witnesses/full/proposal-range.txt` | 8 | `995c763c08dcb7dd63da643d28cbe94a413fda762137c1da7e1698ad474ce5ee` | W-CS4-Δ5 |
-| `fixtures/witnesses/full/proposal-server-ct.txt` | 8.1 | `2c50ce9c25c099e8c73199a43aa844d79dce0eff3aba2d401c29103f23d0cf07` | W-CS6-Δ18, W-PRO1-Δ13 |
+| `fixtures/witnesses/full/proposal-server-ct.txt` | 8.1 | `2c50ce9c25c099e8c73199a43aa844d79dce0eff3aba2d401c29103f23d0cf07` | W-CS6-Δ18, W-PRO1-Δ13, W-PRO1-Δ16 |
 | `fixtures/witnesses/full/proposal-server-process.txt` | 8.1 | `88c07541d9dc51e47e194b91a29370fa1711ae86484a49934981e3c9b883b7a0` | W-CS6-Δ17 |
 | `fixtures/witnesses/full/proposal-valid.txt` | 8 | `3c151d36038a3481dd13cb6102bb69170b490524dafbc7b4b977a641c5a5c55a` | W-CS4-Δ15, W-CS6-Δ16, W-CS6-Δ17 |
 | `fixtures/witnesses/full/rerun-plan-switch.jsonld` | 8 | `28279e7e7c7f3031742e7a99865a592a894f342eb30d220f2b5c1eb2a1e77a48` | W-CS7-Δ2 |

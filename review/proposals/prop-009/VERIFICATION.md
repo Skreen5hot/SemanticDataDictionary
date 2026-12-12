@@ -3,7 +3,63 @@
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar and product owner).
 **For:** the registrar's review before merging `prop-009` and deciding on v2.0.0.
 **Branch:** `prop-009`. First returned at `2caa3fa` (2026-12-11); revised on the registrar's review and returned again
-(2026-12-12, the section below). Nothing is merged to `main`.
+(2026-12-12); revised on the registrar's UX review and returned a third time (2026-12-12, the first section below).
+Nothing is merged to `main`. Merge and release approval are held.
+
+## Revision after the registrar's UX review (2026-12-12)
+
+### What was tested by hand
+
+The registrar and an assistant ran the main walkthrough in **project mode**, on the page with SHA-256 `0234de81…`.
+The functional paths passed. They included the two-reply save (check 6's case) and a refused save with its recovery
+(check 4's case).
+
+**Not tested by hand**, and not to be recorded as manually verified:
+- the single-file page (the guide's checks 1 to 4 and 6, which open the page from disk);
+- the continuation of an rc.2 draft (check 5).
+
+They are covered only by the judge's scenes and the builder's tests. The three changes below are also not yet checked
+by hand: the walkthrough was on the earlier page.
+
+### The three UX findings, fixed
+
+| Finding | Change (operator spec v0.10, revised) | Judge's scenes |
+|---|---|---|
+| A refused save is not explained near **Save SDD** | CV-O3: beside **Save SDD**, `Nothing was saved. {key} has a problem ({code}); its row is on the item.` and a link **Go to {key}** that brings the item into view and focuses it. For the "would not record" refusal, that text and the same link; for any other refusal, its own text | W-PRO1-Δ16 |
+| Inconsistent routes to reopen an SDD, and an outdated tooltip | CV-O4: **New SDD from this** is offered on the SDD's own schema version too, so it and **Rerun from current SDD** reach the same draft. Where the SDD's schema version is not in the project, the control says why. The opened draft says every mapping is carried and how to change one | W-PRJ-Δ13; W-PRJ-Δ5 and Δ6 restated |
+| **Reconsider** does not say what comes next | CV-O2: while a reconsidered item has neither a decision nor a validated reply, a note says to build a replacement prompt, paste the reply and decide | W-PRO1-Δ17 |
+
+**A fourth fix, from the judge's random sessions.** V-O3 found the new notice outliving its subject. After a paste
+removed the item's problem row, the notice still said "its row is on the item"; after another schema was opened, its
+link named an item no longer on the page. The first spec text ("until the next act or save") allowed both. CV-O3 now
+says the notice goes at the next act, save, checked reply or opened file (refused or not). W-PRO1-Δ16 gains cases (b)
+and (c), and the judge added (d) for a refused file.
+
+### Results
+
+The page has SHA-256 `097f947ddab9af45254207bf5a8afe9bdc123f1ff25c13892fa010ce88603b65` and is 1,890,583 bytes.
+
+| Check | Result |
+|---|---|
+| `node harness/h-o1.mjs` (the judge's) | 42/42 |
+| `node harness/h-o3.mjs` (the judge's) | 11/11 |
+| V-O1–V-O3, n = 300, seed `rc3-ux-2026-12-12` (the judge's) | 300/300 each; `props-verdict` pass, 0 violations. The Reconsider note was shown in 30 sessions and the problem notice in 29, never with its row gone |
+| `node tools/run-witnesses.mjs`; `node harness/h-o2.mjs` | 283 pass, 0 fail; 3/3 |
+| Builder: `witnesses`, `schemas`, `project-mode`, `site` | 146/146, PASS, 39/39, 54/54 |
+| `registry-check`, `citations`, `oracle-check`, `vendor-check`, `witness-check`, `build-term-list --check` | all ok (319 registry rows, 147 citations, 119 witness files) |
+
+**Against the earlier pages:**
+- On `e67cf59`, the page before these UX fixes, the five new or restated scenes fail: W-PRO1-Δ16, Δ17, W-PRJ-Δ5,
+  Δ6 and Δ13.
+- On `95ddc67`, the page before the fourth fix, W-PRO1-Δ16 fails at (b), a probe shows the case (c) failure, and V-O3
+  fails the four sessions that showed the stale notice.
+
+**Not covered:** the disabled **New SDD from this** where no schema version of the SDD is in the project. It is
+stated in CV-O4. A builder test, added in this round, checks that such an SDD has no target and is refused
+(`NOTHING-TO-RERUN`). No judge scene covers it, and no test checks the control's text on the page.
+
+The hands-on guide ([`project/RC3-CHECK.md`](../../../project/RC3-CHECK.md)) has the new hash, the expected texts
+in checks 1 and 4, and the record of what was tested by hand.
 
 ## Revision after the registrar's review (2026-12-12)
 
@@ -55,8 +111,8 @@ registry row).
 **3. The hands-on guide** now has you type your name before any Reconsider, so each exported act carries it, and a
 check 6 for the two-reply case. Its page hash is the one above.
 
-**4. Not done: the registrar's interactive walkthrough.** The desktop state capture failed twice
-(`unknown or expired node_repl continuation`). The API checks do not replace it; it remains open.
+**4. The registrar's interactive walkthrough** was then done in project mode; see the UX review section above for
+what was and was not tested by hand.
 
 ### Results on the revised tree
 

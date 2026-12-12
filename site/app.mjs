@@ -31,7 +31,10 @@ let messageText = '';
 let dialog = null; // {n, name}
 let withdrawalNote = false; // CV-O3 (v0.10): the last single-file save rejected a carried acceptance
 // CV-O3 (rc.3 UX review): the last save was refused; shown beside Save SDD until the next act or save.
-let saveRefusal = null; // {session, acts, key, code, text}
+let saveRefusal = null; // {session, at: refusalStamp(), key, code, text}
+// CV-O3: the notice holds while nothing has changed since the save: no act, save, checked reply or opened file.
+const refusalStamp = () => ({ acts: S.acts.length, pastes: S.pastes.length, schema: S.schemaBytes, previous: S.previousBytes, outcome: S.outcome });
+const sameStamp = (a, b) => a.acts === b.acts && a.pastes === b.pastes && a.schema === b.schema && a.previous === b.previous && a.outcome === b.outcome;
 /** The single-file page's session id (the review details' file name, CV-O3 v0.10): 12 lowercase alphanumerics. */
 const newSessionId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');
 let pageSession = newSessionId();
@@ -264,7 +267,7 @@ function goToItem(key) {
 
 function refusalEl() {
   const r = saveRefusal;
-  if (!r || r.session !== session || r.acts !== S.acts.length) return null;
+  if (!r || r.session !== session || !sameStamp(r.at, refusalStamp())) return null;
   const link = r.key ? h('a', { href: '#', 'data-testid': 'save-refusal-link', onclick: (e) => { e.preventDefault(); goToItem(r.key); } }, `Go to ${r.key}`) : null;
   const body = r.code ? [SAVE_REFUSED_TEXT[0], q(r.key), SAVE_REFUSED_TEXT[1], q(r.code), SAVE_REFUSED_TEXT[2]] : [r.text];
   return h('p', { 'data-testid': 'save-refusal', role: 'alert', class: 'note refusal' }, body, link ? [' ', link] : null);
@@ -451,7 +454,7 @@ function onSave() {
     if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true };
     // rc.3 UX review: and beside Save SDD, with a link to that item.
     const row = r.rows && r.rows[0];
-    saveRefusal = { session, acts: S.acts.length, key: row?.key ?? r.unrecorded ?? null, code: row?.key ? row.code : null, text: r.message || 'Nothing was saved.' };
+    saveRefusal = { session, at: refusalStamp(), key: row?.key ?? r.unrecorded ?? null, code: row?.key ? row.code : null, text: r.message || 'Nothing was saved.' };
     render();
     return;
   }

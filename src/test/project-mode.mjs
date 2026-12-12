@@ -675,6 +675,18 @@ await test('prop-006 Q1, rc.3 UX review: New SDD from an SDD is a rerun on the n
   );
 });
 
+await test('rc.3 UX review, CV-O4: with no version of its schema in the project, New SDD from this has no target and is refused', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  const missing = [{ path: 'sdd/x.jsonld', schema: null }, { path: 'sdd/y.jsonld', schema: { path: 'source/gone.json', version: null, newest: null } }];
+  const codes = [];
+  for (const entry of missing) { try { await p.newSddFrom(entry); codes.push('started'); } catch (e) { codes.push(e.code); } }
+  return all(
+    expect(missing.every((entry) => p.rerunTarget(entry) === null), 'no target'),
+    expect(eq(codes, ['NOTHING-TO-RERUN', 'NOTHING-TO-RERUN']), `newSddFrom: ${codes}`),
+  );
+});
+
 await test('prop-006: a conflicted stage lists each head\'s SDD (EPS gives no current list for a conflict); discard and remove act only on their own files', async () => {
   const pc1 = await newProject();
   const p1 = await pm(pc1);
