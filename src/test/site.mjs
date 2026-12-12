@@ -555,7 +555,14 @@ test('W-PRO7-Δ2: previous nsc/sdd.jsonld + another source -> the previous-SDD l
   return all(expect(eq(p, { name: 'nsc:gen:4a022d9dbb2b84f1', m: 5, o: 0, r: 0 }), JSON.stringify(p)),
     expect(eq(s.state.plan, JSON.parse(text(NW('rerun-plan-source.jsonld')))), JSON.stringify(s.state.plan)),
     expect(s.state.plan.unchanged.length === 0 && s.items().length === 0, 'carried'),
-    expect(nscPrompt(s).length === 1, 'every key prompted'));
+    // v1.0 (CV-O1, SDD R-S41): Build prompt with a previous SDD open gives it to C-S3 as --previous, and C-S3 refuses a
+    // previous SDD of another contract (E-USAGE, R-S23); the page shows that row and no batch (M4 reading). Until rc.3
+    // every key was prompted here.
+    (() => {
+      const r = s.buildPromptSet('');
+      return expect(!r.prompts && eq((r.rows || []).map((x) => [x.code, x.message]), [['E-USAGE', 'the previous SDD was made from another contract than this skeleton (contractId differs)']]) && s.batches().prompts.length === 0,
+        `build ${JSON.stringify(r)}`);
+    })());
 });
 test('W-CS7-Δ7 in the page: previous nsc/sdd.jsonld + a new extract of the same contract -> plan = rerun-plan-extract; all 5 carried with their records', () => {
   const s = fresh();
@@ -635,16 +642,19 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const header = (name) => p.text.split('\n').find((l) => l.startsWith(`${name}: `)).slice(name.length + 2);
     return JSON.stringify({ skeletonSha256: header('skeleton'), batch: header('batch'), mappings }, null, 2);
   };
-  const nodePrompt = (s, keys) => buildPrompts({ skeletonBytes: s.state.skeletonBytes, inventoryBytes: s.state.inventoryBytes, keys, template: RES.template, terms }).prompts;
+  // v1.0: the page gives C-S3 the open previous SDD as --previous (CV-O1, SDD R-S41).
+  const nodePrompt = (s, keys, previousBytes) => cs3(s, keys, previousBytes);
   /** The CLI's single act (C-S6) over the page's own report and paste. */
   const cliAccept = (s, reportIdx, previous, by, decisions, at) => canonicalBytes(acceptMappings({
     skeletonBytes: s.state.skeletonBytes, inventoryBytes: s.state.inventoryBytes,
     decisionsBytes: new TextEncoder().encode(JSON.stringify({ by, decisions, nullEquivalents: {} })),
     checked: [{ reportBytes: s.state.reports[reportIdx].reportBytes, pasteBytes: s.state.pastes[s.state.reports[reportIdx].pasteIdx] }],
-    previousBytes: previous, terms, at,
+    previousBytes: previous, knownBytes: previous, terms, at,
   }));
   const PREV = W('minimal/sdd.jsonld');
-  const NAME_REPLY = (p) => replyTo(p, [{ ...fencedOf(W('minimal/proposal-pasted.txt')).mappings.find((m) => m.key === NAMEKEY), rationale: 'Reconsidered witness mapping.' }]);
+  // v1.0: the reply is the issued minimal/proposal-name.txt, answering minimal/prompt-name.txt (SDD W-CS6-Δ20). Until rc.3
+  // the test composed it from proposal-pasted.txt's Name mapping.
+  const NAME_REPLY = () => text(W('minimal/proposal-name.txt'));
   /** W-PRO1-Δ9 to the paste: previous minimal/sdd.jsonld, the schema, Reconsider Name, Build prompt, paste a reply for Name. */
   function reconsiderName() {
     const s = fresh();
@@ -672,15 +682,17 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(textOf(afterRec.find((it) => it.key === NAMEKEY)) === 'Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.', 'Reconsidering text'),
       expect(afterRec.filter((it) => it.key !== NAMEKEY).every((it) => !it.reconsidered && textOf(it) === 'Accepted by Aaron Damiano'), 'the other two changed'),
       expect(eq(open, [NAMEKEY]), `open ${JSON.stringify(open)}`),
-      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, [NAMEKEY])[0].bytes), 'prompt is not C-S3 with --keys'),
+      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, [NAMEKEY], PREV)[0].bytes) && same(prompts[0].bytes, W('minimal/prompt-name.txt')), 'prompt is not C-S3 with --keys, nor minimal/prompt-name.txt'),
       expect(chk.report.status === 'validated', 'reply not validated'),
-      expect(name.canDecide && name.canKeep && !name.canReconsider && name.mapping.rationale === 'Reconsidered witness mapping.' && textOf(name).startsWith('Reconsidering.'), 'Name with the reply'),
+      expect(name.canDecide && name.canKeep && !name.canReconsider && name.mapping.rationale === fencedOf(W('minimal/proposal-name.txt')).mappings.find((m) => m.key === NAMEKEY).rationale && textOf(name).startsWith('Reconsidering.'), 'Name with the reply'),
       expect(eq(s.bulkKeys(), []), 'AC1: Accept all N validated counts a reconsidered mapping'),
       expect(same(saved.bytes, PREV) && eq(saved.withdrawn, []), 'Reconsider alone changed what is saved'),
     );
   });
 
-  test('W-PRO1-Δ10: Reconsider, then Reject by Dana -> the CLI\'s W-CS6-Δ19 bytes (open [Name], the other two byte-identical), a withdrawal; the review details are sdd-relay-material/2 with the acts in order', () => {
+  // v1.0 (M4 reading): W-PRO1-Δ10 still names sdd-relay-material/2; CV-O1 (v1.0) gives the export format /3, which holds
+  // version 2's members, so the format the page writes is checked as /3.
+  test('W-PRO1-Δ10: Reconsider, then Reject by Dana -> minimal/sdd-withdrawn.jsonld byte for byte (the CLI\'s W-CS6-Δ19 bytes), a withdrawal; the review details are sdd-relay-material/3 with the acts in order', () => {
     const { s, prompts, chk } = reconsiderName();
     s.setName('Dana');
     s.decide(NAMEKEY, 'reject', T(2));
@@ -692,16 +704,17 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     return all(
       expect(textOf(itemOf(s, NAMEKEY)) === 'Rejected by Dana' && itemOf(s, NAMEKEY).canClear, 'Rejected by Dana'),
       expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
+      expect(same(out.bytes, W('minimal/sdd-withdrawn.jsonld')), 'not minimal/sdd-withdrawn.jsonld'),
       expect(eq(v.open, [NAMEKEY]) && eq(v.mappings, prev.mappings.filter((m) => m.key !== NAMEKEY)), 'not W-CS6-Δ19'),
       expect(eq(out.withdrawn, [NAMEKEY]), `withdrawn ${JSON.stringify(out.withdrawn)}`),
-      expect(d.format === 'sdd-relay-material/2' && d.session === 'abcdefghijkl' && d.prompts[0].text === prompts[0].text && d.replies[0] === NAME_REPLY(prompts[0]) && eq(d.checkReports[0], chk.report), 'prompts, replies, reports'),
+      expect(d.format === 'sdd-relay-material/3' && d.session === 'abcdefghijkl' && d.prompts[0].text === prompts[0].text && d.replies[0] === NAME_REPLY() && eq(d.checkReports[0], chk.report), 'prompts, replies, reports'),
       expect(eq(acts, [['reconsider', NAMEKEY, null, '', T(1)], ['decide', NAMEKEY, 'reject', 'Dana', T(2)]]), `acts ${JSON.stringify(d.acts)}`),
       expect(d.basis.previous.sha256 === createHash('sha256').update(PREV).digest('hex') && d.basis.structure.sha256 === createHash('sha256').update(minimal()).digest('hex'), 'basis'),
       expect(M.reviewFileName('abcdefghijkl') === 'sdd-review-abcdefghijkl.json', 'file name'),
     );
   });
 
-  test('W-PRO1-Δ11: Reconsider, then Accept by Dana -> the CLI\'s W-CS6-Δ20 bytes; reopened, Name reads Accepted by Dana and the others Aaron Damiano, none undecided', () => {
+  test('W-PRO1-Δ11: Reconsider, then Accept by Dana -> minimal/sdd-name-reaccepted.jsonld except at (the CLI\'s W-CS6-Δ20 bytes); reopened, Name reads Accepted by Dana and the others Aaron Damiano, none undecided', () => {
     const { s, chk } = reconsiderName();
     s.setName('Dana');
     s.decide(NAMEKEY, 'accept', T(3));
@@ -714,6 +727,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const v = JSON.parse(text(out.bytes)), prev = JSON.parse(text(PREV));
     return all(
       expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
+      expect(mask(out.bytes) === mask(W('minimal/sdd-name-reaccepted.jsonld')), 'not minimal/sdd-name-reaccepted.jsonld (at masked)'),
       expect(v.mappings.find((m) => m.key === NAMEKEY).acceptance.by === 'Dana' && eq(v.mappings.filter((m) => m.key !== NAMEKEY), prev.mappings.filter((m) => m.key !== NAMEKEY)), 'not W-CS6-Δ20'),
       expect(eq(shown, [['ot:Organization', 'Accepted by Aaron Damiano', true], [NAMEKEY, 'Accepted by Dana', true], ['at:Organization/Cost Center', 'Accepted by Aaron Damiano', true]]), JSON.stringify(shown)),
     );
@@ -756,10 +770,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     const keys = ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'];
     const { prompts } = s.buildPromptSet('');
     s.activate(prompts[0].id);
-    const valid = fencedOf(W('full/proposal-valid.txt')).mappings;
-    const chk = s.checkPaste(replyTo(prompts[0], [{ ...valid.find((m) => m.key === 'ot:Server'), referentClass: PROCESS },
-      { ...valid.find((m) => m.key === 'ct:ot:Blade Server'), relation: 'sdd:NoRelation' }, { ...valid.find((m) => m.key === 'ct:ot:Hard Drive'), relation: 'sdd:NoRelation' }]));
-    s.setName('Dana');
+    // v1.0: the issued full/proposal-server-ct.txt (W-PRO1-Δ13); until rc.3 the test composed it from proposal-valid.txt.
+    const chk = s.checkPaste(text(W('full/proposal-server-ct.txt')));
+    s.setName(NAME);
     s.decide('ot:Server', 'accept', T(2));
     const refused = s.buildSdd();
     s.state.outcome = { kind: 'refusal', rows: refused.rows || [], onItems: true }; // as the view does on save
@@ -767,13 +780,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     s.decide('ct:ot:Blade Server', 'reject', T(3));
     s.decide('ct:ot:Hard Drive', 'reject', T(4));
     const out = s.buildSdd();
-    const cli = cliAccept(s, chk.reportId, W('full/sdd.jsonld'), 'Dana', [{ key: 'ot:Server', decision: 'accept' }, { key: 'ct:ot:Blade Server', decision: 'reject' }, { key: 'ct:ot:Hard Drive', decision: 'reject' }], T(2));
+    const cli = cliAccept(s, chk.reportId, W('full/sdd.jsonld'), NAME, [{ key: 'ot:Server', decision: 'accept' }, { key: 'ct:ot:Blade Server', decision: 'reject' }, { key: 'ct:ot:Hard Drive', decision: 'reject' }], T(2));
     const v = JSON.parse(text(out.bytes || '{}')), prev = JSON.parse(text(W('full/sdd.jsonld')));
     const row = refused.rows?.[0];
     return all(
       expect(allCarried, 'not every item carried'),
       expect(rec.ok && eq([...rec.keys].sort(), keys) && eq(reconsidered.sort(), keys), `reconsidered ${JSON.stringify(reconsidered)}`),
-      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, keys)[0].bytes), 'prompt is not C-S3 with the three keys'),
+      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, keys, W('full/sdd.jsonld'))[0].bytes) && same(prompts[0].bytes, W('full/prompt-server-ct.txt')), 'prompt is not C-S3 with the three keys, nor full/prompt-server-ct.txt'),
       expect(chk.report.status === 'validated', 'reply not validated'),
       expect(!refused.bytes && refused.rows.length === 1 && row.code === 'E-ACC-RANGE' && row.key === 'ct:ot:Blade Server' && row.rule === 'R-S35', `refusal ${JSON.stringify(refused)}`),
       expect(view.rows.length === 0 && view.itemRows.get('ct:ot:Blade Server')?.[0] === row, 'the refusal is not shown in the failing item'),
@@ -781,6 +794,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       // rc.3 UX review: the reason is readable, each class with its term-list label (SDD R-S35).
       expect(row.message === 'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.', row.message),
       expect(same(out.bytes, cli), 'not the CLI\'s bytes'),
+      expect(out.bytes && mask(out.bytes) === mask(W('full/sdd-server-reconsidered.jsonld')), 'not full/sdd-server-reconsidered.jsonld (at masked)'),
       expect(eq(v.mappings.filter((m) => m.key !== 'ot:Server'), prev.mappings.filter((m) => !keys.includes(m.key))) && keys.slice(0, 2).every((k) => v.open.includes(k)), 'not W-CS6-Δ18'),
       expect(eq(out.withdrawn, keys.slice(0, 2)), `withdrawn ${JSON.stringify(out.withdrawn)}`),
     );
@@ -800,10 +814,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     s.reconsider('ot:Person', T(1));
     const { prompts } = s.buildPromptSet('');
     s.activate(prompts[0].id);
-    const valid = fencedOf(W('full/proposal-valid.txt')).mappings;
-    const keys = ['at:Hardware/Owner', 'at:Person/Department', 'at:Person/Manager', 'ot:Person'];
-    const reply = (why) => replyTo(prompts[0], valid.filter((m) => keys.includes(m.key)).map((m) => (m.key === 'ot:Person'
-      ? { ...m, referentClass: PROCESS, rationale: why } : m.key === 'at:Person/Manager' ? { ...m, relation: PRECEDES, rationale: why } : m)));
+    // v1.0: the replies are the issued full/proposal-person-a.txt and -b.txt (W-PRO1-Δ14); until rc.3 the test composed
+    // them from proposal-valid.txt with two rationales.
+    const reply = (which) => text(W(`full/proposal-person-${which}.txt`));
     const decided = {};
     for (const [i, step] of order.entries()) {
       if (step.reply) { const c = s.checkPaste(reply(step.reply)); decided.reports = [...(decided.reports || []), c.report]; continue; }
@@ -828,7 +841,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(eq(v.open, prev.open), `open ${JSON.stringify(v.open)}`));
   };
   test('CV-O3 (rc.3 review): Manager accepted on the first reply, then Person on a second -> both saved, each with its own reply, name and time', () =>
-    recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'at:Person/Manager', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
+    recordsDecisions(personTwoReplies([{ reply: 'a' }, { key: 'at:Person/Manager', by: 'Dana' }, { reply: 'b' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
   test('CV-O2 (rc.3 UX review): reconsiderPending lists a reconsidered key until a validated reply covers it or it is decided', () => {
     const s = fresh();
     s.openPrevious(PREV);
@@ -860,19 +873,18 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(out.bytes && mask(out.bytes) === mask(W('full/sdd-person-two-replies.jsonld')), out.message || 'differs from the witness'));
   });
   test('CV-O3 (rc.3 review): Person accepted on the first reply, then Manager on a second -> both saved, each with its own reply, name and time', () =>
-    recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'ot:Person', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'at:Person/Manager', by: 'Dana' }])));
+    recordsDecisions(personTwoReplies([{ reply: 'a' }, { key: 'ot:Person', by: 'Dana' }, { reply: 'b' }, { key: 'at:Person/Manager', by: 'Dana' }])));
   test('CV-O3 (rc.3 review): both replies checked first; Manager accepted (Dana) before Person (Aaron Damiano), both on the second reply -> both saved', () =>
-    recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { reply: 'Second reply.' }, { key: 'at:Person/Manager', by: 'Dana' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
+    recordsDecisions(personTwoReplies([{ reply: 'a' }, { reply: 'b' }, { key: 'at:Person/Manager', by: 'Dana' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
 
   test('R-S35 in the page (decisions across batches, prop-009 case A): two validated batches, every slot accepted -> E-ACC-RANGE on ct:ot:Hard Drive, nothing saved', () => {
     const s = fresh();
     s.openSchema(F('synthetic-it-assets.json'));
-    const { prompts } = s.buildPromptSet('69000');
-    const lines = prompts[0].text.split('\n');
-    const data = new Set(lines.slice(lines.indexOf('-----BEGIN DATA (untrusted)-----') + 1, lines.indexOf('-----END DATA-----')).map((l) => JSON.parse(l).key));
-    const valid = fencedOf(W('full/proposal-valid.txt')).mappings;
+    // v1.0: budget 69,000 + Δ_T (SDD W-CS3-Δ2 restated) and the issued replies of SDD W-CS6-Δ16; until rc.3 the first
+    // reply was composed from proposal-valid.txt.
+    const { prompts } = s.buildPromptSet(String(69000 + 4805));
     s.activate(prompts[0].id);
-    const c1 = s.checkPaste(replyTo(prompts[0], valid.filter((m) => data.has(m.key)).map((m) => (m.key === 'ot:Server' ? { ...m, referentClass: PROCESS } : m.key === 'ct:ot:Blade Server' ? { ...m, relation: 'sdd:NoRelation' } : m))));
+    const c1 = s.checkPaste(text(W('full/proposal-batch1-process.txt')));
     s.activate(prompts[1].id);
     const c2 = s.checkPaste(text(W('full/proposal-batch2.txt')));
     s.setName(NAME);
@@ -894,17 +906,24 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     s.keepCarried('ot:Organization', T(6));
     const r = s.decide('at:Organization/Cost Center', 'accept', T(7));
     return all(expect(!fresh0 && stale && !after, `stale ${fresh0} ${stale} ${after}`),
-      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, ['ot:Organization', NAMEKEY])[0].bytes), 'the second prompt'),
+      expect(prompts.length === 1 && same(prompts[0].bytes, nodePrompt(s, ['ot:Organization', NAMEKEY], PREV)[0].bytes), 'the second prompt'),
       expect(r.message && JSON.stringify([...s.state.decisions.values()].map((m) => [...m])) === before, 'a carried item was decided without Reconsider'),
       expect(M.STALE_PROMPTS_TEXT === 'The prompts no longer cover every open item. Build them again.' && M.WITHDRAWAL_TEXT === 'The SDD does not record withdrawals. Keep the review details: Export review details.', 'texts'));
   });
 
-  test('the prompt template is unchanged by rc.3 (bytes = rc.2\'s, pinned and bundled)', () => {
+  // v1.0: the bundled template is template v4 (SDD §11, R-S11); the pinned engines (rc.2 and v2.0.0) keep template v3,
+  // which rc.3 left unchanged. Until M4 the test checked that the bundled template was v3.
+  test('the prompt templates: v4 bundled (SDD §11 hash); v3 unchanged since rc.2 and pinned for rc.2 and v2.0.0', () => {
     const file = fs.readFileSync(path.join(ROOT, 'spec', 'prompt-template-v3.txt'));
+    const v4 = fs.readFileSync(path.join(ROOT, 'spec', 'prompt-template-v4.txt'));
     const pinned = fs.readFileSync(path.join(ROOT, 'vendor', 'sdd-v2.0.0-rc.2', 'spec', 'prompt-template-v3.txt'));
+    const pinned200 = fs.readFileSync(path.join(ROOT, 'vendor', 'sdd-v2.0.0', 'spec', 'prompt-template-v3.txt'));
     const sha = createHash('sha256').update(file).digest('hex');
-    return all(expect(sha === 'c5b9515519cab1909876f32c119e67bfeb563da0b7f1f48a09dfca5d5842662c', `template sha256 ${sha}`), expect(same(file, pinned), 'differs from rc.2\'s'),
-      expect(RES.template === text(file) && RES.pinned['sdd-v2.0.0-rc.2'].template === RES.template, 'the bundled template differs'));
+    const sha4 = createHash('sha256').update(v4).digest('hex');
+    return all(expect(sha === 'c5b9515519cab1909876f32c119e67bfeb563da0b7f1f48a09dfca5d5842662c', `template sha256 ${sha}`), expect(same(file, pinned) && same(file, pinned200), 'differs from the pinned engines\''),
+      expect(sha4 === '47e45d8553dce8d8353bfb8584eec665afe95f06a0199a4190ee3a2c310f4e6a', `template v4 sha256 ${sha4}`),
+      expect(RES.template === text(v4), 'the bundled template is not v4'),
+      expect(eq(Object.keys(RES.pinned).sort(), ['sdd-v2.0.0', 'sdd-v2.0.0-rc.2']) && RES.pinned['sdd-v2.0.0-rc.2'].template === text(file) && RES.pinned['sdd-v2.0.0'].template === text(file), `pinned ${Object.keys(RES.pinned)}`));
   });
 }
 
