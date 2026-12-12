@@ -628,12 +628,14 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/check-report-batch2.jsonld` | 1.0 | `f24297fbef4d1efdd1454f958e69adffcf21ee216be9a7dce388ae68585fb11a` | W-CS4-Δ16, W-CS6-Δ16 |
 | `fixtures/witnesses/full/check-report-person-a.jsonld` | 1.0 | `6e0b701610ff8cda4bed8b46be8f924ccaabb7c59dfc2784d5afb7658cf99f4f` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/check-report-person-b.jsonld` | 1.0 | `12a7cd94fddfc86c74233bc892bb555348a333af7f5f03720ed074d603189e90` | W-CS6-Δ69, W-PRO1-Δ14 |
+| `fixtures/witnesses/full/check-report-person-sides.jsonld` | 1.0 | `4c18b4f70cc2264ff26835eea351f1f32cd7f73c83261900827726b06b38dc33` | W-CS6-Δ69, W-CS6-Δ72, W-CS6-Δ74 |
 | `fixtures/witnesses/full/check-report-range.jsonld` | 1.0 | `56a40306768a96edd7a6b5cb3dfb4574ef3103da296f4fcd7ba46e7252d5eefa` | W-CS4-Δ5 |
 | `fixtures/witnesses/full/check-report-referent-claimed-after.jsonld` | 1.0 | `e3001b8ae6501411b3f5fdeb2e63171487f8cf044f9c92ec0204742eff2b367d` | W-CS4-Δ43 |
 | `fixtures/witnesses/full/check-report-referent-claimed.jsonld` | 1.0 | `c2fb18696679fa15418ad5c07b8282a2bb5531b1ac59a0189d65dc23968f50ed` | W-CS4-Δ42 |
 | `fixtures/witnesses/full/check-report-server-ct.jsonld` | 1.0 | `8d7ad88049b943b8bbc6eb30d655975379e0c772e4f681e5fb2306692e2d6db8` | W-CS6-Δ18 |
 | `fixtures/witnesses/full/check-report-server-known.jsonld` | 1.0 | `518ee065632868eb66aad926e536966133290f760f997950607a6da9a5916927` | W-CS4-Δ35 |
 | `fixtures/witnesses/full/check-report-server-process.jsonld` | 1.0 | `b63f4b2804a75842f91e03ee7ad7ef7c6916e57466efc2a51b0101e1cf6d88b8` | W-CS6-Δ17, W-CS6-Δ70 |
+| `fixtures/witnesses/full/check-report-server-sides.jsonld` | 1.0 | `557b412f9f7f51d5f504f7c9a4b839eec7e317787a4069a4f5b476924c9c20f1` | W-CS6-Δ71, W-CS6-Δ73 |
 | `fixtures/witnesses/full/check-report-status-v5.jsonld` | 1.0 | `4f34f75890c56041300306edacb691cd7d0fd0533aab2538d81fed297abd4e8c` | W-CS6-Δ36 |
 | `fixtures/witnesses/full/check-report-status.jsonld` | 1.0 | `b58b55b40435cc02646d4870fe5d90f58dcd4aa6f80ebf11529d12449dee6796` | SDD §11, W-CS6-Δ35, W-CS6-Δ63 |
 | `fixtures/witnesses/full/check-report-things.jsonld` | 1.0 | `1328d80e84dfe35304d526fcd5d0e03e827995cdfb057bead0d7c41675e6eb74` | W-CS4-Δ38 |
@@ -660,12 +662,14 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/proposal-batch2.txt` | 1.0 | `ab00b2b6907510829d49b8253e5f5291c83ed56dcb20203309413f904f23f62e` | W-CS4-Δ16, W-CS6-Δ16, W-PRJ-Δ7 |
 | `fixtures/witnesses/full/proposal-person-a.txt` | 1.0 | `607eacddc748e7a3f81bb3ae4e383ec3a95ad0f4dff406b681bf427445350cff` | W-PRO1-Δ14 |
 | `fixtures/witnesses/full/proposal-person-b.txt` | 1.0 | `39a4222312779c38f95f3368f0c194f3c92b1b45d51651898f824a9d6b8b93b6` | W-CS6-Δ69, W-PRO1-Δ14, W-PRO1-Δ15 |
+| `fixtures/witnesses/full/proposal-person-sides.txt` | 1.0 | `5ecd16635cffe5bccb6de3ff5be19698a4f8adbe7153004226cca477c1fb9e6b` | W-CS6-Δ69, W-CS6-Δ72 |
 | `fixtures/witnesses/full/proposal-range.txt` | 1.0 | `7eca33ea1f6a41c9306568d72b7d2cfe9c3b8851ef45d5638a36d93e34fb2e56` | W-CS4-Δ5 |
 | `fixtures/witnesses/full/proposal-referent-claimed-after.txt` | 1.0 | `29554c3ab1be2c28f0fddbba4671b1456e1ae6c4573dd62fe178a23413103e49` | W-CS4-Δ43 |
 | `fixtures/witnesses/full/proposal-referent-claimed.txt` | 1.0 | `a1be5e6c0cb807de8ccae4d2128477b9b8c9609e336a8fc943d7a7ab3bcacdc4` | W-CS4-Δ42 |
 | `fixtures/witnesses/full/proposal-server-ct.txt` | 1.0 | `8d92fccccffac50a3f9cd010d7be4dd191cdd83274e28742912e94b69fd90326` | W-CS6-Δ18, W-PRO1-Δ13, W-PRO1-Δ16 |
 | `fixtures/witnesses/full/proposal-server-known.txt` | 1.0 | `cfc50b608483d51ee5df8b9e93de9d20bc1c3118eca2e87b20bead038d34cdc6` | SDD §3, SDD §11, W-CS4-Δ35, W-CS4-Δ42 |
 | `fixtures/witnesses/full/proposal-server-process.txt` | 1.0 | `843c5a5136a41a6aed5aafa57ccbe8d8ac23f4cd6b43ca66c088a1d6d8345514` | W-CS6-Δ17, W-CS6-Δ70 |
+| `fixtures/witnesses/full/proposal-server-sides.txt` | 1.0 | `c7e919bdc2a7379c13ded590a005f7fc9928a2168bc9063fc3a51b84c1ff3af9` | W-CS6-Δ71, W-CS6-Δ73 |
 | `fixtures/witnesses/full/proposal-shared-referent.txt` | 1.0 | `276bd6f9585e5d6f854a1537831af4817f3c73c5164bbe54a916fc713d1d9270` | W-CS4-Δ26 |
 | `fixtures/witnesses/full/proposal-status-v5.txt` | 1.0 | `df2c3a2ae8a153320710127dc61f858a76bd397258e673edb9e37c5b04e7ae83` | W-CS6-Δ36 |
 | `fixtures/witnesses/full/proposal-status.txt` | 1.0 | `55629e4ec1feab2cf74cf031eaaf28b10f26a2250f8bad7993283a11d2125b95` | SDD §11, W-CS6-Δ35, W-CS6-Δ36, W-CS6-Δ63 |
@@ -1317,9 +1321,9 @@ missing; M2's issue is what makes them checkable.
   `ot:Organization` moving Cost Center). Each SDD's `acceptance.at` is the witness files' fixed time,
   `2026-10-27T18:00:00Z`. W-CS6-Δ27, Δ57, Δ58 and Δ65–Δ68 write nothing and need only issued inputs (`nsc/sdd.jsonld`
   among them); the controls of W-CS6-Δ57, Δ58 and Δ67 are compared with the issued `minimal/sdd-thing-ice.jsonld`. No
-  issued file changes bytes. *Added 2026-12-12 on the registrar's review of `758f7cb` (four files, pending issue, to be
-  issued by the independent generator from this text and checked by the independent judge; no hash is given until
-  then):* under `full/`, for W-CS6-Δ69, Δ72 and Δ74: `proposal-person-sides.txt` (written as W-CS6-Δ69 states, in
+  issued file changes bytes. *Added 2026-12-12 on the registrar's review of `758f7cb` (four files, issued 2026-12-12 by
+  the independent generator from this text, Ver `1.0`, each with its sha256 in the registry; the independent judge's
+  check is still to come):* under `full/`, for W-CS6-Δ69, Δ72 and Δ74: `proposal-person-sides.txt` (written as W-CS6-Δ69 states, in
   `full/proposal-server-known.txt`'s layout) and `check-report-person-sides.jsonld` (C-S4 on `full/skeleton.jsonld`,
   `full/prompt-person.txt` and that paste); for W-CS6-Δ71 and Δ73: `proposal-server-sides.txt` (written as
   W-CS6-Δ71 states, in the same layout) and `check-report-server-sides.jsonld` (C-S4 on `full/skeleton.jsonld`,

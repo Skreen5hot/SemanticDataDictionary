@@ -21,6 +21,12 @@
 //                             pair's only confirmation entry naming the thing merged away (W-CS6-Δ60's case).
 //                             Review of M3 (2026-12-12): g4 adds R-S36's mutation, a type naming another type's known
 //                             key before and after it, only the wrong type refused.
+//   sides(rel, gDom, gRan)    (2026-12-12, on the registrar's review of 758f7cb) R-S35's side for a reference or
+//                             containment: each side 'pass', 'agent' or 'error', and the side named (or null).
+//   g4Sides(seed, prompt)     G4 for that rule: a reply to a one-type prompt built with --previous full/sdd.jsonld
+//                             (full/prompt-person.txt, full/prompt-server-ct.txt), the type's class and the relations
+//                             drawn (a third naming Agent), a subset accepted, and the outcome the oracle expects over
+//                             the SDD as written (the first refused key and R-S35's message, or no refusal).
 //
 //   node review/proposals/prop-008/aids/props.cjs [seed]   prints V-S10's verdict counts and group sizes
 'use strict';
@@ -286,7 +292,75 @@ function expectedConfirmation(d, id) {
   return best && { by: best.by, at: best.at };
 }
 
-module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
+// ---------- (2026-12-12, on the registrar's review of 758f7cb) R-S35's side for a reference or containment ----------
+// Judged here apart from gen.cjs. Each side separately: a failure is a named domain (range) its class is not under; the
+// side is 'error' when one of its failures is not an Agent case, 'agent' when it fails only by Agent cases, else 'pass'.
+// The domain side is the owner (contained) type, the range side the target (container). Named: the domain when it is
+// 'error' (whatever the range side is), else the range when it is 'error', else nothing (no refusal).
+function sides(rel, gDom, gRan) {
+  const p = BY_CURIE.get(rel);
+  const one = (required, given) => {
+    const g = iri(given); let error = false, agent = false;
+    for (const r of required || []) {
+      if (upOf(g).has(r)) continue;
+      if ((UNDER_AGENT.has(r) && UNDER_MATERIAL.has(g)) || (UNDER_AGENT.has(g) && UNDER_MATERIAL.has(r))) agent = true; else error = true;
+    }
+    return error ? 'error' : agent ? 'agent' : 'pass';
+  };
+  const domain = one(p.domain, gDom), range = one(p.range, gRan);
+  return { domain, range, named: domain === 'error' ? 'domain' : range === 'error' ? 'range' : null };
+}
+const labelled = (c) => { const t = BY_CURIE.get(c); return t && t.label ? `${c} (${t.label})` : c; };
+const rs35Message = (side, rel, type, cls) => `The ${side} of ${labelled(rel)} does not admit ${type}, whose referentClass is ${labelled(cls)} in this SDD. Decide the relation or the type again.`;
+// G4 sides: a reply to a prompt built with --previous full/sdd.jsonld whose one type is decided with a drawn referent class
+// (its own known key with its known class, or a new thing of a class drawn from the classes not information content)
+// and whose references and containments carry drawn relations, a third of them naming Agent. A reference from the type
+// to itself is the only one C-S4 checks (both ends in the reply); its relation is drawn mostly from the pair's three
+// groups, so most replies validate. The decisions accept a drawn non-empty subset of the batch's slots. The expected
+// outcome is computed here over the SDD as written: every reference and containment of full/sdd.jsonld, its relation the
+// reply's if accepted, else full/sdd.jsonld's (carried), each end's class the reply's type if accepted, else full/sdd.jsonld's;
+// the first key in code-unit order whose side is named is refused, with R-S35's message. Returns { reply, decisions,
+// cs4Error (the key C-S4 must refuse E-CHK-RANGE, or null), expected (null or {key, message}), category }.
+let FULL_SDD = null;
+function g4Sides(seed, prompt) {
+  if (!FULL_SDD) FULL_SDD = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/witnesses/full/sdd.jsonld'), 'utf8'));
+  const r = rngOf(seed);
+  const known = new Map(prompt.known.map((k) => [k.key, k.class]));
+  const type = prompt.slots.filter((s) => s.kind === 'type'); if (type.length !== 1) throw new Error('G4 sides: one type per batch');
+  const T = type[0].key;
+  const things = []; let referent, cls;
+  if (known.has(T) && r() < 0.3) { referent = T; cls = known.get(T); }
+  else { referent = 't1'; cls = r() < 0.5 ? pick(r, MATERIAL_CLASSES.filter((c) => !UNDER_ICE.has(iri(c)))) : pick(r, THING_CLASSES); things.push({ id: 't1', class: cls, label: 'a thing t1', evidence: [T], rationale: 'Generated (G4 sides, seed ' + seed + ').' }); }
+  const ends = (s) => (s.kind === 'reference' ? [s.owner, s.target] : [s.child, s.container]);
+  const mappings = []; let cs4Error = null;
+  for (const s of prompt.slots) {
+    if (s.kind === 'type') { mappings.push({ key: s.key, referent, recordClass: pick(r, ICE_CLASSES), referentClass: cls, rationale: 'Generated.' }); continue; }
+    if (s.kind !== 'reference' && s.kind !== 'containment') throw new Error('G4 sides: slot kind ' + s.kind);
+    const [a, b] = ends(s); let rel;
+    if (a === T && b === T) { const g = groups(cls, cls); const pool = [...g.a, ...g.b, ...g.c]; rel = r() < 0.8 && pool.length ? pick(r, pool) : pick(r, PROPS).curie; if (oracle(rel, cls, cls) === 'error') cs4Error = cs4Error || s.key; }
+    else rel = s.kind === 'containment' && r() < 0.15 ? 'sdd:NoRelation' : r() < 0.35 ? pick(r, NAMING_AGENT) : pick(r, PROPS.filter((p) => (p.domain || []).length || (p.range || []).length)).curie;
+    mappings.push({ key: s.key, relation: rel, rationale: 'Generated.' });
+  }
+  const reply = { skeletonSha256: prompt.skeleton, batch: prompt.batch, things, mappings };
+  let accepted = prompt.slots.filter(() => r() < 0.5).map((s) => s.key);
+  if (!accepted.length) accepted = [pick(r, prompt.slots).key];
+  const decisions = { by: 'Aaron Damiano', decisions: accepted.map((key) => ({ key, decision: 'accept' })), nullEquivalents: {} };
+  // the SDD as written
+  const classOf = (k) => (k === T && accepted.includes(T) ? cls : FULL_SDD.mappings.find((m) => m.key === k).referentClass);
+  const relOf = (m) => (accepted.includes(m.key) ? mappings.find((x) => x.key === m.key).relation : m.relation);
+  const failing = [];
+  for (const m of FULL_SDD.mappings.filter((x) => x.kind === 'reference' || x.kind === 'containment').sort((x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : 0))) {
+    const rel = relOf(m); if (rel === 'sdd:NoRelation') continue;
+    const [d, g] = m.kind === 'reference' ? [m.source.owner, m.source.target] : [m.source.child, m.source.container];
+    const sd = sides(rel, classOf(d), classOf(g));
+    if (sd.named) failing.push({ key: m.key, message: rs35Message(sd.named, rel, sd.named === 'domain' ? d : g, classOf(sd.named === 'domain' ? d : g)), category: `${sd.domain}/${sd.range}${d === g ? ' (a type to itself)' : ''}: ${sd.named}` });
+    else if (sd.domain === 'agent' || sd.range === 'agent') if (accepted.includes(m.key)) failing.agentOnly = (failing.agentOnly || 0) + 1;
+  }
+  const expected = failing.length ? { key: failing[0].key, message: failing[0].message } : null;
+  return { reply, decisions, cs4Error, expected, category: failing.length ? failing[0].category : failing.agentOnly ? 'agent only: written' : 'pass: written' };
+}
+
+module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, g4Sides, sides, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
 
 if (require.main === module) {
   const seed = +(process.argv[2] || 20261212);
