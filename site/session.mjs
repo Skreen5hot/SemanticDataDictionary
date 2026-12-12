@@ -10,22 +10,34 @@
 // cleared, and the save applies SDD R-S35 to the SDD it would write. Every CV-O2 act is logged with the name in Your
 // name at the act and its time, for the review details (`sdd-relay-material/2`).
 //
+// v1.0 (prop-008, PR-O8, CV-O2, CV-O3): things first. Under each validated reply the review shows its things, each with
+// the type whose referent it is and the attributes about it; Confirm assessed, Reject thing, Merge with…, Split… and
+// the per-attribute Relation are acts, held per skeleton like decisions (RV-O2). Prompts take Lines per batch and, with
+// a previous SDD open, list its things (`previous:`). The save gives C-S6 each act with its own reply, name and time,
+// the Confirm assessed acts as `confirmations`, the merges, splits and relations, the previous SDD the prompts name as
+// `--known` (SDD R-S18), and writes SDD version 4. Review details are `sdd-relay-material/3`.
+//
 // State (§6): schema/inventory/skeleton, prompts[], pastes[] and reports[] (append-only),
 // decisions{skeletonSha -> {key -> record}}, reconsidered{skeletonSha -> keys}, cleared{skeletonSha -> keys},
-// acceptorName, nullEquivalents{key -> text}, acts[] (append-only), savedFiles[]. Only the CV-O2 methods (setName,
-// decide, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision) write decisions, reconsidered,
-// cleared, acceptorName, nullEquivalents or acts (RV-O2).
+// acceptorName, nullEquivalents{key -> text}, acts[] (append-only), savedFiles[]; v1.0, per skeleton: confirmations
+// {token -> {by, at}}, merges[{a, b, by, at}], splits[{thing, attributes, by, at}], relations{key -> curie}. Only the
+// CV-O2 methods (setName, decide, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision, confirmThing,
+// clearConfirmation, mergeThings, clearMerge, splitThing, clearSplit, setRelation, rejectThing) write them (RV-O2).
+//
+// A thing is named in the session by a token: `r{reportId}:{id}` for a thing of a reply (reportId the index of its
+// check report in this session), `k:{key}` for a thing of the previous SDD (a known thing). C-S6 is given SDD R-S39's
+// references for them: {report: sha256 of the check report, id} and {key}.
 
-import { canonicalBytes, fromUtf8, utf8, sha256Hex, toU8, NSC_FORMAT } from '../src/core/canonical.mjs';
+import { canonicalBytes, fromUtf8, utf8, sha256Hex, toU8, cmp, NSC_FORMAT } from '../src/core/canonical.mjs';
 import { parseInput, detectFormat } from '../src/core/parse.mjs';
 import { buildSkeleton, DomainError, UsageError } from '../src/core/skeleton.mjs';
-import { buildPrompts, DEFAULT_BUDGET } from '../src/core/prompt.mjs';
+import { buildPrompts, DEFAULT_BUDGET, DEFAULT_MAX_LINES } from '../src/core/prompt.mjs';
 import { checkProposal, extractAnswer } from '../src/core/check.mjs';
 import { buildRepairPrompt } from '../src/core/repair.mjs';
-import { indexTerms } from '../src/core/terms.mjs';
+import { indexTerms, NO_RELATION } from '../src/core/terms.mjs';
 import { acceptMappings, readPrevious, relationRangeFailure, rangeRefusal } from '../src/core/accept.mjs';
 import { rerunPlan } from '../src/core/rerun.mjs';
-import { sourceOf } from '../src/core/carry.mjs';
+import { sourceOf, carryPrevious, namesThing } from '../src/core/carry.mjs';
 
 /** RV-O1 status texts. */
 export const VALIDATED_TEXT =
@@ -70,8 +82,44 @@ export const SAVE_REFUSED_NO_MESSAGE_TEXT = ['Nothing was saved. ', ' has a prob
  * CV-O2 (rc.3 UX review): in 4. Decide while a reconsidered item has no decision and no validated reply covers it.
  */
 export const RECONSIDER_NEXT_TEXT = 'A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.';
-/** The review details' format (CV-O3, CV-O4 v0.10): prompts, replies, check reports and the acts. */
-export const RELAY_MATERIAL_FORMAT = 'sdd-relay-material/2';
+/** The review details' format (CV-O3, CV-O4; v1.0): prompts, replies, check reports and the acts, v1.0's included. */
+export const RELAY_MATERIAL_FORMAT = 'sdd-relay-material/3';
+
+/** RV-O1 (v1.0) texts of the things review. */
+export const thingsHeading = (n) => `Things (${n})`;
+export const KNOWN_THING_TEXT = 'Known from the previous SDD';
+export const aboutRecordHeading = (n) => `About the record (${n})`;
+export const notSaidHeading = (n) => `Not said (${n})`;
+export const ICE_NOTE_TEXT = 'Information content: assess its evidence and rationale, then confirm.';
+export const mergeTitle = (id) => `Merge ${id} with`;
+/** `{a} and {b} will be saved as {survivor}.` around its three names, which the view quotes. */
+export const MERGE_NOTE_TEXT = ['', ' and ', ' will be saved as ', '.'];
+export const splitTitle = (id) => `Split ${id}`;
+export const splitFromText = (id) => `Split from ${id}`;
+export const NO_RELATION_TEXT = 'No relation';
+export const relationGroupHeadings = (a, b, c) => [`Admitted by domain and range (${a})`, `Admitted only with an Agent warning (${b})`, `No domain or range, nothing checked (${c})`];
+/** Around the key, which the view quotes. */
+export const RELATION_CLEARED_TEXT = ['The relation for ', ' was cleared: it no longer fits.'];
+/** Around the name, which the view quotes. */
+export const CONFIRMATION_TEXT = ['Evidence and rationale assessed by ', '. This records a review of them; it identifies no individual.'];
+export const EARLIER_SDD_TEXT = 'This SDD was saved by an earlier release (sddVersion 3). A new SDD from it reopens every item: no acceptance in it is carried, and every item must be decided again.';
+export const DRAFT_V3_TEXT = "This draft was started by an earlier release (sdd-work/3, SDD v2.0.0-rc.3 to v2.x) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.";
+export const REFUSAL_HINT_TEXT = 'A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.';
+/** Around {key}, {curie} and {label}, which the view quotes. */
+export const RELATION_NOT_CARRIED_TEXT = ['Accepting ', " again saves no relation unless you choose one: the previous SDD's relation ", ' (', ') is not carried into a new acceptance.'];
+/** Around {curie} and {label}. */
+export const RELATION_NOTE_TEXT = ['', ' (', ') names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.'];
+export const THING_UNSAVED_TEXT = 'No item of this reply is about this thing, so it will not be saved.';
+
+/** Thing tokens (see the header). */
+export const replyToken = (reportId, id) => `r${reportId}:${id}`;
+export const knownToken = (key) => `k:${key}`;
+export function parseToken(t) {
+  if (typeof t !== 'string') return null;
+  if (t.startsWith('k:')) return { known: true, key: t.slice(2) };
+  const m = /^r([0-9]+):(.+)$/.exec(t);
+  return m ? { known: false, reportId: Number(m[1]), id: m[2] } : null;
+}
 
 // Refusals whose core error carries no message (R-S21 defines none): fixed tool texts.
 const FIXED_MESSAGES = {
@@ -178,6 +226,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     acceptorName: '',
     nullEquivalents: new Map(), // key -> entered text
     acts: [], // the CV-O2 acts, in order, each with the name at the act and its time (v0.10), append-only
+    // v1.0, each per skeleton (RV-O2): skeletonSha -> ...
+    confirmations: new Map(), // -> Map(token -> {by, at}): the latest Confirm assessed act on each thing
+    merges: new Map(), // -> [{a, b, by, at}] (tokens), in act order
+    splits: new Map(), // -> [{thing, attributes, by, at}] (token, sorted keys), in act order
+    relations: new Map(), // -> Map(attribute key -> CURIE)
     savedFiles: [],
     outcome: null, // {kind: 'check', reportId} | {kind: 'refusal', rows}
   };
@@ -381,7 +434,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    */
   function promptsStale() {
     const set = s.promptSets.length ? s.promptSets[s.promptSets.length - 1] : null;
-    if (!set || set.skeletonSha !== s.skeletonSha) return false;
+    if (!set || set.skeletonSha !== s.skeletonSha || set.refused) return false;
     const inSet = new Set(set.keys);
     return openKeys().some((k) => !inSet.has(k) && latestValidatedFor(k) === null);
   }
@@ -389,6 +442,369 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   /** CV-O2 (rc.3 UX review): reconsidered keys with no decision in this session that no validated reply covers. */
   function reconsiderPending() {
     return [...reconsideredKeys()].filter((k) => !effectiveDecision(k) && latestValidatedFor(k) === null);
+  }
+
+  // ---------- v1.0: things (PR-O8, CV-O2) ----------
+
+  /** A per-skeleton value under the current skeleton (RV-O2); `forAct` creates it. */
+  function perSkeleton(map, make, forAct = false) {
+    if (s.skeletonSha === null) return make();
+    if (!map.has(s.skeletonSha)) {
+      if (!forAct) return make();
+      map.set(s.skeletonSha, make());
+    }
+    return map.get(s.skeletonSha);
+  }
+  const confirmationsHeld = (forAct = false) => perSkeleton(s.confirmations, () => new Map(), forAct);
+  const mergesHeld = (forAct = false) => perSkeleton(s.merges, () => [], forAct);
+  const splitsHeld = (forAct = false) => perSkeleton(s.splits, () => [], forAct);
+  const relationsHeld = (forAct = false) => perSkeleton(s.relations, () => new Map(), forAct);
+  const typeKeys = () => new Set(slots().filter((x) => x.kind === 'type').map((x) => x.key));
+  const validatedAnswer = (id) => {
+    const r = s.reports[id];
+    return r && current(r) && r.report.status === 'validated' && r.answer && Array.isArray(r.answer.things) ? r.answer : null;
+  };
+
+  /** What a token names: a thing of a validated reply of the current skeleton, or a thing of the previous SDD. */
+  function thingInfo(token) {
+    const t = parseToken(token);
+    if (!t) return null;
+    const tk = typeKeys();
+    if (t.known) {
+      const rec = s.previous ? s.previous.things.find((x) => x.key === t.key) : undefined;
+      if (!rec) return null;
+      return {
+        token, known: true, key: t.key, name: t.key, class: rec.class, label: rec.label, evidence: [...new Set(rec.evidence)].sort(cmp),
+        evidenceOrder: rec.evidence, rationale: rec.rationale, referentOf: tk.has(t.key) ? t.key : null, at: rec.acceptance.at,
+      };
+    }
+    const a = validatedAnswer(t.reportId);
+    const th = a ? a.things.find((x) => x && x.id === t.id) : undefined;
+    if (!th) return null;
+    const ev = [...new Set(th.evidence)].sort(cmp);
+    const ref = a.mappings.find((m) => m && tk.has(m.key) && m.referent === t.id);
+    return {
+      token, known: false, reportId: t.reportId, id: t.id, name: t.id, class: th.class, label: th.label, evidence: ev,
+      evidenceOrder: th.evidence, rationale: th.rationale, referentOf: ref ? ref.key : null, candidate: 'th:' + ev[0],
+      reportSha: s.reports[t.reportId].sha256,
+    };
+  }
+
+  /** SDD R-S39's thing reference for a token. */
+  function refOf(token) {
+    const t = parseToken(token);
+    return t.known ? { key: t.key } : { report: s.reports[t.reportId].sha256, id: t.id };
+  }
+
+  /**
+   * SDD R-S39's survivor of a merge, as C-S6 chooses it: (1) a referent; (2) a thing of the previous SDD over a new one;
+   * (3) the earlier acceptance, then key; (4) the earlier candidate key, then report sha256, then id. Two referents
+   * cannot be merged (C-S6 refuses it, E-ACC-THING-ACT): the earlier key is named here.
+   */
+  function survivorOf(A, B) {
+    const ra = A.referentOf !== null, rb = B.referentOf !== null;
+    if (ra !== rb) return ra ? A : B;
+    if (ra) return cmp(A.referentOf, B.referentOf) <= 0 ? A : B;
+    if (A.known !== B.known) return A.known ? A : B;
+    if (A.known) {
+      const c = cmp(A.at, B.at);
+      if (c !== 0) return c < 0 ? A : B;
+      return cmp(A.key, B.key) <= 0 ? A : B;
+    }
+    const c = cmp(A.candidate, B.candidate) || cmp(A.reportSha, B.reportSha) || cmp(A.id, B.id);
+    return c <= 0 ? A : B;
+  }
+
+  /**
+   * The keys SDD R-S39 gives the new things of a reply if every mapping of it were accepted in one act (for the page's
+   * texts only; the save takes C-S6's own): referents their type's key, the others `th:` + their first evidence key,
+   * `#n` while taken.
+   */
+  function predictedKeys(reportId) {
+    const a = validatedAnswer(reportId);
+    const out = new Map();
+    if (!a) return out;
+    const tk = typeKeys();
+    const ids = new Set(a.things.map((t) => t.id));
+    const taken = new Set();
+    const referents = new Set();
+    for (const m of a.mappings) {
+      if (!m) continue;
+      if (tk.has(m.key)) { taken.add(m.key); referents.add(m.referent); if (ids.has(m.referent)) out.set(m.referent, m.key); } else if (namesThing(m.about) && !ids.has(m.about)) taken.add(m.about);
+    }
+    if (s.previous) for (const t of [...s.previous.things, ...s.previous.retiredThings]) taken.add(t.key);
+    const seen = new Set();
+    const pending = [];
+    for (const t of a.things) {
+      if (seen.has(t.id) || referents.has(t.id) || !a.mappings.some((m) => m && m.about === t.id)) continue;
+      seen.add(t.id);
+      pending.push({ id: t.id, candidate: 'th:' + [...new Set(t.evidence)].sort(cmp)[0] });
+    }
+    pending.sort((x, y) => cmp(x.candidate, y.candidate) || cmp(x.id, y.id));
+    for (const p of pending) {
+      let k = p.candidate;
+      for (let n = 2; taken.has(k); n++) k = `${p.candidate}#${n}`;
+      taken.add(k);
+      out.set(p.id, k);
+    }
+    return out;
+  }
+
+  /**
+   * The things as the session's acts leave them: merges (union, the survivor R-S39's), splits (each a block of its own,
+   * token `s{n}`), and for each the class, label and evidence the SDD is to hold.
+   */
+  function thingModel() {
+    const cache = new Map();
+    const info = (tok) => {
+      if (!cache.has(tok)) cache.set(tok, thingInfo(tok));
+      return cache.get(tok);
+    };
+    const parent = new Map();
+    const find = (t) => { while (parent.has(t)) t = parent.get(t); return t; };
+    const merges = [];
+    for (const m of mergesHeld()) {
+      if (!info(m.a) || !info(m.b)) continue;
+      const ra = find(m.a), rb = find(m.b);
+      if (ra === rb) continue;
+      const S = survivorOf(info(ra), info(rb));
+      parent.set(S.token === ra ? rb : ra, S.token);
+      merges.push({ ...m, survivor: S.token });
+    }
+    const merged = new Set(merges.flatMap((m) => [m.a, m.b]));
+    const members = (rep) => [...new Set([rep, ...[...merged].filter((t) => find(t) === rep)])];
+    const splits = [];
+    splitsHeld().forEach((sp, i) => {
+      if (info(sp.thing)) splits.push({ ...sp, index: i, rep: find(sp.thing), token: `s${i}` });
+    });
+    const splitOf = (tok) => splits.find((x) => x.token === tok);
+    const keyCache = new Map();
+    const model = {
+      info, find, merges, splits, members, splitOf,
+      /** The effective thing of an attribute about `baseTok`: a split block that moved it, else the merge survivor. */
+      effOfAttr(key, baseTok) {
+        const rep = find(baseTok);
+        const sp = splits.find((x) => x.rep === rep && x.attributes.includes(key));
+        return sp ? sp.token : rep;
+      },
+      /** The key the SDD is expected to write for an effective thing (texts and the Relation chooser). */
+      savedKey(eff) {
+        const sp = splitOf(eff);
+        if (sp) return 'th:' + [...sp.attributes].sort(cmp)[0];
+        const i = info(eff);
+        if (!i) return null;
+        if (i.referentOf !== null) return i.referentOf;
+        if (i.known) return i.key;
+        if (!keyCache.has(i.reportId)) keyCache.set(i.reportId, predictedKeys(i.reportId));
+        return keyCache.get(i.reportId).get(i.id) ?? i.candidate;
+      },
+      /** Class, label and evidence the SDD is to hold for an effective thing; `tokens` are those a confirmation may name. */
+      expected(eff) {
+        const sp = splitOf(eff);
+        if (sp) {
+          const o = info(sp.rep);
+          return { class: o.class, label: o.label, evidence: [...sp.attributes].sort(cmp), tokens: members(sp.rep) };
+        }
+        const S = info(eff);
+        const ev = new Set();
+        for (const t of members(eff)) for (const e of info(t).evidence) ev.add(e);
+        for (const x of splits) if (x.rep === eff) for (const a of x.attributes) ev.delete(a);
+        return { class: S.class, label: S.label, evidence: [...ev].sort(cmp), tokens: members(eff) };
+      },
+      /** The Confirm assessed act that covers an effective thing (the latest on any of its tokens), with its token. */
+      confirmation(eff) {
+        let best = null;
+        const held = confirmationsHeld();
+        for (const t of model.expected(eff).tokens) {
+          const c = held.get(t);
+          if (c && (!best || cmp(c.at, best.at) >= 0)) best = { ...c, token: t };
+        }
+        return best;
+      },
+      /** A carried attribute that a merge or split reopens (C-S6 does not re-point a carried mapping). */
+      reopensCarried(key, record) {
+        if (splits.some((x) => x.attributes.includes(key))) return true;
+        if (!namesThing(record.about)) return false;
+        const t = knownToken(record.about);
+        return merged.has(t) && find(t) !== t;
+      },
+    };
+    return model;
+  }
+
+  /** Base thing token an item's shown mapping names: a type's referent, an attribute's `about` (or 'record' / null). */
+  function baseTokenOf(it) {
+    const a = validatedAnswer(it.reportId);
+    if (!a || !it.mapping) return undefined;
+    const ids = new Set(a.things.map((t) => t.id));
+    const tok = (v) => (ids.has(v) ? replyToken(it.reportId, v) : knownToken(v));
+    if (it.kind === 'type') return tok(it.mapping.referent);
+    if (it.kind === 'attribute') return namesThing(it.mapping.about) ? tok(it.mapping.about) : it.mapping.about;
+    return undefined;
+  }
+
+  const relationCache = new Map();
+  /** SDD R-S42's three groups of candidates for a domain-side class `d` and a range-side class `r`, each by CURIE. */
+  function relationGroups(d, r) {
+    const k = `${d}\u0000${r}`;
+    if (relationCache.has(k)) return relationCache.get(k);
+    const a = [], b = [], c = [];
+    for (const t of terms.catalogue().props) {
+      if (t.curie === NO_RELATION) continue;
+      const named = (t.domain && t.domain.length) || (t.range && t.range.length);
+      if (!named) { c.push(t.curie); continue; }
+      const j = terms.judgeRelation(t, d, r);
+      if (j.status === 'pass') a.push(t.curie);
+      else if (j.status === 'agent') b.push(t.curie);
+    }
+    const out = { a, b, c, all: new Set([...a, ...b, ...c]) };
+    relationCache.set(k, out);
+    return out;
+  }
+
+  /**
+   * The review under each validated reply (CV-O2, v1.0): `groups`, one per reply that items are shown on, each with its
+   * things (reply order, then the known things it names), the items about each, `About the record`, `Not said` and the
+   * reference and containment items; `loose`, the items no validated reply shows (carried items).
+   */
+  function review(o = outcomeView()) {
+    const model = thingModel();
+    const its = items();
+    const byKey = new Map(its.map((it) => [it.key, it]));
+    const byReport = new Map();
+    const loose = [];
+    for (const it of its) {
+      if (it.reportId === null || !it.mapping || !validatedAnswer(it.reportId)) { loose.push(it); continue; }
+      if (!byReport.has(it.reportId)) byReport.set(it.reportId, []);
+      byReport.get(it.reportId).push(it);
+    }
+    const tk = typeKeys();
+    const thingRows = o ? o.thingRows : new Map();
+    const relations = relationsHeld();
+    const groups = [];
+    for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
+      const a = validatedAnswer(R);
+      const ids = new Set(a.things.map((t) => t.id));
+      const knownNamed = [];
+      for (const m of a.mappings) {
+        if (!m) continue;
+        const v = tk.has(m.key) ? m.referent : namesThing(m.about) ? m.about : null;
+        if (typeof v === 'string' && !ids.has(v) && !knownNamed.includes(v)) knownNamed.push(v);
+      }
+      const replyIds = [...new Set(a.things.map((t) => t.id))];
+      const named = new Set();
+      for (const m of a.mappings) {
+        if (!m) continue;
+        if (tk.has(m.key)) named.add(m.referent); else if (namesThing(m.about)) named.add(m.about);
+      }
+      const blocks = new Map(); // token -> block
+      const order = [];
+      const blockFor = (tok) => {
+        if (blocks.has(tok)) return blocks.get(tok);
+        const sp = model.splitOf(tok);
+        const i = model.info(sp ? sp.rep : tok);
+        const b = {
+          token: tok, reportId: R, reportSha: s.reports[R].sha256, split: sp ? { from: model.info(sp.rep).name, thing: sp.thing, attributes: sp.attributes, rep: sp.rep } : null,
+          known: !sp && Boolean(i && i.known), name: i ? i.name : parseToken(tok)?.key ?? tok,
+          class: i ? i.class : null, classLabel: i ? terms.label(i.class) : null,
+          label: i ? i.label : null, evidence: i ? i.evidenceOrder : [], rationale: i ? i.rationale : null,
+          items: [], rows: thingRows.get(tok) || [],
+          unsaved: Boolean(!sp && i && !i.known && i.reportId === R && !named.has(i.id)),
+          mergeNotes: model.merges.filter((m) => m.survivor === tok).map((m) => ({
+            a: model.info(m.a).name, b: model.info(m.b).name, survivor: model.savedKey(tok), tokens: [m.a, m.b],
+          })),
+        };
+        const exp = i ? model.expected(tok) : null;
+        b.ice = Boolean(exp && terms.isIce(exp.class));
+        b.confirmation = exp ? model.confirmation(tok) : null;
+        b.confirmToken = sp ? sp.thing : tok;
+        blocks.set(tok, b);
+        return b;
+      };
+      for (const id of replyIds) order.push(model.find(replyToken(R, id)));
+      for (const k of knownNamed) order.push(model.find(knownToken(k)));
+      const record = [], notSaid = [], others = [];
+      for (const it of byReport.get(R)) {
+        const base = baseTokenOf(it);
+        if (it.kind === 'type') {
+          blockFor(model.find(base)).items.push(it);
+        } else if (it.kind === 'attribute') {
+          if (base === 'record') { record.push(it); continue; }
+          if (base === null || base === undefined) { notSaid.push(it); continue; }
+          const eff = model.effOfAttr(it.key, base);
+          const owner = sourceOf(it.slot, s.inventory).source.owner;
+          it.thing = eff;
+          const saved = model.savedKey(eff);
+          if (saved !== owner && model.info(model.splitOf(eff) ? model.splitOf(eff).rep : eff)) {
+            const ownerIt = byKey.get(owner);
+            const om = ownerIt ? (ownerIt.mapping || ownerIt.carriedRecord) : carried().get(owner);
+            const d = om ? om.referentClass : null;
+            const g = relationGroups(d, model.expected(eff).class);
+            const chosen = relations.get(it.key) ?? null;
+            const effective = chosen !== null && g.all.has(chosen) ? chosen : null;
+            it.relation = { groups: g, chosen, effective, cleared: chosen !== null && effective === null, unchecked: effective !== null && g.c.includes(effective) };
+          } else {
+            const chosen = relations.get(it.key) ?? null;
+            it.relation = chosen === null ? null : { groups: null, chosen, effective: null, cleared: true, unchecked: false };
+          }
+          blockFor(eff).items.push(it);
+        } else {
+          others.push(it);
+        }
+      }
+      // Blocks in reply order, then known things; each split block after the block it was split from.
+      const seq = [];
+      for (const t of [...order, ...blocks.keys()]) {
+        if (model.splitOf(t) || seq.includes(t)) continue;
+        seq.push(t);
+        for (const sp of model.splits) if (sp.rep === t && blocks.has(sp.token)) seq.push(sp.token);
+      }
+      for (const sp of model.splits) if (blocks.has(sp.token) && !seq.includes(sp.token)) seq.push(sp.token);
+      const list = seq.map(blockFor);
+      for (const b of list) {
+        b.items.sort((x, y) => (x.kind === 'type' ? 0 : 1) - (y.kind === 'type' ? 0 : 1));
+        const attrs = b.items.filter((x) => x.kind === 'attribute');
+        b.splitCandidates = b.split ? [] : attrs.map((x) => x.key);
+        b.canSplit = !b.split && attrs.length >= 2;
+        b.mergeOptions = b.split ? [] : [
+          ...list.filter((x) => !x.split && x.token !== b.token && !x.known).map((x) => ({ token: x.token, name: x.name })),
+          ...(s.previous ? s.previous.things : []).map((t) => knownToken(t.key)).filter((t) => model.find(t) !== b.token && t !== b.token)
+            .filter((t) => model.find(t) === t).map((t) => ({ token: t, name: parseToken(t).key })),
+        ];
+      }
+      groups.push({
+        reportId: R, reportSha: s.reports[R].sha256,
+        thingsCount: a.things.length + knownNamed.length,
+        blocks: list,
+        record: { n: a.mappings.filter((m) => m && !tk.has(m.key) && m.about === 'record').length, items: record },
+        notSaid: { n: a.mappings.filter((m) => m && !tk.has(m.key) && 'about' in m && m.about === null).length, items: notSaid },
+        others,
+      });
+    }
+    for (const it of [...loose, ...groups.flatMap((g) => [...g.blocks.flatMap((b) => b.items), ...g.record.items, ...g.notSaid.items, ...g.others])]) {
+      it.notCarried = relationNotCarried(it);
+    }
+    return { groups, loose, model };
+  }
+
+  /**
+   * CV-O2 (v1.0, SDD R-S42): an attribute whose previous SDD's mapping had a relation, with no decision in this session:
+   * {key, curie, label} for `Accepting {key} again saves no relation…`, else null. A carried item keeps its relation.
+   */
+  function relationNotCarried(it) {
+    if (it.kind !== 'attribute' || !s.previous || !it.canDecide || effectiveDecision(it.key)) return null;
+    const p = s.previous.mappings.find((m) => m.key === it.key);
+    if (!p || typeof p.relation !== 'string') return null;
+    return { key: it.key, curie: p.relation, label: terms.label(p.relation) };
+  }
+
+  /** The relation each attribute is to be saved with (the chosen one while it still fits), by key. */
+  function relationsForSave() {
+    const out = new Map();
+    for (const g of review(null).groups) {
+      for (const b of g.blocks) for (const it of b.items) if (it.relation && it.relation.effective) out.set(it.key, it.relation.effective);
+    }
+    return out;
   }
 
   const isContract = () => Boolean(s.inventory && s.inventory.source && s.inventory.source.format === NSC_FORMAT);
@@ -443,26 +859,37 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
 
   function outcomeView() {
     if (!s.outcome) return null;
+    const push = (map, k, row) => { if (!map.has(k)) map.set(k, []); map.get(k).push(row); };
     if (s.outcome.kind === 'refusal') {
-      // A refusal on save (C-S6, e.g. R-S35's E-ACC-RANGE; CV-O3 v0.10) is shown on the item it names.
+      // A refusal on save (C-S6, e.g. R-S35's E-ACC-RANGE; CV-O3 v0.10) is shown on the item it names; v1.0 (RV-O4): one
+      // about a thing (E-ACC-UNCONFIRMED, E-ACC-THING-ACT) on that thing's block.
       const itemRows = new Map();
+      const thingRows = new Map();
       const rows = [];
       const shown = s.outcome.onItems ? new Set(items().map((it) => it.key)) : new Set();
-      for (const r of s.outcome.rows) {
-        if (r.key !== null && shown.has(r.key)) {
-          if (!itemRows.has(r.key)) itemRows.set(r.key, []);
-          itemRows.get(r.key).push(r);
-        } else rows.push(r);
-      }
-      return { status: null, rows, itemRows, report: null };
+      const model = s.outcome.things ? thingModel() : null;
+      s.outcome.rows.forEach((r, i) => {
+        const tok = s.outcome.things ? s.outcome.things[i] : null;
+        if (tok) push(thingRows, model.splitOf(tok) ? tok : model.find(tok), r);
+        else if (r.key !== null && shown.has(r.key)) push(itemRows, r.key, r);
+        else rows.push(r);
+      });
+      return { status: null, rows, itemRows, thingRows, report: null };
     }
     const r = reportOf(s.outcome.reportId);
     const rep = r.report;
     const itemRows = new Map();
+    const thingRows = new Map();
     const rows = [...rep.errors];
     if (rep.status === 'validated') {
+      // v1.0 (RV-O4): a warning whose key is a thing id of this reply is shown on that thing's block.
+      const ids = new Set(r.answer && Array.isArray(r.answer.things) ? r.answer.things.map((t) => t.id) : []);
+      const model = ids.size ? thingModel() : null;
+      const blocksShown = ids.size > 0 && items().some((it) => it.reportId === s.outcome.reportId);
       for (const w of rep.warnings) {
-        if (w.key !== null && proposalReportFor(w.key) === s.outcome.reportId) {
+        if (w.key !== null && ids.has(w.key) && blocksShown) {
+          push(thingRows, model.find(replyToken(s.outcome.reportId, w.key)), w);
+        } else if (w.key !== null && proposalReportFor(w.key) === s.outcome.reportId) {
           if (!itemRows.has(w.key)) itemRows.set(w.key, []);
           itemRows.get(w.key).push(w);
         } else rows.push(w);
@@ -470,7 +897,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     } else rows.push(...rep.warnings);
     return {
       status: rep.status === 'validated' ? VALIDATED_TEXT : rejectedText(rep.errors.length),
-      rows, itemRows, report: rep, reportId: s.outcome.reportId,
+      rows, itemRows, thingRows, report: rep, reportId: s.outcome.reportId,
       canRepair: rep.status === 'rejected',
     };
   }
@@ -492,8 +919,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return p;
   }
 
-  /** Build prompt(s) for the open keys. `budgetText` empty = the default (R-S12). */
-  function buildPromptSet(budgetText = '') {
+  /**
+   * Build prompt(s) for the open keys. `budgetText` empty = the default (R-S12). v1.0: `linesText` is Lines per batch
+   * (R-S12's `--max-lines`), empty = 120; any other text that is not a positive integer is refused by C-S3 (E-USAGE).
+   * With a previous SDD open the prompts list its things and name it (`previous:`, R-S41).
+   */
+  function buildPromptSet(budgetText = '', linesText = '') {
     if (!s.skeleton) return { message: 'Open a schema first.' };
     let budget = DEFAULT_BUDGET;
     const bt = String(budgetText).trim();
@@ -501,14 +932,20 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (!/^[1-9][0-9]*$/.test(bt)) return { message: 'The budget must be a whole number of bytes, greater than 0.' };
       budget = Number(bt);
     }
+    const lt = String(linesText ?? '').trim();
+    const maxLines = lt === '' ? DEFAULT_MAX_LINES : /^[0-9]+$/.test(lt) ? Number(lt) : Number.NaN;
     const open = openKeys();
     if (open.length === 0) return { message: 'No open slots: there is nothing to put in a prompt.' };
     const keys = open.length === slots().length ? null : open;
     let result;
     try {
-      result = buildPrompts({ skeletonBytes: s.skeletonBytes, inventoryBytes: s.inventoryBytes, keys, budget, template, terms });
+      result = buildPrompts({ skeletonBytes: s.skeletonBytes, inventoryBytes: s.inventoryBytes, keys, budget, maxLines, previousBytes: s.previousBytes, template, terms });
     } catch (e) {
-      return refuse([refusalRow(e)]);
+      // v1.0 (CV-O3): a refused build builds nothing, and no batch is shown until the next build.
+      const row = refusalRow(e);
+      s.promptSets.push({ id: s.promptSets.length, promptIds: [], warnings: [], skeletonSha: s.skeletonSha, promptSet: null, keys: open, refused: true });
+      s.repairIds = [];
+      return refuse([row]);
     }
     const setId = s.promptSets.length;
     const n = result.prompts.length;
@@ -555,7 +992,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const pasteIdx = s.pastes.length;
     s.pastes.push(pasteBytes);
     const id = s.reports.length;
-    s.reports.push({ id, report, reportBytes: canonicalBytes(report), pasteIdx, promptId: prompt.id, answer: report.status === 'validated' ? answer : null });
+    const reportBytes = canonicalBytes(report);
+    s.reports.push({ id, report, reportBytes, sha256: sha256Hex(reportBytes), pasteIdx, promptId: prompt.id, answer: report.status === 'validated' ? answer : null });
     s.outcome = { kind: 'check', reportId: id };
     return { report, reportId: id };
   }
@@ -682,101 +1120,408 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     s.acts.push({ act: 'setNullEquivalents', key, text: String(text) });
   }
 
-  // ---------- CV-O3: save ----------
+  // ---------- CV-O2 (v1.0): acts on things ----------
+
+  const NO_THING = { message: 'There is no such thing in this review.' };
 
   /**
-   * The SDD for the current decisions (C-S6). Each decision is applied with the report it was made on, its own
-   * name and its own click time: decisions are grouped by (report, by, at) and folded through acceptMappings,
-   * each step taking the previous step's SDD as `previous` (the R-S17 merge carries earlier steps' mappings
-   * byte-identical). The first step takes the opened previous SDD, if any (sdd accept --previous).
+   * Confirm assessed (SDD R-S38): on a thing classed as information content, the name in Your name and the time of the
+   * click, saved as the thing's `confirmation` whoever accepts it and whenever. One per thing, the latest; a click that
+   * repeats it by the same name changes nothing.
+   */
+  function confirmThing(token, at) {
+    if (!nameReady()) return { message: 'Type your name first.' };
+    const model = thingModel();
+    if (!model.info(token)) return NO_THING;
+    if (!terms.isIce(model.expected(model.find(token)).class)) return { message: 'Only a thing classed as information content is confirmed.' };
+    const held = confirmationsHeld();
+    const prev = held.get(token);
+    if (prev && prev.by === s.acceptorName) return { unchanged: true };
+    confirmationsHeld(true).set(token, { by: s.acceptorName, at });
+    s.acts.push({ act: 'confirm', thing: refOf(token), by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /** Clear decision on a Confirm assessed act. */
+  function clearConfirmation(token, at) {
+    const held = confirmationsHeld();
+    if (!held.has(token)) return { message: 'This thing has no Confirm assessed act to clear.' };
+    held.delete(token);
+    s.acts.push({ act: 'clearConfirmation', thing: refOf(token), by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /** Merge with… (SDD R-S39): `a` the thing the dialog was opened on, `b` the one chosen. */
+  function mergeThings(a, b, at) {
+    const model = thingModel();
+    if (!model.info(a) || !model.info(b)) return NO_THING;
+    if (model.find(a) === model.find(b)) return { message: 'These things are already merged.' };
+    mergesHeld(true).push({ a, b, by: s.acceptorName, at });
+    s.acts.push({ act: 'merge', things: [refOf(a), refOf(b)], by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /** Clear decision on a merge: undoes it. */
+  function clearMerge(a, b, at) {
+    const list = mergesHeld();
+    const i = list.findIndex((m) => m.a === a && m.b === b);
+    if (i < 0) return { message: 'There is no such merge to clear.' };
+    list.splice(i, 1);
+    s.acts.push({ act: 'clearMerge', things: [refOf(a), refOf(b)], by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /** The block a thing token heads in the review (its merge survivor's), or null. */
+  function blockOf(token) {
+    const { groups, model } = review(null);
+    const t = model.splitOf(token) ? token : model.find(token);
+    for (const g of groups) for (const b of g.blocks) if (b.token === t) return b;
+    return null;
+  }
+
+  /** Split… (SDD R-S39): some but not all of the attributes about the thing move to a thing of their own. */
+  function splitThing(token, attributes, at) {
+    const b = blockOf(token);
+    if (!b || b.split) return NO_THING;
+    const moved = [...new Set(attributes)].sort(cmp);
+    if (moved.length === 0 || moved.length >= b.splitCandidates.length || !moved.every((k) => b.splitCandidates.includes(k))) {
+      return { message: 'Choose some but not all of the attributes about this thing.' };
+    }
+    splitsHeld(true).push({ thing: b.token, attributes: moved, by: s.acceptorName, at });
+    s.acts.push({ act: 'split', thing: refOf(b.token), attributes: moved, by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /** Clear decision on a split: undoes it. */
+  function clearSplit(token, attributes, at) {
+    const list = splitsHeld();
+    const want = JSON.stringify([...attributes].sort(cmp));
+    const i = list.findIndex((x) => x.thing === token && JSON.stringify(x.attributes) === want);
+    if (i < 0) return { message: 'There is no such split to clear.' };
+    list.splice(i, 1);
+    s.acts.push({ act: 'clearSplit', thing: refOf(token), attributes: JSON.parse(want), by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /** Relation (SDD R-S42): a candidate of the attribute's chooser, or '' / null for No relation. */
+  function setRelation(key, curie, at) {
+    const value = curie === '' || curie === null || curie === undefined ? null : String(curie);
+    const { groups } = review(null);
+    const it = groups.flatMap((g) => g.blocks.flatMap((b) => b.items)).find((x) => x.key === key);
+    if (!it || !it.relation || !it.relation.groups) return { message: 'This item has no Relation chooser.' };
+    if (value !== null && !it.relation.groups.all.has(value)) return { message: 'This relation is not among the candidates.' };
+    const held = relationsHeld();
+    if ((held.get(key) ?? null) === value) return { unchanged: true };
+    if (value === null) held.delete(key); else relationsHeld(true).set(key, value);
+    s.acts.push({ act: 'relation', key, relation: value, by: s.acceptorName, at });
+    return { ok: true };
+  }
+
+  /**
+   * Reject thing (CV-O2, v1.0): rejects, as one act per item, every item of the review about the thing (its type, the
+   * attributes about it) and each carried item the previous SDD holds about it (the thing a reply's type takes again,
+   * or a known thing): one that a validated reply covers is reconsidered and rejected; one that none covers is
+   * reconsidered, so that it counts as open for Build prompt. It holds no state of its own.
+   */
+  function rejectThing(token, at) {
+    if (!nameReady()) return { message: 'Type your name first.' };
+    const { groups, model } = review(null);
+    const t = model.splitOf(token) ? token : model.find(token);
+    const block = groups.flatMap((g) => g.blocks).find((b) => b.token === t);
+    if (!block) return NO_THING;
+    const keys = block.items.map((it) => it.key);
+    // The previous SDD's keys of the thing: its known tokens, and the type keys whose referent it is.
+    const prevKeys = new Set();
+    const toks = model.splitOf(t) ? [] : model.members(t);
+    for (const x of toks) {
+      const i = model.info(x);
+      if (!i) continue;
+      if (i.known) prevKeys.add(i.key);
+      if (i.referentOf !== null) prevKeys.add(i.referentOf);
+    }
+    const carry = carried();
+    for (const slot of slots()) {
+      const c = carry.get(slot.key);
+      if (!c || keys.includes(slot.key)) continue;
+      if ((slot.kind === 'type' && prevKeys.has(slot.key)) || (slot.kind === 'attribute' && namesThing(c.about) && prevKeys.has(c.about))) keys.push(slot.key);
+    }
+    const done = [];
+    for (const k of slots().map((x) => x.key).filter((x) => keys.includes(x))) {
+      const covered = proposalReportFor(k) !== null;
+      if (carry.has(k) && !effectiveDecision(k) && !reconsideredKeys().has(k)) reconsider(k, at);
+      if (covered) {
+        const r = decide(k, 'reject', at);
+        if (r.ok || r.unchanged) done.push(k);
+      }
+    }
+    return { ok: true, keys: done };
+  }
+
+  // ---------- CV-O3: save ----------
+
+  const CONFIRMATION_PLACEHOLDER = { by: '-', at: '1970-01-01T00:00:00Z' };
+
+  /**
+   * The SDD for the session's acts (C-S6, SDD version 4). Each act is applied with the report it was made on, its own
+   * name and its own click time: decisions are grouped by (report, name, time), one C-S6 act each, folded in order, each
+   * step taking the previous step's SDD as `--previous` (the first step the opened previous SDD) and, v1.0, the opened
+   * previous SDD, which the prompts name, as `--known` (SDD R-S18). Every act that holds a type decision is applied
+   * first, its types with its attributes (rc.3 review: so that every relation is applied after the referent classes are
+   * final, and, v1.0, so that a rejected type and the attributes about its thing are one act); the reference and
+   * containment decisions, and attributes given a relation, after them.
    *
-   * rc.3 review: every type decision is folded before any other. A step's carry checks each relation an earlier step
-   * accepted against the referent classes the types have in that earlier step's SDD (R-S17 R6); folding a relation
-   * before a later decision on a type it connects reopened the relation, so an acceptance the person made was not
-   * saved. With the types first, every later step sees the final referent classes, which R-S35 has judged. Then the
-   * SDD built is compared with the decisions held (CV-O3): any difference refuses the save and nothing is written.
+   * v1.0: each step's decisions carry the Confirm assessed acts it can name (each with its own name and time), the
+   * merges and splits it writes the things of, and the relations of the attributes it accepts. A reply thing that an
+   * earlier step wrote is merged into the key that step gave it, so it keeps one key (SDD R-S39: the survivor, a thing
+   * of the step's previous SDD, takes the step's acceptance). The refusals come in SDD R-S18's order; the SDD built is
+   * compared with what the session holds (CV-O3), and any difference refuses the save.
    */
   function buildSdd() {
     if (!s.skeleton) return { message: 'Open a schema first.' };
     const slotKind = new Map(slots().map((x) => [x.key, x.kind]));
+    const slotOrder = new Map(slots().map((x, i) => [x.key, i]));
     const effective = [];
     for (const [key, d] of held()) if (slotKind.has(key) && effectiveDecision(key)) effective.push({ key, ...d });
+    const model = thingModel();
+    const relations = relationsForSave();
 
-    // SDD R-S35 (v0.10, CV-O3): the SDD this save would write, judged as one act: every acceptance made in this session
-    // (whichever reply, batch or act) and every carried acceptance not decided again. On a failure nothing is saved.
+    // What will be saved (CV-O3): each key accepted in this session (its reply's mapping) and each carried key not
+    // decided in it (its carried record), unless a merge or split reopens it.
     const carry = carried();
     const final = new Map();
     for (const slot of slots()) {
       const d = effectiveDecision(slot.key);
       if (d && d.decision === 'accept') final.set(slot.key, { ...mappingIn(d.reportId, slot.key), kind: slot.kind });
-      else if (!d && carry.has(slot.key)) final.set(slot.key, carry.get(slot.key));
+      else if (!d && carry.has(slot.key) && !(slot.kind === 'attribute' && model.reopensCarried(slot.key, carry.get(slot.key)))) final.set(slot.key, carry.get(slot.key));
     }
-    const failure = relationRangeFailure({ slots: slots(), inventory: s.inventory, mappings: final, terms });
-    if (failure) return { rows: [refusalRow(rangeRefusal(failure, terms))] };
     const withdrawn = effective.filter((d) => d.decision === 'reject' && carry.has(d.key)).map((d) => d.key);
 
-    const groups = new Map();
+    const acts = new Map();
     for (const d of effective) {
-      const types = slotKind.get(d.key) === 'type';
-      const g = JSON.stringify([types ? 0 : 1, d.reportId, d.by, d.at]);
-      if (!groups.has(g)) groups.set(g, { types, reportId: d.reportId, by: d.by, at: d.at, decisions: [] });
-      groups.get(g).decisions.push(d);
+      const g = JSON.stringify([d.reportId, d.by, d.at]);
+      if (!acts.has(g)) acts.set(g, { reportId: d.reportId, by: d.by, at: d.at, decisions: [] });
+      acts.get(g).decisions.push(d);
     }
-    const order = [...groups.values()].sort((a, b) => (a.types === b.types ? 0 : a.types ? -1 : 1) || a.reportId - b.reportId ||
-      (a.at < b.at ? -1 : a.at > b.at ? 1 : 0) || (a.by < b.by ? -1 : a.by > b.by ? 1 : 0));
-    const slotOrder = new Map(slots().map((x, i) => [x.key, i]));
-
-    const pair = (id) => ({ reportBytes: s.reports[id].reportBytes, pasteBytes: s.pastes[s.reports[id].pasteIdx] });
-    const steps = order.map((g) => {
-      const ds = g.decisions.sort((a, b) => slotOrder.get(a.key) - slotOrder.get(b.key));
-      const ne = {};
-      for (const d of ds) {
-        if (d.decision !== 'accept' || slotKind.get(d.key) !== 'attribute') continue;
-        const values = parseNullEquivalents(s.nullEquivalents.get(d.key) ?? '');
-        if (values.length) ne[d.key] = values;
-      }
-      return {
-        decisionsBytes: utf8(JSON.stringify({ by: g.by, decisions: ds.map((d) => ({ key: d.key, decision: d.decision })), nullEquivalents: ne })),
-        checked: [pair(g.reportId)],
-        at: g.at,
-      };
-    });
+    const steps = [];
+    for (const g of acts.values()) {
+      const late = (d) => { const k = slotKind.get(d.key); return k === 'reference' || k === 'containment' || (k === 'attribute' && relations.has(d.key) && d.decision === 'accept'); };
+      if (g.decisions.some((d) => slotKind.get(d.key) === 'type')) {
+        const first = g.decisions.filter((d) => !late(d));
+        const after = g.decisions.filter(late);
+        steps.push({ ...g, rank: 0, decisions: first });
+        if (after.length) steps.push({ ...g, rank: 1, decisions: after });
+      } else steps.push({ ...g, rank: 1 });
+    }
+    steps.sort((a, b) => a.rank - b.rank || a.reportId - b.reportId || cmp(a.at, b.at) || cmp(a.by, b.by));
+    for (const st of steps) st.decisions.sort((a, b) => slotOrder.get(a.key) - slotOrder.get(b.key));
     if (steps.length === 0) {
       const v = latestValidated();
       if (v === null) return { message: 'Check a reply that validates before saving.' };
-      steps.push({ decisionsBytes: utf8(JSON.stringify({ by: '-', decisions: [], nullEquivalents: {} })), checked: [pair(v)], at: '1970-01-01T00:00:00Z' });
+      steps.push({ reportId: v, by: '-', at: '1970-01-01T00:00:00Z', decisions: [], rank: 1 });
     }
 
-    // R-S35 is applied by C-S6 to the step that is written (the last); the earlier steps' SDDs are only inputs to the
-    // next step, and a relation may hold only once a later step's decision is in (the check above judged the whole).
-    let previousBytes = s.previousBytes || undefined;
-    let value;
-    try {
-      steps.forEach((st, i) => {
-        value = acceptMappings({
-          skeletonBytes: s.skeletonBytes, inventoryBytes: s.inventoryBytes, decisionsBytes: st.decisionsBytes,
-          checked: st.checked, previousBytes, terms, at: st.at, checkRelations: i === steps.length - 1,
-        });
-        previousBytes = canonicalBytes(value);
-      });
-    } catch (e) {
-      return { rows: [refusalRow(e)] };
+    const real = fold(steps, model, relations, false);
+    let failure = real.error ? real : null;
+    if (failure && failure.error.code === 'E-ACC-UNCONFIRMED') {
+      // E-ACC-UNCONFIRMED is C-S6's last refusal: a refusal that precedes it in SDD R-S18's order is shown first.
+      const probe = fold(steps, model, relations, true);
+      if (probe.error) failure = probe;
+      else {
+        const f = rangeOf(probe.value);
+        if (f) return { rows: [refusalRow(rangeRefusal(f, terms))], things: [null] };
+      }
     }
-    const unrecorded = notRecorded(value, final);
+    if (failure) {
+      const row = refusalRow(failure.error);
+      return { rows: [row], things: [thingTokenFor(row, failure, model)] };
+    }
+    const f = rangeOf(real.value);
+    if (f) return { rows: [refusalRow(rangeRefusal(f, terms))], things: [null] };
+    const unrecorded = notRecorded(real.value, final, model, relations);
     if (unrecorded !== null) return { message: NOT_RECORDED_TEXT.join(unrecorded), unrecorded };
-    return { bytes: previousBytes, value, withdrawn };
+    return { bytes: real.bytes, value: real.value, withdrawn };
+  }
+
+  /** SDD R-S35's first failing relation of an SDD, against its own referent classes and things, or null. */
+  function rangeOf(value) {
+    return relationRangeFailure({
+      slots: slots(), inventory: s.inventory, mappings: new Map(value.mappings.map((m) => [m.key, m])), terms,
+      things: new Map(value.things.map((t) => [t.key, t])),
+    });
   }
 
   /**
-   * CV-O3 (rc.3 review): the first slot, in skeleton order, at which the SDD `value` does not record the decisions held,
-   * or null. `final` is buildSdd's map of what will be saved: each key accepted in this session (its reply's mapping)
-   * and each carried key not decided in it (its carried record). An accepted key must be saved with its reply's
-   * classes and rationale, its own report, name and time; a carried key byte-identical; every other key open.
+   * Applies the steps through C-S6. `probe`: every step confirms every thing it can name (a placeholder name and time),
+   * so that the refusals before E-ACC-UNCONFIRMED can be found; its SDD is never saved. Returns {value, bytes} or
+   * {error, step, fresh}.
    */
-  function notRecorded(value, final) {
+  function fold(steps, model, relations, probe) {
+    let prevValue = s.previous;
+    let prevBytes = s.previousBytes || undefined;
+    const knownBytes = s.previousBytes || undefined;
+    const keyOf = new Map(); // token -> the key an earlier step gave its thing
+    const mergeApplied = new Set();
+    const tk = typeKeys();
+    // A split is applied in the step that accepts the last of the attributes it moves.
+    const stepOfKey = new Map();
+    steps.forEach((st, i) => { for (const d of st.decisions) if (d.decision === 'accept') stepOfKey.set(d.key, i); });
+    const splitStep = model.splits.map((sp) => Math.max(-1, ...sp.attributes.map((k) => stepOfKey.get(k) ?? -1)));
+    const last = steps.length - 1;
+    const confirmations = probe ? null : [...confirmationsHeld()];
+    let value;
+    for (let i = 0; i < steps.length; i++) {
+      const st = steps[i];
+      const R = st.reportId;
+      const H = s.reports[R].sha256;
+      const answer = s.reports[R].answer;
+      const ids = new Set(answer.things.map((t) => t.id));
+      const fresh = new Set();
+      for (const d of st.decisions) {
+        if (d.decision !== 'accept') continue;
+        const p = mappingIn(R, d.key);
+        const v = tk.has(d.key) ? p.referent : slotKind(d.key) === 'attribute' && namesThing(p.about) ? p.about : null;
+        if (v !== null) fresh.add(ids.has(v) ? replyToken(R, v) : knownToken(v));
+      }
+      const prevThings = new Set(prevValue ? prevValue.things.map((t) => t.key) : []);
+      const carriedThings = prevValue ? carryPrevious({ slots: slots(), inventory: s.inventory, previous: prevValue, terms }).things : new Map();
+      const written = (k) => carriedThings.has(k) || fresh.has(knownToken(k));
+      const resolve = (tok) => {
+        const t = parseToken(tok);
+        if (!t.known && t.reportId === R && fresh.has(tok)) return { report: H, id: t.id };
+        const k = keyOf.get(tok) ?? (t.known ? t.key : undefined);
+        return k !== undefined && written(k) ? { key: k } : null;
+      };
+      const resolveClass = (tok) => {
+        for (const m of [tok, ...model.members(model.find(tok))]) { const r = resolve(m); if (r) return r; }
+        return null;
+      };
+      const fallback = (tok) => refOf(tok);
+
+      const merges = [];
+      for (const tok of fresh) {
+        const t = parseToken(tok);
+        const k = keyOf.get(tok);
+        if (!t.known && k !== undefined && carriedThings.has(k)) merges.push([{ report: H, id: t.id }, { key: k }]);
+      }
+      model.merges.forEach((m, j) => {
+        if (mergeApplied.has(j)) return;
+        const ra = resolve(m.a), rb = resolve(m.b);
+        if ((ra && rb && (fresh.has(m.a) || fresh.has(m.b))) || i === last) {
+          merges.push([ra ?? fallback(m.a), rb ?? fallback(m.b)]);
+          mergeApplied.add(j);
+        }
+      });
+      const splits = [];
+      const movedHere = new Set();
+      model.splits.forEach((sp, j) => {
+        if (splitStep[j] !== i && !(splitStep[j] === -1 && i === last)) return;
+        splits.push({ thing: resolveClass(sp.rep) ?? fallback(sp.rep), attributes: sp.attributes });
+        for (const a of sp.attributes) movedHere.add(a);
+      });
+      const conf = [];
+      if (probe) {
+        for (const id of ids) conf.push({ thing: { report: H, id }, ...CONFIRMATION_PLACEHOLDER });
+        for (const k of prevThings) conf.push({ thing: { key: k }, ...CONFIRMATION_PLACEHOLDER });
+      } else {
+        for (const [tok, c] of confirmations) {
+          const t = parseToken(tok);
+          let ref = null;
+          if (!t.known && t.reportId === R) ref = { report: H, id: t.id };
+          else {
+            const k = keyOf.get(tok) ?? (t.known ? t.key : undefined);
+            if (k !== undefined && prevThings.has(k)) ref = { key: k };
+          }
+          if (ref) conf.push({ thing: ref, by: c.by, at: c.at });
+        }
+      }
+      const ne = {};
+      const rel = {};
+      for (const d of st.decisions) {
+        if (d.decision !== 'accept' || slotKind(d.key) !== 'attribute') continue;
+        const values = parseNullEquivalents(s.nullEquivalents.get(d.key) ?? '');
+        if (values.length) ne[d.key] = values;
+        if (relations.has(d.key)) rel[d.key] = relations.get(d.key);
+      }
+      const decisions = { by: st.by, decisions: st.decisions.map((d) => ({ key: d.key, decision: d.decision })), nullEquivalents: ne, relations: rel, confirmations: conf, merges, splits };
+      try {
+        value = acceptMappings({
+          skeletonBytes: s.skeletonBytes, inventoryBytes: s.inventoryBytes, decisionsBytes: utf8(JSON.stringify(decisions)),
+          checked: [{ reportBytes: s.reports[R].reportBytes, pasteBytes: s.pastes[s.reports[R].pasteIdx] }],
+          previousBytes: prevBytes, knownBytes, terms, at: st.at, checkRelations: false,
+        });
+      } catch (e) {
+        if (!(e instanceof DomainError) && !(e instanceof UsageError)) throw e;
+        return { error: e, step: st, fresh, keyOf };
+      }
+      // The keys this step gave its things, for the steps after it.
+      const saved = new Map(value.mappings.map((m) => [m.key, m]));
+      for (const d of st.decisions) {
+        if (d.decision !== 'accept') continue;
+        const p = mappingIn(R, d.key);
+        if (tk.has(d.key)) keyOf.set(ids.has(p.referent) ? replyToken(R, p.referent) : knownToken(p.referent), d.key);
+        else if (slotKind(d.key) === 'attribute' && namesThing(p.about) && !movedHere.has(d.key) && saved.get(d.key)) {
+          keyOf.set(ids.has(p.about) ? replyToken(R, p.about) : knownToken(p.about), saved.get(d.key).about);
+        }
+      }
+      const thingKeys = new Set(value.things.map((t) => t.key));
+      for (const [j, m] of model.merges.entries()) {
+        if (!mergeApplied.has(j)) continue;
+        const ka = keyOf.get(m.a) ?? (parseToken(m.a).known ? parseToken(m.a).key : undefined);
+        const kb = keyOf.get(m.b) ?? (parseToken(m.b).known ? parseToken(m.b).key : undefined);
+        const k = [ka, kb].find((x) => x !== undefined && thingKeys.has(x));
+        if (k !== undefined) { keyOf.set(m.a, k); keyOf.set(m.b, k); }
+      }
+      prevValue = value;
+      prevBytes = canonicalBytes(value);
+    }
+    return { value, bytes: prevBytes };
+  }
+
+  function slotKind(key) {
+    const x = slots().find((y) => y.key === key);
+    return x ? x.kind : null;
+  }
+
+  /**
+   * RV-O4 (v1.0): the thing a C-S6 refusal about a thing (E-ACC-UNCONFIRMED, E-ACC-THING-ACT) concerns, by the key SDD
+   * R-S39 assigned it: a type's referent, a known thing, a key an earlier step gave, or a new thing of the failing step
+   * whose candidate key it is.
+   */
+  function thingTokenFor(row, failure, model) {
+    if ((row.code !== 'E-ACC-UNCONFIRMED' && row.code !== 'E-ACC-THING-ACT') || row.key === null) return null;
+    const key = row.key;
+    const st = failure.step;
+    if (typeKeys().has(key)) {
+      const d = st.decisions.find((x) => x.key === key);
+      const a = s.reports[st.reportId].answer;
+      if (d) {
+        const p = mappingIn(st.reportId, key);
+        return model.find(a.things.some((t) => t.id === p.referent) ? replyToken(st.reportId, p.referent) : knownToken(p.referent));
+      }
+    }
+    for (const [tok, k] of failure.keyOf) if (k === key) return model.find(tok);
+    const base = key.replace(/#[0-9]+$/, '');
+    for (const sp of model.splits) if ('th:' + sp.attributes[0] === base) return sp.token;
+    for (const tok of failure.fresh) {
+      const i = model.info(tok);
+      if (i && !i.known && i.candidate === base) return model.find(tok);
+    }
+    if (s.previous && s.previous.things.some((t) => t.key === key)) return model.find(knownToken(key));
+    return null;
+  }
+
+  /**
+   * CV-O3 (rc.3 review; v1.0): the first slot, in skeleton order, at which the SDD `value` does not record what the
+   * session holds, or null. An accepted key must be saved with its reply's classes, role and rationale, the relation
+   * chosen for it (else null), its own report, name and time; a carried key byte-identical; every other key open. v1.0:
+   * the items the session shows about one thing name one thing of the SDD, and items about different things different
+   * ones; each such thing has the class, label and evidence the session's merges and splits give it, and, if it is
+   * information content, the Confirm assessed act on it as its `confirmation`.
+   */
+  function notRecorded(value, final, model, relations) {
     const saved = new Map(value.mappings.map((m) => [m.key, m]));
     const open = new Set(value.open);
-    const FIELDS = ['recordClass', 'referentClass', 'iceClass', 'relation', 'rationale'];
+    const FIELDS = ['recordClass', 'referentClass', 'iceClass', 'role', 'rationale'];
     for (const slot of slots()) {
       const key = slot.key;
       const m = saved.get(key);
@@ -786,18 +1531,49 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         const p = mappingIn(d.reportId, key);
         if (!m || open.has(key) || m.acceptance.by !== d.by || m.acceptance.at !== d.at || m.provenance.proposalSha256 !== r.proposalSha256 ||
             m.provenance.batch !== r.batch || m.provenance.round !== r.round || FIELDS.some((f) => f in p && m[f] !== p[f])) return key;
+        if (slot.kind === 'attribute' && m.relation !== (relations.get(key) ?? null)) return key;
+        if ((slot.kind === 'reference' || slot.kind === 'containment') && m.relation !== p.relation) return key;
       } else if (final.has(key)) {
         if (!m || open.has(key) || JSON.stringify(m) !== JSON.stringify(final.get(key))) return key;
       } else if (m || !open.has(key)) {
         return key;
       }
     }
+    // Things.
+    const thingByKey = new Map(value.things.map((t) => [t.key, t]));
+    const keyOfEff = new Map();
+    const effOfKey = new Map();
+    for (const slot of slots()) {
+      const d = effectiveDecision(slot.key);
+      if (!d || d.decision !== 'accept' || (slot.kind !== 'type' && slot.kind !== 'attribute')) continue;
+      const it = { key: slot.key, kind: slot.kind, reportId: d.reportId, mapping: mappingIn(d.reportId, slot.key) };
+      const base = baseTokenOf(it);
+      const m = saved.get(slot.key);
+      if (slot.kind === 'attribute' && !namesThing(it.mapping.about)) {
+        if (m.about !== it.mapping.about) return slot.key;
+        continue;
+      }
+      if (base === undefined) continue;
+      const eff = slot.kind === 'type' ? model.find(base) : model.effOfAttr(slot.key, base);
+      const savedKey = slot.kind === 'type' ? slot.key : m.about;
+      if (keyOfEff.has(eff) ? keyOfEff.get(eff) !== savedKey : effOfKey.has(savedKey) && effOfKey.get(savedKey) !== eff) return slot.key;
+      keyOfEff.set(eff, savedKey);
+      effOfKey.set(savedKey, eff);
+      const t = thingByKey.get(savedKey);
+      if (!t) return slot.key;
+      const exp = model.expected(eff);
+      if (t.class !== exp.class || t.label !== exp.label || JSON.stringify(t.evidence) !== JSON.stringify(exp.evidence)) return slot.key;
+      if (terms.isIce(t.class)) {
+        const c = model.confirmation(eff);
+        if (!c || !t.confirmation || t.confirmation.by !== c.by || t.confirmation.at !== c.at) return slot.key;
+      }
+    }
     return null;
   }
 
   /**
-   * The session's review details (CV-O3 v0.10, `sdd-relay-material/2`): its prompts, the pasted replies, the check
-   * reports and the CV-O2 acts with their names and times. `extra` (the session id) comes first; `basis` names the
+   * The session's review details (CV-O3; v1.0 `sdd-relay-material/3`): its prompts, the pasted replies, the check
+   * reports and the CV-O2 acts with their names and times, v1.0's acts on things included. `extra` (the session id) comes first; `basis` names the
    * opened files by sha256 (the schema or contract, and the previous SDD or null).
    */
   function reviewDetails(extra = {}) {
@@ -830,6 +1606,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     promptsStale, reconsiderPending,
     buildPromptSet, activate, checkPaste, buildRepair,
     setName, decide, bulkKeys, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision,
+    review, confirmThing, clearConfirmation, mergeThings, clearMerge, splitThing, clearSplit, setRelation, rejectThing,
     buildSdd, recordSaved, reviewDetails,
   };
 }

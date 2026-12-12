@@ -914,9 +914,10 @@ witness('W-JS5 steps 6-7 through the CLI (the SDD C-S6 writes, masked, is the pr
   return nscPlan(NSC('teams-v2.contract.json'), masked(r.stdout), 'nsc/rerun-plan-extract.jsonld');
 });
 witness('W-CS7-Δ8 (another contractId: nothing unchanged, FL-SOURCE-CHANGED)', () => nscPlan(NSC('teams-v2-other-source.contract.json'), NSDD, 'nsc/rerun-plan-source.jsonld'));
-witness('W-CS7-Δ9 (an NSC + an SDD from Jira input: E-USAGE, nothing written)', () => {
+witness('W-CS7-Δ9 (an NSC + an SDD from Jira input: E-USAGE, nothing written; restated 2026-12-12: R-S17\'s detail exactly)', () => {
   const { r, d } = rerun(NSC('teams.contract.json'), W('minimal/sdd.jsonld'));
-  return all(expect(r.status === 2 && json(Buffer.from(r.stderr)).code === 'E-USAGE', `${r.status} ${r.stderr}`), expect(!fs.existsSync(d), 'out dir written'));
+  return all(expect(r.status === 2 && json(Buffer.from(r.stderr)).code === 'E-USAGE', `${r.status} ${r.stderr}`), expect(!fs.existsSync(d), 'out dir written'),
+    expect(json(Buffer.from(r.stderr)).message === 'the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0', `message ${r.stderr}`));
 });
 witness('W-CS7-Δ10 (an attribute moved between entities: it alone changed)', () => nscPlan(NSC('two-entities-moved.contract.json'), W('nsc/sdd-two-entities.jsonld'), 'nsc/rerun-plan-moved.jsonld'));
 witness('W-CS7-Δ11 (member order: every key unchanged)', () => nscPlan(NSC('teams-reordered.contract.json'), NSDD, 'nsc/rerun-plan-reordered.jsonld'));
@@ -1714,16 +1715,128 @@ witness('W-CS6-Δ64 (the retired columns restored) -> full/sdd-purchase-restored
 });
 
 // R-S18 (2026-12-12): the known binding (E-ACC-MISMATCH) before the source format (E-USAGE), which comes before E-ACC-UNCOVERED.
-witness('W-CS6-Δ65 (refusal order: the known binding before the source format)', () => {
+// Restated 2026-12-12 on the registrar's review of 758f7cb: R-S17's detail is the stderr line's message, exactly.
+const FORMAT_DETAIL = (which) => `the ${which} SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15`;
+witness('W-CS6-Δ65 (refusal order: the known binding before the source format; restated: the second command\'s detail exactly)', () => {
   const o1 = tmp('never.jsonld'), o2 = tmp('never.jsonld');
   return all(expect(json(read(W('nsc/sdd.jsonld'))).source.format === 'nsc/1.0', 'nsc/sdd.jsonld is from a contract'),
     refused(JS3_STEP6(W('nsc/sdd.jsonld'), '--out', o1), 1, 'E-ACC-MISMATCH', o1),
-    refused(JS3_STEP6(W('nsc/sdd.jsonld'), '--known', W('minimal/sdd.jsonld'), '--out', o2), 2, 'E-USAGE', o2));
+    usageWith(JS3_STEP6(W('nsc/sdd.jsonld'), '--known', W('minimal/sdd.jsonld'), '--out', o2), FORMAT_DETAIL('previous'), o2));
 });
-witness('W-CS6-Δ66 (the source format alone: E-USAGE)', () => {
+witness('W-CS6-Δ66 (the source format alone: E-USAGE, R-S17\'s detail; control -> minimal/sdd.jsonld)', () => {
   const out = tmp('never.jsonld');
+  const ctl = accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('minimal/sdd.jsonld'));
   return all(expect(json(read(MREP)).previousSddSha256 === null, 'the report binds nothing'),
-    refused(accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('nsc/sdd.jsonld'), '--out', out), 2, 'E-USAGE', out));
+    usageWith(accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('nsc/sdd.jsonld'), '--out', out), FORMAT_DETAIL('previous'), out),
+    sddMatches(ctl, ctl.stdout, 'minimal/sdd.jsonld'));
+});
+
+// ---------- registrar's review of 758f7cb (2026-12-12): which side a reference or containment refusal names (R-S35) ----------
+// Each act: C-S6 on the full fixture with --previous full/sdd.jsonld; each refusal exit 1, E-ACC-RANGE with the key and
+// the stderr line's message exactly as given. The reject control: the refused key decided reject -> exit 0, the mappings
+// of full/sdd.jsonld without that key's, each byte-identical; open = that key; things, retired, retiredThings unchanged.
+const FPREV = W('full/sdd.jsonld');
+const PERSON_SIDES = pair('full', 'person-sides'), SERVER_SIDES = pair('full', 'server-sides');
+const sidesAct = (pr, key, decision = 'accept') => { const out = tmp('never.jsonld'); const r = accept(FSK, FINV, DEC([{ key, decision }]), [pr], '--previous', FPREV, '--out', out); r.out = out; return r; };
+const rangeRefusal = (r, key, message) => all(refusedKey(r, 'E-ACC-RANGE', key, r.out), messageIs(r, message));
+const rejectControl = (pr, key) => {
+  const r = accept(FSK, FINV, DEC([{ key, decision: 'reject' }]), [pr], '--previous', FPREV);
+  if (r.status !== 0) return `reject control for ${key}: exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), prev = json(read(FPREV));
+  return all(expect(eq(v.mappings, prev.mappings.filter((m) => m.key !== key)), `reject control for ${key}: the other mappings changed`),
+    expect(eq(v.open, [key]), `reject control for ${key}: open ${JSON.stringify(v.open)}`),
+    expect(eq(v.things, prev.things) && eq(v.retired, prev.retired) && eq(v.retiredThings, prev.retiredThings), `reject control for ${key}: things or retired changed`));
+};
+/** A mapping's provenance from the report that covers it (R-S18). */
+const provenanceOf = (pr) => { const c = json(read(pr[0])); return { round: c.round, batch: c.batch, promptSha256: c.promptSha256, proposalSha256: c.proposalSha256, checkReportSha256: sha(pr[0]) }; };
+const sideMsg = (side, rel, label, type, cls, clsLabel) => `The ${side} of ${rel} (${label}) does not admit ${type}, whose referentClass is ${cls} (${clsLabel}) in this SDD. Decide the relation or the type again.`;
+
+witness('W-CS6-Δ69 (a) (both sides fail by an error: the domain is named): full/check-report-person-sides.jsonld; Department -> E-ACC-RANGE; reject control', () => {
+  const ok = issued(FSK, 'full/prompt-person.txt', 'full/proposal-person-sides.txt', 'full/check-report-person-sides.jsonld');
+  if (ok !== true) return ok;
+  const c = json(read(PERSON_SIDES[0]));
+  const ws = c.warnings.map((w) => [w.code, w.key, w.value]);
+  return all(expect(c.status === 'validated' && c.errors.length === 0 && c.previousSddSha256 === sha(FPREV), 'report status or binding'),
+    expect(eq(ws, [['W-CHK-RANGE-UNRESOLVED', 'at:Person/Department', 'bfo:BFO_0000063'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'cco:ont00001993'], ['W-CHK-RANGE-UNRESOLVED', 'at:Hardware/Owner', 'cco:ont00001984']]), JSON.stringify(ws)),
+    expect(c.warnings[1].message === 'relation cco:ont00001993 (sends) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.', c.warnings[1].message),
+    rangeRefusal(sidesAct(PERSON_SIDES, 'at:Person/Department'), 'at:Person/Department', sideMsg('domain', 'bfo:BFO_0000063', 'precedes', 'ot:Person', 'cco:ont00001262', 'Person')),
+    rejectControl(PERSON_SIDES, 'at:Person/Department'));
+});
+witness('W-CS6-Δ69 (b) (a reference from a type to itself): reply b, ot:Person a process -> E-ACC-RANGE on the carried at:Person/Manager, the domain named; control', () => {
+  const B = pair('full', 'person-b');
+  const out = tmp('never.jsonld');
+  const r = accept(FSK, FINV, DEC([{ key: 'ot:Person', decision: 'accept' }]), [B], '--previous', FPREV, '--out', out);
+  const ctl = accept(FSK, FINV, DEC([{ key: 'ot:Person', decision: 'accept' }, { key: 'at:Person/Manager', decision: 'accept' }]), [B], '--previous', FPREV);
+  if (ctl.status !== 0) return all(refusedKey(r, 'E-ACC-RANGE', 'at:Person/Manager', out), `control: exit ${ctl.status} ${ctl.stderr}`);
+  const v = json(ctl.stdout), prev = json(read(FPREV));
+  const vm = byKeyOf(v), pv = provenanceOf(B);
+  const person = vm.get('ot:Person'), manager = vm.get('at:Person/Manager'), thing = v.things.find((x) => x.key === 'ot:Person');
+  const fresh = (x) => x.acceptance.by === 'Aaron Damiano' && x.acceptance.at !== WITNESS_AT && eq(x.provenance, pv);
+  return all(refusedKey(r, 'E-ACC-RANGE', 'at:Person/Manager', out),
+    messageIs(r, sideMsg('domain', 'cco:ont00001798', 'is supervised by', 'ot:Person', 'bfo:BFO_0000015', 'process')),
+    expect(person.referentClass === 'bfo:BFO_0000015' && fresh(person), `control: ot:Person ${JSON.stringify(person)}`),
+    expect(manager.relation === 'bfo:BFO_0000063' && fresh(manager), `control: Manager ${JSON.stringify(manager)}`),
+    expect(thing && thing.class === 'bfo:BFO_0000015' && eq(thing.provenance, pv) && fresh(thing), `control: the thing ot:Person ${JSON.stringify(thing)}`),
+    expect(prev.mappings.filter((m) => !['ot:Person', 'at:Person/Manager'].includes(m.key)).every((m) => eq(vm.get(m.key), m)) && v.mappings.length === prev.mappings.length, 'control: another mapping changed'),
+    expect(eq(v.things.filter((x) => x.key !== 'ot:Person'), prev.things.filter((x) => x.key !== 'ot:Person')), 'control: another thing changed'),
+    expect(eq(v.open, []), `control: open ${JSON.stringify(v.open)}`));
+});
+witness('W-CS6-Δ70 (the range side alone fails: the range is named): W-CS6-Δ17\'s command; control W-CS6-Δ18', () => {
+  const out = tmp('never.jsonld');
+  const r = accept(FSK, FINV, DEC([{ key: 'ot:Server', decision: 'accept' }]), [[W('full/check-report-server-process.jsonld'), W('full/proposal-server-process.txt')]], '--previous', FPREV, '--out', out);
+  const ctl = accept(FSK, FINV, DEC([{ key: 'ot:Server', decision: 'accept' }, { key: 'ct:ot:Blade Server', decision: 'reject' }, { key: 'ct:ot:Hard Drive', decision: 'reject' }]),
+    [[W('full/check-report-server-ct.jsonld'), W('full/proposal-server-ct.txt')]], '--previous', FPREV);
+  return all(refusedKey(r, 'E-ACC-RANGE', 'ct:ot:Blade Server', out),
+    messageIs(r, sideMsg('range', 'bfo:BFO_0000176', 'continuant part of', 'ot:Server', 'bfo:BFO_0000015', 'process')),
+    sddMatches(ctl, ctl.stdout, 'full/sdd-server-reconsidered.jsonld'));
+});
+witness('W-CS6-Δ71 (the domain side alone fails: the domain is named): full/check-report-server-sides.jsonld; Hard Drive -> E-ACC-RANGE; reject control', () => {
+  const ok = issued(FSK, 'full/prompt-server-ct.txt', 'full/proposal-server-sides.txt', 'full/check-report-server-sides.jsonld');
+  if (ok !== true) return ok;
+  const c = json(read(SERVER_SIDES[0]));
+  const ws = c.warnings.map((w) => [w.code, w.key, w.value]);
+  return all(expect(c.status === 'validated' && c.errors.length === 0 && c.previousSddSha256 === sha(FPREV), 'report status or binding'),
+    expect(eq(ws, [['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Blade Server', 'cco:ont00001866'], ['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Hard Drive', 'bfo:BFO_0000057']]), JSON.stringify(ws)),
+    rangeRefusal(sidesAct(SERVER_SIDES, 'ct:ot:Hard Drive'), 'ct:ot:Hard Drive', sideMsg('domain', 'bfo:BFO_0000057', 'has participant', 'ot:Hard Drive', 'cco:ont00000117', 'Information Processing Artifact')),
+    rejectControl(SERVER_SIDES, 'ct:ot:Hard Drive'));
+});
+witness('W-CS6-Δ72 (Agent cases on the domain side, an error on the range side: the range is named): Owner -> E-ACC-RANGE; reject control', () => all(
+  rangeRefusal(sidesAct(PERSON_SIDES, 'at:Hardware/Owner'), 'at:Hardware/Owner', sideMsg('range', 'cco:ont00001984', 'has interest in', 'ot:Person', 'cco:ont00001262', 'Person')),
+  rejectControl(PERSON_SIDES, 'at:Hardware/Owner')));
+witness('W-CS6-Δ73 (an error on the domain side, Agent cases on the range side: the domain is named): Blade Server -> E-ACC-RANGE; reject control', () => all(
+  rangeRefusal(sidesAct(SERVER_SIDES, 'ct:ot:Blade Server'), 'ct:ot:Blade Server', sideMsg('domain', 'cco:ont00001866', 'is interest of', 'ot:Blade Server', 'cco:ont00000420', 'Computer')),
+  rejectControl(SERVER_SIDES, 'ct:ot:Blade Server')));
+witness('W-CS6-Δ74 (Agent cases only: no refusal): Manager accepted with cco:ont00001993; everything else byte-identical', () => {
+  const r = accept(FSK, FINV, DEC([{ key: 'at:Person/Manager', decision: 'accept' }]), [PERSON_SIDES], '--previous', FPREV);
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), prev = json(read(FPREV));
+  const m = byKeyOf(v).get('at:Person/Manager'), pm = byKeyOf(prev).get('at:Person/Manager');
+  const want = { ...pm, relation: 'cco:ont00001993', rationale: m.rationale, provenance: provenanceOf(PERSON_SIDES), acceptance: { decision: 'accepted', by: 'Aaron Damiano', at: m.acceptance.at } };
+  return all(expect(eq(m, want) && m.acceptance.at !== WITNESS_AT, `Manager ${JSON.stringify(m)}`),
+    expect(eq(v.mappings.filter((x) => x.key !== 'at:Person/Manager'), prev.mappings.filter((x) => x.key !== 'at:Person/Manager')), 'another mapping changed'),
+    expect(eq(v.things, prev.things) && eq(v.open, prev.open) && eq(v.retired, prev.retired) && eq(v.retiredThings, prev.retiredThings), 'things, open or retired changed'));
+});
+witness('W-CS6-Δ75 (the known SDD\'s source format alone: E-USAGE, its detail; --previous checked first; control -> minimal/sdd.jsonld)', () => {
+  const o1 = tmp('never.jsonld'), o2 = tmp('never.jsonld');
+  const ctl = accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('minimal/sdd.jsonld'), '--known', W('minimal/sdd.jsonld'));
+  return all(usageWith(accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('minimal/sdd.jsonld'), '--known', W('nsc/sdd.jsonld'), '--out', o1), FORMAT_DETAIL('known'), o1),
+    usageWith(accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('nsc/sdd.jsonld'), '--known', W('nsc/sdd.jsonld'), '--out', o2), FORMAT_DETAIL('previous'), o2),
+    sddMatches(ctl, ctl.stdout, 'minimal/sdd.jsonld'));
+});
+witness('W-CS6-Δ76 (refusal order: the binding before the known SDD\'s source format): E-ACC-MISMATCH; control -> minimal/sdd-v2.jsonld', () => {
+  const out = tmp('never.jsonld');
+  const ctl = JS3_STEP6(W('minimal/sdd.jsonld'), '--known', W('minimal/sdd.jsonld'));
+  return all(refused(JS3_STEP6(W('minimal/sdd.jsonld'), '--known', W('nsc/sdd.jsonld'), '--out', out), 1, 'E-ACC-MISMATCH', out),
+    sddMatches(ctl, ctl.stdout, 'minimal/sdd-v2.jsonld'));
+});
+witness('W-CS6-Δ77 (refusal order: a malformed input before the binding and the source format): E-USAGE with its detail; control E-ACC-MISMATCH', () => {
+  const o1 = tmp('never.jsonld'), o2 = tmp('never.jsonld'), o3 = tmp('never.jsonld');
+  const v8 = W('superseded/v8/nsc/sdd.jsonld');
+  const v8doc = json(read(v8));
+  return all(expect(v8doc.sddVersion === 3 && v8doc.source.format === 'nsc/1.0', 'superseded/v8/nsc/sdd.jsonld is not a v0.8.1 SDD from a contract'),
+    usageWith(accept(W('minimal/skeleton-v2.jsonld'), W('minimal/inventory-v2.jsonld'), DEC([ACC3[2]], {}, { confirmations: 'none' }), [RERUN_PAIR], '--previous', W('nsc/sdd.jsonld'), '--out', o1), 'confirmations must be an array', o1),
+    usageWith(JS3_STEP6(v8, '--out', o2), 'the previous SDD has sddVersion 3; this release reads only sddVersion 4', o2),
+    refused(JS3_STEP6(W('nsc/sdd.jsonld'), '--out', o3), 1, 'E-ACC-MISMATCH', o3));
 });
 witness('C-S6 --known without --previous: E-USAGE', () => refused(accept(MSK, MIN, ALL3(), [N_PAIR], '--known', W('minimal/sdd.jsonld')), 2, 'E-USAGE'));
 witness('C-S6 R-S18 order: E-USAGE (decisions) before E-ACC-UNVALIDATED; UNVALIDATED before THING-ACT', () => all(

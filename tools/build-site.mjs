@@ -8,11 +8,12 @@
 // in a function; its `import {..} from '..'` statements become registry lookups and its `export` keywords are removed
 // (with the exported names assigned at the end). Nothing else in a module's source is changed. The term list, the
 // prompt template, the proposal schema, the Atlassian schema and the context document are inlined as the virtual
-// module `sdd:resources`, with (v0.10, prop-009 §4.3) `pinned['sdd-v2.0.0-rc.2']`: the resources rc.2's pinned engine
-// replays sdd-work/2 files with, from vendor/sdd-v2.0.0-rc.2/. A pinned resource whose content is the current one's is
-// the same value (no bytes twice); one that differs is inlined from its pinned copy. No external resource of any kind.
-// dist/context/sdd-v2.jsonld: copied from context/sdd-v2.jsonld (the context the artifacts' @context IRI names, v0.8);
-// dist/context/sdd-v1.jsonld: copied from context/sdd-v1.jsonld (the historical context of v1.x artifacts, R-S16).
+// module `sdd:resources`, with (v0.10, prop-009 §4.3) `pinned[engine]`: the resources a pinned engine replays its own
+// work format with, from its folder (`sdd-v2.0.0-rc.2` for sdd-work/2; prop-008 M4: `sdd-v2.0.0` for sdd-work/3). Each
+// distinct content is inlined once: a pinned resource whose content equals the current one's, or another pin's, is the
+// same value (no bytes twice). No external resource of any kind.
+// dist/context/sdd-v3.jsonld: copied from context/sdd-v3.jsonld (the context the artifacts' @context IRI names, SDD v4);
+// dist/context/sdd-v2.jsonld and sdd-v1.jsonld: the historical contexts of earlier artifacts (R-S16).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_BYTES = 3 * 1024 * 1024; // E-O3
-const CONTEXT_FILES = ['sdd-v1.jsonld', 'sdd-v2.jsonld'];
+const CONTEXT_FILES = ['sdd-v1.jsonld', 'sdd-v2.jsonld', 'sdd-v3.jsonld'];
 
 const args = process.argv.slice(2);
 let OUT = path.join(ROOT, 'dist');
@@ -114,36 +115,45 @@ const scriptSafe = (jsonText) => jsonText.replace(/</g, () => LT_ESCAPE);
 
 /** The resources the operator session is given: [name, repository path, 'json' | 'text']. */
 const SESSION_RESOURCES = [
+  ['template', 'spec/prompt-template-v4.txt', 'text'],
+  ['proposalSchema', 'schemas/proposal-v3.schema.json', 'json'],
+  ['atlassianSchema', 'vendor/atlassian/assets-import-schema-2021_09_15.json', 'json'],
+  ['termList', 'ontology/term-list.json', 'json'],
+];
+/**
+ * Engines pinned with their own resources (site/project-mode.mjs ENGINES): [engine, folder, resources]. Each folder holds
+ * its resources at the repository paths that engine's release read them from.
+ */
+const V3_RESOURCES = [
   ['template', 'spec/prompt-template-v3.txt', 'text'],
   ['proposalSchema', 'schemas/proposal-v2.schema.json', 'json'],
   ['atlassianSchema', 'vendor/atlassian/assets-import-schema-2021_09_15.json', 'json'],
   ['termList', 'ontology/term-list.json', 'json'],
 ];
-/** Engines pinned with their own resources (site/project-mode.mjs ENGINES); each folder holds them at their repository paths. */
-const PINNED_ENGINES = [['sdd-v2.0.0-rc.2', 'vendor/sdd-v2.0.0-rc.2']];
+const PINNED_ENGINES = [['sdd-v2.0.0-rc.2', 'vendor/sdd-v2.0.0-rc.2', V3_RESOURCES], ['sdd-v2.0.0', 'vendor/sdd-v2.0.0', V3_RESOURCES]];
 
 function resourcesModule() {
   const literal = (p, kind) => scriptSafe(JSON.stringify(kind === 'json' ? JSON.parse(readText(p)) : readText(p)));
-  const current = new Map(SESSION_RESOURCES.map(([name, p, kind]) => [name, literal(p, kind)]));
-  const lines = SESSION_RESOURCES.map(([name]) => `var __${name} = ${current.get(name)};`);
+  // One variable per distinct content, in first-use order.
+  const vars = new Map(); // literal -> variable name
+  const lines = [];
+  const ref = (lit) => {
+    if (!vars.has(lit)) { const v = `__r${vars.size}`; vars.set(lit, v); lines.push(`var ${v} = ${lit};`); }
+    return vars.get(lit);
+  };
+  const current = SESSION_RESOURCES.map(([name, p, kind]) => `${name}: ${ref(literal(p, kind))}`);
+  const pinned = PINNED_ENGINES.map(([engine, dir, list]) =>
+    `    ${JSON.stringify(engine)}: { ${list.map(([name, p, kind]) => `${name}: ${ref(literal(`${dir}/${p}`, kind))}`).join(', ')} },`);
   lines.push(
     '__exports.RESOURCES = {',
-    '  template: __template,',
-    '  proposalSchema: __proposalSchema,',
-    '  atlassianSchema: __atlassianSchema,',
-    `  context: ${literal('context/sdd-v2.jsonld', 'json')},`,
-    '  termList: __termList,',
+    ...current.map((x) => `  ${x},`),
+    `  context: ${literal('context/sdd-v3.jsonld', 'json')},`,
     '  pinned: {',
+    ...pinned,
+    '  },',
+    '};',
+    '',
   );
-  for (const [engine, dir] of PINNED_ENGINES) {
-    // The same content is the same value; different content is inlined from the pinned copy.
-    const members = SESSION_RESOURCES.map(([name, p, kind]) => {
-      const pinned = literal(`${dir}/${p}`, kind);
-      return `${name}: ${pinned === current.get(name) ? `__${name}` : pinned}`;
-    });
-    lines.push(`    ${JSON.stringify(engine)}: { ${members.join(', ')} },`);
-  }
-  lines.push('  },', '};', '');
   return lines.join('\n');
 }
 
@@ -185,7 +195,7 @@ function build() {
   const bytes = Buffer.from(html, 'utf8');
   if (bytes.length > MAX_BYTES) throw new Error(`dist/index.html is ${bytes.length} bytes, over the E-O3 limit of ${MAX_BYTES}`);
 
-  // R-S16 (v0.8): sdd-v2 is the bundled context; sdd-v1 stays published for the historical artifacts.
+  // R-S16: sdd-v3 is the bundled context (SDD v4); sdd-v2 and sdd-v1 stay published for the historical artifacts.
   const contexts = CONTEXT_FILES.map((f) => [f, readText(`context/${f}`)]);
   for (const [, t] of contexts) JSON.parse(t);
 

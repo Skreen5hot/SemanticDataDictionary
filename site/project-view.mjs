@@ -14,7 +14,8 @@ import { folderAccess, explainFolderError } from '../vendor/edge-project-store/b
 import { saveFolder, loadFolder } from '../vendor/edge-project-store/browser/handle-store.mjs';
 import { browserBackend } from '../vendor/edge-project-store/src/browser-backend.mjs';
 import { STAGES } from '../vendor/edge-project-store/src/contract.mjs';
-import { openProjectMode, createNewProject } from './project-mode.mjs';
+import { openProjectMode, createNewProject, DRAFT_NOT_CONTINUED_TEXT } from './project-mode.mjs';
+import { EARLIER_SDD_TEXT } from './session.mjs';
 
 const HANDLE_KEY = 'sdd-project-folder';
 const WRITE_LABELS = ['SDD', 'record', 'revision'];
@@ -187,7 +188,9 @@ export function createProjectView(ui) {
   async function onNewFrom(entry) {
     if (!st.pm.rerunTarget(entry)) return;
     const same = st.pm.rerunTarget(entry) === entry.schema?.path || Boolean(entry.schema?.sha256 && entry.schema.sha256 === entry.schema.newestSha256);
-    try { await begin(await st.pm.newSddFrom(entry), same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
+    // CV-O4 (v1.0): from a version-3 SDD nothing is carried; the draft says so (EARLIER_SDD_TEXT).
+    const earlier = entry.sddVersion === 3;
+    try { await begin(await st.pm.newSddFrom(entry), earlier ? 'New SDD started.' : same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}).`); ui.render();
     }
   }
@@ -209,7 +212,9 @@ export function createProjectView(ui) {
       const d = draftOf(key);
       if (!d) return;
       if (st.work) { st.work = null; ui.setSession(null); }
-      if (!d.diverged && !d.error) { await onContinue(d.files[0]); return; }
+      // CV-O4 (v1.0): an earlier release's draft is shown with why it cannot be continued, and Discard draft; nothing is
+      // replayed into a live session and nothing is written.
+      if (!d.diverged && !d.error && d.resumable) { await onContinue(d.files[0]); return; }
       st.open = { kind, key }; st.view = { draft: d }; ui.render(); return;
     }
     if (st.work) { st.work = null; ui.setSession(null); } // the draft stays in sdd/work/; its row continues it
@@ -570,11 +575,19 @@ export function createProjectView(ui) {
         warns: st.findings.map((f) => FINDING_TEXT[f.code] ?? f.code),
         buttons: st.work.stopped ? [h('button', { type: 'button', onclick: onForkSession }, 'Save as a new draft')] : [],
         more: [{ label: 'Export review details', run: () => exportReview(st.work.op, st.work.doc) }, { label: 'Discard draft', run: () => { st.dialog = { kind: 'discard', id: st.open.key }; ui.render(); } }],
-      })];
+      }),
+      // CV-O4 (v1.0): a new SDD from a version-3 SDD carries nothing from it.
+      st.work.doc.basis.earlierSdd ? h('p', { 'data-testid': 'earlier-release-sdd', class: 'note' }, EARLIER_SDD_TEXT) : null];
     }
     const d = st.view?.draft ?? draftOf(st.open.key);
     if (!d) return [h('p', { class: 'note' }, 'This draft is no longer in the project.')];
     const s = schemaOf(d.schemaPath);
+    if (!d.resumable) {
+      return [paneHead('Draft', schemaTitle(s), {
+        warns: draftWarnings(d),
+        buttons: [h('button', { type: 'button', class: 'reject', onclick: () => { st.dialog = { kind: 'discard', id: d.id }; ui.render(); } }, 'Discard draft')],
+      }), h('p', { 'data-testid': 'draft-not-continued', class: 'note' }, DRAFT_NOT_CONTINUED_TEXT[d.files[0].doc.format] ?? DRAFT_NOT_CONTINUED_TEXT['sdd-work/1'])];
+    }
     return [paneHead('Draft', schemaTitle(s), {
       warns: draftWarnings(d),
       meta: d.diverged ? ['Choose one copy to continue; the other is kept until you discard the draft. Nothing is merged.'] : [],
