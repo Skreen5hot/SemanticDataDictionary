@@ -17,6 +17,8 @@
 //                             {thing, by, at} whose by and at are drawn apart from the act's, some malformed.
 //   confirmationsMalformed(d) R-S39's entry form, judged independently (E-USAGE expected when true).
 //   expectedConfirmation(d, id) R-S38's selected entry's {by, at} for the reply thing id, or null.
+//   g4MergeSplit(r, ...)      (2026-12-12, V-S9) a merge, then a split of its survivor (information content), the
+//                             pair's only confirmation entry naming the thing merged away (W-CS6-Δ60's case).
 //
 //   node review/proposals/prop-008/aids/props.cjs [seed]   prints V-S10's verdict counts and group sizes
 'use strict';
@@ -192,6 +194,38 @@ function g4Decisions(r, prompt, reply, reportSha, mode) {
   if (splits.length) d.splits = splits;
   return d;
 }
+// (2026-12-12, V-S9 as amended for W-CS6-Δ60) Decisions for one act that merges two named reply things, then splits the
+// survivor, the survivor classed as information content and the only confirmation entry for the pair naming the thing
+// merged away. Every slot accepted, no relations, an entry for every other thing classed as information content. The
+// survivor is judged here from R-S39's rules for two new things of one report: (1) a referent survives a thing that is
+// not one; (4) else the earlier candidate key ('th:' + the first evidence key in JavaScript string order), then the
+// earlier id. Returns { d, survivor, loser, moved, entry }, or null when the reply has no such pair.
+function g4MergeSplit(r, prompt, reply, reportSha) {
+  const ref = (id) => ({ report: reportSha, id });
+  const ice = (id) => UNDER_ICE.has(iri(reply.things.find((t) => t.id === id).class));
+  const referents = new Set(reply.mappings.filter((m) => 'referent' in m).map((m) => m.referent));
+  const named = reply.things.map((t) => t.id).filter((id) => reply.mappings.some((m) => m.referent === id || m.about === id));
+  const cand = (id) => 'th:' + reply.things.find((t) => t.id === id).evidence.slice().sort()[0];
+  const survivorOf = (a, b) => {
+    if (referents.has(a) !== referents.has(b)) return referents.has(a) ? a : b;
+    const ca = cand(a), cb = cand(b);
+    return ca < cb ? a : cb < ca ? b : a < b ? a : b;
+  };
+  const about = (ids) => reply.mappings.filter((m) => 'about' in m && ids.includes(m.about)).map((m) => m.key);
+  const pairs = [];
+  for (const a of named) for (const b of named) if (a < b && !(referents.has(a) && referents.has(b)) && ice(survivorOf(a, b)) && about([a, b]).length >= 2) pairs.push([a, b]);
+  if (!pairs.length) return null;
+  const [a, b] = pick(r, pairs); const survivor = survivorOf(a, b), loser = survivor === a ? b : a;
+  const attrs = about([a, b]); for (let i = attrs.length - 1; i > 0; i--) { const j = int(r, 0, i); [attrs[i], attrs[j]] = [attrs[j], attrs[i]]; }
+  const moved = attrs.slice(0, int(r, 1, attrs.length - 1));
+  const entry = { thing: ref(loser), by: pick(r, NAMES), at: pick(r, TIMES) };
+  const confirmations = [entry];
+  for (const t of reply.things) if (t.id !== a && t.id !== b && ice(t.id)) confirmations.push({ thing: ref(t.id), by: pick(r, NAMES), at: pick(r, TIMES) });
+  for (let i = confirmations.length - 1; i > 0; i--) { const j = int(r, 0, i); [confirmations[i], confirmations[j]] = [confirmations[j], confirmations[i]]; }
+  const d = { by: 'Aaron Damiano', decisions: prompt.slots.map((s) => ({ key: s.key, decision: 'accept' })), nullEquivalents: {},
+    confirmations, merges: [r() < 0.5 ? [ref(a), ref(b)] : [ref(b), ref(a)]], splits: [{ thing: ref(survivor), attributes: moved }] };
+  return { d, survivor, loser, moved, entry };
+}
 const NAMES = ['Aaron Damiano', 'Alice', 'Bob', 'Carol'];
 const TIMES = ['2025-12-31T23:59:59Z', '2026-10-27T17:00:00Z', '2026-10-27T18:00:00Z', '2026-11-02T09:30:00Z'];
 const MALFORM = {
@@ -237,7 +271,7 @@ function expectedConfirmation(d, id) {
   return best && { by: best.by, at: best.at };
 }
 
-module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
+module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
 
 if (require.main === module) {
   const seed = +(process.argv[2] || 20261212);

@@ -851,6 +851,46 @@
       "bytes": 5677
     },
     {
+      "file": "fixtures/witnesses/minimal/prompt-chain.txt",
+      "sha256": "be67bc33e3d3e00caac2909f121c8b6e65d35d18ec115d0a3920fc241b15a764",
+      "bytes": 68511
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-chain.txt",
+      "sha256": "3c4d586783c1b7f9480a6def21de3a9517ca615b6858c8f2daf4f3cf753878cf",
+      "bytes": 1145
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-chain.jsonld",
+      "sha256": "a919a5e8dc5dd4bf740dcfb78766345b706752a4c8a4f744b59617a3dd8fce01",
+      "bytes": 967
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-chain-alice.jsonld",
+      "sha256": "89538fbd5df4bbbb0f602d54f2bb97f5044b26e8ed650efe93775d7b2c54e441",
+      "bytes": 4744
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-chain-bob.jsonld",
+      "sha256": "3144fc0e96a276fa1f9dd6b4eada822af056ad12c01257ee4887ef3cdfdfe623",
+      "bytes": 5687
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-two-things-ice.txt",
+      "sha256": "857b6029929f8b6de096cc1e31f152fe20a2c4c577aeb5cf0759b03fb141d6c5",
+      "bytes": 1571
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-two-things-ice.jsonld",
+      "sha256": "10d99cd75298e8170f68d4e9c61dbc1574bf14a29565e543befade14468ad71e",
+      "bytes": 1218
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-merged-split-ice.jsonld",
+      "sha256": "11c311488683d241df219c574805bbbb0484335d715ec49412238c131e52ce4d",
+      "bytes": 6664
+    },
+    {
       "file": "fixtures/witnesses/minimal/prompt-cost-center-ice.txt",
       "sha256": "c85b025b18ca98cd2475ceab2997b061c2ae50a1131ad9a1c186453fc4e45b0c",
       "bytes": 68335
@@ -1628,6 +1668,24 @@
       "message": "--known without --previous"
     },
     {
+      "witness": "W-CS6-Δ59 act 2 without --known",
+      "code": "E-ACC-MISMATCH",
+      "key": null,
+      "message": "The report was checked against the things of another previous SDD."
+    },
+    {
+      "witness": "W-CS6-Δ59 act 2 with --known minimal/sdd-chain-alice.jsonld",
+      "code": "E-ACC-MISMATCH",
+      "key": null,
+      "message": "The report was checked against the things of another previous SDD."
+    },
+    {
+      "witness": "W-CS6-Δ60 with the entry naming t1",
+      "code": "E-ACC-UNCONFIRMED",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A thing classed as information content needs the person's confirmation that its evidence and rationale were assessed."
+    },
+    {
       "witness": "W-CS6-Δ51",
       "code": "E-ACC-UNCONFIRMED",
       "key": "th:at:Organization/Cost Center",
@@ -1848,7 +1906,7 @@
     {
       "label": "G4 (seeds from 20261212): replies, mutations, accepts",
       "stated": null,
-      "computed": "{\"replies\":480,\"mutations\":2569,\"accepts\":720,\"refused\":{\"merge E-ACC-RELATION\":62,\"drawn E-ACC-THING-ACT\":162,\"drawn E-USAGE\":29,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":7,\"merge E-ACC-RANGE\":1},\"written\":454,\"reversed\":95,\"confirmed\":305,\"confirmedApart\":280}"
+      "computed": "{\"replies\":480,\"mutations\":2569,\"accepts\":789,\"refused\":{\"merge E-ACC-RELATION\":62,\"drawn E-ACC-THING-ACT\":162,\"drawn E-USAGE\":29,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":7,\"merge E-ACC-RANGE\":1},\"written\":523,\"reversed\":164,\"confirmed\":503,\"confirmedApart\":473,\"mergeSplit\":69,\"mergeSplitNoPair\":171}"
     }
   ]
 }

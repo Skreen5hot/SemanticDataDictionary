@@ -354,3 +354,117 @@ cross-document citations, recorded identically in both tables; 6 mirrored seam r
 tools/witness-check.mjs` → `ok: 197 witness files, 4017 embedded digests; all name current governed files (or, for NSC
 contractSha256, recompute) and agree with each other; 23 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
 before).
+
+## 13. Regression witnesses W-CS6-Δ59 and W-CS6-Δ60 (2026-12-12)
+
+Written by Claude (an agent, the SDD project's independent witness generator, at the direction of Aaron Damiano,
+registrar), on branch `p8-spec` from `f5cf9b2`. The registrar's direction: *"Preserve the real --known confirmation
+chain and merge-then-split confirmation case as permanent regression witnesses, through the independent
+generator/judge split."* Written from the specification text only (C-S6's W-CS6-Δ59 and Δ60, R-S18, R-S38, R-S39,
+V-S5, V-S9, §11 *Pending issue at M2*, SDD-operator W-PRO8-Δ11); nothing under `src/`, `site/`, `harness/`,
+`tools/run-witnesses.mjs`, `tools/lib/` or `tools/oracle/` was read. No rule of C-S6 changed: R-S38 and R-S39 now state
+§12's reading 4, which `gen.cjs` already followed, so its `accept` is unchanged; only witnesses and G4 were added.
+
+**Files issued** (`fixtures/witnesses/minimal/`, Ver `1.0`, registry rows added; "Cited by" from `registry-check --write`):
+
+| File | sha256 | Bytes | Witness |
+|---|---|---|---|
+| `prompt-chain.txt` | `be67bc33e3d3e00caac2909f121c8b6e65d35d18ec115d0a3920fc241b15a764` | 68,511 | W-CS6-Δ59, W-PRO8-Δ11 |
+| `proposal-chain.txt` | `3c4d586783c1b7f9480a6def21de3a9517ca615b6858c8f2daf4f3cf753878cf` | 1,145 | W-CS6-Δ59, W-PRO8-Δ11 |
+| `check-report-chain.jsonld` | `a919a5e8dc5dd4bf740dcfb78766345b706752a4c8a4f744b59617a3dd8fce01` | 967 | W-CS6-Δ59 |
+| `sdd-chain-alice.jsonld` | `89538fbd5df4bbbb0f602d54f2bb97f5044b26e8ed650efe93775d7b2c54e441` | 4,744 | W-CS6-Δ59 (S1) |
+| `sdd-chain-bob.jsonld` | `3144fc0e96a276fa1f9dd6b4eada822af056ad12c01257ee4887ef3cdfdfe623` | 5,687 | W-CS6-Δ59 (S2), W-PRO8-Δ11 |
+| `proposal-two-things-ice.txt` | `857b6029929f8b6de096cc1e31f152fe20a2c4c577aeb5cf0759b03fb141d6c5` | 1,571 | W-CS6-Δ60 |
+| `check-report-two-things-ice.jsonld` | `10d99cd75298e8170f68d4e9c61dbc1574bf14a29565e543befade14468ad71e` | 1,218 | W-CS6-Δ60 |
+| `sdd-merged-split-ice.jsonld` | `11c311488683d241df219c574805bbbb0484335d715ec49412238c131e52ce4d` | 6,664 | W-CS6-Δ60 |
+
+**Asserted, as W-CS6-Δ59 states.**
+- *Prompt:* C-S3 on the minimal skeleton and inventory with `--previous minimal/sdd.jsonld`, no `--keys`: one batch;
+  its DATA lines are `minimal/prompt.txt`'s three; its `previous:` line is the sha256 of `minimal/sdd.jsonld`; its KNOWN
+  THINGS block is exactly the line `{"key":"ot:Organization","class":"cco:ont00001180","label":"Organization"}`.
+- *Paste:* made by editing the parse of `minimal/proposal-thing-ice.txt` (t1 removed; t2 renamed `t1`, otherwise
+  unchanged; Organization's `referent` and Name's `about` `"ot:Organization"`; Cost Center's `about` `"t1"`) and
+  serialising it as that file is (the generator first asserts that the file is exactly its parse re-serialised:
+  two-space indentation, one final LF), so nothing else changes.
+- *Check:* `validated`; `previousSddSha256` = sha256 of `minimal/sdd.jsonld`; no errors; `warnings` exactly W-CS4-Δ30's
+  W-CHK-THING-ICE record with `key` `t1` (compared whole: code, key, field, value, rule, message).
+- *Act 1* (`--previous` and `--known` `minimal/sdd.jsonld`; Alice; Organization and Name; Alice's entry for t1 at 17:00):
+  `things` exactly `ot:Organization`, equal to `minimal/sdd.jsonld`'s record but for `acceptance` (by Alice),
+  `confirmation` null; Organization's and Name's mappings have R's provenance (prompt, paste, report sha256s) and are by
+  Alice, Name `about` `ot:Organization`, `designates`, `relation` null; Cost Center's mapping byte-identical to
+  `minimal/sdd.jsonld`'s (about `ot:Organization`, by Aaron Damiano); `open`, `retired`, `retiredThings` empty;
+  `2026-10-27T17:00:00Z` occurs nowhere in S1. The same act without `--known` writes the same bytes.
+- *Act 2* (`--previous` S1, `--known minimal/sdd.jsonld`; Bob; Cost Center; the same entry): `things` exactly
+  `ot:Organization` (byte-identical to S1's, by Alice) and `th:at:Organization/Cost Center` (class `cco:ont00000965`,
+  t1's label, evidence `[Cost Center]`, t1's rationale, `splitFrom` null, R's provenance, `acceptance` Bob at 18:00,
+  `confirmation` exactly `{"by": "Alice", "at": "2026-10-27T17:00:00Z"}`); Organization's and Name's mappings
+  byte-identical to S1's (by Alice); Cost Center's mapping with R's provenance, by Bob, `about` the new thing,
+  `designates`, `relation` null, `iceClass` `cco:ont00000077`; `open`, `retired`, `retiredThings` empty.
+- *What `--known` does:* sha256(S1) is not R's `previousSddSha256`; act 2 with no `--known`, and with
+  `--known minimal/sdd-chain-alice.jsonld`, are each refused **E-ACC-MISMATCH** (key null), nothing written: both are in
+  the manifest's `refused`.
+
+**Asserted, as W-CS6-Δ60 states.**
+- *Paste:* the parse of `minimal/proposal-two-things.txt` (same layout check) with t2's and t3's `class`
+  `cco:ont00000965`; t1 keeps `cco:ont00001180`.
+- *Check* (on `minimal/prompt.txt`): `validated`; `previousSddSha256` null; no errors; `warnings` exactly W-CS4-Δ30's
+  record with `key` `t2`, then with `key` `t3`.
+- *Act* (every slot `accept`; merge `[t3, t2]`; split t2 moving `[Cost Center]`; the one entry naming t3, Alice at
+  17:00): `things` exactly `ot:Organization` (`confirmation` null), `th:at:Organization/Cost Center` (the survivor t2:
+  its class, label, rationale and provenance, evidence `[Name]`, `splitFrom` null) and
+  `th:at:Organization/Cost Center#2` (the survivor's class, label, rationale and provenance, evidence `[Cost Center]`,
+  `splitFrom` `th:at:Organization/Cost Center`); both take this act's acceptance (Aaron Damiano, 18:00) and have
+  `confirmation` exactly Alice's; Name `about` the survivor, Cost Center `about` `#2`, both `designates`, `relation` null;
+  `open`, `retired`, `retiredThings` empty; t3's label occurs nowhere.
+- *Negative:* the entry naming t1 → **E-ACC-UNCONFIRMED** `th:at:Organization/Cost Center`, nothing written (in
+  `refused`). Also asserted (not stated, follows from R-S38): an entry naming the survivor t2 instead gives the same bytes.
+
+**G4 (V-S9 as amended).** `props.cjs` adds `g4MergeSplit`: for a validated G4 reply, one act that accepts every slot,
+merges two things named by its mappings (not both referents; the pair in either order), whose survivor is classed as
+information content and which together have at least two attributes, then splits the survivor moving a proper, non-empty
+subset of those attributes; the pair's only confirmation entry names the thing merged away (by and at drawn apart from
+the act's), and every other thing classed as information content has an entry. `props.cjs` judges the survivor itself
+from R-S39's rules for two new things of one report ((1) a referent survives; (4) the earlier candidate key, then id).
+The runner requires the act to write (no refusal), finds the survivor and the thing split from it (one each), checks the
+split's evidence is the moved keys and its `splitFrom` the survivor's key, that the thing merged away is not written, and
+that both record exactly the entry naming the thing merged away; the generic checks (every thing's confirmation against
+`expectedConfirmation`, both pair orders give the same bytes) run too. The mode is drawn after the other three for each
+seed, so their draws and counts are unchanged.
+
+**Counts.** `node review/proposals/prop-008/aids/gen.cjs .` → **235 files written** (227 + the 8 new; no earlier file's
+bytes change: `git status` shows only the new files under `fixtures/`, and two runs give the same files, log and
+manifest), 82 retained under `superseded/v8/`, **42 refusals** (39 + W-CS6-Δ59's two and Δ60's one), 13 figures, none
+differing from the text. G4 (seeds from 20261212): 480 replies, 2,569 mutations, 789 accepts → 523 SDDs; refusals as
+§12 (drawn E-USAGE 29, E-ACC-THING-ACT 162, E-ACC-UNCONFIRMED 7, E-ACC-RELATION 5; one merge E-ACC-RELATION 62,
+E-ACC-RANGE 1); 164 merges reversed with the same bytes; 503 confirmations written, each the oracle's entry, 473 with a
+`by` or `at` other than the act's; **69 merge-then-split acts, all written as R-S38 and R-S39 say** (171 replies had no
+such pair).
+
+**Validation.** `python review/proposals/prop-008/aids/validate.py` → `ok`: check-report-v4 **37** (was 35), inventory-v2
+31, prompt-set-v3 2, proposal-v3 **35** (was 33; and the 2 fenced pastes, not one JSON value), rerun-plan-v2 19,
+**sdd-v4 43** (was 40), skeleton-v3 11; **43 of 43** SDD v4 files as expected against `shapes/sdd-v4.shacl.ttl` (42
+conform; `minimal/sdd-recheck-previous.jsonld` does not, as W-CS7-Δ6 intends). `minimal/prompt-chain.txt` is a prompt
+(no schema; `witness-check` holds it to R-S11, 24 prompts).
+
+**Readings taken (narrowest; recorded, not changed in the text).**
+1. **"In that file's layout"** is read as the source file's own serialisation (two-space JSON, member order kept, one
+   final LF). The generator asserts the source file is exactly its parse re-serialised before editing, so the edited file
+   differs only in the members the witness names; removing t1 keeps t2's members in their order.
+2. **The negatives' key.** W-CS6-Δ59 states only `{"code": "E-ACC-MISMATCH"}`; R-S18's binding refusal names no key, so
+   the generator records key `null`.
+3. **G4's merge-then-split draw** covers two new things of one reply (survivor rules 1 and 4), the case W-CS6-Δ60 pins.
+   The G4 runner accepts without a previous SDD, so a previously accepted survivor (rules 2 and 3) followed by a split
+   is not drawn here; it is V-S9's sequences' case in the product's tests.
+4. **SDD-operator W-PRO8-Δ11** is the page's scene; the generator does not drive the page. Its expected SDD is
+   `minimal/sdd-chain-bob.jsonld` except `at`, and its prompt and paste are the files above.
+
+Nothing in the specification could not be followed.
+
+**Checks** (after the registry rows): `node tools/registry-check.mjs --write`, then `node tools/registry-check.mjs` →
+`ok: 500 registry rows recompute (current and superseded), the term-list hash matches, all 498 governed files are listed,
+every cited prefix resolves, every "Cited by" cell matches the rule`; `node tools/citations.mjs` → `ok: 230
+cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`; `node
+tools/witness-check.mjs` → `ok: 205 witness files, 4094 embedded digests; all name current governed files (or, for NSC
+contractSha256, recompute) and agree with each other; 24 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
+before). The judge's check of these files (the independent CheckReport oracle and the witness runner) is not the
+generator's and was not run here.

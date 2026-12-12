@@ -1768,6 +1768,91 @@ for (const [tie, pf, rf, sf, label] of [[false, 'proposal-two-things.txt', 'chec
   const t = thingOf(s, THCC), t2 = TWO_OBJ(tie).things[1];
   assert(thingKeys(s).join() === [ORG, THCC].join() && t.label === t2.label && t.rationale === t2.rationale && t.class === t2.class && JSON.stringify(t.evidence) === JSON.stringify([CC, NAME]) && mapOf(s, NAME).about === THCC && mapOf(s, CC).about === THCC && !sddOf(s).retiredThings.length && !s.includes('#2') && t.provenance.checkReportSha256 === h(r), label);
 }
+// ---- regression witnesses (2026-12-12, at the registrar's direction): W-CS6-Δ59 (a --known confirmation chain) and
+// W-CS6-Δ60 (a merge, then a split of the survivor, confirmed by an entry naming the thing merged away) ----
+{ const AT17 = '2026-10-27T17:00:00Z';
+  // a paste edited from an issued one "in that file's layout": the file must be its parse re-serialised, so the edit
+  // made on the parse and serialised the same way changes nothing else
+  const editPaste = (rel, edit) => { const b = read(W + rel); const o = JSON.parse(b); assert(paste(o, false) === b, rel + ': layout is two-space JSON with one final LF'); edit(o); return paste(o, false); };
+  const iceWarn = (key) => JSON.parse(iceRep).warnings.map((w) => Object.assign({}, w, { key })); // W-CS4-Δ30's, keyed
+  assert(JSON.parse(iceRep).warnings.length === 1 && JSON.parse(iceRep).warnings[0].key === 't2', 'W-CS4-Δ30: one W-CHK-THING-ICE');
+
+  // W-CS6-Δ59. Prompt: C-S3 with --previous minimal/sdd.jsonld, no --keys
+  const psC = promptSet(sk, skS, inv, 200000, null, { previous: sdd1 });
+  assert(psC.prompts.length === 1, 'W-CS6-Δ59: one batch');
+  const prC = write(W + 'minimal/prompt-chain.txt', psC.prompts[0]);
+  assert(JSON.stringify(promptSlots(prC)) === JSON.stringify(promptSlots(pr1)) && promptHeader(prC).previous === h(sdd1)
+    && JSON.stringify(promptKnown(prC)) === JSON.stringify([{ key: 'ot:Organization', class: 'cco:ont00001180', label: 'Organization' }])
+    && prC.includes('\n{"key":"ot:Organization","class":"cco:ont00001180","label":"Organization"}\n'), 'W-CS6-Δ59: minimal/prompt-chain.txt', promptKnown(prC));
+  // Paste: minimal/proposal-thing-ice.txt with t1 removed, t2 renamed t1, the referent and Name about the known thing
+  const pC = write(W + 'minimal/proposal-chain.txt', editPaste('minimal/proposal-thing-ice.txt', (o) => {
+    assert(o.things.length === 2 && o.things[1].id === 't2', 'W-CS6-Δ59: the source paste');
+    o.things.splice(0, 1); o.things[0].id = 't1';
+    const m = (k) => o.mappings.find((x) => x.key === k);
+    m(ORG).referent = 'ot:Organization'; m(NAME).about = 'ot:Organization'; m(CC).about = 't1'; }));
+  { const o = JSON.parse(pC), t = o.things[0];
+    assert(o.things.length === 1 && t.id === 't1' && t.class === 'cco:ont00000965' && t.label === 'the cost center an organization is charged to' && JSON.stringify(t.evidence) === JSON.stringify([CC]), 'W-CS6-Δ59: the paste'); }
+  // Check
+  const rC = write(W + 'minimal/check-report-chain.jsonld', validated(reportOf(skS, prC, pC, check(prC, pC)), 'W-CS6-Δ59 check'));
+  assert(JSON.parse(rC).previousSddSha256 === h(sdd1), 'W-CS6-Δ59: the report names minimal/sdd.jsonld');
+  expectReport('W-CS6-Δ59 check', rC, [], entries(iceWarn('t1')));
+  assert(JSON.stringify(JSON.parse(rC).warnings) === JSON.stringify(iceWarn('t1')), 'W-CS6-Δ59: W-CS4-Δ30\'s warning with key t1', JSON.parse(rC).warnings);
+  const onC = [{ reportS: rC, paste: pC, promptText: prC }];
+  const entryA = C(R(rC, 't1'), 'Alice', AT17);
+  const provC = { round: JSON.parse(rC).round, batch: JSON.parse(rC).batch, promptSha256: h(prC), proposalSha256: h(pC), checkReportSha256: h(rC) };
+  const byOf = (x) => x.acceptance.by;
+  // Act 1: --previous and --known minimal/sdd.jsonld; Alice accepts Organization and Name, confirms t1
+  const decA = DEC([ORG, NAME], [], { by: 'Alice', confirmations: [entryA] });
+  const s1 = write(W + 'minimal/sdd-chain-alice.jsonld', accept(sk, skS, inv, invS, fxB, decA, onC, sdd1, sdd1));
+  assert(accept(sk, skS, inv, invS, fxB, decA, onC, sdd1) === s1, 'W-CS6-Δ59 act 1: the same file without --known');
+  { const d = sddOf(s1), o = thingOf(s1, ORG), o0 = thingOf(sdd1, ORG);
+    assert(thingKeys(s1).join() === ORG && sameRec(o, Object.assign({}, o0, { acceptance: { decision: 'accepted', by: 'Alice', at: AT } })) && o.label === 'Organization' && o.class === 'cco:ont00001180' && o.confirmation === null
+      && d.mappings.map((m) => m.key).join() === [ORG, NAME, CC].join()
+      && [ORG, NAME].every((k) => JSON.stringify(mapOf(s1, k).provenance) === JSON.stringify(provC) && byOf(mapOf(s1, k)) === 'Alice')
+      && mapOf(s1, NAME).about === ORG && mapOf(s1, NAME).role === 'designates' && mapOf(s1, NAME).relation === null
+      && sameRec(mapOf(s1, CC), mapOf(sdd1, CC)) && mapOf(s1, CC).about === ORG && byOf(mapOf(s1, CC)) === 'Aaron Damiano'
+      && !d.open.length && !d.retired.length && !d.retiredThings.length && !s1.includes(AT17), 'W-CS6-Δ59 act 1', d); }
+  // Act 2: --previous S1 --known minimal/sdd.jsonld; Bob accepts Cost Center with Alice's entry
+  const decB = DEC([CC], [], { by: 'Bob', confirmations: [entryA] });
+  const s2 = write(W + 'minimal/sdd-chain-bob.jsonld', accept(sk, skS, inv, invS, fxB, decB, onC, s1, sdd1));
+  { const d = sddOf(s2), t = thingOf(s2, THCC), t1 = JSON.parse(pC).things[0];
+    assert(thingKeys(s2).join() === [ORG, THCC].join() && sameRec(thingOf(s2, ORG), thingOf(s1, ORG)) && byOf(thingOf(s2, ORG)) === 'Alice'
+      && t.class === 'cco:ont00000965' && t.label === t1.label && JSON.stringify(t.evidence) === JSON.stringify([CC]) && t.rationale === t1.rationale && t.splitFrom === null
+      && JSON.stringify(t.provenance) === JSON.stringify(provC) && JSON.stringify(t.acceptance) === JSON.stringify({ decision: 'accepted', by: 'Bob', at: AT })
+      && JSON.stringify(t.confirmation) === JSON.stringify({ by: 'Alice', at: AT17 })
+      && sameRec(mapOf(s2, ORG), mapOf(s1, ORG)) && sameRec(mapOf(s2, NAME), mapOf(s1, NAME)) && byOf(mapOf(s2, NAME)) === 'Alice'
+      && JSON.stringify(mapOf(s2, CC).provenance) === JSON.stringify(provC) && byOf(mapOf(s2, CC)) === 'Bob' && mapOf(s2, CC).about === THCC && mapOf(s2, CC).role === 'designates'
+      && mapOf(s2, CC).relation === null && mapOf(s2, CC).iceClass === 'cco:ont00000077'
+      && !d.open.length && !d.retired.length && !d.retiredThings.length, 'W-CS6-Δ59 act 2', d); }
+  // Negatives: the known SDD is then S1, whose sha256 is not R's previousSddSha256 (R-S18)
+  assert(h(s1) !== JSON.parse(rC).previousSddSha256, 'W-CS6-Δ59: S1 is not the SDD the prompt named');
+  refusal('W-CS6-Δ59 act 2 without --known', 'E-ACC-MISMATCH', null, () => accept(sk, skS, inv, invS, fxB, decB, onC, s1));
+  refusal('W-CS6-Δ59 act 2 with --known minimal/sdd-chain-alice.jsonld', 'E-ACC-MISMATCH', null, () => accept(sk, skS, inv, invS, fxB, decB, onC, s1, s1));
+
+  // W-CS6-Δ60. Paste: minimal/proposal-two-things.txt with t2's and t3's class cco:ont00000965
+  const p2 = write(W + 'minimal/proposal-two-things-ice.txt', editPaste('minimal/proposal-two-things.txt', (o) => {
+    assert(o.things.map((t) => t.id + ' ' + t.class).join() === 't1 cco:ont00001180,t2 cco:ont00001180,t3 cco:ont00001180', 'W-CS6-Δ60: the source paste');
+    o.things[1].class = 'cco:ont00000965'; o.things[2].class = 'cco:ont00000965'; }));
+  const r2 = write(W + 'minimal/check-report-two-things-ice.jsonld', validated(reportOf(skS, pr1, p2, check(pr1, p2)), 'W-CS6-Δ60 check'));
+  assert(JSON.parse(r2).previousSddSha256 === null, 'W-CS6-Δ60: previousSddSha256 null');
+  expectReport('W-CS6-Δ60 check', r2, [], entries([...iceWarn('t2'), ...iceWarn('t3')]));
+  assert(JSON.stringify(JSON.parse(r2).warnings) === JSON.stringify([...iceWarn('t2'), ...iceWarn('t3')]), 'W-CS6-Δ60: W-CS4-Δ30\'s warning with key t2, then t3', JSON.parse(r2).warnings);
+  const on2 = [{ reportS: r2, paste: p2, promptText: pr1 }];
+  const dec60 = (ref) => DEC(ALL3, [], { merges: [[R(r2, 't3'), R(r2, 't2')]], splits: [{ thing: R(r2, 't2'), attributes: [CC] }], confirmations: [C(ref, 'Alice', AT17)] });
+  const s60 = write(W + 'minimal/sdd-merged-split-ice.jsonld', accept(sk, skS, inv, invS, fxB, dec60(R(r2, 't3')), on2));
+  { const d = sddOf(s60), o2 = JSON.parse(p2), t2 = o2.things[1], prov = { round: JSON.parse(r2).round, batch: JSON.parse(r2).batch, promptSha256: h(pr1), proposalSha256: h(p2), checkReportSha256: h(r2) };
+    const sv = thingOf(s60, THCC), nw = thingOf(s60, THCC + '#2'), org = thingOf(s60, ORG);
+    const accd = JSON.stringify({ decision: 'accepted', by: 'Aaron Damiano', at: AT }), confA = JSON.stringify({ by: 'Alice', at: AT17 });
+    assert(thingKeys(s60).join() === [ORG, THCC, THCC + '#2'].join() && org.confirmation === null && org.label === o2.things[0].label
+      && sv.class === 'cco:ont00000965' && sv.label === t2.label && sv.rationale === t2.rationale && JSON.stringify(sv.provenance) === JSON.stringify(prov) && JSON.stringify(sv.evidence) === JSON.stringify([NAME]) && sv.splitFrom === null
+      && nw.class === sv.class && nw.label === sv.label && nw.rationale === sv.rationale && JSON.stringify(nw.provenance) === JSON.stringify(prov) && JSON.stringify(nw.evidence) === JSON.stringify([CC]) && nw.splitFrom === THCC
+      && JSON.stringify(sv.acceptance) === accd && JSON.stringify(nw.acceptance) === accd && JSON.stringify(sv.confirmation) === confA && JSON.stringify(nw.confirmation) === confA
+      && mapOf(s60, NAME).about === THCC && mapOf(s60, CC).about === THCC + '#2' && [NAME, CC].every((k) => mapOf(s60, k).role === 'designates' && mapOf(s60, k).relation === null)
+      && !d.open.length && !d.retired.length && !d.retiredThings.length && !s60.includes('the body whose name is registered'), 'W-CS6-Δ60', d); }
+  refusal('W-CS6-Δ60 with the entry naming t1', 'E-ACC-UNCONFIRMED', THCC, () => accept(sk, skS, inv, invS, fxB, dec60(R(r2, 't1')), on2));
+  // the entry naming the survivor t2 covers the same two things, with the same bytes (R-S38)
+  assert(accept(sk, skS, inv, invS, fxB, dec60(R(r2, 't2')), on2) === s60, 'W-CS6-Δ60: an entry naming the survivor gives the same SDD');
+}
 // W-CS6-Δ51, Δ52: the survivor is information content
 const prCCI = write(W + 'minimal/prompt-cost-center-ice.txt', promptSet(sk, skS, inv, 200000, [CC], { previous: sddIce }).prompts[0]);
 const ccIceRep = write(W + 'minimal/check-report-cost-center-ice.jsonld', validated(reportOf(skS, prCCI, ccNewP, check(prCCI, ccNewP)), 'W-CS6-Δ51'));
@@ -2049,7 +2134,7 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     { name: 'full server (known things)', p: read(W + 'full/prompt-server.txt'), check: true },
   ];
   const ALLOWED = new Set(['E-ACC-UNCONFIRMED', 'E-ACC-THING-ACT', 'E-ACC-RELATION', 'E-ACC-RANGE']);
-  const tally = { replies: 0, mutations: 0, accepts: 0, refused: {}, written: 0, reversed: 0, confirmed: 0, confirmedApart: 0 };
+  const tally = { replies: 0, mutations: 0, accepts: 0, refused: {}, written: 0, reversed: 0, confirmed: 0, confirmedApart: 0, mergeSplit: 0, mergeSplitNoPair: 0 };
   const KEYFORM = (k, dataKeys) => dataKeys.has(k) || (k.startsWith('th:') && dataKeys.has(k.slice(3).replace(/#[0-9]+$/, '')));
   for (const c of ctxs) {
     const hd = promptHeader(c.p); const prompt = { skeleton: hd.skeleton, batch: hd.batch, slots: promptSlots(c.p), known: promptKnown(c.p) };
@@ -2062,8 +2147,11 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
       for (const [what, o, code] of g.mutations) { const e = check(c.p, paste(o, false)).errors; assert(e.some((x) => x.code === code), `G4 ${c.name} seed ${seed}: ${what} does not raise ${code}`, e.slice(0, 3)); tally.mutations++; }
       if (c.check) continue;
       const rep = reportOf(c.skS, c.p, text, res); const sup = [{ reportS: rep, paste: text, promptText: c.p }];
-      for (const mode of ['valid', 'merge', 'drawn']) {
-        const d = PR.g4Decisions(g.rng, prompt, g.reply, h(rep), mode); tally.accepts++;
+      for (const mode of ['valid', 'merge', 'drawn', 'merge-split']) {
+        // merge-split (2026-12-12, V-S9 for W-CS6-Δ60): drawn after the other three, so their draws are unchanged
+        const ms = mode === 'merge-split' ? PR.g4MergeSplit(g.rng, prompt, g.reply, h(rep)) : null;
+        if (mode === 'merge-split' && !ms) { tally.mergeSplitNoPair++; continue; }
+        const d = ms ? ms.d : PR.g4Decisions(g.rng, prompt, g.reply, h(rep), mode); tally.accepts++;
         let out; const bad = PR.confirmationsMalformed(d);
         try { out = accept(c.sk, c.skS, c.inv, c.invS, c.b, d, sup); } catch (e) {
           if (e instanceof Usage) { // R-S39: a malformed entry, before any other refusal; only then
@@ -2072,6 +2160,7 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
           }
           if (!(e instanceof Refusal)) throw e;
           assert(!bad, `G4 ${c.name} seed ${seed} (${mode} decisions): malformed confirmations refused ${e.code}, not E-USAGE`);
+          assert(mode !== 'merge-split', `G4 ${c.name} seed ${seed} (merge, then split, confirmed via the thing merged away): refused ${e.code}`, e.detail);
           assert(mode === 'drawn' ? ALLOWED.has(e.code) : mode === 'merge' && ['E-ACC-RELATION', 'E-ACC-RANGE'].includes(e.code), `G4 ${c.name} seed ${seed} (${mode} decisions): refused ${e.code}`, e.detail);
           tally.refused[mode + ' ' + e.code] = (tally.refused[mode + ' ' + e.code] || 0) + 1; continue;
         }
@@ -2089,6 +2178,15 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
           if (want) { tally.confirmed++; if (want.by !== t.acceptance.by || want.at !== t.acceptance.at) tally.confirmedApart++; }
         }
         assert(o.things.filter((t) => t.splitFrom).every((t) => keys.has(t.splitFrom) || o.retiredThings.some((x) => x.key === t.splitFrom)), `V-S9 ${c.name} seed ${seed}: splitFrom`);
+        if (ms) { // the survivor and the thing split from it both record the entry naming the thing merged away (R-S38, R-S39)
+          const lab = (id) => 'a thing ' + id;
+          const sv = o.things.filter((t) => t.label === lab(ms.survivor) && t.splitFrom === null), nw = o.things.filter((t) => t.label === lab(ms.survivor) && t.splitFrom !== null);
+          const want = JSON.stringify({ by: ms.entry.by, at: ms.entry.at });
+          assert(sv.length === 1 && nw.length === 1 && nw[0].splitFrom === sv[0].key && JSON.stringify(nw[0].evidence) === JSON.stringify(ms.moved.slice().sort())
+            && !o.things.some((t) => t.label === lab(ms.loser)) && isIce(byCurie[sv[0].class]) && nw[0].class === sv[0].class
+            && JSON.stringify(sv[0].confirmation) === want && JSON.stringify(nw[0].confirmation) === want, `V-S9 ${c.name} seed ${seed}: merge, then split of the survivor`, { ms, things: o.things.map((t) => [t.key, t.label, t.splitFrom, t.confirmation]) });
+          tally.mergeSplit++;
+        }
         if (d.merges) { // the survivor never depends on the order within a pair
           const rev = Object.assign({}, d, { merges: d.merges.map(([a, b]) => [b, a]) });
           let out2; try { out2 = accept(c.sk, c.skS, c.inv, c.invS, c.b, rev, sup); } catch (e) { if (!(e instanceof Refusal || e instanceof Usage)) throw e; out2 = 'refused ' + e.code; }
