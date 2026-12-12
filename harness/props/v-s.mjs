@@ -927,7 +927,7 @@ async function VS5(results) {
         if (!model.ambiguous.length && r.code !== 0) { P.check(c, '(v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42)', `the model writes an SDD; got exit ${r.code} ${r.stderr.slice(0, 300)}`, info); return; }
         if (r.code !== 0 || !existsSync(O)) { P.extra.ambiguousRefused = (P.extra.ambiguousRefused || 0) + 1; return; }
         MS.written++;
-        { const probs = T.sddProblems(rj(O)); P.check(c, '(v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD', probs.length ? probs.slice(0, 3).join(' | ') : true, info); }
+        { const probs = T.sddProblems(rj(O), { mergedNamesThing: false }); P.check(c, '(v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD', probs.length ? probs.slice(0, 3).join(' | ') : true, info); }
         { const bad = (rj(O).things || []).filter((t) => T.isIce(t.class) && !t.confirmation).map((t) => t.key); P.check(c, '(v1.0) no thing classed as information content is written without a confirmation (R-S38)', bad.length ? bad.join(', ') : true, info); }
         const N_ = rj(O); const bytes = rd(O); accepts++;
         // expectations (R-S17, R-S18)

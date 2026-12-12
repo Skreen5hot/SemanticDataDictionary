@@ -33,8 +33,8 @@ export function relationRangeMessage(rel, sides, types, bothSides = 'domain') {
 //   reports    [{ rep, sha, paste: { sha, obj } }] in --checked order (rep the CheckReport, sha its file's sha256)
 //   dec        the decisions object; skeletonSha the sha256 of the skeleton file; sameSource R-S17 R7 (true for Jira)
 export function modelAccept({ skeleton, slots, prev = null, prevSha = null, known = null, knownSha = null, reports, dec, skeletonSha, sameSource = true }) {
-  const ambiguous = [];
-  const refuse = (code, key, exit = 1, message) => ({ refusal: { code, key, exit, ...(message !== undefined ? { message } : {}) }, ambiguous });
+  const ambiguous = [], readings = []; let preMerge = null;
+  const refuse = (code, key, exit = 1, message) => ({ refusal: { code, key, exit, ...(message !== undefined ? { message } : {}) }, ambiguous, readings, preMerge });
   // ---- malformed decisions (R-S18 refusal order: before every refusal of C-S6; R-S39's detail)
   if ('confirmations' in dec) { const d = T.confirmationsDetail(dec.confirmations); if (d) return refuse('E-USAGE', undefined, 2, d); }
   // ---- R-S18
@@ -149,11 +149,23 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   // thing references (R-S39): {key} a thing of --previous this act writes before its merges and splits; {report, id} a
   // thing of a supplied report's reply
   const preMergePrev = new Set([...things].filter(([, v]) => v.prevThing).map(([k]) => k));
+  // For generators: the things this act writes before its merges and splits, with a reference to each, and the
+  // attributes about each.
+  {
+    const isRef = (k) => typeSlots.has(k) && mappings.has(k) && mappings.get(k).kind === 'type';
+    preMerge = [...things].map(([k, v]) => ({ key: k, ref: v.prevThing ? { key: k } : v.reply ? { report: v.reply.sha, id: v.reply.id } : null, prevThing: v.prevThing, origin: v.origin, referent: isRef(k), candidate: v.candidate ?? T.candidateKey(v.rec.evidence), at: v.prevThing ? prevThings.get(k)?.acceptance?.at : null, class: v.rec.class, ice: T.isIce(v.rec.class), evidence: v.rec.evidence,
+      attrs: [...mappings].filter(([a, mm]) => mm.kind === 'attribute' && about.get(a) === k).map(([a, mm]) => ({ key: a, carried: mm.carried })), owner: null }));
+  }
   const alias = new Map(); // key merged away -> survivor key
   const follow = (k) => { while (alias.has(k)) k = alias.get(k); return k; };
   const resolve = (ref) => {
     if (!ref || typeof ref !== 'object') return { fail: true, key: null };
-    if (typeof ref.key === 'string') return preMergePrev.has(ref.key) ? { key: follow(ref.key) } : { fail: true, key: ref.key };
+    if (typeof ref.key === 'string') {
+      // the referent of a type rejected in this act: carried (R-S40: its type's mapping is carried by R-S17's R1 to R7) and
+      // so a thing this act writes before its merges, or not (its type's mapping is not carried into the SDD written)?
+      if (typeSlots.has(ref.key) && decided.get(ref.key) === 'reject' && prevThings.has(ref.key)) ambiguous.push(`a thing reference names ${ref.key}, the referent of a type rejected in this act`);
+      return preMergePrev.has(ref.key) ? { key: follow(ref.key) } : { fail: true, key: ref.key };
+    }
     const r = reports.find((x) => x.sha === ref.report);
     if (!r || !replyIds(r).has(ref.id)) return { fail: true, key: null };
     const k = byReply.get(r.sha + '|' + ref.id);
@@ -175,7 +187,8 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     if (s === 'E-ACC-THING-ACT') { thingAct.push([a.key, b.key].sort(jsOrder)[0]); continue; }
     const [wk, lk] = s === 0 ? [a.key, b.key] : [b.key, a.key];
     const W = things.get(wk), Lo = things.get(lk);
-    if (Lo.origin === 'reaccepted') ambiguous.push(`${lk}, merged away, was named again in this act (its record in retiredThings)`);
+    // A previously accepted thing merged away keeps its own record (R-S38), the previous one, also when this act named it
+    // again (W-CS6-Δ62: "the record of th:at:Organization/Cost Center in minimal/sdd-things.jsonld, unchanged").
     W.rec.evidence = [...new Set([...W.rec.evidence, ...Lo.rec.evidence])].sort(jsOrder);
     W.rec.acceptance = act; W.act = true; if (W.origin === 'carried') W.origin = 'survivor';
     mergedNames.set(wk, new Set([...(mergedNames.get(wk) || []), lk, ...(mergedNames.get(lk) || [])]));
@@ -240,6 +253,10 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
       const rel = mm.carried ? mm.rec.relation : relations[k] ?? null; if (rel == null) continue;
       const a = about.get(k), th = things.get(a); if (!th) continue;
       const own = ownerOf(k), oc = typeRef(own);
+      // The owning type has no mapping in the SDD written. The judge's reading (M5 notes): R-S35's "if either connected
+      // type has no mapping in that SDD, the relation is not checked at all (as in R-S8's unresolved case)" holds for an
+      // attribute's relation too, whose domain side is that type; so the relation is not checked. Recorded in readings.
+      if (oc === null) { if (T.rs8(rel, null, th.rec.class).verdict === 'error') readings.push('attribute-relation-owner-unmapped'); continue; }
       const v = T.rs8(rel, oc, th.rec.class);
       if (v.verdict === 'error') rangeBad.push({ k, msg: T.attributeRangeMessage(rel, { key: own, referentClass: oc }, { key: a, class: th.rec.class }) });
     }
@@ -265,7 +282,7 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const attrs = new Map();
   for (const [k, mm] of mappings) if (mm.kind === 'attribute') attrs.set(k, mm.carried ? { about: mm.rec.about, role: mm.rec.role, relation: mm.rec.relation } : { about: about.get(k), role: mm.m.role, relation: relations[k] ?? null });
   return {
-    ambiguous,
+    ambiguous, readings, preMerge,
     things: outThings,
     actThings: new Set([...things].filter(([, v]) => v.act).map(([k]) => k)),
     retiredThings: [...retiredThings.values()].sort((a, b) => jsOrder(a.key, b.key)),

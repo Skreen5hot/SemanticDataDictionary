@@ -198,7 +198,8 @@ export function survivor(a, b) {
 export const CTX_SDD = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld';
 export const ABSENCE = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
 const THING_MEMBERS = ['key', 'class', 'label', 'evidence', 'rationale', 'splitFrom', 'provenance', 'acceptance', 'confirmation'];
-export function sddProblems(o, { jiraEnds, nsc } = {}) {
+export function sddProblems(o, { jiraEnds, nsc, mergedNamesThing = true } = {}) {
+  const opts = { mergedNamesThing };
   const P = [], push = (s) => P.push(s);
   const top = ['@context', '@type', 'sddVersion', 'source', 'environment', 'absenceKinds', 'things', 'mappings', 'open', 'retired', 'retiredThings', ...(o.source?.format === 'nsc/1.0' ? ['entities'] : [])];
   if (JSON.stringify(Object.keys(o)) !== JSON.stringify(top)) push(`members ${JSON.stringify(Object.keys(o))}, want ${JSON.stringify(top)} (R-S24)`);
@@ -221,7 +222,9 @@ export function sddProblems(o, { jiraEnds, nsc } = {}) {
   const tk = new Map(things.map((t) => [t.key, t]));
   for (const k of retired.map((t) => t.key)) if (tk.has(k)) push(`${k} both in things and retiredThings (V-S9)`);
   for (const t of [...things, ...retired]) if (t.splitFrom !== null && typeof t.splitFrom !== 'string') push(`${t.key}: splitFrom (R-S39)`);
-  for (const t of retired) if (t.mergedInto !== null && !tk.has(t.mergedInto) && !retired.some((r) => r.key === t.mergedInto)) push(`retired ${t.key}: mergedInto ${t.mergedInto} names no thing`);
+  // a merge's survivor is a thing when the loser is retired; a later act may drop or retire the survivor while the loser's
+  // record is kept byte-identical (R-S40), so `mergedInto` naming no thing is judged per act (V-S9), not here (M5).
+  if (opts.mergedNamesThing) for (const t of retired) if (t.mergedInto !== null && !tk.has(t.mergedInto) && !retired.some((r) => r.key === t.mergedInto)) push(`retired ${t.key}: mergedInto ${t.mergedInto} names no thing`);
   const maps = o.mappings || [], types = new Map(maps.filter((m) => m.kind === 'type').map((m) => [m.key, m]));
   // R-S39: every thing written is named by a mapping (a type's referent, or an attribute's about); a referent thing only
   // while its type's mapping is in `mappings`.
@@ -242,8 +245,8 @@ export function sddProblems(o, { jiraEnds, nsc } = {}) {
         const owner = m.source?.owner;
         if (!permittedProperty(m.relation)) push(`attribute ${m.key}: relation ${m.relation} not a permitted object property (R-S42)`);
         else if (m.about === owner || m.about === null || m.about === 'record' || !tk.has(m.about)) push(`attribute ${m.key}: a relation where none can be (R-S42)`);
-        else {
-          const v = rs8(m.relation, types.get(owner)?.referentClass ?? null, tk.get(m.about).class);
+        else if (types.has(owner)) { // an owning type with no mapping: not checked (the judge's reading of R-S35, M5)
+          const v = rs8(m.relation, types.get(owner).referentClass, tk.get(m.about).class);
           if (v.verdict === 'error') push(`attribute ${m.key}: relation ${m.relation} fails R-S8 (R-S35, R-S42): ${JSON.stringify(v.failures)}`);
         }
       }
@@ -280,7 +283,8 @@ export function carriedV1(prev, slots, sameSource) {
     if ((m.kind === 'reference' || m.kind === 'containment') && m.relation !== 'sdd:NoRelation') {
       const [a, b] = s.ends.map(typeCls); if (a !== null && b !== null && rs8(m.relation, a, b).verdict === 'error') out.delete(k);
     }
-    if (m.kind === 'attribute' && m.relation != null && things.has(m.about) && rs8(m.relation, typeCls(s.ends[0]), things.get(m.about).class).verdict === 'error') out.delete(k);
+    // (an owning type not carried: R-S35's and R-S8's unresolved case, the relation not checked; the judge's reading, M5)
+    if (m.kind === 'attribute' && m.relation != null && things.has(m.about) && typeCls(s.ends[0]) !== null && rs8(m.relation, typeCls(s.ends[0]), things.get(m.about).class).verdict === 'error') out.delete(k);
   }
   const reopened = (t) => P.get(t)?.kind === 'type' && !out.has(t); // R3, R4 (no further propagation)
   for (const k of [...out]) { const s = S.get(k); if (s.kind !== 'type' && s.ends.some(reopened)) out.delete(k); }

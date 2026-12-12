@@ -32,7 +32,7 @@ export const NAMES = ['Aaron Damiano', 'Dana Reviewer', 'Ж. Тестер \u{1F6
 export class G4 {
   // asg: an Assignment (proposal.mjs) for recordClass, referentClass, iceClass and relations. opts.iceThingRate: the rate
   // of an extra thing classed as information content; opts.hostileLabelRate: labels drawn from K1.
-  constructor(asg, opts = {}) { this.asg = asg; this.opts = { iceThingRate: 0.2, hostileLabelRate: 0.3, extraThings: [0, 1, 2], knownReferentRate: 0.6, ...opts }; }
+  constructor(asg, opts = {}) { this.asg = asg; this.opts = { iceThingRate: 0.2, hostileLabelRate: 0.3, extraThings: [0, 1, 2], knownReferentRate: 0.6, alignRate: 0.5, ...opts }; }
   r(key, tag) { return this.asg.rng(key, 'g4:' + tag); }
   label(key) { const r = this.r(key, 'label'); return r.bool(this.opts.hostileLabelRate) ? (rText(r) || 'a thing') : r.pick(PLAIN_LABELS); }
   // The extra things of a type, as (evidence, class) drafts; `attrs` are the type's attribute keys in this batch.
@@ -99,7 +99,14 @@ export class G4 {
       if (d.kind === 'containment') { mappings.push({ key: d.key, relation: this.asg.relation(d.key, d.child, d.container, true), rationale: `Containment ${d.key}.` }); continue; }
       throw new Error('unknown slot kind ' + d.kind);
     }
-    // Every thing a mapping names, plus (rarely) one no mapping names: it is checked and never written (R-S36).
+    // Often the attribute that is a thing's first evidence key is about that thing (as a column that names a supplier is
+    // evidence of the supplier and about it): this is what makes a split's candidate key meet a merged thing's key.
+    const byKey = new Map(mappings.map((m) => [m.key, m]));
+    for (const t of things) {
+      if (t.evidence[0] === undefined) continue;
+      const first = [...t.evidence].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))[0], m = byKey.get(first);
+      if (m && 'about' in m && this.r(first + '|' + t.id, 'align').bool(this.opts.alignRate)) { m.about = t.id; m.role = this.r(first, 'align-role').pick(ROLES); }
+    }
     return { skeletonSha256: p.skeleton, batch: p.batch, things, mappings };
   }
 }
