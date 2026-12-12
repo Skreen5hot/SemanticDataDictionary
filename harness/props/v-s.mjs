@@ -825,26 +825,25 @@ async function VS5(results) {
           else if (!dset.has(k) && prev && carriedNow.has(k)) would.push(prev.obj.mappings.find((m) => m.key === k));
         }
         const endsNow = nsc ? NS.nscEnds(st.contract) : NS.jiraEnds(st.inv);
-        const wf = NS.rs35Failures(would, (m) => endsNow.get(m.key)); const strictK = NS.rs35Keys(wf, 'strict'), sideK = NS.rs35Keys(wf, 'perSide');
+        const wf = NS.rs35Failures(would, (m) => endsNow.get(m.key), { perSide: true }); const strictK = NS.rs35Keys(wf, 'strict'), sideK = NS.rs35Keys(wf, 'perSide');
         const R35 = (P.extra.rs35 ||= { actsExpectedToFail: 0, actsFailingOnlyPerSide: 0, refused: 0, refusedKeyFirstInSkeletonOrder: 0, refusedKeyFirstInStringOrder: 0, refusedPerSideOnly: 0, writtenPerSideFailing: 0, written: 0 });
         if (strictK.inOrder.length) R35.actsExpectedToFail++; else if (sideK.inOrder.length) R35.actsFailingOnlyPerSide++;
         const e = stderrCode(r);
         if (r.code === 1 && e?.code === 'E-ACC-RANGE') {
           R35.refused++;
-          P.check(c, '(v0.8.1) every E-ACC-RANGE refusal names a key that fails R-S35 (judge: R-S8 over the term list, the SDD as it would be written)', sideK.inOrder.includes(e.key) ? true : `refusal names ${JSON.stringify(e.key)}; failing keys ${JSON.stringify(sideK.inOrder)}`, info);
+          P.check(c, '(v0.8.1) every E-ACC-RANGE refusal names a key that fails R-S35 (judge: R-S8 over the term list, the SDD as it would be written; a relation with an unmapped side is not checked)', strictK.inOrder.includes(e.key) ? true : `refusal names ${JSON.stringify(e.key)}; failing keys ${JSON.stringify(strictK.inOrder)}${sideK.inOrder.includes(e.key) ? ' (it fails only with an unmapped side, which R-S35 does not check)' : ''}`, info);
           P.check(c, '(v0.8.1) E-ACC-RANGE: exit 1, nothing written (R-S23)', !existsSync(O) && r.stdout.length === 0 ? true : 'an SDD was written', info);
           if (!strictK.inOrder.length && sideK.inOrder.length) R35.refusedPerSideOnly++;
           if (e.key === strictK.inOrder[0] || (!strictK.inOrder.length && e.key === sideK.inOrder[0])) R35.refusedKeyFirstInSkeletonOrder++;
           if (e.key === strictK.sorted[0] || (!strictK.sorted.length && e.key === sideK.sorted[0])) R35.refusedKeyFirstInStringOrder++;
-          // v0.8.1 at 37bbdfd: `key` is the first failing key in code-unit order of the keys (the order of `open`). Under
-          // the strict reading it is the first strict failure; where only the per-side reading fails, the first of those.
-          if (sideK.inOrder.length) P.check(c, '(v0.8.1) E-ACC-RANGE names the first failing key in code-unit order (the order of open)', [strictK.sorted[0], sideK.sorted[0]].filter(Boolean).includes(e.key) ? true : `refusal names ${JSON.stringify(e.key)}; first failing in code-unit order ${JSON.stringify(strictK.sorted[0] ?? sideK.sorted[0])}`, info);
-          if (!sideK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE only when the SDD it would write fails R-S35', `refused (${e.key}) though the judge finds no failing relation`, info);
+          // v0.8.1: `key` is the first failing key in code-unit order of the keys (the order of `open`).
+          if (strictK.inOrder.length) P.check(c, '(v0.8.1) E-ACC-RANGE names the first failing key in code-unit order (the order of open)', e.key === strictK.sorted[0] ? true : `refusal names ${JSON.stringify(e.key)}; first failing in code-unit order ${JSON.stringify(strictK.sorted[0])}`, info);
+          if (!strictK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE only when the SDD it would write fails R-S35', `refused (${e.key}) though the judge finds no failing relation${sideK.inOrder.length ? ' (only relations with an unmapped side fail, and R-S35 does not check those)' : ''}`, info);
           return;
         }
         if (r.code === 0 && strictK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE whenever the SDD it would write fails R-S35 (both connected types mapped)', `exit 0; failing keys ${JSON.stringify(strictK.inOrder)}: ${JSON.stringify(wf.filter((f) => f.strict).slice(0, 2))}`, info);
         if (r.code !== 0 || !existsSync(O)) { P.check(c, 'harness: accept succeeds on validated inputs', false, info); return; }
-        { const got = NS.rs35Failures(rj(O).mappings); R35.written++; if (got.some((f) => !f.strict)) R35.writtenPerSideFailing++;
+        { const got = NS.rs35Failures(rj(O).mappings, undefined, { perSide: true }); R35.written++; if (got.some((f) => !f.strict)) R35.writtenPerSideFailing++;
           P.check(c, '(v0.8.1) every SDD C-S6 writes passes R-S35 (judge, both connected types mapped)', got.some((f) => f.strict) ? `written SDD fails R-S35: ${JSON.stringify(got.filter((f) => f.strict).slice(0, 2))}` : true, info); }
         const N_ = rj(O); const bytes = rd(O); accepts++;
         // expectations (R-S17, R-S18)
@@ -1021,7 +1020,7 @@ async function VS5(results) {
   P.notes.push('Length counts harness operations (each 1–3 CLI calls); the initial parse+skeleton are setup. A sequence that reaches its last ops without an accept is steered to one, so every sequence yields ≥ 1 SDD for V-S6.');
   P.notes.push('R-S14 scan: every `message` member in stderr JSON and in every JSON artifact written by the call, with the strings it copies (its other string members and the term label of `value`) removed first.');
   P.notes.push('Containment item hash for R-S17 is taken as the sha256 of the FL-CONTAINMENT flag (witness full/sdd.jsonld shows this; R-S1 defines item hashes only for objectTypes/attributes entries).');
-  P.notes.push('v0.8.1 (R-S35): R-S35 is the judge’s own (tools/lib/nsc-spec.mjs rs35Failures: R-S8 over the bundled term list, against the referent classes of the SDD as written or as it would be written: accepted keys from their highest-round covering report, carried mappings of the previous SDD not decided in the act). Refusals are drawn two ways: replies from a second valid assignment (check-alt) mixed with the first across batches, rounds and previous SDDs; and the reconsider operation, which decides a type again over the previous SDD with a referent class a carried relation does not admit, covering the type alone or with its relations (prop-009 §1.2 case B). Reading (reported): "a connected type with no mapping in that SDD is not checked" is applied strictly (R-S8: the relation is skipped when either type is unmapped); a failure that exists only when the mapped side is checked alone (per-side reading) admits either outcome, and the counts are in extra.rs35 (refusedPerSideOnly, writtenPerSideFailing), with which order (skeleton or JavaScript string) the named key is first in. Spec v0.8.1 as amended at 37bbdfd fixes the order: code-unit order of the keys (the order of `open`), which is JavaScript string order; that is checked as a clause.');
+  P.notes.push('v0.8.1 (R-S35): R-S35 is the judge’s own (tools/lib/nsc-spec.mjs rs35Failures: R-S8 over the bundled term list, against the referent classes of the SDD as written or as it would be written: accepted keys from their highest-round covering report, carried mappings of the previous SDD not decided in the act). Refusals are drawn two ways: replies from a second valid assignment (check-alt) mixed with the first across batches, rounds and previous SDDs; and the reconsider operation, which decides a type again over the previous SDD with a referent class a carried relation does not admit, covering the type alone or with its relations (prop-009 §1.2 case B). As amended at 19f2ec5, a relation with either side unmapped is not checked at all, so a refusal on such a relation fails the clauses; the counts of such relations are in extra.rs35 (actsFailingOnlyPerSide, refusedPerSideOnly, writtenPerSideFailing), with which order (skeleton or JavaScript string) the named key is first in. Spec v0.8.1 as amended at 37bbdfd fixes the order: code-unit order of the keys (the order of `open`), which is JavaScript string order; that is checked as a clause.');
   P.notChecked.push('SDD `open` is not asserted to be complete (spec does not say whether never-decided slots are listed); only rejected / changed / term-list-superseded keys are required to be in it.');
   netguardClause(P, 'V-S5');
   results['V-S5'] = P.json();

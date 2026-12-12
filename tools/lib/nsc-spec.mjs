@@ -302,7 +302,9 @@ export function planMatches(plan, want) {
 // Every failure carries `strict: true` when it fails under the strict reading (both types mapped), else `false` (it
 // fails only under the per-side reading). Judges treat a `strict: false` failure as either outcome being admissible,
 // and report which reading the product follows.
-export function rs35Failures(mappings, ends = (m) => (m.kind === 'reference' ? [m.source?.owner, m.source?.target] : [m.source?.child, m.source?.container])) {
+// R-S35 as amended at 19f2ec5: if either connected type has no mapping in that SDD, the relation is not checked at all.
+// { perSide: true } also returns the failures of a mapped side whose other side is unmapped (strict: false), for tallies.
+export function rs35Failures(mappings, ends = (m) => (m.kind === 'reference' ? [m.source?.owner, m.source?.target] : [m.source?.child, m.source?.container]), opts = {}) {
   const types = new Map(mappings.filter((m) => m.kind === 'type').map((m) => [m.key, m]));
   const out = [];
   for (const m of mappings) {
@@ -310,6 +312,7 @@ export function rs35Failures(mappings, ends = (m) => (m.kind === 'reference' ? [
     const t = TERM.get(m.relation); if (!t) continue; // R-S7 is not R-S35's concern
     const [a, b] = ends(m); const A = types.get(a), B = types.get(b);
     const strict = Boolean(A && B);
+    if (!strict && !opts.perSide) continue;
     for (const [side, type, cls, named] of [['domain', a, A?.referentClass, t.domain || []], ['range', b, B?.referentClass, t.range || []]]) {
       if (cls === undefined) continue;
       const bad = named.map(curieOf).filter((d) => !isOrDescends(cls, d));
