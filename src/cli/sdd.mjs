@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { canonicalBytes, fromUtf8 } from '../core/canonical.mjs';
 import { parseInput } from '../core/parse.mjs';
 import { buildSkeleton, DomainError, UsageError } from '../core/skeleton.mjs';
-import { buildPrompts, DEFAULT_BUDGET } from '../core/prompt.mjs';
+import { buildPrompts, DEFAULT_BUDGET, DEFAULT_MAX_LINES } from '../core/prompt.mjs';
 import { checkProposal } from '../core/check.mjs';
 import { buildRepairPrompt } from '../core/repair.mjs';
 import { indexTerms } from '../core/terms.mjs';
@@ -18,9 +18,9 @@ import { rerunPlan } from '../core/rerun.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const RES = {
-  template: path.join(ROOT, 'spec', 'prompt-template-v3.txt'),
+  template: path.join(ROOT, 'spec', 'prompt-template-v4.txt'),
   terms: path.join(ROOT, 'ontology', 'term-list.json'),
-  proposalSchema: path.join(ROOT, 'schemas', 'proposal-v2.schema.json'),
+  proposalSchema: path.join(ROOT, 'schemas', 'proposal-v3.schema.json'),
   atlassian: path.join(ROOT, 'vendor', 'atlassian', 'assets-import-schema-2021_09_15.json'),
 };
 
@@ -36,10 +36,10 @@ const usage = (message) => new Exit(2, { code: 'E-USAGE', message });
 const COMMANDS = {
   parse: { positional: 1, options: ['--out'] },
   skeleton: { positional: 1, options: ['--out'] },
-  prompt: { positional: 2, options: ['--keys', '--budget', '--out-dir'], required: ['--out-dir'] },
+  prompt: { positional: 2, options: ['--keys', '--budget', '--max-lines', '--previous', '--out-dir'], required: ['--out-dir'] },
   check: { positional: 3, options: ['--out'] },
   repair: { positional: 4, options: ['--out'] },
-  accept: { positional: 3, options: ['--checked', '--previous', '--out'] },
+  accept: { positional: 3, options: ['--checked', '--previous', '--known', '--out'] },
   rerun: { positional: 2, options: ['--out-dir'], required: ['--out-dir'] },
 };
 
@@ -67,6 +67,10 @@ function parseArgs(argv) {
   if (positional.length !== spec.positional) throw usage(`${cmd} takes ${spec.positional} argument(s), got ${positional.length}`);
   for (const r of spec.required || []) if (!(r in opts)) throw usage(`${cmd} requires ${r}`);
   if (cmd === 'accept' && checked.length === 0) throw usage('accept requires at least one --checked <report> <paste>');
+  if (cmd === 'accept' && '--known' in opts && !('--previous' in opts)) throw usage('--known needs --previous'); // R-S23 (v1.0)
+  if (cmd === 'prompt' && '--max-lines' in opts && !/^[1-9][0-9]*$/.test(opts['--max-lines'])) {
+    throw usage('--max-lines must be a positive integer (lines)'); // R-S12, R-S23 (v1.0)
+  }
   return { cmd, positional, opts, checked };
 }
 
@@ -144,8 +148,10 @@ function run(argv) {
           if (!/^[1-9][0-9]*$/.test(opts['--budget'])) throw usage('--budget must be a positive integer (bytes)');
           budget = Number(opts['--budget']);
         }
+        const maxLines = opts['--max-lines'] === undefined ? DEFAULT_MAX_LINES : Number(opts['--max-lines']);
+        const previousBytes = opts['--previous'] === undefined ? null : readInput(opts['--previous']);
         const template = fromUtf8(readInput(RES.template));
-        const { promptSet, prompts } = buildPrompts({ skeletonBytes, inventoryBytes, keys, budget, template, terms: loadTerms() });
+        const { promptSet, prompts } = buildPrompts({ skeletonBytes, inventoryBytes, keys, budget, maxLines, previousBytes, template, terms: loadTerms() });
         const dir = opts['--out-dir'];
         makeOutDir(dir);
         for (const p of prompts) writeNew(path.join(dir, p.file), p.bytes);
@@ -180,9 +186,10 @@ function run(argv) {
         const decisionsBytes = readInput(positional[2]);
         const pairs = checked.map((c) => ({ reportBytes: readInput(c.report), pasteBytes: readInput(c.paste) }));
         const previousBytes = opts['--previous'] === undefined ? undefined : readInput(opts['--previous']);
+        const knownBytes = opts['--known'] === undefined ? undefined : readInput(opts['--known']);
         // The clock is read here, never in the core: acceptance.at is the time of this act (UTC, whole seconds).
         const at = new Date().toISOString().replace(/\.[0-9]{3}Z$/, 'Z');
-        const sddValue = acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, checked: pairs, previousBytes, terms: loadTerms(), at });
+        const sddValue = acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, checked: pairs, previousBytes, knownBytes, terms: loadTerms(), at });
         emit(opts['--out'], canonicalBytes(sddValue));
         return 0;
       }

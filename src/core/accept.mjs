@@ -1,42 +1,58 @@
-// core/accept (C-S6): Skeleton + Inventory + decisions + >= 1 (CheckReport, paste) pair (+ optional previous SDD)
-// -> SemanticDataDictionary. Pure: the caller supplies bytes, the term index and the time of the act.
+// core/accept (C-S6): Skeleton + Inventory + decisions + >= 1 (CheckReport, paste) pair (+ optional previous SDD, and
+// optional known SDD) -> SemanticDataDictionary. Pure: the caller supplies bytes, the term index and the time of the act.
 // Rules: R-S1, R-S9, R-S10, R-S14, R-S15, R-S16, R-S17 (merge), R-S18, R-S23, R-S24, R-S34, R-S35; seam S-O3 (decisions).
 // v0.8 (prop-007 N-3): NSC input writes R-S25's `source` plus `inventorySha256`, R-S24's NSC mapping sources, R-S28's
 // datatypes and R-S33's `entities` snapshot (written afresh on every act); R-S32's contractId scope is core/carry's R7.
 // v0.8.1 (prop-009): R-S35, the relations of the SDD to be written hold against that SDD's own referent classes, or
 // nothing is written (E-ACC-RANGE).
+// v1.0 (prop-008): SDD version 4 in context sdd-v3.jsonld (R-S16, R-S24); things (R-S36 to R-S40, core/things), the
+// attribute's `about`, `role` and person-chosen `relation` (R-S37, R-S42); the known-thing binding and `--known`
+// (R-S18); refusals in R-S18's order: R-S18's, E-ACC-THING-ACT, E-ACC-RELATION, E-ACC-ABOUT and E-ACC-RANGE,
+// E-ACC-UNCONFIRMED.
 
-import { sha256Hex, toU8, fromUtf8, itemSha256, cmp, CONTEXT_IRI, CONTEXT_IRI_V1, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
-import { readJsonLd, readJsonObject, checkContext, formatOf, buildSlots, VALUE_TABLE, DomainError, UsageError } from './skeleton.mjs';
+import { sha256Hex, toU8, fromUtf8, cmp, CONTEXT_IRI, CONTEXT_IRI_V1, CONTEXT_IRI_SDD, JIRA_FORMAT, NSC_FORMAT } from './canonical.mjs';
+import { readJsonLd, readJsonObject, formatOf, buildSlots, VALUE_TABLE, DomainError, UsageError, MESSAGES } from './skeleton.mjs';
 import { extractAnswer } from './check.mjs';
-import { carriedMappings, sourceOf } from './carry.mjs';
-import { NO_RELATION } from './terms.mjs';
+import { carryPrevious, namesThing, sourceOf } from './carry.mjs';
+import { NO_RELATION, AGENT_CURIE, MATERIAL_ENTITY_CURIE } from './terms.mjs';
 import { nscDatatype } from './nsc.mjs';
+import { constructThings, isThingRef, isConfirmationEntry } from './things.mjs';
 
 export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
-/** R-S24 (v0.8): the only SDD version this release reads and writes. */
-export const SDD_VERSION = 3;
+/** R-S24 (v1.0): the only SDD version this release reads and writes. */
+export const SDD_VERSION = 4;
 const FIELD_SETS = {
-  type: ['key', 'recordClass', 'referentClass', 'rationale'],
-  attribute: ['key', 'iceClass', 'rationale'],
+  type: ['key', 'referent', 'referentClass', 'recordClass', 'rationale'],
+  attribute: ['key', 'about', 'role', 'iceClass', 'rationale'],
   reference: ['key', 'relation', 'rationale'],
   containment: ['key', 'relation', 'rationale'],
 };
+const THING_FIELDS = ['id', 'class', 'label', 'evidence', 'rationale'];
 const AT_FORMAT = /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/;
 
 const usage = (detail) => new UsageError('E-USAGE', detail);
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isStr = (v) => typeof v === 'string';
 const refuse = (code, key, value, rule, message) => new DomainError(code, { key, field: null, value, rule, message });
+const sameKeys = (o, fields) => Object.keys(o).length === fields.length && fields.every((f) => Object.prototype.hasOwnProperty.call(o, f));
 
-/** S-O3: parse and shape-check the decisions input. Not JSON or wrong shape is E-USAGE (bad arguments). */
+/**
+ * S-O3 (v1.0: with R-S39's members): parse and shape-check the decisions input. Not JSON or wrong shape is E-USAGE (bad
+ * arguments, R-S23); a malformed `confirmations` entry included, before any other refusal of C-S6.
+ */
 export function readDecisions(bytes) {
   let text = fromUtf8(toU8(bytes));
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   let d;
   try { d = JSON.parse(text); } catch { throw usage('the decisions file is not JSON'); }
   if (!isObj(d)) throw usage('the decisions file is not a JSON object');
-  for (const k of Object.keys(d)) if (!['by', 'decisions', 'nullEquivalents'].includes(k)) throw usage(`decisions: unknown member ${k}`);
+  const members = ['by', 'decisions', 'nullEquivalents', 'relations', 'confirmations', 'merges', 'splits'];
+  for (const k of Object.keys(d)) if (!members.includes(k)) throw usage(`decisions: unknown member ${k}`);
+  // R-S39 (revised 2026-12-12): each confirmation is {thing, by, at}; checked first of all.
+  const confirmations = d.confirmations === undefined ? [] : d.confirmations;
+  if (!Array.isArray(confirmations) || !confirmations.every(isConfirmationEntry)) {
+    throw usage('decisions: "confirmations" must be an array of {"thing": <thing reference>, "by": <name>, "at": "YYYY-MM-DDTHH:MM:SSZ"}');
+  }
   if (!isStr(d.by) || d.by.length === 0) throw usage('decisions: "by" must be a non-empty string');
   if (!Array.isArray(d.decisions)) throw usage('decisions: "decisions" must be an array');
   const seen = new Set();
@@ -52,15 +68,27 @@ export function readDecisions(bytes) {
   for (const [k, v] of Object.entries(ne)) {
     if (!Array.isArray(v) || !v.every(isStr)) throw usage(`decisions: nullEquivalents for ${k} must be an array of strings`);
   }
-  return { by: d.by, decisions: d.decisions, nullEquivalents: ne };
+  const relations = d.relations === undefined ? {} : d.relations;
+  if (!isObj(relations) || !Object.values(relations).every(isStr)) throw usage('decisions: "relations" must be an object from attribute keys to CURIEs');
+  const merges = d.merges === undefined ? [] : d.merges;
+  if (!Array.isArray(merges) || !merges.every((p) => Array.isArray(p) && p.length === 2 && p.every(isThingRef))) {
+    throw usage('decisions: "merges" must be an array of pairs of thing references');
+  }
+  const splits = d.splits === undefined ? [] : d.splits;
+  if (!Array.isArray(splits) || !splits.every((s) => isObj(s) && Object.keys(s).length === 2 && isThingRef(s.thing) &&
+      Array.isArray(s.attributes) && s.attributes.length > 0 && s.attributes.every(isStr) && new Set(s.attributes).size === s.attributes.length)) {
+    throw usage('decisions: "splits" must be an array of {"thing": <thing reference>, "attributes": [distinct attribute keys]}');
+  }
+  return { by: d.by, decisions: d.decisions, nullEquivalents: ne, relations, confirmations, merges, splits };
 }
 
 function readReport(bytes, i) {
   const r = readJsonLd(bytes, `report ${i + 1}`);
   if (r['@type'] !== 'CheckReport' || !Array.isArray(r.errors) || !Number.isInteger(r.round) || r.round < 1 ||
       !isStr(r.batch) || !isStr(r.promptSha256) || !isStr(r.proposalSha256) || !isStr(r.skeletonSha256) ||
+      !(r.previousSddSha256 === null || isStr(r.previousSddSha256)) ||
       (r.status !== 'validated' && r.status !== 'rejected')) {
-    throw usage(`report ${i + 1} is not a CheckReport`);
+    throw usage(`report ${i + 1} is not a CheckReport (version 4)`);
   }
   return r;
 }
@@ -70,25 +98,42 @@ export function versionDetail(v) {
   return `the previous SDD has sddVersion ${v === undefined ? 'undefined' : JSON.stringify(v)}; this release reads only sddVersion ${SDD_VERSION}`;
 }
 
+/** R-S16 (v1.0): the detail of the refusal of a version-4 SDD in a context other than sdd-v3.jsonld. */
+export function sddContextDetail(name) {
+  return `the file was made by an earlier release (context ${name}); this release reads SDDs only in context sdd-v3.jsonld`;
+}
+
 /**
- * A previous SemanticDataDictionary (C-S6 --previous, C-S7). Foreign context -> E-CTX-EXTERNAL; an SDD in the historical
- * sdd-v1 context, or of an sddVersion other than 3 -> E-USAGE with R-S24's detail (R-S16, R-S24); wrong kind -> E-USAGE.
+ * A previous SemanticDataDictionary (C-S3 and C-S6 --previous, C-S6 --known, C-S7). R-S16 (v1.0, one context per kind):
+ * an SDD is read only in sdd-v3.jsonld; in sdd-v1.jsonld or sdd-v2.jsonld it is E-USAGE with R-S24's detail when its
+ * sddVersion is not 4, else with R-S16's; any other context is E-CTX-EXTERNAL. R-S24: an sddVersion other than 4 is
+ * E-USAGE; a file of another kind is E-USAGE.
  */
 export function readPrevious(bytes) {
   const p = readJsonObject(bytes, 'previous SDD');
-  // R-S16 (N-2 ruling): a previous SDD in the historical context gets R-S24's detail when its version is unsupported
-  // (v1.x SDDs are version 1 or 2, NG-S11); one that claims version 3 gets R-S16's own detail, from checkContext.
-  if (p['@context'] === CONTEXT_IRI_V1 && p['@type'] === 'SemanticDataDictionary' && p.sddVersion !== SDD_VERSION) {
-    throw usage(versionDetail(p.sddVersion));
+  const ctx = p['@context'];
+  if (ctx === CONTEXT_IRI_V1 || ctx === CONTEXT_IRI) {
+    if (p['@type'] !== 'SemanticDataDictionary') throw usage('the previous file is not a SemanticDataDictionary');
+    if (p.sddVersion !== SDD_VERSION) throw usage(versionDetail(p.sddVersion));
+    throw usage(sddContextDetail(ctx === CONTEXT_IRI_V1 ? 'sdd-v1.jsonld' : 'sdd-v2.jsonld'));
   }
-  checkContext(p);
+  if (ctx !== CONTEXT_IRI_SDD) {
+    throw new DomainError('E-CTX-EXTERNAL', {
+      key: null, field: null, value: typeof ctx === 'string' ? ctx : ctx === undefined ? null : JSON.stringify(ctx),
+      rule: 'R-S16', message: MESSAGES['E-CTX-EXTERNAL'],
+    });
+  }
   if (p['@type'] !== 'SemanticDataDictionary') throw usage('the previous file is not a SemanticDataDictionary');
-  // R-S24: version-1 and version-2 SDDs are historical; they are neither carried nor migrated.
+  // R-S24: SDDs of versions 1 to 3 are historical; they are neither carried nor migrated.
   if (p.sddVersion !== SDD_VERSION) throw usage(versionDetail(p.sddVersion));
   const format = isObj(p.source) ? p.source.format : undefined;
+  const thingOk = (t) => isObj(t) && isStr(t.key) && isStr(t.class) && isStr(t.label) && Array.isArray(t.evidence) &&
+    isObj(t.acceptance) && isStr(t.acceptance.at);
   if (!Array.isArray(p.mappings) || !Array.isArray(p.open) || !Array.isArray(p.retired) ||
       !p.mappings.every((m) => isObj(m) && isStr(m.key) && isStr(m.kind) && isObj(m.source) && isStr(m.source.itemSha256)) ||
       !p.retired.every((m) => isObj(m) && isStr(m.key)) ||
+      !Array.isArray(p.things) || !p.things.every(thingOk) ||
+      !Array.isArray(p.retiredThings) || !p.retiredThings.every((t) => isObj(t) && isStr(t.key)) ||
       !(format === JIRA_FORMAT ? isStr(p.source.identification) : format === NSC_FORMAT ? isStr(p.source.contractId) : false) ||
       (format === NSC_FORMAT && !(Array.isArray(p.entities) && p.entities.every((e) => isObj(e) && isStr(e.key)))) ||
       !isObj(p.environment) || !isStr(p.environment.termListSha256)) {
@@ -98,65 +143,95 @@ export function readPrevious(bytes) {
 }
 
 /**
- * R-S35 (v0.8.1): the first relation of an SDD's mappings, in key order, whose domain or range (R-S8's rule) does not
- * admit the `referentClass` of a type it connects, as that type is mapped in the same mappings; or null. `mappings` is
- * a Map key -> mapping (a reference or containment with `relation`, a type with `referentClass`); `slots` and
- * `inventory` give each relation's two types (owner and target; contained type and container). `sdd:NoRelation` is
- * exempt; a connected type with no mapping, or whose `referentClass` is not a permitted class, is not checked (R-S8's
- * unresolved case). Domain before range. Returns {key, relation, side: 'domain' | 'range', type, referentClass}.
+ * R-S35 (v0.8.1; v1.0 with R-S8's Agent rule and attribute relations, R-S42): the first relation of an SDD's mappings, in
+ * key order, whose domain or range does not admit the class of what it connects, as mapped in the same SDD; or null.
+ * `mappings` is a Map key -> mapping (a reference or containment with `relation`, a type with `referentClass`, an
+ * attribute with `about` and `relation`); `things` (optional) a Map key -> thing record. A reference or containment
+ * connects two types (owner and target; contained type and container); an attribute's relation connects its owning
+ * type and the thing it is about. `sdd:NoRelation` and a null relation are exempt; a side with no mapping or thing, or
+ * whose class is not a permitted class, is not checked (R-S8's unresolved case). A field whose only failures are Agent
+ * cases passes. Returns {key, relation, side, type, referentClass, what: 'type' | 'thing'} for the first failure that
+ * is not an Agent case.
  */
-export function relationRangeFailure({ slots, inventory, mappings, terms }) {
+export function relationRangeFailure({ slots, inventory, mappings, terms, things = new Map() }) {
+  const permittedClass = (c) => {
+    const t = typeof c === 'string' ? terms.get(c) : undefined;
+    return t && t.permitted && t.kind === 'class' ? c : null;
+  };
   const referentOf = (typeKey) => {
     const m = mappings.get(typeKey);
-    const rc = m && m.kind === 'type' ? m.referentClass : undefined;
-    const t = typeof rc === 'string' ? terms.get(rc) : undefined;
-    return t && t.permitted && t.kind === 'class' ? rc : null;
+    return m && m.kind === 'type' ? permittedClass(m.referentClass) : null;
   };
+  const agentCase = (f) =>
+    (terms.isOrDescends(f.required, AGENT_CURIE) && terms.isOrDescends(f.given, MATERIAL_ENTITY_CURIE)) ||
+    (terms.isOrDescends(f.given, AGENT_CURIE) && terms.isOrDescends(f.required, MATERIAL_ENTITY_CURIE));
   const relations = slots
-    .filter((s) => (s.kind === 'reference' || s.kind === 'containment') && mappings.has(s.key))
+    .filter((s) => s.kind !== 'type' && mappings.has(s.key))
     .sort((a, b) => cmp(a.key, b.key));
   for (const slot of relations) {
-    const relation = mappings.get(slot.key).relation;
+    const m = mappings.get(slot.key);
+    const relation = m.relation;
     if (relation === NO_RELATION || typeof relation !== 'string') continue;
     const term = terms.get(relation);
-    if (!term) continue;
+    if (!term || term.kind !== 'object_property') continue;
     const src = sourceOf(slot, inventory).source;
-    const [domainType, rangeType] = slot.kind === 'containment' ? [src.child, src.container] : [src.owner, src.target];
-    const d = referentOf(domainType);
-    const r = referentOf(rangeType);
+    let domainType, rangeKey, d, r, rangeWhat = 'type';
+    if (slot.kind === 'attribute') {
+      domainType = src.owner;
+      rangeKey = m.about;
+      d = referentOf(domainType);
+      r = namesThing(m.about) && things.has(m.about) ? permittedClass(things.get(m.about).class) : null;
+      rangeWhat = 'thing';
+    } else {
+      [domainType, rangeKey] = slot.kind === 'containment' ? [src.child, src.container] : [src.owner, src.target];
+      d = referentOf(domainType);
+      r = referentOf(rangeKey);
+    }
     if (d === null || r === null) continue;
-    if (!(term.domain || []).every((iri) => terms.isOrDescendsIri(d, iri))) {
-      return { key: slot.key, relation, side: 'domain', type: domainType, referentClass: d };
-    }
-    if (!(term.range || []).every((iri) => terms.isOrDescendsIri(r, iri))) {
-      return { key: slot.key, relation, side: 'range', type: rangeType, referentClass: r };
-    }
+    const j = terms.judgeRelation(term, d, r);
+    if (j.status !== 'error') continue;
+    const f = j.failures.find((x) => !agentCase(x));
+    return f.side === 'domain'
+      ? { key: slot.key, relation, side: 'domain', type: domainType, referentClass: d, what: 'type' }
+      : { key: slot.key, relation, side: 'range', type: rangeKey, referentClass: r, what: rangeWhat };
   }
   return null;
 }
 
-/** R-S35's refusal (exit 1, E-ACC-RANGE) for a failure from relationRangeFailure: it names the relation, side and type. */
+/**
+ * R-S35's refusal (exit 1, E-ACC-RANGE) for a failure from relationRangeFailure: it names the relation, the side and the
+ * type (rc.3: with the term list's labels). For an attribute's relation whose range side fails, it names the thing.
+ */
 export function rangeRefusal(f, terms) {
   const label = terms.label(f.relation);
-  return new DomainError('E-ACC-RANGE', {
-    key: f.key, field: 'relation', value: f.relation, rule: 'R-S35',
-    message: `The ${f.side} of ${f.relation}${label ? ` (${label})` : ''} does not admit ${f.type}, whose referentClass is ${f.referentClass} in this SDD. Decide the relation or the type again.`,
-  });
+  const classLabel = terms.label(f.referentClass);
+  const message = f.what === 'thing'
+    ? `The ${f.side} of ${f.relation}${label ? ` (${label})` : ''} does not admit ${f.type}, whose class is ${f.referentClass}${classLabel ? ` (${classLabel})` : ''} in this SDD. Decide the relation or the thing again.`
+    : `The ${f.side} of ${f.relation}${label ? ` (${label})` : ''} does not admit ${f.type}, whose referentClass is ${f.referentClass}${classLabel ? ` (${classLabel})` : ''} in this SDD. Decide the relation or the type again.`;
+  return new DomainError('E-ACC-RANGE', { key: f.key, field: 'relation', value: f.relation, rule: 'R-S35', message });
 }
 
-/**
- * C-S6. `checked` is [{reportBytes, pasteBytes}] (>= 1); `previousBytes` optional; `at` is the time of the act
- * (ISO-8601 UTC, seconds, "Z"), supplied by the caller. Returns the SemanticDataDictionary value.
- * Throws DomainError (exit 1: E-CTX-EXTERNAL, E-ACC-UNVALIDATED, E-ACC-MISMATCH, E-ACC-UNCOVERED, E-ACC-RANGE) or
- * UsageError (exit 2: E-USAGE, E-IO). `checkRelations` (default true; not a CLI option) is R-S35: the page passes
- * false only for the intermediate steps of a save that folds several acts, each step's SDD being an input to the next
- * and never written; the step it writes is always checked (site/session.mjs `buildSdd`).
- */
-export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, checked, previousBytes, terms, at, checkRelations = true }) {
-  if (!isStr(at) || !AT_FORMAT.test(at)) throw new TypeError('at must be YYYY-MM-DDTHH:MM:SSZ');
-  if (!Array.isArray(checked) || checked.length === 0) throw usage('accept needs at least one --checked <report> <paste> pair');
+const provenanceOf = (r, reportSha256) =>
+  ({ round: r.round, batch: r.batch, promptSha256: r.promptSha256, proposalSha256: r.proposalSha256, checkReportSha256: reportSha256 });
 
-  // 1. Each input is readable, of its kind, and in the bundled context (R-S16, R-S23).
+/**
+ * C-S6. `checked` is [{reportBytes, pasteBytes}] (>= 1); `previousBytes` and `knownBytes` optional; `at` is the time of
+ * the act (ISO-8601 UTC, seconds, "Z"), supplied by the caller. Returns the SemanticDataDictionary value.
+ * Throws DomainError (exit 1: E-CTX-EXTERNAL, E-ACC-UNVALIDATED, E-ACC-MISMATCH, E-ACC-UNCOVERED, E-ACC-THING-ACT,
+ * E-ACC-RELATION, E-ACC-ABOUT, E-ACC-RANGE, E-ACC-UNCONFIRMED) or UsageError (exit 2: E-USAGE, E-IO). `checkRelations`
+ * (default true; not a CLI option) is R-S35's range check: the page passes false only for the intermediate steps of a
+ * save that folds several acts, each step's SDD being an input to the next and never written.
+ */
+export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, checked, previousBytes, knownBytes, terms, at, checkRelations = true }) {
+  if (!isStr(at) || !AT_FORMAT.test(at)) throw new TypeError('at must be YYYY-MM-DDTHH:MM:SSZ');
+  // R-S39 (revised 2026-12-12): malformed decisions, confirmation entries included, are E-USAGE before any other refusal.
+  const dec = readDecisions(decisionsBytes);
+  if (!Array.isArray(checked) || checked.length === 0) throw usage('accept needs at least one --checked <report> <paste> pair');
+  const hasPrevious = previousBytes !== undefined && previousBytes !== null;
+  const hasKnown = knownBytes !== undefined && knownBytes !== null;
+  if (hasKnown && !hasPrevious) throw usage('--known needs --previous');
+
+  // 1. Each input is readable, of its kind, and in its kind's bundled context (R-S16, R-S23).
   const skeleton = readJsonLd(skeletonBytes, 'skeleton');
   if (skeleton['@type'] !== 'Skeleton' || !Array.isArray(skeleton.slots)) throw usage('skeleton is not a Skeleton');
   const skeletonFormat = formatOf(skeleton, 'skeleton');
@@ -167,8 +242,9 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   }
   const inventoryFormat = formatOf(inventory, 'inventory');
   const reports = checked.map((c, i) => readReport(c.reportBytes, i));
-  const previous = previousBytes === undefined || previousBytes === null ? null : readPrevious(previousBytes);
-  const dec = readDecisions(decisionsBytes);
+  const previous = hasPrevious ? readPrevious(previousBytes) : null;
+  const known = hasKnown ? readPrevious(knownBytes) : previous;
+  const knownSha256 = hasKnown ? sha256Hex(toU8(knownBytes)) : hasPrevious ? sha256Hex(toU8(previousBytes)) : null;
 
   // 2. R-S18: every report validated; each paste is the one its report checked; each report checked this skeleton.
   const skeletonSha256 = sha256Hex(toU8(skeletonBytes));
@@ -197,9 +273,19 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
     throw refuse('E-ACC-MISMATCH', null, isStr(skeleton.source.contractId) ? skeleton.source.contractId : null, 'R-S34',
       'The skeleton was made from another contract than the inventory (contractId differs).');
   }
+  // R-S18 (v1.0, ruled 2026-12-12): a report checked against the known things of a previous SDD is accepted only with
+  // that SDD as the known SDD (--known, else --previous).
+  reports.forEach((r, i) => {
+    if (r.previousSddSha256 !== null && r.previousSddSha256 !== knownSha256) {
+      throw refuse('E-ACC-MISMATCH', null, r.previousSddSha256, 'R-S18',
+        `Check report ${i + 1} was made against the known things of the SDD ${r.previousSddSha256}, which is not the known SDD of this act.`);
+    }
+  });
   // R-S17 (prop-005 R5): nothing is carried across a change of input format.
-  if (previous && previous.source.format !== inventoryFormat) {
-    throw usage(`the previous SDD was made from another source format (${previous.source.format}); this input is ${inventoryFormat}`);
+  for (const [what, sdd] of [['previous', previous], ['known', known]]) {
+    if (sdd && sdd.source.format !== inventoryFormat) {
+      throw usage(`the ${what} SDD was made from another source format (${sdd.source.format}); this input is ${inventoryFormat}`);
+    }
   }
 
   // 3. R-S23: the remaining inputs belong together.
@@ -209,28 +295,41 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   const slots = buildSlots(inventory);
   if (JSON.stringify(slots) !== JSON.stringify(skeleton.slots)) throw usage('the skeleton slots are not those of this inventory');
   const slotByKey = new Map(slots.map((s) => [s.key, s]));
+  const typeKeys = new Set(slots.filter((s) => s.kind === 'type').map((s) => s.key));
 
-  // The reply each validated report checked, re-read from its paste; covering report per key = highest round
-  // (the first such pair in argument order on a tie).
-  const cover = new Map(); // key -> {mapping, report, reportSha256}
+  // The reply each validated report checked, re-read from its paste; covering report per key = highest round (the first
+  // such pair in argument order on a tie).
+  const cover = new Map(); // key -> {mapping, report, reportSha, reply, provenance}
+  const replies = new Map(); // report sha256 -> {thingById}
   reports.forEach((r, i) => {
     if (r.termListSha256 !== terms.termsSha256) throw usage(`check report ${i + 1} cites a different term list`);
+    const bad = () => usage(`paste ${i + 1} does not hold the reply its check report describes`);
     const answer = extractAnswer(fromUtf8(toU8(checked[i].pasteBytes)));
-    if (!isObj(answer) || answer.skeletonSha256 !== skeletonSha256 || answer.batch !== r.batch || !Array.isArray(answer.mappings)) {
-      throw usage(`paste ${i + 1} does not hold the reply its check report describes`);
+    if (!isObj(answer) || answer.skeletonSha256 !== skeletonSha256 || answer.batch !== r.batch ||
+        !Array.isArray(answer.mappings) || !Array.isArray(answer.things)) {
+      throw bad();
     }
+    const thingById = new Map();
+    for (const t of answer.things) {
+      if (!isObj(t) || !sameKeys(t, THING_FIELDS) || !isStr(t.id) || !isStr(t.class) || !isStr(t.label) ||
+          !Array.isArray(t.evidence) || t.evidence.length === 0 || !t.evidence.every(isStr) || !isStr(t.rationale)) {
+        throw bad();
+      }
+      if (!thingById.has(t.id)) thingById.set(t.id, t); // a repeated id is refused by C-S4; references name the first
+    }
+    const reportSha = sha256Hex(toU8(checked[i].reportBytes));
+    const reply = { thingById };
+    replies.set(reportSha, reply);
     const keys = new Set();
     for (const m of answer.mappings) {
       const slot = isObj(m) && isStr(m.key) ? slotByKey.get(m.key) : undefined;
       const fields = slot && FIELD_SETS[slot.kind];
-      if (!slot || keys.has(m.key) || Object.keys(m).length !== fields.length ||
-          !fields.every((f) => isStr(m[f]) || (f === 'iceClass' && m[f] === null))) {
-        throw usage(`paste ${i + 1} does not hold the reply its check report describes`);
-      }
+      const typed = fields && fields.every((f) => (f === 'iceClass' || f === 'about' || f === 'role' ? m[f] === null || isStr(m[f]) : isStr(m[f])));
+      if (!slot || keys.has(m.key) || !sameKeys(m, fields) || !typed) throw bad();
       keys.add(m.key);
       const prior = cover.get(m.key);
       if (!prior || r.round > prior.report.round) {
-        cover.set(m.key, { mapping: m, report: r, reportSha256: sha256Hex(toU8(checked[i].reportBytes)) });
+        cover.set(m.key, { mapping: m, report: r, reportSha, reply, provenance: provenanceOf(r, reportSha) });
       }
     }
   });
@@ -248,57 +347,120 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
     }
   }
 
+  // R-S18 (v1.0): under --known that is not --previous, every known thing a mapping accepted in this act names (as its
+  // `about`, or as a type's own referent) must be in --previous's things with --known's class and label.
+  if (hasKnown && knownSha256 !== sha256Hex(toU8(previousBytes))) {
+    const knownThings = new Map(known.things.map((t) => [t.key, t]));
+    const prevThings = new Map(previous.things.map((t) => [t.key, t]));
+    for (const key of [...decided.keys()].filter((k) => decided.get(k) === 'accept').sort(cmp)) {
+      const { mapping: p, reply } = cover.get(key);
+      const slot = slotByKey.get(key);
+      const named = slot.kind === 'type' ? (!reply.thingById.has(p.referent) ? p.referent : null)
+        : slot.kind === 'attribute' && namesThing(p.about) && !reply.thingById.has(p.about) ? p.about : null;
+      if (named === null || !knownThings.has(named)) continue;
+      const kt = knownThings.get(named);
+      const pt = prevThings.get(named);
+      if (!pt || pt.class !== kt.class || pt.label !== kt.label) {
+        throw refuse('E-ACC-MISMATCH', key, named, 'R-S18',
+          `${key} is accepted about the known thing ${named}, which the previous SDD does not hold with the class and label it had when the reply was checked.`);
+      }
+    }
+  }
+
   // 5. Build: decided keys from the covering report; undecided keys carried from the previous SDD if unchanged (R-S17).
-  // R-S17 (SDD-F72): a previous SDD made under another term list carries no mapping; its keys that are still slots
-  // and not decided here become open, and removed keys still move to `retired`.
-  // R-S17 (v0.7): the acceptances carried are exactly the rerun plan's `unchanged` (core/carry).
-  const carried = carriedMappings({ slots, inventory, previous, terms });
-  const mappings = [];
-  const open = [];
+  // R-S17 (SDD-F72): a previous SDD made under another term list carries no mapping or thing; its keys that are still
+  // slots and not decided here become open, and removed keys still move to `retired`. The acceptances carried are
+  // exactly the rerun plan's `unchanged` (core/carry), R8 and R-S40 included.
+  const carried = carryPrevious({ slots, inventory, previous, terms });
+  const acceptance = { decision: 'accepted', by: dec.by, at };
+  const rows = new Map(); // key -> {mapping, accepted, reply?, cover?}
   for (const slot of slots) {
     const { source, jiraType, valueKind } = sourceOf(slot, inventory);
     const decision = decided.get(slot.key);
     if (decision === 'accept') {
-      const { mapping: p, report: r, reportSha256 } = cover.get(slot.key);
+      const c = cover.get(slot.key);
+      const p = c.mapping;
       const m = { key: slot.key, kind: slot.kind, source };
       if (slot.kind === 'type') {
         m.recordClass = p.recordClass;
         m.referentClass = p.referentClass;
       } else if (slot.kind === 'attribute') {
-        const ne = [...new Set(dec.nullEquivalents[slot.key] || [])].sort(cmp);
+        m.about = p.about; // re-keyed by core/things
+        m.role = p.role;
+        m.relation = null; // R-S42: only the decisions' `relations` give one; never carried into a new acceptance
         m.iceClass = p.iceClass;
         m.datatype = inventoryFormat === NSC_FORMAT ? nscDatatype(valueKind) : VALUE_TABLE[jiraType]; // R-S28 / R-S9
-        m.nullEquivalents = ne;
+        m.nullEquivalents = [...new Set(dec.nullEquivalents[slot.key] || [])].sort(cmp);
       } else {
         m.relation = p.relation;
       }
       m.rationale = p.rationale;
-      m.provenance = { round: r.round, batch: r.batch, promptSha256: r.promptSha256, proposalSha256: r.proposalSha256, checkReportSha256: reportSha256 };
-      m.acceptance = { decision: 'accepted', by: dec.by, at };
-      mappings.push(m);
+      m.provenance = c.provenance;
+      m.acceptance = { ...acceptance };
+      rows.set(slot.key, { mapping: m, accepted: true, reply: p, cover: c });
       continue;
     }
-    if (decision === undefined && carried.has(slot.key)) {
-      mappings.push(carried.get(slot.key)); // carried byte-identical, with its own acceptance record
-      continue;
+    if (decision === undefined && carried.mappings.has(slot.key)) {
+      rows.set(slot.key, { mapping: carried.mappings.get(slot.key), accepted: false }); // byte-identical, its own acceptance
     }
-    open.push(slot.key);
   }
+
+  // R-S39: the things this act writes (E-ACC-THING-ACT); carried attributes a merge or split cannot re-point leave `rows`.
+  const built = constructThings({ slots, typeKeys, rows, carried, previous, replies, decisions: dec, acceptance, terms });
+
+  // R-S42: a relation only for an attribute accepted in this act whose final `about` names a thing other than its owning
+  // type's referent, and only a permitted object property other than sdd:NoRelation (E-ACC-RELATION).
+  const relationFailures = [];
+  for (const [key, relation] of Object.entries(dec.relations)) {
+    const row = rows.get(key);
+    const slot = slotByKey.get(key);
+    const term = terms.get(relation);
+    const ok = row && row.accepted && slot.kind === 'attribute' && namesThing(row.mapping.about) &&
+      row.mapping.about !== sourceOf(slot, inventory).source.owner &&
+      relation !== NO_RELATION && term && term.permitted && term.kind === 'object_property';
+    if (!ok) relationFailures.push(key);
+    else row.mapping.relation = relation;
+  }
+  if (relationFailures.length) {
+    const key = relationFailures.sort(cmp)[0];
+    throw refuse('E-ACC-RELATION', key, dec.relations[key], 'R-S42',
+      `A relation can be given only for an attribute accepted in this act about a thing other than its owning type's referent, as a permitted object property; ${key} has ${dec.relations[key]}.`);
+  }
+
+  const mappings = slots.filter((s) => rows.has(s.key)).map((s) => rows.get(s.key).mapping);
+  const open = slots.filter((s) => !rows.has(s.key)).map((s) => s.key).sort(cmp);
   // Previously accepted mappings whose key is no longer a slot move to `retired` with their last acceptance record.
   const retired = previous ? [...previous.retired, ...previous.mappings.filter((m) => !slotByKey.has(m.key))] : [];
   retired.sort((a, b) => cmp(a.key, b.key));
-  open.sort(cmp);
 
-  // R-S35 (v0.8.1): before anything is written, every relation of this SDD, accepted in this act or carried, holds
-  // against the referent classes this SDD gives the types it connects, whichever act or report each came from.
+  // R-S35 (v1.0): every `about` that names a thing names a thing of this SDD, and every type's key is the key of a thing
+  // whose class is its referentClass (E-ACC-ABOUT); then every relation holds (E-ACC-RANGE).
+  const thingByKey = new Map(built.things.map((t) => [t.key, t]));
+  const aboutFailures = mappings.filter((m) =>
+    (m.kind === 'attribute' && namesThing(m.about) && !thingByKey.has(m.about)) ||
+    (m.kind === 'type' && thingByKey.get(m.key)?.class !== m.referentClass)).map((m) => m.key).sort(cmp);
+  if (aboutFailures.length) {
+    const key = aboutFailures[0];
+    const m = rows.get(key).mapping;
+    throw refuse('E-ACC-ABOUT', key, m.kind === 'attribute' ? m.about : m.key, 'R-S35', m.kind === 'attribute'
+      ? `${key} is about ${m.about}, which is not a thing of the SDD this act would write. Decide it again.`
+      : `The referent thing of ${key} is not in the SDD this act would write with its referentClass. Decide it again.`);
+  }
   if (checkRelations) {
-    const failure = relationRangeFailure({ slots, inventory, mappings: new Map(mappings.map((m) => [m.key, m])), terms });
+    const failure = relationRangeFailure({ slots, inventory, mappings: new Map(mappings.map((m) => [m.key, m])), terms, things: thingByKey });
     if (failure) throw rangeRefusal(failure, terms);
+  }
+
+  // R-S38: a thing classed as information content written with this act's acceptance needs a confirmation.
+  if (built.unconfirmed.length) {
+    const key = built.unconfirmed[0];
+    throw refuse('E-ACC-UNCONFIRMED', key, thingByKey.get(key).class, 'R-S38',
+      `The thing ${key} is classed as information content; confirm that its evidence and rationale were assessed before accepting it.`);
   }
 
   const inventorySha256 = sha256Hex(toU8(inventoryBytes));
   const sdd = {
-    '@context': CONTEXT_IRI,
+    '@context': CONTEXT_IRI_SDD,
     '@type': 'SemanticDataDictionary',
     sddVersion: SDD_VERSION,
     source: inventoryFormat === NSC_FORMAT
@@ -324,12 +486,14 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
     environment: {
       termListSha256: terms.termsSha256,
       ontologyTemplateCommit: terms.ontologyTemplateCommit,
-      contextIri: CONTEXT_IRI,
+      contextIri: CONTEXT_IRI_SDD,
     },
     absenceKinds: [...ABSENCE_KINDS],
+    things: built.things,
     mappings,
     open,
     retired,
+    retiredThings: built.retiredThings,
   };
   // R-S33: the identity snapshot, one entry per entity of this inventory (mapped or not), sorted by key, last member.
   if (inventoryFormat === NSC_FORMAT) sdd.entities = entitySnapshot(inventory);

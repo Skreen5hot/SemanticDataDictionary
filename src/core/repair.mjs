@@ -82,8 +82,10 @@ export function buildRepairPrompt({ skeletonBytes, inventoryBytes, reportBytes, 
     termsSha256: terms.termsSha256,
     batch: prompt.batch,
     round,
+    previous: prompt.previous, // v1.0: kept unchanged with the KNOWN THINGS lines, so the reply's report binds alike (R-S22)
     errors: errorsBlock(report.errors),
     dataLines: prompt.dataLines,
+    knownLines: prompt.knownLines,
     catalogue: catalogueText(terms),
   });
   return { text, bytes: utf8(text), round, batch: prompt.batch };
