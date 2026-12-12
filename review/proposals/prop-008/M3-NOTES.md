@@ -378,3 +378,63 @@ and none was a product defect. After the runner fixes (`89d0cb2`): 429 pass, 0 f
    (V-S9, the shapes' comment), W-CS6-Δ35's re-accepted known thing, R-S13 naming proposal-v3.
 6. **Not done in M3** (M4 and M5): the page; the property suites V-S9 and V-S10 against the product; mutant builds;
    H-S1's network guard over the v1.0 CLI.
+
+## Builder (M3 corrections)
+
+An agent (Claude), at Aaron Damiano's direction, on the registrar's review of M3. Spec at `de7ad99` (each change carries
+a "2026-12-12, on the registrar's review of M3" note); the nine witness files from `p8-fix-gen` (`4677fbf`) merged.
+The builder did not read `harness/`, `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/` or
+`review/proposals/prop-008/aids/`, and did not edit `spec/` or `site/`.
+
+### 1. What changed, by rule
+
+- **R-S36 / R-S20, referent reservation** (`src/core/check.mjs`). A referent is reserved only when its type's `referent`
+  check passes; a failing `referent` reserves nothing, so only the wrong type has E-CHK-REFERENT, whichever comes first
+  (W-CS4-Δ42, W-CS4-Δ43). A mapping refused E-CHK-FIELDS never reaches the check, so reserves nothing; a reservation
+  stands when its `referentClass` then fails. Reading 1 of "Builder (M3)" is overruled by this.
+- **R-S17 / R-S40, retired history** (`src/core/accept.mjs`, `src/core/things.mjs`). `retired` = the previous SDD's
+  entries whose key is not a slot of the current skeleton, byte-identical, plus the mappings this act moves there;
+  `retiredThings` = the previous SDD's and those this act retires (R-S40 or a merge), less any whose key is a type
+  slot's. Both are written in every act, a term-list change included. A key so dropped from `retiredThings` is not
+  reserved for key assignment. Reading 16 is superseded (it kept every previous entry, which gave W-CS6-Δ64 a
+  `retired` of two).
+- **R-S39, key assignment with merge then split** (`src/core/things.mjs`). No change in behaviour: a split's candidate
+  key was already taken only by a thing of the act holding it after the merges and earlier splits, or one in
+  `retiredThings` (this act's merges included). A comment states the rule; W-CS6-Δ61 and Δ62 pin it.
+- **R-S18, refusal order.** No code change: the CLI already checked the known binding (E-ACC-MISMATCH) before the
+  source format of `--previous` and `--known` (E-USAGE), and that before E-ACC-UNCOVERED and the per-key known check
+  (W-CS6-Δ65, W-CS6-Δ66).
+- **R-S39 / R-S23, the confirmations detail** (`src/core/things.mjs` `confirmationsFault`, used by `readDecisions`). The
+  E-USAGE stderr `message` is R-S39's template for the first fault: `confirmations must be an array`, else for the first
+  faulty entry the members, `thing`, `by`, `at` faults in that order (W-CS6-Δ57, Δ58, Δ67). `isConfirmationEntry` is
+  replaced by it.
+- **R-S35 / R-S42, the thing-range message** (`src/core/accept.mjs` `relationRangeFailure`). For an attribute's relation
+  the range side (the thing) is judged first; the type is named only when the range side passes and the domain side
+  fails (W-CS6-Δ27 restated, W-CS6-Δ68). Reference and containment relations keep the domain side first.
+
+### 2. Tests
+
+- `src/test/witnesses.mjs`: W-CS4-Δ42 and Δ43 (prompt built and checked line by line against `full/prompt.txt` and
+  `full/prompt-server.txt`, pastes built as the text describes, errors compared whole including `message`, then each of
+  the five files byte for byte); W-CS6-Δ27 and Δ57/Δ58 with their exact messages and Δ57/Δ58's controls; Δ61–Δ64
+  checked field by field from the text and then against the issued SDDs (Δ63 also as a real chain, act 1's own output as
+  act 2's `--previous`, `acceptance.at` masked; Δ64 byte for byte, as it writes no acceptance); Δ65–Δ68.
+- Results on `p8-fix-build` after the merge: `witnesses` 239/239 (229 before; the nine new files compared byte for byte,
+  each matching its registry row's sha256); `schemas` PASS (149 witness files); `shacl.py` PASS (47 SDD witnesses, 1
+  expected not to conform). Page tests unchanged: `site.mjs` 25/54, `project-mode.mjs` 13/39.
+- The new `witnesses.mjs` run against the code at `de7ad99` (before these corrections): 234/239. It fails W-CS4-Δ42,
+  W-CS6-Δ27, Δ57/Δ58, Δ67 and Δ64; W-CS4-Δ43, W-CS6-Δ61–Δ63, Δ65, Δ66 and Δ68 already held there and are regression
+  pins for this code.
+
+### 3. Readings
+
+1. **R-S40's exception is applied to every retired thing**, the ones this act's merges retire included; none of those
+   can have a type slot's key (a referent always survives a merge, rule 1), so the filter has no effect there.
+2. **R-S39's detail covers `confirmations` only.** `readDecisions` still checks JSON, object and unknown members first,
+   then `confirmations`, then `by`, `decisions` and the other members; a file with an unknown member and a malformed
+   `confirmations` gets the unknown-member detail. No witness combines them.
+3. **The range-side-first order is for attribute relations only**, as R-S35 says ("for an attribute's relation").
+   `relationRangeFailure` is shared with `site/session.mjs`, so the page's message for such a failure changes with it;
+   `site/` itself is unchanged.
+4. Items 1–4 of "Open for the registrar" above are settled by the spec at `de7ad99` and pinned by W-CS6-Δ61/Δ62,
+   W-CS6-Δ65/Δ66, the restated W-CS6-Δ57/Δ58 with Δ67, and W-CS6-Δ27/Δ68.
