@@ -20,36 +20,61 @@ fs.rmSync(WORK, { recursive: true, force: true });
 fs.mkdirSync(DL, { recursive: true });
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${path.join(WORK, 'profile')}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-let ws, seq = 0;
+let ws, seq = 0, pageSession = null;
 const pending = new Map();
-const events = [];
+/** Every download the browser reports, in order: {guid, url, name, state, step}. */
+const downloads = [];
+let stepName = 'load';
 async function connect() {
-  for (let i = 0; i < 50; i++) {
-    try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
-      const page = list.find((t) => t.type === 'page');
-      if (page) { ws = new WebSocket(page.webSocketDebuggerUrl); break; }
-    } catch { /* not up yet */ }
-    await wait(200);
+  let version = null;
+  for (let i = 0; i < 100 && !version; i++) {
+    try { version = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); } catch { await wait(100); }
   }
+  ws = new WebSocket(version.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener('open', r));
   ws.addEventListener('message', (m) => {
     const d = JSON.parse(m.data);
-    if (d.id && pending.has(d.id)) { const { res, rej } = pending.get(d.id); pending.delete(d.id); d.error ? rej(new Error(JSON.stringify(d.error))) : res(d.result); }
-    else if (d.method) events.push(d);
+    if (d.id && pending.has(d.id)) { const { res, rej } = pending.get(d.id); pending.delete(d.id); d.error ? rej(new Error(JSON.stringify(d.error))) : res(d.result); return; }
+    if (d.method === 'Browser.downloadWillBegin') downloads.push({ guid: d.params.guid, url: d.params.url, name: d.params.suggestedFilename, state: 'begun', step: stepName });
+    if (d.method === 'Browser.downloadProgress') { const x = downloads.find((y) => y.guid === d.params.guid); if (x && d.params.state !== 'inProgress') x.state = d.params.state; }
   });
+  const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) })); });
+  const { targetInfos } = await send('Target.getTargets');
+  const page = targetInfos.find((x) => x.type === 'page');
+  pageSession = (await send('Target.attachToTarget', { targetId: page.targetId, flatten: true })).sessionId;
+  return send;
 }
-const cdp = (method, params = {}) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+let send;
+const cdp = (method, params = {}) => send(method, params, pageSession);
+const cdpBrowser = (method, params = {}) => send(method, params);
 async function ev(expr) {
   const r = await cdp('Runtime.evaluate', { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true });
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || JSON.stringify(r.exceptionDetails));
   return r.result.value;
 }
-async function setFile(selector, file) {
+/** Waits until `expr` (page code returning a value) is truthy: the page's own state, polled; fails after `ms`. */
+async function waitFor(expr, what, ms = 15000) {
+  const t0 = Date.now();
+  for (;;) {
+    const v = await ev(`${HELPERS} ${expr}`);
+    if (v) return v;
+    if (Date.now() - t0 > ms) throw new Error(`timed out waiting for ${what}`);
+    await wait(25);
+  }
+}
+/** Waits until every download the browser has reported is finished (completed or canceled). */
+async function downloadsSettled(ms = 15000) {
+  const t0 = Date.now();
+  while (downloads.some((d) => d.state === 'begun')) {
+    if (Date.now() - t0 > ms) throw new Error(`downloads not finished: ${JSON.stringify(downloads)}`);
+    await wait(25);
+  }
+}
+async function setFile(selector, file, ready, what) {
   const doc = await cdp('DOM.getDocument', { depth: -1 });
   const { nodeId } = await cdp('DOM.querySelector', { nodeId: doc.root.nodeId, selector });
   await cdp('DOM.setFileInputFiles', { nodeId, files: [file] });
-  await wait(300);
+  await waitFor(ready, what); // the page reads the file asynchronously (onOpenSchema, onOpenPrevious)
 }
 const HELPERS = `
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -63,44 +88,60 @@ const HELPERS = `
 const results = [];
 const check = (name, ok, why = '') => { results.push({ name, ok: Boolean(ok), why }); };
 const mask = (t) => t.replace(/"at": "[0-9TZ:-]+"/g, '"at": "MASK"');
-async function newDownload(before) {
-  for (let i = 0; i < 50; i++) {
-    const now = fs.readdirSync(DL).filter((f) => !before.includes(f) && !f.endsWith('.crdownload'));
-    if (now.length) return path.join(DL, now[0]);
-    await wait(100);
-  }
-  return null;
+const PAGE = 'file:///' + path.join(ROOT, 'dist', 'index.html').split(path.sep).join('/');
+/** The downloads each successful save made, by step: the run checks at the end that there are no others. */
+const saves = [];
+async function fresh(step) {
+  await downloadsSettled();
+  stepName = step;
+  await ev('window.__leaving = true;').catch(() => {});
+  await cdp('Page.navigate', { url: PAGE });
+  await waitFor("return !window.__leaving && document.readyState === 'complete' && Boolean(btn('Build prompt')) && Boolean(btn('Save SDD'));", 'the page to load');
 }
-async function fresh() {
-  await cdp('Page.navigate', { url: 'file:///' + path.join(ROOT, 'dist', 'index.html').split(path.sep).join('/') });
-  await wait(800);
-}
+/**
+ * Save SDD: waits for the page's own answer (its message naming the download, or the refusal notice), then for the
+ * downloads the browser reports for this click, all finished. Returns {refused, text, count}.
+ */
 async function save() {
-  const before = fs.readdirSync(DL);
+  await downloadsSettled();
+  const start = downloads.length;
+  const m0 = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="message"]'));`);
   await ev(`${HELPERS} click('Save SDD');`);
-  const f = await newDownload(before);
-  return f ? fs.readFileSync(f, 'utf8') : null;
+  const said = await waitFor(`const m = txt(document.querySelector('[data-testid="message"]'));
+    if (m !== ${JSON.stringify(m0)} && m && m.startsWith('Saved as a new download: ')) return m;
+    return document.querySelector('[data-testid="save-refusal"]') ? '(refused)' : null;`, 'the page to answer Save SDD');
+  if (said === '(refused)') return { refused: true, text: null, count: downloads.length - start };
+  const name = said.slice('Saved as a new download: '.length);
+  const t0 = Date.now();
+  while (downloads.length === start && Date.now() - t0 < 15000) await wait(25);
+  await downloadsSettled();
+  const mine = downloads.slice(start);
+  saves.push(...mine.map((d) => d.guid));
+  const d = mine[0];
+  const ok = mine.length === 1 && d.name === name && d.state === 'completed';
+  return { refused: false, text: ok ? fs.readFileSync(path.join(DL, d.guid), 'utf8') : null, count: mine.length, why: JSON.stringify(mine) };
 }
 async function relayMinimal(paste) {
-  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'minimal-organization.json'));
+  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'minimal-organization.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
   await ev(`${HELPERS} click('Build prompt');`);
-  await wait(200);
+  await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
   await ev(`${HELPERS} setVal(document.querySelector('textarea[aria-label="Paste reply"]'), ${JSON.stringify(fs.readFileSync(W(paste), 'utf8'))}); click('Check reply');`);
-  await wait(300);
+  await waitFor("return txt(document.querySelector('[data-testid=\"status\"]'));", 'the check status');
 }
 const typeName = (n) => ev(`${HELPERS} setVal(document.querySelector('input[aria-label="Your name"]'), ${JSON.stringify(n)});`);
 const acceptAll3 = () => ev(`${HELPERS} for (const k of ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center']) click('Accept', item(k));`);
 
 try {
-  await connect();
+  send = await connect();
   await cdp('Page.enable');
   await cdp('Runtime.enable');
   // A browser without folder access (as Firefox): the single-file page (CV-O4), whose controls the scenes use.
   await cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'delete Window.prototype.showDirectoryPicker; delete window.showDirectoryPicker;' });
-  await cdp('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DL }).catch(() => cdp('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: DL }));
+  // Each download is saved under its guid and reported by events, so every step counts its own downloads.
+  await cdpBrowser('Browser.setDownloadBehavior', { behavior: 'allowAndName', downloadPath: DL, eventsEnabled: true });
 
   // W-PRO8-N
-  await fresh();
+  await fresh('W-PRO8-N');
   await relayMinimal('minimal/proposal-things.txt');
   const n = await ev(`${HELPERS}
     const things = document.querySelector('[data-testid="things"]');
@@ -146,10 +187,10 @@ try {
   check('W-PRO8-Δ4 relation-note for 171, none for 178; the option selected is the relation held', note.a === 'bfo:BFO_0000171 (located in) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.' && !note.b && note.held === 'bfo:BFO_0000178', JSON.stringify(note));
   check('W-PRO8-N Accepted by Aaron Damiano x3', note.decisions.filter((d) => d === 'Accepted by Aaron Damiano').length === 3, JSON.stringify(note.decisions));
   const sddN = await save();
-  check('W-PRO8-N Save SDD -> minimal/sdd-things.jsonld except at', sddN && mask(sddN) === mask(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8')), sddN ? 'differs' : 'no download');
+  check('W-PRO8-N Save SDD -> one download, minimal/sdd-things.jsonld except at', sddN.text && mask(sddN.text) === mask(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8')), sddN.text ? 'differs' : sddN.why);
 
   // W-PRO8-Δ1
-  await fresh();
+  await fresh('W-PRO8-Δ1');
   await relayMinimal('minimal/proposal-thing-ice.txt');
   const d1 = await ev(`${HELPERS}
     const t2 = thing('t2');
@@ -157,9 +198,7 @@ try {
   check('W-PRO8-Δ1 one W-CHK-THING-ICE row on t2; the ICE note; Confirm assessed', d1.rows.length === 1 && d1.rows[0][1] && d1.rows[0][0] === "W-CHK-THING-ICE · t2 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it." && d1.note === 'Information content: assess its evidence and rationale, then confirm.' && d1.conf, JSON.stringify(d1));
   await typeName('Aaron Damiano');
   await acceptAll3();
-  const before1 = fs.readdirSync(DL);
-  await ev(`${HELPERS} click('Save SDD');`);
-  await wait(500);
+  const refused1 = await save();
   const r1 = await ev(`${HELPERS}
     const t2 = thing('t2');
     const rows = $$('[data-testid="problem-row"]', t2).map(txt);
@@ -168,16 +207,16 @@ try {
     let focused = null;
     if (link) { link.click(); focused = document.activeElement && (document.activeElement.closest('[data-testid="thing"]') || document.activeElement).getAttribute('data-thing'); }
     return { rows, refusal: txt(refusal), link: txt(link), focused };`);
-  check('W-PRO8-Δ1 refused save: nothing downloaded; E-ACC-UNCONFIRMED row on t2 with key th:at:Organization/Cost Center', fs.readdirSync(DL).length === before1.length && r1.rows.some((x) => x.startsWith('E-ACC-UNCONFIRMED · th:at:Organization/Cost Center ·')), JSON.stringify(r1));
+  check('W-PRO8-Δ1 refused save: nothing downloaded; E-ACC-UNCONFIRMED row on t2 with key th:at:Organization/Cost Center', refused1.refused && refused1.count === 0 && r1.rows.some((x) => x.startsWith('E-ACC-UNCONFIRMED · th:at:Organization/Cost Center ·')), JSON.stringify(r1));
   check('Reading: the refused-save notice for a thing key; Go to focuses the thing block', r1.refusal && r1.link === 'Go to th:at:Organization/Cost Center' && r1.focused === 't2', JSON.stringify(r1));
   await ev(`${HELPERS} click('Confirm assessed', thing('t2'));`);
   const c1 = await ev(`${HELPERS} return txt(thing('t2').querySelector('[data-testid="confirmation"]')) + '|' + Boolean(btn('Clear decision', thing('t2').querySelector('[data-testid="confirmation"]')));`);
   check('W-PRO8-Δ1 confirmation text with Clear decision', c1 === 'Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual. Clear decision|true' || c1.startsWith('Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual.'), c1);
   const sddD1 = await save();
-  check('W-PRO8-Δ1 Save SDD -> minimal/sdd-thing-ice.jsonld except at', sddD1 && mask(sddD1) === mask(fs.readFileSync(W('minimal/sdd-thing-ice.jsonld'), 'utf8')), sddD1 ? 'differs' : 'no download');
+  check('W-PRO8-Δ1 Save SDD -> one download, minimal/sdd-thing-ice.jsonld except at', sddD1.text && mask(sddD1.text) === mask(fs.readFileSync(W('minimal/sdd-thing-ice.jsonld'), 'utf8')), sddD1.text ? 'differs' : sddD1.why);
 
   // W-PRO8-Δ2
-  await fresh();
+  await fresh('W-PRO8-Δ2');
   await relayMinimal('minimal/proposal-things.txt');
   await typeName('Aaron Damiano');
   await acceptAll3();
@@ -199,15 +238,15 @@ try {
   check('W-PRO8-Δ2 dialog Merge t2 with: one radio (t1), Cancel', m0.role === 'dialog' && m0.name === 'Merge t2 with' && JSON.stringify(m0.radios) === JSON.stringify(['t1']) && m0.cancel, JSON.stringify(m0));
   check('W-PRO8-Δ2 merge-note in things with Clear decision; Cost Center under t1 with no chooser', m0.note && m0.note.startsWith('t2 and t1 will be saved as ot:Organization.') && m0.noteInThings && m0.noteClear && m0.ccUnderT1 && !m0.ccSelect, JSON.stringify(m0));
   const sddD2 = await save();
-  check('W-PRO8-Δ2 Save SDD -> minimal/sdd-merged-new.jsonld except at', sddD2 && mask(sddD2) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')), sddD2 ? 'differs' : 'no download');
+  check('W-PRO8-Δ2 Save SDD -> one download, minimal/sdd-merged-new.jsonld except at', sddD2.text && mask(sddD2.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')), sddD2.text ? 'differs' : sddD2.why);
 
   // W-PRO8-Δ3 (dialog only, then the save)
-  await fresh();
-  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json'));
+  await fresh('W-PRO8-Δ3');
+  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
   await ev(`${HELPERS} click('Build prompt');`);
-  await wait(300);
+  await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
   await ev(`${HELPERS} setVal(document.querySelector('textarea[aria-label="Paste reply"]'), ${JSON.stringify(fs.readFileSync(W('full/proposal-things.txt'), 'utf8'))}); click('Check reply');`);
-  await wait(500);
+  await waitFor("return txt(document.querySelector('[data-testid=\"status\"]'));", 'the check status');
   const s3 = await ev(`${HELPERS}
     click('Split…', thing('t11'));
     const d = document.querySelector('[data-testid="dialog-split"]');
@@ -226,28 +265,31 @@ try {
   await ev(`${HELPERS} click('Confirm assessed', thing('t9')); const b = $$('button').find((x) => /^Accept all \\d+ validated$/.test(x.textContent.trim())); window.__bulk = b.textContent.trim(); b.click(); const d = $$('[role="dialog"]').find((x) => btn('Confirm', x)); click('Confirm', d);`);
   const bulk = await ev(`return window.__bulk;`);
   const sddD3 = await save();
-  check('W-PRO8-Δ3 Accept all 52 validated; Save SDD -> full/sdd-split.jsonld except at', bulk === 'Accept all 52 validated' && sddD3 && mask(sddD3) === mask(fs.readFileSync(W('full/sdd-split.jsonld'), 'utf8')), `${bulk} ${sddD3 ? 'differs' : 'no download'}`);
+  check('W-PRO8-Δ3 Accept all 52 validated; Save SDD -> one download, full/sdd-split.jsonld except at', bulk === 'Accept all 52 validated' && sddD3.text && mask(sddD3.text) === mask(fs.readFileSync(W('full/sdd-split.jsonld'), 'utf8')), `${bulk} ${sddD3.text ? 'differs' : sddD3.why}`);
 
   // W-PRO6-Δ3 and W-PRO2-Δ4
-  await fresh();
-  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json'));
+  await fresh('W-PRO6-Δ3');
+  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
   const l = await ev(`${HELPERS}
     setVal(document.querySelector('input[aria-label="Lines per batch"]'), '39'); click('Build prompt');
     const a = $$('[data-testid="batch"]').map(txt);
     setVal(document.querySelector('input[aria-label="Lines per batch"]'), '0'); click('Build prompt');
     return { a, rows: $$('[data-testid="problem-row"]').map(txt), batches: $$('[data-testid="batch"]').length };`);
   check('W-PRO6-Δ3 39 -> Batch 1 of 2, Batch 2 of 2; 0 -> one E-USAGE row and no batch', l.a.length === 2 && l.a[0].includes('Batch 1 of 2') && l.a[1].includes('Batch 2 of 2') && l.rows.length === 1 && l.rows[0] === 'E-USAGE · — · — · — · — — --max-lines must be a positive integer' && l.batches === 0, JSON.stringify(l));
-  await fresh();
-  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'minimal-organization.json'));
-  await setFile('input[aria-label="Open previous SDD"]', W('superseded/v8/minimal/sdd.jsonld'));
+  await fresh('W-PRO2-Δ4');
+  await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'minimal-organization.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+  await setFile('input[aria-label="Open previous SDD"]', W('superseded/v8/minimal/sdd.jsonld'), "return $$('[data-testid=\"problem-row\"]').length > 0;", 'the refusal row');
   const p2 = await ev(`${HELPERS} return { rows: $$('[data-testid="problem-row"]').map(txt), accepted: $$('[data-testid="decision"]').some((d) => txt(d).startsWith('Accepted by')) };`);
   check('W-PRO2-Δ4 one E-USAGE row with R-S24\'s detail; nothing carried', p2.rows.length === 1 && p2.rows[0] === 'E-USAGE · — · — · — · — — the previous SDD has sddVersion 3; this release reads only sddVersion 4' && !p2.accepted, JSON.stringify(p2));
 
-  // W-PRO8-Δ9 (t3 unsaved) and the request log
-  await fresh();
+  // W-PRO8-Δ9 (t3 unsaved)
+  await fresh('W-PRO8-Δ9');
   await relayMinimal('minimal/proposal-unreferenced.txt');
   const u = await ev(`${HELPERS} return { heading: txt(document.querySelector('[data-testid="things-heading"]')), unsaved: $$('[data-testid="thing-unsaved"]').map((x) => x.closest('[data-testid="thing"]').dataset.thing), t3class: txt(thing('t3').querySelector('[data-testid="thing-class"]')), t3rows: $$('[data-testid="problem-row"]', thing('t3')).length };`);
   check('W-PRO8-Δ9 Things (3); thing-unsaved on t3 only; t3 class; one row', u.heading === 'Things (3)' && JSON.stringify(u.unsaved) === JSON.stringify(['t3']) && u.t3class === 'bfo:BFO_0000040 (material entity)' && u.t3rows === 1, JSON.stringify(u));
+  // Every download of the run is one that a successful Save SDD made and waited for: no other, none late.
+  await downloadsSettled();
+  check('downloads: exactly one per successful Save SDD, and no other', downloads.length === saves.length && downloads.every((d) => saves.includes(d.guid) && d.state === 'completed'), JSON.stringify(downloads));
 } catch (e) {
   check('driver', false, e.stack || String(e));
 } finally {
