@@ -48,25 +48,25 @@ real by SDD-operator W-JO1–W-JO4 under H-O1. Every file a chain names is in th
 
 **J-S1: first dictionary.** Chain example **W-JS1**: (1) C-S1 on the fixture → `minimal/inventory.jsonld` **`49ec1c87`**
 (W-CS1-N). (2) C-S2 → `minimal/skeleton.jsonld` **`f5fad34d`** (W-CS2-N). (3) C-S3 with the inventory → one batch,
-`minimal/prompt.txt` **`fdadaf05`**, round **1** (W-CS3-N). (4) *Relay:* the paste is `minimal/proposal-pasted.txt` **`029144be`**.
-(5) C-S4 on (skeleton, prompt, paste) → `minimal/check-report.jsonld` **`138c2378`**, `status: validated` (W-CS4-N).
-(6) C-S6 with decisions *accept ×3* by "Aaron Damiano" → `minimal/sdd.jsonld` **`8a510f09`** (`acceptance.at` masked)
+`minimal/prompt.txt` **`e6a50e31`**, round **1** (W-CS3-N). (4) *Relay:* the paste is `minimal/proposal-pasted.txt` **`20dba870`**.
+(5) C-S4 on (skeleton, prompt, paste) → `minimal/check-report.jsonld` **`627d6bac`**, `status: validated` (W-CS4-N).
+(6) C-S6 with decisions *accept ×3* by "Aaron Damiano" → `minimal/sdd.jsonld` **`6c80a427`** (`acceptance.at` masked)
 (W-CS6-N). **Whole-journey outcome:** an SDD whose 3 mappings each carry their source element, its item hash, and
 the prompt, proposal and report hashes of steps 3–5.
 
-**J-S2: repair.** Chain example **W-JS2**: steps (1)–(3) of W-JS1. (4) The paste is `minimal/bad-proposal.txt` **`34fc2c8d`**.
-(5) C-S4 → `minimal/bad-check-report.jsonld` **`656ade88`**: `rejected`, round 1, exactly E-CHK-MISSING
+**J-S2: repair.** Chain example **W-JS2**: steps (1)–(3) of W-JS1. (4) The paste is `minimal/bad-proposal.txt` **`dce55e39`**.
+(5) C-S4 → `minimal/bad-check-report.jsonld` **`3f5b96a2`**: `rejected`, round 1, exactly E-CHK-MISSING
 (`at:Organization/Cost Center`) then E-CHK-CATEGORY (`at:Organization/Name`), in R-S20 order (W-CS4-Δ1). (6) C-S5 on that report and
-its prompt → `minimal/repair-prompt.txt` **`b9b26c08`**, round **2**, the same 3 DATA lines plus an ERRORS block holding
+its prompt → `minimal/repair-prompt.txt` **`a159dd27`**, round **2**, the same 3 DATA lines plus an ERRORS block holding
 those 2 errors (W-CS5-N). (7) The relay returns the complete corrected set, `minimal/proposal-pasted.txt`. (8) C-S4 on
-(skeleton, repair prompt, paste) → `minimal/check-report-round2.jsonld` **`5957db3a`**, validated, round 2. (9) C-S6 →
-`minimal/sdd-round2.jsonld` **`5e59b2bf`**. Outcome: identical to W-JS1's SDD except, in every mapping's `provenance`,
+(skeleton, repair prompt, paste) → `minimal/check-report-round2.jsonld` **`54b8bfcf`**, validated, round 2. (9) C-S6 →
+`minimal/sdd-round2.jsonld` **`c937a1ac`**. Outcome: identical to W-JS1's SDD except, in every mapping's `provenance`,
 `round` (2), `promptSha256` and `checkReportSha256`. `proposalSha256` is the same (the same paste). The round-1
 failure leaves no trace in the mappings.
 
 **J-S3: schema changed.** Chain example **W-JS3**: (1) inputs: **`minimal/sdd.jsonld`** (W-JS1) and
 `minimal-organization-v2.json`, where Cost Center's description reads "Finance code". (2) C-S7 →
-`minimal/inventory-v2.jsonld` **`230a9019`** and `minimal/rerun-plan.jsonld` **`c5cd1890`**: unchanged
+`minimal/inventory-v2.jsonld` **`230a9019`** and `minimal/rerun-plan.jsonld` **`4f645c05`**: unchanged
 `["at:Organization/Name", "ot:Organization"]`, changed `["at:Organization/Cost Center"]`, added `[]`, removed `[]`
 (W-CS7-N). (3) C-S2 → `minimal/skeleton-v2.jsonld`. (4) The person forms `minimal/keys-rerun.json` from the plan's `changed` ∪
 `added` (sorted): `["at:Organization/Cost Center"]`. C-S3 with skeleton₂, inventory₂ and `--keys keys-rerun.json` →
@@ -221,7 +221,7 @@ no option names it.
 - **W-CS4-Δ11 (one factor: information referent):** `referentClass` = `cco:ont00000853` → `validated`, one warning W-CHK-ICE-REFERENT. *(v1.0: `referentClass` and t1's `class` `cco:ont00000853` → `validated`, exactly one warning, W-CHK-THING-ICE on `t1`, field `class`, R-S38.)*
 - **W-CS4-Δ12 (one factor: wrong batch):** the reply's `batch` = `"2/2"` against a `1/1` prompt → exactly one error, E-CHK-BATCH; no other check runs.
 - **W-CS4-Δ13 (one factor: field set):** Name's mapping carries `relation` instead of `iceClass` → exactly one error, E-CHK-FIELDS (`at:Organization/Name`), message `"at:Organization/Name must have exactly the fields key, iceClass, rationale."`; no field check runs for that mapping (R-S20). *(v1.0: an attribute's `relation` is a human-only field, W-CS4-Δ27; the one factor is now Name's mapping without `role` → exactly one error, E-CHK-FIELDS, message `"at:Organization/Name must have exactly the fields key, about, role, iceClass, rationale."`.)*
-- **W-CS4-Δ15 (one factor: the full fixture, baseline for Δ5):** (`full/skeleton.jsonld`, `full/prompt.txt` (71,027 bytes), `full/proposal-valid.txt`) → exit 0, → `full/check-report-valid.jsonld`: `validated`, no errors, exactly one warning W-CHK-ICE-REFERENT on `ot:Software` (`cco:ont00000853`). *(v1.0: the reply is `full/proposal-valid.txt` under rule T, things t1 to t10 for the ten types in skeleton order; exactly one warning, W-CHK-THING-ICE on `t9`, Software's thing; the prompt's size is stated at M2.)* Relations include `cco:ont00001798` *is supervised by* (domain and range Person) and `bfo:BFO_0000176` *continuant part of* (domain and range continuant) for both containment slots, and `bfo:BFO_0000084` *generically depends on* (domain *generically dependent continuant*) for Software→Hardware, so R-S8 is exercised on passing inputs.
+- **W-CS4-Δ15 (one factor: the full fixture, baseline for Δ5):** (`full/skeleton.jsonld`, `full/prompt.txt` (71,027 bytes), `full/proposal-valid.txt`) → exit 0, → `full/check-report-valid.jsonld`: `validated`, no errors, exactly one warning W-CHK-ICE-REFERENT on `ot:Software` (`cco:ont00000853`). *(v1.0: the reply is `full/proposal-valid.txt` under rule T, things t1 to t10 for the ten types in skeleton order; exactly one warning, W-CHK-THING-ICE on `t9`, Software's thing; the prompt's size, stated at M2: 75,832 bytes, as E-S3.)* Relations include `cco:ont00001798` *is supervised by* (domain and range Person) and `bfo:BFO_0000176` *continuant part of* (domain and range continuant) for both containment slots, and `bfo:BFO_0000084` *generically depends on* (domain *generically dependent continuant*) for Software→Hardware, so R-S8 is exercised on passing inputs.
 - **W-CS4-Δ16 (one factor: batch 2 of 2, unresolved range):** (full skeleton, `full/prompt-2-of-2.txt`, `full/proposal-batch2.txt`: the Δ15 mappings for batch 2's keys, `batch: "2/2"`) → `full/check-report-batch2.jsonld`: validated; warnings exactly W-CHK-RANGE-UNRESOLVED on `ct:ot:Hard Drive` (its container Server is mapped in batch 1), W-CHK-ICE-REFERENT on `ot:Software`, W-CHK-RANGE-UNRESOLVED on `at:Software/Installed On` (its target Hardware is in batch 1). *(v1.0: batch 2's things are t1 to t3 for Hard Drive, Software and Scan Event; warnings exactly W-CHK-THING-ICE on `t2`, then the two W-CHK-RANGE-UNRESOLVED, things being checked first, R-S20.)*
 - **W-CS4-Δ17 (one factor: both warnings):** the N proposal with Organization's `referentClass` = `cco:ont00000958` → validated; warnings exactly W-CHK-GENERIC then W-CHK-ICE-REFERENT on `ot:Organization` (R-S5). *(v1.0: with t1's `class` `cco:ont00000958` as well → warnings exactly W-CHK-GENERIC then W-CHK-THING-ICE on `t1`, field `class`, R-S5, R-S38.)*
 - **W-CS4-Δ18 (one factor: usage):** `sdd check minimal/skeleton.jsonld` (two arguments missing) → exit 2, `{"code": "E-USAGE"}`, nothing written (R-S23).
@@ -446,19 +446,19 @@ Full hashes of every file named here are in the §11 registry.
 | S-S1 | parse → skeleton, prompt, repair, accept | Inventory | `minimal/inventory.jsonld` (`49ec1c87`) | filled |
 | S-S2 | skeleton → prompt, check, repair, accept | Skeleton | `minimal/skeleton.jsonld` (`f5fad34d`) | filled |
 | S-S3 | terms → prompt, check | term list | `ontology/term-list.json`, `terms_sha256` `a9e01756` | filled |
-| S-S4 | check → repair | rejected CheckReport | `minimal/bad-check-report.jsonld` (`656ade88`) | filled |
-| S-S5 | check → accept | validated CheckReport | `minimal/check-report.jsonld` (`138c2378`) | filled |
-| S-S6 | rerun → the person (forms the `--keys` list) and accept (`--previous` merge, R-S17) | RerunPlan | `minimal/rerun-plan.jsonld` (`c5cd1890`) | filled |
-| S-S7 | accept → rerun; → consumers | SemanticDataDictionary | `minimal/sdd.jsonld` (`8a510f09`) | filled |
+| S-S4 | check → repair | rejected CheckReport | `minimal/bad-check-report.jsonld` (`3f5b96a2`) | filled |
+| S-S5 | check → accept | validated CheckReport | `minimal/check-report.jsonld` (`627d6bac`) | filled |
+| S-S6 | rerun → the person (forms the `--keys` list) and accept (`--previous` merge, R-S17) | RerunPlan | `minimal/rerun-plan.jsonld` (`4f645c05`) | filled |
+| S-S7 | accept → rerun; → consumers | SemanticDataDictionary | `minimal/sdd.jsonld` (`6c80a427`) | filled |
 | S-S8 | prompt → person, check | PromptSet | `minimal/prompt-set.jsonld` | filled |
 | S-S10 *(v1.0)* | accept → prompt (`--previous`, R-S41) | SemanticDataDictionary (version 4), its things | `minimal/sdd.jsonld` → the KNOWN THINGS line of `minimal/prompt-rerun.txt`, `{"key":"ot:Organization","class":"cco:ont00001180","label":"Organization"}` (W-CS3-Δ14; issued at M2) | specified |
 | S-S9 *(v0.8)* | vendored NSC validator → parse | ValidationReport (NSC-VAL §6.1) | `fixtures/nsc/teams.contract.json` → its report (`valid`, `levelReached` 2, `readiness` `ready`) → `nsc/inventory.jsonld` (`786f4efb`) | filled |
-| **S-O1** *(cross-document, mirrored in SDD-operator §8)* | SDD C-S3/C-S5 → copy control → clipboard | prompt bytes | `minimal/prompt.txt` → clipboard bytes with sha256 `fdadaf05` | filled |
-| **S-O2** | paste box → SDD C-S4 | pasted bytes | `minimal/proposal-pasted.txt` → C-S4 input with sha256 `029144be` | filled |
+| **S-O1** *(cross-document, mirrored in SDD-operator §8)* | SDD C-S3/C-S5 → copy control → clipboard | prompt bytes | `minimal/prompt.txt` → clipboard bytes with sha256 `e6a50e31` | filled |
+| **S-O2** | paste box → SDD C-S4 | pasted bytes | `minimal/proposal-pasted.txt` → C-S4 input with sha256 `20dba870` | filled |
 | **S-O3** | CV-O2 → SDD C-S6 | decisions | `{"by": "Aaron Damiano", "decisions": [{"key": "ot:Organization", "decision": "accept"}, {"key": "at:Organization/Name", "decision": "accept"}, {"key": "at:Organization/Cost Center", "decision": "accept"}], "nullEquivalents": {}}` | filled |
-| **S-O4** | SDD C-S4 → rows | CheckReport | `minimal/bad-check-report.jsonld` (`656ade88`) → the 2 rows of W-PRO5-N | filled |
+| **S-O4** | SDD C-S4 → rows | CheckReport | `minimal/bad-check-report.jsonld` (`3f5b96a2`) → the 2 rows of W-PRO5-N | filled |
 | **S-O5** | SDD C-S1 → summary line | Inventory | `minimal/inventory.jsonld` (`49ec1c87`) → `1 object type · 2 attributes · 0 references · 0 flags` | filled |
-| **S-O6** | SDD C-S6 → download | SemanticDataDictionary | `minimal/sdd.jsonld` (`8a510f09`) → downloaded bytes, equal except `acceptance.at` | filled |
+| **S-O6** | SDD C-S6 → download | SemanticDataDictionary | `minimal/sdd.jsonld` (`6c80a427`) → downloaded bytes, equal except `acceptance.at` | filled |
 
 ## SDD §7: Invariants & properties
 
@@ -560,6 +560,9 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/jira-assets/minimal-organization.json` | 1 | `3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869` | H-S1, SDD §11, W-CS1-N, W-CS1-Δ25, W-CS7-Δ6, W-JO1, W-PRJ-N, W-PRJ-Δ12, W-PRO1-Δ6, W-PRO1-Δ8, W-PRO1-Δ9, W-PRO1-Δ11, W-PRO8-N, W-PRO8-Δ7, W-PRO8-Δ9 |
 | `fixtures/jira-assets/synthetic-it-assets-externalids.json` | 1 | `b6692a952b16c198499c4268938636dcf80f01a8956b66b7b000351e1d59c750` | W-CS1-Δ5, W-CS7-Δ2 |
 | `fixtures/jira-assets/synthetic-it-assets-v2.json` | 7 | `a41188a0df5a440f08630b6ae7062f659945a31a9e9b9831f1ef1d4d7e553209` | W-CS7-Δ5 |
+| `fixtures/jira-assets/synthetic-it-assets-v3-purchase-cost.json` | 1.0 | `34d41484e99ad1c6ea7c43c12af118de33fdd9727aeb79f033b242c3d09f21b5` | SDD §11, W-CS7-Δ22 |
+| `fixtures/jira-assets/synthetic-it-assets-v4-purchase-removed.json` | 1.0 | `19add93f9be9536dc50bfb67f0fb5419024b728afcc6cf4ead9eeaf0b0887425` | SDD §11, W-CS6-Δ35, W-CS7-Δ24 |
+| `fixtures/jira-assets/synthetic-it-assets-v5-cost-removed.json` | 1.0 | `b95d5f0e1ce5e37675a9b366920566411f70ae7e8e23965809d9050038ddb404` | SDD §11, W-CS6-Δ36, W-CS7-Δ25 |
 | `fixtures/jira-assets/synthetic-it-assets.json` | 1 | `2794d08cdf3a87d72151d4c8dc84ac999291010bf04ccc5ca8d22ad736b4eded` | E-S1, E-S3, W-CS1-Δ6, W-CS1-Δ20, W-PRJ-Δ7, W-PRO1-Δ13, W-PRO1-Δ14, W-PRO8-Δ3 |
 | `fixtures/nsc/bad-extension.contract.json` | 8 | `3f4e5307eda80adcca76e8668dd562c1e3d0f567106d0ea3ffd30e8d14b73105` | W-CS1-Δ23 |
 | `fixtures/nsc/bad-sampling.contract.json` | 8 | `cf9b6d8ecb16834630e0693743c8b8ff1bf4cd224abec19d3a0247bcdf2829f9` | W-CS1-Δ24 |
@@ -576,6 +579,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/nsc/no-artifacts.contract.json` | 8 | `814e07a925c7797eef6f1dc52e0112b461db348b7585f3711e96c0020613b29a` | W-CS1-Δ18, W-PRO7-N |
 | `fixtures/nsc/no-digest.contract.json` | 8 | `4d7aaf3df8c9bcdc1a4c16bd1eaaff0aa9c344bd0d288f3ee42ffd22ade946b6` | W-CS1-Δ19 |
 | `fixtures/nsc/teams-identity-only.contract.json` | 8 | `52a9a3ad6663d6cdfda136b9f23196ddd6d4561ca1ec1c8c4116cdd51b1e9e11` | W-CS7-Δ12 |
+| `fixtures/nsc/teams-maintainer.contract.json` | 1.0 | `aa6e0beef221ec08c3eb93f10c7c4c3ebbe1d578a87805af6b627376573c00e4` | SDD §11, W-CS7-Δ23, W-JS6, W-PRO8-Δ8 |
 | `fixtures/nsc/teams-reordered.contract.json` | 8 | `31b4a067605f1d70401b6f6b641f5b2eb5edae603d218f6db8f8bc613e35467c` | W-CS7-Δ11 |
 | `fixtures/nsc/teams-v2-other-source-identity.contract.json` | 8 | `2237712360c9cd9c12c9c61fcbd869415228bca1f6269b069049b938d2e4533e` | W-CS7-Δ16 |
 | `fixtures/nsc/teams-v2-other-source.contract.json` | 8 | `791f4f728c117a6fbe0a32e6549460df337d2746e3b8779abfa7eed7dc26b272` | W-CS7-Δ8 |
@@ -589,84 +593,153 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/nsc/v041/jira-users-shared-user.contract.json` | 8 | `5a5f6784abba36b869f93bdcf0728bde09bd9b8e1e9ed1bdd2669d6d3e5279d7` | W-CS1-Δ33, W-CS7-Δ19 |
 | `fixtures/nsc/v041/jira-users.contract.json` | 8 | `cf7f04b084d6d0c2c1dfed7e018a694a1f8de2ff5d178367cdb99cb94100fe9b` | W-CS7-Δ20 |
 | `fixtures/nsc/v041/shared-user/jira-users.json` | 8 | `5252b219dd9c29c1de20d54db9f12c8a01e2f1277c5552432e42b29aeb5374a2` | SDD §11 |
-| `fixtures/witnesses/full/check-report-batch1-process.jsonld` | 8.1 | `f7b939c2cf300510039e8ec7d66d5b036524ec9ac5b69eead2dbbd8e93f75917` | W-CS6-Δ16 |
-| `fixtures/witnesses/full/check-report-batch2.jsonld` | 8 | `7ed442719e3d3984d652efbe7c2ba989f36d86e27e5b4e0f4e32884d431364b1` | W-CS4-Δ16, W-CS6-Δ16 |
-| `fixtures/witnesses/full/check-report-person-a.jsonld` | 8.1 | `152037f5607a7df47a46dd3efe02e0a00cca342194706ec3d4ba9a426965f130` | W-PRO1-Δ14 |
-| `fixtures/witnesses/full/check-report-person-b.jsonld` | 8.1 | `db7e2b87224255b3886593b87fc986de20f3c2d5c0185f75212599ab0acd25fb` | W-PRO1-Δ14 |
-| `fixtures/witnesses/full/check-report-range.jsonld` | 8 | `b3a3cd3560c65b4ef8af2f23239e9d68c1f2175989307059546f378db23fd28f` | W-CS4-Δ5 |
-| `fixtures/witnesses/full/check-report-server-ct.jsonld` | 8.1 | `c39200d9015eed4e0acada1f702b222ee85354b4fd1ae2f60b04b383c31fe828` | W-CS6-Δ18 |
-| `fixtures/witnesses/full/check-report-server-process.jsonld` | 8.1 | `bd07f78efa93f66a05470e44d2135990d13e1f39dfc3af1159ac59ea480df2b2` | W-CS6-Δ17 |
-| `fixtures/witnesses/full/check-report-valid.jsonld` | 8 | `5325cac7b6e0ca1d21acbc6143eeedb7d87f21c421b4f4a33747202f2b65f4b4` | W-CS4-Δ15 |
+| `fixtures/witnesses/full/check-report-agent.jsonld` | 1.0 | `0085ec77f2c1d0d88924a66997ea143620a265b3c8096ce8949b8b4275c07af1` | W-CS4-Δ32 |
+| `fixtures/witnesses/full/check-report-batch1-process.jsonld` | 1.0 | `7002e150096e834029824f39fe4247ca0b15632800c2c5e0b18eb6bb8086b743` | W-CS6-Δ16 |
+| `fixtures/witnesses/full/check-report-batch2.jsonld` | 1.0 | `f24297fbef4d1efdd1454f958e69adffcf21ee216be9a7dce388ae68585fb11a` | W-CS4-Δ16, W-CS6-Δ16 |
+| `fixtures/witnesses/full/check-report-person-a.jsonld` | 1.0 | `6e0b701610ff8cda4bed8b46be8f924ccaabb7c59dfc2784d5afb7658cf99f4f` | W-PRO1-Δ14 |
+| `fixtures/witnesses/full/check-report-person-b.jsonld` | 1.0 | `12a7cd94fddfc86c74233bc892bb555348a333af7f5f03720ed074d603189e90` | W-PRO1-Δ14 |
+| `fixtures/witnesses/full/check-report-range.jsonld` | 1.0 | `56a40306768a96edd7a6b5cb3dfb4574ef3103da296f4fcd7ba46e7252d5eefa` | W-CS4-Δ5 |
+| `fixtures/witnesses/full/check-report-server-ct.jsonld` | 1.0 | `8d7ad88049b943b8bbc6eb30d655975379e0c772e4f681e5fb2306692e2d6db8` | W-CS6-Δ18 |
+| `fixtures/witnesses/full/check-report-server-known.jsonld` | 1.0 | `518ee065632868eb66aad926e536966133290f760f997950607a6da9a5916927` | W-CS4-Δ35 |
+| `fixtures/witnesses/full/check-report-server-process.jsonld` | 1.0 | `b63f4b2804a75842f91e03ee7ad7ef7c6916e57466efc2a51b0101e1cf6d88b8` | W-CS6-Δ17 |
+| `fixtures/witnesses/full/check-report-status-v5.jsonld` | 1.0 | `4f34f75890c56041300306edacb691cd7d0fd0533aab2538d81fed297abd4e8c` | W-CS6-Δ36 |
+| `fixtures/witnesses/full/check-report-status.jsonld` | 1.0 | `b58b55b40435cc02646d4870fe5d90f58dcd4aa6f80ebf11529d12449dee6796` | W-CS6-Δ35 |
+| `fixtures/witnesses/full/check-report-things.jsonld` | 1.0 | `1328d80e84dfe35304d526fcd5d0e03e827995cdfb057bead0d7c41675e6eb74` | W-CS4-Δ38 |
+| `fixtures/witnesses/full/check-report-valid.jsonld` | 1.0 | `6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc` | W-CS4-Δ15 |
 | `fixtures/witnesses/full/inventory-externalids.jsonld` | 8 | `301af13919f9923c8e4e4aa55683a8d1ea08db598c480d13df3fac9dedf0cf76` | W-CS7-Δ2 |
 | `fixtures/witnesses/full/inventory-v2.jsonld` | 8 | `e2d21f2518d9ce9d92e4e6c36b1d8096c282929f4441f72cd3dc1f3b6f4e5ada` | W-CS7-Δ5 |
+| `fixtures/witnesses/full/inventory-v4.jsonld` | 1.0 | `904f0120441102cef0aaca72c4c454554b984e11aef3e492af7550e661d62de5` | W-CS6-Δ35, W-CS7-Δ24 |
+| `fixtures/witnesses/full/inventory-v5.jsonld` | 1.0 | `ab179b286a0ac391696fcafd2b2ea3e45dc18053273f8ab1ade1361125b7d129` | W-CS6-Δ36, W-CS7-Δ25 |
 | `fixtures/witnesses/full/inventory.jsonld` | 8 | `bf299f40fad25fd88301b2218a74f31fd9ecb28818455e764c0a047478a51031` | R-S19, W-CS1-Δ6, W-CS1-Δ20, W-CS6-Δ16 |
-| `fixtures/witnesses/full/prompt-1-of-2.txt` | 8 | `2b2a6c0f91f86cbe359b7584d64452a26ffc7be28160e6de16a408e0c8867366` | W-CS3-Δ2, W-CS6-Δ16, W-PRO6-Δ1 |
-| `fixtures/witnesses/full/prompt-2-of-2.txt` | 8 | `d03c81d455493bd1537599f4a4f3bdef0219015baf3270c35fb5efcac91737ef` | W-CS3-Δ2, W-CS4-Δ16, W-PRO6-Δ1 |
-| `fixtures/witnesses/full/prompt-person.txt` | 8.1 | `4884892d5405f36c35e262b0180f185ac37115aa3f05a08c9cdb67d67b038cd5` | W-PRO1-Δ14 |
-| `fixtures/witnesses/full/prompt-server-ct.txt` | 8.1 | `3d2fc1b511c0012d8bf4ea667257b441d8beac743fc82e3a4a05b5bdfb97e4f5` | W-CS6-Δ18, W-PRO1-Δ13 |
-| `fixtures/witnesses/full/prompt-server.txt` | 8.1 | `6aa46c1f5dafa5dd9f1beca58eb5b362059b06ba42805afe0e8625d78a0325cc` | W-CS4-Δ35, W-CS6-Δ17 |
-| `fixtures/witnesses/full/prompt.txt` | 8 | `b7fdaab2f2f0b34156236388b4b246b6b7d77a20707c048bbb483ec544d58f0e` | W-CS4-Δ5, W-CS4-Δ15, W-CS4-Δ26, W-CS4-Δ32, W-CS4-Δ38 |
-| `fixtures/witnesses/full/proposal-batch1-process.txt` | 8.1 | `c3e800f6598db795875d79dbfbd88fb3b5b453a70eb8a6c18dbf7112d8923c8e` | W-CS6-Δ16, W-PRJ-Δ7 |
-| `fixtures/witnesses/full/proposal-batch2.txt` | 8 | `ab1b6d536ff1ff59adc98114518de5820cfee2612210d199ff5ca5273bb989c9` | W-CS4-Δ16, W-CS6-Δ16, W-PRJ-Δ7 |
-| `fixtures/witnesses/full/proposal-person-a.txt` | 8.1 | `44d5d457b23815876398431736451dc32542bcfdbad50d11318bace738048753` | W-PRO1-Δ14 |
-| `fixtures/witnesses/full/proposal-person-b.txt` | 8.1 | `6105f53f42dfd546296ea92ce5404f1d30e2a1518363e5623efe6f0079192542` | W-PRO1-Δ14, W-PRO1-Δ15 |
-| `fixtures/witnesses/full/proposal-range.txt` | 8 | `995c763c08dcb7dd63da643d28cbe94a413fda762137c1da7e1698ad474ce5ee` | W-CS4-Δ5 |
-| `fixtures/witnesses/full/proposal-server-ct.txt` | 8.1 | `2c50ce9c25c099e8c73199a43aa844d79dce0eff3aba2d401c29103f23d0cf07` | W-CS6-Δ18, W-PRO1-Δ13 |
-| `fixtures/witnesses/full/proposal-server-process.txt` | 8.1 | `88c07541d9dc51e47e194b91a29370fa1711ae86484a49934981e3c9b883b7a0` | W-CS6-Δ17 |
-| `fixtures/witnesses/full/proposal-valid.txt` | 8 | `3c151d36038a3481dd13cb6102bb69170b490524dafbc7b4b977a641c5a5c55a` | W-CS4-Δ15, W-CS4-Δ26, W-CS4-Δ32, W-CS4-Δ33, W-CS4-Δ38, W-CS6-Δ16, W-CS6-Δ17, W-CS6-Δ35 |
-| `fixtures/witnesses/full/rerun-plan-switch.jsonld` | 8 | `28279e7e7c7f3031742e7a99865a592a894f342eb30d220f2b5c1eb2a1e77a48` | W-CS7-Δ2 |
-| `fixtures/witnesses/full/rerun-plan-type-changed.jsonld` | 8 | `99c4c238aad7e7d0a610bebb98da1d14296f988a1632b9c1772d97ca0d81dde7` | W-CS7-Δ5 |
-| `fixtures/witnesses/full/sdd-person-two-replies.jsonld` | 8.1 | `1e500b878ccd9413c681eef8ef166fca78d7d5ce754a5dfb53c07dbbd4826e38` | W-PRO1-Δ14 |
-| `fixtures/witnesses/full/sdd-server-reconsidered.jsonld` | 8.1 | `7f09257b1f432d1169e2cba83337ca62e1dfebc0bc8b52bf9cc88bbd833d16de` | W-CS6-Δ18, W-PRO1-Δ13 |
-| `fixtures/witnesses/full/sdd.jsonld` | 8 | `4c2db5d7a4b7a230ce372f37cf11ce1203f8023b47c39bd2d3610b03a0e2f330` | W-CS4-Δ35, W-CS6-Δ17, W-CS6-Δ18, W-CS7-Δ2, W-CS7-Δ5, W-PRO1-Δ13, W-PRO1-Δ14, W-PRO1-Δ15 |
+| `fixtures/witnesses/full/prompt-1-of-2.txt` | 1.0 | `30dbe5ab47c78ef899d8eff6e9363758a68c77c96498d82809e06e4c9f775b18` | W-CS3-Δ2, W-CS6-Δ16, W-PRO6-Δ1 |
+| `fixtures/witnesses/full/prompt-2-of-2.txt` | 1.0 | `2eaf2fb0ac4b8e1653dbbaaa43a28ab9d8af07d2d68bcf20a04be63c186a3959` | W-CS3-Δ2, W-CS4-Δ16, W-PRO6-Δ1 |
+| `fixtures/witnesses/full/prompt-lines-1-of-2.txt` | 1.0 | `30dbe5ab47c78ef899d8eff6e9363758a68c77c96498d82809e06e4c9f775b18` | W-CS3-Δ11, W-PRO6-Δ3 |
+| `fixtures/witnesses/full/prompt-lines-2-of-2.txt` | 1.0 | `2eaf2fb0ac4b8e1653dbbaaa43a28ab9d8af07d2d68bcf20a04be63c186a3959` | W-CS3-Δ11, W-PRO6-Δ3 |
+| `fixtures/witnesses/full/prompt-person.txt` | 1.0 | `d70a082711375c28ae2c18e1227946fead60b136868d0afc11298f0431ee1e44` | W-PRO1-Δ14 |
+| `fixtures/witnesses/full/prompt-server-ct.txt` | 1.0 | `4f2d89e9ce0ed5607e9810f0c59187410be00eebf746d9aeda9269085abfd3b7` | W-CS6-Δ18, W-PRO1-Δ13 |
+| `fixtures/witnesses/full/prompt-server.txt` | 1.0 | `7427341f82c0abf92018ecccc6023f72d15e8f13bf98c25ec3b85b501ec0bafb` | W-CS4-Δ35, W-CS6-Δ17 |
+| `fixtures/witnesses/full/prompt-set-lines.jsonld` | 1.0 | `665ebe2f5e0c394aab083bba07ab2c1d7327d5c668a632ab5d733d29e79700cf` | W-CS3-Δ11 |
+| `fixtures/witnesses/full/prompt-status-v5.txt` | 1.0 | `e6935558f5aaec99dfdf10949f61dea913de64dca670f0dcd54bc3f4a040c941` | W-CS6-Δ36 |
+| `fixtures/witnesses/full/prompt-status.txt` | 1.0 | `7b1b6ca9abe17c5ddfb82d5aa5851b9d01515aada93a6585f5245eb588b9e417` | W-CS6-Δ35 |
+| `fixtures/witnesses/full/prompt.txt` | 1.0 | `763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30` | W-CS4-Δ5, W-CS4-Δ15, W-CS4-Δ26, W-CS4-Δ32, W-CS4-Δ38 |
+| `fixtures/witnesses/full/proposal-agent.txt` | 1.0 | `8730778e1ea483f9ca7eed62e099dcce5e1a903bdf88643badf3f682b8a3dc4a` | W-CS4-Δ32 |
+| `fixtures/witnesses/full/proposal-batch1-process.txt` | 1.0 | `418f4363ad9032f762cbff6545c5098511029b4cd261dd733e423af2a2ad5968` | W-CS6-Δ16, W-PRJ-Δ7 |
+| `fixtures/witnesses/full/proposal-batch2.txt` | 1.0 | `ab00b2b6907510829d49b8253e5f5291c83ed56dcb20203309413f904f23f62e` | W-CS4-Δ16, W-CS6-Δ16, W-PRJ-Δ7 |
+| `fixtures/witnesses/full/proposal-person-a.txt` | 1.0 | `607eacddc748e7a3f81bb3ae4e383ec3a95ad0f4dff406b681bf427445350cff` | W-PRO1-Δ14 |
+| `fixtures/witnesses/full/proposal-person-b.txt` | 1.0 | `39a4222312779c38f95f3368f0c194f3c92b1b45d51651898f824a9d6b8b93b6` | W-PRO1-Δ14, W-PRO1-Δ15 |
+| `fixtures/witnesses/full/proposal-range.txt` | 1.0 | `7eca33ea1f6a41c9306568d72b7d2cfe9c3b8851ef45d5638a36d93e34fb2e56` | W-CS4-Δ5 |
+| `fixtures/witnesses/full/proposal-server-ct.txt` | 1.0 | `8d92fccccffac50a3f9cd010d7be4dd191cdd83274e28742912e94b69fd90326` | W-CS6-Δ18, W-PRO1-Δ13 |
+| `fixtures/witnesses/full/proposal-server-known.txt` | 1.0 | `cfc50b608483d51ee5df8b9e93de9d20bc1c3118eca2e87b20bead038d34cdc6` | W-CS4-Δ35 |
+| `fixtures/witnesses/full/proposal-server-process.txt` | 1.0 | `843c5a5136a41a6aed5aafa57ccbe8d8ac23f4cd6b43ca66c088a1d6d8345514` | W-CS6-Δ17 |
+| `fixtures/witnesses/full/proposal-shared-referent.txt` | 1.0 | `276bd6f9585e5d6f854a1537831af4817f3c73c5164bbe54a916fc713d1d9270` | W-CS4-Δ26 |
+| `fixtures/witnesses/full/proposal-status-v5.txt` | 1.0 | `df2c3a2ae8a153320710127dc61f858a76bd397258e673edb9e37c5b04e7ae83` |  |
+| `fixtures/witnesses/full/proposal-status.txt` | 1.0 | `55629e4ec1feab2cf74cf031eaaf28b10f26a2250f8bad7993283a11d2125b95` | W-CS6-Δ35, W-CS6-Δ36 |
+| `fixtures/witnesses/full/proposal-things.txt` | 1.0 | `c76301c8dd9dff4ee16c15388c86f8814bc477d9d32ffa6eaf0c8d01e57b826c` | W-CS4-Δ38, W-PRO8-Δ3 |
+| `fixtures/witnesses/full/proposal-valid.txt` | 1.0 | `faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b` | W-CS4-Δ15, W-CS4-Δ26, W-CS4-Δ32, W-CS4-Δ33, W-CS4-Δ38, W-CS6-Δ16, W-CS6-Δ17, W-CS6-Δ35 |
+| `fixtures/witnesses/full/rerun-plan-cost-removed.jsonld` | 1.0 | `d68fcab07f27f84149ed41632e57f0bb696cb2bf8b9ca1c39c4cc36e29bb5630` | W-CS7-Δ25 |
+| `fixtures/witnesses/full/rerun-plan-purchase-cost.jsonld` | 1.0 | `9880b46eec44b12163eb0cbcae8eaf3c6a801bb4d94fabeaad1421d8abe96992` | W-CS7-Δ22 |
+| `fixtures/witnesses/full/rerun-plan-purchase-removed.jsonld` | 1.0 | `56044037d3e190e5959ee260b33532fefc1b8a3732d5cc47da55984fd404c572` | W-CS7-Δ24 |
+| `fixtures/witnesses/full/rerun-plan-switch.jsonld` | 1.0 | `db540a04e3a81404f79acf3a60b814b5e2c52bcfbebf1636a62157f98d249c43` | W-CS7-Δ2 |
+| `fixtures/witnesses/full/rerun-plan-type-changed.jsonld` | 1.0 | `c8fc021ec610b1c1404b2e5868a5d40f18d406efeb1d79068d7e6e1c3af6de92` | W-CS7-Δ5 |
+| `fixtures/witnesses/full/sdd-agent.jsonld` | 1.0 | `54092036b3ab4c47ec561f6099fca689c41ecbe9bf5694a430a15ca2f8284b18` | W-CS6-Δ28 |
+| `fixtures/witnesses/full/sdd-merged-tie.jsonld` | 1.0 | `f03988a2ece475f5ea6234bb2f0f710ae83dbdeb6081e48f1d0cd27fcaac1f29` | W-CS6-Δ48 |
+| `fixtures/witnesses/full/sdd-person-two-replies.jsonld` | 1.0 | `434bcdce3a6685153f5649b18eac7e3c7e8e62057bd4457925c4ece62ef4980c` | W-PRO1-Δ14 |
+| `fixtures/witnesses/full/sdd-purchase-kept.jsonld` | 1.0 | `99886a98d8a20208832a628dd168196d99c1a11527bdd2da50d69b83dc4264ec` | W-CS6-Δ36 |
+| `fixtures/witnesses/full/sdd-purchase-retired.jsonld` | 1.0 | `958d6bc6707ca743e51848dac96b4705aba63c01cf9179a8f45e99a017db8415` | W-CS6-Δ35 |
+| `fixtures/witnesses/full/sdd-server-reconsidered.jsonld` | 1.0 | `5b32872f284f75fa5b0d4749f064127ac70ced9ee9f53cfcb84b6d56993e347b` | W-CS6-Δ18, W-PRO1-Δ13 |
+| `fixtures/witnesses/full/sdd-split-carried.jsonld` | 1.0 | `d5330bae94976da0d03988398bd0b2a5ddd8ed48d632d6f525176cfdcb4c409d` | W-CS6-Δ50 |
+| `fixtures/witnesses/full/sdd-split-ice.jsonld` | 1.0 | `83d277bfaf94a310215aadd814b7cfdd9aee42e3488da46a4b670e070fb7d515` | W-CS6-Δ53 |
+| `fixtures/witnesses/full/sdd-split-suffix.jsonld` | 1.0 | `399838ec7f14ff5fd59d83e4c7fb36497565bf2334b4182cf3a9d0db9922381e` | W-CS6-Δ32 |
+| `fixtures/witnesses/full/sdd-split.jsonld` | 1.0 | `27103ec7c33c4f51c6447f83fa687c9a97b1b45f39d96a156237a624eb7b59ce` | SDD §11, W-CS6-Δ31, W-CS6-Δ48, W-CS6-Δ49, W-PRO8-Δ3 |
+| `fixtures/witnesses/full/sdd-things.jsonld` | 1.0 | `3535e2fe9437b6382cdbd0b5d13e86c848d9a08725191b8832c395884c8dd931` | W-CS6-Δ30, W-CS6-Δ35, W-CS6-Δ50, W-CS7-Δ22, W-CS7-Δ24, W-CS7-Δ25 |
+| `fixtures/witnesses/full/sdd.jsonld` | 1.0 | `0e81e7a6d839cd2d0f043277a8b78ab197f18edac7feede62f70a07451ac1147` | W-CS4-Δ35, W-CS6-Δ17, W-CS6-Δ18, W-CS7-Δ2, W-CS7-Δ5, W-PRO1-Δ13, W-PRO1-Δ14, W-PRO1-Δ15 |
+| `fixtures/witnesses/full/skeleton-v4.jsonld` | 1.0 | `b68a031e9c521cc717df9fea2601460ccb7543accf74051c716e23598c2bc58c` | W-CS6-Δ35 |
+| `fixtures/witnesses/full/skeleton-v5.jsonld` | 1.0 | `9c9a1739aadffc0531b2e33760577585672ca2138b129924b780c06b73fc61e6` | W-CS6-Δ36 |
 | `fixtures/witnesses/full/skeleton.jsonld` | 8 | `29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1` | W-CS1-Δ6, W-CS4-Δ5, W-CS4-Δ15, W-CS6-Δ16 |
+| `fixtures/witnesses/hostile/check-report-things.jsonld` | 1.0 | `d20d17178e20560cb0b9bcb0504e9dc857b1ba4681621f4fe26d1598758ab0eb` | W-CS3-Δ18 |
 | `fixtures/witnesses/hostile/inventory.jsonld` | 8 | `fdf754d29005ffbf22b9ef21d6e851f94fd464a0b8ee2004bc907e91a6259530` | W-CS3-Δ6, W-CS3-Δ18 |
 | `fixtures/witnesses/hostile/placeholders-inventory.jsonld` | 8 | `065424b25d8712c06861bcb641a14dc81e15a1a05396bd5e6f8accf70a1ca7f0` | W-CS3-Δ7 |
-| `fixtures/witnesses/hostile/placeholders-prompt.txt` | 8 | `77fb5a902808a5111351b564979c37e52bd8ceedb618201ae4420ae7f3c8afe6` | W-CS3-Δ7 |
+| `fixtures/witnesses/hostile/placeholders-prompt.txt` | 1.0 | `d3b983f9d2d248b1576a432be2277126ecc048b09688b36a621be9a2fb8bd3bb` | W-CS3-Δ7 |
 | `fixtures/witnesses/hostile/placeholders-skeleton.jsonld` | 8 | `b6eef27e92072c56b653d93bbd2d9d9fdf5a6112b5a99d5c80bc4fc66a4f6149` | W-CS3-Δ7 |
-| `fixtures/witnesses/hostile/prompt.txt` | 8 | `17caad6c0bf1ba5bd1fd9e922c0bb9ce6c72ba170e465b09ad099eae75f11a86` | W-CS3-Δ6, W-CS3-Δ18, W-PRO6-Δ2 |
+| `fixtures/witnesses/hostile/prompt-known.txt` | 1.0 | `a7b6822340faa257482df92ff09225a57b04778caed6479503ed506c6d8f8574` | W-CS3-Δ18 |
+| `fixtures/witnesses/hostile/prompt.txt` | 1.0 | `d8b1ee3b0dfc4146c7a0830e01dabe431c21f98ca8d01551f277ea3128d3a560` | W-CS3-Δ6, W-CS3-Δ18, W-PRO6-Δ2 |
+| `fixtures/witnesses/hostile/proposal-things.txt` | 1.0 | `a228e8ba7d3270b58032d930d50dab254c6a6550f163752a5237fdb1b49a62a6` | W-CS3-Δ18 |
+| `fixtures/witnesses/hostile/sdd-things.jsonld` | 1.0 | `df9fef814c05f1b657580fbd5d7f9879dbdb634d91fa09ba6411f7b7953ad07f` | W-CS3-Δ18 |
 | `fixtures/witnesses/hostile/skeleton.jsonld` | 8 | `4a99f26f3980d4e89091f48e357c2fa9ef2626457e77ff2644ea3cc9766d664d` | W-CS3-Δ6, W-CS3-Δ18 |
-| `fixtures/witnesses/minimal/bad-check-report.jsonld` | 8 | `656ade88e2232f2b3f74ef095491a79ff6cdfdb05cbb601ecab72b6f3baaf440` | S-O4, S-S4, W-CS4-Δ1, W-CS5-N, W-JS2 |
-| `fixtures/witnesses/minimal/bad-proposal.txt` | 8 | `34fc2c8d2078b7ea9c693ac0be9edf85ebc944b34c58960f7006c274424252fd` | W-CS4-Δ1, W-JO2, W-JS2, W-PRO3-N |
-| `fixtures/witnesses/minimal/check-report-name.jsonld` | 8.1 | `423042acd8b964d4c2d4cd217b80ad72743233ccf810a94e6fa290efd7402750` | W-CS6-Δ20 |
-| `fixtures/witnesses/minimal/check-report-null.jsonld` | 8 | `9ba6945b1cf36c92e44f2930c29d750bcc596f180fe104568dab77fa02898537` | W-CS4-Δ19 |
-| `fixtures/witnesses/minimal/check-report-open.jsonld` | 8 | `e62336a11f53dedc2052f7be66c66edde2a93c4fc4d68983cc28117d8fb32957` | W-JS4 |
-| `fixtures/witnesses/minimal/check-report-rerun.jsonld` | 8 | `89b3e4f65ea8dc2be220c9b23be468ae1bfc7552b64ba79e468328539b9d3256` | W-JS3 |
-| `fixtures/witnesses/minimal/check-report-round2.jsonld` | 8 | `5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8` | W-CS6-Δ9, W-JS2 |
-| `fixtures/witnesses/minimal/check-report.jsonld` | 8 | `138c2378d9c67f2b86d49fd922af9b2682fdf3e5464ab37e29a3dbb462f367fc` | S-S5, W-CS4-N, W-CS6-Δ9, W-JS1 |
+| `fixtures/witnesses/minimal/bad-check-report-rerun.jsonld` | 1.0 | `65b030909f78a8842c5d60d278a87497863e02bb33378e95c52d179b979e14ce` | W-CS5-Δ2 |
+| `fixtures/witnesses/minimal/bad-check-report.jsonld` | 1.0 | `3f5b96a2e475037eaf22a3af950935cf7c32a200eebec0059b31ad246e7c10f1` | S-O4, S-S4, W-CS4-Δ1, W-CS5-N, W-JS2 |
+| `fixtures/witnesses/minimal/bad-proposal-rerun.txt` | 1.0 | `d40674138ab75186e434659872cd56fcf17bcdba08390aed52b7dc9b8c97ac91` | W-CS5-Δ2 |
+| `fixtures/witnesses/minimal/bad-proposal.txt` | 1.0 | `dce55e393742295b4adbad39cc57f0243242f96c2449749dec4359b3d2fdebb2` | W-CS4-Δ1, W-JO2, W-JS2, W-PRO3-N |
+| `fixtures/witnesses/minimal/check-report-cost-center-ice.jsonld` | 1.0 | `aa56bae7661bc10b4f4dc65f2388e205dab6a3043b57b6e2c5db7f1c98b934cc` | W-CS6-Δ51 |
+| `fixtures/witnesses/minimal/check-report-cost-center-new.jsonld` | 1.0 | `fbfab06990aa43ec2e1ebedff0edb92703aefb745251cc20ca21826aec3c11a3` | W-CS6-Δ45 |
+| `fixtures/witnesses/minimal/check-report-cost-center.jsonld` | 1.0 | `762dbef6746b10ad26b876a8695756b3d52137f2589069dbc1111f16f582703e` | W-CS6-Δ25, W-CS6-Δ40, W-CS6-Δ43 |
+| `fixtures/witnesses/minimal/check-report-name.jsonld` | 1.0 | `d97a7f469541c2a3310aa32bea19e933e274436d26a49dfae8a288fea417a7c1` | W-CS6-Δ20 |
+| `fixtures/witnesses/minimal/check-report-null.jsonld` | 1.0 | `b4503ff92f11ade16954ba0caee8706501d72f47189c5f780e5b95bac0f38826` | W-CS4-Δ19 |
+| `fixtures/witnesses/minimal/check-report-open.jsonld` | 1.0 | `1fa9df45979c1dd92669ed7ac1114b9ab14871464323cfb0a5189e89e4f415da` | W-JS4 |
+| `fixtures/witnesses/minimal/check-report-rerun.jsonld` | 1.0 | `72cdcbc3b24f38623cefd735070b9ca0d3e2338a62cb3fb481ff628060ed31bf` | W-JS3 |
+| `fixtures/witnesses/minimal/check-report-round2.jsonld` | 1.0 | `54b8bfcfb2164588eca2c2a79c9c126e1696ea1335710c2436382be63ce83381` | W-CS6-Δ9, W-JS2 |
+| `fixtures/witnesses/minimal/check-report-thing-ice.jsonld` | 1.0 | `a938f3bd783f048d51686fb60272accaad517e0ead6160ad90da3d1bc67536a5` | W-CS4-Δ30, W-CS6-Δ23 |
+| `fixtures/witnesses/minimal/check-report-things.jsonld` | 1.0 | `8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e` | W-CS4-Δ21, W-CS4-Δ39 |
+| `fixtures/witnesses/minimal/check-report-two-things-tie.jsonld` | 1.0 | `5bcca07f4a50419a2ebba39f3547d24cb2a808054bddae2a6246cebe42f2f070` | W-CS6-Δ47 |
+| `fixtures/witnesses/minimal/check-report-two-things.jsonld` | 1.0 | `c87c09ed01fe9fe83885269cd1ce237b6abc40e184ca1b2099889bcc5096e636` | W-CS6-Δ46 |
+| `fixtures/witnesses/minimal/check-report-unreferenced.jsonld` | 1.0 | `4203a00b2dcc4b2e48d507ec79eab75e93cf82a116a7711c73e4529cac64c982` | W-CS4-Δ40 |
+| `fixtures/witnesses/minimal/check-report.jsonld` | 1.0 | `627d6bac3ac4238d791f33083936a57c7d31d1fd648b9d814e3b316545ca0407` | S-S5, W-CS4-N, W-CS6-Δ9, W-JS1 |
 | `fixtures/witnesses/minimal/inventory-v2.jsonld` | 8 | `230a90193551c13b3f07c80c171df9022e80ef513ed805af029a15dd238f6928` | W-CS3-Δ14, W-CS7-N, W-CS7-Δ3, W-JS3 |
 | `fixtures/witnesses/minimal/inventory-v3.jsonld` | 8 | `8adad413f43ef963e60e9f522ad8c0b550674431f47ce663b8c8bdf1816b479e` | W-CS7-Δ1 |
 | `fixtures/witnesses/minimal/inventory.jsonld` | 8 | `49ec1c8785d06a1b968435de2b484f22f75ccc8dbe6ea1a3392f36b2b8ac15f6` | S-O5, S-S1, W-CS1-N, W-CS2-N, W-CS2-Δ6, W-CS3-N, W-CS3-Δ9, W-CS3-Δ16, W-CS6-Δ15, W-CS7-Δ6, W-JS1 |
 | `fixtures/witnesses/minimal/keys-open.json` | 4 | `865ce456f7c0c708448fed13e267169d171d5fde96c68ea4319908f5152f69e5` | W-JS4 |
 | `fixtures/witnesses/minimal/keys-rerun.json` | 4 | `865ce456f7c0c708448fed13e267169d171d5fde96c68ea4319908f5152f69e5` | W-CS3-Δ14, W-JS3 |
-| `fixtures/witnesses/minimal/prompt-name.txt` | 8.1 | `d14561a53994e3a42bd09ec0fc3cf300d6df1dd9705aa7661e7675e71ca58b68` | W-CS6-Δ20, W-PRO1-Δ9 |
-| `fixtures/witnesses/minimal/prompt-open.txt` | 8 | `4cf5f023345475f3e165f7b614c857e600f3549b892caf0e18fa79e36a0c95c5` | W-JS4 |
-| `fixtures/witnesses/minimal/prompt-rerun.txt` | 8 | `e2e5200a6c8d966b76521cae14a37fb8e4b27e84fb9fdbe296e765d0d35003fd` | SDD §6, W-CS3-Δ14, W-CS4-Δ41, W-CS5-Δ2, W-JS3 |
-| `fixtures/witnesses/minimal/prompt-set.jsonld` | 8 | `5a016065b1e1f95879b78a717955152db2579b3b82852438e0559d5c19d4f7e3` | S-S8, W-CS3-N |
-| `fixtures/witnesses/minimal/prompt.txt` | 8 | `fdadaf052e2d2e2d5f99ba6011296462c46ebde33de29b2ca0158a53aadea6fc` | S-O1, W-CS3-N, W-CS3-Δ17, W-CS4-N, W-CS4-Δ19, W-CS4-Δ21, W-CS4-Δ41, W-CS5-N, W-CS6-Δ46, W-JO1, W-JS1, W-PRJ-N, W-PRO6-N |
-| `fixtures/witnesses/minimal/proposal-name.txt` | 8.1 | `631b980efb2e90d66315a0c49e739dd03ddcac4fd879c023685b2d640ff42422` | W-CS6-Δ20, W-PRO1-Δ9 |
-| `fixtures/witnesses/minimal/proposal-null.txt` | 8 | `ee8c602a095b4754d8b5689502e3a68fa0832796a3c208b3a97ead4f02b351ec` | W-CS4-Δ19, W-PRO1-Δ7 |
-| `fixtures/witnesses/minimal/proposal-open.txt` | 8 | `1ce66f9f96cf8fa99416cd2f55c99939dae6cba47934785db5d1c57f0d1609b2` | W-JS4 |
-| `fixtures/witnesses/minimal/proposal-pasted.txt` | 8 | `029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4` | S-O2, W-CS4-N, W-CS6-Δ20, W-JO1, W-JO2, W-JO4, W-JS1, W-JS2, W-PRO1-Δ2, W-PRO1-Δ8, W-PRO4-Δ2, W-PRO4-Δ3, W-PRO5-Δ1, W-PRO8-Δ7 |
-| `fixtures/witnesses/minimal/proposal-rerun.txt` | 8 | `58c338ed07fa078fac4a8a466cd9cb5794596924b2480895fa4b1b4cf13da3a3` | W-CS4-Δ41, W-JS3, W-PRO1-Δ6 |
-| `fixtures/witnesses/minimal/repair-prompt.txt` | 8 | `b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69` | W-CS5-N, W-JO2, W-JS2, W-PRO5-N |
-| `fixtures/witnesses/minimal/rerun-plan-recheck.jsonld` | 8 | `3e3a6ca3070075938de4debd9f572c53b7147123572590db27b5221a3d55b433` | W-CS7-Δ6 |
-| `fixtures/witnesses/minimal/rerun-plan-removed.jsonld` | 8 | `3e32d43e111a4cb5144f8168b27824602a04d056953d2d9b1831e04d0a22394c` | W-CS7-Δ1 |
-| `fixtures/witnesses/minimal/rerun-plan.jsonld` | 8 | `c5cd1890142044cd14ac164ef471a34066030f06a5404d74531108212491e16e` | S-S6, W-CS7-N, W-JS3 |
-| `fixtures/witnesses/minimal/sdd-j4.jsonld` | 8 | `0198e4d8a5718d615aa4e41ef442f708aaeae2f77ab2dd19a1130ea7c62c2a86` | W-JS4 |
-| `fixtures/witnesses/minimal/sdd-name-reaccepted.jsonld` | 8.1 | `0d7f46fe0c1f43bcc53a8494d9d6f6346f0e07dfe4a5796f4e2b4ea2643f18af` | W-CS6-Δ20, W-PRO1-Δ11 |
-| `fixtures/witnesses/minimal/sdd-null.jsonld` | 8 | `f3a5227d7e0c43d4018ad7c90754d41e36dcc37847ea52d552e0b3e80ae7dfcf` | W-CS6-Δ11, W-PRO1-Δ7 |
-| `fixtures/witnesses/minimal/sdd-partial.jsonld` | 8 | `034ce8d2baa65cdecc00b038ba285f483a927de1251598bbe83d4ae22062f088` | W-CS6-Δ2, W-JS4, W-PRO1-Δ5, W-PRO1-Δ8 |
-| `fixtures/witnesses/minimal/sdd-recheck-previous.jsonld` | 8 | `fd94b6a88ec0c41245bd5300b8e92ddc28ea825716863cf911d8eeef9b50f076` | W-CS7-Δ6 |
-| `fixtures/witnesses/minimal/sdd-round2.jsonld` | 8 | `5e59b2bfd497f6b44b56170cfc5a9372ef271602adb6b90552cd281be1322547` | W-CS6-Δ7, W-CS6-Δ9, W-JO2, W-JS2 |
-| `fixtures/witnesses/minimal/sdd-v2.jsonld` | 8 | `985d008e847583188d8144deb4facb73ae284c502e3c77fc229d0f49303876de` | W-JS3, W-PRO1-Δ6 |
-| `fixtures/witnesses/minimal/sdd-withdrawn.jsonld` | 8.1 | `250fea6edb2cd9f573089136df5dc7921b3941e01219094ff36727b09a7d8b1b` | W-CS6-Δ19, W-PRJ-Δ9, W-PRO1-Δ10 |
-| `fixtures/witnesses/minimal/sdd.jsonld` | 8 | `8a510f0942c89da173d5684c583a753811490a96d9a837cb8871bc51d62c1da7` | OS-1, S-O6, S-S7, SDD §6, W-CS3-Δ14, W-CS6-N, W-CS6-Δ10, W-CS6-Δ12, W-CS6-Δ19, W-CS6-Δ20, W-CS6-Δ29, W-CS7-N, W-CS7-Δ1, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ6, W-CS7-Δ9, W-CS7-Δ14, W-CS7-Δ15, W-CS7-Δ26, W-JO1, W-JO3, W-JS1, W-JS3, W-PRJ-N, W-PRO1-N, W-PRO1-Δ6, W-PRO1-Δ9, W-PRO1-Δ12, W-PRO2-Δ3, W-PRO8-Δ7 |
+| `fixtures/witnesses/minimal/prompt-cost-center-ice.txt` | 1.0 | `c85b025b18ca98cd2475ceab2997b061c2ae50a1131ad9a1c186453fc4e45b0c` | W-CS6-Δ51 |
+| `fixtures/witnesses/minimal/prompt-cost-center.txt` | 1.0 | `dc7f99d1eaf973c1f52460a172425976b6c93e105fdbc55e0d413ba3a003f09c` | W-CS6-Δ25, W-CS6-Δ45 |
+| `fixtures/witnesses/minimal/prompt-name.txt` | 1.0 | `afd982eacaa27b4c70e0a7b4ce6435e745061382e89f51e81b5c9bdb9d5d6859` | W-CS6-Δ20, W-PRO1-Δ9 |
+| `fixtures/witnesses/minimal/prompt-open.txt` | 1.0 | `532af3552ccc126d733cec1bc39d289c51d10e4e89e92a6926aa098783350933` | W-JS4 |
+| `fixtures/witnesses/minimal/prompt-rerun.txt` | 1.0 | `6f923e888f37ffde39eb285ff026948e0da5214b2b63f8c156a5b925f668e0a1` | SDD §6, W-CS3-Δ14, W-CS4-Δ41, W-CS5-Δ2, W-JS3 |
+| `fixtures/witnesses/minimal/prompt-set.jsonld` | 1.0 | `d1157c64bb80d32fe8dba180b965da7cce11889a3df74e40f4945247c2108085` | S-S8, W-CS3-N |
+| `fixtures/witnesses/minimal/prompt.txt` | 1.0 | `e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6` | S-O1, W-CS3-N, W-CS3-Δ17, W-CS4-N, W-CS4-Δ19, W-CS4-Δ21, W-CS4-Δ41, W-CS5-N, W-CS6-Δ46, W-JO1, W-JS1, W-PRJ-N, W-PRO6-N |
+| `fixtures/witnesses/minimal/proposal-cost-center-new.txt` | 1.0 | `dd75c30cc134226be2af97ea6891a7b1a30de5f243d94d677e92b74d7d4f2e4b` | W-CS6-Δ45, W-CS6-Δ51 |
+| `fixtures/witnesses/minimal/proposal-cost-center.txt` | 1.0 | `f2a30890eb6d74edd03b77bd1e11d8bd65a20bc0da50acd78212a7ddae91bbbc` | W-CS6-Δ25 |
+| `fixtures/witnesses/minimal/proposal-name.txt` | 1.0 | `6b5ebbe44147944a1918e8664a32c8832debdba1cd9fb0c6f4e5dcf8320bc2e1` | W-CS6-Δ20, W-PRO1-Δ9 |
+| `fixtures/witnesses/minimal/proposal-null.txt` | 1.0 | `790edcba18e1802c46f763ed1fe7f56738757f2eb1e0355218334915f98fd81b` | W-CS4-Δ19, W-PRO1-Δ7 |
+| `fixtures/witnesses/minimal/proposal-open.txt` | 1.0 | `904014fcb32e233f170f7f947ecf8c2e2f00c92884046bb7a1fd85e6f07914db` | W-JS4 |
+| `fixtures/witnesses/minimal/proposal-pasted.txt` | 1.0 | `20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd` | S-O2, W-CS4-N, W-CS6-Δ20, W-JO1, W-JO2, W-JO4, W-JS1, W-JS2, W-PRO1-Δ2, W-PRO1-Δ8, W-PRO4-Δ2, W-PRO4-Δ3, W-PRO5-Δ1, W-PRO8-Δ7 |
+| `fixtures/witnesses/minimal/proposal-rerun.txt` | 1.0 | `b9dc7553b1a47c74e7a70779ee92ba1ca711bd40258fff3250d1df2cae574ffc` | W-CS4-Δ41, W-JS3, W-PRO1-Δ6 |
+| `fixtures/witnesses/minimal/proposal-thing-ice.txt` | 1.0 | `865b94b8b6b8f0ea6b50fdf8d569005abf17eaacdc7e7b3485afce1db5d473c2` | W-CS4-Δ30, W-PRO8-Δ1 |
+| `fixtures/witnesses/minimal/proposal-things-mappings-first.txt` | 1.0 | `472ab72429083355b717dec721e4fa3d852bb7fd6282c8127cf78069d8f69b74` | W-CS4-Δ39 |
+| `fixtures/witnesses/minimal/proposal-things.txt` | 1.0 | `0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f` | W-CS4-Δ21, W-CS4-Δ39, W-CS4-Δ40, W-CS4-Δ41, W-PRO8-N, W-PRO8-Δ5 |
+| `fixtures/witnesses/minimal/proposal-two-things-tie.txt` | 1.0 | `38fc7ce2958abadf87a2ea3a0395a611b4ef8e8548b65fdf153502dd5c8287a3` | W-CS6-Δ47 |
+| `fixtures/witnesses/minimal/proposal-two-things.txt` | 1.0 | `a1e0d12c7d2f3b594bba1435001ec534d680f92fe9cde681d8836e0124623257` | W-CS6-Δ46 |
+| `fixtures/witnesses/minimal/proposal-unreferenced.txt` | 1.0 | `3bdc13e1b9211e75d4d3e5ac1d2edb5b0651f806f84098e37433e2237ed07906` | W-CS4-Δ40, W-PRO8-Δ9 |
+| `fixtures/witnesses/minimal/repair-prompt-rerun.txt` | 1.0 | `fa8a194c20534a14d8ddf809ac685e6f7d6998ccb71fec3ba9e2c10eb0d6f795` | W-CS5-Δ2 |
+| `fixtures/witnesses/minimal/repair-prompt.txt` | 1.0 | `a159dd27528812542d6434027fb9669b228a4ab8f8a333f6e206e79048e9b301` | W-CS5-N, W-JO2, W-JS2, W-PRO5-N |
+| `fixtures/witnesses/minimal/rerun-plan-recheck.jsonld` | 1.0 | `72e5c419289fb08a1421ce0ccca8b479adc9172a500722ac15ea52101ed9f3f6` | W-CS7-Δ6 |
+| `fixtures/witnesses/minimal/rerun-plan-removed.jsonld` | 1.0 | `d9d2a6ccc2e587c83fd84e225acc162d7f0e41bc9b2a9e94c44a4a82ddd40450` | W-CS7-Δ1 |
+| `fixtures/witnesses/minimal/rerun-plan.jsonld` | 1.0 | `4f645c05d0b5175569b443473417e8c1286446a1c313c0e67088fe741ed42454` | S-S6, W-CS7-N, W-JS3 |
+| `fixtures/witnesses/minimal/sdd-j4.jsonld` | 1.0 | `1afaaa09861fad5c6f36acc61403227f17039dafa71878554da92588ca926491` | W-JS4 |
+| `fixtures/witnesses/minimal/sdd-merged-ice.jsonld` | 1.0 | `67cfddf5bbca1594a3bf3c41eece4047c59babc878c5e80a4ce1acfdcb8790e5` | W-CS6-Δ52 |
+| `fixtures/witnesses/minimal/sdd-merged-new.jsonld` | 1.0 | `d99dfd892f5dc99732fcbd1ff3a7ce68ddf6c669a2210768591cde6145fadc45` | W-CS6-Δ24, W-PRO8-Δ2 |
+| `fixtures/witnesses/minimal/sdd-merged-previous.jsonld` | 1.0 | `38b930bcb8cc0f5f72c082f18cbe9e815e01644b22992c403f5d5d99232814d7` | W-CS6-Δ43, W-CS6-Δ45 |
+| `fixtures/witnesses/minimal/sdd-merged-two-new-tie.jsonld` | 1.0 | `5ad35e8dc628dad33e0bd9651dcd8ecdd6a2cfb858cf3acd49ee2a2046e11102` | W-CS6-Δ47 |
+| `fixtures/witnesses/minimal/sdd-merged-two-new.jsonld` | 1.0 | `8c653b4db33a7c44b7f586117fd237edd7fc7517859085c8be17f0b045b1c1d9` | W-CS6-Δ46 |
+| `fixtures/witnesses/minimal/sdd-merged.jsonld` | 1.0 | `7429d37c252db0c97d71f64db25d9f39063e2e8619ba516b32d94799ddb0980c` | W-CS6-Δ25 |
+| `fixtures/witnesses/minimal/sdd-name-reaccepted.jsonld` | 1.0 | `f9092f7739dec77eb639dc74cc9c058666f89dd862118c906687ace7108df31e` | W-CS6-Δ20, W-PRO1-Δ11 |
+| `fixtures/witnesses/minimal/sdd-null.jsonld` | 1.0 | `e2b681035ad7261a675215f038d9af6ee3a76814557234388b7a67610c46d29d` | W-CS6-Δ11, W-PRO1-Δ7 |
+| `fixtures/witnesses/minimal/sdd-partial.jsonld` | 1.0 | `64a538f29f682aae6c630e57957ef4fa08fff87c19f6c56a37cac39742790d32` | W-CS6-Δ2, W-JS4, W-PRO1-Δ5, W-PRO1-Δ8 |
+| `fixtures/witnesses/minimal/sdd-recheck-previous.jsonld` | 1.0 | `7e191e7e7172e1e6992c5455f3897ab4c6df21cd2ca41339df884ba61513c603` | W-CS7-Δ6 |
+| `fixtures/witnesses/minimal/sdd-round2.jsonld` | 1.0 | `c937a1ac452e31dede00f9dcbba9ce323cec51093c16482f55f8f2e80f1af841` | W-CS6-Δ7, W-CS6-Δ9, W-JO2, W-JS2 |
+| `fixtures/witnesses/minimal/sdd-thing-ice.jsonld` | 1.0 | `da00d3411b243cabeac9b51938242f8fb21313fc1e841d77b96e8a1dc0fc0e5f` | W-CS6-Δ23, W-CS6-Δ40, W-CS6-Δ42, W-CS6-Δ51, W-PRJ-Δ12, W-PRO8-Δ1 |
+| `fixtures/witnesses/minimal/sdd-thing-rejected.jsonld` | 1.0 | `4e532ebb4c0166fa133249a6434a1090bf0c9193144b1ba1f3d3ac697878224e` | W-CS6-Δ39, W-PRO8-Δ7 |
+| `fixtures/witnesses/minimal/sdd-things.jsonld` | 1.0 | `d23460ac091dd9b7a859855034b82ffd032ff3c69686d4eb0a45ef279471af75` | W-CS6-Δ21, W-CS6-Δ25, W-CS6-Δ40, W-CS6-Δ42, W-CS6-Δ43, W-CS6-Δ45, W-PRO8-N |
+| `fixtures/witnesses/minimal/sdd-unreferenced.jsonld` | 1.0 | `cacb7ec7c84227f883f4faf8694be47c15e776123d5764d99933b1ebb94c33cf` | W-CS6-Δ54, W-PRO8-Δ9 |
+| `fixtures/witnesses/minimal/sdd-v2.jsonld` | 1.0 | `54e659e9cd5c39f322b09d8e76cd82e67deec0c7bc243c92535955d16f7317cb` | W-JS3, W-PRO1-Δ6 |
+| `fixtures/witnesses/minimal/sdd-withdrawn.jsonld` | 1.0 | `03e674a3e8e6a71b87d00a0392bef8597620669ad36ac02aa9d3b0c1b5e22aa4` | W-CS6-Δ19, W-PRJ-Δ9, W-PRO1-Δ10 |
+| `fixtures/witnesses/minimal/sdd.jsonld` | 1.0 | `6c80a4276acea200a20ac5f4ee5470be99a588c5b6fb0b9739395b01729aee0c` | OS-1, S-O6, S-S7, SDD §6, W-CS3-Δ14, W-CS6-N, W-CS6-Δ10, W-CS6-Δ12, W-CS6-Δ19, W-CS6-Δ20, W-CS6-Δ29, W-CS7-N, W-CS7-Δ1, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ6, W-CS7-Δ9, W-CS7-Δ14, W-CS7-Δ15, W-CS7-Δ26, W-JO1, W-JO3, W-JS1, W-JS3, W-PRJ-N, W-PRO1-N, W-PRO1-Δ6, W-PRO1-Δ9, W-PRO1-Δ12, W-PRO2-Δ3, W-PRO8-Δ7 |
 | `fixtures/witnesses/minimal/skeleton-v2.jsonld` | 8 | `4c6ab4d1cacdcab12ec4fd1b0d02943927fcfc51f8e2f4b62aa93342ce5e315a` | W-CS3-Δ14, W-CS4-Δ41, W-CS6-Δ8, W-JS3 |
 | `fixtures/witnesses/minimal/skeleton.jsonld` | 8 | `f5fad34d10c8da5d9d908ea0803141650aa4286d4427d9e8967c2682ed73ff77` | S-S2, W-CS2-N, W-CS3-N, W-CS3-Δ16, W-CS4-Δ18, W-JS1 |
-| `fixtures/witnesses/nsc/check-report-jira-users.jsonld` | 8 | `c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2` | W-CS7-Δ17 |
-| `fixtures/witnesses/nsc/check-report-two-entities.jsonld` | 8 | `ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98` | W-CS7-Δ10 |
-| `fixtures/witnesses/nsc/check-report.jsonld` | 8 | `862a254363cd6960b8eaa2d7b2388347ba3fc3aa5e0b7131601740d7c4ee6a86` | W-JS5 |
+| `fixtures/witnesses/nsc/check-report-jira-users.jsonld` | 1.0 | `372680747d13653fc971c058d6ae97df1551a55366902a0af7f106829aebb629` | W-CS7-Δ17 |
+| `fixtures/witnesses/nsc/check-report-maintainer.jsonld` | 1.0 | `f1512f258f9a741081b0e9de9139fdc228762615f640f84be3732f98d5fc49e9` | W-JS6 |
+| `fixtures/witnesses/nsc/check-report-things.jsonld` | 1.0 | `a4957ed81eb137249cf607cfe08e2d603237d989dc3772407697a58e3b5db56c` | W-CS6-Δ37, W-JS6 |
+| `fixtures/witnesses/nsc/check-report-two-entities.jsonld` | 1.0 | `3d37ce073121817a7beb0801c6fdf47947ea9c27666ee3d497f64ecf0a0b7282` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/check-report.jsonld` | 1.0 | `398abef02ae4978c611728098d9f2d6a1fffbbd4e6bdf5fd00632d86cadfc966` | W-JS5 |
 | `fixtures/witnesses/nsc/inventory-bad-extension.jsonld` | 8 | `fe23519795574be5b019e913733ec71a7c826ee63eae8c9879189d5aca836fba` | W-CS1-Δ23 |
 | `fixtures/witnesses/nsc/inventory-bad-sampling.jsonld` | 8 | `88df6b76922c1a4da05d685cba476ec25b8bfd3d3b8ff244f98b1d18f5d93777` | W-CS1-Δ24 |
 | `fixtures/witnesses/nsc/inventory-duplicate-member.jsonld` | 8 | `e8276f73106cc5f17a5dbf70ea8643153c50829d849a083273438f482b3d6cf3` | W-CS1-Δ22 |
@@ -677,6 +750,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/nsc/inventory-jira-users-multiline-mixed.jsonld` | 8 | `f751e4cd94366701fb615f8141671b601ab3d21b8897240445a6a9c2e3c20461` | W-CS1-Δ30 |
 | `fixtures/witnesses/nsc/inventory-jira-users-multiline.jsonld` | 8 | `4942de355bae17539b063ac1d6c5b3f171679a8983658586d510ccb804af0d35` | W-CS1-Δ27 |
 | `fixtures/witnesses/nsc/inventory-jira-users.jsonld` | 8 | `c21612cb09d250e15d8c8133dd611f268e549ff594621b940a84760a0a615e6e` | W-CS1-Δ26 |
+| `fixtures/witnesses/nsc/inventory-maintainer.jsonld` | 1.0 | `2c9b7507a37a4f5bea154c26a7d9571a599d9e542d50766283434a36faa780ad` |  |
 | `fixtures/witnesses/nsc/inventory-no-artifacts.jsonld` | 8 | `98bfe10344d921203ef68c091cd83da2ed1d8efb1816b16cc9afa94b1d5fa6f0` | W-CS1-Δ18 |
 | `fixtures/witnesses/nsc/inventory-no-digest.jsonld` | 8 | `fc7044cdfff78b8d58e6cbb046611bbe75d67176f78f0d47f83b44fe6fee23a3` | W-CS1-Δ19 |
 | `fixtures/witnesses/nsc/inventory-repeated-id.jsonld` | 8 | `3d880ecfed990023fcc8cbe313cc7776aed342bf1dbf595f54a823d3c96b3e98` | W-CS1-Δ15 |
@@ -687,26 +761,33 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/nsc/inventory-v041-jira-users-shared-user.jsonld` | 8 | `a403260ed6ccc80002cc2b7017c1b78d3d6b4be68d6d30c14aebeda65747e404` | W-CS1-Δ33 |
 | `fixtures/witnesses/nsc/inventory-v2.jsonld` | 8 | `86bd1c21830aa74fa4f55ae89c3bb3cd3c33e4bccaf3c35a4e8a1b2759afb429` | W-CS7-Δ7 |
 | `fixtures/witnesses/nsc/inventory.jsonld` | 8 | `786f4efbcb51e155625a385c3025007cfd7816ca24ae0d02bb6062a70b0c1dc3` | SDD §3, SDD §6, W-CS2-Δ4, W-CS3-Δ8, W-CS3-Δ10, W-CS6-Δ37, W-JS5 |
-| `fixtures/witnesses/nsc/prompt-jira-users.txt` | 8 | `384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2` | W-CS1-Δ26, W-CS1-Δ27, W-CS7-Δ17 |
-| `fixtures/witnesses/nsc/prompt-two-entities.txt` | 8 | `5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8` | W-CS7-Δ10 |
-| `fixtures/witnesses/nsc/prompt.txt` | 8 | `6f26db2a6bb7c35240b756fd947afd289d127a0b6b4981713da46897f4889c4f` | W-CS1-Δ23, W-CS3-Δ8, W-JS5, W-JS6, W-PRJ-Δ6, W-PRO7-N |
-| `fixtures/witnesses/nsc/proposal-jira-users.txt` | 8 | `d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03` | W-CS7-Δ17 |
-| `fixtures/witnesses/nsc/proposal-pasted.txt` | 8 | `e62e6c4b1d04414f2dc25f0c494b04c9270f61ace712e60802def6895d71cce3` | W-JS5, W-PRJ-Δ6 |
-| `fixtures/witnesses/nsc/proposal-two-entities.txt` | 8 | `a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6` | W-CS7-Δ10 |
-| `fixtures/witnesses/nsc/rerun-plan-extract.jsonld` | 8 | `e300470a4134c1f088fbf6a0cb063203d574fc3ad5656f956ed5687663fc64e0` | W-CS7-Δ7, W-JS5 |
-| `fixtures/witnesses/nsc/rerun-plan-identity.jsonld` | 8 | `dc4b1045c29262b0f4f22772cb3b96d6228bcc89e114dbbaf41c6a9db0e6496a` | W-CS7-Δ12 |
-| `fixtures/witnesses/nsc/rerun-plan-jira-users-multiline-invalid.jsonld` | 8 | `04125152f89c2f7b81c9903c57212b5072fe67ba61fe3f6ba8a3705bd83275c3` | W-CS7-Δ18 |
-| `fixtures/witnesses/nsc/rerun-plan-jira-users-multiline.jsonld` | 8 | `81c5b99e18db4ba478a6dabfcc7a66a85d36e8c595f6f48968d7d07d44b42f3f` | W-CS7-Δ17 |
-| `fixtures/witnesses/nsc/rerun-plan-moved.jsonld` | 8 | `f86f928ab7164f49d635e8e778c5aefe7b672474a8244f025c8ec895c2a67744` | W-CS7-Δ10 |
-| `fixtures/witnesses/nsc/rerun-plan-reordered.jsonld` | 8 | `53969f12d0dbb0cc79faa0e1c948187949c0d7729eaa3119566ad10660bd6031` | W-CS7-Δ11 |
-| `fixtures/witnesses/nsc/rerun-plan-source-identity.jsonld` | 8 | `3eef7c6dbdca3efd36f15b7fc6c441758548cdcac8e1b2e4dbb9ca730c148000` | W-CS7-Δ16 |
-| `fixtures/witnesses/nsc/rerun-plan-source.jsonld` | 8 | `7544296503a2020a32fd00e9ed00db8eaeddd8bb82bf5ef08e8f74689da39d46` | W-CS7-Δ8 |
-| `fixtures/witnesses/nsc/rerun-plan-v041-jira-users-shared-user.jsonld` | 8 | `5368ba22ecaead5407ff6f1716a687b2e18646c1b9cffc51d247f11ba981ea3c` | W-CS7-Δ19 |
-| `fixtures/witnesses/nsc/rerun-plan-v041-jira-users.jsonld` | 8 | `84c1f27faea683094a4be9beb2e367fcb50b94e42aba1cd2baef50f4cae356a8` | W-CS7-Δ20 |
-| `fixtures/witnesses/nsc/sdd-jira-users.jsonld` | 8 | `6d110168e0453e26990ba7e6718f6fcdd0895339eedbc4007198ad54d5026c6c` | W-CS7-Δ17, W-CS7-Δ18, W-CS7-Δ19, W-CS7-Δ20 |
-| `fixtures/witnesses/nsc/sdd-two-entities.jsonld` | 8 | `f669fdf6d92393047e77c89c4d053e2e1a279c25338ef262e888870010b9872c` | W-CS7-Δ10 |
-| `fixtures/witnesses/nsc/sdd.jsonld` | 8 | `e2f651da28b190b4ae59c2e035b4ccbd0b45ef16b808e66614be99ee49953947` | W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ11, W-CS7-Δ12, W-CS7-Δ13, W-CS7-Δ16, W-JS5, W-PRJ-Δ6, W-PRO7-Δ2 |
+| `fixtures/witnesses/nsc/prompt-jira-users.txt` | 1.0 | `0e930ca7d9c4b1cbc612d8aaf89dbcf3a30d1d24083c7e5d9d73ba814eee05e2` | W-CS1-Δ26, W-CS1-Δ27, W-CS7-Δ17 |
+| `fixtures/witnesses/nsc/prompt-maintainer.txt` | 1.0 | `2f9e8182061f7daec5ad29a78d80e541abea4800fd087317f377efd39cf2c5df` | W-JS6, W-PRO8-Δ8 |
+| `fixtures/witnesses/nsc/prompt-two-entities.txt` | 1.0 | `5836f96645737d449a122e7cf0fe047938c1e914232359dc684ac6b245a5b756` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/prompt.txt` | 1.0 | `7e6ca4b147a17850016c52960e5e181d16da6b2f8434c4d4cac2ac755dd11229` | W-CS1-Δ23, W-CS3-Δ8, W-JS5, W-JS6, W-PRJ-Δ6, W-PRO7-N |
+| `fixtures/witnesses/nsc/proposal-jira-users.txt` | 1.0 | `42eb1d3033003815fb5ba1857028b8fe884857841aca834083f8dce3e51a72bc` | W-CS7-Δ17 |
+| `fixtures/witnesses/nsc/proposal-maintainer.txt` | 1.0 | `fde0a0a2c62b95afec5a58b68ba8df1e4e407a46253379029aba2f15670e3135` | W-JS6, W-PRO8-Δ8 |
+| `fixtures/witnesses/nsc/proposal-pasted.txt` | 1.0 | `2d19233470aa2fee780b1140435f0309f2735c69aada2553e674ce7b7f346faa` | W-JS5, W-PRJ-Δ6 |
+| `fixtures/witnesses/nsc/proposal-things.txt` | 1.0 | `2fd86115b23672a89ffb90f165f02eacacab0a32feb8b7255f256d450867759c` | W-CS6-Δ37, W-JS6 |
+| `fixtures/witnesses/nsc/proposal-two-entities.txt` | 1.0 | `3dff0a6d5722fa3cb63cef0ef47b6790156d993291c87645a1eea3d41a968606` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/rerun-plan-extract.jsonld` | 1.0 | `cf2bcc4c1f5870a7ec2f99a7ab002bea99aede2a6bc39e40c39ae551f9bbd5e7` | W-CS7-Δ7, W-JS5 |
+| `fixtures/witnesses/nsc/rerun-plan-identity.jsonld` | 1.0 | `2e65494be1f5c2007dfaea1f0fb27f2c3d8059b0349e2fde7533e14769e660b4` | W-CS7-Δ12 |
+| `fixtures/witnesses/nsc/rerun-plan-jira-users-multiline-invalid.jsonld` | 1.0 | `cbaad4aa67ee640e39ef28ee9d7d727ec5eb441d51f401a3469158fa81ddb976` | W-CS7-Δ18 |
+| `fixtures/witnesses/nsc/rerun-plan-jira-users-multiline.jsonld` | 1.0 | `609a8bb414e413b77cd30819d72d0c60239a1af085b405fbae2a54c92f4f1784` | W-CS7-Δ17 |
+| `fixtures/witnesses/nsc/rerun-plan-maintainer.jsonld` | 1.0 | `0fa6b7ed0b9dd62f78a49b2eaba949ec9a3d18a9193b791a955dbd0616241a41` | W-CS7-Δ23, W-JS6 |
+| `fixtures/witnesses/nsc/rerun-plan-moved.jsonld` | 1.0 | `bb75b03d5ca686b59f3bea0f8d36bff3de488442421643b548e24a8057f91315` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/rerun-plan-reordered.jsonld` | 1.0 | `84b010834f763da1f1838b6fd652386eaf3b0a4e364811e3d9a8e7890f51857f` | W-CS7-Δ11 |
+| `fixtures/witnesses/nsc/rerun-plan-source-identity.jsonld` | 1.0 | `ebaee10689d35d5152a6aca801f098717056e89dd1f3ddac4e87fdbdec7611be` | W-CS7-Δ16 |
+| `fixtures/witnesses/nsc/rerun-plan-source.jsonld` | 1.0 | `d642b1b59513cea181440c49df0db1e0d629113a38f233c7b6e9240b0ae68054` | W-CS7-Δ8 |
+| `fixtures/witnesses/nsc/rerun-plan-v041-jira-users-shared-user.jsonld` | 1.0 | `43cd8e9a221adde88d3c66588ef30c8324cebb705757b7c5043b500e7871a2d1` | W-CS7-Δ19 |
+| `fixtures/witnesses/nsc/rerun-plan-v041-jira-users.jsonld` | 1.0 | `dc6281a14007626a0121650b66bcae9e35a91b3da4bcce4fee1ca9e7e1a32efe` | W-CS7-Δ20 |
+| `fixtures/witnesses/nsc/sdd-jira-users.jsonld` | 1.0 | `c164501deb8af2ecbd12a91575992641537a1d8cb52d63df5f50c6a7a2643a57` | W-CS7-Δ17, W-CS7-Δ18, W-CS7-Δ19, W-CS7-Δ20 |
+| `fixtures/witnesses/nsc/sdd-things-v2.jsonld` | 1.0 | `bdc725c0ec5394362d1ab0635dca3467890e28d50cb9a6246f28000a8572828f` | W-CS6-Δ38, W-JS6, W-PRO8-Δ8 |
+| `fixtures/witnesses/nsc/sdd-things.jsonld` | 1.0 | `3c345eea190ebcd2c5a8c8f1038fd9168a06c16db66293192bba9cfd5003bc97` | W-CS3-Δ16, W-CS6-Δ37, W-CS6-Δ38, W-CS7-Δ23, W-JS6, W-PRO8-Δ8 |
+| `fixtures/witnesses/nsc/sdd-two-entities.jsonld` | 1.0 | `a00d98ba0d688c108319cc14ac6a1a89e6a380d5f06175383ac9f41ed176cba4` | W-CS7-Δ10 |
+| `fixtures/witnesses/nsc/sdd.jsonld` | 1.0 | `a9da03700e46ac3bf0460fc2a1e81823ab0b3f3d48f1072a8afaa926c64797e7` | W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ11, W-CS7-Δ12, W-CS7-Δ13, W-CS7-Δ16, W-JS5, W-PRJ-Δ6, W-PRO7-Δ2 |
 | `fixtures/witnesses/nsc/skeleton-jira-users.jsonld` | 8 | `3bf762f539f7f05e8bb1f11800ce352d2199a3652c04d3b9f3f7d17a908953f6` | W-CS1-Δ26, W-CS1-Δ27, W-CS7-Δ17 |
+| `fixtures/witnesses/nsc/skeleton-maintainer.jsonld` | 1.0 | `907d111d84db42737efc2027e9b7143f963908eae1e649b6bf54647fc2b429af` | W-JS6 |
 | `fixtures/witnesses/nsc/skeleton-two-entities.jsonld` | 8 | `60693188f19c6ccdba002f064be3f876f1626dfc00078478be27a1d6bc51cf73` | W-CS7-Δ10 |
 | `fixtures/witnesses/nsc/skeleton.jsonld` | 8 | `464e778602c0b5b8d237c2142c338abb845c68498098fb81fe4fadf6659cea3d` | W-CS1-Δ23, W-CS2-Δ4, W-CS3-Δ8, W-CS3-Δ9, W-CS3-Δ10, W-CS6-Δ37, W-JS5 |
 | `schemas/check-report-v1.schema.json` | 4.1 | `e1605720e831110077265fd20ccdf2732e0f1c152d5972ce18114b9f2377f7f9` | OS-1 |
@@ -872,6 +953,88 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/superseded/v7/minimal/sdd.jsonld` | v0.7 | `af4f8a782d7c478e752955ed72887c01d7cc4b01d0feb3f0504934af058819c1` |
 | `fixtures/witnesses/superseded/v7/minimal/skeleton-v2.jsonld` | v0.7 | `8cf448e5bc6d6d9bab2b2b1925063e12502498913b76f90d0c4506239d0b9874` |
 | `fixtures/witnesses/superseded/v7/minimal/skeleton.jsonld` | v0.7 | `07eb4b7dc38cbd90c65556dc906545c68d98ef929e7579507d7bf69ecb81f140` |
+| `fixtures/witnesses/superseded/v8/full/check-report-batch1-process.jsonld` | v0.8.1 | `f7b939c2cf300510039e8ec7d66d5b036524ec9ac5b69eead2dbbd8e93f75917` |
+| `fixtures/witnesses/superseded/v8/full/check-report-batch2.jsonld` | v0.8.1 | `7ed442719e3d3984d652efbe7c2ba989f36d86e27e5b4e0f4e32884d431364b1` |
+| `fixtures/witnesses/superseded/v8/full/check-report-person-a.jsonld` | v0.8.1 | `152037f5607a7df47a46dd3efe02e0a00cca342194706ec3d4ba9a426965f130` |
+| `fixtures/witnesses/superseded/v8/full/check-report-person-b.jsonld` | v0.8.1 | `db7e2b87224255b3886593b87fc986de20f3c2d5c0185f75212599ab0acd25fb` |
+| `fixtures/witnesses/superseded/v8/full/check-report-range.jsonld` | v0.8.1 | `b3a3cd3560c65b4ef8af2f23239e9d68c1f2175989307059546f378db23fd28f` |
+| `fixtures/witnesses/superseded/v8/full/check-report-server-ct.jsonld` | v0.8.1 | `c39200d9015eed4e0acada1f702b222ee85354b4fd1ae2f60b04b383c31fe828` |
+| `fixtures/witnesses/superseded/v8/full/check-report-server-process.jsonld` | v0.8.1 | `bd07f78efa93f66a05470e44d2135990d13e1f39dfc3af1159ac59ea480df2b2` |
+| `fixtures/witnesses/superseded/v8/full/check-report-valid.jsonld` | v0.8.1 | `5325cac7b6e0ca1d21acbc6143eeedb7d87f21c421b4f4a33747202f2b65f4b4` |
+| `fixtures/witnesses/superseded/v8/full/prompt-1-of-2.txt` | v0.8.1 | `2b2a6c0f91f86cbe359b7584d64452a26ffc7be28160e6de16a408e0c8867366` |
+| `fixtures/witnesses/superseded/v8/full/prompt-2-of-2.txt` | v0.8.1 | `d03c81d455493bd1537599f4a4f3bdef0219015baf3270c35fb5efcac91737ef` |
+| `fixtures/witnesses/superseded/v8/full/prompt-person.txt` | v0.8.1 | `4884892d5405f36c35e262b0180f185ac37115aa3f05a08c9cdb67d67b038cd5` |
+| `fixtures/witnesses/superseded/v8/full/prompt-server-ct.txt` | v0.8.1 | `3d2fc1b511c0012d8bf4ea667257b441d8beac743fc82e3a4a05b5bdfb97e4f5` |
+| `fixtures/witnesses/superseded/v8/full/prompt-server.txt` | v0.8.1 | `6aa46c1f5dafa5dd9f1beca58eb5b362059b06ba42805afe0e8625d78a0325cc` |
+| `fixtures/witnesses/superseded/v8/full/prompt.txt` | v0.8.1 | `b7fdaab2f2f0b34156236388b4b246b6b7d77a20707c048bbb483ec544d58f0e` |
+| `fixtures/witnesses/superseded/v8/full/proposal-batch1-process.txt` | v0.8.1 | `c3e800f6598db795875d79dbfbd88fb3b5b453a70eb8a6c18dbf7112d8923c8e` |
+| `fixtures/witnesses/superseded/v8/full/proposal-batch2.txt` | v0.8.1 | `ab1b6d536ff1ff59adc98114518de5820cfee2612210d199ff5ca5273bb989c9` |
+| `fixtures/witnesses/superseded/v8/full/proposal-person-a.txt` | v0.8.1 | `44d5d457b23815876398431736451dc32542bcfdbad50d11318bace738048753` |
+| `fixtures/witnesses/superseded/v8/full/proposal-person-b.txt` | v0.8.1 | `6105f53f42dfd546296ea92ce5404f1d30e2a1518363e5623efe6f0079192542` |
+| `fixtures/witnesses/superseded/v8/full/proposal-range.txt` | v0.8.1 | `995c763c08dcb7dd63da643d28cbe94a413fda762137c1da7e1698ad474ce5ee` |
+| `fixtures/witnesses/superseded/v8/full/proposal-server-ct.txt` | v0.8.1 | `2c50ce9c25c099e8c73199a43aa844d79dce0eff3aba2d401c29103f23d0cf07` |
+| `fixtures/witnesses/superseded/v8/full/proposal-server-process.txt` | v0.8.1 | `88c07541d9dc51e47e194b91a29370fa1711ae86484a49934981e3c9b883b7a0` |
+| `fixtures/witnesses/superseded/v8/full/proposal-valid.txt` | v0.8.1 | `3c151d36038a3481dd13cb6102bb69170b490524dafbc7b4b977a641c5a5c55a` |
+| `fixtures/witnesses/superseded/v8/full/rerun-plan-switch.jsonld` | v0.8.1 | `28279e7e7c7f3031742e7a99865a592a894f342eb30d220f2b5c1eb2a1e77a48` |
+| `fixtures/witnesses/superseded/v8/full/rerun-plan-type-changed.jsonld` | v0.8.1 | `99c4c238aad7e7d0a610bebb98da1d14296f988a1632b9c1772d97ca0d81dde7` |
+| `fixtures/witnesses/superseded/v8/full/sdd-person-two-replies.jsonld` | v0.8.1 | `1e500b878ccd9413c681eef8ef166fca78d7d5ce754a5dfb53c07dbbd4826e38` |
+| `fixtures/witnesses/superseded/v8/full/sdd-server-reconsidered.jsonld` | v0.8.1 | `7f09257b1f432d1169e2cba83337ca62e1dfebc0bc8b52bf9cc88bbd833d16de` |
+| `fixtures/witnesses/superseded/v8/full/sdd.jsonld` | v0.8.1 | `4c2db5d7a4b7a230ce372f37cf11ce1203f8023b47c39bd2d3610b03a0e2f330` |
+| `fixtures/witnesses/superseded/v8/hostile/placeholders-prompt.txt` | v0.8.1 | `77fb5a902808a5111351b564979c37e52bd8ceedb618201ae4420ae7f3c8afe6` |
+| `fixtures/witnesses/superseded/v8/hostile/prompt.txt` | v0.8.1 | `17caad6c0bf1ba5bd1fd9e922c0bb9ce6c72ba170e465b09ad099eae75f11a86` |
+| `fixtures/witnesses/superseded/v8/minimal/bad-check-report.jsonld` | v0.8.1 | `656ade88e2232f2b3f74ef095491a79ff6cdfdb05cbb601ecab72b6f3baaf440` |
+| `fixtures/witnesses/superseded/v8/minimal/bad-proposal.txt` | v0.8.1 | `34fc2c8d2078b7ea9c693ac0be9edf85ebc944b34c58960f7006c274424252fd` |
+| `fixtures/witnesses/superseded/v8/minimal/check-report-name.jsonld` | v0.8.1 | `423042acd8b964d4c2d4cd217b80ad72743233ccf810a94e6fa290efd7402750` |
+| `fixtures/witnesses/superseded/v8/minimal/check-report-null.jsonld` | v0.8.1 | `9ba6945b1cf36c92e44f2930c29d750bcc596f180fe104568dab77fa02898537` |
+| `fixtures/witnesses/superseded/v8/minimal/check-report-open.jsonld` | v0.8.1 | `e62336a11f53dedc2052f7be66c66edde2a93c4fc4d68983cc28117d8fb32957` |
+| `fixtures/witnesses/superseded/v8/minimal/check-report-rerun.jsonld` | v0.8.1 | `89b3e4f65ea8dc2be220c9b23be468ae1bfc7552b64ba79e468328539b9d3256` |
+| `fixtures/witnesses/superseded/v8/minimal/check-report-round2.jsonld` | v0.8.1 | `5957db3aac69cb6c3717c32b790a0cd4793816387ac17b0256b87f90015eb7e8` |
+| `fixtures/witnesses/superseded/v8/minimal/check-report.jsonld` | v0.8.1 | `138c2378d9c67f2b86d49fd922af9b2682fdf3e5464ab37e29a3dbb462f367fc` |
+| `fixtures/witnesses/superseded/v8/minimal/prompt-name.txt` | v0.8.1 | `d14561a53994e3a42bd09ec0fc3cf300d6df1dd9705aa7661e7675e71ca58b68` |
+| `fixtures/witnesses/superseded/v8/minimal/prompt-open.txt` | v0.8.1 | `4cf5f023345475f3e165f7b614c857e600f3549b892caf0e18fa79e36a0c95c5` |
+| `fixtures/witnesses/superseded/v8/minimal/prompt-rerun.txt` | v0.8.1 | `e2e5200a6c8d966b76521cae14a37fb8e4b27e84fb9fdbe296e765d0d35003fd` |
+| `fixtures/witnesses/superseded/v8/minimal/prompt-set.jsonld` | v0.8.1 | `5a016065b1e1f95879b78a717955152db2579b3b82852438e0559d5c19d4f7e3` |
+| `fixtures/witnesses/superseded/v8/minimal/prompt.txt` | v0.8.1 | `fdadaf052e2d2e2d5f99ba6011296462c46ebde33de29b2ca0158a53aadea6fc` |
+| `fixtures/witnesses/superseded/v8/minimal/proposal-name.txt` | v0.8.1 | `631b980efb2e90d66315a0c49e739dd03ddcac4fd879c023685b2d640ff42422` |
+| `fixtures/witnesses/superseded/v8/minimal/proposal-null.txt` | v0.8.1 | `ee8c602a095b4754d8b5689502e3a68fa0832796a3c208b3a97ead4f02b351ec` |
+| `fixtures/witnesses/superseded/v8/minimal/proposal-open.txt` | v0.8.1 | `1ce66f9f96cf8fa99416cd2f55c99939dae6cba47934785db5d1c57f0d1609b2` |
+| `fixtures/witnesses/superseded/v8/minimal/proposal-pasted.txt` | v0.8.1 | `029144be0f2b55d641ab8873f2557f9ed236cc7590b46155914abfca5936b8d4` |
+| `fixtures/witnesses/superseded/v8/minimal/proposal-rerun.txt` | v0.8.1 | `58c338ed07fa078fac4a8a466cd9cb5794596924b2480895fa4b1b4cf13da3a3` |
+| `fixtures/witnesses/superseded/v8/minimal/repair-prompt.txt` | v0.8.1 | `b9b26c083c1860ebfa4f04c6d417d2998d4974aacded3c52b08471a99eb1fd69` |
+| `fixtures/witnesses/superseded/v8/minimal/rerun-plan-recheck.jsonld` | v0.8.1 | `3e3a6ca3070075938de4debd9f572c53b7147123572590db27b5221a3d55b433` |
+| `fixtures/witnesses/superseded/v8/minimal/rerun-plan-removed.jsonld` | v0.8.1 | `3e32d43e111a4cb5144f8168b27824602a04d056953d2d9b1831e04d0a22394c` |
+| `fixtures/witnesses/superseded/v8/minimal/rerun-plan.jsonld` | v0.8.1 | `c5cd1890142044cd14ac164ef471a34066030f06a5404d74531108212491e16e` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-j4.jsonld` | v0.8.1 | `0198e4d8a5718d615aa4e41ef442f708aaeae2f77ab2dd19a1130ea7c62c2a86` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-name-reaccepted.jsonld` | v0.8.1 | `0d7f46fe0c1f43bcc53a8494d9d6f6346f0e07dfe4a5796f4e2b4ea2643f18af` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-null.jsonld` | v0.8.1 | `f3a5227d7e0c43d4018ad7c90754d41e36dcc37847ea52d552e0b3e80ae7dfcf` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-partial.jsonld` | v0.8.1 | `034ce8d2baa65cdecc00b038ba285f483a927de1251598bbe83d4ae22062f088` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-recheck-previous.jsonld` | v0.8.1 | `fd94b6a88ec0c41245bd5300b8e92ddc28ea825716863cf911d8eeef9b50f076` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-round2.jsonld` | v0.8.1 | `5e59b2bfd497f6b44b56170cfc5a9372ef271602adb6b90552cd281be1322547` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-v2.jsonld` | v0.8.1 | `985d008e847583188d8144deb4facb73ae284c502e3c77fc229d0f49303876de` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd-withdrawn.jsonld` | v0.8.1 | `250fea6edb2cd9f573089136df5dc7921b3941e01219094ff36727b09a7d8b1b` |
+| `fixtures/witnesses/superseded/v8/minimal/sdd.jsonld` | v0.8.1 | `8a510f0942c89da173d5684c583a753811490a96d9a837cb8871bc51d62c1da7` |
+| `fixtures/witnesses/superseded/v8/nsc/check-report-jira-users.jsonld` | v0.8.1 | `c6ee9143976f6d19de09d38de4fabbf92e2ce78a5f7f0edaa531f03b472d39c2` |
+| `fixtures/witnesses/superseded/v8/nsc/check-report-two-entities.jsonld` | v0.8.1 | `ed7f390f926c4c864861c824858939a7ce8970fd915778c5b0aa4ed8bb7b2f98` |
+| `fixtures/witnesses/superseded/v8/nsc/check-report.jsonld` | v0.8.1 | `862a254363cd6960b8eaa2d7b2388347ba3fc3aa5e0b7131601740d7c4ee6a86` |
+| `fixtures/witnesses/superseded/v8/nsc/prompt-jira-users.txt` | v0.8.1 | `384226e7cb90f5b93722f9aca4c1cd910e535e9c89773cbfede06c993ce111b2` |
+| `fixtures/witnesses/superseded/v8/nsc/prompt-two-entities.txt` | v0.8.1 | `5bfb20d362f3095c26a265175358a9ec74a8188a26e6cc63e4c34816da93d4b8` |
+| `fixtures/witnesses/superseded/v8/nsc/prompt.txt` | v0.8.1 | `6f26db2a6bb7c35240b756fd947afd289d127a0b6b4981713da46897f4889c4f` |
+| `fixtures/witnesses/superseded/v8/nsc/proposal-jira-users.txt` | v0.8.1 | `d9e8ecb819b4778501747b1257df290cd658ae25eaf8c1a224fb5449ab0dfd03` |
+| `fixtures/witnesses/superseded/v8/nsc/proposal-pasted.txt` | v0.8.1 | `e62e6c4b1d04414f2dc25f0c494b04c9270f61ace712e60802def6895d71cce3` |
+| `fixtures/witnesses/superseded/v8/nsc/proposal-two-entities.txt` | v0.8.1 | `a287a8d9f078c1eeaf73bf4927595d5686dd373634ddc146f32e2756d9a83bb6` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-extract.jsonld` | v0.8.1 | `e300470a4134c1f088fbf6a0cb063203d574fc3ad5656f956ed5687663fc64e0` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-identity.jsonld` | v0.8.1 | `dc4b1045c29262b0f4f22772cb3b96d6228bcc89e114dbbaf41c6a9db0e6496a` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-jira-users-multiline-invalid.jsonld` | v0.8.1 | `04125152f89c2f7b81c9903c57212b5072fe67ba61fe3f6ba8a3705bd83275c3` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-jira-users-multiline.jsonld` | v0.8.1 | `81c5b99e18db4ba478a6dabfcc7a66a85d36e8c595f6f48968d7d07d44b42f3f` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-moved.jsonld` | v0.8.1 | `f86f928ab7164f49d635e8e778c5aefe7b672474a8244f025c8ec895c2a67744` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-reordered.jsonld` | v0.8.1 | `53969f12d0dbb0cc79faa0e1c948187949c0d7729eaa3119566ad10660bd6031` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-source-identity.jsonld` | v0.8.1 | `3eef7c6dbdca3efd36f15b7fc6c441758548cdcac8e1b2e4dbb9ca730c148000` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-source.jsonld` | v0.8.1 | `7544296503a2020a32fd00e9ed00db8eaeddd8bb82bf5ef08e8f74689da39d46` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-v041-jira-users-shared-user.jsonld` | v0.8.1 | `5368ba22ecaead5407ff6f1716a687b2e18646c1b9cffc51d247f11ba981ea3c` |
+| `fixtures/witnesses/superseded/v8/nsc/rerun-plan-v041-jira-users.jsonld` | v0.8.1 | `84c1f27faea683094a4be9beb2e367fcb50b94e42aba1cd2baef50f4cae356a8` |
+| `fixtures/witnesses/superseded/v8/nsc/sdd-jira-users.jsonld` | v0.8.1 | `6d110168e0453e26990ba7e6718f6fcdd0895339eedbc4007198ad54d5026c6c` |
+| `fixtures/witnesses/superseded/v8/nsc/sdd-two-entities.jsonld` | v0.8.1 | `f669fdf6d92393047e77c89c4d053e2e1a279c25338ef262e888870010b9872c` |
+| `fixtures/witnesses/superseded/v8/nsc/sdd.jsonld` | v0.8.1 | `e2f651da28b190b4ae59c2e035b4ccbd0b45ef16b808e66614be99ee49953947` |
 
 **Supersession.** Changing any governed file is a supersession event. The superseded file is retained, and every
 citer named in the reciprocal table below and in the "Cited by" column MUST be re-accepted before this document

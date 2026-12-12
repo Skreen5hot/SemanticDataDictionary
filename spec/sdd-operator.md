@@ -105,7 +105,7 @@ registered both sides via WV-1.
 
 **J-O1: first dictionary, in the browser.** Chain scene **W-JO1** (H-O1): (1) open `minimal-organization.json` → the
 summary line `1 object type · 2 attributes · 0 references · 0 flags` (S-O5). (2) **Build prompt** → one control,
-`Batch 1 of 1`, and the text `fdadaf05`. (3) **Copy prompt** → the clipboard bytes equal `minimal/prompt.txt` (SDD W-CS3-N).
+`Batch 1 of 1`, and the text `e6a50e31`. (3) **Copy prompt** → the clipboard bytes equal `minimal/prompt.txt` (SDD W-CS3-N).
 (4) Paste `minimal/proposal-pasted.txt` → RV-O1(validated); 3 items undecided. (5) Type "Aaron Damiano"; **Accept** ×3.
 (6) **Save SDD** → a download equal to `minimal/sdd.jsonld` except `acceptance.at` (S-O6; SDD W-CS6-N). Carried state: the prompt
 from step 2 binds step 4's check; the decisions of step 5 bind step 6. Substrate path: SDD W-JS1.
@@ -349,12 +349,12 @@ also works from a saved local copy (E-O1). `harness/netguard.mjs` serves H-O2.
 
 | Seam | Producer → Consumer | Contract | Crossing example (literal) | Status |
 |---|---|---|---|---|
-| S-O1 | SDD C-S3/C-S5 → copy control → clipboard | prompt bytes | `minimal/prompt.txt` → clipboard bytes with sha256 `fdadaf05` | filled |
-| S-O2 | paste box → SDD C-S4 | pasted bytes | `minimal/proposal-pasted.txt` → C-S4 input with sha256 `029144be` | filled |
+| S-O1 | SDD C-S3/C-S5 → copy control → clipboard | prompt bytes | `minimal/prompt.txt` → clipboard bytes with sha256 `e6a50e31` | filled |
+| S-O2 | paste box → SDD C-S4 | pasted bytes | `minimal/proposal-pasted.txt` → C-S4 input with sha256 `20dba870` | filled |
 | S-O3 | CV-O2 → SDD C-S6 | decisions | `{"by": "Aaron Damiano", "decisions": [{"key": "ot:Organization", "decision": "accept"}, {"key": "at:Organization/Name", "decision": "accept"}, {"key": "at:Organization/Cost Center", "decision": "accept"}], "nullEquivalents": {}}` | filled |
-| S-O4 | SDD C-S4 → rows | CheckReport | `minimal/bad-check-report.jsonld` (`656ade88`) → the 2 rows of W-PRO5-N | filled |
+| S-O4 | SDD C-S4 → rows | CheckReport | `minimal/bad-check-report.jsonld` (`3f5b96a2`) → the 2 rows of W-PRO5-N | filled |
 | S-O5 | SDD C-S1 → summary line | Inventory | `minimal/inventory.jsonld` (`49ec1c87`) → `1 object type · 2 attributes · 0 references · 0 flags` | filled |
-| S-O6 | SDD C-S6 → download | SemanticDataDictionary | `minimal/sdd.jsonld` (`8a510f09`) → downloaded bytes, equal except `acceptance.at` | filled |
+| S-O6 | SDD C-S6 → download | SemanticDataDictionary | `minimal/sdd.jsonld` (`6c80a427`) → downloaded bytes, equal except `acceptance.at` | filled |
 
 No pending rows, so CAP-1 is inactive.
 
@@ -445,7 +445,7 @@ Under H-O1 unless marked H-O2. Expected texts are exact except where masked.
 - **W-PRO4-Δ3 (adversarial: approval words in keys and names):** paste `minimal/proposal-pasted.txt` with one extra mapping keyed `approved` → RV-O1(rejected, 1); the row `E-CHK-UNKNOWN-KEY · approved · — · — · R-S6 — approved is not a slot in this batch.` shows the key and message only as quoted elements. Then open a schema with an attribute named `Verified` → the name appears only as a quoted element. In both states the W-PRO4-N scan outside quoted elements finds none of PR-O4(b)'s words.
 - **W-PRO5-N:** W-JO2 step 4 → exactly 2 rows, in this order: `E-CHK-MISSING · at:Organization/Cost Center · — · — · R-S6 — Slot at:Organization/Cost Center has no mapping in this batch.` and `E-CHK-CATEGORY · at:Organization/Name · iceClass · cco:ont00001180 · R-S5 — iceClass cco:ont00001180 (Organization) is not cco:ont00000958 (Information Content Entity) or a subclass of it.` The repair prompt equals `minimal/repair-prompt.txt` (SDD W-CS4-Δ1, W-CS5-N, R-S21).
 - **W-PRO5-Δ1 (adversarial: many errors):** paste `minimal/proposal-pasted.txt` with every key suffixed by `X` → RV-O1(rejected, 6); exactly 6 rows (3 E-CHK-MISSING, 3 E-CHK-UNKNOWN-KEY, in SDD R-S20 order); the repair prompt's ERRORS block has 6 lines.
-- **W-PRO6-N:** W-JO1 steps 2–3 → the screen shows `fdadaf05`; the clipboard bytes equal `minimal/prompt.txt` (SDD W-CS3-N).
+- **W-PRO6-N:** W-JO1 steps 2–3 → the screen shows `e6a50e31`; the clipboard bytes equal `minimal/prompt.txt` (SDD W-CS3-N).
 - **W-PRO6-Δ1 (batches):** full fixture, budget 69,000 → two controls, `Batch 1 of 2` and `Batch 2 of 2`, copying `full/prompt-1-of-2.txt` and `full/prompt-2-of-2.txt` byte for byte (SDD W-CS3-Δ2).
 - **W-PRO6-Δ2 (adversarial: hostile separators):** open `hostile-separators.json` and copy its prompt → the clipboard bytes equal `hostile/prompt.txt` (SDD W-CS3-Δ6), which contains no CR byte and no U+2028 or U+2029 code point (SDD R-S11); the description shows only inside `From the source schema` (RV-O3).
 - **W-PRO6-Δ3 (lines per batch; v1.0, SDD W-CS3-Δ11, W-CS3-Δ13):** full fixture, **Lines per batch** `39` → two

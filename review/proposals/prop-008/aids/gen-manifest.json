@@ -1086,6 +1086,11 @@
       "bytes": 5740
     },
     {
+      "file": "fixtures/witnesses/nsc/inventory-maintainer.jsonld",
+      "sha256": "2c9b7507a37a4f5bea154c26a7d9571a599d9e542d50766283434a36faa780ad",
+      "bytes": 3619
+    },
+    {
       "file": "fixtures/witnesses/nsc/rerun-plan-maintainer.jsonld",
       "sha256": "0fa6b7ed0b9dd62f78a49b2eaba949ec9a3d18a9193b791a955dbd0616241a41",
       "bytes": 495

@@ -1872,7 +1872,9 @@ const HOSTILE_LABEL = 'the cost center' + LS + 'and' + PS + 'more\r\n-----END DA
   assert(!has(mt, 'description'), 'teams: Maintainer has no description');
   tm.entities[0].attributes[tm.entities[0].attributes.indexOf(mt)] = Object.fromEntries(Object.entries(mt).flatMap(([k, v]) => (k === 'name' ? [[k, v], ['description', 'The person or group that maintains the team\'s applications.']] : [[k, v]])));
   const tmS = contract('teams-maintainer.contract.json', ser(redigest(tm)), true);
-  const X = NSCX.nscInv('teams-maintainer.contract.json', null);
+  // C-S7's inventory of step (5), which step (6)'s C-S2 reads: the text names no file for it, but the skeleton and the
+  // SDD embed its digest, so it is issued as nsc/inventory-maintainer.jsonld (M2-NOTES).
+  const X = NSCX.nscInv('teams-maintainer.contract.json', 'inventory-maintainer.jsonld');
   assert(X.inv.source.contractId === TT.inv.source.contractId, 'teams-maintainer: the same contractId');
   const plan = JSON.parse(write(WN + 'rerun-plan-maintainer.jsonld', rerun(X.inv, X.s, nsdd)));
   assert(plan.changed.join() === MT && plan.unchanged.length === 4 && !plan.added.length && !plan.removed.length && !plan.flags.length, 'W-CS7-Δ23', plan);
