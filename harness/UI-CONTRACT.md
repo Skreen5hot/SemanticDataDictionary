@@ -70,3 +70,46 @@ above, with no sidebar and no status bar.
 | Remove review details | `role="dialog"` with `data-testid="dialog-remove"`, its text exactly `This removes the review details of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.`; buttons `Export review details` (first), `Remove`, `Cancel` |
 | Discard draft | `role="dialog"` with `data-testid="dialog-discard"`, its text exactly `This discards the draft and every decision in it. Nothing from it has been saved to the project.`; buttons `Discard` and `Cancel` |
 | A conflicted SDD stage | each head's SDD row with a warning; opened, the text `This project has two current SDDs, saved on two PCs. Choose the one to keep.` and button `Keep this SDD` |
+
+## Things, acts on things and the v1.0 page (SDD-operator v1.0, prop-008; for M4)
+
+*(2026-12-12, on the registrar's review of `758f7cb`; written by Claude, an agent, the spec author's delegate at the
+direction of Aaron Damiano, registrar.)* These rows fix how the harness finds what operator spec v1.0 adds (PR-O8,
+CV-O2 to CV-O4, RV-O1, RV-O4; scenes W-PRO8-N to W-PRO8-Δ11, W-PRO6-Δ3, W-PRO2-Δ4, W-PRJ-Δ10 to W-PRJ-Δ12; V-O1's
+acts). Texts are the spec's own; every rule of the table above still holds (an item is still `data-testid="item"`,
+rows are still `data-testid="problem-row"`, artifact text is still quoted). Where a scene needs something the spec
+does not state, it is listed for the registrar in `review/proposals/prop-008/M3-NOTES.md` (*Spec author's delegate
+(M3 acceptance review and M4 locators)*), not fixed here.
+
+| Thing | Locator |
+|---|---|
+| One item per key (v1.0) | each slot key has exactly one `data-testid="item"` on the page, wherever it is shown; the harness never needs to choose between two |
+| Things section (CV-O2, RV-O1) | element `data-testid="things"` under a validated reply; its heading `data-testid="things-heading"`, text exactly `Things ({n})`, precedes every `data-testid="item"` in document order |
+| A thing of the reply | inside `things`, element `data-testid="thing"` with `data-thing="<id>"` (the reply's id, e.g. `t1`) and `data-report="<sha256 of its CheckReport>"`; blocks in reply order, then known things |
+| A known thing | `data-testid="thing"` with `data-thing="<key>"` and the attribute `data-known`; inside it `data-testid="thing-known"`, text exactly `Known from the previous SDD` |
+| A thing's id or key | inside the block, `data-testid="thing-id"`, a quoted element whose text is the id (or, for a known thing, the key) |
+| A thing's class | inside the block, `data-testid="thing-class"`, its text exactly `{class} ({label})` (the term list's label), the CURIE and the label each a quoted element |
+| A thing's label, evidence and rationale | inside the block's region `aria-label="From the LLM's reply"`: `data-testid="thing-label"` (quoted); `data-testid="thing-evidence"` holding one quoted element per evidence key, in the reply's order; `data-testid="thing-rationale"` (quoted, rendered as text) |
+| The items about a thing | inside the block, the type whose referent it is and then the attributes about it, each a `data-testid="item"` with `data-key`, with its own `Accept` and `Reject` |
+| About the record, not said | after `things`: element `data-testid="about-record"` with heading text exactly `About the record ({n})`, and `data-testid="not-said"` with heading text exactly `Not said ({n})`; the attributes about `record` or `null` are `data-testid="item"` inside them |
+| Reference and containment items (v1.0) | `data-testid="item"` after `things`, outside `things`, `about-record` and `not-said` |
+| A thing no item is about (CV-O2, SDD R-S36) | inside the block, `data-testid="thing-unsaved"`, text exactly `No item of this reply is about this thing, so it will not be saved.`; absent on every other block |
+| Rows about a thing (RV-O4) | warnings and errors whose `{key}` is the thing's id (W-CHK-THING-ICE, W-CHK-GENERIC, E-CHK-THING-ID, E-CHK-EVIDENCE) are `data-testid="problem-row"` inside that thing's block; a C-S6 refusal about a thing (E-ACC-UNCONFIRMED, E-ACC-THING-ACT), with the thing's key as SDD R-S39 assigns it, is a `problem-row` inside the block of the thing it concerns |
+| Information content (CV-O2, SDD R-S38) | inside the block, `data-testid="thing-ice-note"`, text exactly `Information content: assess its evidence and rationale, then confirm.`, and a button `Confirm assessed` |
+| Confirm assessed, recorded | inside the block, `data-testid="confirmation"`, text exactly `Evidence and rationale assessed by {name}. This records a review of them; it identifies no individual.` (`{name}` a quoted element); inside it a button `Clear decision`, which undoes this act; absent while no Confirm assessed act is held |
+| Reject thing (CV-O2) | inside the block, a button `Reject thing` |
+| Merge with… (CV-O2) | inside the block, a button `Merge with…` (U+2026); it opens `role="dialog"` with `data-testid="dialog-merge"`, its accessible name exactly `Merge {id} with`, one radio button (`<input type="radio">`) per candidate, each named by the candidate's id or key, and a button `Merge` |
+| A merge, recorded | inside `things`, element `data-testid="merge-note"`, text exactly `{a} and {b} will be saved as {survivor}.` (each name a quoted element); inside it a button `Clear decision`, which undoes the merge |
+| Split… (CV-O2) | inside the block of a thing at least two attributes are about, a button `Split…`; it opens `role="dialog"` with `data-testid="dialog-split"`, its accessible name exactly `Split {id}`, one checkbox (`<input type="checkbox">`) per such attribute, named by its key, and a button `Split`, `disabled` unless some but not all are checked |
+| A split, recorded | inside `things`, a block `data-testid="thing"` with `data-split-from="<id>"`, whose `data-testid="split-from"` reads exactly `Split from {id}` and which holds the moved attributes as `data-testid="item"`; inside it a button `Clear decision`, which undoes the split |
+| The Relation chooser (CV-O2, SDD R-S42) | inside the item of an attribute whose `about` names a thing other than its owning type's referent, and only there: `<select aria-label="Relation">`. Its first `<option>` has text `No relation` and `value=""` and is selected by default; then three `<optgroup>`s whose `label` attributes are exactly `Admitted by domain and range ({n})`, `Admitted only with an Agent warning ({n})` and `No domain or range, nothing checked ({n})`, in that order; each `<option>` in a group has text exactly `{curie} ({label})` and `value` the CURIE, in CURIE order. The option selected is the relation held |
+| A property checked for nothing (CV-O2) | inside the item, `data-testid="relation-note"`, text exactly `{curie} ({label}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.`; present only while a property of the third group is chosen |
+| A relation cleared (CV-O2) | inside the item, `data-testid="relation-cleared"`, text exactly `The relation for {key} was cleared: it no longer fits.` |
+| Before Accept: no relation carried (CV-O2, SDD R-S42) | inside the item, `data-testid="relation-not-carried"`, text exactly `Accepting {key} again saves no relation unless you choose one: the previous SDD's relation {curie} ({label}) is not carried into a new acceptance.`, shown before any act on it |
+| After E-ACC-ABOUT (CV-O2) | inside the item that holds the E-ACC-ABOUT `problem-row`, directly after that row, `data-testid="refusal-hint"`, text exactly `A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.` |
+| Lines per batch (CV-O3, SDD R-S12) | `<input aria-label="Lines per batch">` beside `Budget (bytes)`; empty = the default (120); a refusal is one `data-testid="problem-row"` (E-USAGE) and no `data-testid="batch"` |
+| A refused previous SDD (CV-O3, SDD R-S24) | one `data-testid="problem-row"` in RV-O4 format, as for a version-1 or version-2 SDD (`E-USAGE · — · — · — · — — {detail}`) |
+| A thing in a saved SDD's review (CV-O4) | inside `data-testid="review"`, the same `things`, `thing`, `thing-id`, `thing-class`, `confirmation` and `merge-note` locators, with no buttons |
+| A version-3 SDD (CV-O4) | as **An SDD open** (Project mode): `data-testid="read-only"`, its review in `data-testid="review"` as the pinned v2.0.0 engine rebuilds it, and `New SDD from this` (`data-testid="new-from"`) |
+| A new SDD from a version-3 SDD (CV-O4, RV-O1) | in the draft, element `data-testid="earlier-release-sdd"`, text exactly `This SDD was saved by an earlier release (sddVersion 3). A new SDD from it reopens every item: no acceptance in it is carried, and every item must be decided again.`; no `data-testid="previous"` |
+| A draft not continued (CV-O4, RV-O1) | opening a `sdd-work/3` draft: element `data-testid="draft-not-continued"`, text exactly `This draft was started by an earlier release (sdd-work/3, SDD v2.0.0-rc.3 to v2.x) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.` (for a v1.2 or `sdd-work/2` draft, CV-O4's v1.2 text); a button `Discard draft`; no `#draft-steps`, no `Accept`, `Reject` or `Build prompt` |
