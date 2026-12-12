@@ -80,8 +80,9 @@ No M1 figure differs. Two outcomes the text states do not follow from it (§3, D
 ## 5. Validation
 
 `python review/proposals/prop-008/aids/validate.py` (jsonschema; pyshacl, the context replaced by the local
-`context/sdd-v3.jsonld`): every artifact written is valid against its schema — check-report-v4 35, inventory-v2 30,
-prompt-set-v3 2, proposal-v3 33 (the two fenced pastes `minimal/proposal-pasted.txt` and `nsc/proposal-pasted.txt` are
+`context/sdd-v3.jsonld`): every artifact written is valid against its schema — check-report-v4 35, inventory-v2 31
+(*corrected 2026-12-12 on the registrar's review:* this note said 30; the generator's own validation counts 31,
+`nsc/inventory-maintainer.jsonld` included), prompt-set-v3 2, proposal-v3 33 (the two fenced pastes `minimal/proposal-pasted.txt` and `nsc/proposal-pasted.txt` are
 not one JSON value and are not schema-checked), rerun-plan-v2 19, sdd-v4 37, skeleton-v3 11 — and 36 of the 37 SDD v4
 files conform to `shapes/sdd-v4.shacl.ttl`; the 37th, `minimal/sdd-recheck-previous.jsonld`, is W-CS7-Δ6's input with
 Name's `iceClass` replaced by Organization and is meant not to conform.
@@ -173,3 +174,78 @@ Written by Claude (an agent, the SDD spec author at the direction of Aaron Damia
 - **Still open:** a v1.0 oracle for `tools/oracle-check.mjs` (item 6 of §8), for the judge at M3–M5.
 
 `node tools/registry-check.mjs`, `citations.mjs` and `witness-check.mjs` all say ok after these changes.
+
+## 11. Registrar's review of M2 (2026-12-12)
+
+Written by Claude (an agent, the SDD spec author at the direction of Aaron Damiano, registrar and product owner).
+
+**1. Confirmation attribution (must fix): fixed.** SDD-operator CV-O3 required the saved `confirmation {by, at}` to
+be the name and time of the **Confirm assessed** act, but R-S38 (and the generator, which followed it) wrote the
+*accepting* act's `by` and `acceptance.at`: if Alice confirmed and Bob later accepted, Bob was recorded as the
+confirmer. The input contract now carries the confirmation's own attribution:
+
+- **The decisions' `confirmations` (R-S39).** Each entry is `{"thing": <thing reference>, "by": <name>, "at": <time>}`:
+  `thing` is R-S39's `{"key": K}` or `{"report": H, "id": "tN"}`; `by` a non-empty string, taken as entered (NG-S5);
+  `at` a string `YYYY-MM-DDTHH:MM:SSZ` matching the pattern `schemas/sdd-v4.schema.json` gives `confirmation.at`.
+  Example: `"confirmations": [{"thing": {"report": R, "id": "t2"}, "by": "Alice", "at": "2026-10-27T17:00:00Z"}]`.
+  An entry that is not exactly these three members, whose `thing` is not of either reference form, whose `by` is
+  empty or not a string, or whose `at` is not of that form (a bare thing reference, M1's shape, included) is a bad
+  argument: E-USAGE, exit 2, nothing written, before any other refusal (R-S23).
+- **What C-S6 writes (R-S38).** A thing's `confirmation` is the entry's `by` and `at`, verbatim, never the act's
+  `by` or `acceptance.at`. When the same person confirms and accepts in one act, the entry still carries its own `by`
+  and `at`, which may equal the act's; C-S6 never compares them with the act's, nor orders the two times. When
+  several entries name one thing written (its own reference; a thing merged into it in this act; for a split's new
+  thing, the original), the entry with the latest `at` is written, and of equal `at` the last in array order.
+- **A sequence of acts.** A confirmation made in an earlier act of a sequence travels as an entry, with its own name
+  and time, in the decisions of each act that writes the thing with that act's acceptance; an act that does not
+  write the thing records nothing of it. The page passes each Confirm assessed act's own name and time this way
+  (SDD-operator CV-O2, CV-O3); it holds one Confirm assessed act per thing, the latest.
+- **Merge and split (unchanged in substance).** The survivor of a merge needs an entry naming it or a thing merged
+  into it in this act, and records that entry's `by` and `at`; an earlier confirmation does not carry over. A split's
+  two things, when information content, are both covered by an entry naming the original, and both record it.
+
+**Witnesses added (service):** W-CS6-Δ55 (Alice confirms in act 1, at 17:00; Bob accepts Cost Center in act 2,
+`--previous` act 1's SDD: `confirmation` Alice/17:00, `acceptance` Bob; the report's `previousSddSha256` is `null`, so
+the sequence needs no `--known`), W-CS6-Δ56 (one act by Bob with Alice's entry: the entry's are written), W-CS6-Δ57
+(an entry without `by`: E-USAGE), W-CS6-Δ58 (an entry whose `at` is `2026-10-27 18:00:00`: E-USAGE). **Scene added
+(operator):** W-PRO8-Δ10: (a) "Alice", **Confirm assessed**; "Bob", **Accept** ×3 → `minimal/sdd-confirm-other.jsonld`
+except `at`, the confirmation Alice's with the earlier time; (b) Alice accepts Organization and Name and confirms t2;
+Bob accepts Cost Center → `minimal/sdd-confirm-bob.jsonld` except `at`.
+
+**Restated (decisions only; no file changes bytes):** W-CS6-Δ23, Δ28, Δ30, Δ44, Δ52, Δ53 and rule T's confirmations
+(W-CS6-Δ16's and every re-issued SDD's) are written in the entry's shape, with `by` "Aaron Damiano" and `at`
+`2026-10-27T18:00:00Z`, the time the witness files fix for `acceptance.at`; the issued SDDs already hold exactly
+these. The judge compares `confirmation` exactly; it is no longer masked (C-S6's determinism note).
+
+**Also changed:** R-S9 and V-S6 admit `confirmation.at` as a time value; R-S23 lists the bad entries; V-S5, V-S9 and G4
+draw entries whose name and time differ from the act's, in earlier acts and malformed; SDD-operator PR-O8 (b), CV-O2,
+CV-O3, its determinism note (`confirmation.at` masked on the page, within the click's window), §6 state and V-O1.
+`schemas/sdd-v4.schema.json`'s description of `confirmation` and the comment on `ConfirmationShape` in
+`shapes/sdd-v4.shacl.ttl` no longer say "the act's"; no constraint changed. The schema's registry hash is updated
+(`04db0573…`); no witness file embeds it.
+
+**For the generator (next run):**
+- Issue `minimal/sdd-confirm-alice.jsonld`, `minimal/sdd-confirm-bob.jsonld` (W-CS6-Δ55) and
+  `minimal/sdd-confirm-other.jsonld` (W-CS6-Δ56), and record the refusals of W-CS6-Δ57 and Δ58 (E-USAGE); all their
+  inputs exist.
+- Read `confirmations` entries as `{thing, by, at}` (gen.cjs's `DEC(…, { confirmations: [R(…)] })` calls and
+  `{ key: THCC }` become entries) and write `confirmation` from the entry; validate the entry (E-USAGE).
+- `props.cjs` asserts `t.confirmation.at === t.acceptance.at` (R-S38 check of G4): that no longer holds by rule; G4
+  should assert the selected entry's `by` and `at` instead.
+- No issued file is re-issued: with the restated decisions every existing SDD witness is byte-identical.
+
+**2. `--known`: ruled, kept as specified.** "It preserves the original validated context while successive acts
+accumulate changes. The exact hash binding and checks that referenced things retain their class and label are
+appropriate." Recorded in M1-NOTES §2 question 1 and service §11 (*Prop-008 M1 registrar rulings* item 1, *Prop-008
+M2 registrar review* item 2). The specs carried no "pending confirmation" wording about `--known`; M1-NOTES' "A
+consequence for the registrar to confirm" now reads "A consequence of the binding", followed by the ruling.
+
+**3. Inventory count corrected:** §5 now says inventory-v2 **31** (it said 30); the generator's own validation counts
+31, `nsc/inventory-maintainer.jsonld` included.
+
+**Checks** (after these changes): `node tools/citations.mjs` → `ok: 223 cross-document citations, recorded
+identically in both tables; 6 mirrored seam rows identical`; `node tools/registry-check.mjs` → `ok: 489 registry rows
+recompute (current and superseded), the term-list hash matches, all 487 governed files are listed, every cited prefix
+resolves, every "Cited by" cell matches the rule` (it checks only files that exist, so it does not see the three
+pending SDD files); `node tools/witness-check.mjs` → `ok: 194 witness files, 3961 embedded digests; …; 23 prompts obey
+R-S11`.

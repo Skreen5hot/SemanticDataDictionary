@@ -54,12 +54,16 @@ the rulings (service §11, *Prop-008 M1 registrar rulings*).
    previous SDD, or with none (R-S18). Witnesses W-CS3-Δ14, W-CS4-Δ35, W-CS4-Δ41, W-CS6-Δ40 (another previous SDD
    holding the same key with another class: refused), W-CS6-Δ41, Δ42, Δ43. The page binds by itself: its prompts name
    the previous SDD open when they were built, and its save gives C-S6 that SDD (SDD-operator CV-O3, W-PRO8-Δ8).
-   **A consequence for the registrar to confirm:** the page saves by applying its acts one after another, each act's
+   **A consequence of the binding:** the page saves by applying its acts one after another, each act's
    SDD the next act's `--previous` (CV-O3's guarantee; W-PRO1-Δ14's CLI chain). A pure hash binding would refuse the
    second act, whose `--previous` is not the SDD the prompts name. C-S6 therefore gains `--known <sdd>` (default
    `--previous`): the report's hash must equal `--known`'s, and when `--known` is not `--previous`, every known thing
    a mapping accepted in the act names must be in `--previous` with the class and label it has in `--known`, else
    E-ACC-MISMATCH naming that mapping (R-S18; W-CS6-Δ42, Δ43). `--known` without `--previous` is E-USAGE (R-S23).
+   **`--known` ruled 2026-12-12 (the registrar's review of M2): kept as specified.** In the registrar's words: "It
+   preserves the original validated context while successive acts accumulate changes. The exact hash binding and
+   checks that referenced things retain their class and label are appropriate." (SDD-service §11, *Prop-008 M1
+   registrar rulings* item 1 and *Prop-008 M2 registrar review* item 2.)
 2. **A version-3 previous SDD (R-S24, OS-12).** Draft 2 §3.6 says both "no carry ... as for 2 to 3" (version 2 is
    refused) and "a rerun over one starts from its mappings as if they were open". *Recommendation: as specified:* the
    CLI refuses a version-3 previous SDD with E-USAGE; the page opens it read-only and its **New SDD from this** starts

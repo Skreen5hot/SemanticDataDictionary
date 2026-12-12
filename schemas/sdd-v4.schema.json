@@ -1434,7 +1434,7 @@
       }
     },
     "confirmation": {
-      "description": "R-S38: the person's confirmation that they reviewed the evidence and rationale of a thing classed as information content; by and at are the act's. It records that review only: it does not identify an individual (NG-S14), and by is the name as entered, not verified (NG-S5). null for any other thing.",
+      "description": "R-S38: the person's confirmation that they reviewed the evidence and rationale of a thing classed as information content; by and at are the name and time of the confirmation itself, from its decisions entry, not the act's that accepts the thing (revised 2026-12-12 on the registrar's review of M2). It records that review only: it does not identify an individual (NG-S14), and by is the name as entered, not verified (NG-S5). null for any other thing.",
       "type": [
         "object",
         "null"

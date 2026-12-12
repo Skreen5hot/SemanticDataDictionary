@@ -491,7 +491,8 @@ sddsh:ConfirmedIfInformationShape
       sh:property [ sh:path sdd:confirmation ; sh:maxCount 0 ] ]
   ) .
 
-# The confirmation record (R-S38): who reviewed the thing's evidence and rationale, and when (the act's time). It records
+# The confirmation record (R-S38): who reviewed the thing's evidence and rationale, and when, as their decisions entry
+# gives them, not the accepting act's name and time (revised 2026-12-12 on the registrar's review of M2). It records
 # that review only; it does not identify an individual (NG-S14), and by is the name as entered (NG-S5).
 sddsh:ConfirmationShape
   a sh:NodeShape ;
