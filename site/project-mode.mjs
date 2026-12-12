@@ -19,6 +19,12 @@
 //   vendor/sdd-v2.0.0-rc.2/, to list a draft and to rebuild a committed review; an unfinished `sdd-work/2` draft can be
 //   continued by the current engine, and its file becomes `sdd-work/3` at its first write, every earlier act unchanged.
 //   The review details (`sdd-relay-material/2`) carry the session's acts.
+// - v1.0 (prop-008, SDD-operator CV-O4): sessions are saved as `sdd-work/4` (SDD version 4, acts on things). Each earlier
+//   format is replayed by the engine that wrote it, with its own resources: `sdd-work/1` by v1.2.0, `sdd-work/2` by
+//   v2.0.0-rc.2, `sdd-work/3` by v2.0.0 (vendor/sdd-v2.0.0/), to list a draft and to rebuild a committed review. No
+//   earlier draft is continued here (their replies answer prompts this release no longer makes); each can be discarded.
+//   A new SDD from a version-3 SDD starts with no previous SDD: nothing in it is carried (SDD R-S24). Review details are
+//   `sdd-relay-material/3` for a `sdd-work/4` session, and the pinned engine's `sdd-relay-material/2` for earlier ones.
 
 import { openProject, createProject, loadTree } from '../vendor/edge-project-store/src/project.mjs';
 import { evaluate, sha256, parseJson, compare, parseRevisionName, parseArtifactName } from '../vendor/edge-project-store/src/contract.mjs';
@@ -31,19 +37,25 @@ import { createSession as createSessionV1 } from '../vendor/sdd-v1.2.0/site/sess
 // prop-009 §4.3: a sdd-work/2 file is replayed by rc.2's session and core, with rc.2's resources, pinned byte for byte
 // (vendor/sdd-v2.0.0-rc.2/PROVENANCE.md), never by the current core or resources.
 import { createSession as createSessionRc2 } from '../vendor/sdd-v2.0.0-rc.2/site/session.mjs';
-import { actsFromWork } from './session.mjs';
+// prop-008 (v1.0): a sdd-work/3 file is replayed by v2.0.0's session and core (the final rc.3 code), with v2.0.0's
+// resources, pinned byte for byte (vendor/sdd-v2.0.0/PROVENANCE.md).
+import { createSession as createSessionV200 } from '../vendor/sdd-v2.0.0/site/session.mjs';
+import { actsFromWork, RELAY_MATERIAL_FORMAT } from './session.mjs';
 
 export const TOOL = 'sdd';
-export const TOOL_VERSION = '2.0.0'; // SDD-operator W-PRJ-N (N-4; 1.2.0 before)
+export const TOOL_VERSION = '3.0.0'; // SDD-operator W-PRJ-N (v1.0; 2.0.0 from N-4, 1.2.0 before)
 /** The source/ kind of each input format SDD reads (R-S25; EPS's answer to SDD OS-10). */
 export const SOURCE_KINDS = { schema: 'schema', nsc: 'nsc' };
-export const WORK_FORMAT = 'sdd-work/3'; // prop-009 (v0.10): sessions with Reconsider, Keep as carried, Clear decision
+export const WORK_FORMAT = 'sdd-work/4'; // prop-008 (v1.0): SDD version 4, things and the acts on them
 /** The release whose engine and resources replay `sdd-work/2` files (vendor/sdd-v2.0.0-rc.2/). */
 export const RC2_ENGINE = 'sdd-v2.0.0-rc.2';
+/** The release whose engine and resources replay `sdd-work/3` files (vendor/sdd-v2.0.0/). */
+export const V200_ENGINE = 'sdd-v2.0.0';
 /**
  * rc.2's resources, by content: the sha256 of the prompt template's UTF-8 bytes and of each JSON resource's
  * JSON.stringify (vendor/sdd-v2.0.0-rc.2/). Used only when a caller supplies no pinned resources: the current ones then
- * replay sdd-work/2 files only if they are exactly rc.2's.
+ * replay sdd-work/2 files only if they are exactly rc.2's. v2.0.0's resources are the same content
+ * (vendor/sdd-v2.0.0/PROVENANCE.md).
  */
 const RC2_RESOURCES_SHA256 = {
   template: 'c5b9515519cab1909876f32c119e67bfeb563da0b7f1f48a09dfca5d5842662c',
@@ -60,8 +72,15 @@ const RC2_RESOURCES_SHA256 = {
  */
 const WORK_FORMATS = {
   'sdd-work/1': { sddVersion: 2, engine: 'v1.2.0', resumable: false },
-  'sdd-work/2': { sddVersion: 3, engine: RC2_ENGINE, resumable: true },
-  'sdd-work/3': { sddVersion: 3, engine: 'current', resumable: true },
+  'sdd-work/2': { sddVersion: 3, engine: RC2_ENGINE, resumable: false },
+  'sdd-work/3': { sddVersion: 3, engine: V200_ENGINE, resumable: false },
+  'sdd-work/4': { sddVersion: 4, engine: 'current', resumable: true },
+};
+/** CV-O4 (v1.0): why an earlier draft cannot be continued here (RV-O1), by its format. */
+export const DRAFT_NOT_CONTINUED_TEXT = {
+  'sdd-work/1': 'This draft cannot be continued: it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.',
+  'sdd-work/2': 'This draft cannot be continued: it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.',
+  'sdd-work/3': "This draft was started by an earlier release (sdd-work/3, SDD v2.0.0-rc.3 to v2.x) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.",
 };
 const WORK_DIR = 'sdd/work';
 const SESSION_NAME = /^session-([a-z0-9]{12})([^/\\]*)\.json$/; // the rest is a OneDrive copy suffix, never a path
@@ -112,23 +131,28 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
    * tools/build-site.mjs), else the current ones if, and only if, their content is rc.2's. Otherwise there is no rc.2
    * engine, and a sdd-work/2 file cannot be replayed (a draft is listed with an error; a review is not shown).
    */
-  let rc2Resources;
-  function rc2() {
-    if (rc2Resources === undefined) {
-      const pinned = resources.pinned?.[RC2_ENGINE];
+  const pinnedCache = new Map();
+  function pinnedResources(engine, label) {
+    if (!pinnedCache.has(engine)) {
+      const pinned = resources.pinned?.[engine];
       const fingerprint = (r) => ({
         template: sha256(enc.encode(r.template)), proposalSchema: sha256(enc.encode(JSON.stringify(r.proposalSchema))),
         atlassianSchema: sha256(enc.encode(JSON.stringify(r.atlassianSchema))), termList: sha256(enc.encode(JSON.stringify(r.termList))),
       });
-      rc2Resources = pinned ?? (JSON.stringify(fingerprint(resources)) === JSON.stringify(RC2_RESOURCES_SHA256) ? resources : null);
+      pinnedCache.set(engine, pinned ?? (JSON.stringify(fingerprint(resources)) === JSON.stringify(RC2_RESOURCES_SHA256) ? resources : null));
     }
-    if (!rc2Resources) throw new ProjectModeError('NO-ENGINE', 'this page does not hold the resources of v2.0.0-rc.2, which wrote this file');
-    return rc2Resources;
+    if (!pinnedCache.get(engine)) throw new ProjectModeError('NO-ENGINE', `this page does not hold the resources of ${label}, which wrote this file`);
+    return pinnedCache.get(engine);
   }
-  /** The operator session that replays a work file of `format` (WORK_FORMATS), with that engine's own resources. */
+  /**
+   * The operator session that replays a work file of `format` (WORK_FORMATS), with that engine's own resources (the
+   * pinned ones the caller supplies; the page bundles them, tools/build-site.mjs). v1.2.0's are the v1.2 resources the
+   * current page still holds for it (vendor/sdd-v1.2.0/PROVENANCE.md): the pinned rc.2 ones, whose content they are.
+   */
   const ENGINES = {
-    'v1.2.0': () => createSessionV1(resources), // v1.2.0's resources are unchanged (vendor/sdd-v1.2.0/PROVENANCE.md)
-    [RC2_ENGINE]: () => createSessionRc2(rc2()),
+    'v1.2.0': () => createSessionV1(resources.pinned?.[RC2_ENGINE] ?? resources),
+    [RC2_ENGINE]: () => createSessionRc2(pinnedResources(RC2_ENGINE, 'v2.0.0-rc.2')),
+    [V200_ENGINE]: () => createSessionV200(pinnedResources(V200_ENGINE, 'v2.0.0')),
     current: () => createSession(resources),
   };
 
@@ -300,11 +324,24 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     return op;
   }
 
-  /** Starts a session on `input` ({path}); `previous` ({path}) or null. Opens the previous SDD first (C-S7). */
+  /**
+   * Starts a session on `input` ({path}); `previous` ({path}) or null. Opens the previous SDD first (C-S7). v1.0
+   * (CV-O4, SDD R-S24): a previous SDD of version 3, which this release neither carries nor reads, is not opened: the
+   * session starts with no previous SDD, every item open, and its basis names that SDD as `earlierSdd`.
+   */
   async function startSession({ input, previous = null }) {
     const report = await evaluateNow();
     const structure = await readArtifact(report, input.path);
-    const prevBytes = previous ? await readArtifact(report, previous.path) : null;
+    let prevBytes = previous ? await readArtifact(report, previous.path) : null;
+    let earlierSdd = null;
+    if (prevBytes) {
+      const parsed = parseJson(prevBytes);
+      if (parsed.ok && parsed.value?.sddVersion === 3) {
+        earlierSdd = { path: previous.path, sha256: sha256(prevBytes), sddVersion: 3 };
+        previous = null;
+        prevBytes = null;
+      }
+    }
     const id = randomId();
     const doc = {
       format: WORK_FORMAT, project: project.projectId, session: id, writer: randomId(), seq: 0, savedAt: null,
@@ -313,6 +350,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
         previous: previous ? { path: previous.path, sha256: sha256(prevBytes) } : null,
         heads: report.stages.sdd.heads.map(headHash).sort(compare),
         termsSha256, tool: TOOL, version: TOOL_VERSION,
+        ...(earlierSdd ? { earlierSdd } : {}),
       },
       status: 'active', committed: null, acts: [],
     };
@@ -329,7 +367,7 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
   /** Resumes the session in one work file (the person chose it when a session is diverged, D4). */
   async function resumeSession(file) {
     if (!WORK_FORMATS[file.doc.format]?.resumable) {
-      throw new ProjectModeError('EARLIER-FORMAT', 'it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema', { format: file.doc.format });
+      throw new ProjectModeError('EARLIER-FORMAT', DRAFT_NOT_CONTINUED_TEXT[file.doc.format], { format: file.doc.format });
     }
     const report = await evaluateNow();
     const op = await replay(file.doc, report, 'current');
@@ -485,9 +523,10 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
     const sdds = [];
     for (const a of report.artifacts) {
       if (a.stage !== 'sdd' || leftovers.has(a.path)) continue;
-      const entry = { path: a.path, sha256: a.sha256, savedAt: isoOf(a.path), current: a.inStageCurrent === true, head: inHeads.has(a.path), upToDate: a.upToDate, schema: null, name: null, acceptors: [] };
+      const entry = { path: a.path, sha256: a.sha256, savedAt: isoOf(a.path), current: a.inStageCurrent === true, head: inHeads.has(a.path), upToDate: a.upToDate, schema: null, name: null, acceptors: [], sddVersion: null };
       try {
         const sdd = JSON.parse(dec.decode(await readArtifact(report, a.path)));
+        entry.sddVersion = sdd.sddVersion ?? null;
         entry.name = (sdd.source?.format === NSC_FORMAT ? sdd.source?.contractId : sdd.source?.schemaName) ?? null;
         const by = (sdd.mappings ?? []).map((m) => m.acceptance).filter(Boolean).sort((x, y) => compare(y.at ?? '', x.at ?? ''));
         entry.acceptors = [...new Set(by.map((x) => x.by))];
@@ -611,11 +650,13 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
    * The relay material of a session (§3.1), for the person to keep: prompts, pasted replies, check reports and (v0.10,
    * `sdd-relay-material/2`) the acts, each with its name and time (site/session.mjs `actLog`). A session of an engine
    * that kept no act log (sdd-work/1, sdd-work/2 replayed by its own engine) has its acts read from its work file.
+   * v1.0: a `sdd-work/4` session's are `sdd-relay-material/3` (its acts on things included); an earlier one's are what its
+   * pinned engine replays, `sdd-relay-material/2`.
    */
   function relayMaterial(s) {
     const st = s.op.state;
     return {
-      format: 'sdd-relay-material/2', project: project.projectId, session: s.doc.session, basis: s.doc.basis,
+      format: s.doc.format === WORK_FORMAT ? RELAY_MATERIAL_FORMAT : 'sdd-relay-material/2', project: project.projectId, session: s.doc.session, basis: s.doc.basis,
       prompts: st.prompts.map((p) => ({ kind: p.kind, batch: p.batch, round: p.round, sha256: p.sha256, text: p.text })),
       replies: st.pastes.map((b) => dec.decode(b)),
       checkReports: st.reports.map((r) => r.report),

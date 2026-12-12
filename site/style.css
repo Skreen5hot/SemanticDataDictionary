@@ -133,3 +133,14 @@ body.project-open #message { margin-left: 312px; max-width: 900px; bottom: 36px;
   .sidebar { position: static; height: auto; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
   body.project-open #message { margin-left: 12px; }
 }
+/* v1.0: things first */
+.things { margin: 8px 0 16px; }
+.thing { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; background: var(--card); }
+.thing.split { border-left-style: dashed; }
+.thing-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 600; }
+.thing-items { margin-top: 8px; padding-left: 12px; border-left: 1px solid var(--line); }
+.tag { color: var(--muted); font-weight: 400; }
+.about-group { margin: 8px 0 16px; }
+.relation select { font: inherit; max-width: 100%; }
+.choices { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+.thing:focus { outline: 2px solid var(--accent); }
