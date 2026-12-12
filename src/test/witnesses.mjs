@@ -1286,6 +1286,56 @@ witness('W-CS4-Δ39 (member order does not decide validity)', () => {
     expect(eq({ ...a, proposalSha256: null }, { ...b, proposalSha256: null }), 'report differs beyond proposalSha256'));
 });
 witness('W-CS4-Δ40 (a thing no mapping names) -> minimal/check-report-unreferenced.jsonld', () => issued(MSK, 'minimal/prompt.txt', 'minimal/proposal-unreferenced.txt', 'minimal/check-report-unreferenced.jsonld'));
+// W-CS4-Δ42 / Δ43 (2026-12-12, on the registrar's review of M3): a referent is reserved only once its type's `referent`
+// check passes (R-S20, R-S36). The prompt, pastes and reports are compared byte for byte once the generator has issued
+// them; until then the outcome is checked from the spec's text on pastes made as it describes.
+const PENDING = new Set();
+const issuedOr = (file, fn) => (fs.existsSync(W(file)) ? fn() : (PENDING.add(file), true));
+const KNOWN_BLOCK = (text) => { const L = text.split('\n'); return L.slice(L.indexOf('-----BEGIN KNOWN THINGS (untrusted)-----') + 1, L.indexOf('-----END KNOWN THINGS-----')); };
+const orgPersonPrompt = () => {
+  const { r, d } = promptDir(FSK, FINV, '--keys', put('keys.json', JSON.stringify(['ot:Organization', 'ot:Person'])), '--previous', W('full/sdd.jsonld'));
+  return { r, file: path.join(d, 'prompt-1-of-1.txt') };
+};
+const claimPaste = (org, orgRc, person, personRc) => JSON.stringify({
+  skeletonSha256: sha(FSK), batch: '1/1', things: [],
+  mappings: [
+    { key: 'ot:Organization', referent: org, recordClass: 'cco:ont00000853', referentClass: orgRc, rationale: 'Witness mapping.' },
+    { key: 'ot:Person', referent: person, recordClass: 'cco:ont00000853', referentClass: personRc, rationale: 'Witness mapping.' },
+  ],
+}, null, 2) + '\n';
+const referentClaim = (claimant, value) => ({
+  code: 'E-CHK-REFERENT', key: claimant, field: 'referent', value, rule: 'R-S36',
+  message: `${claimant} must name as referent a thing of this reply, or its own known key, that no other type names; it names ${value}.`,
+});
+for (const [id, name, paste, claimant, value] of [
+  ['W-CS4-Δ42 (a type wrongly claims another type\'s known referent, before it)', 'referent-claimed',
+    () => claimPaste('ot:Person', 'cco:ont00001262', 'ot:Person', 'cco:ont00001262'), 'ot:Organization', 'ot:Person'],
+  ['W-CS4-Δ43 (the same claim, after the valid type)', 'referent-claimed-after',
+    () => claimPaste('ot:Organization', 'cco:ont00001180', 'ot:Organization', 'cco:ont00001180'), 'ot:Person', 'ot:Organization'],
+]) {
+  witness(`${id} -> full/prompt-org-person.txt, full/proposal-${name}.txt, full/check-report-${name}.jsonld`, () => {
+    const { r: pr, file } = orgPersonPrompt();
+    if (pr.status !== 0) return `prompt exit ${pr.status} ${pr.stderr}`;
+    const text = read(file).toString('utf8'), full = read(FPR).toString('utf8');
+    const fullData = dataLinesOf(full).filter((l) => l.startsWith('{"key":"ot:Organization",') || l.startsWith('{"key":"ot:Person",'));
+    const known = KNOWN_BLOCK(text);
+    const promptOk = all(expect(fullData.length === 2 && eq(dataLinesOf(text), fullData), 'DATA: the two type lines of full/prompt.txt'),
+      expect(eq(known, KNOWN_BLOCK(read(W('full/prompt-server.txt')).toString('utf8'))) && known.length === 10, 'KNOWN: prompt-server.txt\'s ten lines'),
+      expect(known.includes('{"key":"ot:Organization","class":"cco:ont00001180","label":"Organization"}') && known.includes('{"key":"ot:Person","class":"cco:ont00001262","label":"Person"}'), 'KNOWN lines'),
+      expect(text.split('\n')[5] === `previous: ${sha(W('full/sdd.jsonld'))}`, 'previous: line'),
+      issuedOr('full/prompt-org-person.txt', () => expect(same(read(file), read(W('full/prompt-org-person.txt'))), 'prompt-org-person bytes')));
+    if (promptOk !== true) return promptOk;
+    const pasteFile = put(`proposal-${name}.txt`, paste());
+    const c = sdd('check', FSK, file, pasteFile);
+    const v = c.stdout.length ? json(c.stdout) : null;
+    return all(expect(c.status === 1 && v, `check exit ${c.status} ${c.stderr}`),
+      expect(v.status === 'rejected' && v.previousSddSha256 === sha(W('full/sdd.jsonld')), 'status / previousSddSha256'),
+      expect(eq(v.errors, [referentClaim(claimant, value)]), `errors ${JSON.stringify(v.errors)}`),
+      expect(eq(v.warnings, []), `warnings ${JSON.stringify(v.warnings)}`),
+      issuedOr(`full/proposal-${name}.txt`, () => expect(same(read(pasteFile), read(W(`full/proposal-${name}.txt`))), `proposal-${name} bytes`)),
+      issuedOr(`full/check-report-${name}.jsonld`, () => issued(FSK, 'full/prompt-org-person.txt', `full/proposal-${name}.txt`, `full/check-report-${name}.jsonld`, 1)));
+  });
+}
 witness('W-CS4-Δ41 (a prompt whose previous: line this release does not write: E-USAGE)', () => {
   const p1 = put('prompt-zzz.txt', read(MPR).toString('utf8').replace('\nprevious: none\n', '\nprevious: zzz\n'));
   const p2 = put('prompt-none.txt', read(W('minimal/prompt-rerun.txt')).toString('utf8').replace(/\nprevious: [0-9a-f]{64}\n/, '\nprevious: none\n'));
@@ -1350,8 +1400,18 @@ witness('W-CS6-Δ25 (merging two accepted things) -> minimal/prompt-cost-center.
 });
 witness('W-CS6-Δ26 (a relation where none can be: E-ACC-RELATION)', () =>
   refusedKey(accept(MSK, MIN, DEC(ACC3, {}, { relations: { 'at:Organization/Name': 'bfo:BFO_0000178' } }), [TH_PAIR]), 'E-ACC-RELATION', 'at:Organization/Name'));
-witness('W-CS6-Δ27 (a relation that fails domain and range: E-ACC-RANGE)', () =>
-  refusedKey(accept(MSK, MIN, DEC(ACC3, {}, { relations: { 'at:Organization/Cost Center': 'cco:ont00001798' } }), [TH_PAIR]), 'E-ACC-RANGE', 'at:Organization/Cost Center'));
+// W-CS6-Δ27, restated 2026-12-12 on the registrar's review of M3: the range side, the thing, is judged first (R-S35).
+const messageIs = (r, m) => expect(stderrOf(r).message === m, `message ${JSON.stringify(stderrOf(r).message)}`);
+witness('W-CS6-Δ27 (a relation that fails domain and range: E-ACC-RANGE, the thing named)', () => {
+  const r = accept(MSK, MIN, DEC(ACC3, {}, { relations: { 'at:Organization/Cost Center': 'cco:ont00001798' } }), [TH_PAIR]);
+  return all(refusedKey(r, 'E-ACC-RANGE', 'at:Organization/Cost Center'), messageIs(r,
+    'The range of cco:ont00001798 (is supervised by) does not admit th:at:Organization/Cost Center, whose class is cco:ont00001180 (Organization) in this SDD. Decide the relation or the thing again.'));
+});
+witness('W-CS6-Δ68 (an attribute relation whose domain side alone fails: E-ACC-RANGE, the type named)', () => {
+  const r = accept(MSK, MIN, DEC(ACC3, {}, { relations: { 'at:Organization/Cost Center': 'bfo:BFO_0000057' } }), [TH_PAIR]);
+  return all(refusedKey(r, 'E-ACC-RANGE', 'at:Organization/Cost Center'), messageIs(r,
+    'The domain of bfo:BFO_0000057 (has participant) does not admit ot:Organization, whose referentClass is cco:ont00001180 (Organization) in this SDD. Decide the relation or the type again.'));
+});
 witness('W-CS6-Δ28 (Agent at accept) -> full/sdd-agent.jsonld', () => {
   const R = sha(W('full/check-report-agent.jsonld'));
   const r = accept(FSK, FINV, DEC(ACCEPT_ALL(FSK), {}, { confirmations: [C({ report: R, id: 't9' })] }), [pair('full', 'agent')]);
@@ -1512,12 +1572,27 @@ witness('W-CS6-Δ56 (confirmed by one person, accepted by another) -> minimal/sd
   const r = accept(MSK, MIN, DECBY('Bob', ACC3, { confirmations: [ALICE(R_TI, 't2')] }), [TI_PAIR]);
   return sddMatches(r, r.stdout, 'minimal/sdd-confirm-other.jsonld');
 });
-witness('W-CS6-Δ57 / Δ58 (a confirmation without a name, or with a time not in the SDD\'s form: E-USAGE)', () => {
-  const out1 = tmp('never.jsonld'), out2 = tmp('never.jsonld');
-  return all(refused(accept(MSK, MIN, DEC(ACC3, {}, { confirmations: [{ thing: { report: R_TI, id: 't2' }, at: WITNESS_AT }] }), [TI_PAIR], '--out', out1), 2, 'E-USAGE', out1),
-    refused(accept(MSK, MIN, DEC(ACC3, {}, { confirmations: [C({ report: R_TI, id: 't2' }, 'Aaron Damiano', '2026-10-27 18:00:00')] }), [TI_PAIR], '--out', out2), 2, 'E-USAGE', out2),
-    // E-USAGE before any other refusal (R-S39 revised): with an unvalidated report too
-    refused(accept(MSK, MIN, DEC(ACC3, {}, { confirmations: [{ thing: { report: R_TI, id: 't2' }, by: '', at: WITNESS_AT }] }), [[W('minimal/bad-check-report.jsonld'), W('minimal/bad-proposal.txt')]]), 2, 'E-USAGE'));
+// W-CS6-Δ57 / Δ58 restated, and W-CS6-Δ67, 2026-12-12 on the registrar's review of M3: R-S39's detail is the stderr
+// line's `message`, exactly (R-S23). Each control is W-CS6-Δ23's command (or (d)'s, with the second entry's `at` given).
+const D23_WITH = (confirmations) => { const out = tmp('never.jsonld'); const r = accept(MSK, MIN, DEC(ACC3, {}, { confirmations }), [TI_PAIR], '--out', out); r.out = out; return r; };
+const usageOut = (r, detail) => usageWith(r, detail, r.out);
+const D23_CONTROL = (confirmations) => { const r = accept(MSK, MIN, DEC(ACC3, {}, { confirmations }), [TI_PAIR]); return sddMatches(r, r.stdout, 'minimal/sdd-thing-ice.jsonld'); };
+witness('W-CS6-Δ57 / Δ58 (a confirmation without a name, or with a time not in the SDD\'s form: E-USAGE, R-S39\'s detail)', () => all(
+  usageOut(D23_WITH([{ thing: { report: R_TI, id: 't2' }, at: WITNESS_AT }]), 'confirmations[0].by must be a non-empty string'),
+  usageOut(D23_WITH([C({ report: R_TI, id: 't2' }, 'Aaron Damiano', '2026-10-27 18:00:00')]), 'confirmations[0].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ'),
+  D23_CONTROL([C({ report: R_TI, id: 't2' }, 'Aaron Damiano', '2026-10-27T18:00:00Z')]),
+  // E-USAGE before any other refusal (R-S18, R-S39): with an unvalidated report too
+  usageWith(accept(MSK, MIN, DEC(ACC3, {}, { confirmations: [{ thing: { report: R_TI, id: 't2' }, by: '', at: WITNESS_AT }] }), [[W('minimal/bad-check-report.jsonld'), W('minimal/bad-proposal.txt')]]),
+    'confirmations[0].by must be a non-empty string')));
+witness('W-CS6-Δ67 (the other malformed confirmations: E-USAGE, R-S39\'s detail; controls -> minimal/sdd-thing-ice.jsonld)', () => {
+  const ref = (id) => ({ report: R_TI, id });
+  return all(
+    usageOut(D23_WITH([ref('t2')]), 'confirmations[0] must be an object whose only members are thing, by and at'),
+    usageOut(D23_WITH([C('t2')]), 'confirmations[0].thing must be a thing reference'),
+    usageOut(D23_WITH(C(ref('t2'))), 'confirmations must be an array'),
+    usageOut(D23_WITH([C(ref('t2')), { thing: ref('t1'), by: 'Aaron Damiano' }]), 'confirmations[1].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ'),
+    D23_CONTROL([C(ref('t2'))]),
+    D23_CONTROL([C(ref('t2')), { thing: ref('t1'), by: 'Aaron Damiano', at: '2026-10-27T18:00:00Z' }]));
 });
 witness('W-CS6-Δ59 (a confirmation in an earlier act of a sequence bound by --known) -> prompt-chain, check-report-chain, sdd-chain-alice, sdd-chain-bob', () => {
   const { r: pr, d } = promptDir(MSK, MIN, '--previous', W('minimal/sdd.jsonld'));
@@ -1545,6 +1620,110 @@ witness('W-CS6-Δ60 (a merge, then a split of the survivor, confirmed by an entr
   const r = accept(MSK, MIN, dec('t3'), [P]);
   return all(sddMatches(r, r.stdout, 'minimal/sdd-merged-split-ice.jsonld'),
     refusedKey(accept(MSK, MIN, dec('t1'), [P]), 'E-ACC-UNCONFIRMED', 'th:at:Organization/Cost Center'));
+});
+// ---- 2026-12-12, on the registrar's review of M3 ----
+// R-S39: a key a merge takes from a new thing is free at once for a split of the same act (W-CS6-Δ61); the key of a
+// previously accepted thing retired by a merge of this act stays reserved (W-CS6-Δ62).
+const thingOf = (v, key) => v.things.find((t) => t.key === key);
+witness('W-CS6-Δ61 (a split\'s new thing takes the key a merge freed) -> minimal/sdd-merged-split-reuse.jsonld', () => {
+  const P = pair('minimal', 'two-things'), R = sha(P[0]);
+  const r = accept(MSK, MIN, DEC(ACC3, {}, {
+    merges: [[{ report: R, id: 't3' }, { report: R, id: 't2' }]],
+    splits: [{ thing: { report: R, id: 't2' }, attributes: ['at:Organization/Name'] }],
+  }), [P]);
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), m = byKeyOf(v);
+  const reply = fenced('minimal/proposal-two-things.txt');
+  const t1 = reply.things.find((t) => t.id === 't1'), t2 = reply.things.find((t) => t.id === 't2');
+  const prov = m.get('ot:Organization').provenance;
+  const rec = (key, t, evidence, splitFrom, cls = t.class, label = t.label, rationale = t.rationale) =>
+    ({ key, class: cls, label, evidence, rationale, splitFrom, provenance: prov, acceptance: { decision: 'accepted', by: 'Aaron Damiano', at: v.things[0].acceptance.at }, confirmation: null });
+  const expected = [
+    rec('ot:Organization', t1, ['ot:Organization'], null),
+    rec('th:at:Organization/Cost Center', t2, ['at:Organization/Cost Center'], null),
+    rec('th:at:Organization/Name', t2, ['at:Organization/Name'], 'th:at:Organization/Cost Center'),
+  ];
+  return all(expect(t1.class === 'cco:ont00001180' && t1.label === 'an organizational unit' && t2.label === 'the cost center an organization is charged to', 'reply things as the spec describes'),
+    expect(eq(v.things, expected), `things ${JSON.stringify(v.things)}`),
+    expect(m.get('at:Organization/Name').about === 'th:at:Organization/Name' && m.get('at:Organization/Cost Center').about === 'th:at:Organization/Cost Center', 'about'),
+    expect(['at:Organization/Name', 'at:Organization/Cost Center'].every((k) => m.get(k).role === 'designates' && m.get(k).relation === null), 'role / relation'),
+    expect(eq(v.open, []) && eq(v.retired, []) && eq(v.retiredThings, []), 'open / retired / retiredThings'),
+    issuedOr('minimal/sdd-merged-split-reuse.jsonld', () => sddMatches(r, r.stdout, 'minimal/sdd-merged-split-reuse.jsonld')));
+});
+witness('W-CS6-Δ62 (a key retired in this act stays reserved) -> minimal/sdd-merged-split-reserved.jsonld', () => {
+  const prev = json(read(W('minimal/sdd-things.jsonld')));
+  const r = accept(MSK, MIN, DEC(CC, {}, {
+    merges: [[{ key: 'ot:Organization' }, { key: 'th:at:Organization/Cost Center' }]],
+    splits: [{ thing: { key: 'ot:Organization' }, attributes: ['at:Organization/Cost Center'] }],
+  }), [pair('minimal', 'cost-center')], '--previous', W('minimal/sdd-things.jsonld'));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), m = byKeyOf(v), pm = byKeyOf(prev);
+  const po = thingOf(prev, 'ot:Organization'), o = thingOf(v, 'ot:Organization'), n = thingOf(v, 'th:at:Organization/Cost Center#2');
+  const at = m.get('at:Organization/Cost Center').acceptance.at;
+  const act = { decision: 'accepted', by: 'Aaron Damiano', at };
+  return all(expect(eq(v.things.map((t) => t.key), ['ot:Organization', 'th:at:Organization/Cost Center#2']), `things ${v.things.map((t) => t.key)}`),
+    expect(eq(o, { ...po, evidence: ['at:Organization/Name', 'ot:Organization'], acceptance: act, confirmation: null }), `ot:Organization ${JSON.stringify(o)}`),
+    expect(eq(n, { key: 'th:at:Organization/Cost Center#2', class: po.class, label: po.label, evidence: ['at:Organization/Cost Center'], rationale: po.rationale, splitFrom: 'ot:Organization', provenance: po.provenance, acceptance: act, confirmation: null }), `new thing ${JSON.stringify(n)}`),
+    expect(eq(v.retiredThings, [{ ...thingOf(prev, 'th:at:Organization/Cost Center'), mergedInto: 'ot:Organization' }]), 'retiredThings'),
+    expect(m.get('at:Organization/Cost Center').provenance.checkReportSha256 === sha(W('minimal/check-report-cost-center.jsonld')) && m.get('at:Organization/Cost Center').acceptance.by === 'Aaron Damiano', 'Cost Center provenance / acceptance'),
+    expect(m.get('at:Organization/Cost Center').about === 'th:at:Organization/Cost Center#2' && m.get('at:Organization/Cost Center').role === 'designates' && m.get('at:Organization/Cost Center').relation === null, 'Cost Center about'),
+    expect(eq(m.get('ot:Organization'), pm.get('ot:Organization')) && eq(m.get('at:Organization/Name'), pm.get('at:Organization/Name')) && m.get('at:Organization/Name').about === 'ot:Organization', 'carried mappings'),
+    expect(eq(v.open, []) && eq(v.retired, []), 'open / retired'),
+    issuedOr('minimal/sdd-merged-split-reserved.jsonld', () => sddMatches(r, r.stdout, 'minimal/sdd-merged-split-reserved.jsonld')));
+});
+
+// R-S17 / R-S40: retired history is kept byte-identical in every later act (W-CS6-Δ63); an entry whose key is a slot
+// again is not written, and a retired thing whose key is no type slot's is kept (W-CS6-Δ64).
+const maskAt = (v) => JSON.parse(JSON.stringify(v), (k, x) => (k === 'acceptance' && x && typeof x === 'object' ? { ...x, at: null } : x));
+const V4 = [W('full/skeleton-v4.jsonld'), W('full/inventory-v4.jsonld')], STATUS_PAIR = [W('full/check-report-status.jsonld'), W('full/proposal-status.txt')];
+const STATUS_ACC = [{ key: 'at:Hardware/Status', decision: 'accept' }];
+witness('W-CS6-Δ63 (retired history across a later act) -> full/sdd-retired-kept.jsonld', () => {
+  const S1 = json(read(W('full/sdd-purchase-retired.jsonld')));
+  const r = accept(...V4, DECBY('Dana', STATUS_ACC), [STATUS_PAIR], '--previous', W('full/sdd-purchase-retired.jsonld'), '--known', W('full/sdd-things.jsonld'));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), m = byKeyOf(v), s1m = byKeyOf(S1);
+  const hw = thingOf(v, 'ot:Hardware'), s1hw = thingOf(S1, 'ot:Hardware');
+  // the real chain: act 1's own output as act 2's --previous
+  const a1 = accept(...V4, DEC(STATUS_ACC), [STATUS_PAIR], '--previous', W('full/sdd-things.jsonld'));
+  const a1file = put('act1.jsonld', a1.stdout);
+  const a2 = accept(...V4, DECBY('Dana', STATUS_ACC), [STATUS_PAIR], '--previous', a1file, '--known', W('full/sdd-things.jsonld'));
+  return all(expect(S1.retired.map((x) => x.key).join() === 'at:Hardware/Purchase Cost,at:Hardware/Purchase Date' && S1.retiredThings.map((x) => x.key).join() === 'th:at:Hardware/Purchase Cost', 'S1 as the spec describes'),
+    expect(eq(v.retired, S1.retired) && v.retired.every((x) => x.acceptance.by === 'Aaron Damiano'), `retired ${JSON.stringify(v.retired.map((x) => x.key))}`),
+    expect(eq(v.retiredThings, S1.retiredThings) && v.retiredThings[0].mergedInto === null, 'retiredThings'),
+    expect(eq(m.get('at:Hardware/Status').provenance.checkReportSha256, sha(STATUS_PAIR[0])) && m.get('at:Hardware/Status').acceptance.by === 'Dana', 'Status mapping'),
+    expect(eq({ ...hw, acceptance: null }, { ...s1hw, acceptance: null }) && hw.acceptance.by === 'Dana', 'ot:Hardware accepted again'),
+    expect(v.mappings.length === S1.mappings.length && v.mappings.every((x) => x.key === 'at:Hardware/Status' || eq(x, s1m.get(x.key))), 'other mappings byte-identical'),
+    expect(v.things.length === S1.things.length && v.things.every((t) => t.key === 'ot:Hardware' || eq(t, thingOf(S1, t.key))), 'other things byte-identical'),
+    expect(eq(v.open, []), 'open'),
+    expect(a1.status === 0 && a2.status === 0 && eq(maskAt(json(a2.stdout)), maskAt(v)), `real chain ${a1.status} ${a2.status} ${a2.stderr}`),
+    issuedOr('full/sdd-retired-kept.jsonld', () => sddMatches(r, r.stdout, 'full/sdd-retired-kept.jsonld')));
+});
+witness('W-CS6-Δ64 (the retired columns restored) -> full/sdd-purchase-restored.jsonld', () => {
+  const S1 = json(read(W('full/sdd-purchase-retired.jsonld')));
+  const r = accept(FSK, FINV, DEC([]), [[W('full/check-report-valid.jsonld'), W('full/proposal-valid.txt')]], '--previous', W('full/sdd-purchase-retired.jsonld'));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), s1m = byKeyOf(S1);
+  return all(expect(json(read(W('full/check-report-valid.jsonld'))).previousSddSha256 === null, 'the report binds nothing'),
+    expect(eq(v.source, json(read(FINV)).source) || v.source.sha256 === json(read(FINV)).source.sha256, 'source the full fixture\'s'),
+    expect(v.mappings.length === 49 && S1.mappings.length === 50 && v.mappings.every((x) => x.key !== 'at:Hardware/Status' && eq(x, s1m.get(x.key))), `mappings ${v.mappings.length}`),
+    expect(eq(v.open, ['at:Hardware/Purchase Cost', 'at:Hardware/Purchase Date', 'at:Hardware/Status']), `open ${JSON.stringify(v.open)}`),
+    expect(eq(v.retired, []), `retired ${JSON.stringify(v.retired.map((x) => x.key))}`),
+    expect(eq(v.retiredThings, S1.retiredThings) && v.retiredThings.length === 1, 'retiredThings'),
+    expect(eq(v.things, S1.things) && v.things.length === 10, `things ${v.things.length}`),
+    issuedOr('full/sdd-purchase-restored.jsonld', () => expect(same(r.stdout, read(W('full/sdd-purchase-restored.jsonld'))), 'bytes differ from full/sdd-purchase-restored.jsonld (no acceptance written)')));
+});
+
+// R-S18 (2026-12-12): the known binding (E-ACC-MISMATCH) before the source format (E-USAGE), which comes before E-ACC-UNCOVERED.
+witness('W-CS6-Δ65 (refusal order: the known binding before the source format)', () => {
+  const o1 = tmp('never.jsonld'), o2 = tmp('never.jsonld');
+  return all(expect(json(read(W('nsc/sdd.jsonld'))).source.format === 'nsc/1.0', 'nsc/sdd.jsonld is from a contract'),
+    refused(JS3_STEP6(W('nsc/sdd.jsonld'), '--out', o1), 1, 'E-ACC-MISMATCH', o1),
+    refused(JS3_STEP6(W('nsc/sdd.jsonld'), '--known', W('minimal/sdd.jsonld'), '--out', o2), 2, 'E-USAGE', o2));
+});
+witness('W-CS6-Δ66 (the source format alone: E-USAGE)', () => {
+  const out = tmp('never.jsonld');
+  return all(expect(json(read(MREP)).previousSddSha256 === null, 'the report binds nothing'),
+    refused(accept(MSK, MIN, ALL3(), [N_PAIR], '--previous', W('nsc/sdd.jsonld'), '--out', out), 2, 'E-USAGE', out));
 });
 witness('C-S6 --known without --previous: E-USAGE', () => refused(accept(MSK, MIN, ALL3(), [N_PAIR], '--known', W('minimal/sdd.jsonld')), 2, 'E-USAGE'));
 witness('C-S6 R-S18 order: E-USAGE (decisions) before E-ACC-UNVALIDATED; UNVALIDATED before THING-ACT', () => all(
@@ -1581,4 +1760,5 @@ for (const { id, ok, why } of results) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}${ok ? '' : '  -- ' + why}`);
 }
 console.log(`\n${results.length - fails}/${results.length} passed`);
+if (PENDING.size) console.log(`not yet issued (compared byte for byte once present): ${[...PENDING].sort().join(', ')}`);
 process.exitCode = fails ? 1 : 0;

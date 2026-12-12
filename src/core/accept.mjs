@@ -16,7 +16,7 @@ import { extractAnswer } from './check.mjs';
 import { carryPrevious, namesThing, sourceOf } from './carry.mjs';
 import { NO_RELATION, AGENT_CURIE, MATERIAL_ENTITY_CURIE } from './terms.mjs';
 import { nscDatatype } from './nsc.mjs';
-import { constructThings, isThingRef, isConfirmationEntry } from './things.mjs';
+import { constructThings, isThingRef, confirmationsFault } from './things.mjs';
 
 export const ABSENCE_KINDS = ['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable'];
 /** R-S24 (v1.0): the only SDD version this release reads and writes. */
@@ -48,11 +48,10 @@ export function readDecisions(bytes) {
   if (!isObj(d)) throw usage('the decisions file is not a JSON object');
   const members = ['by', 'decisions', 'nullEquivalents', 'relations', 'confirmations', 'merges', 'splits'];
   for (const k of Object.keys(d)) if (!members.includes(k)) throw usage(`decisions: unknown member ${k}`);
-  // R-S39 (revised 2026-12-12): each confirmation is {thing, by, at}; checked first of all.
+  // R-S39 (revised 2026-12-12): each confirmation is {thing, by, at}; checked first of all, its detail R-S39's exactly.
   const confirmations = d.confirmations === undefined ? [] : d.confirmations;
-  if (!Array.isArray(confirmations) || !confirmations.every(isConfirmationEntry)) {
-    throw usage('decisions: "confirmations" must be an array of {"thing": <thing reference>, "by": <name>, "at": "YYYY-MM-DDTHH:MM:SSZ"}');
-  }
+  const fault = confirmationsFault(confirmations);
+  if (fault !== null) throw usage(fault);
   if (!isStr(d.by) || d.by.length === 0) throw usage('decisions: "by" must be a non-empty string');
   if (!Array.isArray(d.decisions)) throw usage('decisions: "decisions" must be an array');
   const seen = new Set();
@@ -190,7 +189,10 @@ export function relationRangeFailure({ slots, inventory, mappings, terms, things
     if (d === null || r === null) continue;
     const j = terms.judgeRelation(term, d, r);
     if (j.status !== 'error') continue;
-    const f = j.failures.find((x) => !agentCase(x));
+    // R-S35 (2026-12-12, on the registrar's review of M3): for an attribute's relation the range side, the thing it is
+    // about, is judged first; the owning type's domain side is named only when the range side passes.
+    const order = slot.kind === 'attribute' ? ['range', 'domain'] : ['domain', 'range'];
+    const f = order.map((side) => j.failures.find((x) => x.side === side && !agentCase(x))).find(Boolean);
     return f.side === 'domain'
       ? { key: slot.key, relation, side: 'domain', type: domainType, referentClass: d, what: 'type' }
       : { key: slot.key, relation, side: 'range', type: rangeKey, referentClass: r, what: rangeWhat };
@@ -430,7 +432,12 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   const mappings = slots.filter((s) => rows.has(s.key)).map((s) => rows.get(s.key).mapping);
   const open = slots.filter((s) => !rows.has(s.key)).map((s) => s.key).sort(cmp);
   // Previously accepted mappings whose key is no longer a slot move to `retired` with their last acceptance record.
-  const retired = previous ? [...previous.retired, ...previous.mappings.filter((m) => !slotByKey.has(m.key))] : [];
+  // R-S17 (2026-12-12, on the registrar's review of M3): the previous SDD's `retired` is history, written byte-identical
+  // in every act, a term-list or source change included; an entry whose key is a slot again is not written (it is
+  // decided anew: in `mappings` if accepted in this act, else in `open`).
+  const retired = previous
+    ? [...previous.retired.filter((m) => !slotByKey.has(m.key)), ...previous.mappings.filter((m) => !slotByKey.has(m.key))]
+    : [];
   retired.sort((a, b) => cmp(a.key, b.key));
 
   // R-S35 (v1.0): every `about` that names a thing names a thing of this SDD, and every type's key is the key of a thing

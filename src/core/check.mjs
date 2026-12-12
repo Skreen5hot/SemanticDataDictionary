@@ -224,7 +224,7 @@ export function checkProposal({ skeletonBytes, promptBytes, pasteBytes, proposal
     return t && t.permitted && t.kind === 'class' ? rc : null;
   };
   const dataByKey = new Map(prompt.data.map((d) => [d.key, d]));
-  const referentsNamed = new Set(); // the referents named by the type mappings checked so far (skeleton order)
+  const referentsNamed = new Set(); // the referents reserved by the type mappings checked so far (skeleton order)
 
   // ---- R-S20 per-mapping traversal, in skeleton (DATA) order ----
   for (const k of batchKeys) {
@@ -257,10 +257,11 @@ export function checkProposal({ skeletonBytes, promptBytes, pasteBytes, proposal
       const err = (code, rule, message) => errors.push(entry(code, k, field, value, rule, message));
 
       // R-S36: a type's referent is a thing of this reply, or its own key when that key is a known thing, and no
-      // earlier type of this reply names it.
+      // earlier type mapping has reserved it. Only a referent check that passes reserves its referent; one that fails
+      // reserves nothing (2026-12-12, on the registrar's review of M3; W-CS4-Δ42, W-CS4-Δ43).
       if (field === 'referent') {
         const ok = (thingById.has(value) || (value === k && knownByKey.has(k))) && !referentsNamed.has(value);
-        referentsNamed.add(value);
+        if (ok) referentsNamed.add(value);
         if (!ok) {
           err('E-CHK-REFERENT', 'R-S36', `${k} must name as referent a thing of this reply, or its own known key, that no other type names; it names ${value}.`);
         } else {

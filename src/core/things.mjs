@@ -34,12 +34,23 @@ export function isThingRef(v) {
   return false;
 }
 
-/** A confirmation entry {thing, by, at} (R-S39): exactly these members, a thing reference, a non-empty name, a time. */
-export function isConfirmationEntry(v) {
-  if (!isObj(v)) return false;
-  const ks = Object.keys(v);
-  return ks.length === 3 && ks.includes('thing') && ks.includes('by') && ks.includes('at') &&
-    isThingRef(v.thing) && isStr(v.by) && v.by.length > 0 && isStr(v.at) && CONFIRMATION_AT.test(v.at);
+/**
+ * R-S39 (2026-12-12, on the registrar's review of M3): a confirmation entry is {thing, by, at}. Returns the E-USAGE
+ * detail for a malformed `confirmations`, the first fault in R-S39's order with {i} the zero-based index of the first
+ * faulty entry, or null when it is well formed.
+ */
+export function confirmationsFault(confirmations) {
+  if (!Array.isArray(confirmations)) return 'confirmations must be an array';
+  for (let i = 0; i < confirmations.length; i++) {
+    const c = confirmations[i];
+    if (!isObj(c) || Object.keys(c).some((k) => k !== 'thing' && k !== 'by' && k !== 'at')) {
+      return `confirmations[${i}] must be an object whose only members are thing, by and at`;
+    }
+    if (!isThingRef(c.thing)) return `confirmations[${i}].thing must be a thing reference`;
+    if (!isStr(c.by) || c.by.length === 0) return `confirmations[${i}].by must be a non-empty string`;
+    if (!isStr(c.at) || !CONFIRMATION_AT.test(c.at)) return `confirmations[${i}].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ`;
+  }
+  return null;
 }
 
 /** The key E-ACC-THING-ACT names for a reference that names no thing: its `key`, or null for a {report, id} one. */
@@ -126,7 +137,11 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
 
   // 3. Keys: referents first (their type's key), then reply things in order of candidate key, then (report, id). A key
   // is taken by a thing already keyed in this SDD or one in retiredThings.
-  const retiredKeys = new Set([...(previous ? previous.retiredThings : []), ...carried.retiredThings].map((t) => t.key));
+  // R-S40 (2026-12-12, on the registrar's review of M3): `retiredThings` is history, kept byte-identical in every act,
+  // except a retired thing whose key is a type slot's again (a referent retired with its type): it is not written, and
+  // its key is free to key that type's referent again. Every other retired key stays reserved.
+  const keptRetired = [...(previous ? previous.retiredThings : []), ...carried.retiredThings].filter((t) => !typeKeys.has(t.key));
+  const retiredKeys = new Set(keptRetired.map((t) => t.key));
   const taken = new Set([...things.keys(), ...retiredKeys]);
   const order = [...pending.values()].sort((a, b) => cmp(a.candidate, b.candidate) || cmp(a.reportSha, b.reportSha) || cmp(a.id, b.id));
   for (const e of order) {
@@ -207,6 +222,9 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const rest = O.record.evidence.filter((e) => !moved.has(e));
     if (![...moved].every((a) => about.has(a)) || moved.size >= about.size || rest.length === 0) { fails.push(k); continue; }
     const evidence = sortedUnique([...moved]);
+    // R-S39 (2026-12-12, on the registrar's review of M3): a split's candidate key is taken only by a thing of this act
+    // that holds it now (after the merges and earlier splits; one to be dropped as named by no mapping included) or by
+    // one in retiredThings (this act's merges included). A new thing merged away holds no key, so its key is free.
     const allTaken = new Set([...things.keys(), ...retiredKeys, ...retiredByMerge.map((t) => t.key)]);
     const key = assignKey('th:' + evidence[0], allTaken);
     const N = {
@@ -259,6 +277,6 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
       provenance: r.provenance, acceptance: { ...acceptance }, confirmation,
     };
   });
-  const retiredThings = [...(previous ? previous.retiredThings : []), ...carried.retiredThings, ...retiredByMerge].sort((a, b) => cmp(a.key, b.key));
+  const retiredThings = [...keptRetired, ...retiredByMerge.filter((t) => !typeKeys.has(t.key))].sort((a, b) => cmp(a.key, b.key));
   return { things: out, retiredThings, unconfirmed };
 }
