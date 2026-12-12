@@ -646,3 +646,197 @@ registry and the judge's runner use these, and the sections above agree with the
 
 The two-act retired-history witness is W-CS6-Δ63 (`sdd-retired-kept.jsonld`), with W-CS6-Δ64 the restoration
 (`sdd-purchase-restored.jsonld`). The registrar accepted the M3 corrections on this review and directed M4.
+
+## Spec author's delegate (M3 acceptance review and M4 locators)
+
+Written by Claude (an agent, the SDD specification author's delegate) at the direction of Aaron Damiano, registrar
+and product owner, on the registrar's review of `758f7cb`: "These are small specification and verification
+completions." Independence kept: I read `spec/`, `schemas/`, `fixtures/`, `review/` (not `aids/`) and
+`harness/UI-CONTRACT.md`, ran `node src/cli/sdd.mjs` as a black box, and read no product, generator or judge code.
+
+### What changed
+
+`spec/sdd-service.md` (v1.0, still pending the registrar's review; each change marked *(2026-12-12, on the
+registrar's review of `758f7cb`.)*):
+
+- **R-S35**, *Which side a reference or containment names*. A side fails by an error when one of its failures is
+  not an Agent case. The domain is named when both sides fail by an error, the range when only the range side does,
+  and the domain when only the domain side does. A side whose failures are all Agent cases is never named, and a
+  relation with only Agent cases is not refused. A reference from a type to itself is named once, as the domain.
+  The attribute rule (range first) is unchanged.
+- **R-S8 and R-S21 unchanged.** C-S4's E-CHK-RANGE message names no side
+  (`{field} {value} does not admit the referent classes it connects (domain/range).`), so the order is R-S35's alone.
+  R-S35 now says so. No W-CS4 witness is needed.
+- **R-S17**, *The detail*. C-S6 checks `--known` as well, after `--previous`. The E-USAGE detail is fixed as
+  `the {which} SDD was made from another source format ({sddFormat}); this input is {inputFormat}`:
+  - `{which}` is `previous` for C-S7's previous SDD and for C-S6's `--previous`, and `known` for C-S6's `--known`;
+  - `previous` is named when both SDDs have another format;
+  - `{inputFormat}` is the Skeleton's `source.format` at C-S6, and the format read at C-S7.
+- **R-S18**, *refusal order*. The order is unchanged: malformed inputs, then the binding, then the source format.
+  R-S18 now cites the detail and the new witnesses.
+- **V-S5** extended and pinned to the new witnesses.
+- **Status cell**: one sentence added.
+- **§11**:
+  - four files pending issue;
+  - new entry *Prop-008 M3 acceptance review*, with both rulings quoted and the registrar's corrected witness table.
+
+`harness/UI-CONTRACT.md`: a new section of 30 locator rows for operator spec v1.0 (below).
+`spec/sdd-operator.md`: unchanged.
+
+### Witnesses specified
+
+| Id | One line | Inputs |
+|---|---|---|
+| W-CS6-Δ69 | Both sides fail by an error → the domain is named. (a) Department *precedes*: `ot:Person` named, not `ot:Organization`. (b) A self-reference: reply b's process Person against the carried Manager *is supervised by*. Each has a control. | (a) new `full/proposal-person-sides.txt` and its report. (b) issued reply b. |
+| W-CS6-Δ70 | The range side alone fails → the range is named. W-CS6-Δ17's command, with W-CS6-Δ18 as the control. | issued |
+| W-CS6-Δ71 | The domain side alone fails → the domain is named: `ct:ot:Hard Drive` *has participant*, with a reject control. | new `full/proposal-server-sides.txt` and its report |
+| W-CS6-Δ72 | Agent cases on the domain side and an error on the range side → the range is named: Owner *has interest in*, with a reject control. | person-sides |
+| W-CS6-Δ73 | An error on the domain side and Agent cases on the range side → the domain is named: Blade Server *is interest of*, with a reject control. | server-sides |
+| W-CS6-Δ74 | Agent cases only → no refusal. Manager *sends* is accepted, and C-S4 warned W-CHK-RANGE-AGENT. W-CS6-Δ72 is the negative, and W-CS6-Δ28 covers both sides. | person-sides |
+| W-CS6-Δ75 | The `--known` SDD's source format alone → the detail names `known`. (b) Both SDDs nsc → it names `previous`. The control exits 0. | issued |
+| W-CS6-Δ76 | The binding comes before the `--known` SDD's format (E-ACC-MISMATCH). Control: `--known minimal/sdd.jsonld` → `minimal/sdd-v2.jsonld`. | issued |
+| W-CS6-Δ77 | Malformed inputs come before the binding and the format: (a) `confirmations` not an array; (b) a version-3 nsc `--previous`. Control: W-CS6-Δ65's first command, E-ACC-MISMATCH. | issued (`superseded/v8/nsc/sdd.jsonld`) |
+| W-CS6-Δ65, W-CS6-Δ66, W-CS7-Δ9 (restated) | Each now asserts the full detail. W-CS6-Δ66 gains a control: `--previous minimal/sdd.jsonld` → `minimal/sdd.jsonld`. | issued |
+
+**Pending issue** (no hashes; for the generator to make from the text):
+
+- `fixtures/witnesses/full/proposal-person-sides.txt`
+- `fixtures/witnesses/full/check-report-person-sides.jsonld`
+- `fixtures/witnesses/full/proposal-server-sides.txt`
+- `fixtures/witnesses/full/check-report-server-sides.jsonld`
+
+Every refusal writes nothing. The exit-0 controls are compared by their stated outcomes against issued SDDs, so no
+SDD file is new.
+
+### CLI outputs observed (`node src/cli/sdd.mjs`, worktree `p8-spec3` at `fe49a51`)
+
+To check reachability, I built the two new replies in a scratch directory from the witness text. I then ran C-S4 on
+each:
+
+- both exit 0, `validated`, with `previousSddSha256` = `0e81e7a6…` (`full/sdd.jsonld`);
+- the warnings were exactly as W-CS6-Δ69 and Δ71 state.
+
+The scratch files are not committed: the generator issues its own.
+
+**(a) Which side the E-ACC-RANGE message names.** The `message` member of each stderr line, exit 1 each:
+
+- Δ69 (a), person-sides, Department accepted:
+  `The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.`
+- Δ69 (b), reply b, `ot:Person` accepted:
+  `The domain of cco:ont00001798 (is supervised by) does not admit ot:Person, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.`
+- Δ70, W-CS6-Δ17's command:
+  `The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.`
+- Δ71, server-sides, Hard Drive:
+  `The domain of bfo:BFO_0000057 (has participant) does not admit ot:Hard Drive, whose referentClass is cco:ont00000117 (Information Processing Artifact) in this SDD. Decide the relation or the type again.`
+- Δ72, person-sides, Owner:
+  `The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.`
+- Δ73, server-sides, Blade Server:
+  `The domain of cco:ont00001866 (is interest of) does not admit ot:Blade Server, whose referentClass is cco:ont00000420 (Computer) in this SDD. Decide the relation or the type again.`
+
+Each full stderr line is
+`{"code":"E-ACC-RANGE","key":"<key>","field":"relation","value":"<curie>","rule":"R-S35","message":"…"}`.
+
+The exit-0 cases:
+
+- Δ74 exits 0, and only Manager's mapping differs from `full/sdd.jsonld`.
+- Every reject control exits 0 with only that key moved to `open`.
+- Δ69 (b)'s control exits 0. It changes `ot:Person`'s mapping, Manager's mapping and the thing `ot:Person`, and
+  nothing else.
+
+**(b) The source-format detail.** The stderr lines, verbatim:
+
+- W-CS6-Δ66, and W-CS6-Δ65's second command (exit 2):
+  `{"code":"E-USAGE","message":"the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"}`
+- Δ75 (a) (exit 2):
+  `{"code":"E-USAGE","message":"the known SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"}`
+- Δ75 (b): the `previous` line above.
+- W-CS7-Δ9 (exit 2):
+  `{"code":"E-USAGE","message":"the previous SDD was made from another source format (jira-assets-import/2021_09_15); this input is nsc/1.0"}`
+- Δ76 (exit 1):
+  `{"code":"E-ACC-MISMATCH","key":null,"field":null,"value":"6c80a4276acea200a20ac5f4ee5470be99a588c5b6fb0b9739395b01729aee0c","rule":"R-S18","message":"Check report 1 was made against the known things of the SDD 6c80a4276acea200a20ac5f4ee5470be99a588c5b6fb0b9739395b01729aee0c, which is not the known SDD of this act."}`
+- Δ77 (a): `{"code":"E-USAGE","message":"confirmations must be an array"}`
+- Δ77 (b): `{"code":"E-USAGE","message":"the previous SDD has sddVersion 3; this release reads only sddVersion 4"}`
+- The controls of Δ66, Δ75 and Δ76 exit 0. Each equals its stated SDD with `acceptance.at` masked.
+
+The template is today's text. It already names which SDD (`previous` or `known`), the SDD's format and the input's
+format. So it differs from today's output in nothing.
+
+### Does the product conform?
+
+Yes, on both points, on every command above. **The builder needs no product change.**
+
+| Role | What to do |
+|---|---|
+| Generator | Issue the four files pending issue from the witness text, in `full/proposal-server-known.txt`'s layout. Add them to the registry with their hashes. |
+| Judge | Check W-CS6-Δ69 to Δ77 with exact `message` comparison and their controls. Check the restated details of W-CS6-Δ65, Δ66 and W-CS7-Δ9. Note that the message function must ignore a side whose failures are all Agent cases (Δ72, Δ73) and must not name the range when both sides fail (Δ69 (a), where the two sides name different types). |
+| Builder | Add regression tests for Δ69 to Δ77 against the issued files. M4 builds the page to the new UI-CONTRACT rows. |
+
+### Observations for the registrar (not changed here)
+
+1. **R-S24's version detail for a `--known`.**
+   - With `--previous minimal/sdd.jsonld --known superseded/v8/nsc/sdd.jsonld`, the refusal names `previous`:
+     `the previous SDD has sddVersion 3; this release reads only sddVersion 4`.
+   - R-S18 says a `--known` SDD "is read as `--previous` is (R-S16, R-S24)". R-S24's template names only `previous`.
+   - So today's text is defensible. It is unlike the new source-format detail, which names `known`.
+   - No witness pins it.
+2. **C-S3's own source-format detail (R-S41) is worded differently and is not pinned.**
+   - `sdd prompt` with a previous SDD of another format gives
+     `{"code":"E-USAGE","message":"the previous SDD was made from nsc/1.0 input; this skeleton is jira-assets-import/2021_09_15"}`.
+   - W-CS3-Δ16 asserts only the code.
+   - The ruling concerned C-S6's precedence, so I left R-S41 alone. If one wording is wanted everywhere, that would
+     be a product change at C-S3.
+
+### M4 locators (`harness/UI-CONTRACT.md`)
+
+30 rows in a new section, *Things, acts on things and the v1.0 page*:
+
+- the things section and each thing's block, identified by `data-thing` and `data-report`, or `data-known` for a
+  known thing: its id or key, `{class} ({label})`, its label, evidence and rationale, and the items about it;
+- *About the record* and *Not said*;
+- the unsaved-thing text;
+- rows on a thing's block, W-CHK-THING-ICE among them;
+- the information-content note, **Confirm assessed** and its recorded text;
+- **Reject thing**;
+- **Merge with…** and **Split…**, their dialogs, choices and buttons, and their recorded results, each with its own
+  **Clear decision**;
+- the `Relation` select, with its first option, three `optgroup` labels, option texts and values;
+- the checked-for-nothing note, the relation-cleared note and the before-Accept relation-not-carried note;
+- the E-ACC-ABOUT hint;
+- **Lines per batch**;
+- the refused version-3 previous SDD;
+- things in a saved SDD's review;
+- the version-3 SDD's read-only view and its *New SDD from this* note;
+- the `sdd-work/3` draft that is not continued.
+
+**Gaps for the registrar.** I did not invent behaviour for these. Each is a point where a scene or the contract
+needs something the operator spec does not state:
+
+1. **A refusal that names a thing, in the notice beside Save SDD.**
+   - CV-O3's notice says `{key}: {message} ({code}; its row is on the item.)`, and its `Go to {key}` link focuses
+     "the item".
+   - RV-O4 and W-PRO8-Δ1 put E-ACC-UNCONFIRMED and E-ACC-THING-ACT rows on the thing's block, keyed by SDD R-S39's
+     key. For a new thing that key (`th:…`) is assigned at save, and no item carries it.
+   - The spec does not say:
+     - whether the notice says "item" for these refusals;
+     - which element the link focuses;
+     - how a block shown by its reply id is found by a `th:` key.
+   - The contract therefore fixes no target for that link.
+2. **Several validated replies.**
+   - CV-O2 puts `Things ({n})` "under a validated reply". With two replies (W-PRO1-Δ14, Δ15, V-O1), the spec does
+     not say whether each reply has its own section or only the reply each item shows. It also does not say how
+     thing ids that repeat across replies (`t1` in each) are told apart.
+   - The contract adds `data-report` so a block can be found either way, but the number of sections is unstated.
+3. **One element per item.**
+   - CV-O2 shows a thing's type and attributes on its block, each with its own Accept and Reject. W-PRO8-N says the
+     section "precedes every item".
+   - The contract assumes each key is shown once, inside its thing's block, and places reference and containment
+     items after the thing sections. The spec does not say where those items, which are about no thing, are shown.
+4. **The merged-away thing's block.**
+   - After **Merge**, W-PRO8-Δ2 says Cost Center is under t1's block. The spec does not say whether t2's block
+     remains, nor where `{a} and {b} will be saved as {survivor}.` is shown.
+   - "Clear decision on the merged thing" does not say which block holds the button.
+   - The contract puts the text and its **Clear decision** in one `merge-note` element in the things section.
+   - For the same reason, each thing act's **Clear decision** sits inside that act's element: a thing can hold a
+     confirmation and a merge at once, and the spec does not say which act one button would clear.
+5. **Dialog dismissal.** The Merge and Split dialogs name only **Merge** and **Split**. No scene needs to close one
+   without acting, so the contract defines no **Cancel**.
