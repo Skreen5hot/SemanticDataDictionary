@@ -8,7 +8,9 @@
 //
 //   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>] [--rc2-dist <dir>]
 //
-// SDD-operator v0.10 (prop-009): W-PRJ-Δ7 to Δ9 at the end. W-PRJ-Δ7 and Δ8 compare with rc.2's own page on the frozen
+// SDD-operator v0.10 (prop-009): W-PRJ-Δ7 to Δ9 at the end; revised again on the registrar's rc.3 UX review, W-PRJ-Δ13
+// (one route to reopen an SDD) after them, and W-PRJ-Δ5 and W-PRJ-Δ6 restated (New SDD from this enabled on the SDD's
+// own version). W-PRJ-Δ7 and Δ8 compare with rc.2's own page on the frozen
 // projects: --rc2-dist names a built rc.2 page; by default it is built once from git tag v2.0.0-rc.2 into the temp
 // directory. A scene whose frozen project or SDD v0.8.1 fixture is not in the tree yet is reported SKIP (pending).
 
@@ -36,7 +38,12 @@ const BY = 'Aaron Damiano';
 // prop-006 §3 and the registrar's rulings on Q1 and Q3 (2026-11-07), exactly.
 const REMOVE_TEXT = 'This removes the review details of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.';
 const NO_REVIEW_TEXT = 'The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.';
-const NO_RERUN_TEXT = "All mappings carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.";
+// SDD-operator v0.10, revised again on the registrar's rc.3 UX review (CV-O4): New SDD from this is offered from the SDD's
+// own schema version too; the earlier tooltip (until rc.3 it was disabled there) must appear nowhere.
+const OLD_NO_RERUN_TEXT = "All mappings carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.";
+const REOPENED = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
+/** Whether the earlier tooltip text is anywhere on the page (as a title or as text). */
+const oldTooltipShown = (s) => s.p.evaluate((t) => document.body.innerText.includes(t) || [...document.querySelectorAll('[title]')].some((e) => e.getAttribute('title') === t), OLD_NO_RERUN_TEXT);
 // The single-file fallback's explanation is the EPS module's own words (vendor/edge-project-store/browser/access.mjs).
 const NO_API = 'This browser cannot open folders: it does not have the File System Access API (Chrome and Edge on a computer have it). A tool such as SDD can still open and save single files instead of a project folder.';
 
@@ -320,7 +327,8 @@ await scene('W-PRJ-Δ3 (prop-006 §2, added check 1): an SDD opens with its full
   await c.close(); return r;
 });
 
-await scene('prop-006 change 7 and Q1: the sidebar tree by keyboard (arrows, Enter opens, Shift+F10 shows the actions); New SDD from this is disabled on the newest schema, with the reason', async () => {
+// W-PRJ-Δ5, restated at the rc.3 UX review: New SDD from this, in the menu and in the pane, is enabled (it was disabled).
+await scene('W-PRJ-Δ5 (prop-006 change 7 and Q1; restated at the rc.3 UX review): the sidebar tree by keyboard (arrows, Enter opens, Shift+F10 shows the actions); New SDD from this and Download SDD both enabled; the pane\'s New SDD from this enabled with no tooltip', async () => {
   const c = await computer(); const s = await page(c);
   await s.openFolder(); await s.makeProject('M3 keys');
   await s.addSchema(F('minimal-organization.json'));
@@ -344,16 +352,17 @@ await scene('prop-006 change 7 and Q1: the sidebar tree by keyboard (arrows, Ent
   await s.p.keyboard.press('Escape'); await s.settle();
   const closed = await s.p.getByRole('menu').count();
   const paneButton = s.p.getByRole('main').getByTestId('new-from');
-  const pane = [await paneButton.isDisabled(), await paneButton.getAttribute('title')];
+  const pane = [await paneButton.isEnabled(), await paneButton.getAttribute('title')];
   const r = all(eq(path.at(-1), `sdd:${sddPath}`, `arrow keys reach the SDD row: ${JSON.stringify(path)}`),
     eq(opened, 'SDD · Minimal Organization', 'Enter opens it'),
-    eq(items, [['New SDD from this', true, NO_RERUN_TEXT], ['Download SDD', false, '']], 'its actions (Q1: disabled, with the reason)'),
-    eq(closed, 0, 'Escape closes the menu'), eq(pane, [true, NO_RERUN_TEXT], 'the pane button (Q1)'),
+    eq(items.map(([t, d]) => [t, d]), [['New SDD from this', false], ['Download SDD', false]], 'its actions: New SDD from this and Download SDD, both enabled (restated at the rc.3 UX review)'),
+    eq(closed, 0, 'Escape closes the menu'), eq(pane, [true, null], 'the pane\'s New SDD from this: enabled, with no title (no tooltip)'),
+    eq(items.some(([, , t]) => t === OLD_NO_RERUN_TEXT), false, 'a menu item has the earlier tooltip'), eq(await oldTooltipShown(s), false, 'the earlier tooltip text is on the page'),
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });
 
-await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this offered once a newer version is added, and the rerun draft carries every mapping', async () => {
+await scene('W-PRJ-Δ6 (v0.9, N-4; restated at the rc.3 UX review): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this enabled on the same version and once a newer version is added, and the rerun draft carries every mapping', async () => {
   const CID = 'nsc:gen:4a022d9dbb2b84f1';
   const c = await computer(); const s = await page(c);
   await s.openFolder(); await s.makeProject('N4 contract');
@@ -381,7 +390,7 @@ await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/
   const sddText = await s.readFile(sddPath);
   const record = JSON.parse(await s.readFile(sddPath + '.record.jsonld'));
   const paneButton = s.p.getByRole('main').getByTestId('new-from');
-  const before = [await paneButton.isDisabled(), await paneButton.getAttribute('title')];
+  const before = [await paneButton.isEnabled(), await paneButton.getAttribute('title')];
   // A newer extract of the same source (the same contractId). Reading of "the same row, now version 2": a schema row
   // reading the contractId shows version 2 and no schema row reads anything else; whether the first version keeps a
   // row of its own is not asserted. Wait for the file in source/, then for a row reading v2.
@@ -411,7 +420,7 @@ await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/
     eq(status, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', 'nsc/proposal-pasted.txt is validated'),
     sddBytesMatch(sddText, 'nsc/sdd.jsonld'),
     eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '2.0.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency'),
-    eq(before, [true, NO_RERUN_TEXT], 'New SDD from this before a newer version: disabled, with the CV-O4 tooltip'),
+    eq(before, [true, null], 'New SDD from this on the SDD\'s own version: enabled, with no title (restated at the rc.3 UX review)'),
     eq(after.every(([l]) => l === CID), true, `every schema row reads the contractId: ${JSON.stringify(after)}`),
     v2Row ? true : `no schema row reading ${CID} shows version 2: ${JSON.stringify(after)}`,
     eq(v2Record?.kind, 'nsc', 'the second version in source/ also has kind nsc'),
@@ -630,6 +639,71 @@ else await scene('W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10\'s act
     sddBytesMatch(text, 'minimal/sdd-withdrawn.jsonld'), carriedSame, eq(await s.readFile(prevPath), prevText, 'the previous SDD\'s file in the project'),
     eq(works.map((w) => w.format), ['sdd-work/3'], 'the session\'s work file (naming the saved SDD) and its format'),
     exportJudged(ex, { prompt, paste, report: W('minimal/check-report-name.jsonld'), t0, acts: [['reconsider', KEYS[1], null], ['reject', KEYS[1], 'Dana']] }),
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD-operator v0.10, revised again on the registrar's rc.3 UX review (CV-O4): W-PRJ-Δ13, one route to reopen an SDD.
+// New SDD from this on the SDD's own (newest) schema version and the schema's Rerun from current SDD start the same
+// draft, with the same items, texts and message (UI contract row "Reopened draft").
+/** A draft's items as shown: key, decision text, visible enabled button names, undecided marker. */
+const draftItems = (s) => s.p.locator('#items [data-testid="item"]').evaluateAll((els) => els.map((e) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (b) => !!(b.offsetWidth || b.offsetHeight || b.getClientRects().length);
+  return { key: e.dataset.key, decision: norm(e.querySelector('[data-testid="decision"]')?.textContent), buttons: [...e.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent)),
+    undecided: Boolean(e.querySelector('[data-testid="undecided"]') || e.hasAttribute('data-undecided') || /\bundecided\b/.test(e.innerText)) };
+}));
+const draftView = async (s) => ({ title: await s.title(), message: (await s.p.locator('[data-testid="message"]').count()) ? (await s.message()).replace(/\s+/g, ' ').trim() : null, items: await draftItems(s) });
+const reopenedOk = (v, what) => all(eq(v.message, REOPENED, `${what}: the message (CV-O4)`), eq(v.items.length, KEYS.length, `${what}: items`),
+  eq(v.items.map((x) => x.decision), KEYS.map(() => `Accepted by ${BY}`), `${what}: every item reads Accepted by ${BY}`),
+  eq(v.items.filter((x) => !x.buttons.includes('Reconsider')).map((x) => x.key), [], `${what}: items without Reconsider`),
+  eq(v.items.filter((x) => x.undecided).map((x) => x.key), [], `${what}: items reading undecided`));
+
+await scene('W-PRJ-Δ13 (rc.3 UX review, CV-O4): one route to reopen an SDD: New SDD from this on the SDD\'s own version is enabled with no title and starts a draft with every mapping carried and the message; after Discard draft, Rerun from current SDD gives the same items, texts and message', async () => {
+  const c = await computer(); const s = await page(c);
+  // W-PRJ-N to its save
+  await s.openFolder(); await s.makeProject('UX reopen');
+  await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
+  const sddPath = await s.waitCommitted();
+  const schemaRows = await s.tree.locator('[data-testid="schema"]').count();
+  // Open the SDD
+  await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click();
+  await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  const btn = s.p.getByRole('main').getByTestId('new-from');
+  const state = [await btn.innerText().then((t) => t.trim()), await btn.isEnabled(), await btn.getAttribute('title')];
+  const oldTip1 = await oldTooltipShown(s);
+  let a = null, b = null, discarded = null, dialogText = null, preRerun = null;
+  if (state[1]) {
+    await btn.click();
+    await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+    a = await draftView(s);
+    // Discard draft (the draft row's actions; its confirmation)
+    await s.waitSaved().catch(() => {});
+    const row = s.tree.locator('[data-testid="draft"]');
+    if (await row.count()) {
+      await row.first().click({ button: 'right' });
+      await s.p.getByRole('menu').getByRole('menuitem', { name: 'Discard draft', exact: true }).click();
+      const dlg = s.p.locator('[data-testid="dialog-discard"]'); await dlg.waitFor();
+      dialogText = (await dlg.innerText()).replace(/\s+/g, ' ').trim();
+      await dlg.getByRole('button', { name: 'Discard', exact: true }).click();
+      await s.p.waitForFunction(() => !document.querySelector('[data-testid="draft"]'), null, { timeout: 10000 }).catch(() => {});
+      await s.settle(); discarded = await s.tree.locator('[data-testid="draft"]').count();
+    }
+    // open the schema → Rerun from current SDD
+    await s.openSchema(); preRerun = (await draftView(s)).message;
+    await s.p.getByRole('main').getByRole('button', { name: 'Rerun from current SDD', exact: true }).click();
+    await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+    b = await draftView(s);
+  }
+  const r = all(eq(schemaRows, 1, 'one schema (the SDD is from the newest version of its schema)'),
+    eq(state, ['New SDD from this', true, null], 'the SDD\'s New SDD from this: enabled, with no title'), eq(oldTip1, false, 'the earlier tooltip text is on the page'),
+    a ? reopenedOk(a, 'New SDD from this') : 'no draft from New SDD from this',
+    eq(discarded, 0, 'draft rows after Discard draft'),
+    dialogText === null || dialogText.includes('This discards the draft and every decision in it. Nothing from it has been saved to the project.') ? true : `the discard confirmation reads ${JSON.stringify(dialogText)}`,
+    preRerun === REOPENED ? 'harness: the message already read the reopened text before Rerun from current SDD, so the message of the rerun is not observed' : true,
+    b ? reopenedOk(b, 'Rerun from current SDD') : 'no draft from Rerun from current SDD',
+    a && b ? eq(b, a, 'Rerun from current SDD vs New SDD from this: the same draft (title, message, items, texts and controls)') : true,
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });

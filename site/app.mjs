@@ -21,7 +21,7 @@
 import { RESOURCES } from 'sdd:resources';
 import {
   createSession, actTime, saveFileName, bulkConfirmText, reviewFileName,
-  RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT,
+  RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT, SAVE_REFUSED_TEXT, RECONSIDER_NEXT_TEXT,
 } from './session.mjs';
 import { createProjectView } from './project-view.mjs';
 
@@ -30,6 +30,11 @@ let S = session.state;
 let messageText = '';
 let dialog = null; // {n, name}
 let withdrawalNote = false; // CV-O3 (v0.10): the last single-file save rejected a carried acceptance
+// CV-O3 (rc.3 UX review): the last save was refused; shown beside Save SDD until the next act or save.
+let saveRefusal = null; // {session, at: refusalStamp(), key, code, text}
+// CV-O3: the notice holds while nothing has changed since the save: no act, save, checked reply or opened file.
+const refusalStamp = () => ({ acts: S.acts.length, pastes: S.pastes.length, schema: S.schemaBytes, previous: S.previousBytes, outcome: S.outcome });
+const sameStamp = (a, b) => a.acts === b.acts && a.pastes === b.pastes && a.schema === b.schema && a.previous === b.previous && a.outcome === b.outcome;
 /** The single-file page's session id (the review details' file name, CV-O3 v0.10): 12 lowercase alphanumerics. */
 const newSessionId = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');
 let pageSession = newSessionId();
@@ -246,11 +251,31 @@ function renderItems(o) {
   const n = session.bulkKeys().length;
   const marks = project.mode === 'project' && project.live;
   fill('bulk', n > 0 ? h('button', { type: 'button', onclick: () => openDialog(n) }, `Accept all ${n} validated`) : null);
-  fill('items', items.map((it) => itemEl(session, it, { itemRows, marks })));
+  fill('items',
+    session.reconsiderPending().length ? h('p', { 'data-testid': 'reconsider-next', class: 'note' }, RECONSIDER_NEXT_TEXT) : null,
+    items.map((it) => itemEl(session, it, { itemRows, marks })));
+}
+
+/** CV-O3 (rc.3 UX review): moves to the item a refused save names, and focuses it. */
+function goToItem(key) {
+  const el = [...document.querySelectorAll('[data-testid="item"]')].find((x) => x.getAttribute('data-key') === key);
+  if (!el) return;
+  el.setAttribute('tabindex', '-1');
+  el.scrollIntoView({ block: 'center' });
+  el.focus();
+}
+
+function refusalEl() {
+  const r = saveRefusal;
+  if (!r || r.session !== session || !sameStamp(r.at, refusalStamp())) return null;
+  const link = r.key ? h('a', { href: '#', 'data-testid': 'save-refusal-link', onclick: (e) => { e.preventDefault(); goToItem(r.key); } }, `Go to ${r.key}`) : null;
+  const body = r.code ? [SAVE_REFUSED_TEXT[0], q(r.key), SAVE_REFUSED_TEXT[1], q(r.code), SAVE_REFUSED_TEXT[2]] : [r.text];
+  return h('p', { 'data-testid': 'save-refusal', role: 'alert', class: 'note refusal' }, body, link ? [' ', link] : null);
 }
 
 function renderSaved() {
   fill('saved',
+    refusalEl(),
     withdrawalNote && project.mode !== 'project' ? h('p', { 'data-testid': 'withdrawal-note', class: 'note withdrawal' }, WITHDRAWAL_TEXT) : null,
     S.savedFiles.length ? h('ul', {}, S.savedFiles.map((f) => h('li', {}, f.name, ' ', h('code', { class: 'hash' }, f.sha256.slice(0, 8))))) : null);
 }
@@ -427,9 +452,13 @@ function onSave() {
     say(r.message || 'Nothing was saved.');
     // CV-O3 (v0.10): a C-S6 refusal (R-S35's E-ACC-RANGE) is shown on the item it names; nothing is downloaded.
     if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true };
+    // rc.3 UX review: and beside Save SDD, with a link to that item.
+    const row = r.rows && r.rows[0];
+    saveRefusal = { session, at: refusalStamp(), key: row?.key ?? r.unrecorded ?? null, code: row?.key ? row.code : null, text: r.message || 'Nothing was saved.' };
     render();
     return;
   }
+  saveRefusal = null;
   if (S.outcome && S.outcome.onItems) S.outcome = null; // an earlier refusal on save no longer holds
   if (project.mode === 'project') { project.save(r.bytes); return; }
   const name = saveFileName(new Date());

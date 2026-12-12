@@ -802,6 +802,20 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
   };
   test('CV-O3 (rc.3 review): Manager accepted on the first reply, then Person on a second -> both saved, each with its own reply, name and time', () =>
     recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'at:Person/Manager', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
+  test('CV-O2 (rc.3 UX review): reconsiderPending lists a reconsidered key until a validated reply covers it or it is decided', () => {
+    const s = fresh();
+    s.openPrevious(PREV);
+    s.openSchema(minimal());
+    const none = s.reconsiderPending();
+    s.reconsider(NAMEKEY, T(1));
+    const pending = s.reconsiderPending();
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    s.checkPaste(NAME_REPLY(prompts[0]));
+    const covered = s.reconsiderPending();
+    return all(expect(eq(none, []) && eq(pending, [NAMEKEY]) && eq(covered, []), `${JSON.stringify([none, pending, covered])}`),
+      expect(M.RECONSIDER_NEXT_TEXT.includes('Build prompt') && M.SAVE_REFUSED_TEXT.length === 3, 'texts'));
+  });
   test('W-PRO1-Δ14 with the issued fixtures: the saved SDD equals full/sdd-person-two-replies.jsonld except at', () => {
     const s = fresh();
     s.openPrevious(W('full/sdd.jsonld'));
