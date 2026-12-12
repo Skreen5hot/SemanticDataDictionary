@@ -198,6 +198,33 @@ for (const [label, paste] of reportCases) {
   if (!label.split('+').every((c) => codes.split(',').includes(c))) fail(`${label}: report codes ${codes}`);
   mustPass(`CheckReport ${label}`, r, 'derived');
 }
+// 2c'. (rc.3) The same keyed codes on NSC input: their keys are stableIds (R-S27), which check-report-v3 admits for
+// E-CHK-CATEGORY, E-CHK-RANGE, W-CHK-GENERIC, W-CHK-ICE-REFERENT and W-CHK-RANGE-UNRESOLVED as it does for Jira keys.
+{
+  const nscCase = (label, dir, f, keys = null) => {
+    const sk = W(`nsc/skeleton${dir}.jsonld`), inv = W(`nsc/inventory${dir}.jsonld`);
+    const good = extractAnswer(W(`nsc/proposal${dir === '' ? '-pasted' : dir}.txt`).toString('utf8'));
+    const { prompts } = buildPrompts({ skeletonBytes: sk, inventoryBytes: inv, template, terms, keys });
+    const a = clone(good);
+    if (keys) { a.mappings = a.mappings.filter((x) => keys.includes(x.key)); a.batch = '1/1'; }
+    f(a);
+    const r = report(JSON.stringify(a), sk, prompts[0].bytes);
+    const codes = [...r.errors, ...r.warnings].map((e) => e.code);
+    if (!label.split('+').every((c) => codes.includes(c))) fail(`NSC ${label}: report codes ${codes.join(',')}`);
+    const keyed = [...r.errors, ...r.warnings].filter((e) => label.split('+').includes(e.code));
+    if (!keyed.every((e) => /^(ent|att):/.test(e.key))) fail(`NSC ${label}: expected NSC keys, got ${keyed.map((e) => e.key).join(',')}`);
+    mustPass(`CheckReport (NSC) ${label}`, r, 'derived');
+  };
+  // The one-entity contract (ent:#), as the registrar's report reproduced it.
+  nscCase('W-CHK-GENERIC', '', (a) => { m(a, 'ent:#').referentClass = 'bfo:BFO_0000001'; });
+  nscCase('W-CHK-GENERIC+W-CHK-ICE-REFERENT', '', (a) => { m(a, 'ent:#').referentClass = 'cco:ont00000958'; });
+  nscCase('E-CHK-CATEGORY', '', (a) => { m(a, 'ent:#').recordClass = 'cco:ont00001180'; });
+  // Two entities with a reference (att:team/lead, Team -> Person).
+  nscCase('E-CHK-CATEGORY', '-two-entities', (a) => { m(a, 'att:team/name').iceClass = 'cco:ont00001180'; });
+  // member part of (bfo:BFO_0000129): domain and range material entity; a process (bfo:BFO_0000015) fails the range.
+  nscCase('E-CHK-RANGE', '-two-entities', (a) => { m(a, 'att:team/lead').relation = 'bfo:BFO_0000129'; m(a, 'ent:person').referentClass = 'bfo:BFO_0000015'; });
+  nscCase('W-CHK-RANGE-UNRESOLVED', '-two-entities', (a) => { m(a, 'att:team/lead').relation = 'bfo:BFO_0000129'; }, ['att:team/lead']);
+}
 // W-CS4-Δ10 (all-BFO injection on the full fixture: CATEGORY, KIND, GENERIC at scale).
 {
   const { prompts } = buildPrompts({ skeletonBytes: fullSk, inventoryBytes: fullInv, template, terms });
