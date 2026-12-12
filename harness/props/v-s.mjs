@@ -17,8 +17,12 @@ import { createServer } from 'node:http';
 import { Rng } from './rng.mjs';
 import { g1, render, toBytes, permute, editDescriptions, withDescriptions, editModel, expected, esc, unesc, validateAtlassian } from './g1.mjs';
 import { K1, k1Description } from './k1.mjs';
-import { Assignment, correctProposal, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, isOrDescends, iriToCurie, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
+import { correctProposal, parsePromptV4, G4, mutate, MUTATIONS } from './g4.mjs';
+import { Assignment, correctMappings, toPaste, parsePrompt, TERM_LIST, TERMS, isIceDescended, isOrDescends, iriToCurie, ICE_CLASSES, NON_ICE_CLASSES, CLASSES, OBJECT_PROPERTIES } from './proposal.mjs';
 import { sdd, stderrCode, brief, ROOT, setParallelism, stats } from './run.mjs';
+import { CTX_SDD } from '../../tools/lib/things-spec.mjs';
+import * as T from '../../tools/lib/things-spec.mjs';
+import * as AM from '../../tools/lib/accept-model.mjs';
 import { sha, canon, isCanonical, rd, rj, wr, CTX, CTX_V1, RS16_DETAIL, AT_RE, dirFiles, sameDir, firstDiff, mkdirp, Prop, itemHashes } from './common.mjs';
 import { g3, reorder, nonProjected, oneProjected, extensionTypes, multilineList, withDescriptions as nscWithDescriptions, plain as nscPlain, rerunEdit, RERUN_STRATA, serialize as nscSerialize, assess as nscAssess, admitted as nscAdmitted } from './g3.mjs';
 import * as NS from '../../tools/lib/nsc-spec.mjs';
@@ -78,6 +82,34 @@ const TERMS_SHA = TERM_LIST.terms_sha256;
 const FORBIDDEN = /\b(correct|approved|accepted|verified)\b/i;
 const escSep = (s) => s.replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+// v1.0 (R-S38, R-S39): a confirmation for every thing of the given replies (report path, reply object), so that an act
+// that writes a thing classed as information content is not refused E-ACC-UNCONFIRMED. An entry naming a reply thing
+// that the act does not write has no effect (R-S38).
+const CONF_AT = '2026-01-02T03:04:05Z';
+const confirmAll = (pairs, by = 'Confirmer') => pairs.flatMap(([R, obj]) => (obj?.things || []).map((t) => ({ thing: { report: sha(rd(R)), id: t.id }, by, at: CONF_AT })));
+// v1.0 (V-S5, G4): the confirmations of an act over the given reports: an entry for each thing classed as information
+// content (sometimes left out, so that E-ACC-UNCONFIRMED is drawn) and for some others (no effect, R-S38), each with a
+// `by` and `at` drawn apart from the act's; now and then one malformed entry (E-USAGE with R-S39's detail).
+const CONF_NAMES = ['Alice', 'Bob', 'Ж. Тестер \u{1F600}', 'Name "quoted" \ back', 'Aaron Damiano'];
+const drawAt = (rng) => `20${rng.int(20, 29)}-${String(rng.int(1, 12)).padStart(2, '0')}-${String(rng.int(1, 28)).padStart(2, '0')}T${String(rng.int(0, 23)).padStart(2, '0')}:${String(rng.int(0, 59)).padStart(2, '0')}:${String(rng.int(0, 59)).padStart(2, '0')}Z`;
+const MALFORMED = [
+  (e) => ({ value: { list: 'not-an-array' } }), (e) => ({ entry: { ...e, note: 'x' } }), (e) => ({ entry: e.thing }), (e) => ({ entry: 'th:x' }),
+  (e) => ({ entry: { ...e, thing: 'th:x' } }), (e) => ({ entry: { ...e, thing: { key: 7 } } }), (e) => ({ entry: { ...e, thing: { report: 'x' } } }), (e) => ({ entry: { thing: e.thing, at: e.at } }),
+  (e) => ({ entry: { ...e, by: '' } }), (e) => ({ entry: { ...e, by: 3 } }), (e) => ({ entry: { thing: e.thing, by: e.by } }), (e) => ({ entry: { ...e, at: e.at.slice(0, 10) } }),
+  (e) => ({ entry: { ...e, at: e.at.replace('Z', '.000Z') } }), (e) => ({ entry: { ...e, at: e.at.replace('T', ' ') } }),
+];
+function drawConfirmations(rng, pairs, { malformedRate = 0.06, missRate = 0.08 } = {}) {
+  const out = [];
+  for (const [R, obj] of pairs) for (const t of obj?.things || []) {
+    const ice = isIceDescended(t.class);
+    if (ice ? rng.bool(1 - missRate) : rng.bool(0.25)) out.push({ thing: { report: sha(rd(R)), id: t.id }, by: rng.pick(CONF_NAMES), at: drawAt(rng) });
+  }
+  if (out.length && rng.bool(malformedRate)) {
+    const i = rng.int(0, out.length - 1), m = rng.pick(MALFORMED)(out[i]);
+    if (m.value) return m.value.list; out[i] = m.entry;
+  }
+  return out.length || rng.bool(0.5) ? out : undefined;
+}
 const caseDir = (prop, i) => mkdirp(join(WORK, prop, String(i)));
 const finish = (P, c) => { P.end(c); if (c.ok && !KEEP && c.dir) try { rmSync(c.dir, { recursive: true, force: true }); } catch {} };
 async function pool(items, n, fn) { let i = 0; const run = async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }; await Promise.all(Array.from({ length: n }, run)); }
@@ -196,12 +228,13 @@ async function VS1(results, env) {
       const repOk = ck.bytes && rj(o('rep.a.jsonld')).status === 'validated';
       P.check(c, 'harness: correct proposal validates', repOk ? true : `correct proposal rejected: ${ck.bytes ? JSON.stringify(rj(o('rep.a.jsonld')).errors.slice(0, 3)) : 'no report'}`, { command: ck.r.argv, input: c.dir });
       if (!repOk) return;
-      const maskAt = (buf) => { const j = JSON.parse(buf.toString('utf8')); for (const m of j.mappings || []) if (m.acceptance) { if (!AT_RE.test(m.acceptance.at)) m.acceptance.at = 'MALFORMED:' + m.acceptance.at; else m.acceptance.at = 'MASKED'; } return Buffer.from(canon(j)); };
+      const maskAt = (buf) => { const j = JSON.parse(buf.toString('utf8')); for (const m of [...(j.mappings || []), ...(j.things || [])]) if (m.acceptance) { if (!AT_RE.test(m.acceptance.at)) m.acceptance.at = 'MALFORMED:' + m.acceptance.at; else m.acceptance.at = 'MASKED'; } return Buffer.from(canon(j)); };
       const keys = prop.mappings.map((m) => m.key);
       const dec = { by: rng.pick(['Aaron Damiano', 'Dét Ermin \u{1F600}', 'Tester "Q"']), decisions: keys.map((k) => ({ key: k, decision: rng.bool(0.8) ? 'accept' : 'reject' })), nullEquivalents: {} };
       for (const m of prop.mappings) if ('iceClass' in m && rng.bool(0.3)) dec.nullEquivalents[m.key] = rng.sample(['N/A', '-', 'none', 'Ø'], rng.int(1, 3));
-      wr(o('dec.json'), JSON.stringify(dec));
       const checked = ['--checked', o('rep.a.jsonld'), o('paste.txt'), ...(rep2 ? ['--checked', rep2, o('paste2.txt')] : [])];
+      dec.confirmations = confirmAll([[o('rep.a.jsonld'), prop], ...(rep2 ? [[rep2, JSON.parse(readFileSync(o('paste2.txt'), 'utf8').slice(readFileSync(o('paste2.txt'), 'utf8').indexOf('{'), readFileSync(o('paste2.txt'), 'utf8').lastIndexOf('}') + 1))]] : [])]);
+      wr(o('dec.json'), JSON.stringify(dec));
       const acc = await twice('accept (acceptance.at masked)', (t) => ({ args: ['accept', K, I, o('dec.json'), ...checked, '--out', o(`sdd.${t}.jsonld`)], out: o(`sdd.${t}.jsonld`) }), { mask: maskAt });
       if (acc.bytes) { const s = JSON.parse(acc.bytes.toString()); for (const m of s.mappings || []) if (m.acceptance) P.check(c, 'acceptance.at is ISO-8601 UTC within ±5 s of the act', AT_RE.test(m.acceptance.at) && Date.parse(m.acceptance.at) >= acc.tA0 - 5000 && Date.parse(m.acceptance.at) <= acc.tA1 + 5000 ? true : `at=${m.acceptance.at}`, {}); }
       if (acc.r.code === 0) await twice('rerun', (t) => ({ args: ['rerun', S2, o('sdd.a.jsonld'), '--out-dir', o(`rr.${t}`)], out: o(`rr.${t}`) }), { dir: true });
@@ -211,7 +244,7 @@ async function VS1(results, env) {
       const nsc = Boolean(cs.g3 || cs.nscFixture);
       const item = { c, cs, schemaBytes: bytes, cliPrompts: pfiles.map((f) => pd.bytes[f]), dir: c.dir, nsc, inv: nsc ? rj(I) : null };
       if (pfiles.length === 1 && (cs.fixture || nsc || cs.i % 4 === 0)) {
-        const decAll = { by: 'Parity Tester', decisions: keys.map((k) => ({ key: k, decision: 'accept' })), nullEquivalents: {} }; wr(o('decall.json'), JSON.stringify(decAll));
+        const decAll = { by: 'Parity Tester', decisions: keys.map((k) => ({ key: k, decision: 'accept' })), nullEquivalents: {}, confirmations: confirmAll([[o('rep.a.jsonld'), prop]]) }; wr(o('decall.json'), JSON.stringify(decAll));
         const aa = await sdd(['accept', K, I, o('decall.json'), '--checked', o('rep.a.jsonld'), o('paste.txt'), '--out', o('sddall.jsonld')], { netlog: nl });
         if (aa.code === 0 && existsSync(o('repair.a.txt'))) Object.assign(item, { paste, badPaste, cliSdd: rd(o('sddall.jsonld')), cliRepair: rd(o('repair.a.txt')), maskAt });
         if (nsc && aa.code === 0) Object.assign(item, { rerun: await nscRerunMaterial(c, cs, o, S2, rerunBytes, nl), sddAll: rd(o('sddall.jsonld')), maskAt });
@@ -250,7 +283,7 @@ async function nscRerunMaterial(c, cs, o, S2, rerunBytes, nl) {
   const prop2 = correctProposal(out.cliPrompts[0].toString('utf8'), new Assignment(cs.seed + '/asg-rerun')); const paste2 = toPaste(prop2); wr(o('paste-rr.txt'), paste2);
   await sdd(['check', o('sk2.jsonld'), join(o('pd2'), pf2[0]), o('paste-rr.txt'), '--out', o('rep-rr.jsonld')], { netlog: nl });
   if (!existsSync(o('rep-rr.jsonld')) || rj(o('rep-rr.jsonld')).status !== 'validated') return out;
-  wr(o('dec-rr.json'), JSON.stringify({ by: 'Parity Tester', decisions: prop2.mappings.map((m) => ({ key: m.key, decision: 'accept' })), nullEquivalents: {} }));
+  wr(o('dec-rr.json'), JSON.stringify({ by: 'Parity Tester', decisions: prop2.mappings.map((m) => ({ key: m.key, decision: 'accept' })), nullEquivalents: {}, confirmations: confirmAll([[o('rep-rr.jsonld'), prop2]]) }));
   const a2 = await sdd(['accept', o('sk2.jsonld'), I2, o('dec-rr.json'), '--checked', o('rep-rr.jsonld'), o('paste-rr.txt'), '--previous', o('sddall.jsonld'), '--out', o('sdd-rr.jsonld')], { netlog: nl });
   if (a2.code === 0) Object.assign(out, { paste: paste2, cliSdd: rd(o('sdd-rr.jsonld')) });
   return out;
@@ -268,6 +301,7 @@ const jsCmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 // ---------- browser ----------
 async function browserParity(P, items, env) {
   let chromium;
+  if (process.argv.includes('--no-browser')) { P.notChecked.push('Browser parity not run (--no-browser): the v1.0 page is built at M4, and the browser half of V-S1 is judged then (SDD-operator M4 scenes).'); for (const it of items) finish(P, it.c); return; }
   try { ({ chromium } = await import(new URL('../node_modules/playwright/index.mjs', import.meta.url).href)); } catch (e) { P.notes.push('Playwright unavailable: ' + e.message); for (const it of items) finish(P, it.c); return; }
   const DIST = join(ROOT, 'dist');
   const server = await new Promise((res) => { const s = createServer((req, rsp) => { let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = join(DIST, p); if (!f.startsWith(DIST) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; } rsp.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' }); rsp.end(readFileSync(f)); }).listen(0, '127.0.0.1', () => res(s)); });
@@ -488,7 +522,7 @@ async function VS2(results) {
 async function VS3(results) {
   const P = new Prop('V-S3', 'validated ⇒ mapping keys = DATA keys; every mutation caught with its code; batches partition the slot keys; every boundary forced (R-S12); budget 50,000 ⇒ E-PROMPT-BUDGET. G1 × budgets {69,000, 200,000} × proposals with 0–3 dropped/duplicated/renamed keys, n ≥ 200 triples; budget 50,000 on every schema.');
   const nl = netlogFor('V-S3');
-  let triples = 0; const mutStats = { drop: 0, dup: 0, rename: 0, zero: 0 };
+  let triples = 0; const mutStats = { drop: 0, dup: 0, rename: 0, zero: 0 }, mlStats = {};
   // v0.8: G1 schemas, then G3 contracts (the same triples and budgets; the property does not depend on the format).
   const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: NG3(100) }, (_, k) => ({ i: 'g3-' + k, g3: k }))];
   await pool(items, 6, async ({ i, g3: k3 }) => {
@@ -501,7 +535,9 @@ async function VS3(results) {
       const p50 = join(c.dir, 'p50'); const r50 = await sdd(['prompt', ps.K, ps.I, '--budget', '50000', '--out-dir', p50], { netlog: nl });
       P.check(c, 'budget 50,000 ⇒ E-PROMPT-BUDGET (exit 1, nothing written)', r50.code === 1 && stderrCode(r50)?.code === 'E-PROMPT-BUDGET' && (!existsSync(p50) || readdirSync(p50).length === 0) ? true : `exit ${r50.code} stderr ${r50.stderr.slice(0, 200)} dirExists ${existsSync(p50)}`, { command: r50.argv, output: brief(r50) });
       for (const budget of [69000, 200000]) {
-        const D = join(c.dir, `p${budget}`); const r = await sdd(['prompt', ps.K, ps.I, '--budget', String(budget), '--out-dir', D], { netlog: nl });
+        // v1.0 (R-S12): each triple also draws --max-lines from {8, 39, 120}, or leaves it out (the default, 120).
+        const ml = rng.pick([8, 39, 120, null]); const maxLines = ml ?? 120; mlStats[ml ?? 'default'] = (mlStats[ml ?? 'default'] || 0) + 1;
+        const D = join(c.dir, `p${budget}`); const r = await sdd(['prompt', ps.K, ps.I, '--budget', String(budget), ...(ml ? ['--max-lines', String(ml)] : []), '--out-dir', D], { netlog: nl });
         const info = { input: c.dir, command: r.argv, output: brief(r) };
         if (r.code !== 0) { P.check(c, 'prompt succeeds', false, info); continue; }
         const files = promptFiles(D); const texts = files.map((f) => readFileSync(join(D, f), 'utf8')); const pp = texts.map(parsePrompt);
@@ -513,15 +549,21 @@ async function VS3(results) {
         const size1 = texts.map((t, k) => Buffer.byteLength(t) - 2 * (Buffer.byteLength(pp[k].batch) - 3));
         const groups = (p) => { const gs = []; for (const d of p.dataLines) { if (JSON.parse(d).kind === 'type') gs.push([]); gs[gs.length - 1].push(d); } return gs; };
         const gb = (g) => g.reduce((a, l) => a + Buffer.byteLength(l) + 1, 0);
-        let forced = true, oversize = [];
+        let forced = true, linesOk = true; const wantW = [];
         for (let k = 0; k < pp.length; k++) {
-          const gs = groups(pp[k]);
-          if (size1[k] > budget) { if (gs.length !== 1) { forced = `batch ${k + 1} has ${gs.length} groups and ${size1[k]} > budget bytes`; break; } oversize.push({ key: pp[k].data[0].key, bytes: size1[k] }); }
-          if (k + 1 < pp.length) { const next = groups(pp[k + 1])[0]; if (!(size1[k] + gb(next) > budget)) { forced = `boundary after batch ${k + 1} not forced: ${size1[k]} + ${gb(next)} ≤ ${budget}`; break; } }
+          const gs = groups(pp[k]), n = pp[k].data.length;
+          if (size1[k] > budget || n > maxLines) {
+            if (gs.length !== 1) { forced = `batch ${k + 1} has ${gs.length} groups, ${size1[k]} bytes (budget ${budget}) and ${n} lines (maxLines ${maxLines})`; break; }
+            if (size1[k] > budget) wantW.push({ code: 'W-PROMPT-OVERSIZE', key: pp[k].data[0].key, bytes: size1[k], budget });
+            if (n > maxLines) wantW.push({ code: 'W-PROMPT-LINES', key: pp[k].data[0].key, lines: n, maxLines });
+          }
+          if (n > maxLines && gs.length !== 1) linesOk = `batch ${k + 1} holds ${n} > ${maxLines} lines and is not one group`;
+          if (k + 1 < pp.length) { const next = groups(pp[k + 1])[0]; if (!(size1[k] + gb(next) > budget || n + next.length > maxLines)) { forced = `boundary after batch ${k + 1} not forced: ${size1[k]} + ${gb(next)} ≤ ${budget} bytes and ${n} + ${next.length} ≤ ${maxLines} lines`; break; } }
         }
         P.check(c, 'every batch boundary is forced (greedy fill, R-S12)', forced, info);
-        const wantW = oversize.map((o) => ({ code: 'W-PROMPT-OVERSIZE', key: o.key, bytes: o.bytes, budget }));
-        P.check(c, 'R-S12: W-PROMPT-OVERSIZE exactly for oversize groups (extra)', JSON.stringify(set.warnings) === JSON.stringify(wantW) ? true : `got ${JSON.stringify(set.warnings).slice(0, 300)} want ${JSON.stringify(wantW).slice(0, 300)}`, info);
+        P.check(c, '(v1.0) every batch holds at most maxLines lines unless it is one group with W-PROMPT-LINES (R-S12)', linesOk, info);
+        P.check(c, "(v1.0) the PromptSet's lines equal the DATA line counts, and its maxLines the limit (R-S12)", JSON.stringify(set.prompts.map((x) => x.lines)) === JSON.stringify(pp.map((x) => x.data.length)) && set.maxLines === maxLines ? true : `lines ${JSON.stringify(set.prompts.map((x) => x.lines))} vs ${JSON.stringify(pp.map((x) => x.data.length))}; maxLines ${set.maxLines} vs ${maxLines}`, info);
+        P.check(c, 'R-S12: W-PROMPT-OVERSIZE and (v1.0) W-PROMPT-LINES exactly for oversize groups, in group order (extra)', JSON.stringify(set.warnings) === JSON.stringify(wantW) ? true : `got ${JSON.stringify(set.warnings).slice(0, 300)} want ${JSON.stringify(wantW).slice(0, 300)}`, info);
         // the triple
         triples++;
         const bi = rng.int(0, pp.length - 1); const P1 = join(D, files[bi]);
@@ -549,7 +591,7 @@ async function VS3(results) {
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 400), { input: c.dir }); }
     finally { finish(P, c); }
   });
-  P.extra.triples = triples; P.extra.mutations = mutStats; P.extra.schemas = P.cases; P.extra.g3Contracts = NG3(100);
+  P.extra.triples = triples; P.extra.mutations = mutStats; P.extra.maxLines = mlStats; P.extra.schemas = P.cases; P.extra.g3Contracts = NG3(100);
   P.notes.push(`n counts schemas; each schema yields 2 triples (budgets 69,000 and 200,000) plus the 50,000 run: ${triples} triples.`);
   netguardClause(P, 'V-S3');
   results['V-S3'] = P.json();
@@ -765,7 +807,7 @@ async function VS5(results) {
         for (const d of decisions) if (d.decision === 'accept' && st.sk.slots.find((s) => s.key === d.key)?.kind === 'attribute' && rng.bool(0.3)) ne[d.key] = rng.sample(['N/A', '-', 'none', 'Ø', 'null', ''], rng.int(1, 3));
         let prev = st.sdd, prevPath = st.sdd?.path, tampered = false;
         if (prev && rng.bool(0.1)) { tampered = true; const t = JSON.parse(JSON.stringify(prev.obj)); t.environment.termListSha256 = '0'.repeat(64); prevPath = fp('prev-tampered.jsonld'); wr(prevPath, canon(t)); prev = { obj: t }; }
-        return runAccept({ inc, cov, by, decisions, ne, prev, prevPath, tampered });
+        return runAccept({ inc, cov, by, decisions, ne, prev, prevPath, tampered, confirmations: drawConfirmations(rng, inc.map((x) => [x.path, x.obj])) });
       };
       // v0.8.1 (R-S35, prop-009 §1.2 case B): a type decided again over the previous SDD with a referent class that a
       // carried relation connecting it does not admit; the prompt covers the type alone or the type and its relations
@@ -806,45 +848,38 @@ async function VS5(results) {
         const cov = new Map(obj.mappings.map((m) => [m.key, x]));
         const decisions = obj.mappings.map((m) => ({ key: m.key, decision: m.key === pick.type || rng.bool(0.5) ? 'accept' : 'reject' }));
         P.extra.reconsider = P.extra.reconsider || { draws: 0, withRelations: 0 }; P.extra.reconsider.draws++; if (withRelations) P.extra.reconsider.withRelations++;
-        return runAccept({ inc: [x], cov, by: rng.pick(NAMES), decisions, ne: {}, prev: st.sdd, prevPath: st.sdd.path, tampered: false });
+        return runAccept({ inc: [x], cov, by: rng.pick(NAMES), decisions, ne: {}, prev: st.sdd, prevPath: st.sdd.path, tampered: false, confirmations: drawConfirmations(rng, [[x.path, x.obj]], { malformedRate: 0, missRate: 0 }) });
       };
-      // C-S6 with the given inputs, judged by R-S17, R-S18 and (v0.8.1) R-S35.
-      const runAccept = async ({ inc, cov, by, decisions, ne, prev, prevPath, tampered }) => {
-        const DF = fp('decisions.json'); wr(DF, JSON.stringify({ by, decisions, nullEquivalents: ne }));
+      // C-S6 with the given inputs, judged by R-S17, R-S18 and R-S35 and, from v1.0, by the judge's model of the act
+      // (tools/lib/accept-model.mjs: R-S17 R8, R-S18's order, R-S35's v1.0 checks, R-S38 to R-S40, R-S42), which says
+      // whether the act must be refused, with which code and key, and which previous mappings it carries.
+      const runAccept = async ({ inc, cov, by, decisions, ne, prev, prevPath, tampered, confirmations }) => {
+        const decObj = { by, decisions, nullEquivalents: ne, ...(confirmations ? { confirmations } : {}) };
+        const DF = fp('decisions.json'); wr(DF, JSON.stringify(decObj));
         const O = fp('sdd.jsonld');
         const args = ['accept', st.K, st.I, DF, ...inc.flatMap((x) => ['--checked', x.path, x.paste]), ...(prevPath ? ['--previous', prevPath] : []), '--out', O];
         const before = accepted(); const t0 = Date.now(); const r = await run(args); const t1 = Date.now(); scan(c, r, existsSync(O) ? [rd(O)] : []);
         const info = { command: r.argv, output: brief(r), input: c.dir };
-        // R-S35 (v0.8.1), the judge's own: the SDD this act would write (accepted keys from their covering report; carried
-        // mappings of the previous SDD not decided here), checked by R-S8 over the term list (tools/lib/nsc-spec.mjs).
-        const kinds = new Map(st.sk.slots.map((s) => [s.key, s.kind])); const dset = new Map(decisions.map((d) => [d.key, d.decision]));
-        const carriedNow = nsc ? (prev ? NS.carriedKeys(prev.obj, st.contract) : new Set()) : carriedV07(st.inv, prev?.obj, TERMS_SHA);
-        const would = [];
-        for (const [k, kind] of kinds) {
-          if (dset.get(k) === 'accept') would.push({ ...cov.get(k).obj.mappings.find((m) => m.key === k), key: k, kind });
-          else if (!dset.has(k) && prev && carriedNow.has(k)) would.push(prev.obj.mappings.find((m) => m.key === k));
-        }
-        const endsNow = nsc ? NS.nscEnds(st.contract) : NS.jiraEnds(st.inv);
-        const wf = NS.rs35Failures(would, (m) => endsNow.get(m.key), { perSide: true }); const strictK = NS.rs35Keys(wf, 'strict'), sideK = NS.rs35Keys(wf, 'perSide');
-        const R35 = (P.extra.rs35 ||= { actsExpectedToFail: 0, actsFailingOnlyPerSide: 0, refused: 0, refusedKeyFirstInSkeletonOrder: 0, refusedKeyFirstInStringOrder: 0, refusedPerSideOnly: 0, writtenPerSideFailing: 0, written: 0 });
-        if (strictK.inOrder.length) R35.actsExpectedToFail++; else if (sideK.inOrder.length) R35.actsFailingOnlyPerSide++;
+        const slotsV1 = nsc ? T.nscSlots(st.contract) : T.jiraSlots(st.inv);
+        const model = AM.modelAccept({ skeleton: st.sk, slots: slotsV1, prev: prev?.obj ?? null, prevSha: prevPath ? sha(rd(prevPath)) : null, reports: inc.map((x) => ({ rep: x.rep, sha: sha(rd(x.path)), paste: { sha: sha(rd(x.paste)), obj: x.obj } })), dec: decObj, skeletonSha: sha(rd(st.K)), sameSource: nsc ? prev?.obj.source?.contractId === st.contract.contractId : true });
+        const MS = (P.extra.model ||= { acts: 0, refusals: {}, ambiguous: 0, written: 0 }); MS.acts++;
         const e = stderrCode(r);
-        if (r.code === 1 && e?.code === 'E-ACC-RANGE') {
-          R35.refused++;
-          P.check(c, '(v0.8.1) every E-ACC-RANGE refusal names a key that fails R-S35 (judge: R-S8 over the term list, the SDD as it would be written; a relation with an unmapped side is not checked)', strictK.inOrder.includes(e.key) ? true : `refusal names ${JSON.stringify(e.key)}; failing keys ${JSON.stringify(strictK.inOrder)}${sideK.inOrder.includes(e.key) ? ' (it fails only with an unmapped side, which R-S35 does not check)' : ''}`, info);
-          P.check(c, '(v0.8.1) E-ACC-RANGE: exit 1, nothing written (R-S23)', !existsSync(O) && r.stdout.length === 0 ? true : 'an SDD was written', info);
-          if (!strictK.inOrder.length && sideK.inOrder.length) R35.refusedPerSideOnly++;
-          if (e.key === strictK.inOrder[0] || (!strictK.inOrder.length && e.key === sideK.inOrder[0])) R35.refusedKeyFirstInSkeletonOrder++;
-          if (e.key === strictK.sorted[0] || (!strictK.sorted.length && e.key === sideK.sorted[0])) R35.refusedKeyFirstInStringOrder++;
-          // v0.8.1: `key` is the first failing key in code-unit order of the keys (the order of `open`).
-          if (strictK.inOrder.length) P.check(c, '(v0.8.1) E-ACC-RANGE names the first failing key in code-unit order (the order of open)', e.key === strictK.sorted[0] ? true : `refusal names ${JSON.stringify(e.key)}; first failing in code-unit order ${JSON.stringify(strictK.sorted[0])}`, info);
-          if (!strictK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE only when the SDD it would write fails R-S35', `refused (${e.key}) though the judge finds no failing relation${sideK.inOrder.length ? ' (only relations with an unmapped side fail, and R-S35 does not check those)' : ''}`, info);
+        if (model.ambiguous.length) { MS.ambiguous++; (P.extra.ambiguousReasons ||= {}); for (const a of model.ambiguous) P.extra.ambiguousReasons[a.replace(/[^ ]*[:/][^ ]*/g, '…')] = (P.extra.ambiguousReasons[a.replace(/[^ ]*[:/][^ ]*/g, '…')] || 0) + 1; }
+        if (model.refusal) {
+          const w = model.refusal; MS.refusals[w.code] = (MS.refusals[w.code] || 0) + 1;
+          if (!model.ambiguous.length) {
+            P.check(c, '(v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42)', r.code === w.exit && e?.code === w.code ? true : `want ${w.code} (exit ${w.exit}, key ${JSON.stringify(w.key)}); got exit ${r.code} ${r.stderr.slice(0, 300)}`, info);
+            if (w.key !== undefined && e?.code === w.code) P.check(c, '(v1.0) the refusal names the first failing key in key order (R-S18)', e.key === w.key ? true : `refusal key ${JSON.stringify(e.key)}, want ${JSON.stringify(w.key)}`, info);
+            if (w.message !== undefined && e?.code === w.code) P.check(c, w.code === 'E-USAGE' ? '(v1.0) a malformed confirmations entry: the message is the detail of R-S39 for the first faulty entry' : '(v1.0) every E-ACC-RANGE refusal message names the side and the type or thing R-S35 gives', e.message === w.message ? true : `message ${JSON.stringify(e.message)}, want ${JSON.stringify(w.message)}`, info);
+          }
+          P.check(c, 'a refused accept writes nothing (R-S23)', !existsSync(O) && r.stdout.length === 0 ? true : 'an SDD was written', info);
           return;
         }
-        if (r.code === 0 && strictK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE whenever the SDD it would write fails R-S35 (both connected types mapped)', `exit 0; failing keys ${JSON.stringify(strictK.inOrder)}: ${JSON.stringify(wf.filter((f) => f.strict).slice(0, 2))}`, info);
-        if (r.code !== 0 || !existsSync(O)) { P.check(c, 'harness: accept succeeds on validated inputs', false, info); return; }
-        { const got = NS.rs35Failures(rj(O).mappings, undefined, { perSide: true }); R35.written++; if (got.some((f) => !f.strict)) R35.writtenPerSideFailing++;
-          P.check(c, '(v0.8.1) every SDD C-S6 writes passes R-S35 (judge, both connected types mapped)', got.some((f) => f.strict) ? `written SDD fails R-S35: ${JSON.stringify(got.filter((f) => f.strict).slice(0, 2))}` : true, info); }
+        if (!model.ambiguous.length && r.code !== 0) { P.check(c, '(v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42)', `the model writes an SDD; got exit ${r.code} ${r.stderr.slice(0, 300)}`, info); return; }
+        if (r.code !== 0 || !existsSync(O)) { P.extra.ambiguousRefused = (P.extra.ambiguousRefused || 0) + 1; return; }
+        MS.written++;
+        { const probs = T.sddProblems(rj(O)); P.check(c, '(v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD', probs.length ? probs.slice(0, 3).join(' | ') : true, info); }
+        { const bad = (rj(O).things || []).filter((t) => T.isIce(t.class) && !t.confirmation).map((t) => t.key); P.check(c, '(v1.0) no thing classed as information content is written without a confirmation (R-S38)', bad.length ? bad.join(', ') : true, info); }
         const N_ = rj(O); const bytes = rd(O); accepts++;
         // expectations (R-S17, R-S18)
         const hashes = nsc ? NS.itemHashes(st.contract) : itemHashes(st.inv); const slots = new Set(st.sk.slots.map((s) => s.key));
@@ -864,7 +899,7 @@ async function VS5(results) {
           if (m.kind === 'attribute') { const want = [...new Set(ne[k] || [])].sort(); if (JSON.stringify(m.nullEquivalents) !== JSON.stringify(want)) res.push(`${k} nullEquivalents ${JSON.stringify(m.nullEquivalents)} ≠ ${JSON.stringify(want)}`); }
         }
         const prevAcc = new Map((prev?.obj.mappings || []).map((m) => [m.key, m]));
-        const carried = nsc ? (prev ? NS.carriedKeys(prev.obj, st.contract) : new Set()) : carriedV07(st.inv, prev?.obj, TERMS_SHA);
+        const carried = model.carriedKeys; // v1.0: R-S17 R1 to R8 (the judge's model)
         if (nsc) { // R-S33 and R-S24: the snapshot and source written afresh from the current inventory on every act
           if (NS.jcs(N_.entities) !== NS.jcs(NS.entitiesOf(st.contract))) res.push('entities is not the current inventory\'s snapshot (R-S33)');
           if (JSON.stringify(N_.source) !== JSON.stringify({ ...st.inv.source, inventorySha256: sha(rd(st.I)) })) res.push('source is not the current inventory\'s (R-S24)');
@@ -916,7 +951,7 @@ async function VS5(results) {
         const info = { command: r.argv, output: brief(r), edit: e.what };
         if (r.code !== 0) { P.check(c, 'harness: rerun succeeds on an edited G3 contract', false, info); return; }
         const inv = rj(join(D, 'inventory.jsonld')), plan = rj(join(D, 'rerun-plan.jsonld'));
-        P.check(c, 'R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags): the plan equals the judge\'s', NS.planMatches(plan, NS.expectedPlan(st.sdd.obj, e.contract)), info);
+        P.check(c, 'R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags; v1.0: R8): the plan equals the judge\'s', NS.planMatches(plan, T.expectedPlanV1(st.sdd.obj, { contract: e.contract })), info);
         P.extra.nscRerunEdits = P.extra.nscRerunEdits || {}; const ek = e.what.split(' ').slice(0, 2).join(' '); P.extra.nscRerunEdits[ek] = (P.extra.nscRerunEdits[ek] || 0) + 1;
         const K = fp('sk.jsonld'); const k = await run(['skeleton', join(D, 'inventory.jsonld'), '--out', K]);
         if (k.code) { P.check(c, 'harness: skeleton on the rerun inventory', false, { command: k.argv, output: brief(k) }); return; }
@@ -939,7 +974,7 @@ async function VS5(results) {
         // mapped and not carried, added = every current item absent from the previous active mappings (keys the previous
         // SDD lists in `open` or `retired` included), removed = previously mapped and gone; each key once, lists sorted.
         // Flags other than FL-KEY-SCHEME-CHANGED are not judged here.
-        const h = itemHashes(inv); const res = []; const carriedPlan = carriedV07(inv, st.sdd.obj, TERMS_SHA);
+        const h = itemHashes(inv); const res = []; const carriedPlan = T.carriedV1(st.sdd.obj, T.jiraSlots(inv), true).carried; // v1.0: R1 to R8
         const part = NS.partition([...h.keys()], st.sdd.obj.mappings.map((m) => m.key), carriedPlan);
         const pm = NS.planMatches(plan, part); if (pm !== true) res.push(pm);
         const prevId = st.sdd.obj.source.identification, curId = inv.source.identification;
@@ -966,8 +1001,10 @@ async function VS5(results) {
       const doForeign = async () => {
         // The mutation is guarded: an input without the bundled IRI would pass through unchanged and the check be vacuous.
         const historical = rng.next() < 0.5;
-        const foreign = (p) => { const t = readFileSync(p, 'utf8'); if (!t.includes(CTX)) throw new Error(`${basename(p)} does not carry the bundled context ${CTX}`); const q = fp('foreign-' + basename(p)); wr(q, t.split(CTX).join('https://example.org/ctx.jsonld')); return q; };
-        const v1 = (p) => { const t = readFileSync(p, 'utf8'); if (!t.includes(CTX)) throw new Error(`${basename(p)} does not carry the bundled context ${CTX}`); const q = fp('historical-' + basename(p)); wr(q, t.split(CTX).join(CTX_V1)); return q; };
+        // v1.0 (R-S16): two bundled IRIs, each for its own kind: sdd-v3.jsonld for an SDD, sdd-v2.jsonld for every other artifact.
+        const bundledOf = (t, p) => { const b = t.includes(CTX_SDD) ? CTX_SDD : t.includes(CTX) ? CTX : null; if (!b) throw new Error(`${basename(p)} carries neither bundled context`); return b; };
+        const foreign = (p) => { const t = readFileSync(p, 'utf8'); const q = fp('foreign-' + basename(p)); wr(q, t.split(bundledOf(t, p)).join('https://example.org/ctx.jsonld')); return q; };
+        const v1 = (p, to) => { const t = readFileSync(p, 'utf8'); const q = fp('historical-' + basename(p)); wr(q, t.split(bundledOf(t, p)).join(to)); return q; };
         const O = fp('out-foreign'); const cands = [];
         cands.push(['skeleton', [st.I], (x) => ['skeleton', x[0], '--out', O]]);
         cands.push(['prompt', [st.K, st.I], (x) => ['prompt', x[0], x[1], '--out-dir', O]]);
@@ -976,24 +1013,29 @@ async function VS5(results) {
         const val = st.reports.find((x) => x.rep.status === 'validated' && x.obj);
         if (val) { const DF = fp('d.json'); wr(DF, JSON.stringify({ by: 'X', decisions: [{ key: val.obj.mappings[0].key, decision: 'accept' }], nullEquivalents: {} })); cands.push(['accept', [st.K, st.I, val.path, ...(st.sdd ? [st.sdd.path] : [])], (x) => ['accept', x[0], x[1], DF, '--checked', x[2], val.paste, ...(x[3] ? ['--previous', x[3]] : []), '--out', O]]); }
         if (st.sdd) cands.push(['rerun', [st.sdd.path], (x) => ['rerun', st.S, x[0], '--out-dir', O]]);
-        const [name, inputs, mk] = rng.pick(cands); const which = rng.int(0, inputs.length - 1);
+        const [cmdName, inputs, mk] = rng.pick(cands); const which = rng.int(0, inputs.length - 1);
         // R-S16 (v0.8, N-2 ruling, W-CS7-Δ15): a previous SDD in the historical context that claims sddVersion 3 (every
         // SDD these sequences write does) gets R-S16's detail, never R-S24's; one whose sddVersion is not 3 would get
         // R-S24's, but the sequences write none.
-        const isPrevious = (name === 'accept' && which === 3) || name === 'rerun';
+        const isPrevious = (cmdName === 'accept' && which === 3) || cmdName === 'rerun';
         const hist = historical;
-        const x = inputs.slice(); x[which] = hist ? v1(inputs[which]) : foreign(inputs[which]);
+        // v1.0 (R-S16): an SDD in sdd-v1 or sdd-v2 (sddVersion 4) gets the detail naming that context; another artifact in
+        // sdd-v1 the v0.8 detail, and one in sdd-v3 the detail that only an SDD uses it.
+        const name = (iri) => iri.slice(iri.lastIndexOf('/') + 1);
+        const to = hist ? (isPrevious ? rng.pick([CTX_V1, CTX]) : rng.pick([CTX_V1, CTX_SDD])) : null;
+        const wantDetail = !hist ? null : isPrevious ? `the file was made by an earlier release (context ${name(to)}); this release reads SDDs only in context sdd-v3.jsonld` : to === CTX_V1 ? RS16_DETAIL : 'the file\'s context is sdd-v3.jsonld, which only an SDD uses; this artifact uses sdd-v2.jsonld';
+        const x = inputs.slice(); x[which] = hist ? v1(inputs[which], to) : foreign(inputs[which]);
         const before = existsSync(nl) ? readFileSync(nl).length : 0;
         const r = await run(mk(x)); scan(c, r, []);
         const after = existsSync(nl) ? readFileSync(nl).length : 0;
         if (hist) {
           const e = stderrCode(r);
-          P.check(c, 'R-S16 (v0.8): historical @context sdd-v1 ⇒ exit 2, E-USAGE with the R-S16 detail (a previous SDD with sddVersion 3 too, never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 2 && e?.code === 'E-USAGE' && typeof e.message === 'string' && e.message.includes(RS16_DETAIL) && !(isPrevious && r.stderr.includes('has sddVersion')) && !r.stderr.includes('E-CTX-EXTERNAL') && !existsSync(O) && after === before ? true : `${name} (historical input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
-          P.extra.historicalByCommand = P.extra.historicalByCommand || {}; P.extra.historicalByCommand[name] = (P.extra.historicalByCommand[name] || 0) + 1; if (isPrevious) P.extra.historicalPrevious = (P.extra.historicalPrevious || 0) + 1;
+          P.check(c, 'R-S16 (v1.0): a bundled context not of the input\'s kind (sdd-v1, sdd-v2 for an SDD, sdd-v3 for another artifact) ⇒ exit 2, E-USAGE with the detail R-S16 gives (an SDD of sddVersion 4: never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 2 && e?.code === 'E-USAGE' && typeof e.message === 'string' && e.message.includes(wantDetail) && !(isPrevious && r.stderr.includes('has sddVersion')) && !r.stderr.includes('E-CTX-EXTERNAL') && !existsSync(O) && after === before ? true : `${cmdName} (input #${which} ${basename(inputs[which])} in ${name(to)}): want ${JSON.stringify(wantDetail)}; exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
+          P.extra.historicalByCommand = P.extra.historicalByCommand || {}; P.extra.historicalByCommand[cmdName + ' ' + name(to)] = (P.extra.historicalByCommand[cmdName + ' ' + name(to)] || 0) + 1; if (isPrevious) P.extra.historicalPrevious = (P.extra.historicalPrevious || 0) + 1;
           return;
         }
-        P.check(c, 'R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 1 && stderrCode(r)?.code === 'E-CTX-EXTERNAL' && !existsSync(O) && after === before ? true : `${name} (foreign input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
-        P.extra.foreignByCommand = P.extra.foreignByCommand || {}; P.extra.foreignByCommand[name] = (P.extra.foreignByCommand[name] || 0) + 1;
+        P.check(c, 'R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 1 && stderrCode(r)?.code === 'E-CTX-EXTERNAL' && !existsSync(O) && after === before ? true : `${cmdName} (foreign input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
+        P.extra.foreignByCommand = P.extra.foreignByCommand || {}; P.extra.foreignByCommand[cmdName] = (P.extra.foreignByCommand[cmdName] || 0) + 1;
       };
       const table = [['prompt', 3, doPrompt], ['check-valid', 5, () => doCheck('valid')], ['check-invalid', 2, () => doCheck('invalid')], ['check-hostile', 1.5, () => doCheck('hostile')], ['check-alt', 1.5, () => doCheck('alt')], ['reconsider', 1.5, doReconsider], ['repair', 2, doRepair], ['accept', 4, doAccept], ['accept-refused', 1, doAcceptNeg], ['rerun', 1.5, doRerun], ['out-exists', 1, doOutExists], ['foreign-context', 1, doForeign]];
       const tot = table.reduce((a, t) => a + t[1], 0);
@@ -1035,7 +1077,9 @@ function VS6(results) {
   const DATE = /\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|T\d{2}:\d{2}/;
   // v0.8 (NSC input): `attribute`, `components` (keys), `contractId`, `sourceId` and `system` are also copied text, and so
   // are the keys listed in `open` (an NSC key carries the contract's id, which may hold any text, R-S27).
-  const EXEMPT = new Set(['at', 'by', 'rationale', 'name', 'key', 'owner', 'target', 'child', 'container', 'externalId', 'selector', 'attribute', 'components', 'contractId', 'sourceId', 'system', 'open']);
+  // v1.0: a thing's `label` is copied from the reply as its rationale is, and `evidence`, `about`, `splitFrom` and
+  // `mergedInto` hold keys; `at` covers confirmation.at.
+  const EXEMPT = new Set(['at', 'by', 'rationale', 'name', 'key', 'owner', 'target', 'child', 'container', 'externalId', 'selector', 'attribute', 'components', 'contractId', 'sourceId', 'system', 'open', 'label', 'evidence', 'about', 'splitFrom', 'mergedInto']);
   let nscSdds = 0;
   for (const s of SDDS) {
     const c = P.begin(`${s.seed}:${basename(s.path)}`); const info = { input: s.path };
@@ -1047,6 +1091,7 @@ function VS6(results) {
         if (!(f in m)) continue; const v = m[f];
         if (f === 'iceClass' && v === null) continue; // R-S5 (v0.5): no specific classification asserted
         if (f === 'relation' && v === 'sdd:NoRelation') { if (m.kind !== 'containment') bad.push(`${m.key} sdd:NoRelation outside containment`); continue; }
+        if (f === 'relation' && v === null && m.kind === 'attribute') continue; // v1.0 (R-S42): an attribute's relation may be null
         const t = TERMS.get(v); if (!t) { bad.push(`${m.key}.${f} ${v} not in term list`); continue; }
         if (!t.permitted) bad.push(`${m.key}.${f} ${v} not permitted`); if (t.kind !== kind) bad.push(`${m.key}.${f} ${v} kind ${t.kind}`);
       }
@@ -1056,9 +1101,18 @@ function VS6(results) {
     P.check(c, 'every recordClass and every non-null iceClass is ICE-descended', ice.length ? ice.join(' | ') : true, info);
     const shape = [...(o.mappings || []), ...(o.retired || [])].filter((m) => m.kind === 'attribute' && (!('iceClass' in m) || 'valueProperty' in m)).map((m) => m.key);
     P.check(c, 'every attribute mapping has an iceClass member and no valueProperty (R-S5, R-S9, v0.5)', shape.length ? shape.slice(0, 5).join(' | ') : true, info);
-    P.check(c, 'sddVersion is 3 (R-S24, v0.8)', o.sddVersion === 3 ? true : JSON.stringify(o.sddVersion), info);
+    P.check(c, 'sddVersion is 4 (R-S24, v1.0)', o.sddVersion === 4 ? true : JSON.stringify(o.sddVersion), info);
     P.check(c, 'absenceKinds present (R-S15, v0.8: with empty_array)', JSON.stringify(o.absenceKinds) === JSON.stringify(['missing', 'explicit_null', 'empty_string', 'empty_array', 'indistinguishable']) ? true : JSON.stringify(o.absenceKinds), info);
-    P.check(c, 'bundled context sdd-v2 (R-S16, v0.8)', o['@context'] === CTX && o.environment?.contextIri === CTX ? true : JSON.stringify([o['@context'], o.environment?.contextIri]), info);
+    P.check(c, 'context sdd-v3.jsonld as @context and environment.contextIri (R-S16, R-S24, v1.0)', o['@context'] === CTX_SDD && o.environment?.contextIri === CTX_SDD ? true : JSON.stringify([o['@context'], o.environment?.contextIri]), info);
+    // v1.0: every thing's class is a permitted class; every attribute relation is null or a permitted object property other
+    // than sdd:NoRelation; every confirmation is null exactly when its thing's class is not information content.
+    const allThings = [...(o.things || []), ...(o.retiredThings || [])];
+    const tb = allThings.filter((t) => { const x = TERMS.get(t.class); return !(x && x.permitted && x.kind === 'class'); }).map((t) => `${t.key} ${t.class}`);
+    P.check(c, '(v1.0) every thing class is a permitted class (R-S7, R-S36)', tb.length ? tb.slice(0, 5).join(' | ') : true, info);
+    const rb = [...(o.mappings || []), ...(o.retired || [])].filter((m) => m.kind === 'attribute' && !(m.relation === null || (m.relation !== 'sdd:NoRelation' && TERMS.get(m.relation)?.permitted && TERMS.get(m.relation)?.kind === 'object_property'))).map((m) => `${m.key} ${m.relation}`);
+    P.check(c, '(v1.0) every attribute relation is null or a permitted object property other than sdd:NoRelation (R-S42)', rb.length ? rb.slice(0, 5).join(' | ') : true, info);
+    const cb = allThings.filter((t) => (t.confirmation === null) === isIceDescended(t.class)).map((t) => `${t.key} ${t.class} confirmation ${JSON.stringify(t.confirmation)}`);
+    P.check(c, '(v1.0) every confirmation is null exactly when the class of its thing is not information content (R-S38)', cb.length ? cb.slice(0, 5).join(' | ') : true, info);
     const ne = (o.mappings || []).filter((m) => m.kind === 'attribute').filter((m) => !Array.isArray(m.nullEquivalents) || JSON.stringify(m.nullEquivalents) !== JSON.stringify([...m.nullEquivalents].sort()));
     P.check(c, 'every attribute mapping carries nullEquivalents, sorted (R-S15)', ne.length ? ne.map((m) => `${m.key} ${JSON.stringify(m.nullEquivalents)}`).join(' | ') : true, info);
     const dates = []; const walk = (v, k) => { if (typeof v === 'string') { if (!EXEMPT.has(k) && DATE.test(v)) dates.push(`${k}=${v}`); } else if (Array.isArray(v)) v.forEach((x) => walk(x, k)); else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walk(vv, kk); };
@@ -1089,14 +1143,14 @@ async function nscSddOf(dir, bytes, nl, seed) {
   if (!ps.sk) return { ps, err: `parse/skeleton: ${brief(ps.k || ps.p).stderr}` };
   const D = join(dir, 'p'); const r = await sdd(['prompt', ps.K, ps.I, '--out-dir', D], { netlog: nl });
   if (r.code) return { ps, err: 'prompt: ' + r.stderr.slice(0, 200) };
-  const asg = new Assignment(seed + '/asg'), checked = [];
+  const asg = new Assignment(seed + '/asg'), checked = [], replies = [];
   for (const f of promptFiles(D)) {
-    const PP = join(dir, f + '.paste.txt'), R = join(dir, f + '.report.jsonld'); wr(PP, toPaste(correctProposal(readFileSync(join(D, f), 'utf8'), asg)));
+    const PP = join(dir, f + '.paste.txt'), R = join(dir, f + '.report.jsonld'); const reply = correctProposal(readFileSync(join(D, f), 'utf8'), asg); wr(PP, toPaste(reply));
     const ck = await sdd(['check', ps.K, join(D, f), PP, '--out', R], { netlog: nl });
     if (ck.code) return { ps, err: `check ${f}: ${existsSync(R) ? JSON.stringify(rj(R).errors.slice(0, 3)) : ck.stderr.slice(0, 200)}` };
-    checked.push('--checked', R, PP);
+    checked.push('--checked', R, PP); replies.push([R, reply]);
   }
-  const DF = join(dir, 'decisions.json'); wr(DF, JSON.stringify({ by: 'G3 Judge', decisions: ps.sk.slots.map((x) => ({ key: x.key, decision: 'accept' })), nullEquivalents: {} }));
+  const DF = join(dir, 'decisions.json'); wr(DF, JSON.stringify({ by: 'G3 Judge', decisions: ps.sk.slots.map((x) => ({ key: x.key, decision: 'accept' })), nullEquivalents: {}, confirmations: confirmAll(replies) }));
   const O = join(dir, 'sdd.jsonld'); const a = await sdd(['accept', ps.K, ps.I, DF, ...checked, '--out', O], { netlog: nl });
   if (a.code) return { ps, err: 'accept: ' + a.stderr.slice(0, 200) };
   return { ps, sddPath: O, sdd: rj(O) };
@@ -1127,7 +1181,7 @@ async function VS7(results) {
         const inv = JSON.parse(r.stdout.toString('utf8')); const I = S + '.inv.jsonld'; wr(I, r.stdout);
         const D = join(c.dir, `${tag}.rerun`); const rr = await sdd(['rerun', S, base.sddPath, '--out-dir', D], { netlog: nl });
         const plan = rr.code === 0 ? rj(join(D, 'rerun-plan.jsonld')) : null;
-        return { adm, info, r, inv, I, H: invHashes(inv), plan, rr, oracle: NS.expectedPlan(base.sdd, contract) };
+        return { adm, info, r, inv, I, H: invHashes(inv), plan, rr, oracle: T.expectedPlanV1(base.sdd, { contract }) };
       };
       const unchangedAll = (v) => v.plan ? (JSON.stringify([v.plan.unchanged, v.plan.changed, v.plan.added, v.plan.removed, v.plan.flags]) === JSON.stringify([keys, [], [], [], []]) ? true : `plan unchanged ${v.plan.unchanged.length}/${keys.length}, changed ${JSON.stringify(v.plan.changed)}, added ${JSON.stringify(v.plan.added)}, removed ${JSON.stringify(v.plan.removed)}, flags ${JSON.stringify(v.plan.flags).slice(0, 200)}`) : `rerun exit ${v.rr?.code}: ${v.rr?.stderr.slice(0, 200)}`;
       const invariant = async (label, contract, bytes) => {
