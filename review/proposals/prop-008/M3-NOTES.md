@@ -629,3 +629,20 @@ fails the M3 product on four defects, so the corrections are caught by both.
 2. The source-format E-USAGE has no stated detail (only the code is asserted).
 3. The generator's G4 adds the referent-claim mutation (120 draws); V-S9 and V-S10 against the product, mutant builds
    and H-S1 over the v1.0 CLI remain for M5.
+
+### Witness references, corrected (the registrar's review of `758f7cb`)
+
+The orchestrator's handoff for `758f7cb` named the wrong witnesses for several subjects. The specification, the
+registry and the judge's runner use these, and the sections above agree with them:
+
+| Subject | Witnesses |
+|---|---|
+| Referent claims (R-S36) | W-CS4-Δ42, Δ43 |
+| Merge-freed key reuse and reservation (R-S39) | W-CS6-Δ61, Δ62 |
+| Retired history retained and restored (R-S17, R-S40) | W-CS6-Δ63, Δ64 |
+| Binding and source-format precedence (R-S18) | W-CS6-Δ65, Δ66 |
+| Confirmation details and controls (R-S39, R-S23) | W-CS6-Δ57, Δ58, Δ67 |
+| Thing-range messages (R-S35, R-S42) | W-CS6-Δ27, Δ68 |
+
+The two-act retired-history witness is W-CS6-Δ63 (`sdd-retired-kept.jsonld`), with W-CS6-Δ64 the restoration
+(`sdd-purchase-restored.jsonld`). The registrar accepted the M3 corrections on this review and directed M4.
