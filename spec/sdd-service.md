@@ -450,7 +450,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/jira-assets/minimal-organization.json` | 1 | `3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869` | H-S1, SDD §11, W-CS1-N, W-CS1-Δ25, W-CS7-Δ6, W-JO1, W-PRJ-N, W-PRO1-Δ6, W-PRO1-Δ8, W-PRO1-Δ9, W-PRO1-Δ11 |
 | `fixtures/jira-assets/synthetic-it-assets-externalids.json` | 1 | `b6692a952b16c198499c4268938636dcf80f01a8956b66b7b000351e1d59c750` | W-CS1-Δ5, W-CS7-Δ2 |
 | `fixtures/jira-assets/synthetic-it-assets-v2.json` | 7 | `a41188a0df5a440f08630b6ae7062f659945a31a9e9b9831f1ef1d4d7e553209` | W-CS7-Δ5 |
-| `fixtures/jira-assets/synthetic-it-assets.json` | 1 | `2794d08cdf3a87d72151d4c8dc84ac999291010bf04ccc5ca8d22ad736b4eded` | E-S1, E-S3, W-CS1-Δ6, W-CS1-Δ20, W-PRO1-Δ13 |
+| `fixtures/jira-assets/synthetic-it-assets.json` | 1 | `2794d08cdf3a87d72151d4c8dc84ac999291010bf04ccc5ca8d22ad736b4eded` | E-S1, E-S3, W-CS1-Δ6, W-CS1-Δ20, W-PRJ-Δ7, W-PRO1-Δ13 |
 | `fixtures/nsc/bad-extension.contract.json` | 8 | `3f4e5307eda80adcca76e8668dd562c1e3d0f567106d0ea3ffd30e8d14b73105` | W-CS1-Δ23 |
 | `fixtures/nsc/bad-sampling.contract.json` | 8 | `cf9b6d8ecb16834630e0693743c8b8ff1bf4cd224abec19d3a0247bcdf2829f9` | W-CS1-Δ24 |
 | `fixtures/nsc/enum-and-lookup.contract.json` | 8 | `903fcefcf72184e5b3c22d865f746546ac406b411ce31782208771de4a43d583` | W-CS3-Δ8 |
@@ -493,8 +493,8 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/full/prompt-server-ct.txt` | 8.1 | `3d2fc1b511c0012d8bf4ea667257b441d8beac743fc82e3a4a05b5bdfb97e4f5` | W-CS6-Δ18, W-PRO1-Δ13 |
 | `fixtures/witnesses/full/prompt-server.txt` | 8.1 | `6aa46c1f5dafa5dd9f1beca58eb5b362059b06ba42805afe0e8625d78a0325cc` | W-CS6-Δ17 |
 | `fixtures/witnesses/full/prompt.txt` | 8 | `b7fdaab2f2f0b34156236388b4b246b6b7d77a20707c048bbb483ec544d58f0e` | W-CS4-Δ5, W-CS4-Δ15 |
-| `fixtures/witnesses/full/proposal-batch1-process.txt` | 8.1 | `c3e800f6598db795875d79dbfbd88fb3b5b453a70eb8a6c18dbf7112d8923c8e` | W-CS6-Δ16 |
-| `fixtures/witnesses/full/proposal-batch2.txt` | 8 | `ab1b6d536ff1ff59adc98114518de5820cfee2612210d199ff5ca5273bb989c9` | W-CS4-Δ16, W-CS6-Δ16 |
+| `fixtures/witnesses/full/proposal-batch1-process.txt` | 8.1 | `c3e800f6598db795875d79dbfbd88fb3b5b453a70eb8a6c18dbf7112d8923c8e` | W-CS6-Δ16, W-PRJ-Δ7 |
+| `fixtures/witnesses/full/proposal-batch2.txt` | 8 | `ab1b6d536ff1ff59adc98114518de5820cfee2612210d199ff5ca5273bb989c9` | W-CS4-Δ16, W-CS6-Δ16, W-PRJ-Δ7 |
 | `fixtures/witnesses/full/proposal-range.txt` | 8 | `995c763c08dcb7dd63da643d28cbe94a413fda762137c1da7e1698ad474ce5ee` | W-CS4-Δ5 |
 | `fixtures/witnesses/full/proposal-server-ct.txt` | 8.1 | `2c50ce9c25c099e8c73199a43aa844d79dce0eff3aba2d401c29103f23d0cf07` | W-CS6-Δ18, W-PRO1-Δ13 |
 | `fixtures/witnesses/full/proposal-server-process.txt` | 8.1 | `88c07541d9dc51e47e194b91a29370fa1711ae86484a49934981e3c9b883b7a0` | W-CS6-Δ17 |
@@ -798,7 +798,7 @@ enumerated from both documents:
 | R-S25 | CV-O3, PR-O7, RV-O4 |
 | R-S30 | PR-O7, RV-O4 |
 | R-S32 | PR-O7, W-PRO7-Δ2 |
-| R-S35 | CV-O3, SDD-operator header, V-O1, W-PRO1-Δ13 |
+| R-S35 | CV-O3, SDD-operator header, V-O1, W-PRJ-Δ7, W-PRO1-Δ13 |
 | SDD §2 | J-O1, J-O2, J-O3, J-O4, WV-1 |
 | SDD §5 | CV-O1, CV-O2, CV-O3 |
 | SDD §7 | G2 |
@@ -973,4 +973,3 @@ Granularity: template structure. The one-paragraph summary and §1 are informati
 | NG-S\*, witness registry, reciprocal table, core purity | FC-A | audits: registry hashes recompute; core imports no I/O modules; OS-7 reciprocity check | audit | §10.1, §11 |
 
 Orphan clauses: **0**. Named defects at the gate: the v0.8 witnesses are issued (§11 *Issued at N-2*). At N-2, W-CS1-N2, W-CS1-Δ14–Δ25, W-CS2-Δ4, W-CS2-Δ5, W-CS3-Δ8–Δ10, W-CS6-Δ14, W-CS6-Δ15, W-CS7-Δ4, W-CS7-Δ9, W-CS7-Δ13–Δ15 and every re-issued witness pass under the independent judges (`tools/run-witnesses.mjs` 191 pass, 0 fail, 9 skipped as N-3; `harness/os1_judge.py` 226 checks; V-S1–V-S6 at full scale, seed `n2-full`, local: V-S1 217, V-S2 200, V-S3 100, V-S4 200, V-S5 100, V-S6 272, after a harness correction to V-S4's rejected variant, which left a batch of one type slot unchanged). W-CS6-Δ13, W-CS7-Δ7, W-CS7-Δ8, W-CS7-Δ10–Δ12, V-S7 and V-S8 wait for N-3 and cannot pass a gate until then. N-2 was approved by the registrar at `f4615c0` (2026-12-06), with rulings on the extension that is not an object (R-S30), a `multiline` entry naming a reference or containment (R-S30), the legacy keyword in the Inventory schema (§11 *Issued at N-2*) and artifact inputs that are not JSON (R-S23).
-| R-S35 | W-PRJ-Δ7 |

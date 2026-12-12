@@ -464,7 +464,7 @@ Citations follow the normative citation rule in SDD §11 (identifiers, attributi
 | R-S25 | CV-O3, PR-O7, RV-O4 |
 | R-S30 | PR-O7, RV-O4 |
 | R-S32 | PR-O7, W-PRO7-Δ2 |
-| R-S35 | CV-O3, SDD-operator header, V-O1, W-PRO1-Δ13 |
+| R-S35 | CV-O3, SDD-operator header, V-O1, W-PRJ-Δ7, W-PRO1-Δ13 |
 | SDD §2 | J-O1, J-O2, J-O3, J-O4, WV-1 |
 | SDD §5 | CV-O1, CV-O2, CV-O3 |
 | SDD §7 | G2 |
@@ -539,4 +539,3 @@ below.
 | NP-O0 (terminal), NP-\*, applicability and mechanize-before-rate declarations, registry rules | FC-A | audit: schema fields present; every clause has a mechanical falsifier; NP ids cited; OS-7 reciprocity | audit | §15 |
 
 Orphan clauses: **0**.
-| R-S35 | W-PRJ-Δ7 |
