@@ -2106,7 +2106,7 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
   pendingWitness("static: W-CS4-Δ42 full/prompt-org-person.txt = the judge's prompt", [PORG], () => deq(rd(PORG), judgePromptOP(), 'the prompt (bytes)'));
   pendingWitness('W-CS4-Δ42 prompt (C-S3 --keys ["ot:Organization", "ot:Person"] --previous full/sdd.jsonld → full/prompt-org-person.txt)', [PORG], () => {
     const dir = join(TMP, `${n++}-op`), p = sdd('prompt', FSK, FW('inventory.jsonld'), '--keys', tmp('k-op.json', JSON.stringify(OP_KEYS)), '--previous', FW('sdd.jsonld'), '--out-dir', dir); if (p.code !== 0) return exitIs(p, 0);
-    return all(deq(readdirSync(dir).filter((f) => f.startsWith('prompt-')), ['prompt-1-of-1.txt'], 'one batch'), sameFile(rd(join(dir, 'prompt-1-of-1.txt')), PORG));
+    return all(deq(readdirSync(dir).filter((f) => /^prompt-\d+-of-\d+\.txt$/.test(f)), ['prompt-1-of-1.txt'], 'one batch'), sameFile(rd(join(dir, 'prompt-1-of-1.txt')), PORG));
   });
   check('W-CS4-Δ42 prompt (constructed: C-S3 → the judge\'s prompt)', () => {
     const dir = join(TMP, `${n++}-op`), p = sdd('prompt', FSK, FW('inventory.jsonld'), '--keys', tmp('k-op.json', JSON.stringify(OP_KEYS)), '--previous', FW('sdd.jsonld'), '--out-dir', dir); if (p.code !== 0) return exitIs(p, 0);

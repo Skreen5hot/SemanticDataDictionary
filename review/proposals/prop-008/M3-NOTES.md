@@ -444,33 +444,42 @@ The witnesses added to `tools/run-witnesses.mjs`:
   and then compared exactly with the CLI's. Δ57 and Δ58 now have controls. This answers the judge's earlier finding
   that Δ57 and Δ58 could not tell a broken CLI from a correct one.
 
-**Pending until issued.** Nine files are issued in parallel by the generator (branch `p8-fix-gen`):
+**The nine issued files.** The generator issued them on branch `p8-fix-gen` at `4677fbf`, merged here at `1e787c4`:
 - `full/prompt-org-person.txt`, `proposal-referent-claimed.txt` and `proposal-referent-claimed-after.txt`;
 - `check-report-referent-claimed.jsonld` and `check-report-referent-claimed-after.jsonld`;
 - `full/sdd-retired-kept.jsonld` and `full/sdd-purchase-restored.jsonld`;
 - `minimal/sdd-merged-split-reuse.jsonld` and `minimal/sdd-merged-split-reserved.jsonld`.
 
-16 checks wait on them: the byte comparisons with the judge's constructions, and the runs against the issued files.
+Each file is byte-equal to the judge's own construction (the nine static checks pass), and each is also run against the
+CLI. Nothing is pending.
 
 ### 3. Results against the M3 product (the CLI in this worktree)
 
-448 pass, 9 fail, 16 pending.
+462 pass, 11 fail, 0 pending.
 
 | Capability | Pass |
 |---|---|
 | C-S1 | 70/70 |
 | C-S2 | 14/14 |
 | C-S3 | 40/40 |
-| C-S4 | 55/56 |
+| C-S4 | 57/59 |
 | C-S5 | 15/15 |
-| C-S6 | 121/129 |
+| C-S6 | 124/133 |
 | C-S7 | 57/57 |
 | W-JS | 9/9 |
 | other | 2/2 |
-| static | 65/65 |
+| static | 74/74 |
 
-The product already does these correctly: W-CS4-Δ43, W-CS6-Δ61, Δ62, Δ63 (the direct run and the chain), Δ65, Δ66, Δ68,
-and every control.
+The product already does these correctly:
+- W-CS4-Δ42's prompt;
+- W-CS4-Δ43;
+- W-CS6-Δ61 and Δ62;
+- W-CS6-Δ63, both the direct run and the chain;
+- W-CS6-Δ65, Δ66 and Δ68;
+- every control.
+
+The 11 failures are the four defects below. Defects 1 and 3 each fail twice, once on the judge's construction and once on
+the issued file.
 
 Product defects, each with the rule it breaks:
 
