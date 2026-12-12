@@ -228,7 +228,9 @@ async function VS1(results, env) {
       const repOk = ck.bytes && rj(o('rep.a.jsonld')).status === 'validated';
       P.check(c, 'harness: correct proposal validates', repOk ? true : `correct proposal rejected: ${ck.bytes ? JSON.stringify(rj(o('rep.a.jsonld')).errors.slice(0, 3)) : 'no report'}`, { command: ck.r.argv, input: c.dir });
       if (!repOk) return;
-      const maskAt = (buf) => { const j = JSON.parse(buf.toString('utf8')); for (const m of [...(j.mappings || []), ...(j.things || [])]) if (m.acceptance) { if (!AT_RE.test(m.acceptance.at)) m.acceptance.at = 'MALFORMED:' + m.acceptance.at; else m.acceptance.at = 'MASKED'; } return Buffer.from(canon(j)); };
+      // v1.0 (operator §6 determinism note): the masks are acceptance.at and a thing's confirmation.at (the browser's
+      // Confirm assessed act has its own time; the CLI's decisions give CONF_AT).
+      const maskAt = (buf) => { const j = JSON.parse(buf.toString('utf8')); for (const m of [...(j.mappings || []), ...(j.things || [])]) for (const f of ['acceptance', 'confirmation']) if (m[f]) { if (!AT_RE.test(m[f].at)) m[f].at = 'MALFORMED:' + m[f].at; else m[f].at = 'MASKED'; } return Buffer.from(canon(j)); };
       const keys = prop.mappings.map((m) => m.key);
       const dec = { by: rng.pick(['Aaron Damiano', 'Dét Ermin \u{1F600}', 'Tester "Q"']), decisions: keys.map((k) => ({ key: k, decision: rng.bool(0.8) ? 'accept' : 'reject' })), nullEquivalents: {} };
       for (const m of prop.mappings) if ('iceClass' in m && rng.bool(0.3)) dec.nullEquivalents[m.key] = rng.sample(['N/A', '-', 'none', 'Ø'], rng.int(1, 3));
@@ -299,10 +301,24 @@ const nscRefusalRow = (e) => wsNorm(`E-SRC-NSC-INVALID · — · ${e.nscCode} ·
 const jsCmpStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 // ---------- browser ----------
+// v1.0 (SDD R-S38, operator CV-O2): the CLI half confirms every thing of the reply (confirmAll, by "Confirmer"); only a
+// thing classed as information content records it, and only such a thing has Confirm assessed on the page. So the page
+// confirms each thing that offers it, as "Confirmer", before Accept all as "Parity Tester".
+async function confirmEveryThing(pg, settleFn) {
+  await pg.getByLabel('Your name').fill('Confirmer');
+  for (let guard = 0; guard < 500; guard++) {
+    const b = pg.locator('[data-testid="things"] [data-testid="thing"]').getByRole('button', { name: 'Confirm assessed', exact: true });
+    if (!(await b.count())) break;
+    await b.first().click(); await settleFn();
+  }
+}
 async function browserParity(P, items, env) {
   let chromium;
   if (process.argv.includes('--no-browser')) { P.notChecked.push('Browser parity not run (--no-browser): the v1.0 page is built at M4, and the browser half of V-S1 is judged then (SDD-operator M4 scenes).'); for (const it of items) finish(P, it.c); return; }
-  try { ({ chromium } = await import(new URL('../node_modules/playwright/index.mjs', import.meta.url).href)); } catch (e) { P.notes.push('Playwright unavailable: ' + e.message); for (const it of items) finish(P, it.c); return; }
+  // Playwright resolves as a bare specifier (as H-O1 and H-O3 import it) or from harness/node_modules. If neither loads,
+  // the browser half is a failure of each case, not a silent pass (M4: a run whose browser half was skipped had counted
+  // every case as passing).
+  try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = await import(new URL('../node_modules/playwright/index.mjs', import.meta.url).href)); } catch (e) { P.notes.push('Playwright unavailable: ' + e.message); for (const it of items) { P.check(it.c, 'browser parity: Playwright loads', 'Playwright unavailable: ' + e.message.split('\n')[0]); finish(P, it.c); } return; } }
   const DIST = join(ROOT, 'dist');
   const server = await new Promise((res) => { const s = createServer((req, rsp) => { let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = join(DIST, p); if (!f.startsWith(DIST) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; } rsp.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' }); rsp.end(readFileSync(f)); }).listen(0, '127.0.0.1', () => res(s)); });
   const BASE = `http://127.0.0.1:${server.address().port}/`;
@@ -357,7 +373,7 @@ async function browserParity(P, items, env) {
       for (let i = 0; i < Math.min(nb, it.cliPrompts.length); i++) { const b = await copy(i); P.check(c, 'browser = CLI: prompt bytes (Copy prompt)', Buffer.compare(b, it.cliPrompts[i]) === 0 ? true : `batch ${i + 1}: ${firstDiff(b, it.cliPrompts[i])}`, { input: it.dir }); }
       if (it.cliSdd) {
         await page.getByLabel('Paste reply').fill(it.paste); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(); await page.locator('[data-testid="status"]').waitFor();
-        await page.getByLabel('Your name').fill('Parity Tester');
+        await confirmEveryThing(page, settle); await page.getByLabel('Your name').fill('Parity Tester');
         await page.getByRole('button', { name: /^Accept all \d+ validated$/ }).click();
         await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle();
         const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save SDD', exact: true }).click()]);
@@ -390,7 +406,7 @@ async function browserParity(P, items, env) {
           for (let i = 0; i < Math.min(n2, rr.cliPrompts.length); i++) { const b = await copyFrom(pg, bs, i); P.check(c, 'browser = CLI (C-S3 after C-S7, NSC): prompt bytes', Buffer.compare(b, rr.cliPrompts[i]) === 0 ? true : `batch ${i + 1}: ${firstDiff(b, rr.cliPrompts[i])}`, { input: it.dir }); }
           if (rr.cliSdd) {
             await pg.getByLabel('Paste reply').fill(rr.paste); await pg.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(pg); await pg.locator('[data-testid="status"]').waitFor();
-            await pg.getByLabel('Your name').fill('Parity Tester');
+            await confirmEveryThing(pg, () => settle(pg)); await pg.getByLabel('Your name').fill('Parity Tester');
             await pg.getByRole('button', { name: /^Accept all \d+ validated$/ }).click();
             await pg.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(pg);
             const [dl] = await Promise.all([pg.waitForEvent('download'), pg.getByRole('button', { name: 'Save SDD', exact: true }).click()]);

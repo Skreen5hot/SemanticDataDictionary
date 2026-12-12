@@ -1,0 +1,12 @@
+1. reply pasted: {"splits":[],"merges":[],"confirmations":[]}
+2. confirm held: {"splits":[],"merges":[],"confirmations":["Evidence and rationale assessed by Dana. This records a review of them; it identifies no individual. Clear decision"]}
+3. the same reply pasted again (identical bytes): {"splits":[],"merges":[],"confirmations":[]}
+4. Save SDD: nothing downloaded; "Nothing was saved. th:at:Organization/Cost Center: The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it. (E-ACC-UNCONFIRMED; its row is on the item.) Go to th:at:Organiz
+1. reply pasted: {"splits":[],"merges":[],"confirmations":[]}
+2. split held: {"splits":["Split from t1"],"merges":[],"confirmations":[]}
+3. the same reply pasted again (identical bytes): {"splits":[],"merges":[],"confirmations":[]}
+4. Save SDD: nothing downloaded; "This save would not record your decisions as made, on at:Organization/Name. Nothing was saved, and your decisions are kept. Go to at:Organization/Name"
+1. reply pasted: {"splits":[],"merges":[],"confirmations":[]}
+2. merge held: {"splits":[],"merges":["t2 and t1 will be saved as ot:Organization. Clear decision"],"confirmations":[]}
+3. the same reply pasted again (identical bytes): {"splits":[],"merges":[],"confirmations":[]}
+4. Save SDD: nothing downloaded; "This save would not record your decisions as made, on ot:Organization. Nothing was saved, and your decisions are kept. Go to ot:Organization"
