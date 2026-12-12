@@ -2,7 +2,7 @@
 
 **For:** Aaron Damiano, registrar, in one sitting (about 40 minutes).
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano).
-**Status:** draft, waiting for the rc.3 build. The page hash is filled in when rc.3 is built.
+**Status:** ready. The rc.3 page is built from `prop-009` (1,883,854 bytes); the hash below was checked on 2026-12-11.
 
 ## Why
 
@@ -20,8 +20,8 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 
 ## Before you start
 
-1. **The page:** `dist/sdd-v2.0.0-rc.3.html`, built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
-   must be `<filled in at the build>`.
+1. **The page:** `dist/index.html` (published as `sdd-v2.0.0-rc.3.html`), built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
+   must be `e5e3693799e0c607187515360667e8aeeb35648215d1a7cc6340c2f42cc6eec0`.
 2. **The files:**
    - from `fixtures/jira-assets/`: `minimal-organization.json` and `synthetic-it-assets.json`;
    - from `fixtures/witnesses/`: the `minimal/` and `full/` files named below.
