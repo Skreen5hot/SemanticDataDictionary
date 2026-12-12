@@ -113,6 +113,75 @@ export function entryWellFormed(e) {
 // key is taken (by a thing already keyed in this SDD or one in retiredThings), `#n` is appended, the smallest n >= 2 free.
 export const candidateKey = (evidence) => 'th:' + [...evidence].sort(jsOrder)[0];
 export function freeKey(candidate, taken) { if (!taken.has(candidate)) return candidate; for (let n = 2; ; n++) if (!taken.has(`${candidate}#${n}`)) return `${candidate}#${n}`; }
+// R-S39 (2026-12-12, on the registrar's review of M3): the key of a split's new thing, when its split is applied. Taken
+// only by a thing of this act that holds the key at that moment (after the merges and the earlier splits; a key a merge
+// took from a new thing is free at once) or by a thing in retiredThings (those of the previous SDD and those a merge of
+// this act retired: a previously accepted thing's key stays reserved).
+export const splitKey = (candidate, actKeys, retiredKeys) => freeKey(candidate, new Set([...actKeys, ...retiredKeys]));
+
+// ---- R-S36 / R-S20 (2026-12-12, on the registrar's review of M3): the E-CHK-REFERENT entries of a reply's type
+// mappings, taken in skeleton order. A referent passes when it is a thing id of this reply or the type's own key that is a
+// known thing, and no earlier type mapping has reserved it; only a passing referent reserves it.
+export function referentErrors(typeMappings, replyIds, knownKeys) {
+  const reserved = new Set(), out = [];
+  for (const m of typeMappings) {
+    const r = m.referent, form = typeof r === 'string' && (replyIds.has(r) || (r === m.key && knownKeys.has(r)));
+    if (form && !reserved.has(r)) reserved.add(r);
+    else out.push(entry('E-CHK-REFERENT', m.key, 'referent', r, 'R-S36'));
+  }
+  return out;
+}
+
+// ---- R-S39 / R-S23 (2026-12-12, on the registrar's review of M3): the detail of a malformed `confirmations`, or null
+// when it is well formed. The first fault, in R-S39's order, of the first faulty entry in array order.
+export function confirmationsDetail(c) {
+  if (!Array.isArray(c)) return 'confirmations must be an array';
+  const obj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v), ks = (v) => Object.keys(v).sort().join(',');
+  for (let i = 0; i < c.length; i++) {
+    const e = c[i];
+    if (!obj(e) || Object.keys(e).some((k) => !['thing', 'by', 'at'].includes(k))) return `confirmations[${i}] must be an object whose only members are thing, by and at`;
+    const t = e.thing, refOk = obj(t) && ((ks(t) === 'key' && typeof t.key === 'string') || (ks(t) === 'id,report' && typeof t.report === 'string' && typeof t.id === 'string'));
+    if (!refOk) return `confirmations[${i}].thing must be a thing reference`;
+    if (typeof e.by !== 'string' || e.by.length === 0) return `confirmations[${i}].by must be a non-empty string`;
+    if (typeof e.at !== 'string' || !AT_FORM.test(e.at)) return `confirmations[${i}].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ`;
+  }
+  return null;
+}
+
+// ---- R-S35 (2026-12-12, on the registrar's review of M3): the E-ACC-RANGE message of an attribute's relation. The range
+// side (the thing it is about) is judged first; only when it passes and the owning type's referentClass fails the domain
+// side is the type named. `thing` {key, class}, `type` {key, referentClass}. Null when both sides pass.
+export function attributeRangeMessage(relation, type, thing) {
+  const L = (c) => (label(c) ? `${c} (${label(c)})` : c);
+  const sides = new Set(rs8(relation, type.referentClass, thing.class).failures.filter((f) => !f.agent).map((f) => f.side));
+  if (sides.has('range')) return `The range of ${L(relation)} does not admit ${thing.key}, whose class is ${L(thing.class)} in this SDD. Decide the relation or the thing again.`;
+  if (sides.has('domain')) return `The domain of ${L(relation)} does not admit ${type.key}, whose referentClass is ${L(type.referentClass)} in this SDD. Decide the relation or the type again.`;
+  return null;
+}
+
+// ---- R-S17 / R-S40 (2026-12-12, on the registrar's review of M3): retired history across an act. Every entry of the
+// previous SDD's `retired` whose key is not a slot of the act's skeleton is written byte-identical, and none whose key is
+// a slot again; every thing of its `retiredThings` whose key is not a type slot's likewise; both stay sorted by key; and
+// no key of the previous `retiredThings` keys a thing written, except a type slot's (a restored referent).
+export function historyProblems(prev, o, skeleton) {
+  const out = [], slots = new Set(skeleton.slots.map((s) => s.key)), types = new Set(skeleton.slots.filter((s) => s.kind === 'type').map((s) => s.key));
+  const got = (list) => new Map((list || []).map((x) => [x.key, canon(x)]));
+  const gr = got(o.retired), gt = got(o.retiredThings);
+  for (const m of prev.retired || []) {
+    if (slots.has(m.key)) { if (gr.has(m.key)) out.push(`retired ${m.key} is written, but its key is a slot again (R-S17)`); }
+    else if (gr.get(m.key) !== canon(m)) out.push(`retired ${m.key} of the previous SDD is ${gr.has(m.key) ? 'changed' : 'dropped'} (R-S17)`);
+  }
+  for (const t of prev.retiredThings || []) {
+    if (types.has(t.key)) { if (gt.has(t.key)) out.push(`retired thing ${t.key} is written, but its key is a type slot again (R-S40)`); }
+    else if (gt.get(t.key) !== canon(t)) out.push(`retired thing ${t.key} of the previous SDD is ${gt.has(t.key) ? 'changed' : 'dropped'} (R-S40)`);
+  }
+  for (const [name, list] of [['retired', o.retired], ['retiredThings', o.retiredThings]]) {
+    const ks = (list || []).map((x) => x.key); if (ks.join('\n') !== [...ks].sort(jsOrder).join('\n')) out.push(`${name} is not sorted by key`);
+  }
+  const retiredKeys = new Set((prev.retiredThings || []).map((t) => t.key));
+  for (const t of o.things || []) if (retiredKeys.has(t.key) && !types.has(t.key)) out.push(`thing ${t.key} takes a key the previous SDD retired (R-S39)`);
+  return out;
+}
 // R-S39's survivor of a merge pair; each side {referent, previous, at (previous's acceptance.at), key, candidate, report,
 // id}. Returns 0 or 1, or 'E-ACC-THING-ACT' for two referents. The order within the pair never decides.
 export function survivor(a, b) {
