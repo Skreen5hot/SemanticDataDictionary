@@ -59,6 +59,15 @@ export const WITHDRAWAL_TEXT = 'The SDD does not record withdrawals. Keep the re
  * decisions held, on the item named (the view quotes its key): [before, after]. Nothing is saved; the session is unchanged.
  */
 export const NOT_RECORDED_TEXT = ['This save would not record your decisions as made, on ', '. Nothing was saved, and your decisions are kept.'];
+/**
+ * CV-O3 (rc.3 UX review): beside Save SDD after a refused save that names an item, around its key and code:
+ * [before key, between key and code, after code]. The link beside it reads `Go to {key}`.
+ */
+export const SAVE_REFUSED_TEXT = ['Nothing was saved. ', ' has a problem (', '); its row is on the item.'];
+/**
+ * CV-O2 (rc.3 UX review): in 4. Decide while a reconsidered item has no decision and no validated reply covers it.
+ */
+export const RECONSIDER_NEXT_TEXT = 'A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.';
 /** The review details' format (CV-O3, CV-O4 v0.10): prompts, replies, check reports and the acts. */
 export const RELAY_MATERIAL_FORMAT = 'sdd-relay-material/2';
 
@@ -373,6 +382,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     if (!set || set.skeletonSha !== s.skeletonSha) return false;
     const inSet = new Set(set.keys);
     return openKeys().some((k) => !inSet.has(k) && latestValidatedFor(k) === null);
+  }
+
+  /** CV-O2 (rc.3 UX review): reconsidered keys with no decision in this session that no validated reply covers. */
+  function reconsiderPending() {
+    return [...reconsideredKeys()].filter((k) => !effectiveDecision(k) && latestValidatedFor(k) === null);
   }
 
   const isContract = () => Boolean(s.inventory && s.inventory.source && s.inventory.source.format === NSC_FORMAT);
@@ -811,7 +825,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     state: s, terms,
     openSchema, openPrevious,
     summary, readiness, contractFindings, otherFlags, previousLine, isContract, notAdmitted, items, carried, openKeys, outcomeView, batches,
-    promptsStale,
+    promptsStale, reconsiderPending,
     buildPromptSet, activate, checkPaste, buildRepair,
     setName, decide, bulkKeys, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision,
     buildSdd, recordSaved, reviewDetails,

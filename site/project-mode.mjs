@@ -503,20 +503,23 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
   }
 
   /**
-   * Q1 (registrar ruling, 2026-11-07): New SDD from an SDD starts a rerun on the newest version of its schema. When
-   * the SDD is already from that version every mapping would carry over unchanged, so there is nothing to start.
+   * Q1 (registrar ruling, 2026-11-07): New SDD from an SDD starts a rerun on the newest version of its schema.
    * v0.9 (N-4): EPS never reports a source/ input superseded (EPS R-E6), so this is how a rerun is offered when a newer
-   * version of a schema or contract is added.
+   * version of a schema or contract is added. Until rc.3 it was disabled when the SDD was from that version (nothing
+   * could change); since Reconsider it starts there too.
+   *
+   * The schema a new SDD from `entry` starts on: the newest version of its schema in the project, the SDD's own
+   * version included (rc.3 UX review: from the same version every mapping is carried and any can be reconsidered, as
+   * Rerun from current SDD does), or null when no version of it is in the project.
    */
   function rerunTarget(entry) {
-    if (!entry?.schema?.newest) return null;
-    return entry.schema.newest === entry.schema.path ? null : entry.schema.newest;
+    return entry?.schema?.newest ?? null;
   }
 
   /** Starts a draft that reruns `entry` (from listSdds) on the newest version of its schema. */
   async function newSddFrom(entry) {
     const target = rerunTarget(entry);
-    if (!target) throw new ProjectModeError('NOTHING-TO-RERUN', 'Every mapping would carry over unchanged.');
+    if (!target) throw new ProjectModeError('NOTHING-TO-RERUN', 'The schema this SDD was made from is not in this project.');
     return startSession({ input: { path: target }, previous: { path: entry.path } });
   }
 

@@ -654,7 +654,7 @@ await test('prop-007 N-2 (prop-009: sdd-work/3): new sessions are sdd-work/3 and
   );
 });
 
-await test('prop-006 Q1: New SDD from an SDD is a rerun on the newest version of its schema; from the newest version there is nothing to start', async () => {
+await test('prop-006 Q1, rc.3 UX review: New SDD from an SDD is a rerun on the newest version of its schema; from that same version it starts too, every mapping carried', async () => {
   const backend = await newProject();
   const p = await pm(backend);
   await p.addSchema(SCHEMA);
@@ -662,13 +662,14 @@ await test('prop-006 Q1: New SDD from an SDD is a rerun on the newest version of
   relay(s1);
   const first = await p.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
   const e1 = (await p.listSdds(await p.evaluate())).sdds[0];
-  let refused = null;
-  try { await p.newSddFrom(e1); } catch (e) { refused = e.code; }
+  const same = await p.newSddFrom(e1);
+  const sameItems = same.op.items();
   const v2 = await p.addSchema(SCHEMA_V2);
   const e2 = (await p.listSdds(await p.evaluate())).sdds[0];
   const d = await p.newSddFrom(e2);
   return all(
-    expect(e1.path === first.sdd.path && p.rerunTarget(e1) === null && refused === 'NOTHING-TO-RERUN', `same schema: target ${p.rerunTarget(e1)}, refused ${refused}`),
+    expect(e1.path === first.sdd.path && p.rerunTarget(e1) === e1.schema.path, `same schema: target ${p.rerunTarget(e1)}`),
+    expect(same.doc.basis.structure.path === e1.schema.path && same.doc.basis.previous.path === first.sdd.path && sameItems.length > 0 && sameItems.every((it) => it.decision?.carried && it.canReconsider), 'from the same version: every mapping carried, each can be reconsidered'),
     expect(p.rerunTarget(e2) === v2.path, `newer schema: target ${p.rerunTarget(e2)}`),
     expect(d.doc.basis.structure.path === v2.path && d.doc.basis.previous.path === first.sdd.path && eq(d.op.state.plan.changed, ['at:Organization/Cost Center']), `draft ${JSON.stringify(d.doc.basis)}`),
   );
@@ -779,7 +780,7 @@ await test('W-PRJ-Δ6 (project side): an SDD from a contract is nsc/sdd.jsonld (
     expect(bulk.ok && bulk.keys.length === 5, `bulk ${JSON.stringify(bulk)}`),
     expect(sameBytes(bytes, NSC_SDD), 'the SDD is not nsc/sdd.jsonld byte for byte'),
     expect(eq(rec.producedBy, { responsibility: 'sdd-author', tool: 'sdd', version: '2.0.0' }) && eq(rec.inputs, [{ role: 'structure', relation: 'dependency', path: v1.path, sha256: v1.sha256 }]), `record ${JSON.stringify(rec)}`),
-    expect(e1.name === CONTRACT_ID && target1 === null, `before v2: name ${e1.name}, target ${target1}`),
+    expect(e1.name === CONTRACT_ID && target1 === e1.schema.path, `before v2: name ${e1.name}, target ${target1}`),
     expect(e2.schema?.path === v1.path && e2.schema?.newest === v2.path && p.rerunTarget(e2) === v2.path, `after v2 ${JSON.stringify(e2.schema)}`),
     expect(d.doc.basis.structure.path === v2.path && d.doc.basis.previous.path === out.sdd.path, `draft basis ${JSON.stringify(d.doc.basis)}`),
     expect(eq([plan.unchanged.length, plan.changed.length, plan.added.length, plan.removed.length], [5, 0, 0, 0]) && eq(plan.flags, []), `plan ${JSON.stringify(plan)}`),

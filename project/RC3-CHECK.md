@@ -5,6 +5,21 @@
 **Status:** ready, revised 2026-12-12 on the registrar's review: the save fix, a sixth check for it, and your name
 typed before any Reconsider. The page hash below is the revised build's.
 
+## What was tested by hand (recorded 2026-12-12)
+
+The registrar and an assistant ran the main walkthrough **in project mode** on the page with SHA-256
+`0234de8186332362217ad0b194f08b05b477d8ef66fe1854c96ab80bedbbc311`. The functional paths passed, including the
+two-reply save (check 6's case) and a refused save with its recovery (check 4's case).
+
+**Not tested by hand:** the single-file page (checks 1 to 4 and 6 as written here, which open the page from disk) and
+the continuation of an rc.2 draft (check 5). They are covered only by the judge's scenes (H-O1, H-O3) and the
+builder's tests, and must not be recorded as manually verified.
+
+**Three UX findings** from the walkthrough are being fixed before rc.3 is returned (CV-O2, CV-O3 and CV-O4, revised):
+a refused save is explained beside **Save SDD**, with a link to the item; **New SDD from this** and **Rerun from
+current SDD** now reach the same draft, and the outdated tooltip is gone; a note says that **Reconsider** leads to
+building a replacement prompt. The page hash above will change; this guide will be updated with the new one.
+
 ## Why
 
 rc.3 adds two acts:
