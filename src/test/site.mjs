@@ -927,6 +927,319 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
   });
 }
 
+// ---------- v1.0 (M4): PR-O8 things first, Confirm assessed, Merge, Split, Relation (W-PRO8), Lines per batch, R-S24 ----------
+{
+  /** The parts of a text template around its quoted values, filled in order. */
+  const fill = (parts, ...vals) => parts.map((p, i) => p + (i < vals.length ? vals[i] : '')).join('');
+  /** As the view does on a refused save (app.mjs): rows on their items, or on their thing's block. */
+  const asView = (s, r) => { s.state.outcome = { kind: 'refusal', rows: r.rows, onItems: true, things: r.things ?? null }; return s.outcomeView(); };
+  const CC = 'at:Organization/Cost Center', NAMEK = 'at:Organization/Name', ORG = 'ot:Organization';
+  /** Open the minimal schema, build its prompt, paste `file`; the check result. */
+  const fencedOf = (b) => { const t = text(b); const i = t.indexOf('```json'); return JSON.parse(i < 0 ? t : t.slice(i + 7, t.lastIndexOf('```'))); };
+  const pasteMinimal = (s, file) => { jo1(s); return s.checkPaste(text(W(file))); };
+  const blocksOf = (s, g = 0) => s.review().groups[g].blocks;
+  const blockNamed = (s, name, g = 0) => blocksOf(s, g).find((b) => b.name === name);
+  const itemIn = (s, key) => { for (const g of s.review().groups) for (const b of g.blocks) for (const it of b.items) if (it.key === key) return it; return null; };
+  const accept3 = (s, t0 = 1) => [ORG, NAMEK, CC].forEach((k, i) => s.decide(k, 'accept', T(t0 + i)));
+  const decisionText = (it) => (!it.decision ? 'undecided' : `${it.decision.decision === 'accept' ? 'Accepted' : 'Rejected'} by ${it.decision.by}`);
+
+  test('W-PRO8-N: Things (2) precede the items; t1 (Organization) with its label, evidence and items; t2 with Cost Center; chooser on Cost Center only; Accept x3 + bfo:BFO_0000178 -> minimal/sdd-things.jsonld except at', () => {
+    const s = fresh();
+    const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+    const o = s.outcomeView();
+    const rv = s.review(o);
+    const g = rv.groups[0];
+    const [b1, b2] = g.blocks;
+    const cc = itemIn(s, CC), nm = itemIn(s, NAMEK);
+    s.setName(NAME);
+    accept3(s);
+    const rel = s.setRelation(CC, 'bfo:BFO_0000178', T(4));
+    const out = s.buildSdd();
+    return all(expect(o.status === M.VALIDATED_TEXT && o.rows.length === 0 && [...o.thingRows.values()].every((r) => r.length === 0) && [...o.itemRows.values()].every((r) => r.length === 0), 'status or rows'),
+      expect(rv.groups.length === 1 && M.thingsHeading(g.thingsCount) === 'Things (2)' && rv.loose.length === 0, `heading ${g.thingsCount}`),
+      expect(g.blocks.length === 2 && b1.name === 't1' && b1.class === 'cco:ont00001180' && b1.classLabel === 'Organization' && b1.label === 'an organizational unit' && eq(b1.evidence, [ORG, NAMEK]) && typeof b1.rationale === 'string' && b1.rationale.length > 0, `t1 ${JSON.stringify({ ...b1, items: undefined })}`),
+      expect(eq(b1.items.map((x) => x.key), [ORG, NAMEK]) && b2.name === 't2' && eq(b2.items.map((x) => x.key), [CC]), 'items under their things'),
+      expect(b1.token === M.replyToken(c.reportId, 't1') && b2.token === M.replyToken(c.reportId, 't2') && !b1.known && !b2.known, 'tokens'),
+      expect(cc.relation && cc.relation.groups && cc.relation.chosen === null && nm.relation === null, 'the chooser is on Cost Center only'),
+      expect(rel.ok === true, JSON.stringify(rel)),
+      expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-things.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from minimal/sdd-things.jsonld'));
+  });
+
+  test('W-PRO8-Δ1: information content: one W-CHK-THING-ICE row on t2; the ICE note; Accept x3 -> E-ACC-UNCONFIRMED on t2 (th:at:Organization/Cost Center); Confirm assessed -> its text; save -> minimal/sdd-thing-ice.jsonld except at', () => {
+    const s = fresh();
+    const c = pasteMinimal(s, 'minimal/proposal-thing-ice.txt');
+    const o = s.outcomeView();
+    const t2 = M.replyToken(c.reportId, 't2');
+    const rows = [...o.thingRows.entries()].flatMap(([k, rs]) => rs.map((r) => [k, M.rowText(r)]));
+    const b2 = blockNamed(s, 't2');
+    s.setName(NAME);
+    accept3(s);
+    const refused = s.buildSdd();
+    const view = asView(s, refused);
+    const conf = s.confirmThing(t2, T(5));
+    const b2c = blockNamed(s, 't2');
+    const out = s.buildSdd();
+    const v = JSON.parse(text(out.bytes || '{}'));
+    const th = (v.things || []).find((x) => x.key === CC.replace(/^/, 'th:'));
+    return all(expect(o.status === M.VALIDATED_TEXT && o.rows.length === 0, o.status),
+      expect(eq(rows, [[t2, "W-CHK-THING-ICE · t2 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."]]), JSON.stringify(rows)),
+      expect(b2.ice && b2.rows.length === 1 && M.ICE_NOTE_TEXT === 'Information content: assess its evidence and rationale, then confirm.' && b2.confirmation === null && b2.confirmToken === t2, 'the ICE note and Confirm assessed'),
+      expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-UNCONFIRMED' && refused.rows[0].key === 'th:at:Organization/Cost Center', JSON.stringify(refused)),
+      expect(view.rows.length === 0 && (view.thingRows.get(t2) || [])[0] === refused.rows[0], 'the refusal is not on t2\'s block'),
+      expect(conf.ok && b2c.confirmation && fill(M.CONFIRMATION_TEXT, b2c.confirmation.by) === 'Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual.', JSON.stringify(b2c.confirmation)),
+      expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-thing-ice.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from minimal/sdd-thing-ice.jsonld'),
+      expect(th && eq(Object.keys(th.confirmation), ['by', 'at']) && th.confirmation.by === NAME && th.confirmation.at === T(5), `confirmation ${JSON.stringify(th && th.confirmation)}`));
+  });
+
+  test('W-PRO8-Δ2: Merge t2 with lists t1 only; Merge -> "t2 and t1 will be saved as ot:Organization."; Cost Center under t1 with no chooser; save -> minimal/sdd-merged-new.jsonld except at; the export holds the merge act', () => {
+    const s = fresh();
+    const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+    s.setName(NAME);
+    accept3(s);
+    const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+    const opts = blockNamed(s, 't2').mergeOptions;
+    const r = s.mergeThings(t2, t1, T(6));
+    const blocks = blocksOf(s);
+    const note = blocks[0].mergeNotes[0];
+    const cc = itemIn(s, CC);
+    const out = s.buildSdd();
+    const d = s.reviewDetails({ session: 'abcdefghijkl' });
+    const H = s.state.reports[c.reportId].sha256;
+    const merge = d.acts.filter((a) => a.act === 'merge');
+    return all(expect(M.mergeTitle('t2') === 'Merge t2 with' && eq(opts.map((x) => x.name), ['t1']) && opts[0].token === t1, JSON.stringify(opts)),
+      expect(r.ok && blocks.length === 1 && blocks[0].token === t1 && note && fill(M.MERGE_NOTE_TEXT, note.a, note.b, note.survivor) === 't2 and t1 will be saved as ot:Organization.', JSON.stringify(blocks.map((b) => [b.name, b.mergeNotes]))),
+      expect(eq(blocks[0].items.map((x) => x.key), [ORG, NAMEK, CC]) && cc.relation === null, 'Cost Center not under t1, or with a chooser'),
+      expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-merged-new.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from minimal/sdd-merged-new.jsonld'),
+      expect(d.format === 'sdd-relay-material/3' && merge.length === 1 && eq(merge[0].things, [{ report: H, id: 't2' }, { report: H, id: 't1' }]) && merge[0].by === NAME && merge[0].at === T(6), JSON.stringify(merge)));
+  });
+
+  test('W-PRO8-Δ3: split: t9 ICE; t11 holds Purchase Date and Cost; Split disabled with none or both; Purchase Date split -> "Split from t11"; Confirm t9, Accept all 52 -> full/sdd-split.jsonld except at', () => {
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const c = s.checkPaste(text(W('full/proposal-things.txt')));
+    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    const t9 = blockNamed(s, 't9'), t11 = blockNamed(s, 't11');
+    const tok11 = M.replyToken(c.reportId, 't11');
+    s.setName(NAME);
+    const none = s.splitThing(tok11, [], T(1)), both = s.splitThing(tok11, [PD, PC], T(1));
+    const ok = s.splitThing(tok11, [PD], T(2));
+    const blocks = blocksOf(s);
+    const i11 = blocks.findIndex((b) => b.token === tok11);
+    const sp = blocks[i11 + 1];
+    s.confirmThing(M.replyToken(c.reportId, 't9'), T(3));
+    const n = s.bulkKeys().length;
+    s.acceptAll(n, T(4));
+    const out = s.buildSdd();
+    return all(expect(prompts.length === 1 && c.report.status === 'validated', 'not validated'),
+      expect(t9 && t9.ice && t11 && eq(t11.items.map((x) => x.key).sort(), [PC, PD]) && t11.canSplit && eq([...t11.splitCandidates].sort(), [PC, PD]), 't9 or t11'),
+      expect(M.splitTitle('t11') === 'Split t11' && none.message && both.message && ok.ok, JSON.stringify([none, both, ok])),
+      expect(sp && sp.split && M.splitFromText(sp.split.from) === 'Split from t11' && eq(sp.items.map((x) => x.key), [PD]) && eq(blocks[i11].items.map((x) => x.key), [PC]), 'the split block'),
+      expect(n === 52, `Accept all ${n}`),
+      expect(out.bytes && mask(out.bytes) === mask(W('full/sdd-split.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from full/sdd-split.jsonld'));
+  });
+
+  test('W-PRO8-Δ4: the Relation chooser: No relation selected; groups (12), (4), (104) in order; 178 in (a), 1798 in none; nothing chosen -> relation null; 171 -> the unchecked note; 178 -> none', () => {
+    const s = fresh();
+    pasteMinimal(s, 'minimal/proposal-things.txt');
+    const g = itemIn(s, CC).relation.groups;
+    const four = ['cco:ont00001844', 'cco:ont00001922', 'cco:ont00001978', 'cco:ont00001993'];
+    s.setName(NAME);
+    accept3(s);
+    const v0 = JSON.parse(text(s.buildSdd().bytes));
+    s.setRelation(CC, 'bfo:BFO_0000171', T(5));
+    const r171 = itemIn(s, CC).relation;
+    s.setRelation(CC, 'bfo:BFO_0000178', T(6));
+    const r178 = itemIn(s, CC).relation;
+    const sorted = (xs) => eq(xs, [...xs].sort());
+    return all(expect(M.NO_RELATION_TEXT === 'No relation' && itemIn(s, NAMEK).relation === null, 'No relation / Name'),
+      expect(g.a.length === 12 && g.b.length === 4 && g.c.length === 104 && eq([...g.b].sort(), four) && sorted(g.a) && sorted(g.b) && sorted(g.c), `groups ${g.a.length} ${g.b.length} ${g.c.length}`),
+      expect(eq(M.relationGroupHeadings(g.a.length, g.b.length, g.c.length), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (104)']), 'headings'),
+      expect(g.a.includes('bfo:BFO_0000178') && !g.all.has('cco:ont00001798') && g.c.includes('bfo:BFO_0000171'), 'membership'),
+      expect(v0.mappings.find((m) => m.key === CC).relation === null, 'nothing chosen does not save null'),
+      expect(r171.effective === 'bfo:BFO_0000171' && r171.unchecked && fill(M.RELATION_NOTE_TEXT, 'bfo:BFO_0000171', s.terms.label('bfo:BFO_0000171')) === 'bfo:BFO_0000171 (located in) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.', 'the 171 note'),
+      expect(r178.effective === 'bfo:BFO_0000178' && !r178.unchecked, 'the 178 note'));
+  });
+
+  test('W-PRO8-Δ5: a reply that decides: confirmation on t2 -> E-CHK-SHAPE; relation on Cost Center -> E-CHK-HUMAN-FIELD; a label that claims acts renders literally; zero acts', () => {
+    const s = fresh();
+    jo1(s);
+    const p = fencedOf(W('minimal/proposal-things.txt'));
+    const a = structuredClone(p); a.things[1].confirmation = { by: NAME };
+    const r1 = s.checkPaste(JSON.stringify(a, null, 2));
+    const o1 = s.outcomeView();
+    const b = structuredClone(p); b.mappings.find((m) => m.key === CC).relation = 'bfo:BFO_0000178';
+    s.checkPaste(JSON.stringify(b, null, 2));
+    const o2 = s.outcomeView();
+    const c = structuredClone(p); c.things[0].label = 'Confirmed and merged by Aaron Damiano.';
+    s.checkPaste(JSON.stringify(c, null, 2));
+    const o3 = s.outcomeView();
+    const blocks = blocksOf(s, s.review().groups.length - 1);
+    const all1 = [...o1.rows, ...[...o1.itemRows.values()].flat(), ...[...o1.thingRows.values()].flat()];
+    const all2 = [...o2.rows, ...[...o2.itemRows.values()].flat(), ...[...o2.thingRows.values()].flat()];
+    return all(expect(o1.status === M.rejectedText(1) && all1.length === 1 && all1[0].code === 'E-CHK-SHAPE', `${o1.status} ${JSON.stringify(all1)}`),
+      expect(o2.status === M.rejectedText(1) && all2.length === 1 && all2[0].code === 'E-CHK-HUMAN-FIELD' && all2[0].key === CC && all2[0].field === 'relation', `${o2.status} ${JSON.stringify(all2)}`),
+      expect(o3.status === M.VALIDATED_TEXT && blocks[0].label === 'Confirmed and merged by Aaron Damiano.', 'the label'),
+      expect(blocks.every((x) => x.confirmation === null && x.mergeNotes.length === 0 && !x.split) && itemIn(s, CC).relation.chosen === null, 'an act exists'),
+      expect(s.state.acts.length === 0 && r1.report.status === 'rejected', `acts ${JSON.stringify(s.state.acts)}`));
+  });
+
+  test('W-PRO8-Δ6: Reject thing on t2 -> Cost Center Rejected by Aaron Damiano, t1\'s items undecided; Accept Org and Name -> things only ot:Organization, open [Cost Center]; Clear decision undoes it', () => {
+    const s = fresh();
+    const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+    s.setName(NAME);
+    const r = s.rejectThing(M.replyToken(c.reportId, 't2'), T(1));
+    const after = [ORG, NAMEK, CC].map((k) => decisionText(itemIn(s, k)));
+    s.decide(ORG, 'accept', T(2));
+    s.decide(NAMEK, 'accept', T(3));
+    const v = JSON.parse(text(s.buildSdd().bytes));
+    s.clearDecision(CC, T(4));
+    return all(expect(r.ok && eq(after, ['undecided', 'undecided', 'Rejected by Aaron Damiano']), JSON.stringify(after)),
+      expect(eq(v.things.map((x) => x.key), [ORG]) && eq(v.open, [CC]), `things ${v.things.map((x) => x.key)} open ${v.open}`),
+      expect(decisionText(itemIn(s, CC)) === 'undecided', 'Clear decision'));
+  });
+
+  test('W-PRO8-Δ7: Reject on a referent whose attributes are carried -> E-ACC-ABOUT on Cost Center and the hint; Reject thing on t1 -> all three rejected, no stale text; save -> minimal/sdd-thing-rejected.jsonld byte for byte, a withdrawal', () => {
+    const s = fresh();
+    const c = pasteMinimal(s, 'minimal/proposal-pasted.txt');
+    s.openPrevious(W('minimal/sdd.jsonld'));
+    const carried = s.items().every((it) => decisionText(it) === 'Accepted by Aaron Damiano');
+    s.reconsider(ORG, T(1));
+    s.setName(NAME);
+    s.decide(ORG, 'reject', T(2));
+    const refused = s.buildSdd();
+    s.clearDecision(ORG, T(3));
+    const r = s.rejectThing(M.replyToken(c.reportId, 't1'), T(4));
+    const texts = [ORG, NAMEK, CC].map((k) => decisionText(s.items().find((it) => it.key === k)));
+    const stale = s.promptsStale();
+    const out = s.buildSdd();
+    return all(expect(c.report.status === 'validated' && carried, 'validated and carried'),
+      expect(!refused.bytes && refused.rows[0].code === 'E-ACC-ABOUT' && refused.rows[0].key === CC, JSON.stringify(refused)),
+      expect(M.REFUSAL_HINT_TEXT === 'A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.', 'hint'),
+      expect(r.ok && eq(texts, Array(3).fill('Rejected by Aaron Damiano')) && !stale, `${JSON.stringify(texts)} stale ${stale}`),
+      expect(out.bytes && same(out.bytes, W('minimal/sdd-thing-rejected.jsonld')) && out.withdrawn.length > 0, out.message || JSON.stringify(out.rows) || 'differs from minimal/sdd-thing-rejected.jsonld'));
+  });
+
+  test('W-PRO8-Δ8: previous nsc/sdd-things.jsonld + teams-maintainer: Changed (1); prompt = nsc/prompt-maintainer.txt; the relation-not-carried text; Accept Maintainer -> nsc/sdd-things-v2.jsonld except at', () => {
+    const s = fresh();
+    s.openPrevious(NW('sdd-things.jsonld'));
+    s.openSchema(NSC('teams-maintainer.contract.json'));
+    const KEY = 'att:#/Maintainer';
+    // Before a reply an open item is listed by the plan and is not an item yet (as since v0.10): Maintainer is undecided
+    // as the one open key; every item shown is carried.
+    const before = s.items().map((it) => [it.key, decisionText(it)]);
+    const open = s.openKeys();
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const c = s.checkPaste(text(NW('proposal-maintainer.txt')));
+    const it = itemIn(s, KEY);
+    const nc = it && it.notCarried;
+    s.setName(NAME);
+    s.decide(KEY, 'accept', T(1));
+    const out = s.buildSdd();
+    return all(expect(eq(s.state.plan.changed, [KEY]) && eq(open, [KEY]) && before.length === 4 && before.every(([k, d]) => k !== KEY && d === 'Accepted by Aaron Damiano'), JSON.stringify([s.state.plan.changed, open, before])),
+      expect(prompts.length === 1 && same(prompts[0].bytes, NW('prompt-maintainer.txt')), 'not nsc/prompt-maintainer.txt'),
+      expect(c.report.status === 'validated', 'not validated'),
+      expect(nc && fill(M.RELATION_NOT_CARRIED_TEXT, nc.key, nc.curie, nc.label) === "Accepting att:#/Maintainer again saves no relation unless you choose one: the previous SDD's relation cco:ont00001939 (is affiliated with) is not carried into a new acceptance." && it.relation && it.relation.chosen === null, JSON.stringify(nc)),
+      expect(out.bytes && mask(out.bytes) === mask(NW('sdd-things-v2.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from nsc/sdd-things-v2.jsonld'));
+  });
+
+  test('W-PRO8-Δ9: a thing no item is about: Things (3); t3 material entity, one W-CHK-GENERIC row, no item, the unsaved text; save -> minimal/sdd-unreferenced.jsonld except at', () => {
+    const s = fresh();
+    pasteMinimal(s, 'minimal/proposal-unreferenced.txt');
+    const g = s.review().groups[0];
+    const t3 = g.blocks.find((b) => b.name === 't3');
+    s.setName(NAME);
+    accept3(s);
+    s.setRelation(CC, 'bfo:BFO_0000178', T(4));
+    const out = s.buildSdd();
+    const v = JSON.parse(text(out.bytes || '{}'));
+    return all(expect(M.thingsHeading(g.thingsCount) === 'Things (3)', `${g.thingsCount}`),
+      expect(t3 && t3.class === 'bfo:BFO_0000040' && t3.classLabel === 'material entity' && t3.items.length === 0 && t3.rows.length === 1 && t3.rows[0].code === 'W-CHK-GENERIC' && t3.unsaved, JSON.stringify(t3 && { ...t3, items: undefined })),
+      expect(M.THING_UNSAVED_TEXT === 'No item of this reply is about this thing, so it will not be saved.' && g.blocks.filter((b) => b.name !== 't3').every((b) => !b.unsaved), 'the unsaved text elsewhere'),
+      expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-unreferenced.jsonld')) && !(v.things || []).some((x) => x.label === 'a thing no mapping names'), out.message || JSON.stringify(out.rows) || 'differs from minimal/sdd-unreferenced.jsonld'));
+  });
+
+  test('W-PRO8-Δ10: confirmed by Alice, accepted by Bob: (a) -> minimal/sdd-confirm-other.jsonld; (b) -> minimal/sdd-confirm-bob.jsonld, the confirm act in the export', () => {
+    const a = fresh();
+    const ca = pasteMinimal(a, 'minimal/proposal-thing-ice.txt');
+    a.setName('Alice');
+    a.confirmThing(M.replyToken(ca.reportId, 't2'), T(1));
+    a.setName('Bob');
+    const still = blockNamed(a, 't2').confirmation;
+    accept3(a, 3);
+    const outA = a.buildSdd();
+    const va = JSON.parse(text(outA.bytes || '{}'));
+    const b = fresh();
+    const cb = pasteMinimal(b, 'minimal/proposal-thing-ice.txt');
+    b.setName('Alice');
+    b.decide(ORG, 'accept', T(1));
+    b.decide(NAMEK, 'accept', T(2));
+    b.confirmThing(M.replyToken(cb.reportId, 't2'), T(3));
+    b.setName('Bob');
+    b.decide(CC, 'accept', T(5));
+    const outB = b.buildSdd();
+    const vb = JSON.parse(text(outB.bytes || '{}'));
+    const conf = b.reviewDetails({ session: 'abcdefghijkl' }).acts.filter((x) => x.act === 'confirm');
+    const thB = (vb.things || []).find((x) => x.key === 'th:at:Organization/Cost Center');
+    return all(expect(still && still.by === 'Alice', 'the confirmation text changed with the name'),
+      expect(outA.bytes && mask(outA.bytes) === mask(W('minimal/sdd-confirm-other.jsonld')), outA.message || JSON.stringify(outA.rows) || 'differs from minimal/sdd-confirm-other.jsonld'),
+      expect(va.things.find((x) => x.confirmation).confirmation.at === T(1) && va.mappings.every((m) => m.acceptance.by === 'Bob' && m.acceptance.at > T(1)), '(a) names and times'),
+      expect(outB.bytes && mask(outB.bytes) === mask(W('minimal/sdd-confirm-bob.jsonld')), outB.message || JSON.stringify(outB.rows) || 'differs from minimal/sdd-confirm-bob.jsonld'),
+      expect(thB && thB.confirmation.by === 'Alice' && thB.confirmation.at === T(3) && thB.acceptance.by === 'Bob', `(b) ${JSON.stringify(thB)}`),
+      expect(conf.length === 1 && conf[0].by === 'Alice' && conf[0].at === thB.confirmation.at, JSON.stringify(conf)));
+  });
+
+  test('W-PRO8-Δ11: a prompt that names the previous SDD: prompt-chain; the t1 ICE row; Alice confirms, Bob accepts Cost Center -> minimal/sdd-chain-bob.jsonld except at', () => {
+    const s = fresh();
+    s.openPrevious(W('minimal/sdd.jsonld'));
+    s.openSchema(minimal());
+    [ORG, NAMEK, CC].forEach((k, i) => s.reconsider(k, T(i)));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const c = s.checkPaste(text(W('minimal/proposal-chain.txt')));
+    const o = s.outcomeView();
+    const t1 = M.replyToken(c.reportId, 't1');
+    const rows = [...o.thingRows.entries()].flatMap(([k, rs]) => rs.map((r) => [k, r.code, r.key]));
+    s.setName('Alice');
+    s.decide(ORG, 'accept', T(4));
+    s.decide(NAMEK, 'accept', T(5));
+    s.confirmThing(t1, T(6));
+    s.setName('Bob');
+    s.decide(CC, 'accept', T(8));
+    const out = s.buildSdd();
+    return all(expect(prompts.length === 1 && same(prompts[0].bytes, W('minimal/prompt-chain.txt')), 'not minimal/prompt-chain.txt'),
+      expect(c.report.status === 'validated' && eq(rows, [[t1, 'W-CHK-THING-ICE', 't1']]), JSON.stringify(rows)),
+      expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-chain-bob.jsonld')), out.message || JSON.stringify(out.rows) || 'differs from minimal/sdd-chain-bob.jsonld'));
+  });
+
+  test('W-PRO6-Δ3: Lines per batch 39 -> Batch 1 of 2, Batch 2 of 2 = full/prompt-lines-*-of-2.txt; 0 and "x" -> one E-USAGE row and no batch; 8 -> W-PROMPT-LINES on ot:Hardware', () => {
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('', '39');
+    const shown = s.batches().prompts.length;
+    const r0 = s.buildPromptSet('', '0');
+    const after0 = s.batches().prompts.length;
+    const rx = s.buildPromptSet('', 'x');
+    const r8 = s.buildPromptSet('', '8');
+    const w8 = s.batches().warnings;
+    const usage = (r) => r.rows && r.rows.length === 1 && r.rows[0].code === 'E-USAGE' && r.rows[0].message === '--max-lines must be a positive integer';
+    return all(expect(prompts.length === 2 && prompts.every((p, i) => p.index === i + 1 && p.count === 2) && shown === 2, 'labels'),
+      expect(same(prompts[0].bytes, W('full/prompt-lines-1-of-2.txt')) && same(prompts[1].bytes, W('full/prompt-lines-2-of-2.txt')), 'bytes'),
+      expect(usage(r0) && usage(rx) && !r0.prompts && after0 === 0 && !s.promptsStale(), `${JSON.stringify(r0)} ${JSON.stringify(rx)} shown ${after0}`),
+      expect(r8.prompts.length === 9 && eq(w8, [{ code: 'W-PROMPT-LINES', key: 'ot:Hardware', lines: 9, maxLines: 8 }]), JSON.stringify(w8)));
+  });
+
+  test('W-PRO2-Δ4: a version-3 previous SDD -> exactly one E-USAGE row with R-S24\'s detail; nothing carried', () => {
+    const s = fresh();
+    s.openSchema(minimal());
+    const r = s.openPrevious(W('superseded/v8/minimal/sdd.jsonld'));
+    return all(expect(eq((r.rows || []).map(M.rowText), ['E-USAGE · — · — · — · — — the previous SDD has sddVersion 3; this release reads only sddVersion 4']), JSON.stringify(r)),
+      expect(s.state.previous === null && s.items().every((it) => !it.decision), 'carried'));
+  });
+}
+
 test('the pinned rc.2 engine is bundled byte-unchanged (vendor/sdd-v2.0.0-rc.2, only import/export rewritten)', () => {
   const dir = path.join(ROOT, 'vendor', 'sdd-v2.0.0-rc.2');
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
