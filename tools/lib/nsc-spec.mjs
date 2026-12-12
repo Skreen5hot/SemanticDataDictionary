@@ -193,6 +193,10 @@ function ancestors(c) {
   if (ancMemo.has(c)) return ancMemo.get(c);
   const out = new Set(); ancMemo.set(c, out);
   for (const s of TERM.get(c)?.superclasses || []) { const x = curieOf(s); out.add(x); for (const y of ancestors(x)) out.add(y); }
+  // A class's BFO ancestry is the term list's `bfo_ancestors` (ADR-008/ADR-009: every class carries `superclasses` and
+  // `bfo_ancestors`). The named-superclass chain alone stops at a BFO class that is not itself a term of the list (e.g.
+  // bfo:BFO_0000144, process profile), which lost bfo:BFO_0000003 for 74 classes (judge's fix, V-O run rc3-ux2, seed 50).
+  for (const b of TERM.get(c)?.bfo_ancestors || []) out.add(curieOf(b));
   return out;
 }
 const isOrDescends = (c, d) => c === d || ancestors(c).has(d);

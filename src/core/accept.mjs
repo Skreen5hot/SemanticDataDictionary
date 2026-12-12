@@ -138,9 +138,10 @@ export function relationRangeFailure({ slots, inventory, mappings, terms }) {
 /** R-S35's refusal (exit 1, E-ACC-RANGE) for a failure from relationRangeFailure: it names the relation, side and type. */
 export function rangeRefusal(f, terms) {
   const label = terms.label(f.relation);
+  const classLabel = terms.label(f.referentClass); // rc.3 UX review: each class with its term-list label
   return new DomainError('E-ACC-RANGE', {
     key: f.key, field: 'relation', value: f.relation, rule: 'R-S35',
-    message: `The ${f.side} of ${f.relation}${label ? ` (${label})` : ''} does not admit ${f.type}, whose referentClass is ${f.referentClass} in this SDD. Decide the relation or the type again.`,
+    message: `The ${f.side} of ${f.relation}${label ? ` (${label})` : ''} does not admit ${f.type}, whose referentClass is ${f.referentClass}${classLabel ? ` (${classLabel})` : ''} in this SDD. Decide the relation or the type again.`,
   });
 }
 

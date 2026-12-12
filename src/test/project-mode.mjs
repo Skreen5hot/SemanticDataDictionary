@@ -675,15 +675,34 @@ await test('prop-006 Q1, rc.3 UX review: New SDD from an SDD is a rerun on the n
   );
 });
 
-await test('rc.3 UX review, CV-O4: with no version of its schema in the project, New SDD from this has no target and is refused', async () => {
+await test('rc.3 UX review, CV-O4: an SDD whose schema file was removed from the project (outside the page) has no target and New SDD from this is refused; Add schema of the same bytes again -> it starts there, every mapping carried (W-PRJ-Δ14)', async () => {
   const backend = await newProject();
   const p = await pm(backend);
-  const missing = [{ path: 'sdd/x.jsonld', schema: null }, { path: 'sdd/y.jsonld', schema: { path: 'source/gone.json', version: null, newest: null } }];
-  const codes = [];
-  for (const entry of missing) { try { await p.newSddFrom(entry); codes.push('started'); } catch (e) { codes.push(e.code); } }
+  const added = await p.addSchema(SCHEMA);
+  const s1 = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s1);
+  await p.commitSdd(s1, { sddBytes: sddOf(s1), confirmedHeads: s1.doc.basis.heads });
+  // Outside the page: the schema's file (and its record) deleted from the folder.
+  const schemaPath = added.path ?? s1.doc.basis.structure.path;
+  const segs = schemaPath.split('/');
+  const dir = segs.slice(0, -1).reduce((n, k) => n.entries.get(k), backend.tree);
+  const removed = [...dir.entries.keys()].filter((k) => k.startsWith(segs.at(-1)));
+  for (const k of removed) dir.entries.delete(k);
+  const p2 = await pm(backend);
+  const r = await p2.evaluate();
+  const e = (await p2.listSdds(r)).sdds[0];
+  let code = null;
+  try { await p2.newSddFrom(e); code = 'started'; } catch (x) { code = x.code; }
+  // W-PRJ-Δ14: Add schema again (a new file, the same bytes) -> a version of the SDD's schema is in the project again.
+  const again = await p2.addSchema(SCHEMA);
+  const e2 = (await p2.listSdds(await p2.evaluate())).sdds[0];
+  const d = await p2.newSddFrom(e2);
   return all(
-    expect(missing.every((entry) => p.rerunTarget(entry) === null), 'no target'),
-    expect(eq(codes, ['NOTHING-TO-RERUN', 'NOTHING-TO-RERUN']), `newSddFrom: ${codes}`),
+    expect(removed.length > 0, `nothing removed at ${schemaPath}`),
+    expect(e && p2.rerunTarget(e) === null, `target ${e && p2.rerunTarget(e)}; schema ${JSON.stringify(e?.schema)}`),
+    expect(code === 'NOTHING-TO-RERUN', `newSddFrom: ${code}`),
+    expect(p2.rerunTarget(e2) === again.path && e2.schema.sha256 === e2.schema.newestSha256, `after Add schema: ${JSON.stringify(e2.schema)} (added ${again.path})`),
+    expect(d.doc.basis.structure.path === again.path && d.op.items().every((it) => it.decision?.carried), 'the draft is on the re-added schema, every mapping carried'),
   );
 });
 

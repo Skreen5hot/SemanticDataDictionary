@@ -21,7 +21,7 @@
 import { RESOURCES } from 'sdd:resources';
 import {
   createSession, actTime, saveFileName, bulkConfirmText, reviewFileName,
-  RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT, SAVE_REFUSED_TEXT, RECONSIDER_NEXT_TEXT,
+  RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT, SAVE_REFUSED_TEXT, SAVE_REFUSED_NO_MESSAGE_TEXT, RECONSIDER_NEXT_TEXT,
 } from './session.mjs';
 import { createProjectView } from './project-view.mjs';
 
@@ -30,7 +30,7 @@ let S = session.state;
 let messageText = '';
 let dialog = null; // {n, name}
 let withdrawalNote = false; // CV-O3 (v0.10): the last single-file save rejected a carried acceptance
-// CV-O3 (rc.3 UX review): the last save was refused; shown beside Save SDD until the next act or save.
+// CV-O3 (rc.3 UX review): the last save was refused; shown beside Save SDD, with its reason, until the state changes.
 let saveRefusal = null; // {session, at: refusalStamp(), key, code, text}
 // CV-O3: the notice holds while nothing has changed since the save: no act, save, checked reply or opened file.
 const refusalStamp = () => ({ acts: S.acts.length, pastes: S.pastes.length, schema: S.schemaBytes, previous: S.previousBytes, outcome: S.outcome });
@@ -269,7 +269,11 @@ function refusalEl() {
   const r = saveRefusal;
   if (!r || r.session !== session || !sameStamp(r.at, refusalStamp())) return null;
   const link = r.key ? h('a', { href: '#', 'data-testid': 'save-refusal-link', onclick: (e) => { e.preventDefault(); goToItem(r.key); } }, `Go to ${r.key}`) : null;
-  const body = r.code ? [SAVE_REFUSED_TEXT[0], q(r.key), SAVE_REFUSED_TEXT[1], q(r.code), SAVE_REFUSED_TEXT[2]] : [r.text];
+  // The refusal's own reason (the row's message, quoted), then its code; the row itself stays on the item.
+  const T = SAVE_REFUSED_TEXT, N = SAVE_REFUSED_NO_MESSAGE_TEXT;
+  const body = !r.code ? [r.text]
+    : r.message ? [T[0], q(r.key), T[1], h('span', { 'data-quoted': true, class: 'q', 'data-testid': 'save-refusal-reason' }, r.message), T[2], q(r.code), T[3]]
+      : [N[0], q(r.key), N[1], q(r.code), N[2]];
   return h('p', { 'data-testid': 'save-refusal', role: 'alert', class: 'note refusal' }, body, link ? [' ', link] : null);
 }
 
@@ -454,7 +458,7 @@ function onSave() {
     if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true };
     // rc.3 UX review: and beside Save SDD, with a link to that item.
     const row = r.rows && r.rows[0];
-    saveRefusal = { session, at: refusalStamp(), key: row?.key ?? r.unrecorded ?? null, code: row?.key ? row.code : null, text: r.message || 'Nothing was saved.' };
+    saveRefusal = { session, at: refusalStamp(), key: row?.key ?? r.unrecorded ?? null, code: row?.key ? row.code : null, message: row?.key ? row.message ?? null : null, text: r.message || 'Nothing was saved.' };
     render();
     return;
   }

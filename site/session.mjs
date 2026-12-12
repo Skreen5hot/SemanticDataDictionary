@@ -63,7 +63,9 @@ export const NOT_RECORDED_TEXT = ['This save would not record your decisions as 
  * CV-O3 (rc.3 UX review): beside Save SDD after a refused save that names an item, around its key and code:
  * [before key, between key and code, after code]. The link beside it reads `Go to {key}`.
  */
-export const SAVE_REFUSED_TEXT = ['Nothing was saved. ', ' has a problem (', '); its row is on the item.'];
+export const SAVE_REFUSED_TEXT = ['Nothing was saved. ', ': ', ' (', '; its row is on the item.)'];
+/** CV-O3: the same, for a refusal row with no message. */
+export const SAVE_REFUSED_NO_MESSAGE_TEXT = ['Nothing was saved. ', ' has a problem (', '); its row is on the item.'];
 /**
  * CV-O2 (rc.3 UX review): in 4. Decide while a reconsidered item has no decision and no validated reply covers it.
  */

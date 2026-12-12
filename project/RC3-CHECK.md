@@ -4,25 +4,26 @@
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano).
 **Status:** ready, revised 2026-12-12 on the registrar's review: the save fix, a sixth check for it, and your name
 typed before any Reconsider. Revised again the same day on the UX review: the three fixes, their expected texts in
-checks 1 and 4, and the new page hash.
+checks 1 and 4, and the new page hash. Revised a third time the same day: your hand results on `097f947d…`, the
+save explanation with its reason, and check 7 for it.
 
 ## What was tested by hand (recorded 2026-12-12)
 
-The registrar and an assistant ran the main walkthrough **in project mode** on the page with SHA-256
-`0234de8186332362217ad0b194f08b05b477d8ef66fe1854c96ab80bedbbc311`. The functional paths passed, including the
-two-reply save (check 6's case) and a refused save with its recovery (check 4's case).
+| Page | What the registrar checked by hand | Result |
+|---|---|---|
+| `0234de81…` | The main walkthrough in **project mode**: the functional paths, the two-reply save (check 6's case), a refused save and its recovery (check 4's case) | passed |
+| `097f947d…` | **Reopening an SDD**: **New SDD from this** and **Rerun from current SDD** reach the same draft, with its message | passed |
+| `097f947d…` | **The Reconsider guidance**: the note that a reconsidered item needs a replacement prompt | passed |
+| `097f947d…` | **The save explanation** beside **Save SDD** | **open**: an item key and error code alone are not enough. The current build shows the reason (check 7) |
 
 **Not tested by hand:** the single-file page (checks 1 to 4 and 6 as written here, which open the page from disk) and
 the continuation of an rc.2 draft (check 5). They are covered only by the judge's scenes (H-O1, H-O3) and the
 builder's tests, and must not be recorded as manually verified.
 
-**Three UX findings** from the walkthrough are fixed in this build (CV-O2, CV-O3 and CV-O4, revised):
-- a refused save is explained beside **Save SDD**, with a link to the item (check 4 step 4);
-- **New SDD from this** and **Rerun from current SDD** now reach the same draft, and the outdated tooltip is gone;
-- a note says that **Reconsider** leads to building a replacement prompt (check 1 step 2).
-
-The page hash under "Before you start" is the new build's. The walkthrough above was on the earlier page, so these
-three changes have not been checked by hand yet.
+The page hash under "Before you start" is the current build's. It differs from `097f947d…` in two ways:
+- the save explanation: the reason beside **Save SDD**, and the class label in the message;
+- in a project, **New SDD from this** on an SDD whose schema file was removed and added again: it now starts there,
+  as for the SDD's own version (it stayed disabled before; found by the judge's new scene W-PRJ-Δ14).
 
 ## Why
 
@@ -41,7 +42,7 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 ## Before you start
 
 1. **The page:** `dist/index.html` (published as `sdd-v2.0.0-rc.3.html`), built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
-   must be `097f947ddab9af45254207bf5a8afe9bdc123f1ff25c13892fa010ce88603b65`.
+   must be `47a82a54c264717327084a0bd1ddf57021b86b8a978b5aa511368c6043d70141`.
 2. **The files:**
    - from `fixtures/jira-assets/`: `minimal-organization.json` and `synthetic-it-assets.json`;
    - from `fixtures/witnesses/`: the `minimal/` and `full/` files named below.
@@ -102,8 +103,8 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
      which needs Server to be a continuant.
 4. **Accept** `ot:Server` only, then **Save SDD**.
    - Expected: nothing downloads.
-   - Expected: beside **Save SDD**, `Nothing was saved. ct:ot:Blade Server has a problem (E-ACC-RANGE); its row is
-     on the item.` and a link **Go to ct:ot:Blade Server**. Scroll up and press the link: the page moves to that item.
+   - Expected: beside **Save SDD**, the notice of check 7 and a link **Go to ct:ot:Blade Server**. Scroll up and press
+     the link: the page moves to that item.
    - Expected: `ct:ot:Blade Server` shows a problem row with `E-ACC-RANGE`.
 5. **Reject** both containments, then **Save SDD**.
    - Expected: the notice beside **Save SDD** goes at the first Reject.
@@ -137,6 +138,23 @@ This is the case from your review: a relation accepted on one reply, then the ty
      accepted by you; `open` is empty.
    - Record the SHA-256. With its two `at` times masked, the file equals `full/sdd-person-two-replies.jsonld`.
 
+## Check 7. The save explanation (about 5 minutes; open)
+
+This is the check still open from your review. Open the page from disk, as for checks 1 to 4: the case needs
+`full/sdd.jsonld` as the previous SDD, which a project cannot take from outside.
+
+1. Do check 4's steps 1 to 3: `full/sdd.jsonld` as the previous SDD, `synthetic-it-assets.json` as the schema,
+   your name, **Reconsider** `ot:Server`, **Build prompt**, paste `full/proposal-server-ct.txt`, **Check reply**.
+2. **Accept** `ot:Server` only. Scroll down to **Save SDD** and press it.
+   - Expected, beside it, without scrolling: `Nothing was saved. ct:ot:Blade Server: The range of bfo:BFO_0000176
+     (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD.
+     Decide the relation or the type again. (E-ACC-RANGE; its row is on the item.)` and the link
+     **Go to ct:ot:Blade Server**.
+   - Ask yourself: can you tell from this text alone what went wrong and what to do?
+   - Expected: your decisions are unchanged (`ot:Server` accepted by you; the containments still Reconsidering).
+3. Press the link. Expected: the page moves to `ct:ot:Blade Server`, whose problem row has the same message.
+4. Paste the reply again and press **Check reply**. Expected: the notice is gone.
+
 ## Return form
 
 | | |
@@ -148,5 +166,6 @@ This is the case from your review: a relation accepted on one reply, then the ty
 | Check 4: refused with E-ACC-RANGE; then saved; hash | |
 | Check 5 (optional): draft continued; format became `sdd-work/3` (yes / no) | |
 | Check 6: Manager saved accepted by Dana, Person by you, `open` empty (yes / no); hash | |
+| Check 7: the reason readable beside Save SDD without scrolling (yes / no); decisions kept; link and clearing as expected | |
 | Anything that differed, any error, anything confusing | |
 | Time taken | |

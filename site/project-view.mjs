@@ -176,7 +176,9 @@ export function createProjectView(ui) {
   }
 
   async function onStart(input, previous) {
-    const same = previous && sddOf(previous.path)?.schema?.path === input.path;
+    // CV-O4: the SDD's own schema version, or a copy of it with the same bytes (every mapping is then carried).
+    const own = previous ? sddOf(previous.path)?.schema : null;
+    const same = Boolean(own && (own.path === input.path || (own.sha256 && own.sha256 === input.sha256)));
     try { await begin(await st.pm.startSession({ input, previous }), same ? REOPENED_TEXT : previous ? 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.' : 'New SDD started.'); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}: ${e?.message ?? ''}).`); ui.render();
     }
@@ -184,7 +186,7 @@ export function createProjectView(ui) {
 
   async function onNewFrom(entry) {
     if (!st.pm.rerunTarget(entry)) return;
-    const same = st.pm.rerunTarget(entry) === entry.schema?.path;
+    const same = st.pm.rerunTarget(entry) === entry.schema?.path || Boolean(entry.schema?.sha256 && entry.schema.sha256 === entry.schema.newestSha256);
     try { await begin(await st.pm.newSddFrom(entry), same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}).`); ui.render();
     }

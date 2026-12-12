@@ -362,6 +362,9 @@ function personSaved(r, want) {
 }
 // ----- rc.3 UX review (CV-O2, CV-O3; UI contract rows "Reconsider explained" and "Refused save") -----
 const CTX_BUNDLED = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld'; // R-S16: the bundled context (W-PRO2-Δ2)
+// W-PRO1-Δ16 restated on the registrar's review of the save explanation: the refusal's own message (SDD R-S35, with
+// term-list labels), exactly as the scene gives it.
+const BLADE_MSG = 'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.';
 const RECONSIDER_NEXT = 'A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.';
 /** The visible data-testid="reconsider-next" texts, and the last numbered step heading ("<n>. …") before the first. */
 const reconsiderNext = (s) => s.page.evaluate(() => {
@@ -388,7 +391,13 @@ const refusalState = (s) => s.page.evaluate(() => {
   const save = [...document.querySelectorAll('button')].find((b) => vis(b) && norm(b.textContent) === 'Save SDD');
   let a = e; while (a && save && !a.contains(save)) a = a.parentElement;
   const beside = { save: !!save, ancestor: a ? `${a.tagName.toLowerCase()}${a.id ? '#' + a.id : ''}` : null, items: a ? a.querySelectorAll('[data-testid="item"]').length : null };
-  return { count: rs.length, role: e.getAttribute('role'), text: norm(clone.textContent), link: link ? norm(link.textContent) : null, linkLast: !!(link && last && link.contains(last)), besideSave: !!save && !!a && beside.items === 0, beside };
+  // the reason (UI contract: data-testid="save-refusal-reason", the row's message, quoted) and the notice's box
+  const reason = e.querySelector('[data-testid="save-refusal-reason"]');
+  const rq = reason ? (reason.closest('[data-quoted]') || reason.querySelector('[data-quoted]')) : null;
+  const box = e.getBoundingClientRect();
+  return { count: rs.length, role: e.getAttribute('role'), text: norm(clone.textContent), link: link ? norm(link.textContent) : null, linkLast: !!(link && last && link.contains(last)), besideSave: !!save && !!a && beside.items === 0, beside,
+    reason: reason ? norm(reason.textContent) : null, reasonQuoted: !!rq && norm(rq.textContent) === norm(reason.textContent),
+    rect: { top: Math.round(box.top), bottom: Math.round(box.bottom), left: Math.round(box.left), right: Math.round(box.right) }, vw: innerWidth, vh: innerHeight };
 });
 /** Whether the item `key` is the focused element and in the viewport. */
 const itemPlace = (s, key) => s.page.evaluate((k) => {
@@ -728,7 +737,7 @@ async function scenes() {
   // ----- SDD-operator v0.10, revised again on the registrar's rc.3 UX review: W-PRO1-Δ16 (CV-O3, a refused save
   // explained beside Save SDD) and W-PRO1-Δ17 (CV-O2, Reconsider explained). Texts exact from the spec; locators from
   // harness/UI-CONTRACT.md rows "Refused save" and "Reconsider explained".
-  await v010('W-PRO1-Δ16: a refused save is explained beside Save SDD; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)', ['full/prompt-server-ct.txt', 'full/proposal-server-ct.txt'], async (s) => {
+  await v010('W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)', ['full/prompt-server-ct.txt', 'full/proposal-server-ct.txt'], async (s) => {
     const KEY = 'ct:ot:Blade Server';
     // W-PRO1-Δ13 to its first Save SDD
     const toRefusal = async (x) => {
@@ -741,6 +750,15 @@ async function scenes() {
     };
     const { before, st, none } = await toRefusal(s);
     const shown = await refusalState(s);
+    // the item keeps its problem row with the same message; the decisions are unchanged
+    const bladeRows = (await s.item(KEY).first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    const decs = { server: await s.decision('ot:Server'), ct: [await s.decision(KEY), await s.decision('ct:ot:Hard Drive')] };
+    // 1280 × 720, "scrolled down until the top of Save SDD is at the top of the viewport or the page ends" (spec, as
+    // restated on the judge's reading); the notice must also lie within one viewport height below the top of Save SDD.
+    const vp = s.page.viewportSize();
+    await s.page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Save SDD' && x.getClientRects().length); if (b) window.scrollBy(0, b.getBoundingClientRect().top); }); await s.settle();
+    const saveTop = await s.page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Save SDD' && x.getClientRects().length); return b ? { top: Math.round(b.getBoundingClientRect().top), atEnd: Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight } : null; });
+    const atSave = await refusalState(s); const itemAtSave = await itemPlace(s, KEY);
     const link = s.page.locator('[data-testid="save-refusal"] [data-testid="save-refusal-link"]');
     const asLink = await s.page.locator('[data-testid="save-refusal"]').getByRole('link', { name: `Go to ${KEY}`, exact: true }).count();
     // scroll to the top, then click the link (as a person would: the pointer brings the link into view, not the item)
@@ -782,7 +800,15 @@ async function scenes() {
       none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35`,
       shown ? true : 'no visible data-testid="save-refusal" after the refused save',
       eq(shown?.count, 1, 'one refusal notice'), eq(shown?.role, 'alert', 'the notice\'s role'),
-      eq(shown?.text, `Nothing was saved. ${KEY} has a problem (E-ACC-RANGE); its row is on the item.`, 'the notice\'s text, its link aside (CV-O3)'),
+      eq(shown?.text, `Nothing was saved. ${KEY}: ${BLADE_MSG} (E-ACC-RANGE; its row is on the item.)`, 'the notice\'s text, its link aside (CV-O3, restated: the reason)'),
+      eq([shown?.reason, shown?.reasonQuoted], [BLADE_MSG, true], 'the reason (data-testid="save-refusal-reason"): the row\'s message, quoted'),
+      eq(vp, { width: 1280, height: 720 }, 'harness: the viewport is 1280 × 720'), saveTop && (saveTop.top === 0 || (saveTop.top > 0 && saveTop.atEnd)) ? true : `harness: Save SDD's top is not at the top of the viewport, nor is the page scrolled to its end: ${JSON.stringify(saveTop)}`,
+      atSave && saveTop && atSave.rect.top >= saveTop.top && atSave.rect.bottom - saveTop.top <= atSave.vh ? true : `the notice does not lie within one viewport height below the top of Save SDD: ${JSON.stringify({ notice: atSave?.rect, save: saveTop })}`,
+      atSave && atSave.rect.top >= 0 && atSave.rect.bottom <= atSave.vh && atSave.rect.left >= 0 && atSave.rect.right <= atSave.vw ? true : `the whole notice is not in the viewport with Save SDD at its top: ${JSON.stringify(atSave && { rect: atSave.rect, vw: atSave.vw, vh: atSave.vh })}`,
+      eq(itemAtSave.inView, false, `the item ${KEY} is not in the viewport with Save SDD at its top (rect ${JSON.stringify(itemAtSave.rect)})`),
+      eq(bladeRows.length, 1, `one problem row on ${KEY}: ${JSON.stringify(bladeRows)}`),
+      bladeRows[0]?.startsWith(`E-ACC-RANGE · ${KEY} · `) && bladeRows[0]?.endsWith(` — ${BLADE_MSG}`) ? true : `${KEY}'s problem row does not carry the same message: ${JSON.stringify(bladeRows[0])}`,
+      eq(decs, { server: `Accepted by ${BY}`, ct: [RECONSIDERING(BY), RECONSIDERING(BY)] }, 'the decisions after the refused save'),
       eq(shown?.link, `Go to ${KEY}`, 'the link\'s text'), eq(asLink, 1, `a link (role link) named "Go to ${KEY}" in the notice`),
       eq(shown?.linkLast, true, 'the link follows the text'),
       eq(shown?.besideSave, true, `the notice is beside Save SDD (its nearest common ancestor with Save SDD holds no item): ${JSON.stringify(shown?.beside)}`),

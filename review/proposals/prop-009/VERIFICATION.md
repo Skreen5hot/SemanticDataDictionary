@@ -3,8 +3,63 @@
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar and product owner).
 **For:** the registrar's review before merging `prop-009` and deciding on v2.0.0.
 **Branch:** `prop-009`. First returned at `2caa3fa` (2026-12-11); revised on the registrar's review and returned again
-(2026-12-12); revised on the registrar's UX review and returned a third time (2026-12-12, the first section below).
+(2026-12-12); revised on the registrar's UX review and returned a third time (2026-12-12); revised on the review of
+the save explanation and returned a fourth time (2026-12-12, the first section below).
 Nothing is merged to `main`. Merge and release approval are held.
+
+## Revision after the registrar's review of the save explanation (2026-12-12)
+
+### What was tested by hand
+
+| Page | Checked by hand by the registrar | Result |
+|---|---|---|
+| `0234de81…` | The main walkthrough in project mode (functional paths, the two-reply save, a refused save and its recovery) | passed |
+| `097f947d…` | Reopening an SDD (**New SDD from this** and **Rerun from current SDD** reach the same draft) | passed |
+| `097f947d…` | The Reconsider guidance | passed |
+| `097f947d…` | The save explanation | **open**: an item key and error code alone are not enough |
+
+Not tested by hand: the single-file page's checks 1 to 4 and 6, the rc.2 draft continuation (check 5), and everything
+changed in this round. The save explanation's hand check is check 7 of
+[`project/RC3-CHECK.md`](../../../project/RC3-CHECK.md).
+
+### Changes
+
+- **The reason beside Save SDD (CV-O3).** The notice now reads `Nothing was saved. {key}: {message} ({code}; its row
+  is on the item.)`, `{message}` being the refusal row's own message, quoted. R-S35's message gives each class's
+  term-list label (SDD service R-S35; code and key unchanged; no witness changes). On the guide's case it reads
+  `Nothing was saved. ct:ot:Blade Server: The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server,
+  whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again. (E-ACC-RANGE;
+  its row is on the item.)`. **Go to**, the item's own problem row, the decisions held and the notice's clearing are
+  unchanged. W-PRO1-Δ16 is restated: the whole notice is read in the viewport while the item is off-screen, and the
+  item still has its row and the decisions are unchanged.
+- **New SDD from this with no version of its schema (CV-O4).** New judge scene W-PRJ-Δ14: the SDD's schema file is
+  deleted outside the page; the control is disabled with its title, starts nothing and writes nothing.
+- **A defect W-PRJ-Δ14 found (also on `097f947d…`):** after the schema was added again, **New SDD from this** stayed
+  disabled, because the page looked for the deleted file rather than for a version of the schema. CV-O4 now says a
+  version is a schema of the same kind and name; the page takes the newest, and a copy with the SDD's own bytes
+  counts as its own version. The scene continues to the draft on the re-added schema, every item carried.
+- **A judge-side fix:** the judge's own R-S8 ancestry (`tools/lib/nsc-spec.mjs`) missed BFO ancestors given only in
+  the term list's `bfo_ancestors` (74 classes); a V-O1 run flagged a correct save. Fixed in the judge's code; the
+  page was right.
+- **Readings taken by the judge** and written into the spec: W-PRO1-Δ16's viewport (scroll down until **Save SDD** is
+  at the top or the page ends; it is in the last viewport), and W-PRJ-Δ14's hover action (enabled with its own name
+  as its tooltip; the pane's control has no `title`).
+
+### Results
+
+The page has SHA-256 `47a82a54c264717327084a0bd1ddf57021b86b8a978b5aa511368c6043d70141` and is 1,892,312 bytes.
+
+| Check | Result |
+|---|---|
+| `node harness/h-o1.mjs` (the judge's) | 42/42 |
+| `node harness/h-o3.mjs` (the judge's) | 12/12 |
+| V-O1–V-O3, n = 300, seed `rc3-ux3-2026-12-12` (the judge's) | 300/300 each; `props-verdict` pass. The notice with its reason was shown in 29 sessions, each grounded on a problem row with the same message; never with its row gone |
+| `node tools/run-witnesses.mjs`; `node harness/h-o2.mjs` | 283 pass, 0 fail; 3/3 |
+| Builder: `witnesses`, `schemas`, `project-mode`, `site` | 146/146, PASS, 39/39, 54/54 |
+| `registry-check`, `citations`, `oracle-check`, `vendor-check`, `witness-check`, `build-term-list --check` | all ok (319 registry rows, 147 citations, 119 witness files) |
+
+**Against `097f947d…`** (built from `7c3e392`): the restated W-PRO1-Δ16 fails (the notice without its reason), and
+W-PRJ-Δ14 fails at the step after **Add schema**.
 
 ## Revision after the registrar's UX review (2026-12-12)
 
