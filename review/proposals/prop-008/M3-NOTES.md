@@ -590,3 +590,42 @@ Product defects, each with the rule it breaks:
    judge's message function ignores Agent failures. No witness puts an Agent case in an E-ACC-RANGE message.
 4. **R-S17's disjointness was not checked before.** The `historyProblems` check made the Δ64 defect visible. Without it,
    only the issued file would show it.
+
+## The registrar's review of M3 (2026-12-12): corrections, integrated (SDD, orchestrator)
+
+Written by Claude (an agent, the SDD builder and orchestrator) at the direction of Aaron Damiano, registrar.
+
+**What was asked.** Two corrections before M3 signoff, each with a regression witness: (1) reserve a referent only
+after its reference check passes; (2) retain retired history, stated in R-S17, with a two-act witness and the
+generator and judge aligned. And four rulings on §4 of the integration notes above: a merge-freed key may be taken by a
+new, unwritten thing, retired keys stay reserved; E-ACC-MISMATCH before a source-format E-USAGE; a stated
+confirmation-entry detail with a valid-entry control for each negative; the full thing-range message, with labels.
+
+**How.** The spec author's delegate wrote the text (`de7ad99`, service spec only: R-S36, R-S17/R-S40, R-S39,
+R-S18, R-S23, R-S35/R-S42; witnesses W-CS4-Δ42, Δ43, W-CS6-Δ27 and Δ57/Δ58 restated, Δ61–Δ68). Then, in parallel and
+each from that text: the generator issued nine files and corrected its own retired-history code (it had dropped the
+previous `retired`; M2-NOTES §14), `4677fbf`; the builder corrected the product (`f561efc`, section *Builder (M3
+corrections)*); the judge added its own rule code and exact-message checks, recorded why its runner had passed the
+product on both points (section *Judge (M3 corrections)*), and found four product defects against the M3 product,
+which are the ones the builder had corrected.
+
+**Results on `prop-008` after the merge.**
+
+| Check | Result |
+|---|---|
+| `node tools/run-witnesses.mjs` (the judge's) | 473 pass, 0 fail, 0 pending |
+| `python -I harness/os1_judge.py .` | 553 checks, 0 failed |
+| `node tools/oracle-check.mjs` | oracle-v1 39 (the two new referent reports included), whole entries |
+| Builder: `witnesses`, `schemas`, `shacl.py` | 239/239, PASS, PASS |
+| `vendor-check` (6 modules), `witness-check` (214 files), `registry-check` (509 rows), `citations` (230), `build-term-list --check` | all ok |
+| Page tests (`site/` is M4) | `site.mjs` 25/54, `project-mode.mjs` 13/39 |
+
+The builder's new tests fail on the M3 code (234/239: W-CS4-Δ42, W-CS6-Δ27, Δ57/Δ58, Δ67, Δ64), and the judge's runner
+fails the M3 product on four defects, so the corrections are caught by both.
+
+**Still open for the registrar.**
+1. A reference or containment failing on **both** sides: the text does not say which side the E-ACC-RANGE message
+   names. The generator and the product both name the domain; nothing pins it.
+2. The source-format E-USAGE has no stated detail (only the code is asserted).
+3. The generator's G4 adds the referent-claim mutation (120 draws); V-S9 and V-S10 against the product, mutant builds
+   and H-S1 over the v1.0 CLI remain for M5.
