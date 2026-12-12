@@ -318,3 +318,63 @@ All 8 were faults in the runner, and none was a product defect. After the fixes 
    known `ot:Organization`, was checked against a prompt with no known things. The step now gives `--previous`.
 
 **Product defects: none found.**
+
+## Integration and the v2.0.0 pin (SDD, orchestrator)
+
+Written by Claude (an agent, the SDD builder and orchestrator) at the direction of Aaron Damiano, registrar, on
+2026-12-12. The registrar's direction: "Begin service implementation from 8c530c8. Preserve the real --known
+confirmation chain and merge-then-split confirmation case as permanent regression witnesses, through the independent
+generator/judge split. Incorporate the final rc.3 changes and pin the settled v2 replay code and resources."
+
+### 1. How the work was split
+
+| Branch (from `8c530c8`) | Who | What |
+|---|---|---|
+| `p8-spec` (`f5cf9b2`, `1b64dbb`) | spec author's delegate, then the independent generator | W-CS6-Δ59 (a real `--known` chain: Alice confirms in act 1, Bob accepts in act 2 with `--known` the original SDD; negatives E-ACC-MISMATCH) and W-CS6-Δ60 (merge, then split of the survivor, confirmed by an entry naming the thing merged away; negative E-ACC-UNCONFIRMED); R-S38/R-S39 settle the generator's reading 4; operator scene W-PRO8-Δ11; eight files issued (M2-NOTES §13) |
+| `p8-service` (`efc4196`, `b338ede`) | builder | `src/core` and the CLI at v1.0; `src/test/witnesses.mjs` (229 tests), `schemas.mjs`, `shacl.py` (section *Builder (M3)*) |
+| `p8-judge` (`6bddbe1`) | independent judge | `tools/run-witnesses.mjs` at v1.0 (every one of the spec's 201 witness ids), `tools/lib/things-spec.mjs`, `harness/os1_judge.py` at v4 (section *Judge (M3)*) |
+
+The branches were merged on `prop-008` (`c2cde8a`); the judge's runner then gave 421 pass and 8 fail against the
+builder's CLI. The judge triaged all 8 (its §4): each was its own runner's error or an input it had built for v0.8.1,
+and none was a product defect. After the runner fixes (`89d0cb2`): 429 pass, 0 fail.
+
+### 2. The final rc.3 and the v2.0.0 pin
+
+- `prop-009` at `bcb5013` (rc.3 as returned to the registrar on 2026-12-12) is merged (`1586c28`). The builder had
+  already implemented rc.3's R-S35 message with class labels; prop-008's `accept.mjs` is kept, and R-S35's text takes
+  rc.3's label sentence.
+- `vendor/sdd-v2.0.0/`: 34 files, `site/session.mjs`, its import closure and its resources, each
+  `git show bcb5013:<path>` unedited ([`PROVENANCE.md`](../../../vendor/sdd-v2.0.0/PROVENANCE.md)); registered in
+  `tools/vendor-check.mjs`. A smoke run of the pinned session on an rc.3 SDD (`sddVersion` 3) and its schema gives 3
+  items, all carried and reconsiderable, as rc.3 does. The page does not use it yet: wiring `sdd-work/3` replay to it
+  is M4 (CV-O4).
+- **The pin is of rc.3, not of a release.** v2.0.0's release approval is held. If v2.0.0 is released from a tree whose
+  session, core or resources differ, the folder must be re-pinned from the release commit before prop-008 merges.
+
+### 3. Results on `prop-008` (integrated)
+
+| Check | Result |
+|---|---|
+| `node tools/run-witnesses.mjs` (the judge's, v1.0) | 429 pass, 0 fail, 0 pending |
+| `python -I harness/os1_judge.py .` (the judge's) | 541 checks, 0 failed |
+| `node tools/oracle-check.mjs` | oracle-v1 37, whole entries and `previousSddSha256` |
+| Builder: `witnesses`, `schemas`, `shacl.py` | 229/229, PASS, PASS |
+| `vendor-check` (6 modules, v2.0.0 included), `witness-check` (205 files), `registry-check` (500 rows), `citations` (230), `build-term-list --check` | all ok |
+| Page tests (`site/` is M4) | `site.mjs` 25/54, `project-mode.mjs` 13/39 |
+
+### 4. Open for the registrar
+
+1. **A key freed by a merge, reused by a split in the same act.** Not settled by the text; Δ60 was built to avoid it
+   (the split moves Cost Center, giving `#2`).
+2. **Refusal order: a report bound to a previous SDD and a source-format mismatch together.** The spec does not say
+   which refusal wins (E-ACC-MISMATCH or E-USAGE); the judge does not test it; the builder's CLI gives E-ACC-MISMATCH
+   when both occur.
+3. **W-CS6-Δ57 and Δ58 state only E-USAGE**, so a CLI that refuses `confirmations` altogether passes them (only Δ23
+   then catches it). Stating the detail would make them bite.
+4. **A second E-ACC-RANGE message.** For an attribute's relation whose range is a thing, the builder's message names
+   the thing (`… whose class is {class} ({label}) in this SDD. Decide the relation or the thing again.`). R-S35/R-S42
+   state only the type form; the witnesses check code and key. The text should state it.
+5. The judge's editorial findings 1, 2 and 4 are corrected in the spec (`caba7a1`): thing keys opaque once written
+   (V-S9, the shapes' comment), W-CS6-Δ35's re-accepted known thing, R-S13 naming proposal-v3.
+6. **Not done in M3** (M4 and M5): the page; the property suites V-S9 and V-S10 against the product; mutant builds;
+   H-S1's network guard over the v1.0 CLI.
