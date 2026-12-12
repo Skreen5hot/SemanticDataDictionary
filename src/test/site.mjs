@@ -802,6 +802,22 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
   };
   test('CV-O3 (rc.3 review): Manager accepted on the first reply, then Person on a second -> both saved, each with its own reply, name and time', () =>
     recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'at:Person/Manager', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
+  test('W-PRO1-Δ14 with the issued fixtures: the saved SDD equals full/sdd-person-two-replies.jsonld except at', () => {
+    const s = fresh();
+    s.openPrevious(W('full/sdd.jsonld'));
+    s.openSchema(F('synthetic-it-assets.json'));
+    s.reconsider('ot:Person', T(1));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const a = s.checkPaste(text(W('full/proposal-person-a.txt')));
+    s.setName('Dana'); s.decide('at:Person/Manager', 'accept', T(2));
+    const b = s.checkPaste(text(W('full/proposal-person-b.txt')));
+    s.setName('Aaron Damiano'); s.decide('ot:Person', 'accept', T(3));
+    const out = s.buildSdd();
+    return all(expect(same(prompts[0].bytes, W('full/prompt-person.txt')), 'prompt is not full/prompt-person.txt'),
+      expect(a.report.status === 'validated' && b.report.status === 'validated', 'replies not validated'),
+      expect(out.bytes && mask(out.bytes) === mask(W('full/sdd-person-two-replies.jsonld')), out.message || 'differs from the witness'));
+  });
   test('CV-O3 (rc.3 review): Person accepted on the first reply, then Manager on a second -> both saved, each with its own reply, name and time', () =>
     recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'ot:Person', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'at:Person/Manager', by: 'Dana' }])));
   test('CV-O3 (rc.3 review): both replies checked first; Manager accepted (Dana) before Person (Aaron Damiano), both on the second reply -> both saved', () =>

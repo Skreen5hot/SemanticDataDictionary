@@ -3,7 +3,7 @@
 // The reliance set (§9) is reconstructed by running the same core steps through the CLI (src/cli/sdd.mjs) as a black
 // box, under the H-O2 network guard (run.mjs).
 //
-//   node harness/props/v-o.mjs --n 300 --seed <tag> --out <file> [--jobs k] [--from i] [--shots <dir>] [--headed]
+//   node harness/props/v-o.mjs --n 300 --seed <tag> --out <file> [--jobs k] [--from i] [--shots <dir>] [--headed] [--dist <dir>]
 //
 // Seeds: session i has seed `<tag>/V-O/<i>`; G2's sequence, the G1 schema and every runtime choice derive from it.
 // Per session the harness keeps a model of the state only CV-O2 acts may change (decisions{key → accept|reject, by},
@@ -19,13 +19,22 @@
 //         reconsidered key with no decision; no saved SDD fails SDD R-S35 (the judge's own, tools/lib/nsc-spec.mjs);
 //         a refused save shows E-ACC-RANGE inside an item whose key fails R-S35 in the SDD the model would save, and
 //         the CLI's C-S6 with the same decisions refuses on the same key.
+//         v0.10 revised (rc.3 review): carried-mapping sessions also run g2.mjs MULTI_SEGMENT (a type and a relation
+//         connecting it decided on two validated replies, in a drawn order, then a third reply). Every saved SDD records
+//         exactly the decisions held: each Accept's mapping has the classes and rationale of the reply shown at the act,
+//         that reply's provenance (from the CLI's C-S4 report on the same paste and prompt), its name and a time within
+//         the click's window; carried items not decided again byte-identical; `open` = every other slot. A save the
+//         model expects to pass R-S35 must download; a later reply must leave the next save byte-identical.
+//         Readings (recorded, counted): an item accepted in this session keeps the reply it was accepted on, so a second
+//         act on it takes that reply (a rejected item shows the latest validated reply); an act repeating the decision held (same decision, name, reply) may keep the
+//         first act's `at` (rc3Decisions.repeatAct*).
 //   V-O3  every visible text node is RV-O1 vocabulary, a fixed UI label, or a substring of a reliance-set artifact;
 //         no element is created from paste text; PR-O4(b) words outside data-quoted elements only in per-item act
 //         texts after a CV-O2 act.
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { join, extname, dirname } from 'node:path';
+import { join, extname, dirname, resolve } from 'node:path';
 import { tmpdir, cpus, totalmem, release, platform, arch } from 'node:os';
 import { Rng } from './rng.mjs';
 import { g2, sessionSchemas, concretePaste, NAMES } from './g2.mjs';
@@ -48,7 +57,7 @@ const KEEP = process.argv.includes('--keep');
 const INJECT = process.argv.includes('--inject-faults');
 setParallelism(Math.max(2, JOBS * 2));
 mkdirSync(SHOTS, { recursive: true });
-const DIST = join(ROOT, 'dist');
+const DIST = arg('--dist', null) ? resolve(arg('--dist')) : join(ROOT, 'dist'); // --dist: another build (e.g. a mutant, or an earlier release candidate)
 const W = (p) => join(ROOT, 'fixtures/witnesses', p);
 const WORK = mkdtempSync(join(tmpdir(), 'sdd-v-o-'));
 const NETLOG = join(WORK, 'netguard.log');
@@ -66,7 +75,7 @@ const rowText = (e) => `${e.code} · ${e.key ?? '—'} · ${e.field ?? '—'} ·
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 
 // ---------- properties ----------
-const P1 = new Prop('V-O1', 'decisions, acceptorName and nullEquivalents change only on CV-O2 acts, and decisions only for the keys those acts name; after every rejected paste, an SDD saved next is byte-identical to one saved just before it (PR-O3(a)). (v0.10) In carried-mapping sessions Reconsider, Keep as carried and Clear decision are drawn as well; every carried record no act touched is saved byte-identical to the previous SDD\'s, and no saved SDD fails SDD R-S35.');
+const P1 = new Prop('V-O1', 'decisions, acceptorName and nullEquivalents change only on CV-O2 acts, and decisions only for the keys those acts name; after every rejected paste, an SDD saved next is byte-identical to one saved just before it (PR-O3(a)). (v0.10) In carried-mapping sessions Reconsider, Keep as carried and Clear decision are drawn as well; every carried record no act touched is saved byte-identical to the previous SDD\'s, and no saved SDD fails SDD R-S35. (v0.10 revised, rc.3 review) Sessions also check two or more validated replies and draw Accept and Reject on types and on the relations that connect them, on different replies and in either order; every SDD saved records exactly the decisions held (CV-O3): each item accepted in the session with its own reply\'s classes, provenance, name and time; each carried item not decided again byte-identical; every other item open.');
 const P2 = new Prop('V-O2', 'the request log after load is empty (and netguard.log is empty).');
 const P3 = new Prop('V-O3', 'every text node is RV-O1 vocabulary, a fixed UI label, or a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words occur outside quoted elements only in per-item act texts after a CV-O2 act.');
 P1.notChecked.push(
@@ -149,7 +158,7 @@ async function runSession(i) {
   const seq = g2(seed, { carried: carriedSession }); const schemas = sessionSchemas(seed, { carried: carriedSession }); const asg = new Assignment(`${seed}/asg`);
   const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true });
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
-  const trace = []; let shotN = 0; const extras = { pastes: {}, unknownTexts: {}, notes: [], carriedSession, bulkWithCarried: 0, carriedKeptByBulk: 0, carriedAccepts: 0, reconsiders: 0, keeps: 0, clears: 0, bulkTookReconsidered: 0, rs35: { saves: 0, refused: 0, perSideOnlySaved: 0, cliSame: 0, cliOther: 0 } };
+  const trace = []; let shotN = 0; const extras = { pastes: {}, unknownTexts: {}, notes: [], carriedSession, bulkWithCarried: 0, carriedKeptByBulk: 0, carriedAccepts: 0, reconsiders: 0, keeps: 0, clears: 0, bulkTookReconsidered: 0, multi: { orders: {}, replies: 0, decided: { 'accept type': 0, 'reject type': 0, 'accept rel': 0, 'reject rel': 0 }, gapCaseSaved: 0, savesVerified: 0, refusedRs35: 0, sameAfterReplyC: 0, accepted: 0 }, notRecorded: 0, acceptedChecked: 0, acceptedNoReply: 0, rs35: { saves: 0, refused: 0, perSideOnlySaved: 0, cliSame: 0, cliOther: 0 } };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   // SDD-operator v0.7: these runs drive the single-file workflow (CV-O3), which the page shows where it cannot open folders.
   await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
@@ -269,7 +278,10 @@ async function runSession(i) {
     return ['', `Accepted by ${by}`];
   };
   const decAllowed = (allowed, shown) => allowed.some((a) => a === shown || (/^(Reconsidering|Carried)\. /.test(a) && norm(a) === norm(shown)));
-  const reconOpen = (k) => recon().has(k) && !dec().has(k);
+  // a reconsidered key counts only while it is still carried (another previous SDD may carry it no longer: it is then
+  // simply undecided, CV-O2)
+  const isRecon = (k) => recon().has(k) && !!carried(k);
+  const reconOpen = (k) => isRecon(k) && !dec().has(k);
   // v0.10, SDD R-S35 over the SDD the model would save (accepted keys with the proposal shown at the act; carried
   // records with no decision in this session), and over a saved SDD; ends from the open schema's inventory (R-S2, R-S4)
   const ends = () => (M.inv ? NS.jiraEnds(M.inv) : new Map());
@@ -293,6 +305,30 @@ async function runSession(i) {
     }
     return need;
   };
+
+  // rc.3 segment (V-O1 as revised on the registrar's rc.3 review): for a reconsidered type T, a carried relation R that
+  // connects it, and the (class for T, relation for R) pairs a reply may propose so that the SDD holding both passes
+  // R-S35: T's class satisfies every other carried relation connecting T (they stay carried), and R's relation holds for
+  // T's class and the other end's carried class. `failing`: pairs whose relation fails T's carried class (the gap case).
+  function planMulti(T, rng) {
+    const rels = [...ends()].filter(([rk, [x, y]]) => (x === T || y === T) && carried(rk) && !dec().has(rk));
+    if (!rels.length) return { type: T, rel: null, pairs: [], failing: [], byReply: {} };
+    const [R, [x, y]] = rng.pick(rels); const cOld = carried(T)?.referentClass; const cls = (k) => carried(k)?.referentClass;
+    const needs = [];
+    for (const [rk, [p, q]] of rels) { if (rk === R) continue; const t = TERMS.get(carried(rk).relation); if (!t) continue; if (p === T) needs.push(...(t.domain || []).map(iriToCurie)); if (q === T) needs.push(...(t.range || []).map(iriToCurie)); }
+    const okC = rng.shuffle(NON_ICE_CLASSES.filter((c) => c !== cOld && needs.every((d) => isOrDescends(c, d)))).slice(0, 60);
+    const holds = (p, c) => { const ow = x === T ? c : cls(x), tg = y === T ? c : cls(y); return p.domain.every((d) => ow === undefined || isOrDescends(ow, d)) && p.range.every((d) => tg === undefined || isOrDescends(tg, d)); };
+    const pairs = [];
+    for (const c of okC) for (const p of OBJECT_PROPERTIES) if (holds(p, c)) pairs.push({ c, rel: p.curie, failsCarried: cOld !== undefined && !holds(p, cOld) });
+    return { type: T, rel: R, ends: [x, y], cOld, pairs, failing: pairs.filter((q) => q.failsCarried), byReply: {} };
+  }
+  // reply a: a gap pair where the term list has one (85%); reply b: a's pair (60%) or a fresh one; reply c: a fresh one
+  function pairFor(mu, reply, rng) {
+    if (!mu.pairs.length) return null;
+    const fresh = () => (mu.failing.length && rng.bool(0.85) ? rng.pick(mu.failing) : rng.pick(mu.pairs));
+    const pr = reply === 'b' && mu.byReply.a && rng.bool(0.6) ? mu.byReply.a : fresh();
+    mu.byReply[reply] = pr; return pr;
+  }
 
   // ---------- the checks after every action ----------
   let lastObs = null;
@@ -374,7 +410,7 @@ async function runSession(i) {
       // v0.10 decision texts (name quoted): every unquoted part is a part of the template, and the whole equals it
       if (x.hostTag === 'decision' && x.itemKey) { const cm = carried(x.itemKey); if (cm) for (const tpl of [reconText, carriedText]) if (h === norm(tpl(cm.acceptance.by)) && tpl('\u0000').split('\u0000').some((part) => norm(part).includes(norm(t)))) return true; }
       // v0.10 fixed notices, when split around their `Export review details` control
-      if (norm(t).length >= 8 && [STALE, WITHDRAWN].some((s) => s.includes(norm(t)))) return true;
+      if (norm(t).length >= 8 && [STALE, WITHDRAWN, ...NOT_RECORDED].some((s) => s.includes(norm(t)))) return true;
       // bulk confirmation: "Accept all {N} validated mappings as {name}?" (name quoted)
       if ((x.hostTag === 'dialog' || x.hostTag === 'p') && /^Accept all \d+ validated mappings as\b/.test(t)) return true;
       if (x.hostTag === 'dialog' && t === '?' && /Accept all \d+ validated mappings as .*\?/.test(h)) return true;
@@ -397,12 +433,24 @@ async function runSession(i) {
   // H-3: an act is attempted only on an item showing that control, enabled; items without one are not decidable
   const visibleKeys = (act) => (lastObs ? lastObs.items.filter((x) => x.acts[act]).map((x) => x.key) : []);
   const markCV = () => { M.pendingSave = null; };
-  async function doSave(entry) {
+  const NOT_RECORDED = ['This save would not record your decisions as made, on', '. Nothing was saved, and your decisions are kept.'];
+  const notRecordedShown = () => page.evaluate((a) => { const i = document.body.innerText.indexOf(a); return i < 0 ? null : document.body.innerText.slice(i, i + 300).split('\n')[0]; }, NOT_RECORDED[0]);
+  async function doSave(entry, a = {}) {
     const btn = page.getByRole('button', { name: 'Save SDD', exact: true });
     let dl = null;
     try { [dl] = await Promise.all([page.waitForEvent('download', { timeout: 4000 }), btn.click()]); } catch { dl = null; }
     await settle();
-    if (!dl) { entry.result = 'no download'; await rs35Refusal(entry); return null; }
+    if (!dl) {
+      entry.result = 'no download'; const nr = await notRecordedShown(); if (nr) { extras.notRecorded++; entry.result += `: ${nr.slice(0, 120)}`; }
+      await rs35Refusal(entry);
+      if (a.must) { // rc.3 segment: a save the model expects to pass R-S35 must download; one it expects to fail must not
+        const strict = M.inv ? rs35(wouldSave()).filter((x) => x.strict) : [];
+        const cl = '(rc.3) a save of decisions held that pass R-S35 downloads the SDD (CV-O3)';
+        if (strict.length) extras.multi.refusedRs35++;
+        else await fail(P1, c1, cl, `no download after ${entry.t} at step ${step}${nr ? `; the page says: ${nr}` : ''}`, nr, 'a download');
+      }
+      return null;
+    }
     const bytes = readFileSync(await dl.path()); const name = dl.suggestedFilename(); const p = f('saved.jsonld'); writeFileSync(p, bytes);
     let json = null; try { json = JSON.parse(bytes.toString('utf8')); } catch { }
     const s = { name, bytes, json, sha: sha(bytes), path: p, step }; saved.push(s); entry.result = `saved ${name} ${s.sha.slice(0, 8)}`;
@@ -421,6 +469,21 @@ async function runSession(i) {
       extras.pr3 = (extras.pr3 || 0) + 1;
     }
     M.pendingSave = { before: s, rejected: 0 };
+    if (a.must) {
+      const strict = M.inv ? rs35(wouldSave()).filter((x) => x.strict) : [];
+      if (!strict.length) pass(P1, c1, '(rc.3) a save of decisions held that pass R-S35 downloads the SDD (CV-O3)');
+      extras.multi.savesVerified++;
+      { // the rc.3 gap case, saved: the relation accepted before the type, on a reply whose relation fails the type's carried class
+        const mu = M.multi; const dR = mu?.rel && dec().get(mu.rel), dT = mu && dec().get(mu.type);
+        const x = /^Reply (\w)/.exec(dR?.mapping?.mapping?.rationale || '')?.[1];
+        if (!a.same && dR?.d === 'accept' && dT?.d === 'accept' && dR.step < dT.step && x && mu.byReply[x]?.failsCarried) extras.multi.gapCaseSaved++;
+      }
+      if (a.same && M.lastMust) { // a later validated reply decides nothing: the SDD saved after it is the same bytes
+        const cl = '(rc.3) a later validated reply changes nothing saved: each decision keeps its own reply, name and time';
+        if (Buffer.compare(M.lastMust.bytes, bytes) !== 0) await fail(P1, c1, cl, `save at step ${step} differs from the save at step ${M.lastMust.step} though only a reply was checked between`, s.sha, M.lastMust.sha); else { pass(P1, c1, cl); extras.multi.sameAfterReplyC++; }
+      }
+      M.lastMust = s;
+    }
     return s;
   }
   async function checkSdd(s) {
@@ -434,7 +497,20 @@ async function runSession(i) {
       const d = dec().get(m.key);
       if (d && d.d === 'accept') {
         if (m.acceptance?.by !== d.by) problems.push(`${m.key}: acceptance.by ${JSON.stringify(m.acceptance?.by)} ≠ acted name ${JSON.stringify(d.by)}`);
+        if (m.acceptance?.decision !== 'accepted') problems.push(`${m.key}: acceptance.decision ${JSON.stringify(m.acceptance?.decision)}`);
         const at = Date.parse(m.acceptance?.at || ''); if (!(at >= t0 - 5000 && at <= Date.now() + 5000)) problems.push(`${m.key}: acceptance.at ${m.acceptance?.at} not within the session`);
+        // rc.3 review (CV-O3): the time of that Accept (CV-O2: set at the click; second precision), and that reply's
+        // classes, rationale and provenance (R-S18: round, batch, promptSha256, proposalSha256 of its check report and
+        // the sha256 of the report's bytes; the report is C-S4's, reconstructed by the CLI on the same paste and prompt)
+        const inWin = ([w0, w1]) => at >= Math.floor(w0 / 1000) * 1000 && at <= w1;
+        if (d.earlier?.length && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(m.acceptance?.at || '')) extras[inWin([d.t0, d.t1]) ? 'repeatActNewTime' : 'repeatActFirstTime'] = (extras[inWin([d.t0, d.t1]) ? 'repeatActNewTime' : 'repeatActFirstTime'] || 0) + 1;
+        if (d.t0 != null && !(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(m.acceptance?.at || '') && [[d.t0, d.t1], ...(d.earlier || [])].some(inWin))) problems.push(`${m.key}: acceptance.at ${m.acceptance?.at} is not the time of its Accept (step ${d.step}, ${new Date(d.t0).toISOString()} – ${new Date(d.t1).toISOString()})`);
+        if (d.mapping) {
+          const rm = d.mapping.mapping; extras.acceptedChecked++;
+          for (const fl of ['recordClass', 'referentClass', 'iceClass', 'relation', 'rationale']) if (fl in rm && JSON.stringify(m[fl]) !== JSON.stringify(rm[fl])) problems.push(`${m.key}: ${fl} ${JSON.stringify(m[fl])?.slice(0, 80)} ≠ ${JSON.stringify(rm[fl])?.slice(0, 80)} of the reply it was accepted on (checked at step ${d.mapping.step}, accepted at step ${d.step})`);
+          const wantProv = { ...d.mapping.rep, checkReportSha256: d.mapping.reportSha };
+          if (canon(m.provenance) !== canon(wantProv)) problems.push(`${m.key}: provenance ${JSON.stringify(m.provenance)} ≠ that of the reply it was accepted on (checked at step ${d.mapping.step}): ${JSON.stringify(wantProv)}`);
+        } else extras.acceptedNoReply++;
         if (m.kind === 'attribute') {
           const want = (M.nullEq.get(m.key) || '').split(',').map((x) => x.trim()).filter(Boolean).sort();
           const got = m.nullEquivalents || [];
@@ -459,6 +535,14 @@ async function runSession(i) {
       if (d.d === 'accept' && !ms.some((m) => m.key === k)) problems.push(`${k}: accepted by act (step ${d.step}) but missing from the SDD`);
       if (d.d === 'reject' && !open.includes(k)) problems.push(`${k}: rejected by act but not in open`);
     }
+    // rc.3 review (CV-O3): every other item in `open`: open = the slots neither accepted in this session nor carried
+    if (M.skel?.slots) {
+      const slots = M.skel.slots.map((x) => x.key);
+      const mapped = new Set(slots.filter((k) => dec().get(k)?.d === 'accept' || (!dec().has(k) && carried(k))));
+      const wantOpen = slots.filter((k) => !mapped.has(k)).sort(), gotOpen = [...open].sort();
+      if (JSON.stringify(wantOpen) !== JSON.stringify(gotOpen)) problems.push(`open ${JSON.stringify(gotOpen).slice(0, 200)} ≠ the items neither accepted in this session nor carried ${JSON.stringify(wantOpen).slice(0, 200)}`);
+      const extra = ms.filter((m) => !mapped.has(m.key)).map((m) => m.key); if (extra.length) problems.push(`mappings for items neither accepted in this session nor carried: ${extra.slice(0, 5).join(', ')}`);
+    }
     if (problems.length) await fail(P1, c1, clause, problems.slice(0, 6).join(' | '), problems, 'model'); else pass(P1, c1, clause);
   }
   // v0.10: a save the page refused. If an E-ACC-RANGE row is shown inside an item, its key must fail R-S35 in the SDD
@@ -472,14 +556,48 @@ async function runSession(i) {
     const clause = '(v0.10) a refused save shows E-ACC-RANGE inside an item whose key fails R-S35 in the SDD the model would save';
     const wrong = hits.filter((x) => !failing.has(x.key));
     if (wrong.length || hits.length !== 1) await fail(P1, c1, clause, `rows on ${hits.map((x) => x.key).join(', ')}; failing keys in the model: ${[...failing].join(', ') || 'none'}`, hits.map((x) => x.key), [...failing]); else pass(P1, c1, clause);
-    const cli = await cliAccept(); if (!cli || cli.skip) { extras.notes.push(`step ${step}: no C-S6 reconstruction (${cli?.skip || 'no skeleton'})`); return; }
+    let cli = await cliAccept(); if (!cli || cli.skip) { extras.notes.push(`step ${step}: no C-S6 reconstruction (${cli?.skip || 'no skeleton'})`); return; }
+    if (!(cli.code === 1 && stderrCode(cli.r)?.code === 'E-ACC-RANGE')) { // decisions on several replies of one round: one C-S6 act per reply (CV-O3)
+      const seq = await cliAcceptSeq(); if (seq && !seq.skip) { cli = seq; extras.rs35.seqReconstructions = (extras.rs35.seqReconstructions || 0) + 1; }
+    }
     for (const l of String(cli.r.stderr || '').split('\n').filter((x) => x.trim().startsWith('{'))) M.corpus.addJson('accept refusal (C-S6)', l);
     const e = stderrCode(cli.r);
     if (cli.code === 1 && e?.code === 'E-ACC-RANGE') {
       const same = hits.length === 1 && e.key === hits[0].key; extras.rs35[same ? 'cliSame' : 'cliOther']++;
-      if (cli.order !== 'latest first') extras.notes.push(`step ${step}: C-S6 refused only with the earliest-cited report first`);
+      if (cli.order !== 'latest first') extras.notes.push(`step ${step}: C-S6 refused only ${cli.order === 'earliest first' ? 'with the earliest-cited report first' : `as a chain of one act per reply (${cli.order})`}`);
       if (same) pass(P1, c1, '(v0.10) the page refuses on the key C-S6 names'); else await fail(P1, c1, '(v0.10) the page refuses on the key C-S6 names', `page ${hits.map((x) => x.key).join(', ')}; C-S6 ${e.key}`, hits.map((x) => x.key), e.key);
     } else extras.notes.push(`step ${step}: C-S6 reconstruction did not refuse with E-ACC-RANGE (exit ${cli.code}, ${e?.code ?? 'no code'})`);
+  }
+  // CV-O3 (rc.3 review): "Each such decision is applied by C-S6 with its own reply, name and time". One C-S6 act cannot
+  // take two replies of the same round for different keys (R-S18 takes a key's mapping from the covering report of the
+  // highest round), so decisions made on several replies are reconstructed as a chain of acts, one per (reply, name), in
+  // the order of their first act, each with --previous the one before. Keys decided in a later act are held open
+  // (rejected) in the earlier ones, so every relation an intermediate act checks under R-S35 has both ends at their final
+  // values: its failures are among the final SDD's. Its refusal record grounds the page's E-ACC-RANGE row (V-O3).
+  const coversOf = new Map();
+  const covers = (paste) => { if (!coversOf.has(paste)) { let ks = []; try { ks = (answerOf(readFileSync(paste, 'utf8'))?.mappings || []).map((m) => m?.key); } catch { } coversOf.set(paste, new Set(ks)); } return coversOf.get(paste); };
+  async function cliAcceptSeq() {
+    if (!M.skelPath || !M.invPath || !M.skel) return null;
+    const ds = [...dec()].filter(([k]) => M.skel.slots.some((x) => x.key === k));
+    if (ds.some(([, d]) => !d.mapping)) return { skip: 'a decision with no recorded report' };
+    const groups = new Map();
+    for (const [k, d] of ds) { const id = `${d.mapping.report}\u0000${d.by}`; const g = groups.get(id) || { report: d.mapping.report, paste: d.mapping.paste, by: d.by, step: d.step, items: [] }; g.step = Math.min(g.step, d.step); g.items.push({ key: k, decision: d.d }); groups.set(id, g); }
+    const order = [...groups.values()].sort((a, b) => a.step - b.step);
+    if (order.length < 2) return null;
+    let prev = M.prevFile?.path ?? null; let last = null;
+    for (let i = 0; i < order.length; i++) {
+      const g = order[i]; const mine = new Set(g.items.map((x) => x.key));
+      const held = [...new Set(order.slice(i + 1).flatMap((x) => x.items.map((it) => it.key)))].filter((k) => !mine.has(k));
+      const reports = [[g.report, g.paste]];
+      for (const k of held) if (![...reports].some(([, pp]) => covers(pp).has(k))) { const o = order.slice(i + 1).find((x) => x.items.some((it) => it.key === k)); if (o && !reports.some(([rp]) => rp === o.report)) reports.push([o.report, o.paste]); }
+      const DF = f('decisions-seq.json'); writeFileSync(DF, JSON.stringify({ by: String(g.by).trim() || 'x', decisions: [...g.items, ...held.map((k) => ({ key: k, decision: 'reject' }))], nullEquivalents: {} }));
+      const O = f('cli-sdd-seq.jsonld');
+      const r = await sdd(['accept', M.skelPath, M.invPath, DF, ...reports.flatMap(([rp, pp]) => ['--checked', rp, pp]), ...(prev ? ['--previous', prev] : []), '--out', O], { netlog: NETLOG });
+      last = { r, code: r.code, order: `act ${i + 1} of ${order.length}` };
+      if (r.code !== 0) return last;
+      prev = O;
+    }
+    return last;
   }
   async function cliAccept() { // C-S6 with the session's decisions under the current skeleton, one name for all
     if (!M.skelPath || !M.invPath || !M.skel) return null;
@@ -519,7 +637,7 @@ async function runSession(i) {
         const pool = all.slice(); const warnOk = wantWarn.every((w) => { const k = pool.indexOf(w); if (k < 0) return false; pool.splice(k, 1); return true; });
         if (wantStatus === status && JSON.stringify(wantRows) === JSON.stringify(rows) && warnOk) {
           M.corpus.addJson('check report (C-S4)', r.text);
-          if (rep.status === 'validated') for (const m of answerOf(pasteText)?.mappings || []) { if (m && m.iceClass === null) M.nullIce.add(m.key); if (m && m.key) lastValid().set(m.key, { mapping: m, report: r.reportPath, paste: r.pastePath }); }
+          if (rep.status === 'validated') for (const m of answerOf(pasteText)?.mappings || []) { if (m && m.iceClass === null) M.nullIce.add(m.key); if (m && m.key) lastValid().set(m.key, { mapping: m, report: r.reportPath, paste: r.pastePath, reportSha: sha(readFileSync(r.reportPath)), rep: { round: rep.round, batch: rep.batch, promptSha256: rep.promptSha256, proposalSha256: rep.proposalSha256 }, step }); }
           return { report: rep, prompt: p };
         }
       }
@@ -529,7 +647,7 @@ async function runSession(i) {
   }
 
   for (step = 0; step < seq.actions.length; step++) {
-    const a = seq.actions[step]; const r = new Rng(`${seed}/a${step}`); const entry = { i: step, t: a.t }; trace.push(entry);
+    const a = seq.actions[step]; const r = new Rng(`${seed}/a${step}`); const entry = { i: step, t: a.t, ...(a.order ? { order: a.order } : {}) }; trace.push(entry);
     try {
       switch (a.t) {
         case 'openSchema': {
@@ -598,7 +716,24 @@ async function runSession(i) {
               cp = { kind: 'alt', id: 'alt-referent (R-S35 probe)', expect: 'validated', text: toPaste(obj, 'fenced') };
             }
           }
-          cp ||= concretePaste(r.fork('paste'), a.kind === 'alt' ? 'valid' : a.kind, j >= 0 ? M.prompts[j].text : null, asg);
+          if (a.kind === 'multi' && M.multi) { // rc.3 segment: reply a, b or c (its own rationales; T's class and R's relation drawn per reply)
+            const mu = M.multi; const has = (p) => { try { return parsePrompt(p.text).data.some((d) => d.key === mu.type); } catch { return false; } };
+            const jj = M.prompts.findIndex(has);
+            if (jj >= 0) {
+              j = jj; const pr = pairFor(mu, a.reply, r.fork('pair')); const data = parsePrompt(M.prompts[j].text).data;
+              const obj = correctProposal(M.prompts[j].text, asg, { rationale: (d) => `Reply ${a.reply}: generated mapping for ${d.kind}.` });
+              for (const m of obj.mappings) {
+                const d = data.find((x) => x.key === m.key);
+                if (m.key === mu.type) { if (pr) m.referentClass = pr.c; }
+                else if (m.key === mu.rel && pr) m.relation = pr.rel;
+                else if (d?.kind === 'containment' && (d.child === mu.type || d.container === mu.type)) m.relation = 'sdd:NoRelation';
+                else if (d?.kind === 'reference' && (d.owner === mu.type || d.target === mu.type) && FREE_PROPS.length) m.relation = r.pick(FREE_PROPS).curie;
+              }
+              cp = { kind: 'multi', id: `multi-reply ${a.reply} (rc.3: decisions over several replies)`, expect: 'validated', text: toPaste(obj, 'fenced') };
+              entry.reply = a.reply; entry.pair = pr;
+            }
+          }
+          cp ||= concretePaste(r.fork('paste'), a.kind === 'alt' || a.kind === 'multi' ? 'valid' : a.kind, j >= 0 ? M.prompts[j].text : null, asg);
           Object.assign(entry, { kind: cp.kind, id: cp.id, cls: cp.cls, batch: j, bytes: Buffer.byteLength(cp.text) });
           extras.pastes[cp.id] = (extras.pastes[cp.id] || 0) + 1;
           M.corpus.addPaste('input: paste', cp.text);
@@ -608,6 +743,7 @@ async function runSession(i) {
           if (rep.report) {
             entry.result = rep.report.status; if (cp.expect !== 'either' && cp.expect !== rep.report.status) extras.notes.push(`step ${step}: ${cp.id} expected ${cp.expect} under the spec, CLI and page both ${rep.report.status}`);
             if (rep.report.status === 'rejected') { if (M.pendingSave) M.pendingSave.rejected++; } else M.pendingSave = null;
+            if (cp.kind === 'multi' && rep.report.status === 'validated') extras.multi.replies++;
           } else { entry.result = `unmatched: ${rep.status?.slice(0, 40)}`; if (/^Rejected:/.test(rep.status || '')) { if (M.pendingSave) M.pendingSave.rejected++; } else M.pendingSave = null; }
           break;
         }
@@ -616,16 +752,30 @@ async function runSession(i) {
           if (a.target === 'carried') { keys = keys.filter((k) => carried(k) && !dec().has(k)); entry.target = 'carried'; }
           if (a.target === 'alt-type') { const k0 = keys.filter((k) => k === M.alt?.type); keys = k0.length ? k0 : keys.filter(reconOpen); entry.target = a.target; }
           if (a.target === 'reconsidered') { keys = keys.filter(reconOpen); entry.target = a.target; }
+          if (a.target === 'multi-type' || a.target === 'multi-rel') { const k0 = a.target === 'multi-type' ? M.multi?.type : M.multi?.rel; keys = keys.filter((k) => k === k0); entry.target = a.target; }
           if (!keys.length) { entry.result = a.target ? `no decidable ${a.target} item` : 'no decidable item'; break; }
           const key = r.pick(keys); entry.key = key; markCV();
           const before = dec().get(key);
+          const tc0 = Date.now();
           await page.locator(`[data-testid="item"][data-key="${CSS_escape(key)}"]`).first().getByRole('button', { name: a.t === 'accept' ? 'Accept' : 'Reject', exact: true }).click(); await settle();
+          const tc1 = Date.now();
           const now = (await observe()).items.find((x) => x.key === key)?.dec ?? '';
-          const want = { d: a.t, by: M.name, step, epoch: M.schemaEpoch, mapping: lastValid().get(key) || null };
+          // CV-O2: acceptance.at is set at the click; the model holds the click's wall-clock window
+          // Which reply an act takes. CV-O2 / W-PRO1-Δ15: an item with no decision in this session (undecided,
+          // reconsidered, or cleared) shows the latest validated reply that covers it. Reading (recorded; the spec does
+          // not say which proposal a decided item shows): an item accepted in this session keeps showing the reply it was
+          // accepted on, so a second act on it is made on that reply; a rejected item, which holds no mapping, shows the
+          // latest validated reply that covers it (observed with two harness probes; screen and save agree).
+          const mapping = before?.d === 'accept' ? before.mapping : (lastValid().get(key) || null);
+          const want = { d: a.t, by: M.name, step, epoch: M.schemaEpoch, mapping, t0: tc0, t1: tc1 };
+          // Reading (recorded): an act that repeats the decision held (same decision, name and reply) changes nothing,
+          // so `at` may stay the first act's time; both readings are admitted and counted (extras.repeatAct*).
+          if (before && before.d === a.t && before.mapping === mapping && String(before.by).trim() === M.name.trim() && before.t0 != null) { want.earlier = [...(before.earlier || []), [before.t0, before.t1]]; extras.repeatActs = (extras.repeatActs || 0) + 1; }
           const variants = [decText(want), decText({ ...want, by: M.name.trim() })];
           if (variants.includes(now)) { dec().set(key, now === variants[0] ? want : { ...want, by: M.name.trim() }); entry.result = now; }
           else entry.result = `no change (${JSON.stringify(now)})`;
           if (a.target === 'carried' && variants.includes(now)) extras.carriedAccepts++;
+          if ((a.target === 'multi-type' || a.target === 'multi-rel') && variants.includes(now)) extras.multi.decided[`${a.t} ${a.target.slice(6)}`]++;
           break;
         }
         case 'acceptAll': {
@@ -635,7 +785,7 @@ async function runSession(i) {
           // carried record; Accept all N validated neither counts nor takes it. Counted against the rows before the click:
           // N may not exceed the undecided rows that show Accept and are not reconsidered (no button: N = 0).
           const pre = lastObs?.items || []; const reconPre = pre.filter((x) => reconOpen(x.key) && x.acts.accept).map((x) => x.key);
-          const eligible = pre.filter((x) => x.acts.accept && !dec().has(x.key) && !recon().has(x.key)).length;
+          const eligible = pre.filter((x) => x.acts.accept && !dec().has(x.key) && !isRecon(x.key)).length;
           if (!(await btn.count())) { entry.result = 'no bulk button'; if (reconPre.length) { extras.bulkWithReconsidered = (extras.bulkWithReconsidered || 0) + 1; pass(P1, c1, '(v0.10) Accept all N validated does not count a reconsidered item with no decision'); } break; }
           const label = (await btn.first().textContent()).trim(); const N = Number(label.match(/\d+/)[0]); entry.N = N;
           if (reconPre.length) {
@@ -649,7 +799,9 @@ async function runSession(i) {
           await checkAll({ t: 'acceptAll (dialog open)' }); // the open confirmation is a screen state too
           const beforeItems = lastObs.items;
           const carriedBefore = beforeItems.filter((x) => carried(x.key) && !dec().has(x.key)); // PR-O1(a): the bulk act must leave these alone (v0.10 as amended: reconsidered ones too)
+          const tc0 = Date.now();
           await dlg.first().getByRole('button', { name: a.confirm ? 'Confirm' : 'Cancel', exact: true }).click(); await settle();
+          const tc1 = Date.now();
           entry.confirm = a.confirm;
           if (!a.confirm) break;
           const after = (await observe()).items; const changed = [];
@@ -657,7 +809,7 @@ async function runSession(i) {
           const want = `Accepted by ${M.name}`, wantT = `Accepted by ${M.name.trim()}`;
           const okAll = changed.every((it) => it.dec === want || it.dec === wantT);
           if (!okAll || changed.length > N) await fail(P1, c1, 'decision texts change only on CV-O2 acts, only for named keys', `Accept all ${N}: ${changed.length} row(s) changed: ${JSON.stringify(changed.slice(0, 4))}`, changed.map((x) => [x.key, x.dec]), `≤ ${N} rows → ${want}`);
-          for (const it of changed) if (it.dec === want || it.dec === wantT) { if (recon().has(it.key)) extras.bulkTookReconsidered++; dec().set(it.key, { d: 'accept', by: it.dec === want ? M.name : M.name.trim(), step, epoch: M.schemaEpoch, mapping: lastValid().get(it.key) || null }); }
+          for (const it of changed) if (it.dec === want || it.dec === wantT) { if (recon().has(it.key)) extras.bulkTookReconsidered++; dec().set(it.key, { d: 'accept', by: it.dec === want ? M.name : M.name.trim(), step, epoch: M.schemaEpoch, mapping: lastValid().get(it.key) || null, t0: tc0, t1: tc1 }); }
           entry.result = `${changed.length} accepted`;
           if (carriedBefore.length) {
             extras.bulkWithCarried++; entry.carriedPresent = carriedBefore.length;
@@ -676,7 +828,7 @@ async function runSession(i) {
           await page.locator(`[data-testid="item"][data-key="${CSS_escape(it.key)}"]`).first().getByLabel('Null-equivalents').fill(a.text); await settle();
           M.nullEq.set(it.key, a.text); M.corpus.addText('input: typed null-equivalents', a.text); break;
         }
-        case 'save': await doSave(entry); break;
+        case 'save': await doSave(entry, a); break;
         case 'reconsider': { // v0.10 CV-O2
           const keys = visibleKeys('reconsider'); if (!keys.length) { entry.result = 'no Reconsider button'; break; }
           const kinds = new Map((M.skel?.slots || []).map((x) => [x.key, x.kind])); let key;
@@ -687,6 +839,10 @@ async function runSession(i) {
             if (cons.length) { const pick = r.pick(cons); key = pick.k; const failing = NON_ICE_CLASSES.filter((c) => pick.need.some((d) => !isOrDescends(c, d))); M.alt = failing.length ? { type: key, cls: r.pick(failing) } : null; }
             else key = r.pick(types.length ? types : keys);
           } else if (a.target === 'carried') { const nt = keys.filter((k) => kinds.get(k) !== 'type'); key = r.pick(nt.length ? nt : keys); }
+          else if (a.target === 'multi') { // rc.3 segment: a carried type that a carried relation connects
+            const types = keys.filter((k) => kinds.get(k) === 'type'); const conn = types.filter((k) => carried(k) && [...ends()].some(([rk, [x, y]]) => (x === k || y === k) && carried(rk) && !dec().has(rk)));
+            key = r.pick(conn.length ? conn : types.length ? types : keys);
+          }
           else key = r.pick(keys);
           entry.key = key; entry.target = a.target; markCV(); const hadPrompts = (lastObs?.batches.length || 0) > 0;
           await page.locator(`[data-testid="item"][data-key="${CSS_escape(key)}"]`).first().getByRole('button', { name: 'Reconsider', exact: true }).click(); await settle();
@@ -696,6 +852,7 @@ async function runSession(i) {
             if (kinds.get(key) === 'type') for (const [k, [x, y]] of ends()) if ((x === key || y === key) && carried(k) && !dec().has(k)) set.push(k); // its carried relations; not its attributes
             for (const k of set) recon().set(k, recon().get(k) === 'cleared' ? 'either' : 'reconsidering');
             extras.reconsiders++; entry.result = `reconsidering ${set.length}`; if (M.alt?.type === key) entry.alt = M.alt.cls;
+            if (a.target === 'multi' && kinds.get(key) === 'type') { M.multi = planMulti(key, r.fork('multi')); entry.multi = { rel: M.multi.rel, pairs: M.multi.pairs.length, failingPairs: M.multi.failing.length }; extras.multi.orders[a.order] = (extras.multi.orders[a.order] || 0) + 1; }
             // Reading: the notice is required when the shown prompts do not hold a reconsidered key (its text: "no
             // longer cover every open item"); CV-O2's sentence ("if prompts were built before a Reconsider act") read
             // literally would require it always. Where the prompts already hold every reconsidered key, either is
@@ -774,6 +931,9 @@ async function runSession(i) {
     const missing = [!extras.bulkWithCarried && 'no Accept all with carried mappings present', !extras.carriedAccepts && 'no per-item Accept on a carried mapping', !extras.carriedVerified && 'no saved carried mapping verified'].filter(Boolean);
     P1.check(c1, 'designated carried-mapping session exercises bulk, per-item and saved carry', missing.length ? missing.join('; ') : true, { trace: trace.slice(0, 16).map((e) => `${e.t}=${e.result ?? ''}`) });
     const missing10 = [!extras.reconsiders && 'no effective Reconsider', !extras.keeps && 'no effective Keep as carried', !extras.clears && 'no effective Clear decision'].filter(Boolean);
+    const mu = extras.multi; const dt = mu.decided['accept type'] + mu.decided['reject type'], dr = mu.decided['accept rel'] + mu.decided['reject rel'];
+    const missingM = [mu.replies < 2 && `${mu.replies} validated repl(ies) in the two-reply segment`, !dt && 'no decision on the reconsidered type', !dr && 'no decision on a relation connecting it', !mu.savesVerified && !mu.refusedRs35 && 'no save after the decisions'].filter(Boolean);
+    P1.check(c1, '(rc.3) designated carried-mapping session decides a type and a relation connecting it over two or more validated replies', missingM.length ? missingM.join('; ') : true, { trace: trace.filter((e) => e.order || e.reply || e.multi || /^multi/.test(e.target || '')).map((e) => `${e.t}${e.target ? ':' + e.target : ''}${e.reply ? ':' + e.reply : ''}=${e.result ?? ''}`) });
     P1.check(c1, '(v0.10) designated carried-mapping session performs Reconsider, Keep as carried and Clear decision', missing10.length ? missing10.join('; ') : true, { trace: trace.slice(12, 28).map((e) => `${e.t}${e.target ? ':' + e.target : ''}=${e.result ?? ''}`) });
   }
   P1.end(c1); P2.end(c2); P3.end(c3);
@@ -814,6 +974,16 @@ function write(final) {
     pr3Comparisons: sessions.reduce((a, s) => a + (s.extras?.pr3 || 0), 0),
     observationCounts: sessions.reduce((acc, s) => { const o = s.extras?.obs || {}; for (const k of Object.keys(o)) acc[k] = (acc[k] || 0) + o[k]; acc.sddMappingsChecked = (acc.sddMappingsChecked || 0) + (s.extras?.sddMappings || 0); acc.carriedMappingsVerified = (acc.carriedMappingsVerified || 0) + (s.extras?.carriedVerified || 0); acc.carriedScenarioSessions = (acc.carriedScenarioSessions || 0) + (s.extras?.carriedSession ? 1 : 0); acc.sessionsWithCarriedVerified = (acc.sessionsWithCarriedVerified || 0) + (s.extras?.carriedVerified ? 1 : 0); acc.bulkActsWithCarriedPresent = (acc.bulkActsWithCarriedPresent || 0) + (s.extras?.bulkWithCarried || 0); acc.carriedLeftAloneByBulk = (acc.carriedLeftAloneByBulk || 0) + (s.extras?.carriedKeptByBulk || 0); acc.perItemAcceptsOnCarried = (acc.perItemAcceptsOnCarried || 0) + (s.extras?.carriedAccepts || 0); acc.noneAssertedTextsGrounded = (acc.noneAssertedTextsGrounded || 0) + (s.extras?.noneAsserted || 0); acc.savedNullIceMappings = (acc.savedNullIceMappings || 0) + (s.extras?.savedNullIce || 0); for (const k of ['reconsiders', 'keeps', 'clears', 'bulkTookReconsidered', 'bulkWithReconsidered', 'staleRequired', 'staleWhenCovered', 'quietWhenCovered']) acc[k] = (acc[k] || 0) + (s.extras?.[k] || 0); for (const [k, v] of Object.entries(s.extras?.rs35 || {})) acc['rs35.' + k] = (acc['rs35.' + k] || 0) + v; return acc; }, {}),
     outcomes: sessions.reduce((acc, s) => { for (const e of s.trace || []) if (e.t === 'paste' || e.t === 'save' || e.t === 'accept' || e.t === 'reject') { const k = `${e.t}: ${String(e.result || e.error || '').replace(/sdd-\d+T\d+Z\.jsonld [0-9a-f]+/, 'file').replace(/by .*/, 'by …').slice(0, 40)}`; acc[k] = (acc[k] || 0) + 1; } return acc; }, {}),
+    rc3Decisions: sessions.reduce((acc, s) => {
+      const mu = s.extras?.multi; if (!mu) return acc;
+      for (const [k, v] of Object.entries(mu.orders)) acc.orders[k] = (acc.orders[k] || 0) + v;
+      for (const [k, v] of Object.entries(mu.decided)) acc.decided[k] = (acc.decided[k] || 0) + v;
+      for (const k of ['replies', 'savesVerified', 'refusedRs35', 'sameAfterReplyC', 'gapCaseSaved']) acc[k] += mu[k];
+      acc.gapPairSessions += s.trace?.some((e) => e.pair?.failsCarried) ? 1 : 0;
+      for (const k of ['repeatActs', 'repeatActNewTime', 'repeatActFirstTime']) acc[k] = (acc[k] || 0) + (s.extras[k] || 0);
+      acc.acceptedChecked += s.extras.acceptedChecked || 0; acc.acceptedNoReply += s.extras.acceptedNoReply || 0; acc.notRecordedShown += s.extras.notRecorded || 0;
+      return acc;
+    }, { orders: {}, decided: {}, replies: 0, gapCaseSaved: 0, savesVerified: 0, refusedRs35: 0, sameAfterReplyC: 0, gapPairSessions: 0, acceptedChecked: 0, acceptedNoReply: 0, notRecordedShown: 0 }),
     injectFaults: INJECT,
     sessions: sessions.map((s) => ({ seed: s.seed, len: s.len, schemaMaxTypes: s.schemaMaxTypes, ok: s.ok, crashed: s.crashed, saves: s.saves, notes: s.extras?.notes?.slice(0, 20), trace: s.trace })),
   };

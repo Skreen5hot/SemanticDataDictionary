@@ -36,8 +36,11 @@ export function sessionSchemas(seed, opts = {}) {
   // A carry session needs a scalar attribute to revise and at least two other slots to carry: redraw (seeded) until so.
   const scalar = (t) => t.attrs.some((a) => a.type !== 'referenced_object');
   const slotCount = (m) => m.types.length + m.types.reduce((n, t) => n + t.attrs.length, 0);
-  for (let k = 1; opts.carried && !(base.model.types.some(scalar) && slotCount(base.model) >= 3); k++) {
-    if (k > 50) throw new Error(`${seed}: no G1 schema with a scalar attribute and 3 slots in 50 draws`);
+  // v0.10 revised (rc.3 review): the two-reply segment decides a type and a relation that connects it, so a carry
+  // session's schema also needs a reference.
+  const hasRef = (m) => m.types.some((t) => t.attrs.some((a) => a.type === 'referenced_object'));
+  for (let k = 1; opts.carried && !(base.model.types.some(scalar) && slotCount(base.model) >= 3 && hasRef(base.model)); k++) {
+    if (k > 200) throw new Error(`${seed}: no G1 schema with a scalar attribute, a reference and 3 slots in 200 draws`);
     base = g1(`${seed}/g1/carry-${k}`, { maxTypes });
   }
   const variants = [{ tag: 'g1', bytes: base.bytes, schema: base.schema }];
@@ -83,6 +86,29 @@ export const V010_SEGMENT = () => [
   { t: 'reloadFromSaved', pick: 'first' }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'build', budget: null }, { t: 'reconsider', target: 'uncovered' },
 ];
 
+// v0.10 revised on the registrar's rc.3 review (V-O1: "Sessions also check two or more validated replies and draw Accept
+// and Reject on types and on the relations that connect them, on different replies and in either order"). After the
+// v0.10 segment: reload from SDD A, open 'g1-carry', Reconsider a carried type T that a carried relation R connects
+// (target 'multi'; R and T's class/relation values per reply are drawn at run time, v-o.mjs), build, paste reply a
+// (kind 'multi': T a new referent class, R a new relation that holds for it and, where the term list allows, fails T's
+// carried class), then decide R and T (Accept or Reject each) by two names, in a drawn order: R on a then T on b, T on
+// a then R on b, or both on b (R first or T first). Save (a save the model expects to pass R-S35 must download). Then a
+// third validated reply c, which must change nothing saved (each decision keeps its own reply), and save again.
+export const MULTI_SEGMENT = (r) => {
+  // weighted toward the relation first (the rc.3 gap: its new relation fails the type's carried class)
+  const order = r.pick(['rel-a,type-b', 'rel-a,type-b', 'rel-a,type-b', 'type-a,rel-b', 'type-a,rel-b', 'rel-b,type-b', 'rel-b,type-b', 'type-b,rel-b']);
+  const [first, second] = order.split(',').map((x) => ({ what: x.split('-')[0], reply: x.split('-')[1] }));
+  const dec = { rel: r.bool(0.75) ? 'accept' : 'reject', type: r.bool(0.75) ? 'accept' : 'reject' };
+  const names = NAMES.filter((n) => n.trim()); const n1 = r.pick(names); const n2 = r.pick(names.filter((n) => n !== n1));
+  const act = (x) => ({ t: dec[x.what], target: `multi-${x.what}` });
+  const acts = [{ t: 'reloadFromSaved', pick: 'first' }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'reconsider', target: 'multi' }, { t: 'build', budget: null }, { t: 'paste', kind: 'multi', reply: 'a' }];
+  if (first.reply === 'b') acts.push({ t: 'paste', kind: 'multi', reply: 'b' });
+  acts.push({ t: 'name', value: n1 }, act(first));
+  if (first.reply === 'a') acts.push({ t: 'paste', kind: 'multi', reply: 'b' });
+  acts.push({ t: 'name', value: n2 }, act(second), { t: 'save', must: true }, { t: 'paste', kind: 'multi', reply: 'c' }, { t: 'save', must: true, same: true });
+  return acts.map((a) => ({ ...a, order }));
+};
+
 export function g2(seed, opts = {}) {
   const r = new Rng(`${seed}/g2`);
   const maxLen = opts.maxLen ?? 40;
@@ -91,7 +117,9 @@ export function g2(seed, opts = {}) {
   if (opts.carried) {
     const rc = r.fork('carry');
     acts.push(...CARRY_PREFIX(rc.pick(NAMES.filter((n) => n.trim() && n !== 'Dana')))); acts.push(...V010_SEGMENT());
-    len = acts.length + rc.int(0, maxLen - acts.length);
+    const tail = rc.int(0, maxLen - acts.length); // the random continuation's length, drawn as before the rc.3 segment
+    acts.push(...MULTI_SEGMENT(rc.fork('multi')));
+    len = acts.length + tail;
   }
   const push = (a) => { if (acts.length < len) acts.push(a); };
   // weighted alphabet; sequences start with open schema most of the time (otherwise every act is refused early)

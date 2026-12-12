@@ -22,7 +22,7 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 ## Before you start
 
 1. **The page:** `dist/index.html` (published as `sdd-v2.0.0-rc.3.html`), built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
-   must be `e5e3693799e0c607187515360667e8aeeb35648215d1a7cc6340c2f42cc6eec0`.
+   must be `0234de8186332362217ad0b194f08b05b477d8ef66fe1854c96ab80bedbbc311`.
 2. **The files:**
    - from `fixtures/jira-assets/`: `minimal-organization.json` and `synthetic-it-assets.json`;
    - from `fixtures/witnesses/`: the `minimal/` and `full/` files named below.
