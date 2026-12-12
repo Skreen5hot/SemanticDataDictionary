@@ -66,7 +66,7 @@ function carriedV07(inv, prev, termsSha) {
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const SCALE = Number(arg('--scale', '1'));
 const TAG = arg('--seed', `run-${new Date().toISOString().replace(/[-:.]/g, '').slice(0, 15)}`);
-const ONLY = (arg('--only', 'V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8')).split(',');
+const ONLY = (arg('--only', 'V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8,V-S9,V-S10')).split(',');
 const G3F = Number(arg('--g3', '1'));
 const KEEP = process.argv.includes('--keep');
 setParallelism(Number(arg('--jobs', String(Math.max(2, cpus().length)))));
@@ -1368,6 +1368,12 @@ if (ONLY.includes('V-S6')) { VS6(results); const r = results['V-S6']; log(`V-S6:
 for (const [id, fn] of [['V-S7', VS7], ['V-S8', VS8]]) {
   if (!ONLY.includes(id) || G3F <= 0) continue;
   log(`${id} start`); await fn(results, env); const r = results[id]; log(`${id}: n=${r.n} pass=${r.pass} fail=${r.fail} (${Math.round(r.ms / 1000)} s)`);
+}
+// v1.0: V-S9 (harness/props/v-s9.mjs, over G4) and V-S10 (harness/props/v-s10.mjs).
+{
+  const ctx = { N, TAG, caseDir, netlogFor, netguardClause, finish, log, pool, P5: null };
+  if (ONLY.includes('V-S9')) { const { VS9 } = await import('./v-s9.mjs'); log('V-S9 start'); await VS9(results, ctx); const r = results['V-S9']; log(`V-S9: n=${r.n} pass=${r.pass} fail=${r.fail} (${Math.round(r.ms / 1000)} s)`); }
+  if (ONLY.includes('V-S10')) { const { VS10 } = await import('./v-s10.mjs'); log('V-S10 start'); await VS10(results, ctx); const r = results['V-S10']; log(`V-S10: n=${r.n} pass=${r.pass} fail=${r.fail} (${Math.round(r.ms / 1000)} s)`); }
 }
 env.finishedAt = new Date().toISOString(); env.totalMs = Date.now() - t0; env.cliCalls = stats.calls; env.cliMsSum = Math.round(stats.ms);
 const out = arg('--out');
