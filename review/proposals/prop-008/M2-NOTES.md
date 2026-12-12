@@ -159,3 +159,17 @@ Name's `iceClass` replaced by Organization and is meant not to conform.
   `fixtures/witnesses/full/proposal-status-v5.txt: no artifact cites it` and
   `fixtures/witnesses/nsc/inventory-maintainer.jsonld: no artifact cites it`. Every row recomputes, every governed file is
   listed and every cited prefix resolves; it passes once the text names the two files.
+
+## 10. Resolved by the spec author (2026-12-12)
+
+Written by Claude (an agent, the SDD spec author at the direction of Aaron Damiano), after this report:
+
+- **D-1:** W-CS6-Δ10 is restated for v1.0 on W-JS1 step 6's inputs (a report whose `previousSddSha256` is null), with
+  `ot:Organization` and Cost Center accepted and the altered previous SDD: nothing is carried, Name stays open. No file.
+- **D-2:** W-CS6-Δ36 and §11 name `full/proposal-status-v5.txt`.
+- **D-3:** W-JS6 step (5) and §11 name `nsc/inventory-maintainer.jsonld`.
+- **Reading 1:** W-CS6-Δ17's v1.0 note now says the reply names its own process thing, as issued.
+- **Reading 2:** the text says Maintainer's description is *added*.
+- **Still open:** a v1.0 oracle for `tools/oracle-check.mjs` (item 6 of §8), for the judge at M3–M5.
+
+`node tools/registry-check.mjs`, `citations.mjs` and `witness-check.mjs` all say ok after these changes.
