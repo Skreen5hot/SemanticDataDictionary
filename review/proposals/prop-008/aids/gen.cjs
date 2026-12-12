@@ -1929,6 +1929,73 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
   figure('V-S10: properties naming Agent in domain or range', 'cco:ont00001844, cco:ont00001866, cco:ont00001889, cco:ont00001922, cco:ont00001954, cco:ont00001978, cco:ont00001984, cco:ont00001993', namingAgent.join(', '));
 }
 
+
+// ---- V-S10 and G4 (./props.cjs, an independent oracle and generator) against this file's R-S8, C-S4 and C-S6 ----
+{
+  const PR = require('./props.cjs');
+  const SEED = 20261212;
+  // V-S10: R-S8's judgment, this file's (judge, used by check, R6 and rs35) against the oracle's
+  const tr = PR.vs10Triples(SEED, 100000); const cnt = { pass: 0, agent: 0, error: 0 }; const differ = [];
+  for (const [p, a, b] of tr) { const o = PR.oracle(p, a, b); cnt[o]++; if (judge(p, a, b).verdict !== o) differ.push([p, a, b]); }
+  assert(!differ.length, 'V-S10: gen.cjs and the oracle differ', differ.slice(0, 5));
+  figure(`V-S10: ${tr.length} triples (seed ${SEED}; 100,000 drawn plus the 8 Agent properties with each of ${PR.MATERIAL_CLASSES.length} material-entity classes on each side): this generator's R-S8 against the oracle`, null, `agree (pass ${cnt.pass}, agent ${cnt.agent}, error ${cnt.error})`);
+  // R-S42's groups partition the properties that admit a pair; group (c) is the same 104 for every pair
+  const r = PR.rngOf(SEED + 1);
+  for (let i = 0; i < 500; i++) {
+    const a = PR.CLASSES[Math.floor(r() * PR.CLASSES.length)], b = PR.CLASSES[Math.floor(r() * PR.CLASSES.length)];
+    const g = PR.groups(a, b); const all = [...g.a, ...g.b, ...g.c];
+    const mine = CAT_PROPS.filter((p) => (p.domain || []).length || (p.range || []).length).filter((p) => judge(p.curie, a, b).verdict !== 'error').map((p) => p.curie);
+    assert(new Set(all).size === all.length && g.c.length === 104 && [...g.a, ...g.b].sort().join() === mine.sort().join(), 'V-S10: groups for ' + a + ', ' + b);
+  }
+  // G4 over the witness prompts: a correct reply validates; each mutation raises its code; decisions as drawn
+  const ctxs = [
+    { name: 'minimal', p: pr1, sk, skS, inv, invS, b: fxB },
+    { name: 'full', p: fpr, sk: fsk, skS: fskS, inv: finv, invS: finvS, b: fB },
+    { name: 'full 1/2', p: b2.prompts[0], check: true }, { name: 'full 2/2', p: b2.prompts[1], check: true },
+    { name: 'hostile', p: hpr, sk: hsk, skS: hskS, inv: hinv, invS: hinvS, b: hB },
+    { name: 'nsc', p: NSCX.tpr, sk: NSCX.tsk, skS: NSCX.tskS, inv: NSCX.T.inv, invS: NSCX.T.s, b: NSCX.T.b },
+    { name: 'minimal rerun (known things)', p: prRerun, check: true },
+    { name: 'full server (known things)', p: read(W + 'full/prompt-server.txt'), check: true },
+  ];
+  const ALLOWED = new Set(['E-ACC-UNCONFIRMED', 'E-ACC-THING-ACT', 'E-ACC-RELATION', 'E-ACC-RANGE']);
+  const tally = { replies: 0, mutations: 0, accepts: 0, refused: {}, written: 0, reversed: 0 };
+  const KEYFORM = (k, dataKeys) => dataKeys.has(k) || (k.startsWith('th:') && dataKeys.has(k.slice(3).replace(/#[0-9]+$/, '')));
+  for (const c of ctxs) {
+    const hd = promptHeader(c.p); const prompt = { skeleton: hd.skeleton, batch: hd.batch, slots: promptSlots(c.p), known: promptKnown(c.p) };
+    const dataKeys = new Set(prompt.slots.map((s) => s.key));
+    for (let s = 0; s < 60; s++) {
+      const seed = SEED + 1000 * ctxs.indexOf(c) + s;
+      const g = PR.g4(seed, prompt); const text = paste(g.reply, false);
+      const res = check(c.p, text);
+      assert(!res.errors.length, `G4 ${c.name} seed ${seed}: a correct reply is rejected`, res.errors.slice(0, 3)); tally.replies++;
+      for (const [what, o, code] of g.mutations) { const e = check(c.p, paste(o, false)).errors; assert(e.some((x) => x.code === code), `G4 ${c.name} seed ${seed}: ${what} does not raise ${code}`, e.slice(0, 3)); tally.mutations++; }
+      if (c.check) continue;
+      const rep = reportOf(c.skS, c.p, text, res); const sup = [{ reportS: rep, paste: text, promptText: c.p }];
+      for (const mode of ['valid', 'merge', 'drawn']) {
+        const d = PR.g4Decisions(g.rng, prompt, g.reply, h(rep), mode); tally.accepts++;
+        let out;
+        try { out = accept(c.sk, c.skS, c.inv, c.invS, c.b, d, sup); } catch (e) {
+          if (!(e instanceof Refusal)) throw e;
+          assert(mode === 'drawn' ? ALLOWED.has(e.code) : mode === 'merge' && ['E-ACC-RELATION', 'E-ACC-RANGE'].includes(e.code), `G4 ${c.name} seed ${seed} (${mode} decisions): refused ${e.code}`, e.detail);
+          tally.refused[mode + ' ' + e.code] = (tally.refused[mode + ' ' + e.code] || 0) + 1; continue;
+        }
+        tally.written++;
+        const o = JSON.parse(out); const keys = new Set(o.things.map((t) => t.key));
+        assert(o.things.every((t) => KEYFORM(t.key, dataKeys)) && o.retiredThings.every((t) => !keys.has(t.key)), `V-S9 ${c.name} seed ${seed}: thing keys`);
+        assert(o.mappings.filter((m) => m.kind === 'attribute' && m.about !== null && m.about !== 'record').every((m) => keys.has(m.about)), `R-S35 ${c.name} seed ${seed}: about`);
+        assert(o.things.filter((t) => isIce(byCurie[t.class])).every((t) => t.confirmation && t.confirmation.at === t.acceptance.at), `R-S38 ${c.name} seed ${seed}: confirmations`);
+        assert(o.things.filter((t) => t.splitFrom).every((t) => keys.has(t.splitFrom) || o.retiredThings.some((x) => x.key === t.splitFrom)), `V-S9 ${c.name} seed ${seed}: splitFrom`);
+        if (d.merges) { // the survivor never depends on the order within a pair
+          const rev = Object.assign({}, d, { merges: d.merges.map(([a, b]) => [b, a]) });
+          let out2; try { out2 = accept(c.sk, c.skS, c.inv, c.invS, c.b, rev, sup); } catch (e) { if (!(e instanceof Refusal)) throw e; out2 = 'refused ' + e.code; }
+          assert(out2 === out, `V-S9 ${c.name} seed ${seed}: the merge survivor depends on the order within a pair`); tally.reversed++;
+        }
+      }
+    }
+  }
+  figure('G4 (seeds from ' + SEED + '): replies, mutations, accepts', null, JSON.stringify(tally));
+}
+
 for (const [r, hh, n] of written) console.log(r.replace(W, '').padEnd(46), hh.slice(0, 8), n);
 for (const [r, hh, n] of superseded) console.log('retained', r.replace(W, '').padEnd(37), hh.slice(0, 8), n);
 for (const [label, r] of refused) console.log('refused', label.padEnd(44), JSON.stringify({ code: r.code, key: r.key, message: r.detail }));

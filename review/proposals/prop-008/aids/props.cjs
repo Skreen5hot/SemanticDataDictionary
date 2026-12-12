@@ -1,0 +1,189 @@
+// prop-008 M2: generator G4 and the V-S10 oracle (SDD-service v1.0 §7), written at the direction of Aaron Damiano
+// (registrar) by Claude (an agent), from the specification text only. It shares no code with src/ and none with gen.cjs:
+// gen.cjs requires it and runs the two against its own C-S4 and C-S6.
+//
+//   oracle(rel, gDom, gRan)   R-S8 with its Agent rule, judged independently: 'pass', 'agent' (W-CHK-RANGE-AGENT) or
+//                             'error' (E-CHK-RANGE). Written top-down (descendant sets of Agent and of material entity,
+//                             and each class's ancestor set by a breadth-first walk), where gen.cjs walks up.
+//   groups(gDom, gRan)        R-S42's three candidate groups for a pair, each sorted by CURIE.
+//   vs10Triples(seed, n)      V-S10's sample: n seeded (property, class, class) triples over every permitted object
+//                             property and every pair of permitted classes, plus every property naming Agent in its
+//                             domain or range with every class under material entity, on each side.
+//   g4(seed, prompt)          G4: a correct reply with things for one prompt's batch ({slots, known, skeleton, batch}),
+//                             the reply's R-S36/R-S37 mutations, each with the code it must raise, and decisions drawn
+//                             as G4 says (relations from the three groups, confirmations for 0–100 % of the things
+//                             classed as information content, 0–3 merges and 0–3 splits, valid and invalid).
+//
+//   node review/proposals/prop-008/aids/props.cjs [seed]   prints V-S10's verdict counts and group sizes
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..', '..', '..');
+const TERMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'ontology/term-list.json'), 'utf8')).terms;
+const BY_IRI = new Map(TERMS.map((t) => [t.iri, t])), BY_CURIE = new Map(TERMS.map((t) => [t.curie, t]));
+const iri = (curie) => BY_CURIE.get(curie).iri;
+const AGENT = iri('cco:ont00001017'), MATERIAL = iri('bfo:BFO_0000040'), ICE = iri('cco:ont00000958');
+
+// children, then descendant-or-self sets (top-down)
+const CHILDREN = new Map();
+for (const t of TERMS) for (const s of t.superclasses || []) { if (!CHILDREN.has(s)) CHILDREN.set(s, []); CHILDREN.get(s).push(t.iri); }
+const below = (top) => { const out = new Set([top]); const q = [top]; for (let i = 0; i < q.length; i++) for (const c of CHILDREN.get(q[i]) || []) if (!out.has(c)) { out.add(c); q.push(c); } return out; };
+const UNDER_AGENT = below(AGENT), UNDER_MATERIAL = below(MATERIAL), UNDER_ICE = below(ICE);
+const UP = new Map();
+const upOf = (i) => { if (UP.has(i)) return UP.get(i); const out = new Set([i]); const q = [i]; for (let k = 0; k < q.length; k++) for (const s of (BY_IRI.get(q[k]) || {}).superclasses || []) if (!out.has(s)) { out.add(s); q.push(s); } UP.set(i, out); return out; };
+
+const CLASSES = TERMS.filter((t) => t.permitted && t.kind === 'class').map((t) => t.curie).sort();
+const THING_CLASSES = CLASSES.filter((c) => !UNDER_ICE.has(iri(c))), ICE_CLASSES = CLASSES.filter((c) => UNDER_ICE.has(iri(c)));
+const PROPS = TERMS.filter((t) => t.permitted && t.kind === 'object_property').sort((a, b) => (a.curie < b.curie ? -1 : 1));
+const NAMING_AGENT = PROPS.filter((p) => [...(p.domain || []), ...(p.range || [])].includes(AGENT)).map((p) => p.curie);
+const MATERIAL_CLASSES = CLASSES.filter((c) => UNDER_MATERIAL.has(iri(c)));
+const UNCHECKED = PROPS.filter((p) => !(p.domain || []).length && !(p.range || []).length).map((p) => p.curie);
+
+function oracle(rel, gDom, gRan) {
+  const p = BY_CURIE.get(rel); let failures = 0, agentOnly = true;
+  const side = (required, given) => {
+    for (const r of required || []) {
+      if (upOf(iri(given)).has(r)) continue;
+      failures++;
+      const g = iri(given);
+      const agentCase = (UNDER_AGENT.has(r) && UNDER_MATERIAL.has(g)) || (UNDER_AGENT.has(g) && UNDER_MATERIAL.has(r));
+      if (!agentCase) agentOnly = false;
+    }
+  };
+  side(p.domain, gDom); side(p.range, gRan);
+  return failures === 0 ? 'pass' : agentOnly ? 'agent' : 'error';
+}
+function groups(gDom, gRan) {
+  const a = [], b = [], c = [];
+  for (const p of PROPS) {
+    if (!(p.domain || []).length && !(p.range || []).length) { c.push(p.curie); continue; }
+    const v = oracle(p.curie, gDom, gRan);
+    if (v === 'pass') a.push(p.curie); else if (v === 'agent') b.push(p.curie);
+  }
+  return { a, b, c };
+}
+
+// mulberry32
+const rngOf = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const pick = (r, xs) => xs[Math.floor(r() * xs.length)];
+const int = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+
+function vs10Triples(seed, n) {
+  const r = rngOf(seed), out = [];
+  for (let i = 0; i < n; i++) out.push([pick(r, PROPS).curie, pick(r, CLASSES), pick(r, CLASSES)]);
+  for (const p of NAMING_AGENT) for (const m of MATERIAL_CLASSES) { out.push([p, m, pick(r, CLASSES)]); out.push([p, pick(r, CLASSES), m]); }
+  return out;
+}
+
+// ---------- G4 ----------
+// prompt: { skeleton (sha256), batch, slots (the DATA lines, parsed), known (the KNOWN lines, parsed) }
+function g4(seed, prompt) {
+  const r = rngOf(seed);
+  const types = prompt.slots.filter((s) => s.kind === 'type'), dataKeys = prompt.slots.map((s) => s.key);
+  const knownKeys = new Map(prompt.known.map((k) => [k.key, k]));
+  const things = [], mappings = [], classOf = new Map(); // classOf: thing id or known key -> class
+  const ownThings = new Map(); // type key -> [ids]
+  const ice = () => r() < 0.15;
+  let n = 0;
+  const newThing = (evidence) => { const id = 't' + ++n; const cls = ice() ? pick(r, ICE_CLASSES) : pick(r, THING_CLASSES); things.push({ id, class: cls, label: 'a thing ' + id, evidence, rationale: 'Generated (G4, seed ' + seed + ').' }); classOf.set(id, cls); return id; };
+  const refClass = new Map(); // type key -> referentClass
+  for (const t of types) {
+    const ids = [];
+    if (knownKeys.has(t.key) && r() < 0.5) { refClass.set(t.key, knownKeys.get(t.key).class); classOf.set(t.key, knownKeys.get(t.key).class); ids.push(t.key); }
+    else ids.push(newThing([t.key]));
+    for (let k = int(r, 0, 2); k > 0; k--) { const own = prompt.slots.filter((s) => s.kind === 'attribute' && s.owner === t.key).map((s) => s.key); ids.push(newThing(own.length && r() < 0.7 ? [pick(r, own)] : [t.key])); }
+    ownThings.set(t.key, ids);
+    if (!refClass.has(t.key)) refClass.set(t.key, classOf.get(ids[0]));
+    mappings.push({ key: t.key, referent: ids[0], referentClass: refClass.get(t.key), recordClass: pick(r, ICE_CLASSES), rationale: 'Generated.' });
+  }
+  const anyThing = () => pick(r, [...things.map((x) => x.id), ...knownKeys.keys()]);
+  for (const s of prompt.slots) {
+    if (s.kind === 'attribute') {
+      const u = r(); let about;
+      if (u < 0.55 && ownThings.has(s.owner)) about = pick(r, ownThings.get(s.owner));
+      else if (u < 0.75 && (things.length || knownKeys.size)) about = anyThing();
+      else if (u < 0.9) about = 'record'; else about = null;
+      const role = about === 'record' || about === null ? null : pick(r, ['designates', 'describes', 'prescribes']);
+      mappings.push({ key: s.key, about, role, iceClass: r() < 0.9 ? pick(r, ICE_CLASSES) : null, rationale: 'Generated.' });
+    } else if (s.kind === 'reference' || s.kind === 'containment') {
+      const [o, t] = s.kind === 'reference' ? [s.owner, s.target] : [s.child, s.container];
+      const ok = refClass.has(o) && refClass.has(t) ? groups(refClass.get(o), refClass.get(t)) : null;
+      const pool = ok ? [...ok.a, ...ok.b, ...ok.c] : [];
+      // sdd:NoRelation is a containment's only (R-S7, R-S14); a reference whose classes are not both given takes a
+      // property of group (c), which R-S8 cannot fail
+      const free = pool.length ? pool : UNCHECKED;
+      mappings.push({ key: s.key, relation: s.kind === 'containment' && r() < 0.3 ? 'sdd:NoRelation' : pick(r, free), rationale: 'Generated.' });
+    } else if (s.kind !== 'type') throw new Error('G4: unknown slot kind ' + s.kind);
+  }
+  // mappings in DATA order (types were pushed first)
+  const order = new Map(dataKeys.map((k, i) => [k, i]));
+  mappings.sort((a, b) => order.get(a.key) - order.get(b.key));
+  const reply = { skeletonSha256: prompt.skeleton, batch: prompt.batch, things, mappings };
+  const clone = () => JSON.parse(JSON.stringify(reply));
+  const mutations = [];
+  const typeMaps = (o) => o.mappings.filter((m) => 'referent' in m), attrMaps = (o) => o.mappings.filter((m) => 'about' in m);
+  if (things.length >= 2) { const o = clone(); o.things[1].id = o.things[0].id; mutations.push(['a repeated id', o, 'E-CHK-THING-ID']); }
+  if (things.length) { const o = clone(); o.things[0].evidence.push('at:Not In This Batch/G4'); mutations.push(['evidence outside the batch', o, 'E-CHK-EVIDENCE']); }
+  if (types.length) { const o = clone(); typeMaps(o)[0].referent = 't999'; mutations.push(['an unknown referent', o, 'E-CHK-REFERENT']); }
+  if (types.length >= 2) { const o = clone(); const [m0, m1] = typeMaps(o); m1.referent = m0.referent; m1.referentClass = m0.referentClass; mutations.push(['a referent shared', o, 'E-CHK-REFERENT']); }
+  { const o = clone(); const m = typeMaps(o).find((x) => /^t\d+$/.test(x.referent)); if (m) { const other = THING_CLASSES.find((c) => c !== m.referentClass); m.referentClass = other; mutations.push(['a referent of another class', o, 'E-CHK-REFERENT-CLASS']); } }
+  if (attrMaps(reply).length) { const o = clone(); attrMaps(o)[0].about = 'x9'; mutations.push(['a bad about', o, 'E-CHK-ABOUT']); }
+  if (attrMaps(reply).length) { const o = clone(); const m = attrMaps(o)[0]; if (m.role === null) m.role = 'describes'; else m.role = null; mutations.push(['a role that does not fit', o, 'E-CHK-ROLE']); }
+  return { reply, mutations, rng: r, classOf, refClass };
+}
+
+// Decisions for an accept of the validated reply (reportSha: the sha256 of its CheckReport). mode 'valid' asks for
+// decisions that must succeed (every ICE thing confirmed, no merge or split); 'merge' for every ICE thing confirmed and
+// exactly one merge of two different things, not both referents (only E-ACC-RELATION or E-ACC-RANGE may then refuse);
+// 'drawn' for G4's ranges.
+function g4Decisions(r, prompt, reply, reportSha, mode) {
+  const valid = mode !== 'drawn';
+  const decisions = prompt.slots.map((s) => ({ key: s.key, decision: 'accept' }));
+  const ref = (id) => ({ report: reportSha, id });
+  const ids = reply.things.map((t) => t.id);
+  const ownerOf = new Map(prompt.slots.filter((s) => s.kind === 'attribute').map((s) => [s.key, s.owner]));
+  const refClass = new Map(reply.mappings.filter((m) => 'referent' in m).map((m) => [m.key, m.referentClass]));
+  const referentOf = new Map(reply.mappings.filter((m) => 'referent' in m).map((m) => [m.key, m.referent]));
+  const classOf = new Map(reply.things.map((t) => [t.id, t.class]));
+  for (const k of prompt.known) classOf.set(k.key, k.class);
+  const relations = {};
+  for (const m of reply.mappings.filter((x) => 'about' in x)) {
+    const owner = ownerOf.get(m.key);
+    if (m.about === null || m.about === 'record' || !refClass.has(owner) || referentOf.get(owner) === m.about || !classOf.has(m.about) || r() < 0.5) continue;
+    const g = groups(refClass.get(owner), classOf.get(m.about)); const pool = [...g.a, ...g.b, ...g.c];
+    if (pool.length) relations[m.key] = pick(r, pool);
+  }
+  const iceIds = reply.things.filter((t) => UNDER_ICE.has(iri(t.class))).map((t) => t.id);
+  const share = valid ? 1 : r();
+  const confirmations = iceIds.filter(() => r() < share).map(ref);
+  const merges = [], splits = [];
+  // most merges and splits are drawn valid (two different things, not both referents; a proper subset), the rest at random
+  const referents = new Set(reply.mappings.filter((m) => 'referent' in m).map((m) => m.referent));
+  // a reply thing no accepted mapping names is not a thing of the act (R-S39's construction writes only named things;
+  // M2-NOTES): the valid draws merge only named things
+  const named = ids.filter((id) => reply.mappings.some((m) => m.referent === id || m.about === id));
+  if ((!valid || mode === 'merge') && ids.length >= 2) for (let k = mode === 'merge' ? 1 : int(r, 0, 3); k > 0; k--) {
+    let a = pick(r, ids), b = pick(r, ids);
+    if (mode === 'merge' || r() < 0.7) { const pairs = []; for (const x of named) for (const y of named) if (x < y && !(referents.has(x) && referents.has(y))) pairs.push([x, y]); if (pairs.length) [a, b] = pick(r, pairs); else if (mode === 'merge') break; }
+    merges.push([ref(a), ref(b)]);
+  }
+  if (!valid && ids.length) for (let k = int(r, 0, 3); k > 0; k--) {
+    const t = pick(r, ids); const about = reply.mappings.filter((m) => m.about === t).map((m) => m.key);
+    splits.push({ thing: ref(t), attributes: about.length >= 2 && r() < 0.7 ? about.slice(0, int(r, 1, about.length - 1)) : about.length && r() < 0.7 ? about : [pick(r, prompt.slots).key] });
+  }
+  const d = { by: 'Aaron Damiano', decisions, nullEquivalents: {} };
+  if (Object.keys(relations).length) d.relations = relations;
+  if (confirmations.length) d.confirmations = confirmations;
+  if (merges.length) d.merges = merges;
+  if (splits.length) d.splits = splits;
+  return d;
+}
+
+module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
+
+if (require.main === module) {
+  const seed = +(process.argv[2] || 20261212);
+  const tr = vs10Triples(seed, 100000); const v = { pass: 0, agent: 0, error: 0 };
+  for (const [p, a, b] of tr) v[oracle(p, a, b)]++;
+  const g = groups('cco:ont00001180', 'cco:ont00001180');
+  console.log(JSON.stringify({ seed, triples: tr.length, verdicts: v, propertiesNamingAgent: NAMING_AGENT, materialClasses: MATERIAL_CLASSES.length, organizationPair: { a: g.a.length, b: g.b, c: g.c.length } }));
+}

@@ -1829,6 +1829,16 @@
       "label": "V-S10: properties naming Agent in domain or range",
       "stated": "cco:ont00001844, cco:ont00001866, cco:ont00001889, cco:ont00001922, cco:ont00001954, cco:ont00001978, cco:ont00001984, cco:ont00001993",
       "computed": "cco:ont00001844, cco:ont00001866, cco:ont00001889, cco:ont00001922, cco:ont00001954, cco:ont00001978, cco:ont00001984, cco:ont00001993"
+    },
+    {
+      "label": "V-S10: 109056 triples (seed 20261212; 100,000 drawn plus the 8 Agent properties with each of 566 material-entity classes on each side): this generator's R-S8 against the oracle",
+      "stated": null,
+      "computed": "agree (pass 41418, agent 4044, error 63594)"
+    },
+    {
+      "label": "G4 (seeds from 20261212): replies, mutations, accepts",
+      "stated": null,
+      "computed": "{\"replies\":480,\"mutations\":2569,\"accepts\":720,\"refused\":{\"drawn E-ACC-THING-ACT\":183,\"merge E-ACC-RELATION\":55,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":16,\"merge E-ACC-RANGE\":1},\"written\":460,\"reversed\":99}"
     }
   ]
 }
