@@ -178,7 +178,9 @@ export async function VS10(results, ctx) {
     finally { finish(P, c); log(`V-S10 run ${k} done`); }
   });
   const missing = [...agentCover].map(([p, s]) => [p, MATERIAL.filter((m) => !s.has(m)).length]).filter(([, n]) => n);
-  { const c = P.begin(`${TAG}/V-S10/coverage`); P.check(c, 'the sample includes every Agent property with every class under material entity on its Agent side', missing.length ? JSON.stringify(missing) : true); P.end(c); }
+  // the coverage is a property of the sample at the stated size (16 runs); below it (a reduced --scale) it is not judged
+  if (nRuns >= 16) { const c = P.begin(`${TAG}/V-S10/coverage`); P.check(c, 'the sample includes every Agent property with every class under material entity on its Agent side', missing.length ? JSON.stringify(missing) : true); P.end(c); }
+  else P.notChecked.push(`coverage of every Agent property with every material-entity class: judged only at the stated size (16 runs); this run has ${nRuns}`);
   P.extra.cli = { ...per, runs: nRuns, typesPerRun: K, referencesPerType: R, sampledTriples: per.cs4 };
   P.notes.push('The full domain (every permitted object property × every pair of permitted classes) is judged exhaustively by the oracle, by side statuses: R-S8 combines the two sides (a failure that is not an Agent case on either side is an error; else any Agent case is the warning), so agreement of the two oracle implementations on all 265 × 1,421 × 2 side statuses is agreement on all 535 million triples. The CLI cannot be run on every triple: it is judged on the seeded sample, every Agent property with every material-entity class on its Agent side included.');
   P.notes.push('R-S35 is judged on error triples in acts over the SDD written from the same sample, the references alone in their batch (C-S4 then raises W-CHK-RANGE-UNRESOLVED and checks no range, R-S8); R6 by editing that SDD\'s referent classes (and its things\' classes, as R-S35 keeps them equal) and rerunning on the same schema, so that only R6 decides each reference.');
