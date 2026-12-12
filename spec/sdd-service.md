@@ -719,6 +719,9 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/minimal/rerun-plan-recheck.jsonld` | 1.0 | `72e5c419289fb08a1421ce0ccca8b479adc9172a500722ac15ea52101ed9f3f6` | W-CS7-Δ6 |
 | `fixtures/witnesses/minimal/rerun-plan-removed.jsonld` | 1.0 | `d9d2a6ccc2e587c83fd84e225acc162d7f0e41bc9b2a9e94c44a4a82ddd40450` | W-CS7-Δ1 |
 | `fixtures/witnesses/minimal/rerun-plan.jsonld` | 1.0 | `4f645c05d0b5175569b443473417e8c1286446a1c313c0e67088fe741ed42454` | S-S6, W-CS7-N, W-JS3 |
+| `fixtures/witnesses/minimal/sdd-confirm-alice.jsonld` | 1.0 | `3b9a4573c5eb5a3cdb52b6429aed8e38b1504893ac9486d6db589546e1753ef8` | W-CS6-Δ55 |
+| `fixtures/witnesses/minimal/sdd-confirm-bob.jsonld` | 1.0 | `c180419ce6c4de5e4727dc2b973f4640a396ea714f8aba8bb78a9dc9b003c214` | W-CS6-Δ55, W-PRO8-Δ10 |
+| `fixtures/witnesses/minimal/sdd-confirm-other.jsonld` | 1.0 | `bcaa8ebba0469f3ee1a1c28568b37748fae80dda72d012898231a91db4ee3e8c` | W-CS6-Δ56, W-PRO8-Δ10 |
 | `fixtures/witnesses/minimal/sdd-j4.jsonld` | 1.0 | `1afaaa09861fad5c6f36acc61403227f17039dafa71878554da92588ca926491` | W-JS4 |
 | `fixtures/witnesses/minimal/sdd-merged-ice.jsonld` | 1.0 | `67cfddf5bbca1594a3bf3c41eece4047c59babc878c5e80a4ce1acfdcb8790e5` | W-CS6-Δ52 |
 | `fixtures/witnesses/minimal/sdd-merged-new.jsonld` | 1.0 | `d99dfd892f5dc99732fcbd1ff3a7ce68ddf6c669a2210768591cde6145fadc45` | W-CS6-Δ24, W-PRO8-Δ2 |

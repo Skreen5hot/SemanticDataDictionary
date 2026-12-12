@@ -13,6 +13,10 @@
 //                             the reply's R-S36/R-S37 mutations, each with the code it must raise, and decisions drawn
 //                             as G4 says (relations from the three groups, confirmations for 0–100 % of the things
 //                             classed as information content, 0–3 merges and 0–3 splits, valid and invalid).
+//                             Revised 2026-12-12 (registrar's review of M2): each confirmation is an entry
+//                             {thing, by, at} whose by and at are drawn apart from the act's, some malformed.
+//   confirmationsMalformed(d) R-S39's entry form, judged independently (E-USAGE expected when true).
+//   expectedConfirmation(d, id) R-S38's selected entry's {by, at} for the reply thing id, or null.
 //
 //   node review/proposals/prop-008/aids/props.cjs [seed]   prints V-S10's verdict counts and group sizes
 'use strict';
@@ -154,7 +158,17 @@ function g4Decisions(r, prompt, reply, reportSha, mode) {
   }
   const iceIds = reply.things.filter((t) => UNDER_ICE.has(iri(t.class))).map((t) => t.id);
   const share = valid ? 1 : r();
-  const confirmations = iceIds.filter(() => r() < share).map(ref);
+  // (revised 2026-12-12 on the registrar's review of M2) each entry {thing, by, at} with its by and at drawn apart from
+  // the act's (by 'Aaron Damiano', acceptance.at 2026-10-27T18:00:00Z): one or two entries per confirmed thing, times
+  // before, equal to and after the act's, some equal to each other; in drawn decisions some entries name things not
+  // classed as information content (no effect), and some decisions carry a malformed entry (E-USAGE)
+  const entry = (id) => ({ thing: ref(id), by: pick(r, NAMES), at: pick(r, TIMES) });
+  const confirmations = [];
+  for (const id of iceIds) if (r() < share) for (let k = int(r, 1, 2); k > 0; k--) confirmations.push(entry(id));
+  if (!valid) for (const id of ids.filter((x) => !iceIds.includes(x))) if (r() < 0.1) confirmations.push(entry(id));
+  for (let i = confirmations.length - 1; i > 0; i--) { const j = int(r, 0, i); [confirmations[i], confirmations[j]] = [confirmations[j], confirmations[i]]; }
+  let malformed = null;
+  if (!valid && r() < 0.12) { malformed = pick(r, MALFORMED); if (malformed !== 'not an array') confirmations.splice(int(r, 0, confirmations.length), 0, MALFORM[malformed](ref(pick(r, ids.length ? ids : ['t1'])))); }
   const merges = [], splits = [];
   // most merges and splits are drawn valid (two different things, not both referents; a proper subset), the rest at random
   const referents = new Set(reply.mappings.filter((m) => 'referent' in m).map((m) => m.referent));
@@ -173,12 +187,57 @@ function g4Decisions(r, prompt, reply, reportSha, mode) {
   const d = { by: 'Aaron Damiano', decisions, nullEquivalents: {} };
   if (Object.keys(relations).length) d.relations = relations;
   if (confirmations.length) d.confirmations = confirmations;
+  if (malformed === 'not an array') d.confirmations = { thing: ref(ids[0] || 't1'), by: 'Alice', at: '2026-10-27T17:00:00Z' };
   if (merges.length) d.merges = merges;
   if (splits.length) d.splits = splits;
   return d;
 }
+const NAMES = ['Aaron Damiano', 'Alice', 'Bob', 'Carol'];
+const TIMES = ['2025-12-31T23:59:59Z', '2026-10-27T17:00:00Z', '2026-10-27T18:00:00Z', '2026-11-02T09:30:00Z'];
+const MALFORM = {
+  'no by': (t) => ({ thing: t, at: '2026-10-27T17:00:00Z' }),
+  'no at': (t) => ({ thing: t, by: 'Alice' }),
+  'an empty by': (t) => ({ thing: t, by: '', at: '2026-10-27T17:00:00Z' }),
+  'a by not a string': (t) => ({ thing: t, by: 7, at: '2026-10-27T17:00:00Z' }),
+  'a time with a space': (t) => ({ thing: t, by: 'Alice', at: '2026-10-27 17:00:00' }),
+  'a time with an offset': (t) => ({ thing: t, by: 'Alice', at: '2026-10-27T17:00:00+00:00' }),
+  'a time with fractions': (t) => ({ thing: t, by: 'Alice', at: '2026-10-27T17:00:00.000Z' }),
+  'month 13': (t) => ({ thing: t, by: 'Alice', at: '2026-13-27T17:00:00Z' }),
+  'a bare reference': (t) => t,
+  'a fourth member': (t) => ({ thing: t, by: 'Alice', at: '2026-10-27T17:00:00Z', note: 'x' }),
+  'a thing not an object': (t) => ({ thing: t.id, by: 'Alice', at: '2026-10-27T17:00:00Z' }),
+  'a thing with both forms': (t) => ({ thing: Object.assign({ key: 'ot:X' }, t), by: 'Alice', at: '2026-10-27T17:00:00Z' }),
+  'null': () => null,
+};
+const MALFORMED = [...Object.keys(MALFORM), 'not an array'];
 
-module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
+// R-S39's entry form, judged here apart from gen.cjs: true when decisions' confirmations is present and is not an array
+// of entries {thing, by, at} (thing {key} or {report, id} with string members; by a non-empty string; at a UTC time
+// YYYY-MM-DDTHH:MM:SSZ with a month 01-12, a day 01-31, an hour 00-23 and minutes and seconds 00-59)
+function confirmationsMalformed(d) {
+  if (!('confirmations' in d)) return false;
+  if (!Array.isArray(d.confirmations)) return true;
+  const obj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+  const only = (x, ks) => Object.keys(x).length === ks.length && ks.every((k) => k in x);
+  const time = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)Z$/.exec(s); return !!m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 && +m[4] <= 23 && +m[5] <= 59 && +m[6] <= 59; };
+  return !d.confirmations.every((e) => obj(e) && only(e, ['thing', 'by', 'at']) && obj(e.thing)
+    && ((only(e.thing, ['key']) && typeof e.thing.key === 'string') || (only(e.thing, ['report', 'id']) && typeof e.thing.report === 'string' && typeof e.thing.id === 'string'))
+    && typeof e.by === 'string' && e.by !== '' && typeof e.at === 'string' && time(e.at));
+}
+
+// R-S38's selection for a reply thing written by an act of g4Decisions' decisions (all references {report, id} of one
+// report): the entries naming any thing of its merge component (itself, a thing merged into it, or, for a split's new
+// thing, its original, which carries the original's label and so the same id), the latest `at`, of equal `at` the last
+// in array order; {by, at} of that entry, or null
+function expectedConfirmation(d, id) {
+  const up = new Map(); const find = (x) => { while (up.has(x)) x = up.get(x); return x; };
+  for (const [a, b] of d.merges || []) { const x = find(a.id), y = find(b.id); if (x !== y) up.set(x, y); }
+  let best = null;
+  for (const e of d.confirmations || []) if (find(e.thing.id) === find(id) && (best === null || !(e.at < best.at))) best = e;
+  return best && { by: best.by, at: best.at };
+}
+
+module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
 
 if (require.main === module) {
   const seed = +(process.argv[2] || 20261212);

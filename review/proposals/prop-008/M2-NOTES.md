@@ -249,3 +249,108 @@ recompute (current and superseded), the term-list hash matches, all 487 governed
 resolves, every "Cited by" cell matches the rule` (it checks only files that exist, so it does not see the three
 pending SDD files); `node tools/witness-check.mjs` → `ok: 194 witness files, 3961 embedded digests; …; 23 prompts obey
 R-S11`.
+
+## 12. Generator run on the registrar's review of M2 (2026-12-12)
+
+Written by Claude (an agent, the SDD project's independent witness generator, at the direction of Aaron Damiano,
+registrar), on branch `prop-008` from `2a289cd`, from the specification text only (R-S23, R-S38, R-S39, C-S6's
+witnesses and determinism note, G4, V-S5, V-S9, §11 *Prop-008 M2 registrar review*, and §11 above); nothing under
+`src/`, `site/`, `harness/`, `tools/run-witnesses.mjs`, `tools/lib/` or `tools/oracle/` was read.
+
+**What changed in the generator.**
+- **Entries (`gen.cjs`).** C-S6 reads each `confirmations` entry as `{thing, by, at}` and, before anything else it does
+  (so before every refusal), refuses with E-USAGE (exit 2, nothing written) decisions whose `confirmations` is present
+  and is not an array of entries with exactly the members `thing`, `by` and `at`, `thing` of one of R-S39's two
+  reference forms, `by` a non-empty string and `at` matching the pattern `schemas/sdd-v4.schema.json` gives
+  `confirmation.at` (read from the schema). A thing written with this act's acceptance and classed as information
+  content records the `by` and `at` of the entry R-S38 selects: of the entries naming it (its own reference, a thing
+  merged into it in this act, or, for a split's new thing, the original), the latest `at` compared as strings, of equal
+  `at` the last in array order. The act's `by` and `acceptance.at` are never used for it.
+- **Restated decisions.** W-CS6-Δ23, Δ28, Δ30 (and Δ31–Δ33, which are "as W-CS6-Δ30"), Δ44, Δ52, Δ53 and rule T's
+  confirmations (`full/sdd.jsonld`'s and W-CS6-Δ16's) are given as `C(ref)` = `{"thing": ref, "by": "Aaron Damiano",
+  "at": "2026-10-27T18:00:00Z"}`. **Every file issued before stays byte-identical:** after the run `git status` lists
+  no changed file under `fixtures/` (only the three new ones), and two runs give the same files, log and manifest.
+- **G4 (`props.cjs`).** Decisions now draw one or two entries per confirmed thing, `by` from four names and `at` from four
+  times (before, equal to and after the act's 18:00, some equal to each other), shuffled; in drawn decisions some
+  entries name things not classed as information content (no effect) and about one decision in eight carries a
+  malformed entry (13 kinds: no `by`, no `at`, an empty or non-string `by`, a time with a space, an offset, fractions or
+  month 13, a bare reference (M1's shape), a fourth member, a `thing` that is a string or has both forms, `null`) or a
+  `confirmations` that is not an array. `props.cjs` judges the entry form itself (`confirmationsMalformed`) and selects
+  the expected entry itself (`expectedConfirmation`: the thing's merge component, latest `at`, last of equal `at`).
+  The runner asserts E-USAGE exactly when the oracle finds an entry malformed, and, for every SDD written, that each
+  thing classed as information content records exactly the oracle's `{by, at}` and every other thing `null`. The old
+  check `confirmation.at === acceptance.at` is gone.
+- **Stale assertions (D-1 to D-3).** W-CS6-Δ10 is asserted as restated at `4b40b17`, on W-JS1 step 6's inputs
+  (`minimal/check-report.jsonld`, `minimal/proposal-pasted.txt`; `previousSddSha256` null) with Organization and Cost
+  Center accepted and `--previous` `minimal/sdd.jsonld` with `termListSha256` 64 zeros: exit 0; `mappings` exactly
+  `ot:Organization` and `at:Organization/Cost Center`, each with this report's provenance and this act's acceptance;
+  `things` exactly `ot:Organization` (this report's provenance), Cost Center `about` it; `open`
+  `["at:Organization/Name"]`; `retired` and `retiredThings` empty: nothing carried. It is recorded as a figure (stated =
+  computed). W-CS6-Δ36 is asserted with `full/proposal-status-v5.txt`, as it now names it: `full/proposal-status.txt`'s
+  reply with the v5 skeleton's sha256 and nothing else different, and the one `full/check-report-status-v5.jsonld`
+  checked. The two W-CS6-Δ10 refusals and the two differing figures (Δ10, Δ36) are gone from `gen-manifest.json`;
+  the comments naming D-1 to D-3 now cite the restatement. **D-1, D-2 and D-3 are resolved** (spec `4b40b17`; this run).
+
+**Files issued** (`minimal/`, Ver `1.0`, registry rows added; "Cited by" from `registry-check --write`):
+
+| File | sha256 | Bytes | Witness |
+|---|---|---|---|
+| `sdd-confirm-alice.jsonld` | `3b9a4573c5eb5a3cdb52b6429aed8e38b1504893ac9486d6db589546e1753ef8` | 3,761 | W-CS6-Δ55 act 1 |
+| `sdd-confirm-bob.jsonld` | `c180419ce6c4de5e4727dc2b973f4640a396ea714f8aba8bb78a9dc9b003c214` | 5,739 | W-CS6-Δ55 act 2, W-PRO8-Δ10 |
+| `sdd-confirm-other.jsonld` | `bcaa8ebba0469f3ee1a1c28568b37748fae80dda72d012898231a91db4ee3e8c` | 5,733 | W-CS6-Δ56, W-PRO8-Δ10 |
+
+**Asserted, as the witness text states.** W-CS6-Δ55 act 1 (decisions by "Alice", Organization and Name `accept`,
+Alice's entry for t2 at 17:00): `things` exactly `ot:Organization`, accepted by Alice, `confirmation` null; `mappings`
+Organization and Name, both by Alice; `open` `["at:Organization/Cost Center"]`; the entry has no effect (17:00 appears
+nowhere in the file); the report's `previousSddSha256` is null. Act 2 (`--previous` act 1's SDD, decisions by "Bob",
+Cost Center `accept`, the same entry): `th:at:Organization/Cost Center` classed `cco:ont00000965` with `confirmation`
+`{"by": "Alice", "at": "2026-10-27T17:00:00Z"}` and `acceptance` `{"decision": "accepted", "by": "Bob", "at":
+"2026-10-27T18:00:00Z"}`; Cost Center's mapping by Bob, about that thing; the thing `ot:Organization` and the mappings of
+Organization and Name byte-identical to act 1's, by Alice; `open`, `retired` and `retiredThings` empty. W-CS6-Δ56: the
+file equals, byte for byte, `minimal/sdd-thing-ice.jsonld` with every `acceptance.by` (mappings and things) "Bob" and
+the thing's `confirmation` Alice's. W-CS6-Δ57 (no `by`) and Δ58 (`at` `2026-10-27 18:00:00`): E-USAGE, key null,
+recorded in the manifest's `refused`. Also asserted (no file, not recorded): E-USAGE for a bare reference, a fourth
+member, an empty `by`, a `+00:00` time, a `thing` that is a string and a `confirmations` that is an object; E-USAGE
+rather than E-ACC-UNVALIDATED when the report is not validated; the latest `at` wins though named first; of equal `at`
+the last entry; one person's entry keeps its own time (17:00 with the act at 18:00); a confirmation time after the act's
+is written as given; an entry for t1 (not information content) has no effect, and the SDD is then
+`minimal/sdd-thing-ice.jsonld` byte for byte.
+
+**Counts.** `node review/proposals/prop-008/aids/gen.cjs .` → **227 files written** (224 + the 3 new; no other file's
+bytes change), 82 retained under `superseded/v8/` (unchanged), **39 refusals** (W-CS6-Δ10's two removed, W-CS6-Δ57 and
+Δ58 added), **13 figures, none differing from the text** (was 14 with 2 differing). G4 (seeds from 20261212): 480
+replies, 2,569 mutations, 720 accepts → 454 SDDs; refused: drawn E-USAGE 29, E-ACC-THING-ACT 162, E-ACC-UNCONFIRMED 7,
+E-ACC-RELATION 5; one merge E-ACC-RELATION 62, E-ACC-RANGE 1; 95 merges reversed give the same bytes; **305 confirmations
+written, each the oracle's selected entry, 280 of them with a `by` or `at` other than the act's.** (The figures differ from
+§4's because the decisions draw more numbers.)
+
+**Validation.** `python review/proposals/prop-008/aids/validate.py` → `ok`: every artifact written is valid against
+its schema — check-report-v4 35, inventory-v2 31, prompt-set-v3 2, proposal-v3 33 (and the 2 fenced pastes, not one JSON
+value), rerun-plan-v2 19, **sdd-v4 40** (was 37: the three new files), skeleton-v3 11 — and **40 of 40** SDD v4 files are
+as expected against `shapes/sdd-v4.shacl.ttl`: 39 conform, and `minimal/sdd-recheck-previous.jsonld` does not, as
+W-CS7-Δ6 intends.
+
+**Readings taken (narrowest; recorded, not changed in the text).**
+1. **A reference's form is its members.** An entry's `thing` is of a reference form when it has exactly `key` (a
+   string) or exactly `report` and `id` (strings). Whether it names a thing (a 64-hex `report` of a supplied report, an
+   `id` of its reply) is judged after, by R-S38/R-S39: E-ACC-THING-ACT or no effect, not E-USAGE. No witness depends on it.
+2. **"Before any other refusal of C-S6"** is taken as first of all: the entry check precedes even C-S6's other usage
+   errors (`--known` without `--previous`, a previous SDD of another version), which give the same code, E-USAGE.
+3. **`"confirmations": null`** is not an array: E-USAGE. An absent `confirmations` is no entries.
+4. **A split's new thing** is covered by the entries that name its original, including those naming a thing merged
+   into the original earlier in the act (R-S39: a reference to a thing a merge took away names the survivor). No
+   witness depends on it; G4's oracle reads it the same way.
+5. **V-S5's sequences** ("a confirmation in an act before the one that accepts its thing and again in that act") are
+   the product's property test; the generator's G4 runs single acts, and the sequence is pinned here by W-CS6-Δ55.
+   W-PRO8-Δ10 (the operator page's scene) is not driven by the generator; its expected SDDs are the files above except
+   `at`, as SDD-operator states.
+
+Nothing in the specification could not be followed.
+
+**Checks** (after the registry rows): `node tools/registry-check.mjs --write`, then `node tools/registry-check.mjs` →
+`ok: 492 registry rows recompute (current and superseded), the term-list hash matches, all 490 governed files are listed,
+every cited prefix resolves, every "Cited by" cell matches the rule`; `node tools/citations.mjs` → `ok: 223
+cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`; `node
+tools/witness-check.mjs` → `ok: 197 witness files, 4017 embedded digests; all name current governed files (or, for NSC
+contractSha256, recompute) and agree with each other; 23 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
+before).

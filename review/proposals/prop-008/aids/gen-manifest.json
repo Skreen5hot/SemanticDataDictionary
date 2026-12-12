@@ -761,6 +761,21 @@
       "bytes": 5791
     },
     {
+      "file": "fixtures/witnesses/minimal/sdd-confirm-alice.jsonld",
+      "sha256": "3b9a4573c5eb5a3cdb52b6429aed8e38b1504893ac9486d6db589546e1753ef8",
+      "bytes": 3761
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-confirm-bob.jsonld",
+      "sha256": "c180419ce6c4de5e4727dc2b973f4640a396ea714f8aba8bb78a9dc9b003c214",
+      "bytes": 5739
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-confirm-other.jsonld",
+      "sha256": "bcaa8ebba0469f3ee1a1c28568b37748fae80dda72d012898231a91db4ee3e8c",
+      "bytes": 5733
+    },
+    {
       "file": "fixtures/witnesses/minimal/sdd-merged-new.jsonld",
       "sha256": "d99dfd892f5dc99732fcbd1ff3a7ce68ddf6c669a2210768591cde6145fadc45",
       "bytes": 4859
@@ -1535,18 +1550,6 @@
   ],
   "refused": [
     {
-      "witness": "W-CS6-Δ10 as stated (v1.0)",
-      "code": "E-ACC-MISMATCH",
-      "key": null,
-      "message": "The report was checked against the things of another previous SDD."
-    },
-    {
-      "witness": "W-CS6-Δ10 with --known (v1.0)",
-      "code": "E-ACC-ABOUT",
-      "key": "at:Organization/Cost Center",
-      "message": "An attribute is about a thing this dictionary would not hold."
-    },
-    {
       "witness": "W-CS6-Δ16",
       "code": "E-ACC-RANGE",
       "key": "ct:ot:Hard Drive",
@@ -1569,6 +1572,18 @@
       "code": "E-ACC-UNCONFIRMED",
       "key": "th:at:Organization/Cost Center",
       "message": "A thing classed as information content needs the person's confirmation that its evidence and rationale were assessed."
+    },
+    {
+      "witness": "W-CS6-Δ57",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations entry 1 is not an object with exactly the members thing, by and at"
+    },
+    {
+      "witness": "W-CS6-Δ58",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations entry 1: at is not of the form YYYY-MM-DDTHH:MM:SSZ"
     },
     {
       "witness": "W-CS6-Δ26",
@@ -1801,14 +1816,9 @@
       "computed": "1291,130,265"
     },
     {
-      "label": "W-CS6-Δ10: stated exit 0, mappings [Cost Center], open [Name, ot:Organization]",
-      "stated": "exit 0",
-      "computed": "E-ACC-MISMATCH (as stated); E-ACC-ABOUT at:Organization/Cost Center (with --known)"
-    },
-    {
-      "label": "W-CS6-Δ36: full/proposal-status.txt checked against full/prompt-status-v5.txt",
-      "stated": "validated (implied)",
-      "computed": "E-CHK-SKELETON"
+      "label": "W-CS6-Δ10 (v1.0, on W-JS1 step 6 inputs): exit; mappings; things; open",
+      "stated": "exit 0; ot:Organization, at:Organization/Cost Center; ot:Organization; at:Organization/Name",
+      "computed": "exit 0; ot:Organization, at:Organization/Cost Center; ot:Organization; at:Organization/Name"
     },
     {
       "label": "W-PRO8-Δ4: group (a) admitted by domain and range (Organization to Organization)",
@@ -1838,7 +1848,7 @@
     {
       "label": "G4 (seeds from 20261212): replies, mutations, accepts",
       "stated": null,
-      "computed": "{\"replies\":480,\"mutations\":2569,\"accepts\":720,\"refused\":{\"drawn E-ACC-THING-ACT\":183,\"merge E-ACC-RELATION\":55,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":16,\"merge E-ACC-RANGE\":1},\"written\":460,\"reversed\":99}"
+      "computed": "{\"replies\":480,\"mutations\":2569,\"accepts\":720,\"refused\":{\"merge E-ACC-RELATION\":62,\"drawn E-ACC-THING-ACT\":162,\"drawn E-USAGE\":29,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":7,\"merge E-ACC-RANGE\":1},\"written\":454,\"reversed\":95,\"confirmed\":305,\"confirmedApart\":280}"
     }
   ]
 }
