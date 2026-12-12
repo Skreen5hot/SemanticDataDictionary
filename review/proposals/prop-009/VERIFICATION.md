@@ -2,7 +2,74 @@
 
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar and product owner).
 **For:** the registrar's review before merging `prop-009` and deciding on v2.0.0.
-**Branch:** `prop-009` at `9ca9473` plus this record. Nothing is merged to `main`.
+**Branch:** `prop-009`. First returned at `2caa3fa` (2026-12-11); revised on the registrar's review and returned again
+(2026-12-12, the section below). Nothing is merged to `main`.
+
+## Revision after the registrar's review (2026-12-12)
+
+The registrar's review asked for two fixes before merging. Both are made and verified on the page with SHA-256
+`0234de8186332362217ad0b194f08b05b477d8ef66fe1854c96ab80bedbbc311` (1,886,649 bytes).
+
+**1. A save could discard an explicit acceptance.** The registrar's sequence on the public fixtures:
+- Reconsider `ot:Person`.
+- Accept the reconsidered `at:Person/Manager` on one validated reply, then `ot:Person` on a second.
+- The page showed Manager accepted, but the saved SDD put it in `open`.
+
+It is broader than the case first reported here (an undecided relation). One reply is enough, if the relation is
+accepted before the type at a different time. The cause: the page applies decisions one C-S6 act per (reply, name,
+time), each act carrying the last, and the carry judged the relation against the type as it was before the type's own
+act.
+
+- **Fix:** type decisions are applied first. Then the SDD built is compared with the decisions held, and any
+  difference refuses the save. Nothing is written and the session is kept, with the text `This save would not record
+  your decisions as made, on {key}. …` (CV-O3, revised).
+- **Spec:** CV-O3 states the guarantee; new scenes W-PRO1-Δ14 (the registrar's sequence) and Δ15 (one reply, the
+  relation accepted first, by another name); V-O1 draws decisions on several replies in either order. CV-O2 now says
+  which reply an already-decided item shows, and that a repeated Accept keeps its first time (the page already did;
+  the judge asked for it to be written).
+- **Generator:** issued the six fixtures (`full/prompt-person.txt`, the two replies and their reports,
+  `full/sdd-person-two-replies.jsonld`). It found that my description of the witness was wrong: accepting Person
+  alone, in a CLI act, is refused by R-S35. The scene's note now says how the witness was made.
+- **Judge (independent, from the spec text):** H-O1 40/40 with the two new scenes. V-O1, V-O2 and V-O3 each 300/300
+  (seed `rc3-review-vo-9939dfa`), with every save checked against the judge's own model of the decisions held:
+  - 30 carried sessions with decisions on two or more replies;
+  - 58 such saves, and 2 refusals that the model predicted;
+  - your exact case saved 4 times;
+  - 2,798 accepted mappings checked against their own reply.
+- **Against the page you reviewed** (`2caa3fa`, rebuilt in a scratch copy): W-PRO1-Δ14 and Δ15 fail, and V-O1 fails at
+  session 10 with Manager in `open`. The new checks catch the defect.
+- **Builder:** four regression tests: the registrar's sequence, the reverse order, one reply with two names, and the
+  issued witness.
+- **A planted fault:** applying types last again, with the new comparison kept. Every one of those cases then refuses
+  the save with the new text; none writes a wrong SDD.
+
+**2. The CheckReport schema refused NSC keys.** `schemas/check-report-v3.schema.json` now admits keys of either format
+for E-CHK-CATEGORY, E-CHK-RANGE, W-CHK-GENERIC, W-CHK-ICE-REFERENT and W-CHK-RANGE-UNRESOLVED, as its other keyed
+entries did. It is corrected in place as a repair of the v0.8 contract (service spec v0.8.1 status line, OS-1,
+registry row).
+- **Root cause:** the script that derived the v0.8 schemas (`prop-007/aids/schemas-v8.cjs`) widened only the shared
+  key definition, not the five per-code patterns.
+- **Coverage:** `src/test/schemas.mjs` builds NSC reports with each code, including W-CHK-GENERIC on `ent:#`. Against
+  the old schema all six fail; against the corrected one all pass. The Jira cases still pass.
+
+**3. The hands-on guide** now has you type your name before any Reconsider, so each exported act carries it, and a
+check 6 for the two-reply case. Its page hash is the one above.
+
+**4. Not done: the registrar's interactive walkthrough.** The desktop state capture failed twice
+(`unknown or expired node_repl continuation`). The API checks do not replace it; it remains open.
+
+### Results on the revised tree
+
+| Check | Result |
+|---|---|
+| `node tools/run-witnesses.mjs` | 283 pass, 0 fail |
+| `node harness/h-o1.mjs` | 40/40 (the judge's run on this page) |
+| `node harness/h-o2.mjs`, `h-o3.mjs` | 3/3, 10/10 |
+| V-O1–V-O3, n = 300 | 300/300 each; verdict pass, 0 violations |
+| Builder: `witnesses`, `schemas`, `project-mode`, `site` | 146/146, PASS, 38/38, 53/53 |
+| `registry-check`, `citations`, `oracle-check`, `vendor-check`, `witness-check`, `build-term-list --check` | all ok (319 registry rows, 147 citations, 119 witness files) |
+
+The results below are the first return's, at `2caa3fa`.
 
 ## Who did what
 
@@ -66,14 +133,9 @@ H-O3 compares each of them with what a real rc.2 page, built from the tag, shows
 
 ## For the registrar's review
 
-1. **The fold.** When a save applies decisions grouped by reply, name and time, the R-S17 carry rule can move a
-   reconsidered relation that was never decided into `open` at an intermediate step. The saved SDD is never invalid,
-   because R-S35 is checked on the whole SDD first, but the move is not an act of the person's. We suggest a later fix:
-   check that the saved SDD equals the intended one, and refuse otherwise. (Builder)
-2. **The check-report schema for v2.0** (`schemas/check-report-v3.schema.json`) admits only Jira keys for five codes,
-   so a report on contract input carrying one of them fails the published schema. The product does not validate
-   against it at run time. Fix it in rc.3, or list it as a known limitation? (Found by the prop-008 specification
-   work)
+1. **The fold.** *Fixed at the registrar's review (above).* As first reported it was described wrongly: the effect
+   was on an accepted relation, as the registrar found, not on an undecided one.
+2. **The check-report schema for v2.0.** *Fixed in rc.3 at the registrar's ruling (above).*
 3. **The generator lists `open` in skeleton order;** R-S17 and the product sort it. No issued witness depends on the
    difference. This predates prop-009.
 4. **The partner did not test rc.3.** Its pilot and save-and-reopen check were on rc.2. rc.3's person check is the

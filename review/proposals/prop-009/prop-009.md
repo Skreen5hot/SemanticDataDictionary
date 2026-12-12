@@ -6,7 +6,7 @@
 | **For** | The registrar: the record of the direction, and the design the rc.3 build follows |
 | **Answers** | The save-and-reopen check of 2026-12-11 ([`PILOT-RESULT.md`](../../../project/PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)) |
 | **Baseline read** | SDD `main` at `ebad494`: service spec v0.8, operator spec v0.9, release candidate v2.0.0-rc.2 (`src/` and `site/` identical to the tag), work format `sdd-work/2` |
-| **Status** | **Built and returned for review**, 2026-12-11: rc.3 is built on this branch and verified ([`VERIFICATION.md`](VERIFICATION.md)); it waits for the registrar's review and hands-on check before merging. **Draft 2**, 2026-12-11. The registrar reviewed Draft 1 and directed **option B**: P1 and P2 for v2.0.0-rc.3, with the rulings in §2. This draft records them and the gap reproduction (§1.2), and states the design the build follows (§3, §4). Final release approval stays held until the correction workflow passes review. P3 is assessed separately (§6) |
+| **Status** | **Revised on the registrar's review and returned again**, 2026-12-12: the review found a save that discarded an explicit acceptance and a CheckReport schema that refused NSC keys; both are fixed and verified (§4.2, [`VERIFICATION.md`](VERIFICATION.md)). Earlier: **built and returned for review**, 2026-12-11: rc.3 is built on this branch and verified ([`VERIFICATION.md`](VERIFICATION.md)); it waits for the registrar's review and hands-on check before merging. **Draft 2**, 2026-12-11. The registrar reviewed Draft 1 and directed **option B**: P1 and P2 for v2.0.0-rc.3, with the rulings in §2. This draft records them and the gap reproduction (§1.2), and states the design the build follows (§3, §4). Final release approval stays held until the correction workflow passes review. P3 is assessed separately (§6) |
 
 ## 0. In one paragraph
 
@@ -130,6 +130,13 @@ V-S5 (the C-S6 properties) gains: every SDD C-S6 writes passes R-S35, and every 
   act with its name and time. Project mode's export gains the acts too.
 - After a save in which a carried acceptance was withdrawn, the page says `The SDD does not record withdrawals. Keep
   the review details: Export review details.` In project mode they are kept in the project.
+- *(Registrar's review, 2026-12-12.)* **The saved SDD records the decisions held.** The page applies each decision with
+  its own reply, name and time, one C-S6 act per group. A step's carry judged a relation accepted earlier against
+  the types as they stood in the previous step's SDD, so a relation accepted before a later decision on a type it
+  connects was moved to `open`, though the page showed it accepted. Type decisions are now applied first. The SDD
+  built is then compared with the decisions held, and any difference refuses the save, with nothing written and the
+  session unchanged: `This save would not record your decisions as made, on {key}. Nothing was saved, and your
+  decisions are kept.` Scenes W-PRO1-Δ14 and Δ15; V-O1 extended.
 
 ### 4.3 Work format and replay
 

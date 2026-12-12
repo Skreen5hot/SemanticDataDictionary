@@ -31,6 +31,14 @@
 // W-CS6-Δ18 to Δ20 (decisions over a previous SDD: a type decided again with its containments rejected, a carried
 // mapping rejected, one accepted again by another person). Every earlier file is unchanged; --v7 and --v1 output is
 // unchanged (R-S35 and the new witnesses run in v0.8 mode only).
+// SDD-operator v0.10 revised (registrar's rc.3 review, 2026-12-12; CV-O3, "The SDD records the decisions held"): the
+// witnesses of W-PRO1-Δ14 and Δ15, issued from the scene text. C-S3 with the four keys Reconsider ot:Person brings
+// (CV-O2) over the full fixture; two validated replies to it, a and b, each with Person a process and Manager precedes
+// (R-S8 within one reply checks Manager against the reply's own Person, so reply a validates where Person's carried
+// class would not), told apart only by the two changed mappings' rationales; and the SDD of two C-S6 acts: ot:Person
+// accepted on reply b by "Aaron Damiano" over full/sdd.jsonld, then at:Person/Manager accepted on reply a by "Dana" over
+// that SDD. The first act also rejects at:Person/Manager: accepting ot:Person alone is refused by R-S35 (the carried
+// Manager, is supervised by, needs a Person), and the generator asserts that refusal. Every earlier file is unchanged.
 //
 // prop-005 reference generator (spec v0.7, SDD v1.2): prop-003's generator, unchanged except (a) the R-S17 v0.7 carry
 // rule, written here again from the spec text (prop-005 section 2.1, R1-R4 and R6) without reference to src/core/carry.mjs,
@@ -1048,6 +1056,60 @@ if (V8) {
     const n = d.mappings.find((m) => m.key === 'at:Organization/Name');
     if (d.open.length || d.mappings.length !== 3 || n.acceptance.by !== 'Dana' || n.acceptance.at !== AT || n.provenance.checkReportSha256 !== h(r20) || n.rationale !== 'Reconsidered witness mapping.') throw new Error('W-CS6-Δ20: ' + sdd20);
     for (const m of d.mappings) if (m.key !== 'at:Organization/Name' && ser(m) !== ser(was[m.key])) throw new Error('W-CS6-Δ20: not byte-identical: ' + m.key); }
+}
+
+// ===== SDD-operator v0.10 revised (rc.3 review): the decisions held (W-PRO1-Δ14, W-PRO1-Δ15) =====
+if (V8) {
+  const PROCESS = 'bfo:BFO_0000015', PRECEDES = 'bfo:BFO_0000063', PERSON = 'cco:ont00001262';
+  const OCCURRENT = 'http://purl.obolibrary.org/obo/BFO_0000003';
+  if (!permittedAs(PRECEDES, 'object_property') || JSON.stringify(byCurie[PRECEDES].domain) !== JSON.stringify([OCCURRENT]) || JSON.stringify(byCurie[PRECEDES].range) !== JSON.stringify([OCCURRENT]) || !descends(PROCESS, OCCURRENT) || descends(PERSON, OCCURRENT)) throw new Error('W-PRO1-Δ14: the term list does not give the case');
+  const validMaps = JSON.parse(vP).mappings; // full/proposal-valid.txt
+  const vm = (k) => validMaps.find((m) => m.key === k);
+  const validated = (s, label) => { if (JSON.parse(s).status !== 'validated') throw new Error(label + ': ' + s); return s; };
+  const prevFull = JSON.parse(sddFull), was = Object.fromEntries(prevFull.mappings.map((m) => [m.key, m]));
+  if (was['ot:Person'].referentClass !== PERSON) throw new Error('W-PRO1-Δ14: Person\'s carried class');
+
+  // The prompt: the four keys Reconsider ot:Person brings (CV-O2), as full/prompt-server-ct.txt for W-PRO1-Δ13.
+  const kP = ['at:Hardware/Owner', 'at:Person/Department', 'at:Person/Manager', 'ot:Person'];
+  { const items = slotItems(finv); const conn = Object.keys(items).filter((k) => items[k].ends && items[k].ends.includes('ot:Person')).concat('ot:Person').sort();
+    if (conn.join() !== kP.join()) throw new Error('W-PRO1-Δ14: Reconsider ot:Person brings ' + conn); }
+  const psP = promptSet(fsk, fskS, finv, 200000, kP);
+  if (psP.prompts.length !== 1) throw new Error('W-PRO1-Δ14: prompt set');
+  const prP = write(W + 'full/prompt-person.txt', psP.prompts[0]);
+  if (promptSlots(prP).map((s) => s.key).sort().join() !== kP.join()) throw new Error('W-PRO1-Δ14: prompt slots');
+
+  // Replies a and b: proposal-valid's mappings for those keys, Person a process and Manager precedes.
+  const reply = (r) => promptSlots(prP).map((s) => (s.key === 'ot:Person' ? Object.assign({}, vm(s.key), { referentClass: PROCESS, rationale: `Reply ${r}: Person read as a process.` })
+    : s.key === 'at:Person/Manager' ? Object.assign({}, vm(s.key), { relation: PRECEDES, rationale: `Reply ${r}: a person precedes their manager.` }) : vm(s.key)));
+  const pA = write(W + 'full/proposal-person-a.txt', paste({ skeletonSha256: h(fskS), batch: '1/1', mappings: reply('a') }, false));
+  const rA = write(W + 'full/check-report-person-a.jsonld', validated(reportOf(fskS, prP, pA, check(prP, pA)), 'W-PRO1-Δ14 reply a'));
+  const pB = write(W + 'full/proposal-person-b.txt', paste({ skeletonSha256: h(fskS), batch: '1/1', mappings: reply('b') }, false));
+  const rB = write(W + 'full/check-report-person-b.jsonld', validated(reportOf(fskS, prP, pB, check(prP, pB)), 'W-PRO1-Δ14 reply b'));
+  if (h(pA) === h(pB) || h(rA) === h(rB)) throw new Error('W-PRO1-Δ14: replies a and b are not distinct');
+  { const ea = extract(pA).mappings, eb = extract(pB).mappings; // the same classes, other rationales
+    if (JSON.stringify(ea.map(({ rationale, ...x }) => x)) !== JSON.stringify(eb.map(({ rationale, ...x }) => x))) throw new Error('W-PRO1-Δ14: a and b differ outside the rationales'); }
+  // Within one reply R-S8 checks Manager against the reply's own Person: with Person's carried class, precedes fails.
+  { const asCarried = paste({ skeletonSha256: h(fskS), batch: '1/1', mappings: reply('a').map((m) => (m.key === 'ot:Person' ? vm('ot:Person') : m)) }, false);
+    const r = check(prP, asCarried);
+    if (r.errors.length !== 1 || r.errors[0].code !== 'E-CHK-RANGE' || r.errors[0].key !== 'at:Person/Manager') throw new Error('W-PRO1-Δ14: precedes against cco:ont00001262 ' + JSON.stringify(r.errors)); }
+
+  // The SDD: C-S6 accepting ot:Person on reply b by Aaron Damiano over full/sdd.jsonld, then at:Person/Manager on reply a
+  // by Dana over that SDD. Accepting ot:Person alone leaves Manager (is supervised by) carried, which R-S35 refuses; the
+  // first act therefore rejects Manager, which the second act decides.
+  const onB = [{ reportS: rB, paste: pB, promptText: prP }], onA = [{ reportS: rA, paste: pA, promptText: prP }];
+  { const r = refusalOf(() => accept(fsk, fskS, finv, finvS, fB, DEC(['ot:Person']), onB, sddFull), 'W-PRO1-Δ14 act 1 alone');
+    if (r.code !== 'E-ACC-RANGE' || r.key !== 'at:Person/Manager' || r.failures.map((f) => f.key).join() !== 'at:Person/Manager') throw new Error('W-PRO1-Δ14 act 1 alone: ' + JSON.stringify({ code: r.code, key: r.key, failures: r.failures })); }
+  const act1 = accept(fsk, fskS, finv, finvS, fB, DEC(['at:Person/Manager', 'ot:Person'], ['at:Person/Manager']), onB, sddFull);
+  if (JSON.stringify(JSON.parse(act1).open) !== JSON.stringify(['at:Person/Manager'])) throw new Error('W-PRO1-Δ14 act 1: ' + act1.slice(0, 400));
+  const sddP = write(W + 'full/sdd-person-two-replies.jsonld', accept(fsk, fskS, finv, finvS, fB, { by: 'Dana', decisions: [{ key: 'at:Person/Manager', decision: 'accept' }], nullEquivalents: {} }, onA, act1));
+  { const d = JSON.parse(sddP);
+    const mg = d.mappings.find((m) => m.key === 'at:Person/Manager'), ps = d.mappings.find((m) => m.key === 'ot:Person');
+    const provOf = (rep, p) => JSON.stringify({ round: 1, batch: '1/1', promptSha256: h(prP), proposalSha256: h(p), checkReportSha256: h(rep) });
+    if (d.open.length || d.retired.length || d.mappings.length !== prevFull.mappings.length) throw new Error('W-PRO1-Δ14: ' + sddP.slice(0, 400));
+    if (!mg || mg.relation !== PRECEDES || mg.acceptance.by !== 'Dana' || JSON.stringify(mg.provenance) !== provOf(rA, pA) || mg.rationale !== 'Reply a: a person precedes their manager.') throw new Error('W-PRO1-Δ14 Manager: ' + JSON.stringify(mg));
+    if (!ps || ps.referentClass !== PROCESS || ps.acceptance.by !== 'Aaron Damiano' || JSON.stringify(ps.provenance) !== provOf(rB, pB) || ps.rationale !== 'Reply b: Person read as a process.') throw new Error('W-PRO1-Δ14 Person: ' + JSON.stringify(ps));
+    for (const m of d.mappings) if (m.key !== 'ot:Person' && m.key !== 'at:Person/Manager' && ser(m) !== ser(was[m.key])) throw new Error('W-PRO1-Δ14: not byte-identical: ' + m.key);
+    if (rs35(finv, d.mappings).length) throw new Error('W-PRO1-Δ14: R-S35'); }
 }
 
 for (const [r, hh, n] of written) console.log(r.replace(W, '').padEnd(46), hh.slice(0, 8), n);

@@ -5,7 +5,8 @@
 //   node harness/h-o1.mjs                      serve dist/ on 127.0.0.1 (as Pages would), run every scene
 //   node harness/h-o1.mjs --url <https://…/>   run every scene against a published page (e.g. GitHub Pages)
 //   options: --out <results.json>  --headed  --dist <dir> (serve another build, e.g. a mutant)  --only <regex> (scene ids)
-// SDD-operator v0.10 (prop-009): scenes W-PRO1-Δ9 to Δ13 and a CV-O2 stale-prompts check; a scene whose SDD v0.8.1
+// SDD-operator v0.10 (prop-009): scenes W-PRO1-Δ9 to Δ13 and a CV-O2 stale-prompts check; revised on the registrar's rc.3
+// review, W-PRO1-Δ14 and Δ15 (CV-O3: the SDD records the decisions held, over two replies). A scene whose SDD v0.8.1
 // fixture is not issued yet is reported SKIP (pending) and does not fail the run.
 // E-O1 (file:// saved copy, offline throughout), E-O2 (paste-to-rows timer) and E-O3 (payload) run in every mode
 // where they apply. Results, with the measured environment, go to --out.
@@ -290,6 +291,73 @@ async function reconsiderName(s) {
   await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization.json'));
   await s.reconsider(KEYS[1]); await s.build(); const clip = await s.copy(0); const paste = rd(W('minimal/proposal-name.txt')); await s.paste(paste);
   return { clip, paste };
+}
+// ----- W-PRO1-Δ14 / Δ15 (v0.10 revised, rc.3 review) -----
+const PERSON = { type: 'ot:Person', manager: 'at:Person/Manager', department: 'at:Person/Department', owner: 'at:Hardware/Owner' };
+const PERSON_RECON = [PERSON.type, PERSON.department, PERSON.manager, PERSON.owner];
+/** SDD provenance of a reply (R-S18, the SDD schema's provenance fields): from its check report's bytes. */
+const provOf = (reportFile) => { const b = rdb(W(reportFile)); const r = JSON.parse(b); return { round: r.round, batch: r.batch, promptSha256: r.promptSha256, proposalSha256: r.proposalSha256, checkReportSha256: sha(b) }; };
+/** RV-O4 rows of a report's errors and warnings. */
+const reportRows = (reportFile) => { const r = JSON.parse(rd(W(reportFile))); return [...r.errors, ...r.warnings].map((e) => norm(`${e.code} · ${e.key ?? '—'} · ${e.field ?? '—'} · ${e.value ?? '—'} · ${e.rule} — ${e.message}`)); };
+const replyOf = (file) => { const t = rd(W(file)); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };
+/** Click Accept on `key`, recording the wall-clock window of the click (acceptance.at is set at the click, CV-O2). */
+async function timedAccept(s, key) { const t0 = Date.now(); await s.accept(key); return { t0, t1: Date.now() }; }
+/** W-PRO1-Δ14's session (Δ15 with pasteBBeforeManager): previous full/sdd.jsonld, the full schema, Reconsider ot:Person,
+ *  Build prompt, paste reply a, [paste reply b], "Dana" Accept Manager, [paste reply b], "Aaron Damiano" Accept Person,
+ *  Save SDD. A pause > 1 s between the two Accepts makes "Manager's `at` the earlier" observable at second precision. */
+async function personSession(s, { pasteBBeforeManager }) {
+  const prev = JSON.parse(rd(W('full/sdd.jsonld')));
+  const a = replyOf('full/proposal-person-a.txt'), b = replyOf('full/proposal-person-b.txt');
+  const provA = provOf('full/check-report-person-a.jsonld'), provB = provOf('full/check-report-person-b.jsonld');
+  await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+  const keys = await s.itemKeys();
+  await s.reconsider(PERSON.type);
+  const recon = []; for (const k of PERSON_RECON) recon.push(await itemState(s, k));
+  const others = keys.filter((k) => !PERSON_RECON.includes(k)); const othersDec = []; for (const k of others) othersDec.push(await s.decision(k));
+  const personAttrs = prev.mappings.filter((m) => m.kind === 'attribute' && m.source.owner === PERSON.type).map((m) => m.key);
+  await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+  await s.paste(rd(W('full/proposal-person-a.txt'))); const stA = await s.status(); const rowsA = await s.rows();
+  let stB = null, rowsB = null;
+  const pasteB = async () => { await s.paste(rd(W('full/proposal-person-b.txt'))); stB = await s.status(); rowsB = await s.rows(); };
+  if (pasteBBeforeManager) await pasteB();
+  await s.name('Dana'); const tm = await timedAccept(s, PERSON.manager);
+  if (!pasteBBeforeManager) await pasteB();
+  await s.page.waitForTimeout(Math.max(0, 1100 - (Date.now() - tm.t1)));
+  await s.name(BY); const tp = await timedAccept(s, PERSON.type);
+  const dec = { manager: await s.decision(PERSON.manager), person: await s.decision(PERSON.type) };
+  const saved = await s.save();
+  const common = all(eq(keys.length, prev.mappings.length, 'items'),
+    ...recon.map((x, i) => reconsidering(x, BY, PERSON_RECON[i])),
+    eq(othersDec.filter((d) => d !== `Accepted by ${BY}`), [], 'no other item is reconsidered (Person\'s attributes included)'),
+    personAttrs.every((k) => others.includes(k)) && personAttrs.length > 0 ? true : 'harness: Person\'s attributes are among the other items',
+    eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('full/prompt-person.txt')), 'clipboard vs full/prompt-person.txt'),
+    eq(stA, VALIDATED, 'status after reply a'), eq(rowsA, reportRows('full/check-report-person-a.jsonld'), 'rows after reply a vs full/check-report-person-a.jsonld (RV-O4)'),
+    eq(stB, VALIDATED, 'status after reply b'), eq(rowsB, reportRows('full/check-report-person-b.jsonld'), 'rows after reply b vs full/check-report-person-b.jsonld (RV-O4)'),
+    // harness consistency: the reports are those of these replies to this prompt
+    eq([sha(rdb(W('full/prompt-person.txt'))), sha(rdb(W('full/proposal-person-a.txt'))), sha(rdb(W('full/proposal-person-b.txt')))], [provA.promptSha256, provA.proposalSha256, provB.proposalSha256], 'harness: report promptSha256 / proposalSha256 vs the fixture bytes'),
+    eq(provB.promptSha256, provA.promptSha256, 'harness: both reports answer the same prompt'));
+  return { prev, a, b, provA, provB, tm, tp, dec, saved, common };
+}
+/** The saved SDD records exactly the decisions held (CV-O3): each acceptance with its own reply's classes, rationale and
+ *  provenance and its own Accept's name and time; Manager's `at` earlier than Person's; the other carried mappings
+ *  byte-identical to full/sdd.jsonld's; `open` empty. */
+function personSaved(r, want) {
+  const got = r.saved.json; const ms = got.mappings || [];
+  const by = (k) => ms.find((m) => m.key === k);
+  const inWindow = (at, w) => { const ms_ = Date.parse(at || ''); return /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at || '') && ms_ >= Math.floor(w.t0 / 1000) * 1000 && ms_ <= w.t1; };
+  const one = (k, w, win, what) => {
+    const m = by(k); if (!m) return `${what}: ${k} is not in mappings`;
+    const rm = w.reply.mappings.find((x) => x.key === k);
+    const fields = ['recordClass', 'referentClass', 'iceClass', 'relation', 'rationale'].filter((f) => f in rm);
+    return all(eq(fields.map((f) => m[f]), fields.map((f) => rm[f]), `${what}: ${fields.join(', ')} vs its reply`), eq(m.provenance, w.prov, `${what}: provenance vs its reply's check report`),
+      eq([m.acceptance?.decision, m.acceptance?.by], ['accepted', w.by], `${what}: acceptance decision and name`),
+      inWindow(m.acceptance?.at, win) ? true : `${what}: acceptance.at ${m.acceptance?.at} is not the time of its Accept (${new Date(win.t0).toISOString()} – ${new Date(win.t1).toISOString()})`);
+  };
+  const carriedOk = r.prev.mappings.filter((m) => m.key !== PERSON.type && m.key !== PERSON.manager).map((m) => (by(m.key) && canon(by(m.key)) === canon(m) ? null : m.key)).filter(Boolean);
+  return all(one(PERSON.manager, want.manager, r.tm, 'Manager'), one(PERSON.type, want.person, r.tp, 'Person'),
+    Date.parse(by(PERSON.manager)?.acceptance?.at) < Date.parse(by(PERSON.type)?.acceptance?.at) ? true : `Manager's at ${by(PERSON.manager)?.acceptance?.at} is not earlier than Person's ${by(PERSON.type)?.acceptance?.at}`,
+    eq(carriedOk, [], 'carried mappings not byte-identical to full/sdd.jsonld\'s (Department and Hardware/Owner among them)'),
+    eq(ms.length, r.prev.mappings.length, 'mapping count'), eq(got.open, [], 'open'));
 }
 /** A v0.10 scene: skipped (pending) while its SDD v0.8.1 fixtures are not issued. */
 async function v010(id, fixtures, fn) {
@@ -584,6 +652,28 @@ async function scenes() {
       none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35`,
       rows.some((r) => norm(r).startsWith('E-ACC-RANGE · ct:ot:Blade Server')) ? true : `no E-ACC-RANGE problem row on ct:ot:Blade Server (SDD W-CS6-Δ17): ${JSON.stringify(rows.map(norm))}`,
       sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  // v0.10 revised on the registrar's rc.3 review (CV-O3, "The SDD records the decisions held"): decisions made on two
+  // validated replies, in either order, are each saved with their own reply's classes, rationale and provenance, and
+  // the name and time of their own Accept.
+  const PERSON_FX = ['full/prompt-person.txt', 'full/proposal-person-a.txt', 'full/proposal-person-b.txt', 'full/check-report-person-a.jsonld', 'full/check-report-person-b.jsonld', 'full/sdd-person-two-replies.jsonld'];
+  await v010('W-PRO1-Δ14: a relation accepted on one reply, then the type it connects on another → full/sdd-person-two-replies.jsonld (CV-O3, AC3, AC4)', PERSON_FX, async (s) => {
+    const r = await personSession(s, { pasteBBeforeManager: false });
+    const want = JSON.parse(rd(W('full/sdd-person-two-replies.jsonld')));
+    return all(r.common, eq(r.dec, { manager: 'Accepted by Dana', person: `Accepted by ${BY}` }, 'decision texts after the two Accepts'),
+      sddEquals(r.saved, W('full/sdd-person-two-replies.jsonld'), s),
+      // the witness's own provenance, from the two check reports (harness consistency, not the page)
+      eq(want.mappings.find((m) => m.key === PERSON.manager).provenance, r.provA, 'harness: the witness records Manager with reply a\'s provenance'),
+      eq(want.mappings.find((m) => m.key === PERSON.type).provenance, r.provB, 'harness: the witness records Person with reply b\'s provenance'),
+      personSaved(r, { manager: { by: 'Dana', reply: r.a, prov: r.provA }, person: { by: BY, reply: r.b, prov: r.provB } }), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)', PERSON_FX, async (s) => {
+    const r = await personSession(s, { pasteBBeforeManager: true });
+    // the expected SDD: W-PRO1-Δ14's witness with Manager's rationale and provenance from reply b (field order kept)
+    const edit = (w) => { const m = w.mappings.find((x) => x.key === PERSON.manager); const bm = r.b.mappings.find((x) => x.key === PERSON.manager); m.relation = bm.relation; m.rationale = bm.rationale; m.provenance = r.provB; };
+    return all(r.common, eq(r.dec, { manager: 'Accepted by Dana', person: `Accepted by ${BY}` }, 'decision texts after the two Accepts'),
+      sddEquals(r.saved, W('full/sdd-person-two-replies.jsonld'), s, edit),
+      personSaved(r, { manager: { by: 'Dana', reply: r.b, prov: r.provB }, person: { by: BY, reply: r.b, prov: r.provB } }), eq(s.requests, [], 'request log'));
   });
   await v010('CV-O2 (v0.10): prompts built before a Reconsider act are stale; building again covers the reconsidered key', [], async (s) => {
     await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
