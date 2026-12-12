@@ -258,3 +258,63 @@ Aaron Damiano, on 2026-12-12, in the worktree branch `p8-judge`. That branch mer
    - Δ59's negatives expect exit 1 and no SDD, exactly as stated.
    - Δ60's survivor, keys and coverage are computed by the judge (§2) and agree with the issued
      `minimal/sdd-merged-split-ice.jsonld`.
+
+### 4. Integration triage (the builder's v1.0 service, `c2cde8a`)
+
+The coordinator integrated the builder's service with the judge's runner at `c2cde8a`. Against that service the runner
+gave 421 pass and 8 fail. The judge triaged each failure from the spec text alone, without reading `src/` or `site/`.
+All 8 were faults in the runner, and none was a product defect. After the fixes the runner gives **429 pass, 0 fail,
+0 pending**:
+
+| Capability | Pass |
+|---|---|
+| C-S1 | 70/70 |
+| C-S2 | 14/14 |
+| C-S3 | 40/40 |
+| C-S4 | 53/53 |
+| C-S5 | 15/15 |
+| C-S6 | 111/111 |
+| C-S7 | 57/57 |
+| W-JS | 9/9 |
+| other | 2/2 |
+| static | 58/58 |
+
+1. **W-CS4-Δ39: a runner bug.**
+   - First problem: `canon` was used before its definition. It is now defined with the first helpers.
+   - Second problem: the static check of the paste compared member order, which R-S13 and Δ39 itself say does not
+     decide validity. The two objects are now compared with member order ignored.
+2. **W-CS3-Δ18: a runner bug.** The check removed the label from the prompt as `JSON.stringify` writes it, without the
+   escaping of U+2028 and U+2029 that R-S41 requires, so the label was never removed. It also counted fragments such as
+   `-----END DATA-----`, which the prompt holds anyway: as a delimiter line, and in the hostile DATA description.
+
+   The check now does two things:
+   - It requires the R-S41-escaped label to occur exactly once.
+   - It requires every label fragment that `hostile/prompt.txt` (the same prompt without known things) does not already
+     hold to occur only inside that escaped label.
+3. **W-CS6-Δ6 (two checks): a stale construction in the runner.** In v1.0, `minimal/check-report-open.jsonld` is
+   bound to `minimal/sdd-partial.jsonld` (`previousSddSha256`, W-JS4). So without `--previous`, R-S18's E-ACC-MISMATCH
+   comes first, because R-S18's refusals are checked first. The construction now gives `--previous
+   minimal/sdd-partial.jsonld`, and the service answers `E-ACC-UNCOVERED` on `ot:Organization`.
+4. **C-S6 R-S17 R5 (the judge's constructed reading): a stale construction in the runner.** Its inputs were W-JS3
+   step 6's, whose report is bound to `minimal/sdd.jsonld`. With `--previous nsc/sdd.jsonld` this had two factors, and
+   E-ACC-MISMATCH is a correct refusal. The construction now uses W-CS6-N's inputs, whose report binds no SDD, so the
+   format is the one factor. The service answers exit 2 with E-USAGE ("made from another source format").
+
+   The spec does not say which refusal comes first when a bound report and a format mismatch occur together. The judge
+   does not test that case.
+5. **W-CS6-Δ10 and W-CS6-Δ52: masking in the runner.** R-S39 says each thing written in an act takes this act's
+   acceptance:
+   - the referent of a type accepted in the act (a reply thing keyed by the type's key);
+   - a known thing named again;
+   - the survivor of a merge;
+   - both things of a split.
+
+   The runner had treated a thing that equals the previous SDD's as carried. In Δ10 nothing is carried (another term
+   list), and in Δ52 the survivor is re-accepted, as the witness itself states. Such things now have `acceptance.at`
+   masked, but only when the CLI's time lies within ±5 s of the act. The issued files hold the generator's fixed time.
+   `confirmation` is still compared exactly.
+6. **C-S7 end-to-end (W-JS3): a stale construction in the runner.** W-JS3 step 4 in v1.0 gives C-S3
+   `--previous minimal/sdd.jsonld`. The runner's own chain had left it out, so `proposal-rerun.txt`, which is about the
+   known `ot:Organization`, was checked against a prompt with no known things. The step now gives `--previous`.
+
+**Product defects: none found.**

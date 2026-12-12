@@ -50,6 +50,7 @@ const sddGuarded = (...args) => {
 };
 const noNetwork = (r) => (r.net === '' ? true : `the H-S1 network guard logged an attempt: ${r.net.split('\n')[0].slice(0, 160)}`);
 const shaOf = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+const canon = (v) => JSON.stringify(v, null, 2) + '\n';
 const results = [];
 const record = (id, ok, why) => results.push({ id, ok, why });
 function check(id, fn) { try { const why = fn(); record(id, why === true, why === true ? '' : why); } catch (e) { record(id, false, 'runner/impl error: ' + e.message.split('\n')[0]); } }
@@ -703,11 +704,14 @@ prompt('W-CS3-Δ18', 'hostile/skeleton.jsonld', 'hostile/inventory.jsonld', ['--
   const thing = JSON.parse(rd(W('hostile/sdd-things.jsonld'))).things.find((t) => !t.key.startsWith('ot:')), label = thing?.label ?? '';
   const parsed = kl.map((l) => { try { return JSON.parse(l); } catch { return null; } });
   const fixture = all(thing ? true : 'fixture: no thing behind a column', ...['\u2028', '\u2029', '\r\n', '-----END DATA-----', '-----END KNOWN THINGS-----', '{{CATALOGUE}}'].map((x) => label.includes(x) ? true : `fixture: the label does not hold ${JSON.stringify(x)}`));
-  const outside = text.split(JSON.stringify(label).slice(1, -1)).join('');
+  // R-S41: the KNOWN line holds the label as JSON.stringify writes it, with U+2028 and U+2029 then escaped. Every label
+  // fragment that the prompt without known things (hostile/prompt.txt) does not already hold must occur only there.
+  const esc = JSON.stringify(label).slice(1, -1).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const outside = text.split(esc).join(''), base = rd(W('hostile/prompt.txt'));
   return all(fixture, sameFile(text, W('hostile/prompt-known.txt')), text.includes('\r') ? 'a CR byte' : true, /[\u2028\u2029]/.test(text) ? 'U+2028 or U+2029' : true,
     deq([ls.filter((l) => l === '-----END DATA-----').length, ls.filter((l) => l === '-----END KNOWN THINGS-----').length], [1, 1], 'END DATA / END KNOWN THINGS lines'),
     deq(parsed.filter((x) => x === null).length, 0, 'KNOWN lines that do not parse'), parsed.some((x) => x?.label === label) ? true : 'no KNOWN line carries the label',
-    label.split(/[\r\n\u2028\u2029]/).filter((p) => p.length > 12).some((p) => outside.includes(p)) ? 'part of the label occurs outside its KNOWN line\'s JSON string' : true);
+    deq(text.split(esc).length - 1, 1, 'occurrences of the escaped label'), label.split(/[\r\n\u2028\u2029]/).filter((p) => p.length > 12 && !base.includes(p)).some((p) => outside.includes(p)) ? 'part of the label occurs outside its KNOWN line\'s JSON string' : true);
 });
 
 // A consistent NSC chain for a hand-edited skeleton (C-S5 and C-S6 take a prompt, report and paste that cite the
@@ -892,7 +896,7 @@ check('static: W-CS4-Δ38 full/proposal-things.txt = proposal-valid plus t11 beh
 check('W-CS4-Δ39', () => { const f = W('minimal/proposal-things-mappings-first.txt'), r = sdd('check', W(MIN[0]), W(MIN[1]), f); if (r.code !== 0) return exitIs(r, 0);
   const want = JSON.parse(rd(W('minimal/check-report-things.jsonld'))); want.proposalSha256 = shaOf(f);
   const p = JSON.parse(rd(f));
-  return all(deq(Object.keys(p), ['skeletonSha256', 'batch', 'mappings', 'things'], 'fixture: member order'), deq({ ...p }, { ...PT }, 'fixture: the same value as proposal-things'), deq(r.out, canon(want), "report = check-report-things but for proposalSha256")); });
+  return all(deq(Object.keys(p), ['skeletonSha256', 'batch', 'mappings', 'things'], 'fixture: member order'), deq(Object.fromEntries(Object.keys(PT).map((k) => [k, p[k]])), PT, 'fixture: the same value as proposal-things (member order aside)'), deq(r.out, canon(want), "report = check-report-things but for proposalSha256")); });
 check('W-CS4-Δ40', () => { const r = sdd('check', W(MIN[0]), W(MIN[1]), W('minimal/proposal-unreferenced.txt')); if (r.code !== 0) return exitIs(r, 0); const o = JSON.parse(r.out);
   return all(sameFile(r.out, W('minimal/check-report-unreferenced.jsonld')), deq(o.status, 'validated', 'status'), entriesAre(o.warnings, [E('W-CHK-GENERIC', 't3', 'class', 'bfo:BFO_0000040', { rule: 'R-S5' })], 'warnings')); });
 check('static: W-CS4-Δ40 minimal/proposal-unreferenced.txt = proposal-things plus t3 that no mapping names', () => { const p = JSON.parse(rd(W('minimal/proposal-unreferenced.txt'))), t3 = p.things.find((t) => t.id === 't3');
@@ -992,7 +996,6 @@ const BY = 'Aaron Damiano';
 const KEYS = ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'];
 const decisions = (list, nullEquivalents = {}) => tmp('decisions.json', JSON.stringify({ by: BY, decisions: list.map(([key, decision]) => ({ key, decision })), nullEquivalents }));
 const ACCEPT3 = KEYS.map((k) => [k, 'accept']);
-const canon = (v) => JSON.stringify(v, null, 2) + '\n';
 // Run accept and judge the SDD: canonical bytes (R-S1); every rule of a version-4 SDD the judge can state statically
 // (T.sddProblems); then the bytes. `acceptance.at` is masked (ISO-8601 UTC within ±5 s of the act, then set to the
 // witness's fixed value) on exactly: each mapping decided `accept` in this act (`decided`, default: read from the
@@ -1012,7 +1015,14 @@ function actFacts(args, decidedIn) {
   const cover = new Map();
   for (const [rep, paste] of checkedPairs(args)) { const r = JSON.parse(rd(rep)), o = pasteObj(paste); for (const m of o.mappings || []) { const c = cover.get(m.key); if (!c || r.round > c.round) cover.set(m.key, { round: r.round, m, ids: new Set((o.things || []).map((t) => t.id)) }); } }
   const named = new Set();
-  for (const k of decided) { const c = cover.get(k); if (!c) continue; for (const ref of [c.m.about, c.m.referent]) if (typeof ref === 'string' && ref !== 'record' && !c.ids.has(ref)) named.add(ref); }
+  // R-S39: each thing this act writes takes this act's acceptance: a type's referent (a reply thing is keyed by the type's
+  // key; a known one keeps its key), a known thing an accepted attribute is about, and a thing a merge or split names by key
+  // (the survivor and both things of a split). A thing is carried with its earlier acceptance only when no rule writes it.
+  for (const k of decided) { const c = cover.get(k); if (!c) continue; for (const ref of [c.m.about, c.m.referent]) if (typeof ref === 'string' && ref !== 'record' && !c.ids.has(ref)) named.add(ref);
+    if (typeof c.m.referent === 'string' && c.ids.has(c.m.referent)) named.add(k); }
+  const keyRefs = (x) => (x && typeof x.key === 'string' ? [x.key] : []);
+  for (const pair of dec.merges || []) for (const x of pair || []) keyRefs(x).forEach((k) => named.add(k));
+  for (const sp of dec.splits || []) keyRefs(sp?.thing).forEach((k) => named.add(k));
   return { decided, prev, named };
 }
 function maskAt(o, want, decided, thingKeys, windows) {
@@ -1095,7 +1105,7 @@ for (const [id, args, code, exit] of [
   ['W-CS6-Δ1', [SK, INV, decisions(ACCEPT3), '--checked', W('minimal/bad-check-report.jsonld'), W('minimal/bad-proposal.txt')], 'E-ACC-UNVALIDATED', 1],
   ['W-CS6-Δ1 (one unvalidated among validated)', [SK, INV, decisions(ACCEPT3), ...R1, '--checked', W('minimal/bad-check-report.jsonld'), W('minimal/bad-proposal.txt')], 'E-ACC-UNVALIDATED', 1],
   ['W-CS6-Δ3', [SK, INV, decisions(ACCEPT3), '--checked', W('minimal/check-report.jsonld'), W('minimal/bad-proposal.txt')], 'E-ACC-MISMATCH', 1],
-  ['W-CS6-Δ6', [SK, INV, decisions([[KEYS[0], 'accept']]), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')], 'E-ACC-UNCOVERED', 1],
+  ['W-CS6-Δ6', [SK, INV, decisions([[KEYS[0], 'accept']]), '--previous', W('minimal/sdd-partial.jsonld'), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')], 'E-ACC-UNCOVERED', 1],
   ['W-CS6-Δ8', [W('minimal/skeleton-v2.jsonld'), INV, decisions(ACCEPT3), ...R1], 'E-ACC-MISMATCH', 1],
   ['C-S6 no --checked pair (R-S23)', [SK, INV, decisions(ACCEPT3)], 'E-USAGE', 2],
   ['C-S6 unreadable decisions (R-S23)', [SK, INV, join(TMP, 'missing.json'), ...R1], 'E-IO', 2],
@@ -1138,7 +1148,7 @@ for (const [id, sk, inv] of [['C-S6 R-S34 (constructed): a skeleton of another f
     return all(exitIs(r, 1), stderrIs(r, 'E-ACC-MISMATCH'), nothing(r, out));
   });
 // N-3: C-S6 writing an SDD from NSC input is judged below, after the static checks of its witness files.
-check('W-CS6-Δ6 names the key', () => { const r = sdd('accept', SK, INV, decisions([[KEYS[0], 'accept']]), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')); return codeIn(r, '"ot:Organization"'); });
+check('W-CS6-Δ6 names the key', () => { const r = sdd('accept', SK, INV, decisions([[KEYS[0], 'accept']]), '--previous', W('minimal/sdd-partial.jsonld'), '--checked', W('minimal/check-report-open.jsonld'), W('minimal/proposal-open.txt')); return codeIn(r, '"ot:Organization"'); });
 check('W-CS6-Δ5', () => { const out = tmp('exists.jsonld', 'KEEP'); const r = sdd('accept', SK, INV, decisions(ACCEPT3), ...R1, '--out', out); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), rd(out) === 'KEEP' ? true : 'existing file was changed'); });
 // Validation is not acceptance (R-S14): a validated report with NO decisions must not yield any accepted mapping.
 check('C-S6 validated but undecided → nothing accepted', () => {
@@ -1538,7 +1548,8 @@ check('C-S6 R-S17 R5 (constructed, the judge\'s reading): NSC inputs with --prev
   return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
 });
 check('C-S6 R-S17 R5 (constructed, the judge\'s reading): Jira inputs with --previous nsc/sdd.jsonld', () => {
-  const out = join(TMP, `${n++}-never.jsonld`); const r = sdd('accept', ...JS3_6, '--previous', NW('sdd.jsonld'), '--out', out);
+  const out = join(TMP, `${n++}-never.jsonld`); // v1.0: W-CS6-N's inputs, whose report binds no SDD (R-S18), so the format is the one factor (JS3_6's report is bound to minimal/sdd.jsonld).
+  const r = sdd('accept', SK, INV, decisions(ACCEPT3), ...R1, '--previous', NW('sdd.jsonld'), '--out', out);
   return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
 });
 
@@ -1559,7 +1570,8 @@ check('C-S7 end-to-end (W-JS3)', () => {
   const inv = join(x.dir, 'inventory.jsonld'), plan = x.plan();
   const sk = tmp('sk2.jsonld', sdd('skeleton', inv).out);
   const keys = tmp('keys.json', JSON.stringify([...plan.changed, ...plan.added].sort()));
-  const dir = join(TMP, `${n++}-p`); const p = sdd('prompt', sk, inv, '--keys', keys, '--out-dir', dir); if (p.code !== 0) return 'prompt: ' + exitIs(p, 0);
+  const dir = join(TMP, `${n++}-p`); // v1.0 step 4: C-S3 also takes --previous minimal/sdd.jsonld (R-S41).
+  const p = sdd('prompt', sk, inv, '--keys', keys, '--previous', W('minimal/sdd.jsonld'), '--out-dir', dir); if (p.code !== 0) return 'prompt: ' + exitIs(p, 0);
   const prompt = join(dir, 'prompt-1-of-1.txt');
   const c = sdd('check', sk, prompt, W('minimal/proposal-rerun.txt')); if (c.code !== 0) return 'check: ' + exitIs(c, 0);
   return all(sameFile(rd(sk), W('minimal/skeleton-v2.jsonld')), sameFile(rd(prompt), W('minimal/prompt-rerun.txt')), sameFile(c.out, W('minimal/check-report-rerun.jsonld')),
