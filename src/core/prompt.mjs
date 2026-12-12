@@ -3,7 +3,7 @@
 // is the Skeleton's); v1.0 (prop-008): template v4, the `previous:` line and the KNOWN THINGS block (R-S11, R-S41), the
 // line limit and PromptSet v3 (R-S12).
 
-import { sha256Hex, toU8, utf8, utf8Length, cmp, CONTEXT_IRI, NSC_FORMAT } from './canonical.mjs';
+import { sha256Hex, toU8, utf8, utf8Length, CONTEXT_IRI, NSC_FORMAT } from './canonical.mjs';
 import { readJsonLd, formatOf, checkSameSource, DomainError, UsageError } from './skeleton.mjs';
 import { readPrevious } from './accept.mjs';
 import { knownThingLines } from './things.mjs';
