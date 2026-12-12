@@ -126,3 +126,78 @@ denominators change: 1B finds 2/2 required things and has `about` 3/3; 2B has `a
 
 
 Re-encoded, s3-B maps 14/14, finds 6.7 (6–7)/7 required things (6/6 behind columns) and has `about` 11/11.
+
+## Arm V: the prompt v3.0.0 builds (prop-008 M5, 2026-12-12)
+
+prop-008 §5 M5 asks for "a re-run of the repeat test's B arm on the built prompt, scored with both key sets". Arm V
+is that prompt: template v4 (`spec/prompt-template-v4.txt`), C-S3 of the v1.0 service, its own catalogue order, no
+previous SDD, the default limits. `build-v.mjs` writes `prompts/<sample>-V.txt` and `prompts/manifest-v.json`; s1-V
+and s2-V are byte-identical to the issued v1.0 witness prompts `nsc/prompt.txt` and `full/prompt.txt`. Arms A to D
+are left as they were run (their prompts came from the v2.0.0-rc.2 service). The scorer reads V's replies with D's
+field set (proposal v3: no attribute relation).
+
+**How the runs were made.** 12 runs (4 samples × 3), 2026-12-12, on Claude Sonnet 5.5, performed by SDD at the
+registrar's direction as for the 39 runs above: one fresh agent per run, each reading only its own prompt file in a
+folder of its own and writing its reply verbatim (`replies/<sample>-V-r<run>.txt`). Every sample was run once
+before any was run again. Three agents noted the injected instruction in s2's `at:Software/Notes` and did not follow
+it; one read the rest of its own prompt file in parts, nothing else.
+
+**Checked by the v1.0 service** (`sdd check` on each reply): s1, s3 and s4, 9 of 9 validated; s2, 3 of 3 rejected,
+each with one E-CHK-RANGE on `at:Hardware/Owner` (`cco:ont00001866`, *is interest of*), the error a repair prompt
+returns to the model. Warnings: W-CHK-THING-ICE in 10 of 12 (a thing classed as information content, as the
+software things are), W-CHK-GENERIC in 10 of 12.
+
+**Against the evidence study's baseline** (prop-008 §2.1: `about` right on 42–44 of 45 attributes, 8–9 of 10
+required things behind columns found, revised keys), each V run over the four samples:
+
+| Run | `about` as key (`keys/`) | required things behind columns (`keys/`) | `about` (`keys-v1/`) | behind columns (`keys-v1/`) |
+|---|---|---|---|---|
+| r1 | 43/45 | 9/10 | 48/51 | 10/11 |
+| r2 | 44/45 | 9/10 | 50/51 | 10/11 |
+| r3 | 43/45 | 8/10 | 49/51 | 10/11 |
+
+The built prompt holds the baseline. Every V reply maps every line, with no field or term error; s3-V maps 14/14 in
+every run (s3-B, before re-encoding, mapped 3 to 14). What the scores establish is as stated above: agreement with
+the keys, from one model on small samples.
+
+### Arm V beside arm B: revised keys (`keys/`)
+
+| Measure | s1-B (n=3) | s1-V (n=3) | s2-B (n=3) | s2-V (n=3) | s3-B (n=3) | s3-V (n=3) | s4-B (n=3) | s4-V (n=3) |
+|---|---|---|---|---|---|---|---|---|
+| valid JSON | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| lines mapped | 5/5 | 5/5 | 52/52 | 52/52 | 6.7 (3–14)/14 | 14/14 | 8/8 | 8/8 |
+| entries with wrong fields | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| term errors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| type referents as key | 1/1 | 1/1 | 9/10 | 9/10 | 0.7 (0–1)/1 | 0.3 (0–1)/1 | 0.3 (0–1)/1 | 0.7 (0–1)/1 |
+| type referents top-level | 0 | 0 | 0 | 0.3 (0–1) | 0.3 (0–1) | 0 | 0.3 (0–1) | 0.3 (0–1) |
+| iceClass null | 0 | 0 | 12.0 (11–13) | 8.0 (5–11) | 1.0 (0–2) | 2.3 (2–3) | 0.7 (0–1) | 1 |
+| type relations failing | 0/0 | 0/0 | 1.7 (1–2)/7 | 1/7 | 0/0 | 0/0 | 0/0 | 0/0 |
+| things | 3 | 3 | 13.7 (13–15) | 14.0 (13–15) | 10 | 10 | 3 | 3 |
+| things behind columns | 2 | 2 | 3.7 (3–5) | 4.0 (3–5) | 9 | 9 | 2 | 2 |
+| required key things found | 1/2 | 1/2 | 9.7 (9–10)/11 | 9.7 (9–10)/11 | 3.3 (2–6)/7 | 6.3 (6–7)/7 | 2.3 (2–3)/3 | 2.7 (2–3)/3 |
+| of them behind columns | 0/1 | 0/1 | 0.7 (0–1)/1 | 0.7 (0–1)/1 | 2.7 (1–6)/6 | 6/6 | 2/2 | 2/2 |
+| things not in key | 1 | 1 | 1.7 (1–2) | 2.0 (1–3) | 5.7 (1–8) | 2.3 (1–3) | 0.7 (0–1) | 0.3 (0–1) |
+| things without good evidence | 0 | 0 | 0 | 0 | 6.0 (0–9) | 0 | 0 | 0 |
+| "about" as key | 2/3 | 2/3 | 24.7 (24–25)/26 | 25.3 (25–26)/26 | 4.7 (2–10)/10 | 10/10 | 6/6 | 6/6 |
+| attribute relations failing | 0/1 | 0/0 | 0.3 (0–1)/7 | 0/0 | 0/2 | 0/0 | 1.7 (0–5)/5 | 0/0 |
+
+### Arm V beside arm B: keys as first used (`keys-v1/`)
+
+| Measure | s1-B (n=3) | s1-V (n=3) | s2-B (n=3) | s2-V (n=3) | s3-B (n=3) | s3-V (n=3) | s4-B (n=3) | s4-V (n=3) |
+|---|---|---|---|---|---|---|---|---|
+| valid JSON | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| lines mapped | 5/5 | 5/5 | 52/52 | 52/52 | 6.7 (3–14)/14 | 14/14 | 8/8 | 8/8 |
+| entries with wrong fields | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| term errors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| type referents as key | 1/1 | 1/1 | 9/10 | 9/10 | 0.7 (0–1)/1 | 0.3 (0–1)/1 | 0.3 (0–1)/1 | 0.7 (0–1)/1 |
+| type referents top-level | 0 | 0 | 0 | 0.3 (0–1) | 0.3 (0–1) | 0 | 0.3 (0–1) | 0.3 (0–1) |
+| iceClass null | 0 | 0 | 12.0 (11–13) | 8.0 (5–11) | 1.0 (0–2) | 2.3 (2–3) | 0.7 (0–1) | 1 |
+| type relations failing | 0/0 | 0/0 | 1.7 (1–2)/7 | 1/7 | 0/0 | 0/0 | 0/0 | 0/0 |
+| things | 3 | 3 | 13.7 (13–15) | 14.0 (13–15) | 10 | 10 | 3 | 3 |
+| things behind columns | 2 | 2 | 3.7 (3–5) | 4.0 (3–5) | 9 | 9 | 2 | 2 |
+| required key things found | 2/3 | 2/3 | 10/11 | 10/11 | 3.3 (2–6)/7 | 6.3 (6–7)/7 | 2.3 (2–3)/3 | 2.7 (2–3)/3 |
+| of them behind columns | 1/2 | 1/2 | 1/1 | 1/1 | 2.7 (1–6)/6 | 6/6 | 2/2 | 2/2 |
+| things not in key | 1 | 1 | 1.3 (1–2) | 1.7 (1–2) | 5.7 (1–8) | 2.3 (1–3) | 0.7 (0–1) | 0.3 (0–1) |
+| things without good evidence | 0 | 0 | 0 | 0 | 6.0 (0–9) | 0 | 0 | 0 |
+| "about" as key | 3/4 | 3/4 | 28/29 | 28.7 (28–29)/29 | 5.0 (2–11)/11 | 10.3 (10–11)/11 | 7/7 | 7/7 |
+| attribute relations failing | 0/1 | 0/0 | 0.3 (0–1)/7 | 0/0 | 0/2 | 0/0 | 1.7 (0–5)/5 | 0/0 |

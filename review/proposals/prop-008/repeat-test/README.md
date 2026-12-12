@@ -99,6 +99,8 @@ Run `node review/proposals/prop-008/repeat-test/score.mjs`. It prints one table,
 
 **2026-12-11:** all 39 runs were performed by SDD at the registrar's direction, on Claude Sonnet 5.5, one fresh agent per run (see `RESULTS.md`). The sheet below is kept for runs on another model.
 
+**2026-12-12 (prop-008 M5):** arm V, the prompt v3.0.0 builds (`build-v.mjs`), 12 runs by SDD on Claude Sonnet 5.5, one fresh agent per run, r1 of all four samples before r2, r2 before r3; scored with both key sets (`RESULTS.md`, *Arm V*).
+
 | # | Prompt | Tier | Saved as | When, and the model shown |
 |---|---|---|---|---|
 | 1 | s1-A | 1 | s1-A-r1 | |
