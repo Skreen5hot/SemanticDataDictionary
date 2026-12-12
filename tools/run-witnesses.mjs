@@ -1850,7 +1850,7 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
     check(`${id} (also on the judge's construction)`, onBuilt(which, (rp, pp) => rangeExact(actFull(rp, pp, [[key, 'accept']]), key, msg, judge())));
     check(`${id} reject control (on the judge's construction)`, onBuilt(which, (rp, pp) => rejectControl(actFull(rp, pp, [[key, 'reject']]))));
   }
-  check('W-CS6-Δ74 (on the judge\'s construction, pending the issued files)', onBuilt('person', (rp, pp) => { const r = sdd('accept', ...actFull(rp, pp, [['at:Person/Manager', 'accept']])); if (r.code !== 0) return exitIs(r, 0); const o = JSON.parse(r.out), prev = PREV_FULL();
+  check('W-CS6-Δ74 (also on the judge\'s construction)', onBuilt('person', (rp, pp) => { const r = sdd('accept', ...actFull(rp, pp, [['at:Person/Manager', 'accept']])); if (r.code !== 0) return exitIs(r, 0); const o = JSON.parse(r.out), prev = PREV_FULL();
     return all(deq(o.mappings.find((m) => m.key === 'at:Person/Manager')?.relation, 'cco:ont00001993', 'relation'), deq(o.mappings.filter((m) => m.key !== 'at:Person/Manager').map(canon), prev.mappings.filter((m) => m.key !== 'at:Person/Manager').map(canon), 'every other mapping'), deq([o.things, o.open, o.retired, o.retiredThings].map(canon), [prev.things, prev.open, prev.retired, prev.retiredThings].map(canon), 'things, open, retired, retiredThings')); }));
 
   // ---- W-CS6-Δ19: rejecting a carried mapping ----
