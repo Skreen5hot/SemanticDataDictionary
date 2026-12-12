@@ -539,3 +539,4 @@ below.
 | NP-O0 (terminal), NP-\*, applicability and mechanize-before-rate declarations, registry rules | FC-A | audit: schema fields present; every clause has a mechanical falsifier; NP ids cited; OS-7 reciprocity | audit | §15 |
 
 Orphan clauses: **0**.
+| R-S35 | W-PRJ-Δ7 |
