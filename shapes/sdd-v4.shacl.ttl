@@ -1,6 +1,6 @@
 # SHACL shapes for the SDD SemanticDataDictionary, version 4 (SDD v1.0, prop-008; OS-1, ADR-006, R-S24). SHACL Core only (no
 # SPARQL constraints). Version 4: version 3's shapes, with sddVersion 4; the dictionary's things and retiredThings (R-S36,
-# R-S38 to R-S40), each a thing record whose key is its type's key or "th:" + an evidence key; and on every attribute
+# R-S38 to R-S40), each a thing record whose key, when first written, is its type's key or "th:" + one of its evidence keys (opaque afterwards); and on every attribute
 # mapping about, role and relation (R-S37, R-S42). *Revised 2026-12-12 (the registrar's ruling on M1's question 10):* a
 # version-4 SDD is written in the context sdd-v3.jsonld, which is sdd-v2.jsonld plus property-scoped definitions for
 # things and retiredThings under which a thing's class is an @id term: it expands to an ontology IRI, as recordClass and
