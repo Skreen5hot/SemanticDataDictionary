@@ -1,0 +1,132 @@
+22:17:59 OS-3 property run m5-v1.0-1, work dir C:\Users\aaron\AppData\Local\Temp\sdd-props-J6VjxK
+22:17:59 V-S5 start
+22:27:37 V-S5: n=200 pass=200 fail=0 (577 s)
+22:27:37 V-S6: n=575 pass=575 fail=0
+22:27:37 V-S7 start
+22:34:30 V-S7: n=200 pass=200 fail=0 (413 s)
+22:34:30 V-S9 start
+22:42:20 V-S9: n=130 pass=129 fail=1 (470 s)
+22:42:20 V-S10 start
+22:42:57 V-S10 run 0 done
+22:42:57 V-S10 run 1 done
+22:43:33 V-S10 run 2 done
+22:43:34 V-S10 run 3 done
+22:44:06 V-S10 run 4 done
+22:44:06 V-S10 run 5 done
+22:44:40 V-S10 run 6 done
+22:44:41 V-S10 run 7 done
+22:45:14 V-S10 run 9 done
+22:45:15 V-S10 run 8 done
+22:45:51 V-S10 run 10 done
+22:45:51 V-S10 run 11 done
+22:46:27 V-S10 run 12 done
+22:46:30 V-S10 run 13 done
+22:47:03 V-S10 run 14 done
+22:47:05 V-S10 run 15 done
+22:47:05 V-S10: n=18 pass=18 fail=0 (286 s)
+
+V-S5: n=330 pass=329 fail=1
+  ok   harness: prompt succeeds: 931 pass, 0 fail
+  ok   R-S14: no message the CLI composes contains correct/approved/accepted/verified: 6761 pass, 0 fail
+  ok   harness: correct proposal validates: 1331 pass, 0 fail
+  ok   the accepted set changes only at C-S6 steps: 3182 pass, 0 fail
+  ok   (v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD: 575 pass, 0 fail
+  ok   (v1.0) no thing classed as information content is written without a confirmation (R-S38): 575 pass, 0 fail
+  ok   accepted set changes only for decided keys or keys moved by R-S17; carried mappings byte-identical: 575 pass, 0 fail
+  ok   C-S3/C-S4/C-S5/C-S7 never change an SDD (files unchanged): 5154 pass, 0 fail
+  ok   refused accept: exit 1, its code, no SDD written (state unchanged): 108 pass, 0 fail
+  ok   harness: mutated proposal is rejected: 419 pass, 0 fail
+  ok   R-S23: existing --out/--out-dir ⇒ exit 2, E-OUT-EXISTS, target unchanged: 130 pass, 0 fail
+  ok   R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted): 73 pass, 0 fail
+  ok   (v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42): 56 pass, 0 fail
+  ok   (v1.0) the refusal names the first failing key in key order (R-S18): 41 pass, 0 fail
+  ok   (v1.0) every E-ACC-RANGE refusal message names the side and the type or thing R-S35 gives: 14 pass, 0 fail
+  ok   a refused accept writes nothing (R-S23): 57 pass, 0 fail
+  ok   harness: repair succeeds on a rejected report: 219 pass, 0 fail
+  ok   R-S16 (v1.0): a bundled context not of the input's kind (sdd-v1, sdd-v2 for an SDD, sdd-v3 for another artifact) ⇒ exit 2, E-USAGE with the detail R-S16 gives (an SDD of sddVersion 4: never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt: 85 pass, 0 fail
+  ok   R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt: 81 pass, 0 fail
+  ok   (v1.0) a malformed confirmations entry: the message is the detail of R-S39 for the first faulty entry: 15 pass, 0 fail
+  ok   R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags; v1.0: R8): the plan equals the judge's: 101 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+  ok   (v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41): 3474 pass, 0 fail
+  ok   (v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41): 920 pass, 0 fail
+  FAIL (v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42): 515 pass, 1 fail
+  ok   (v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38): 516 pass, 0 fail
+  ok   (v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives: 46 pass, 0 fail
+  ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 92 pass, 0 fail
+  ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 20 pass, 0 fail
+  ok   (v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry: 35 pass, 0 fail
+
+V-S6: n=575 pass=575 fail=0
+  ok   SDD records the bundled term list: 575 pass, 0 fail
+  ok   every CURIE is in the term list, permitted, and of its field kind: 575 pass, 0 fail
+  ok   every recordClass and every non-null iceClass is ICE-descended: 575 pass, 0 fail
+  ok   every attribute mapping has an iceClass member and no valueProperty (R-S5, R-S9, v0.5): 575 pass, 0 fail
+  ok   sddVersion is 4 (R-S24, v1.0): 575 pass, 0 fail
+  ok   absenceKinds present (R-S15, v0.8: with empty_array): 575 pass, 0 fail
+  ok   context sdd-v3.jsonld as @context and environment.contextIri (R-S16, R-S24, v1.0): 575 pass, 0 fail
+  ok   (v1.0) every thing class is a permitted class (R-S7, R-S36): 575 pass, 0 fail
+  ok   (v1.0) every attribute relation is null or a permitted object property other than sdd:NoRelation (R-S42): 575 pass, 0 fail
+  ok   (v1.0) every confirmation is null exactly when the class of its thing is not information content (R-S38): 575 pass, 0 fail
+  ok   every attribute mapping carries nullEquivalents, sorted (R-S15): 575 pass, 0 fail
+  ok   no ISO-8601 date/time value except acceptance.at and copied text (R-S9): 575 pass, 0 fail
+  ok   NSC: every attribute mapping's datatype is R-S28's value for its valueKind (v0.8): 358 pass, 0 fail
+  ok   NSC: entities present, sorted by key, last member (R-S24, R-S33, v0.8): 358 pass, 0 fail
+
+V-S7: n=200 pass=200 fail=0
+  ok   the original's item hashes equal R-S31 recomputed by the judge (extra): 200 pass, 0 fail
+  ok   harness: every (a) contract is admitted: 200 pass, 0 fail
+  ok   (a) no item hash changes (R-S31): 200 pass, 0 fail
+  ok   (a) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+  ok   (a) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+  ok   harness: every (b) contract is admitted: 200 pass, 0 fail
+  ok   (b) no item hash changes (R-S31): 200 pass, 0 fail
+  ok   (b) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+  ok   (b) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+  ok   (c) one projected member changed: exactly that element's item hash changes (R-S31): 200 pass, 0 fail
+  ok   (c) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+  ok   harness: every (d) contract is admitted: 200 pass, 0 fail
+  ok   (d) no item hash changes (R-S31): 200 pass, 0 fail
+  ok   (d) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+  ok   (d) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+  ok   (d) every (d) contract is admitted (R-S25): 200 pass, 0 fail
+  ok   (d) every replaced member listed in FL-EXTENSION-IGNORED (R-S30): 200 pass, 0 fail
+  ok   (d) the extension flags equal the judge's R-S30 reading (extra): 200 pass, 0 fail
+  ok   (d) C-S2 exits 0: 200 pass, 0 fail
+  ok   (d) C-S3 exits 0: 200 pass, 0 fail
+  ok   harness: every (e) contract is admitted: 200 pass, 0 fail
+  ok   (e) no item hash changes (R-S31): 200 pass, 0 fail
+  ok   (e) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+  ok   (e) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+  ok   (e) every (e) contract is admitted (R-S25): 200 pass, 0 fail
+  ok   (e) every count is written exactly, at most 9007199254740991 (R-S30, the sum's range): 200 pass, 0 fail
+  ok   (e) FL-MULTILINE and FL-EXTENSION-IGNORED are those R-S30 gives (the judge's reading): 200 pass, 0 fail
+  ok   harness: the judge's model's sums equal G3's BigInt sums (the sum's range): 200 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+
+V-S9: n=130 pass=129 fail=1
+  ok   G4: a correct reply with things validates (R-S36, R-S37): 770 pass, 0 fail
+  ok   every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40): 516 pass, 0 fail
+  ok   (model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42): 510 pass, 0 fail
+  ok   (model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order): 341 pass, 0 fail
+  ok   (model) the refusal names the first failing key in key order (R-S18, R-S39): 341 pass, 0 fail
+  ok   a refused act writes nothing (R-S23): 529 pass, 0 fail
+  FAIL R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again: 382 pass, 1 fail
+  ok   a carried thing is byte-identical to its previous record (R-S40): 383 pass, 0 fail
+  ok   R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD): 106 pass, 0 fail
+  ok   G4 mutations (R-S36, R-S37): each is rejected with its code on its key: 150 pass, 0 fail
+  ok   C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed): 159 pass, 0 fail
+  ok   R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT: 13 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+
+V-S10: n=18 pass=18 fail=0
+  ok   two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (265 × 1,421² triples): 1 pass, 0 fail
+  ok   group (c), the properties with neither domain nor range, holds exactly 104 properties on the bundled term list: 1 pass, 0 fail
+  ok   every group-(c) property is admitted for every pair, so (a), (b) and (c) partition the admitted properties of every pair (R-S42): 1 pass, 0 fail
+  ok   C-S4 agrees with the oracle on every sampled triple (E-CHK-RANGE, W-CHK-RANGE-AGENT or nothing): 16 pass, 0 fail
+  ok   W-CHK-RANGE-AGENT's message states what the term list does not state (R-S21, extra): 16 pass, 0 fail
+  ok   R-S35 agrees: C-S6 writes an SDD whose relations are all pass or Agent cases only (no refusal): 16 pass, 0 fail
+  ok   R-S35 agrees: every error triple is refused E-ACC-RANGE, naming the first failing key in key order, with the side and type R-S35 gives: 208 pass, 0 fail
+  ok   R-S17 R6 agrees: a carried reference is unchanged exactly when its relation is pass or Agent cases only against the classes as carried: 32 pass, 0 fail
+  ok   the sample includes every Agent property with every class under material entity on its Agent side: 1 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail

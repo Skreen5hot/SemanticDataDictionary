@@ -32,6 +32,8 @@ function ancestorsIri(iri) {
   if (ancIri.has(iri)) return ancIri.get(iri);
   const seen = new Set(), queue = [...(byIri.get(iri)?.superclasses || [])];
   while (queue.length) { const x = queue.shift(); if (seen.has(x)) continue; seen.add(x); queue.push(...(byIri.get(x)?.superclasses || [])); }
+  // with the term list's `bfo_ancestors` of the class and of every ancestor (ADR-009; judge's M5 fix: see things-spec)
+  for (const x of [iri, ...seen]) for (const b of byIri.get(x)?.bfo_ancestors || []) seen.add(b);
   ancIri.set(iri, seen); return seen;
 }
 const under = (iri, of) => iri === of || ancestorsIri(iri).has(of);
