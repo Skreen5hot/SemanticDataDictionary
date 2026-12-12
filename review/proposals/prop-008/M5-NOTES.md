@@ -132,7 +132,8 @@ each of which that suite judges empty.
 - **the guard log is empty: `netguard.log` 0 bytes, `netguard-vs10.log` 0 bytes.**
 
 The full-scale property run (§2) also preloads the guard into every CLI process with a log per property; each property's
-guard clause is in its results.
+guard clause is in its results. (The scale-0.25 run predates the judge's ancestry fix F6, which changes what is judged, not what the guard
+sees; both full-scale runs, before and after the fix, pass every property's guard clause.)
 
 ### 4. Findings
 
