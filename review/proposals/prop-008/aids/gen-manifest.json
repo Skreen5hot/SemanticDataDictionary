@@ -891,6 +891,16 @@
       "bytes": 6664
     },
     {
+      "file": "fixtures/witnesses/minimal/sdd-merged-split-reuse.jsonld",
+      "sha256": "8b3bcc5b6e746be5ac74a3d9fc74c671824e6fb236f5875f24e913329c155fd6",
+      "bytes": 6516
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-merged-split-reserved.jsonld",
+      "sha256": "b87ffe63991d6872d472d8e1e999f35c9c5f8934dda98609c547e22e9684008a",
+      "bytes": 6615
+    },
+    {
       "file": "fixtures/witnesses/minimal/prompt-cost-center-ice.txt",
       "sha256": "c85b025b18ca98cd2475ceab2997b061c2ae50a1131ad9a1c186453fc4e45b0c",
       "bytes": 68335
@@ -969,6 +979,31 @@
       "file": "fixtures/witnesses/full/check-report-server-known.jsonld",
       "sha256": "518ee065632868eb66aad926e536966133290f760f997950607a6da9a5916927",
       "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/full/prompt-org-person.txt",
+      "sha256": "9cb032490d4259340ed5bf5654854acd50b3f32f8ce1e15b750b9ca17165b26d",
+      "bytes": 68942
+    },
+    {
+      "file": "fixtures/witnesses/full/proposal-referent-claimed.txt",
+      "sha256": "a1be5e6c0cb807de8ccae4d2128477b9b8c9609e336a8fc943d7a7ab3bcacdc4",
+      "bytes": 531
+    },
+    {
+      "file": "fixtures/witnesses/full/check-report-referent-claimed.jsonld",
+      "sha256": "c2fb18696679fa15418ad5c07b8282a2bb5531b1ac59a0189d65dc23968f50ed",
+      "bytes": 956
+    },
+    {
+      "file": "fixtures/witnesses/full/proposal-referent-claimed-after.txt",
+      "sha256": "29554c3ab1be2c28f0fddbba4671b1456e1ae6c4573dd62fe178a23413103e49",
+      "bytes": 543
+    },
+    {
+      "file": "fixtures/witnesses/full/check-report-referent-claimed-after.jsonld",
+      "sha256": "e3001b8ae6501411b3f5fdeb2e63171487f8cf044f9c92ec0204742eff2b367d",
+      "bytes": 956
     },
     {
       "file": "fixtures/witnesses/full/proposal-things.txt",
@@ -1099,6 +1134,16 @@
       "file": "fixtures/witnesses/full/rerun-plan-cost-removed.jsonld",
       "sha256": "d68fcab07f27f84149ed41632e57f0bb696cb2bf8b9ca1c39c4cc36e29bb5630",
       "bytes": 1801
+    },
+    {
+      "file": "fixtures/witnesses/full/sdd-retired-kept.jsonld",
+      "sha256": "c78f659daff4e79253209fb3d66c759f6de2bb091b4d235fb85c79a42e4e4e7a",
+      "bytes": 59702
+    },
+    {
+      "file": "fixtures/witnesses/full/sdd-purchase-restored.jsonld",
+      "sha256": "cca28d4f3802943c7d4db0029a1c17ea564eb33c408b77b47d2b629c2f1389b9",
+      "bytes": 56718
     },
     {
       "file": "fixtures/witnesses/hostile/proposal-things.txt",
@@ -1593,13 +1638,13 @@
       "witness": "W-CS6-Δ16",
       "code": "E-ACC-RANGE",
       "key": "ct:ot:Hard Drive",
-      "message": "ct:ot:Hard Drive: the relation bfo:BFO_0000176 (continuant part of) needs its range to be or descend from bfo:BFO_0000002 (continuant), and ot:Server's class in this dictionary is bfo:BFO_0000015 (process). Decide the relation or the type again."
+      "message": "The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."
     },
     {
       "witness": "W-CS6-Δ17",
       "code": "E-ACC-RANGE",
       "key": "ct:ot:Blade Server",
-      "message": "ct:ot:Blade Server: the relation bfo:BFO_0000176 (continuant part of) needs its range to be or descend from bfo:BFO_0000002 (continuant), and ot:Server's class in this dictionary is bfo:BFO_0000015 (process). Decide the relation or the type again."
+      "message": "The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."
     },
     {
       "witness": "W-CS4-Δ41 (previous: zzz)",
@@ -1617,13 +1662,37 @@
       "witness": "W-CS6-Δ57",
       "code": "E-USAGE",
       "key": null,
-      "message": "confirmations entry 1 is not an object with exactly the members thing, by and at"
+      "message": "confirmations[0].by must be a non-empty string"
     },
     {
       "witness": "W-CS6-Δ58",
       "code": "E-USAGE",
       "key": null,
-      "message": "confirmations entry 1: at is not of the form YYYY-MM-DDTHH:MM:SSZ"
+      "message": "confirmations[0].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ"
+    },
+    {
+      "witness": "W-CS6-Δ67 (a)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations[0] must be an object whose only members are thing, by and at"
+    },
+    {
+      "witness": "W-CS6-Δ67 (b)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations[0].thing must be a thing reference"
+    },
+    {
+      "witness": "W-CS6-Δ67 (c)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations must be an array"
+    },
+    {
+      "witness": "W-CS6-Δ67 (d)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations[1].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ"
     },
     {
       "witness": "W-CS6-Δ26",
@@ -1635,7 +1704,13 @@
       "witness": "W-CS6-Δ27",
       "code": "E-ACC-RANGE",
       "key": "at:Organization/Cost Center",
-      "message": "at:Organization/Cost Center: the relation cco:ont00001798 (is supervised by) needs its domain to be or descend from cco:ont00001262 (Person), and ot:Organization's class in this dictionary is cco:ont00001180 (Organization). Decide the relation or the type again."
+      "message": "The range of cco:ont00001798 (is supervised by) does not admit th:at:Organization/Cost Center, whose class is cco:ont00001180 (Organization) in this SDD. Decide the relation or the thing again."
+    },
+    {
+      "witness": "W-CS6-Δ68",
+      "code": "E-ACC-RANGE",
+      "key": "at:Organization/Cost Center",
+      "message": "The domain of bfo:BFO_0000057 (has participant) does not admit ot:Organization, whose referentClass is cco:ont00001180 (Organization) in this SDD. Decide the relation or the type again."
     },
     {
       "witness": "W-CS6-Δ29",
@@ -1782,6 +1857,24 @@
       "message": "the previous SDD has sddVersion 3; this release reads only sddVersion 4"
     },
     {
+      "witness": "W-CS6-Δ65 (no --known)",
+      "code": "E-ACC-MISMATCH",
+      "key": null,
+      "message": "The report was checked against the things of another previous SDD."
+    },
+    {
+      "witness": "W-CS6-Δ65 (--known minimal/sdd.jsonld)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the previous SDD was made from another source format"
+    },
+    {
+      "witness": "W-CS6-Δ66",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the previous SDD was made from another source format"
+    },
+    {
       "witness": "W-CS7-Δ4",
       "code": "E-USAGE",
       "key": null,
@@ -1906,7 +1999,7 @@
     {
       "label": "G4 (seeds from 20261212): replies, mutations, accepts",
       "stated": null,
-      "computed": "{\"replies\":480,\"mutations\":2569,\"accepts\":789,\"refused\":{\"merge E-ACC-RELATION\":62,\"drawn E-ACC-THING-ACT\":162,\"drawn E-USAGE\":29,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":7,\"merge E-ACC-RANGE\":1},\"written\":523,\"reversed\":164,\"confirmed\":503,\"confirmedApart\":473,\"mergeSplit\":69,\"mergeSplitNoPair\":171}"
+      "computed": "{\"replies\":540,\"mutations\":2962,\"accepts\":789,\"refused\":{\"merge E-ACC-RELATION\":62,\"drawn E-ACC-THING-ACT\":162,\"drawn E-USAGE\":29,\"drawn E-ACC-RELATION\":5,\"drawn E-ACC-UNCONFIRMED\":7,\"merge E-ACC-RANGE\":1},\"written\":523,\"reversed\":164,\"confirmed\":503,\"confirmedApart\":473,\"mergeSplit\":69,\"mergeSplitNoPair\":171,\"referentClaims\":120}"
     }
   ]
 }

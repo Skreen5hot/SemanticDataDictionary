@@ -468,3 +468,150 @@ tools/witness-check.mjs` → `ok: 205 witness files, 4094 embedded digests; all 
 contractSha256, recompute) and agree with each other; 24 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
 before). The judge's check of these files (the independent CheckReport oracle and the witness runner) is not the
 generator's and was not run here.
+
+## 14. Generator run on the registrar's review of M3 (2026-12-12)
+
+Written by Claude (an agent, the SDD project's independent witness generator, at the direction of Aaron Damiano,
+registrar), on branch `p8-fix-gen` from `de7ad99`, from the specification text only: the status line's and the rules'
+notes dated "(2026-12-12, on the registrar's review of M3)" (R-S17, R-S18, R-S20, R-S23, R-S35, R-S36, R-S39, R-S40,
+V-S5, G4, V-S9), §11 *Prop-008 M3 registrar review* and *Pending issue at M2*, and the witnesses W-CS4-Δ42, Δ43,
+W-CS6-Δ27 (restated), Δ57, Δ58 (restated with controls) and Δ61–Δ68. Nothing under `src/`, `site/`, `harness/`,
+`tools/run-witnesses.mjs`, `tools/lib/` or `tools/oracle/` was read. Kept here, beside §11–§13, rather than in
+`M3-NOTES.md`, which is the integration's record.
+
+**The registrar's finding: retired history.** "After another valid save, the product retains the retired Purchase Cost
+and Purchase Date mappings; the reference generator drops both."
+- *What `gen.cjs` did before.* C-S6 built `retired` only from the previous SDD's `mappings`: every previous mapping
+  whose key was no longer a slot (`Object.values(prevMap).filter((m) => !live.has(m.key))`). The previous SDD's own
+  `retired` entries were never read, so the act after the one that retired a mapping wrote `retired` `[]`: the history
+  was dropped. (`retiredThings` was already carried in full, with no exception.)
+- *What it does now, and the text it follows.* R-S17 (review of M3): "C-S6's `--previous` merge MUST write every entry
+  of the previous SDD's `retired` into the SDD it writes, byte-identical …, in every act …, and add to it the mappings
+  this act moves there …; `retired` stays sorted by key. … An entry whose key is a slot of the current skeleton again is
+  not written to `retired`." So `retired` = the previous `retired` entries whose key is not a slot, byte-identical, plus
+  the previous mappings whose key is not a slot, sorted by key. R-S40 (review of M3): `retiredThings` are kept
+  byte-identical, except "a retired thing whose key is the key of a **type** slot of the current skeleton"; the previous
+  `retiredThings` are filtered by that, and the things this act retires are added (they are never a type slot's key: R-S40
+  retires a referent only when its type is no slot, and a merge never retires a referent).
+- *Effect on issued files:* none. No issued witness had a previous SDD holding `retired` entries, so every earlier file
+  is byte-identical (`git diff --stat fixtures/` empty after the run); nothing was re-issued or moved to `superseded/`.
+  W-CS6-Δ63 is the two-act witness that pins the rule (the old code gives `retired` `[]` there).
+
+**Everything else the new text changes in `gen.cjs`.**
+- *R-S18's refusal order.* Before, the `--previous` source-format check (E-USAGE) came first, before R-S34 and R-S18; the
+  format of `--known` was not checked. Now both are checked after R-S18's refusals (unvalidated, paste, skeleton, R-S34,
+  the known binding) and before E-ACC-UNCOVERED and R-S18's per-key check of `--known`. The malformed-input checks
+  (`--known` without `--previous`, contexts and versions, malformed `confirmations`) keep their place first.
+- *R-S39's detail for a malformed `confirmations`* (R-S23). Before, the details were this generator's own wording with
+  entries counted from 1, and an entry missing `by` or `at` was reported as a wrong member set. Now the exact templates:
+  `confirmations must be an array`; `confirmations[{i}] must be an object whose only members are thing, by and at` (not
+  an object, or a member other than the three); `confirmations[{i}].thing must be a thing reference`;
+  `confirmations[{i}].by must be a non-empty string`; `confirmations[{i}].at must be a time of the form
+  YYYY-MM-DDTHH:MM:SSZ`, `{i}` zero-based, the first fault of the first faulty entry.
+- *R-S35's message* (R-S23: it is the stderr line's `message`). Before, this generator's own wording ("{key}: the relation
+  … needs its {side} to be or descend from …"). Now R-S35's templates: for a type, `The {side} of {relation} ({label})
+  does not admit {type}, whose referentClass is {class} ({label}) in this SDD. Decide the relation or the type again.`;
+  for an attribute's relation, the range side (the thing) judged first: `The range of … does not admit {thing}, whose
+  class is … in this SDD. Decide the relation or the thing again.`, and the type's message only when the range side
+  passes. W-CS6-Δ17's message now reads exactly as SDD-operator W-PRO1-Δ16 quotes it after the page's prefix.
+- *Unchanged, and shown right by the new witnesses.* C-S4 already reserved a referent only when the type's `referent`
+  passed (R-S36): W-CS4-Δ42 and Δ43 hold as stated with no change, and a mutant that reserves on failure fails W-CS4-Δ42
+  (two E-CHK-REFERENT), which was run and discarded. C-S6's split keying already freed a merged-away new thing's key and
+  kept a retired one reserved (R-S39): W-CS6-Δ61 and Δ62 hold with no change.
+
+**Files issued** (Ver `1.0`, registry rows added; "Cited by" from `registry-check --write`):
+
+| File | sha256 | Bytes | Witness |
+|---|---|---|---|
+| `full/prompt-org-person.txt` | `9cb032490d4259340ed5bf5654854acd50b3f32f8ce1e15b750b9ca17165b26d` | 68,942 | W-CS4-Δ42, Δ43 |
+| `full/proposal-referent-claimed.txt` | `a1be5e6c0cb807de8ccae4d2128477b9b8c9609e336a8fc943d7a7ab3bcacdc4` | 531 | W-CS4-Δ42 |
+| `full/proposal-referent-claimed-after.txt` | `29554c3ab1be2c28f0fddbba4671b1456e1ae6c4573dd62fe178a23413103e49` | 543 | W-CS4-Δ43 |
+| `full/check-report-referent-claimed.jsonld` | `c2fb18696679fa15418ad5c07b8282a2bb5531b1ac59a0189d65dc23968f50ed` | 956 | W-CS4-Δ42 |
+| `full/check-report-referent-claimed-after.jsonld` | `e3001b8ae6501411b3f5fdeb2e63171487f8cf044f9c92ec0204742eff2b367d` | 956 | W-CS4-Δ43 |
+| `full/sdd-retired-kept.jsonld` | `c78f659daff4e79253209fb3d66c759f6de2bb091b4d235fb85c79a42e4e4e7a` | 59,702 | W-CS6-Δ63 |
+| `full/sdd-purchase-restored.jsonld` | `cca28d4f3802943c7d4db0029a1c17ea564eb33c408b77b47d2b629c2f1389b9` | 56,718 | W-CS6-Δ64 |
+| `minimal/sdd-merged-split-reuse.jsonld` | `8b3bcc5b6e746be5ac74a3d9fc74c671824e6fb236f5875f24e913329c155fd6` | 6,516 | W-CS6-Δ61 |
+| `minimal/sdd-merged-split-reserved.jsonld` | `b87ffe63991d6872d472d8e1e999f35c9c5f8934dda98609c547e22e9684008a` | 6,615 | W-CS6-Δ62 |
+
+**Asserted, as the witnesses state.**
+- *W-CS4-Δ42/Δ43:* the prompt is one batch whose DATA block is exactly `full/prompt.txt`'s two type lines for
+  Organization and Person, in that order; its KNOWN block is byte-identical to `full/prompt-server.txt`'s ten lines (the
+  two stated lines among them); `previous:` is the sha256 of `full/sdd.jsonld`. Each paste is written in
+  `full/proposal-server-known.txt`'s member order (checked against that file). Each report is `rejected`,
+  `previousSddSha256` that SDD's, `warnings` `[]`, `errors` exactly the one stated entry, compared whole (code, key,
+  field, value, rule, message): on `ot:Organization` (Δ42) and on `ot:Person` (Δ43); nothing on the other type, no
+  E-CHK-REFERENT-CLASS.
+- *W-CS6-Δ27, Δ68:* E-ACC-RANGE on Cost Center with the two stated messages exactly (the thing named; the type named),
+  and `bfo:BFO_0000057` has no range in the term list.
+- *W-CS6-Δ57, Δ58, Δ67 (a)–(d):* E-USAGE with the stated `message` exactly; each control (Δ57: `by` "Aaron Damiano";
+  Δ58: `at` 18:00 with `T`/`Z`; Δ67 (a)–(c): W-CS6-Δ23 itself; (d): the two entries, the second timed) gives
+  `minimal/sdd-thing-ice.jsonld` byte for byte.
+- *W-CS6-Δ61:* things exactly `ot:Organization`, `th:at:Organization/Cost Center` (the survivor t2, evidence `[Cost
+  Center]`) and `th:at:Organization/Name` (no suffix; the survivor's class, label and rationale, none of t3's; evidence
+  `[Name]`; `splitFrom` the survivor), each with R's provenance, this act's acceptance and `confirmation` null; Name
+  about the split's thing, Cost Center about the survivor; `open`, `retired`, `retiredThings` empty; no `#2`, nothing of t3.
+- *W-CS6-Δ62:* things exactly `ot:Organization` (its class, label, rationale and provenance from
+  `minimal/sdd-things.jsonld`, evidence `[Name, ot:Organization]`, this act's acceptance) and
+  `th:at:Organization/Cost Center#2` (`ot:Organization`'s class, label, rationale and provenance, evidence `[Cost
+  Center]`, `splitFrom` `ot:Organization`); `retiredThings` exactly W-CS6-Δ25's (equal to `minimal/sdd-merged.jsonld`'s);
+  Cost Center with the report's provenance, about `#2`; the Organization and Name mappings byte-identical to
+  `minimal/sdd-things.jsonld`'s; `open` and `retired` empty.
+- *W-CS6-Δ63:* act 1 is the issued `full/sdd-purchase-retired.jsonld` (its `retired` the two purchase mappings, its
+  `retiredThings` `th:at:Hardware/Purchase Cost`). Act 2 (by Dana, `--previous` S1, `--known full/sdd-things.jsonld`):
+  `retired` exactly S1's two entries, byte-identical, by Aaron Damiano; `retiredThings` S1's record, byte-identical,
+  `mergedInto` null; Status by Dana with `full/check-report-status.jsonld`'s provenance; `ot:Hardware` S1's record with
+  `acceptance.by` Dana; every other mapping and thing byte-identical to S1's; `open` empty. Act 1 here is the
+  generator's own output of the same run, so the chain is a real one.
+- *W-CS6-Δ64:* `source` the full fixture's; `mappings` exactly S1's 49 other than Status's, byte-identical, in order;
+  `open` exactly `[Purchase Cost, Purchase Date, Status]` (and C-S7 on the same inputs gives the two purchase keys
+  `added` and Status `changed`); `retired` empty; `retiredThings` S1's record, byte-identical; `things` S1's ten,
+  byte-identical.
+- *W-CS6-Δ65:* `minimal/check-report-rerun.jsonld` names `minimal/sdd.jsonld`; with `--previous nsc/sdd.jsonld` and no
+  `--known` → E-ACC-MISMATCH (key null); with `--known minimal/sdd.jsonld` added → E-USAGE. *W-CS6-Δ66:* W-CS6-N's
+  inputs (the report binds nothing) with `--previous nsc/sdd.jsonld` → E-USAGE. All recorded in the manifest's `refused`.
+
+**G4.** `props.cjs`'s `g4` adds R-S36's mutation (G4, review of M3): for each type of the batch whose key is a known
+thing, the nearest other type before it and after it in skeleton order is made to name that known key (with its
+class), the known type naming its own key; the runner requires exactly one entry on a `referent` or `referentClass`
+field, E-CHK-REFERENT on the wrong type with the known key as value. The mutation uses none of the generator's random
+numbers, so every other draw is unchanged. Only a batch with two adjacent types, one of them known, has the case; the
+runner gains `full/prompt-org-person.txt` as a check-only prompt for it (60 more replies), giving **120** such mutations,
+all as R-S36 says. V-S10 is unaffected.
+
+**Counts.** `node review/proposals/prop-008/aids/gen.cjs .` → **244 files written** (235 + the 9 new; no earlier file
+changes bytes; two runs give the same files, log and manifest), 82 retained under `superseded/v8/` (unchanged), **50
+refusals** (42 + W-CS6-Δ65's two, Δ66, Δ67's four and Δ68; Δ27's, Δ57's and Δ58's now with their stated messages), 13
+figures, none differing from the text. G4 (seeds from 20261212): 540 replies, 2,962 mutations (120 referent claims),
+789 accepts → 523 SDDs, the other figures as §13.
+
+**Validation.** `python review/proposals/prop-008/aids/validate.py` → `ok`: check-report-v4 **39** (was 37; the two
+rejected reports are valid CheckReports), inventory-v2 31, prompt-set-v3 2, proposal-v3 **37** (was 35; and the 2 fenced
+pastes, not one JSON value), rerun-plan-v2 19, **sdd-v4 47** (was 43), skeleton-v3 11; **47 of 47** SDD v4 files as
+expected against `shapes/sdd-v4.shacl.ttl` (46 conform; `minimal/sdd-recheck-previous.jsonld` does not, as W-CS7-Δ6
+intends). `full/prompt-org-person.txt` is a prompt (no schema; `witness-check` holds it to R-S11, 25 prompts).
+
+**Readings taken (narrowest; recorded, not changed in the text).**
+1. **R-S18's order within its own refusals.** The text lists "E-ACC-UNVALIDATED and E-ACC-MISMATCH refusals (the paste,
+   the skeleton, R-S34's format and the known binding)"; the generator keeps R-S34's skeleton-format check where it was,
+   before the per-report checks, and puts the source-format E-USAGE after the binding. No witness has two of R-S18's
+   refusals at once.
+2. **The source-format E-USAGE detail** is not stated; the generator's are `the previous SDD was made from another source
+   format` and `the known SDD was made from another source format`. The witnesses assert only the code.
+3. **R-S35 for a reference or containment failing on both sides** is not ordered by the text (only an attribute's
+   relation is: range first); the generator names the domain side first there, as R-S8 lists the sides. A failure that
+   is only an Agent case does not count as a side failing (R-S8: it is a warning), so it never selects the message.
+4. **R-S40's exception** is applied to the previous SDD's `retiredThings`; the things this act retires can never carry a
+   type slot's key (see above).
+5. **W-CS6-Δ64's decisions** are S-O3's shape with `by` "Aaron Damiano", `decisions` `[]` and `nullEquivalents` `{}`.
+6. **G4's sequences** of V-S9 (a split taking a merged-away key; removing and restoring columns) are the product's
+   property test; the generator's G4 runs single acts and pins those cases with W-CS6-Δ61–Δ64.
+
+Nothing in the specification could not be followed.
+
+**Checks** (after the registry rows): `node tools/registry-check.mjs --write`, then `node tools/registry-check.mjs` →
+`ok: 509 registry rows recompute (current and superseded), the term-list hash matches, all 507 governed files are listed,
+every cited prefix resolves, every "Cited by" cell matches the rule`; `node tools/citations.mjs` → `ok: 230
+cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`; `node
+tools/witness-check.mjs` → `ok: 214 witness files, 4633 embedded digests; all name current governed files (or, for NSC
+contractSha256, recompute) and agree with each other; 25 prompts obey R-S11` (the 7 plan-only RerunPlans listed, as
+before).
