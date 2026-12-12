@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://skreen5hot.github.io/SemanticDataDictionary/schemas/check-report-v4.schema.json",
   "title": "SDD CheckReport, version 4",
-  "description": "Authoritative shape of a C-S4 CheckReport (SDD R-S1, R-S5-R-S8, R-S10, R-S13, R-S14, R-S20, R-S21, R-S36-R-S38; OS-1). status is 'validated' iff errors is empty (R-S14). Every error and warning is {code, key, field, value, rule, message}; per code, the rule, which members are null, the admissible fields and the R-S21 message template are fixed. An entry about a thing of the reply has key = the thing's id. Property order is the R-S1 canonical key order. Version 4 (SDD v1.0, prop-008): things (E-CHK-THING-ID, E-CHK-EVIDENCE, W-CHK-THING-ICE), referents (E-CHK-REFERENT, E-CHK-REFERENT-CLASS), about and role (E-CHK-ABOUT, E-CHK-ROLE), W-CHK-RANGE-AGENT; W-CHK-ICE-REFERENT is no longer raised. Every slot key admits both formats, correcting version 3, whose E-CHK-CATEGORY, W-CHK-GENERIC, W-CHK-ICE-REFERENT, E-CHK-RANGE and W-CHK-RANGE-UNRESOLVED keys admitted only Jira keys.",
+  "description": "Authoritative shape of a C-S4 CheckReport (SDD R-S1, R-S5-R-S8, R-S10, R-S13, R-S14, R-S20, R-S21, R-S36-R-S38; OS-1). status is 'validated' iff errors is empty (R-S14). Every error and warning is {code, key, field, value, rule, message}; per code, the rule, which members are null, the admissible fields and the R-S21 message template are fixed. An entry about a thing of the reply has key = the thing's id. previousSddSha256 is the sha256 of the previous SDD whose things the checked prompt's KNOWN THINGS block lists, read from the prompt's 'previous:' line, or null when the prompt names none (R-S41); C-S6 accepts the report only with that previous SDD (R-S18). Property order is the R-S1 canonical key order. Version 4 (SDD v1.0, prop-008): things (E-CHK-THING-ID, E-CHK-EVIDENCE, W-CHK-THING-ICE), referents (E-CHK-REFERENT, E-CHK-REFERENT-CLASS), about and role (E-CHK-ABOUT, E-CHK-ROLE), W-CHK-RANGE-AGENT (whose message states only what the term list does not state, revised 2026-12-12), previousSddSha256 (revised 2026-12-12); W-CHK-ICE-REFERENT is no longer raised. Every slot key admits both formats, correcting version 3, whose E-CHK-CATEGORY, W-CHK-GENERIC, W-CHK-ICE-REFERENT, E-CHK-RANGE and W-CHK-RANGE-UNRESOLVED keys admitted only Jira keys.",
   "type": "object",
   "required": [
     "@context",
     "@type",
     "skeletonSha256",
+    "previousSddSha256",
     "batch",
     "round",
     "promptSha256",
@@ -27,6 +28,16 @@
     },
     "skeletonSha256": {
       "$ref": "#/$defs/sha256"
+    },
+    "previousSddSha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "batch": {
       "$ref": "#/$defs/batch"
@@ -905,7 +916,7 @@
               },
               "message": {
                 "type": "string",
-                "pattern": "^relation (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) fails domain/range only because Agent membership cannot be shown by class; decide whether the thing is an agent\\.$"
+                "pattern": "^relation (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) is admitted with an Agent warning: the term list does not state that (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) is a subclass of (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\)(, nor that (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\) is a subclass of (bfo:BFO_[0-9]{7}|cco:ont[0-9]{8}) \\([\\s\\S]*\\))*\\. Membership of Agent is not shown by class; decide whether the relation holds for these things\\.$"
               }
             }
           }

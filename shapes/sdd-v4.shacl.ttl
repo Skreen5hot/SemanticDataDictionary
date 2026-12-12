@@ -1,18 +1,22 @@
 # SHACL shapes for the SDD SemanticDataDictionary, version 4 (SDD v1.0, prop-008; OS-1, ADR-006, R-S24). SHACL Core only (no
 # SPARQL constraints). Version 4: version 3's shapes, with sddVersion 4; the dictionary's things and retiredThings (R-S36,
 # R-S38 to R-S40), each a thing record whose key is its type's key or "th:" + an evidence key; and on every attribute
-# mapping about, role and relation (R-S37, R-S42). The context is unchanged (sdd-v2.jsonld): the new members expand through
-# its @vocab, so about, role, evidence, splitFrom and mergedInto are xsd:string literals, a thing's class is an
-# xsd:string literal (the context's "class" is not an @id term), and an attribute's relation is an IRI (the context's
-# "relation" is). Version 3: sddVersion 3, the context sdd-v2.jsonld, absenceKinds with empty_array (R-S15), and a
+# mapping about, role and relation (R-S37, R-S42). *Revised 2026-12-12 (the registrar's ruling on M1's question 10):* a
+# version-4 SDD is written in the context sdd-v3.jsonld, which is sdd-v2.jsonld plus property-scoped definitions for
+# things and retiredThings under which a thing's class is an @id term: it expands to an ontology IRI, as recordClass and
+# referentClass do. Every other member expands as under sdd-v2.jsonld: about, role, evidence, splitFrom and mergedInto are
+# xsd:string literals, an attribute's relation is an IRI, and a "class" outside a thing (none occurs in an SDD) stays a
+# literal. A thing's class is therefore checked here as a permitted class, and a thing's confirmation against its class
+# (R-S38). Version 3: sddVersion 3, the context sdd-v2.jsonld, absenceKinds with empty_array (R-S15), and a
 # dictionary that is exactly one of two forms, chosen by source.format: Jira input, whose shapes are version 2's unchanged,
 # or NSC input (nsc/1.0): R-S24's mapping sources, R-S27's keys (NSC stableId), R-S28's value table (the datatype may be
 # absent: a JSON null) and R-S33's entities snapshot. Version 2: attribute mappings carry no valueProperty, and iceClass may
 # be JSON null.
 #
-# Data graph: a SemanticDataDictionary JSON-LD file expanded through context/sdd-v2.jsonld. Under that context the
+# Data graph: a SemanticDataDictionary JSON-LD file expanded through context/sdd-v3.jsonld. Under that context the
 # document node is typed sdd:SemanticDataDictionary; mappings, things, sources, provenance, acceptance and confirmation
-# records are blank nodes; recordClass, referentClass, iceClass, relation, datatype and contextIri are IRIs; at is an
+# records are blank nodes; recordClass, referentClass, iceClass, relation, datatype, contextIri and a thing's class are
+# IRIs; at is an
 # xsd:dateTime literal; sddVersion and round are xsd:integer literals; every other value is an xsd:string literal.
 # JSON arrays without @list are unordered sets, and JSON nulls and empty arrays produce no triple.
 #
@@ -30,9 +34,9 @@
 # mapping and thing keys; that each about names a key of things, and that a type's referent thing has its referentClass
 # (R-S35); key = "ct:" + child; array order and sortedness (arrays are sets in RDF); presence of an empty nullEquivalents
 # (an empty array yields no triple); presence of members whose value is null (iceClass, about, role, relation,
-# splitFrom, mergedInto, confirmation: a JSON null yields no triple; the JSON Schema requires the members); and a thing's
-# class being a permitted class: it is a string literal here, so only its CURIE form is checked, and its membership is
-# C-S4's and C-S6's (R-S7) and V-S6's.
+# splitFrom, mergedInto, confirmation: a JSON null yields no triple; the JSON Schema requires the members). A thing's
+# class is an IRI here (sdd-v3.jsonld) and is checked against sddsh:PermittedClass, and its confirmation is present
+# exactly when its class is information content (R-S38).
 
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -126,7 +130,7 @@ sddsh:EnvironmentShape
   sh:closed true ;
   sh:property [ sh:path sdd:termListSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39" ] ;
   sh:property [ sh:path sdd:ontologyTemplateCommit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb" ] ;
-  sh:property [ sh:path sdd:contextIri ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld> ] ;
+  sh:property [ sh:path sdd:contextIri ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:hasValue <https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld> ] ;
 .
 
 # A mapping (in mappings or retired) is exactly one of the four kinds.
@@ -442,14 +446,14 @@ sddsh:AboutRoleShape
       sh:property [ sh:path sdd:role ; sh:minCount 1 ] ]
   ) .
 
-# A thing (R-S36, R-S38, R-S39): its class (a CURIE as a string literal; membership is checked by C-S4 and C-S6), label,
-# evidence (slot keys), rationale, the thing it was split from, provenance, acceptance and, for a thing classed as
-# information content, the person's confirmation.
+# A thing (R-S36, R-S38, R-S39): its class (an IRI under sdd-v3.jsonld, a permitted class), label, evidence (slot keys),
+# rationale, the thing it was split from, provenance, acceptance and, exactly for a thing classed as information content,
+# the person's confirmation that they reviewed its evidence and rationale (it identifies no individual, NG-S14).
 sddsh:ThingShape
   a sh:NodeShape ;
   sh:closed true ;
   sh:property [ sh:path sdd:key ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path sdd:class ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^(bfo:BFO_[0-9]{7}|cco:ont[0-9]{8})$" ] ;
+  sh:property [ sh:path sdd:class ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node sddsh:PermittedClass ] ;
   sh:property [ sh:path sdd:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path sdd:evidence ; sh:minCount 1 ; sh:datatype xsd:string ] ;
   sh:property [ sh:path sdd:rationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
@@ -457,6 +461,7 @@ sddsh:ThingShape
   sh:property [ sh:path sdd:provenance ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node sddsh:ProvenanceShape ] ;
   sh:property [ sh:path sdd:acceptance ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node sddsh:AcceptanceShape ] ;
   sh:property [ sh:path sdd:confirmation ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node sddsh:ConfirmationShape ] ;
+  sh:node sddsh:ConfirmedIfInformationShape ;
 .
 
 # A retired thing (R-S39, R-S40): a thing record and the key it was merged into, if any.
@@ -464,7 +469,7 @@ sddsh:RetiredThingShape
   a sh:NodeShape ;
   sh:closed true ;
   sh:property [ sh:path sdd:key ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path sdd:class ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^(bfo:BFO_[0-9]{7}|cco:ont[0-9]{8})$" ] ;
+  sh:property [ sh:path sdd:class ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node sddsh:PermittedClass ] ;
   sh:property [ sh:path sdd:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path sdd:evidence ; sh:minCount 1 ; sh:datatype xsd:string ] ;
   sh:property [ sh:path sdd:rationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
@@ -472,10 +477,22 @@ sddsh:RetiredThingShape
   sh:property [ sh:path sdd:provenance ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node sddsh:ProvenanceShape ] ;
   sh:property [ sh:path sdd:acceptance ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node sddsh:AcceptanceShape ] ;
   sh:property [ sh:path sdd:confirmation ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node sddsh:ConfirmationShape ] ;
+  sh:node sddsh:ConfirmedIfInformationShape ;
   sh:property [ sh:path sdd:mergedInto ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
 .
 
-# The confirmation record (R-S38): who assessed the thing, and when (the act's acceptance.at).
+# R-S38: a thing classed as information content carries the person's confirmation; any other thing carries none.
+sddsh:ConfirmedIfInformationShape
+  a sh:NodeShape ;
+  sh:or (
+    [ sh:property [ sh:path sdd:class ; sh:node sddsh:InformationContentEntityClass ] ;
+      sh:property [ sh:path sdd:confirmation ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path sdd:class ; sh:not sddsh:InformationContentEntityClass ] ;
+      sh:property [ sh:path sdd:confirmation ; sh:maxCount 0 ] ]
+  ) .
+
+# The confirmation record (R-S38): who reviewed the thing's evidence and rationale, and when (the act's time). It records
+# that review only; it does not identify an individual (NG-S14), and by is the name as entered (NG-S5).
 sddsh:ConfirmationShape
   a sh:NodeShape ;
   sh:closed true ;

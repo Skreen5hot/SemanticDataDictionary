@@ -3,6 +3,7 @@ skeleton: {{SKELETON}}
 terms: {{TERMS}}
 batch: {{BATCH}}
 round: {{ROUND}}
+previous: {{PREVIOUS}}
 
 You are describing what a data source is about. A program will check your answer and a person will review it. Nothing you write is accepted automatically.
 
