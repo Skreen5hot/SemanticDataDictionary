@@ -13,24 +13,31 @@ import { readFileSync } from 'node:fs';
 const strs = (v) => { const o = []; const w = (y) => { if (typeof y === 'string') o.push(y); else if (Array.isArray(y)) y.forEach(w); else if (y && typeof y === 'object') Object.values(y).forEach(w); }; w(v); return o; };
 const has = (v, pred) => { if (pred(v)) return true; if (Array.isArray(v)) return v.some((y) => has(y, pred)); if (v && typeof v === 'object') return Object.values(v).some((y) => has(y, pred)); return false; };
 
-/** `dl` {name, bytes}; `want` {prompt, paste, report (path), t0 (ms), acts: [[kind, key, name|null], ...] in order}. */
+// v1.0 (CV-O3, 2026-12-12): format `sdd-relay-material/3`, "version 2's members, with the Confirm assessed, Merge, Split
+// and Relation acts in `acts`"; a version-3 SDD's review details exported in a project stay `sdd-relay-material/2`
+// (W-PRJ-Δ10). `want.format` names the one expected (default /3). An act's key may be an array (every string must be
+// among the act's strings, e.g. a merge "naming t1 and t2 by report and id") or null (not checked); `at`, when given, is
+// the time the SDD records for it (compared to the second).
+/** `dl` {name, bytes}; `want` {format?, prompt, paste, report (path), t0 (ms), acts: [[kind, key|keys|null, name|null, at?], ...] in order}. */
 export function exportJudged(dl, want) {
   if (!/^sdd-review-.+\.json$/.test(dl.name)) return `export download name ${dl.name} (want sdd-review-{session}.json)`;
   let x; try { x = JSON.parse(dl.bytes.toString('utf8')); } catch { return 'the export is not JSON'; }
   if (!x || typeof x !== 'object' || Array.isArray(x)) return 'the export is not a JSON object';
-  if (x.format !== 'sdd-relay-material/2') return `export format ${JSON.stringify(x.format)}, want "sdd-relay-material/2"`;
-  const repText = readFileSync(want.report, 'utf8'), rep = JSON.stringify(JSON.parse(repText));
-  if (!has(x.prompts, (v) => v === want.prompt)) return 'the export prompts do not hold the prompt text';
-  if (!has(x.replies, (v) => v === want.paste)) return 'the export replies do not hold the pasted text';
-  if (!has(x.checkReports, (v) => v === repText || (v && typeof v === 'object' && !Array.isArray(v) && JSON.stringify(v) === rep))) return 'the export checkReports do not hold the check report';
+  const fmt = want.format || 'sdd-relay-material/3';
+  if (x.format !== fmt) return `export format ${JSON.stringify(x.format)}, want "${fmt}"`;
+  const repText = want.report ? readFileSync(want.report, 'utf8') : null, rep = repText && JSON.stringify(JSON.parse(repText));
+  if (want.prompt != null && !has(x.prompts, (v) => v === want.prompt)) return 'the export prompts do not hold the prompt text';
+  if (want.paste != null && !has(x.replies, (v) => v === want.paste)) return 'the export replies do not hold the pasted text';
+  if (repText && !has(x.checkReports, (v) => v === repText || (v && typeof v === 'object' && !Array.isArray(v) && JSON.stringify(v) === rep))) return 'the export checkReports do not hold the check report';
   const acts = Array.isArray(x.acts) ? x.acts : null; if (!acts) return `the export has no acts array: members ${JSON.stringify(Object.keys(x))}`;
   const inSession = (a) => strs(a).some((t) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(t) && Date.parse(t) >= want.t0 - 5000 && Date.parse(t) <= Date.now() + 5000);
   let from = 0;
-  for (const [kind, key, name] of want.acts) {
-    const i = acts.findIndex((a, j) => j >= from && strs(a).some((t) => t.toLowerCase().includes(kind)) && strs(a).includes(key));
+  for (const [kind, key0, name, at] of want.acts) {
+    const keys = key0 == null ? [] : [].concat(key0), key = keys.join(' and ') || '(any key)';
+    const i = acts.findIndex((a, j) => j >= from && strs(a).some((t) => t.toLowerCase().includes(kind)) && keys.every((k) => strs(a).includes(k)) && (!name || strs(a).includes(name)));
     if (i < 0) return `acts: no ${kind} act on ${key} at or after position ${from} (in order): ${JSON.stringify(acts).slice(0, 500)}`;
     if (!inSession(acts[i])) return `acts: the ${kind} act on ${key} has no time within the session: ${JSON.stringify(acts[i])}`;
-    if (name && !strs(acts[i]).includes(name)) return `acts: the ${kind} act on ${key} does not carry the name ${name}: ${JSON.stringify(acts[i])}`;
+    if (at && !strs(acts[i]).some((t) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(t) && t.slice(0, 19) === at.slice(0, 19))) return `acts: the ${kind} act on ${key} does not carry the time the SDD records, ${at}: ${JSON.stringify(acts[i])}`;
     from = i + 1;
   }
   return true;

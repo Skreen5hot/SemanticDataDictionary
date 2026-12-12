@@ -19,6 +19,8 @@ import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'no
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { exportJudged } from './relay-material.mjs';
+import { correctProposal as g4Proposal } from './props/g4.mjs';
+import { Assignment, toPaste } from './props/proposal.mjs';
 import { createHash } from 'node:crypto';
 import * as NSCSPEC from '../tools/lib/nsc-spec.mjs';
 import { createServer } from 'node:http';
@@ -51,6 +53,8 @@ const results = [];
 const rec = (id, ok, detail = '') => { results.push({ id, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}${detail && !ok ? ': ' + detail : ''}`); };
 const skipRec = (id, why) => { if (ONLY && !ONLY.test(id)) return; results.push({ id, ok: null, detail: why }); console.log(`SKIP  ${id}: ${why}`); };
 const all = (...xs) => { for (const x of xs) if (x !== true) return x; return true; };
+/** Every failure, not only the first (for scenes where each clause is reported). */
+const allF = (...xs) => { const f = xs.filter((x) => x !== true); return f.length ? f.join(" | ") : true; };
 const eq = (a, b, what) => (JSON.stringify(a) === JSON.stringify(b) ? true : `${what}: got ${JSON.stringify(a)?.slice(0, 400)}, want ${JSON.stringify(b)?.slice(0, 400)}`);
 const MIME = { '.html': 'text/html; charset=utf-8', '.jsonld': 'application/ld+json', '.json': 'application/json' };
 
@@ -111,7 +115,7 @@ async function page(context, base = BASE) {
     },
     async paste(text) { await p.getByLabel('Paste reply').fill(text); await button('Check reply').click(); await settle(); },
     async name(n) { await p.getByLabel('Your name').fill(n); await settle(); },
-    async accept(k) { await p.locator(`#items [data-testid="item"][data-key="${k}"]`).getByRole('button', { name: 'Accept', exact: true }).click(); await settle(); },
+    async accept(k) { await p.getByRole('main').locator(`[data-testid="item"][data-key="${k}"]`).first().getByRole('button', { name: 'Accept', exact: true }).click(); await settle(); },
     statusbar: () => p.getByTestId('statusbar').innerText(),
     async waitSaved() { await p.waitForFunction(() => /^Draft saved/.test(document.querySelector('[data-testid="work-status"]')?.textContent ?? '')); },
     async save() { await button('Save SDD to project').click(); },
@@ -163,18 +167,23 @@ async function relay(s) {
   for (const k of KEYS) await s.accept(k);
   return prompt;
 }
-const sddMatchesWitness = (text) => {
-  const got = JSON.parse(text), want = JSON.parse(rd(W('minimal/sdd.jsonld')));
-  for (const m of [...got.mappings, ...want.mappings]) m.acceptance.at = '—'; // the act time is the person's click
-  return eq(got, want, 'committed SDD vs minimal/sdd.jsonld (acceptance.at masked)');
-};
+// v1.0 (SDD v4): the masks are acceptance.at of mappings and of things, and a thing's confirmation.at (each the time of
+// a person's click); each masked value must be ISO-8601 UTC to the second.
+const AT_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/;
+function maskAts(o) {
+  const bad = [];
+  for (const m of o.mappings || []) if (m.acceptance) { if (!AT_RE.test(m.acceptance.at)) bad.push(m.key); m.acceptance.at = '—'; }
+  for (const t of o.things || []) for (const f of ['acceptance', 'confirmation']) if (t[f]) { if (!AT_RE.test(t[f].at)) bad.push(`${t.key} ${f}`); t[f].at = '—'; }
+  return bad;
+}
+const sddMatchesWitness = (text) => sddBytesMatch(text, 'minimal/sdd.jsonld');
 /** v0.9: a committed SDD equals a witness byte for byte except acceptance.at (canonical bytes, R-S1). */
 const sddBytesMatch = (text, witness) => {
   const canon = (v) => JSON.stringify(v, null, 2) + '\n';
   const got = JSON.parse(text), want = JSON.parse(rd(W(witness)));
   if (canon(got) !== text) return 'committed SDD is not canonical JSON (R-S1)';
-  for (const m of [...got.mappings, ...want.mappings]) if (m.acceptance) m.acceptance.at = '—';
-  return canon(got) === canon(want) ? true : eq(got, want, `committed SDD vs ${witness} (acceptance.at masked)`);
+  const bad = maskAts(got); maskAts(want); if (bad.length) return `committed SDD: malformed at on ${bad.join(', ')}`;
+  return canon(got) === canon(want) ? true : eq(got, want, `committed SDD vs ${witness} (acceptance.at and confirmation.at masked)`);
 };
 
 async function scene(id, fn) {
@@ -187,7 +196,7 @@ BASE = `http://127.0.0.1:${server.address().port}/`;
 browser = await chromium.launch({ headless: !process.argv.includes('--headed') });
 console.log(`H-O3 against ${BASE} (Chromium ${browser.version()})`);
 
-await scene('W-PRJ-N (M3-1/M3-2; tool sdd 2.0.0 from N-4): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only', async () => {
+await scene('W-PRJ-N (M3-1/M3-2; tool sdd 3.0.0 from v1.0): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only', async () => {
   const c = await computer(); const s = await page(c);
   await s.openFolder();
   const notProject = await s.p.locator('[data-testid="not-a-project"]').count();
@@ -217,7 +226,7 @@ await scene('W-PRJ-N (M3-1/M3-2; tool sdd 2.0.0 from N-4): make a project, add a
     eq(schemaTitle, 'Schema · Minimal Organization', 'schema pane title'),
     eq(prompt, rd(W('minimal/prompt.txt')), 'the prompt is the governed prompt'),
     sddMatchesWitness(sdd),
-    eq([record.kind, record.generation, record.producedBy.tool, record.producedBy.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'assisted', 'sdd', '2.0.0', [['structure', 'dependency', schemaTip]]], 'record (tool sdd 2.0.0 from N-4)'),
+    eq([record.kind, record.generation, record.producedBy.tool, record.producedBy.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'assisted', 'sdd', '3.0.0', [['structure', 'dependency', schemaTip]]], 'record (tool sdd 3.0.0 from v1.0)'),
     eq(revisions.length, 1, 'one revision'), eq(stage, 'sdd ok · 1 head(s)', 'stage line after the save'),
     eq(await s.title(), 'SDD · Minimal Organization', 'the saved SDD opens'),
     eq(await s.p.getByTestId('read-only').count(), 1, 'read-only'),
@@ -419,7 +428,7 @@ await scene('W-PRJ-Δ6 (v0.9, N-4; restated at the rc.3 UX review): a contract i
     eq(prompt, rd(W('nsc/prompt.txt')), 'Build prompt copies nsc/prompt.txt'),
     eq(status, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', 'nsc/proposal-pasted.txt is validated'),
     sddBytesMatch(sddText, 'nsc/sdd.jsonld'),
-    eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '2.0.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency'),
+    eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '3.0.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency (tool sdd 3.0.0 from v1.0)'),
     eq(before, [true, null], 'New SDD from this on the SDD\'s own version: enabled, with no title (restated at the rc.3 UX review)'),
     eq(after.every(([l]) => l === CID), true, `every schema row reads the contractId: ${JSON.stringify(after)}`),
     v2Row ? true : `no schema row reading ${CID} shows version 2: ${JSON.stringify(after)}`,
@@ -464,7 +473,8 @@ const FROZEN_M3 = join(ROOT, 'src/test/fixtures/m3-build-project.json');
 const FROZEN_GAP = join(ROOT, 'src/test/fixtures/rc2-gap-project.json');
 function gapFixture(frozen) {
   const out = []; const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
-  const want = [sha(W('full/proposal-batch1-process.txt')), sha(W('full/proposal-batch2.txt'))].sort();
+  // v1.0 (2026-12-12): the replies as issued for v0.8.1 are now at superseded/v8/full/ (full/ holds their v1.0 re-issues).
+  const want = [sha(W('superseded/v8/full/proposal-batch1-process.txt')), sha(W('superseded/v8/full/proposal-batch2.txt'))].sort();
   const ends = NSCSPEC.jiraEnds(JSON.parse(readFileSync(W('full/inventory.jsonld'), 'utf8')));
   const sdds = committedSdds(frozen); let failing = 0;
   for (const p of sdds) {
@@ -573,7 +583,9 @@ await scene('W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every commit
     if (file === FROZEN_GAP) res.push(gapFixture(frozen));
     const cur = await openFrozen(frozen, BASE); const ref = await openFrozen(frozen, (await rc2Page()).url);
     res.push(all(reviewsShown(frozen, cur.cap, name), eq(cur.after, cur.before, `${name}: opening the project and every SDD changed a file (sha256, size or time)`),
-      eq(cur.cap.drafts, ref.cap.drafts, `${name}: draft rows (counts) vs rc.2's`), eq(Object.keys(cur.cap.sdds).sort(), Object.keys(ref.cap.sdds).sort(), `${name}: SDD rows vs rc.2's`),
+      // v1.0 reading (recorded): "the counts rc.2 listed" binds each draft row's counts (.light, .sr); a v1.0 page may
+      // add a warning marker to a draft it will not continue (CV-O4 v1.0), which rc.2 did not.
+      eq(cur.cap.drafts.map((d) => [d.key, d.light, d.sr]), ref.cap.drafts.map((d) => [d.key, d.light, d.sr]), `${name}: draft rows (counts) vs rc.2's`), eq(Object.keys(cur.cap.sdds).sort(), Object.keys(ref.cap.sdds).sort(), `${name}: SDD rows vs rc.2's`),
       eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, v.items])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, v.items])), `${name}: every review's items and decisions vs rc.2's`),
       file === FROZEN_GAP ? eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, [v.only, v.prompts, v.replies]])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, [v.only, v.prompts, v.replies]])), `${name}: every review's prompts and replies vs rc.2's`) : true,
       eq([cur.s.requests, ref.s.requests], [[], []], `${name}: requests after load`)));
@@ -582,39 +594,64 @@ await scene('W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every commit
   return all(...res);
 });
 
-if (!existsSync(FROZEN_RC2)) pendingFrozen('W-PRJ-Δ8 (v0.10, AC5): an rc.2 draft continued');
-else await scene('W-PRJ-Δ8 (v0.10, AC5): an rc.2 draft continued: rc.2\'s decisions shown; with no new act the save gives the bytes rc.2 saved (except at); the work file becomes sdd-work/3 with the draft\'s acts first, unchanged', async () => {
-  const frozen = JSON.parse(readFileSync(FROZEN_RC2, 'utf8'));
-  if (!frozen.draftSaves || typeof frozen.draftSaves !== 'object' || !Object.keys(frozen.draftSaves).length) return 'the frozen project has no draftSaves {work-file path: base64 SDD bytes} (the shape the judge assumed; see the header of this section)';
-  const res = [];
-  for (const [wp, saveB64] of Object.entries(frozen.draftSaves)) {
-    if (!frozen.files[wp]) { res.push(`draftSaves names ${wp}, which is not in files`); continue; }
-    const work = JSON.parse(b64text(frozen.files[wp])); const sid = work.session;
-    const rc2 = await computer(); const r2 = await page(rc2, (await rc2Page()).url); await loadProject(r2, frozen.files); await r2.openFolder(); const want = await openDraft(r2, sid); await rc2.close();
-    const c = await computer(); const s = await page(c); await loadProject(s, frozen.files); await s.openFolder();
-    const shown = await openDraft(s, sid);
-    await s.save();
-    const heads = s.p.locator('[data-testid="dialog-heads"]');
-    await s.p.waitForFunction(() => document.querySelector('[data-testid="dialog-heads"]') || /^Saved to the project: sdd\//.test(document.querySelector('[data-testid="message"]')?.textContent ?? ''), null, { timeout: 15000 });
-    if (await heads.count()) await heads.getByRole('button', { name: 'Save anyway', exact: true }).click(); // a newer head in the frozen project: not this scene's subject
-    const path = await s.waitCommitted(); const text = await s.readFile(path);
-    const after = JSON.parse(await s.readFile(wp));
-    const want2 = JSON.parse(b64text(saveB64)); const got = JSON.parse(text);
-    const at = (o) => (o.mappings || []).map((m) => m.acceptance?.at).filter(Boolean);
-    const okAt = at(got).every((x) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)) ? true : `${wp}: a malformed acceptance.at`;
-    for (const o of [got, want2]) for (const m of o.mappings || []) if (m.acceptance) m.acceptance.at = '—';
-    const canon = (v) => JSON.stringify(v, null, 2) + '\n';
-    res.push(all(eq(shown, want, `${wp}: the items and decisions vs rc.2's`), canon(JSON.parse(text)) === text ? true : `${wp}: saved SDD is not canonical (R-S1)`, okAt,
-      eq(got, want2, `${wp}: saved SDD vs the bytes rc.2 saved from the draft (acceptance.at masked)`), eq(after.format, 'sdd-work/3', `${wp}: work format after the save`),
-      eq((after.acts || []).slice(0, (work.acts || []).length), work.acts || [], `${wp}: the draft's acts first and unchanged`), eq(s.requests, [], `${wp}: requests after load`)));
-    await c.close();
+// W-PRJ-Δ8, restated at v1.0 (2026-12-12, on the builder's M4 notes): an rc.2 draft is listed with the counts rc.2
+// listed, and opening it shows CV-O4's v1.2 text and Discard draft; no control continues it; opening writes nothing.
+// (Until v1.0 the draft was continued; that scene is superseded by CV-O4 v1.0.)
+const NOT_CONTINUED_V12 = 'This draft cannot be continued: it was started by an earlier release of SDD, whose replies answer prompts this release no longer makes. It can be discarded; start a new SDD from its schema.';
+const NOT_CONTINUED_W3 = "This draft was started by an earlier release (sdd-work/3, SDD v2.0.0-rc.3 to v2.x) and cannot be continued here. To finish it, open the project with that release's own page; or discard it and start a new SDD from its schema.";
+/** A draft opened (clicked in the tree): the pane's title, the not-continued text, the visible enabled controls of the
+ *  main pane, whether the operator steps are shown. */
+async function draftNotContinued(s, sessionId) {
+  await s.tree.locator(`[data-testid="draft"][data-key="${sessionId}"]`).click();
+  await s.p.waitForFunction(() => document.querySelector('[data-testid="draft-not-continued"]') || /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {});
+  await s.settle();
+  return s.p.evaluate(() => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+    const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+    const main = document.querySelector('main') || document.body;
+    const nc = [...document.querySelectorAll('[data-testid="draft-not-continued"]')].filter(vis).map((e) => norm(e.textContent));
+    const buttons = [...main.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent || b.getAttribute('aria-label')));
+    const steps = document.querySelector('#draft-steps'); const items = [...main.querySelectorAll('[data-testid="item"]')].filter(vis).length;
+    return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), nc, buttons, steps: !!(steps && vis(steps)), items };
+  });
+}
+const notContinuedOk = (v, text, what) => all(eq(v.nc, [text], `${what}: the not-continued text`),
+  v.buttons.includes('Discard draft') ? true : `${what}: no Discard draft button: ${JSON.stringify(v.buttons)}`,
+  eq(v.buttons.filter((b) => ['Accept', 'Reject', 'Build prompt', 'Check reply', 'Save SDD to project', 'Reconsider', 'Accept all'].some((x) => b === x || b.startsWith('Accept all '))), [], `${what}: controls that continue it`),
+  eq(v.steps, false, `${what}: the operator steps (#draft-steps) are shown`));
+/** A draft row as listed: its .light and .sr texts. */
+const draftRows = (s) => s.tree.locator('[data-testid="draft"]').evaluateAll((els) => els.map((e) => ({ key: e.dataset.key, light: e.querySelector('.light')?.textContent.trim() ?? '', sr: e.querySelector('.sr')?.textContent.trim() ?? '' })));
+/** The counts a frozen project's `draftCounts` records, as a draft row shows them (UI contract: `.light` ends `○ <n>`,
+ *  `.sr` `<n> undecided`). */
+const countsShown = (rows, draftCounts, what) => {
+  const out = [];
+  for (const [wp, c] of Object.entries(draftCounts || {})) {
+    const r = rows.find((x) => x.key === c.session); if (!r) { out.push(`${what}: no draft row for ${c.session} (${wp})`); continue; }
+    if (r.sr !== `${c.undecided} undecided` || !r.light.endsWith(`○ ${c.undecided}`)) out.push(`${what}: ${c.session} reads ${JSON.stringify(r)}, want ○ ${c.undecided} / "${c.undecided} undecided"`);
   }
-  return all(...res);
+  return out.length ? out.join(' | ') : true;
+};
+
+if (!existsSync(FROZEN_RC2)) pendingFrozen('W-PRJ-Δ8 (v1.0 restated): an rc.2 draft listed, not continued');
+else await scene('W-PRJ-Δ8 (v0.10, AC5; v1.0 restated): an rc.2 (sdd-work/2) draft is listed with the counts rc.2 listed; opening it shows CV-O4\'s v1.2 text and Discard draft, no control continues it, and it writes nothing', async () => {
+  const frozen = JSON.parse(readFileSync(FROZEN_RC2, 'utf8'));
+  const drafts = Object.entries(frozen.draftCounts || {});
+  if (!drafts.length) return 'the frozen rc.2 project records no draftCounts';
+  const rc2 = await computer(); const r2 = await page(rc2, (await rc2Page()).url); await loadProject(r2, frozen.files); await r2.openFolder(); const want = await draftRows(r2); await rc2.close();
+  const c = await computer(); const s = await page(c); await loadProject(s, frozen.files);
+  const before = await s.snapshot(); await s.openFolder(); const rows = await draftRows(s);
+  const res = [eq(rows, want, 'draft rows vs rc.2\'s page'), countsShown(rows, frozen.draftCounts, 'rc.2 draftCounts')];
+  for (const [wp, cnt] of drafts) {
+    const w0 = await s.readFile(wp); const v = await draftNotContinued(s, cnt.session); const w1 = await s.readFile(wp);
+    res.push(eq(JSON.parse(w0).format, 'sdd-work/2', `harness: ${wp} is sdd-work/2`), notContinuedOk(v, NOT_CONTINUED_V12, wp), eq(w1, w0, `${wp}: its work file after opening`));
+  }
+  res.push(eq(await s.snapshot(), before, 'opening the project and its drafts changed a file (sha256, size or time)'), eq([s.requests, r2.requests], [[], []], 'requests after load'));
+  await c.close(); return all(...res);
 });
 
 const P9_NEED = ['minimal/prompt-name.txt', 'minimal/proposal-name.txt', 'minimal/check-report-name.jsonld', 'minimal/sdd-withdrawn.jsonld'].filter((f) => !existsSync(W(f)));
 if (P9_NEED.length) skipRec('W-PRJ-Δ9 (v0.10): Reconsider in a project', `fixture not yet issued (SDD v0.8.1 generator): ${P9_NEED.join(', ')}`);
-else await scene('W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10\'s acts on a rerun of the minimal schema) → the SDD saved equals minimal/sdd-withdrawn.jsonld; the previous SDD unchanged; work file sdd-work/3; Export review details has the acts', async () => {
+else await scene('W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10\'s acts on a rerun of the minimal schema) → the SDD saved equals minimal/sdd-withdrawn.jsonld; the previous SDD unchanged; work file sdd-work/4 (v1.0); Export review details has the acts, sdd-relay-material/3 (v1.0)', async () => {
   const c = await computer(); const s = await page(c); const t0 = Date.now();
   await s.openFolder(); await s.makeProject('P9 reconsider');
   await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
@@ -635,10 +672,14 @@ else await scene('W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10\'s act
   await s.p.getByRole('main').getByRole('button', { name: 'More actions' }).click();
   const [dl] = await Promise.all([s.p.waitForEvent('download'), s.p.getByRole('menuitem', { name: 'Export review details' }).click()]);
   const ex = { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) };
-  const r = all(eq(prompt, rd(W('minimal/prompt-name.txt')), 'the prompt vs minimal/prompt-name.txt'),
+  // v1.0: the prompt names its previous SDD by sha256 (SDD R-S11, R-S18); here that is the project's own first SDD, whose
+  // acceptance times are this run's, so the witness's previous: line is replaced by that file's sha256.
+  const prevSha = createHash('sha256').update(Buffer.from(prevText, 'utf8')).digest('hex');
+  const wantPrompt = rd(W('minimal/prompt-name.txt')).replace(/^previous: [0-9a-f]{64}$/m, `previous: ${prevSha}`);
+  const r = all(eq(prompt, wantPrompt, 'the prompt vs minimal/prompt-name.txt (its previous: line the sha256 of the project\'s previous SDD)'),
     sddBytesMatch(text, 'minimal/sdd-withdrawn.jsonld'), carriedSame, eq(await s.readFile(prevPath), prevText, 'the previous SDD\'s file in the project'),
-    eq(works.map((w) => w.format), ['sdd-work/3'], 'the session\'s work file (naming the saved SDD) and its format'),
-    exportJudged(ex, { prompt, paste, report: W('minimal/check-report-name.jsonld'), t0, acts: [['reconsider', KEYS[1], null], ['reject', KEYS[1], 'Dana']] }),
+    eq(works.map((w) => w.format), ['sdd-work/4'], 'the session\'s work file (naming the saved SDD) and its format'),
+    exportJudged(ex, { prompt, paste, report: null, t0, acts: [['reconsider', KEYS[1], null], ['reject', KEYS[1], 'Dana']] }),
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });
@@ -794,6 +835,146 @@ await scene('W-PRJ-Δ14 (rc.3, CV-O4): the SDD\'s schema file deleted from sourc
     draft ? eq([draft.works >= 1, draft.onNew, draft.onOld], [true, true, false], `the draft is on the re-added schema (its work file names the re-added schema's path, not the deleted one)`) : true,
     on.menu === null || on.menu[0] === true ? true : `the row menu's New SDD from this after Add schema: ${JSON.stringify(on.menu)}`,
     eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD-operator v1.0 (prop-008; CV-O4 restated 2026-12-12): W-PRJ-Δ10 (a version-3 SDD in a project), the schema's Rerun
+// from current SDD over a version-3 SDD (CV-O4 v1.0), W-PRJ-Δ11 (a version-3 draft) and W-PRJ-Δ12 (things in a project).
+// The frozen project src/test/fixtures/v200-build-project.json is test data written by v2.0.0 (read as data only, like
+// the rc.2 fixtures): `sdds` gives each committed SDD's items as v2.0.0 shows its review and its review details as
+// v2.0.0 exports them (`relayMaterial`); `draftCounts` the counts v2.0.0 lists. No v2.0.0 page is built here (there is
+// no git tag v2.0.0); those recorded values are the reference.
+const FROZEN_V200 = join(ROOT, 'src/test/fixtures/v200-build-project.json');
+const EARLIER_SDD = 'This SDD was saved by an earlier release (sddVersion 3). A new SDD from it reopens every item: no acceptance in it is carried, and every item must be decided again.';
+const DECISION_TEXT = { accept: 'Accepted by', reject: 'Rejected by' };
+/** The SDD's review as the page shows it: the review's items (key, decision text, buttons) wherever they sit in it. */
+const reviewOf = (s) => s.p.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const rv = document.querySelector('[data-testid="review"]');
+  return { review: !!rv, readOnly: !!document.querySelector('[data-testid="read-only"]'), only: document.querySelector('[data-testid="sdd-only"]') ? norm(document.querySelector('[data-testid="sdd-only"]').textContent) : null,
+    items: rv ? [...rv.querySelectorAll('[data-testid="item"]')].map((e) => [e.dataset.key, norm(e.querySelector('[data-testid="decision"]')?.textContent), e.querySelectorAll('button').length]) : [],
+    thingsHeading: rv ? [...rv.querySelectorAll('[data-testid="things-heading"]')].map((e) => norm(e.textContent)) : [],
+    confirmations: rv ? [...rv.querySelectorAll('[data-testid="confirmation"]')].map((e) => ({ thing: e.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm(e.textContent), buttons: e.querySelectorAll('button').length })) : [],
+    thingButtons: rv ? [...rv.querySelectorAll('[data-testid="thing"] button')].length : 0 };
+});
+async function openSdd(s, path) {
+  const earlier = s.tree.locator('[data-testid="earlier"]');
+  if ((await earlier.count()) && (await earlier.first().getAttribute('aria-expanded')) === 'false') { await earlier.first().click(); await s.settle(); }
+  await s.p.evaluate(() => { for (const e of document.querySelectorAll('[data-testid="review"], [data-testid="sdd-only"]')) e.dataset.judgeSeen = '1'; });
+  await s.tree.locator(`[data-testid="sdd"][data-key="${path}"]`).click();
+  await s.p.waitForFunction(() => [...document.querySelectorAll('[data-testid="review"], [data-testid="sdd-only"]')].some((e) => !e.dataset.judgeSeen), null, { timeout: 10000 }).catch(() => {});
+  await s.settle();
+}
+async function exportFromPane(s) {
+  await s.p.getByRole('main').getByRole('button', { name: 'More actions' }).click();
+  const [dl] = await Promise.all([s.p.waitForEvent('download'), s.p.getByRole('menuitem', { name: 'Export review details' }).click()]);
+  return { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) };
+}
+/** A draft from a version-3 SDD (New SDD from this or Rerun from current SDD): every item open, the earlier-release text,
+ *  no previous SDD, never the reopened text; its prompts name `previous: none`. */
+async function earlierDraft(s, what) {
+  const v = await s.p.evaluate(() => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+    const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+    const main = document.querySelector('main') || document.body;
+    return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent),
+      earlier: [...document.querySelectorAll('[data-testid="earlier-release-sdd"]')].filter(vis).map((e) => norm(e.textContent)),
+      previous: [...document.querySelectorAll('[data-testid="previous"]')].filter(vis).length,
+      message: document.querySelector('[data-testid="message"]') ? norm(document.querySelector('[data-testid="message"]').textContent) : null,
+      body: document.body.innerText,
+      where: [...document.querySelectorAll('body *')].filter((e) => vis(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.includes('Every mapping is carried'))).map((e) => `${e.tagName.toLowerCase()}[data-testid=${e.dataset.testid ?? ''}] ${norm(e.textContent).slice(0, 160)}`),
+      items: [...main.querySelectorAll('[data-testid="item"]')].filter(vis).map((e) => ({ key: e.dataset.key, dec: norm(e.querySelector('[data-testid="decision"]')?.textContent), undecided: !!(e.querySelector('[data-testid="undecided"]') || e.hasAttribute('data-undecided')) })) };
+  });
+  await s.build(); const prompt = await s.copy();
+  const prevLine = (prompt || '').split('\n').find((l) => l.startsWith('previous: '));
+  // Reading (recorded): before any reply a v1.0 draft shows no item for an open key (as W-PRO8-Δ8's Maintainer), so
+  // "every item reads undecided" is judged after the correct reply to the draft's own prompt (the judge's G4) validates.
+  await s.paste(toPaste(g4Proposal(prompt, new Assignment(`earlier/${what}`, { iceReferentRate: 0 }), { iceThingRate: 0 })));
+  const st = (await s.p.locator('[data-testid="status"]').innerText()).trim();
+  const after = await s.p.evaluate(() => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+    const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+    const main = document.querySelector('main') || document.body;
+    return [...main.querySelectorAll('[data-testid="item"]')].filter(vis).map((e) => ({ key: e.dataset.key, dec: norm(e.querySelector('[data-testid="decision"]')?.textContent), undecided: !!(e.querySelector('[data-testid="undecided"]') || e.hasAttribute('data-undecided')) }));
+  });
+  return allF(eq(/^Draft · /.test(v.title), true, `${what}: a draft opens (${v.title})`), eq(v.earlier, [EARLIER_SDD], `${what}: the earlier-release text`), eq(v.previous, 0, `${what}: data-testid="previous" elements`),
+    v.body.includes(REOPENED) ? `${what}: the page says the reopened (carried) text: ${JSON.stringify(v.where)}` : true,
+    /Accepted by|Reconsidering/.test(v.items.map((x) => x.dec).join(' ')) ? `${what}: an item reads Accepted by … or Reconsidering… before the reply` : true,
+    eq(st, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', `${what}: status of the correct reply`),
+    eq(after.length, KEYS.length, `${what}: items after the reply`), eq(after.filter((x) => !x.undecided || x.dec !== '').map((x) => x.key), [], `${what}: items not undecided after the reply`),
+    eq(prevLine, 'previous: none', `${what}: the prompt's previous: line`));
+}
+if (!existsSync(FROZEN_V200)) skipRec('W-PRJ-Δ10 (v1.0): a version-3 SDD in a project', 'src/test/fixtures/v200-build-project.json is not in this tree');
+else {
+  const frozen = JSON.parse(readFileSync(FROZEN_V200, 'utf8'));
+  const schemaPath = Object.keys(frozen.files).find((p) => /^source\/schema-[^/]+\.json$/.test(p));
+  await scene('W-PRJ-Δ10 (v1.0, SDD R-S24; restated 2026-12-12): the frozen v2.0.0 project: every committed version-3 SDD shows its review, read-only, as v2.0.0 showed it; opening writes nothing; New SDD from this on its current SDD (after Add schema of a newer version) reopens every item with the earlier-release text and builds prompts with previous: none; Export review details of a version-3 SDD is sdd-relay-material/2, as v2.0.0 wrote it', async () => {
+    const c = await computer(); const s = await page(c); await loadProject(s, frozen.files);
+    const before = await s.snapshot(); await s.openFolder();
+    const res = [];
+    for (const sd of frozen.sdds) {
+      await openSdd(s, sd.path); const v = await reviewOf(s);
+      const want = sd.items.map(([k, d, by]) => [k, `${DECISION_TEXT[d] ?? d} ${by}`, 0]);
+      res.push(eq(JSON.parse(b64text(frozen.files[sd.path])).sddVersion, 3, `harness: ${sd.path} is version 3`),
+        eq([v.review, v.readOnly, v.only], [true, true, null], `${sd.what}: its review, read-only`), eq(v.items, want, `${sd.what}: the review's items and decisions vs v2.0.0's`));
+    }
+    const after = await s.snapshot();
+    // Export review details of the current version-3 SDD
+    const cur = frozen.sdds.find((x) => x.path === frozen.current);
+    await openSdd(s, frozen.current); const ex = await exportFromPane(s); let exJ = null; try { exJ = JSON.parse(ex.bytes.toString('utf8')); } catch {}
+    // Add schema of a newer version, then New SDD from this on the current SDD
+    await s.addSchema(F('minimal-organization-v2.json'));
+    await openSdd(s, frozen.current);
+    const nf = s.p.getByRole('main').getByTestId('new-from'); const nfOn = (await nf.count()) ? await nf.isEnabled() : false;
+    let d = 'New SDD from this is not enabled';
+    if (nfOn) { await nf.click(); await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle(); d = await earlierDraft(s, 'New SDD from this (version-3 SDD)'); }
+    res.push(eq(after, before, 'opening the project and every SDD changed a file (sha256, size or time)'),
+      /^sdd-review-.+\.json$/.test(ex.name) ? true : `export download name ${ex.name}`, eq(exJ?.format, 'sdd-relay-material/2', 'the version-3 SDD\'s export format'),
+      eq(exJ, cur.relayMaterial, 'the version-3 SDD\'s review details vs what v2.0.0 exports (relayMaterial)'), d, eq(s.requests, [], 'requests after load'));
+    await c.close(); return all(...res);
+  });
+  await scene('CV-O4 v1.0 (rerun over a version-3 SDD; restated 2026-12-12): the schema\'s Rerun from current SDD, its current SDD version 3, carries nothing: every item open, no previous SDD, the earlier-release text, never the reopened text; prompts with previous: none', async () => {
+    const c = await computer(); const s = await page(c); await loadProject(s, frozen.files); await s.openFolder();
+    await s.tree.locator(`[data-testid="schema"][data-key="${schemaPath}"]`).click(); await s.p.waitForFunction(() => /^Schema · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+    const rb = s.p.getByRole('main').getByRole('button', { name: 'Rerun from current SDD', exact: true });
+    const on = (await rb.count()) ? await rb.isEnabled() : false; let d = 'Rerun from current SDD is not enabled on the minimal schema (its current SDD is version 3)';
+    if (on) { await rb.click(); await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle(); d = await earlierDraft(s, 'Rerun from current SDD (version-3 SDD)'); }
+    const r = all(eq(JSON.parse(b64text(frozen.files[frozen.current])).sddVersion, 3, 'harness: the current SDD is version 3'), d, eq(s.requests, [], 'requests after load'));
+    await c.close(); return r;
+  });
+  await scene('W-PRJ-Δ11 (v1.0; restated 2026-12-12): each unfinished sdd-work/3 draft is listed with the counts v2.0.0 listed; opening it shows the sdd-work/3 text and Discard draft, no control continues it; opening writes nothing and its work file is byte-identical', async () => {
+    const c = await computer(); const s = await page(c); await loadProject(s, frozen.files);
+    const before = await s.snapshot(); await s.openFolder(); const rows = await draftRows(s);
+    const res = [eq(rows.length, Object.keys(frozen.draftCounts).length, `draft rows: ${JSON.stringify(rows)}`), countsShown(rows, frozen.draftCounts, 'v2.0.0 draftCounts')];
+    for (const [wp, cnt] of Object.entries(frozen.draftCounts)) {
+      const w0 = await s.readFile(wp); const v = await draftNotContinued(s, cnt.session); const w1 = await s.readFile(wp);
+      res.push(eq(JSON.parse(w0).format, 'sdd-work/3', `harness: ${wp} is sdd-work/3`), notContinuedOk(v, NOT_CONTINUED_W3, wp), eq(w1, w0, `${wp}: its work file after opening`));
+    }
+    res.push(eq(await s.snapshot(), before, 'opening the project and its drafts changed a file (sha256, size or time)'), eq(s.requests, [], 'requests after load'));
+    await c.close(); return all(...res);
+  });
+}
+await scene('W-PRJ-Δ12 (v1.0; restated 2026-12-12): things in a project: W-PRO8-Δ1\'s acts → the SDD equals minimal/sdd-thing-ice.jsonld except at; the work file is sdd-work/4; reopened, the review shows Things (2), t2\'s confirmation and every item with who decided it; Export review details has the Confirm assessed act', async () => {
+  const c = await computer(); let s = await page(c); const t0 = Date.now();
+  await s.openFolder(); await s.makeProject('V1 things');
+  await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start();
+  await s.build(); const prompt = await s.copy();
+  const paste = rd(W('minimal/proposal-thing-ice.txt')); await s.paste(paste);
+  await s.name(BY); for (const k of KEYS) await s.accept(k);
+  const cb = s.p.locator('[data-testid="things"] [data-testid="thing"][data-thing="t2"]').first().getByRole('button', { name: 'Confirm assessed', exact: true });
+  if (!(await cb.count())) { await c.close(); return 'no Confirm assessed button on t2'; }
+  await cb.click(); await s.settle();
+  await s.waitSaved(); await s.save(); const path = await s.waitCommitted(); const text = await s.readFile(path);
+  const works = []; for (const f of await s.list('sdd/work')) { const w = JSON.parse(await s.readFile(`sdd/work/${f}`)); if (JSON.stringify(w).includes(path)) works.push(w); }
+  await s.p.close(); s = await page(c); await s.openFolder(); await openSdd(s, path); const v = await reviewOf(s);
+  const ex = await exportFromPane(s);
+  const r = all(eq(prompt, rd(W('minimal/prompt.txt')), 'the prompt vs minimal/prompt.txt'), sddBytesMatch(text, 'minimal/sdd-thing-ice.jsonld'),
+    eq(works.map((w) => w.format), ['sdd-work/4'], 'the session\'s work file (naming the saved SDD) and its format'),
+    eq(v.thingsHeading, ['Things (2)'], 'the review\'s things heading'),
+    eq(v.confirmations.map((x) => [x.thing, x.text, x.buttons]), [['t2', `Evidence and rationale assessed by ${BY}. This records a review of them; it identifies no individual.`, 0]], 't2\'s confirmation in the review (no buttons)'),
+    eq(v.items.map(([k, d, b]) => [k, d, b]).sort(), KEYS.map((k) => [k, `Accepted by ${BY}`, 0]).sort(), 'every item with who decided it, no buttons'), eq(v.thingButtons, 0, 'buttons in the review\'s things'),
+    exportJudged(ex, { prompt, paste, report: W('minimal/check-report-thing-ice.jsonld'), t0, acts: [['confirm', null, BY]] }), eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });
 
