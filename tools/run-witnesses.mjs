@@ -1833,8 +1833,8 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
       deq([o.things, o.open, o.retired, o.retiredThings].map(canon), [prev.things, prev.open, prev.retired, prev.retiredThings].map(canon), 'things, open, retired, retiredThings'));
   });
 
-  // Until the four files are issued, the same acts run on the judge's constructions: the stated pastes, and C-S4's report
-  // on each (its warnings judged as stated), so the product is judged now; the issued files are compared above once issued.
+  // The same acts also run on the judge's constructions: the stated pastes, and C-S4's report
+  // on each (its warnings judged as stated); the four files issued at 4a03501 are compared with them above, byte for byte.
   const built = (paste, prompt, want) => { const pp = tmp('sides-paste.txt', paste), r = sdd('check', FULL_SK, FW(prompt), pp); if (r.code !== 0) return { err: exitIs(r, 0) };
     const o = JSON.parse(r.out), rp = tmp('sides-report.jsonld', r.out);
     const v = deq([o.status, o.errors, o.previousSddSha256, o.warnings.map((w) => [w.code, w.key, w.value, ...(w.code === 'W-CHK-RANGE-AGENT' ? [w.message] : [])])], ['validated', [], shaOf(FW('sdd.jsonld')), want], 'C-S4 on the constructed paste'); return v === true ? { pp, rp } : { err: v }; };
@@ -1847,7 +1847,7 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
     ['W-CS6-Δ72', 'person', 'at:Hardware/Owner', 'The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.', () => judgeMsg('cco:ont00001984', ['ot:Hardware', PREV_RC('ot:Hardware')], ['ot:Person', PREV_RC('ot:Person')])],
     ['W-CS6-Δ73', 'server', 'ct:ot:Blade Server', 'The domain of cco:ont00001866 (is interest of) does not admit ot:Blade Server, whose referentClass is cco:ont00000420 (Computer) in this SDD. Decide the relation or the type again.', () => judgeMsg('cco:ont00001866', ['ot:Blade Server', PREV_RC('ot:Blade Server')], ['ot:Server', 'cco:ont00000420'])],
   ]) {
-    check(`${id} (on the judge's construction, pending the issued files)`, onBuilt(which, (rp, pp) => rangeExact(actFull(rp, pp, [[key, 'accept']]), key, msg, judge())));
+    check(`${id} (also on the judge's construction)`, onBuilt(which, (rp, pp) => rangeExact(actFull(rp, pp, [[key, 'accept']]), key, msg, judge())));
     check(`${id} reject control (on the judge's construction)`, onBuilt(which, (rp, pp) => rejectControl(actFull(rp, pp, [[key, 'reject']]))));
   }
   check('W-CS6-Δ74 (on the judge\'s construction, pending the issued files)', onBuilt('person', (rp, pp) => { const r = sdd('accept', ...actFull(rp, pp, [['at:Person/Manager', 'accept']])); if (r.code !== 0) return exitIs(r, 0); const o = JSON.parse(r.out), prev = PREV_FULL();
