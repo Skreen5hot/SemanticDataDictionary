@@ -284,3 +284,60 @@ export function planMatches(plan, want) {
   if (want.flags !== undefined && JSON.stringify(plan.flags) !== JSON.stringify(want.flags)) diffs.push(`flags: got ${JSON.stringify(plan.flags)}, want ${JSON.stringify(want.flags)}`);
   return diffs.length ? diffs.join('; ') : true;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD v0.8.1, R-S35 (prop-009): relations hold in the SDD written. The judge's own reading, from the spec text and the
+// bundled term list (R-S8's rule: the owner's (contained type's) referentClass is or descends from EVERY named domain,
+// the target's (container's) from EVERY named range; `sdd:NoRelation` is exempt). Format-independent: it takes the
+// mappings an SDD holds (or would hold) and the two connected types of each reference and containment slot.
+//
+// `mappings`: the SDD's mappings (in the SDD's order). `ends(m)` gives [owner, target] for a reference and
+// [child, container] for a containment; by default from the mapping's own `source` (both formats record them there:
+// Jira reference `owner`/`target`, Jira containment `child`/`container`; NSC likewise, R-S24).
+//
+// "A connected type with no mapping in that SDD is not checked (as in R-S8's unresolved case)." Two readings:
+//   strict  : R-S8's unresolved case skips the whole relation when EITHER connected type has no mapping (R-S8: "performs
+//             no range check for that field"; the judge's R-S17 R6 reads it so too);
+//   perSide : only the side whose type has no mapping is skipped; the other side is still checked.
+// Every failure carries `strict: true` when it fails under the strict reading (both types mapped), else `false` (it
+// fails only under the per-side reading). Judges treat a `strict: false` failure as either outcome being admissible,
+// and report which reading the product follows.
+// R-S35 as amended at 19f2ec5: if either connected type has no mapping in that SDD, the relation is not checked at all.
+// { perSide: true } also returns the failures of a mapped side whose other side is unmapped (strict: false), for tallies.
+export function rs35Failures(mappings, ends = (m) => (m.kind === 'reference' ? [m.source?.owner, m.source?.target] : [m.source?.child, m.source?.container]), opts = {}) {
+  const types = new Map(mappings.filter((m) => m.kind === 'type').map((m) => [m.key, m]));
+  const out = [];
+  for (const m of mappings) {
+    if ((m.kind !== 'reference' && m.kind !== 'containment') || m.relation === 'sdd:NoRelation') continue;
+    const t = TERM.get(m.relation); if (!t) continue; // R-S7 is not R-S35's concern
+    const [a, b] = ends(m); const A = types.get(a), B = types.get(b);
+    const strict = Boolean(A && B);
+    if (!strict && !opts.perSide) continue;
+    for (const [side, type, cls, named] of [['domain', a, A?.referentClass, t.domain || []], ['range', b, B?.referentClass, t.range || []]]) {
+      if (cls === undefined) continue;
+      const bad = named.map(curieOf).filter((d) => !isOrDescends(cls, d));
+      if (bad.length) out.push({ key: m.key, relation: m.relation, side, type, referentClass: cls, needs: bad, strict });
+    }
+  }
+  return out;
+}
+// The failing keys (each once) under one reading, in the given mapping order and in JavaScript string order.
+export function rs35Keys(failures, reading = 'strict') {
+  const ks = [...new Set(failures.filter((f) => reading === 'perSide' || f.strict).map((f) => f.key))];
+  return { inOrder: ks, sorted: [...ks].sort(jsOrder) };
+}
+// Jira input: [owner, target] / [child, container] of every reference and containment slot of an Inventory (R-S2, R-S4:
+// a reference is an attribute of type referenced_object; a containment slot is `ct:` + the FL-CONTAINMENT flag's key).
+export function jiraEnds(inv) {
+  const e = new Map();
+  for (const a of inv.attributes || []) if (a.type === 'referenced_object') e.set(a.key, [a.owner, a.target]);
+  for (const f of inv.flags || []) if (f.code === 'FL-CONTAINMENT') e.set('ct:' + f.key, [f.key, f.container]);
+  return e;
+}
+// NSC input: the same from the contract's slots (R-S26).
+export function nscEnds(contract) {
+  const e = new Map();
+  for (const s of slotsOf(contract)) if (s.kind === 'reference') e.set(s.key, [s.owner, s.target]); else if (s.kind === 'containment') e.set(s.key, [s.child, s.container]);
+  return e;
+}
+export const termLabel = (c) => TERM.get(c)?.label ?? null;

@@ -219,10 +219,7 @@
                             "if": { "properties": { "code": { "const": "E-CHK-CATEGORY" } } },
                             "then": {
                               "properties": {
-                                "key": {
-                                  "type": "string",
-                                  "pattern": "^(ot:([^~/]|~[01])*|at:([^~/]|~[01])*(/([^~/]|~[01])*)?)$"
-                                },
+                                "key": { "type": "string", "pattern": "(^(ot:([^~/]|~[01])*|at:([^~/]|~[01])*(/([^~/]|~[01])*)?)$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)" },
                                 "field": { "enum": ["recordClass", "iceClass"] },
                                 "value": { "$ref": "#/$defs/curie" },
                                 "rule": { "const": "R-S5" },
@@ -235,10 +232,7 @@
                             "else": {
                               "properties": {
                                 "code": { "const": "E-CHK-RANGE" },
-                                "key": {
-                                  "type": "string",
-                                  "pattern": "^(at:([^~/]|~[01])*(/([^~/]|~[01])*)?|ct:ot:([^~/]|~[01])*)$"
-                                },
+                                "key": { "type": "string", "pattern": "(^(at:([^~/]|~[01])*(/([^~/]|~[01])*)?|ct:ot:([^~/]|~[01])*)$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)" },
                                 "field": { "const": "relation" },
                                 "value": { "$ref": "#/$defs/curie" },
                                 "rule": { "const": "R-S8" },
@@ -266,7 +260,7 @@
       "if": { "properties": { "code": { "const": "W-CHK-GENERIC" } } },
       "then": {
         "properties": {
-          "key": { "type": "string", "pattern": "^(ot:([^~/]|~[01])*|at:([^~/]|~[01])*(/([^~/]|~[01])*)?)$" },
+          "key": { "type": "string", "pattern": "(^(ot:([^~/]|~[01])*|at:([^~/]|~[01])*(/([^~/]|~[01])*)?)$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)" },
           "field": { "enum": ["recordClass", "referentClass", "iceClass"] },
           "value": { "$ref": "#/$defs/curie" },
           "rule": { "const": "R-S5" },
@@ -280,7 +274,7 @@
         "if": { "properties": { "code": { "const": "W-CHK-ICE-REFERENT" } } },
         "then": {
           "properties": {
-            "key": { "type": "string", "pattern": "^ot:([^~/]|~[01])*$" },
+            "key": { "type": "string", "pattern": "(^ot:([^~/]|~[01])*$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)" },
             "field": { "const": "referentClass" },
             "value": { "$ref": "#/$defs/curie" },
             "rule": { "const": "R-S5" },
@@ -293,7 +287,7 @@
         "else": {
           "properties": {
             "code": { "const": "W-CHK-RANGE-UNRESOLVED" },
-            "key": { "type": "string", "pattern": "^(at:([^~/]|~[01])*(/([^~/]|~[01])*)?|ct:ot:([^~/]|~[01])*)$" },
+            "key": { "type": "string", "pattern": "(^(at:([^~/]|~[01])*(/([^~/]|~[01])*)?|ct:ot:([^~/]|~[01])*)$)|(^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$)" },
             "field": { "const": "relation" },
             "value": { "$ref": "#/$defs/curie" },
             "rule": { "const": "R-S8" },

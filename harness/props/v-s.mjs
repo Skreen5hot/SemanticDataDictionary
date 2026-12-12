@@ -668,7 +668,7 @@ async function VS4(results) {
 // =====================================================================================================
 const SDDS = [];
 async function VS5(results) {
-  const P = new Prop('V-S5', 'Accepted set changes only at C-S6, only for decided keys or keys moved by R-S17; carried mappings byte-identical; C-S3/C-S4/C-S5 never change it. Same runs: no CLI-composed message contains an R-S14 word; existing --out/--out-dir ⇒ exit 2 E-OUT-EXISTS, unchanged; foreign @context ⇒ exit 1 E-CTX-EXTERNAL, no network attempt; (v0.8) the historical context sdd-v1 ⇒ exit 2 E-USAGE with the R-S16 detail, never E-CTX-EXTERNAL. n ≥ 100 sequences, length ≤ 30.');
+  const P = new Prop('V-S5', 'Accepted set changes only at C-S6, only for decided keys or keys moved by R-S17; carried mappings byte-identical; C-S3/C-S4/C-S5 never change it. Same runs: no CLI-composed message contains an R-S14 word; existing --out/--out-dir ⇒ exit 2 E-OUT-EXISTS, unchanged; foreign @context ⇒ exit 1 E-CTX-EXTERNAL, no network attempt; (v0.8) the historical context sdd-v1 ⇒ exit 2 E-USAGE with the R-S16 detail, never E-CTX-EXTERNAL; (v0.8.1) every SDD C-S6 writes passes R-S35, and every E-ACC-RANGE refusal names a key that fails it. n ≥ 100 sequences, length ≤ 30.');
   const nl = netlogFor('V-S5');
   const opCount = {}; let msgScanned = 0;
   const NAMES = ['Aaron Damiano', 'Approved Verifier', 'Ж. Тестер \u{1F600}', 'Name "quoted" \\ back', 'Correct Accepted'];
@@ -692,6 +692,9 @@ async function VS5(results) {
     const nsc = k3 !== undefined;
     const seed = nsc ? g3Seed('V-S5', k3) : `${TAG}/V-S5/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S5', i);
     const rng = new Rng(seed + '/ops'); const asg = new Assignment(seed + '/asg');
+    // v0.8.1 (R-S35): a second, equally valid assignment. Its replies validate alone, but mixed with asg's (across batches,
+    // rounds, or over a previous SDD) a relation can fail against the final referent classes, so refusals are drawn.
+    const asgAlt = new Assignment(seed + '/asg-alt');
     let fileNo = 0; const fp = (n) => join(c.dir, `${String(fileNo++).padStart(3, '0')}-${n}`);
     const ops = [];
     const run = async (args) => { const r = await sdd(args, { netlog: nl }); ops.push({ argv: args.map((a) => a.replace(c.dir, '<case>')), exit: r.code }); return r; };
@@ -717,7 +720,7 @@ async function VS5(results) {
       };
       const doCheck = async (kind) => {
         if (!st.prompts.length) return doPrompt();
-        const pr = rng.pick(st.prompts); const prop = correctProposal(pr.text, asg); let obj = prop, text;
+        const pr = rng.pick(st.prompts); const prop = correctProposal(pr.text, kind === 'alt' ? asgAlt : asg); let obj = prop, text;
         if (kind === 'invalid') {
           obj = JSON.parse(JSON.stringify(prop)); const m = rng.pick(obj.mappings); const how = rng.pick(['drop', 'dup', 'rename', 'category', 'term', 'kind', 'human', 'fields', 'skeleton', 'batch']);
           if (how === 'drop') obj.mappings = obj.mappings.filter((x) => x !== m); else if (how === 'dup') obj.mappings.push({ ...m }); else if (how === 'rename') m.key += '#x';
@@ -739,7 +742,7 @@ async function VS5(results) {
         const r = await run(['check', st.K, pr.path, PP, '--out', R]); scan(c, r, existsSync(R) ? [rd(R)] : []);
         if (!existsSync(R)) { P.check(c, 'harness: check writes a report', false, { command: r.argv, output: brief(r) }); return; }
         const rep = rj(R);
-        if (kind === 'valid') P.check(c, 'harness: correct proposal validates', rep.status === 'validated' ? true : JSON.stringify(rep.errors.slice(0, 3)), { command: r.argv, input: PP });
+        if (kind === 'valid' || kind === 'alt') P.check(c, 'harness: correct proposal validates', rep.status === 'validated' ? true : JSON.stringify(rep.errors.slice(0, 3)), { command: r.argv, input: PP });
         if (kind === 'invalid') P.check(c, 'harness: mutated proposal is rejected', rep.status === 'rejected' ? true : 'validated', { command: r.argv, input: PP });
         st.reports.push({ path: R, paste: PP, rep, obj: text ? null : obj, prompt: pr.path });
       };
@@ -760,14 +763,88 @@ async function VS5(results) {
         const keys = rng.sample([...cov.keys()], rng.int(1, cov.size));
         const by = rng.pick(NAMES); const decisions = keys.map((k) => ({ key: k, decision: rng.bool(0.75) ? 'accept' : 'reject' })); const ne = {};
         for (const d of decisions) if (d.decision === 'accept' && st.sk.slots.find((s) => s.key === d.key)?.kind === 'attribute' && rng.bool(0.3)) ne[d.key] = rng.sample(['N/A', '-', 'none', 'Ø', 'null', ''], rng.int(1, 3));
-        const DF = fp('decisions.json'); wr(DF, JSON.stringify({ by, decisions, nullEquivalents: ne }));
         let prev = st.sdd, prevPath = st.sdd?.path, tampered = false;
         if (prev && rng.bool(0.1)) { tampered = true; const t = JSON.parse(JSON.stringify(prev.obj)); t.environment.termListSha256 = '0'.repeat(64); prevPath = fp('prev-tampered.jsonld'); wr(prevPath, canon(t)); prev = { obj: t }; }
+        return runAccept({ inc, cov, by, decisions, ne, prev, prevPath, tampered });
+      };
+      // v0.8.1 (R-S35, prop-009 §1.2 case B): a type decided again over the previous SDD with a referent class that a
+      // carried relation connecting it does not admit; the prompt covers the type alone or the type and its relations
+      // (then each relation is accepted or rejected at random). Without R-S35 C-S6 would write the gap's state.
+      const doReconsider = async () => {
+        if (!st.sdd) return doCheck('alt');
+        const prevObj = st.sdd.obj; const slots = new Map(st.sk.slots.map((s) => [s.key, s.kind]));
+        const ends = nsc ? NS.nscEnds(st.contract) : NS.jiraEnds(st.inv);
+        const prevBy = new Map(prevObj.mappings.map((m) => [m.key, m]));
+        const cands = [];
+        for (const m of prevObj.mappings) {
+          if ((m.kind !== 'reference' && m.kind !== 'containment') || m.relation === 'sdd:NoRelation' || !ends.has(m.key) || !slots.has(m.key)) continue;
+          const t = TERMS.get(m.relation); const [a, b] = ends.get(m.key);
+          for (const [side, type, named] of [['domain', a, t?.domain || []], ['range', b, t?.range || []]]) if (named.length && prevBy.get(type)?.kind === 'type' && slots.get(type) === 'type') cands.push({ type, side, named: named.map(iriToCurie) });
+        }
+        if (!cands.length) { P.extra.reconsiderNoCandidate = (P.extra.reconsiderNoCandidate || 0) + 1; return doCheck('alt'); }
+        const pick = rng.pick(cands); const failing = NON_ICE_CLASSES.filter((cl) => pick.named.some((d) => !isOrDescends(cl, d)));
+        if (!failing.length) return doCheck('alt');
+        const cls = rng.pick(failing);
+        const connected = [...ends].filter(([k, [a, b]]) => (a === pick.type || b === pick.type) && slots.has(k)).map(([k]) => k);
+        const withRelations = rng.bool(0.5); const keys = withRelations ? [pick.type, ...connected] : [pick.type];
+        const KF = fp('keys.json'); wr(KF, JSON.stringify(keys)); const D = fp('prompts-reconsider');
+        const pr = await run(['prompt', st.K, st.I, '--keys', KF, '--out-dir', D]);
+        if (pr.code !== 0) { P.check(c, 'harness: prompt succeeds', pr.stderr.slice(0, 200), { command: pr.argv }); return; }
+        const files = promptFiles(D); if (files.length !== 1) return;
+        const PT = join(D, files[0]); const text = readFileSync(PT, 'utf8'); st.prompts.push({ path: PT, text });
+        const obj = correctProposal(text, asg); const FREE = OBJECT_PROPERTIES.filter((x) => !x.domain.length && !x.range.length);
+        for (const m of obj.mappings) {
+          if (m.key === pick.type) m.referentClass = cls;
+          else if (slots.get(m.key) === 'containment') m.relation = rng.bool(0.5) ? 'sdd:NoRelation' : m.relation;
+          else if (slots.get(m.key) === 'reference' && FREE.length && rng.bool(0.5)) m.relation = rng.pick(FREE).curie;
+        }
+        const PP = fp('paste-reconsider.txt'); wr(PP, toPaste(obj)); const R = fp('report-reconsider.jsonld');
+        const r = await run(['check', st.K, PT, PP, '--out', R]); scan(c, r, existsSync(R) ? [rd(R)] : []);
+        if (!existsSync(R)) { P.check(c, 'harness: check writes a report', false, { command: r.argv, output: brief(r) }); return; }
+        const rep = rj(R); const x = { path: R, paste: PP, rep, obj, prompt: PT }; st.reports.push(x);
+        if (rep.status !== 'validated') { P.extra.reconsiderRejectedByCheck = (P.extra.reconsiderRejectedByCheck || 0) + 1; return; } // C-S4's own R-S8 can catch a relation inside the prompt
+        const cov = new Map(obj.mappings.map((m) => [m.key, x]));
+        const decisions = obj.mappings.map((m) => ({ key: m.key, decision: m.key === pick.type || rng.bool(0.5) ? 'accept' : 'reject' }));
+        P.extra.reconsider = P.extra.reconsider || { draws: 0, withRelations: 0 }; P.extra.reconsider.draws++; if (withRelations) P.extra.reconsider.withRelations++;
+        return runAccept({ inc: [x], cov, by: rng.pick(NAMES), decisions, ne: {}, prev: st.sdd, prevPath: st.sdd.path, tampered: false });
+      };
+      // C-S6 with the given inputs, judged by R-S17, R-S18 and (v0.8.1) R-S35.
+      const runAccept = async ({ inc, cov, by, decisions, ne, prev, prevPath, tampered }) => {
+        const DF = fp('decisions.json'); wr(DF, JSON.stringify({ by, decisions, nullEquivalents: ne }));
         const O = fp('sdd.jsonld');
         const args = ['accept', st.K, st.I, DF, ...inc.flatMap((x) => ['--checked', x.path, x.paste]), ...(prevPath ? ['--previous', prevPath] : []), '--out', O];
         const before = accepted(); const t0 = Date.now(); const r = await run(args); const t1 = Date.now(); scan(c, r, existsSync(O) ? [rd(O)] : []);
         const info = { command: r.argv, output: brief(r), input: c.dir };
+        // R-S35 (v0.8.1), the judge's own: the SDD this act would write (accepted keys from their covering report; carried
+        // mappings of the previous SDD not decided here), checked by R-S8 over the term list (tools/lib/nsc-spec.mjs).
+        const kinds = new Map(st.sk.slots.map((s) => [s.key, s.kind])); const dset = new Map(decisions.map((d) => [d.key, d.decision]));
+        const carriedNow = nsc ? (prev ? NS.carriedKeys(prev.obj, st.contract) : new Set()) : carriedV07(st.inv, prev?.obj, TERMS_SHA);
+        const would = [];
+        for (const [k, kind] of kinds) {
+          if (dset.get(k) === 'accept') would.push({ ...cov.get(k).obj.mappings.find((m) => m.key === k), key: k, kind });
+          else if (!dset.has(k) && prev && carriedNow.has(k)) would.push(prev.obj.mappings.find((m) => m.key === k));
+        }
+        const endsNow = nsc ? NS.nscEnds(st.contract) : NS.jiraEnds(st.inv);
+        const wf = NS.rs35Failures(would, (m) => endsNow.get(m.key), { perSide: true }); const strictK = NS.rs35Keys(wf, 'strict'), sideK = NS.rs35Keys(wf, 'perSide');
+        const R35 = (P.extra.rs35 ||= { actsExpectedToFail: 0, actsFailingOnlyPerSide: 0, refused: 0, refusedKeyFirstInSkeletonOrder: 0, refusedKeyFirstInStringOrder: 0, refusedPerSideOnly: 0, writtenPerSideFailing: 0, written: 0 });
+        if (strictK.inOrder.length) R35.actsExpectedToFail++; else if (sideK.inOrder.length) R35.actsFailingOnlyPerSide++;
+        const e = stderrCode(r);
+        if (r.code === 1 && e?.code === 'E-ACC-RANGE') {
+          R35.refused++;
+          P.check(c, '(v0.8.1) every E-ACC-RANGE refusal names a key that fails R-S35 (judge: R-S8 over the term list, the SDD as it would be written; a relation with an unmapped side is not checked)', strictK.inOrder.includes(e.key) ? true : `refusal names ${JSON.stringify(e.key)}; failing keys ${JSON.stringify(strictK.inOrder)}${sideK.inOrder.includes(e.key) ? ' (it fails only with an unmapped side, which R-S35 does not check)' : ''}`, info);
+          P.check(c, '(v0.8.1) E-ACC-RANGE: exit 1, nothing written (R-S23)', !existsSync(O) && r.stdout.length === 0 ? true : 'an SDD was written', info);
+          if (!strictK.inOrder.length && sideK.inOrder.length) R35.refusedPerSideOnly++;
+          if (e.key === strictK.inOrder[0] || (!strictK.inOrder.length && e.key === sideK.inOrder[0])) R35.refusedKeyFirstInSkeletonOrder++;
+          if (e.key === strictK.sorted[0] || (!strictK.sorted.length && e.key === sideK.sorted[0])) R35.refusedKeyFirstInStringOrder++;
+          // v0.8.1: `key` is the first failing key in code-unit order of the keys (the order of `open`).
+          if (strictK.inOrder.length) P.check(c, '(v0.8.1) E-ACC-RANGE names the first failing key in code-unit order (the order of open)', e.key === strictK.sorted[0] ? true : `refusal names ${JSON.stringify(e.key)}; first failing in code-unit order ${JSON.stringify(strictK.sorted[0])}`, info);
+          if (!strictK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE only when the SDD it would write fails R-S35', `refused (${e.key}) though the judge finds no failing relation${sideK.inOrder.length ? ' (only relations with an unmapped side fail, and R-S35 does not check those)' : ''}`, info);
+          return;
+        }
+        if (r.code === 0 && strictK.inOrder.length) P.check(c, '(v0.8.1) C-S6 refuses with E-ACC-RANGE whenever the SDD it would write fails R-S35 (both connected types mapped)', `exit 0; failing keys ${JSON.stringify(strictK.inOrder)}: ${JSON.stringify(wf.filter((f) => f.strict).slice(0, 2))}`, info);
         if (r.code !== 0 || !existsSync(O)) { P.check(c, 'harness: accept succeeds on validated inputs', false, info); return; }
+        { const got = NS.rs35Failures(rj(O).mappings, undefined, { perSide: true }); R35.written++; if (got.some((f) => !f.strict)) R35.writtenPerSideFailing++;
+          P.check(c, '(v0.8.1) every SDD C-S6 writes passes R-S35 (judge, both connected types mapped)', got.some((f) => f.strict) ? `written SDD fails R-S35: ${JSON.stringify(got.filter((f) => f.strict).slice(0, 2))}` : true, info); }
         const N_ = rj(O); const bytes = rd(O); accepts++;
         // expectations (R-S17, R-S18)
         const hashes = nsc ? NS.itemHashes(st.contract) : itemHashes(st.inv); const slots = new Set(st.sk.slots.map((s) => s.key));
@@ -918,7 +995,7 @@ async function VS5(results) {
         P.check(c, 'R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt', r.code === 1 && stderrCode(r)?.code === 'E-CTX-EXTERNAL' && !existsSync(O) && after === before ? true : `${name} (foreign input #${which} ${basename(inputs[which])}): exit ${r.code} ${r.stderr.slice(0, 200)} written ${existsSync(O)} netlog +${after - before}`, { command: r.argv, output: brief(r) });
         P.extra.foreignByCommand = P.extra.foreignByCommand || {}; P.extra.foreignByCommand[name] = (P.extra.foreignByCommand[name] || 0) + 1;
       };
-      const table = [['prompt', 3, doPrompt], ['check-valid', 5, () => doCheck('valid')], ['check-invalid', 2, () => doCheck('invalid')], ['check-hostile', 1.5, () => doCheck('hostile')], ['repair', 2, doRepair], ['accept', 4, doAccept], ['accept-refused', 1, doAcceptNeg], ['rerun', 1.5, doRerun], ['out-exists', 1, doOutExists], ['foreign-context', 1, doForeign]];
+      const table = [['prompt', 3, doPrompt], ['check-valid', 5, () => doCheck('valid')], ['check-invalid', 2, () => doCheck('invalid')], ['check-hostile', 1.5, () => doCheck('hostile')], ['check-alt', 1.5, () => doCheck('alt')], ['reconsider', 1.5, doReconsider], ['repair', 2, doRepair], ['accept', 4, doAccept], ['accept-refused', 1, doAcceptNeg], ['rerun', 1.5, doRerun], ['out-exists', 1, doOutExists], ['foreign-context', 1, doForeign]];
       const tot = table.reduce((a, t) => a + t[1], 0);
       await doPrompt();
       for (let k = 1; k < L; k++) {
@@ -943,6 +1020,7 @@ async function VS5(results) {
   P.notes.push('Length counts harness operations (each 1–3 CLI calls); the initial parse+skeleton are setup. A sequence that reaches its last ops without an accept is steered to one, so every sequence yields ≥ 1 SDD for V-S6.');
   P.notes.push('R-S14 scan: every `message` member in stderr JSON and in every JSON artifact written by the call, with the strings it copies (its other string members and the term label of `value`) removed first.');
   P.notes.push('Containment item hash for R-S17 is taken as the sha256 of the FL-CONTAINMENT flag (witness full/sdd.jsonld shows this; R-S1 defines item hashes only for objectTypes/attributes entries).');
+  P.notes.push('v0.8.1 (R-S35): R-S35 is the judge’s own (tools/lib/nsc-spec.mjs rs35Failures: R-S8 over the bundled term list, against the referent classes of the SDD as written or as it would be written: accepted keys from their highest-round covering report, carried mappings of the previous SDD not decided in the act). Refusals are drawn two ways: replies from a second valid assignment (check-alt) mixed with the first across batches, rounds and previous SDDs; and the reconsider operation, which decides a type again over the previous SDD with a referent class a carried relation does not admit, covering the type alone or with its relations (prop-009 §1.2 case B). As amended at 19f2ec5, a relation with either side unmapped is not checked at all, so a refusal on such a relation fails the clauses; the counts of such relations are in extra.rs35 (actsFailingOnlyPerSide, refusedPerSideOnly, writtenPerSideFailing), with which order (skeleton or JavaScript string) the named key is first in. Spec v0.8.1 as amended at 37bbdfd fixes the order: code-unit order of the keys (the order of `open`), which is JavaScript string order; that is checked as a clause.');
   P.notChecked.push('SDD `open` is not asserted to be complete (spec does not say whether never-decided slots are listed); only rejected / changed / term-list-superseded keys are required to be in it.');
   netguardClause(P, 'V-S5');
   results['V-S5'] = P.json();

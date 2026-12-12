@@ -759,6 +759,54 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     );
   });
 
+  /**
+   * The registrar's rc.3 review (2026-12-12): previous full/sdd.jsonld; Reconsider ot:Person (its Department, Manager and
+   * Hardware/Owner come with it); two validated replies, each with Person a process and Manager `precedes` (an
+   * occurrent relation, which Person's old class fails). `order` gives which reply each of Manager and Person is
+   * accepted on and when. The saved SDD must record exactly those decisions (CV-O3 v0.10, revised).
+   */
+  const PRECEDES = 'bfo:BFO_0000063';
+  function personTwoReplies(order) {
+    const s = fresh();
+    s.openPrevious(W('full/sdd.jsonld'));
+    s.openSchema(F('synthetic-it-assets.json'));
+    s.reconsider('ot:Person', T(1));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const valid = fencedOf(W('full/proposal-valid.txt')).mappings;
+    const keys = ['at:Hardware/Owner', 'at:Person/Department', 'at:Person/Manager', 'ot:Person'];
+    const reply = (why) => replyTo(prompts[0], valid.filter((m) => keys.includes(m.key)).map((m) => (m.key === 'ot:Person'
+      ? { ...m, referentClass: PROCESS, rationale: why } : m.key === 'at:Person/Manager' ? { ...m, relation: PRECEDES, rationale: why } : m)));
+    const decided = {};
+    for (const [i, step] of order.entries()) {
+      if (step.reply) { const c = s.checkPaste(reply(step.reply)); decided.reports = [...(decided.reports || []), c.report]; continue; }
+      s.setName(step.by);
+      s.decide(step.key, 'accept', T(10 + i));
+      decided[step.key] = { by: step.by, at: T(10 + i), proposalSha256: decided.reports.at(-1).proposalSha256 };
+    }
+    return { s, out: s.buildSdd(), decided, prev: JSON.parse(text(W('full/sdd.jsonld'))) };
+  }
+  const recordsDecisions = ({ out, decided, prev }) => {
+    if (!out.bytes) return `nothing saved: ${JSON.stringify(out.rows || out.message)}`;
+    const v = JSON.parse(text(out.bytes));
+    for (const k of ['at:Person/Manager', 'ot:Person']) {
+      const m = v.mappings.find((x) => x.key === k), d = decided[k];
+      if (!m) return `${k} is not in mappings (open: ${v.open.includes(k)})`;
+      if (m.acceptance.by !== d.by || m.acceptance.at !== d.at || m.provenance.proposalSha256 !== d.proposalSha256) return `${k}: ${JSON.stringify(m.acceptance)} ${m.provenance.proposalSha256}`;
+    }
+    const same2 = ['at:Hardware/Owner', 'at:Person/Department'].every((k) => eq(v.mappings.find((x) => x.key === k), prev.mappings.find((x) => x.key === k)));
+    const rest = v.mappings.filter((m) => !['at:Person/Manager', 'ot:Person'].includes(m.key));
+    return all(expect(same2, 'an undecided reconsidered relation is not carried byte-identical'),
+      expect(eq(rest, prev.mappings.filter((m) => !['at:Person/Manager', 'ot:Person'].includes(m.key))), 'an untouched mapping changed'),
+      expect(eq(v.open, prev.open), `open ${JSON.stringify(v.open)}`));
+  };
+  test('CV-O3 (rc.3 review): Manager accepted on the first reply, then Person on a second -> both saved, each with its own reply, name and time', () =>
+    recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'at:Person/Manager', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
+  test('CV-O3 (rc.3 review): Person accepted on the first reply, then Manager on a second -> both saved, each with its own reply, name and time', () =>
+    recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { key: 'ot:Person', by: 'Dana' }, { reply: 'Second reply.' }, { key: 'at:Person/Manager', by: 'Dana' }])));
+  test('CV-O3 (rc.3 review): both replies checked first; Manager accepted (Dana) before Person (Aaron Damiano), both on the second reply -> both saved', () =>
+    recordsDecisions(personTwoReplies([{ reply: 'First reply.' }, { reply: 'Second reply.' }, { key: 'at:Person/Manager', by: 'Dana' }, { key: 'ot:Person', by: 'Aaron Damiano' }])));
+
   test('R-S35 in the page (decisions across batches, prop-009 case A): two validated batches, every slot accepted -> E-ACC-RANGE on ct:ot:Hard Drive, nothing saved', () => {
     const s = fresh();
     s.openSchema(F('synthetic-it-assets.json'));

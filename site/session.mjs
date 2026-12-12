@@ -54,6 +54,11 @@ export const CARRIED_TEXT = ['Carried. The acceptance by ', ' from the previous 
 export const STALE_PROMPTS_TEXT = 'The prompts no longer cover every open item. Build them again.';
 /** CV-O3 (v0.10): after a save in which a carried acceptance was rejected. */
 export const WITHDRAWAL_TEXT = 'The SDD does not record withdrawals. Keep the review details: Export review details.';
+/**
+ * CV-O3 (v0.10, revised on the registrar's rc.3 review): the save refused because the SDD it built does not record the
+ * decisions held, on the item named (the view quotes its key): [before, after]. Nothing is saved; the session is unchanged.
+ */
+export const NOT_RECORDED_TEXT = ['This save would not record your decisions as made, on ', '. Nothing was saved, and your decisions are kept.'];
 /** The review details' format (CV-O3, CV-O4 v0.10): prompts, replies, check reports and the acts. */
 export const RELAY_MATERIAL_FORMAT = 'sdd-relay-material/2';
 
@@ -668,6 +673,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * name and its own click time: decisions are grouped by (report, by, at) and folded through acceptMappings,
    * each step taking the previous step's SDD as `previous` (the R-S17 merge carries earlier steps' mappings
    * byte-identical). The first step takes the opened previous SDD, if any (sdd accept --previous).
+   *
+   * rc.3 review: every type decision is folded before any other. A step's carry checks each relation an earlier step
+   * accepted against the referent classes the types have in that earlier step's SDD (R-S17 R6); folding a relation
+   * before a later decision on a type it connects reopened the relation, so an acceptance the person made was not
+   * saved. With the types first, every later step sees the final referent classes, which R-S35 has judged. Then the
+   * SDD built is compared with the decisions held (CV-O3): any difference refuses the save and nothing is written.
    */
   function buildSdd() {
     if (!s.skeleton) return { message: 'Open a schema first.' };
@@ -690,11 +701,13 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
 
     const groups = new Map();
     for (const d of effective) {
-      const g = JSON.stringify([d.reportId, d.by, d.at]);
-      if (!groups.has(g)) groups.set(g, { reportId: d.reportId, by: d.by, at: d.at, decisions: [] });
+      const types = slotKind.get(d.key) === 'type';
+      const g = JSON.stringify([types ? 0 : 1, d.reportId, d.by, d.at]);
+      if (!groups.has(g)) groups.set(g, { types, reportId: d.reportId, by: d.by, at: d.at, decisions: [] });
       groups.get(g).decisions.push(d);
     }
-    const order = [...groups.values()].sort((a, b) => a.reportId - b.reportId || (a.at < b.at ? -1 : a.at > b.at ? 1 : 0) || (a.by < b.by ? -1 : a.by > b.by ? 1 : 0));
+    const order = [...groups.values()].sort((a, b) => (a.types === b.types ? 0 : a.types ? -1 : 1) || a.reportId - b.reportId ||
+      (a.at < b.at ? -1 : a.at > b.at ? 1 : 0) || (a.by < b.by ? -1 : a.by > b.by ? 1 : 0));
     const slotOrder = new Map(slots().map((x, i) => [x.key, i]));
 
     const pair = (id) => ({ reportBytes: s.reports[id].reportBytes, pasteBytes: s.pastes[s.reports[id].pasteIdx] });
@@ -733,7 +746,37 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     } catch (e) {
       return { rows: [refusalRow(e)] };
     }
+    const unrecorded = notRecorded(value, final);
+    if (unrecorded !== null) return { message: NOT_RECORDED_TEXT.join(unrecorded), unrecorded };
     return { bytes: previousBytes, value, withdrawn };
+  }
+
+  /**
+   * CV-O3 (rc.3 review): the first slot, in skeleton order, at which the SDD `value` does not record the decisions held,
+   * or null. `final` is buildSdd's map of what will be saved: each key accepted in this session (its reply's mapping)
+   * and each carried key not decided in it (its carried record). An accepted key must be saved with its reply's
+   * classes and rationale, its own report, name and time; a carried key byte-identical; every other key open.
+   */
+  function notRecorded(value, final) {
+    const saved = new Map(value.mappings.map((m) => [m.key, m]));
+    const open = new Set(value.open);
+    const FIELDS = ['recordClass', 'referentClass', 'iceClass', 'relation', 'rationale'];
+    for (const slot of slots()) {
+      const key = slot.key;
+      const m = saved.get(key);
+      const d = effectiveDecision(key);
+      if (d && d.decision === 'accept') {
+        const r = s.reports[d.reportId].report;
+        const p = mappingIn(d.reportId, key);
+        if (!m || open.has(key) || m.acceptance.by !== d.by || m.acceptance.at !== d.at || m.provenance.proposalSha256 !== r.proposalSha256 ||
+            m.provenance.batch !== r.batch || m.provenance.round !== r.round || FIELDS.some((f) => f in p && m[f] !== p[f])) return key;
+      } else if (final.has(key)) {
+        if (!m || open.has(key) || JSON.stringify(m) !== JSON.stringify(final.get(key))) return key;
+      } else if (m || !open.has(key)) {
+        return key;
+      }
+    }
+    return null;
   }
 
   /**

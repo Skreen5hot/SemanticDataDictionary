@@ -1,8 +1,9 @@
 # SDD v2.0.0-rc.3: the registrar's hands-on check
 
-**For:** Aaron Damiano, registrar, in one sitting (about 40 minutes).
+**For:** Aaron Damiano, registrar, in one sitting (about 50 minutes).
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano).
-**Status:** draft, waiting for the rc.3 build. The page hash is filled in when rc.3 is built.
+**Status:** ready, revised 2026-12-12 on the registrar's review: the save fix, a sixth check for it, and your name
+typed before any Reconsider. The page hash below is the revised build's.
 
 ## Why
 
@@ -20,12 +21,14 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 
 ## Before you start
 
-1. **The page:** `dist/sdd-v2.0.0-rc.3.html`, built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
-   must be `<filled in at the build>`.
+1. **The page:** `dist/index.html` (published as `sdd-v2.0.0-rc.3.html`), built by `node tools/build-site.mjs` from the rc.3 commit. Its SHA-256
+   must be `e5e3693799e0c607187515360667e8aeeb35648215d1a7cc6340c2f42cc6eec0`.
 2. **The files:**
    - from `fixtures/jira-assets/`: `minimal-organization.json` and `synthetic-it-assets.json`;
    - from `fixtures/witnesses/`: the `minimal/` and `full/` files named below.
-3. Open the page directly from disk, not in a project folder, for checks 1 to 4. Check 5 uses a project.
+3. Open the page directly from disk, not in a project folder, for checks 1 to 4 and 6. Check 5 uses a project.
+4. **Type your name in Your name before the first act of each check**, Reconsider included. Each act is recorded
+   with the name in that field at the time. A Reconsider made with the field empty is recorded with no name.
 
 ## Check 1. Reconsider, then reject (about 8 minutes)
 
@@ -33,14 +36,14 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
    under **Schema**.
    - Expected: all three items read **Accepted by Aaron Damiano**.
    - Expected: each has **Reconsider** and no Accept or Reject.
-2. Press **Reconsider** on Name.
+2. Type your name. Press **Reconsider** on Name.
    - Expected: Name reads `Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be
      saved unless you decide again.`
 3. Press **Build prompt**.
    - Expected: one batch containing Name only.
    - Paste `minimal/proposal-name.txt` (or an LLM's reply) and press **Check reply**.
    - Expected: validated, and Name shows Accept and Reject.
-4. Type your name. Press **Reject** on Name, then **Save SDD**.
+4. Press **Reject** on Name, then **Save SDD**.
    - Expected: the page says `The SDD does not record withdrawals. Keep the review details: Export review details.`
    - Record the saved file's SHA-256. With the fixture reply, it should equal `minimal/sdd-withdrawn.jsonld`'s.
 5. Press **Export review details**.
@@ -50,7 +53,7 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 ## Check 2. Reconsider, accept, reopen (about 8 minutes)
 
 1. Reload the page and repeat check 1 steps 1 to 3.
-2. Type your name. Press **Accept** on Name, then **Save SDD**.
+2. Press **Accept** on Name, then **Save SDD**.
 3. Reload. Choose the file you just saved under **Previous SDD**, then `minimal-organization.json`.
    - Expected: Name reads **Accepted by** your name.
    - Expected: the other two read **Accepted by Aaron Damiano**.
@@ -69,13 +72,13 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 ## Check 4. A record type reconsidered (about 10 minutes)
 
 1. Reload. Choose `full/sdd.jsonld` under **Previous SDD**, then `synthetic-it-assets.json` under **Schema**.
-2. Press **Reconsider** on `ot:Server`.
+2. Type your name. Press **Reconsider** on `ot:Server`.
    - Expected: `ot:Server`, `ct:ot:Blade Server` and `ct:ot:Hard Drive` read Reconsidering.
    - Expected: Server's attributes do not.
 3. **Build prompt**, then paste `full/proposal-server-ct.txt`.
    - This reply classes Server as a process. The carried containments say a part is a *continuant part of* Server,
      which needs Server to be a continuant.
-4. Type your name. **Accept** `ot:Server` only, then **Save SDD**.
+4. **Accept** `ot:Server` only, then **Save SDD**.
    - Expected: nothing downloads.
    - Expected: `ct:ot:Blade Server` shows a problem row with `E-ACC-RANGE`.
 5. **Reject** both containments, then **Save SDD**.
@@ -92,6 +95,23 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
    - Expected: the session file under `sdd/work/` now says `"format": "sdd-work/3"`.
    - Expected: its first acts are the ones rc.2 wrote.
 
+## Check 6. Decisions on two replies (about 8 minutes)
+
+This is the case from your review: a relation accepted on one reply, then the type it connects on another.
+
+1. Reload. Choose `full/sdd.jsonld` under **Previous SDD**, then `synthetic-it-assets.json` under **Schema**.
+2. Type "Dana". Press **Reconsider** on `ot:Person`.
+   - Expected: `ot:Person`, `at:Person/Department`, `at:Person/Manager` and `at:Hardware/Owner` read Reconsidering.
+3. **Build prompt**, then paste `full/proposal-person-a.txt` and press **Check reply**.
+   - Expected: validated. This reply classes Person as a process, and Manager as *precedes*, which Person's old
+     class does not admit.
+4. **Accept** `at:Person/Manager`.
+5. Paste `full/proposal-person-b.txt` and press **Check reply**. Expected: validated.
+6. Type your own name. **Accept** `ot:Person`, then **Save SDD**.
+   - Expected: it saves. In the file, `at:Person/Manager` is under `mappings`, accepted by Dana; `ot:Person` is
+     accepted by you; `open` is empty.
+   - Record the SHA-256. With its two `at` times masked, the file equals `full/sdd-person-two-replies.jsonld`.
+
 ## Return form
 
 | | |
@@ -102,5 +122,6 @@ the fixture replies given below, or use an LLM on the built prompts; public fixt
 | Check 3: counts and texts as expected (yes / no) | |
 | Check 4: refused with E-ACC-RANGE; then saved; hash | |
 | Check 5 (optional): draft continued; format became `sdd-work/3` (yes / no) | |
+| Check 6: Manager saved accepted by Dana, Person by you, `open` empty (yes / no); hash | |
 | Anything that differed, any error, anything confusing | |
 | Time taken | |

@@ -6,7 +6,7 @@
 | **For** | The registrar: the record of the direction, and the design the rc.3 build follows |
 | **Answers** | The save-and-reopen check of 2026-12-11 ([`PILOT-RESULT.md`](../../../project/PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)) |
 | **Baseline read** | SDD `main` at `ebad494`: service spec v0.8, operator spec v0.9, release candidate v2.0.0-rc.2 (`src/` and `site/` identical to the tag), work format `sdd-work/2` |
-| **Status** | **Draft 2**, 2026-12-11. The registrar reviewed Draft 1 and directed **option B**: P1 and P2 for v2.0.0-rc.3, with the rulings in §2. This draft records them and the gap reproduction (§1.2), and states the design the build follows (§3, §4). Final release approval stays held until the correction workflow passes review. P3 is assessed separately (§6) |
+| **Status** | **Built and returned for review**, 2026-12-11: rc.3 is built on this branch and verified ([`VERIFICATION.md`](VERIFICATION.md)); it waits for the registrar's review and hands-on check before merging. **Draft 2**, 2026-12-11. The registrar reviewed Draft 1 and directed **option B**: P1 and P2 for v2.0.0-rc.3, with the rulings in §2. This draft records them and the gap reproduction (§1.2), and states the design the build follows (§3, §4). Final release approval stays held until the correction workflow passes review. P3 is assessed separately (§6) |
 
 ## 0. In one paragraph
 
