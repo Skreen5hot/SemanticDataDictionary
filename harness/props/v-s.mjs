@@ -279,7 +279,10 @@ async function nscRerunMaterial(c, cs, o, S2, rerunBytes, nl) {
   out.open = open.length;
   if (!open.length) return out;
   wr(o('keys2.json'), JSON.stringify(open));
-  const p2 = await sdd(['prompt', o('sk2.jsonld'), I2, '--keys', o('keys2.json'), '--out-dir', o('pd2')], { netlog: nl }); if (p2.code !== 0) return out;
+  // v1.0 (CV-O3 v1.0, SDD R-S18, R-S41): the page passes the open previous SDD to C-S3, so the CLI counterpart is
+  // C-S3 with --previous (M4: until then this half called C-S3 without it and compared against `previous: none`).
+  const p2 = await sdd(['prompt', o('sk2.jsonld'), I2, '--keys', o('keys2.json'), '--previous', o('sddall.jsonld'), '--out-dir', o('pd2')], { netlog: nl });
+  if (p2.code !== 0) { out.cliPromptRefusal = { exit: p2.code, code: stderrCode(p2)?.code ?? null }; return out; }
   const pf2 = promptFiles(o('pd2')); out.cliPrompts = pf2.map((f) => rd(join(o('pd2'), f)));
   if (pf2.length !== 1) return out;
   const prop2 = correctProposal(out.cliPrompts[0].toString('utf8'), new Assignment(cs.seed + '/asg-rerun')); const paste2 = toPaste(prop2); wr(o('paste-rr.txt'), paste2);
@@ -399,6 +402,11 @@ async function browserParity(P, items, env) {
         const pflags = await planEl.locator('[data-testid="flag"]').count();
         P.check(c, 'browser = CLI (C-S7, NSC): one plan flag row per RerunPlan flag (extra)', pflags === rr.plan.flags.length ? true : `page ${pflags} vs CLI ${rr.plan.flags.length}`, { input: it.dir });
         P.extra.browserNscReruns = (P.extra.browserNscReruns || 0) + 1;
+        if (rr.cliPromptRefusal) { // the CLI refuses C-S3 over this previous SDD: the page builds no batch and shows the refusal's code
+          await pg.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle(pg);
+          const n0 = await pg.locator('[data-testid="batch"]').count(); const rows = (await pg.locator('[data-testid="problem-row"]').allInnerTexts()).map(wsNorm);
+          P.check(c, 'browser = CLI (C-S3 after C-S7, NSC): a refused prompt builds no batch and shows the CLI code', n0 === 0 && rows.some((t) => t.startsWith(String(rr.cliPromptRefusal.code))) ? true : `page ${n0} batch(es), rows ${JSON.stringify(rows).slice(0, 300)}; CLI ${JSON.stringify(rr.cliPromptRefusal)}`, { input: it.dir });
+        }
         if (rr.cliPrompts) {
           await pg.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle(pg);
           const bs = pg.locator('[data-testid="batch"]'); const n2 = await bs.count();
