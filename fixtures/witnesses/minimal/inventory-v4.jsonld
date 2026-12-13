@@ -1,0 +1,58 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "ea3005de69ec9f1ac9d3bde8f0ea91633f3eef71205a1bbec4bb5f172ad9fa92",
+    "schemaName": "Minimal Organization",
+    "identification": "name"
+  },
+  "objectTypes": [
+    {
+      "key": "ot:Organization",
+      "name": "Organization",
+      "externalId": null,
+      "description": "An organizational unit that people belong to, as finance records it",
+      "parent": null,
+      "label": "at:Organization/Name",
+      "identity": [
+        "at:Organization/Name"
+      ],
+      "selectors": [
+        "organizations"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "key": "at:Organization/Name",
+      "name": "Name",
+      "externalId": null,
+      "owner": "ot:Organization",
+      "description": "Organization name",
+      "type": "text",
+      "target": null,
+      "isLabel": true,
+      "isIdentityPart": true,
+      "locators": [
+        "name"
+      ]
+    },
+    {
+      "key": "at:Organization/Cost Center",
+      "name": "Cost Center",
+      "externalId": null,
+      "owner": "ot:Organization",
+      "description": "Finance code",
+      "type": "text",
+      "target": null,
+      "isLabel": false,
+      "isIdentityPart": false,
+      "locators": [
+        "costCenter"
+      ]
+    }
+  ],
+  "flags": [],
+  "errors": []
+}

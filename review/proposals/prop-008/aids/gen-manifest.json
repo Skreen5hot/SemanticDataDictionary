@@ -1239,6 +1239,121 @@
       "file": "fixtures/witnesses/nsc/sdd-things-v2.jsonld",
       "sha256": "bdc725c0ec5394362d1ab0635dca3467890e28d50cb9a6246f28000a8572828f",
       "bytes": 8875
+    },
+    {
+      "file": "fixtures/witnesses/minimal/skeleton-v3.jsonld",
+      "sha256": "6902f8c2d098e42092089e61b8852616d2a8ef369ae606b62c94a539f9f7bd75",
+      "bytes": 656
+    },
+    {
+      "file": "fixtures/witnesses/minimal/prompt-v3-known.txt",
+      "sha256": "20a89acc45f635c3a32b2c8305cb9fea6d25029f708a4c08bfe5ace825d0864f",
+      "bytes": 68481
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-v3-known.txt",
+      "sha256": "74a7faa811e77c93e6fb29eb54f80711a308c6dd214c5a3322d102241875b9cd",
+      "bytes": 648
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-v3-known.jsonld",
+      "sha256": "d570a43db66c55501692aed3abc41db7838a7f7a4e2480fa09ba05d5b3f40b4b",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-v3-known.jsonld",
+      "sha256": "f7018c2caa2044876e4ccf344edebc69d81370b3ae456d1a21c1cc4fd2782c9d",
+      "bytes": 5771
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-v3-retired.jsonld",
+      "sha256": "dbe986b4447dee73cb78bc19cb309fdf1e343d0e6c1c6de3371981e0d51dfef0",
+      "bytes": 5761
+    },
+    {
+      "file": "fixtures/witnesses/minimal/prompt-org-cc-known.txt",
+      "sha256": "4047eb3d2089e553433194b0f9c2ae72958d6ac5e3f20b2ecebfbffdb207600a",
+      "bytes": 68490
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-cc-known.txt",
+      "sha256": "4047e86eeeefbbdbe4a98416e5a66e26d08278bbf31d9892f6a713b3803c8d8b",
+      "bytes": 643
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-cc-known.jsonld",
+      "sha256": "94098c6291c8757d97ce3814e5eb0c7eb71f52cd444be7548a37aa38dd97abd5",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-org-cc-known.jsonld",
+      "sha256": "2b0365468a2e35b49aac641cb3fddc6d1ea73cf19eba3869ebc309902bb4a2e5",
+      "bytes": 5700
+    },
+    {
+      "file": "fixtures/jira-assets/minimal-organization-v4.json",
+      "sha256": "ea3005de69ec9f1ac9d3bde8f0ea91633f3eef71205a1bbec4bb5f172ad9fa92",
+      "bytes": 1373
+    },
+    {
+      "file": "fixtures/witnesses/minimal/inventory-v4.jsonld",
+      "sha256": "77ec352e550fd7aff36ce65ef7bcd19957340f781b7e445c05ccf0468f33d3cd",
+      "bytes": 1425
+    },
+    {
+      "file": "fixtures/witnesses/minimal/skeleton-v4.jsonld",
+      "sha256": "a9002838a3947754c7f09667d52a243009ff936cf3cbb1239719a485b447e12c",
+      "bytes": 821
+    },
+    {
+      "file": "fixtures/witnesses/minimal/prompt-two-known.txt",
+      "sha256": "c99965471a7b947beb58ac31ddebf90857f1ebc4f9dffccf56528dec7a8c13ea",
+      "bytes": 68655
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-two-known.txt",
+      "sha256": "01f93c56dbb48887f7c10dac9ceb4998eb7d824ed68a805dd576e85bdfef90d7",
+      "bytes": 858
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-two-known.jsonld",
+      "sha256": "966175c2a774fb42e6609300485f2f5947cdee23eaa9f68577d6fee8ad1be9c9",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-two-known.jsonld",
+      "sha256": "4245dba0f4ff5a6bfc6c2e250f0fb7eb28cce725690ae60d59dbfbd7aa19c714",
+      "bytes": 5700
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-process.txt",
+      "sha256": "e37f4749d4b00050bd2b58abd461abd5701a2e10467870198ea7d1b40885c071",
+      "bytes": 1408
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-process.jsonld",
+      "sha256": "a8b7f47a5719401a7c54e4b89fcf812cf3b8aaf47decb370d273ec7126c7e264",
+      "bytes": 837
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-org-process-located.jsonld",
+      "sha256": "3824054e2b6a4344d73d67910aa02d0139d194f011ae06164b11b82a99422aee",
+      "bytes": 5713
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-cc-only.jsonld",
+      "sha256": "af6142796f81f2aa4c0394223788618e89146accd93fe9bd4d7ed788ed21400c",
+      "bytes": 2994
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-cc-precedes.jsonld",
+      "sha256": "548c8034d30be0f920739585ac4fbd9982ab09c1d9050ce0f733dabcaba3a3c3",
+      "bytes": 2994
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-merged-dropped.jsonld",
+      "sha256": "29ed79df1edd677d1c3d3ab81a300ca90363791ceab8e11dbc376b5279d94dca",
+      "bytes": 2875
     }
   ],
   "superseded": [
@@ -1754,7 +1869,7 @@
       "witness": "W-CS6-Δ42",
       "code": "E-ACC-MISMATCH",
       "key": "at:Organization/Cost Center",
-      "message": "A known thing the act names differs in the previous SDD."
+      "message": "at:Organization/Cost Center is accepted about the known thing th:at:Organization/Cost Center, which the previous SDD does not hold with the class and label it had when the reply was checked."
     },
     {
       "witness": "--known without --previous (R-S18)",
@@ -1868,7 +1983,7 @@
       "witness": "W-CS3-Δ16",
       "code": "E-USAGE",
       "key": null,
-      "message": "the previous SDD is of another source"
+      "message": "the previous SDD was made from another source format (nsc/1.0); this input is jira-assets-import/2021_09_15"
     },
     {
       "witness": "W-CS2-Δ6",
@@ -2019,6 +2134,114 @@
       "code": "E-ACC-MISMATCH",
       "key": null,
       "message": "The skeleton is of another source."
+    },
+    {
+      "witness": "W-CS6-Δ79",
+      "code": "E-ACC-MISMATCH",
+      "key": "at:Organization/Name",
+      "message": "at:Organization/Name is accepted about the known thing th:at:Organization/Cost Center, which the previous SDD has retired; a retired thing is not accepted again."
+    },
+    {
+      "witness": "W-CS6-Δ80 (the other order)",
+      "code": "E-ACC-MISMATCH",
+      "key": "at:Organization/Cost Center",
+      "message": "at:Organization/Cost Center is accepted about the known thing th:at:Organization/Cost Center, which the previous SDD does not hold with the class and label it had when the reply was checked."
+    },
+    {
+      "witness": "W-CS6-Δ81 (Organization and Name first)",
+      "code": "E-ACC-MISMATCH",
+      "key": "at:Organization/Cost Center",
+      "message": "at:Organization/Cost Center is accepted about the known thing th:at:Organization/Cost Center, which the previous SDD does not hold with the class and label it had when the reply was checked."
+    },
+    {
+      "witness": "W-CS6-Δ81 (Cost Center first)",
+      "code": "E-ACC-MISMATCH",
+      "key": "at:Organization/Name",
+      "message": "at:Organization/Name is accepted about the known thing ot:Organization, which the previous SDD does not hold with the class and label it had when the reply was checked."
+    },
+    {
+      "witness": "W-CS6-Δ83 (a)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "decisions[1] must carry both by and at, or neither"
+    },
+    {
+      "witness": "W-CS6-Δ83 (b)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "decisions[1].by must be a non-empty string"
+    },
+    {
+      "witness": "W-CS6-Δ83 (c)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "decisions[1].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ"
+    },
+    {
+      "witness": "W-CS6-Δ83 (d)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "decisions[1].report must be the sha256 of a supplied check report"
+    },
+    {
+      "witness": "W-CS6-Δ83 (e)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "merges[0] must be a pair of thing references, or an object whose only members are pair, by and at"
+    },
+    {
+      "witness": "W-CS6-Δ83 (f)",
+      "code": "E-ACC-UNCOVERED",
+      "key": "ot:Person",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ85 (negative)",
+      "code": "E-ACC-RANGE",
+      "key": "at:Organization/Cost Center",
+      "message": "The domain of bfo:BFO_0000178 (has continuant part) does not admit ot:Organization, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."
+    },
+    {
+      "witness": "W-CS6-Δ86",
+      "code": "E-ACC-RANGE",
+      "key": "at:Organization/Cost Center",
+      "message": "The range of bfo:BFO_0000063 (precedes) does not admit th:at:Organization/Cost Center, whose class is cco:ont00001180 (Organization) in this SDD. Decide the relation or the thing again."
+    },
+    {
+      "witness": "W-CS6-Δ87 (a)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+    },
+    {
+      "witness": "W-CS6-Δ87 (b)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+    },
+    {
+      "witness": "W-CS6-Δ87 (c)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+    },
+    {
+      "witness": "W-CS6-Δ90",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the known SDD has sddVersion 3; this release reads only sddVersion 4"
+    },
+    {
+      "witness": "W-CS6-Δ90 (b)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the previous SDD has sddVersion 3; this release reads only sddVersion 4"
+    },
+    {
+      "witness": "W-CS3-Δ19",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "the previous SDD was made from another contract (nsc:gen:2b22a7edca2c6535); this input is nsc:gen:4a022d9dbb2b84f1"
     }
   ],
   "figures": [
@@ -2091,6 +2314,31 @@
       "label": "G4 sides (seeds from 20961212): R-S35's side for references and containments",
       "stated": null,
       "computed": "{\"replies\":400,\"cs4Rejected\":23,\"refused\":271,\"written\":106,\"categories\":{\"error/error: domain\":118,\"agent/error: range\":30,\"error/error (a type to itself): domain\":18,\"pass/error: range\":51,\"agent only: written\":39,\"error/pass: domain\":29,\"error/pass (a type to itself): domain\":1,\"pass: written\":67,\"error/agent: domain\":24}}"
+    },
+    {
+      "label": "G4 R-S43 (seeds from 21061212): attributions in one act",
+      "stated": null,
+      "computed": "{\"acts\":544,\"malformed\":136,\"written\":369,\"baseRefused\":39,\"mappingsOwn\":3687,\"thingsOwn\":1280,\"thingsTied\":157,\"merges\":116,\"splits\":46}"
+    },
+    {
+      "label": "G4 F3 (seeds from 21061212): a merge or split naming a rejected type's referent",
+      "stated": null,
+      "computed": "{\"acts\":240,\"refused\":240,\"byKey\":120,\"byReport\":120,\"merge\":95,\"split\":145,\"confirmationNoEffect\":240}"
+    },
+    {
+      "label": "G4 F2 (seeds from 21061212): the range side with the owner rejected",
+      "stated": null,
+      "computed": "{\"acts\":152,\"refused\":86,\"written\":66}"
+    },
+    {
+      "label": "G4 F1 (seeds from 21111212): known things named again",
+      "stated": null,
+      "computed": "{\"acts\":120,\"refused\":{\"E-ACC-RANGE\":27},\"written\":93,\"knownNamedAgain\":97}"
+    },
+    {
+      "label": "G4 F5 and V-S9 (seeds from 21061212): merge, reject, accept again",
+      "stated": null,
+      "computed": "{\"sequences\":77,\"merged\":77,\"act3Written\":77,\"act3Refused\":0,\"act4Written\":77,\"act4Refused\":0,\"mergedIntoNull\":57}"
     }
   ]
 }
