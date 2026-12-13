@@ -1,0 +1,37 @@
+10/12  V-O1 1/10  V-O2 10/10  V-O3 10/10  88 s
+
+V-O1 1/12 · V-O2 12/12 · V-O3 12/12 · crashed 0 · 92 s · CLI calls 144
+  V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 2757 pass, 0 fail
+  V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 93 pass, 0 fail
+  V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 93 pass, 0 fail
+  V-O1  pass  the decisions shown are exactly those held: 4718 pass, 0 fail
+  V-O1  pass  acceptorName changes only on the name act: 342 pass, 0 fail
+  V-O1  pass  relations change only on the Relation act: 1120 pass, 0 fail
+  V-O1  pass  an act changes decisions only for the keys it names: 2157 pass, 0 fail
+  V-O1  pass  Reject thing rejects the items about the thing: 20 pass, 0 fail
+  V-O1  pass  confirmations change only on Confirm assessed: 77 pass, 0 fail
+  V-O1  FAIL  V-O1 act record: the exported acts are the acts performed, one for one and in order: 87 pass, 29 fail
+  V-O1  pass  every SDD saved records exactly the decisions held (CV-O3 v1.0): 975 pass, 0 fail
+  V-O1  pass  each thing a saved mapping names has its reply's class and label: 21 pass, 0 fail
+  V-O1  pass  no saved thing classed as information content without a confirmation: 55 pass, 0 fail
+  V-O1  pass  a prompt built over a previous SDD names it: 2 pass, 0 fail
+  V-O1  pass  V-O1 act record: each exported act carries the name in Your name at the act: 136 pass, 0 fail
+  V-O1  pass  V-O1 act record: each exported act carries the time of its action: 136 pass, 0 fail
+  V-O1  pass  V-O1 act record: each exported act names what was acted on: 410 pass, 0 fail
+  V-O1  pass  each carried mapping not decided again is byte-identical: 86 pass, 0 fail
+  V-O1  pass  a refused save shows its refusal: 21 pass, 0 fail
+  V-O1  FAIL  V-O1 act record: a null-equivalents act carries its name and time (CV-O3: every act with its arguments, name and time): 0 pass, 14 fail
+  V-O1  pass  a merge is recorded as a merge note: 8 pass, 0 fail
+  V-O1  pass  a merge changes no decision: 109 pass, 0 fail
+  V-O1  pass  a split is recorded as a split block: 11 pass, 0 fail
+  V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 11 pass, 0 fail
+  V-O1  pass  a split changes no decision: 136 pass, 0 fail
+  V-O1  pass  Accept all N decides exactly N undecided items: 12 pass, 0 fail
+  V-O1  pass  V-O1 act record: each clearing action is exported as its act: 68 pass, 0 fail
+  V-O1  pass  no relation outside the chooser's candidates at the act: 10 pass, 0 fail
+  V-O1  pass  a confirmation is the name and time of its Confirm assessed act: 7 pass, 0 fail
+  V-O2  pass  the request log after load is empty: 12 pass, 0 fail
+  V-O3  pass  an unquoted text is fixed UI text or RV-O1 vocabulary: 46213 pass, 0 fail
+  V-O3  pass  a quoted text is a substring of the reliance set: 54526 pass, 0 fail
+  V-O3  pass  no element created from a paste (markup): 291 pass, 0 fail
+  V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 1426 pass, 0 fail
