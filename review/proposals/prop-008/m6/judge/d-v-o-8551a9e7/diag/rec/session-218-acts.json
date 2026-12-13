@@ -1,0 +1,485 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Ticket 0",
+    "at:Ticket 0/Serial Number",
+    "at:Ticket 0/Ports~1Protocols 2",
+    "at:Ticket 0/Ports~1Protocols",
+    "at:Ticket 0/Status",
+    "ot:Software 1",
+    "at:Software 1/Owner"
+   ],
+   "reports": [
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-13T21:39:09Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Ticket 0/Ports~1Protocols"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Software 1/Owner",
+   "decision": "accept",
+   "report": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:14Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "decision": "accept",
+   "clears": 0,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:15Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:Ticket 0/Ports~1Protocols"
+   ],
+   "reports": [
+    "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:15Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "decision": "accept",
+   "clears": 0,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 0/Status",
+   "decision": "reject",
+   "report": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Ticket 0",
+   "decision": "reject",
+   "report": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:17Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "relation": "cco:ont00001803",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-13T21:39:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "decision": "accept",
+   "report": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-13T21:39:26Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Ticket 0/Ports~1Protocols"
+   ],
+   "clears": 1,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-13T21:39:34Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:Ticket 0",
+   "decision": "reject",
+   "clears": 7,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-13T21:39:34Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ticket 0/Status",
+   "decision": "reject",
+   "clears": 6,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-13T21:39:34Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Ticket 0",
+    "at:Ticket 0/Ports~1Protocols 2",
+    "at:Ticket 0/Status"
+   ],
+   "reports": [
+    "d9e2c1a926a91915ad5b856b2f386199b399b7b2f8d8b5b6e5280b0c35043a86",
+    "d9e2c1a926a91915ad5b856b2f386199b399b7b2f8d8b5b6e5280b0c35043a86",
+    "d9e2c1a926a91915ad5b856b2f386199b399b7b2f8d8b5b6e5280b0c35043a86"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-13T21:39:34Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "acceptAll",
+   "step": 2,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-13T21:39:09.247Z",
+   "t1": "2026-12-13T21:39:09.474Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 8,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:39:12.020Z",
+   "t1": "2026-12-13T21:39:12.857Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t1",
+     "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Ticket 0/Ports~1Protocols"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 10,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:39:14.065Z",
+   "t1": "2026-12-13T21:39:14.169Z",
+   "extra": {
+    "key": "at:Software 1/Owner",
+    "rp": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Software 1/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 12,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:39:15.193Z",
+   "t1": "2026-12-13T21:39:15.312Z",
+   "extra": {
+    "key": "at:Ticket 0/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 13,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:39:15.514Z",
+   "t1": "2026-12-13T21:39:15.783Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 15,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:39:17.459Z",
+   "t1": "2026-12-13T21:39:17.586Z",
+   "extra": {
+    "ref": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t1",
+    "items": [
+     "ot:Ticket 0",
+     "at:Ticket 0/Status"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Ticket 0/Ports~1Protocols 2"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 22,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-13T21:39:20.120Z",
+   "t1": "2026-12-13T21:39:20.206Z",
+   "extra": {
+    "key": "at:Ticket 0/Ports~1Protocols",
+    "v": "cco:ont00001803"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001803",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Ticket 0/Ports~1Protocols",
+     "nth": 0,
+     "v": "cco:ont00001803"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 29,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-13T21:39:26.838Z",
+   "t1": "2026-12-13T21:39:26.992Z",
+   "extra": {
+    "key": "at:Ticket 0/Ports~1Protocols",
+    "rp": "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001803",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "cco:ont00001803",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-13T21:39:34.019Z",
+   "t1": "2026-12-13T21:39:34.129Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t1",
+     "split:97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t1|",
+     "97c45687f2c176e84f99d7532467422a3d4d826d5a78c8654d9f3edc59273a9c|t2",
+     "d9e2c1a926a91915ad5b856b2f386199b399b7b2f8d8b5b6e5280b0c35043a86|t1",
+     "d9e2c1a926a91915ad5b856b2f386199b399b7b2f8d8b5b6e5280b0c35043a86|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-13T21:39:34.203Z",
+   "t1": "2026-12-13T21:39:34.268Z",
+   "extra": {
+    "key": "ot:Ticket 0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Ticket 0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-13T21:39:34.330Z",
+   "t1": "2026-12-13T21:39:34.408Z",
+   "extra": {
+    "key": "at:Ticket 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Status",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-13T21:39:34.482Z",
+   "t1": "2026-12-13T21:39:34.635Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

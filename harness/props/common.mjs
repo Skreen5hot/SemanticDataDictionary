@@ -37,11 +37,11 @@ export class Prop {
     const cl = this.clause(clause);
     if (ok === true) { cl.pass++; return true; }
     cl.fail++; c.ok = false;
-    if (this.failures.length < 400) this.failures.push({ clause, seed: c.seed, detail: typeof ok === 'string' ? ok.slice(0, 800) : String(ok), ...info });
+    if (this.failures.length < 5000) this.failures.push({ clause, seed: c.seed, detail: typeof ok === 'string' ? ok.slice(0, 800) : String(ok), ...info });
     return false;
   }
   end(c) { this.cases++; if (c.ok) this.casePass++; else this.caseFail++; }
-  json() { return { id: this.id, statement: this.statement, n: this.cases, pass: this.casePass, fail: this.caseFail, clauses: this.clauses, failures: this.failures, failuresTruncated: this.failures.length >= 400, notChecked: this.notChecked, incomplete: this.incomplete, notes: this.notes, extra: this.extra, seeds: this.seeds, ms: Date.now() - this.t0 }; }
+  json() { return { id: this.id, statement: this.statement, n: this.cases, pass: this.casePass, fail: this.caseFail, clauses: this.clauses, failures: this.failures, failuresTruncated: this.failures.length >= 5000, notChecked: this.notChecked, incomplete: this.incomplete, notes: this.notes, extra: this.extra, seeds: this.seeds, ms: Date.now() - this.t0 }; }
 }
 export { sdd, stderrCode, brief };
 

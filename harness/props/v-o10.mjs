@@ -351,7 +351,7 @@ async function runSession(i, browser) {
     for (let b = 0; b < nb; b++) {
       const text = await copyPrompt(b); const p = parsePromptV4(text); const P = f(`prompt-${b}.txt`); writeFileSync(P, text); corpus.addText(text); for (const l of [...p.dataLines, ...p.knownLines]) corpus.addJson(l);
       M.prompts.push({ text, path: P, keys: p.data.map((d) => d.key), known: p.known, previous: p.previous });
-      allPrompts.push({ sha: sha(Buffer.from(text, 'utf8')), bytes: Buffer.byteLength(text, 'utf8') });
+      allPrompts.push({ sha: sha(Buffer.from(text, 'utf8')), bytes: Buffer.byteLength(text, 'utf8'), path: P, batch: b, nb });
     }
     { // reliance: the CLI's C-S3 PromptSet for the same inputs (its warnings, e.g. W-PROMPT-LINES, are shown by the page)
       const od = f('promptset'); const args = ['prompt', K, I, ...(lines ? ['--max-lines', String(lines)] : []), ...(M.prevPath ? ['--previous', M.prevPath] : []), '--out-dir', od];
@@ -364,7 +364,10 @@ async function runSession(i, browser) {
     const pmt = M.prompts[b]; if (!pmt) return;
     const valid = g4.reply(pmt.text); let text, expect = null, cls = kind;
     const earlier = pasteLog.filter((z) => z.sha && z.b === b);
-    if (kind === 'valid' && earlier.length && r.bool(0.25)) { text = r.pick(earlier).text; expect = 'validated'; cls = 'again'; } // the same reply checked again (CV-O2)
+    let ckPrompt = pmt.path; // the prompt the CLI checks the reply against (reliance)
+    // the same reply checked again (CV-O2): an earlier validated paste's exact text; the prompt it is checked against is
+    // chosen after the paste (below)
+    if (kind === 'valid' && earlier.length && r.bool(0.25)) { const z = r.pick(earlier); text = z.text; expect = 'validated'; cls = 'again'; ckPrompt = null; }
     else if (kind === 'valid') { text = toPaste(valid, r.pick(['fenced', 'bare', 'compact'])); expect = 'validated'; }
     else if (kind === 'mutated') { const mu = mutate(valid, parsePromptV4(pmt.text), r, r.pick(MUTATIONS)); if (!mu) return paste(b, 'valid'); text = toPaste(mu.reply); expect = 'rejected'; cls = `mutated:${mu.what.split(' ')[0]}`; }
     else if (kind === 'decides') { // v1.0 K2: thing-level decision-like members (R-S10)
@@ -375,12 +378,34 @@ async function runSession(i, browser) {
     } else { const k = k2Paste(r, valid); text = k.text; expect = k.expect === 'either' ? null : k.expect; cls = `k2:${k.id}`; }
     ex.pastes[cls] = (ex.pastes[cls] || 0) + 1; corpus.addPaste(text);
     const PP = f('paste.txt'); writeFileSync(PP, text);
-    const ck = await sdd(['check', K, pmt.path, PP], { netlog: NETLOG }); const repText = ck.stdout.toString('utf8'); let rep = null; try { rep = JSON.parse(repText); corpus.addJson(repText); } catch { }
-    const before = stateOf(o); const nRep0 = await page.locator('[data-testid="reply"]').count(); const shaR = rep ? sha(Buffer.from(repText)) : null;
-    const sameReply = !!shaR && rep.status === 'validated' && pasteLog.some((z) => z.sha === shaR);
-    const secOf = async (h) => page.locator(`[data-testid="reply"][data-report="${h}"]`).count(); const sec0 = shaR ? await secOf(shaR) : 0;
+    let bEff = b, cands = null;
+    // 'again': which prompt the page checks it against is not stated (Task D: the page checks a reply against the latest
+    // prompt of the session with the reply's `batch`, a superseded one included). The CLI is run on every prompt built in
+    // the session, and every output joins the corpus; a reply the page validates must be shown under the report the CLI
+    // gives for one of them (the same inputs), and a reply it rejects must be rejected by the CLI on one of them
+    if (ckPrompt === null) { cands = []; for (const [j, pp] of allPrompts.entries()) { const c2 = await sdd(['check', K, pp.path, PP], { netlog: NETLOG }); const t2 = c2.stdout.toString('utf8'); let r2 = null; try { r2 = JSON.parse(t2); corpus.addJson(t2); } catch { } cands.push({ j, pp, t2, r2, sha: r2 ? sha(Buffer.from(t2)) : null }); } ckPrompt = pmt.path; }
+    let repText = '', rep = null;
+    if (!cands) { const ck = await sdd(['check', K, ckPrompt, PP], { netlog: NETLOG }); repText = ck.stdout.toString('utf8'); try { rep = JSON.parse(repText); corpus.addJson(repText); } catch { } }
+    const reportsShown = () => page.evaluate(() => [...document.querySelectorAll('[data-testid="reply"]')].map((e) => e.dataset.report || ''));
+    const before = stateOf(o); const nRep0 = await page.locator('[data-testid="reply"]').count(); const reps0 = await reportsShown();
+    const secOf = async (h) => page.locator(`[data-testid="reply"][data-report="${h}"]`).count();
     const secList = () => page.evaluate(() => [...document.querySelectorAll('[data-testid="reply"]')].map((e) => (e.dataset.report || '').slice(0, 8) + (e.querySelector('[data-testid="kept-for-acts"]') ? '(kept)' : ''))); const secs0 = await secList();
-    await pasteText(text); pasteLog.at(-1).b = b; o = await observe(page);
+    await pasteText(text); o = await observe(page);
+    if (cands) {
+      const reps1 = await reportsShown(); const okV = cands.filter((c) => c.r2?.status === 'validated'), okR = cands.filter((c) => c.r2 && c.r2.status !== 'validated');
+      // a validated reply is shown under its report unless no item is shown with it and no act names its things (CV-O2: the
+      // same reply checked again after its section went; Task D, session 69): then the report it had before, else the first
+      let pick = o.status === VALIDATED ? (okV.find((c) => reps1.includes(c.sha) && !reps0.includes(c.sha)) || okV.find((c) => reps1.includes(c.sha)) || okV.find((c) => pasteLog.some((z) => z.sha === c.sha)) || okV[0]) : (okR.find((c) => c.pp.path === pmt.path) || okR[0]);
+      const found = !!pick; if (!pick) pick = cands.find((c) => c.pp.path === pmt.path) || cands[0];
+      ckPrompt = pick.pp.path; repText = pick.t2; rep = pick.r2 ? JSON.parse(JSON.stringify(pick.r2)) : null;
+      const cur = M.prompts.findIndex((x) => x.path === pick.pp.path); bEff = cur >= 0 ? cur : `superseded-${pick.j}`;
+      if (cur < 0 && o.status === VALIDATED) ex.againSupersededValidated = (ex.againSupersededValidated || 0) + 1;
+      if (rep && !found) { rep.status = o.status === VALIDATED ? 'rejected' : 'validated'; rep.reliance = cands.map((c) => `#${c.j}(batch ${c.pp.batch + 1}/${c.pp.nb}${M.prompts.some((x) => x.path === c.pp.path) ? ', current' : ''}): ${c.r2?.status ?? 'none'}`).join('; '); } // no prompt of the session gives the page's verdict: the reliance clause fails below
+    }
+    const shaR = rep && repText ? sha(Buffer.from(repText)) : null;
+    const sameReply = !!shaR && rep.status === 'validated' && pasteLog.slice(0, -1).some((z) => z.sha === shaR);
+    const sec0 = shaR ? reps0.filter((h) => h === shaR).length : 0;
+    pasteLog.at(-1).b = bEff; pasteLog.at(-1).pmt = ckPrompt;
     if (shaR) corpus.addText(shaR); // a reply's section heading quotes its CheckReport's sha256 (CV-O2: `Reply {h} · …`)
     { const aft = stateOf(o); const nRep1 = await page.locator('[data-testid="reply"]').count();
       if (sameReply && !sec0) ex.sameReplyAfterItsSectionWent = (ex.sameReplyAfterItsSectionWent || 0) + 1; // its section had gone (no item shown with it, no act on it): "no second section" does not apply
@@ -389,19 +414,26 @@ async function runSession(i, browser) {
         ok(P1, c1, AC.same, !diffK.length && !confLost.length && JSON.stringify([before.merges, before.splits]) === JSON.stringify([aft.merges, aft.splits]), `${cls}: the same reply ${shaR.slice(0, 8)} again: decisions changed on ${JSON.stringify(diffK.slice(0, 4))}; confirmations changed on ${JSON.stringify(confLost)}; merges ${JSON.stringify(before.merges)} → ${JSON.stringify(aft.merges)}; splits ${JSON.stringify(before.splits)} → ${JSON.stringify(aft.splits)}`);
         const same = !diffK.length && JSON.stringify([before.conf, before.merges, before.splits]) === JSON.stringify([aft.conf, aft.merges, aft.splits]);
         ok(P1, c1, AC.sameNothing, same && nRep1 === nRep0 && sec1 === 1, `${cls}: the same reply ${shaR.slice(0, 8)} again: sections ${nRep0} → ${nRep1} (its own ${sec0} → ${sec1}); decisions changed on ${JSON.stringify(diffK.slice(0, 4))} ${diffK.slice(0, 2).map((k) => `${JSON.stringify(before.items[k]?.dec)} → ${JSON.stringify(aft.items[k]?.dec)}`).join('; ')}; confirmations, merges, splits ${JSON.stringify([before.conf, before.merges, before.splits]) === JSON.stringify([aft.conf, aft.merges, aft.splits]) ? 'kept' : `changed: ${JSON.stringify([before.conf, before.merges, before.splits]).replace(/[0-9a-f]{56}/g, '')} → ${JSON.stringify([aft.conf, aft.merges, aft.splits]).replace(/[0-9a-f]{56}/g, '')}`}; sections ${JSON.stringify(secs0)} → ${JSON.stringify(await secList())}`); }
-      else if (shaR && o.status === VALIDATED) { const inh = o.blocks.filter((z) => z.report === shaR && (z.confirmation || z.splitFrom)).map((z) => z.ref); ok(P1, c1, AC.diff, !inh.length, `${cls}: the new reply ${shaR.slice(0, 8)}'s blocks show ${JSON.stringify(inh)} at once`); }
+      else if (shaR && o.status === VALIDATED) { // a known thing is one thing in every reply, named by key (V-O1: "a thing by report and id, or by key"; SDD R-S39): its
+        // confirmation and its split are on the key, shown under whichever section shows it, and are not inherited
+        const knownIds = new Set(o.blocks.filter((z) => z.known).map((z) => z.id)); // a split of a known thing names it by key (`th:…`, a type's key), a reply's thing by id (`tN`), also when the known block itself is not shown, and a confirmation shown on such a split block is the known thing's (R-S38: an entry naming the original covers both; Task D, session 110)
+        const inh = o.blocks.filter((z) => z.report === shaR && !z.known && !(z.splitFrom && (knownIds.has(z.splitFrom) || !/^t\d+$/.test(z.splitFrom))) && (z.confirmation || z.splitFrom)).map((z) => z.ref); ok(P1, c1, AC.diff, !inh.length, `${cls}: the new reply ${shaR.slice(0, 8)}'s blocks show ${JSON.stringify(inh)} at once`); }
       await relClearedCheck(before, aft, `paste ${cls}`); }
     { const aft = stateOf(o); const lostConf = Object.entries(before.conf).filter(([k, v]) => v && k in aft.conf && aft.conf[k] !== v).map(([k]) => k);
       const lostM = before.merges.filter((x) => !aft.merges.includes(x)), lostS = before.splits.filter((x) => !aft.splits.includes(x));
       ok(P1, c1, 'a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)', !lostConf.length && !lostM.length && !lostS.length, `paste ${cls} (${o.status}): confirmations lost ${JSON.stringify(lostConf)}, merges lost ${JSON.stringify(lostM)}, splits lost ${JSON.stringify(lostS)}`);
       if (lostConf.length || lostM.length || lostS.length) { ex.thingActsLostOnPaste = (ex.thingActsLostOnPaste || 0) + 1; for (const k of lostConf) { M.lostConf.set(k, M.conf.get(k)); M.conf.delete(k); } before.conf = Object.fromEntries(Object.entries(before.conf).filter(([k]) => !lostConf.includes(k))); before.merges = aft.merges; before.splits = aft.splits; } }
     const validated = o.status === VALIDATED;
-    if (rep) ok(P1, c1, 'the page validates a reply exactly when the CLI does (reliance)', validated === (rep.status === 'validated'), `${cls}: page ${o.status}, CLI ${rep.status}`);
+    if (!cands && rep && validated !== (rep.status === 'validated')) { // which prompt did the page check it against? the CLI on every prompt of the session (diagnostic only)
+      const pageRep = await page.evaluate(() => [...document.querySelectorAll('[data-testid="reply"]')].map((e) => e.dataset.report).at(-1) || null);
+      const tried = []; for (const [j, pp] of allPrompts.entries()) { const ck2 = await sdd(['check', K, pp.path, PP], { netlog: NETLOG }); let r2 = null; try { r2 = JSON.parse(ck2.stdout.toString('utf8')); } catch { } tried.push(`#${j}(batch ${pp.batch + 1}/${pp.nb}${pp.path === pmt.path ? ', current' : ''}${pp.path === ckPrompt ? ', its own' : ''}): ${r2?.status ?? 'none'}${r2 && sha(ck2.stdout) === pageRep ? ' = the last section shown' : ''}`); }
+      rep.reliance = tried.join('; '); }
+    if (rep) ok(P1, c1, 'the page validates a reply exactly when the CLI does (reliance)', validated === (rep.status === 'validated'), `${cls}: page ${o.status}, CLI ${rep.status}${rep.reliance ? `; the CLI on each prompt built in the session: ${rep.reliance}` : ''}`);
     if (expect === 'rejected' && validated) fail(P1, c1, 'a reply carrying a decision is rejected (R-S10)', `${cls} validated`);
     sameState(before, stateOf(o), `paste ${cls}`);
     if (validated && rep && rep.status === 'validated') {
       const obj = cls === 'valid' ? JSON.parse(JSON.stringify(valid)) : answerOf(text);
-      if (obj && Array.isArray(obj.mappings)) { const rp = { obj, text, rep, repText, sha: sha(Buffer.from(repText)) }; M.replies.set(b, rp); if (pasteLog.length) pasteLog.at(-1).sha = rp.sha; for (const m of obj.mappings) M.latest.set(m.key, { rp, m }); }
+      if (obj && Array.isArray(obj.mappings)) { const rp = { obj, text, rep, repText, sha: sha(Buffer.from(repText)) }; M.replies.set(bEff, rp); if (pasteLog.length) pasteLog.at(-1).sha = rp.sha; for (const m of obj.mappings) M.latest.set(m.key, { rp, m }); }
     } else { M.rejectedSinceSave = true; }
     trace.push({ t: 'paste', b, cls, status: o.status });
   }
@@ -498,7 +530,10 @@ async function runSession(i, browser) {
     // merged into it: the id is judged up to the merges exported before the act (`viaMerge`)
     const sp = ref.startsWith('split:') ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
     if (k === 'confirm') return one(/^confirm$/, mustOf(ref), sp);
-    if (k === 'clearConfirm') return splitUndone(p, ref) ? one(/^clear ?split$/i, mustOf(ref), { clearing: true, ...sp }) : one(/^clear ?confirm(ation)?$/i, mustOf(ref), { clearing: true, ...sp });
+    // a confirmation is shown on the block of the thing that survives the merges (R-S38: an entry naming a thing merged into
+    // the survivor covers it), so the Clear decision pressed on t1's block may clear the Confirm assessed act that named
+    // t2, merged into t1 (Task D, session 37): the act cleared is judged by `clears`, and its thing up to the merges
+    if (k === 'clearConfirm') return splitUndone(p, ref) ? one(/^clear ?split$/i, mustOf(ref), { clearing: true, ...sp }) : one(/^clear ?confirm(ation)?$/i, ref.startsWith('split:') ? mustOf(ref) : [refParts(ref)[0]], { clearing: true, ...(ref.startsWith('split:') ? sp : { viaMerge: refParts(ref)[1] }), clearsKind: /^confirm$/ });
     if (k === 'relation') return one(/^relation$/, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') }); // choosing the value already chosen changes nothing
     if (k === 'nullEq') { const v = lastRec(p, 'nullEq'); return one(/null/i, [x.key, ...(v ? [v.v] : [])]); }
     if (k === 'merge') { const b = lastRec(p, 'block'), m = lastRec(p, 'mergePick'); return one(/^merge$/, [...(b ? refParts(b.ref) : []), ...(m ? [m.label] : [])].filter(Boolean)); }
@@ -550,6 +585,7 @@ async function runSession(i, browser) {
         if (e.viaMerge && !(a.thing && [...mergeClass(acts.slice(0, i), e.viaMerge, idsOfExport)].includes(a.thing.id))) miss.push(`${e.viaMerge} (or a thing merged with it)`);
         const extraKeys = e.exactKeys ? S.filter((z) => slotKeys.includes(z) && !e.exactKeys.includes(z)) : [];
         const relBad = 'relationIs' in e && 'relation' in a && (a.relation ?? null) !== e.relationIs;
+        if (e.clearsKind) { const c = Number.isInteger(a.clears) ? acts[a.clears] : null; if (!(c && e.clearsKind.test(kindOf(c)) && JSON.stringify(c.thing) === JSON.stringify(a.thing))) miss.push(`the act it clears (clears ${JSON.stringify(a.clears)}: ${JSON.stringify(c).slice(0, 160)}) is a confirm act on its thing`); }
         if (miss.length || extraKeys.length || relBad) { fail(P1, c1, e.clearing ? AC.clear : AC.target, `${what}: ${p.kind} at step ${p.step}: the exported act ${JSON.stringify(a).slice(0, 300)} ${miss.length ? `does not name ${JSON.stringify(miss)}` : ''}${extraKeys.length ? ` names keys not acted on ${JSON.stringify(extraKeys)}` : ''}${relBad ? ` has relation ${JSON.stringify(a.relation)}, chosen ${JSON.stringify(e.relationIs)}` : ''}`); return; }
         pass(P1, c1, e.clearing ? AC.clear : AC.target);
         if (p.extra.rp && /^decide$/.test(kindOf(a))) okOnce(p, 'x', AC.reply, a.report === p.extra.rp, `${what}: ${p.kind} at step ${p.step} on ${p.extra.key}: the act ${JSON.stringify(a).slice(0, 250)} names report ${JSON.stringify(a.report)}; the item was decided on the reply ${p.extra.rp}`);
@@ -703,7 +739,10 @@ async function runSession(i, browser) {
         const cs = M.confHist.filter((c) => c.by === t.confirmation.by);
         ok(P1, c1, 'a confirmation is the name and time of its Confirm assessed act', cs.some((c) => c.by === t.confirmation.by && Date.parse(t.confirmation.at) >= Math.floor(c.t0 / 1000) * 1000 && Date.parse(t.confirmation.at) <= c.t1), `${what}: ${t.key} confirmation ${JSON.stringify(t.confirmation)}, acts ${JSON.stringify(cs.map((c) => [c.by, new Date(c.t0).toISOString()]))}`);
       }
-      const accNames = new Set([...M.dec.values()].filter((d) => d.d === 'accept').map((d) => d.by));
+      // R-S43: a thing written with the act's acceptance takes the latest attribution that bears on it: the accepted mappings
+      // naming it, the merges it survives and the splits that made it or were applied to it, so a merge's or split's name
+      // is a name it may bear (Task D, sessions 105 and 200: a split by a name that made no Accept)
+      const accNames = new Set([...[...M.dec.values()].filter((d) => d.d === 'accept').map((d) => d.by), ...performed.slice(M.phaseStart || 0).filter((p) => p.kind === 'merge' || p.kind === 'split').map((p) => p.by)]);
       if (t.acceptance) ok(P1, c1, C, accNames.has(t.acceptance.by), `${what}: thing ${t.key} accepted by ${t.acceptance.by}, not a name of an Accept in the session ${JSON.stringify([...accNames])}`);
     }
   }
@@ -723,7 +762,7 @@ async function runSession(i, browser) {
       if (A) {
         // a new state: reload, open A as the previous SDD and the same schema; A's mappings are carried
         await load(); staticTexts = new Set([...staticTexts, ...(await observe(page)).texts.filter((t) => !t.q).map((t) => t.t)]);
-        Object.assign(M, { name: '', dec: new Map(), conf: new Map(), rel: new Map(), ne: new Map(), prompts: [], replies: new Map(), lastSave: null, actSinceSave: true, rejectedSinceSave: false, prev: JSON.parse(A), prevText: A, prevPath: (() => { const pp = f('previous.jsonld'); writeFileSync(pp, A); return pp; })(), recon: new Set(), cleared: new Set(), latest: new Map(), thingActs: 0, savedShas: M.savedShas, savedNames: M.savedNames });
+        Object.assign(M, { phaseStart: performed.length, name: '', dec: new Map(), conf: new Map(), rel: new Map(), ne: new Map(), prompts: [], replies: new Map(), lastSave: null, actSinceSave: true, rejectedSinceSave: false, prev: JSON.parse(A), prevText: A, prevPath: (() => { const pp = f('previous.jsonld'); writeFileSync(pp, A); return pp; })(), recon: new Set(), cleared: new Set(), latest: new Map(), thingActs: 0, savedShas: M.savedShas, savedNames: M.savedNames });
         await setFiles('input[aria-label="Open previous SDD"]', { name: 'previous.jsonld', mimeType: 'application/ld+json', buffer: Buffer.from(A) }); await settle();
         await setFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
         decTextsOk(o, 'carried opening');
@@ -884,7 +923,7 @@ function write(final) {
     properties: [P1.json(), P2.json(), P3.json()],
     acts: sum((s) => s.ex?.acts), pastes: sum((s) => s.ex?.pastes), saves: sum((s) => s.ex?.saves), refusalCodes: sum((s) => s.ex?.refusalCodes), observations: sum((s) => Object.fromEntries(Object.entries(s.ex || {}).filter(([, v]) => typeof v === 'number'))), unknownTexts: sum((s) => s.ex?.unknown), unknownHtml: Object.assign({}, ...sessions.map((s) => s.ex?.unknownHtml || {})), quotedMissing: sum((s) => s.ex?.quotedMissing),
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
-    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
+    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'againSupersededValidated'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
     sessions: sessions.map((s) => ({ seed: s.seed, ok: s.ok, crashed: s.crashed, error: s.error, slots: s.slots, batches: s.batches, carried: s.carriedSession, notes: s.ex?.notes, trace: (s.trace || []).slice(0, 60) })) }, null, 1) + '\n');
 }
 await cs6Messages();

@@ -1,0 +1,529 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "id": "t6"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:15Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "id": "t7"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:16Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Café 0",
+    "at:Café 0/Größe",
+    "at:Café 0/Name",
+    "ot:Hardware 1",
+    "at:Hardware 1/Active",
+    "at:Hardware 1/Start",
+    "at:Hardware 1/Name 2",
+    "at:Hardware 1/a~1b~0c",
+    "at:Hardware 1/Purchase Date",
+    "at:Hardware 1/Status",
+    "at:Hardware 1/Version",
+    "at:Hardware 1/Email",
+    "at:Hardware 1/Owner",
+    "at:Hardware 1/Start 2",
+    "at:Hardware 1/Cost~0Center",
+    "at:Hardware 1/Active 2",
+    "at:Hardware 1/Version 2",
+    "at:Hardware 1/Code",
+    "ot:Data \"Center\" 2",
+    "at:Data \"Center\" 2/IP Address"
+   ],
+   "reports": [
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6",
+    "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:17Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Hardware 1/a~1b~0c",
+   "text": "unknown , ? ,  —"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Hardware 1/Start",
+   "decision": "accept",
+   "clears": 2,
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:19Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+    "id": "t4"
+   },
+   "attributes": [
+    "at:Hardware 1/Active",
+    "at:Hardware 1/Name 2",
+    "at:Hardware 1/Version"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:23Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Data \"Center\" 2/IP Address",
+   "decision": "accept",
+   "clears": 2,
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Data \"Center\" 2",
+   "decision": "reject",
+   "report": "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6",
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:24Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Hardware 1/Purchase Date",
+   "decision": "accept",
+   "clears": 2,
+   "by": "Dana Reviewer",
+   "at": "2026-12-13T21:41:24Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+     "id": "t5"
+    },
+    {
+     "report": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+     "id": "t1"
+    }
+   ],
+   "by": "Alice",
+   "at": "2026-12-13T21:41:33Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 0/Größe",
+   "decision": "reject",
+   "report": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8",
+   "by": "Alice",
+   "at": "2026-12-13T21:41:34Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "confirm",
+   "step": 7,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:15.309Z",
+   "t1": "2026-12-13T21:41:15.477Z",
+   "extra": {
+    "conf": [
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t6"
+    ],
+    "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t6"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t6",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 8,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:16.046Z",
+   "t1": "2026-12-13T21:41:16.284Z",
+   "extra": {
+    "conf": [
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t7"
+    ],
+    "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t7"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t7",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 9,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:16.815Z",
+   "t1": "2026-12-13T21:41:16.952Z",
+   "extra": {
+    "key": "at:Hardware 1/Start 2",
+    "v": ""
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Hardware 1/Start 2",
+     "nth": 0,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 10,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:17.453Z",
+   "t1": "2026-12-13T21:41:17.842Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 11,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:18.450Z",
+   "t1": "2026-12-13T21:41:18.519Z",
+   "extra": {
+    "key": "at:Hardware 1/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "unknown , ? ,  —",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:Hardware 1/a~1b~0c",
+     "nth": 0,
+     "v": "unknown , ? ,  —"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 12,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:19.237Z",
+   "t1": "2026-12-13T21:41:19.407Z",
+   "extra": {
+    "key": "at:Hardware 1/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Start",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 14,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:22.100Z",
+   "t1": "2026-12-13T21:41:22.309Z",
+   "extra": {
+    "key": "at:Hardware 1/Cost~0Center",
+    "rp": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Cost~0Center",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 15,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:22.865Z",
+   "t1": "2026-12-13T21:41:23.469Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t1",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t2",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t3",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t4",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t5",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t6",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t7",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t8",
+     "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6|t1",
+     "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6|t2",
+     "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6|t3",
+     "c3d69c98992c85a1651ba0a6eb8704ec3a60da1959ddf183a28ea366682e266f|t1",
+     "c3d69c98992c85a1651ba0a6eb8704ec3a60da1959ddf183a28ea366682e266f|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t4",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      3,
+      0,
+      1
+     ],
+     "labels": [
+      "at:Hardware 1/Version",
+      "at:Hardware 1/Active",
+      "at:Hardware 1/Name 2"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 16,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:24.089Z",
+   "t1": "2026-12-13T21:41:24.311Z",
+   "extra": {
+    "ref": "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6|t1",
+    "items": [
+     "ot:Data \"Center\" 2"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Data \"Center\" 2/IP Address"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "8046b5922b6f2d19567df6592e2af6f2b1745ad1c0cfff31ebcb401c2bde0ae6|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 17,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-13T21:41:24.900Z",
+   "t1": "2026-12-13T21:41:25.150Z",
+   "extra": {
+    "key": "at:Hardware 1/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Purchase Date",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 24,
+   "by": "Alice",
+   "t0": "2026-12-13T21:41:32.899Z",
+   "t1": "2026-12-13T21:41:33.819Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t1",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t2",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t3",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t4",
+     "split:6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t4|",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t5",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t6",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t7",
+     "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t8"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t5",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 25,
+   "by": "Alice",
+   "t0": "2026-12-13T21:41:34.447Z",
+   "t1": "2026-12-13T21:41:34.672Z",
+   "extra": {
+    "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t2",
+    "items": [
+     "at:Café 0/Größe"
+    ],
+    "carried": [
+     "ot:Café 0",
+     "at:Café 0/Name",
+     "at:Hardware 1/a~1b~0c",
+     "at:Hardware 1/Email",
+     "at:Hardware 1/Start 2",
+     "at:Hardware 1/Cost~0Center",
+     "ot:Hardware 1",
+     "at:Hardware 1/Start",
+     "at:Hardware 1/Purchase Date",
+     "at:Hardware 1/Owner",
+     "at:Hardware 1/Active",
+     "at:Hardware 1/Name 2",
+     "at:Hardware 1/Version",
+     "ot:Data \"Center\" 2",
+     "at:Hardware 1/Status",
+     "at:Hardware 1/Active 2",
+     "at:Hardware 1/Version 2",
+     "at:Hardware 1/Code",
+     "at:Data \"Center\" 2/IP Address"
+    ],
+    "scopeC": [],
+    "throughMerge": true,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "6a4194c32ba26405d18716315fbd9858da000d879f10549d609e433e4f0914c8|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

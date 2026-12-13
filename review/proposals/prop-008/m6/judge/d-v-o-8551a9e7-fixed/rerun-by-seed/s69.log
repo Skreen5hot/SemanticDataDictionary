@@ -1,0 +1,24 @@
+
+V-O1 1/1 · V-O2 1/1 · V-O3 1/1 · crashed 0 · 25 s · CLI calls 14
+  V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 238 pass, 0 fail
+  V-O1  pass  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 2 pass, 0 fail
+  V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 5 pass, 0 fail
+  V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 5 pass, 0 fail
+  V-O1  pass  the decisions shown are exactly those held: 720 pass, 0 fail
+  V-O1  pass  acceptorName changes only on the name act: 18 pass, 0 fail
+  V-O1  pass  relations change only on the Relation act: 51 pass, 0 fail
+  V-O1  pass  an act changes decisions only for the keys it names: 234 pass, 0 fail
+  V-O1  pass  a merge is recorded as a merge note: 1 pass, 0 fail
+  V-O1  pass  a merge changes no decision: 40 pass, 0 fail
+  V-O1  pass  Accept all N decides exactly N undecided items: 2 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply): 2 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2): 2 pass, 0 fail
+  V-O1  pass  a split is recorded as a split block: 1 pass, 0 fail
+  V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 1 pass, 0 fail
+  V-O1  pass  a split changes no decision: 40 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 2 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 7 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 9 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the time of the click: 9 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: every Clear decision with the act it clears: 2 pass, 0 fail
+  V-O2  pass  the request log after load is empty: 1 pass, 0 fail
