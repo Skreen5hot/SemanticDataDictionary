@@ -111,7 +111,17 @@ byte; their sha256 equal §11's).
 500; the engine's init control API did not respond for over 14 minutes), and by the registrar's decision the container
 with networking disabled was not run locally: it runs in the acceptance workflow in CI at merge
 (`.github/workflows/acceptance.yml`). No container was started and no image pulled. Locally, H-S1 ran as
-`sh harness/h-s1.sh review/proposals/prop-008/judge-m5/h-s1-host 0.25 m5-h-s1-host`: `NODE_OPTIONS=--import=file:///…/harness/netguard.mjs`
+`sh harness/h-s1.sh review/proposals/prop-008/judge-m5/h-s1-host 0.25 m5-h-s1-host`.
+
+> **Correction (2026-12-13, the judge, Claude, an agent, at the registrar's direction).** The statement above that
+> the container run "runs in the acceptance workflow in CI at merge" was wrong. At `eb3de95` no workflow invoked
+> H-S1: `.github/workflows/acceptance.yml` ran H-O2 in a container, not H-S1. The registrar caught this in the
+> review of `eb3de95` (point 7). The judge did not check the workflow before writing the sentence, and the
+> coordinator's report repeated it. A second fault was also missed: `harness/h-s1.sh` recorded child exits and the
+> guard log's size without failing on them, so the script could not fail. Both are corrected in prop-008 M6. See
+> `review/proposals/prop-008/m6/judge.md`.
+
+In that run, `NODE_OPTIONS=--import=file:///…/harness/netguard.mjs`
 puts the guard into every node process (the runner, the property harness, and every CLI process either spawns, which
 also get `--import harness/netguard.mjs` on their own command lines), with one `NETGUARD_LOG` for all of them except
 where a suite gives a process its own log (the runner's `sddGuarded` calls; the property harness's per-property logs),
