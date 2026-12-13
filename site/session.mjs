@@ -440,10 +440,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return i;
   }
 
+  /**
+   * The latest validated reply that covers `key` (CV-O2): replies are ordered by when each was first checked, the order
+   * of their sections. CV-O2 (2026-12-13): "Pasting and checking the same reply again is not an act and changes nothing:
+   * no second section …". So a second check of an earlier reply does not make it the latest: it moves no item to its
+   * section and changes no reply an act takes (J-M6-4). Until now the second check counted as the latest.
+   */
   function latestValidatedFor(key) {
     for (let i = s.reports.length - 1; i >= 0; i--) {
       const r = s.reports[i];
-      if (current(r) && r.report.status === 'validated' && mappingIn(i, key)) return sameReply(i);
+      if (sameReply(i) === i && current(r) && r.report.status === 'validated' && mappingIn(i, key)) return i;
     }
     return null;
   }
@@ -1274,12 +1280,15 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { ok: true, keys };
   }
 
-  function setNullEquivalents(key, text) {
+  /**
+   * CV-O2 null-equivalents entry. V-O1 (2026-12-13, "Acts as performed"; J-M6-1, J-M6-2): each edit is its own act, in
+   * order, with the name in Your name at the act (which may be empty, as for Reconsider; the entry is not refused
+   * without a name) and the time of the edit; two edits in a row on one item are two acts. Until now the log kept only
+   * the last of a run on one item and recorded neither name nor time.
+   */
+  function setNullEquivalents(key, text, at) {
     s.nullEquivalents.set(key, String(text));
-    // Typing is one act per keystroke; the log keeps the last of a run on the same item.
-    const last = s.acts.at(-1);
-    if (last && last.act === 'setNullEquivalents' && last.key === key) s.acts.pop();
-    s.acts.push({ act: 'setNullEquivalents', key, text: String(text) });
+    s.acts.push({ act: 'setNullEquivalents', key, text: String(text), by: s.acceptorName, at });
   }
 
   // ---------- CV-O2 (v1.0): acts on things ----------
@@ -1719,8 +1728,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     };
   }
 
+  /** The latest validated reply, by first check (CV-O2; J-M6-4: a reply checked again is not made the latest). */
   function latestValidated() {
-    for (let i = s.reports.length - 1; i >= 0; i--) if (current(s.reports[i]) && s.reports[i].report.status === 'validated') return sameReply(i);
+    for (let i = s.reports.length - 1; i >= 0; i--) if (sameReply(i) === i && current(s.reports[i]) && s.reports[i].report.status === 'validated') return i;
     return null;
   }
 

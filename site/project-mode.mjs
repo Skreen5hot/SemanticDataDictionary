@@ -283,9 +283,10 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       /** Applies an act to the operator session and records it. Returns the session method's result. */
       act(method, ...args) {
         const result = op[method](...args);
-        // Typing a name or null-equivalents is one act per keystroke; only the last of a run is kept (same result).
+        // Typing a name is recorded as the last of a run (the name each later act bears is unchanged). V-O1 (2026-12-13;
+        // J-M6-2): a null-equivalents edit is an act of its own, kept in order with its time, never folded into the next.
         const last = doc.acts.at(-1);
-        if (last && last[0] === method && (method === 'setName' || (method === 'setNullEquivalents' && last[1] === args[0]))) doc.acts.pop();
+        if (last && last[0] === method && method === 'setName') doc.acts.pop();
         doc.acts.push([method, ...args]);
         return result;
       },

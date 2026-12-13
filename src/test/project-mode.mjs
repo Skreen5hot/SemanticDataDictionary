@@ -1147,6 +1147,41 @@ await test('W-PRJ-Δ12: W-PRO8-Δ1\'s acts in a project -> minimal/sdd-thing-ice
     expect(material && material.format === 'sdd-relay-material/3' && confirm.length === 1 && confirm[0].by === 'Aaron Damiano' && confirm[0].at === AT, `export ${JSON.stringify(confirm)}`));
 });
 
+// J-M6-1, J-M6-2 (V-O1, "Acts as performed"; the judge's M6 findings on 16090c6): in a project, each null-equivalents
+// edit is an act of the work file (sdd-work/4) with the time of the edit, two edits in a row on one item included; the
+// export gives each with the name in Your name and that time; a resumed session replays them to the same acts.
+await test('J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row on one item are two acts of the work file, each with its time; the export holds each with its name and time; the resumed session the same', async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  relay(s);
+  const CC = KEYS[2], T1 = '2026-12-13T10:00:01Z', T2 = '2026-12-13T10:00:02Z', T3 = '2026-12-13T10:00:03Z';
+  s.act('setNullEquivalents', CC, 'N/A', T1);
+  s.act('setNullEquivalents', CC, ' N/A , -, ', T2);
+  s.act('setName', 'Dana');
+  s.act('setNullEquivalents', KEYS[1], 'none', T3);
+  await s.save();
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  const ne = work.acts.filter((a) => a[0] === 'setNullEquivalents');
+  const want = [
+    { act: 'setNullEquivalents', key: CC, text: 'N/A', by: 'Aaron Damiano', at: T1 },
+    { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: 'Aaron Damiano', at: T2 },
+    { act: 'setNullEquivalents', key: KEYS[1], text: 'none', by: 'Dana', at: T3 },
+  ];
+  const exported = p.relayMaterial(s).acts.filter((a) => a.act === 'setNullEquivalents');
+  const p2 = await pm(backend);
+  const { sessions } = await p2.listSessions();
+  const r = await p2.resumeSession(sessions[0].files[0]);
+  const resumed = r.op.reviewDetails().acts.filter((a) => a.act === 'setNullEquivalents');
+  const v = JSON.parse(Buffer.from(sddOf(r)).toString());
+  return all(
+    expect(work.format === 'sdd-work/4' && eq(ne, [['setNullEquivalents', CC, 'N/A', T1], ['setNullEquivalents', CC, ' N/A , -, ', T2], ['setNullEquivalents', KEYS[1], 'none', T3]]), `work ${JSON.stringify(ne)}`),
+    expect(eq(exported, want), `export ${JSON.stringify(exported)}`),
+    expect(eq(resumed, want), `resumed ${JSON.stringify(resumed)}`),
+    expect(eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['-', 'N/A']) && eq(v.mappings.find((m) => m.key === KEYS[1]).nullEquivalents, ['none']), 'the SDD\'s nullEquivalents'));
+});
+
 let fails = 0;
 for (const { name, ok, why } of results) {
   if (!ok) fails++;

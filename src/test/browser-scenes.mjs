@@ -912,6 +912,54 @@ try {
       JSON.stringify({ st, out, rs }));
   }
 
+  // ---------- The judge's M6 findings on 16090c6 (V-O1, CV-O2): the builder's own scenes ----------
+  // J-M6-1, J-M6-2: each null-equivalents edit is its own act, with the name in Your name and the time of the edit.
+  await fresh('J-M6-1 / J-M6-2');
+  {
+    await relayMinimal('minimal/proposal-pasted.txt');
+    await typeName('Aaron Damiano');
+    await acceptAll3();
+    const ne = (k, v) => timed(`setVal(item(${JSON.stringify(k)}).querySelector('input[aria-label="Null-equivalents"]'), ${JSON.stringify(v)})`);
+    const w1 = await ne(CCK, 'N/A');
+    await nextSecond();
+    const w2 = await ne(CCK, ' N/A , -, ');
+    await typeName('');
+    const w3 = await ne(NAMEK, 'none');
+    const material = await exportOf(`click('Export review details');`);
+    const acts = (material.acts || []).filter((a) => a.act === 'setNullEquivalents');
+    await typeName('Aaron Damiano');
+    const out = await save();
+    const v = out.text ? JSON.parse(out.text) : null;
+    check('J-M6-1 / J-M6-2 two Null-equivalents edits on Cost Center, then one on Name with Your name empty -> Export review details holds three acts in order, each with its key, text, the name in Your name (empty for the third) and the time of its edit; Save SDD -> Cost Center ["-", "N/A"]',
+      acts.length === 3 && JSON.stringify(acts.map((a) => [a.key, a.text, a.by])) === JSON.stringify([[CCK, 'N/A', 'Aaron Damiano'], [CCK, ' N/A , -, ', 'Aaron Damiano'], [NAMEK, 'none', '']]) &&
+      within(acts[0].at, w1) && within(acts[1].at, w2) && within(acts[2].at, w3) && acts[0].at < acts[1].at &&
+      !out.refused && v && JSON.stringify(v.mappings.find((m) => m.key === CCK).nullEquivalents) === JSON.stringify(['-', 'N/A']),
+      JSON.stringify({ acts: material.acts || material, w1, w2, w3, refused: out.refused }));
+  }
+
+  // J-M6-4: checking an earlier reply again changes no section and no reply an Accept takes (CV-O2).
+  await fresh('J-M6-4');
+  {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName('Dana');
+    await acceptIn(CCK);
+    await pasteText(PROP_B);
+    const SECTIONS = `return $$('[data-testid="reply"]').map((r) => [r.dataset.report, Boolean(r.querySelector('[data-testid="kept-for-acts"]')), $$('[data-testid="item"]', r).map((i) => i.dataset.key)]);`;
+    const before = await ev(`${HELPERS} ${SECTIONS}`);
+    const status = await pasteText(PROP_A);
+    const after = await ev(`${HELPERS} ${SECTIONS}`);
+    await typeName('Aaron Damiano');
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(ORGK)})); click('Accept', item(${JSON.stringify(NAMEK)}));`);
+    const material = await exportOf(`click('Export review details');`);
+    const decides = (material.acts || []).filter((a) => a.act === 'decide');
+    const reportB = before.length === 2 ? before[1][0] : null;
+    check('J-M6-4 reply A (Dana accepts Cost Center), reply B, then A checked again -> the same two sections with the same items (Organization and Name stay under B); no act for the check; Accept Organization and Name take B',
+      status.startsWith('Validated:') && before.length === 2 && JSON.stringify(after) === JSON.stringify(before) &&
+      JSON.stringify(before.map((x) => x[2].sort())) === JSON.stringify([[CCK], [NAMEK, ORGK].sort()]) &&
+      JSON.stringify(decides.map((a) => [a.key, a.report === reportB])) === JSON.stringify([[CCK, false], [ORGK, true], [NAMEK, true]]),
+      JSON.stringify({ status, before, after, decides }));
+  }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).

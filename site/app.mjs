@@ -243,7 +243,7 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false 
     it.canClear ? h('button', { type: 'button', onclick: () => itemAct('clearDecision', it.key) }, 'Clear decision') : null,
     it.canDecide && it.kind === 'attribute' ? h('label', { class: 'ne' }, 'Null-equivalents ',
       h('input', { type: 'text', 'aria-label': 'Null-equivalents', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. N/A, -',
-        value: it.nullEquivalentsText, oninput: (e) => doAct('setNullEquivalents', it.key, e.target.value) })) : null,
+        value: it.nullEquivalentsText, oninput: (e) => doAct('setNullEquivalents', it.key, e.target.value, actTime(new Date())) })) : null,
   ].filter(Boolean);
   return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
     'data-reconsidered': it.reconsidered ? true : null, tabindex: marks ? '-1' : null },
