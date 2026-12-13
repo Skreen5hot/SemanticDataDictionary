@@ -2,11 +2,15 @@
 // the DevTools protocol, with no dependency, as a browser without folder access (the single-file page, CV-O4). It
 // performs W-PRO8-N, Δ1 to Δ4, Δ9, W-PRO6-Δ3 and W-PRO2-Δ4 through the page's controls and checks harness/UI-CONTRACT.md's
 // v1.0 locators and the downloaded SDDs against the witnesses (at masked).
+// The judge's M4 findings: J-M4-2 (a paste never removes or hides an act on a thing) on the single-file page; J-M4-1
+// (Rerun from current SDD over a version-3 SDD) in project mode, the page served from http://127.0.0.1 with a folder
+// in the origin's private file system standing in for the folder picker, loaded from src/test/fixtures/v200-build-project.json.
 // Usage: node src/test/browser-scenes.mjs [chrome.exe]   (from the repository root; CHROME may name the browser)
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
+import http from 'node:http';
 import { spawn } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -91,12 +95,14 @@ const mask = (t) => t.replace(/"at": "[0-9TZ:-]+"/g, '"at": "MASK"');
 const PAGE = 'file:///' + path.join(ROOT, 'dist', 'index.html').split(path.sep).join('/');
 /** The downloads each successful save made, by step: the run checks at the end that there are no others. */
 const saves = [];
-async function fresh(step) {
+/** The http server of the J-M4-1 scene (project mode needs a secure context with a folder). */
+let server = null;
+async function fresh(step, url = PAGE, ready = "Boolean(btn('Build prompt')) && Boolean(btn('Save SDD'))") {
   await downloadsSettled();
   stepName = step;
   await ev('window.__leaving = true;').catch(() => {});
-  await cdp('Page.navigate', { url: PAGE });
-  await waitFor("return !window.__leaving && document.readyState === 'complete' && Boolean(btn('Build prompt')) && Boolean(btn('Save SDD'));", 'the page to load');
+  await cdp('Page.navigate', { url });
+  await waitFor(`return !window.__leaving && document.readyState === 'complete' && ${ready};`, 'the page to load');
 }
 /**
  * Save SDD: waits for the page's own answer (its message naming the download, or the refusal notice), then for the
@@ -287,6 +293,161 @@ try {
   await relayMinimal('minimal/proposal-unreferenced.txt');
   const u = await ev(`${HELPERS} return { heading: txt(document.querySelector('[data-testid="things-heading"]')), unsaved: $$('[data-testid="thing-unsaved"]').map((x) => x.closest('[data-testid="thing"]').dataset.thing), t3class: txt(thing('t3').querySelector('[data-testid="thing-class"]')), t3rows: $$('[data-testid="problem-row"]', thing('t3')).length };`);
   check('W-PRO8-Δ9 Things (3); thing-unsaved on t3 only; t3 class; one row', u.heading === 'Things (3)' && JSON.stringify(u.unsaved) === JSON.stringify(['t3']) && u.t3class === 'bfo:BFO_0000040 (material entity)' && u.t3rows === 1, JSON.stringify(u));
+
+  // ---------- J-M4-2 (V-O1 v1.0, RV-O2, CV-O2, CV-O3): a paste never removes or hides an act on a thing ----------
+  // Pasting the same reply again (the same bytes, for the same prompt) gives the same CheckReport, and SDD R-S39 names a
+  // reply's thing by its report's sha256 and its id: the same things, and every act held on them stays shown and saved.
+  // Each scene ends with Accept all and Save SDD, and the SDD is compared with the one the same acts give without the
+  // second paste (a witness where one exists).
+  const paste = (file) => ev(`${HELPERS} setVal(document.querySelector('textarea[aria-label="Paste reply"]'), ${JSON.stringify(fs.readFileSync(W(file), 'utf8'))}); click('Check reply');`);
+  const bulkAccept = () => ev(`${HELPERS} const b = $$('button').find((x) => /^Accept all \\d+ validated$/.test(x.textContent.trim())); if (!b) return null;
+    const label = b.textContent.trim(); b.click(); click('Confirm', $$('[role="dialog"]').find((x) => btn('Confirm', x))); return label;`);
+  const SECTIONS = `$$('[data-testid="things"]').map((x) => x.dataset.report)`;
+  const ONE_PER_KEY = `(() => { const n = {}; for (const it of $$('[data-testid="item"]')) n[it.dataset.key] = (n[it.dataset.key] || 0) + 1; return Object.values(n).every((c) => c === 1); })()`;
+  const thingsOf = (sddText) => JSON.parse(sddText).things;
+
+  // Split… on t1 (proposal-pasted: t1 is about Name and Cost Center), then the same reply again.
+  const SPLIT_T1 = `click('Split…', thing('t1')); const d = document.querySelector('[data-testid="dialog-split"]');
+    $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === 'at:Organization/Name').click(); click('Split', d);`;
+  const SPLIT_STATE = `const b = document.querySelector('[data-testid="thing"][data-split-from="t1"]');
+    return { sections: ${SECTIONS}, from: txt(b && b.querySelector('[data-testid="split-from"]')), items: b ? $$('[data-testid="item"]', b).map((x) => x.dataset.key) : null,
+      clear: Boolean(b && btn('Clear decision', b)), onePerKey: ${ONE_PER_KEY} };`;
+  await fresh('J-M4-2 split, control');
+  await relayMinimal('minimal/proposal-pasted.txt');
+  await typeName('Aaron Damiano');
+  await ev(`${HELPERS} ${SPLIT_T1}`);
+  await bulkAccept();
+  const splitControl = await save();
+  await fresh('J-M4-2 split');
+  await relayMinimal('minimal/proposal-pasted.txt');
+  await typeName('Aaron Damiano');
+  await ev(`${HELPERS} ${SPLIT_T1}`);
+  const sp0 = await ev(`${HELPERS} ${SPLIT_STATE}`);
+  await paste('minimal/proposal-pasted.txt');
+  const sp1 = await ev(`${HELPERS} ${SPLIT_STATE}`);
+  check('J-M4-2 split: after the same reply again, one things section; Split from t1 still holds Name, with Clear decision', sp0.from === 'Split from t1' && JSON.stringify(sp1) === JSON.stringify(sp0) && sp1.sections.length === 1 && JSON.stringify(sp1.items) === JSON.stringify(['at:Organization/Name']) && sp1.clear && sp1.onePerKey, JSON.stringify([sp0, sp1]));
+  const spBulk = await bulkAccept();
+  const spSave = await save();
+  const spThing = spSave.text ? thingsOf(spSave.text).find((t) => t.splitFrom !== null) : null;
+  check('J-M4-2 split: Accept all 3; Save SDD downloads the SDD the split gives without the second paste (at masked), Name split from ot:Organization', spBulk === 'Accept all 3 validated' && !spSave.refused && splitControl.text && spSave.text && mask(spSave.text) === mask(splitControl.text) && spThing && spThing.splitFrom === 'ot:Organization' && JSON.stringify(spThing.evidence) === JSON.stringify(['at:Organization/Name']), JSON.stringify({ spBulk, refused: spSave.refused, control: Boolean(splitControl.text), spThing }));
+
+  // Merge t2 with t1 (proposal-things), then the same reply again: W-PRO8-Δ2's SDD.
+  const MERGE_STATE = `const note = document.querySelector('[data-testid="merge-note"]');
+    return { sections: ${SECTIONS}, note: txt(note), inThings: Boolean(note && note.closest('[data-testid="things"]')), clear: Boolean(note && btn('Clear decision', note)),
+      ccUnderT1: Boolean(thing('t1') && thing('t1').contains(item('at:Organization/Cost Center'))), t2: Boolean(thing('t2')), onePerKey: ${ONE_PER_KEY} };`;
+  await fresh('J-M4-2 merge');
+  await relayMinimal('minimal/proposal-things.txt');
+  await typeName('Aaron Damiano');
+  await ev(`${HELPERS} click('Merge with…', thing('t2')); const d = document.querySelector('[data-testid="dialog-merge"]'); $$('input[type="radio"]', d)[0].click(); click('Merge', d);`);
+  const mg0 = await ev(`${HELPERS} ${MERGE_STATE}`);
+  await paste('minimal/proposal-things.txt');
+  const mg1 = await ev(`${HELPERS} ${MERGE_STATE}`);
+  check('J-M4-2 merge: after the same reply again, one things section; the merge note still in things, with Clear decision; Cost Center under t1; no t2 block', mg0.note && mg0.note.startsWith('t2 and t1 will be saved as ot:Organization.') && JSON.stringify(mg1) === JSON.stringify(mg0) && mg1.sections.length === 1 && mg1.inThings && mg1.clear && mg1.ccUnderT1 && !mg1.t2 && mg1.onePerKey, JSON.stringify([mg0, mg1]));
+  const mgBulk = await bulkAccept();
+  const mgSave = await save();
+  check('J-M4-2 merge: Accept all 3; Save SDD downloads minimal/sdd-merged-new.jsonld except at', mgBulk === 'Accept all 3 validated' && !mgSave.refused && mgSave.text && mask(mgSave.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')), JSON.stringify({ mgBulk, refused: mgSave.refused, text: mgSave.text ? 'differs' : mgSave.why }));
+
+  // Confirm assessed on t2 (proposal-thing-ice), then the same reply again: W-PRO8-Δ1's SDD.
+  const CONF_STATE = `const t2 = thing('t2'); const c = t2 && t2.querySelector('[data-testid="confirmation"]');
+    return { sections: ${SECTIONS}, conf: txt(c), clear: Boolean(c && btn('Clear decision', c)), confirmButton: Boolean(t2 && btn('Confirm assessed', t2)), onePerKey: ${ONE_PER_KEY} };`;
+  const CONF_TEXT = 'Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual.';
+  await fresh('J-M4-2 confirm');
+  await relayMinimal('minimal/proposal-thing-ice.txt');
+  await typeName('Aaron Damiano');
+  await ev(`${HELPERS} click('Confirm assessed', thing('t2'));`);
+  const cf0 = await ev(`${HELPERS} ${CONF_STATE}`);
+  await paste('minimal/proposal-thing-ice.txt');
+  const cf1 = await ev(`${HELPERS} ${CONF_STATE}`);
+  check('J-M4-2 confirm: after the same reply again, one things section; t2 still shows the confirmation with Clear decision, and no Confirm assessed', cf0.conf && cf0.conf.startsWith(CONF_TEXT) && JSON.stringify(cf1) === JSON.stringify(cf0) && cf1.sections.length === 1 && cf1.clear && !cf1.confirmButton && cf1.onePerKey, JSON.stringify([cf0, cf1]));
+  const cfBulk = await bulkAccept();
+  const cfSave = await save();
+  check('J-M4-2 confirm: Accept all 3; Save SDD downloads minimal/sdd-thing-ice.jsonld except at (no E-ACC-UNCONFIRMED)', cfBulk === 'Accept all 3 validated' && !cfSave.refused && cfSave.text && mask(cfSave.text) === mask(fs.readFileSync(W('minimal/sdd-thing-ice.jsonld'), 'utf8')), JSON.stringify({ cfBulk, refused: cfSave.refused, text: cfSave.text ? 'differs' : cfSave.why }));
+
+  // Confirm assessed, a rejected paste, then the valid reply again: the confirmation is shown throughout and saved.
+  await fresh('J-M4-2 rejected then valid');
+  await relayMinimal('minimal/proposal-thing-ice.txt');
+  await typeName('Aaron Damiano');
+  await ev(`${HELPERS} click('Confirm assessed', thing('t2'));`);
+  await paste('minimal/bad-proposal.txt');
+  const rv1 = await ev(`${HELPERS} const s = txt(document.querySelector('[data-testid="status"]')); return { status: s, ...(() => { ${CONF_STATE} })() };`);
+  await paste('minimal/proposal-thing-ice.txt');
+  const rv2 = await ev(`${HELPERS} const s = txt(document.querySelector('[data-testid="status"]')); return { status: s, ...(() => { ${CONF_STATE} })() };`);
+  check('J-M4-2 rejected then valid: the confirmation is shown while the rejected reply is, and after the valid reply again (one things section)', rv1.status && rv1.status.startsWith('Rejected: ') && rv1.conf && rv1.conf.startsWith(CONF_TEXT) && rv2.status && rv2.status.startsWith('Validated: ') && rv2.conf && rv2.conf.startsWith(CONF_TEXT) && rv2.sections.length === 1 && rv2.clear && rv2.onePerKey, JSON.stringify([rv1, rv2]));
+  const rvBulk = await bulkAccept();
+  const rvSave = await save();
+  check('J-M4-2 rejected then valid: Accept all 3; Save SDD downloads minimal/sdd-thing-ice.jsonld except at', rvBulk === 'Accept all 3 validated' && !rvSave.refused && rvSave.text && mask(rvSave.text) === mask(fs.readFileSync(W('minimal/sdd-thing-ice.jsonld'), 'utf8')), JSON.stringify({ rvBulk, refused: rvSave.refused, text: rvSave.text ? 'differs' : rvSave.why }));
+
+  // A different reply: the earlier reply's things stay shown with the act held on them (reading: acts are held on
+  // SDD R-S39's thing references, which are per reply); the new reply's t2 is another thing, not information content,
+  // so the save is W-PRO8-N's SDD and the earlier confirmation names no thing written (R-S38: no effect).
+  await fresh('J-M4-2 a different reply');
+  await relayMinimal('minimal/proposal-thing-ice.txt');
+  await typeName('Aaron Damiano');
+  await ev(`${HELPERS} click('Confirm assessed', thing('t2'));`);
+  const first = await ev(`${HELPERS} return ${SECTIONS};`);
+  await paste('minimal/proposal-things.txt');
+  const dr = await ev(`${HELPERS} const secs = $$('[data-testid="things"]');
+    const blk = (s, id) => s && s.querySelector('[data-testid="thing"][data-thing="' + id + '"]');
+    const old = secs.find((x) => x.dataset.report === ${JSON.stringify(first[0])}); const now = secs.find((x) => x.dataset.report !== ${JSON.stringify(first[0])});
+    const c = blk(old, 't2') && blk(old, 't2').querySelector('[data-testid="confirmation"]');
+    return { sections: secs.map((x) => x.dataset.report), conf: txt(c), clear: Boolean(c && btn('Clear decision', c)),
+      newItems: now ? $$('[data-testid="item"]', now.closest('.reply-group') || now).map((x) => x.dataset.key) : null,
+      newConf: Boolean(now && now.querySelector('[data-testid="confirmation"]')), onePerKey: ${ONE_PER_KEY} };`);
+  check('J-M4-2 a different reply: the earlier reply\'s things section stays, t2 with its confirmation and Clear decision; the new reply\'s section holds the 3 items', first.length === 1 && dr.sections.length === 2 && dr.sections[0] === first[0] && dr.conf && dr.conf.startsWith(CONF_TEXT) && dr.clear && dr.newItems && dr.newItems.length === 3 && !dr.newConf && dr.onePerKey, JSON.stringify([first, dr]));
+  const drBulk = await bulkAccept();
+  // W-PRO8-N's relation, so that the SDD is that witness.
+  await ev(`${HELPERS} const s = item('at:Organization/Cost Center').querySelector('select[aria-label="Relation"]'); s.value = 'bfo:BFO_0000178'; s.dispatchEvent(new Event('change', { bubbles: true }));`);
+  const drSave = await save();
+  check('J-M4-2 a different reply: Accept all 3, Relation bfo:BFO_0000178 on Cost Center; Save SDD downloads minimal/sdd-things.jsonld except at', drBulk === 'Accept all 3 validated' && !drSave.refused && drSave.text && mask(drSave.text) === mask(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8')), JSON.stringify({ drBulk, refused: drSave.refused, text: drSave.text ? 'differs' : drSave.why }));
+
+  // A relation chosen on an attribute that is then rejected keeps its choice when the same reply is pasted again.
+  await fresh('J-M4-2 relation on a rejected item');
+  await relayMinimal('minimal/proposal-things.txt');
+  await typeName('Aaron Damiano');
+  const REL_STATE = `const it = item('at:Organization/Cost Center'); const sel = it.querySelector('select[aria-label="Relation"]');
+    return { sections: ${SECTIONS}, value: sel && sel.value, cleared: Boolean(it.querySelector('[data-testid="relation-cleared"]')), decision: txt(it.querySelector('[data-testid="decision"]')) };`;
+  await ev(`${HELPERS} const s = item('at:Organization/Cost Center').querySelector('select[aria-label="Relation"]'); s.value = 'bfo:BFO_0000178'; s.dispatchEvent(new Event('change', { bubbles: true })); click('Reject', item('at:Organization/Cost Center'));`);
+  const rl0 = await ev(`${HELPERS} ${REL_STATE}`);
+  await paste('minimal/proposal-things.txt');
+  const rl1 = await ev(`${HELPERS} ${REL_STATE}`);
+  check('J-M4-2 relation on a rejected item: after the same reply again, the chooser still shows bfo:BFO_0000178, nothing cleared', rl0.value === 'bfo:BFO_0000178' && rl0.decision === 'Rejected by Aaron Damiano' && JSON.stringify(rl1) === JSON.stringify(rl0) && !rl1.cleared, JSON.stringify([rl0, rl1]));
+
+  // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
+  // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
+  // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
+  const V200 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'test', 'fixtures', 'v200-build-project.json'), 'utf8'));
+  const MINIMAL = 'source/schema-20261212T090002Z-3239b1f0.json';
+  server = http.createServer((req, res) => {
+    if (req.url === '/index.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'dist', 'index.html'))); } else { res.writeHead(404); res.end(); }
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: "if (location.protocol === 'http:') window.showDirectoryPicker = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('v200-build-project');" });
+  await fresh('J-M4-1', `http://127.0.0.1:${server.address().port}/index.html`, "Boolean(btn('Open project folder'))");
+  await ev(`const files = ${JSON.stringify(V200.files)};
+    const root = await navigator.storage.getDirectory();
+    try { await root.removeEntry('v200-build-project', { recursive: true }); } catch { /* none yet */ }
+    const top = await root.getDirectoryHandle('v200-build-project', { create: true });
+    for (const [p, b64] of Object.entries(files)) {
+      const parts = p.split('/'); let d = top;
+      for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true });
+      const w = await (await d.getFileHandle(parts.at(-1), { create: true })).createWritable();
+      await w.write(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))); await w.close();
+    }`);
+  await ev(`${HELPERS} click('Open project folder');`);
+  await waitFor(`return document.querySelector('[data-testid="schema"][data-key=${JSON.stringify(MINIMAL)}]');`, 'the minimal schema row');
+  const cur = await ev(`${HELPERS} const b = $$('[data-testid="badge"]').find((x) => txt(x) === 'current'); return b ? b.closest('[data-testid="sdd"]').dataset.key : null;`);
+  await ev(`${HELPERS} document.querySelector('[data-testid="schema"][data-key=${JSON.stringify(MINIMAL)}]').click();`);
+  await waitFor("const b = btn('Rerun from current SDD'); return txt(document.querySelector('[data-testid=\"pane-title\"]'))?.startsWith('Schema · ') && b && !b.disabled;", 'the schema pane with Rerun from current SDD');
+  await ev(`${HELPERS} click('Rerun from current SDD');`);
+  await waitFor("return document.querySelector('[data-testid=\"earlier-release-sdd\"]');", 'the draft with the earlier-release text');
+  const j1 = await ev(`${HELPERS} return { title: txt(document.querySelector('[data-testid="pane-title"]')), message: txt(document.querySelector('[data-testid="message"]')),
+    earlier: txt(document.querySelector('[data-testid="earlier-release-sdd"]')), previous: Boolean(document.querySelector('[data-testid="previous"]')),
+    decided: txt(document.querySelector('[data-testid="decided"]')), carried: $$('[data-testid="decision"]').some((d) => txt(d)) };`);
+  const curVersion = cur && V200.files[cur] ? JSON.parse(Buffer.from(V200.files[cur], 'base64').toString('utf8')).sddVersion : null;
+  check('J-M4-1 the current SDD is the fixture\'s, version 3', cur === V200.current && curVersion === 3, JSON.stringify([cur, curVersion]));
+  check('J-M4-1 Rerun from current SDD over a version-3 SDD: a draft with the earlier-release text, no previous SDD, nothing decided; the message is New SDD from this\'s, never the carried text',
+    j1.title && j1.title.startsWith('Draft · ') && j1.earlier === 'This SDD was saved by an earlier release (sddVersion 3). A new SDD from it reopens every item: no acceptance in it is carried, and every item must be decided again.'
+      && !j1.previous && !j1.carried && /^0 of [0-9]+ decided$/.test(j1.decided || '') && j1.message === 'New SDD started.' && !/Every mapping is carried/.test(j1.message), JSON.stringify(j1));
   // Every download of the run is one that a successful Save SDD made and waited for: no other, none late.
   await downloadsSettled();
   check('downloads: exactly one per successful Save SDD, and no other', downloads.length === saves.length && downloads.every((d) => saves.includes(d.guid) && d.state === 'completed'), JSON.stringify(downloads));
@@ -294,6 +455,7 @@ try {
   check('driver', false, e.stack || String(e));
 } finally {
   try { ws && ws.close(); } catch { /* closed */ }
+  if (server) server.close();
   chrome.kill();
 }
 let fails = 0;
