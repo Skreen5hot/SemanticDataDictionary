@@ -1,0 +1,48 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": null,
+  "batch": "1/1",
+  "round": 2,
+  "promptSha256": "7687d11676221e44ffaa25c1ea908a52c6e818aa27c7a099585b250dfb4032d3",
+  "proposalSha256": "798bd33a2adfa218d56310e5ef9ef14112819743eb0238397bd8b91e3dd974cc",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "rejected",
+  "errors": [
+    {
+      "code": "E-CHK-RANGE",
+      "key": "at:Hardware/Owner",
+      "field": "relation",
+      "value": "cco:ont00001810",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001810 does not admit the referent classes it connects (domain/range)."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "W-CHK-GENERIC",
+      "key": "t3",
+      "field": "class",
+      "value": "bfo:BFO_0000029",
+      "rule": "R-S5",
+      "message": "class bfo:BFO_0000029 (site) is a top-level class; check it is specific enough."
+    },
+    {
+      "code": "W-CHK-GENERIC",
+      "key": "t9",
+      "field": "class",
+      "value": "cco:ont00000958",
+      "rule": "R-S5",
+      "message": "class cco:ont00000958 (Information Content Entity) is a top-level class; check it is specific enough."
+    },
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t9",
+      "field": "class",
+      "value": "cco:ont00000958",
+      "rule": "R-S38",
+      "message": "class cco:ont00000958 (Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    }
+  ]
+}
