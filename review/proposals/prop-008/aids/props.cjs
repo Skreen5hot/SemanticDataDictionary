@@ -360,7 +360,183 @@ function g4Sides(seed, prompt) {
   return { reply, decisions, cs4Error, expected, category: failing.length ? failing[0].category : failing.agentOnly ? 'agent only: written' : 'pass: written' };
 }
 
-module.exports = { oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, g4Sides, sides, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
+// ---------- (2026-12-13, on the registrar's review of eb3de95) G4 as amended: R-S43, F1, F2, F3, F5 ----------
+// Judged here apart from gen.cjs, from R-S18, R-S35, R-S39, R-S40 and R-S43 as revised.
+//
+// g4Attribute(r, d, reportShas, opts)  R-S43: gives 0-100 % of d's decisions entries, merges and splits their own
+//                             attribution (by and at drawn apart from the act's and from one another, ties included; an
+//                             entry's report one of the supplied reports, all of which cover every key of the batch),
+//                             and with probability opts.malformed one malformed attribution. Returns { d, fault }, fault
+//                             attributionFault's expected detail (or null).
+// attributionFault(d, shas)   R-S43's first fault: decisions, then merges, then splits, each in order; per entry in the
+//                             order R-S43 lists; null when none (R-S39's confirmations come after, judged apart).
+// expectedAttributed(base, d, act)  the SDD written with d's attributions, from the SDD written without them (base: the
+//                             same act with the same reports, no by or at anywhere): every mapping accepted in the act
+//                             takes its entry's by and at, else the act's; every thing written with the act's acceptance
+//                             (in base, exactly {by: act.by, at: act.at}) takes the latest attribution bearing on it
+//                             (its accepted mappings in key order, then the merge it survives, then the split that made it
+//                             or was applied to it; latest by at as strings, of equal at the last). Supports at most one
+//                             merge and one split (the G4 modes 'valid', 'merge' and 'merge-split').
+// g4RejectedReferent(r, prompt, reply, sha)  F3: decisions accepting every slot but one type T and the attributes about its referent, whose reply referent a
+//                             merge or split of the act names ({report, id} or {key: T}); expected E-ACC-THING-ACT with
+//                             T's key and R-S39's message. Also gives a confirmation naming it, which has no effect.
+// g4OwnerRejected(r, prompt, reply)  F2: decisions rejecting one type T and its attributes about T's referent, accepting
+//                             the rest, relations drawn at random on T's other attributes; expected over the SDD as
+//                             written: only the range side (the thing's class) is judged; the first key in code-unit order
+//                             whose range side fails by an error is refused E-ACC-RANGE with R-S35's thing message.
+// survivorOfKeys(prev, a, b)  R-S39's survivor of two things of the previous SDD (rules 1 and 3).
+const ATIMES = ['2025-12-31T23:59:59Z', '2026-10-27T17:00:00Z', '2026-10-27T18:00:00Z', '2026-12-13T10:00:00Z', '2026-12-13T10:05:00Z', '2026-12-13T12:00:00Z'];
+const BAD_TIMES = ['2026-12-13 10:05', '2026-12-13T10:05:00+00:00', '2026-12-13T10:05:00.000Z', '2026-13-13T10:05:00Z', '2026-12-13T24:00:00Z'];
+const isTime = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)Z$/.exec(s); return !!m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 && +m[4] <= 23 && +m[5] <= 59 && +m[6] <= 59; };
+const isObj = (x) => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isRefP = (t) => isObj(t) && ((Object.keys(t).length === 1 && typeof t.key === 'string') || (Object.keys(t).length === 2 && typeof t.report === 'string' && typeof t.id === 'string'));
+const isPairP = (x) => Array.isArray(x) && x.length === 2 && isRefP(x[0]) && isRefP(x[1]);
+function attributionFault(d, shas) {
+  const attr = (what, e, i) => {
+    if (typeof e.by !== 'string' || e.by === '') return `${what}[${i}].by must be a non-empty string`;
+    if (typeof e.at !== 'string' || !isTime(e.at)) return `${what}[${i}].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ`;
+    return null;
+  };
+  for (const [i, e] of (d.decisions || []).entries()) {
+    if (('by' in e) !== ('at' in e)) return `decisions[${i}] must carry both by and at, or neither`;
+    if ('by' in e) { const f = attr('decisions', e, i); if (f) return f; }
+    if ('report' in e && !shas.includes(e.report)) return `decisions[${i}].report must be the sha256 of a supplied check report`;
+  }
+  for (const [i, m] of (d.merges || []).entries()) {
+    if (isPairP(m)) continue;
+    if (!isObj(m) || Object.keys(m).length !== 3 || !('pair' in m && 'by' in m && 'at' in m) || !isPairP(m.pair)) return `merges[${i}] must be a pair of thing references, or an object whose only members are pair, by and at`;
+    const f = attr('merges', m, i); if (f) return f;
+  }
+  for (const [i, s] of (d.splits || []).entries()) {
+    if (('by' in s) !== ('at' in s)) return `splits[${i}] must carry both by and at, or neither`;
+    if ('by' in s) { const f = attr('splits', s, i); if (f) return f; }
+  }
+  return null;
+}
+function g4Attribute(r, d0, reportShas, opts = {}) {
+  const d = JSON.parse(JSON.stringify(d0));
+  const p = r();
+  const at = () => pick(r, ATIMES), by = () => pick(r, NAMES);
+  for (const e of d.decisions) {
+    if (r() < p) { e.by = by(); e.at = at(); }
+    if (reportShas.length > 1 ? r() < Math.max(p, 0.5) : r() < p / 2) e.report = pick(r, reportShas);
+  }
+  if (d.merges) d.merges = d.merges.map((m) => (r() < p ? { pair: m, by: by(), at: at() } : m));
+  if (d.splits) for (const s of d.splits) if (r() < p) { s.by = by(); s.at = at(); }
+  if (r() < (opts.malformed || 0)) {
+    const where = [];
+    d.decisions.forEach((e, i) => where.push(['d', i])); (d.merges || []).forEach((m, i) => where.push(['m', i])); (d.splits || []).forEach((s, i) => where.push(['s', i]));
+    const [w, i] = pick(r, where);
+    if (w === 'd') { const e = d.decisions[i]; const f = pick(r, ['by alone', 'at alone', 'empty by', 'by not a string', 'bad at', 'report not supplied', 'report not a string']);
+      if (f === 'by alone') { e.by = by(); delete e.at; } else if (f === 'at alone') { e.at = at(); delete e.by; } else if (f === 'empty by') { e.by = ''; e.at = at(); } else if (f === 'by not a string') { e.by = 7; e.at = at(); }
+      else if (f === 'bad at') { e.by = by(); e.at = pick(r, BAD_TIMES); } else if (f === 'report not supplied') e.report = '0'.repeat(64); else e.report = 5; }
+    else if (w === 'm') { const m = d.merges[i]; const pair = Array.isArray(m) ? m : m.pair; const f = pick(r, ['a fourth member', 'no at', 'not a pair', 'empty by', 'bad at']);
+      d.merges[i] = f === 'a fourth member' ? { pair, by: by(), at: at(), note: 'x' } : f === 'no at' ? { pair, by: by() } : f === 'not a pair' ? [pair[0]] : f === 'empty by' ? { pair, by: '', at: at() } : { pair, by: by(), at: pick(r, BAD_TIMES) }; }
+    else { const s = d.splits[i]; const f = pick(r, ['by alone', 'empty by', 'bad at']);
+      if (f === 'by alone') { s.by = by(); delete s.at; } else if (f === 'empty by') { s.by = ''; s.at = at(); } else { s.by = by(); s.at = pick(r, BAD_TIMES); } }
+  }
+  return { d, fault: attributionFault(d, reportShas) };
+}
+// the same decisions with every by and at of entries, merges and splits removed (reports kept): the act's structure
+function withoutAttributions(d0) {
+  const d = JSON.parse(JSON.stringify(d0));
+  for (const e of d.decisions) { delete e.by; delete e.at; }
+  if (d.merges) d.merges = d.merges.map((m) => (Array.isArray(m) ? m : m.pair));
+  if (d.splits) for (const s of d.splits) { delete s.by; delete s.at; }
+  return d;
+}
+const later = (best, a) => (best === null || !(a.at < best.at) ? a : best); // of equal at, the last
+function expectedAttributed(base0, d, act) {
+  const base = JSON.parse(JSON.stringify(base0));
+  const entry = new Map(d.decisions.map((e) => [e.key, e]));
+  const accepted = new Set(d.decisions.filter((e) => e.decision === 'accept').map((e) => e.key));
+  const accOf = (k) => { const e = entry.get(k); return 'by' in e ? { decision: 'accepted', by: e.by, at: e.at } : { decision: 'accepted', by: act.by, at: act.at }; };
+  for (const m of base.mappings) if (accepted.has(m.key)) m.acceptance = accOf(m.key);
+  const merges = d.merges || [], splits = d.splits || [];
+  if (merges.length > 1 || splits.length > 1) throw new Error('expectedAttributed: at most one merge and one split');
+  const own = (x) => (isObj(x) && 'by' in x ? { by: x.by, at: x.at } : { by: act.by, at: act.at });
+  // a reference to a thing written: {key} by key; {report, id} by the reply thing's label and its provenance's report
+  const written = (ref) => base.things.filter((t) => t.splitFrom === null && ('key' in ref ? t.key === ref.key : t.label === 'a thing ' + ref.id && t.provenance.checkReportSha256 === ref.report));
+  let survivor = null;
+  if (merges.length) { const pair = Array.isArray(merges[0]) ? merges[0] : merges[0].pair; const s = [...written(pair[0]), ...written(pair[1])]; if (s.length !== 1) throw new Error('expectedAttributed: the merge survivor'); survivor = s[0].key; }
+  let original = null, made = null;
+  if (splits.length) { const o = written(splits[0].thing); original = o.length === 1 ? o[0].key : survivor; const n = base.things.filter((t) => t.splitFrom === original); if (n.length !== 1) throw new Error('expectedAttributed: the split'); made = n[0].key; }
+  for (const t of base.things) {
+    if (t.acceptance.by !== act.by || t.acceptance.at !== act.at) continue; // not written with the act's acceptance
+    let best = null;
+    for (const m of base.mappings.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))) if (accepted.has(m.key) && (m.about === t.key || (m.kind === 'type' && m.key === t.key))) best = later(best, m.acceptance);
+    if (t.key === survivor) best = later(best, own(merges[0]));
+    if (t.key === original || t.key === made) best = later(best, own(splits[0]));
+    t.acceptance = best ? { decision: 'accepted', by: best.by, at: best.at } : { decision: 'accepted', by: act.by, at: act.at };
+  }
+  return base;
+}
+function g4RejectedReferent(r, prompt, reply, sha) {
+  const ref = (id) => ({ report: sha, id });
+  const typeMaps = reply.mappings.filter((m) => 'referent' in m && /^t\d+$/.test(m.referent));
+  if (!typeMaps.length) return null;
+  const T = pick(r, typeMaps); const rT = T.referent;
+  const referents = new Set(reply.mappings.filter((m) => 'referent' in m).map((m) => m.referent));
+  const named = reply.things.map((t) => t.id).filter((id) => id !== rT && reply.mappings.some((m) => m.referent === id || m.about === id));
+  // the type and every attribute about its referent rejected, so that nothing accepted names the thing not written
+  const out = new Set([T.key, ...reply.mappings.filter((m) => 'about' in m && m.about === rT).map((m) => m.key)]);
+  const decisions = prompt.slots.map((s) => ({ key: s.key, decision: out.has(s.key) ? 'reject' : 'accept' }));
+  const confirmations = reply.things.filter((t) => UNDER_ICE.has(iri(t.class))).map((t) => ({ thing: ref(t.id), by: pick(r, NAMES), at: pick(r, TIMES) }));
+  const target = r() < 0.5 ? ref(rT) : { key: T.key };
+  const attrs = prompt.slots.filter((s) => s.kind === 'attribute').map((s) => s.key);
+  const form = named.length && r() < 0.6 ? 'merge' : 'split';
+  const d = { by: 'Aaron Damiano', decisions, nullEquivalents: {} };
+  if (confirmations.length) d.confirmations = confirmations;
+  if (form === 'merge') { const x = ref(pick(r, named)); d.merges = [r() < 0.5 ? [x, target] : [target, x]]; }
+  else d.splits = [{ thing: target, attributes: attrs.length ? [pick(r, attrs)] : [T.key] }];
+  const noEffect = Object.assign({}, d, { confirmations: [...(d.confirmations || []), { thing: target, by: pick(r, NAMES), at: pick(r, TIMES) }] }); delete noEffect.merges; delete noEffect.splits;
+  const without = Object.assign({}, d); delete without.merges; delete without.splits;
+  return { d, noEffect, without, form, target: 'key' in target ? 'key' : 'report', expected: { code: 'E-ACC-THING-ACT', key: T.key, message: `A merge or split names ${T.key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.` }, referentIsOther: referents.size > 1 };
+}
+const rangeSide = (rel, cls) => sides(rel, cls, cls).range; // the domain's verdict is ignored
+const thingMessage = (rel, thing, cls) => `The range of ${labelled(rel)} does not admit ${thing}, whose class is ${labelled(cls)} in this SDD. Decide the relation or the thing again.`;
+// R-S39's keys for an act with one report and no previous SDD, judged here: a referent of an accepted type is keyed by
+// the type's key; a reply thing an accepted attribute is about is keyed 'th:' + its first evidence key in code-unit
+// order, in order of that candidate key, then of id (JavaScript string order), with the smallest #n (n >= 2) free when the key is taken; a known
+// key is its own. Returns id or key -> key.
+function singleActKeys(reply, accepted) {
+  const out = new Map(); const taken = new Set();
+  for (const m of reply.mappings) if ('referent' in m && accepted.has(m.key)) { out.set(m.referent, m.key); taken.add(m.key); }
+  const ids = [...new Set(reply.mappings.filter((m) => 'about' in m && accepted.has(m.key) && /^t\d+$/.test(m.about || '') && !out.has(m.about)).map((m) => m.about))];
+  const cand = (id) => 'th:' + reply.things.find((t) => t.id === id).evidence.slice().sort()[0];
+  ids.sort((a, b) => (cand(a) < cand(b) ? -1 : cand(a) > cand(b) ? 1 : a < b ? -1 : a > b ? 1 : 0));
+  for (const id of ids) { let k = cand(id); if (taken.has(k)) { let n = 2; while (taken.has(k + '#' + n)) n++; k = k + '#' + n; } out.set(id, k); taken.add(k); }
+  return (x) => (out.has(x) ? out.get(x) : x);
+}
+function g4OwnerRejected(r, prompt, reply, sha) {
+  const typeMaps = reply.mappings.filter((m) => 'referent' in m);
+  const ownerOf = new Map(prompt.slots.filter((s) => s.kind === 'attribute').map((s) => [s.key, s.owner]));
+  const cands = typeMaps.filter((t) => reply.mappings.some((m) => 'about' in m && ownerOf.get(m.key) === t.key && m.about !== null && m.about !== 'record' && m.about !== t.referent));
+  if (!cands.length) return null;
+  const T = pick(r, cands);
+  const classOf = new Map(reply.things.map((t) => [t.id, t.class])); for (const k of prompt.known) classOf.set(k.key, k.class);
+  const rejected = new Set([T.key, ...reply.mappings.filter((m) => 'about' in m && m.about === T.referent).map((m) => m.key)]);
+  const decisions = prompt.slots.map((s) => ({ key: s.key, decision: rejected.has(s.key) ? 'reject' : 'accept' }));
+  const keyOf = singleActKeys(reply, new Set(decisions.filter((e) => e.decision === 'accept').map((e) => e.key)));
+  const relations = {}; const failing = [];
+  for (const m of reply.mappings.filter((x) => 'about' in x && ownerOf.get(x.key) === T.key && !rejected.has(x.key) && x.about !== null && x.about !== 'record')) {
+    const rel = r() < 0.3 ? pick(r, NAMING_AGENT) : pick(r, PROPS.filter((x) => x.curie !== 'sdd:NoRelation')).curie; relations[m.key] = rel;
+    if (rangeSide(rel, classOf.get(m.about)) === 'error') failing.push({ key: m.key, message: thingMessage(rel, keyOf(m.about), classOf.get(m.about)) });
+  }
+  failing.sort((a, b) => (a.key < b.key ? -1 : 1));
+  const confirmations = reply.things.filter((t) => UNDER_ICE.has(iri(t.class))).map((t) => ({ thing: { report: sha, id: t.id }, by: pick(r, NAMES), at: pick(r, TIMES) }));
+  return { T: T.key, decisions, relations, confirmations, expected: failing.length ? { code: 'E-ACC-RANGE', key: failing[0].key, message: failing[0].message } : null };
+}
+// R-S39's survivor of two things of the previous SDD prev (an SDD object): (1) a referent (its key a type mapping's key
+// in prev) survives a thing that is not one; (3) else the earlier acceptance.at, then the earlier key
+function survivorOfKeys(prev, a, b) {
+  const isRef = (k) => prev.mappings.some((m) => m.kind === 'type' && m.key === k);
+  if (isRef(a) !== isRef(b)) return isRef(a) ? a : b;
+  const ta = prev.things.find((t) => t.key === a).acceptance.at, tb = prev.things.find((t) => t.key === b).acceptance.at;
+  return ta < tb ? a : tb < ta ? b : a < b ? a : b;
+}
+
+module.exports = { attributionFault, g4Attribute, withoutAttributions, expectedAttributed, g4RejectedReferent, g4OwnerRejected, survivorOfKeys, oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, g4Sides, sides, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
 
 if (require.main === module) {
   const seed = +(process.argv[2] || 20261212);

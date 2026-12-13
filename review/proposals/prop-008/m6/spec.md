@@ -172,3 +172,32 @@ output.
   identical (after `--write`; the baseline was 230).
 - `node tools/witness-check.mjs`: ok, 218 witness files, 4,645 embedded digests, 25 prompts obey R-S11. The 7
   rerun-plan notes are unchanged from the baseline. The 23 pending files are not yet issued, so they are not checked.
+
+## 7. Addendum: after the reference generator's issue (2026-12-13)
+
+This addendum was written by the same delegate. The orchestrator directed the work, after the generator issued the 23
+files at `795a8f9` (`m6/generator.md`). The branch is `p8-m6spec2`, from prop-008 at `ed93b47`.
+
+The generator planted 15 faults, one mutant per new rule. Three of them were caught only by its own properties, not
+by any witness. Each of the three now has a witness built only from issued files, so no file is pending.
+
+| Witness | Pins | Fails the mutant because |
+|---|---|---|
+| W-CS6-Δ91 | R-S43's tie rule: of equal `at`, the last attribution wins, in the order mappings (in key order), then the merge, then the split. It uses W-CS6-Δ24's inputs, every time `2026-12-13T10:00:00Z`. (a) Mappings only: `ot:Organization` takes Aaron Damiano's attribution. (b) With a merge by "Erin": the thing takes Erin's. (c) With a split of the survivor by "Fay": both things take Fay's. | A tie given to the first attribution would yield Dana's in each part. |
+| W-CS6-Δ92 | R-S40's type-slot exception, which gives way only while a `mergedInto` needs the entry. It runs over `minimal/sdd-merged-dropped.jsonld` (`29ed79df`) and accepts only Cost Center. Both `retiredThings` entries are kept byte-identical, and the new thing is keyed `th:at:Organization/Cost Center#2`. W-CS6-Δ89's act 3 is the control. | The unconditional mutant would drop `ot:Organization`. |
+| W-CS6-Δ93 | A confirmation `{key: ot:Organization}` naming the referent of a rejected type, with no previous SDD, has no effect. The result is `minimal/sdd-cc-only.jsonld` (`af614279`). The `{report, id}` form behaves the same. In the control, a merge naming the same referent is refused with E-ACC-THING-ACT. R-S39 now says "with or without a previous SDD". | It is the generator's reading 8. |
+
+Other changes in this round:
+
+- W-CS6-Δ86's control now names `minimal/sdd-cc-only.jsonld` (generator question 5).
+- The C-S6 block's header sentence and the Status line now say the 23 files were issued at `795a8f9`.
+- SDD §11's entry for this review gains item 8.
+- The tie between two covering reports of the same round is left open for the registrar. It is my question 6 and the
+  generator's question 1.
+- The generator's question 4, on `tools/registry-check.mjs` accepting a malformed empty cell, is not mine to decide.
+
+Tool results after the regeneration with `--write`:
+
+- `registry-check`: ok, 536 rows.
+- `citations`: ok, 252 citations and 6 seam rows.
+- `witness-check`: ok, 240 files, 4,816 digests and 28 prompts.

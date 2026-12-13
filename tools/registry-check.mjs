@@ -81,7 +81,13 @@ for (const p of new Set([...all.matchAll(/`([0-9a-f]{8})`/g)].map((x) => x[1])))
   const by = citers();
   for (const l of svc.split('\n')) {
     const m = ROW.exec(l);
-    if (!m || m[2].includes('/superseded/')) continue;
+    // A registry row the "Cited by" pattern cannot parse (e.g. an empty cell written `| |`) is a problem, never skipped.
+    if (!m) {
+      const r = /^\| `([^`]+)` \| [^|]+ \| `[0-9a-f]{64}` \|/.exec(l);
+      if (r && !r[1].includes('/superseded/')) problems.push(`${r[1]}: "Cited by" cell cannot be parsed (write it as "| <citers> |")`);
+      continue;
+    }
+    if (m[2].includes('/superseded/')) continue;
     const want = [...(by[m[2]] || [])].sort(nat).join(', ');
     if (!want) problems.push(`${m[2]}: no artifact cites it`);
     else if (m[3] !== want) problems.push(`${m[2]}: "Cited by" is [${m[3]}], the rule derives [${want}]`);
