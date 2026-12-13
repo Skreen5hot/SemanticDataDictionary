@@ -512,6 +512,7 @@ try {
     const r = fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8');
     const c = cliCheck(x, r);
     await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const plan = await ev(`${HELPERS} const u = document.querySelector('[data-testid="plan-changed"]'); return u ? txt(u.previousElementSibling) : null;`);
     const built = await exportOf(`document.getElementById('export-review').click();`);
     const promptOk = Boolean(built.prompts && built.prompts.length === 1 && built.prompts[0].text === fs.readFileSync(W('minimal/prompt-org-cc-known.txt'), 'utf8'));
     const status = await pasteText(r);
@@ -523,7 +524,7 @@ try {
     await typeName(steps[1][0]);
     w[steps[1][1]] = await acceptIn(steps[1][1]);
     const decided = await ev(`${HELPERS} return [txt(item(${JSON.stringify(ORGK)}).querySelector('[data-testid="decision"]')), txt(item(${JSON.stringify(CCK)}).querySelector('[data-testid="decision"]'))];`);
-    return { x, c, status, steps, w, decided, promptOk };
+    return { x, c, status, steps, w, decided, promptOk, plan };
   };
   const d18cli = (x, c, steps) => cliOne(x, [c], { by: steps[1][0], decisions: [E(ORGK, c, 'Aaron Damiano', T(steps[0][1] === ORGK ? 1 : 2)), E(CCK, c, 'Dana', T(steps[0][1] === CCK ? 1 : 2))] });
   const d18a = await d18('W-PRO1-Δ18 (a)', 'org');
@@ -532,12 +533,12 @@ try {
   {
     const t = out18a.text;
     check('W-PRO1-Δ18 (a) the registrar\'s sequence: Reconsider ot:Organization; Aaron Damiano accepts it, Dana Cost Center a second later; Save SDD -> one download, the CLI\'s one act (at masked); each mapping and thing by its accepter, at within its click\'s window, Dana\'s the later; Name byte-identical to sdd-things',
-      d18a.promptOk && d18a.status.startsWith('Validated:') && !out18a.refused && t && want18a.text && mask(t) === mask(want18a.text) &&
+      d18a.plan === 'Changed (1)' && d18a.promptOk && d18a.status.startsWith('Validated:') && !out18a.refused && t && want18a.text && mask(t) === mask(want18a.text) &&
       mapOf(t, ORGK).acceptance.by === 'Aaron Damiano' && thingOf(t, ORGK).acceptance.by === 'Aaron Damiano' && mapOf(t, CCK).acceptance.by === 'Dana' && thingOf(t, CCT).acceptance.by === 'Dana' &&
       within(mapOf(t, ORGK).acceptance.at, d18a.w[ORGK]) && within(mapOf(t, CCK).acceptance.at, d18a.w[CCK]) && mapOf(t, ORGK).acceptance.at < mapOf(t, CCK).acceptance.at &&
       JSON.stringify(mapOf(t, NAMEK)) === JSON.stringify(mapOf(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8'), NAMEK)) &&
       witnessOr('minimal/sdd-org-cc-known.jsonld', (f) => mask(t) === mask(f)),
-      JSON.stringify({ status: d18a.status, decided: d18a.decided, refused: out18a.refused, text: t ? 'differs' : out18a.why, want: want18a.refusal, w: d18a.w }));
+      JSON.stringify({ plan: d18a.plan, promptOk: d18a.promptOk, status: d18a.status, decided: d18a.decided, refused: out18a.refused, text: t ? 'differs' : out18a.why, want: want18a.refusal, w: d18a.w }));
   }
   const d18b = await d18('W-PRO1-Δ18 (b)', 'cc');
   const out18b = await save();
@@ -576,7 +577,7 @@ try {
     const r = fs.readFileSync(W('minimal/proposal-two-known.txt'), 'utf8');
     const c = cliCheck(x, r);
     await rerunInPage('minimal/sdd-things.jsonld', V4F, []);
-    const plan = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="summary"]'));`);
+    const plan = await ev(`${HELPERS} const u = document.querySelector('[data-testid="plan-changed"]'); return u ? txt(u.previousElementSibling) : null;`);
     const status = await pasteText(r);
     const w = {};
     const aaron = async () => { await typeName('Aaron Damiano'); w[ORGK] = await acceptIn(ORGK); w[NAMEK] = await acceptIn(NAMEK); };
@@ -588,7 +589,7 @@ try {
     const t = out.text;
     if (first === 'aaron') out19a = t;
     check(`${step} sdd-things, then minimal-organization-v4 (${plan}); ${first === 'aaron' ? 'Aaron Damiano accepts ot:Organization and Name, Dana Cost Center a second later' : 'Dana accepts Cost Center, Aaron Damiano the others a second later'}; Save SDD -> one download, the CLI's one act (at masked), each at within its click's window${first === 'dana' ? ', the same SDD as (a) except at' : ''}`,
-      status.startsWith('Validated:') && !out.refused && t && want.text && mask(t) === mask(want.text) && [ORGK, NAMEK, CCK].every((k) => within(mapOf(t, k).acceptance.at, w[k])) &&
+      plan === 'Changed (3)' && status.startsWith('Validated:') && !out.refused && t && want.text && mask(t) === mask(want.text) && [ORGK, NAMEK, CCK].every((k) => within(mapOf(t, k).acceptance.at, w[k])) &&
       (first === 'aaron' || (out19a && mask(t) === mask(out19a))) && witnessOr('minimal/sdd-two-known.jsonld', (f) => mask(t) === mask(f)),
       JSON.stringify({ plan, status, refused: out.refused, text: t ? 'differs' : out.why, want: want.refusal }));
   }
