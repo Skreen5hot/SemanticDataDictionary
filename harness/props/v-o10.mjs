@@ -194,8 +194,8 @@ async function observe(page) {
 }
 /** The state V-O1 holds still across a non-act: per key (decision text, chooser value, null-equivalents), per thing its
  *  confirmation, the merge notes, the splits, the name. */
-const stateOf = (o) => ({ name: o.name, items: Object.fromEntries(o.items.map((i) => [i.key, { dec: i.dec, rel: i.chooser ? i.chooser.value : null, ne: i.ne }])),
-  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: o.blocks.filter((b) => b.splitFrom).map((b) => `${b.splitFrom}:${b.items.join(',')}`).sort() });
+const stateOf = (o) => ({ name: o.name, items: Object.fromEntries(o.items.map((i) => [i.key, { dec: i.dec, rel: i.chooser ? i.chooser.value : null, ne: i.ne, cl: i.cleared }])),
+  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: o.blocks.filter((b) => b.splitFrom).map((b) => `${b.report ?? ''}|${b.splitFrom}`).sort() });
 
 // ---------- one session ----------
 const sessions = []; let done = 0;
@@ -294,7 +294,7 @@ async function runSession(i, browser) {
       return;
     }
     ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', a.name === b.name || allow.name, `${what}: name ${JSON.stringify(a.name)} → ${JSON.stringify(b.name)}`);
-    for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || (allow.keys && allow.keys.has(k))) continue; ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x.dec === y.dec && (x.rel === y.rel || x.rel === null || y.rel === null || allow.rel) && (x.ne === y.ne || x.ne === null || y.ne === null), `${what}: ${k} ${JSON.stringify(x)} → ${JSON.stringify(y)}`); }
+    for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || (allow.keys && allow.keys.has(k))) continue; ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x.dec === y.dec && (x.rel === y.rel || x.rel === null || y.rel === null || allow.rel || (y.rel === '' && y.cl)) && (x.ne === y.ne || x.ne === null || y.ne === null), `${what}: ${k} ${JSON.stringify(x)} → ${JSON.stringify(y)}`); }
     for (const [k, x] of Object.entries(a.conf)) if (k in b.conf && !(allow.conf && allow.conf.has(k))) ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x === b.conf[k], `${what}: confirmation ${k} ${JSON.stringify(x)} → ${JSON.stringify(b.conf[k])}`);
     if (!allow.thing) ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', JSON.stringify(a.merges) === JSON.stringify(b.merges) && JSON.stringify(a.splits) === JSON.stringify(b.splits), `${what}: merges/splits ${JSON.stringify([a.merges, a.splits])} → ${JSON.stringify([b.merges, b.splits])}`);
   };
@@ -509,10 +509,17 @@ async function runSession(i, browser) {
           if (w) { M.thingActs++; ok(P1, c1, 'a split is recorded as a split block', w.after.splits.length === w.before.splits.length + 1, `splits ${JSON.stringify(w.before.splits)} → ${JSON.stringify(w.after.splits)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a split changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
       } else if (x < 0.80) { // Reject thing
         if (!M.name) await setName(r.pick(NAMES));
-        const c = blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { const b = r.pick(c); const its = new Set(b.items);
-          // CV-O2 (revised 2026-12-12): also each carried item the previous SDD holds about the thing (the thing a reply's
-          // type takes again, or a known thing): rejected if a validated reply of the session covers it, else reconsidered
-          const K = new Set(b.known ? [b.id] : b.items.filter((k) => typeSlots.has(k)));
+        const c = blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { const b = r.pick(c);
+          // CV-O2 (revised 2026-12-12): "rejects, as one act per item, every item of the review that names the thing (its
+          // type, the attributes about it)". An item names the thing when the reply it shows (CV-O2, clarified
+          // 2026-12-12: the reply it was accepted on, else the latest validated reply that covers it) has the thing as the
+          // type's `referent` or the attribute's `about`; a reply's thing is {report, id} (SDD R-S39), a known thing its key.
+          const names = (key) => { const src = replyOfKey(key); if (!src || !src.m) return false; const tgt = src.m.referent ?? src.m.about; return b.known ? tgt === b.id : src.rp.sha === b.report && tgt === b.id; };
+          const its = new Set([...b.items, ...items.map((z) => z.key).filter(names)]);
+          // "It also rejects each carried item the previous SDD holds about the thing (the thing a reply's type takes
+          // again, or a known thing)": the key K is the known key, or the key of the type whose referent the thing is
+          // (a referent's key is its type's, R-S39); covered by a validated reply → rejected, else reconsidered
+          const K = new Set(b.known ? [b.id] : [...its].filter((k) => typeSlots.has(k) && replyOfKey(k)?.m?.referent === b.id));
           const carriedAbout = new Set((M.prev?.mappings || []).filter((m) => K.has(m.key) || K.has(m.about)).map((m) => m.key).filter((k) => !its.has(k)));
           // after a merge in the session the items that name the thing include those about the things merged into it; which
           // they are is R-S39's, not reconstructed: then every item may change, but only to Reject thing's two forms
