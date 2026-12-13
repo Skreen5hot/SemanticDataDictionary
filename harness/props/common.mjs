@@ -27,8 +27,10 @@ export function firstDiff(a, b) { let i = 0; while (i < a.length && i < b.length
 export const mkdirp = (d) => { mkdirSync(d, { recursive: true }); return d; };
 
 // ---------- result recorder ----------
+// notChecked: what the property's harness never judges (its standing scope); incomplete: a clause this run could not
+// judge at its size, so the run is not a pass (tools/props-verdict.mjs: incomplete)
 export class Prop {
-  constructor(id, statement) { this.id = id; this.statement = statement; this.cases = 0; this.casePass = 0; this.caseFail = 0; this.clauses = {}; this.failures = []; this.seeds = []; this.notChecked = []; this.notes = []; this.t0 = Date.now(); this.extra = {}; }
+  constructor(id, statement) { this.id = id; this.statement = statement; this.cases = 0; this.casePass = 0; this.caseFail = 0; this.clauses = {}; this.failures = []; this.seeds = []; this.notChecked = []; this.incomplete = []; this.notes = []; this.t0 = Date.now(); this.extra = {}; }
   clause(name) { return (this.clauses[name] ||= { pass: 0, fail: 0 }); }
   begin(seed) { this.seeds.push(seed); return { seed, ok: true }; }
   check(c, clause, ok, info = {}) {
@@ -39,7 +41,7 @@ export class Prop {
     return false;
   }
   end(c) { this.cases++; if (c.ok) this.casePass++; else this.caseFail++; }
-  json() { return { id: this.id, statement: this.statement, n: this.cases, pass: this.casePass, fail: this.caseFail, clauses: this.clauses, failures: this.failures, failuresTruncated: this.failures.length >= 400, notChecked: this.notChecked, notes: this.notes, extra: this.extra, seeds: this.seeds, ms: Date.now() - this.t0 }; }
+  json() { return { id: this.id, statement: this.statement, n: this.cases, pass: this.casePass, fail: this.caseFail, clauses: this.clauses, failures: this.failures, failuresTruncated: this.failures.length >= 400, notChecked: this.notChecked, incomplete: this.incomplete, notes: this.notes, extra: this.extra, seeds: this.seeds, ms: Date.now() - this.t0 }; }
 }
 export { sdd, stderrCode, brief };
 

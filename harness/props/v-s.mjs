@@ -1383,6 +1383,7 @@ function g3Composition(n) {
 const results = {}; const t0 = Date.now();
 const env = { node: process.version, os: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model, cpuCount: cpus().length, memoryBytes: totalmem(), chromium: null, jobs: Number(arg('--jobs', String(Math.max(2, cpus().length)))), scale: SCALE, runTag: TAG, workDir: WORK, startedAt: new Date().toISOString(), termsSha256: TERMS_SHA, cliSha256: sha(rd(join(ROOT, 'src/cli/sdd.mjs'))), impl: process.env.SDD_IMPL || 'src/cli/sdd.mjs' };
 log(`OS-3 property run ${TAG}, work dir ${WORK}`);
+env.g3Factor = G3F; // G3 cases = stated n × scale × this factor (tools/props-verdict.mjs --require-full: below 1 is below the stated n)
 if (G3F > 0) env.g3 = g3Composition(NG3(200));
 for (const [id, fn] of [['V-S1', VS1], ['V-S2', VS2], ['V-S3', VS3], ['V-S4', VS4], ['V-S5', VS5]]) {
   if (!ONLY.includes(id) && !(id === 'V-S5' && ONLY.includes('V-S6'))) continue;
