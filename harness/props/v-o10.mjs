@@ -52,6 +52,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const N = Number(arg('--n', '300')), FROM = Number(arg('--from', '0'));
 const TAG = arg('--seed', `vo10-${new Date().toISOString().replace(/[-:.]/g, '').slice(0, 15)}`);
 const OUT = arg('--out', null);
+// --record DIR: write each session's page interactions, with their concrete arguments, to DIR/session-<i>.json (for replay)
+const RECORD = arg('--record', null);
 const JOBS = Number(arg('--jobs', String(Math.max(1, Math.min(4, Math.floor(cpus().length / 2))))));
 const DIST = arg('--dist', null) ? resolve(arg('--dist')) : join(ROOT, 'dist');
 const WORK = mkdtempSync(join(tmpdir(), 'sdd-v-o10-'));
@@ -194,8 +196,15 @@ async function observe(page) {
 }
 /** The state V-O1 holds still across a non-act: per key (decision text, chooser value, null-equivalents), per thing its
  *  confirmation, the merge notes, the splits, the name. */
-const stateOf = (o) => ({ name: o.name, items: Object.fromEntries(o.items.map((i) => [i.key, { dec: i.dec, rel: i.chooser ? i.chooser.value : null, ne: i.ne }])),
-  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: o.blocks.filter((b) => b.splitFrom).map((b) => `${b.splitFrom}:${b.items.join(',')}`).sort() });
+const stateOf = (o) => ({ name: o.name, items: Object.fromEntries(o.items.map((i) => [i.key, { dec: i.dec, rel: i.chooser ? i.chooser.value : null, ne: i.ne, cl: i.cleared }])),
+  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: splitRefs(o) });
+/** A split is identified by its act's thing reference (SDD R-S39): {report, id} for a thing of a reply, {key} for a known
+ *  thing. A known thing is shown under each reply's section that shows it, and its split block with it (that section's
+ *  data-report): one act, counted once (the most any one section shows). */
+const splitRefs = (o) => { const known = new Set(o.blocks.filter((b) => b.known).map((b) => b.id)); const out = []; const perK = new Map();
+  for (const b of o.blocks.filter((z) => z.splitFrom)) { if (known.has(b.splitFrom)) { const m = perK.get(b.splitFrom) || new Map(); m.set(b.report, (m.get(b.report) || 0) + 1); perK.set(b.splitFrom, m); } else out.push(`${b.report ?? ''}|${b.splitFrom}`); }
+  for (const [K, m] of perK) for (let n = 0; n < Math.max(...m.values()); n++) out.push(`key:${K}`);
+  return out.sort(); };
 
 // ---------- one session ----------
 const sessions = []; let done = 0;
@@ -203,19 +212,21 @@ async function runSession(i, browser) {
   const seed = `${TAG}/V-O/${i}`; const r = new Rng(seed); const carriedSession = i % 10 === 0;
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
   const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
-  const trace = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, adopted: {}, actSideEffects: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
+  const trace = []; const rec = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, adopted: {}, actSideEffects: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
   const page = await context.newPage(); const requests = []; let loaded = false;
   context.on('request', (q) => { const u = q.url(); if (loaded && !/^(blob|data):/.test(u)) requests.push(u); });
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
   const settle = () => page.evaluate(() => new Promise((res) => requestAnimationFrame(() => setTimeout(res, 0))));
-  const load = async () => { loaded = false; await context.setOffline(false); await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); loaded = true; };
+  const lbl = (e) => (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim();
+  const setFiles = (sel, file) => { rec.push({ t: 'file', sel, name: file.name, mime: file.mimeType, b64: Buffer.from(file.buffer).toString('base64') }); return page.setInputFiles(sel, file); };
+  const load = async () => { rec.push({ t: 'load' }); loaded = false; await context.setOffline(false); await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); loaded = true; };
   await load();
   let staticTexts = new Set((await observe(page)).texts.filter((t) => !t.q).map((t) => t.t));
   const corpus = new Corpus(); corpus.addJson(TERM_TEXT);
   let step = 0;
-  const fail = (P, c, clause, detail) => P.check(c, clause, typeof detail === 'string' ? detail : JSON.stringify(detail).slice(0, 700), { step, trace: trace.slice(-6) });
+  const fail = (P, c, clause, detail) => (rec.push({ t: 'FAIL', clause }), P.check(c, clause, typeof detail === 'string' ? detail : JSON.stringify(detail).slice(0, 700), { step, trace: trace.slice(-6) }));
   const pass = (P, c, clause) => P.check(c, clause, true);
   const ok = (P, c, clause, cond, detail) => (cond ? pass(P, c, clause) : fail(P, c, clause, detail));
 
@@ -294,20 +305,25 @@ async function runSession(i, browser) {
       return;
     }
     ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', a.name === b.name || allow.name, `${what}: name ${JSON.stringify(a.name)} → ${JSON.stringify(b.name)}`);
-    for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || (allow.keys && allow.keys.has(k))) continue; ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x.dec === y.dec && (x.rel === y.rel || x.rel === null || y.rel === null || allow.rel) && (x.ne === y.ne || x.ne === null || y.ne === null), `${what}: ${k} ${JSON.stringify(x)} → ${JSON.stringify(y)}`); }
+    for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || (allow.keys && allow.keys.has(k))) continue; ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x.dec === y.dec && (x.rel === y.rel || x.rel === null || y.rel === null || allow.rel || (y.rel === '' && y.cl)) && (x.ne === y.ne || x.ne === null || y.ne === null), `${what}: ${k} ${JSON.stringify(x)} → ${JSON.stringify(y)}`); }
     for (const [k, x] of Object.entries(a.conf)) if (k in b.conf && !(allow.conf && allow.conf.has(k))) ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x === b.conf[k], `${what}: confirmation ${k} ${JSON.stringify(x)} → ${JSON.stringify(b.conf[k])}`);
     if (!allow.thing) ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', JSON.stringify(a.merges) === JSON.stringify(b.merges) && JSON.stringify(a.splits) === JSON.stringify(b.splits), `${what}: merges/splits ${JSON.stringify([a.merges, a.splits])} → ${JSON.stringify([b.merges, b.splits])}`);
   };
 
   // ---- page steps
   const markClick = async (fn, arg) => { const found = await page.evaluate(fn, arg); if (!found) return false; await page.locator('[data-vo-go]').first().click(); await page.evaluate(() => { for (const e of document.querySelectorAll('[data-vo-go]')) e.removeAttribute('data-vo-go'); }); await settle(); return true; };
-  const itemButton = (idx, name) => markClick(({ idx, name }) => { const vis = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); const it = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; })[idx]; const b = it && [...it.querySelectorAll('button')].find((x) => x.textContent.replace(/\s+/g, ' ').trim() === name && !x.disabled && vis(x)); if (!b) return false; b.setAttribute('data-vo-go', ''); return true; }, { idx, name });
-  const blockButton = (ref, name) => markClick(({ ref, name }) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const refOf = (b) => (b.hasAttribute('data-split-from') ? `split:${b.dataset.report ?? ''}|${b.getAttribute('data-split-from')}|${b.dataset.thing ?? ''}` : b.hasAttribute('data-known') ? `known:${b.dataset.thing}` : `${b.dataset.report}|${b.dataset.thing}`); const b = [...document.querySelectorAll('[data-testid="things"] [data-testid="thing"]')].find((x) => refOf(x) === ref); const btn = b && [...b.querySelectorAll('button')].find((x) => x.closest('[data-testid="thing"]') === b && !x.closest('[data-testid="item"]') && norm(x.textContent) === name && !x.disabled); if (!btn) return false; btn.setAttribute('data-vo-go', ''); return true; }, { ref, name });
+  const itemButton = (idx, name) => { const it = o.items.find((z) => z.idx === idx); rec.push({ t: 'item', key: it?.key, nth: it ? o.items.filter((z) => z.idx < idx && z.key === it.key).length : null, name }); return itemButton0(idx, name); };
+  const itemButton0 = (idx, name) => markClick(({ idx, name }) => { const vis = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); const it = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; })[idx]; const b = it && [...it.querySelectorAll('button')].find((x) => x.textContent.replace(/\s+/g, ' ').trim() === name && !x.disabled && vis(x)); if (!b) return false; b.setAttribute('data-vo-go', ''); return true; }, { idx, name });
+  // a block is pressed by its position j among the thing blocks, checked against its reference: split blocks have no
+  // data-thing, and after a merge several split blocks can carry the same data-report and data-split-from (the survivor)
+  const blockButton = (ref, name, j) => { rec.push({ t: 'block', ref, name, nth: j === undefined ? 0 : o.blocks.filter((z) => z.ref === ref && z.j < j).length }); return blockButton0(ref, name, j); };
+  const blockButton0 = (ref, name, j) => markClick(({ ref, name, j }) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const refOf = (b) => (b.hasAttribute('data-split-from') ? `split:${b.dataset.report ?? ''}|${b.getAttribute('data-split-from')}|${b.dataset.thing ?? ''}` : b.hasAttribute('data-known') ? `known:${b.dataset.thing}` : `${b.dataset.report}|${b.dataset.thing}`); const all = [...document.querySelectorAll('[data-testid="things"] [data-testid="thing"]')]; const b = j !== undefined && j !== null ? (all[j] && refOf(all[j]) === ref ? all[j] : null) : all.find((x) => refOf(x) === ref); const btn = b && [...b.querySelectorAll('button')].find((x) => x.closest('[data-testid="thing"]') === b && !x.closest('[data-testid="item"]') && norm(x.textContent) === name && !x.disabled); if (!btn) return false; btn.setAttribute('data-vo-go', ''); return true; }, { ref, name, j });
   const copyPrompt = async (bi) => { await page.evaluate(() => navigator.clipboard.writeText('')); await page.locator('[data-testid="batch"]').nth(bi).getByRole('button', { name: 'Copy prompt', exact: true }).click(); await page.waitForFunction(() => navigator.clipboard.readText().then((t) => t.length > 0), null, { timeout: 10000 }); return page.evaluate(() => navigator.clipboard.readText()); };
-  const pasteText = async (text) => { await page.getByLabel('Paste reply').fill(text); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(); };
-  const saveNow = async () => { let dl = null; const h = (d) => { dl = d; }; page.on('download', h); await page.getByRole('button', { name: 'Save SDD', exact: true }).click(); await settle(); const t0 = Date.now(); while (!dl && Date.now() - t0 < 2500) await page.waitForTimeout(100); page.off('download', h); if (!dl) return null; M.savedNames.push(dl.suggestedFilename()); return readFileSync(await dl.path()); };
+  const pasteText = async (text) => { rec.push({ t: 'paste', text }); await page.getByLabel('Paste reply').fill(text); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(); };
+  const saveNow = async () => { rec.push({ t: 'save' }); let dl = null; const h = (d) => { dl = d; }; page.on('download', h); await page.getByRole('button', { name: 'Save SDD', exact: true }).click(); await settle(); const t0 = Date.now(); while (!dl && Date.now() - t0 < 2500) await page.waitForTimeout(100); page.off('download', h); if (!dl) return null; M.savedNames.push(dl.suggestedFilename()); return readFileSync(await dl.path()); };
 
   async function buildAndCopy(lines) {
+    rec.push({ t: 'build', lines });
     const before = stateOf(o);
     await page.getByLabel('Lines per batch', { exact: true }).fill(lines ? String(lines) : ''); await page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle();
     const nb = await page.locator('[data-testid="batch"]').count(); M.prompts = []; M.replies = new Map();
@@ -355,7 +371,7 @@ async function runSession(i, browser) {
   }
   const answerOf = (text) => { const ob = (s) => { try { const v = JSON.parse(s); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; } catch { return null; } }; const w = ob(String(text).trim()); if (w) return w; const fs = [...String(text).matchAll(/```json\n([\s\S]*?)```/g)]; return fs.length === 1 ? ob(fs[0][1]) : null; };
 
-  async function setName(n) { await page.getByLabel('Your name').fill(n); M.name = n; corpus.addText(n); await settle(); o = await observe(page); trace.push({ t: 'name', n }); }
+  async function setName(n) { rec.push({ t: 'name', n }); await page.getByLabel('Your name').fill(n); M.name = n; corpus.addText(n); await settle(); o = await observe(page); trace.push({ t: 'name', n }); }
   // an act on items: returns after observing; `targets` are the keys allowed to change
   async function act(kind, fn, targets, extra = {}) {
     const before = stateOf(o); const t0 = Date.now(); const done_ = await fn(); const t1 = Date.now();
@@ -446,33 +462,34 @@ async function runSession(i, browser) {
   try {
     // ---- carried-mapping session prefix: SDD A by X (every slot, every thing confirmed); then a new page state with A
     if (carriedSession) {
-      await page.setInputFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
+      await setFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
       await buildAndCopy('');
       for (let b = 0; b < M.prompts.length; b++) await paste(b, 'valid');
       const X = r.pick(NAMES); await setName(X);
-      for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed')) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed'), new Set(), { conf: new Set([bl.ref]) }); if (w) { M.conf.set(bl.ref, { by: X, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); M.confHist.push({ by: X, t0: w.t0, t1: w.t1 }); }; }
+      for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed')) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed', bl.j), new Set(), { conf: new Set([bl.ref]) }); if (w) { M.conf.set(bl.ref, { by: X, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); M.confHist.push({ by: X, t0: w.t0, t1: w.t1 }); }; }
       const n = o.bulk.length ? Number(o.bulk[0].match(/\d+/)[0]) : 0;
-      if (n) { const w = await act('acceptAll', async () => { await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, new Set(slotKeys)); if (w) for (const it of o.items) if (it.dec === `Accepted by ${X}` && !M.dec.has(it.key)) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: X, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m }, relAtSave: null }); } }
+      if (n) { const w = await act('acceptAll', async () => { rec.push({ t: 'bulk' }); await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); rec.push({ t: 'dialog', name: 'Confirm' }); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, new Set(slotKeys)); if (w) for (const it of o.items) if (it.dec === `Accepted by ${X}` && !M.dec.has(it.key)) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: X, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m }, relAtSave: null }); } }
       const A = await save('carried prefix (A)');
       if (A) {
         // a new state: reload, open A as the previous SDD and the same schema; A's mappings are carried
         await load(); staticTexts = new Set([...staticTexts, ...(await observe(page)).texts.filter((t) => !t.q).map((t) => t.t)]);
         Object.assign(M, { name: '', dec: new Map(), conf: new Map(), rel: new Map(), ne: new Map(), prompts: [], replies: new Map(), lastSave: null, actSinceSave: true, rejectedSinceSave: false, prev: JSON.parse(A), prevText: A, prevPath: (() => { const pp = f('previous.jsonld'); writeFileSync(pp, A); return pp; })(), recon: new Set(), cleared: new Set(), latest: new Map(), thingActs: 0, savedShas: M.savedShas, savedNames: M.savedNames });
-        await page.setInputFiles('input[aria-label="Open previous SDD"]', { name: 'previous.jsonld', mimeType: 'application/ld+json', buffer: Buffer.from(A) }); await settle();
-        await page.setInputFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
+        await setFiles('input[aria-label="Open previous SDD"]', { name: 'previous.jsonld', mimeType: 'application/ld+json', buffer: Buffer.from(A) }); await settle();
+        await setFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
         decTextsOk(o, 'carried opening');
         // Reconsider some carried items, then a prompt (it names A) and its reply
         for (const it of o.items.filter((x) => x.acts.reconsider)) if (r.bool(0.5)) { const w = await act('reconsider', () => itemButton(it.idx, 'Reconsider'), new Set([it.key, ...slotKeys])); if (w) { for (const x of o.items) if (x.dec.startsWith('Reconsidering.')) M.recon.add(x.key); } }
         if (M.recon.size) { await buildAndCopy(''); for (const p of M.prompts) ok(P1, c1, 'a prompt built over a previous SDD names it', p.previous === sha(Buffer.from(A)), `previous: ${p.previous}`); for (let b = 0; b < M.prompts.length; b++) await paste(b, 'valid'); }
       }
     } else {
-      await page.setInputFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
+      await setFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
       const nSlots = slotKeys.length; await buildAndCopy(r.pick(['', '', Math.max(1, Math.ceil(nSlots / 2)), Math.max(1, Math.ceil(nSlots / 3))]));
     }
     v3(o);
     // ---- the random part (≤ 40 steps)
     const len = r.int(8, 40);
     for (step = 0; step < len; step++) {
+      rec.push({ t: 'step', step });
       const x = r.next();
       const items = o.items, blocks = o.blocks;
       if (x < 0.16 || !M.replies.size) { const b = r.int(0, Math.max(0, M.prompts.length - 1)); const y = r.next(); await paste(b, y < 0.6 ? 'valid' : y < 0.72 ? 'mutated' : y < 0.85 ? 'decides' : 'k2'); }
@@ -485,40 +502,52 @@ async function runSession(i, browser) {
       } else if (x < 0.45) { // Accept all
         if (!M.name) await setName(r.pick(NAMES));
         if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const cancel = r.bool(0.2);
-          const w = await act(cancel ? 'acceptAllCancel' : 'acceptAll', async () => { await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: cancel ? 'Cancel' : 'Confirm', exact: true }).click(); await settle(); return true; }, cancel ? new Set() : undec);
+          const w = await act(cancel ? 'acceptAllCancel' : 'acceptAll', async () => { rec.push({ t: 'bulk' }); await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); rec.push({ t: 'dialog', name: cancel ? 'Cancel' : 'Confirm' }); await page.getByRole('dialog').getByRole('button', { name: cancel ? 'Cancel' : 'Confirm', exact: true }).click(); await settle(); return true; }, cancel ? new Set() : undec);
           if (w && !cancel) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length} items changed of ${undec.size} undecided`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m }, relAtSave: M.rel.get(it.key) ?? null }); } } }
       } else if (x < 0.50) { // Clear decision on an item
         const c = items.filter((it) => it.acts.clear); if (c.length) { const it = r.pick(c); const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
       } else if (x < 0.57) { // Confirm assessed (or its Clear decision)
         if (!M.name) await setName(r.pick(NAMES));
         const c = blocks.filter((b) => b.buttons.includes('Confirm assessed')); const cc = blocks.filter((b) => b.confirmation);
-        if (c.length && (!cc.length || r.bool(0.8))) { const b = r.pick(c); const w = await act('confirm', () => blockButton(b.ref, 'Confirm assessed'), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) { M.conf.set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(b.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
-        else if (cc.length) { const b = r.pick(cc); const w = await act('clearConfirm', () => blockButton(b.ref, 'Clear decision'), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) M.conf.delete(b.ref); }
+        if (c.length && (!cc.length || r.bool(0.8))) { const b = r.pick(c); const w = await act('confirm', () => blockButton(b.ref, 'Confirm assessed', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) { M.conf.set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(b.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
+        else if (cc.length) { const b = r.pick(cc); const w = await act('clearConfirm', () => blockButton(b.ref, 'Clear decision', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) M.conf.delete(b.ref); }
       } else if (x < 0.68) { // Relation
         const c = items.filter((it) => it.chooser); if (c.length) { const it = r.pick(c); const v = r.bool(0.15) ? '' : r.pick(it.chooser.options);
-          const w = await act('relation', async () => { await page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).locator('select[aria-label="Relation"]').selectOption(v); await settle(); return true; }, new Set([it.key]), { key: it.key, v });
+          const w = await act('relation', async () => { rec.push({ t: 'relation', key: it.key, nth: o.items.filter((z) => z.idx < it.idx && z.key === it.key).length, v }); await page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).locator('select[aria-label="Relation"]').selectOption(v); await settle(); return true; }, new Set([it.key]), { key: it.key, v });
           if (w) { if (v) { M.rel.set(it.key, v); M.relOptions.set(it.key, it.chooser.options.filter(Boolean)); } else M.rel.delete(it.key); const d = M.dec.get(it.key); if (d) d.relAtSave = v || null; } }
       } else if (x < 0.71) { // Merge with… (drawn at 3%: most merges of two type referents are refused, R-S39)
         if (!M.name) await setName(r.pick(NAMES));
         const c = blocks.filter((b) => b.buttons.includes('Merge with…')); if (c.length) { const b = r.pick(c);
-          const w = await act('merge', async () => { if (!(await blockButton(b.ref, 'Merge with…'))) return false; const d = page.locator('[data-testid="dialog-merge"]'); const radios = d.locator('input[type="radio"]'); const nR = await radios.count(); if (!nR) { ex.emptyMergeDialogs = (ex.emptyMergeDialogs || 0) + 1; await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } await radios.nth(r.int(0, nR - 1)).check(); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
+          const w = await act('merge', async () => { if (!(await blockButton(b.ref, 'Merge with…', b.j))) return false; const d = page.locator('[data-testid="dialog-merge"]'); const radios = d.locator('input[type="radio"]'); const nR = await radios.count(); if (!nR) { ex.emptyMergeDialogs = (ex.emptyMergeDialogs || 0) + 1; rec.push({ t: 'dlgCancel' }); await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } { const j = r.int(0, nR - 1); rec.push({ t: 'mergePick', j, label: await radios.nth(j).evaluate(lbl) }); await radios.nth(j).check(); } rec.push({ t: 'mergeGo' }); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
           if (w) { M.thingActs++; const bU = new Set(w.before.merges), aU = new Set(w.after.merges); if (aU.size === bU.size) ex.mergeWithoutNewNote = (ex.mergeWithoutNewNote || 0) + 1; ok(P1, c1, 'a merge is recorded as a merge note', aU.size >= 1, `merge notes ${JSON.stringify(w.before.merges)} → ${JSON.stringify(w.after.merges)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a merge changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
       } else if (x < 0.76) { // Split…
-        const c = blocks.filter((b) => b.buttons.includes('Split…')); if (c.length) { const b = r.pick(c);
-          const w = await act('split', async () => { if (!(await blockButton(b.ref, 'Split…'))) return false; const d = page.locator('[data-testid="dialog-split"]'); const boxes = d.locator('input[type="checkbox"]'); const nB = await boxes.count(); if (nB < 2) { await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } const k = r.int(1, nB - 1); for (const j of r.sample([...Array(nB).keys()], k)) await boxes.nth(j).check(); await d.getByRole('button', { name: 'Split', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
-          if (w) { M.thingActs++; ok(P1, c1, 'a split is recorded as a split block', w.after.splits.length === w.before.splits.length + 1, `splits ${JSON.stringify(w.before.splits)} → ${JSON.stringify(w.after.splits)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a split changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
+        const c = blocks.filter((b) => b.buttons.includes('Split…')); if (c.length) { const b = r.pick(c); let splitPicked = null;
+          const w = await act('split', async () => { if (!(await blockButton(b.ref, 'Split…', b.j))) return false; const d = page.locator('[data-testid="dialog-split"]'); const boxes = d.locator('input[type="checkbox"]'); const nB = await boxes.count(); if (nB < 2) { rec.push({ t: 'dlgCancel' }); await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } const k = r.int(1, nB - 1); const js = r.sample([...Array(nB).keys()], k); splitPicked = await Promise.all(js.map((j) => boxes.nth(j).evaluate(lbl))); rec.push({ t: 'splitPick', js, labels: splitPicked }); for (const j of js) await boxes.nth(j).check(); rec.push({ t: 'splitGo' }); await d.getByRole('button', { name: 'Split', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
+          if (w) { M.thingActs++; ok(P1, c1, 'a split is recorded as a split block', w.after.splits.length === w.before.splits.length + 1, `splits ${JSON.stringify(w.before.splits)} → ${JSON.stringify(w.after.splits)}`);
+            // CV-O2 Split: "the moved attributes are shown under a new block `Split from {id}`" (the checkbox labels are the keys)
+            { const want = JSON.stringify([...splitPicked].sort()); ok(P1, c1, 'a split shows the moved attributes under a new block Split from {id} (CV-O2)', o.blocks.some((z) => z.splitFrom && JSON.stringify([...z.items].sort()) === want), `moved ${want}; split blocks ${JSON.stringify(o.blocks.filter((z) => z.splitFrom).map((z) => z.items))}`); } for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a split changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
       } else if (x < 0.80) { // Reject thing
         if (!M.name) await setName(r.pick(NAMES));
-        const c = blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { const b = r.pick(c); const its = new Set(b.items);
-          // CV-O2 (revised 2026-12-12): also each carried item the previous SDD holds about the thing (the thing a reply's
-          // type takes again, or a known thing): rejected if a validated reply of the session covers it, else reconsidered
-          const K = new Set(b.known ? [b.id] : b.items.filter((k) => typeSlots.has(k)));
+        const c = blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { const b = r.pick(c);
+          // CV-O2 (revised 2026-12-12): "rejects, as one act per item, every item of the review that names the thing (its
+          // type, the attributes about it)". An item names the thing when the reply it shows (CV-O2, clarified
+          // 2026-12-12: the reply it was accepted on, else the latest validated reply that covers it) has the thing as the
+          // type's `referent` or the attribute's `about`; a reply's thing is {report, id} (SDD R-S39), a known thing its key.
+          // CV-O2 Split: the moved attributes are shown under the split block; they are about the thing the split makes, so
+          // they do not name the thing they were split from (nor another thing of their reply) while the split is held
+          const moved = new Set(blocks.filter((z) => z.splitFrom && z !== b).flatMap((z) => z.items));
+          const names = (key) => { const src = replyOfKey(key); if (!src || !src.m || !b.id || moved.has(key)) return false; /* a split thing has no id in any reply: the items that name it are those moved into it */ const tgt = src.m.referent ?? src.m.about; return b.known ? tgt === b.id : src.rp.sha === b.report && tgt === b.id; };
+          const its = new Set([...b.items, ...items.map((z) => z.key).filter(names)]);
+          // "It also rejects each carried item the previous SDD holds about the thing (the thing a reply's type takes
+          // again, or a known thing)": the key K is the known key, or the key of the type whose referent the thing is
+          // (a referent's key is its type's, R-S39); covered by a validated reply → rejected, else reconsidered
+          const K = new Set(b.known ? [b.id] : [...its].filter((k) => typeSlots.has(k) && replyOfKey(k)?.m?.referent === b.id));
           const carriedAbout = new Set((M.prev?.mappings || []).filter((m) => K.has(m.key) || K.has(m.about)).map((m) => m.key).filter((k) => !its.has(k)));
           // after a merge in the session the items that name the thing include those about the things merged into it; which
           // they are is R-S39's, not reconstructed: then every item may change, but only to Reject thing's two forms
           const throughMerge = stateOf(o).merges.length > 0;
           if (throughMerge) for (const it of items) if (!its.has(it.key)) carriedAbout.add(it.key);
-          const w = await act('rejectThing', () => blockButton(b.ref, 'Reject thing'), new Set([...its, ...carriedAbout]), { ref: b.ref, items: [...its], carried: [...carriedAbout], throughMerge, thingAct: true });
+          const w = await act('rejectThing', () => blockButton(b.ref, 'Reject thing', b.j), new Set([...its, ...carriedAbout]), { ref: b.ref, items: [...its], carried: [...carriedAbout], throughMerge, thingAct: true });
           if (w && (w.after.merges.length < w.before.merges.length || w.after.splits.length < w.before.splits.length)) ex.rejectThingUndidMergeOrSplit = (ex.rejectThingUndidMergeOrSplit || 0) + 1;
           if (w && throughMerge) { ex.rejectThroughMerge = (ex.rejectThroughMerge || 0) + 1; for (const k of [...carriedAbout]) { const a = w.after.items[k], b0 = w.before.items[k]; if (!a || !b0 || a.dec === b0.dec) { carriedAbout.delete(k); continue; } ok(P1, c1, 'Reject thing changes an item only to Rejected or Reconsidering', a.dec === `Rejected by ${M.name}` || (carriedOf(k) && a.dec === RECON(carriedOf(k).acceptance.by)), `${k}: ${b0.dec} → ${a.dec}`); } }
           if (w) { M.thingActs++; for (const it of o.items) {
@@ -532,13 +561,13 @@ async function runSession(i, browser) {
           if (w) { if (kind === 'keep') { M.recon.delete(it.key); M.cleared.delete(it.key); } else for (const z of o.items) if (z.dec.startsWith('Reconsidering.')) { M.recon.add(z.key); M.cleared.delete(z.key); } } }
       } else if (x < 0.87) { // null-equivalents
         const c = items.filter((it) => it.ne !== null); if (c.length) { const it = r.pick(c); const v = r.pick(NULL_EQ); corpus.addText(v);
-          const w = await act('nullEq', async () => { await page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).getByLabel('Null-equivalents').fill(v); await settle(); return true; }, new Set([it.key]), { key: it.key }); if (w) M.ne.set(it.key, v); }
+          const w = await act('nullEq', async () => { rec.push({ t: 'nullEq', key: it.key, nth: o.items.filter((z) => z.idx < it.idx && z.key === it.key).length, v }); await page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).getByLabel('Null-equivalents').fill(v); await settle(); return true; }, new Set([it.key]), { key: it.key }); if (w) M.ne.set(it.key, v); }
       } else if (x < 0.90) { const before = stateOf(o); const nb = await buildAndCopy(r.pick(['', 1, 2, 3])); trace.push({ t: 'build', nb }); void before; }
       else if (x < 0.95 || !carriedSession) { const Sv = await save(`step ${step}`); void Sv; }
       else { // a carried session: another previous SDD than the one the prompts name (E-ACC-MISMATCH)
         if (M.prev && M.prompts.some((p) => p.previous && p.previous !== 'none') && savedFiles.length) {
           const other = JSON.parse(savedFiles.at(-1)); other.mappings = (other.mappings || []).map((m) => (m.acceptance ? { ...m, acceptance: { ...m.acceptance, by: m.acceptance.by + ' (other)' } } : m)); const ob = Buffer.from(canon(other));
-          if (sha(ob) !== M.prompts[0].previous) { await page.setInputFiles('input[aria-label="Open previous SDD"]', { name: 'other.jsonld', mimeType: 'application/ld+json', buffer: ob }); await settle(); M.mismatch = true; corpus.addJson(ob.toString('utf8')); o = await observe(page); trace.push({ t: 'openOtherPrevious' });
+          if (sha(ob) !== M.prompts[0].previous) { await setFiles('input[aria-label="Open previous SDD"]', { name: 'other.jsonld', mimeType: 'application/ld+json', buffer: ob }); await settle(); M.mismatch = true; corpus.addJson(ob.toString('utf8')); o = await observe(page); trace.push({ t: 'openOtherPrevious' });
             const bytes = await saveNow(); o = await observe(page); ok(P1, c1, 'a session whose previous SDD is not the one its prompts name saves nothing', !bytes, 'a download'); ex.saves.mismatchRefused += bytes ? 0 : 1; break; }
         }
       }
@@ -550,10 +579,10 @@ async function runSession(i, browser) {
       if (!fin) { // recovery: undo merges and splits, clear rejected items, confirm every thing classed as information content, accept all
         step = 'recovery';
         if (!M.name) await setName(r.pick(NAMES));
-        for (let guard = 0; guard < 20; guard++) { const n0 = await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] > button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).count(); if (!n0) break; await act('clearThingAct', async () => { await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).first().click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) }); }
+        for (let guard = 0; guard < 20; guard++) { const n0 = await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] > button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).count(); if (!n0) break; await act('clearThingAct', async () => { rec.push({ t: 'clearThingAct' }); await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).first().click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) }); }
         for (const it of o.items) if (it.acts.clear && it.dec.startsWith('Rejected')) { const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
-        for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed'), new Set(), { conf: new Set([bl.ref]), ref: bl.ref }); if (w) { M.conf.set(bl.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
-        if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(o.items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const w = await act('acceptAll', async () => { await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, undec); if (w) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length}`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); } } }
+        for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed', bl.j), new Set(), { conf: new Set([bl.ref]), ref: bl.ref }); if (w) { M.conf.set(bl.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
+        if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(o.items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const w = await act('acceptAll', async () => { rec.push({ t: 'bulk' }); await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); rec.push({ t: 'dialog', name: 'Confirm' }); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, undec); if (w) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length}`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); } } }
         decTextsOk(o, 'recovery'); v3(o);
         fin = await save('final (recovered)'); if (fin) ex.saves.recovered = (ex.saves.recovered || 0) + 1;
       }
@@ -565,7 +594,7 @@ async function runSession(i, browser) {
     P1.check(c1, 'harness exception', String(e.stack || e).slice(0, 600), { step, trace: trace.slice(-6) });
     P1.end(c1); P2.end(c2); P3.end(c3);
     return { seed, crashed: true, error: String(e.message || e).slice(0, 300), trace, ex };
-  } finally { await context.close(); }
+  } finally { if (RECORD) { mkdirSync(RECORD, { recursive: true }); writeFileSync(join(RECORD, `session-${i}.json`), JSON.stringify(rec)); } await context.close(); }
 }
 function termCls(t) { const m = /^(\S+) \(/.exec(t || ''); return m ? m[1] : null; }
 

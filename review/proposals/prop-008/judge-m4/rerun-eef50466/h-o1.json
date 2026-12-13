@@ -1,0 +1,306 @@
+{
+  "environment": {
+    "harness": "H-O1",
+    "chromium": "141.0.7390.37",
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "runnerImage": null,
+    "mode": "dist/ served on 127.0.0.1",
+    "startedAt": "2026-12-13T01:49:21.088Z"
+  },
+  "measurements": {
+    "E-O3 bytes served": 2427682,
+    "E-O2 paste-to-rows ms (5 runs)": [
+      321,
+      308,
+      181,
+      248,
+      178
+    ]
+  },
+  "results": [
+    {
+      "id": "E-O3: payload ≤ 3 MB",
+      "ok": true,
+      "detail": "2427682 bytes"
+    },
+    {
+      "id": "W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ1: bulk act (cancel → 0 decisions, confirm → same SDD)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ2: a paste cannot decide or name (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ3: null-equivalents entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ4: reversible act (accept ×3, reject Cost Center)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ5: an opened SDD names someone (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ6 (a): a decision belongs to its skeleton (adversarial, RV-O2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ6 (b): carried under R-S17, never leaked across skeletons (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO2-Δ2: foreign @context refused, never fetched (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ7: no specific classification is shown, then accepted only by acts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO2-Δ3: a version-1 previous SDD is refused (R-S24)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO3-N: a bad paste never costs work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO3-Δ1 / W-JO4 step 4: garbage pastes (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO3-Δ2: no control overwrites or deletes (L2 empty)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO3-Δ3: repair never un-accepts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO4-N: validated never reads as approved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO4-Δ1: warning row (v1.0: the thing's, on t1's block)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO4-Δ2: approval claim in rationales (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO4-Δ3: approval words in keys and names (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-JO2 / W-PRO5-N: repair, in the browser",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO5-Δ1: many errors, none dropped (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO6-Δ1: batches (full fixture, budget 73,805; v1.0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO6-Δ2: hostile separators (adversarial)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ9: Reconsider, then no decision → the previous SDD byte for byte (AC1, AC3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ10: Reconsider, then Reject → minimal/sdd-withdrawn.jsonld; the withdrawal notice; Export review details (AC1, AC2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ11: Reconsider, then Accept → minimal/sdd-name-reaccepted.jsonld; reopened, it shows the state saved (AC1, AC4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ12: Clear decision (a) on a fresh item, (b) on a carried one, then (c) Keep as carried (prop-009 P2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ13: a type reconsidered brings its containments; E-ACC-RANGE refuses the save; deciding them saves (AC6)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ14: a relation accepted on one reply, then the type it connects on another → full/sdd-person-two-replies.jsonld (CV-O3, AC3, AC4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "CV-O2 (v0.10): prompts built before a Reconsider act are stale; building again covers the reconsidered key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO1-Δ17: Reconsider explained in 4. Decide: absent before, shown after Reconsider and Build prompt, gone after the validated reply or Keep as carried (CV-O2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO2-Δ4: a version-3 previous SDD is refused (v1.0, SDD R-S24, W-CS6-Δ34)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO6-Δ3: Lines per batch 39 → two batches; 0 → one E-USAGE row and no batch (v1.0, SDD W-CS3-Δ11, Δ13)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-N: things first (v1.0, SDD W-CS4-Δ21, W-CS6-Δ21)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ1: information content: Confirm assessed before the save (v1.0, SDD W-CS4-Δ30, W-CS6-Δ22, Δ23)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ2: Merge with… (v1.0, SDD W-CS6-Δ24)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ3: Split… (v1.0, SDD W-CS4-Δ38, W-CS6-Δ31)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S10)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ5: a reply that decides (adversarial; v1.0, SDD R-S10, R-S13)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ6: Reject thing (v1.0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ7: Reject thing on a referent whose attributes are carried (v1.0, SDD W-CS6-Δ29, Δ39)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ8: the save bound to the previous SDD; an earlier relation not carried (v1.0, SDD W-JS6, W-CS6-Δ38)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ9: a thing no item is about (v1.0, SDD W-CS4-Δ40, W-CS6-Δ54)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ10: confirmed by one person, accepted by another (v1.0, SDD W-CS6-Δ55, Δ56)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO8-Δ11: confirmed by one person, accepted by another, on a prompt that names a previous SDD (v1.0, SDD W-CS6-Δ59)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO7-N: a contract opens; summary, readiness and every finding shown; no finding or readiness disables a control (PR-O7(b), (c))",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO7-N (not ready): a contract not ready for execution is reviewed like any other (PR-O7(b), (c); SDD W-CS1-Δ18)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO7-Δ1: a contract SDD does not admit opens nothing; one row per reason (PR-O7(a); SDD W-CS1-Δ15)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "W-PRO7-Δ2: a previous SDD from another source: named by contractId, nothing carried (PR-O7(d); SDD W-CS7-Δ8, R-S32)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "Parity: browser full-fixture prompt = CLI witness (default budget)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "E-O2: paste-to-rows ≤ 1 s (full fixture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "E-O1: W-JO1 from a saved copy (file://, offline throughout)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
