@@ -204,3 +204,43 @@ order settled "both sides fail" (the domain); the model now follows both.
 confirmations naming merged-away things; it did not reach a split taking a *previously accepted* loser's key with `#n`
 (`takesMergedPreviousKeyWithSuffix` 0: that needs the act to re-accept the moved attribute about the loser, which G4
 rarely does); W-CS6-Δ62 covers that case by witness.
+
+## Orchestrator (M5): deliberately broken builds
+
+Written by the orchestrator, an agent (Claude) working at the direction of the registrar, Aaron Damiano, on 2026-12-12
+and 13. Each build plants one fault in a copy of the product (a detached worktree), rebuilds the page, and runs the
+judge's checks against it unchanged. The orchestrator ran the judge's tools as programs and did not edit them. The
+planting script is kept outside the repository; each fault is the one-line change named below, and every anchor occurred
+exactly once.
+
+### Service builds (at `ce625f6`: prop-008 `3f42cf0` with the judge's M5 harness)
+
+The judge's runner (`node tools/run-witnesses.mjs`) passes 507 of 507 on the unbroken build. On each broken build:
+
+| Build | Rule broken | Fault | Runner | Witnesses that caught it |
+|---|---|---|---|---|
+| s1 | R-S36 | a referent reserved even when its check fails | 505 pass, 2 fail | W-CS4-Δ42 |
+| s2 | R-S35 | reference and containment relations name the range first | 504 pass, 3 fail | W-CS6-Δ69 (a), (b) |
+| s3 | R-S35 | an Agent-only side counted as an error | 505 pass, 2 fail | W-CS6-Δ72 |
+| s4 | R-S17, R-S40 | the previous SDD's retired history dropped | 504 pass, 3 fail | W-CS6-Δ63 |
+| s5 | R-S38 | no W-CHK-THING-ICE | 493 pass, 14 fail | W-CS4-Δ5, Δ11, Δ15–Δ17, Δ26, Δ30, Δ32–Δ34, Δ38; W-CS6-Δ16, Δ59, Δ60 |
+| s6 | R-S8 | an Agent case reported as E-CHK-RANGE | 499 pass, 8 fail | W-CS4-Δ32, Δ33; W-CS6-Δ69, Δ72, Δ74 |
+| s7 | R-S39, R-S23 | the confirmations detail reworded | 505 pass, 2 fail | W-CS6-Δ67 (c), Δ77 (a) |
+| s8 | R-S39 | a taken key's suffix starts at `#3` | 503 pass, 4 fail | W-CS6-Δ32, Δ60, Δ62 |
+| s9 | R-S12 | the line limit ignored | 503 pass, 4 fail | W-CS3-Δ11, Δ12 |
+
+All nine are caught, each by the witnesses written for the rule it breaks.
+
+### Page builds (at `90d69c7`: prop-008 with the judge's M4 harness, before the J-M4-1 and J-M4-2 fixes)
+
+On the unbroken page `48dec72e…`: H-O1 56 of 56, H-O3 15 of 16 (J-M4-1). V-O1 fails, J-M4-2 among its failing clauses.
+V-O was run at n = 30 on the recorded seed `m4-v1.0-vo`.
+
+| Build | Rule broken | Fault | H-O1 | H-O3 | V-O (n = 30) |
+|---|---|---|---|---|---|
+| p1 | CV-O2, R-S38 | **Confirm assessed** not recorded as an act | 55 of 56: W-PRO8-Δ10 | 14 of 16: W-PRJ-Δ12 (and J-M4-1) | no clause beyond the baseline's J-M4-2 clause |
+| p2 | R-S42 | the chooser offers relations that fail | 55 of 56: W-PRO8-Δ4 | 15 of 16 (J-M4-1 only) | V-O3: a refused save's E-ACC-RANGE text is not grounded (session 10) |
+| p3 | CV-O4 | a committed `sdd-work/3` review replayed by the current engine | 56 of 56 | 13 of 16: W-PRJ-Δ10, Δ11 (and J-M4-1) | not run (project mode) |
+
+All three are caught by the scenes. Against p1, V-O at n = 30 added no failure beyond the baseline's. That baseline still
+held J-M4-2, whose failing clause is the one p1 would also trip; the test on the fixed page is recorded below once run.
