@@ -2202,6 +2202,51 @@ witness('W-CS6-Δ93 (F3: a confirmation naming a rejected type\'s referent, no p
     messageIs(ctl, 'A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.'));
 });
 
+// ---------- The judge's M6 findings on 16090c6 (the builder's own cases, 2026-12-13) ----------
+// J-M6-3 (R-S18: "within a code, the first failing key in key order is named"): several uncovered entries, listed out
+// of key order (ot:Organization before at:Organization/Cost Center), name the first in key order, whether no supplied
+// report covers them or their own `report` does not (R-S43).
+witness('J-M6-3 (E-ACC-UNCOVERED names the first uncovered key in key order, not in the order of decisions)', () => {
+  const NP = pair('minimal', 'name'), RN = sha(NP[0]);
+  const o1 = tmp('never.jsonld'), o2 = tmp('never.jsonld'), o3 = tmp('never.jsonld');
+  const a = accept(MSK, MIN, DEC([{ key: 'ot:Organization', decision: 'accept' }, { key: 'at:Organization/Cost Center', decision: 'reject' }]), [NP], '--previous', W('minimal/sdd.jsonld'), '--out', o1);
+  const b = accept(MSK, MIN, DEC([ACC('ot:Organization', 'Dana', T05, RN), ACC('at:Organization/Cost Center', 'Dana', T05, RN)]), [NP, TH_PAIR], '--previous', W('minimal/sdd.jsonld'), '--out', o2);
+  // Control: the same entries in key order name the same key.
+  const c = accept(MSK, MIN, DEC([{ key: 'at:Organization/Cost Center', decision: 'reject' }, { key: 'ot:Organization', decision: 'accept' }]), [NP], '--previous', W('minimal/sdd.jsonld'), '--out', o3);
+  return all(refusedKey(a, 'E-ACC-UNCOVERED', 'at:Organization/Cost Center', o1), messageIs(a, 'No supplied validated check report covers at:Organization/Cost Center.'),
+    refusedKey(b, 'E-ACC-UNCOVERED', 'at:Organization/Cost Center', o2), messageIs(b, `Check report ${RN} does not cover at:Organization/Cost Center.`),
+    refusedKey(c, 'E-ACC-UNCOVERED', 'at:Organization/Cost Center', o3));
+});
+// J-M6-5 (R-S39): `{"key": K}` names "a thing of the previous SDD that this act writes before its merges and splits
+// (carried, or named again in this act)". minimal-organization-v2 changes Cost Center, so the previous SDD's thing
+// th:at:Organization/Cost Center is reopened (R-S40); a new reply thing t2 about Cost Center takes its key back. A
+// confirmation {key: th:at:Organization/Cost Center} names no thing of the act: E-ACC-THING-ACT, that key, nothing
+// written. Controls: the same confirmation by report and id is applied to the new thing; {key: ot:Organization}, a known
+// referent named again, names a thing of the act (not information content: no effect).
+witness('J-M6-5 (a confirmation {key} naming a reopened thing of --previous, whose key a new reply thing took: E-ACC-THING-ACT; controls)', () => {
+  const paste = put('proposal-cc-new-ice.txt', JSON.stringify({
+    skeletonSha256: sha(MV2SK), batch: '1/1',
+    things: [{ id: 't2', class: 'cco:ont00000965', label: 'the cost center code', evidence: ['at:Organization/Cost Center'], rationale: 'The Cost Center column holds a finance code.' }],
+    mappings: [ORG_TYPE, { ...CC_KNOWN, about: 't2' }],
+  }, null, 2) + '\n');
+  const c = sdd('check', MV2SK, W('minimal/prompt-org-cc-known.txt'), paste);
+  if (c.status !== 0) return `check exit ${c.status} ${c.stderr}`;
+  const v = json(c.stdout);
+  if (v.status !== 'validated' || v.previousSddSha256 !== sha(ST)) return `report ${c.stdout.toString('utf8').slice(0, 400)}`;
+  const P = [put('check-report-cc-new-ice.jsonld', c.stdout), paste], RP = sha(P[0]);
+  const dec = (confirmations) => DEC([{ key: 'ot:Organization', decision: 'accept' }, { key: 'at:Organization/Cost Center', decision: 'accept' }], {}, { confirmations });
+  const out = tmp('never.jsonld');
+  const r = accept(MV2SK, MV2INV, dec([C({ key: 'th:at:Organization/Cost Center' }, 'Dana', T05)]), [P], '--previous', ST, '--out', out);
+  const ok = accept(MV2SK, MV2INV, dec([C({ report: RP, id: 't2' }, 'Dana', T05)]), [P], '--previous', ST);
+  const ok2 = accept(MV2SK, MV2INV, dec([C({ report: RP, id: 't2' }, 'Dana', T05), C({ key: 'ot:Organization' }, 'Erin', T06)]), [P], '--previous', ST);
+  if (ok.status !== 0) return `control exit ${ok.status} ${ok.stderr}`;
+  if (ok2.status !== 0) return `control 2 exit ${ok2.status} ${ok2.stderr}`;
+  const t = json(ok.stdout).things.find((x) => x.key === 'th:at:Organization/Cost Center');
+  return all(refusedKey(r, 'E-ACC-THING-ACT', 'th:at:Organization/Cost Center', out),
+    expect(t && t.class === 'cco:ont00000965' && eq(t.confirmation, { by: 'Dana', at: T05 }) && eq(t.evidence, ['at:Organization/Cost Center']), `control: the thing ${JSON.stringify(t)}`),
+    expect(same(Buffer.from(ok.stdout.toString('utf8').replace(AT_RE, '')), Buffer.from(ok2.stdout.toString('utf8').replace(AT_RE, ''))), 'control 2: {key: ot:Organization} changed the SDD'));
+});
+
 // ---------- C-S7 ----------
 witness('W-CS7-Δ21 (a version-3 previous SDD: E-USAGE, R-S24\'s detail)', () => {
   const d = tmp('rr');

@@ -912,6 +912,106 @@ try {
       JSON.stringify({ st, out, rs }));
   }
 
+  // ---------- The judge's M6 findings on 16090c6 (V-O1, CV-O2): the builder's own scenes ----------
+  // J-M6-1, J-M6-2: each null-equivalents edit is its own act, with the name in Your name and the time of the edit.
+  await fresh('J-M6-1 / J-M6-2');
+  {
+    await relayMinimal('minimal/proposal-pasted.txt');
+    await typeName('Aaron Damiano');
+    await acceptAll3();
+    /**
+     * As a person enters it (W-PRO1-Δ24, Δ25): focus the item's Null-equivalents field, select what it holds, type the
+     * entry key by key (one input event each), then leave the field with Tab. Returns the page clock's window from the
+     * first keystroke to leaving the field.
+     */
+    const enter = async (k, v) => {
+      const w0 = await ev(`${HELPERS} const el = item(${JSON.stringify(k)}).querySelector('input[aria-label="Null-equivalents"]'); el.focus(); el.select(); return new Date().toISOString().slice(0, 19) + 'Z';`);
+      for (const ch of v) await cdp('Input.insertText', { text: ch });
+      const typed = await ev(`return document.activeElement && document.activeElement.getAttribute('aria-label') === 'Null-equivalents' ? document.activeElement.value : null;`);
+      for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9 });
+      const left = await ev(`return document.activeElement ? document.activeElement.getAttribute('aria-label') !== 'Null-equivalents' : true;`);
+      return { w: [w0, await ev('return new Date().toISOString();')], typed, left };
+    };
+    await nextSecond();
+    const e1 = await enter(CCK, ' N/A , -, ');
+    await nextSecond();
+    const e2 = await enter(CCK, 'TBD, N/A');
+    await typeName('Dana');
+    const e3 = await enter(NAMEK, 'none');
+    const material = await exportOf(`click('Export review details');`);
+    const acts = (material.acts || []).filter((a) => a.act === 'setNullEquivalents');
+    const accepts = (material.acts || []).filter((a) => a.act === 'decide');
+    const out = await save();
+    const v = out.text ? JSON.parse(out.text) : null;
+    check('J-M6-1 / J-M6-2 (W-PRO1-Δ24, Δ25) two entries typed into the Null-equivalents field of Cost Center, each left with Tab, then one into that of Name after Your name changed to Dana -> Export review details holds exactly three null-equivalents acts (one per entry, not per keystroke), in order, each with its key, entry, the name in Your name and a time within the window of its entry; the Accepts keep Aaron Damiano; Save SDD -> Cost Center ["N/A", "TBD"], Name ["none"]',
+      [e1, e2, e3].every((e) => e.left) && e1.typed === ' N/A , -, ' && e2.typed === 'TBD, N/A' &&
+      acts.length === 3 && JSON.stringify(acts.map((a) => [a.key, a.text, a.by])) === JSON.stringify([[CCK, ' N/A , -, ', 'Aaron Damiano'], [CCK, 'TBD, N/A', 'Aaron Damiano'], [NAMEK, 'none', 'Dana']]) &&
+      within(acts[0].at, e1.w) && within(acts[1].at, e2.w) && within(acts[2].at, e3.w) && acts[0].at < acts[1].at && accepts.every((a) => a.by === 'Aaron Damiano' && a.at < acts[0].at) &&
+      !out.refused && v && JSON.stringify(v.mappings.find((m) => m.key === CCK).nullEquivalents) === JSON.stringify(['N/A', 'TBD']) && JSON.stringify(v.mappings.find((m) => m.key === NAMEK).nullEquivalents) === JSON.stringify(['none']),
+      JSON.stringify({ acts: material.acts || material, e1, e2, e3, refused: out.refused }));
+  }
+
+  // J-M6-4: checking an earlier reply again changes no section and no reply an Accept takes (CV-O2).
+  await fresh('J-M6-4');
+  {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName('Dana');
+    await acceptIn(CCK);
+    await pasteText(PROP_B);
+    const SECTIONS = `return $$('[data-testid="reply"]').map((r) => [r.dataset.report, Boolean(r.querySelector('[data-testid="kept-for-acts"]')), $$('[data-testid="item"]', r).map((i) => i.dataset.key)]);`;
+    const before = await ev(`${HELPERS} ${SECTIONS}`);
+    const status = await pasteText(PROP_A);
+    const after = await ev(`${HELPERS} ${SECTIONS}`);
+    await typeName('Aaron Damiano');
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(ORGK)})); click('Accept', item(${JSON.stringify(NAMEK)}));`);
+    const material = await exportOf(`click('Export review details');`);
+    const decides = (material.acts || []).filter((a) => a.act === 'decide');
+    const reportB = before.length === 2 ? before[1][0] : null;
+    check('J-M6-4 reply A (Dana accepts Cost Center), reply B, then A checked again -> the same two sections with the same items (Organization and Name stay under B); no act for the check; Accept Organization and Name take B',
+      status.startsWith('Validated:') && before.length === 2 && JSON.stringify(after) === JSON.stringify(before) &&
+      JSON.stringify(before.map((x) => x[2].sort())) === JSON.stringify([[CCK], [NAMEK, ORGK].sort()]) &&
+      JSON.stringify(decides.map((a) => [a.key, a.report === reportB])) === JSON.stringify([[CCK, false], [ORGK, true], [NAMEK, true]]),
+      JSON.stringify({ status, before, after, decides }));
+  }
+
+  // W-PRO1-Δ26 as the spec states it (2026-12-13): reply B is proposal-things-mappings-first; Name accepted on B before
+  // A is checked again; the SDD compared with a session without the second check.
+  const delta26 = async (again) => {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName('Aaron Damiano');
+    await acceptIn(CCK);
+    await pasteText(fs.readFileSync(W('minimal/proposal-things-mappings-first.txt'), 'utf8'));
+    await acceptIn(NAMEK);
+    const STATE = `return { sections: $$('[data-testid="reply"]').map((r) => [r.dataset.report, $$('[data-testid="item"]', r).map((i) => [i.dataset.key, txt(i.querySelector('[data-testid="decision"]'))])]),
+      kept: $$('[data-testid="kept-for-acts"]').length };`;
+    const before = await ev(`${HELPERS} ${STATE}`);
+    const status = again ? await pasteText(PROP_A) : null;
+    const after = await ev(`${HELPERS} ${STATE}`);
+    const m1 = await exportOf(`click('Export review details');`);
+    await acceptIn(ORGK);
+    const m2 = await exportOf(`click('Export review details');`);
+    const out = await save();
+    return { before, after, status, m1, m2, out };
+  };
+  await fresh('W-PRO1-Δ26');
+  {
+    const x = await delta26(true);
+    await fresh('W-PRO1-Δ26 control');
+    const y = await delta26(false);
+    const [A, B] = x.before.sections.map((s) => s[0]);
+    const v = x.out.text ? JSON.parse(x.out.text) : null;
+    const provOf = (k) => v && JSON.stringify(v.mappings.find((m) => m.key === k).provenance);
+    const d1 = (x.m1.acts || []).map((a) => [a.act, a.key, a.report]);
+    const d2 = (x.m2.acts || []).map((a) => [a.act, a.key, a.report]);
+    check('W-PRO1-Δ26 A, Accept Cost Center, B (mappings first), Accept Name, A checked again -> two sections A then B, unchanged (Cost Center in A, Name and ot:Organization in B), no kept-for-acts; the acts the two Accepts only; Accept ot:Organization takes B; Save SDD -> Organization and Name with B\'s provenance, Cost Center with A\'s, open empty; equal to the session without the second check except at',
+      x.status && x.status.startsWith('Validated:') && x.before.sections.length === 2 && JSON.stringify(x.after) === JSON.stringify(x.before) && x.after.kept === 0 &&
+      JSON.stringify(x.before.sections.map((s) => s[1].map((i) => i[0]).sort())) === JSON.stringify([[CCK], [NAMEK, ORGK]]) &&
+      JSON.stringify(d1) === JSON.stringify([['decide', CCK, A], ['decide', NAMEK, B]]) && JSON.stringify(d2.slice(2)) === JSON.stringify([['decide', ORGK, B]]) &&
+      v && provOf(ORGK).includes(B) && provOf(NAMEK).includes(B) && provOf(CCK).includes(A) && v.open.length === 0 &&
+      y.out.text && mask(x.out.text) === mask(y.out.text),
+      JSON.stringify({ before: x.before, after: x.after, d1, d2, refused: x.out.refused }));
+  }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).

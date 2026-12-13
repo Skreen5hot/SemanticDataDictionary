@@ -1665,6 +1665,77 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(r2.ok && pd === 'Rejected by Aaron Damiano', pd),
         expect(n === 52 && out.bytes && mask(out.bytes) === mask(W('full/sdd-split.jsonld')), `${n} ${why(out)}`));
     });
+
+    // ---------- The judge's M6 findings on 16090c6 (J-M6-1, J-M6-2, J-M6-4), the builder's own cases ----------
+    test('J-M6-1 / J-M6-2 null-equivalents: each edit its own act, in order, with the name in Your name and the time of the edit (empty name recorded empty); two edits in a row on one item are two acts; the save takes the last text', () => {
+      const s = fresh();
+      jo1(s);
+      s.checkPaste(text(W('minimal/proposal-pasted.txt')));
+      s.setName(NAME);
+      decideAll(s);
+      const n = actsOf(s).length;
+      s.setNullEquivalents(CC, ' N/A , -, ', T(10));
+      s.setNullEquivalents(CC, 'TBD, N/A', T(11));
+      s.setName('');
+      s.setNullEquivalents(NAMEK, 'none', T(12));
+      s.setName('Dana');
+      s.setNullEquivalents(NAMEK, '', T(13));
+      const acts = actsOf(s, n);
+      const want = [
+        { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: NAME, at: T(10) },
+        { act: 'setNullEquivalents', key: CC, text: 'TBD, N/A', by: NAME, at: T(11) },
+        { act: 'setNullEquivalents', key: NAMEK, text: 'none', by: '', at: T(12) },
+        { act: 'setNullEquivalents', key: NAMEK, text: '', by: 'Dana', at: T(13) },
+      ];
+      const out = s.buildSdd();
+      const v = saved(out);
+      return all(expect(eq(acts, want), JSON.stringify(acts)),
+        expect(eq(s.reviewDetails().acts.slice(n), want), 'the export differs from the session\'s acts'),
+        expect(out.bytes && eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['N/A', 'TBD']) && eq(v.mappings.find((m) => m.key === NAMEK).nullEquivalents, []), why(out)));
+    });
+
+    test('J-M6-4 checking an earlier reply again changes nothing: (a) A, B, then A again -> the same sections, the items stay with B, an Accept takes B, no act, the same SDD; (b) a merge on A kept for its act after B: A again keeps A kept and B\'s items', () => {
+      const shape = (rv) => JSON.stringify(rv.groups.map((g) => [g.reportSha, g.keptForActs, g.blocks.map((b) => [b.token, b.items.map((it) => [it.key, it.reportId])]),
+        g.record.items.map((it) => it.key), g.notSaid.items.map((it) => it.key), g.others.map((it) => it.key)]));
+      const runA = (again) => {
+        const s = fresh();
+        jo1(s);
+        const a = s.checkPaste(PROP_A);
+        s.setName('Dana');
+        s.decide(CC, 'accept', T(1));
+        const b = s.checkPaste(PROP_B);
+        const before = shape(s.review());
+        const n = actsOf(s).length;
+        const a2 = again ? s.checkPaste(PROP_A) : null;
+        const after = shape(s.review());
+        const m = actsOf(s).length;
+        s.setName(NAME);
+        s.decide(ORG, 'accept', T(5));
+        s.decide(NAMEK, 'accept', T(5));
+        return { s, a, b, a2, before, after, n, m, out: s.buildSdd(), acts: actsOf(s) };
+      };
+      const x = runA(false), y = runA(true);
+      const rb = H(y.s, y.b.reportId);
+      const runB = () => {
+        const s = fresh();
+        jo1(s);
+        const a = s.checkPaste(PROP_A);
+        s.setName(NAME);
+        s.mergeThings(M.replyToken(a.reportId, 't2'), M.replyToken(a.reportId, 't1'), T(1));
+        s.checkPaste(text(W('minimal/proposal-things-mappings-first.txt')));
+        const before = shape(s.review());
+        const n = actsOf(s).length;
+        const a2 = s.checkPaste(PROP_A);
+        return { a, a2, before, after: shape(s.review()), n, m: actsOf(s).length, kept: s.review().groups.map((g) => g.keptForActs) };
+      };
+      const z = runB();
+      return all(expect(y.a2 && y.a2.report.status === 'validated' && H(y.s, y.a2.reportId) === H(y.s, y.a.reportId), '(a) the second check is not the same reply'),
+        expect(y.after === y.before && y.before === x.before, `(a) the sections changed: ${y.before} -> ${y.after}`),
+        expect(y.m === y.n, '(a) the second check recorded an act'),
+        expect(eq(y.acts.filter((q) => q.act === 'decide' && q.key !== CC).map((q) => q.report), [rb, rb]), `(a) Accept took ${JSON.stringify(y.acts.map((q) => q.report))}`),
+        expect(x.out.bytes && y.out.bytes && mask(x.out.bytes) === mask(y.out.bytes), `(a) the SDD differs: ${why(y.out)}`),
+        expect(z.after === z.before && z.m === z.n && eq(z.kept, [true, false]), `(b) ${z.before} -> ${z.after} ${JSON.stringify(z.kept)}`));
+    });
   }
 }
 

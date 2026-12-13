@@ -101,14 +101,13 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
   // R-S40 (2026-12-13, F1, *named again*): a known thing a mapping accepted in this act names is written to `things`,
   // and never also to `retiredThings`, whatever R-S40's judgment alone (core/carry) would make of it.
   const reaccepted = new Set();
+  // R-S18 (J-M6-3): "within a code, the first failing key in key order is named": a known thing the previous SDD does
+  // not hold is collected here and refused, after steps 1 and 2, on the first such key in key order.
+  const missingKnown = [];
   const reaccept = (key) => {
     reaccepted.add(key);
     const rec = prevThingByKey.get(key);
-    if (!rec) {
-      throw new DomainError('E-ACC-MISMATCH', {
-        key, field: null, value: null, rule: 'R-S18', message: `The known thing ${key} is not a thing of the previous SDD.`,
-      });
-    }
+    if (!rec) { missingKnown.push(key); return; }
     things.set(key, entryOfPrevious(rec, true));
   };
 
@@ -142,6 +141,12 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
       const e = things.get(about);
       if (!e || !e.takesAct) reaccept(about);
     }
+  }
+  if (missingKnown.length) {
+    const key = [...missingKnown].sort(cmp)[0];
+    throw new DomainError('E-ACC-MISMATCH', {
+      key, field: null, value: null, rule: 'R-S18', message: `The known thing ${key} is not a thing of the previous SDD.`,
+    });
   }
 
   // 3. Keys: referents first (their type's key), then reply things in order of candidate key, then (report, id). A key
@@ -274,14 +279,18 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     attribute(k, sp);
   }
 
-  // Confirmations: a reference that names no thing of the act (of the previous SDD's things or of a supplied reply) is
-  // E-ACC-THING-ACT; one naming a thing that is not written, or not information content, has no effect (R-S38).
+  // Confirmations: a reference that names no thing of the act is E-ACC-THING-ACT; one naming a thing that is not
+  // written, or not information content, has no effect (R-S38). R-S39: `{"key": K}` names "a thing of the previous SDD
+  // that this act writes before its merges and splits (carried, or named again in this act)", and `{"report": H, "id"}`
+  // a thing of the reply H checked. (J-M6-5, 2026-12-13: a `{key}` naming a thing of the previous SDD that this act
+  // neither carries nor names again, a reopened one, names no thing of the act, even when a new reply thing has taken
+  // its key; until now any key of the previous SDD's `things` passed.)
   for (const c of decisions.confirmations) {
     const ref = c.thing;
     // R-S39 (F3): a confirmation naming a rejected type's referent is not refused and has no effect, in either form and
     // with or without a previous SDD (the reference generator's reading 8, 2026-12-13).
     if (rejectedTypeOf(ref) !== null) continue;
-    const names ='key' in ref ? prevThingByKey.has(ref.key) : Boolean(replies.get(ref.report)?.thingById.has(ref.id));
+    const names = 'key' in ref ? prevWritten.has(ref.key) : Boolean(replies.get(ref.report)?.thingById.has(ref.id));
     if (!names) fails.push({ key: refKey(ref), rejected: false });
   }
   if (fails.length) {
