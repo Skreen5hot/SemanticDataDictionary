@@ -1,0 +1,32 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "29f075aca7505f2e5fc35cde2e515761deed95eb3541ec410cc126bf2bed90c1",
+  "previousSddSha256": null,
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+  "proposalSha256": "d7e68a66263dc735610aca7b65045fb27d8f999308aa3691ade20d2c6e5917a0",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "rejected",
+  "errors": [
+    {
+      "code": "E-CHK-RANGE",
+      "key": "at:Hardware/Owner",
+      "field": "relation",
+      "value": "cco:ont00001866",
+      "rule": "R-S8",
+      "message": "relation cco:ont00001866 does not admit the referent classes it connects (domain/range)."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t10",
+      "field": "class",
+      "value": "cco:ont00000965",
+      "rule": "R-S38",
+      "message": "class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."
+    }
+  ]
+}

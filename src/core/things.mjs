@@ -66,20 +66,25 @@ function assignKey(candidate, taken) {
 }
 
 const thingAct = (key, message) => new DomainError('E-ACC-THING-ACT', { key, field: null, value: null, rule: 'R-S39', message });
+/** R-S39 (2026-12-13, F3): the message for a merge or split naming the referent of a type this act rejects. */
+export const rejectedReferentMessage = (key) =>
+  `A merge or split names ${key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.`;
 
 /**
  * R-S39 construction of the things one C-S6 act writes. Inputs:
  *   slots (skeleton order), typeKeys (the type slot keys);
  *   rows: Map slot key -> {mapping (the output mapping object), accepted: boolean, reply?: the attribute's or type's
  *     reply mapping, cover?: {reportSha, reply: {thingById}, provenance}} for every key now in `mappings`;
- *   carried: core/carry's result (things, retiredThings); previous (or null); replies: Map reportSha -> {thingById};
- *   decisions {merges, splits, confirmations}; acceptance (this act's record); terms.
+ *   carried: core/carry's result (things, retiredThings); previous (or null); replies: Map reportSha -> {thingById,
+ *   referentOf}; decisions {merges: [{pair, by, at}], splits, confirmations}; decided: Map key -> 'accept' | 'reject';
+ *   acceptance (the act's own record: the decisions' `by` and the time of the act); terms.
+ * R-S43 (2026-12-13): a thing written with this act's acceptance takes the latest attribution that bears on it.
  * Mutates the attribute mappings' `about` (re-pointing) and removes from `rows` carried attributes a merge or split
  * cannot re-point (they become open). Returns {things, retiredThings, unconfirmed: [keys]} or throws E-ACC-THING-ACT.
  * The refusals after E-ACC-THING-ACT (E-ACC-RELATION, E-ACC-ABOUT, E-ACC-RANGE, E-ACC-UNCONFIRMED) are the caller's,
  * in R-S18's order; `unconfirmed` lists the things E-ACC-UNCONFIRMED would name.
  */
-export function constructThings({ slots, typeKeys, rows, carried, previous, replies, decisions, acceptance, terms }) {
+export function constructThings({ slots, typeKeys, rows, carried, previous, replies, decisions, decided = new Map(), acceptance, terms }) {
   const prevThingByKey = new Map((previous ? previous.things : []).map((t) => [t.key, t]));
   const things = new Map(); // key -> entry
   const entryOfPrevious = (rec, takesAct) => ({
@@ -93,7 +98,11 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     previous: false, takesAct: true, referent, reportSha, id: t.id, candidate: 'th:' + sortedUnique(t.evidence)[0],
     tokens: new Set([replyToken(reportSha, t.id)]),
   });
+  // R-S40 (2026-12-13, F1, *named again*): a known thing a mapping accepted in this act names is written to `things`,
+  // and never also to `retiredThings`, whatever R-S40's judgment alone (core/carry) would make of it.
+  const reaccepted = new Set();
   const reaccept = (key) => {
+    reaccepted.add(key);
     const rec = prevThingByKey.get(key);
     if (!rec) {
       throw new DomainError('E-ACC-MISMATCH', {
@@ -140,7 +149,8 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
   // R-S40 (2026-12-12, on the registrar's review of M3): `retiredThings` is history, kept byte-identical in every act,
   // except a retired thing whose key is a type slot's again (a referent retired with its type): it is not written, and
   // its key is free to key that type's referent again. Every other retired key stays reserved.
-  const keptRetired = [...(previous ? previous.retiredThings : []), ...carried.retiredThings].filter((t) => !typeKeys.has(t.key));
+  const historyRetired = [...(previous ? previous.retiredThings : []), ...carried.retiredThings.filter((t) => !reaccepted.has(t.key))];
+  const keptRetired = historyRetired.filter((t) => !typeKeys.has(t.key));
   const retiredKeys = new Set(keptRetired.map((t) => t.key));
   const taken = new Set([...things.keys(), ...retiredKeys]);
   const order = [...pending.values()].sort((a, b) => cmp(a.candidate, b.candidate) || cmp(a.reportSha, b.reportSha) || cmp(a.id, b.id));
@@ -178,8 +188,28 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
       else rows.delete(key); // a carried mapping is byte-identical (R-S17): it is not re-pointed and becomes open
     }
   };
-  const fails = [];
+  const fails = []; // {key, rejected: boolean}
   const retiredByMerge = [];
+  const attributions = new Map(); // thing key -> [{by, at}] of the merges it survives and the splits that made or split it
+  const attribute = (key, x) => {
+    if (!attributions.has(key)) attributions.set(key, []);
+    attributions.get(key).push(x.by !== null && x.by !== undefined ? { by: x.by, at: x.at } : { by: acceptance.by, at: acceptance.at });
+  };
+  // R-S39 (2026-12-13, F3): a reference to the referent of a type this act rejects names that type's key.
+  const rejectedTypeOf = (ref) => {
+    if ('key' in ref) return typeKeys.has(ref.key) && decided.get(ref.key) === 'reject' ? ref.key : null;
+    const rep = replies.get(ref.report);
+    if (!rep || !rep.referentOf) return null;
+    for (const [k, id] of rep.referentOf) if (id === ref.id && decided.get(k) === 'reject') return k;
+    return null;
+  };
+  // A reference's key, or the failure it records: F3's first, else one that names no thing of this act.
+  const judge = (ref) => {
+    const rk = rejectedTypeOf(ref);
+    if (rk !== null) return { fail: { key: rk, rejected: true } };
+    const k = resolve(ref);
+    return k === undefined ? { fail: { key: refKey(ref), rejected: false } } : { key: k };
+  };
 
   // 5. Merges, in array order, after keys are assigned.
   const survivorOf = (A, B) => {
@@ -194,13 +224,15 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const c = cmp(A.candidate, B.candidate) || cmp(A.reportSha, B.reportSha) || cmp(A.id, B.id);
     return c <= 0 ? A : B;
   };
-  for (const pair of decisions.merges) {
-    const ka = resolve(pair[0]);
-    const kb = resolve(pair[1]);
-    if (ka === undefined || kb === undefined) { fails.push(ka === undefined ? refKey(pair[0]) : refKey(pair[1])); continue; }
-    if (ka === kb) { fails.push(ka); continue; }
+  for (const merge of decisions.merges) {
+    const pair = merge.pair;
+    const ja = judge(pair[0]);
+    const jb = judge(pair[1]);
+    if (ja.fail || jb.fail) { for (const j of [ja, jb]) if (j.fail) fails.push(j.fail); continue; }
+    const ka = ja.key, kb = jb.key;
+    if (ka === kb) { fails.push({ key: ka, rejected: false }); continue; }
     const A = things.get(ka), B = things.get(kb);
-    if (A.referent && B.referent) { fails.push(cmp(ka, kb) <= 0 ? ka : kb); continue; } // two referents
+    if (A.referent && B.referent) { fails.push({ key: cmp(ka, kb) <= 0 ? ka : kb, rejected: false }); continue; } // two referents
     const S = survivorOf(A, B);
     const L = S === A ? B : A;
     S.record = { ...S.record, evidence: sortedUnique([...S.record.evidence, ...L.record.evidence]) };
@@ -210,17 +242,19 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     things.delete(L.key);
     mergedInto.set(L.key, S.key);
     repoint(L.key, S.key);
+    attribute(S.key, merge);
   }
 
   // 6. Splits, in array order, after merges.
   for (const sp of decisions.splits) {
-    const k = resolve(sp.thing);
-    if (k === undefined) { fails.push(refKey(sp.thing)); continue; }
+    const j = judge(sp.thing);
+    if (j.fail) { fails.push(j.fail); continue; }
+    const k = j.key;
     const O = things.get(k);
     const about = new Set(attributesAbout(k).map(([key]) => key));
     const moved = new Set(sp.attributes);
     const rest = O.record.evidence.filter((e) => !moved.has(e));
-    if (![...moved].every((a) => about.has(a)) || moved.size >= about.size || rest.length === 0) { fails.push(k); continue; }
+    if (![...moved].every((a) => about.has(a)) || moved.size >= about.size || rest.length === 0) { fails.push({ key: k, rejected: false }); continue; }
     const evidence = sortedUnique([...moved]);
     // R-S39 (2026-12-12, on the registrar's review of M3): a split's candidate key is taken only by a thing of this act
     // that holds it now (after the merges and earlier splits; one to be dropped as named by no mapping included) or by
@@ -236,18 +270,24 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     O.takesAct = true;
     things.set(key, N);
     repoint(k, key, moved);
+    attribute(key, sp);
+    attribute(k, sp);
   }
 
   // Confirmations: a reference that names no thing of the act (of the previous SDD's things or of a supplied reply) is
   // E-ACC-THING-ACT; one naming a thing that is not written, or not information content, has no effect (R-S38).
   for (const c of decisions.confirmations) {
     const ref = c.thing;
-    const names = 'key' in ref ? prevThingByKey.has(ref.key) : Boolean(replies.get(ref.report)?.thingById.has(ref.id));
-    if (!names) fails.push(refKey(ref));
+    // R-S39 (F3): a confirmation naming a rejected type's referent is not refused and has no effect, in either form and
+    // with or without a previous SDD (the reference generator's reading 8, 2026-12-13).
+    if (rejectedTypeOf(ref) !== null) continue;
+    const names ='key' in ref ? prevThingByKey.has(ref.key) : Boolean(replies.get(ref.report)?.thingById.has(ref.id));
+    if (!names) fails.push({ key: refKey(ref), rejected: false });
   }
   if (fails.length) {
-    const key = fails.sort((a, b) => (a === null ? (b === null ? 0 : -1) : b === null ? 1 : cmp(a, b)))[0];
-    throw thingAct(key, `A merge, split or confirmation of these decisions names ${key === null ? 'no thing of this act' : key} in a way R-S39 does not admit.`);
+    const { key, rejected } = fails.sort((x, y) => (x.key === null ? (y.key === null ? 0 : -1) : y.key === null ? 1 : cmp(x.key, y.key)))[0];
+    throw thingAct(key, rejected ? rejectedReferentMessage(key)
+      : `A merge, split or confirmation of these decisions names ${key === null ? 'no thing of this act' : key} in a way R-S39 does not admit.`);
   }
 
   // 7. Every thing no mapping names is dropped; a referent is written only while its type's mapping is in `mappings`.
@@ -261,6 +301,21 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
   // 8. Records; a thing written with this act's acceptance and classed as information content takes the confirmation of
   // the entry naming it (by its own reference, a thing merged into it, or the original of a split) with the latest
   // `at`, of equal `at` the last in array order (R-S38).
+  // R-S43: the latest of the attributions that bear on a thing: the mappings accepted in this act whose final `about`
+  // it is or whose type's referent it is (in key order), then the merges it survives and the splits that made it or were
+  // applied to it (in array order); latest by `at` as a string, of equal times the last in that order.
+  const latestFor = (key) => {
+    const list = [];
+    for (const k of [...rows.keys()].sort(cmp)) {
+      const r = rows.get(k);
+      if (!r.accepted) continue;
+      if ((r.mapping.kind === 'type' && k === key) || (r.mapping.kind === 'attribute' && r.mapping.about === key)) list.push(r.mapping.acceptance);
+    }
+    list.push(...(attributions.get(key) || []));
+    let best = null;
+    for (const x of list) if (!best || cmp(x.at, best.at) >= 0) best = x;
+    return best ? { decision: 'accepted', by: best.by, at: best.at } : { ...acceptance };
+  };
   const unconfirmed = [];
   const out = written.sort((a, b) => cmp(a.key, b.key)).map((e) => {
     if (!e.takesAct) return e.record;
@@ -274,9 +329,29 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const r = e.record;
     return {
       key: e.key, class: r.class, label: r.label, evidence: r.evidence, rationale: r.rationale, splitFrom: r.splitFrom,
-      provenance: r.provenance, acceptance: { ...acceptance }, confirmation,
+      provenance: r.provenance, acceptance: latestFor(e.key), confirmation,
     };
   });
-  const retiredThings = [...keptRetired, ...retiredByMerge.filter((t) => !typeKeys.has(t.key))].sort((a, b) => cmp(a.key, b.key));
+  // R-S40 (2026-12-13, F5, *merge history resolves*): a retired thing whose key is a type slot's again is not written,
+  // unless a `mergedInto` of the SDD written names it and no thing of `things` has its key; and a thing of the previous
+  // SDD that a `mergedInto` names, not written to `things`, moves to `retiredThings` with its previous record and
+  // `mergedInto` null.
+  const writtenKeys = new Set(written.map((e) => e.key));
+  const base = [...historyRetired, ...retiredByMerge];
+  let kept = base;
+  for (;;) {
+    const targets = new Set(kept.map((t) => t.mergedInto).filter((k) => typeof k === 'string'));
+    const next = base.filter((t) => !typeKeys.has(t.key) || (targets.has(t.key) && !writtenKeys.has(t.key)));
+    if (next.length === kept.length) break;
+    kept = next;
+  }
+  const inList = new Set(kept.map((t) => t.key));
+  for (let i = 0; i < kept.length; i++) {
+    const m = kept[i].mergedInto;
+    if (typeof m !== 'string' || writtenKeys.has(m) || inList.has(m) || !prevThingByKey.has(m)) continue;
+    kept.push({ ...prevThingByKey.get(m), mergedInto: null });
+    inList.add(m);
+  }
+  const retiredThings = kept.sort((a, b) => cmp(a.key, b.key));
   return { things: out, retiredThings, unconfirmed };
 }

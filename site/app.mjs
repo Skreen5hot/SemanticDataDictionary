@@ -26,6 +26,8 @@ import { RESOURCES } from 'sdd:resources';
 import {
   createSession, actTime, saveFileName, bulkConfirmText, reviewFileName,
   RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT, SAVE_REFUSED_TEXT, SAVE_REFUSED_NO_MESSAGE_TEXT, RECONSIDER_NEXT_TEXT,
+  SAVE_REFUSED_THING_TEXT, SAVE_REFUSED_THING_NO_MESSAGE_TEXT, SAVE_REFUSED_NO_KEY_TEXT, SAVE_REFUSED_LINK_TEXT,
+  replyHeading, REFERENCES_HEADING, CARRIED_HEADING, KEPT_FOR_ACTS_TEXT, START_WITHOUT_NOTE_TEXT, START_WITHOUT_CONFIRM_TEXT,
   thingsHeading, KNOWN_THING_TEXT, aboutRecordHeading, notSaidHeading, ICE_NOTE_TEXT, mergeTitle, MERGE_NOTE_TEXT, splitTitle,
   splitFromText, NO_RELATION_TEXT, relationGroupHeadings, RELATION_CLEARED_TEXT, CONFIRMATION_TEXT, REFUSAL_HINT_TEXT,
   RELATION_NOT_CARRIED_TEXT, RELATION_NOTE_TEXT, THING_UNSAVED_TEXT,
@@ -37,9 +39,11 @@ let S = session.state;
 let messageText = '';
 let dialog = null; // {n, name}
 let thingDialog = null; // v1.0: {kind: 'merge' | 'split', block}
+let startDialog = false; // CV-O3 (2026-12-13, OO-8): the confirmation of Start without previous SDD
+let returnFocus = null; // CV-O2 (2026-12-13, OO-7): {token, label} of the button a dialog left with Cancel or Escape returns to
 let withdrawalNote = false; // CV-O3 (v0.10): the last single-file save rejected a carried acceptance
 // CV-O3 (rc.3 UX review): the last save was refused; shown beside Save SDD, with its reason, until the state changes.
-let saveRefusal = null; // {session, at: refusalStamp(), key, code, text}
+let saveRefusal = null; // {session, at: refusalStamp(), place, key, thing, merge, code, message, text}
 // CV-O3: the notice holds while nothing has changed since the save: no act, save, checked reply or opened file.
 const refusalStamp = () => ({ acts: S.acts.length, pastes: S.pastes.length, schema: S.schemaBytes, previous: S.previousBytes, outcome: S.outcome });
 const sameStamp = (a, b) => a.acts === b.acts && a.pastes === b.pastes && a.schema === b.schema && a.previous === b.previous && a.outcome === b.outcome;
@@ -64,6 +68,8 @@ function h(tag, attrs, ...children) {
   return el;
 }
 const asText = (v) => (typeof v === 'string' ? v : JSON.stringify(v));
+/** A merge's id in the page (its two tokens), for the merge note and the refusal's link. */
+const mergeId = (a, b) => `${a} ${b}`;
 /** A quoted inline element holding artifact text. */
 const q = (v, cls) => h('span', { 'data-quoted': true, class: cls ? `q ${cls}` : 'q' }, asText(v));
 const qOrDash = (v) => (v === null || v === undefined ? '—' : q(v));
@@ -131,8 +137,11 @@ function renderInventory() {
   const out = [];
   const prev = session.previousLine();
   if (prev) {
-    out.push(h('p', { class: 'note', 'data-testid': 'previous' }, 'Previous SDD open: ', qOrDash(prev.name), ', ',
+    out.push(h('p', { class: 'note', 'data-testid': 'previous', tabindex: '-1' }, 'Previous SDD open: ', qOrDash(prev.name), ', ',
       `${prev.m} mapping(s), ${prev.o} open, ${prev.r} retired.`));
+    // CV-O3, RV-O4 (2026-12-13): the binding refusal's row, directly after the previous-SDD line.
+    const o = session.outcomeView();
+    if (o && o.previousRows) out.push(o.previousRows.map(problemRow));
   }
   if (inv) out.push(inventoryParts(session));
   if (S.plan) out.push(renderPlan(S.plan));
@@ -202,6 +211,9 @@ function renderOutcome() {
   fill('outcome',
     o.status ? h('p', { 'data-testid': 'status', class: o.report.status === 'validated' ? 'status ok' : 'status bad' }, o.status) : null,
     o.rows.length ? h('div', { class: 'rows' }, o.rows.map(problemRow)) : null,
+    // CV-O3 (2026-12-13, OO-8): a Build prompt refused for a previous SDD of another source offers a way on.
+    session.canStartWithoutPrevious() ? h('div', { 'data-testid': 'start-without-previous-note', class: 'note' }, START_WITHOUT_NOTE_TEXT, ' ',
+      h('button', { type: 'button', onclick: onStartWithout }, 'Start without previous SDD')) : null,
     o.canRepair ? h('button', { type: 'button', onclick: onRepair }, 'Build repair prompt') : null);
   return o;
 }
@@ -311,8 +323,9 @@ function thingEl(op, b, opts) {
   b.ice ? h('p', { 'data-testid': 'thing-ice-note', class: 'note' }, ICE_NOTE_TEXT) : null,
   b.confirmation ? h('p', { 'data-testid': 'confirmation', class: 'note confirmation' }, CONFIRMATION_TEXT[0], q(b.confirmation.by), CONFIRMATION_TEXT[1],
     readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearConfirmation', b.confirmation.token) }, 'Clear decision')]) : null,
-  b.mergeNotes.map((m) => h('p', { 'data-testid': 'merge-note', class: 'note' }, T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3],
-    readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearMerge', m.tokens[0], m.tokens[1]) }, 'Clear decision')])),
+  b.mergeNotes.map((m) => h('div', { 'data-testid': 'merge-note', 'data-merge': mergeId(m.tokens[0], m.tokens[1]), tabindex: '-1', class: 'note' }, T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3],
+    readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearMerge', m.tokens[0], m.tokens[1]) }, 'Clear decision')],
+    (m.rows || []).map(problemRow))),
   readOnly ? null : h('div', { class: 'acts' },
     b.ice && !b.confirmation ? h('button', { type: 'button', onclick: () => thingAct('confirmThing', b.confirmToken) }, 'Confirm assessed') : null,
     h('button', { type: 'button', class: 'reject', onclick: () => thingAct('rejectThing', b.token) }, 'Reject thing'),
@@ -330,7 +343,10 @@ function reviewEl(op, o, opts) {
   if (typeof op.review !== 'function') return op.items().map((it) => itemEl(op, it, opts));
   const rv = op.review(o);
   return [
-    rv.groups.map((g) => h('div', { class: 'reply-group', 'data-report': g.reportSha },
+    rv.groups.map((g) => h('section', { 'data-testid': 'reply', class: 'reply-group', 'data-report': g.reportSha },
+      // CV-O2 (2026-12-13, OO-4): each validated reply in its own section, in the order checked.
+      h('h3', { 'data-testid': 'reply-heading', class: 'reply-heading' }, replyHeading(g.reportSha, g.batch, g.round, (x) => q(x))),
+      g.keptForActs ? h('p', { 'data-testid': 'kept-for-acts', class: 'note' }, KEPT_FOR_ACTS_TEXT) : null,
       h('div', { 'data-testid': 'things', 'data-report': g.reportSha, class: 'things' },
         h('h3', { 'data-testid': 'things-heading' }, thingsHeading(g.thingsCount)),
         g.blocks.map((b) => thingEl(op, b, opts))),
@@ -338,7 +354,11 @@ function reviewEl(op, o, opts) {
         h('h3', {}, aboutRecordHeading(g.record.n)), g.record.items.map((it) => itemEl(op, it, opts))) : null,
       g.notSaid.n || g.notSaid.items.length ? h('div', { 'data-testid': 'not-said', class: 'about-group' },
         h('h3', {}, notSaidHeading(g.notSaid.n)), g.notSaid.items.map((it) => itemEl(op, it, opts))) : null,
-      g.others.map((it) => itemEl(op, it, opts)))),
+      // CV-O2 (2026-12-13, OO-5): the reference and containment items shown with this reply.
+      g.others.length ? h('div', { 'data-testid': 'references', class: 'about-group' },
+        h('h3', {}, REFERENCES_HEADING), g.others.map((it) => itemEl(op, it, opts))) : null)),
+    rv.carried && rv.carried.length ? h('section', { 'data-testid': 'carried', class: 'carried-group' },
+      h('h3', {}, CARRIED_HEADING), rv.carried.map((it) => itemEl(op, it, opts))) : null,
     rv.loose.map((it) => itemEl(op, it, opts)),
   ];
 }
@@ -353,11 +373,16 @@ function renderItems(o) {
     reviewEl(session, o, { itemRows, marks }));
 }
 
-/** CV-O3 (rc.3 UX review): moves to the item a refused save names, and focuses it; v1.0: or to the thing's block. */
-function goToItem(key, thing = null) {
-  const el = thing
-    ? [...document.querySelectorAll('[data-testid="thing"]')].find((x) => x.getAttribute('data-token') === thing)
-    : [...document.querySelectorAll('[data-testid="item"]')].find((x) => x.getAttribute('data-key') === key);
+/**
+ * CV-O3 (rc.3 UX review): moves to the item a refused save names, and focuses it; v1.0: or to the thing's block;
+ * 2026-12-13: or to the merge note, the split's block or the previous-SDD line its row is on.
+ */
+function goTo(r) {
+  const all = (sel) => [...document.querySelectorAll(sel)];
+  const el = r.place === 'previous' ? document.querySelector('[data-testid="previous"]')
+    : r.place === 'merge' ? all('[data-testid="merge-note"]').find((x) => x.getAttribute('data-merge') === r.merge)
+      : r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
+        : all('[data-testid="item"]').find((x) => x.getAttribute('data-key') === r.key);
   if (!el) return;
   el.setAttribute('tabindex', '-1');
   el.scrollIntoView({ block: 'center' });
@@ -367,13 +392,27 @@ function goToItem(key, thing = null) {
 function refusalEl() {
   const r = saveRefusal;
   if (!r || r.session !== session || !sameStamp(r.at, refusalStamp())) return null;
-  const link = r.key ? h('a', { href: '#', 'data-testid': 'save-refusal-link', onclick: (e) => { e.preventDefault(); goToItem(r.key, r.thing); } }, `Go to ${r.key}`) : null;
-  // The refusal's own reason (the row's message, quoted), then its code; the row itself stays on the item.
-  const T = SAVE_REFUSED_TEXT, N = SAVE_REFUSED_NO_MESSAGE_TEXT;
-  const body = !r.code ? [r.text]
-    : r.message ? [T[0], q(r.key), T[1], h('span', { 'data-quoted': true, class: 'q', 'data-testid': 'save-refusal-reason' }, r.message), T[2], q(r.code), T[3]]
-      : [N[0], q(r.key), N[1], q(r.code), N[2]];
+  const go = (...text) => h('a', { href: '#', 'data-testid': 'save-refusal-link', onclick: (e) => { e.preventDefault(); goTo(r); } }, ...text);
+  // CV-O3 (2026-12-13): every key in the notice, the one in the link included, is a quoted element.
+  const keyed = r.key !== null && r.key !== undefined;
+  const link = keyed ? go('Go to ', q(r.key))
+    : SAVE_REFUSED_LINK_TEXT[r.place] && r.code ? go(SAVE_REFUSED_LINK_TEXT[r.place]) : null;
+  // The refusal's own reason (the row's message, quoted), then its code; the row itself stays where the notice says.
+  const reason = () => h('span', { 'data-quoted': true, class: 'q', 'data-testid': 'save-refusal-reason' }, r.message);
+  const onThing = r.place === 'thing';
+  const T = onThing ? SAVE_REFUSED_THING_TEXT : SAVE_REFUSED_TEXT, N = onThing ? SAVE_REFUSED_THING_NO_MESSAGE_TEXT : SAVE_REFUSED_NO_MESSAGE_TEXT;
+  const K = SAVE_REFUSED_NO_KEY_TEXT[SAVE_REFUSED_NO_KEY_TEXT[r.place] ? r.place : 'none'];
+  const body = !r.code ? (keyed ? notRecordedEl(r.text, r.key) : [r.text])
+    : !keyed ? [K[0], r.message !== null ? reason() : '—', K[1], q(r.code), K[2]]
+      : r.message ? [T[0], q(r.key), T[1], reason(), T[2], q(r.code), T[3]]
+        : [N[0], q(r.key), N[1], q(r.code), N[2]];
   return h('p', { 'data-testid': 'save-refusal', role: 'alert', class: 'note refusal' }, body, link ? [' ', link] : null);
+}
+
+/** CV-O3: the not-recorded text, its key quoted. */
+function notRecordedEl(text, key) {
+  const i = text.indexOf(key);
+  return i < 0 ? [text] : [text.slice(0, i), q(key), text.slice(i + key.length)];
 }
 
 function renderSaved() {
@@ -386,7 +425,7 @@ function renderSaved() {
 /** CV-O2 (v1.0): the Merge with… and Split… dialogs. */
 function thingDialogEl() {
   const { kind, block: b } = thingDialog;
-  const close = () => { thingDialog = null; render(); };
+  const close = () => closeThingDialog();
   if (kind === 'merge') {
     const radios = b.mergeOptions.map((x) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'merge-with', value: x.token }), ' ', q(x.name)));
     const go = () => {
@@ -417,7 +456,40 @@ function thingDialogEl() {
     h('div', { class: 'acts' }, h('button', { type: 'button', id: 'tdialog-go', disabled: true, onclick: go }, 'Split'), h('button', { type: 'button', onclick: close }, 'Cancel')));
 }
 
+/** CV-O2 (2026-12-13, OO-7): Cancel or Escape closes the Merge or Split dialog with no act; focus returns to its button. */
+function closeThingDialog() {
+  if (!thingDialog) return;
+  returnFocus = { token: thingDialog.block.token, label: thingDialog.kind === 'merge' ? 'Merge with…' : 'Split…' };
+  thingDialog = null;
+  render();
+  const blockEl = [...document.querySelectorAll('[data-testid="thing"]')].find((x) => x.getAttribute('data-token') === returnFocus.token);
+  const btn = blockEl ? [...blockEl.querySelectorAll(':scope > .acts > button')].find((b) => b.textContent === returnFocus.label) : null;
+  returnFocus = null;
+  if (btn) btn.focus();
+}
+
+/** CV-O3 (2026-12-13, OO-8): Start without previous SDD, after the confirmation when the session holds anything. */
+function onStartWithout() {
+  if (session.startWithoutNeedsConfirm() && !startDialog) { startDialog = true; render(); return; }
+  startDialog = false;
+  session.startWithoutPrevious();
+  saveRefusal = null;
+  say('Started without the previous SDD.');
+  render();
+}
+
 function renderDialog() {
+  if (startDialog) {
+    fill('dialog-host', h('div', { class: 'backdrop' }, h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sdialog-text', 'data-testid': 'dialog-start-without', class: 'dialog' },
+      h('p', { id: 'sdialog-text' }, START_WITHOUT_CONFIRM_TEXT),
+      h('div', { class: 'acts' },
+        h('button', { type: 'button', id: 'sdialog-export', onclick: () => { onExportReview(); } }, 'Export review details'),
+        h('button', { type: 'button', onclick: onStartWithout }, 'Start without previous SDD'),
+        h('button', { type: 'button', onclick: () => { startDialog = false; render(); } }, 'Cancel')))));
+    const first = document.getElementById('sdialog-export');
+    if (first && !first.contains(document.activeElement) && !document.querySelector('[data-testid="dialog-start-without"]').contains(document.activeElement)) first.focus();
+    return;
+  }
   if (thingDialog) {
     fill('dialog-host', h('div', { class: 'backdrop' }, thingDialogEl()));
     const first = document.querySelector('#dialog-host input');
@@ -601,10 +673,16 @@ function onSave() {
   if (!r.bytes) {
     say(r.message || 'Nothing was saved.');
     // CV-O3 (v0.10): a C-S6 refusal (R-S35's E-ACC-RANGE) is shown on the item it names; nothing is downloaded.
-    if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true, things: r.things ?? null };
-    // rc.3 UX review: and beside Save SDD, with a link to that item (v1.0: or to the thing's block).
+    if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true, things: r.things ?? null, place: r.place ?? null };
+    // rc.3 UX review: and beside Save SDD, with a link to where its row is (CV-O3, 2026-12-13: an item, a thing's
+    // block, a merge note, a split's block or the previous-SDD line).
     const row = r.rows && r.rows[0];
-    saveRefusal = { session, at: refusalStamp(), key: row?.key ?? r.unrecorded ?? null, thing: (r.things && r.things[0]) ?? null, code: row?.key ? row.code : null, message: row?.key ? row.message ?? null : null, text: r.message || 'Nothing was saved.' };
+    const place = r.place ? r.place.kind : null;
+    saveRefusal = {
+      session, at: refusalStamp(), place, key: row ? row.key : r.unrecorded ?? null, thing: (r.things && r.things[0]) ?? null,
+      merge: place === 'merge' ? mergeId(r.place.merge.a, r.place.merge.b) : null,
+      code: row ? row.code : null, message: row ? row.message ?? null : null, text: r.message || 'Nothing was saved.',
+    };
     render();
     return;
   }
@@ -636,7 +714,8 @@ function init() {
   $('save').addEventListener('click', onSave);
   $('export-review').addEventListener('click', onExportReview);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && (dialog || thingDialog)) { dialog = null; thingDialog = null; render(); }
+    if (e.key === 'Escape' && thingDialog) { closeThingDialog(); return; }
+    if (e.key === 'Escape' && (dialog || startDialog)) { dialog = null; startDialog = false; render(); }
   });
   // The name field starts empty and is never filled by the tool (PR-O1(c)).
   $('name').value = '';

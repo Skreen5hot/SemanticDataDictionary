@@ -1,0 +1,10 @@
+page sha256 eef50466
+batches: 1; first: Batch 1 of 1 · 763cad07 · 75832 bytes Copy prompt
+check run-r2/2-your-reply.txt: status "Rejected: 1 problem(s). Nothing from this reply can be used."; problem rows 2: E-CHK-RANGE · at:Hardware/Owner · relation · cco:ont00001866 · R-S8 — relation cco:ont00001866 does not admit the referent classes it connects (domain/range). | W-CHK-THING-ICE · t10 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before acceptin
+repair prompt: Repair prompt, round 2 · Batch 1 of 1 · 7687d116 · 76237 bytes Copy repair promp
+check run-r2/4-reply.txt: status "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."; problem rows 1: W-CHK-THING-ICE · t10 · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before acceptin
+items shown: 52
+bulk: Accept all 52 validated
+Confirm assessed pressed: 1
+decisions shown: 52 of 52
+saved sdd-20261213T120510Z.jsonld: sddVersion 4; mappings 52; open 0; things 13; sha256 4971f2f5

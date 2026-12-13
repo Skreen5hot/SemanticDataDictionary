@@ -160,10 +160,12 @@ export function buildPrompts({ skeletonBytes, inventoryBytes, keys = null, budge
     previous = readPrevious(previousBytes);
     const format = formatOf(skeleton, 'skeleton');
     if (previous.source.format !== format) {
-      throw new UsageError('E-USAGE', `the previous SDD was made from ${previous.source.format} input; this skeleton is ${format}`);
+      // R-S41 (2026-12-13): R-S17's source-format detail.
+      throw new UsageError('E-USAGE', `the previous SDD was made from another source format (${previous.source.format}); this input is ${format}`);
     }
     if (format === NSC_FORMAT && previous.source.contractId !== skeleton.source.contractId) {
-      throw new UsageError('E-USAGE', 'the previous SDD was made from another contract than this skeleton (contractId differs)');
+      // R-S41 (2026-12-13): the contract detail names both contractIds.
+      throw new UsageError('E-USAGE', `the previous SDD was made from another contract (${previous.source.contractId}); this input is ${skeleton.source.contractId}`);
     }
     previousSddSha256 = sha256Hex(toU8(previousBytes));
   }
