@@ -208,7 +208,12 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const mergeAtt = [], splitAtt = []; // R-S43: { key (the survivor; the original and the new thing), att }, in array order
   const attOf = (e) => (e && typeof e === 'object' && !Array.isArray(e) && typeof e.by === 'string' && typeof e.at === 'string' ? { by: e.by, at: e.at } : { by: dec.by, at: 'ACT' });
   const mergedNames = new Map(); // survivor key -> set of keys merged into it in this act
-  const isReferent = (k) => typeSlots.has(k) && mappings.has(k) && mappings.get(k).kind === 'type';
+  // A referent thing is the thing keyed by its type's key (R-S39 rule (1): "a referent's key being its type's"), whether or
+  // not its type's mapping is in this act's mappings: R-S39 says "a referent thing is written only while its type's
+  // mapping is in mappings" and R-S40 "a referent thing is carried iff its type's mapping is carried", so a referent thing
+  // exists apart from its type's mapping. (Task D, V-S9/g3/4: a known referent named again by an attribute, its type open
+  // in the act, merged with a carried referent: two referents, E-ACC-THING-ACT. The model had required the type's mapping.)
+  const isReferent = (k) => typeSlots.has(k) || prevTypeKeys.has(k);
   // ---- merges, in array order
   for (const entry of dec.merges || []) {
     const pair = T.pairOf(entry);

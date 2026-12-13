@@ -1,0 +1,142 @@
+=== d-h-s1-host/V-S5/16
+op 1 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1scan-event-33~1status-174","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:at:object-type-attribute~1scan-event-33~1status-174","class":"cco:ont00000749","label":"an organizational unit","evidence":["at:object-type-attribute~1scan-event-33~1status-174","ot:object-type~1scan-event-33-33"],"rationale":"The records of ot:object-type~1scan-event-33-33 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"2/3","promptSha256":"e20d634f2ab95f41880bf010c0dffbf3722e65a86cf913ff8d4f0be237e84bf3","proposalSha256":"7bc35b8274cbfc70ffee23025f8a5d2a5b8c5098f131966ed1e3ce469888254c","checkReportSha256":"5afe97a1701f69301add2ee05384505834474c0b74eb78e0c7cc38afb1d3d103"},"acceptance":{"decision":"accepted","by":"Name \"quoted\" \\ back","at":"2026-
+out retired undefined
+out mappings about it ["at:object-type-attribute~1scan-event-33~1code-2-178"]
+pre {"key":"th:at:object-type-attribute~1scan-event-33~1status-174","ref":{"report":"5afe97a1701f69301add2ee05384505834474c0b74eb78e0c7cc38afb1d3d103","id":"t10"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:at:object-type-attribute~1scan-event-33~1status-174","at":null,"class":"cco:ont00000749","ice":true,"evidence":["at:object-type-attribute~1scan-event-33~1status-174","ot:object-type~1scan-event-33-33"],"attrs":[{"key":"at:object-type-attribute~1scan-event-33~1code-2-178","carried":false}],"owner":null}
+mappings of its report naming t10 [["ot:object-type~1scan-event-33-33","referent","reject",null],["at:object-type-attribute~1scan-event-33~1notes-171","about",null,null],["at:object-type-attribute~1scan-event-33~1code-2-178","about","accept",null],["at:object-type-attribute~1scan-event-33~1status-174","about",null,null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S5/35
+op 2 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Hardware 6/Cost~0Center 2","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:at:Hardware 6/Cost~0Center 2","class":"cco:ont00001175","label":"{{CATALOGUE}} {{DATA}} {{SKELETON}} {{ERRORS}} {{UNKNOWN}}","evidence":["at:Hardware 6/Cost~0Center 2","ot:Hardware 6"],"rationale":"The records of ot:Hardware 6 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/2","promptSha256":"b65b27ac615e72b1e3e7877ff8c27bbf28879663b3dc70303c7b55cfc5b2cfb6","proposalSha256":"303f33910fd007f3415cef549fbcb1d8bc7586c3185540345e70a5d22cf7b56b","checkReportSha256":"6f4fbb2ffe221e8b51ab6f227e6170d0fb21214e426a906f0ad167d66a3a13ed"},"acceptance":{"decision":"accepted","by":"Correct Accepted","at":"2026-12-13T20:06:29Z"},"confirmation":{"by":"Bob","at":"2021
+out retired undefined
+out mappings about it ["at:Hardware 6/Serial Number"]
+pre {"key":"th:at:Hardware 6/Cost~0Center 2","ref":{"report":"6f4fbb2ffe221e8b51ab6f227e6170d0fb21214e426a906f0ad167d66a3a13ed","id":"t17"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:at:Hardware 6/Cost~0Center 2","at":null,"class":"cco:ont00001175","ice":true,"evidence":["at:Hardware 6/Cost~0Center 2","ot:Hardware 6"],"attrs":[{"key":"at:Hardware 6/Serial Number","carried":false}],"owner":null}
+mappings of its report naming t17 [["ot:Hardware 6","referent","reject",null],["at:Hardware 6/Cost~0Center 2","about",null,null],["at:Hardware 6/Serial Number","about","accept",null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S5/62
+op 3 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Scan Event 2/Ports~1Protocols#4","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:at:Scan Event 2/Ports~1Protocols#4","class":"cco:ont00000029","label":"{{CATALOGUE}} {{DATA}} {{SKELETON}} {{ERRORS}} {{UNKNOWN}}","evidence":["at:Scan Event 2/Ports~1Protocols","ot:Scan Event 2"],"rationale":"The records of ot:Scan Event 2 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/1","promptSha256":"3ca9285caa75b046a5a8b0a1b6c9be47ec9cdd7d1dda6950e67ec6a54b6c20ac","proposalSha256":"bfa5c677d762a7e6cd811cdb183f0e5d4c42a152296c4ef773c903a50cc58d7e","checkReportSha256":"a1457914a5f95c2a9105c5be95701f4f32c84288c20aac5627192f56c95abc76"},"acceptance":{"decision":"accepted","by":"Correct Accepted","at":"2026-12-13T20:07:49Z"},"confirmation":{"by":"A
+out retired undefined
+out mappings about it ["at:Scan Event 2/URL","at:Scan Event 2/Notes"]
+pre {"key":"th:at:Scan Event 2/Ports~1Protocols#4","ref":{"report":"a1457914a5f95c2a9105c5be95701f4f32c84288c20aac5627192f56c95abc76","id":"t6"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:at:Scan Event 2/Ports~1Protocols","at":null,"class":"cco:ont00000029","ice":true,"evidence":["at:Scan Event 2/Ports~1Protocols","ot:Scan Event 2"],"attrs":[{"key":"at:Scan Event 2/URL","carried":false},{"key":"at:Scan Event 2/Notes","carried":false}],"owner":null}
+mappings of its report naming t6 [["ot:Scan Event 2","referent","reject",null],["at:Scan Event 2/Capacity GB","about","reject",null],["at:Scan Event 2/URL","about","accept",null],["at:Scan Event 2/Notes","about","accept",null],["at:Scan Event 2/URL 2","about",null,null],["at:Scan Event 2/Email","about",null,null],["at:Scan Event 2/Email 2","about",null,null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S5/g3-69
+op 0 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:ent:e2","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:ent:e2","class":"cco:ont00000067","label":"Emoji 😀 rack 🖥️, math 𝔘𝔫, CJK ext 𠜎","evidence":["ent:e2"],"rationale":"The records of ent:e2 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"3/3","promptSha256":"927709a2dc334e7dd76a320ec709e07123aa6d8ccf4e8f7df090ed301a3b9b01","proposalSha256":"e92ce31bdcbd6909b0e64f697050575ee31750efe8c52f0c667822c1c472ecc6","checkReportSha256":"2f1b2a476a5f741a8037ffaa7e5fc9a70b5db082f1cf796c9c0f9268a403c9ad"},"acceptance":{"decision":"accepted","by":"Aaron Damiano","at":"2026-12-13T20:13:01Z"},"confirmation":{"by":"Bob","at":"2020-12-28T23:56:52Z"}}
+out retired undefined
+out mappings about it ["att:e2/Rack%20🖥"]
+pre {"key":"th:ent:e2","ref":{"report":"2f1b2a476a5f741a8037ffaa7e5fc9a70b5db082f1cf796c9c0f9268a403c9ad","id":"t1"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:ent:e2","at":null,"class":"cco:ont00000067","ice":true,"evidence":["ent:e2"],"attrs":[{"key":"att:e2/Rack%20🖥","carried":false}],"owner":null}
+mappings of its report naming t1 [["ent:e2","referent","reject",null],["att:e2/Rack%20🖥","about","accept",null],["att:e2/Owner","about",null,null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S5/g3-79
+op 0 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","class":"cco:ont00000140","label":"{{CATALOGUE}} {{DATA}} {{SKELETON}} {{ERRORS}} {{UNKNOWN}}","evidence":["att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","ent:#"],"rationale":"The records of ent:# are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/1","promptSha256":"259b1e83b68baa13a683e48eb5b6cd0e6dde2f535a922077d56eefa89ece3fcc","proposalSha256":"d17ee0687f3c22e67eb2742bec04c966e92076f3e6c9f8677cb627f10aa67f62","checkReportSha256":"b929f18abb5d737a2e80cf8a96a5505e5a7cef19bfcd1af5559e73c23d337e26"},"acceptance":{"decision":"accepted","by":"Aaron Damiano","at":"2026-12-13T20:13:22
+out retired undefined
+out mappings about it ["att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass"]
+pre {"key":"th:att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","ref":{"report":"b929f18abb5d737a2e80cf8a96a5505e5a7cef19bfcd1af5559e73c23d337e26","id":"t1"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","at":null,"class":"cco:ont00000140","ice":true,"evidence":["att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","ent:#"],"attrs":[{"key":"att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","carried":false}],"owner":null}
+mappings of its report naming t1 [["ent:#","referent","reject",null],["att:#/Physical%20IT%20equipment%20tracked%20by%20the%20ass","about","accept",null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S5/g3-83
+op 0 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:ent:#","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:ent:#","class":"cco:ont00001352","label":"a team","evidence":["ent:#"],"rationale":"The records of ent:# are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/1","promptSha256":"63a80e348e731a60f9a4957a4234013a099e81ac85ca73fcca28177f50fff185","proposalSha256":"e3f21e9fa040109aec25acf4311ca8b3d73d532e2e2a8abc5cd70e7a58eafdec","checkReportSha256":"15f78eb47a9c38f95102a8f7ba7fd42c2ab5e3206d036a50b00fcc886e0fa446"},"acceptance":{"decision":"accepted","by":"Approved Verifier","at":"2026-12-13T20:13:33Z"},"confirmation":{"by":"Name \"quoted\"  back","at":"2022-03-16T03:42:30Z"}}
+out retired undefined
+out mappings about it ["att:#/First%20line%0ASecond%20line%0A%0AFourth%20line%20afte"]
+pre {"key":"th:ent:#","ref":{"report":"15f78eb47a9c38f95102a8f7ba7fd42c2ab5e3206d036a50b00fcc886e0fa446","id":"t1"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:ent:#","at":null,"class":"cco:ont00001352","ice":true,"evidence":["ent:#"],"attrs":[{"key":"att:#/First%20line%0ASecond%20line%0A%0AFourth%20line%20afte","carried":false}],"owner":null}
+mappings of its report naming t1 [["ent:#","referent","reject",null],["att:#/Created%202024-01-15T10:00:00Z%20by%20the%20nigh","about","reject",null],["att:#/First%20line%0ASecond%20line%0A%0AFourth%20line%20afte","about","accept",null]]
+decisions naming it []
+merges []
+splits []
+op 2 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:ent:#","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:ent:#","class":"cco:ont00001352","label":"a team","evidence":["ent:#"],"rationale":"The records of ent:# are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/1","promptSha256":"63a80e348e731a60f9a4957a4234013a099e81ac85ca73fcca28177f50fff185","proposalSha256":"31f789cf0537dba2d28738763f5d4fd67cadf55d258f06ff0c051c88ebb07eaa","checkReportSha256":"94a921f84881c4e6125e8c508c17c24901227d83d12b590fca98384dc6f05fdd"},"acceptance":{"decision":"accepted","by":"Name \"quoted\" \\ back","at":"2026-12-13T20:13:36Z"},"confirmation":{"by":"Aaron Damiano","at":"2022-03-21T10:26:53Z"}}
+out retired undefined
+out mappings about it ["att:#/Created%202024-01-15T10:00:00Z%20by%20the%20nigh","att:#/First%20line%0ASecond%20line%0A%0AFourth%20line%20afte"]
+pre {"key":"th:ent:#","ref":{"report":"94a921f84881c4e6125e8c508c17c24901227d83d12b590fca98384dc6f05fdd","id":"t1"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:ent:#","at":null,"class":"cco:ont00001352","ice":true,"evidence":["ent:#"],"attrs":[{"key":"att:#/Created%202024-01-15T10:00:00Z%20by%20the%20nigh","carried":false},{"key":"att:#/First%20line%0ASecond%20line%0A%0AFourth%20line%20afte","carried":false}],"owner":null}
+mappings of its report naming t1 [["ent:#","referent","reject",null],["att:#/Created%202024-01-15T10:00:00Z%20by%20the%20nigh","about","accept",null],["att:#/First%20line%0ASecond%20line%0A%0AFourth%20line%20afte","about","accept",null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S5/g3-93
+op 1 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:att:e3/Code","exit":1} ambiguous []
+prev thing {"key":"th:att:e3/Code","class":"cco:ont00000203","label":"the site it is kept at","evidence":["att:e3/Code","att:e3/Rack%20🖥","ent:e3"],"rationale":"The records of ent:e3 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/1","promptSha256":"bfa35c415dd678343ff268d9d41e2c969ff29aab38ea2b38c00876a6507999c5","proposalSha256":"c07dd5125c2ab049f01fa465f63dba81e672c3e0dbf577bfdb63e020da3afb3e","checkReportSha256":"27c6c0c83f0a02d3219d9969fbfdfc693e81e468335d45d443007676ce6f0ee2"},"acceptance":{"decision":"accepted","by":"Name \"quoted\" \\ back","at":"2026-12-13T20:13:59Z"},"confirmation":{"by":"Name \"quoted\"  back","at":"2029-08-08T21:21:11Z"}}
+prev retired undefined
+out thing undefined
+out retired undefined
+out mappings about it []
+pre {"key":"th:att:e3/Code","ref":{"report":"27c6c0c83f0a02d3219d9969fbfdfc693e81e468335d45d443007676ce6f0ee2","id":"t6"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:att:e3/Code","at":null,"class":"cco:ont00000203","ice":true,"evidence":["att:e3/Code","att:e3/Rack%20🖥","ent:e3"],"attrs":[{"key":"att:e3/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name","carried":false},{"key":"att:e3/Rack%20🖥","carried":false}],"owner":null}
+mappings of its report naming t6 [["ent:e3","referent","reject",null],["att:e3/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name","about","accept",null],["att:e3/Code","about",null,null],["att:e3/Rack%20🖥","about","accept",null]]
+decisions naming it []
+merges []
+splits []
+op 8 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:att:e3/Code","exit":1} ambiguous []
+prev thing {"key":"th:att:e3/Code","class":"cco:ont00000203","label":"the site it is kept at","evidence":["att:e3/Code","att:e3/Rack%20🖥","ent:e3"],"rationale":"The records of ent:e3 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/1","promptSha256":"bfa35c415dd678343ff268d9d41e2c969ff29aab38ea2b38c00876a6507999c5","proposalSha256":"c07dd5125c2ab049f01fa465f63dba81e672c3e0dbf577bfdb63e020da3afb3e","checkReportSha256":"27c6c0c83f0a02d3219d9969fbfdfc693e81e468335d45d443007676ce6f0ee2"},"acceptance":{"decision":"accepted","by":"Name \"quoted\" \\ back","at":"2026-12-13T20:13:59Z"},"confirmation":{"by":"Name \"quoted\"  back","at":"2029-08-08T21:21:11Z"}}
+prev retired undefined
+out thing undefined
+out retired undefined
+out mappings about it []
+pre {"key":"th:att:e3/Code","ref":{"report":"5a11760e49e9cfabfa06909a541217936b19694b671940efd36df4c2e20b3198","id":"t6"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:att:e3/Code","at":null,"class":"cco:ont00000203","ice":true,"evidence":["att:e3/Code","att:e3/Rack%20🖥","ent:e3"],"attrs":[{"key":"att:e3/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name","carried":false},{"key":"att:e3/Code","carried":false}],"owner":null}
+mappings of its report naming t6 [["ent:e3","referent","reject",null],["att:e3/{\"key\":\"ot:Injected\",\"kind\":\"type\",\"name","about","accept",null],["att:e3/Code","about","accept",null],["att:e3/Rack%20🖥","about","reject",null]]
+decisions naming it []
+merges []
+splits []
+=== d-h-s1-host/V-S9/64
+op 4 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Ticket 9/Start 2","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:at:Ticket 9/Start 2","class":"cco:ont00000969","label":"Created 2024-01-15T10:00:00Z by the nightly import; due 2025-12-31","evidence":["at:Ticket 9/Start 2","ot:object-type~1ticket-9-9"],"rationale":"The records of ot:object-type~1ticket-9-9 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"1/3","promptSha256":"fde1efa7a5aca2060f330c930e3823aba90f05f49b03f90751472b19f9a72b96","proposalSha256":"d00da6f75f05abbd3b481a2362c24a3b53d2017464bccfc8bdc4528edc0b49ec","checkReportSha256":"3fefd3d9375720e01d08ad072f04e1a36bc23768441d86c81d13794394c09b43"},"acceptance":{"decision":"accepted","by":"Δ Reviewer","at":"2026-12-13T20:24:24Z"},"confirmation":{"by":"Dana
+out retired undefined
+out mappings about it ["at:object-type-attribute~1ticket-9~1ip-address-2-25"]
+pre {"key":"th:at:Ticket 9/Start 2","ref":{"report":"3fefd3d9375720e01d08ad072f04e1a36bc23768441d86c81d13794394c09b43","id":"t17"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:at:Ticket 9/Start 2","at":null,"class":"cco:ont00000969","ice":true,"evidence":["at:Ticket 9/Start 2","ot:object-type~1ticket-9-9"],"attrs":[{"key":"at:object-type-attribute~1ticket-9~1ip-address-2-25","carried":false}],"owner":null}
+mappings of its report naming t17 [["ot:object-type~1ticket-9-9","referent","reject",null],["at:Ticket 9/Owner 2","about",null,null],["at:object-type-attribute~1ticket-9~1ip-address-2-25","about","accept",null],["at:Ticket 9/Status","about",null,null]]
+decisions naming it []
+merges [{"pair":[{"key":"th:at:object-type-attribute~1cost-center-15~1notes-39"},{"key":"th:at:object-type-attribute~1cafe-18~1capacity-gb-50"}],"by":"Aaron Damiano","at":"2020-11-05T09:42:56Z"}]
+splits [{"thing":{"key":"th:at:object-type-attribute~1cafe-18~1capacity-gb-50"},"attributes":["at:object-type-attribute~1organization-10~1ip-address-4-27"],"by":"Aaron Damiano","at":"2021-07-02T23:33:17Z"},{"thing":{"report":"3fefd3d9375720e01d08ad072f04e1a36bc23768441d86c81d13794394c09b43","id":"t25"},"attributes":["at:object-type-attribute~1software-3~1notes-13"]}]
+=== d-h-s1-host/V-S9/96
+op 7 exit 0 model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb-171","exit":1} ambiguous []
+prev thing undefined
+prev retired undefined
+out thing {"key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb-171","class":"cco:ont00000293","label":"the site it is kept at","evidence":["at:object-type-attribute~1cost-center-25~1capacity-gb-171","at:object-type-attribute~1cost-center-25~1serial-number-172","ot:object-type~1cost-center-25-25"],"rationale":"The records of ot:object-type~1cost-center-25-25 are about this.","splitFrom":null,"provenance":{"round":1,"batch":"3/3","promptSha256":"ccfbec898dea3f0dea9864d394237f0ca70bc2e437e766c97d7b75fe922402e6","proposalSha256":"1c86817f1c5973ed935a1d1a526a23b0cc97d85a9ae4c9799ecfb0e4dae10213","checkReportSha256":"2f5ff6339b0fa0b18ff97d76d84f1febf1d952334bf03dd00018959100553718"},"a
+out retired undefined
+out mappings about it ["at:object-type-attribute~1cost-center-25~1capacity-gb-171"]
+pre {"key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb-171","ref":{"report":"2f5ff6339b0fa0b18ff97d76d84f1febf1d952334bf03dd00018959100553718","id":"t2"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:at:object-type-attribute~1cost-center-25~1capacity-gb-171","at":null,"class":"cco:ont00000293","ice":true,"evidence":["at:object-type-attribute~1cost-center-25~1capacity-gb-171","at:object-type-attribute~1cost-center-25~1serial-number-172","ot:object-type~1cost-center-25-25"],"attrs":[{"key":"at:object-type-attribute~1cost-center-25~1capacity-gb-171","carried":false}],"owner":null}
+mappings of its report naming t2 [["ot:object-type~1cost-center-25-25","referent","reject","2f5ff633"],["at:object-type-attribute~1cost-center-25~1capacity-gb-171","about","accept",null],["at:object-type-attribute~1cost-center-25~1serial-number-172","about",null,null]]
+decisions naming it []
+merges [{"pair":[{"key":"th:at:object-type-attribute~1ticket-8~1ip-address-2-60"},{"key":"th:ot:object-type~1ports-protocols-19-19"}],"by":"Δ Reviewer","at":"2026-04-20T09:49:45Z"}]
+splits []
+=== d-h-s1-host/V-S9/97
+op 4 exit 0 model {"code":"E-ACC-THING-ACT","key":"th:at:object-type-attribute~1vendor-2~1serial-number-13","exit":1} ambiguous []
+prev thing {"key":"th:at:object-type-attribute~1vendor-2~1serial-number-13","class":"cco:ont00001003","label":"a person who uses it","evidence":["at:object-type-attribute~1vendor-2~1serial-number-13"],"rationale":"Evidence 1 for ot:object-type~1vendor-2-2.","splitFrom":null,"provenance":{"round":1,"batch":"6/14","promptSha256":"bdefe808dd622ca79b071286f3232d2be97190ddee22b5b9c13001864c1ed2ed","proposalSha256":"b757cc2868262ffe1edac319a8daa3f0eeda40b46d6f6f267af2bb68eec296fc","checkReportSha256":"06828076d43fae75476603d55fc144bdec7b9c197caf2a864b3662ec9de3a568"},"acceptance":{"decision":"accepted","by":"Dana","at":"2023-04-02T21:41:34Z"},"confirmation":null}
+prev retired undefined
+out thing {"key":"th:at:object-type-attribute~1vendor-2~1serial-number-13","class":"cco:ont00000476","label":"a person who uses it","evidence":["at:object-type-attribute~1vendor-2~1serial-number-13"],"rationale":"Evidence 1 for ot:object-type~1vendor-2-2.","splitFrom":null,"provenance":{"round":1,"batch":"6/14","promptSha256":"bdefe808dd622ca79b071286f3232d2be97190ddee22b5b9c13001864c1ed2ed","proposalSha256":"b757cc2868262ffe1edac319a8daa3f0eeda40b46d6f6f267af2bb68eec296fc","checkReportSha256":"06828076d43fae75476603d55fc144bdec7b9c197caf2a864b3662ec9de3a568"},"acceptance":{"decision":"accepted","by":"Dana","at":"2027-08-21T11:59:16Z"},"confirmation":{"by":"Bob","at":"2025-07-26T12:51:08Z"}}
+out retired undefined
+out mappings about it ["at:object-type-attribute~1vendor-2~1version-11","at:object-type-attribute~1vendor-2~1serial-number-13","at:object-type-attribute~1vendor-2~1code-14"]
+pre {"key":"th:at:object-type-attribute~1vendor-2~1serial-number-13","ref":{"report":"06828076d43fae75476603d55fc144bdec7b9c197caf2a864b3662ec9de3a568","id":"t2"},"prevThing":false,"origin":"reply","referent":false,"candidate":"th:at:object-type-attribute~1vendor-2~1serial-number-13","at":null,"class":"cco:ont00000476","ice":true,"evidence":["at:object-type-attribute~1vendor-2~1serial-number-13"],"attrs":[{"key":"at:object-type-attribute~1vendor-2~1version-11","carried":false},{"key":"at:object-type-attribute~1vendor-2~1serial-number-13","carried":false},{"key":"at:object-type-attribute~1vendor-2~1code-14","carried":false}],"owner":null}
+mappings of its report naming t2 [["at:object-type-attribute~1vendor-2~1version-11","about","accept",null],["at:object-type-attribute~1vendor-2~1serial-number-13","about","accept",null],["at:object-type-attribute~1vendor-2~1code-14","about","accept",null]]
+decisions naming it []
+merges []
+splits []

@@ -1,0 +1,587 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 8,
+    "scale": 1,
+    "runTag": "d-h-s1-host",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw",
+    "startedAt": "2026-12-13T21:33:55.757Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3Factor": 1,
+    "g3": {
+      "contracts": 200,
+      "origin": {
+        "hand": 117,
+        "nsc-gen-json": 43,
+        "nsc-gen-csv": 40
+      },
+      "attempts": {
+        "hand": 126,
+        "nsc-gen-json": 56,
+        "nsc-gen-csv": 43
+      },
+      "admitted": {
+        "hand": 117,
+        "nsc-gen-json": 43,
+        "nsc-gen-csv": 40
+      },
+      "refusalCodes": {
+        "NSC-R06": 9,
+        "NSC-GEN-E05": 1,
+        "NSC-GEN-E09": 9,
+        "NSC-GEN-E04": 3,
+        "NSC-GEN-E08": 3
+      },
+      "valueKinds": {
+        "boolean": 173,
+        "string": 320,
+        "object": 167,
+        "decimal": 218,
+        "datetime": 127,
+        "uri": 123,
+        "time": 113,
+        "binary": 139,
+        "integer": 199,
+        "date": 125
+      },
+      "slotKinds": {
+        "type": 416,
+        "attribute": 1704,
+        "containment": 158,
+        "reference": 160
+      },
+      "readiness": {
+        "ready": 97,
+        "blocked": 103
+      },
+      "noArtifact": 29,
+      "twoArtifacts": 26,
+      "noRecordedDigest": 55,
+      "withExtension": 155,
+      "entities": {
+        "1": 108,
+        "2": 26,
+        "3": 28,
+        "4": 18,
+        "5": 20
+      },
+      "collectionsPerEntity": {
+        "1": 194,
+        "2": 109,
+        "3": 113
+      }
+    },
+    "finishedAt": "2026-12-13T21:34:05.094Z",
+    "totalMs": 9337,
+    "cliCalls": 50,
+    "cliMsSum": 12375
+  },
+  "properties": {
+    "V-S9": {
+      "id": "V-S9",
+      "statement": "Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39's survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split's new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act's acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge's act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.",
+      "n": 2,
+      "pass": 0,
+      "fail": 2,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 12,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 6,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 6,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 3,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 3,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 2,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 1,
+          "fail": 4
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 2,
+          "fail": 1
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 0,
+          "fail": 1
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [
+        {
+          "clause": "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)",
+          "seed": "d-h-s1-host/V-S9/97",
+          "detail": "want E-ACC-THING-ACT (exit 1, key \"th:at:object-type-attribute~1vendor-2~1serial-number-13\"); got exit 0 ",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\021-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\011-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\010-paste.txt",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\005-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\004-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\020-prev-changed.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\019-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\022-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\021-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\011-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\010-paste.txt",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\005-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\004-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\020-prev-changed.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\019-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\022-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97"
+        },
+        {
+          "clause": "a refused act writes nothing (R-S23)",
+          "seed": "d-h-s1-host/V-S9/97",
+          "detail": "written",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\002-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\001-inv.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\021-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\011-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\010-paste.txt",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\005-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\004-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\020-prev-changed.jsonld",
+            "--known",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\019-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\022-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\002-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\001-inv.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\021-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\011-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\010-paste.txt",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\005-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\004-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\020-prev-changed.jsonld",
+              "--known",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\019-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97\\022-sdd.jsonld"
+            ],
+            "exit": 0,
+            "stderr": "",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\97"
+        },
+        {
+          "clause": "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)",
+          "seed": "d-h-s1-host/V-S9/g3/4",
+          "detail": "the model writes an SDD; got exit 1 {\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\049-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\050-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\049-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\050-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4"
+        },
+        {
+          "clause": "(model) the refusal names the first failing key in key order (R-S18, R-S39)",
+          "seed": "d-h-s1-host/V-S9/g3/4",
+          "detail": "key \"ent:e0\", want \"ent:e1\"",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\053-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\054-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\053-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\054-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4"
+        },
+        {
+          "clause": "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)",
+          "seed": "d-h-s1-host/V-S9/g3/4",
+          "detail": "the model writes an SDD; got exit 1 {\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\056-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\057-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\056-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\057-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4"
+        },
+        {
+          "clause": "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)",
+          "seed": "d-h-s1-host/V-S9/g3/4",
+          "detail": "the model writes an SDD; got exit 1 {\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+          "command": [
+            "sdd",
+            "accept",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\058-decisions.json",
+            "--checked",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+            "--previous",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+            "--out",
+            "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\059-sdd.jsonld"
+          ],
+          "output": {
+            "argv": [
+              "sdd",
+              "accept",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\044-sk.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\043-rerun\\inventory.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\058-decisions.json",
+              "--checked",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\048-report.jsonld",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\047-paste.txt",
+              "--previous",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\041-sdd.jsonld",
+              "--out",
+              "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4\\059-sdd.jsonld"
+            ],
+            "exit": 1,
+            "stderr": "{\"code\":\"E-ACC-THING-ACT\",\"key\":\"ent:e0\",\"field\":null,\"value\":null,\"rule\":\"R-S39\",\"message\":\"A merge, split or confirmation of these decisions names ent:e0 in a way R-S39 does not admit.\"}\n",
+            "stdout": ""
+          },
+          "input": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-2UAKBw\\V-S9\\g3-4"
+        }
+      ],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "Each act is judged against the judge's model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          15,
+          35
+        ],
+        "stats": {
+          "attributions": {
+            "decisions": 37,
+            "reports": 23,
+            "uncovered": 0,
+            "merges": 2,
+            "splits": 1,
+            "malformed": 1
+          },
+          "f3": {
+            "merge": 0,
+            "split": 0,
+            "confirmation": 0,
+            "reportForm": 0
+          },
+          "regressions": 0,
+          "branches": {
+            "referent+non": 7,
+            "two-referents": 0,
+            "previous+new": 0,
+            "two-previous-equal-at": 0,
+            "two-previous-different-at": 0,
+            "two-new-different-candidate": 1,
+            "two-new-equal-candidate": 0,
+            "chain": 2,
+            "same-thing-twice": 1,
+            "bad-reference": 0
+          },
+          "splits": {
+            "valid": 3,
+            "invalid": 0,
+            "takesMergedNewKey": 0,
+            "takesMergedPreviousKeyWithSuffix": 0,
+            "inMergeAct": 2,
+            "ofCarried": 3
+          },
+          "acts": 14,
+          "written": 8,
+          "refusals": {
+            "E-ACC-THING-ACT": 2,
+            "E-USAGE": 1
+          },
+          "ambiguous": {},
+          "readings": {},
+          "keyFromMovedEvidence": 0,
+          "mergedIntoDangling": 0,
+          "mutations": {
+            "referent-class": 2,
+            "role": 1
+          },
+          "swapChecks": 3,
+          "reopenedReturned": 1,
+          "restorations": 0,
+          "reruns": 2,
+          "hashNames": 18,
+          "variants": {
+            "changed-class": 1
+          },
+          "known": {
+            "bound": 7,
+            "withKnown": 3
+          },
+          "confirmations": {
+            "entries": 16,
+            "earlierAct": 0,
+            "duplicates": 2,
+            "mergedOnly": 1,
+            "malformed": 0
+          },
+          "relations": {
+            "a": 2,
+            "b": 0,
+            "c": 2,
+            "err": 0,
+            "misplaced": 0
+          }
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "d-h-s1-host/V-S9/97",
+        "d-h-s1-host/V-S9/g3/4",
+        "d-h-s1-host/V-S9/netguard"
+      ],
+      "ms": 8637
+    },
+    "V-S5 (v1.0, G4 sequences)": {
+      "id": "V-S5 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) the known binding (substituted, dropped or changed previous SDDs; a later act without --known or with the wrong one: E-ACC-MISMATCH), confirmations (R-S38's entry; malformed entries E-USAGE with R-S39's detail), E-ACC-RANGE messages, R-S35's v1.0 checks on every SDD written.",
+      "n": 2,
+      "pass": 2,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41)": {
+          "pass": 37,
+          "fail": 0
+        },
+        "(v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41)": {
+          "pass": 15,
+          "fail": 0
+        },
+        "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "(v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "(v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "(v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits)": {
+          "pass": 7,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "(v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "d-h-s1-host/V-S9/97",
+        "d-h-s1-host/V-S9/g3/4"
+      ],
+      "ms": 8637
+    },
+    "V-S6 (v1.0, G4 sequences)": {
+      "id": "V-S6 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form, whichever attribution it comes from (R-S43); no other date or time.",
+      "n": 2,
+      "pass": 2,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on)": {
+          "pass": 8,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "d-h-s1-host/V-S9/97",
+        "d-h-s1-host/V-S9/g3/4"
+      ],
+      "ms": 8637
+    }
+  }
+}
