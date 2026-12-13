@@ -1354,6 +1354,21 @@
       "file": "fixtures/witnesses/minimal/sdd-merged-dropped.jsonld",
       "sha256": "29ed79df1edd677d1c3d3ab81a300ca90363791ceab8e11dbc376b5279d94dca",
       "bytes": 2875
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-cc-new.txt",
+      "sha256": "e89d69dd1928040a4be9f8bbd845616eee2ed78483c16db07223990df85ce788",
+      "bytes": 847
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-cc-new.jsonld",
+      "sha256": "c08d962c26b29ec46c278743f9cbc2b9b5bb1a99fd299e478fb2d54294d0d94a",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-org-cc-new.jsonld",
+      "sha256": "a7bbee9522684e56f303257159d35785d67c26361b6812e364ebd5bf56ccb7a7",
+      "bytes": 5635
     }
   ],
   "superseded": [
@@ -2242,6 +2257,66 @@
       "code": "E-USAGE",
       "key": null,
       "message": "the previous SDD was made from another contract (nsc:gen:2b22a7edca2c6535); this input is nsc:gen:4a022d9dbb2b84f1"
+    },
+    {
+      "witness": "W-CS6-Δ94",
+      "code": "E-ACC-UNCOVERED",
+      "key": "at:Person/Manager",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ94 (b)",
+      "code": "E-ACC-UNCOVERED",
+      "key": "at:Person/Manager",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ94: control (W-CS6-Δ83 (f))",
+      "code": "E-ACC-UNCOVERED",
+      "key": "ot:Person",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ95",
+      "code": "E-ACC-UNCOVERED",
+      "key": "at:Organization/Name",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ95 (b)",
+      "code": "E-ACC-UNCOVERED",
+      "key": "at:Organization/Name",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ96",
+      "code": "E-ACC-RELATION",
+      "key": "at:Organization/Cost Center",
+      "message": "A relation is given for an attribute that is not about another thing accepted in this act."
+    },
+    {
+      "witness": "W-CS6-Δ96 (b)",
+      "code": "E-ACC-RELATION",
+      "key": "at:Organization/Cost Center",
+      "message": "A relation is given for an attribute that is not about another thing accepted in this act."
+    },
+    {
+      "witness": "W-CS6-Δ96: control (W-CS6-Δ26)",
+      "code": "E-ACC-RELATION",
+      "key": "at:Organization/Name",
+      "message": "A relation is given for an attribute that is not about another thing accepted in this act."
+    },
+    {
+      "witness": "W-CS6-Δ97",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ97 (b)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
     }
   ],
   "figures": [

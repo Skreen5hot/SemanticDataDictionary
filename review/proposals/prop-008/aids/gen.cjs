@@ -55,6 +55,7 @@ const written = [];
 const superseded = [];
 const refused = []; // refusal and usage witnesses issue no file; their expected stderr line is listed
 const figures = []; // [label, stated, computed]
+const QD1 = []; let QD1_PHASE = 'witnesses'; // the Q-D1 detector's records (accept), and the part of the run that made them
 function retainV8(rel, s) { // keep a changed witness's v0.8.1 bytes (from git) under superseded/v8/
   if (!rel.startsWith('fixtures/witnesses/') || rel.startsWith('fixtures/witnesses/superseded/')) return;
   let old; try { old = require('child_process').execFileSync('git', ['-C', ROOT, 'show', V8_COMMIT + ':' + rel], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return; } // new in v1.0
@@ -960,7 +961,11 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
   for (const e of decisions.confirmations || []) {
     const c = e.thing;
     if (has(c, 'key') && rejectedTypeOf(c) !== null) continue; // (2026-12-13) R-S39: no effect, also with no previous SDD
-    if (has(c, 'key')) { if (T.has(c.key) || alias.has(c.key) || prevThings[c.key]) confEntries.push([follow(c.key), e]); else thingActFail.push(c.key); continue; }
+    // (2026-12-13, on the judge's Task D, W-CS6-Δ97) {"key": K} names only "a thing of the previous SDD that this act
+    // writes before its merges and splits (carried, or named again in this act)" (R-S39), as resolve() reads it for a
+    // merge or split: a previous thing the act reopens names no thing of the act, although a new thing takes K
+    // (E-ACC-THING-ACT, R-S38). Before, any key in the pool or in the previous SDD's things was taken (the judge's J-M6-5).
+    if (has(c, 'key')) { if ((T.has(c.key) && T.get(c.key).origin === 'prev') || alias.has(c.key)) confEntries.push([follow(c.key), e]); else thingActFail.push(c.key); continue; }
     const r = reps.find((x) => x.sha === c.report);
     if (!r || !replyThing(r, c.id)) { thingActFail.push(null); continue; }
     const k = refKey.get(c.report + '|' + c.id); if (k !== undefined) confEntries.push([follow(k), e]);
@@ -1036,12 +1041,21 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     retiredThings = rt; }
   const retiredT = retiredThings.slice().sort((a, b) => strCmp(a.key, b.key));
   const env = { termListSha256: TL, ontologyTemplateCommit: tl.ontology_template_commit, contextIri: CTX3 };
+  // Q-D1 detector (2026-12-13, the spec delegate's caution, m6/spec-open-questions.md): a type rejected in this act
+  // whose reply referent is written as a thing that is not a referent (keyed th:…). Recorded with the SDD's sha256, so
+  // the issued files can be checked against it at the end; it changes no output.
+  const qd1 = [];
+  for (const s of sk.slots) if (s.kind === 'type' && dec[s.key] === 'reject' && cov[s.key]) {
+    const { m, r } = cov[s.key]; const k = isReplyId(r, m.referent) ? refKey.get(r.sha + '|' + m.referent) : undefined;
+    if (k !== undefined && T.has(follow(k))) qd1.push({ type: s.key, thing: follow(k) });
+  }
+  const out_ = (o) => { const s = ser(o); if (qd1.length) QD1.push({ phase: QD1_PHASE, sha: h(s), hits: qd1 }); return s; };
   if (nsc) {
     const S = inv.source;
     const entities = inv.objectTypes.map((e) => ({ key: e.key, identity: e.identity, display: e.display })).sort((a, b) => strCmp(a.key, b.key)); // R-S33
-    return ser({ '@context': CTX3, '@type': 'SemanticDataDictionary', sddVersion: 4, source: { format: S.format, sha256: S.sha256, contractId: S.contractId, contractSha256: S.contractSha256, system: S.system, generator: S.generator, generatorVersion: S.generatorVersion, readiness: S.readiness, inventorySha256: h(invS) }, environment: env, absenceKinds: ABSENCE, things, mappings, open: sortKeys(open), retired, retiredThings: retiredT, entities });
+    return out_({ '@context': CTX3, '@type': 'SemanticDataDictionary', sddVersion: 4, source: { format: S.format, sha256: S.sha256, contractId: S.contractId, contractSha256: S.contractSha256, system: S.system, generator: S.generator, generatorVersion: S.generatorVersion, readiness: S.readiness, inventorySha256: h(invS) }, environment: env, absenceKinds: ABSENCE, things, mappings, open: sortKeys(open), retired, retiredThings: retiredT, entities });
   }
-  return ser({ '@context': CTX3, '@type': 'SemanticDataDictionary', sddVersion: 4, source: { format: 'jira-assets-import/2021_09_15', sha256: h(fxBytes), schemaName: inv.source.schemaName, identification: inv.source.identification, inventorySha256: h(invS) }, environment: env, absenceKinds: ABSENCE, things, mappings, open: sortKeys(open), retired, retiredThings: retiredT });
+  return out_({ '@context': CTX3, '@type': 'SemanticDataDictionary', sddVersion: 4, source: { format: 'jira-assets-import/2021_09_15', sha256: h(fxBytes), schemaName: inv.source.schemaName, identification: inv.source.identification, inventorySha256: h(invS) }, environment: env, absenceKinds: ABSENCE, things, mappings, open: sortKeys(open), retired, retiredThings: retiredT });
 }
 
 // ---------- C-S7 rerun (R-S17 with R8, R-S40) ----------
@@ -2692,12 +2706,79 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     const ok = promptSet(nsk, nskS, ninv, 200000, null, { previous: nthings });
     assert(ok.prompts.every((p) => promptKnownRaw(p) === knownLines(JSON.parse(nthings))) && promptKnown(ok.prompts[0]).length === JSON.parse(nthings).things.length, 'W-CS3-Δ19: control'); }
 
+  // ===================== the judge's Task D (2026-12-13; spec at 53bf01f): W-CS6-Δ94 to Δ97 =====================
+  // Regression witnesses that restate rules as they stand (no rule changes): R-S18's key order (Δ94 to Δ96) and R-S39's
+  // thing reference by key (Δ97). The three files SDD §11 lists as pending issue for W-CS6-Δ97 are made as the witness
+  // states: the paste written as stated, the report by C-S4, the SDD by C-S6. Every outcome the witnesses state is
+  // asserted; every refusal writes nothing (accept throws before it returns an SDD).
+  const DX = (es, extra = {}) => Object.assign({ by: AAR, decisions: es, nullEquivalents: {} }, extra);
+  // ---- W-CS6-Δ94: key order among entries whose own report does not cover their key (R-S18, R-S43) ----
+  { const prS = read(W + 'full/prompt-server-ct.txt'), rS = read(W + 'full/check-report-server-ct.jsonld'), pS = read(W + 'full/proposal-server-ct.txt');
+    const S = h(rS); const oS = JSON.parse(rS);
+    assert(sameJ(extract(pS).mappings.map((m) => m.key).sort(strCmp), ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server']) && oS.status === 'validated' && oS.previousSddSha256 === h(sddFull)
+      && [rA, rB].every((r) => JSON.parse(r).previousSddSha256 === oS.previousSddSha256), 'W-CS6-Δ94: S covers exactly the three keys and is bound to full/sdd.jsonld, as A and B are');
+    const onABS = [...onAB, { reportS: rS, paste: pS, promptText: prS }];
+    const ePer = E('ot:Person', 'accept', { report: S, by: AAR, at: AT }), eMan = E('at:Person/Manager', 'accept', { report: S, by: 'Dana', at: AT });
+    assert(strCmp('at:Person/Manager', 'ot:Person') < 0, 'W-CS6-Δ94: at:Person/Manager is first in key order (JavaScript string order)');
+    refusal('W-CS6-Δ94', 'E-ACC-UNCOVERED', 'at:Person/Manager', () => accept(fsk, fskS, finv, finvS, fB, DX([ePer, eMan]), onABS, sddFull));
+    refusal('W-CS6-Δ94 (b)', 'E-ACC-UNCOVERED', 'at:Person/Manager', () => accept(fsk, fskS, finv, finvS, fB, DX([eMan, ePer]), onABS, sddFull));
+    refusal('W-CS6-Δ94: control (W-CS6-Δ83 (f))', 'E-ACC-UNCOVERED', 'ot:Person', () => accept(fsk, fskS, finv, finvS, fB, D82({ person: { report: S } }), onABS, sddFull)); }
+  // ---- W-CS6-Δ95: the same key order with no report member (R-S18) ----
+  { assert(sameJ(extract(ccP).mappings.map((m) => m.key), [CC]) && JSON.parse(ccRep).previousSddSha256 === h(sddThings), 'W-CS6-Δ95: the report covers exactly Cost Center and names minimal/sdd-things.jsonld');
+    const eO = E(ORG, 'accept'), eN = E(NAME, 'accept'), eC = E(CC, 'accept');
+    refusal('W-CS6-Δ95', 'E-ACC-UNCOVERED', NAME, () => accept(sk, skS, inv, invS, fxB, DX([eO, eN, eC]), onCC, sddThings));
+    refusal('W-CS6-Δ95 (b)', 'E-ACC-UNCOVERED', NAME, () => accept(sk, skS, inv, invS, fxB, DX([eN, eO, eC]), onCC, sddThings));
+    assert(accept(sk, skS, inv, invS, fxB, DEC([CC], [], { merges: [[{ key: ORG }, { key: THCC }]] }), onCC, sddThings) === read(W + 'minimal/sdd-merged.jsonld'), 'W-CS6-Δ95: control (W-CS6-Δ25) gives minimal/sdd-merged.jsonld'); }
+  // ---- W-CS6-Δ96: the same key order for E-ACC-RELATION, whatever the order of relations' members (R-S18, R-S42) ----
+  { assert(thRep === read(W + 'minimal/check-report-things.jsonld') && thP === read(W + 'minimal/proposal-things.txt'), 'W-CS6-Δ96: W-CS4-Δ21\'s report and paste');
+    const d96 = (rel) => DX([E(ORG, 'accept'), E(NAME, 'accept'), E(CC, 'reject')], { relations: rel });
+    const relNC = { [NAME]: 'bfo:BFO_0000178', [CC]: 'bfo:BFO_0000178' }, relCN = { [CC]: 'bfo:BFO_0000178', [NAME]: 'bfo:BFO_0000178' };
+    assert(sameJ(Object.keys(relNC), [NAME, CC]) && sameJ(Object.keys(relCN), [CC, NAME]), 'W-CS6-Δ96: the members in the stated orders');
+    refusal('W-CS6-Δ96', 'E-ACC-RELATION', CC, () => accept(sk, skS, inv, invS, fxB, d96(relNC), onThings));
+    refusal('W-CS6-Δ96 (b)', 'E-ACC-RELATION', CC, () => accept(sk, skS, inv, invS, fxB, d96(relCN), onThings));
+    refusal('W-CS6-Δ96: control (W-CS6-Δ26)', 'E-ACC-RELATION', NAME, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [], { relations: { [NAME]: 'bfo:BFO_0000178' } }), onThings)); }
+  // ---- W-CS6-Δ97: a thing reference by key to a thing of the previous SDD that this act does not write, while a new
+  // thing takes the key (R-S38, R-S39, R-S40) ----
+  let s97;
+  { // the paste: the bytes of minimal/proposal-org-cc-known.txt with two changes, and no other
+    const ccNewT = read(W + 'minimal/proposal-cost-center-new.txt');
+    const i0 = ccNewT.indexOf('  "things": ['), i1 = ccNewT.indexOf('\n  ],\n', i0);
+    assert(i0 >= 0 && i1 > i0, 'W-CS6-Δ97: the things member of minimal/proposal-cost-center-new.txt');
+    const thingsText = ccNewT.slice(i0 + 2, i1 + 4); // "things": [ … ], as that file lays it out
+    let pNew = replaceOnce(pOC, '"things": []', thingsText, 'W-CS6-Δ97 (things)');
+    pNew = replaceOnce(pNew, '"about": "th:at:Organization/Cost Center"', '"about": "t1"', 'W-CS6-Δ97 (about)');
+    pNew = write(W + 'minimal/proposal-org-cc-new.txt', pNew);
+    { const a = JSON.parse(pOC), b = JSON.parse(pNew), n = JSON.parse(ccNewT);
+      a.things = n.things; a.mappings.find((m) => m.key === CC).about = 't1';
+      assert(ser(a) === pNew && layoutOk(pNew) && sameJ(n.things, [{ id: 't1', class: 'cco:ont00001180', label: 'a cost center', evidence: [CC], rationale: n.things[0].rationale }]) && b.things.length === 1, 'W-CS6-Δ97: the paste is minimal/proposal-org-cc-known.txt with exactly the two stated changes, in its layout'); }
+    // the report: C-S4 on minimal/skeleton-v2.jsonld, the prompt and that paste
+    const rNew = write(W + 'minimal/check-report-org-cc-new.jsonld', reportOf(sk2S, prOC, pNew, check(prOC, pNew)));
+    { const o = expectReport('W-CS6-Δ97 check', rNew, [], []); assert(o.status === 'validated' && o.previousSddSha256 === h(sddThings) && o.skeletonSha256 === h(sk2S) && o.promptSha256 === h(prOC) && o.proposalSha256 === h(pNew), 'W-CS6-Δ97 check', o); }
+    assert(h(prOC).startsWith('4047eb3d') && promptKnown(prOC).map((k) => k.key).join() === [ORG, THCC].join(), 'W-CS6-Δ97: the prompt is W-CS6-Δ80\'s (4047eb3d), its KNOWN lines ot:Organization and th:at:Organization/Cost Center');
+    const onNew = [{ reportS: rNew, paste: pNew, promptText: prOC }];
+    const run97 = (extra) => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC], [], extra), onNew, sddThings);
+    // the previous thing th:at:Organization/Cost Center is reopened (its one attribute changed, not named again)
+    { const p = JSON.parse(rerun(inv2, inv2S, sddThings)); assert(sameJ(p.changed, [CC]), 'W-CS6-Δ97: Cost Center is changed in the rerun plan', p); }
+    refusal('W-CS6-Δ97', 'E-ACC-THING-ACT', THCC, () => run97({ confirmations: [C({ key: THCC })] }));
+    refusal('W-CS6-Δ97 (b)', 'E-ACC-THING-ACT', THCC, () => run97({ merges: [[{ key: THCC }, { key: ORG }]] }));
+    // Control 1: no confirmations → minimal/sdd-org-cc-new.jsonld
+    s97 = write(W + 'minimal/sdd-org-cc-new.jsonld', run97({}));
+    { const d = sddOf(s97), a = ACC(AAR, AT), prov = provOf(rNew, pNew, prOC), t1 = JSON.parse(pNew).things[0];
+      const want = { key: THCC, class: 'cco:ont00001180', label: 'a cost center', evidence: [CC], rationale: t1.rationale, splitFrom: null, provenance: prov, acceptance: a, confirmation: null };
+      assert(sameRec(mapOf(s97, ORG), mapOf(sddThings, ORG)) && sameRec(mapOf(s97, NAME), mapOf(sddThings, NAME)) && sameRec(thingOf(s97, ORG), prevThing(sddThings, ORG))
+        && sameJ(mapOf(s97, CC).provenance, prov) && mapOf(s97, CC).about === THCC && mapOf(s97, CC).role === 'designates' && mapOf(s97, CC).iceClass === 'cco:ont00000077' && mapOf(s97, CC).relation === null && sameJ(mapOf(s97, CC).acceptance, a)
+        && thingKeys(s97).join() === [ORG, THCC].join() && sameRec(thingOf(s97, THCC), want)
+        && !d.open.length && !d.retired.length && !d.retiredThings.length && d.mappings.map((m) => m.key).join() === [ORG, NAME, CC].join(), 'W-CS6-Δ97: Control 1', d); }
+    // Control 2: the entry names t1 itself → the same SDD (t1 is written and not information content: no effect)
+    assert(run97({ confirmations: [C(R(rNew, 't1'))] }) === s97, 'W-CS6-Δ97: Control 2 gives the same SDD'); }
+
   // every SDD this section writes: things and retiredThings disjoint, every mergedInto resolves (V-S9)
-  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95): disjoint, mergedInto resolves');
+  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D): disjoint, mergedInto resolves');
 }
 
 // ---- V-S10 and G4 (./props.cjs, an independent oracle and generator) against this file's R-S8, C-S4 and C-S6 ----
 {
+  QD1_PHASE = 'G4';
   const PR = require('./props.cjs');
   const SEED = 20261212;
   // V-S10: R-S8's judgment, this file's (judge, used by check, R6 and rs35) against the oracle's
@@ -2943,5 +3024,13 @@ for (const [r, hh, n] of superseded) console.log('retained', r.replace(W, '').pa
 for (const [label, r] of refused) console.log('refused', label.padEnd(44), JSON.stringify({ code: r.code, key: r.key, message: r.detail }));
 let disagree = 0;
 for (const [label, stated, computed] of figures) { const same = stated === null || String(stated) === String(computed); if (!same) disagree++; console.log(same ? 'figure  ' : 'FIGURE≠ ', label + ': stated ' + JSON.stringify(stated) + ', computed ' + JSON.stringify(computed)); }
+// the Q-D1 check (the spec delegate's caution): does any issued file record an act that rejects a type while writing
+// its reply referent as a thing that is not a referent? Every act of the witness sections is counted; the G4 acts are
+// counted apart (they issue no file).
+{ const shas = new Set(written.map(([, hh]) => hh));
+  const wit = QD1.filter((x) => x.phase === 'witnesses'), g4 = QD1.filter((x) => x.phase === 'G4');
+  const issued = written.filter(([, hh]) => QD1.some((x) => x.sha === hh)).map(([r]) => r.replace(W, ''));
+  console.log(`Q-D1: ${wit.length} witness-section acts and ${g4.length} G4 acts wrote a rejected type's reply referent as a thing that is not a referent; issued files among them: ${issued.length ? issued.join(', ') : 'none'}`);
+  for (const x of wit) console.log('Q-D1 witness act', x.sha.slice(0, 8), shas.has(x.sha) ? 'issued' : 'not issued', JSON.stringify(x.hits)); }
 console.log(`${written.length} files written, ${superseded.length} retained under superseded/v8/, ${refused.length} refusals, ${figures.length} figures (${disagree} differ from the text)`);
 fs.writeFileSync(P('review/proposals/prop-008/aids/gen-manifest.json'), JSON.stringify({ written: written.map(([r, hh, n]) => ({ file: r, sha256: hh, bytes: n })), superseded: superseded.map(([r, hh, n]) => ({ file: r, sha256: hh, bytes: n })), refused: refused.map(([label, r]) => ({ witness: label, code: r.code, key: r.key, message: r.detail })), figures: figures.map(([label, stated, computed]) => ({ label, stated, computed })) }, null, 2) + '\n');
