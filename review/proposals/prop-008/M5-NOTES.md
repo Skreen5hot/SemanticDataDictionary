@@ -244,3 +244,15 @@ V-O was run at n = 30 on the recorded seed `m4-v1.0-vo`.
 
 All three are caught by the scenes. Against p1, V-O at n = 30 added no failure beyond the baseline's. That baseline still
 held J-M4-2, whose failing clause is the one p1 would also trip; the test on the fixed page is recorded below once run.
+
+**p1 on the fixed page** (at `e2519fa`: page `eef50466…` with the judge's aligned V-O harness; seed `m4-v1.0-vo`,
+n = 60, every one of those 60 sessions passing on the unbroken page): V-O1 to V-O3 pass every clause. The broken build
+still holds and saves the confirmation and only leaves the act out of the session's act record, which the review
+details and the work file carry (CV-O3). No V-O clause reads that record. p1 is therefore caught by the scenes alone
+(W-PRO8-Δ10, W-PRJ-Δ12). This is a gap in V-O1's reach, not a failure: the registrar may wish V-O1 to compare the
+exported act record with the acts drawn.
+
+### Summary
+
+Twelve broken builds, twelve caught. The nine service builds were each caught by the runner. Of the three page builds,
+H-O1 caught p1 and p2, H-O3 caught p1 and p3, and V-O3 also caught p2.
