@@ -1,5 +1,10 @@
 // The judge's model of C-S6 (`sdd accept`) in SDD-service v1.0: given the act's inputs, the refusal it must give or the
 // things, retired things, mappings (keys and the v1.0 attribute members), open and retired keys of the SDD it must write.
+// 2026-12-13 (the registrar's review of `eb3de95`): R-S43 (each decision's, merge's and split's own report, name and time;
+// a thing's latest attribution and the tie rule; malformed attributions), R-S18's per-key messages (a retired thing), and
+// M5-NOTES F1 (a known thing named again is re-accepted, R-S40), F2 (an attribute relation's range side judged with its
+// owning type unmapped, R-S35), F3 (a merge or split naming a rejected type's referent, R-S39), F5 (merge history
+// resolves, R-S39, R-S40).
 // Written by the judge (an agent) from spec/sdd-service.md v1.0 only: R-S17 (carry, R8, retired history), R-S18
 // (refusals and their order, the known binding), R-S35 (with its v1.0 checks and messages), R-S38 (confirmations),
 // R-S39 (construction, keys, merges, splits, E-ACC-THING-ACT), R-S40 (things across a rerun) and R-S42 (relations). It
@@ -32,11 +37,15 @@ export function relationRangeMessage(rel, sides, types, bothSides = 'domain') {
 //   known      the --known SDD object or null; knownSha its sha256 (known defaults to prev for the binding)
 //   reports    [{ rep, sha, paste: { sha, obj } }] in --checked order (rep the CheckReport, sha its file's sha256)
 //   dec        the decisions object; skeletonSha the sha256 of the skeleton file; sameSource R-S17 R7 (true for Jira)
-export function modelAccept({ skeleton, slots, prev = null, prevSha = null, known = null, knownSha = null, reports, dec, skeletonSha, sameSource = true }) {
+//   actAt      (R-S43) the act's own time, `YYYY-MM-DDTHH:MM:SSZ`, and actAtMax the latest it can be (the act's window);
+//              an attribution falling inside that window cannot be ordered against the act's own and is flagged ambiguous
+export function modelAccept({ skeleton, slots, prev = null, prevSha = null, known = null, knownSha = null, reports, dec, skeletonSha, sameSource = true, actAt = null, actAtMax = null }) {
   const ambiguous = [], readings = []; let preMerge = null;
-  const refuse = (code, key, exit = 1, message) => ({ refusal: { code, key, exit, ...(message !== undefined ? { message } : {}) }, ambiguous, readings, preMerge });
-  // ---- malformed decisions (R-S18 refusal order: before every refusal of C-S6; R-S39's detail)
-  if ('confirmations' in dec) { const d = T.confirmationsDetail(dec.confirmations); if (d) return refuse('E-USAGE', undefined, 2, d); }
+  const refuse = (code, key, exit = 1, message, why) => ({ refusal: { code, key, exit, ...(message !== undefined ? { message } : {}), ...(why ? { why } : {}) }, ambiguous, readings, preMerge });
+  // ---- malformed decisions (R-S18 refusal order: before every refusal of C-S6). R-S43: the first fault is looked for in
+  // decisions, then merges, then splits, then confirmations (R-S39's detail)
+  { const d = T.attributionsDetail(dec, new Set(reports.map((r) => r.sha))); if (d) return refuse('E-USAGE', undefined, 2, d, 'attribution'); }
+  if ('confirmations' in dec) { const d = T.confirmationsDetail(dec.confirmations); if (d) return refuse('E-USAGE', undefined, 2, d, 'confirmation'); }
   // ---- R-S18
   for (const r of reports) if (r.rep.status !== 'validated') return refuse('E-ACC-UNVALIDATED');
   for (const r of reports) if (r.paste.sha !== r.rep.proposalSha256 || r.rep.skeletonSha256 !== skeletonSha) return refuse('E-ACC-MISMATCH');
@@ -47,13 +56,22 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const order = new Map(slotKeys.map((k, i) => [k, i]));
   const slotInfo = new Map(slots.map((s) => [s.key, s]));
   const decided = new Map((dec.decisions || []).map((d) => [d.key, d.decision]));
+  const entryOf = new Map((dec.decisions || []).map((d) => [d.key, d]));
   // covering report of each key: the highest round; of equal rounds the reading is open (R-S18 says "the highest"), so
-  // the model flags it
+  // the model flags it. R-S43: an entry's `report` names the report its mapping and provenance come from, in place of the
+  // highest round; that report MUST cover the entry's key, else E-ACC-UNCOVERED with the entry's key.
   const cover = new Map();
   reports.forEach((r, i) => { for (const m of r.paste.obj.mappings) { const c = cover.get(m.key); if (!c || r.rep.round > c.r.rep.round) cover.set(m.key, { r, m, i }); else if (c && r.rep.round === c.r.rep.round && c.r !== r) cover.get(m.key).tie = true; } });
-  const uncovered = [...decided.keys()].filter((k) => !cover.has(k)).sort(jsOrder);
+  const uncovered = [];
+  for (const [k, e] of entryOf) {
+    if (typeof e.report === 'string') {
+      const r = reports.find((x) => x.sha === e.report), m = r && r.paste.obj.mappings.find((mm) => mm.key === k);
+      if (!m) { uncovered.push(k); if (e.decision !== 'accept') ambiguous.push(`a reject entry's report does not cover ${k} (R-S43: a reject's report has no effect)`); } else cover.set(k, { r, m, own: true });
+    } else if (!cover.has(k)) uncovered.push(k);
+  }
+  uncovered.sort(jsOrder);
   if (uncovered.length) return refuse('E-ACC-UNCOVERED', uncovered[0]);
-  for (const k of decided.keys()) if (cover.get(k).tie) ambiguous.push(`${k} is covered by two reports of equal round`);
+  for (const k of decided.keys()) if (cover.get(k).tie && !cover.get(k).own) ambiguous.push(`${k} is covered by two reports of equal round`);
   const accepted = [...decided].filter(([, d]) => d === 'accept').map(([k]) => k).sort((a, b) => order.get(a) - order.get(b));
   const acceptedSet = new Set(accepted);
   const replyIds = (r) => new Set((r.paste.obj.things || []).map((t) => t.id));
@@ -61,14 +79,20 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   // R-S18: a later act's known things must be in --previous unchanged (class and label)
   if (known) {
     const kt = new Map((known.things || []).map((t) => [t.key, t])), pt = new Map((prev?.things || []).map((t) => [t.key, t]));
-    const bad = [];
+    const bad = []; // R-S18 (2026-12-13): the per-key message, its own for a thing --previous has retired
+    const retiredPrev = new Set((prev?.retiredThings || []).map((t) => t.key));
     for (const k of accepted) {
       const { r, m } = cover.get(k); const names = [];
       if (kindOf.get(k) === 'type' && m.referent === k) names.push(k);
       if (kindOf.get(k) === 'attribute' && typeof m.about === 'string' && m.about !== 'record' && !isReplyRef(r, m.about)) names.push(m.about);
-      for (const x of names) { const a = kt.get(x), b = pt.get(x); if (!a || !b || a.class !== b.class || a.label !== b.label) bad.push(k); }
+      for (const x of names) {
+        const a = kt.get(x), b = pt.get(x); if (a && b && a.class === b.class && a.label === b.label) continue;
+        const head = kindOf.get(k) === 'type' ? `${k} names the known thing ${x} as its referent, which` : `${k} is accepted about the known thing ${x}, which`;
+        bad.push({ k, msg: retiredPrev.has(x) ? `${head} the previous SDD has retired; a retired thing is not accepted again.` : `${head} the previous SDD does not hold with the class and label it had when the reply was checked.`, retired: retiredPrev.has(x) });
+        break;
+      }
     }
-    if (bad.length) return refuse('E-ACC-MISMATCH', bad.sort(jsOrder)[0]);
+    if (bad.length) { bad.sort((p, q) => jsOrder(p.k, q.k)); return refuse('E-ACC-MISMATCH', bad[0].k, 1, bad[0].msg, bad[0].retired ? 'retired' : 'per-key'); }
   }
   // ---- R-S17: carry of mappings, R-S40: carry and retirement of things
   const { carried, things: carriedThings } = prev ? T.carriedV1(prev, slots, sameSource) : { carried: new Set(), things: new Set() };
@@ -89,12 +113,16 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   // R-S40: retired things of this act: a referent thing whose type is removed; a thing about which no attribute is still
   // a slot. Kept: the previous retiredThings, except a type slot's key (R-S40, M3 review).
   const retiredThings = new Map();
-  for (const t of prev?.retiredThings || []) if (!typeSlots.has(t.key)) retiredThings.set(t.key, t);
+  // a previous retired thing keyed by a type slot is not written, unless (F5) a `mergedInto` of the SDD written names it and
+  // no thing of `things` has its key: judged at the end, on the SDD written
+  const prevRetiredTypeSlot = new Map();
+  for (const t of prev?.retiredThings || []) if (!typeSlots.has(t.key)) retiredThings.set(t.key, t); else prevRetiredTypeSlot.set(t.key, t);
+  const retiredHere = new Set(); // the things this act's R-S40 judgment retires
   const sameTermList = prev && prev.environment?.termListSha256 === T.TERMS_SHA256;
   for (const [k, t] of prevThings) {
     const referent = prevTypeKeys.has(k);
     const gone = referent ? !slotSet.has(k) : !(prev.mappings.some((m) => m.kind === 'attribute' && m.about === k && slotSet.has(m.key)));
-    if (gone) retiredThings.set(k, { ...t, mergedInto: null });
+    if (gone) { retiredThings.set(k, { ...t, mergedInto: null }); retiredHere.add(k); }
   }
   if (prev && !sameTermList) ambiguous.length; // a term-list change carries no thing (carriedV1 already gives none)
   // ---- R-S39 construction
@@ -112,6 +140,8 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     else if (m.referent === k) {
       const p = prevThings.get(k);
       if (!p) { ambiguous.push(`known referent ${k} is not a thing of --previous`); continue; }
+      // R-S40 (F1, *named again*): re-accepted whatever R-S40's judgment alone would make of it, and not in retiredThings
+      if (retiredHere.has(k)) { retiredThings.delete(k); retiredHere.delete(k); }
       things.set(k, { rec: { ...clone(p), acceptance: act }, prevThing: true, act: true, reply: null, origin: 'reaccepted' });
     }
   }
@@ -126,7 +156,8 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
       if (cur && cur.act) continue;
       const p = prevThings.get(x);
       if (!p) { ambiguous.push(`${k} names known thing ${x}, not a thing of --previous`); continue; }
-      if (retiredThings.has(x)) ambiguous.push(`${k} names known thing ${x}, which this act retires (R-S40)`);
+      // R-S40 (F1, *named again*): re-accepted, and not written to retiredThings
+      if (retiredHere.has(x)) { retiredThings.delete(x); retiredHere.delete(x); }
       things.set(x, { rec: { ...clone(p), acceptance: act }, prevThing: true, act: true, reply: null, origin: 'reaccepted' });
     }
   }
@@ -158,33 +189,41 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   }
   const alias = new Map(); // key merged away -> survivor key
   const follow = (k) => { while (alias.has(k)) k = alias.get(k); return k; };
+  // R-S39 (2026-12-13, F3): the referent thing of a type whose decision in this act is `reject`: `{key: K}` with K that
+  // type's key, or `{report: H, id}` naming the thing H's reply gives as that type's referent. Returns the type's key.
+  const rejRefs = new Map();
+  for (const [k, d] of decided) if (d === 'reject' && kindOf.get(k) === 'type') for (const r of reports) { const m = r.paste.obj.mappings.find((mm) => mm.key === k); if (m && isReplyRef(r, m.referent)) rejRefs.set(r.sha + '|' + m.referent, k); }
+  const rejectedRef = (ref) => (!ref || typeof ref !== 'object' ? null : typeof ref.key === 'string' ? (kindOf.get(ref.key) === 'type' && decided.get(ref.key) === 'reject' ? ref.key : null) : rejRefs.get(ref.report + '|' + ref.id) ?? null);
+  const f3 = (k) => ({ key: k, msg: `A merge or split names ${k}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.` });
   const resolve = (ref) => {
     if (!ref || typeof ref !== 'object') return { fail: true, key: null };
-    if (typeof ref.key === 'string') {
-      // the referent of a type rejected in this act: carried (R-S40: its type's mapping is carried by R-S17's R1 to R7) and
-      // so a thing this act writes before its merges, or not (its type's mapping is not carried into the SDD written)?
-      if (typeSlots.has(ref.key) && decided.get(ref.key) === 'reject' && prevThings.has(ref.key)) ambiguous.push(`a thing reference names ${ref.key}, the referent of a type rejected in this act`);
-      return preMergePrev.has(ref.key) ? { key: follow(ref.key) } : { fail: true, key: ref.key };
-    }
+    if (typeof ref.key === 'string') return preMergePrev.has(ref.key) ? { key: follow(ref.key) } : { fail: true, key: ref.key };
     const r = reports.find((x) => x.sha === ref.report);
     if (!r || !replyIds(r).has(ref.id)) return { fail: true, key: null };
     const k = byReply.get(r.sha + '|' + ref.id);
     return k === undefined ? { unwritten: true, key: null } : { key: follow(k) };
   };
-  const thingAct = []; // E-ACC-THING-ACT candidates: keys (null for a {report, id} reference that names no thing)
+  const fk = (k) => ({ key: k }); // an E-ACC-THING-ACT failure without R-S39's F3 message
+  const thingAct = []; // E-ACC-THING-ACT candidates: { key (null for a {report, id} reference that names no thing), msg? }
+  const mergeAtt = [], splitAtt = []; // R-S43: { key (the survivor; the original and the new thing), att }, in array order
+  const attOf = (e) => (e && typeof e === 'object' && !Array.isArray(e) && typeof e.by === 'string' && typeof e.at === 'string' ? { by: e.by, at: e.at } : { by: dec.by, at: 'ACT' });
   const mergedNames = new Map(); // survivor key -> set of keys merged into it in this act
   const isReferent = (k) => typeSlots.has(k) && mappings.has(k) && mappings.get(k).kind === 'type';
   // ---- merges, in array order
-  for (const pair of dec.merges || []) {
+  for (const entry of dec.merges || []) {
+    const pair = T.pairOf(entry);
     if (!Array.isArray(pair) || pair.length !== 2) { ambiguous.push('a merge that is not a pair'); continue; }
+    const rj = pair.map(rejectedRef).filter((x) => x !== null);
+    if (rj.length) { thingAct.push(f3(rj.sort(jsOrder)[0])); continue; }
     const a = resolve(pair[0]), b = resolve(pair[1]);
-    if (a.unwritten || b.unwritten) { ambiguous.push('a merge names a reply thing the act does not write'); continue; }
-    if (a.fail || b.fail) { thingAct.push(a.fail ? a.key : b.key); continue; }
-    if (a.key === b.key) { thingAct.push(a.key); continue; }
+    // R-S39 (2026-12-13): a {report, id} reference that no accepted mapping names names no thing of this act (key null)
+    if (a.unwritten || b.unwritten) { thingAct.push(fk(null)); continue; }
+    if (a.fail || b.fail) { thingAct.push(fk(a.fail ? a.key : b.key)); continue; }
+    if (a.key === b.key) { thingAct.push(fk(a.key)); continue; }
     const A = things.get(a.key), B = things.get(b.key);
     const side = (k, v) => ({ referent: isReferent(k), previous: v.prevThing, at: v.prevThing ? prevThings.get(k)?.acceptance?.at : null, key: k, candidate: v.candidate ?? T.candidateKey(v.rec.evidence), report: v.reply?.sha ?? '', id: v.reply?.id ?? '' });
     const s = T.survivor(side(a.key, A), side(b.key, B));
-    if (s === 'E-ACC-THING-ACT') { thingAct.push([a.key, b.key].sort(jsOrder)[0]); continue; }
+    if (s === 'E-ACC-THING-ACT') { thingAct.push(fk([a.key, b.key].sort(jsOrder)[0])); continue; }
     const [wk, lk] = s === 0 ? [a.key, b.key] : [b.key, a.key];
     const W = things.get(wk), Lo = things.get(lk);
     // A previously accepted thing merged away keeps its own record (R-S38), the previous one, also when this act named it
@@ -197,17 +236,19 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     }
     things.delete(lk); alias.set(lk, wk);
     if (Lo.prevThing) retiredThings.set(lk, { ...clone(prevThings.get(lk)), mergedInto: wk });
+    mergeAtt.push({ key: wk, att: attOf(entry) });
   }
   // ---- splits, in array order
   const splitOf = new Map(); // new key -> original key
   for (const sp of dec.splits || []) {
+    { const rk = rejectedRef(sp?.thing); if (rk !== null) { thingAct.push(f3(rk)); continue; } }
     const o = resolve(sp?.thing);
-    if (o.unwritten) { ambiguous.push('a split names a reply thing the act does not write'); continue; }
-    if (o.fail) { thingAct.push(o.key); continue; }
+    if (o.unwritten) { thingAct.push(fk(null)); continue; }
+    if (o.fail) { thingAct.push(fk(o.key)); continue; }
     const ok = o.key, O = things.get(ok);
     const attrsAbout = [...mappings].filter(([k, mm]) => mm.kind === 'attribute' && about.get(k) === ok).map(([k]) => k);
     const moved = sp.attributes;
-    if (!Array.isArray(moved) || !moved.length || new Set(moved).size !== moved.length || !moved.every((k) => attrsAbout.includes(k)) || moved.length >= attrsAbout.length) { thingAct.push(ok); continue; }
+    if (!Array.isArray(moved) || !moved.length || new Set(moved).size !== moved.length || !moved.every((k) => attrsAbout.includes(k)) || moved.length >= attrsAbout.length) { thingAct.push(fk(ok)); continue; }
     const ev = [...moved].sort(jsOrder);
     const key = T.splitKey(T.candidateKey(ev), [...things.keys()], [...retiredThings.keys()]);
     const rec = { key, class: O.rec.class, label: O.rec.label, evidence: ev, rationale: O.rec.rationale, splitFrom: ok, provenance: clone(O.rec.provenance), acceptance: act, confirmation: null };
@@ -217,18 +258,36 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     things.set(key, { rec, prevThing: false, act: true, reply: null, origin: 'split' });
     splitOf.set(key, ok);
     for (const k of moved) { const mm = mappings.get(k); if (mm.carried) { mappings.delete(k); about.delete(k); } else about.set(k, key); }
+    splitAtt.push({ keys: [ok, key], att: attOf(sp) });
   }
   // confirmation references: each must name a thing of the act
-  for (const e of dec.confirmations || []) { const x = resolve(e.thing); if (x.fail) thingAct.push(x.key); }
+  // (F3: an entry naming a rejected type's referent is not refused and has no effect, with or without a previous SDD)
+  for (const e of dec.confirmations || []) { if (rejectedRef(e.thing) !== null) continue; const x = resolve(e.thing); if (x.fail) thingAct.push(fk(x.key)); }
   // ---- drop every thing no mapping names; a referent thing only while its type's mapping is written
   const named = new Set();
   for (const [k, mm] of mappings) { if (mm.kind === 'type') named.add(k); if (mm.kind === 'attribute') { const a = about.get(k); if (typeof a === 'string' && a !== 'record') named.add(a); } }
+  const droppedPrev = new Set();
   for (const k of [...things.keys()]) {
     const referentKey = typeSlots.has(k) || prevTypeKeys.has(k);
-    if (!named.has(k) || (referentKey && !(mappings.has(k) && mappings.get(k).kind === 'type'))) things.delete(k);
+    if (!named.has(k) || (referentKey && !(mappings.has(k) && mappings.get(k).kind === 'type'))) { if (things.get(k).prevThing) droppedPrev.add(k); things.delete(k); }
   }
+  // ---- R-S39, R-S40 (F5, *merge history resolves*): a thing of the previous SDD that a `mergedInto` of the SDD written
+  // names and this act does not write moves to retiredThings with its previous record and `mergedInto` null; a previous
+  // retired thing keyed by a type slot stays while a `mergedInto` names it and no thing has its key
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const k of new Set([...retiredThings.values()].map((t) => t.mergedInto).filter((x) => x !== null))) {
+      if (things.has(k) || retiredThings.has(k)) continue;
+      if (prevRetiredTypeSlot.has(k)) { retiredThings.set(k, prevRetiredTypeSlot.get(k)); grew = true; }
+      else if (prevThings.has(k)) { retiredThings.set(k, { ...clone(prevThings.get(k)), mergedInto: null }); grew = true; }
+    }
+  }
+  for (const k of retiredHere) if (things.has(k)) ambiguous.push(`${k} is retired by R-S40 and written`);
   // ---- refusals after construction, in R-S18's order
-  if (thingAct.length) { const ks = thingAct.filter((k) => k !== null).sort(jsOrder); if (thingAct.length > 1) ambiguous.push('more than one E-ACC-THING-ACT failure'); return refuse('E-ACC-THING-ACT', ks.length ? ks[0] : null); }
+  if (thingAct.length) {
+    const fs = thingAct.filter((x) => x.key !== null).sort((p, q) => jsOrder(p.key, q.key)); if (thingAct.length > 1) ambiguous.push('more than one E-ACC-THING-ACT failure');
+    const w = fs.length ? fs[0] : thingAct[0]; return refuse('E-ACC-THING-ACT', w.key, 1, w.msg, w.msg ? 'F3' : undefined);
+  }
   const relations = dec.relations || {};
   const typeRef = (t) => (mappings.has(t) && mappings.get(t).kind === 'type' ? (mappings.get(t).carried ? mappings.get(t).rec.referentClass : mappings.get(t).m.referentClass) : null);
   const ownerOf = (k) => slotInfo.get(k)?.ends?.[0];
@@ -253,11 +312,10 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
       const rel = mm.carried ? mm.rec.relation : relations[k] ?? null; if (rel == null) continue;
       const a = about.get(k), th = things.get(a); if (!th) continue;
       const own = ownerOf(k), oc = typeRef(own);
-      // The owning type has no mapping in the SDD written. The judge's reading (M5 notes): R-S35's "if either connected
-      // type has no mapping in that SDD, the relation is not checked at all (as in R-S8's unresolved case)" holds for an
-      // attribute's relation too, whose domain side is that type; so the relation is not checked. Recorded in readings.
-      if (oc === null) { if (T.rs8(rel, null, th.rec.class).verdict === 'error') readings.push('attribute-relation-owner-unmapped'); continue; }
+      // R-S35 (2026-12-13, F2): the range side, the thing, is judged whenever the thing is in the SDD's things, even when
+      // the owning type has no mapping; only the domain side waits (rs8 skips a null side)
       const v = T.rs8(rel, oc, th.rec.class);
+      if (oc === null && v.verdict === 'error') readings.push('F2: attribute relation range judged, owner unmapped');
       if (v.verdict === 'error') rangeBad.push({ k, msg: T.attributeRangeMessage(rel, { key: own, referentClass: oc }, { key: a, class: th.rec.class }) });
     }
   }
@@ -272,11 +330,29 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     if (!v.act) continue;
     if (!T.isIce(v.rec.class)) { v.rec.confirmation = null; continue; }
     const targets = new Set([k]); if (splitOf.has(k)) targets.add(splitOf.get(k));
-    const names = (ref) => { const x = resolve(ref); return !x.fail && !x.unwritten && targets.has(x.key); };
+    const names = (ref) => { if (rejectedRef(ref) !== null) return false; const x = resolve(ref); return !x.fail && !x.unwritten && targets.has(x.key); };
     const c = T.selectConfirmation(entries, names);
     if (!c) unconfirmed.push(k); else v.rec.confirmation = c;
   }
   if (unconfirmed.length) return refuse('E-ACC-UNCONFIRMED', unconfirmed.sort(jsOrder)[0]);
+  // ---- R-S43: acceptances. A mapping accepted in this act takes its entry's by and at, else the act's. A thing written
+  // with this act's acceptance takes the latest of the attributions that bear on it: the mappings accepted in this act
+  // whose final `about` it is or whose type's referent it is, the merges it survives, the splits that made it or were
+  // applied to it; latest by `at` as strings, of equal times the last in the order mappings (key order), merges, splits.
+  // 'ACT' stands for the act's own time (actAt); an attribution inside the act's window cannot be ordered against it.
+  const accOf = new Map(); for (const k of accepted) accOf.set(k, attOf(entryOf.get(k)));
+  const timeOf = (a) => (a.at === 'ACT' ? actAt ?? '9999-12-31T23:59:59Z' : a.at);
+  for (const a of [...accOf.values(), ...mergeAtt.map((x) => x.att), ...splitAtt.map((x) => x.att)]) if (a.at !== 'ACT' && actAt && a.at >= actAt && a.at <= (actAtMax ?? actAt)) ambiguous.push('an attribution falls in the act\'s own window (R-S43: latest)');
+  for (const [k, v] of things) {
+    if (!v.act) continue;
+    const cands = [];
+    for (const mk of [...accOf.keys()].sort(jsOrder)) if (mappings.has(mk) && !mappings.get(mk).carried && ((mappings.get(mk).kind === 'attribute' && about.get(mk) === k) || (mappings.get(mk).kind === 'type' && mk === k))) cands.push(accOf.get(mk));
+    for (const x of mergeAtt) if (x.key === k) cands.push(x.att);
+    for (const x of splitAtt) if (x.keys.includes(k)) cands.push(x.att);
+    let best = null; for (const a of cands) if (best === null || timeOf(a) >= timeOf(best)) best = a;
+    if (!best) { ambiguous.push(`thing ${k} takes this act's acceptance with no attribution bearing on it`); best = { by: dec.by, at: 'ACT' }; }
+    v.rec.acceptance = { decision: 'accepted', by: best.by, at: best.at };
+  }
   // ---- the SDD's lists
   const outThings = [...things.values()].map((v) => v.rec).sort((a, b) => jsOrder(a.key, b.key));
   const attrs = new Map();
@@ -289,7 +365,7 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     mappingKeys: [...mappings.keys()].sort((a, b) => order.get(a) - order.get(b)),
     carriedKeys: new Set([...mappings].filter(([, mm]) => mm.carried).map(([k]) => k)),
     carriedRecords: new Map([...mappings].filter(([, mm]) => mm.carried).map(([k, mm]) => [k, mm.rec])),
-    acceptedCover: new Map([...mappings].filter(([, mm]) => !mm.carried).map(([k, mm]) => [k, { m: mm.m, r: mm.r }])),
+    acceptedCover: new Map([...mappings].filter(([, mm]) => !mm.carried).map(([k, mm]) => [k, { m: mm.m, r: mm.r, acceptance: { decision: 'accepted', ...accOf.get(k) } }])),
     attrs,
     open: slotKeys.filter((k) => !mappings.has(k)).sort(jsOrder),
     retired: retired.sort((a, b) => jsOrder(a.key, b.key)),

@@ -45,12 +45,26 @@ export async function VS9(results, ctx) {
   const { N, TAG, caseDir, netlogFor, netguardClause, finish, log, pool } = ctx;
   const P = new Prop('V-S9', 'Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39\'s survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split\'s new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act\'s acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge\'s act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.');
   const P5 = new Prop('V-S5', '(v1.0, G4 sequences) the known binding (substituted, dropped or changed previous SDDs; a later act without --known or with the wrong one: E-ACC-MISMATCH), confirmations (R-S38\'s entry; malformed entries E-USAGE with R-S39\'s detail), E-ACC-RANGE messages, R-S35\'s v1.0 checks on every SDD written.');
+  // V-S6's 2026-12-13 clauses (R-S43's attributions) on the SDDs of these sequences: merged into V-S6's results when V-S6 ran
+  const P6 = new Prop('V-S6', '(v1.0, G4 sequences) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form, whichever attribution it comes from (R-S43); no other date or time.');
+  const DATE_RE = /\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|T\d{2}:\d{2}/;
+  // copied text and keys, exempt from the date scan as in V-S6 (harness/props/v-s.mjs)
+  const DATE_EXEMPT = new Set(['at', 'by', 'rationale', 'name', 'key', 'owner', 'target', 'child', 'container', 'externalId', 'selector', 'attribute', 'components', 'contractId', 'sourceId', 'system', 'open', 'label', 'evidence', 'about', 'splitFrom', 'mergedInto']);
   const nl = netlogFor('V-S9');
-  const stats = { branches: Object.fromEntries(BRANCHES.map((b) => [b, 0])), splits: { valid: 0, invalid: 0, takesMergedNewKey: 0, takesMergedPreviousKeyWithSuffix: 0, inMergeAct: 0, ofCarried: 0 }, acts: 0, written: 0, refusals: {}, ambiguous: {}, readings: {}, keyFromMovedEvidence: 0, mergedIntoDangling: 0, mutations: {}, swapChecks: 0, reopenedReturned: 0, restorations: 0, reruns: 0, hashNames: 0, variants: {}, known: { bound: 0, withKnown: 0 }, confirmations: { entries: 0, earlierAct: 0, duplicates: 0, mergedOnly: 0, malformed: 0 }, relations: { a: 0, b: 0, c: 0, err: 0, misplaced: 0 } };
-  const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: N(30) }, (_, k) => ({ i: 'g3-' + k, g3: k }))];
-  await pool(items, 4, async ({ i, g3: k3 }) => {
-    const nsc = k3 !== undefined, seed = nsc ? `${TAG}/V-S9/g3/${k3}` : `${TAG}/V-S9/${i}`;
-    const c = P.begin(seed); c.dir = caseDir('V-S9', i); const c5 = P5.begin(seed);
+  const stats = { attributions: { decisions: 0, reports: 0, uncovered: 0, merges: 0, splits: 0, malformed: 0 }, f3: { merge: 0, split: 0, confirmation: 0, reportForm: 0 }, regressions: 0, branches: Object.fromEntries(BRANCHES.map((b) => [b, 0])), splits: { valid: 0, invalid: 0, takesMergedNewKey: 0, takesMergedPreviousKeyWithSuffix: 0, inMergeAct: 0, ofCarried: 0 }, acts: 0, written: 0, refusals: {}, ambiguous: {}, readings: {}, keyFromMovedEvidence: 0, mergedIntoDangling: 0, mutations: {}, swapChecks: 0, reopenedReturned: 0, restorations: 0, reruns: 0, hashNames: 0, variants: {}, known: { bound: 0, withKnown: 0 }, confirmations: { entries: 0, earlierAct: 0, duplicates: 0, mergedOnly: 0, malformed: 0 }, relations: { a: 0, b: 0, c: 0, err: 0, misplaced: 0 } };
+  // --cases 3,43,g3-5,reg-3 (with --seed): run only those cases (seeds are per case)
+  const CASES = (() => { const j = process.argv.indexOf('--cases'); return j > 0 ? new Set(process.argv[j + 1].split(',')) : null; })();
+  // Named regressions, run in every V-S9 run under their original seeds, with the generator of that run (no draws added
+  // since: `m6` off): the judge's full H-S1 at 92fb46c found M5-NOTES F1 (a key both in things and retiredThings, a
+  // retired key keying a thing again) in m6-h-s1-host/V-S9/3, /43 and /60 (m6/judge.md §4.1; Task D3).
+  const REGRESSIONS = ['m6-h-s1-host/V-S9/3', 'm6-h-s1-host/V-S9/43', 'm6-h-s1-host/V-S9/60'].map((sd) => ({ i: 'reg-' + sd.split('/').pop(), seed: sd, reg: true }));
+  const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: N(30) }, (_, k) => ({ i: 'g3-' + k, g3: k })), ...REGRESSIONS].filter((x) => !CASES || CASES.has(String(x.i)));
+  await pool(items, 4, async ({ i, g3: k3, seed: regSeed, reg }) => {
+    const nsc = k3 !== undefined, seed = regSeed ?? (nsc ? `${TAG}/V-S9/g3/${k3}` : `${TAG}/V-S9/${i}`);
+    // 2026-12-13 (the registrar's review of `eb3de95`): draws for R-S43's attributions and F3's references, from their own
+    // stream so that every earlier draw of a seed is unchanged; off for the named regressions
+    const m6 = !reg, rng6 = new Rng(seed + '/m6');
+    const c = P.begin(seed); c.dir = caseDir('V-S9', i); const c5 = P5.begin(seed), c6 = P6.begin(seed); if (reg) stats.regressions++;
     const rng = new Rng(seed + '/ops'), asg = new Assignment(seed + '/asg', { iceReferentRate: 0.12 }), asgAlt = new Assignment(seed + '/asg-alt', { iceReferentRate: 0.12 });
     const g4 = new G4(asg, { iceThingRate: 0.3 }), g4alt = new G4(asgAlt, { iceThingRate: 0.3 });
     let fileNo = 0; const fp = (n) => join(c.dir, `${String(fileNo++).padStart(3, '0')}-${n}`);
@@ -124,7 +138,8 @@ export async function VS9(results, ctx) {
         const bound = inc.map((x) => x.prompt.bound).find(Boolean) ?? null;
         return { inc, cov, bound };
       };
-      const modelOf = (inc, dec, prev, known) => AM.modelAccept({ skeleton: st.sk, slots: slotsV1(), prev: prev?.obj ?? null, prevSha: prev?.sha ?? null, known: known?.obj ?? null, knownSha: known?.sha ?? null, reports: inc.map((x) => ({ rep: x.rep, sha: sha(rd(x.path)), paste: { sha: sha(rd(x.paste)), obj: x.obj } })), dec, skeletonSha: sha(rd(st.K)), sameSource: nsc ? prev?.obj.source?.contractId === contract.contractId : true });
+      const isoS = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z');
+      const modelOf = (inc, dec, prev, known, win = null) => AM.modelAccept({ skeleton: st.sk, slots: slotsV1(), prev: prev?.obj ?? null, prevSha: prev?.sha ?? null, known: known?.obj ?? null, knownSha: known?.sha ?? null, reports: inc.map((x) => ({ rep: x.rep, sha: sha(rd(x.path)), paste: { sha: sha(rd(x.paste)), obj: x.obj } })), dec, skeletonSha: sha(rd(st.K)), sameSource: nsc ? prev?.obj.source?.contractId === contract.contractId : true, actAt: win ? isoS(win[0] - 1000) : null, actAtMax: win ? isoS(win[1] + 1000) : null });
       const doAccept = async (variant = null) => {
         const pk = pickReports(); if (!pk) return doCheck(false);
         const { inc, cov, bound } = pk;
@@ -132,6 +147,16 @@ export async function VS9(results, ctx) {
         if (bound) stats.known.bound++;
         const keys = rng.sample([...cov.keys()], rng.int(1, cov.size));
         const decisions = keys.map((k) => ({ key: k, decision: rng.bool(0.8) ? 'accept' : 'reject' }));
+        // R-S43: entries with their own report, name and time (a report that covers the key; now and then, on an accepted
+        // key, one that does not: E-ACC-UNCOVERED)
+        if (m6) for (const d of decisions) {
+          if (rng6.bool(0.5)) { d.by = rng6.pick([...ACT_NAMES, ...CONF_NAMES]); d.at = drawAt(rng6); stats.attributions.decisions++; }
+          if (rng6.bool(0.4)) {
+            const covering = inc.filter((x) => x.obj.mappings.some((mm) => mm.key === d.key)), other = inc.filter((x) => !covering.includes(x));
+            const x = d.decision === 'accept' && other.length && rng6.bool(0.05) ? (stats.attributions.uncovered++, rng6.pick(other)) : rng6.pick(covering);
+            if (x) { d.report = sha(rd(x.path)); stats.attributions.reports++; }
+          }
+        }
         const dec = { by: rng.pick(ACT_NAMES), decisions, nullEquivalents: {} };
         // the things this act writes before merges and splits (the model on the decisions alone)
         const base = modelOf(inc, { ...dec, confirmations: [] }, prev, known);
@@ -213,6 +238,31 @@ export async function VS9(results, ctx) {
         stats.confirmations.entries += conf.length;
         dec.confirmations = rng.shuffle(conf);
         if (dec.confirmations.length && rng.bool(0.04)) { const ix = rng.int(0, dec.confirmations.length - 1), mf = rng.pick(MALFORMED)(dec.confirmations[ix]); if ('whole' in mf) dec.confirmations = mf.whole; else dec.confirmations[ix] = mf.entry; stats.confirmations.malformed++; }
+        if (m6) {
+          // R-S43: merges as {pair, by, at} and splits with by and at, now and then
+          if (dec.merges) dec.merges = dec.merges.map((pr) => (rng6.bool(0.4) ? (stats.attributions.merges++, { pair: pr, by: rng6.pick([...ACT_NAMES, ...CONF_NAMES]), at: drawAt(rng6) }) : pr));
+          if (dec.splits) for (const sp of dec.splits) if (rng6.bool(0.4)) { sp.by = rng6.pick([...ACT_NAMES, ...CONF_NAMES]); sp.at = drawAt(rng6); stats.attributions.splits++; }
+          // F3 (R-S39): a merge, a split or a confirmation naming the referent thing of a type this act rejects, as {key} or
+          // as the {report, id} the type's reply gives as its referent
+          const rejTypes = decisions.filter((d) => d.decision === 'reject' && st.sk.slots.find((x) => x.key === d.key)?.kind === 'type').map((d) => d.key);
+          if (rejTypes.length && rng6.bool(0.2)) {
+            const K = rng6.pick(rejTypes), refs = [{ key: K }];
+            for (const x of inc) { const mm = x.obj.mappings.find((y) => y.key === K); if (mm && (x.obj.things || []).some((t) => t.id === mm.referent)) refs.push({ report: sha(rd(x.path)), id: mm.referent }); }
+            const ref = rng6.pick(refs), live = pre.filter((x) => x.ref && x.key !== K), form = rng6.pick(['merge', 'split', 'confirmation']);
+            if (form === 'merge' && live.length) { (dec.merges ||= []).push(rng6.bool(0.5) ? [ref, rng6.pick(live).ref] : [rng6.pick(live).ref, ref]); stats.f3.merge++; }
+            else if (form === 'split') { const ats = st.sk.slots.filter((x) => x.kind === 'attribute').map((x) => x.key); if (ats.length) { (dec.splits ||= []).push({ thing: ref, attributes: rng6.sample(ats, 1) }); stats.f3.split++; } }
+            else { if (!Array.isArray(dec.confirmations)) dec.confirmations = []; dec.confirmations.push({ thing: ref, by: rng6.pick(CONF_NAMES), at: drawAt(rng6) }); stats.f3.confirmation++; }
+            if (ref.key === undefined) stats.f3.reportForm++;
+          }
+          // R-S43: a malformed attribution, now and then (E-USAGE with R-S43's detail)
+          if (rng6.bool(0.05)) {
+            const faults = [];
+            const ds = dec.decisions; if (ds.length) faults.push(() => { const d = rng6.pick(ds); d.by = 'X'; delete d.at; }, () => { const d = rng6.pick(ds); d.by = ''; d.at = drawAt(rng6); }, () => { const d = rng6.pick(ds); d.by = 'X'; d.at = '2026-12-13'; }, () => { rng6.pick(ds).report = 'f'.repeat(64); });
+            if (dec.merges?.length) faults.push(() => { const j = rng6.int(0, dec.merges.length - 1), m = dec.merges[j], pr = T.pairOf(m); dec.merges[j] = { pair: pr, by: 'X', at: drawAt(rng6), note: 'x' }; }, () => { const j = rng6.int(0, dec.merges.length - 1); dec.merges[j] = { pair: T.pairOf(dec.merges[j]), at: drawAt(rng6) }; }, () => { const j = rng6.int(0, dec.merges.length - 1); dec.merges[j] = { pair: T.pairOf(dec.merges[j]), by: '', at: drawAt(rng6) }; }, () => { const j = rng6.int(0, dec.merges.length - 1); dec.merges[j] = { pair: T.pairOf(dec.merges[j]), by: 'X', at: '2026-12-13T10:00:00+00:00' }; });
+            if (dec.splits?.length) faults.push(() => { const sp = rng6.pick(dec.splits); delete sp.by; sp.at = drawAt(rng6); }, () => { const sp = rng6.pick(dec.splits); sp.by = ''; sp.at = drawAt(rng6); }, () => { const sp = rng6.pick(dec.splits); sp.by = 'X'; sp.at = 'yesterday'; });
+            rng6.pick(faults)(); stats.attributions.malformed++;
+          }
+        }
         // V-S5's binding variants (R-S18): the previous SDD substituted, dropped, changed; --known left out or wrong
         let args_prev = prev, args_known = known;
         if (variant) {
@@ -231,14 +281,14 @@ export async function VS9(results, ctx) {
         const DF = fp('decisions.json'); wr(DF, JSON.stringify(dec)); const O = fp('sdd.jsonld');
         const args = ['accept', st.K, st.I, DF, ...inc.flatMap((x) => ['--checked', x.path, x.paste]), ...(args_prev ? ['--previous', args_prev.path] : []), ...(args_known ? ['--known', args_known.path] : []), '--out', O];
         const r = await run(args); const info = { command: r.argv, output: brief(r), input: c.dir };
-        const model = modelOf(inc, dec, args_prev, args_known);
-        const judged = judgeAct(c, c5, r, O, model, dec, args_prev, info, !variant);
+        const model = modelOf(inc, dec, args_prev, args_known, r.window);
+        const judged = judgeAct(c, c5, r, O, model, dec, args_prev, info, !variant, inc);
         stats.acts++;
         if (judged.written) {
           const o = rj(O); st.cur = { path: O, obj: o, sha: sha(rd(O)) }; st.sdds.push(st.cur); stats.written++;
           // the survivor is the same for either order: the same act with every pair reversed
           if (merges.length && model.ambiguous.length === 0) {
-            const dec2 = { ...dec, merges: merges.map((p) => p.slice().reverse()) }; const DF2 = fp('decisions-swapped.json'); wr(DF2, JSON.stringify(dec2)); const O2 = fp('sdd-swapped.jsonld');
+            const dec2 = { ...dec, merges: dec.merges.map((p) => (Array.isArray(p) ? p.slice().reverse() : { ...p, pair: p.pair.slice().reverse() })) }; const DF2 = fp('decisions-swapped.json'); wr(DF2, JSON.stringify(dec2)); const O2 = fp('sdd-swapped.jsonld');
             const r2 = await run([...args.slice(0, 3), DF2, ...args.slice(4, -2), '--out', O2]); stats.swapChecks++;
             const mask = (b) => { const x = JSON.parse(b); for (const t of [...x.things, ...x.mappings]) if (t.acceptance && AT_RE.test(t.acceptance.at) && Date.parse(t.acceptance.at) >= r.window[0] - 5000) t.acceptance.at = 'ACT'; return canon(x); };
             P.check(c, 'R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)', r2.code === 0 && existsSync(O2) && mask(readFileSync(O2, 'utf8')) === mask(readFileSync(O, 'utf8')) ? true : `reversed: exit ${r2.code} ${r2.stderr.slice(0, 200)}`, { command: r2.argv });
@@ -246,7 +296,7 @@ export async function VS9(results, ctx) {
         }
       };
       // judge one act: the model, then V-S9's clauses stated on the SDD itself
-      function judgeAct(c, c5, r, O, model, dec, prev, info, record) {
+      function judgeAct(c, c5, r, O, model, dec, prev, info, record, inc = []) {
         const e = stderrCode(r);
         for (const a of model.readings || []) stats.readings[a] = (stats.readings[a] || 0) + 1;
         for (const a of model.ambiguous) { const k = a.replace(/[^ ]*[:/][^ ]*/g, '…'); stats.ambiguous[k] = (stats.ambiguous[k] || 0) + 1; }
@@ -257,7 +307,12 @@ export async function VS9(results, ctx) {
           if (!model.ambiguous.length) {
             PX.check(cx, '(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)', r.code === w.exit && e?.code === w.code ? true : `want ${w.code} (exit ${w.exit}, key ${JSON.stringify(w.key)}); got exit ${r.code} ${r.stderr.slice(0, 300)}`, info);
             if (w.key !== undefined && e?.code === w.code) PX.check(cx, '(model) the refusal names the first failing key in key order (R-S18, R-S39)', e.key === w.key ? true : `key ${JSON.stringify(e.key)}, want ${JSON.stringify(w.key)}`, info);
-            if (w.message !== undefined && e?.code === w.code) P5.check(c5, w.code === 'E-USAGE' ? '(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry' : '(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives', e.message === w.message ? true : `message ${JSON.stringify(e.message)}, want ${JSON.stringify(w.message)}`, info);
+            // the message each refusal's rule fixes: R-S39's and R-S43's details, R-S18's per-key messages (2026-12-13: the
+            // retired thing), R-S39's for a reference to a rejected type's referent (F3), R-S35's range messages
+            const MSG = { attribution: [P5, c5, '(v1.0) a malformed attribution is refused E-USAGE with R-S43\'s detail for the first fault (decisions, then merges, then splits, then confirmations)'], confirmation: [P5, c5, '(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry'],
+              retired: [P5, c5, 'each later act that names a known thing an earlier act retired is refused E-ACC-MISMATCH with R-S18\'s retired message'], 'per-key': [P5, c5, '(v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18\'s per-key message'],
+              F3: [P, c, 'every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type\'s key (R-S39), and R-S39\'s message'] };
+            if (w.message !== undefined && e?.code === w.code) { const [PM, cm, name] = MSG[w.why] ?? [P5, c5, '(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives']; PM.check(cm, name, e.message === w.message && (w.why !== 'F3' || e.key === w.key) ? true : `message ${JSON.stringify(e.message)} (key ${JSON.stringify(e.key)}), want ${JSON.stringify(w.message)}`, info); }
           }
           P.check(c, 'a refused act writes nothing (R-S23)', !existsSync(O) && r.stdout.length === 0 ? true : 'written', info);
           return { written: false };
@@ -273,10 +328,15 @@ export async function VS9(results, ctx) {
         if (prev) { const h = T.historyProblems(prev.obj, o, st.sk); P.check(c, 'R-S17, R-S40: the previous SDD\'s retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again', h.length ? h.slice(0, 3).join(' | ') : true, info); }
         const typeKeys = new Set(st.sk.slots.filter((s) => s.kind === 'type').map((s) => s.key));
         const inWin = (a) => a && AT_RE.test(a.at) && Date.parse(a.at) >= r.window[0] - 5000 && Date.parse(a.at) <= r.window[1] + 5000 && a.by === dec.by;
-        // a thing taking this act's acceptance: the act's by and a time in its window, and not its previous record unchanged
-        // (an act a second after another by the same person would otherwise be confused with it)
+        // R-S43: the act's attributions: its own (the decisions' by, a time in its window), each decisions entry's, each
+        // merge's and each split's
+        const own = (e) => e && typeof e === 'object' && !Array.isArray(e) && typeof e.by === 'string' && typeof e.at === 'string';
+        const atts = [...(dec.decisions || []), ...(dec.merges || []), ...(dec.splits || [])].filter(own).map((e) => ({ by: e.by, at: e.at }));
+        const isActAtt = (a) => a && (inWin(a) || atts.some((x) => x.by === a.by && x.at === a.at));
+        // a thing taking this act's acceptance: one of the act's attributions, and not its previous record unchanged (an act
+        // a second after another by the same person would otherwise be confused with it)
         const prevT = new Map((prev?.obj.things || []).map((t) => [t.key, canon(t)]));
-        const actAcc = (t) => inWin(t.acceptance) && prevT.get(t.key) !== canon(t);
+        const actAcc = (t) => isActAtt(t.acceptance) && prevT.get(t.key) !== canon(t);
         const keyBad = [];
         for (const t of o.things) {
           if (!firstWritten.has(t.key)) {
@@ -292,6 +352,41 @@ export async function VS9(results, ctx) {
           if (retiredEver.has(t.key) && !typeKeys.has(t.key)) keyBad.push(`${t.key} was retired and keys a thing again`);
         }
         P.check(c, 'every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)', keyBad.length ? keyBad.slice(0, 3).join(' | ') : true, info);
+        // ---- 2026-12-13 (the registrar's review of `eb3de95`), V-S9's added text, judged on the SDD written
+        { const tk = new Set(o.things.map((t) => t.key)), both = o.retiredThings.filter((t) => tk.has(t.key)).map((t) => t.key);
+          P.check(c, '`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)', both.length ? `in both: ${both.join(', ')}` : true, info);
+          const rk = new Set(o.retiredThings.map((t) => t.key)), dang = o.retiredThings.filter((t) => t.mergedInto !== null && !tk.has(t.mergedInto) && !rk.has(t.mergedInto)).map((t) => `${t.key} → ${t.mergedInto}`);
+          P.check(c, 'every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)', dang.length ? dang.join(', ') : true, info);
+          // a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, *named again*):
+          // a type whose reply referent is its own key, or an attribute whose reply `about` names a known thing (one merged
+          // away in this act is in retiredThings with `mergedInto` its survivor)
+          const named = [];
+          for (const d of dec.decisions || []) {
+            if (!d || d.decision !== 'accept' || !o.mappings.some((m) => m.key === d.key && isActAtt(m.acceptance))) continue;
+            const x = typeof d.report === 'string' ? inc.find((y) => sha(rd(y.path)) === d.report) : [...inc].sort((p_, q_) => q_.rep.round - p_.rep.round).find((y) => y.obj.mappings.some((mm) => mm.key === d.key));
+            const mm = x?.obj.mappings.find((y) => y.key === d.key); if (!mm) continue; const ids = new Set((x.obj.things || []).map((t) => t.id));
+            const k = mm.referent === d.key ? d.key : typeof mm.about === 'string' && mm.about !== 'record' && !ids.has(mm.about) ? mm.about : null;
+            if (k && (prev?.obj.things || []).some((t) => t.key === k)) named.push(k);
+          }
+          const nb = [...new Set(named)].filter((k) => !tk.has(k) && !o.retiredThings.some((t) => t.key === k && t.mergedInto !== null));
+          if (named.length) { stats.namedAgain = (stats.namedAgain || 0) + 1; P.check(c, 'a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)', nb.length ? `not in things: ${nb.join(', ')}` : true, info); }
+          // F4: a key holds as assigned before splits: the thing a split of this act is applied to keeps its key (W-CS6-Δ32)
+          const orig = [...new Set(o.things.filter((t) => t.splitFrom && actAcc(t) && !(prev?.obj.things || []).some((p_) => p_.key === t.key)).map((t) => t.splitFrom))];
+          if (orig.length) P.check(c, 'every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)', orig.filter((k) => !tk.has(k)).length ? `split from ${orig.filter((k) => !tk.has(k)).join(', ')}, not in things` : true, info);
+        }
+        // R-S43, model-free: every mapping accepted in this act has its entry's by and at, or the act's when it has none
+        { const bad = [];
+          for (const d of dec.decisions || []) { if (!d || d.decision !== 'accept') continue; const m = o.mappings.find((x) => x.key === d.key); if (!m) continue;
+            const want = own(d) ? { decision: 'accepted', by: d.by, at: d.at } : null;
+            if (want ? canon(m.acceptance) !== canon(want) : !(inWin(m.acceptance) && m.acceptance.decision === 'accepted')) bad.push(`${d.key}: ${JSON.stringify(m.acceptance)}, want ${want ? JSON.stringify(want) : 'the act\'s'}`); }
+          if ((dec.decisions || []).some((d) => d?.decision === 'accept')) P5.check(c5, '(v1.0) every mapping accepted has its entry\'s attribution, or the act\'s when the entry has none (R-S43)', bad.length ? bad.slice(0, 3).join(' | ') : true, info); }
+        // V-S6 (2026-12-13): every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of
+        // the fixed form, whether the act's or an entry's, a merge's or a split's (R-S43); no other date or time
+        { const bad = [];
+          for (const x of [...o.mappings, ...o.retired, ...o.things, ...o.retiredThings]) { const a = x.acceptance; if (!(a && Object.keys(a).sort().join(',') === 'at,by,decision' && a.decision === 'accepted' && typeof a.by === 'string' && a.by.length > 0 && AT_RE.test(a.at))) bad.push(`${x.key} ${JSON.stringify(a)}`); }
+          P6.check(c6, '(v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43)', bad.length ? bad.slice(0, 3).join(' | ') : true, info);
+          const dates = []; const walk = (v, k) => { if (typeof v === 'string') { if (!DATE_EXEMPT.has(k) && DATE_RE.test(v)) dates.push(`${k}=${v}`); } else if (Array.isArray(v)) v.forEach((y) => walk(y, k)); else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walk(vv, kk); };
+          walk(o, ''); P6.check(c6, 'no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on)', dates.length ? dates.slice(0, 3).join(' | ') : true, info); }
         { // a thing this act retires by a merge names a survivor that may itself be dropped, no mapping naming it (R-S39):
           // the spec allows it, so it is counted (M5 notes), not judged
           const before = new Set((prev?.obj.retiredThings || []).map((t) => t.key)), tk = new Set(o.things.map((t) => t.key)), rk = new Set(o.retiredThings.map((t) => t.key));
@@ -316,8 +411,15 @@ export async function VS9(results, ctx) {
         if (model.ambiguous.length) return { written: true };
         // ---- the model
         const diffs = [];
-        const mask = (t) => { if (model.actThings.has(t.key)) { if (!inWin(t.acceptance)) diffs.push(`thing ${t.key}: acceptance ${JSON.stringify(t.acceptance)} is not this act's`); return { ...t, acceptance: { ...t.acceptance, at: 'ACT' } }; } return t; };
+        // R-S43: a thing written with this act's acceptance has the latest attribution that bears on it (judged in its own
+        // clause; the model's comparison then reads the model's acceptance)
+        const accBad = [];
+        const mask = (t) => { if (!model.actThings.has(t.key)) return t; const mt = model.things.find((x) => x.key === t.key); if (!mt) return t;
+          const ok = mt.acceptance.at === 'ACT' ? inWin(t.acceptance) && t.acceptance.by === mt.acceptance.by : canon(t.acceptance) === canon(mt.acceptance);
+          if (!ok) accBad.push(`thing ${t.key}: acceptance ${JSON.stringify(t.acceptance)}, want ${mt.acceptance.at === 'ACT' ? `the act's (${JSON.stringify(mt.acceptance.by)})` : JSON.stringify(mt.acceptance)}`);
+          return { ...t, acceptance: mt.acceptance }; };
         const gotThings = o.things.map(mask);
+        if (model.actThings.size) P5.check(c5, '(v1.0) every thing written with the act\'s acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits)', accBad.length ? accBad.slice(0, 3).join(' | ') : true, info);
         if (canon(gotThings) !== canon(model.things)) {
           const gk = gotThings.map((t) => t.key).join(', '), wk = model.things.map((t) => t.key).join(', ');
           if (gk !== wk) diffs.push(`thing keys [${gk}] ≠ model [${wk}]`);
@@ -331,7 +433,7 @@ export async function VS9(results, ctx) {
           if (model.carriedKeys.has(m.key)) { if (canon(m) !== canon(model.carriedRecords.get(m.key))) diffs.push(`carried ${m.key} not byte-identical`); continue; }
           const a = model.attrs.get(m.key); if (a && JSON.stringify([m.about, m.role, m.relation]) !== JSON.stringify([a.about, a.role, a.relation])) diffs.push(`${m.key}: about/role/relation ${JSON.stringify([m.about, m.role, m.relation])} ≠ model ${JSON.stringify([a.about, a.role, a.relation])}`);
           const cv = model.acceptedCover.get(m.key);
-          if (cv) { if (!inWin(m.acceptance)) diffs.push(`${m.key}: acceptance not this act's`); const pv = { round: cv.r.rep.round, batch: cv.r.rep.batch, promptSha256: cv.r.rep.promptSha256, proposalSha256: cv.r.rep.proposalSha256, checkReportSha256: cv.r.sha }; if (canon(m.provenance) !== canon(pv)) diffs.push(`${m.key}: provenance not its covering report's`); }
+          if (cv) { const ma = cv.acceptance; if (ma && (ma.at === 'ACT' ? !inWin(m.acceptance) : canon(m.acceptance) !== canon(ma))) diffs.push(`${m.key}: acceptance ${JSON.stringify(m.acceptance)} is not the model's ${JSON.stringify(ma)}`); const pv = { round: cv.r.rep.round, batch: cv.r.rep.batch, promptSha256: cv.r.rep.promptSha256, proposalSha256: cv.r.rep.proposalSha256, checkReportSha256: cv.r.sha }; if (canon(m.provenance) !== canon(pv)) diffs.push(`${m.key}: provenance not its covering report's`); }
         }
         P.check(c, '(model) the SDD written is the judge model\'s: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)', diffs.length ? diffs.slice(0, 4).join(' | ') : true, info);
         return { written: true };
@@ -361,7 +463,7 @@ export async function VS9(results, ctx) {
       for (let k = 0; k < L; k++) { let x = rng.next() * tot, op = table[0]; for (const t of table) { x -= t[1]; if (x < 0) { op = t; break; } } await op[2](); }
       P.extra.sequenceLengths = P.extra.sequenceLengths || []; P.extra.sequenceLengths.push(ops.length);
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 600), { input: c.dir }); }
-    finally { if (!c.ok || !c5.ok) writeFileSync(join(c.dir, 'ops.json'), JSON.stringify(ops, null, 1)); P5.end(c5); finish(P, c); }
+    finally { if (!c.ok || !c5.ok || !c6.ok) writeFileSync(join(c.dir, 'ops.json'), JSON.stringify(ops, null, 1)); P5.end(c5); P6.end(c6); finish(P, c); }
   });
   P.extra.stats = stats;
   P.notes.push('Each act is judged against the judge\'s model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter.');
@@ -371,4 +473,7 @@ export async function VS9(results, ctx) {
   const j5 = P5.json(); j5.id = 'V-S5';
   if (results['V-S5']) { const r5 = results['V-S5']; r5.n += j5.n; r5.pass += j5.pass; r5.fail += j5.fail; for (const [k, v] of Object.entries(j5.clauses)) r5.clauses[k] = v; r5.failures.push(...j5.failures); r5.seeds.push(...j5.seeds); r5.notes.push('v1.0: the G4 sequences of V-S9 also judge V-S5\'s v1.0 clauses (the known binding, confirmations, malformed entries, range messages); they add their cases here.'); }
   else results['V-S5 (v1.0, G4 sequences)'] = { ...j5, id: 'V-S5 (v1.0, G4 sequences)' };
+  const j6 = P6.json(); j6.id = 'V-S6';
+  if (results['V-S6']) { const r6 = results['V-S6']; r6.n += j6.n; r6.pass += j6.pass; r6.fail += j6.fail; for (const [k, v] of Object.entries(j6.clauses)) r6.clauses[k] = v; r6.failures.push(...j6.failures); r6.seeds.push(...j6.seeds); r6.notes.push('2026-12-13: the G4 sequences of V-S9 also judge V-S6 R-S43 clauses on their SDDs; they add their cases here.'); }
+  else results['V-S6 (v1.0, G4 sequences)'] = { ...j6, id: 'V-S6 (v1.0, G4 sequences)' };
 }

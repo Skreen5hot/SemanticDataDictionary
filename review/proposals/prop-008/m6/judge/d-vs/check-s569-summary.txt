@@ -1,0 +1,7 @@
+V-S5 n 69 pass 69 fail 0
+   8 0 (v1.0) the refusal names the first failing key in key order (R-S18)
+   4 0 (model) the refusal names the first failing key in key order (R-S18, R-S39)
+V-S6 n 130 pass 130 fail 0
+V-S9 n 29 pass 23 fail 6
+   94 9 (model) the refusal names the first failing key in key order (R-S18, R-S39)
+{"regs":3,"acts":246,"written":94,"refusals":{"E-ACC-RELATION":17,"E-ACC-RANGE":21,"E-ACC-THING-ACT":34,"E-ACC-UNCOVERED":27,"E-USAGE":22,"E-ACC-MISMATCH":13,"E-ACC-UNCONFIRMED":3,"E-ACC-ABOUT":1},"amb":{"more than one E-ACC-THING-ACT failure":13,"the split of … … leaves it no evidence":1},"readings":{"F2: attribute relation range judged, owner unmapped":20},"att":{"decisions":2769,"reports":2280,"uncovered":60,"merges":55,"splits":24,"malformed":15},"f3":{"merge":3,"split":7,"confirmation":6,"reportForm":8},"namedAgain":11}

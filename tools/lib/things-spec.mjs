@@ -113,6 +113,42 @@ export function entryWellFormed(e) {
   return refOk && typeof e.by === 'string' && e.by.length > 0 && typeof e.at === 'string' && AT_FORM.test(e.at);
 }
 
+// ---- R-S43 (2026-12-13, on the registrar's review of `eb3de95`): the detail of a malformed attribution, or null when every
+// attribution is well formed. The first fault is looked for in `decisions`, then `merges`, then `splits` (then R-S39's
+// `confirmations`, confirmationsDetail), each array in order, and for one entry in the order R-S43 lists. `reportShas` the
+// sha256 of each supplied check report. (A merge given as an array is judged a pair by its length; whether its two members
+// are thing references is R-S39's, E-ACC-THING-ACT.)
+export function attributionsDetail(dec, reportShas) {
+  const obj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const byOk = (v) => typeof v === 'string' && v.length > 0, atOk = (v) => typeof v === 'string' && AT_FORM.test(v);
+  const ds = Array.isArray(dec.decisions) ? dec.decisions : [];
+  for (let i = 0; i < ds.length; i++) {
+    const e = ds[i]; if (!obj(e)) continue;
+    if (('by' in e) !== ('at' in e)) return `decisions[${i}] must carry both by and at, or neither`;
+    if ('by' in e && !byOk(e.by)) return `decisions[${i}].by must be a non-empty string`;
+    if ('at' in e && !atOk(e.at)) return `decisions[${i}].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ`;
+    if ('report' in e && !(typeof e.report === 'string' && reportShas.has(e.report))) return `decisions[${i}].report must be the sha256 of a supplied check report`;
+  }
+  const ms = Array.isArray(dec.merges) ? dec.merges : [];
+  for (let i = 0; i < ms.length; i++) {
+    const m = ms[i];
+    if (Array.isArray(m)) { if (m.length !== 2) return `merges[${i}] must be a pair of thing references, or an object whose only members are pair, by and at`; continue; }
+    if (!obj(m) || Object.keys(m).sort().join(',') !== 'at,by,pair' || !Array.isArray(m.pair) || m.pair.length !== 2) return `merges[${i}] must be a pair of thing references, or an object whose only members are pair, by and at`;
+    if (!byOk(m.by)) return `merges[${i}].by must be a non-empty string`;
+    if (!atOk(m.at)) return `merges[${i}].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ`;
+  }
+  const ss = Array.isArray(dec.splits) ? dec.splits : [];
+  for (let i = 0; i < ss.length; i++) {
+    const e = ss[i]; if (!obj(e)) continue;
+    if (('by' in e) !== ('at' in e)) return `splits[${i}] must carry both by and at, or neither`;
+    if ('by' in e && !byOk(e.by)) return `splits[${i}].by must be a non-empty string`;
+    if ('at' in e && !atOk(e.at)) return `splits[${i}].at must be a time of the form YYYY-MM-DDTHH:MM:SSZ`;
+  }
+  return null;
+}
+// R-S43: a merges entry's pair (either form)
+export const pairOf = (m) => (Array.isArray(m) ? m : m && typeof m === 'object' ? m.pair : null);
+
 // ---- R-S39: keys. A thing that is not a referent is keyed `th:` + the first of its evidence keys in key order; if that
 // key is taken (by a thing already keyed in this SDD or one in retiredThings), `#n` is appended, the smallest n >= 2 free.
 export const candidateKey = (evidence) => 'th:' + [...evidence].sort(jsOrder)[0];
