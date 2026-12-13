@@ -180,7 +180,13 @@ export function createProjectView(ui) {
     // CV-O4: the SDD's own schema version, or a copy of it with the same bytes (every mapping is then carried).
     const own = previous ? sddOf(previous.path)?.schema : null;
     const same = Boolean(own && (own.path === input.path || (own.sha256 && own.sha256 === input.sha256)));
-    try { await begin(await st.pm.startSession({ input, previous }), same ? REOPENED_TEXT : previous ? 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.' : 'New SDD started.'); } catch (e) {
+    try {
+      const work = await st.pm.startSession({ input, previous });
+      // CV-O4 (v1.0): over a version-3 SDD the rerun carries nothing, as New SDD from this does: the draft says so
+      // (EARLIER_SDD_TEXT) and the message is New SDD from this's, never the carried text (J-M4-1).
+      const earlier = Boolean(work.doc.basis.earlierSdd);
+      await begin(work, earlier || !previous ? 'New SDD started.' : same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.');
+    } catch (e) {
       ui.say(`The draft could not start (${fail(e)}: ${e?.message ?? ''}).`); ui.render();
     }
   }

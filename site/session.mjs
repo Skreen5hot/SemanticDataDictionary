@@ -362,10 +362,22 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return a && Array.isArray(a.mappings) ? a.mappings.find((m) => m && m.key === key) : undefined;
   }
 
+  /**
+   * v1.0 (J-M4-2): SDD R-S39 names a reply's thing by its check report's sha256 and its id (`{report, id}`), so two
+   * validated reports with the same bytes (the same reply pasted again for the same prompt) are one reply: the page
+   * names it, its things and the acts held on them by the first such report. A different reply is another reply.
+   */
+  function sameReply(i) {
+    const r = s.reports[i];
+    if (!r || r.report.status !== 'validated') return i;
+    for (let j = 0; j < i; j++) if (s.reports[j].sha256 === r.sha256) return j;
+    return i;
+  }
+
   function latestValidatedFor(key) {
     for (let i = s.reports.length - 1; i >= 0; i--) {
       const r = s.reports[i];
-      if (current(r) && r.report.status === 'validated' && mappingIn(i, key)) return i;
+      if (current(r) && r.report.status === 'validated' && mappingIn(i, key)) return sameReply(i);
     }
     return null;
   }
@@ -681,16 +693,45 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const tk = typeKeys();
     const thingRows = o ? o.thingRows : new Map();
     const relations = relationsHeld();
-    const groups = [];
-    for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
+    /** The known things (previous SDD keys) a validated reply names, in mapping order. */
+    const knownNamedBy = (R) => {
       const a = validatedAnswer(R);
       const ids = new Set(a.things.map((t) => t.id));
-      const knownNamed = [];
+      const out = [];
       for (const m of a.mappings) {
         if (!m) continue;
         const v = tk.has(m.key) ? m.referent : namesThing(m.about) ? m.about : null;
-        if (typeof v === 'string' && !ids.has(v) && !knownNamed.includes(v)) knownNamed.push(v);
+        if (typeof v === 'string' && !ids.has(v) && !out.includes(v)) out.push(v);
       }
+      return out;
+    };
+    // v1.0 (J-M4-2; RV-O2, V-O1): a paste never removes or hides an act on a thing. While a Confirm assessed, Merge or
+    // Split act is held on a thing of a validated reply that no item is now shown under (a later, different reply
+    // covers its items), that reply's things are still shown, with the act and its Clear decision. A known thing
+    // holding an act is shown under the latest reply that names it.
+    {
+      const shown = new Set();
+      for (const R of byReport.keys()) {
+        for (const t of validatedAnswer(R).things) shown.add(replyToken(R, t.id));
+        for (const k of knownNamedBy(R)) shown.add(knownToken(k));
+      }
+      const acted = new Set([...confirmationsHeld().keys(), ...mergesHeld().flatMap((m) => [m.a, m.b]), ...splitsHeld().map((x) => x.thing)]);
+      for (const tok of acted) {
+        if (shown.has(tok) || !model.info(tok)) continue;
+        const t = parseToken(tok);
+        let R = null;
+        if (!t.known) R = t.reportId;
+        else for (let i = s.reports.length - 1; i >= 0 && R === null; i--) if (sameReply(i) === i && validatedAnswer(i) && knownNamedBy(i).includes(t.key)) R = i;
+        if (R === null) continue;
+        if (!byReport.has(R)) byReport.set(R, []);
+        for (const x of validatedAnswer(R).things) shown.add(replyToken(R, x.id));
+        for (const k of knownNamedBy(R)) shown.add(knownToken(k));
+      }
+    }
+    const groups = [];
+    for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
+      const a = validatedAnswer(R);
+      const knownNamed = knownNamedBy(R);
       const replyIds = [...new Set(a.things.map((t) => t.id))];
       const named = new Set();
       for (const m of a.mappings) {
@@ -723,14 +764,22 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       };
       for (const id of replyIds) order.push(model.find(replyToken(R, id)));
       for (const k of knownNamed) order.push(model.find(knownToken(k)));
+      // J-M4-2: a split is shown with the thing it was split from, even when no item about it is shown here.
+      for (const sp of model.splits) if (order.includes(sp.rep)) blockFor(sp.token);
       const record = [], notSaid = [], others = [];
+      // CV-O2: a relation chosen for an attribute that the reply shown now says is about the record or about nothing no
+      // longer fits; the page says it was cleared rather than hiding it.
+      const clearedRelation = (it) => {
+        const chosen = relations.get(it.key) ?? null;
+        it.relation = chosen === null ? null : { groups: null, chosen, effective: null, cleared: true, unchecked: false };
+      };
       for (const it of byReport.get(R)) {
         const base = baseTokenOf(it);
         if (it.kind === 'type') {
           blockFor(model.find(base)).items.push(it);
         } else if (it.kind === 'attribute') {
-          if (base === 'record') { record.push(it); continue; }
-          if (base === null || base === undefined) { notSaid.push(it); continue; }
+          if (base === 'record') { clearedRelation(it); record.push(it); continue; }
+          if (base === null || base === undefined) { clearedRelation(it); notSaid.push(it); continue; }
           const eff = model.effOfAttr(it.key, base);
           const owner = sourceOf(it.slot, s.inventory).source.owner;
           it.thing = eff;
@@ -744,8 +793,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
             const effective = chosen !== null && g.all.has(chosen) ? chosen : null;
             it.relation = { groups: g, chosen, effective, cleared: chosen !== null && effective === null, unchecked: effective !== null && g.c.includes(effective) };
           } else {
-            const chosen = relations.get(it.key) ?? null;
-            it.relation = chosen === null ? null : { groups: null, chosen, effective: null, cleared: true, unchecked: false };
+            clearedRelation(it);
           }
           blockFor(eff).items.push(it);
         } else {
@@ -882,14 +930,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const thingRows = new Map();
     const rows = [...rep.errors];
     if (rep.status === 'validated') {
-      // v1.0 (RV-O4): a warning whose key is a thing id of this reply is shown on that thing's block.
+      // v1.0 (RV-O4): a warning whose key is a thing id of this reply is shown on that thing's block. The reply is named
+      // by the first report with its bytes (sameReply).
+      const R = sameReply(s.outcome.reportId);
       const ids = new Set(r.answer && Array.isArray(r.answer.things) ? r.answer.things.map((t) => t.id) : []);
       const model = ids.size ? thingModel() : null;
-      const blocksShown = ids.size > 0 && items().some((it) => it.reportId === s.outcome.reportId);
+      const blocksShown = ids.size > 0 && review(null).groups.some((g) => g.reportId === R);
       for (const w of rep.warnings) {
         if (w.key !== null && ids.has(w.key) && blocksShown) {
-          push(thingRows, model.find(replyToken(s.outcome.reportId, w.key)), w);
-        } else if (w.key !== null && proposalReportFor(w.key) === s.outcome.reportId) {
+          push(thingRows, model.find(replyToken(R, w.key)), w);
+        } else if (w.key !== null && proposalReportFor(w.key) === R) {
           if (!itemRows.has(w.key)) itemRows.set(w.key, []);
           itemRows.get(w.key).push(w);
         } else rows.push(w);
@@ -1591,7 +1641,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   }
 
   function latestValidated() {
-    for (let i = s.reports.length - 1; i >= 0; i--) if (current(s.reports[i]) && s.reports[i].report.status === 'validated') return i;
+    for (let i = s.reports.length - 1; i >= 0; i--) if (current(s.reports[i]) && s.reports[i].report.status === 'validated') return sameReply(i);
     return null;
   }
 
