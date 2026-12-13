@@ -425,3 +425,11 @@ I recommend **A**:
 
 B buys a parallel with R-S43's tie rule at the cost of a behaviour change. C is the safest against mistakes, but it
 refuses inputs that work today.
+
+---
+
+## A note on R-S39's key for E-ACC-THING-ACT (raised by the reference generator, 2026-12-13)
+
+R-S39 gives a merge pair's refusal "the earlier of its two keys" and a reference that names no thing "the reference's
+`key`". W-CS6-Δ97 (b) is a pair one of whose references names no thing, and the witness uses the second clause. Should
+R-S39 say outright that the more specific clause, a reference that names no thing, wins over the pair's?
