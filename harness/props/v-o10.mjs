@@ -140,7 +140,7 @@ const FIXED = new Set([
 ]);
 // Page messages that carry no data and that the spec does not word (listed in the results so a reader can disagree;
 // v-o.mjs counted the same ones as fixed UI labels).
-const PAGE_MESSAGES = ['Nothing was saved.', 'Copied to the clipboard.', 'Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.'];
+const PAGE_MESSAGES = ['Nothing was saved.', 'Copied to the clipboard.', 'Check a reply that validates before saving.', 'Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.'];
 for (const m of PAGE_MESSAGES) FIXED.add(m);
 const FIXED_RE = [
   /^Rejected: \d+ problem\(s\)\. Nothing from this reply can be used\.$/, /^Things \(\d+\)$/, /^About the record \(\d+\)$/, /^Not said \(\d+\)$/, /^Accept all \d+ validated$/,
@@ -195,7 +195,7 @@ async function observe(page) {
 /** The state V-O1 holds still across a non-act: per key (decision text, chooser value, null-equivalents), per thing its
  *  confirmation, the merge notes, the splits, the name. */
 const stateOf = (o) => ({ name: o.name, items: Object.fromEntries(o.items.map((i) => [i.key, { dec: i.dec, rel: i.chooser ? i.chooser.value : null, ne: i.ne }])),
-  conf: Object.fromEntries(o.blocks.filter((b) => !b.splitFrom).map((b) => [b.ref, b.confirmation])), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: o.blocks.filter((b) => b.splitFrom).map((b) => `${b.splitFrom}:${b.items.join(',')}`).sort() });
+  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: o.blocks.filter((b) => b.splitFrom).map((b) => `${b.splitFrom}:${b.items.join(',')}`).sort() });
 
 // ---------- one session ----------
 const sessions = []; let done = 0;
@@ -203,7 +203,7 @@ async function runSession(i, browser) {
   const seed = `${TAG}/V-O/${i}`; const r = new Rng(seed); const carriedSession = i % 10 === 0;
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
   const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
-  const trace = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
+  const trace = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, adopted: {}, actSideEffects: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
   const page = await context.newPage(); const requests = []; let loaded = false;
@@ -233,7 +233,7 @@ async function runSession(i, browser) {
   const asg = new Assignment(`${seed}/asg`, { iceReferentRate: 0.1 }); const g4 = new G4(asg, { iceThingRate: 0.3, hostileLabelRate: 0.25 });
 
   // ---- the model
-  const M = { name: '', dec: new Map(), conf: new Map(), rel: new Map(), relOptions: new Map(), ne: new Map(), prompts: [], replies: new Map(), lastSave: null, actSinceSave: true, rejectedSinceSave: false, prev: null, prevText: null, lostConf: new Map(), recon: new Set(), cleared: new Set(), latest: new Map(), thingActs: 0, mismatch: false, savedShas: [], savedNames: [] };
+  const M = { name: '', dec: new Map(), conf: new Map(), rel: new Map(), relOptions: new Map(), ne: new Map(), prompts: [], replies: new Map(), lastSave: null, actSinceSave: true, rejectedSinceSave: false, prev: null, prevText: null, lostConf: new Map(), confHist: [], recon: new Set(), cleared: new Set(), latest: new Map(), thingActs: 0, mismatch: false, savedShas: [], savedNames: [] };
   const batchOf = (key) => M.prompts.findIndex((p) => p.keys.includes(key));
   // CV-O2 (clarified 2026-12-12): an item accepted in this session takes the reply it was accepted on; any other the
   // latest validated reply that covers it
@@ -273,10 +273,26 @@ async function runSession(i, browser) {
     for (const it of obs.items) { const want = expectDec(it.key); ok(P1, c1, 'the decisions shown are exactly those held', it.dec === want, `${what}: ${it.key} reads ${JSON.stringify(it.dec)}, held ${JSON.stringify(want)}`); }
     ok(P1, c1, 'acceptorName changes only on the name act', obs.name === M.name, `${what}: name field ${JSON.stringify(obs.name)}, held ${JSON.stringify(M.name)}`);
     for (const it of obs.items) if (it.chooser) { const want = M.rel.get(it.key) ?? ''; ok(P1, c1, 'relations change only on the Relation act', it.chooser.value === want || (want !== '' && it.chooser.value === '' && it.cleared), `${what}: ${it.key} chooser ${JSON.stringify(it.chooser.value)}, held ${JSON.stringify(want)}`); if (want !== '' && it.chooser.value === '' && it.cleared) M.rel.delete(it.key); }
-    for (const b of obs.blocks) if (!b.splitFrom && !b.known) { const c = M.conf.get(b.ref); const want = c ? CONFIRMED(c.by) : null; if (want || b.confirmation) ok(P1, c1, 'confirmations change only on Confirm assessed', b.confirmation === want, `${what}: ${b.ref} confirmation ${JSON.stringify(b.confirmation)}, held ${JSON.stringify(want)}`);
-      if (c && b.confirmation === null) { M.lostConf.set(b.ref, c); M.conf.delete(b.ref); ex.confirmationsNotShown = (ex.confirmationsNotShown || 0) + 1; } }
+    for (const [ref, shown] of Object.entries(stateOf(obs).conf)) { const c = M.conf.get(ref); const want = c ? CONFIRMED(c.by) : null; if (want || shown) ok(P1, c1, 'confirmations change only on Confirm assessed', shown === want, `${what}: ${ref} confirmation ${JSON.stringify(shown)}, held ${JSON.stringify(want)}`); }
+    adopt(obs, `check ${what}`);
+  };
+  // the model follows the page: confirmations and relations as shown (after an act these may change by the letter of
+  // V-O1 v1.0; after a non-act the change has already been counted as a failure)
+  const CONF_RE = /^Evidence and rationale assessed by (.*)\. This records a review of them; it identifies no individual\.$/s;
+  const adopt = (obs, why) => {
+    for (const [ref, shown] of Object.entries(stateOf(obs).conf)) { const c = M.conf.get(ref);
+      if (shown && (!c || CONFIRMED(c.by) !== shown)) { const g = CONF_RE.exec(shown); M.conf.set(ref, { by: g ? g[1] : shown, adopted: true }); ex.adopted[why.split(' ')[0] + ':confirmation shown'] = (ex.adopted[why.split(' ')[0] + ':confirmation shown'] || 0) + 1; }
+      else if (!shown && c) { M.lostConf.set(ref, c); M.conf.delete(ref); ex.adopted[why.split(' ')[0] + ':confirmation gone'] = (ex.adopted[why.split(' ')[0] + ':confirmation gone'] || 0) + 1; } }
+    for (const it of obs.items) if (it.chooser) { const v = it.chooser.value || ''; if ((M.rel.get(it.key) ?? '') !== v) { if (v) M.rel.set(it.key, v); else M.rel.delete(it.key); ex.adopted[why.split(' ')[0] + ':relation'] = (ex.adopted[why.split(' ')[0] + ':relation'] || 0) + 1; } }
   };
   const sameState = (a, b, what, allow = {}) => {
+    const NA = 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split';
+    if (allow.act) { // an act: decisions only for the keys it names; other changes (relations, confirmations, merges, splits) counted
+      for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || allow.keys.has(k)) continue; ok(P1, c1, 'an act changes decisions only for the keys it names', x.dec === y.dec, `${what}: ${k} ${JSON.stringify(x.dec)} → ${JSON.stringify(y.dec)}`); if (x.rel !== null && y.rel !== null && x.rel !== y.rel) ex.actSideEffects[`${allow.act}:relation`] = (ex.actSideEffects[`${allow.act}:relation`] || 0) + 1; }
+      for (const [k, x] of Object.entries(a.conf)) if (k in b.conf && x !== b.conf[k] && !(allow.conf && allow.conf.has(k))) ex.actSideEffects[`${allow.act}:confirmation`] = (ex.actSideEffects[`${allow.act}:confirmation`] || 0) + 1;
+      if (!allow.thing && (JSON.stringify(a.merges) !== JSON.stringify(b.merges) || JSON.stringify(a.splits) !== JSON.stringify(b.splits))) ex.actSideEffects[`${allow.act}:merge or split`] = (ex.actSideEffects[`${allow.act}:merge or split`] || 0) + 1;
+      return;
+    }
     ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', a.name === b.name || allow.name, `${what}: name ${JSON.stringify(a.name)} → ${JSON.stringify(b.name)}`);
     for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || (allow.keys && allow.keys.has(k))) continue; ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x.dec === y.dec && (x.rel === y.rel || x.rel === null || y.rel === null || allow.rel) && (x.ne === y.ne || x.ne === null || y.ne === null), `${what}: ${k} ${JSON.stringify(x)} → ${JSON.stringify(y)}`); }
     for (const [k, x] of Object.entries(a.conf)) if (k in b.conf && !(allow.conf && allow.conf.has(k))) ok(P1, c1, 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split', x === b.conf[k], `${what}: confirmation ${k} ${JSON.stringify(x)} → ${JSON.stringify(b.conf[k])}`);
@@ -346,7 +362,11 @@ async function runSession(i, browser) {
     if (!done_) return null;
     o = await observe(page); ex.acts[kind] = (ex.acts[kind] || 0) + 1; M.actSinceSave = true; trace.push({ t: kind, ...extra });
     const after = stateOf(o);
-    sameState(before, after, `act ${kind}`, { keys: targets, rel: extra.relMayClear, thing: extra.thingAct, conf: extra.conf, name: false });
+    sameState(before, after, `act ${kind}`, { act: kind, keys: targets, thing: extra.thingAct, conf: extra.conf });
+    adopt(o, `act ${kind}`);
+    if (kind === 'rejectThing') for (const [k, y] of Object.entries(after.items)) { const x = before.items[k]; if (!x || x.dec === y.dec || targets.has(k)) continue; // reached beyond the targets (counted above): the model follows
+      if (y.dec === `Rejected by ${M.name}`) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0, t1, reply: src && { rp: src.rp, m: src.m } }); if (carriedOf(k)) { M.recon.add(k); M.cleared.delete(k); } }
+      else if (carriedOf(k) && y.dec === RECON(carriedOf(k).acceptance.by)) { M.dec.delete(k); M.recon.add(k); M.cleared.delete(k); } }
     return { t0, t1, before, after };
   }
 
@@ -414,7 +434,7 @@ async function runSession(i, browser) {
       const prevT = M.prev && (M.prev.things || []).find((x) => x.key === t.key);
       if (prevT && canon(prevT) === canon(t)) continue; // carried byte-identical
       if (t.confirmation) {
-        const cs = [...M.conf.values(), ...M.lostConf.values()].filter((c) => (c.keys || []).includes(t.key) || c.cls === t.class);
+        const cs = M.confHist.filter((c) => c.by === t.confirmation.by);
         ok(P1, c1, 'a confirmation is the name and time of its Confirm assessed act', cs.some((c) => c.by === t.confirmation.by && Date.parse(t.confirmation.at) >= Math.floor(c.t0 / 1000) * 1000 && Date.parse(t.confirmation.at) <= c.t1), `${what}: ${t.key} confirmation ${JSON.stringify(t.confirmation)}, acts ${JSON.stringify(cs.map((c) => [c.by, new Date(c.t0).toISOString()]))}`);
       }
       const accNames = new Set([...M.dec.values()].filter((d) => d.d === 'accept').map((d) => d.by));
@@ -430,7 +450,7 @@ async function runSession(i, browser) {
       await buildAndCopy('');
       for (let b = 0; b < M.prompts.length; b++) await paste(b, 'valid');
       const X = r.pick(NAMES); await setName(X);
-      for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed')) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed'), new Set(), { conf: new Set([bl.ref]) }); if (w) M.conf.set(bl.ref, { by: X, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); }
+      for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed')) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed'), new Set(), { conf: new Set([bl.ref]) }); if (w) { M.conf.set(bl.ref, { by: X, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); M.confHist.push({ by: X, t0: w.t0, t1: w.t1 }); }; }
       const n = o.bulk.length ? Number(o.bulk[0].match(/\d+/)[0]) : 0;
       if (n) { const w = await act('acceptAll', async () => { await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, new Set(slotKeys)); if (w) for (const it of o.items) if (it.dec === `Accepted by ${X}` && !M.dec.has(it.key)) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: X, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m }, relAtSave: null }); } }
       const A = await save('carried prefix (A)');
@@ -472,7 +492,7 @@ async function runSession(i, browser) {
       } else if (x < 0.57) { // Confirm assessed (or its Clear decision)
         if (!M.name) await setName(r.pick(NAMES));
         const c = blocks.filter((b) => b.buttons.includes('Confirm assessed')); const cc = blocks.filter((b) => b.confirmation);
-        if (c.length && (!cc.length || r.bool(0.8))) { const b = r.pick(c); const w = await act('confirm', () => blockButton(b.ref, 'Confirm assessed'), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) M.conf.set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(b.cls) }); }
+        if (c.length && (!cc.length || r.bool(0.8))) { const b = r.pick(c); const w = await act('confirm', () => blockButton(b.ref, 'Confirm assessed'), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) { M.conf.set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(b.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
         else if (cc.length) { const b = r.pick(cc); const w = await act('clearConfirm', () => blockButton(b.ref, 'Clear decision'), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) M.conf.delete(b.ref); }
       } else if (x < 0.68) { // Relation
         const c = items.filter((it) => it.chooser); if (c.length) { const it = r.pick(c); const v = r.bool(0.15) ? '' : r.pick(it.chooser.options);
@@ -482,7 +502,7 @@ async function runSession(i, browser) {
         if (!M.name) await setName(r.pick(NAMES));
         const c = blocks.filter((b) => b.buttons.includes('Merge with…')); if (c.length) { const b = r.pick(c);
           const w = await act('merge', async () => { if (!(await blockButton(b.ref, 'Merge with…'))) return false; const d = page.locator('[data-testid="dialog-merge"]'); const radios = d.locator('input[type="radio"]'); const nR = await radios.count(); if (!nR) { ex.emptyMergeDialogs = (ex.emptyMergeDialogs || 0) + 1; await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } await radios.nth(r.int(0, nR - 1)).check(); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
-          if (w) { M.thingActs++; const bU = new Set(w.before.merges), aU = new Set(w.after.merges); if (aU.size === bU.size) ex.mergeWithoutNewNote = (ex.mergeWithoutNewNote || 0) + 1; ok(P1, c1, 'a merge is recorded as a merge note (none removed)', [...bU].every((x) => aU.has(x)) && aU.size >= bU.size, `merge notes ${JSON.stringify(w.before.merges)} → ${JSON.stringify(w.after.merges)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a merge changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
+          if (w) { M.thingActs++; const bU = new Set(w.before.merges), aU = new Set(w.after.merges); if (aU.size === bU.size) ex.mergeWithoutNewNote = (ex.mergeWithoutNewNote || 0) + 1; ok(P1, c1, 'a merge is recorded as a merge note', aU.size >= 1, `merge notes ${JSON.stringify(w.before.merges)} → ${JSON.stringify(w.after.merges)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a merge changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
       } else if (x < 0.76) { // Split…
         const c = blocks.filter((b) => b.buttons.includes('Split…')); if (c.length) { const b = r.pick(c);
           const w = await act('split', async () => { if (!(await blockButton(b.ref, 'Split…'))) return false; const d = page.locator('[data-testid="dialog-split"]'); const boxes = d.locator('input[type="checkbox"]'); const nB = await boxes.count(); if (nB < 2) { await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } const k = r.int(1, nB - 1); for (const j of r.sample([...Array(nB).keys()], k)) await boxes.nth(j).check(); await d.getByRole('button', { name: 'Split', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
@@ -532,7 +552,7 @@ async function runSession(i, browser) {
         if (!M.name) await setName(r.pick(NAMES));
         for (let guard = 0; guard < 20; guard++) { const n0 = await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] > button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).count(); if (!n0) break; await act('clearThingAct', async () => { await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).first().click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) }); }
         for (const it of o.items) if (it.acts.clear && it.dec.startsWith('Rejected')) { const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
-        for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed'), new Set(), { conf: new Set([bl.ref]), ref: bl.ref }); if (w) M.conf.set(bl.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); }
+        for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) { const w = await act('confirm', () => blockButton(bl.ref, 'Confirm assessed'), new Set(), { conf: new Set([bl.ref]), ref: bl.ref }); if (w) { M.conf.set(bl.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(bl.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
         if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(o.items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const w = await act('acceptAll', async () => { await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, undec); if (w) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length}`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); } } }
         decTextsOk(o, 'recovery'); v3(o);
         fin = await save('final (recovered)'); if (fin) ex.saves.recovered = (ex.saves.recovered || 0) + 1;

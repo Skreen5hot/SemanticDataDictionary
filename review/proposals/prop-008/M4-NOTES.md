@@ -244,3 +244,223 @@ These were also found and not changed, because the files are outside this delega
 
 `node tools/citations.mjs`: ok, 230 cross-document citations. `node tools/registry-check.mjs`: ok, 513 rows. No new
 cross-document citation was added, so the service specification's mirrored table is unchanged.
+
+## Judge (M4)
+
+Written by the independent judge for prop-008. The judge is an agent (Claude) working at the direction of the
+registrar, Aaron Damiano, on 2026-12-12, in the worktree `p8j` on branch `p8-judge`. That branch merges prop-008 at
+`3f42cf0`: the page `dist/index.html` has sha256 `48dec72e…`, the context fix is `664eeb3` and the UI-CONTRACT row
+change is `89fc906`.
+
+- **Read:** `spec/`, `harness/`, `tools/`, `fixtures/`, `ontology/` and this folder, without its `aids/`.
+- **Not read:** `src/`, `site/` and `aids/`.
+- **Run as programs only:** `node src/cli/sdd.mjs` and the built page. `src/test/fixtures/*.json` was used only as data.
+- **Not done:** no spec, witness or UI-CONTRACT file was edited. Docker was not used. Nothing was pushed.
+
+F1 (Task A) stays with the registrar, unchanged.
+
+### 1. What was built
+
+- **`harness/h-o1.mjs`** (`553c9ba`): scenes for the v1.0 file-page scenes:
+  - W-PRO8-N and Δ1–Δ11
+  - W-PRO2-Δ3 and Δ4
+  - W-PRO6-Δ3
+  - W-PRO4-Δ1 (the row on t1)
+
+  It also covers the scenes restated at `954cc6d`:
+  - W-PRO6-Δ1 at budget 73,805
+  - W-PRO1-Δ10's `sdd-relay-material/3`
+  - W-PRO7-Δ2: one E-USAGE row and no batch
+
+  Where a scene needs a correct reply, the judge's G4 (proposal v3) supplies it. The `acceptance.at` and
+  `confirmation.at` of things are compared only as falling inside the session's time window.
+- **`harness/h-o3.mjs`** (`553c9ba`): scenes for the project page:
+  - W-PRJ-N and W-PRJ-Δ6, with tool `sdd 3.0.0`.
+  - W-PRJ-Δ7, Δ8 and Δ9, as restated.
+  - W-PRJ-Δ10, Δ11 and Δ12 (new).
+  - CV-O4's Rerun from current SDD over a version-3 SDD.
+
+  The v2.0.0 reference comes from the values recorded in the frozen `src/test/fixtures/v200-build-project.json`.
+  The repository has no `v2.0.0` tag.
+- **`harness/props/v-o10.mjs`** (new, `d1077fa`): V-O1–V-O3 of v1.0, driving the built page.
+  `harness/props/v-o.mjs` (v0.10) draws proposal-v2 replies, which the v1.0 page rejects (SDD R-S13), so none of its
+  sessions could hold a decision. It stays as the v0.10 record.
+  - **Batches and replies.** A session has 1–3 batches, because Lines per batch is drawn, and one G4 reply per batch.
+  - **Acts drawn.** All of v1.0's acts: Confirm assessed and its Clear decision, Merge with…, Split…, Relation and
+    Reject thing. Also Accept, Reject, Accept all (and Cancel), Clear decision, the name, null-equivalents,
+    Reconsider and Keep as carried.
+  - **Pastes drawn.** Mutated G4 replies, K2, and K2 with v1.0's decision-like members (`confirmation`, `mergedInto`,
+    `acceptance`, and an attribute's `relation`).
+  - **Carried sessions.** Every tenth session works over a previous SDD of this release. Its last step opens another
+    previous SDD, and the save after it must download nothing (E-ACC-MISMATCH).
+  - **Each download is judged against the decisions held** (CV-O3 v1.0):
+    - classes, role and rationale from the item's own reply;
+    - provenance from the CLI's C-S4 report on the same prompt and paste;
+    - the name, and a time inside the Accept's window;
+    - the relation shown, or `null`;
+    - carried mappings byte-identical, and `open` holding every other slot;
+    - each named thing with its reply thing's class and label;
+    - no thing classed as information content without a confirmation;
+    - each confirmation is the name and time of a Confirm assessed act.
+  - **Unquoted texts (V-O3)** are matched as element templates, with each quoted part written `{q}`. The data parts
+    are checked against the session: a prompt's 8-hex prefix and byte count, a saved file's name and prefix, and the
+    key in `Go to {key}`.
+  - **Refusal messages** in rows are grounded by the CLI's own C-S6 messages. Those come from the CLI on witness
+    fixtures at start-up, for E-ACC-THING-ACT (with a key and without), E-ACC-UNCONFIRMED and E-ACC-ABOUT.
+  - **Thing keys** that R-S39 assigns (`th:` + an evidence key) are grounded by that evidence key.
+  - **Reliance set.** The prompts' CLI PromptSet is part of it, which grounds the `W-PROMPT-LINES` warning.
+- **`harness/props/v-s.mjs`**:
+  - Confirmations are masked like `acceptance.at`, and every thing is confirmed before the parity save.
+  - **Two fixes:**
+    1. The browser half imported Playwright only from `harness/node_modules`. When that import failed, it counted
+       every case as passing. It now uses the bare `playwright`, as H-O1 and H-O3 do, and a load failure fails each
+       case. The first M4 run (23:09Z) had skipped the browser half silently for this reason, and was replaced.
+    2. The CLI half of an NSC rerun called C-S3 without `--previous`. The v1.0 page passes the open previous SDD to
+       C-S3 (CV-O3 v1.0, R-S18, R-S41). It now passes `--previous`. Where the CLI refuses that C-S3, the page must
+       build no batch and show the CLI's code.
+- **`judge-m4/`**: every run's JSON and log, `v-o10-verdict.txt`, and `repro-j-m4-2.mjs` with its log.
+
+### 2. Results
+
+| Run | Seed | Result |
+|---|---|---|
+| H-O1 (`h-o1.json`) | — | **56 of 56 pass** (Chromium 141.0.7390.37) |
+| H-O3 (`h-o3.json`) | — | **15 of 16 pass**; CV-O4's rerun over a version-3 SDD fails (J-M4-1) |
+| H-O2 (`h-o2.json`) | — | **3 of 3 pass**; 507 CLI witnesses under the guard; `netguard.log` empty |
+| V-S1 with browser half (`v-s1-browser.json`) | `m4-v1.0-vs1` | **441 of 441 pass** (details below the table) |
+| V-O1 (`v-o10.json`) | `m4-v1.0-vo` | **217 of 300**; 83 sessions fail (80 are J-M4-2) |
+| V-O2 | `m4-v1.0-vo` | **300 of 300**; request log empty after load; CLI `netguard.log` empty (2,938 calls) |
+| V-O3 | `m4-v1.0-vo` | **297 of 300**; 3 sessions fail (J-M4-3) |
+| props-verdict (`v-o10-verdict.txt`) | `m4-v1.0-vo` | `violated`: 86 case violations, 0 incomplete |
+
+V-S1 in detail:
+
+- **Inputs:** 17 Jira fixtures, 200 G1, 24 NSC fixtures and 200 G3.
+- **Browser parity:**
+  - prompt bytes on 642 batches;
+  - SDD bytes on 244;
+  - NSC findings and readiness on 222;
+  - plan lists on 187;
+  - NSC rerun prompts on 44 and their SDDs on 41;
+  - 8 refused rerun prompts, refused alike by the page and the CLI.
+
+V-O's run ended at 2026-12-13 01:27Z after 2,434 s, with 4 browsers. It covered:
+
+- **Decisions and things judged in saved SDDs:**
+  - 3,494 mappings judged in 575 saved SDDs (95 of them after the recovery step);
+  - 499 carried mappings found byte-identical;
+  - 1,009 things judged, 872 of them against their reply's class and label.
+- **Refused saves:** 560. Most were E-ACC-THING-ACT (470), from merges of two referents, which R-S39 refuses (W-CS6-Δ44).
+  Every one showed its refusal.
+- **Acts drawn:** 867 Accept, 394 Confirm assessed, 249 Reject thing, 195 splits, 148 merges and 530 Relation acts.
+- **Sessions:** 71 had two or more batches.
+
+Clauses that passed at n = 300:
+
+- The page validates a reply exactly when the CLI does (1,813).
+- No saved SDD holds a thing classed as information content without a confirmation (1,009).
+- No relation outside the chooser's candidates (140).
+- PR-O3(a) byte-identity after a rejected paste (8).
+- E-ACC-MISMATCH saves nothing (14).
+- Accept all decides exactly N (347).
+- Every quoted text is grounded (1,440,425 nodes).
+- No markup from a paste (7,609 states).
+
+### 3. Findings
+
+- **J-M4-1 — CV-O4: Rerun from current SDD over a version-3 SDD shows the reopened text.**
+  - CV-O4 v1.0 (restated `954cc6d`) says the rerun carries nothing and shows the earlier-release text, never `Every
+    mapping is carried. …`.
+  - The page shows the `earlier-release-sdd` text, and also `div[data-testid=message]`: `Every mapping is carried. To
+    change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.` Every other check of
+    the scene passes.
+  - **Reproduction:** load `src/test/fixtures/v200-build-project.json` into a project folder. Open the minimal schema
+    row (`source/schema-20261212T090002Z-3239b1f0.json`), whose current SDD is version 3. Press **Rerun from current
+    SDD**.
+  - **Related:** UI-CONTRACT's "Reopened draft" row still gives that text after a rerun "on the SDD's own version",
+    without excluding a version-3 SDD. The spec delegate's notes above left that row to the coordinator.
+- **J-M4-2 — V-O1: a validated paste undoes the Split…, Merge with… and Confirm assessed acts held on that reply's
+  things.**
+  - V-O1 v1.0 says confirmations, merges and splits change only on CV-O2 acts. In 80 of 300 sessions, a validated
+    paste removed one, with 95 events.
+  - Pasting the same reply again, byte for byte, is enough. The display then shows no split, merge note or
+    confirmation.
+  - The next save is refused:
+    - after a split or merge: `This save would not record your decisions as made, on {key}. …`;
+    - after Confirm assessed: E-ACC-UNCONFIRMED on the thing.
+  - The person has no visible way to see what was lost.
+  - Elsewhere the confirmation stays held unseen. A pilot session (`pilot2/V-O/4`) saved a confirmation that
+    the page had stopped showing.
+  - **Minimal reproduction:** `node review/proposals/prop-008/judge-m4/repro-j-m4-2.mjs split|merge|confirm`, on dist
+    `48dec72e…` (log: `repro-j-m4-2.log`). Steps: open `minimal-organization.json`, Build prompt, paste
+    `minimal/proposal-pasted.txt` (or `proposal-things.txt`, or `proposal-thing-ice.txt`). Do Split… on t1, Merge t2
+    with t1, or Confirm assessed. Paste the same bytes again, then Accept all and Save SDD.
+  - **Same family, counted in the same sessions:**
+    - Session 41: a confirmation not shown after a valid paste that followed a rejected one. While a rejected reply is
+      shown, the blocks are not shown, so the loss is seen only afterwards.
+    - Session 124: a valid paste reset the Relation chooser of a rejected attribute. CV-O2's clarified text says a
+      rejected item shows the latest validated reply, which may explain this one. The registrar should say whether a
+      relation chosen on a rejected item survives a new reply.
+- **J-M4-3 — V-O3 / PR-O4(b): the `Go to {key}` link renders the key as unquoted text.**
+  - When a source key holds an approval word, PR-O4(b)'s words appear outside quoted elements and outside an act text.
+  - Seen in 3 of 300 sessions: `Go to ot:Approved`, `Go to th:at:Accepted/Code 2` and `Go to th:at:Accepted/Größe#2`.
+    The same key is quoted earlier in the same notice.
+  - CV-O3 writes `Go to {key}` without saying that `{key}` is a quoted element. OO-3 is still open on this notice. The
+    registrar decides whether the link's key is data, to be quoted.
+  - **Reproduction:** session `m4-v1.0-vo/V-O/278`, or any schema with an object type named `Approved` whose save is
+    refused on that type.
+- **Harness fixes, not product findings:** the two `v-s.mjs` defects in §1. The first had made an earlier V-S1 run
+  look complete when its browser half had not run.
+
+V-O1 failures that are **not** reported as findings:
+
+- **Sessions 55 and 260** (4 failures): Reject thing reached an item outside the harness's target set. In session 55
+  it was the type whose referent the thing is, accepted on an earlier reply and not listed in the block. In session
+  260 it was a carried item that was reconsidered. CV-O2 (revised 2026-12-12) puts both within Reject thing's reach.
+  The harness approximates that reach by the block's items plus the previous SDD's mappings about the block's key.
+- **Session 195:** one item read undecided after a second Reject thing, where the model held `Rejected by Dana
+  Reviewer`. This followed Clear decision, a split, several replies and Relation acts. Two reductions did not
+  reproduce it: Reject thing twice, with a re-paste or a Clear decision between. It is left as an unreduced seed. The
+  session also fails for J-M4-2.
+
+### 4. Readings
+
+1. W-PRO3-Δ3 compares against `minimal/prompt-open.txt`, with `previous: none` and an empty KNOWN THINGS block, and
+   uses a G4 reply.
+2. W-PRO8-Δ8: before the reply, Maintainer has no item, and an absent item counts as undecided.
+3. W-PRJ-Δ7: a draft's "counts" are its `light` and `sr` values. The warning marker that v1.0 adds is not compared.
+4. W-PRJ-Δ10 and CV-O4's rerun: no item is shown before a reply, so "every item undecided" is judged after a G4
+   reply, together with `previous: none`.
+5. W-PRJ-Δ9:
+   - the prompt's `previous:` line is the sha256 of the project's SDD;
+   - the check report is not compared, because its `promptSha256` differs.
+6. The v2.0.0 reference values come from the frozen fixture, which records them. The repository has no `v2.0.0` tag.
+7. W-PRO8-Δ2: `data-report` must equal the sha256 of `check-report-things.jsonld`.
+8. Export acts in relay material are matched by substring.
+9. V-O1 v1.0, "change only on CV-O2 acts":
+   - A step that is not an act must change nothing. That is a failure.
+   - An act may change relations, confirmations, merges and splits. Examples: Reject on a moved attribute shrinks
+     its split; Clear decision may undo one; Reject thing may undo a merge (4 cases).
+   - An act changes decisions only for the keys it names. That is checked.
+   - After an act, the model follows the page.
+10. OO-4: a thing shown in two blocks under the same reply reference is judged confirmed if either block shows the
+    confirmation.
+11. Merge with… is drawn at 3% of steps, because most merges of two referents are rightly refused (R-S39).
+    - **Recovery:** when a session's final save is refused, the harness undoes merges and splits, clears rejections,
+      confirms each thing classed as information content, and does Accept all, so that each session reaches a judged
+      SDD where it can.
+    - **Not reconstructed:** whether each refused save should have been refused. C-S6 is not rerun per save. The
+      refusal codes are counted instead.
+12. The fixed texts V-O3 accepts are listed in `v-o10.json` under `fixedTexts`. Three page messages that the spec does
+    not word are counted as fixed labels, as `v-o.mjs` counted them: `Nothing was saved.`, `Copied to the clipboard.`
+    and `Check a reply that validates before saving.`, together with the Unchanged/Changed note.
+
+### 5. Not reached
+
+- `v-o10.json` does not record per act kind which acts changed relations, confirmations, merges or splits (the
+  `actSideEffects` and `adopted` counters). The harness collects them but does not write them, and was not changed
+  after the recorded run.
+- J-M4-2's session 124 (relation reset) and session 195 have no minimal reproduction.
+- An empty Merge dialog was seen 43 times. **Merge with…** is offered on a thing that has no other thing or known
+  thing to merge with, and its dialog lists none. This is observed only, because OO-6 and OO-7 are open.
+- Nothing was pushed or merged. `p8-judge` holds the commits.
