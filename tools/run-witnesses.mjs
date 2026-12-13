@@ -31,6 +31,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as NSCSPEC from './lib/nsc-spec.mjs';
 import * as T from './lib/things-spec.mjs';
+import * as AM from './lib/accept-model.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ia = process.argv.indexOf('--impl');
@@ -1235,7 +1236,10 @@ for (const [id, prev, v] of [
   return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', RS24_DETAIL(v)), (r.out + r.err).includes('E-CTX-EXTERNAL') ? 'names E-CTX-EXTERNAL' : true, nothing(r, dir));
 });
 // W-CS7-Δ9 (v0.8, R-S17 R5): a change of input format is refused.
-check('W-CS7-Δ9', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', NSC('teams.contract.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, dir)); });
+// Restated on the registrar's review of `758f7cb`: R-S17's fixed detail, exactly.
+const FORMAT_DETAIL = (which, sddFormat, inputFormat) => ({ exact: `the ${which} SDD was made from another source format (${sddFormat}); this input is ${inputFormat}` });
+const JIRA_FMT = 'jira-assets-import/2021_09_15', NSC_FMT = 'nsc/1.0';
+check('W-CS7-Δ9', () => { const dir = join(TMP, `${n++}-never`); const r = sdd('rerun', NSC('teams.contract.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', FORMAT_DETAIL('previous', JIRA_FMT, NSC_FMT)), nothing(r, dir)); });
 // W-CS7-Δ13 (v0.8, R-S25, R-S3): a contract that is not admitted; the inventory carries W-CS1-Δ22's errors, no plan.
 check('W-CS7-Δ13', () => {
   const x = rerun(NSC('invalid/duplicate-member.contract.json'), NW('sdd.jsonld')); if (x.r.code !== 1) return exitIs(x.r, 1);
@@ -1552,12 +1556,25 @@ check('C-S6 R-S17 R5 (constructed, the judge\'s reading): NSC inputs with --prev
   return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
 });
 check('W-CS6-Δ65 (no --known: the binding first → E-ACC-MISMATCH)', () => refused([...JS3_6, '--previous', NW('sdd.jsonld')], 'E-ACC-MISMATCH'));
-check('W-CS6-Δ65 (--known minimal/sdd.jsonld: the binding holds → the source format, E-USAGE)', () => refused([...JS3_6, '--previous', NW('sdd.jsonld'), '--known', W('minimal/sdd.jsonld')], 'E-USAGE', undefined, 2));
+check('W-CS6-Δ65 (--known minimal/sdd.jsonld: the binding holds → the source format, E-USAGE, R-S17\'s detail exactly)', () => refused([...JS3_6, '--previous', NW('sdd.jsonld'), '--known', W('minimal/sdd.jsonld')], 'E-USAGE', undefined, 2, FORMAT_DETAIL('previous', NSC_FMT, JIRA_FMT)));
 check('W-CS6-Δ66 (the source format alone; formerly the judge\'s constructed R5 reading)', () => {
   const out = join(TMP, `${n++}-never.jsonld`); // v1.0: W-CS6-N's inputs, whose report binds no SDD (R-S18), so the format is the one factor (JS3_6's report is bound to minimal/sdd.jsonld).
   const r = sdd('accept', SK, INV, decisions(ACCEPT3), ...R1, '--previous', NW('sdd.jsonld'), '--out', out);
-  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE'), nothing(r, out));
+  return all(exitIs(r, 2), stderrIs(r, 'E-USAGE', FORMAT_DETAIL('previous', NSC_FMT, JIRA_FMT)), nothing(r, out));
 });
+check('W-CS6-Δ66 control (--previous minimal/sdd.jsonld) → minimal/sdd.jsonld', () => accept([SK, INV, decisions(ACCEPT3), ...R1, '--previous', W('minimal/sdd.jsonld')], KEYS, 'minimal/sdd.jsonld'));
+// W-CS6-Δ75 to Δ77 (the registrar's review of `758f7cb`): the known SDD's source format, and the refusal order.
+check('W-CS6-Δ75 (--known of another source format → the known detail)', () => refused([SK, INV, decisions(ACCEPT3), ...R1, '--previous', W('minimal/sdd.jsonld'), '--known', NW('sdd.jsonld')], 'E-USAGE', undefined, 2, FORMAT_DETAIL('known', NSC_FMT, JIRA_FMT)));
+check('W-CS6-Δ75 (b) (--previous and --known both of another format → --previous checked first)', () => refused([SK, INV, decisions(ACCEPT3), ...R1, '--previous', NW('sdd.jsonld'), '--known', NW('sdd.jsonld')], 'E-USAGE', undefined, 2, FORMAT_DETAIL('previous', NSC_FMT, JIRA_FMT)));
+check('W-CS6-Δ75 control (--previous and --known minimal/sdd.jsonld) → minimal/sdd.jsonld', () => accept([SK, INV, decisions(ACCEPT3), ...R1, '--previous', W('minimal/sdd.jsonld'), '--known', W('minimal/sdd.jsonld')], KEYS, 'minimal/sdd.jsonld'));
+check('W-CS6-Δ76 (the binding before the known SDD\'s source format → E-ACC-MISMATCH)', () => refused([...JS3_6, '--previous', W('minimal/sdd.jsonld'), '--known', NW('sdd.jsonld')], 'E-ACC-MISMATCH'));
+check('W-CS6-Δ76 control (--known minimal/sdd.jsonld) → minimal/sdd-v2.jsonld', () => accept([...JS3_6, '--previous', W('minimal/sdd.jsonld'), '--known', W('minimal/sdd.jsonld')], [KEYS[2]], 'minimal/sdd-v2.jsonld'));
+{
+  const JS3_6D = (extra) => [JS3_6[0], JS3_6[1], decide({ list: [[KEYS[2], 'accept']], ...extra }), ...JS3_6.slice(3)];
+  check('W-CS6-Δ77 control (W-CS6-Δ65\'s first command) → E-ACC-MISMATCH', () => refused([...JS3_6D({}), '--previous', NW('sdd.jsonld')], 'E-ACC-MISMATCH'));
+  check('W-CS6-Δ77 (a) confirmations "none" → E-USAGE before the binding and the format', () => refused([...JS3_6D({ confirmations: 'none' }), '--previous', NW('sdd.jsonld')], 'E-USAGE', undefined, 2, { exact: 'confirmations must be an array' }));
+  check('W-CS6-Δ77 (b) --previous superseded/v8/nsc/sdd.jsonld → R-S24 before the binding and the format', () => refused([...JS3_6D({}), '--previous', W('superseded/v8/nsc/sdd.jsonld')], 'E-USAGE', undefined, 2, { exact: RS24_DETAIL(3) }));
+}
 
 check('C-S7 E-OUT-EXISTS (R-S23)', () => { const dir = join(TMP, `${n++}-exists`); mkdirSync(dir); writeFileSync(join(dir, 'keep.txt'), 'KEEP'); const r = sdd('rerun', F('jira-assets/minimal-organization-v2.json'), W('minimal/sdd.jsonld'), '--out-dir', dir); return all(exitIs(r, 2), codeIn(r, 'E-OUT-EXISTS'), deq(readdirSync(dir), ['keep.txt'], 'directory contents')); });
 
@@ -1737,6 +1754,104 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
       deq(o.open, ['ct:ot:Blade Server', 'ct:ot:Hard Drive'], 'open'), deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures'));
   });
   pend('W-CS6-Δ18', D18, () => accept(D18_ARGS(), ['ot:Server'], 'full/sdd-server-reconsidered.jsonld', null, (o) => deq(NSCSPEC.rs35Failures(o.mappings), [], 'R-S35 failures in the written SDD')));
+
+  // ---- W-CS6-Δ69 to Δ74 (the registrar's review of `758f7cb`): which side a reference or containment refusal names ----
+  // R-S35 as restated: a side fails by an error when one of its failures is not an Agent case; both sides → the domain;
+  // the range alone → the range; the domain alone → the domain; Agent cases only → no refusal. The judge's message is
+  // computed from the term list (T.rs8, accept-model's relationRangeMessage) and must equal the stated text, and the CLI's
+  // `message` must equal both.
+  const sidesOf = (rel, dom, rng) => new Set(T.rs8(rel, dom, rng).failures.filter((f) => !f.agent).map((f) => f.side));
+  const judgeMsg = (rel, [a, ca], [b, cb]) => { const sides = sidesOf(rel, ca, cb); return sides.size ? AM.relationRangeMessage(rel, sides, [{ key: a, referentClass: ca }, { key: b, referentClass: cb }]) : null; };
+  function rangeExact(args, key, message, judge) {
+    if (judge !== message) return `the judge's R-S35 gives ${JSON.stringify(judge)}, the witness states ${JSON.stringify(message)}`;
+    return refused(args, 'E-ACC-RANGE', key, 1, { exact: message });
+  }
+  // The reject control: the refused key decided `reject`: the mappings of full/sdd.jsonld without that key's, each
+  // byte-identical; open = [key]; things, retired and retiredThings byte-identical (R-S18).
+  function rejectControl(args) {
+    const key = JSON.parse(rd(args[2])).decisions[0].key, r = sdd('accept', ...args); if (r.code !== 0) return exitIs(r, 0);
+    const o = JSON.parse(r.out), prev = PREV_FULL();
+    return all(deq(o.mappings.map(canon), prev.mappings.filter((m) => m.key !== key).map(canon), 'mappings (full/sdd.jsonld\'s without the key, byte-identical)'), deq(o.open, [key], 'open'),
+      deq([o.things, o.retired, o.retiredThings].map(canon), [prev.things, prev.retired, prev.retiredThings].map(canon), 'things, retired, retiredThings'));
+  }
+  const AD = 'Aaron Damiano';
+  const actFull = (report, paste, list) => [FULL_SK, FULL_INV, decisionsBy(AD, list), '--checked', report, paste, '--previous', FW('sdd.jsonld')];
+  const PS = [FW('proposal-person-sides.txt'), FW('check-report-person-sides.jsonld')], SS = [FW('proposal-server-sides.txt'), FW('check-report-server-sides.jsonld')];
+  const sidesPaste = (mappings) => JSON.stringify({ skeletonSha256: shaOf(FULL_SK), batch: '1/1', things: [], mappings: mappings.map(([key, a, b]) => (a === 'type' ? { key, referent: key, recordClass: 'cco:ont00000853', referentClass: b, rationale: 'Witness mapping.' } : { key, relation: a, rationale: 'Witness mapping.' })) }, null, 2) + '\n';
+  const PERSON_SIDES = () => sidesPaste([['ot:Person', 'type', 'cco:ont00001262'], ['at:Person/Department', 'bfo:BFO_0000063'], ['at:Person/Manager', 'cco:ont00001993'], ['at:Hardware/Owner', 'cco:ont00001984']]);
+  const SERVER_SIDES = () => sidesPaste([['ot:Server', 'type', 'cco:ont00000420'], ['ct:ot:Blade Server', 'cco:ont00001866'], ['ct:ot:Hard Drive', 'bfo:BFO_0000057']]);
+  const PREV_RC = (k) => PREV_FULL().mappings.find((m) => m.key === k)?.referentClass;
+  const AGENT_MSG = 'relation cco:ont00001993 (sends) is admitted with an Agent warning: the term list does not state that cco:ont00001262 (Person) is a subclass of cco:ont00001017 (Agent). Membership of Agent is not shown by class; decide whether the relation holds for these things.';
+  const reportWarnings = (sk, prompt, paste, report, want) => { const r = sdd('check', sk, prompt, paste); if (r.code !== 0) return exitIs(r, 0); const o = JSON.parse(r.out);
+    return all(sameFile(r.out, report), deq([o.status, o.errors, o.previousSddSha256], ['validated', [], shaOf(FW('sdd.jsonld'))], 'status/errors/previousSddSha256'), deq(o.warnings.map((w) => [w.code, w.key, w.value, ...(w.code === 'W-CHK-RANGE-AGENT' ? [w.message] : [])]), want, 'warnings')); };
+  pend('static: W-CS6-Δ69 full/proposal-person-sides.txt as stated, in full/proposal-server-known.txt\'s layout', PS.slice(0, 1), () => sameFile(rd(PS[0]), tmp('ps.txt', PERSON_SIDES())) === true ? true : 'differs from the judge\'s construction' + firstDiff(rd(PS[0]), PERSON_SIDES()));
+  pend('W-CS6-Δ69 chain: full/check-report-person-sides.jsonld (C-S4 on full/prompt-person.txt; the stated warnings)', PS, () => reportWarnings(FULL_SK, FW('prompt-person.txt'), PS[0], PS[1],
+    [['W-CHK-RANGE-UNRESOLVED', 'at:Person/Department', 'bfo:BFO_0000063'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'cco:ont00001993', AGENT_MSG], ['W-CHK-RANGE-UNRESOLVED', 'at:Hardware/Owner', 'cco:ont00001984']]));
+  pend('W-CS6-Δ69 (a) both sides fail by an error: the domain is named', PS, () => rangeExact(actFull(PS[1], PS[0], [['at:Person/Department', 'accept']]), 'at:Person/Department',
+    'The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.',
+    judgeMsg('bfo:BFO_0000063', ['ot:Person', PREV_RC('ot:Person')], ['ot:Organization', PREV_RC('ot:Organization')])));
+  pend('W-CS6-Δ69 (a) reject control', PS, () => rejectControl(actFull(PS[1], PS[0], [['at:Person/Department', 'reject']])));
+  const PB = [FW('check-report-person-b.jsonld'), FW('proposal-person-b.txt')];
+  check('W-CS6-Δ69 (b) a reference from a type to itself: the domain, named once', () => rangeExact(actFull(PB[0], PB[1], [['ot:Person', 'accept']]), 'at:Person/Manager',
+    'The domain of cco:ont00001798 (is supervised by) does not admit ot:Person, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.',
+    judgeMsg('cco:ont00001798', ['ot:Person', 'bfo:BFO_0000015'], ['ot:Person', 'bfo:BFO_0000015'])));
+  check('W-CS6-Δ69 (b) control: ot:Person and at:Person/Manager accepted → written as stated', () => {
+    const args = actFull(PB[0], PB[1], [['ot:Person', 'accept'], ['at:Person/Manager', 'accept']]), t0 = Date.now(), r = sdd('accept', ...args), t1 = Date.now(); if (r.code !== 0) return exitIs(r, 0);
+    const o = JSON.parse(r.out), prev = PREV_FULL(), pb = proposalOf(PB[1]), pv = provOf(PB[0]);
+    const okAt = (a) => a?.decision === 'accepted' && a.by === AD && AT_RE.test(a.at) && Date.parse(a.at) >= t0 - 5000 && Date.parse(a.at) <= t1 + 5000;
+    const per = o.mappings.find((m) => m.key === 'ot:Person'), man = o.mappings.find((m) => m.key === 'at:Person/Manager'), th = o.things.find((t) => t.key === 'ot:Person'), rt = pb.things.find((t) => t.id === pb.mappings.find((m) => m.key === 'ot:Person').referent);
+    return all(deq([per?.referentClass, man?.relation], ['bfo:BFO_0000015', 'bfo:BFO_0000063'], 'ot:Person referentClass / at:Person/Manager relation'),
+      deq([per?.provenance, man?.provenance, th?.provenance], [pv, pv, pv], 'provenance (reply b)'), okAt(per?.acceptance) && okAt(man?.acceptance) && okAt(th?.acceptance) ? true : 'acceptance of this act',
+      deq([th?.class, th?.rationale], ['bfo:BFO_0000015', rt.rationale], 'the thing ot:Person'),
+      deq(o.mappings.filter((m) => !['ot:Person', 'at:Person/Manager'].includes(m.key)).map(canon), prev.mappings.filter((m) => !['ot:Person', 'at:Person/Manager'].includes(m.key)).map(canon), 'every other mapping byte-identical'),
+      deq(o.things.filter((t) => t.key !== 'ot:Person').map(canon), prev.things.filter((t) => t.key !== 'ot:Person').map(canon), 'every other thing byte-identical'), deq(o.open, [], 'open'));
+  });
+  check('W-CS6-Δ70 the range side alone fails: the range is named', () => rangeExact([FULL_SK, FULL_INV, decisionsBy(DANA, [['ot:Server', 'accept']]), '--checked', D17[2], D17[1], '--previous', FW('sdd.jsonld')], 'ct:ot:Blade Server',
+    'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.',
+    judgeMsg('bfo:BFO_0000176', ['ot:Blade Server', PREV_RC('ot:Blade Server')], ['ot:Server', 'bfo:BFO_0000015'])));
+  pend('static: W-CS6-Δ71 full/proposal-server-sides.txt as stated, in full/proposal-server-known.txt\'s layout', SS.slice(0, 1), () => rd(SS[0]) === SERVER_SIDES() ? true : 'differs from the judge\'s construction' + firstDiff(rd(SS[0]), SERVER_SIDES()));
+  pend('W-CS6-Δ71 chain: full/check-report-server-sides.jsonld (C-S4 on full/prompt-server-ct.txt; the stated warnings)', SS, () => reportWarnings(FULL_SK, FW('prompt-server-ct.txt'), SS[0], SS[1],
+    [['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Blade Server', 'cco:ont00001866'], ['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Hard Drive', 'bfo:BFO_0000057']]));
+  pend('W-CS6-Δ71 the domain side alone fails: the domain is named', SS, () => rangeExact(actFull(SS[1], SS[0], [['ct:ot:Hard Drive', 'accept']]), 'ct:ot:Hard Drive',
+    'The domain of bfo:BFO_0000057 (has participant) does not admit ot:Hard Drive, whose referentClass is cco:ont00000117 (Information Processing Artifact) in this SDD. Decide the relation or the type again.',
+    judgeMsg('bfo:BFO_0000057', ['ot:Hard Drive', PREV_RC('ot:Hard Drive')], ['ot:Server', 'cco:ont00000420'])));
+  pend('W-CS6-Δ71 reject control', SS, () => rejectControl(actFull(SS[1], SS[0], [['ct:ot:Hard Drive', 'reject']])));
+  pend('W-CS6-Δ72 Agent cases on the domain side, an error on the range side: the range is named', PS, () => rangeExact(actFull(PS[1], PS[0], [['at:Hardware/Owner', 'accept']]), 'at:Hardware/Owner',
+    'The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.',
+    judgeMsg('cco:ont00001984', ['ot:Hardware', PREV_RC('ot:Hardware')], ['ot:Person', PREV_RC('ot:Person')])));
+  pend('W-CS6-Δ72 reject control', PS, () => rejectControl(actFull(PS[1], PS[0], [['at:Hardware/Owner', 'reject']])));
+  pend('W-CS6-Δ73 an error on the domain side, Agent cases on the range side: the domain is named', SS, () => rangeExact(actFull(SS[1], SS[0], [['ct:ot:Blade Server', 'accept']]), 'ct:ot:Blade Server',
+    'The domain of cco:ont00001866 (is interest of) does not admit ot:Blade Server, whose referentClass is cco:ont00000420 (Computer) in this SDD. Decide the relation or the type again.',
+    judgeMsg('cco:ont00001866', ['ot:Blade Server', PREV_RC('ot:Blade Server')], ['ot:Server', 'cco:ont00000420'])));
+  pend('W-CS6-Δ73 reject control', SS, () => rejectControl(actFull(SS[1], SS[0], [['ct:ot:Blade Server', 'reject']])));
+  pend('W-CS6-Δ74 Agent cases only: no refusal', PS, () => {
+    if (judgeMsg('cco:ont00001993', ['ot:Person', PREV_RC('ot:Person')], ['ot:Person', PREV_RC('ot:Person')]) !== null) return 'the judge\'s R-S35 finds an error here';
+    const args = actFull(PS[1], PS[0], [['at:Person/Manager', 'accept']]), t0 = Date.now(), r = sdd('accept', ...args), t1 = Date.now(); if (r.code !== 0) return exitIs(r, 0);
+    const o = JSON.parse(r.out), prev = PREV_FULL(), man = o.mappings.find((m) => m.key === 'at:Person/Manager'), a = man?.acceptance;
+    return all(deq([man?.relation, man?.provenance], ['cco:ont00001993', provOf(PS[1])], 'at:Person/Manager relation/provenance'), a?.by === AD && AT_RE.test(a?.at || '') && Date.parse(a.at) >= t0 - 5000 && Date.parse(a.at) <= t1 + 5000 ? true : 'acceptance of this act',
+      deq(o.mappings.filter((m) => m.key !== 'at:Person/Manager').map(canon), prev.mappings.filter((m) => m.key !== 'at:Person/Manager').map(canon), 'every other mapping byte-identical'),
+      deq([o.things, o.open, o.retired, o.retiredThings].map(canon), [prev.things, prev.open, prev.retired, prev.retiredThings].map(canon), 'things, open, retired, retiredThings'));
+  });
+
+  // The same acts also run on the judge's constructions: the stated pastes, and C-S4's report
+  // on each (its warnings judged as stated); the four files issued at 4a03501 are compared with them above, byte for byte.
+  const built = (paste, prompt, want) => { const pp = tmp('sides-paste.txt', paste), r = sdd('check', FULL_SK, FW(prompt), pp); if (r.code !== 0) return { err: exitIs(r, 0) };
+    const o = JSON.parse(r.out), rp = tmp('sides-report.jsonld', r.out);
+    const v = deq([o.status, o.errors, o.previousSddSha256, o.warnings.map((w) => [w.code, w.key, w.value, ...(w.code === 'W-CHK-RANGE-AGENT' ? [w.message] : [])])], ['validated', [], shaOf(FW('sdd.jsonld')), want], 'C-S4 on the constructed paste'); return v === true ? { pp, rp } : { err: v }; };
+  const PSW = [['W-CHK-RANGE-UNRESOLVED', 'at:Person/Department', 'bfo:BFO_0000063'], ['W-CHK-RANGE-AGENT', 'at:Person/Manager', 'cco:ont00001993', AGENT_MSG], ['W-CHK-RANGE-UNRESOLVED', 'at:Hardware/Owner', 'cco:ont00001984']];
+  const SSW = [['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Blade Server', 'cco:ont00001866'], ['W-CHK-RANGE-UNRESOLVED', 'ct:ot:Hard Drive', 'bfo:BFO_0000057']];
+  const onBuilt = (which, fn) => () => { const b = which === 'person' ? built(PERSON_SIDES(), 'prompt-person.txt', PSW) : built(SERVER_SIDES(), 'prompt-server-ct.txt', SSW); return b.err ?? fn(b.rp, b.pp); };
+  for (const [id, which, key, msg, judge] of [
+    ['W-CS6-Δ69 (a)', 'person', 'at:Person/Department', 'The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.', () => judgeMsg('bfo:BFO_0000063', ['ot:Person', PREV_RC('ot:Person')], ['ot:Organization', PREV_RC('ot:Organization')])],
+    ['W-CS6-Δ71', 'server', 'ct:ot:Hard Drive', 'The domain of bfo:BFO_0000057 (has participant) does not admit ot:Hard Drive, whose referentClass is cco:ont00000117 (Information Processing Artifact) in this SDD. Decide the relation or the type again.', () => judgeMsg('bfo:BFO_0000057', ['ot:Hard Drive', PREV_RC('ot:Hard Drive')], ['ot:Server', 'cco:ont00000420'])],
+    ['W-CS6-Δ72', 'person', 'at:Hardware/Owner', 'The range of cco:ont00001984 (has interest in) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again.', () => judgeMsg('cco:ont00001984', ['ot:Hardware', PREV_RC('ot:Hardware')], ['ot:Person', PREV_RC('ot:Person')])],
+    ['W-CS6-Δ73', 'server', 'ct:ot:Blade Server', 'The domain of cco:ont00001866 (is interest of) does not admit ot:Blade Server, whose referentClass is cco:ont00000420 (Computer) in this SDD. Decide the relation or the type again.', () => judgeMsg('cco:ont00001866', ['ot:Blade Server', PREV_RC('ot:Blade Server')], ['ot:Server', 'cco:ont00000420'])],
+  ]) {
+    check(`${id} (also on the judge's construction)`, onBuilt(which, (rp, pp) => rangeExact(actFull(rp, pp, [[key, 'accept']]), key, msg, judge())));
+    check(`${id} reject control (on the judge's construction)`, onBuilt(which, (rp, pp) => rejectControl(actFull(rp, pp, [[key, 'reject']]))));
+  }
+  check('W-CS6-Δ74 (also on the judge\'s construction)', onBuilt('person', (rp, pp) => { const r = sdd('accept', ...actFull(rp, pp, [['at:Person/Manager', 'accept']])); if (r.code !== 0) return exitIs(r, 0); const o = JSON.parse(r.out), prev = PREV_FULL();
+    return all(deq(o.mappings.find((m) => m.key === 'at:Person/Manager')?.relation, 'cco:ont00001993', 'relation'), deq(o.mappings.filter((m) => m.key !== 'at:Person/Manager').map(canon), prev.mappings.filter((m) => m.key !== 'at:Person/Manager').map(canon), 'every other mapping'), deq([o.things, o.open, o.retired, o.retiredThings].map(canon), [prev.things, prev.open, prev.retired, prev.retiredThings].map(canon), 'things, open, retired, retiredThings')); }));
 
   // ---- W-CS6-Δ19: rejecting a carried mapping ----
   const D19 = [MW('sdd-withdrawn.jsonld')];

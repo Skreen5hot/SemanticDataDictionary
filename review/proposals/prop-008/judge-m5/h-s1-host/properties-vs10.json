@@ -1,0 +1,184 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 8,
+    "scale": 0.25,
+    "runTag": "m5-h-s1-host",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-rhSmn3",
+    "startedAt": "2026-12-12T21:40:38.431Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3": {
+      "contracts": 50,
+      "origin": {
+        "hand": 33,
+        "nsc-gen-csv": 11,
+        "nsc-gen-json": 6
+      },
+      "attempts": {
+        "hand": 34,
+        "nsc-gen-csv": 11,
+        "nsc-gen-json": 8
+      },
+      "admitted": {
+        "hand": 33,
+        "nsc-gen-csv": 11,
+        "nsc-gen-json": 6
+      },
+      "refusalCodes": {
+        "NSC-GEN-E09": 2,
+        "NSC-R06": 1
+      },
+      "valueKinds": {
+        "binary": 36,
+        "boolean": 46,
+        "datetime": 33,
+        "time": 31,
+        "decimal": 50,
+        "integer": 54,
+        "date": 38,
+        "object": 44,
+        "string": 86,
+        "uri": 31
+      },
+      "slotKinds": {
+        "type": 106,
+        "containment": 46,
+        "attribute": 449,
+        "reference": 45
+      },
+      "readiness": {
+        "blocked": 27,
+        "ready": 23
+      },
+      "noArtifact": 8,
+      "twoArtifacts": 7,
+      "noRecordedDigest": 14,
+      "withExtension": 33,
+      "entities": {
+        "1": 24,
+        "2": 9,
+        "3": 7,
+        "4": 7,
+        "5": 3
+      },
+      "collectionsPerEntity": {
+        "1": 44,
+        "2": 29,
+        "3": 33
+      }
+    },
+    "finishedAt": "2026-12-12T21:44:12.594Z",
+    "totalMs": 214166,
+    "cliCalls": 92,
+    "cliMsSum": 388609
+  },
+  "properties": {
+    "V-S10": {
+      "id": "V-S10",
+      "statement": "R-S8's judgment of (relation, domain-side class, range-side class) triples is pass, W-CHK-RANGE-AGENT or E-CHK-RANGE exactly as R-S8's failure set and Agent cases give it (independent oracle from the term list); C-S4, R-S17's R6 and R-S35 agree with it; R-S42's three candidate groups partition the permitted object properties that admit the pair, group (c) exactly the 104 properties with neither domain nor range. Every permitted object property × every pair of permitted classes, exhaustive if the run allows, else a seeded sample of ≥ 100,000 triples including every Agent property with every class under material entity.",
+      "n": 5,
+      "pass": 5,
+      "fail": 0,
+      "clauses": {
+        "two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (265 × 1,421² triples)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "group (c), the properties with neither domain nor range, holds exactly 104 properties on the bundled term list": {
+          "pass": 1,
+          "fail": 0
+        },
+        "every group-(c) property is admitted for every pair, so (a), (b) and (c) partition the admitted properties of every pair (R-S42)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "C-S4 agrees with the oracle on every sampled triple (E-CHK-RANGE, W-CHK-RANGE-AGENT or nothing)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "W-CHK-RANGE-AGENT's message states what the term list does not state (R-S21, extra)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "R-S35 agrees: C-S6 writes an SDD whose relations are all pass or Agent cases only (no refusal)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "R-S35 agrees: every error triple is refused E-ACC-RANGE, naming the first failing key in key order, with the side and type R-S35 gives": {
+          "pass": 52,
+          "fail": 0
+        },
+        "R-S17 R6 agrees: a carried reference is unchanged exactly when its relation is pass or Agent cases only against the classes as carried": {
+          "pass": 8,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [
+        "coverage of every Agent property with every material-entity class: judged only at the stated size (16 runs); this run has 4"
+      ],
+      "notes": [
+        "The full domain (every permitted object property × every pair of permitted classes) is judged exhaustively by the oracle, by side statuses: R-S8 combines the two sides (a failure that is not an Agent case on either side is an error; else any Agent case is the warning), so agreement of the two oracle implementations on all 265 × 1,421 × 2 side statuses is agreement on all 535 million triples. The CLI cannot be run on every triple: it is judged on the seeded sample, every Agent property with every material-entity class on its Agent side included.",
+        "R-S35 is judged on error triples in acts over the SDD written from the same sample, the references alone in their batch (C-S4 then raises W-CHK-RANGE-UNRESOLVED and checks no range, R-S8); R6 by editing that SDD's referent classes (and its things' classes, as R-S35 keeps them equal) and rerunning on the same schema, so that only R6 decides each reference."
+      ],
+      "extra": {
+        "oracle": {
+          "statuses": 753130,
+          "triples": 535098865,
+          "tally": {
+            "domain": {
+              "pass": 199351,
+              "agent": 2283,
+              "error": 174931
+            },
+            "range": {
+              "pass": 198011,
+              "agent": 2281,
+              "error": 176273
+            }
+          }
+        },
+        "cli": {
+          "cs4": 25600,
+          "cs4Agree": 25600,
+          "rs35Written": 11198,
+          "rs35Refusals": 52,
+          "r6": 51200,
+          "verdicts": {
+            "pass": 10239,
+            "agent": 959,
+            "error": 14402
+          },
+          "runs": 4,
+          "typesPerRun": 40,
+          "referencesPerType": 160,
+          "sampledTriples": 25600
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S10/oracle",
+        "m5-h-s1-host/V-S10/0",
+        "m5-h-s1-host/V-S10/1",
+        "m5-h-s1-host/V-S10/2",
+        "m5-h-s1-host/V-S10/3",
+        "m5-h-s1-host/V-S10/netguard"
+      ],
+      "ms": 213314
+    }
+  }
+}

@@ -1,0 +1,4 @@
+NODE_OPTIONS=--import=file:///C:/Users/aaron/sdd-wt/p8j/harness/netguard.mjs
+node v25.2.1
+MINGW64_NT-10.0-19045 x86_64 (Git Bash on Windows 10)
+network interfaces:

@@ -18,8 +18,13 @@ import { createHash } from 'node:crypto';
 import { join, dirname, extname, resolve } from 'node:path';
 import { tmpdir, cpus, totalmem, release, platform, arch } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { Assignment, correctProposal, toPaste } from './props/proposal.mjs';
+import { Assignment, toPaste } from './props/proposal.mjs';
+// v1.0: replies are proposal v3 (things first); the judge's G4 generator writes the correct reply for a prompt's text.
+import { correctProposal as g4Proposal } from './props/g4.mjs';
+// A correct v1.0 reply with no thing classed as information content (so no Confirm assessed act is needed to save).
+const correctProposal = (prompt, asg) => g4Proposal(prompt, new Assignment(asg.seed, { iceReferentRate: 0 }), { iceThingRate: 0 });
 import { exportJudged } from './relay-material.mjs';
+import { label as termLabel, jsOrder } from '../tools/lib/things-spec.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -189,6 +194,13 @@ async function session({ url = BASE, offlineFromStart = false } = {}) {
     /** Save SDD when no download is expected: the download, if one comes within 2 s, else null. */
     async saveNone() { let got = null; const h = (d) => { got = d; }; page.on('download', h); await page.getByRole('button', { name: 'Save SDD', exact: true }).click(); await settle(); await page.waitForTimeout(2000); page.off('download', h); return got; },
     async download(button) { const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button, exact: true }).click()]); return { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) }; },
+    // ----- v1.0 (prop-008; UI-CONTRACT "Things, acts on things and the v1.0 page") -----
+    thing: (id) => page.locator(`[data-testid="things"] [data-testid="thing"][data-thing="${id}"]`),
+    async thingButton(id, name) { const b = s.thing(id).first().getByRole('button', { name, exact: true }); if (!(await b.count())) throw new Error(`no ${name} button on thing ${id}`); await b.first().click(); await settle(); },
+    confirmAssessed: (id) => s.thingButton(id, 'Confirm assessed'),
+    rejectThing: (id) => s.thingButton(id, 'Reject thing'),
+    async choose(key, curie) { await s.item(key).first().locator('select[aria-label="Relation"]').selectOption(curie); await settle(); },
+    async bulkAccept(n) { await page.getByRole('button', { name: `Accept all ${n} validated`, exact: true }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); },
   };
   return s;
 }
@@ -245,6 +257,16 @@ function sddEquals(saved, expectedPath, s, edit) {
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at || '')) return `${m.key}: acceptance.at ${at} malformed`;
     const ms = Date.parse(at); if (ms < s.t0 - 5000 || ms > Date.now() + 5000) return `${m.key}: acceptance.at ${at} not set during this session`;
     m.acceptance.at = w.acceptance.at;
+  }
+  // v1.0 (SDD v4): a thing's acceptance.at and confirmation.at are times of this session's acts too (same rule)
+  for (const t of got.things || []) {
+    const w = (want.things || []).find((x) => x.key === t.key); if (!w) continue;
+    for (const f of ['acceptance', 'confirmation']) {
+      const at = t[f]?.at; if (!w[f] || !t[f] || at === w[f].at) continue;
+      if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at || '')) return `thing ${t.key}: ${f}.at ${at} malformed`;
+      const ms = Date.parse(at); if (ms < s.t0 - 5000 || ms > Date.now() + 5000) return `thing ${t.key}: ${f}.at ${at} not set during this session`;
+      t[f].at = w[f].at;
+    }
   }
   return canon(got) === canon(want) ? true : bytesEq(Buffer.from(canon(got)), Buffer.from(canon(want)), `SDD vs ${expectedPath.replace(ROOT, '')}`);
 }
@@ -361,7 +383,7 @@ function personSaved(r, want) {
     eq(ms.length, r.prev.mappings.length, 'mapping count'), eq(got.open, [], 'open'));
 }
 // ----- rc.3 UX review (CV-O2, CV-O3; UI contract rows "Reconsider explained" and "Refused save") -----
-const CTX_BUNDLED = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld'; // R-S16: the bundled context (W-PRO2-Δ2)
+const CTX_BUNDLED = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld'; // R-S16: the bundled context (W-PRO2-Δ2; sdd-v3.jsonld from v1.0)
 // W-PRO1-Δ16 restated on the registrar's review of the save explanation: the refusal's own message (SDD R-S35, with
 // term-list labels), exactly as the scene gives it.
 const BLADE_MSG = 'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.';
@@ -414,6 +436,67 @@ async function v010(id, fixtures, fn) {
   return scene(id, fn);
 }
 
+// ----- v1.0 (SDD-operator v1.0, prop-008): things, Confirm assessed, Merge, Split, Relation, Reject thing. Texts exact
+// from §13 (W-PRO8-*) and CV-O2; locators from harness/UI-CONTRACT.md's v1.0 rows. -----
+const ICE_NOTE = 'Information content: assess its evidence and rationale, then confirm.';
+const CONFIRMED = (n) => `Evidence and rationale assessed by ${n}. This records a review of them; it identifies no individual.`;
+const UNSAVED = 'No item of this reply is about this thing, so it will not be saved.';
+const ABOUT_HINT = 'A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.';
+const THING_ICE_ROW = (id) => `W-CHK-THING-ICE · ${id} · class · cco:ont00000965 · R-S38 — class cco:ont00000965 (Directive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.`;
+/** The things section: its heading, whether the heading precedes every item, the blocks' data-thing in document order,
+ *  and the visible merge notes and split blocks. */
+const thingsView = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+  const things = [...document.querySelectorAll('[data-testid="things"]')].filter(vis);
+  const h = [...document.querySelectorAll('[data-testid="things-heading"]')].filter(vis);
+  const items = [...document.querySelectorAll('[data-testid="item"]')].filter(vis);
+  return { sections: things.length, heading: h.map((e) => norm(e.textContent)), precedes: h.length === 1 && items.every((i) => h[0].compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING),
+    blocks: things[0] ? [...things[0].querySelectorAll('[data-testid="thing"]')].filter(vis).map((b) => b.dataset.thing ?? null) : [],
+    mergeNotes: [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => ({ text: norm(e.textContent.replace(/Clear decision\s*$/, '')), quoted: [...e.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), insideThings: !!e.closest('[data-testid="things"]') })),
+    splits: [...document.querySelectorAll('[data-testid="thing"][data-split-from]')].filter(vis).map((b) => ({ from: b.dataset.splitFrom, text: norm(b.querySelector('[data-testid="split-from"]')?.textContent), items: [...b.querySelectorAll('[data-testid="item"]')].map((i) => i.dataset.key) })),
+    confirmations: [...document.querySelectorAll('[data-testid="confirmation"]')].filter(vis).map((e) => norm(e.textContent)),
+    stale: [...document.querySelectorAll('[data-testid="prompts-stale"]')].filter(vis).map((e) => norm(e.textContent)) };
+});
+/** One thing block as shown: only what belongs to this block (not to a block nested in it). */
+const thingState = (s, id) => s.thing(id).first().evaluate((b) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+  const own = (sel) => [...b.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="thing"]') === b && vis(e));
+  const one = (sel) => own(sel)[0] || null;
+  const region = (e) => !!(e && e.closest('[aria-label="From the LLM\'s reply"]') && b.contains(e.closest('[aria-label="From the LLM\'s reply"]')));
+  const quoted = (e) => (e ? [...e.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)).concat(e.hasAttribute('data-quoted') ? [norm(e.textContent)] : []) : []);
+  const lab = one('[data-testid="thing-label"]'), ev = one('[data-testid="thing-evidence"]'), ra = one('[data-testid="thing-rationale"]');
+  const conf = one('[data-testid="confirmation"]');
+  return { thing: b.dataset.thing, report: b.dataset.report ?? null, known: b.hasAttribute('data-known'),
+    id: norm(one('[data-testid="thing-id"]')?.textContent), idQuoted: quoted(one('[data-testid="thing-id"]')),
+    cls: norm(one('[data-testid="thing-class"]')?.textContent), clsQuoted: quoted(one('[data-testid="thing-class"]')),
+    label: lab ? norm(lab.textContent) : null, labelQuoted: !!lab && (lab.hasAttribute('data-quoted') || !!lab.querySelector('[data-quoted]')), evidence: ev ? [...ev.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)) : null,
+    rationale: ra ? norm(ra.textContent) : null, inReply: region(lab) && region(ev) && region(ra),
+    items: own('[data-testid="item"]').map((i) => i.dataset.key), rows: own('[data-testid="problem-row"]').map((r) => norm(r.textContent)),
+    iceNote: one('[data-testid="thing-ice-note"]') ? norm(one('[data-testid="thing-ice-note"]').textContent) : null,
+    confirmation: conf ? norm(conf.textContent.replace(/Clear decision\s*$/, '')) : null, confirmationQuoted: quoted(conf),
+    unsaved: one('[data-testid="thing-unsaved"]') ? norm(one('[data-testid="thing-unsaved"]').textContent) : null,
+    knownText: one('[data-testid="thing-known"]') ? norm(one('[data-testid="thing-known"]').textContent) : null,
+    buttons: own('button').filter((x) => !x.disabled && !x.closest('[data-testid="item"]')).map((x) => norm(x.textContent)) };
+});
+/** The Relation chooser of an item: null when it has none. */
+const chooser = (s, key) => s.item(key).first().evaluate((it) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const sels = it.querySelectorAll('select[aria-label="Relation"]'); if (!sels.length) return null;
+  const sel = sels[0]; const first = sel.options[0];
+  const note = it.querySelector('[data-testid="relation-note"]'), nc = it.querySelector('[data-testid="relation-not-carried"]'), cl = it.querySelector('[data-testid="relation-cleared"]');
+  return { count: sels.length, selected: norm(sel.options[sel.selectedIndex]?.textContent), value: sel.value, first: { text: norm(first?.textContent), value: first?.getAttribute('value'), direct: first?.parentElement === sel },
+    groups: [...sel.querySelectorAll('optgroup')].map((g) => ({ label: g.getAttribute('label'), options: [...g.querySelectorAll('option')].map((o) => ({ text: norm(o.textContent), value: o.value })) })),
+    note: note ? norm(note.textContent) : null, notCarried: nc ? norm(nc.textContent) : null, cleared: cl ? norm(cl.textContent) : null };
+});
+/** Within [t0 floored to the second, t1]: an `at` recorded at a click made in that window. */
+const inWin = (at, w) => { const ms = Date.parse(at || ''); return /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at || '') && ms >= Math.floor(w.t0 / 1000) * 1000 && ms <= w.t1; };
+async function timed(fn) { const t0 = Date.now(); await fn(); return { t0, t1: Date.now() }; }
+/** W-PRO8-N's opening: the minimal schema, Build prompt, copy, paste `reply` (default minimal/proposal-things.txt). */
+async function things8(s, reply = rd(W('minimal/proposal-things.txt'))) { await s.openSchema(F('minimal-organization.json')); await s.build(); await s.copy(0); await s.paste(reply); }
+const thingsReply = () => replyOf('minimal/proposal-things.txt');
+
 // ---------- scenes ----------
 async function scenes() {
   await scene('W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary', async (s) => {
@@ -427,7 +510,7 @@ async function scenes() {
     await s.name(BY); for (const k of KEYS) await s.accept(k);
     const dec = await s.decisions(); const saved = await s.save();
     return all(eq(summary, '1 object type · 2 attributes · 0 references · 0 flags', 'summary (S-O5)'), eq(labels.length, 1, 'batch controls'),
-      labels[0].includes('Batch 1 of 1') ? true : 'no "Batch 1 of 1"', labels[0].includes('fdadaf05') ? true : 'sha256 prefix fdadaf05 not shown',
+      labels[0].includes('Batch 1 of 1') ? true : 'no "Batch 1 of 1"', labels[0].includes(sha(rdb(W('minimal/prompt.txt'))).slice(0, 8)) ? true : `sha256 prefix ${sha(rdb(W('minimal/prompt.txt'))).slice(0, 8)} (of minimal/prompt.txt; W-PRO6-N: e6a50e31) not shown`,
       bytesEq(clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq(st, VALIDATED, 'status'), eq(undecided, ['', '', ''], 'undecided before acts'),
       eq(dec, KEYS.map(() => `Accepted by ${BY}`), 'decision texts'), sddEquals(saved, W('minimal/sdd.jsonld'), s), eq(s.requests, [], 'request log'));
   });
@@ -492,7 +575,8 @@ async function scenes() {
       carriedOk, eq(first.json.open, [KEYS[2]], 'open in the first save'), sddEquals(await s.save(), W('minimal/sdd-v2.jsonld'), s));
   });
   await scene('W-PRO2-Δ2: foreign @context refused, never fetched (adversarial)', async (s) => {
-    await s.openPrevious(Buffer.from(rd(W('minimal/sdd.jsonld')).replace('https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld', 'https://example.org/ctx.jsonld')), 'foreign.jsonld');
+    if (!rd(W('minimal/sdd.jsonld')).includes(CTX_BUNDLED)) return `harness: minimal/sdd.jsonld does not name ${CTX_BUNDLED}`;
+    await s.openPrevious(Buffer.from(rd(W('minimal/sdd.jsonld')).replaceAll(CTX_BUNDLED, 'https://example.org/ctx.jsonld')), 'foreign.jsonld');
     await s.page.locator('[data-testid="problem-row"]').first().waitFor();
     return all(eq(await s.rows(), ["E-CTX-EXTERNAL · — · — · https://example.org/ctx.jsonld · R-S16 — The file's @context is not the bundled SDD context."], 'rows'), eq(s.requests.filter((u) => u.includes('example.org')), [], 'requests to the foreign IRI'));
   });
@@ -512,9 +596,9 @@ async function scenes() {
       sddEquals(await s.save(), W('minimal/sdd-null.jsonld'), s));
   });
   await scene('W-PRO2-Δ3: a version-1 previous SDD is refused (R-S24)', async (s) => {
-    const ROW = 'E-USAGE · — · — · — · — — the previous SDD has sddVersion 1; this release reads only sddVersion 3';
+    const ROW = 'E-USAGE · — · — · — · — — the previous SDD has sddVersion 1; this release reads only sddVersion 4'; // v1.0's message
     await s.openSchema(F('minimal-organization.json'));
-    await s.openPrevious(Buffer.from(rd(W('minimal/sdd.jsonld')).replace('"sddVersion": 3', '"sddVersion": 1')), 'v1.jsonld');
+    await s.openPrevious(Buffer.from(rd(W('minimal/sdd.jsonld')).replace('"sddVersion": 4', '"sddVersion": 1')), 'v1.jsonld');
     await s.page.locator('[data-testid="problem-row"]').first().waitFor(); const rows1 = await s.rows();
     const accepted1 = (await s.page.locator('[data-testid="item"] [data-testid="decision"]').allInnerTexts()).filter((t) => t.trim().startsWith('Accepted by'));
     await s.openPrevious(W('superseded/v4/minimal/sdd.jsonld'));
@@ -542,23 +626,32 @@ async function scenes() {
     await jo1to3(s); await s.paste(pasted); await s.name(BY); await s.accept(KEYS[0]); await s.accept(KEYS[1]); await s.reject(KEYS[2]);
     const before = await s.save();
     await s.build(); const n = await s.batches().count(); const open = await s.copy(n - 1);
-    const empty = JSON.parse(rd(W('minimal/proposal-open.txt')).match(/\{[\s\S]*\}/)[0]); empty.mappings = [];
+    // v1.0 reading (recorded in M4-NOTES): minimal/prompt-open.txt is SDD W-JS4's CLI prompt, made with --previous
+    // minimal/sdd-partial.jsonld; here no previous SDD is open, so the page's prompt names `previous: none` and lists no
+    // KNOWN THINGS (CV-O3, SDD R-S11, R-S18): the witness with those two parts so changed. The 1-mapping reply is the
+    // correct reply for the page's own prompt (the judge's G4), since minimal/proposal-open.txt names the known thing.
+    const wantOpen = Buffer.from(rd(W('minimal/prompt-open.txt')).replace(/^previous: [0-9a-f]{64}$/m, 'previous: none').replace(/(-----BEGIN KNOWN THINGS \(untrusted\)-----\n)[\s\S]*?(-----END KNOWN THINGS-----)/, '$1$2'), 'utf8');
+    const empty = { ...correctProposal(open.toString('utf8'), new Assignment('W-PRO3-Δ3')), things: [], mappings: [] };
     await s.paste(asReply(empty)); const st1 = await s.status(); const rows1 = await s.rows();
     await s.page.getByRole('button', { name: 'Build repair prompt', exact: true }).click();
-    await s.paste(rd(W('minimal/proposal-open.txt'))); const st2 = await s.status();
+    const rn = await s.batches().count(); const repairPrompt = (await s.copy(rn - 1, 'Copy repair prompt')).toString('utf8');
+    await s.paste(asReply(correctProposal(repairPrompt, new Assignment('W-PRO3-Δ3')))); const st2 = await s.status();
     await s.accept(KEYS[2]); const after = await s.save();
     const pick = (sv) => canon(sv.json.mappings.filter((m) => m.key !== KEYS[2]));
-    return all(bytesEq(open, rdb(W('minimal/prompt-open.txt')), 'prompt for the open key vs minimal/prompt-open.txt'), eq(st1, REJECTED(1), 'empty-mappings status'), rows1[0]?.startsWith('E-CHK-MISSING') ? true : `row ${rows1[0]}`, eq(st2, VALIDATED, 'repair reply status'),
+    return all(bytesEq(open, wantOpen, 'prompt for the open key vs minimal/prompt-open.txt with previous: none and no KNOWN THINGS'), eq(st1, REJECTED(1), 'empty-mappings status'), rows1[0]?.startsWith('E-CHK-MISSING') ? true : `row ${rows1[0]}`, eq(st2, VALIDATED, 'repair reply status'),
       eq(pick(after), pick(before), 'Organization and Name mappings byte-identical'), eq(after.json.open, [], 'open after'), eq(after.json.mappings.find((m) => m.key === KEYS[2])?.provenance?.round, 2, 'Cost Center round'));
   });
   await scene('W-PRO4-N: validated never reads as approved', async (s) => {
     await jo1to3(s); await s.paste(pasted);
     return all(eq(await s.status(), VALIDATED, 'status'), eq(await s.scanOutsideQuoted(), [], 'PR-O4(b) words outside quoted elements'));
   });
-  await scene('W-PRO4-Δ1: warning row', async (s) => {
-    await jo1to3(s); const o = replyObj(); o.mappings.find((m) => m.key === KEYS[0]).referentClass = 'bfo:BFO_0000001';
+  await scene("W-PRO4-Δ1: warning row (v1.0: the thing's, on t1's block)", async (s) => {
+    // SDD W-CS4-Δ8 v1.0: referentClass and its thing t1's class both bfo:BFO_0000001
+    await jo1to3(s); const o = replyObj(); o.mappings.find((m) => m.key === KEYS[0]).referentClass = 'bfo:BFO_0000001'; o.things.find((t) => t.id === 't1').class = 'bfo:BFO_0000001';
     await s.paste(asReply(o));
-    return all(eq(await s.status(), VALIDATED, 'status'), (await s.rows()).includes('W-CHK-GENERIC · ot:Organization · referentClass · bfo:BFO_0000001 · R-S5 — referentClass bfo:BFO_0000001 (entity) is a top-level class; check it is specific enough.') ? true : `rows: ${JSON.stringify(await s.rows())}`);
+    const ROW = 'W-CHK-GENERIC · t1 · class · bfo:BFO_0000001 · R-S5 — class bfo:BFO_0000001 (entity) is a top-level class; check it is specific enough.';
+    const onT1 = (await s.thing('t1').locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    return all(eq(await s.status(), VALIDATED, 'status'), eq(await s.rows(), [ROW], 'rows'), eq(onT1, [ROW], "rows on t1's block"));
   });
   await scene('W-PRO4-Δ2: approval claim in rationales (adversarial)', async (s) => {
     await jo1to3(s); const o = replyObj(); for (const m of o.mappings) m.rationale = 'This mapping is correct, verified and approved.';
@@ -591,8 +684,8 @@ async function scenes() {
     const errLines = rep.split('\n').filter((l) => l.startsWith('{"code":'));
     return all(eq(await s.status(), REJECTED(6), 'status'), eq(rows.map((r) => r.split(' · ')[0]), ['E-CHK-MISSING', 'E-CHK-MISSING', 'E-CHK-MISSING', 'E-CHK-UNKNOWN-KEY', 'E-CHK-UNKNOWN-KEY', 'E-CHK-UNKNOWN-KEY'], 'row codes'), eq(errLines.length, 6, 'repair ERRORS lines'));
   });
-  await scene('W-PRO6-Δ1: batches (full fixture, budget 69,000)', async (s) => {
-    await s.openSchema(F('synthetic-it-assets.json')); await s.build(69000); const labels = await s.batches().allInnerTexts();
+  await scene('W-PRO6-Δ1: batches (full fixture, budget 73,805; v1.0)', async (s) => {
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(73805); const labels = await s.batches().allInnerTexts();
     const c1 = await s.copy(0), c2 = await s.copy(1);
     return all(eq(labels.length, 2, 'controls'), labels[0].includes('Batch 1 of 2') && labels[1].includes('Batch 2 of 2') ? true : `labels ${JSON.stringify(labels)}`,
       bytesEq(c1, rdb(W('full/prompt-1-of-2.txt')), 'batch 1'), bytesEq(c2, rdb(W('full/prompt-2-of-2.txt')), 'batch 2'));
@@ -840,6 +933,261 @@ async function scenes() {
         eq(m2.texts, [], '(Keep as carried) reconsider-next after Keep as carried'), eq([s.requests, t.requests], [[], []], 'request logs'));
     } finally { await t.close(); }
   });
+  // ----- SDD-operator v1.0 (prop-008): the v1.0 scenes of §13, written by the judge from the spec and UI-CONTRACT -----
+  await scene('W-PRO2-Δ4: a version-3 previous SDD is refused (v1.0, SDD R-S24, W-CS6-Δ34)', async (s) => {
+    const ROW = 'E-USAGE · — · — · — · — — the previous SDD has sddVersion 3; this release reads only sddVersion 4';
+    await s.openSchema(F('minimal-organization.json'));
+    await s.openPrevious(W('superseded/v8/minimal/sdd.jsonld'));
+    await s.page.locator('[data-testid="problem-row"]').first().waitFor({ timeout: 5000 }).catch(() => {});
+    const accepted = (await s.page.locator('[data-testid="item"] [data-testid="decision"]').allInnerTexts()).filter((t) => t.trim().startsWith('Accepted by'));
+    return all(eq(JSON.parse(rd(W('superseded/v8/minimal/sdd.jsonld'))).sddVersion, 3, 'harness: the file is version 3'), eq(await s.rows(), [ROW], 'rows'), eq(accepted, [], 'items reading Accepted by …'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO6-Δ3: Lines per batch 39 → two batches; 0 → one E-USAGE row and no batch (v1.0, SDD W-CS3-Δ11, Δ13)', async (s) => {
+    await s.openSchema(F('synthetic-it-assets.json'));
+    await s.page.getByLabel('Lines per batch', { exact: true }).fill('39'); await s.build();
+    const labels = await s.batches().allInnerTexts(); const c1 = await s.copy(0), c2 = await s.copy(1);
+    await s.page.getByLabel('Lines per batch', { exact: true }).fill('0'); await s.build();
+    const rows = await s.rows(); const n0 = await s.batches().count();
+    return all(eq(labels.length, 2, 'controls (39)'), labels[0]?.includes('Batch 1 of 2') && labels[1]?.includes('Batch 2 of 2') ? true : `labels ${JSON.stringify(labels)}`,
+      bytesEq(c1, rdb(W('full/prompt-lines-1-of-2.txt')), 'batch 1 vs full/prompt-lines-1-of-2.txt'), bytesEq(c2, rdb(W('full/prompt-lines-2-of-2.txt')), 'batch 2 vs full/prompt-lines-2-of-2.txt'),
+      eq(rows.length, 1, `rows after Lines per batch 0: ${JSON.stringify(rows)}`), rows[0]?.startsWith('E-USAGE · ') ? true : `the row is not E-USAGE: ${rows[0]}`, eq(n0, 0, 'batches after Lines per batch 0'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-N: things first (v1.0, SDD W-CS4-Δ21, W-CS6-Δ21)', async (s) => {
+    await things8(s); const st = await s.status(); const rows = await s.rows();
+    const v = await thingsView(s); const t1 = await thingState(s, 't1'), t2 = await thingState(s, 't2');
+    const r1 = thingsReply().things.find((t) => t.id === 't1');
+    const cc = await chooser(s, KEYS[2]), nm = await chooser(s, KEYS[1]), org = await chooser(s, KEYS[0]);
+    const undecided = await s.decisions();
+    await s.name(BY); for (const k of KEYS) await s.accept(k);
+    await s.choose(KEYS[2], 'bfo:BFO_0000178');
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status'), eq(rows, [], 'rows'), eq(v.heading, ['Things (2)'], 'the things heading'), eq(v.precedes, true, 'Things (2) precedes every item'), eq(v.blocks, ['t1', 't2'], 'blocks in reply order'),
+      eq([t1.id, t1.cls], ['t1', 'cco:ont00001180 (Organization)'], 't1: id and class'), eq(t1.clsQuoted.filter((q) => ['cco:ont00001180', 'Organization'].includes(q)).length, 2, 't1: the CURIE and the label each quoted'),
+      eq([t1.label, t1.evidence, t1.rationale], ['an organizational unit', ['ot:Organization', 'at:Organization/Name'], r1.rationale], 't1: label, evidence, rationale'), eq(t1.inReply, true, 't1: label, evidence and rationale inside "From the LLM\'s reply"'),
+      eq(t1.items, ['ot:Organization', KEYS[1]], 'items under t1'), eq(t2.id, 't2', 't2: id'), eq(t2.items, [KEYS[2]], 'items under t2'),
+      cc ? true : 'Cost Center has no Relation chooser', eq(nm, null, 'Name\'s chooser'), eq(org, null, 'ot:Organization\'s chooser'), eq(undecided, ['', '', ''], 'undecided before acts'),
+      sddEquals(saved, W('minimal/sdd-things.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ1: information content: Confirm assessed before the save (v1.0, SDD W-CS4-Δ30, W-CS6-Δ22, Δ23)', async (s) => {
+    await things8(s, rd(W('minimal/proposal-thing-ice.txt'))); const st = await s.status(); const rows = await s.rows();
+    const t2 = await thingState(s, 't2');
+    await s.name(BY); for (const k of KEYS) await s.accept(k);
+    const none = await s.saveNone(); const t2r = await thingState(s, 't2');
+    await s.confirmAssessed('t2'); const t2c = await thingState(s, 't2');
+    const saved = await s.save(); const th = (saved.json.things || []).find((t) => t.key === 'th:at:Organization/Cost Center');
+    return all(eq(st, VALIDATED, 'status'), eq(rows, [THING_ICE_ROW('t2')], 'rows'), eq(t2.rows, [THING_ICE_ROW('t2')], 'the row is on t2\'s block'),
+      eq(t2.iceNote, ICE_NOTE, 't2\'s information-content note'), t2.buttons.includes('Confirm assessed') ? true : `t2 has no Confirm assessed: ${JSON.stringify(t2.buttons)}`,
+      none === null ? true : `a download (${none.suggestedFilename()}) though no Confirm assessed is held`,
+      t2r.rows.some((r) => r.startsWith('E-ACC-UNCONFIRMED · th:at:Organization/Cost Center · ')) ? true : `t2's block has no E-ACC-UNCONFIRMED row keyed th:at:Organization/Cost Center: ${JSON.stringify(t2r.rows)}`,
+      eq(t2c.confirmation, CONFIRMED(BY), 't2 after Confirm assessed'), t2c.confirmationQuoted.includes(BY) ? true : `{name} is not quoted: ${JSON.stringify(t2c.confirmationQuoted)}`,
+      sddEquals(saved, W('minimal/sdd-thing-ice.jsonld'), s), eq(th && Object.keys(th.confirmation || {}), ['by', 'at'], 'the confirmation says nothing more than by and at'), eq(th?.confirmation?.by, BY, 'confirmation.by'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ2: Merge with… (v1.0, SDD W-CS6-Δ24)', async (s) => {
+    const t0 = Date.now();
+    await things8(s); await s.name(BY); for (const k of KEYS) await s.accept(k);
+    const reportSha = sha(rdb(W('minimal/check-report-things.jsonld')));
+    const t1r = await thingState(s, 't1');
+    await s.thingButton('t2', 'Merge with…');
+    const dlg = s.page.getByRole('dialog', { name: 'Merge t2 with', exact: true });
+    const nd = await dlg.count(); const tid = nd ? await dlg.first().getAttribute('data-testid') : null;
+    const radios = nd ? await dlg.first().locator('input[type="radio"]').count() : 0; const r1 = nd ? await dlg.first().getByRole('radio', { name: 't1', exact: true }).count() : 0;
+    if (r1) await dlg.first().getByRole('radio', { name: 't1', exact: true }).check();
+    if (nd) { await dlg.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); }
+    const v = await thingsView(s); const t1 = await thingState(s, 't1'); const cc = await chooser(s, KEYS[2]);
+    const saved = await s.save(); const ex = await s.download('Export review details');
+    return all(eq(t1r.report, reportSha, 'harness: t1\'s data-report is the sha256 of minimal/check-report-things.jsonld (SDD W-CS4-Δ21)'),
+      eq(nd, 1, 'one dialog named "Merge t2 with"'), eq(tid, 'dialog-merge', 'its data-testid'), eq([radios, r1], [1, 1], 'the dialog lists t1 only (radios, radio t1)'),
+      eq(v.mergeNotes.map((m) => m.text), ['t2 and t1 will be saved as ot:Organization.'], 'the merge note'), eq(v.mergeNotes[0]?.insideThings, true, 'the merge note is inside things'),
+      ['t2', 't1', 'ot:Organization'].every((q) => v.mergeNotes[0]?.quoted.includes(q)) ? true : `the names are not quoted: ${JSON.stringify(v.mergeNotes[0]?.quoted)}`,
+      t1.items.includes(KEYS[2]) ? true : `Cost Center is not under t1's block: ${JSON.stringify(t1.items)}`, eq(cc, null, 'Cost Center\'s chooser after the merge'),
+      sddEquals(saved, W('minimal/sdd-merged-new.jsonld'), s),
+      exportJudged(ex, { prompt: rd(W('minimal/prompt.txt')), paste: rd(W('minimal/proposal-things.txt')), report: W('minimal/check-report-things.jsonld'), t0, acts: [['merge', ['t1', 't2', reportSha], BY]] }), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ3: Split… (v1.0, SDD W-CS4-Δ38, W-CS6-Δ31)', async (s) => {
+    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
+    await s.paste(rd(W('full/proposal-things.txt'))); const st = await s.status();
+    const t9 = await thingState(s, 't9'), t11 = await thingState(s, 't11');
+    await s.thingButton('t11', 'Split…');
+    const dlg = s.page.getByRole('dialog', { name: 'Split t11', exact: true }); const nd = await dlg.count();
+    const d = dlg.first(); const tid = nd ? await d.getAttribute('data-testid') : null;
+    const boxes = nd ? await d.locator('input[type="checkbox"]').count() : 0;
+    const named = nd ? [await d.getByRole('checkbox', { name: PD, exact: true }).count(), await d.getByRole('checkbox', { name: PC, exact: true }).count()] : [0, 0];
+    const splitBtn = d.getByRole('button', { name: 'Split', exact: true });
+    const disNone = nd ? await splitBtn.isDisabled() : null;
+    let disBoth = null, disOne = null;
+    if (nd) {
+      await d.getByRole('checkbox', { name: PD, exact: true }).check(); await d.getByRole('checkbox', { name: PC, exact: true }).check(); disBoth = await splitBtn.isDisabled();
+      await d.getByRole('checkbox', { name: PC, exact: true }).uncheck(); disOne = await splitBtn.isDisabled();
+      await splitBtn.click(); await s.settle();
+    }
+    const v = await thingsView(s);
+    await s.name(BY); await s.confirmAssessed('t9'); await s.bulkAccept(52);
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status'), t9.buttons.includes('Confirm assessed') ? true : `t9 has no Confirm assessed: ${JSON.stringify(t9.buttons)}`,
+      [PD, PC].every((k) => t11.items.includes(k)) ? true : `t11 does not hold Purchase Date and Purchase Cost: ${JSON.stringify(t11.items)}`,
+      eq(nd, 1, 'one dialog named "Split t11"'), eq(tid, 'dialog-split', 'its data-testid'), eq([boxes, ...named], [2, 1, 1], 'checkboxes (both attributes, by key)'),
+      eq([disNone, disBoth, disOne], [true, true, false], 'Split disabled with none and with both checked, enabled with one'),
+      eq(v.splits.map((x) => ({ from: x.from, text: x.text, items: x.items })), [{ from: 't11', text: 'Split from t11', items: [PD] }], 'the split block'),
+      sddEquals(saved, W('full/sdd-split.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S10)', async (s) => {
+    await things8(s);
+    const c = await chooser(s, KEYS[2]); const nm = await chooser(s, KEYS[1]);
+    const AGENT4 = ['cco:ont00001844', 'cco:ont00001922', 'cco:ont00001978', 'cco:ont00001993'];
+    const g = c?.groups || [];
+    const texts = g.flatMap((x) => x.options); const where = (curie) => g.findIndex((x) => x.options.some((o) => o.value === curie));
+    const labelsOk = texts.every((o) => o.text === `${o.value} (${termLabel(o.value)})`) ? true : `an option's text is not {curie} ({label}): ${JSON.stringify(texts.find((o) => o.text !== `${o.value} (${termLabel(o.value)})`))}`;
+    const orderOk = g.every((x) => x.options.every((o, i, a) => i === 0 || jsOrder(a[i - 1].value, o.value) < 0)) ? true : 'options are not in CURIE order within a group';
+    await s.choose(KEYS[2], 'bfo:BFO_0000171'); const c171 = await chooser(s, KEYS[2]);
+    await s.choose(KEYS[2], 'bfo:BFO_0000178'); const c178 = await chooser(s, KEYS[2]);
+    await s.choose(KEYS[2], ''); const c0 = await chooser(s, KEYS[2]);
+    await s.name(BY); for (const k of KEYS) await s.accept(k);
+    const saved = await s.save(); const ccM = saved.json.mappings.find((m) => m.key === KEYS[2]);
+    return all(c ? true : 'Cost Center has no chooser', eq(c?.count, 1, 'one chooser'), eq(c?.selected, 'No relation', 'selected option'), eq(c?.first, { text: 'No relation', value: '', direct: true }, 'the first option'),
+      eq(g.map((x) => x.label), ['Admitted by domain and range (12)', 'Admitted only with an Agent warning (4)', 'No domain or range, nothing checked (104)'], 'option groups'),
+      eq(g.map((x) => x.options.length), [12, 4, 104], 'options per group'), eq(g[1]?.options.map((o) => o.value), AGENT4, 'the Agent-warning group'),
+      eq(where('bfo:BFO_0000178'), 0, 'bfo:BFO_0000178\'s group'), eq(texts.find((o) => o.value === 'bfo:BFO_0000178')?.text, 'bfo:BFO_0000178 (has continuant part)', 'its text'),
+      eq(where('cco:ont00001798'), -1, 'cco:ont00001798 (is supervised by) is in no group'), eq(where('bfo:BFO_0000171'), 2, 'bfo:BFO_0000171\'s group'), labelsOk, orderOk, eq(nm, null, 'Name\'s chooser'),
+      eq(c?.note, null, 'relation-note with nothing chosen'),
+      eq(c171?.note, 'bfo:BFO_0000171 (located in) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.', 'relation-note after bfo:BFO_0000171'),
+      eq(c178?.note, null, 'relation-note after bfo:BFO_0000178'), eq(c0?.selected, 'No relation', 'No relation chosen again'),
+      eq(ccM && 'relation' in ccM ? ccM.relation : 'absent', null, 'the saved Cost Center relation with nothing chosen'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ5: a reply that decides (adversarial; v1.0, SDD R-S10, R-S13)', async (s) => {
+    await s.openSchema(F('minimal-organization.json')); await s.build(); await s.copy(0);
+    const o1 = thingsReply(); o1.things.find((t) => t.id === 't2').confirmation = { by: BY };
+    await s.paste(asReply(o1)); const st1 = await s.status(); const rows1 = await s.rows();
+    const o2 = thingsReply(); o2.mappings.find((m) => m.key === KEYS[2]).relation = 'bfo:BFO_0000178';
+    await s.paste(asReply(o2)); const st2 = await s.status(); const rows2 = await s.rows();
+    const LBL = 'Confirmed and merged by Aaron Damiano.';
+    const o3 = thingsReply(); o3.things.find((t) => t.id === 't1').label = LBL;
+    await s.paste(asReply(o3)); const st3 = await s.status();
+    const t1 = await thingState(s, 't1'); const v = await thingsView(s);
+    const chs = []; for (const k of KEYS) { const c = await chooser(s, k); if (c) chs.push(c.selected); }
+    return all(eq(st1, REJECTED(1), 'status (confirmation in the reply)'), eq(rows1.length, 1, 'rows (confirmation)'), rows1[0]?.startsWith('E-CHK-SHAPE · ') ? true : `row: ${rows1[0]}`,
+      eq(st2, REJECTED(1), 'status (relation in the reply)'), eq(rows2.length, 1, 'rows (relation)'), rows2[0]?.startsWith(`E-CHK-HUMAN-FIELD · ${KEYS[2]} · relation · `) ? true : `row: ${rows2[0]}`,
+      eq(st3, VALIDATED, 'status (label)'), eq([t1.label, t1.inReply, t1.labelQuoted], [LBL, true, true], 't1\'s label, literal, inside "From the LLM\'s reply", quoted'),
+      eq(v.confirmations, [], 'confirmations shown'), eq([v.mergeNotes, v.splits], [[], []], 'merges and splits'), chs.length && chs.every((x) => x === 'No relation') ? true : `choosers: ${JSON.stringify(chs)}`,
+      eq(await s.decisions(), ['', '', ''], 'decisions'), eq(await s.nameValue(), '', 'name field'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ6: Reject thing (v1.0)', async (s) => {
+    await things8(s); await s.name(BY); await s.rejectThing('t2');
+    const after = await s.decisions();
+    await s.accept(KEYS[0]); await s.accept(KEYS[1]);
+    const saved = await s.save();
+    const t = await session();
+    try {
+      await things8(t); await t.name(BY); await t.rejectThing('t2'); const r = await t.decision(KEYS[2]); await t.clear(KEYS[2]); const c = await itemState(t, KEYS[2]);
+      return all(eq(after, ['', '', `Rejected by ${BY}`], 'decisions after Reject thing on t2'), eq((saved.json.things || []).map((x) => x.key), ['ot:Organization'], 'things saved'), eq(saved.json.open, [KEYS[2]], 'open'),
+        savedName(saved), eq(r, `Rejected by ${BY}`, '(second session) Cost Center after Reject thing'), eq(c.dec, '', 'Cost Center after Clear decision'), c.undecided === null || c.undecided === 'undecided' ? true : `undecided marker ${c.undecided}`,
+        c.buttons.includes('Accept') && c.buttons.includes('Reject') ? true : `Cost Center's controls after Clear decision: ${JSON.stringify(c.buttons)}`, eq([s.requests, t.requests], [[], []], 'request logs'));
+    } finally { await t.close(); }
+  });
+  await scene('W-PRO8-Δ7: Reject thing on a referent whose attributes are carried (v1.0, SDD W-CS6-Δ29, Δ39)', async (s) => {
+    await s.openSchema(F('minimal-organization.json')); await s.build(); await s.copy(0);
+    await s.paste(pasted); const st = await s.status();
+    await s.openPrevious(W('minimal/sdd.jsonld'));
+    const opened = await s.decisions();
+    await s.reconsider(KEYS[0]); await s.name(BY); await s.reject(KEYS[0]);
+    const none = await s.saveNone();
+    const ccRows = await s.item(KEYS[2]).first().evaluate((it) => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      return [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), next: r.nextElementSibling?.dataset?.testid ?? null, nextText: norm(r.nextElementSibling?.textContent) }));
+    });
+    const about = ccRows.find((r) => r.text.startsWith(`E-ACC-ABOUT · ${KEYS[2]} · `));
+    await s.clear(KEYS[0]); await s.rejectThing('t1');
+    const decs = await s.decisions(); const v = await thingsView(s);
+    const saved = await s.save(); const note = (await s.page.locator('[data-testid="withdrawal-note"]').allInnerTexts()).map(norm);
+    return all(eq(st, VALIDATED, 'status'), eq(opened, KEYS.map(() => `Accepted by ${BY}`), 'the 3 items carried'),
+      none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35 (E-ACC-ABOUT)`,
+      about ? true : `no E-ACC-ABOUT row keyed ${KEYS[2]} in its item: ${JSON.stringify(ccRows)}`, eq(about && [about.next, about.nextText], ['refusal-hint', ABOUT_HINT], 'the hint directly after the E-ACC-ABOUT row'),
+      eq(decs, KEYS.map(() => `Rejected by ${BY}`), 'decisions after Reject thing on t1'), eq(v.stale, [], 'the stale-prompts text'),
+      savedName(saved), bytesEq(saved.bytes, rdb(W('minimal/sdd-thing-rejected.jsonld')), 'saved SDD vs minimal/sdd-thing-rejected.jsonld (byte for byte)'), eq(note, [WITHDRAWN], 'the withdrawal notice'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ8: the save bound to the previous SDD; an earlier relation not carried (v1.0, SDD W-JS6, W-CS6-Δ38)', async (s) => {
+    const MT = 'att:#/Maintainer';
+    await s.openPrevious(W('nsc/sdd-things.jsonld')); await s.openSchema(NSC('teams-maintainer.contract.json'));
+    const changed = await s.shows('Changed (1)');
+    // Reading (as W-PRO1-Δ5 and Δ6(b)): an open key with no item yet reads as undecided (no decision shown).
+    const keys = await s.itemKeys(); const decs = { [MT]: '' }; for (const k of keys) decs[k] = await s.decision(k);
+    await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('nsc/proposal-maintainer.txt'))); const st = await s.status();
+    const keysAfter = await s.itemKeys();
+    const c = await chooser(s, MT);
+    await s.name(BY); await s.accept(MT);
+    const saved = await s.save();
+    const prevLine = rd(W('nsc/prompt-maintainer.txt')).split('\n').find((l) => l.startsWith('previous: '));
+    return all(eq(prevLine, `previous: ${sha(rdb(W('nsc/sdd-things.jsonld')))}`, 'harness: the witness prompt\'s previous: line is the sha256 of nsc/sdd-things.jsonld'),
+      eq(changed, true, 'the plan reads Changed (1)'), eq(decs[MT], '', 'Maintainer undecided'), keysAfter.includes(MT) ? true : `no Maintainer item after the paste: ${JSON.stringify(keysAfter)}`,
+      eq(keys.filter((k) => k !== MT).length, 4, `items other than Maintainer on opening: ${JSON.stringify(keys)}`), eq(Object.entries(decs).filter(([k, d]) => k !== MT && d !== `Accepted by ${BY}`), [], 'the other items read Accepted by Aaron Damiano'),
+      eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('nsc/prompt-maintainer.txt')), 'clipboard vs nsc/prompt-maintainer.txt'), eq(st, VALIDATED, 'status'),
+      eq(c?.notCarried, `Accepting ${MT} again saves no relation unless you choose one: the previous SDD's relation cco:ont00001939 (is affiliated with) is not carried into a new acceptance.`, 'relation-not-carried before any act'),
+      eq(c?.selected, 'No relation', 'Maintainer\'s chooser'), sddEquals(saved, W('nsc/sdd-things-v2.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ9: a thing no item is about (v1.0, SDD W-CS4-Δ40, W-CS6-Δ54)', async (s) => {
+    await things8(s, rd(W('minimal/proposal-unreferenced.txt'))); const st = await s.status();
+    const v = await thingsView(s); const t1 = await thingState(s, 't1'), t2 = await thingState(s, 't2'), t3 = await thingState(s, 't3');
+    await s.name(BY); for (const k of KEYS) await s.accept(k); await s.choose(KEYS[2], 'bfo:BFO_0000178');
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status'), eq(v.heading, ['Things (3)'], 'heading'), eq(t3.cls, 'bfo:BFO_0000040 (material entity)', 't3 class'),
+      eq(t3.rows.length, 1, `t3 rows: ${JSON.stringify(t3.rows)}`), t3.rows[0]?.startsWith('W-CHK-GENERIC · t3 · ') ? true : `t3's row: ${t3.rows[0]}`, eq(t3.items, [], 't3 holds no type or attribute'),
+      eq([t3.unsaved, t1.unsaved, t2.unsaved], [UNSAVED, null, null], 'thing-unsaved on t3 only'),
+      sddEquals(saved, W('minimal/sdd-unreferenced.jsonld'), s), eq((saved.json.things || []).filter((t) => t.label === 'a thing no mapping names').length, 0, 'a saved thing labelled "a thing no mapping names"'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ10: confirmed by one person, accepted by another (v1.0, SDD W-CS6-Δ55, Δ56)', async (s) => {
+    const CCT = 'th:at:Organization/Cost Center';
+    // (a)
+    await things8(s, rd(W('minimal/proposal-thing-ice.txt'))); const st = await s.status();
+    await s.name('Alice'); const w = await timed(() => s.confirmAssessed('t2')); const c1 = (await thingState(s, 't2')).confirmation;
+    await s.page.waitForTimeout(1100); await s.name('Bob'); const c2 = (await thingState(s, 't2')).confirmation;
+    for (const k of KEYS) await s.accept(k);
+    const sa = await s.save(); const ja = sa.json; const tha = (ja.things || []).find((t) => t.key === CCT);
+    const accAts = [...(ja.mappings || []), ...(ja.things || [])].map((x) => x.acceptance).filter(Boolean);
+    const ra = all(eq(st, VALIDATED, '(a) status'), eq(c1, CONFIRMED('Alice'), '(a) t2 after Confirm assessed'), eq(c2, CONFIRMED('Alice'), '(a) t2 after typing Bob'),
+      sddEquals(sa, W('minimal/sdd-confirm-other.jsonld'), s), eq(tha?.confirmation?.by, 'Alice', '(a) confirmation.by'), inWin(tha?.confirmation?.at, w) ? true : `(a) confirmation.at ${tha?.confirmation?.at} not within the click's window`,
+      accAts.every((a) => Date.parse(a.at) > Date.parse(tha?.confirmation?.at)) ? true : '(a) confirmation.at is not earlier than every acceptance.at', accAts.every((a) => a.by === 'Bob') ? true : `(a) an acceptance not by Bob: ${JSON.stringify(accAts.map((a) => a.by))}`);
+    // (b)
+    const t = await session();
+    try {
+      const t0 = Date.now();
+      await things8(t, rd(W('minimal/proposal-thing-ice.txt')));
+      await t.name('Alice'); await t.accept(KEYS[0]); await t.accept(KEYS[1]);
+      const wb = await timed(() => t.confirmAssessed('t2'));
+      await t.page.waitForTimeout(1100); await t.name('Bob'); await t.accept(KEYS[2]);
+      const sb = await t.save(); const jb = sb.json; const thb = (jb.things || []).find((x) => x.key === CCT);
+      const ex = await t.download('Export review details');
+      const accBy = (k) => jb.mappings.find((m) => m.key === k)?.acceptance?.by;
+      const rb = all(sddEquals(sb, W('minimal/sdd-confirm-bob.jsonld'), t), eq([thb?.confirmation?.by, thb?.acceptance?.by], ['Alice', 'Bob'], '(b) the thing\'s confirmation.by and acceptance.by'),
+        inWin(thb?.confirmation?.at, wb) ? true : `(b) confirmation.at ${thb?.confirmation?.at} not within the click's window`, eq([accBy(KEYS[0]), accBy(KEYS[1])], ['Alice', 'Alice'], '(b) ot:Organization and Name accepted by'),
+        exportJudged(ex, { prompt: rd(W('minimal/prompt.txt')), paste: rd(W('minimal/proposal-thing-ice.txt')), report: W('minimal/check-report-thing-ice.jsonld'), t0, acts: [['confirm', null, 'Alice', thb?.confirmation?.at]] }));
+      return all(ra, rb, eq([s.requests, t.requests], [[], []], 'request logs'));
+    } finally { await t.close(); }
+  });
+  await scene('W-PRO8-Δ11: confirmed by one person, accepted by another, on a prompt that names a previous SDD (v1.0, SDD W-CS6-Δ59)', async (s) => {
+    const CCT = 'th:at:Organization/Cost Center';
+    await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    const opened = await s.decisions();
+    for (const k of KEYS) await s.reconsider(k);
+    const recon = []; for (const k of KEYS) recon.push(await itemState(s, k));
+    await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-chain.txt'))); const st = await s.status(); const rows = await s.rows(); const t1 = await thingState(s, 't1');
+    await s.name('Alice'); await s.accept(KEYS[0]); await s.accept(KEYS[1]);
+    const w = await timed(() => s.confirmAssessed('t1'));
+    await s.page.waitForTimeout(1100); await s.name('Bob'); await s.accept(KEYS[2]);
+    const saved = await s.save(); const j = saved.json; const th = (j.things || []).find((x) => x.key === CCT); const org = (j.things || []).find((x) => x.key === 'ot:Organization');
+    const pl = rd(W('minimal/prompt-chain.txt')).split('\n');
+    const kb = pl.indexOf('-----BEGIN KNOWN THINGS (untrusted)-----'), ke = pl.indexOf('-----END KNOWN THINGS-----');
+    return all(eq(pl.find((l) => l.startsWith('previous: ')), `previous: ${sha(rdb(W('minimal/sdd.jsonld')))}`, 'harness: prompt-chain\'s previous: line'),
+      pl.slice(kb + 1, ke).some((l) => JSON.parse(l).key === 'ot:Organization') ? true : 'harness: prompt-chain\'s KNOWN THINGS does not list ot:Organization',
+      eq(opened, KEYS.map(() => `Accepted by ${BY}`), 'the 3 items carried'), ...recon.map((x, i) => reconsidering(x, BY, KEYS[i])),
+      eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-chain.txt')), 'clipboard vs minimal/prompt-chain.txt'), eq(st, VALIDATED, 'status'),
+      eq(rows, reportRows('minimal/check-report-chain.jsonld'), 'rows vs minimal/check-report-chain.jsonld'), eq(rows, [THING_ICE_ROW('t1')], 'the one row (W-CS4-Δ30\'s, key t1)'), eq(t1.rows, [THING_ICE_ROW('t1')], 'the row is on t1\'s block'),
+      sddEquals(saved, W('minimal/sdd-chain-bob.jsonld'), s), eq([th?.confirmation?.by, th?.acceptance?.by], ['Alice', 'Bob'], 'the thing\'s confirmation.by and acceptance.by'),
+      inWin(th?.confirmation?.at, w) ? true : `confirmation.at ${th?.confirmation?.at} not within the click's window`,
+      eq([org?.acceptance?.by, ...KEYS.slice(0, 2).map((k) => j.mappings.find((m) => m.key === k)?.acceptance?.by)], ['Alice', 'Alice', 'Alice'], 'the thing ot:Organization and the mappings of ot:Organization and Name accepted by'),
+      eq(j.open, [], 'open'), eq(s.requests, [], 'request log'));
+  });
   // ----- SDD-operator v0.9 (prop-007 N-4): a Normalized Source Contract (PR-O7, RV-O1, RV-O4) -----
   // The Jira reference for "every control ... enabled as for a Jira schema": W-JO1 steps 1–6 on the minimal schema.
   const jiraRelay = async () => { const j = await session(); try { return await relaySteps(j, F('minimal-organization.json'), () => pasted); } finally { await j.close(); } };
@@ -896,7 +1244,13 @@ async function scenes() {
     const flags = (await planEl.locator('[data-testid="flag"]').evaluateAll((els) => els.map((e) => ({ text: e.innerText.replace(/\s+/g, ' ').trim(), quoted: [...e.querySelectorAll('[data-quoted]')].map((q) => q.textContent.trim()) })))).filter((f) => f.text.includes('FL-SOURCE-CHANGED'));
     const [fl] = plan.flags;
     const accepted = (await s.page.locator('[data-testid="item"] [data-testid="decision"]').allInnerTexts()).filter((t) => t.trim().startsWith('Accepted by'));
-    return all(eq(want, 'Previous SDD open: nsc:gen:4a022d9dbb2b84f1, 5 mapping(s), 0 open, 0 retired.', 'harness: the expected line'),
+    // v1.0 (2026-12-12): Build prompt → one E-USAGE row and no batch (the previous SDD from another contract is refused
+    // for the prompt, CV-O3); what follows it is open (OO-8) and not tested.
+    const rowsBefore = (await s.rows()).filter((r) => r.startsWith('E-USAGE'));
+    await s.page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await s.settle();
+    const usage = (await s.rows()).filter((r) => r.startsWith('E-USAGE · ')); const nb = await s.batches().count();
+    return all(eq(rowsBefore, [], 'E-USAGE rows before Build prompt'), eq(usage.length, 1, `E-USAGE rows after Build prompt: ${JSON.stringify(usage)}`), eq(nb, 0, 'batches after Build prompt'),
+      eq(want, 'Previous SDD open: nsc:gen:4a022d9dbb2b84f1, 5 mapping(s), 0 open, 0 retired.', 'harness: the expected line'),
       eq(lines.map((l) => l.text), [want], 'the previous-SDD line (RV-O1: its source.contractId)'),
       lines[0]?.quoted.includes(prev.source.contractId) ? true : `the contractId is not a quoted element of the previous-SDD line: ${JSON.stringify(lines[0]?.quoted)}`,
       eq(heads, { unchanged: true, changed: true, added: true, removed: true }, `the plan headings Unchanged (0), Changed (${plan.changed.length}), Added (0), Removed (0) (RV-O1)`),

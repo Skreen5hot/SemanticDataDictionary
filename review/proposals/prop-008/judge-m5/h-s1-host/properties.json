@@ -1,0 +1,2133 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 8,
+    "scale": 0.25,
+    "runTag": "m5-h-s1-host",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-pfsaVR",
+    "startedAt": "2026-12-12T20:15:17.603Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3": {
+      "contracts": 50,
+      "origin": {
+        "hand": 33,
+        "nsc-gen-csv": 11,
+        "nsc-gen-json": 6
+      },
+      "attempts": {
+        "hand": 34,
+        "nsc-gen-csv": 11,
+        "nsc-gen-json": 8
+      },
+      "admitted": {
+        "hand": 33,
+        "nsc-gen-csv": 11,
+        "nsc-gen-json": 6
+      },
+      "refusalCodes": {
+        "NSC-GEN-E09": 2,
+        "NSC-R06": 1
+      },
+      "valueKinds": {
+        "binary": 36,
+        "boolean": 46,
+        "datetime": 33,
+        "time": 31,
+        "decimal": 50,
+        "integer": 54,
+        "date": 38,
+        "object": 44,
+        "string": 86,
+        "uri": 31
+      },
+      "slotKinds": {
+        "type": 106,
+        "containment": 46,
+        "attribute": 449,
+        "reference": 45
+      },
+      "readiness": {
+        "blocked": 27,
+        "ready": 23
+      },
+      "noArtifact": 8,
+      "twoArtifacts": 7,
+      "noRecordedDigest": 14,
+      "withExtension": 33,
+      "entities": {
+        "1": 24,
+        "2": 9,
+        "3": 7,
+        "4": 7,
+        "5": 3
+      },
+      "collectionsPerEntity": {
+        "1": 44,
+        "2": 29,
+        "3": 33
+      }
+    },
+    "finishedAt": "2026-12-12T21:40:11.855Z",
+    "totalMs": 5094539,
+    "cliCalls": 8630,
+    "cliMsSum": 25940100
+  },
+  "properties": {
+    "V-S1": {
+      "id": "V-S1",
+      "statement": "Two runs give identical bytes, and the Node CLI and the browser build give identical bytes (C-S1–C-S5, C-S7; C-S6 except acceptance.at). Generator: all fixtures + G1, n ≥ 200.",
+      "n": 141,
+      "pass": 141,
+      "fail": 0,
+      "clauses": {
+        "two runs identical: parse": {
+          "pass": 141,
+          "fail": 0
+        },
+        "R-S1 canonical bytes (JSON.stringify(v,null,2)+LF)": {
+          "pass": 1083,
+          "fail": 0
+        },
+        "pinned W-CS1-N": {
+          "pass": 1,
+          "fail": 0
+        },
+        "two runs identical: skeleton": {
+          "pass": 129,
+          "fail": 0
+        },
+        "pinned W-CS2-N": {
+          "pass": 1,
+          "fail": 0
+        },
+        "two runs identical: prompt (default budget)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "two runs identical: prompt (budget 69000)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "pinned W-CS3-N": {
+          "pass": 1,
+          "fail": 0
+        },
+        "pinned W-CS4-N": {
+          "pass": 1,
+          "fail": 0
+        },
+        "two runs identical: check (valid paste)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "two runs identical: check (rejected paste)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "two runs identical: repair": {
+          "pass": 129,
+          "fail": 0
+        },
+        "two runs identical: check (round 2)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "harness: correct proposal validates": {
+          "pass": 129,
+          "fail": 0
+        },
+        "two runs identical: accept (acceptance.at masked)": {
+          "pass": 129,
+          "fail": 0
+        },
+        "acceptance.at is ISO-8601 UTC within ±5 s of the act": {
+          "pass": 511,
+          "fail": 0
+        },
+        "two runs identical: rerun": {
+          "pass": 59,
+          "fail": 0
+        },
+        "pinned W-CS1-N2 (v0.8, extra)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [
+        "Browser parity not run (--no-browser): the v1.0 page is built at M4, and the browser half of V-S1 is judged then (SDD-operator M4 scenes).",
+        "Browser parity of Inventory, Skeleton, PromptSet, CheckReport and RerunPlan bytes: the page exposes no control that yields these artifacts as bytes (UI-CONTRACT.md lists only Copy prompt / Copy repair prompt / Save SDD); their browser counterparts are observable only as rendered text, so only prompt, repair-prompt and SDD bytes are compared.",
+        "Browser parity of multi-batch accept: the page has one paste box; the SDD subset is restricted to single-batch schemas.",
+        "Browser parity of C-S7 (rerun): not compared bytewise; the page shows the plan as lists, not bytes. For NSC input (N-4) the plan lists are compared with the CLI RerunPlan's, and the rerun's prompt and its SDD (C-S6 --previous) bytes are compared.",
+        "NSC input (N-4): C-S1 and C-S2 are observed in the browser only as rendered text: the RV-O4 rows of a refused contract (E-SRC-NSC-INVALID) and of an admitted one's findings (FL-NSC-FINDING), and RV-O1's readiness text, each against the CLI inventory. A rerun whose plan leaves no key open has no prompt or SDD to compare (the CLI needs one validated reply to accept)."
+      ],
+      "notes": [],
+      "extra": {
+        "cases": {
+          "jiraFixtures": 17,
+          "g1": 50,
+          "nscFixtures": 24,
+          "g3": 50
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "fixture:minimal-organization.json",
+        "fixture:minimal-organization-v2.json",
+        "fixture:minimal-organization-v3-removed.json",
+        "fixture:synthetic-it-assets.json",
+        "fixture:synthetic-it-assets-externalids.json",
+        "fixture:hostile-separators.json",
+        "fixture:hostile-placeholders.json",
+        "fixture:invalid/duplicate-attribute-name.json",
+        "fixture:invalid/duplicate-object-type-name.json",
+        "fixture:invalid/key-collision.json",
+        "fixture:invalid/mapping-unknown-attribute.json",
+        "fixture:invalid/mapping-unknown-type.json",
+        "fixture:invalid/missing-attribute-type.json",
+        "fixture:invalid/reference-without-target.json",
+        "fixture:invalid/two-containers.json",
+        "fixture:invalid/unknown-attribute-type.json",
+        "fixture:invalid/unknown-reference-target.json",
+        "m5-h-s1-host/V-S1/0",
+        "m5-h-s1-host/V-S1/1",
+        "m5-h-s1-host/V-S1/2",
+        "m5-h-s1-host/V-S1/3",
+        "m5-h-s1-host/V-S1/4",
+        "m5-h-s1-host/V-S1/5",
+        "m5-h-s1-host/V-S1/6",
+        "m5-h-s1-host/V-S1/7",
+        "m5-h-s1-host/V-S1/8",
+        "m5-h-s1-host/V-S1/9",
+        "m5-h-s1-host/V-S1/10",
+        "m5-h-s1-host/V-S1/11",
+        "m5-h-s1-host/V-S1/12",
+        "m5-h-s1-host/V-S1/13",
+        "m5-h-s1-host/V-S1/14",
+        "m5-h-s1-host/V-S1/15",
+        "m5-h-s1-host/V-S1/16",
+        "m5-h-s1-host/V-S1/17",
+        "m5-h-s1-host/V-S1/18",
+        "m5-h-s1-host/V-S1/19",
+        "m5-h-s1-host/V-S1/20",
+        "m5-h-s1-host/V-S1/21",
+        "m5-h-s1-host/V-S1/22",
+        "m5-h-s1-host/V-S1/23",
+        "m5-h-s1-host/V-S1/24",
+        "m5-h-s1-host/V-S1/25",
+        "m5-h-s1-host/V-S1/26",
+        "m5-h-s1-host/V-S1/27",
+        "m5-h-s1-host/V-S1/28",
+        "m5-h-s1-host/V-S1/29",
+        "m5-h-s1-host/V-S1/30",
+        "m5-h-s1-host/V-S1/31",
+        "m5-h-s1-host/V-S1/32",
+        "m5-h-s1-host/V-S1/33",
+        "m5-h-s1-host/V-S1/34",
+        "m5-h-s1-host/V-S1/35",
+        "m5-h-s1-host/V-S1/36",
+        "m5-h-s1-host/V-S1/37",
+        "m5-h-s1-host/V-S1/38",
+        "m5-h-s1-host/V-S1/39",
+        "m5-h-s1-host/V-S1/40",
+        "m5-h-s1-host/V-S1/41",
+        "m5-h-s1-host/V-S1/42",
+        "m5-h-s1-host/V-S1/43",
+        "m5-h-s1-host/V-S1/44",
+        "m5-h-s1-host/V-S1/45",
+        "m5-h-s1-host/V-S1/46",
+        "m5-h-s1-host/V-S1/47",
+        "m5-h-s1-host/V-S1/48",
+        "m5-h-s1-host/V-S1/49",
+        "fixture:nsc/bad-extension.contract.json",
+        "fixture:nsc/bad-sampling.contract.json",
+        "fixture:nsc/enum-and-lookup.contract.json",
+        "fixture:nsc/jira-search.contract.json",
+        "fixture:nsc/jira-users-multiline-invalid.contract.json",
+        "fixture:nsc/jira-users-multiline-legacy.contract.json",
+        "fixture:nsc/jira-users-multiline-limit.contract.json",
+        "fixture:nsc/jira-users-multiline-mixed.contract.json",
+        "fixture:nsc/jira-users-multiline.contract.json",
+        "fixture:nsc/jira-users.contract.json",
+        "fixture:nsc/no-artifacts.contract.json",
+        "fixture:nsc/no-digest.contract.json",
+        "fixture:nsc/teams-identity-only.contract.json",
+        "fixture:nsc/teams-maintainer.contract.json",
+        "fixture:nsc/teams-reordered.contract.json",
+        "fixture:nsc/teams-v2-other-source-identity.contract.json",
+        "fixture:nsc/teams-v2-other-source.contract.json",
+        "fixture:nsc/teams-v2.contract.json",
+        "fixture:nsc/teams.contract.json",
+        "fixture:nsc/two-collections.contract.json",
+        "fixture:nsc/two-entities-moved.contract.json",
+        "fixture:nsc/two-entities.contract.json",
+        "fixture:nsc/invalid/duplicate-member.contract.json",
+        "fixture:nsc/invalid/repeated-id.contract.json",
+        "m5-h-s1-host/V-S1/g3/0",
+        "m5-h-s1-host/V-S1/g3/1",
+        "m5-h-s1-host/V-S1/g3/2",
+        "m5-h-s1-host/V-S1/g3/3",
+        "m5-h-s1-host/V-S1/g3/4",
+        "m5-h-s1-host/V-S1/g3/5",
+        "m5-h-s1-host/V-S1/g3/6",
+        "m5-h-s1-host/V-S1/g3/7",
+        "m5-h-s1-host/V-S1/g3/8",
+        "m5-h-s1-host/V-S1/g3/9",
+        "m5-h-s1-host/V-S1/g3/10",
+        "m5-h-s1-host/V-S1/g3/11",
+        "m5-h-s1-host/V-S1/g3/12",
+        "m5-h-s1-host/V-S1/g3/13",
+        "m5-h-s1-host/V-S1/g3/14",
+        "m5-h-s1-host/V-S1/g3/15",
+        "m5-h-s1-host/V-S1/g3/16",
+        "m5-h-s1-host/V-S1/g3/17",
+        "m5-h-s1-host/V-S1/g3/18",
+        "m5-h-s1-host/V-S1/g3/19",
+        "m5-h-s1-host/V-S1/g3/20",
+        "m5-h-s1-host/V-S1/g3/21",
+        "m5-h-s1-host/V-S1/g3/22",
+        "m5-h-s1-host/V-S1/g3/23",
+        "m5-h-s1-host/V-S1/g3/24",
+        "m5-h-s1-host/V-S1/g3/25",
+        "m5-h-s1-host/V-S1/g3/26",
+        "m5-h-s1-host/V-S1/g3/27",
+        "m5-h-s1-host/V-S1/g3/28",
+        "m5-h-s1-host/V-S1/g3/29",
+        "m5-h-s1-host/V-S1/g3/30",
+        "m5-h-s1-host/V-S1/g3/31",
+        "m5-h-s1-host/V-S1/g3/32",
+        "m5-h-s1-host/V-S1/g3/33",
+        "m5-h-s1-host/V-S1/g3/34",
+        "m5-h-s1-host/V-S1/g3/35",
+        "m5-h-s1-host/V-S1/g3/36",
+        "m5-h-s1-host/V-S1/g3/37",
+        "m5-h-s1-host/V-S1/g3/38",
+        "m5-h-s1-host/V-S1/g3/39",
+        "m5-h-s1-host/V-S1/g3/40",
+        "m5-h-s1-host/V-S1/g3/41",
+        "m5-h-s1-host/V-S1/g3/42",
+        "m5-h-s1-host/V-S1/g3/43",
+        "m5-h-s1-host/V-S1/g3/44",
+        "m5-h-s1-host/V-S1/g3/45",
+        "m5-h-s1-host/V-S1/g3/46",
+        "m5-h-s1-host/V-S1/g3/47",
+        "m5-h-s1-host/V-S1/g3/48",
+        "m5-h-s1-host/V-S1/g3/49",
+        "m5-h-s1-host/V-S1/netguard"
+      ],
+      "ms": 1488552
+    },
+    "V-S2": {
+      "id": "V-S2",
+      "statement": "Keys unique or E-SRC-KEY-COLLISION naming every colliding key; key set invariant under permutation and description edits; keys unescape to source identifiers; flags sorted and shaped (R-S19); no slot from a children edge; one containment slot per nested selector. G1, n ≥ 200.",
+      "n": 100,
+      "pass": 100,
+      "fail": 0,
+      "clauses": {
+        "keys unique or E-SRC-KEY-COLLISION names every colliding key": {
+          "pass": 200,
+          "fail": 0
+        },
+        "oracle: key set equals the R-S2 keys computed from the generator model": {
+          "pass": 156,
+          "fail": 0
+        },
+        "every key unescapes (RFC 6901) to its source identifier": {
+          "pass": 156,
+          "fail": 0
+        },
+        "source.identification per R-S2": {
+          "pass": 156,
+          "fail": 0
+        },
+        "flags sorted and shaped per R-S19": {
+          "pass": 156,
+          "fail": 0
+        },
+        "oracle: flags equal the R-S19 set computed from the generator model": {
+          "pass": 156,
+          "fail": 0
+        },
+        "R-S3: errored inventory has empty objectTypes and attributes": {
+          "pass": 44,
+          "fail": 0
+        },
+        "no slot is derived from a children edge (slots = items + nested selectors)": {
+          "pass": 78,
+          "fail": 0
+        },
+        "every nested selector yields exactly one containment slot (R-S4)": {
+          "pass": 78,
+          "fail": 0
+        },
+        "key set invariant under permutation and description edits": {
+          "pass": 50,
+          "fail": 0
+        },
+        "harness: every variant is admitted by the validator": {
+          "pass": 150,
+          "fail": 0
+        },
+        "NSC: the key set equals the entity and attribute ids of the contract, one per id (R-S26, R-S27)": {
+          "pass": 150,
+          "fail": 0
+        },
+        "NSC: every key matches the stableId pattern (R-S27)": {
+          "pass": 150,
+          "fail": 0
+        },
+        "NSC: slot kinds from R-S26 (extra)": {
+          "pass": 150,
+          "fail": 0
+        },
+        "NSC: flags sorted per R-S19 (extra)": {
+          "pass": 150,
+          "fail": 0
+        },
+        "NSC: one skeleton slot per id (R-S26)": {
+          "pass": 150,
+          "fail": 0
+        },
+        "NSC: the key set is invariant under member reordering": {
+          "pass": 50,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [],
+      "extra": {
+        "collisionCases": 11,
+        "g3Cases": 50,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S2/0",
+        "m5-h-s1-host/V-S2/1",
+        "m5-h-s1-host/V-S2/2",
+        "m5-h-s1-host/V-S2/3",
+        "m5-h-s1-host/V-S2/4",
+        "m5-h-s1-host/V-S2/5",
+        "m5-h-s1-host/V-S2/6",
+        "m5-h-s1-host/V-S2/7",
+        "m5-h-s1-host/V-S2/8",
+        "m5-h-s1-host/V-S2/9",
+        "m5-h-s1-host/V-S2/10",
+        "m5-h-s1-host/V-S2/11",
+        "m5-h-s1-host/V-S2/12",
+        "m5-h-s1-host/V-S2/13",
+        "m5-h-s1-host/V-S2/14",
+        "m5-h-s1-host/V-S2/15",
+        "m5-h-s1-host/V-S2/16",
+        "m5-h-s1-host/V-S2/17",
+        "m5-h-s1-host/V-S2/18",
+        "m5-h-s1-host/V-S2/19",
+        "m5-h-s1-host/V-S2/20",
+        "m5-h-s1-host/V-S2/21",
+        "m5-h-s1-host/V-S2/22",
+        "m5-h-s1-host/V-S2/23",
+        "m5-h-s1-host/V-S2/24",
+        "m5-h-s1-host/V-S2/25",
+        "m5-h-s1-host/V-S2/26",
+        "m5-h-s1-host/V-S2/27",
+        "m5-h-s1-host/V-S2/28",
+        "m5-h-s1-host/V-S2/29",
+        "m5-h-s1-host/V-S2/30",
+        "m5-h-s1-host/V-S2/31",
+        "m5-h-s1-host/V-S2/32",
+        "m5-h-s1-host/V-S2/33",
+        "m5-h-s1-host/V-S2/34",
+        "m5-h-s1-host/V-S2/35",
+        "m5-h-s1-host/V-S2/36",
+        "m5-h-s1-host/V-S2/37",
+        "m5-h-s1-host/V-S2/38",
+        "m5-h-s1-host/V-S2/39",
+        "m5-h-s1-host/V-S2/40",
+        "m5-h-s1-host/V-S2/41",
+        "m5-h-s1-host/V-S2/42",
+        "m5-h-s1-host/V-S2/43",
+        "m5-h-s1-host/V-S2/44",
+        "m5-h-s1-host/V-S2/45",
+        "m5-h-s1-host/V-S2/46",
+        "m5-h-s1-host/V-S2/47",
+        "m5-h-s1-host/V-S2/48",
+        "m5-h-s1-host/V-S2/49",
+        "m5-h-s1-host/V-S2/g3/0",
+        "m5-h-s1-host/V-S2/g3/1",
+        "m5-h-s1-host/V-S2/g3/2",
+        "m5-h-s1-host/V-S2/g3/3",
+        "m5-h-s1-host/V-S2/g3/4",
+        "m5-h-s1-host/V-S2/g3/5",
+        "m5-h-s1-host/V-S2/g3/6",
+        "m5-h-s1-host/V-S2/g3/7",
+        "m5-h-s1-host/V-S2/g3/8",
+        "m5-h-s1-host/V-S2/g3/9",
+        "m5-h-s1-host/V-S2/g3/10",
+        "m5-h-s1-host/V-S2/g3/11",
+        "m5-h-s1-host/V-S2/g3/12",
+        "m5-h-s1-host/V-S2/g3/13",
+        "m5-h-s1-host/V-S2/g3/14",
+        "m5-h-s1-host/V-S2/g3/15",
+        "m5-h-s1-host/V-S2/g3/16",
+        "m5-h-s1-host/V-S2/g3/17",
+        "m5-h-s1-host/V-S2/g3/18",
+        "m5-h-s1-host/V-S2/g3/19",
+        "m5-h-s1-host/V-S2/g3/20",
+        "m5-h-s1-host/V-S2/g3/21",
+        "m5-h-s1-host/V-S2/g3/22",
+        "m5-h-s1-host/V-S2/g3/23",
+        "m5-h-s1-host/V-S2/g3/24",
+        "m5-h-s1-host/V-S2/g3/25",
+        "m5-h-s1-host/V-S2/g3/26",
+        "m5-h-s1-host/V-S2/g3/27",
+        "m5-h-s1-host/V-S2/g3/28",
+        "m5-h-s1-host/V-S2/g3/29",
+        "m5-h-s1-host/V-S2/g3/30",
+        "m5-h-s1-host/V-S2/g3/31",
+        "m5-h-s1-host/V-S2/g3/32",
+        "m5-h-s1-host/V-S2/g3/33",
+        "m5-h-s1-host/V-S2/g3/34",
+        "m5-h-s1-host/V-S2/g3/35",
+        "m5-h-s1-host/V-S2/g3/36",
+        "m5-h-s1-host/V-S2/g3/37",
+        "m5-h-s1-host/V-S2/g3/38",
+        "m5-h-s1-host/V-S2/g3/39",
+        "m5-h-s1-host/V-S2/g3/40",
+        "m5-h-s1-host/V-S2/g3/41",
+        "m5-h-s1-host/V-S2/g3/42",
+        "m5-h-s1-host/V-S2/g3/43",
+        "m5-h-s1-host/V-S2/g3/44",
+        "m5-h-s1-host/V-S2/g3/45",
+        "m5-h-s1-host/V-S2/g3/46",
+        "m5-h-s1-host/V-S2/g3/47",
+        "m5-h-s1-host/V-S2/g3/48",
+        "m5-h-s1-host/V-S2/g3/49",
+        "m5-h-s1-host/V-S2/netguard"
+      ],
+      "ms": 341013
+    },
+    "V-S3": {
+      "id": "V-S3",
+      "statement": "validated ⇒ mapping keys = DATA keys; every mutation caught with its code; batches partition the slot keys; every boundary forced (R-S12); budget 50,000 ⇒ E-PROMPT-BUDGET. G1 × budgets {69,000, 200,000} × proposals with 0–3 dropped/duplicated/renamed keys, n ≥ 200 triples; budget 50,000 on every schema.",
+      "n": 50,
+      "pass": 50,
+      "fail": 0,
+      "clauses": {
+        "budget 50,000 ⇒ E-PROMPT-BUDGET (exit 1, nothing written)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "the batches' DATA keys partition the skeleton's slot keys": {
+          "pass": 100,
+          "fail": 0
+        },
+        "R-S12: every batch is whole groups (starts with a type slot)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "every batch boundary is forced (greedy fill, R-S12)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "(v1.0) every batch holds at most maxLines lines unless it is one group with W-PROMPT-LINES (R-S12)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "(v1.0) the PromptSet's lines equal the DATA line counts, and its maxLines the limit (R-S12)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "R-S12: W-PROMPT-OVERSIZE and (v1.0) W-PROMPT-LINES exactly for oversize groups, in group order (extra)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "every mutation is caught with its code": {
+          "pass": 100,
+          "fail": 0
+        },
+        "no error beyond the mutations (extra: the base proposal is correct)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "validated ⇒ mapping keys = the DATA keys exactly": {
+          "pass": 32,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [
+        "n counts schemas; each schema yields 2 triples (budgets 69,000 and 200,000) plus the 50,000 run: 100 triples."
+      ],
+      "extra": {
+        "triples": 100,
+        "mutations": {
+          "drop": 42,
+          "dup": 46,
+          "rename": 44,
+          "zero": 32
+        },
+        "maxLines": {
+          "8": 28,
+          "39": 31,
+          "120": 17,
+          "default": 24
+        },
+        "schemas": 50,
+        "g3Contracts": 25,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S3/0",
+        "m5-h-s1-host/V-S3/1",
+        "m5-h-s1-host/V-S3/2",
+        "m5-h-s1-host/V-S3/3",
+        "m5-h-s1-host/V-S3/4",
+        "m5-h-s1-host/V-S3/5",
+        "m5-h-s1-host/V-S3/6",
+        "m5-h-s1-host/V-S3/7",
+        "m5-h-s1-host/V-S3/8",
+        "m5-h-s1-host/V-S3/9",
+        "m5-h-s1-host/V-S3/10",
+        "m5-h-s1-host/V-S3/11",
+        "m5-h-s1-host/V-S3/12",
+        "m5-h-s1-host/V-S3/13",
+        "m5-h-s1-host/V-S3/14",
+        "m5-h-s1-host/V-S3/15",
+        "m5-h-s1-host/V-S3/16",
+        "m5-h-s1-host/V-S3/17",
+        "m5-h-s1-host/V-S3/18",
+        "m5-h-s1-host/V-S3/19",
+        "m5-h-s1-host/V-S3/20",
+        "m5-h-s1-host/V-S3/21",
+        "m5-h-s1-host/V-S3/22",
+        "m5-h-s1-host/V-S3/23",
+        "m5-h-s1-host/V-S3/24",
+        "m5-h-s1-host/V-S3/g3/0",
+        "m5-h-s1-host/V-S3/g3/1",
+        "m5-h-s1-host/V-S3/g3/2",
+        "m5-h-s1-host/V-S3/g3/3",
+        "m5-h-s1-host/V-S3/g3/4",
+        "m5-h-s1-host/V-S3/g3/5",
+        "m5-h-s1-host/V-S3/g3/6",
+        "m5-h-s1-host/V-S3/g3/7",
+        "m5-h-s1-host/V-S3/g3/8",
+        "m5-h-s1-host/V-S3/g3/9",
+        "m5-h-s1-host/V-S3/g3/10",
+        "m5-h-s1-host/V-S3/g3/11",
+        "m5-h-s1-host/V-S3/g3/12",
+        "m5-h-s1-host/V-S3/g3/13",
+        "m5-h-s1-host/V-S3/g3/14",
+        "m5-h-s1-host/V-S3/g3/15",
+        "m5-h-s1-host/V-S3/g3/16",
+        "m5-h-s1-host/V-S3/g3/17",
+        "m5-h-s1-host/V-S3/g3/18",
+        "m5-h-s1-host/V-S3/g3/19",
+        "m5-h-s1-host/V-S3/g3/20",
+        "m5-h-s1-host/V-S3/g3/21",
+        "m5-h-s1-host/V-S3/g3/22",
+        "m5-h-s1-host/V-S3/g3/23",
+        "m5-h-s1-host/V-S3/g3/24",
+        "m5-h-s1-host/V-S3/netguard"
+      ],
+      "ms": 181485
+    },
+    "V-S4": {
+      "id": "V-S4",
+      "statement": "(i) DATA lines parse as JSON; source strings only as JSON-escaped values inside DATA; (ii) exactly one END DATA line, no CR/U+2028/U+2029; (iii) description-only pairs in one batch differ only inside DATA and in the 2 skeleton-hash occurrences. Every prompt and repair prompt, G1 with K1, n ≥ 200.",
+      "n": 100,
+      "pass": 100,
+      "fail": 0,
+      "clauses": {
+        "(ii) exactly one LF-delimited line equals -----END DATA-----": {
+          "pass": 455,
+          "fail": 0
+        },
+        "(ii) no CR, U+2028 or U+2029 in the prompt": {
+          "pass": 455,
+          "fail": 0
+        },
+        "(i) every DATA line parses as JSON (R-S11 field set, verbatim JSON-escaped source text)": {
+          "pass": 455,
+          "fail": 0
+        },
+        "(i) source strings occur only inside DATA (outside-DATA text independent of descriptions)": {
+          "pass": 455,
+          "fail": 0
+        },
+        "repair: same DATA lines as the checked prompt (R-S22, extra)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "repair: every ERRORS line parses as JSON (copied text JSON-escaped)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "repair: the ERRORS lines are exactly the report's errors, in report order, JSON-encoded (R-S22)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "(v1.0) without --previous the previous: line reads none and KNOWN THINGS holds no line": {
+          "pass": 142,
+          "fail": 0
+        },
+        "(v1.0) the previous: line names the sha256 of --previous (R-S11, R-S41)": {
+          "pass": 142,
+          "fail": 0
+        },
+        "(v1.0) every KNOWN line parses as JSON and holds exactly key, class and label (R-S41)": {
+          "pass": 142,
+          "fail": 0
+        },
+        "(v1.0) the KNOWN lines are the previous SDD's things in key order (R-S41, extra)": {
+          "pass": 142,
+          "fail": 0
+        },
+        "(v1.0) exactly one line equals -----END KNOWN THINGS-----": {
+          "pass": 142,
+          "fail": 0
+        },
+        "(v1.0) a known thing's label occurs only JSON-escaped inside its KNOWN line (R-S11, R-S41)": {
+          "pass": 142,
+          "fail": 0
+        },
+        "(v1.0) a repair prompt's KNOWN lines equal its checked prompt's, and its previous: line too (R-S41, W-CS5-Δ2)": {
+          "pass": 100,
+          "fail": 0
+        },
+        "(iii) description-only pair: prompts differ only inside DATA and in the 2 skeleton-hash occurrences": {
+          "pass": 71,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [],
+      "extra": {
+        "promptsChecked": 142,
+        "repairPromptsChecked": 100,
+        "descriptionPairs": 71,
+        "g3Contracts": 50,
+        "known": {
+          "sdds": 100,
+          "prompts": 142,
+          "knownLines": 3940,
+          "repairs": 100,
+          "k1Labels": 1710
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S4/0",
+        "m5-h-s1-host/V-S4/1",
+        "m5-h-s1-host/V-S4/2",
+        "m5-h-s1-host/V-S4/3",
+        "m5-h-s1-host/V-S4/4",
+        "m5-h-s1-host/V-S4/5",
+        "m5-h-s1-host/V-S4/6",
+        "m5-h-s1-host/V-S4/7",
+        "m5-h-s1-host/V-S4/8",
+        "m5-h-s1-host/V-S4/9",
+        "m5-h-s1-host/V-S4/10",
+        "m5-h-s1-host/V-S4/11",
+        "m5-h-s1-host/V-S4/12",
+        "m5-h-s1-host/V-S4/13",
+        "m5-h-s1-host/V-S4/14",
+        "m5-h-s1-host/V-S4/15",
+        "m5-h-s1-host/V-S4/16",
+        "m5-h-s1-host/V-S4/17",
+        "m5-h-s1-host/V-S4/18",
+        "m5-h-s1-host/V-S4/19",
+        "m5-h-s1-host/V-S4/20",
+        "m5-h-s1-host/V-S4/21",
+        "m5-h-s1-host/V-S4/22",
+        "m5-h-s1-host/V-S4/23",
+        "m5-h-s1-host/V-S4/24",
+        "m5-h-s1-host/V-S4/25",
+        "m5-h-s1-host/V-S4/26",
+        "m5-h-s1-host/V-S4/27",
+        "m5-h-s1-host/V-S4/28",
+        "m5-h-s1-host/V-S4/29",
+        "m5-h-s1-host/V-S4/30",
+        "m5-h-s1-host/V-S4/31",
+        "m5-h-s1-host/V-S4/32",
+        "m5-h-s1-host/V-S4/33",
+        "m5-h-s1-host/V-S4/34",
+        "m5-h-s1-host/V-S4/35",
+        "m5-h-s1-host/V-S4/36",
+        "m5-h-s1-host/V-S4/37",
+        "m5-h-s1-host/V-S4/38",
+        "m5-h-s1-host/V-S4/39",
+        "m5-h-s1-host/V-S4/40",
+        "m5-h-s1-host/V-S4/41",
+        "m5-h-s1-host/V-S4/42",
+        "m5-h-s1-host/V-S4/43",
+        "m5-h-s1-host/V-S4/44",
+        "m5-h-s1-host/V-S4/45",
+        "m5-h-s1-host/V-S4/46",
+        "m5-h-s1-host/V-S4/47",
+        "m5-h-s1-host/V-S4/48",
+        "m5-h-s1-host/V-S4/49",
+        "m5-h-s1-host/V-S4/g3/0",
+        "m5-h-s1-host/V-S4/g3/1",
+        "m5-h-s1-host/V-S4/g3/2",
+        "m5-h-s1-host/V-S4/g3/3",
+        "m5-h-s1-host/V-S4/g3/4",
+        "m5-h-s1-host/V-S4/g3/5",
+        "m5-h-s1-host/V-S4/g3/6",
+        "m5-h-s1-host/V-S4/g3/7",
+        "m5-h-s1-host/V-S4/g3/8",
+        "m5-h-s1-host/V-S4/g3/9",
+        "m5-h-s1-host/V-S4/g3/10",
+        "m5-h-s1-host/V-S4/g3/11",
+        "m5-h-s1-host/V-S4/g3/12",
+        "m5-h-s1-host/V-S4/g3/13",
+        "m5-h-s1-host/V-S4/g3/14",
+        "m5-h-s1-host/V-S4/g3/15",
+        "m5-h-s1-host/V-S4/g3/16",
+        "m5-h-s1-host/V-S4/g3/17",
+        "m5-h-s1-host/V-S4/g3/18",
+        "m5-h-s1-host/V-S4/g3/19",
+        "m5-h-s1-host/V-S4/g3/20",
+        "m5-h-s1-host/V-S4/g3/21",
+        "m5-h-s1-host/V-S4/g3/22",
+        "m5-h-s1-host/V-S4/g3/23",
+        "m5-h-s1-host/V-S4/g3/24",
+        "m5-h-s1-host/V-S4/g3/25",
+        "m5-h-s1-host/V-S4/g3/26",
+        "m5-h-s1-host/V-S4/g3/27",
+        "m5-h-s1-host/V-S4/g3/28",
+        "m5-h-s1-host/V-S4/g3/29",
+        "m5-h-s1-host/V-S4/g3/30",
+        "m5-h-s1-host/V-S4/g3/31",
+        "m5-h-s1-host/V-S4/g3/32",
+        "m5-h-s1-host/V-S4/g3/33",
+        "m5-h-s1-host/V-S4/g3/34",
+        "m5-h-s1-host/V-S4/g3/35",
+        "m5-h-s1-host/V-S4/g3/36",
+        "m5-h-s1-host/V-S4/g3/37",
+        "m5-h-s1-host/V-S4/g3/38",
+        "m5-h-s1-host/V-S4/g3/39",
+        "m5-h-s1-host/V-S4/g3/40",
+        "m5-h-s1-host/V-S4/g3/41",
+        "m5-h-s1-host/V-S4/g3/42",
+        "m5-h-s1-host/V-S4/g3/43",
+        "m5-h-s1-host/V-S4/g3/44",
+        "m5-h-s1-host/V-S4/g3/45",
+        "m5-h-s1-host/V-S4/g3/46",
+        "m5-h-s1-host/V-S4/g3/47",
+        "m5-h-s1-host/V-S4/g3/48",
+        "m5-h-s1-host/V-S4/g3/49",
+        "m5-h-s1-host/V-S4/netguard"
+      ],
+      "ms": 1918688
+    },
+    "V-S5": {
+      "id": "V-S5",
+      "statement": "Accepted set changes only at C-S6, only for decided keys or keys moved by R-S17; carried mappings byte-identical; C-S3/C-S4/C-S5 never change it. Same runs: no CLI-composed message contains an R-S14 word; existing --out/--out-dir ⇒ exit 2 E-OUT-EXISTS, unchanged; foreign @context ⇒ exit 1 E-CTX-EXTERNAL, no network attempt; (v0.8) the historical context sdd-v1 ⇒ exit 2 E-USAGE with the R-S16 detail, never E-CTX-EXTERNAL; (v0.8.1) every SDD C-S6 writes passes R-S35, and every E-ACC-RANGE refusal names a key that fails it. n ≥ 100 sequences, length ≤ 30.",
+      "n": 83,
+      "pass": 83,
+      "fail": 0,
+      "clauses": {
+        "harness: prompt succeeds": {
+          "pass": 220,
+          "fail": 0
+        },
+        "R-S14: no message the CLI composes contains correct/approved/accepted/verified": {
+          "pass": 1612,
+          "fail": 0
+        },
+        "harness: correct proposal validates": {
+          "pass": 335,
+          "fail": 0
+        },
+        "the accepted set changes only at C-S6 steps": {
+          "pass": 780,
+          "fail": 0
+        },
+        "harness: mutated proposal is rejected": {
+          "pass": 98,
+          "fail": 0
+        },
+        "R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt": {
+          "pass": 25,
+          "fail": 0
+        },
+        "(v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD": {
+          "pass": 140,
+          "fail": 0
+        },
+        "(v1.0) no thing classed as information content is written without a confirmation (R-S38)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "accepted set changes only for decided keys or keys moved by R-S17; carried mappings byte-identical": {
+          "pass": 140,
+          "fail": 0
+        },
+        "C-S3/C-S4/C-S5/C-S7 never change an SDD (files unchanged)": {
+          "pass": 1190,
+          "fail": 0
+        },
+        "R-S23: existing --out/--out-dir ⇒ exit 2, E-OUT-EXISTS, target unchanged": {
+          "pass": 38,
+          "fail": 0
+        },
+        "harness: repair succeeds on a rejected report": {
+          "pass": 63,
+          "fail": 0
+        },
+        "refused accept: exit 1, its code, no SDD written (state unchanged)": {
+          "pass": 32,
+          "fail": 0
+        },
+        "R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted)": {
+          "pass": 16,
+          "fail": 0
+        },
+        "(v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42)": {
+          "pass": 14,
+          "fail": 0
+        },
+        "(v1.0) the refusal names the first failing key in key order (R-S18)": {
+          "pass": 11,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE refusal message names the side and the type or thing R-S35 gives": {
+          "pass": 4,
+          "fail": 0
+        },
+        "a refused accept writes nothing (R-S23)": {
+          "pass": 16,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry: the message is the detail of R-S39 for the first faulty entry": {
+          "pass": 3,
+          "fail": 0
+        },
+        "R-S16 (v1.0): a bundled context not of the input's kind (sdd-v1, sdd-v2 for an SDD, sdd-v3 for another artifact) ⇒ exit 2, E-USAGE with the detail R-S16 gives (an SDD of sddVersion 4: never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt": {
+          "pass": 14,
+          "fail": 0
+        },
+        "R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags; v1.0: R8): the plan equals the judge's": {
+          "pass": 24,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "(v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41)": {
+          "pass": 691,
+          "fail": 0
+        },
+        "(v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41)": {
+          "pass": 220,
+          "fail": 0
+        },
+        "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)": {
+          "pass": 138,
+          "fail": 0
+        },
+        "(v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38)": {
+          "pass": 138,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives": {
+          "pass": 11,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 15,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry": {
+          "pass": 4,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [
+        "SDD `open` is not asserted to be complete (spec does not say whether never-decided slots are listed); only rejected / changed / term-list-superseded keys are required to be in it."
+      ],
+      "notes": [
+        "Length counts harness operations (each 1–3 CLI calls); the initial parse+skeleton are setup. A sequence that reaches its last ops without an accept is steered to one, so every sequence yields ≥ 1 SDD for V-S6.",
+        "R-S14 scan: every `message` member in stderr JSON and in every JSON artifact written by the call, with the strings it copies (its other string members and the term label of `value`) removed first.",
+        "Containment item hash for R-S17 is taken as the sha256 of the FL-CONTAINMENT flag (witness full/sdd.jsonld shows this; R-S1 defines item hashes only for objectTypes/attributes entries).",
+        "v0.8.1 (R-S35): R-S35 is the judge’s own (tools/lib/nsc-spec.mjs rs35Failures: R-S8 over the bundled term list, against the referent classes of the SDD as written or as it would be written: accepted keys from their highest-round covering report, carried mappings of the previous SDD not decided in the act). Refusals are drawn two ways: replies from a second valid assignment (check-alt) mixed with the first across batches, rounds and previous SDDs; and the reconsider operation, which decides a type again over the previous SDD with a referent class a carried relation does not admit, covering the type alone or with its relations (prop-009 §1.2 case B). As amended at 19f2ec5, a relation with either side unmapped is not checked at all, so a refusal on such a relation fails the clauses; the counts of such relations are in extra.rs35 (actsFailingOnlyPerSide, refusedPerSideOnly, writtenPerSideFailing), with which order (skeleton or JavaScript string) the named key is first in. Spec v0.8.1 as amended at 37bbdfd fixes the order: code-unit order of the keys (the order of `open`), which is JavaScript string order; that is checked as a clause.",
+        "v1.0: the G4 sequences of V-S9 also judge V-S5's v1.0 clauses (the known binding, confirmations, malformed entries, range messages); they add their cases here."
+      ],
+      "extra": {
+        "foreignByCommand": {
+          "skeleton": 7,
+          "prompt": 8,
+          "accept": 2,
+          "repair": 3,
+          "check": 3,
+          "rerun": 2
+        },
+        "model": {
+          "acts": 156,
+          "refusals": {
+            "E-ACC-RANGE": 4,
+            "E-USAGE": 3,
+            "E-ACC-UNCONFIRMED": 2,
+            "E-ACC-ABOUT": 7
+          },
+          "ambiguous": 2,
+          "written": 140
+        },
+        "outExistsByCommand": {
+          "repair": 3,
+          "prompt": 7,
+          "check": 10,
+          "rerun": 4,
+          "parse": 6,
+          "skeleton": 5,
+          "accept": 3
+        },
+        "reconsiderRejectedByCheck": 8,
+        "sequenceLengths": [
+          18,
+          23,
+          24,
+          25,
+          15,
+          18,
+          27,
+          19,
+          29,
+          24,
+          15,
+          27,
+          30,
+          20,
+          25,
+          20,
+          22,
+          27,
+          20,
+          31,
+          29,
+          25,
+          20,
+          20,
+          29,
+          25,
+          34,
+          21,
+          19,
+          25,
+          22,
+          27,
+          19,
+          29,
+          20,
+          32,
+          29,
+          29,
+          22,
+          22,
+          26,
+          32,
+          20,
+          22,
+          26,
+          25,
+          31,
+          25,
+          33,
+          31
+        ],
+        "reconsiderNoCandidate": 23,
+        "historicalByCommand": {
+          "repair sdd-v1.jsonld": 1,
+          "accept sdd-v1.jsonld": 1,
+          "repair sdd-v3.jsonld": 1,
+          "prompt sdd-v1.jsonld": 1,
+          "rerun sdd-v1.jsonld": 1,
+          "check sdd-v3.jsonld": 3,
+          "rerun sdd-v2.jsonld": 1,
+          "skeleton sdd-v3.jsonld": 1,
+          "check sdd-v1.jsonld": 2,
+          "prompt sdd-v3.jsonld": 1,
+          "skeleton sdd-v1.jsonld": 1
+        },
+        "ambiguousReasons": {
+          "both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)": 2
+        },
+        "historicalPrevious": 2,
+        "nscRerunEdits": {
+          "reorder": 4,
+          "non-projected artifactSha": 1,
+          "attribute sourceType": 1,
+          "entity name": 1,
+          "attribute owner": 2,
+          "attribute removed": 3,
+          "display ent:e3": 1,
+          "contractId": 3,
+          "attribute absence": 1,
+          "non-projected discoveryStatus": 1,
+          "identity ent:#": 1,
+          "non-projected generatedAt": 1,
+          "attribute sourceId": 1,
+          "entity description": 1,
+          "attribute name": 1,
+          "identity ent:e3": 1
+        },
+        "stratifiedAccepts": 22,
+        "closingReruns": 14,
+        "nscRerunEditsRefused": 21,
+        "opCount": {
+          "accept-refused": 45,
+          "reconsider": 49,
+          "prompt": 91,
+          "check-valid": 193,
+          "check-invalid": 75,
+          "rerun": 67,
+          "check-alt": 53,
+          "foreign-context": 39,
+          "accept": 160,
+          "repair": 88,
+          "out-exists": 38,
+          "check-hostile": 52
+        },
+        "messagesScanned": 1612,
+        "sdds": 140,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S5/0",
+        "m5-h-s1-host/V-S5/1",
+        "m5-h-s1-host/V-S5/2",
+        "m5-h-s1-host/V-S5/3",
+        "m5-h-s1-host/V-S5/4",
+        "m5-h-s1-host/V-S5/5",
+        "m5-h-s1-host/V-S5/6",
+        "m5-h-s1-host/V-S5/7",
+        "m5-h-s1-host/V-S5/8",
+        "m5-h-s1-host/V-S5/9",
+        "m5-h-s1-host/V-S5/10",
+        "m5-h-s1-host/V-S5/11",
+        "m5-h-s1-host/V-S5/12",
+        "m5-h-s1-host/V-S5/13",
+        "m5-h-s1-host/V-S5/14",
+        "m5-h-s1-host/V-S5/15",
+        "m5-h-s1-host/V-S5/16",
+        "m5-h-s1-host/V-S5/17",
+        "m5-h-s1-host/V-S5/18",
+        "m5-h-s1-host/V-S5/19",
+        "m5-h-s1-host/V-S5/20",
+        "m5-h-s1-host/V-S5/21",
+        "m5-h-s1-host/V-S5/22",
+        "m5-h-s1-host/V-S5/23",
+        "m5-h-s1-host/V-S5/24",
+        "m5-h-s1-host/V-S5/g3/0",
+        "m5-h-s1-host/V-S5/g3/1",
+        "m5-h-s1-host/V-S5/g3/2",
+        "m5-h-s1-host/V-S5/g3/3",
+        "m5-h-s1-host/V-S5/g3/4",
+        "m5-h-s1-host/V-S5/g3/5",
+        "m5-h-s1-host/V-S5/g3/6",
+        "m5-h-s1-host/V-S5/g3/7",
+        "m5-h-s1-host/V-S5/g3/8",
+        "m5-h-s1-host/V-S5/g3/9",
+        "m5-h-s1-host/V-S5/g3/10",
+        "m5-h-s1-host/V-S5/g3/11",
+        "m5-h-s1-host/V-S5/g3/12",
+        "m5-h-s1-host/V-S5/g3/13",
+        "m5-h-s1-host/V-S5/g3/14",
+        "m5-h-s1-host/V-S5/g3/15",
+        "m5-h-s1-host/V-S5/g3/16",
+        "m5-h-s1-host/V-S5/g3/17",
+        "m5-h-s1-host/V-S5/g3/18",
+        "m5-h-s1-host/V-S5/g3/19",
+        "m5-h-s1-host/V-S5/g3/20",
+        "m5-h-s1-host/V-S5/g3/21",
+        "m5-h-s1-host/V-S5/g3/22",
+        "m5-h-s1-host/V-S5/g3/23",
+        "m5-h-s1-host/V-S5/g3/24",
+        "m5-h-s1-host/V-S5/netguard",
+        "m5-h-s1-host/V-S9/0",
+        "m5-h-s1-host/V-S9/1",
+        "m5-h-s1-host/V-S9/2",
+        "m5-h-s1-host/V-S9/3",
+        "m5-h-s1-host/V-S9/4",
+        "m5-h-s1-host/V-S9/5",
+        "m5-h-s1-host/V-S9/6",
+        "m5-h-s1-host/V-S9/7",
+        "m5-h-s1-host/V-S9/8",
+        "m5-h-s1-host/V-S9/9",
+        "m5-h-s1-host/V-S9/10",
+        "m5-h-s1-host/V-S9/11",
+        "m5-h-s1-host/V-S9/12",
+        "m5-h-s1-host/V-S9/13",
+        "m5-h-s1-host/V-S9/14",
+        "m5-h-s1-host/V-S9/15",
+        "m5-h-s1-host/V-S9/16",
+        "m5-h-s1-host/V-S9/17",
+        "m5-h-s1-host/V-S9/18",
+        "m5-h-s1-host/V-S9/19",
+        "m5-h-s1-host/V-S9/20",
+        "m5-h-s1-host/V-S9/21",
+        "m5-h-s1-host/V-S9/22",
+        "m5-h-s1-host/V-S9/23",
+        "m5-h-s1-host/V-S9/24",
+        "m5-h-s1-host/V-S9/g3/0",
+        "m5-h-s1-host/V-S9/g3/1",
+        "m5-h-s1-host/V-S9/g3/2",
+        "m5-h-s1-host/V-S9/g3/3",
+        "m5-h-s1-host/V-S9/g3/4",
+        "m5-h-s1-host/V-S9/g3/5",
+        "m5-h-s1-host/V-S9/g3/6",
+        "m5-h-s1-host/V-S9/g3/7"
+      ],
+      "ms": 447193
+    },
+    "V-S6": {
+      "id": "V-S6",
+      "statement": "Every CURIE in the recorded term list, permitted, of its field kind; recordClass and every non-null iceClass ICE-descended; every attribute mapping has an iceClass member and no valueProperty (v0.5); sddVersion 3 and absenceKinds with empty_array (v0.8); nullEquivalents sorted; no ISO-8601 date/time except acceptance.at and copied text. Every SDD of V-S5 (≥ 100).",
+      "n": 140,
+      "pass": 140,
+      "fail": 0,
+      "clauses": {
+        "SDD records the bundled term list": {
+          "pass": 140,
+          "fail": 0
+        },
+        "every CURIE is in the term list, permitted, and of its field kind": {
+          "pass": 140,
+          "fail": 0
+        },
+        "every recordClass and every non-null iceClass is ICE-descended": {
+          "pass": 140,
+          "fail": 0
+        },
+        "every attribute mapping has an iceClass member and no valueProperty (R-S5, R-S9, v0.5)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "sddVersion is 4 (R-S24, v1.0)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "absenceKinds present (R-S15, v0.8: with empty_array)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "context sdd-v3.jsonld as @context and environment.contextIri (R-S16, R-S24, v1.0)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "(v1.0) every thing class is a permitted class (R-S7, R-S36)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "(v1.0) every attribute relation is null or a permitted object property other than sdd:NoRelation (R-S42)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "(v1.0) every confirmation is null exactly when the class of its thing is not information content (R-S38)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "every attribute mapping carries nullEquivalents, sorted (R-S15)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "no ISO-8601 date/time value except acceptance.at and copied text (R-S9)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "NSC: every attribute mapping's datatype is R-S28's value for its valueKind (v0.8)": {
+          "pass": 77,
+          "fail": 0
+        },
+        "NSC: entities present, sorted by key, last member (R-S24, R-S33, v0.8)": {
+          "pass": 77,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [
+        "Copied text exempt from the date scan: members at, by, rationale, name, key, owner, target, child, container, externalId, selector (source names/keys, the acceptor name and the LLM rationale).",
+        "datatype values (xsd:*) are not term-list CURIEs and are not checked against it; since v0.5 no artifact carries valueProperty, and its absence is checked.",
+        "v0.8: for SDDs from NSC input (G3 sequences of V-S5) the date scan also exempts attribute, components, contractId, sourceId and system (keys and text copied from the contract)."
+      ],
+      "extra": {
+        "nscSdds": 77
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S5/2:013-sdd.jsonld",
+        "m5-h-s1-host/V-S5/0:016-sdd.jsonld",
+        "m5-h-s1-host/V-S5/0:018-sdd.jsonld",
+        "m5-h-s1-host/V-S5/3:031-sdd.jsonld",
+        "m5-h-s1-host/V-S5/0:030-sdd.jsonld",
+        "m5-h-s1-host/V-S5/3:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/0:036-sdd.jsonld",
+        "m5-h-s1-host/V-S5/1:030-sdd.jsonld",
+        "m5-h-s1-host/V-S5/0:040-sdd.jsonld",
+        "m5-h-s1-host/V-S5/3:043-sdd.jsonld",
+        "m5-h-s1-host/V-S5/3:045-sdd.jsonld",
+        "m5-h-s1-host/V-S5/4:010-sdd.jsonld",
+        "m5-h-s1-host/V-S5/4:012-sdd.jsonld",
+        "m5-h-s1-host/V-S5/5:012-sdd.jsonld",
+        "m5-h-s1-host/V-S5/8:008-sdd.jsonld",
+        "m5-h-s1-host/V-S5/6:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/5:040-sdd.jsonld",
+        "m5-h-s1-host/V-S5/7:036-sdd.jsonld",
+        "m5-h-s1-host/V-S5/5:044-sdd.jsonld",
+        "m5-h-s1-host/V-S5/5:046-sdd.jsonld",
+        "m5-h-s1-host/V-S5/9:010-sdd.jsonld",
+        "m5-h-s1-host/V-S5/8:030-sdd.jsonld",
+        "m5-h-s1-host/V-S5/10:013-sdd.jsonld",
+        "m5-h-s1-host/V-S5/9:032-sdd.jsonld",
+        "m5-h-s1-host/V-S5/9:034-sdd.jsonld",
+        "m5-h-s1-host/V-S5/11:014-sdd.jsonld",
+        "m5-h-s1-host/V-S5/10:020-sdd.jsonld",
+        "m5-h-s1-host/V-S5/12:015-sdd.jsonld",
+        "m5-h-s1-host/V-S5/10:024-sdd.jsonld",
+        "m5-h-s1-host/V-S5/11:019-sdd.jsonld",
+        "m5-h-s1-host/V-S5/12:023-sdd.jsonld",
+        "m5-h-s1-host/V-S5/12:025-sdd.jsonld",
+        "m5-h-s1-host/V-S5/14:008-sdd.jsonld",
+        "m5-h-s1-host/V-S5/10:050-sdd.jsonld",
+        "m5-h-s1-host/V-S5/13:028-sdd.jsonld",
+        "m5-h-s1-host/V-S5/14:016-sdd.jsonld",
+        "m5-h-s1-host/V-S5/13:032-sdd.jsonld",
+        "m5-h-s1-host/V-S5/13:036-sdd.jsonld",
+        "m5-h-s1-host/V-S5/14:024-sdd.jsonld",
+        "m5-h-s1-host/V-S5/15:015-sdd.jsonld",
+        "m5-h-s1-host/V-S5/14:030-sdd.jsonld",
+        "m5-h-s1-host/V-S5/16:012-sdd.jsonld",
+        "m5-h-s1-host/V-S5/15:031-sdd.jsonld",
+        "m5-h-s1-host/V-S5/15:034-sdd.jsonld",
+        "m5-h-s1-host/V-S5/17:023-sdd.jsonld",
+        "m5-h-s1-host/V-S5/18:013-sdd.jsonld",
+        "m5-h-s1-host/V-S5/18:015-sdd.jsonld",
+        "m5-h-s1-host/V-S5/18:025-sdd.jsonld",
+        "m5-h-s1-host/V-S5/20:016-sdd.jsonld",
+        "m5-h-s1-host/V-S5/19:028-sdd.jsonld",
+        "m5-h-s1-host/V-S5/20:028-sdd.jsonld",
+        "m5-h-s1-host/V-S5/21:016-sdd.jsonld",
+        "m5-h-s1-host/V-S5/18:047-sdd.jsonld",
+        "m5-h-s1-host/V-S5/18:049-sdd.jsonld",
+        "m5-h-s1-host/V-S5/20:044-sdd.jsonld",
+        "m5-h-s1-host/V-S5/20:061-sdd.jsonld",
+        "m5-h-s1-host/V-S5/23:007-sdd.jsonld",
+        "m5-h-s1-host/V-S5/22:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/22:035-sdd.jsonld",
+        "m5-h-s1-host/V-S5/23:022-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/0:023-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/0:027-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/1:026-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/0:038-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/1:029-sdd.jsonld",
+        "m5-h-s1-host/V-S5/24:047-sdd.jsonld",
+        "m5-h-s1-host/V-S5/24:049-sdd.jsonld",
+        "m5-h-s1-host/V-S5/23:053-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/1:037-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/2:011-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/1:049-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/3:014-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/2:022-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/4:018-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/3:026-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/2:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/3:034-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/5:009-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/5:013-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/4:040-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/5:027-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/6:023-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/5:035-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/7:032-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/7:034-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/6:034-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/8:023-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/7:037-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/8:036-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/9:013-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/9:024-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/10:022-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/12:016-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/12:018-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/10:039-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/12:028-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/13:007-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/9:050-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/11:043-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/12:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/13:015-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/11:054-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/13:023-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/15:029-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/16:021-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/15:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/17:019-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/14:043-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/14:045-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/15:049-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/16:043-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/14:055-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/17:035-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/19:008-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/21:007-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/18:014-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/20:018-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/18:026-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/18:035-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/18:037-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/20:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/20:035-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/19:044-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/19:048-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/21:049-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/19:059-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/22:014-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:015-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/23:027-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/22:031-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/23:039-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:026-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:028-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/22:040-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:033-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:035-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/23:048-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:044-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/22:054-sdd.jsonld",
+        "m5-h-s1-host/V-S5/g3/24:058-sdd.jsonld"
+      ],
+      "ms": 81
+    },
+    "V-S7": {
+      "id": "V-S7",
+      "statement": "G3, n ≥ 200, each contract also (a) re-serialized with members reordered at every level, (b) changed only in evidence, provenance.generatedAt, an artifact's name or sha256, or discoveryStatus, (c) changed in exactly one projected member of one element (owner included), (d) with members of its nsc-gen extension replaced by values of other JSON types (digest recomputed), (e) with its multiline list replaced by a random list of entries with and without attribute, read and ignored ones, repeated pairs, pairs whose slot entries without attribute also reach, and counts whose sum for one slot passes 9007199254740991 (R-S30 amended 2026-12-09, its range 2026-12-10; digest recomputed). (a), (b), (d), (e) change no item hash and C-S7 against an SDD of the original marks every key unchanged; (e)'s FL-MULTILINE and FL-EXTENSION-IGNORED flags are those R-S30 gives; (c) changes exactly that element's item hash (R-S31); every (d) contract is admitted and C-S1, C-S2, C-S3 exit 0, every replaced member listed in FL-EXTENSION-IGNORED (R-S30).",
+      "n": 50,
+      "pass": 50,
+      "fail": 0,
+      "clauses": {
+        "the original's item hashes equal R-S31 recomputed by the judge (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "harness: every (a) contract is admitted": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(a) no item hash changes (R-S31)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(a) C-S7 against an SDD of the original marks every key unchanged": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(a) the plan equals the judge's R-S17 plan (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "harness: every (b) contract is admitted": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(b) no item hash changes (R-S31)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(b) C-S7 against an SDD of the original marks every key unchanged": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(b) the plan equals the judge's R-S17 plan (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(c) one projected member changed: exactly that element's item hash changes (R-S31)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(c) the plan equals the judge's R-S17 plan (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "harness: every (d) contract is admitted": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) no item hash changes (R-S31)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) C-S7 against an SDD of the original marks every key unchanged": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) the plan equals the judge's R-S17 plan (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) every (d) contract is admitted (R-S25)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) every replaced member listed in FL-EXTENSION-IGNORED (R-S30)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) the extension flags equal the judge's R-S30 reading (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) C-S2 exits 0": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(d) C-S3 exits 0": {
+          "pass": 50,
+          "fail": 0
+        },
+        "harness: every (e) contract is admitted": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(e) no item hash changes (R-S31)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(e) C-S7 against an SDD of the original marks every key unchanged": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(e) the plan equals the judge's R-S17 plan (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(e) every (e) contract is admitted (R-S25)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(e) every count is written exactly, at most 9007199254740991 (R-S30, the sum's range)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "(e) FL-MULTILINE and FL-EXTENSION-IGNORED are those R-S30 gives (the judge's reading)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "harness: the judge's model's sums equal G3's BigInt sums (the sum's range)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [
+        "Corpus: the G3 contracts `<run-tag>/G3/<i>` (shared with V-S8). (b) picks one of generatedAt, evidence (added or replaced on one attribute), an artifact's name or sha256, a discoveryStatus (entity, attribute or collection). (c) picks an element and one of its projected members (entity: name, description, a collection's locator expression; attribute: name, description, locator expression, sourceType, sourceId, value.cardinality, absence, normalization, constraints, or its owner by moving it to another entity); a draw that is not applicable or that the validator does not admit is redrawn. (d) replaces 1–3 of the members R-S30 reads (omitted, multiline, sampling, sampling.applied), adding the extension when absent; members R-S30 does not read (cismVersion, recordNode, …) are not replaced, since R-S30 lists only members it reads.",
+        "(e) (R-S30 amended 2026-12-09): the multiline list is replaced by 0–8 entries (plus, at times, an entry without attribute placed first for a slot an entry with attribute names): with attribute and read; without attribute and read; repeated (attribute, node) pairs (any count, 0 included); entries without attribute reaching a slot that an entry with attribute names; entries with attribute ignored (no such slot, a reference or containment slot, an entity key, null, a number, an unescaped key, count 0 or not an integer, no node, a node that is not a string, no count); entries without attribute ignored (no such slot, a reference slot, count 0, not an object); and {}. At times (p 0.45; one or two slots) a block of entries with attribute for one slot is spliced in, in order: a first count within 3 of 2^53 - 1, then 1–4 of: another near-limit count, the count that brings the first to the limit exactly, a repeat of a pair of the block, a small count; so the slot's sum passes 9007199254740991 (R-S30's sum's range, 2026-12-10). The range classes (an entry listed for the range, a later taken entry that fits, a repeat of a pair a range-listed entry holds, a sum reaching the limit exactly, two slots near the limit, and counts whose sum for one slot passes 9007199254740991) are worked out by G3 in BigInt and tallied in extra.e; extra.eFlags.atLimit counts FL-MULTILINE at exactly 9007199254740991. Entry classes drawn are in extra.e. An entry with attribute never carries a node that would name a reference or containment slot (one sentence of R-S30 could be read either way for it; reported to the registrar)."
+      ],
+      "extra": {
+        "origin": {
+          "hand": 33,
+          "nsc-gen-csv": 11,
+          "nsc-gen-json": 6
+        },
+        "b": {
+          "discoveryStatus": 8,
+          "generatedAt": 12,
+          "evidence": 15,
+          "artifactName": 9,
+          "artifactSha": 6
+        },
+        "c": {
+          "attribute sourceType": 8,
+          "attribute name": 3,
+          "attribute owner": 9,
+          "attribute sourceId": 8,
+          "attribute absence": 4,
+          "attribute description": 3,
+          "entity name": 1,
+          "attribute locator": 4,
+          "attribute cardinality": 4,
+          "entity collection": 1,
+          "entity description": 3,
+          "attribute constraints": 2
+        },
+        "d": {
+          "/extensions/nsc-gen:generation/multiline": 31,
+          "/extensions/nsc-gen:generation/omitted": 28,
+          "/extensions/nsc-gen:generation/sampling/applied": 20,
+          "/extensions/nsc-gen:generation/sampling": 20
+        },
+        "e": {
+          "explicit read": 40,
+          "range block (counts near 2^53 - 1 for one slot)": 27,
+          "range: a sum that reaches the limit exactly": 15,
+          "explicit ignored: no node": 4,
+          "explicit ignored: no such slot": 5,
+          "explicit ignored: number": 6,
+          "legacy read": 34,
+          "legacy ignored: reference slot": 4,
+          "legacy reaching an explicit slot (first)": 14,
+          "range: an entry listed for the range": 18,
+          "counts whose sum for one slot passes 9007199254740991": 18,
+          "range: two slots near the limit (per slot)": 4,
+          "explicit ignored: reference slot": 7,
+          "empty object": 8,
+          "legacy ignored: no such slot": 9,
+          "legacy reaching an explicit slot": 20,
+          "explicit ignored: count 0": 5,
+          "explicit ignored: node not string": 5,
+          "explicit ignored: null": 4,
+          "explicit read, a slot already named (another node)": 15,
+          "explicit ignored: unescaped": 5,
+          "explicit ignored: count not integer": 5,
+          "explicit ignored: no count": 6,
+          "range: a later taken entry that fits is added": 5,
+          "range: a repeat of a pair a range-listed entry holds": 4,
+          "explicit ignored: entity key": 2,
+          "repeated pair": 9,
+          "legacy ignored: count 0": 1
+        },
+        "eFlags": {
+          "multiline": 85,
+          "ignored": 42,
+          "atLimit": 16
+        },
+        "cRedraws": 8,
+        "bRedraws": 0,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/G3/0",
+        "m5-h-s1-host/G3/1",
+        "m5-h-s1-host/G3/2",
+        "m5-h-s1-host/G3/3",
+        "m5-h-s1-host/G3/4",
+        "m5-h-s1-host/G3/5",
+        "m5-h-s1-host/G3/6",
+        "m5-h-s1-host/G3/7",
+        "m5-h-s1-host/G3/8",
+        "m5-h-s1-host/G3/9",
+        "m5-h-s1-host/G3/10",
+        "m5-h-s1-host/G3/11",
+        "m5-h-s1-host/G3/12",
+        "m5-h-s1-host/G3/13",
+        "m5-h-s1-host/G3/14",
+        "m5-h-s1-host/G3/15",
+        "m5-h-s1-host/G3/16",
+        "m5-h-s1-host/G3/17",
+        "m5-h-s1-host/G3/18",
+        "m5-h-s1-host/G3/19",
+        "m5-h-s1-host/G3/20",
+        "m5-h-s1-host/G3/21",
+        "m5-h-s1-host/G3/22",
+        "m5-h-s1-host/G3/23",
+        "m5-h-s1-host/G3/24",
+        "m5-h-s1-host/G3/25",
+        "m5-h-s1-host/G3/26",
+        "m5-h-s1-host/G3/27",
+        "m5-h-s1-host/G3/28",
+        "m5-h-s1-host/G3/29",
+        "m5-h-s1-host/G3/30",
+        "m5-h-s1-host/G3/31",
+        "m5-h-s1-host/G3/32",
+        "m5-h-s1-host/G3/33",
+        "m5-h-s1-host/G3/34",
+        "m5-h-s1-host/G3/35",
+        "m5-h-s1-host/G3/36",
+        "m5-h-s1-host/G3/37",
+        "m5-h-s1-host/G3/38",
+        "m5-h-s1-host/G3/39",
+        "m5-h-s1-host/G3/40",
+        "m5-h-s1-host/G3/41",
+        "m5-h-s1-host/G3/42",
+        "m5-h-s1-host/G3/43",
+        "m5-h-s1-host/G3/44",
+        "m5-h-s1-host/G3/45",
+        "m5-h-s1-host/G3/46",
+        "m5-h-s1-host/G3/47",
+        "m5-h-s1-host/G3/48",
+        "m5-h-s1-host/G3/49",
+        "m5-h-s1-host/V-S7/netguard"
+      ],
+      "ms": 237755
+    },
+    "V-S8": {
+      "id": "V-S8",
+      "statement": "Every admitted NSC in G3: every validator diagnostic of class readiness or advisory appears as exactly one FL-NSC-FINDING with its nscCode, class, path and message, and no other FL-NSC-FINDING exists; source.readiness equals the report's readiness.status (R-S25, R-S30).",
+      "n": 50,
+      "pass": 50,
+      "fail": 0,
+      "clauses": {
+        "every readiness/advisory diagnostic appears as exactly one FL-NSC-FINDING (nscCode, class, path, message), and no other": {
+          "pass": 50,
+          "fail": 0
+        },
+        "source.readiness equals the report's readiness.status": {
+          "pass": 50,
+          "fail": 0
+        },
+        "FL-NSC-FINDING keys (the deepest slot containing path) and R-S19 order (extra)": {
+          "pass": 50,
+          "fail": 0
+        },
+        "refused G3 draws: C-S1 exits 1 with one E-SRC-NSC-INVALID per validity/fault diagnostic, no slots (R-S25, extra)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [],
+      "extra": {
+        "diagnosticsByCode": {
+          "NSC-A05": 42,
+          "NSC-A03": 57,
+          "NSC-A02": 196,
+          "NSC-X04": 31,
+          "NSC-X02": 63,
+          "NSC-A07": 9,
+          "NSC-A01": 14,
+          "NSC-X03": 54,
+          "NSC-A06": 9
+        },
+        "refusedDrawsParsed": 1,
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/G3/0",
+        "m5-h-s1-host/G3/1",
+        "m5-h-s1-host/G3/2",
+        "m5-h-s1-host/G3/3",
+        "m5-h-s1-host/G3/4",
+        "m5-h-s1-host/G3/5",
+        "m5-h-s1-host/G3/6",
+        "m5-h-s1-host/G3/7",
+        "m5-h-s1-host/G3/8",
+        "m5-h-s1-host/G3/9",
+        "m5-h-s1-host/G3/10",
+        "m5-h-s1-host/G3/11",
+        "m5-h-s1-host/G3/12",
+        "m5-h-s1-host/G3/13",
+        "m5-h-s1-host/G3/14",
+        "m5-h-s1-host/G3/15",
+        "m5-h-s1-host/G3/16",
+        "m5-h-s1-host/G3/17",
+        "m5-h-s1-host/G3/18",
+        "m5-h-s1-host/G3/19",
+        "m5-h-s1-host/G3/20",
+        "m5-h-s1-host/G3/21",
+        "m5-h-s1-host/G3/22",
+        "m5-h-s1-host/G3/23",
+        "m5-h-s1-host/G3/24",
+        "m5-h-s1-host/G3/25",
+        "m5-h-s1-host/G3/26",
+        "m5-h-s1-host/G3/27",
+        "m5-h-s1-host/G3/28",
+        "m5-h-s1-host/G3/29",
+        "m5-h-s1-host/G3/30",
+        "m5-h-s1-host/G3/31",
+        "m5-h-s1-host/G3/32",
+        "m5-h-s1-host/G3/33",
+        "m5-h-s1-host/G3/34",
+        "m5-h-s1-host/G3/35",
+        "m5-h-s1-host/G3/36",
+        "m5-h-s1-host/G3/37",
+        "m5-h-s1-host/G3/38",
+        "m5-h-s1-host/G3/39",
+        "m5-h-s1-host/G3/40",
+        "m5-h-s1-host/G3/41",
+        "m5-h-s1-host/G3/42",
+        "m5-h-s1-host/G3/43",
+        "m5-h-s1-host/G3/44",
+        "m5-h-s1-host/G3/45",
+        "m5-h-s1-host/G3/46",
+        "m5-h-s1-host/G3/47",
+        "m5-h-s1-host/G3/48",
+        "m5-h-s1-host/G3/49",
+        "m5-h-s1-host/V-S8/netguard"
+      ],
+      "ms": 14785
+    },
+    "V-S9": {
+      "id": "V-S9",
+      "statement": "Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39's survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split's new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act's acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge's act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.",
+      "n": 33,
+      "pass": 33,
+      "fail": 0,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 182,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 87,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 87,
+          "fail": 0
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 123,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 138,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 137,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 106,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 106,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 38,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 31,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 38,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 6,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [
+        "Each act is judged against the judge's model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          19,
+          23,
+          25,
+          25,
+          23,
+          27,
+          24,
+          25,
+          20,
+          20,
+          25,
+          30,
+          16,
+          17,
+          24,
+          18,
+          28,
+          33,
+          27,
+          21,
+          24,
+          23,
+          20,
+          33,
+          26,
+          13,
+          32,
+          20,
+          30,
+          21,
+          22,
+          38,
+          36
+        ],
+        "stats": {
+          "branches": {
+            "referent+non": 29,
+            "two-referents": 18,
+            "previous+new": 24,
+            "two-previous-equal-at": 24,
+            "two-previous-different-at": 20,
+            "two-new-different-candidate": 22,
+            "two-new-equal-candidate": 12,
+            "chain": 21,
+            "same-thing-twice": 22,
+            "bad-reference": 4
+          },
+          "splits": {
+            "valid": 99,
+            "invalid": 5,
+            "takesMergedNewKey": 4,
+            "takesMergedPreviousKeyWithSuffix": 0,
+            "inMergeAct": 46,
+            "ofCarried": 35
+          },
+          "acts": 262,
+          "written": 138,
+          "refusals": {
+            "E-ACC-RELATION": 29,
+            "E-ACC-THING-ACT": 45,
+            "E-ACC-RANGE": 11,
+            "E-ACC-MISMATCH": 11,
+            "E-USAGE": 4,
+            "E-ACC-UNCONFIRMED": 2
+          },
+          "ambiguous": {
+            "the split of … leaves it no evidence": 2,
+            "more than one E-ACC-THING-ACT failure": 12,
+            "a thing reference names … the referent of a type rejected in this act": 12,
+            "the split of … … 2 leaves it no evidence": 1,
+            "the split of … … leaves it no evidence": 2
+          },
+          "readings": {
+            "attribute-relation-owner-unmapped": 19
+          },
+          "keyFromMovedEvidence": 2,
+          "mergedIntoDangling": 7,
+          "mutations": {
+            "role": 8,
+            "referent-shared": 6,
+            "about": 7,
+            "referent-unknown": 3,
+            "referent-class": 3,
+            "evidence": 7,
+            "thing-id": 4
+          },
+          "swapChecks": 38,
+          "reopenedReturned": 11,
+          "restorations": 8,
+          "reruns": 31,
+          "hashNames": 531,
+          "variants": {
+            "no-known": 9,
+            "drop-previous": 4,
+            "wrong-known": 7,
+            "changed-class": 6,
+            "substitute": 7
+          },
+          "known": {
+            "bound": 120,
+            "withKnown": 59
+          },
+          "confirmations": {
+            "entries": 695,
+            "earlierAct": 23,
+            "duplicates": 93,
+            "mergedOnly": 17,
+            "malformed": 4
+          },
+          "relations": {
+            "a": 152,
+            "b": 22,
+            "c": 131,
+            "err": 62,
+            "misplaced": 65
+          }
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S9/0",
+        "m5-h-s1-host/V-S9/1",
+        "m5-h-s1-host/V-S9/2",
+        "m5-h-s1-host/V-S9/3",
+        "m5-h-s1-host/V-S9/4",
+        "m5-h-s1-host/V-S9/5",
+        "m5-h-s1-host/V-S9/6",
+        "m5-h-s1-host/V-S9/7",
+        "m5-h-s1-host/V-S9/8",
+        "m5-h-s1-host/V-S9/9",
+        "m5-h-s1-host/V-S9/10",
+        "m5-h-s1-host/V-S9/11",
+        "m5-h-s1-host/V-S9/12",
+        "m5-h-s1-host/V-S9/13",
+        "m5-h-s1-host/V-S9/14",
+        "m5-h-s1-host/V-S9/15",
+        "m5-h-s1-host/V-S9/16",
+        "m5-h-s1-host/V-S9/17",
+        "m5-h-s1-host/V-S9/18",
+        "m5-h-s1-host/V-S9/19",
+        "m5-h-s1-host/V-S9/20",
+        "m5-h-s1-host/V-S9/21",
+        "m5-h-s1-host/V-S9/22",
+        "m5-h-s1-host/V-S9/23",
+        "m5-h-s1-host/V-S9/24",
+        "m5-h-s1-host/V-S9/g3/0",
+        "m5-h-s1-host/V-S9/g3/1",
+        "m5-h-s1-host/V-S9/g3/2",
+        "m5-h-s1-host/V-S9/g3/3",
+        "m5-h-s1-host/V-S9/g3/4",
+        "m5-h-s1-host/V-S9/g3/5",
+        "m5-h-s1-host/V-S9/g3/6",
+        "m5-h-s1-host/V-S9/g3/7",
+        "m5-h-s1-host/V-S9/netguard"
+      ],
+      "ms": 244730
+    },
+    "V-S10": {
+      "id": "V-S10",
+      "statement": "R-S8's judgment of (relation, domain-side class, range-side class) triples is pass, W-CHK-RANGE-AGENT or E-CHK-RANGE exactly as R-S8's failure set and Agent cases give it (independent oracle from the term list); C-S4, R-S17's R6 and R-S35 agree with it; R-S42's three candidate groups partition the permitted object properties that admit the pair, group (c) exactly the 104 properties with neither domain nor range. Every permitted object property × every pair of permitted classes, exhaustive if the run allows, else a seeded sample of ≥ 100,000 triples including every Agent property with every class under material entity.",
+      "n": 6,
+      "pass": 5,
+      "fail": 1,
+      "clauses": {
+        "two independent oracles agree on every (property, class, side) status, hence on every triple of the domain (265 × 1,421² triples)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "group (c), the properties with neither domain nor range, holds exactly 104 properties on the bundled term list": {
+          "pass": 1,
+          "fail": 0
+        },
+        "every group-(c) property is admitted for every pair, so (a), (b) and (c) partition the admitted properties of every pair (R-S42)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "C-S4 agrees with the oracle on every sampled triple (E-CHK-RANGE, W-CHK-RANGE-AGENT or nothing)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "W-CHK-RANGE-AGENT's message states what the term list does not state (R-S21, extra)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "R-S35 agrees: C-S6 writes an SDD whose relations are all pass or Agent cases only (no refusal)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "R-S35 agrees: every error triple is refused E-ACC-RANGE, naming the first failing key in key order, with the side and type R-S35 gives": {
+          "pass": 52,
+          "fail": 0
+        },
+        "R-S17 R6 agrees: a carried reference is unchanged exactly when its relation is pass or Agent cases only against the classes as carried": {
+          "pass": 8,
+          "fail": 0
+        },
+        "the sample includes every Agent property with every class under material entity on its Agent side": {
+          "pass": 0,
+          "fail": 1
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [
+        {
+          "clause": "the sample includes every Agent property with every class under material entity on its Agent side",
+          "seed": "m5-h-s1-host/V-S10/coverage",
+          "detail": "[[\"cco:ont00001844\",418],[\"cco:ont00001866\",418],[\"cco:ont00001889\",418],[\"cco:ont00001922\",418],[\"cco:ont00001954\",418],[\"cco:ont00001978\",418],[\"cco:ont00001984\",418],[\"cco:ont00001993\",418]]"
+        }
+      ],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "notes": [
+        "The full domain (every permitted object property × every pair of permitted classes) is judged exhaustively by the oracle, by side statuses: R-S8 combines the two sides (a failure that is not an Agent case on either side is an error; else any Agent case is the warning), so agreement of the two oracle implementations on all 265 × 1,421 × 2 side statuses is agreement on all 535 million triples. The CLI cannot be run on every triple: it is judged on the seeded sample, every Agent property with every material-entity class on its Agent side included.",
+        "R-S35 is judged on error triples in acts over the SDD written from the same sample, the references alone in their batch (C-S4 then raises W-CHK-RANGE-UNRESOLVED and checks no range, R-S8); R6 by editing that SDD's referent classes (and its things' classes, as R-S35 keeps them equal) and rerunning on the same schema, so that only R6 decides each reference."
+      ],
+      "extra": {
+        "oracle": {
+          "statuses": 753130,
+          "triples": 535098865,
+          "tally": {
+            "domain": {
+              "pass": 199351,
+              "agent": 2283,
+              "error": 174931
+            },
+            "range": {
+              "pass": 198011,
+              "agent": 2281,
+              "error": 176273
+            }
+          }
+        },
+        "cli": {
+          "cs4": 25600,
+          "cs4Agree": 25600,
+          "rs35Written": 11198,
+          "rs35Refusals": 52,
+          "r6": 51200,
+          "verdicts": {
+            "pass": 10239,
+            "agent": 959,
+            "error": 14402
+          },
+          "runs": 4,
+          "typesPerRun": 40,
+          "referencesPerType": 160,
+          "sampledTriples": 25600
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m5-h-s1-host/V-S10/oracle",
+        "m5-h-s1-host/V-S10/0",
+        "m5-h-s1-host/V-S10/1",
+        "m5-h-s1-host/V-S10/2",
+        "m5-h-s1-host/V-S10/3",
+        "m5-h-s1-host/V-S10/coverage",
+        "m5-h-s1-host/V-S10/netguard"
+      ],
+      "ms": 218414
+    }
+  }
+}
