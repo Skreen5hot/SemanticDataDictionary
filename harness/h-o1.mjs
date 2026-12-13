@@ -497,6 +497,83 @@ async function timed(fn) { const t0 = Date.now(); await fn(); return { t0, t1: D
 async function things8(s, reply = rd(W('minimal/proposal-things.txt'))) { await s.openSchema(F('minimal-organization.json')); await s.build(); await s.copy(0); await s.paste(reply); }
 const thingsReply = () => replyOf('minimal/proposal-things.txt');
 
+// ----- the registrar's review of eb3de95 (SDD-operator v1.0 as revised 2026-12-13; UI-CONTRACT "The review of
+// eb3de95"). Texts exact from §13 (W-PRO1-Δ18–Δ23, W-PRO8-Δ12–Δ15, W-PRO7-Δ2), CV-O2 and CV-O3. Written by the judge
+// (Claude, an agent) at the registrar's direction, from the spec and the UI contract only. -----
+const NOT_RECORDED = 'This save would not record your decisions as made';
+const KEPT_FOR_ACTS = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.";
+const START_NOTE = 'This previous SDD was made from another source, so no prompt can name it. Start without previous SDD starts a fresh review of this source: nothing is carried from it, and every item is open.';
+const START_DIALOG = "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them.";
+const MERGE_NOTICE = 'Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.)';
+const KNOWN_TEXT = 'Known from the previous SDD';
+const CCT = 'th:at:Organization/Cost Center';
+const NOTE_LOCATED = 'bfo:BFO_0000171 (located in) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.';
+const repSha = (f) => sha(rdb(W(f)));
+const strsIn = (v) => { const out = []; const w = (y) => { if (typeof y === 'string') out.push(y); else if (Array.isArray(y)) y.forEach(w); else if (y && typeof y === 'object') Object.values(y).forEach(w); }; w(v); return out; };
+/** Whether any visible text on the page holds the not-recorded refusal (CV-O3: a defect check, V-O1 counts it). */
+const notRecordedShown = (s) => s.page.evaluate((p) => document.body.innerText.includes(p), NOT_RECORDED);
+/** An item's decision text, or '' when no item for the key is shown (an open key with no item reads undecided). */
+const decOf = async (s, key) => ((await s.item(key).count()) ? s.decision(key) : '');
+/** The reply sections in document order (UI contract "A reply's section"). */
+const replySections = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+  return [...document.querySelectorAll('[data-testid="reply"]')].filter(vis).map((r) => ({
+    report: r.dataset.report ?? null, heading: norm(r.querySelector('[data-testid="reply-heading"]')?.textContent),
+    kept: [...r.querySelectorAll('[data-testid="kept-for-acts"]')].filter(vis).map((e) => norm(e.textContent)),
+    items: [...r.querySelectorAll('[data-testid="item"]')].filter(vis).map((i) => i.dataset.key),
+    refs: [...r.querySelectorAll('[data-testid="references"] [data-testid="item"]')].filter(vis).map((i) => i.dataset.key),
+    blocks: [...r.querySelectorAll('[data-testid="thing"]')].filter(vis).map((b) => ({ thing: b.dataset.thing ?? null, known: b.hasAttribute('data-known'), splitFrom: b.getAttribute('data-split-from'),
+      knownText: norm(b.querySelector('[data-testid="thing-known"]')?.textContent) || null,
+      items: [...b.querySelectorAll('[data-testid="item"]')].filter((i) => i.closest('[data-testid="thing"]') === b && vis(i)).map((i) => i.dataset.key),
+      mergeNotes: [...b.querySelectorAll('[data-testid="merge-note"]')].filter((m) => m.closest('[data-testid="thing"]') === b && vis(m)).map((m) => ({ text: norm(m.textContent.replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })) })),
+  }));
+});
+/** The refused-save notice's quoted elements: outside its link, and inside the link. */
+const refusalQuoted = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const e = [...document.querySelectorAll('[data-testid="save-refusal"]')].find((x) => x.getClientRects().length); if (!e) return null;
+  const link = e.querySelector('[data-testid="save-refusal-link"]');
+  return { notice: [...e.querySelectorAll('[data-quoted]')].filter((q) => !link || !link.contains(q)).map((q) => norm(q.textContent)), link: link ? [...link.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)).concat(link.hasAttribute('data-quoted') ? [norm(link.textContent)] : []) : [] };
+});
+/** Scroll to the top, click the notice's link, then: is the focused element `sel` (or `pred` on it), and in view. */
+async function followLink(s, sel) {
+  await s.page.evaluate(() => window.scrollTo(0, 0)); await s.settle();
+  const link = s.page.locator('[data-testid="save-refusal"] [data-testid="save-refusal-link"]');
+  if (!(await link.count())) return { clicked: false };
+  await link.first().click(); await s.settle(); await s.page.waitForTimeout(300);
+  return s.page.evaluate((sel) => {
+    const a = document.activeElement; const ok = !!(a && a.matches(sel)); const r = a ? a.getBoundingClientRect() : null;
+    return { clicked: true, focused: ok, active: a ? `${a.tagName.toLowerCase()}[data-testid=${a.dataset?.testid}]` : null, inView: !!r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth };
+  }, sel);
+}
+/** Open a dialog with `button` in `block`, act on it (`Merge`/`Split`/`Cancel`/`Escape`), and report the dialogs before and after. */
+async function dialogVia(s, block, button, name, pick, how) {
+  await block.first().getByRole('button', { name: button, exact: true }).click(); await s.settle();
+  const dlg = s.page.getByRole('dialog', { name, exact: true }); const n = await dlg.count();
+  if (n && pick) await pick(dlg.first());
+  if (n) { if (how === 'Escape') await s.page.keyboard.press('Escape'); else await dlg.first().getByRole('button', { name: how, exact: true }).click(); await s.settle(); }
+  return { opened: n, after: await s.page.getByRole('dialog').count() };
+}
+const mergeT2 = (s, how) => dialogVia(s, s.thing('t2'), 'Merge with…', 'Merge t2 with', (d) => d.getByRole('radio', { name: 't1', exact: true }).check(), how);
+/** The review details as downloaded: its acts. */
+async function exportedActs(s) { const ex = await s.download('Export review details'); let x = null; try { x = JSON.parse(ex.bytes.toString('utf8')); } catch { /* judged below */ } return { ex, x, acts: Array.isArray(x?.acts) ? x.acts : null }; }
+/** Each saved acceptance (mapping `m:` or thing `t:` key) by `by` and with its `at` in the window `w` (SDD R-S43). */
+function acceptedAt(saved, want) {
+  const j = saved.json; const out = [];
+  for (const [ref, by, w] of want) {
+    const [k, key] = [ref.slice(0, 2), ref.slice(2)];
+    const x = (k === 'm:' ? j.mappings : j.things || []).find((y) => y.key === key);
+    if (!x) { out.push(`${ref}: not saved`); continue; }
+    if (x.acceptance?.by !== by) out.push(`${ref}: acceptance.by ${JSON.stringify(x.acceptance?.by)}, want ${JSON.stringify(by)}`);
+    if (w && !inWin(x.acceptance?.at, w)) out.push(`${ref}: acceptance.at ${x.acceptance?.at} is not within its click (${new Date(w.t0).toISOString()} – ${new Date(w.t1).toISOString()})`);
+  }
+  return out.length ? out.join('; ') : true;
+}
+const atOf = (saved, ref) => { const [k, key] = [ref.slice(0, 2), ref.slice(2)]; return (k === 'm:' ? saved.json.mappings : saved.json.things || []).find((y) => y.key === key)?.acceptance?.at; };
+/** A thing block, not addressed by data-thing alone: the reply section's (UI contract). */
+const blockIn = (s, report, id) => s.page.locator(`[data-testid="reply"][data-report="${report}"] [data-testid="thing"][data-thing="${id}"]`);
+
 // ---------- scenes ----------
 async function scenes() {
   await scene('W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary', async (s) => {
@@ -805,7 +882,9 @@ async function scenes() {
       // the witness's own provenance, from the two check reports (harness consistency, not the page)
       eq(want.mappings.find((m) => m.key === PERSON.manager).provenance, r.provA, 'harness: the witness records Manager with reply a\'s provenance'),
       eq(want.mappings.find((m) => m.key === PERSON.type).provenance, r.provB, 'harness: the witness records Person with reply b\'s provenance'),
-      personSaved(r, { manager: { by: 'Dana', reply: r.a, prov: r.provA }, person: { by: BY, reply: r.b, prov: r.provB } }), eq(s.requests, [], 'request log'));
+      personSaved(r, { manager: { by: 'Dana', reply: r.a, prov: r.provA }, person: { by: BY, reply: r.b, prov: r.provB } }),
+      // restated 2026-12-13: one C-S6 act (SDD W-CS6-Δ82, R-S43); the not-recorded refusal is a defect (CV-O3)
+      eq(await notRecordedShown(s), false, `the text "${NOT_RECORDED}…" is shown`), eq(s.requests, [], 'request log'));
   });
   await v010('W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)', PERSON_FX, async (s) => {
     const r = await personSession(s, { pasteBBeforeManager: true });
@@ -842,7 +921,7 @@ async function scenes() {
       return { before, st, none: await x.saveNone() };
     };
     const { before, st, none } = await toRefusal(s);
-    const shown = await refusalState(s);
+    const shown = await refusalState(s); const q16 = await refusalQuoted(s);
     // the item keeps its problem row with the same message; the decisions are unchanged
     const bladeRows = (await s.item(KEY).first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
     const decs = { server: await s.decision('ot:Server'), ct: [await s.decision(KEY), await s.decision('ct:ot:Hard Drive')] };
@@ -909,7 +988,10 @@ async function scenes() {
       eq(place.focused, true, `after the link, the focused element is the item ${KEY} (activeElement: ${place.active})`),
       eq(place.inView, true, `after the link, the item ${KEY} is in the viewport (rect ${JSON.stringify(place.rect)}, viewport height ${place.vh})`),
       eq(still?.text ?? null, shown?.text ?? null, 'the notice stays until the next act (following the link is not an act)'),
-      eq(afterAct, null, `the notice after Reject on ${KEY}`), other, rb, rc, rd_, eq(s.requests, [], 'request log'));
+      eq(afterAct, null, `the notice after Reject on ${KEY}`), other, rb, rc, rd_,
+      // 2026-12-13 (point 3): in the notice and in the link, the key is a quoted element
+      q16?.notice.includes(KEY) ? true : `the key is not a quoted element of the notice: ${JSON.stringify(q16?.notice)}`, q16?.link.includes(KEY) ? true : `the key is not a quoted element of the link: ${JSON.stringify(q16?.link)}`,
+      eq(s.requests, [], 'request log'));
   });
   await v010('W-PRO1-Δ17: Reconsider explained in 4. Decide: absent before, shown after Reconsider and Build prompt, gone after the validated reply or Keep as carried (CV-O2)', ['minimal/prompt-name.txt', 'minimal/proposal-name.txt'], async (s) => {
     // W-PRO1-Δ9's steps
@@ -993,13 +1075,15 @@ async function scenes() {
     const radios = nd ? await dlg.first().locator('input[type="radio"]').count() : 0; const r1 = nd ? await dlg.first().getByRole('radio', { name: 't1', exact: true }).count() : 0;
     if (r1) await dlg.first().getByRole('radio', { name: 't1', exact: true }).check();
     if (nd) { await dlg.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); }
-    const v = await thingsView(s); const t1 = await thingState(s, 't1'); const cc = await chooser(s, KEYS[2]);
+    const v = await thingsView(s); const t1 = await thingState(s, 't1'); const cc = await chooser(s, KEYS[2]); const secs2 = await replySections(s); const blocks2 = secs2[0]?.blocks || [];
     const saved = await s.save(); const ex = await s.download('Export review details');
     return all(eq(t1r.report, reportSha, 'harness: t1\'s data-report is the sha256 of minimal/check-report-things.jsonld (SDD W-CS4-Δ21)'),
       eq(nd, 1, 'one dialog named "Merge t2 with"'), eq(tid, 'dialog-merge', 'its data-testid'), eq([radios, r1], [1, 1], 'the dialog lists t1 only (radios, radio t1)'),
       eq(v.mergeNotes.map((m) => m.text), ['t2 and t1 will be saved as ot:Organization.'], 'the merge note'), eq(v.mergeNotes[0]?.insideThings, true, 'the merge note is inside things'),
       ['t2', 't1', 'ot:Organization'].every((q) => v.mergeNotes[0]?.quoted.includes(q)) ? true : `the names are not quoted: ${JSON.stringify(v.mergeNotes[0]?.quoted)}`,
       t1.items.includes(KEYS[2]) ? true : `Cost Center is not under t1's block: ${JSON.stringify(t1.items)}`, eq(cc, null, 'Cost Center\'s chooser after the merge'),
+      // restated 2026-12-13 (OO-6): the note and its Clear decision on t1's block, the survivor's; t2's block gone
+      eq(blocks2.find((b) => b.thing === 't1')?.mergeNotes, [{ text: 't2 and t1 will be saved as ot:Organization.', clear: true }], 'the note and its Clear decision on t1\'s block'), eq(blocks2.filter((b) => b.thing === 't2').length, 0, 't2\'s block while the merge is held'),
       sddEquals(saved, W('minimal/sdd-merged-new.jsonld'), s),
       exportJudged(ex, { prompt: rd(W('minimal/prompt.txt')), paste: rd(W('minimal/proposal-things.txt')), report: W('minimal/check-report-things.jsonld'), t0, acts: [['merge', ['t1', 't2', reportSha], BY]] }), eq(s.requests, [], 'request log'));
   });
@@ -1186,7 +1270,288 @@ async function scenes() {
       sddEquals(saved, W('minimal/sdd-chain-bob.jsonld'), s), eq([th?.confirmation?.by, th?.acceptance?.by], ['Alice', 'Bob'], 'the thing\'s confirmation.by and acceptance.by'),
       inWin(th?.confirmation?.at, w) ? true : `confirmation.at ${th?.confirmation?.at} not within the click's window`,
       eq([org?.acceptance?.by, ...KEYS.slice(0, 2).map((k) => j.mappings.find((m) => m.key === k)?.acceptance?.by)], ['Alice', 'Alice', 'Alice'], 'the thing ot:Organization and the mappings of ot:Organization and Name accepted by'),
-      eq(j.open, [], 'open'), eq(s.requests, [], 'request log'));
+      eq(j.open, [], 'open'),
+      // restated 2026-12-13: one act bound to minimal/sdd.jsonld (CV-O3; SDD R-S43); the not-recorded refusal is a defect
+      eq(await notRecordedShown(s), false, `the text "${NOT_RECORDED}…" is shown`), eq(s.requests, [], 'request log'));
+  });
+  // ----- the registrar's review of eb3de95 (2026-12-13): W-PRO1-Δ18–Δ23 and W-PRO8-Δ12–Δ15 (CV-O2, CV-O3; SDD R-S43) -----
+  /** W-PRO1-Δ18's steps (the registrar's sequence) to the two Accepts; `danaFirst` for (b). */
+  const registrarSequence = async (x, danaFirst) => {
+    await x.openPrevious(W('minimal/sdd-things.jsonld')); await x.openSchema(F('minimal-organization-v2.json'));
+    const changed = await x.shows('Changed (1)');
+    const opened = [await decOf(x, KEYS[0]), await decOf(x, KEYS[1]), await decOf(x, KEYS[2])];
+    await x.reconsider(KEYS[0]); const rc = await itemState(x, KEYS[0]);
+    await x.build(); const nb = await x.batches().count(); const clip = await x.copy(0);
+    await x.paste(rd(W('minimal/proposal-org-cc-known.txt'))); const st = await x.status(); const rows = await x.rows();
+    const secs = await replySections(x);
+    const w = {};
+    const aaron = async () => { await x.name(BY); w.org = await timedAccept(x, KEYS[0]); };
+    const dana = async () => { await x.name('Dana'); w.cc = await timedAccept(x, KEYS[2]); };
+    if (danaFirst) { await dana(); await x.page.waitForTimeout(1100); await aaron(); } else { await aaron(); await x.page.waitForTimeout(1100); await dana(); }
+    const decs = [await x.decision(KEYS[0]), await x.decision(KEYS[2])];
+    const what = danaFirst ? '(b) ' : '';
+    const pl = rd(W('minimal/prompt-org-cc-known.txt')).split('\n'); const kb = pl.indexOf('-----BEGIN KNOWN THINGS (untrusted)-----'), ke = pl.indexOf('-----END KNOWN THINGS-----');
+    const sec = secs[0]; const known = (sec?.blocks || []).filter((b) => b.known);
+    const opening = all(eq(pl.find((l) => l.startsWith('previous: ')), `previous: ${repSha('minimal/sdd-things.jsonld')}`, `harness: ${what}prompt-org-cc-known's previous: line`),
+      eq(pl.slice(kb + 1, ke).map((l) => JSON.parse(l).key), ['ot:Organization', CCT], `harness: ${what}prompt-org-cc-known's KNOWN THINGS`),
+      eq(changed, true, `${what}the plan reads Changed (1)`), eq(opened, [`Accepted by ${BY}`, `Accepted by ${BY}`, ''], `${what}ot:Organization, Name and Cost Center on opening`),
+      reconsidering(rc, BY, `${what}ot:Organization`), eq(nb, 1, `${what}one batch`), bytesEq(clip, rdb(W('minimal/prompt-org-cc-known.txt')), `${what}clipboard vs minimal/prompt-org-cc-known.txt`),
+      eq(st, VALIDATED, `${what}status`), eq(rows, [], `${what}rows`), eq(secs.length, 1, `${what}one reply section`), eq(sec?.report, repSha('minimal/check-report-org-cc-known.jsonld'), `${what}the section's data-report`),
+      eq(known.map((b) => [b.thing, b.knownText]), [['ot:Organization', KNOWN_TEXT], [CCT, KNOWN_TEXT]], `${what}the reply's things: the two known things, in order, each reading ${KNOWN_TEXT}`),
+      known[0]?.items.includes(KEYS[0]) ? true : `${what}ot:Organization is not under the first known block: ${JSON.stringify(known[0]?.items)}`,
+      known[1]?.items.includes(KEYS[2]) ? true : `${what}Cost Center is not under the second known block: ${JSON.stringify(known[1]?.items)}`,
+      eq(decs, [`Accepted by ${BY}`, 'Accepted by Dana'], `${what}decision texts after the Accepts`));
+    return { w, opening };
+  };
+  await scene('W-PRO1-Δ18: the registrar\'s sequence: a known thing decided again by two people at two times saves as made, in one act (CV-O3; SDD W-CS6-Δ80, R-S43)', async (s) => {
+    const t0 = Date.now();
+    const { w, opening } = await registrarSequence(s, false);
+    const saved = await s.save(); const nr = await notRecordedShown(s);
+    const { ex, acts } = await exportedActs(s);
+    const repCC = repSha('minimal/check-report-org-cc-known.jsonld');
+    const prevName = JSON.parse(rd(W('minimal/sdd-things.jsonld'))).mappings.find((m) => m.key === KEYS[1]);
+    const gotName = saved.json.mappings?.find((m) => m.key === KEYS[1]);
+    // the export: the Reconsider, then the two Accepts, each with its key, the reply's report, its name and the time the SDD records
+    const want = [['reconsider', KEYS[0], null, null], ['decide', KEYS[0], BY, atOf(saved, `m:${KEYS[0]}`)], ['decide', KEYS[2], 'Dana', atOf(saved, `m:${KEYS[2]}`)]];
+    const actsOk = !acts ? `the export has no acts: ${ex.bytes.toString('utf8').slice(0, 200)}` : all(eq(acts.length, 3, `the export's acts are the Reconsider and the two Accepts: ${JSON.stringify(acts).slice(0, 600)}`),
+      ...want.map(([k, key, by, at], i) => { const a = acts[i]; const S = strsIn(a); return all(eq(a?.act, k, `act ${i + 1}'s kind`), S.includes(key) ? true : `act ${i + 1} does not name ${key}: ${JSON.stringify(a)}`,
+        k === 'decide' ? (S.includes(repCC) ? true : `act ${i + 1} (Accept ${key}) does not name the reply's report ${repCC.slice(0, 8)}…: ${JSON.stringify(a)}`) : true,
+        by ? eq(a?.by, by, `act ${i + 1}'s name`) : true, at ? eq(a?.at, at, `act ${i + 1}'s time vs the SDD's acceptance.at`) : (inWin(a?.at, { t0, t1: Date.now() }) ? true : `act ${i + 1}'s time ${a?.at}`)); }));
+    return all(opening, sddEquals(saved, W('minimal/sdd-org-cc-known.jsonld'), s),
+      acceptedAt(saved, [[`m:${KEYS[0]}`, BY, w.org], ['t:ot:Organization', BY, w.org], [`m:${KEYS[2]}`, 'Dana', w.cc], [`t:${CCT}`, 'Dana', w.cc]]),
+      Date.parse(atOf(saved, `m:${KEYS[2]}`)) > Date.parse(atOf(saved, `m:${KEYS[0]}`)) ? true : 'Dana\'s acceptance.at is not the later',
+      prevName && gotName && canon(gotName) === canon(prevName) ? true : 'Name\'s mapping is not byte-identical to minimal/sdd-things.jsonld\'s',
+      eq(nr, false, `the text "${NOT_RECORDED}…" is shown (CV-O3: a defect)`), actsOk, eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO1-Δ18 (b): the registrar\'s sequence with the Accepts in the other order (Cost Center by Dana first) → the same SDD except at (CV-O3; SDD R-S43)', async (s) => {
+    const { w, opening } = await registrarSequence(s, true);
+    const saved = await s.save(); const nr = await notRecordedShown(s);
+    return all(opening, sddEquals(saved, W('minimal/sdd-org-cc-known.jsonld'), s),
+      acceptedAt(saved, [[`m:${KEYS[0]}`, BY, w.org], ['t:ot:Organization', BY, w.org], [`m:${KEYS[2]}`, 'Dana', w.cc], [`t:${CCT}`, 'Dana', w.cc]]),
+      eq(nr, false, `the text "${NOT_RECORDED}…" is shown`), eq(s.requests, [], 'request log'));
+  });
+  for (const danaFirst of [false, true]) {
+    await scene(`W-PRO1-Δ19${danaFirst ? ' (b)' : ''}: two known things decided at different times${danaFirst ? ', Cost Center by Dana first' : ''} → minimal/sdd-two-known.jsonld except at (CV-O3; SDD W-CS6-Δ81)`, async (s) => {
+      await s.openPrevious(W('minimal/sdd-things.jsonld')); await s.openSchema(F('minimal-organization-v4.json'));
+      const changed = await s.shows('Changed (3)'); const opened = [await decOf(s, KEYS[0]), await decOf(s, KEYS[1]), await decOf(s, KEYS[2])];
+      await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
+      await s.paste(rd(W('minimal/proposal-two-known.txt'))); const st = await s.status(); const rows = await s.rows();
+      const w = {};
+      const aaron = async () => { await s.name(BY); w.org = await timed(async () => { await s.accept(KEYS[0]); await s.accept(KEYS[1]); }); };
+      const dana = async () => { await s.name('Dana'); w.cc = await timedAccept(s, KEYS[2]); };
+      if (danaFirst) { await dana(); await s.page.waitForTimeout(1100); await aaron(); } else { await aaron(); await s.page.waitForTimeout(1100); await dana(); }
+      const saved = await s.save(); const nr = await notRecordedShown(s);
+      return all(eq(changed, true, 'the plan reads Changed (3)'), eq(opened, ['', '', ''], 'every item undecided on opening'), eq(nb, 1, 'one batch'),
+        bytesEq(clip, rdb(W('minimal/prompt-two-known.txt')), 'clipboard vs minimal/prompt-two-known.txt'), eq(st, VALIDATED, 'status'), eq(rows, [], 'rows'),
+        sddEquals(saved, W('minimal/sdd-two-known.jsonld'), s),
+        acceptedAt(saved, [[`m:${KEYS[0]}`, BY, w.org], [`m:${KEYS[1]}`, BY, w.org], ['t:ot:Organization', BY, w.org], [`m:${KEYS[2]}`, 'Dana', w.cc], [`t:${CCT}`, 'Dana', w.cc]]),
+        eq(nr, false, `the text "${NOT_RECORDED}…" is shown`), eq(s.requests, [], 'request log'));
+    });
+  }
+  for (const part of ['a', 'b']) {
+    await scene(`W-PRO1-Δ20 (${part}): an attribute relation whose owning type is decided on another reply${part === 'b' ? '; the relation cleared because it no longer fits, with no act' : ''} (CV-O2, CV-O3; SDD W-CS6-Δ85)`, async (s) => {
+      const t0 = Date.now(); const REL = part === 'a' ? 'bfo:BFO_0000171' : 'bfo:BFO_0000178';
+      await s.openSchema(F('minimal-organization.json')); await s.build(); const clip = await s.copy(0);
+      await s.paste(rd(W('minimal/proposal-things.txt'))); const stA = await s.status();
+      await s.name('Dana'); const wcc = await timedAccept(s, KEYS[2]); await s.choose(KEYS[2], REL); const c1 = await chooser(s, KEYS[2]);
+      await s.paste(rd(W('minimal/proposal-org-process.txt'))); const stB = await s.status(); const rows = await s.rows();
+      const secs = await replySections(s); const c2 = await chooser(s, KEYS[2]);
+      const repA = repSha('minimal/check-report-things.jsonld'), repB = repSha('minimal/check-report-org-process.jsonld');
+      await s.page.waitForTimeout(1100);
+      await s.name(BY); const worg = await timed(async () => { await s.accept(KEYS[0]); await s.accept(KEYS[1]); });
+      const saved = await s.save(); const nr = await notRecordedShown(s);
+      const { acts } = part === 'b' ? await exportedActs(s) : { acts: null };
+      const secA = secs.find((x) => x.report === repA), secB = secs.find((x) => x.report === repB);
+      const common = all(bytesEq(clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq(stA, VALIDATED, 'status after reply A'), eq(stB, VALIDATED, 'status after reply B'),
+        eq(rows, reportRows('minimal/check-report-org-process.jsonld'), 'rows after reply B vs its report'), eq(rows.length, 1, 'exactly one row'), rows[0]?.startsWith('W-CHK-GENERIC · t1 · ') ? true : `the row is not W-CHK-GENERIC on t1: ${rows[0]}`,
+        eq(secs.map((x) => x.report), [repA, repB], 'the reply sections, B\'s after A\'s'),
+        secB && [KEYS[0], KEYS[1]].every((k) => secB.items.includes(k)) ? true : `ot:Organization and Name are not in B's section: ${JSON.stringify(secB?.items)}`,
+        secA?.items.includes(KEYS[2]) ? true : `Cost Center is not in A's section: ${JSON.stringify(secA?.items)}`,
+        acceptedAt(saved, [[`m:${KEYS[2]}`, 'Dana', wcc], [`m:${KEYS[0]}`, BY, worg], [`m:${KEYS[1]}`, BY, worg]]), eq(nr, false, `the text "${NOT_RECORDED}…" is shown`), eq(s.requests, [], 'request log'));
+      if (part === 'a') return all(common, eq(c1?.note, NOTE_LOCATED, 'the item\'s text for a property checked for nothing (CV-O2)'), eq(c2?.value, REL, 'Cost Center\'s chooser after reply B'),
+        sddEquals(saved, W('minimal/sdd-org-process-located.jsonld'), s));
+      const relActs = (acts || []).filter((a) => /relation/i.test(String(a?.act)));
+      return all(common, eq(c1?.value, REL, 'Cost Center\'s chooser before reply B'), eq(c2?.cleared, 'The relation for at:Organization/Cost Center was cleared: it no longer fits.', 'the item\'s cleared text after reply B (CV-O2)'),
+        eq(c2?.selected, 'No relation', 'Cost Center\'s chooser after reply B'),
+        sddEquals(saved, W('minimal/sdd-org-process-located.jsonld'), s, (wnt) => { wnt.mappings.find((m) => m.key === KEYS[2]).relation = null; }),
+        acts ? true : 'the export has no acts', eq(relActs.length, 1, `the export's Relation acts: one, choosing ${REL}, and none clearing it (V-O1's exception): ${JSON.stringify(relActs)}`),
+        eq([relActs[0]?.key, relActs[0]?.relation], [KEYS[2], REL], 'the Relation act'), inWin(relActs[0]?.at, { t0, t1: Date.now() }) ? true : 'the Relation act\'s time');
+    });
+  }
+  await scene('W-PRO1-Δ21 (a): a merge among decisions made at several times: the thing takes the merge\'s name and time (CV-O2, CV-O3; SDD W-CS6-Δ84, R-S43)', async (s) => {
+    await things8(s); await s.name(BY); const w1 = await timed(async () => { await s.accept(KEYS[0]); await s.accept(KEYS[1]); });
+    await s.page.waitForTimeout(1100); await s.name('Dana'); const w2 = await timedAccept(s, KEYS[2]);
+    await s.page.waitForTimeout(1100); const wm = await timed(() => mergeT2(s, 'Merge'));
+    const secs = await replySections(s); const t1b = secs[0]?.blocks.find((b) => b.thing === 't1');
+    const saved = await s.save(); const nr = await notRecordedShown(s);
+    return all(eq(t1b?.mergeNotes.map((m) => m.text), ['t2 and t1 will be saved as ot:Organization.'], 'the merge note on t1\'s block'),
+      sddEquals(saved, W('minimal/sdd-merged-new.jsonld'), s, (wnt) => { wnt.mappings.find((m) => m.key === KEYS[2]).acceptance.by = 'Dana'; wnt.things.find((t) => t.key === 'ot:Organization').acceptance.by = 'Dana'; }),
+      acceptedAt(saved, [[`m:${KEYS[0]}`, BY, w1], [`m:${KEYS[1]}`, BY, w1], [`m:${KEYS[2]}`, 'Dana', w2], ['t:ot:Organization', 'Dana', wm]]),
+      eq(nr, false, `the text "${NOT_RECORDED}…" is shown`), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO1-Δ21 (b): a different reply with the same ids inherits no act; the section kept for the merge; the merge whose things are not saved is refused beside Save SDD (CV-O2, CV-O3; SDD R-S39)', async (s) => {
+    await things8(s); await s.name(BY); await mergeT2(s, 'Merge');
+    const pasteB = rd(W('minimal/proposal-things-mappings-first.txt'));
+    await s.paste(pasteB); const st = await s.status();
+    const secs = await replySections(s); const repA = repSha('minimal/check-report-things.jsonld');
+    const A = secs.find((x) => x.report === repA), B = secs.find((x) => x.report !== repA);
+    for (const k of KEYS) await s.accept(k);
+    const none = await s.saveNone(); const shown = await refusalState(s);
+    const noteRows = (await s.page.locator('[data-testid="merge-note"] [data-testid="problem-row"]').allInnerTexts()).map(norm);
+    const place = await followLink(s, '[data-testid="merge-note"]');
+    await s.page.locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+    const secs2 = await replySections(s); const gone = await refusalState(s);
+    const saved = await s.save(); const j = saved.json;
+    const provB = (m) => m.provenance?.checkReportSha256 === B?.report && m.provenance?.proposalSha256 === sha(Buffer.from(pasteB));
+    return all(eq(st, VALIDATED, 'status after reply B'), eq(secs.length, 2, 'two reply sections'),
+      B && KEYS.every((k) => B.items.includes(k)) ? true : `every item is not in B's section: ${JSON.stringify(B?.items)}`,
+      eq((B?.blocks || []).filter((b) => ['t1', 't2'].includes(b.thing)).map((b) => [b.thing, b.mergeNotes.length]), [['t1', 0], ['t2', 0]], 'B\'s t1 and t2 blocks, with no merge note'),
+      eq(A?.kept, [KEPT_FOR_ACTS], 'A\'s section says why it stays'), eq((A?.blocks || []).map((b) => [b.thing, b.mergeNotes.map((m) => m.text)]), [['t1', ['t2 and t1 will be saved as ot:Organization.']]], 'A\'s section holds t1\'s block with the merge note'),
+      none === null ? true : `a download (${none.suggestedFilename()}) though the merge names no thing of this act`,
+      eq(noteRows.length, 1, `one problem row in the merge note: ${JSON.stringify(noteRows)}`), noteRows[0]?.startsWith('E-ACC-THING-ACT · — · ') ? true : `the merge note's row: ${noteRows[0]}`,
+      eq(shown?.text, MERGE_NOTICE, 'the notice beside Save SDD'), eq(shown?.link, 'Go to the merge', 'the notice\'s link'),
+      eq([place.focused, place.inView], [true, true], `after the link, the merge note is focused and in view (${place.active})`),
+      eq(secs2.length, 1, 'A\'s section after Clear decision on the merge note'), eq(gone, null, 'the notice after Clear decision'),
+      eq((j.things || []).map((t) => t.key), ['ot:Organization', CCT], 'things'), (j.things || []).every((t) => t.provenance?.checkReportSha256 === B?.report) ? true : 'a thing without B\'s report',
+      (j.mappings || []).every(provB) ? true : `a mapping without the provenance of B's report: ${JSON.stringify((j.mappings || []).map((m) => m.provenance?.checkReportSha256?.slice(0, 8)))}`,
+      eq(j.mappings?.find((m) => m.key === KEYS[2])?.relation, null, 'Cost Center\'s relation'), eq(j.open, [], 'open'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO1-Δ22: the same reply checked again keeps its acts and adds none (CV-O2)', async (s) => {
+    await things8(s); await s.name(BY); await mergeT2(s, 'Merge');
+    await s.paste(rd(W('minimal/proposal-things.txt'))); const st = await s.status();
+    const secs = await replySections(s); const t1b = secs[0]?.blocks.find((b) => b.thing === 't1');
+    const kept = (await s.page.locator('[data-testid="kept-for-acts"]').allInnerTexts()).map(norm);
+    const { acts } = await exportedActs(s);
+    for (const k of KEYS) await s.accept(k);
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status after the second check'), eq(secs.length, 1, 'exactly one reply section'), eq(t1b?.mergeNotes.map((m) => m.text), ['t2 and t1 will be saved as ot:Organization.'], 'the merge note still on t1\'s block'),
+      eq(kept, [], 'a section saying it is kept for acts'), acts ? true : 'the export has no acts', eq((acts || []).map((a) => a.act), ['merge'], 'the export\'s acts: the merge once, nothing for the second check'),
+      sddEquals(saved, W('minimal/sdd-merged-new.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO1-Δ23 (a): a refused save\'s reason for a thing; keys quoted; the link focuses the thing\'s block (CV-O3, RV-O4)', async (s) => {
+    await things8(s, rd(W('minimal/proposal-thing-ice.txt'))); await s.name(BY); for (const k of KEYS) await s.accept(k);
+    const none = await s.saveNone(); const shown = await refusalState(s); const q = await refusalQuoted(s);
+    const place = await followLink(s, '[data-testid="thing"][data-thing="t2"]');
+    await s.confirmAssessed('t2'); const gone = await refusalState(s);
+    return all(none === null ? true : 'a download before Confirm assessed',
+      eq(shown?.text, `Nothing was saved. ${CCT}: The thing ${CCT} is classed as information content; confirm that its evidence and rationale were assessed before accepting it. (E-ACC-UNCONFIRMED; its row is on the thing.)`, 'the notice'),
+      eq(shown?.link, `Go to ${CCT}`, 'the link'), q?.notice.includes(CCT) ? true : `the key is not a quoted element of the notice: ${JSON.stringify(q?.notice)}`, q?.link.includes(CCT) ? true : `the key is not a quoted element of the link: ${JSON.stringify(q?.link)}`,
+      eq([place.focused, place.inView], [true, true], `after the link, t2's block is focused and in view (${place.active})`), eq(gone, null, 'the notice after Confirm assessed'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO1-Δ23 (b): a refused save\'s reason for the binding, beside the previous SDD; the right previous SDD saves as made (CV-O3, RV-O4; SDD R-S18)', async (s) => {
+    const { opening } = await registrarSequence(s, false);
+    await s.openPrevious(W('minimal/sdd.jsonld')); const kept = [await s.decision(KEYS[0]), await s.decision(KEYS[2])];
+    const none = await s.saveNone(); const shown = await refusalState(s);
+    const prevRow = await s.page.evaluate(() => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const p = document.querySelector('[data-testid="previous"]'); const n = p?.nextElementSibling; return { next: n?.dataset?.testid ?? null, text: norm(n?.textContent) }; });
+    const place = await followLink(s, '[data-testid="previous"]');
+    await s.openPrevious(W('minimal/sdd-things.jsonld')); const gone = await refusalState(s);
+    const prevRow2 = await s.page.evaluate(() => document.querySelector('[data-testid="previous"]')?.nextElementSibling?.dataset?.testid ?? null);
+    const saved = await s.save();
+    return all(opening, eq(kept, [`Accepted by ${BY}`, 'Accepted by Dana'], 'both decisions kept after the other previous SDD'), none === null ? true : 'a download though the binding fails',
+      eq(prevRow.next, 'problem-row', 'a problem row directly after the previous-SDD line'), prevRow.text.startsWith('E-ACC-MISMATCH · ') ? true : `the row beside the previous SDD: ${prevRow.text}`,
+      eq(shown?.text, `Nothing was saved. Check report 1 was made against the known things of the SDD ${repSha('minimal/sdd-things.jsonld')}, which is not the known SDD of this act. (E-ACC-MISMATCH; its row is beside the previous SDD.)`, 'the notice'),
+      eq(shown?.link, 'Go to the previous SDD', 'the link'), eq(place.focused, true, `after the link, the previous-SDD line is focused (${place.active})`),
+      eq(gone, null, 'the notice after opening minimal/sdd-things.jsonld again'), prevRow2 === 'problem-row' ? 'the row beside the previous SDD is still shown' : true,
+      sddEquals(saved, W('minimal/sdd-org-cc-known.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  // ----- Reject thing's scope (CV-O2, 2026-12-13) -----
+  await scene('W-PRO8-Δ12: Reject thing on a type with outgoing, incoming and self references: they are reconsidered, never rejected (CV-O2)', async (s) => {
+    const PA = ['at:Person/Active', 'at:Person/Email', 'at:Person/Employee Number', 'at:Person/Full Name', 'at:Person/Start Date'];
+    await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+    await s.reconsider(PERSON.type); const recon = []; for (const k of PERSON_RECON) recon.push(await itemState(s, k));
+    await s.build(); const clip = await s.copy(0);
+    await s.paste(rd(W('full/proposal-person-a.txt'))); const st = await s.status();
+    await s.name('Dana'); await s.accept(PERSON.manager);
+    const before = await exportedActs(s); const n0 = before.acts?.length ?? 0;
+    await s.name(BY); const wr = await timed(() => s.rejectThing('t1'));
+    const person = await s.decision(PERSON.type); const attrs = []; for (const k of PA) attrs.push(await itemState(s, k));
+    const dep = await s.decision(PERSON.department), own = await s.decision(PERSON.owner); const mgr = await itemState(s, PERSON.manager);
+    const stale = (await s.page.locator('[data-testid="prompts-stale"]').allInnerTexts()).map(norm);
+    const REFS = JSON.parse(rd(W('full/sdd.jsonld'))).mappings.filter((m) => m.kind === 'reference').map((m) => m.key);
+    const refsRejected = []; for (const k of REFS) { const d = await decOf(s, k); if (d.startsWith('Rejected by')) refsRejected.push(k); }
+    const { acts } = await exportedActs(s); const after = (acts || []).slice(n0);
+    const wantActs = [...PA.slice(0, 4).map((k) => ['reconsider', k]), ['clearDecision', PERSON.manager], ['reconsider', PA[4]], ['decide', PERSON.type]];
+    const none = await s.saveNone(); const shown = await refusalState(s);
+    const activeRows = await s.item('at:Person/Active').first().evaluate((it) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); return [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), next: r.nextElementSibling?.dataset?.testid ?? null, nextText: norm(r.nextElementSibling?.textContent) })); });
+    const about = activeRows.find((r) => r.text.startsWith('E-ACC-ABOUT · at:Person/Active · '));
+    const stale2 = (await s.page.locator('[data-testid="prompts-stale"]').allInnerTexts()).map(norm);
+    return all(...recon.map((x, i) => reconsidering(x, BY, PERSON_RECON[i])), bytesEq(clip, rdb(W('full/prompt-person.txt')), 'clipboard vs full/prompt-person.txt'), eq(st, VALIDATED, 'status'),
+      eq(person, `Rejected by ${BY}`, 'ot:Person after Reject thing'), ...attrs.map((x, i) => reconsidering(x, BY, PA[i])), eq(stale, [STALE], 'the stale-prompts text'),
+      eq([dep, own], [RECONSIDERING(BY), RECONSIDERING(BY)], 'Department (outgoing) and Hardware/Owner (incoming) still reconsidered'),
+      eq(mgr.dec, CARRIED(BY), 'Manager (self): its decision cleared, carried'), eq(refsRejected, [], 'references reading Rejected by …'),
+      acts ? true : 'the export has no acts', eq(after.map((a) => [a.act, a.key]), wantActs, 'the acts after Dana\'s Accept, in order'),
+      after.every((a) => a.by === BY && inWin(a.at, wr)) ? true : `an act after Dana's Accept not by ${BY} at the Reject thing click: ${JSON.stringify(after.map((a) => [a.act, a.by, a.at]))}`,
+      eq(after.at(-1)?.decision, 'reject', 'the last act rejects ot:Person'),
+      none === null ? true : 'a download though at:Person/Active is about a thing not written', about ? true : `no E-ACC-ABOUT row on at:Person/Active: ${JSON.stringify(activeRows)}`,
+      eq(about && [about.next, about.nextText], ['refusal-hint', ABOUT_HINT], 'the hint under the E-ACC-ABOUT row'),
+      eq(shown?.text, 'Nothing was saved. at:Person/Active: at:Person/Active is about ot:Person, which is not a thing of the SDD this act would write. Decide it again. (E-ACC-ABOUT; its row is on the item.)', 'the notice'),
+      eq(stale2, [STALE], 'the way on: the stale-prompts text'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ13: Reject thing on a type with containments: they are reconsidered, never rejected (CV-O2)', async (s) => {
+    const SA = ['at:Server/Hostname', 'at:Server/IP Address', 'at:Server/Maintenance Window Start', 'at:Server/Ports~1Protocols', 'at:Server/Rack Position'];
+    const CTS = ['ot:Server', 'ct:ot:Blade Server', 'ct:ot:Hard Drive'];
+    await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+    await s.reconsider('ot:Server'); const recon = []; for (const k of CTS) recon.push(await itemState(s, k));
+    await s.build(); const clip = await s.copy(0);
+    await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status();
+    await s.name(BY); await s.reject('ct:ot:Hard Drive'); const hd1 = await s.decision('ct:ot:Hard Drive');
+    await s.rejectThing('t1');
+    const server = await s.decision('ot:Server'); const attrs = []; for (const k of SA) attrs.push(await itemState(s, k));
+    const blade = await s.decision('ct:ot:Blade Server'); const hd = await itemState(s, 'ct:ot:Hard Drive');
+    const ctRejected = []; for (const k of ['ct:ot:Blade Server', 'ct:ot:Hard Drive']) { const d = await decOf(s, k); if (d.startsWith('Rejected by')) ctRejected.push(k); }
+    const none = await s.saveNone();
+    const hostRows = (await s.item('at:Server/Hostname').first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    return all(...recon.map((x, i) => reconsidering(x, BY, CTS[i])), bytesEq(clip, rdb(W('full/prompt-server-ct.txt')), 'clipboard vs full/prompt-server-ct.txt'), eq(st, VALIDATED, 'status'),
+      eq(hd1, `Rejected by ${BY}`, 'Hard Drive after Reject'), eq(server, `Rejected by ${BY}`, 'ot:Server after Reject thing'), ...attrs.map((x, i) => reconsidering(x, BY, SA[i])),
+      eq(blade, RECONSIDERING(BY), 'Blade Server still reconsidered'), eq(hd.dec, CARRIED(BY), 'Hard Drive: its Reject cleared, carried'), eq(ctRejected, [], 'containments reading Rejected by …'),
+      none === null ? true : 'a download though at:Server/Hostname is about a thing not written', hostRows.some((r) => r.startsWith('E-ACC-ABOUT · at:Server/Hostname · ')) ? true : `no E-ACC-ABOUT row on at:Server/Hostname: ${JSON.stringify(hostRows)}`,
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ14: Reject thing after a merge reaches the survivor\'s members; Cancel and Escape record nothing; the merge note on the survivor (CV-O2, CV-O3)', async (s) => {
+    await things8(s); await s.name(BY);
+    const t2before = await thingState(s, 't2');
+    const dc = await mergeT2(s, 'Cancel'); const v1 = await thingsView(s); const t2c = await thingState(s, 't2');
+    const de = await mergeT2(s, 'Escape'); const v2 = await thingsView(s); const t2e = await thingState(s, 't2');
+    await mergeT2(s, 'Merge'); const secs = await replySections(s); const blocks = secs[0]?.blocks || [];
+    const { acts } = await exportedActs(s);
+    await s.rejectThing('t1'); const decs = await s.decisions();
+    const none = await s.saveNone(); const shown = await refusalState(s);
+    const noteRows = (await s.page.locator('[data-testid="merge-note"] [data-testid="problem-row"]').allInnerTexts()).map(norm);
+    await s.page.locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+    const t2back = await thingState(s, 't2'); const cc = await s.decision(KEYS[2]);
+    const saved = await s.save(); const j = saved.json;
+    const same = (a, b) => JSON.stringify([a.items, a.rows, a.buttons]) === JSON.stringify([b.items, b.rows, b.buttons]);
+    return all(eq([dc.opened, dc.after, de.opened, de.after], [1, 0, 1, 0], 'the dialog opened, then closed by Cancel and by Escape'), eq([v1.mergeNotes, v2.mergeNotes], [[], []], 'merge notes after Cancel and Escape'),
+      same(t2before, t2c) && same(t2before, t2e) ? true : `t2's block changed after Cancel or Escape: ${JSON.stringify([t2before.items, t2c.items, t2e.items])}`,
+      eq(blocks.filter((b) => b.thing === 't2').length, 0, 't2\'s block while the merge is held'),
+      eq(blocks.find((b) => b.thing === 't1')?.mergeNotes, [{ text: 't2 and t1 will be saved as ot:Organization.', clear: true }], 'the merge note and its Clear decision on t1\'s block'),
+      acts ? true : 'the export has no acts', eq((acts || []).map((a) => a.act), ['merge'], 'the export\'s acts: one merge, nothing for the two dialogs left'),
+      eq(decs, KEYS.map(() => `Rejected by ${BY}`), 'ot:Organization, Name and Cost Center after Reject thing on t1'),
+      none === null ? true : 'a download though no thing of the merge is saved', eq(noteRows.length, 1, `one row in the merge note: ${JSON.stringify(noteRows)}`), noteRows[0]?.startsWith('E-ACC-THING-ACT · — · ') ? true : `the merge note's row: ${noteRows[0]}`,
+      eq([shown?.text, shown?.link], [MERGE_NOTICE, 'Go to the merge'], 'the notice and its link'),
+      t2back.items.includes(KEYS[2]) ? true : `t2's block is not back with Cost Center: ${JSON.stringify(t2back.items)}`, eq(cc, `Rejected by ${BY}`, 'Cost Center after Clear decision on the merge'),
+      eq([j.mappings, j.things, [...(j.open || [])].sort()], [[], [], [...KEYS].sort()], 'the saved SDD: mappings [], things [], open all three keys (the scene names the keys, not their order)'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ15: Reject thing after a split: the split block\'s attributes are its own; Cancel and Escape record nothing (CV-O2)', async (s) => {
+    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
+    await s.paste(rd(W('full/proposal-things.txt'))); const st = await s.status();
+    const pick = (d) => d.getByRole('checkbox', { name: PD, exact: true }).check();
+    const dc = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Cancel'); const v1 = await thingsView(s);
+    const de = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Escape'); const v2 = await thingsView(s);
+    await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Split'); const v3 = await thingsView(s);
+    const keys = await s.itemKeys(); const before = {}; for (const k of keys) before[k] = await s.decision(k);
+    await s.name(BY); await s.rejectThing('t11');
+    const after = {}; for (const k of keys) after[k] = await s.decision(k);
+    const changed = keys.filter((k) => before[k] !== after[k]);
+    await s.page.locator('[data-testid="thing"][data-split-from="t11"]').first().getByRole('button', { name: 'Reject thing', exact: true }).click(); await s.settle();
+    const pd2 = await s.decision(PD);
+    await s.clear(PC); await s.clear(PD); await s.confirmAssessed('t9'); await s.bulkAccept(52);
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status'), eq([dc.opened, dc.after, de.opened, de.after], [1, 0, 1, 0], 'the dialog opened, then closed by Cancel and by Escape'),
+      eq([v1.splits, v2.splits], [[], []], 'split blocks after Cancel and Escape'), eq(v3.splits.map((x) => [x.from, x.text, x.items]), [['t11', 'Split from t11', [PD]]], 'the split block'),
+      eq(changed, [PC], 'the items changed by Reject thing on t11: Purchase Cost only (t11 is no type\'s referent)'), eq([after[PC], after[PD]], [`Rejected by ${BY}`, ''], 'Purchase Cost rejected, Purchase Date (moved) undecided'),
+      eq(pd2, `Rejected by ${BY}`, 'Purchase Date after Reject thing on the split block'), sddEquals(saved, W('full/sdd-split.jsonld'), s), eq(s.requests, [], 'request log'));
   });
   // ----- SDD-operator v0.9 (prop-007 N-4): a Normalized Source Contract (PR-O7, RV-O1, RV-O4) -----
   // The Jira reference for "every control ... enabled as for a Jira schema": W-JO1 steps 1–6 on the minimal schema.
@@ -1249,7 +1614,25 @@ async function scenes() {
     const rowsBefore = (await s.rows()).filter((r) => r.startsWith('E-USAGE'));
     await s.page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await s.settle();
     const usage = (await s.rows()).filter((r) => r.startsWith('E-USAGE · ')); const nb = await s.batches().count();
-    return all(eq(rowsBefore, [], 'E-USAGE rows before Build prompt'), eq(usage.length, 1, `E-USAGE rows after Build prompt: ${JSON.stringify(usage)}`), eq(nb, 0, 'batches after Build prompt'),
+    // restated 2026-12-13 (point 6, OO-8): the row's message is SDD R-S41's contract detail; under it the note and the
+    // button Start without previous SDD; (a) pressing it with nothing held starts fresh, with no dialog
+    const detail = `the previous SDD was made from another contract (${prev.source.contractId}); this input is ${plan.flags[0].current}`;
+    const note = await s.page.evaluate(() => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const n0 = document.querySelector('[data-testid="start-without-previous-note"]'); const n = n0 && n0.cloneNode(true); if (n) n.querySelectorAll('button').forEach((b) => b.remove()); /* reading (as for merge-note, whose Clear decision sits inside it): the note's text is its own, not that of a button inside it */ const rows = [...document.querySelectorAll('[data-testid="problem-row"]')].filter((r) => r.textContent.includes('E-USAGE'));
+      return n ? { text: norm(n.textContent), under: rows.length > 0 && !!(rows[0].compareDocumentPosition(n0) & Node.DOCUMENT_POSITION_FOLLOWING) } : null; });
+    const startBtn = s.page.getByRole('button', { name: 'Start without previous SDD', exact: true }); const nStart = await startBtn.count();
+    if (nStart) { await startBtn.first().click(); await s.settle(); }
+    const dlgA = await s.page.getByRole('dialog').count();
+    const gone = { previous: await s.page.locator('[data-testid="previous"]').count(), plan: await s.page.locator('[data-testid="plan"]').count() };
+    const decA = (await s.page.locator('[data-testid="item"] [data-testid="decision"]').allInnerTexts()).map(norm).filter(Boolean);
+    await s.build(); const nbA = await s.batches().count(); const clipA = nbA ? (await s.copy(0)).toString('utf8') : '';
+    const rowsA = await s.rows();
+    const restated = all(usage[0]?.endsWith(detail) ? true : `the E-USAGE row's message is not R-S41's contract detail ${JSON.stringify(detail)}: ${JSON.stringify(usage[0])}`,
+      eq(note, { text: 'This previous SDD was made from another source, so no prompt can name it. Start without previous SDD starts a fresh review of this source: nothing is carried from it, and every item is open.', under: true }, 'the note under the row'),
+      eq(nStart, 1, 'the button Start without previous SDD'), eq(dlgA, 0, '(a) a dialog, though the session holds nothing'), eq(gone, { previous: 0, plan: 0 }, '(a) the previous-SDD line and the plan after Start without previous SDD'),
+      eq(decA, [], '(a) items with a decision'), eq(nbA, 1, '(a) one batch'), clipA.split('\n').includes('previous: none') ? true : `(a) the batch's previous: line is not "previous: none": ${JSON.stringify(clipA.split('\n').find((l) => l.startsWith('previous:')))}`,
+      // reading: "no row" is no row from Build prompt; the contract's own findings stay shown (PR-O7(b))
+      eq(rowsA.filter((r) => !r.startsWith('FL-NSC-FINDING · ')), [], '(a) rows after Build prompt, the findings of the contract aside'));
+    return all(restated, eq(rowsBefore, [], 'E-USAGE rows before Build prompt'), eq(usage.length, 1, `E-USAGE rows after Build prompt: ${JSON.stringify(usage)}`), eq(nb, 0, 'batches after Build prompt'),
       eq(want, 'Previous SDD open: nsc:gen:4a022d9dbb2b84f1, 5 mapping(s), 0 open, 0 retired.', 'harness: the expected line'),
       eq(lines.map((l) => l.text), [want], 'the previous-SDD line (RV-O1: its source.contractId)'),
       lines[0]?.quoted.includes(prev.source.contractId) ? true : `the contractId is not a quoted element of the previous-SDD line: ${JSON.stringify(lines[0]?.quoted)}`,
@@ -1259,6 +1642,42 @@ async function scenes() {
       flags[0] && flags[0].text.includes(fl.previous) && flags[0].text.includes(fl.current) ? true : `the FL-SOURCE-CHANGED row does not name both contractIds ${fl.previous} and ${fl.current}: ${JSON.stringify(flags[0]?.text)}`,
       flags[0] && flags[0].quoted.includes(fl.previous) && flags[0].quoted.includes(fl.current) ? true : `the contractIds are not quoted elements of the FL-SOURCE-CHANGED row (RV-O3): ${JSON.stringify(flags[0]?.quoted)}`,
       eq(accepted, [], 'items reading Accepted by …'), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO7-Δ2 (b): Start without previous SDD after acts: the confirmation dialog, Cancel, Escape, Export review details, then a fresh start (CV-O3; restated 2026-12-13, OO-8)', async (s) => {
+    const MT = 'att:#/Maintainer'; const t0 = Date.now();
+    await s.openPrevious(W('nsc/sdd-things.jsonld')); await s.openSchema(NSC('teams-maintainer.contract.json'));
+    await s.build(); await s.copy(0); await s.paste(rd(W('nsc/proposal-maintainer.txt'))); await s.name(BY); await s.accept(MT);
+    const cur = JSON.parse(rd(W('nsc/sdd-things-v2.jsonld'))).source.contractId, other = JSON.parse(rd(W('nsc/sdd-jira-users.jsonld'))).source.contractId;
+    await s.openPrevious(W('nsc/sdd-jira-users.jsonld')); const kept = await s.decision(MT);
+    const prevLine = (await s.line('Previous SDD open:')).map((l) => l.text);
+    await s.page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await s.settle();
+    const usage = (await s.rows()).filter((r) => r.startsWith('E-USAGE · ')); const nb = await s.batches().count();
+    const btn = s.page.getByRole('button', { name: 'Start without previous SDD', exact: true }); const nBtn = await btn.count();
+    const dlgText = () => s.page.evaluate(() => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const d = [...document.querySelectorAll('[role="dialog"]')].find((x) => x.getClientRects().length); if (!d) return null; const c = d.cloneNode(true); c.querySelectorAll('button').forEach((b) => b.remove()); return { testid: d.dataset.testid ?? null, text: norm(c.textContent), buttons: [...d.querySelectorAll('button')].map((b) => norm(b.textContent)) }; });
+    const state = async () => ({ dec: await s.decision(MT), previous: await s.page.locator('[data-testid="previous"]').count(), replies: await s.page.locator('[data-testid="reply"]').count() });
+    const st0 = await state();
+    await btn.first().click(); await s.settle(); const d1 = await dlgText();
+    await s.page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click(); await s.settle(); const afterCancel = [await dlgText(), await state()];
+    await btn.first().click(); await s.settle(); await s.page.keyboard.press('Escape'); await s.settle(); const afterEsc = [await dlgText(), await state()];
+    await btn.first().click(); await s.settle();
+    const [dl] = await Promise.all([s.page.waitForEvent('download'), s.page.getByRole('dialog').getByRole('button', { name: 'Export review details', exact: true }).click()]);
+    const ex = { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) }; const stillOpen = await dlgText();
+    let acts = null; try { acts = JSON.parse(ex.bytes.toString('utf8')).acts; } catch { /* judged below */ }
+    await s.page.getByRole('dialog').getByRole('button', { name: 'Start without previous SDD', exact: true }).click(); await s.settle();
+    const end = { dialog: await dlgText(), previous: await s.page.locator('[data-testid="previous"]').count(), dec: await decOf(s, MT), replies: await s.page.locator('[data-testid="reply"]').count() };
+    await s.build(); const nb2 = await s.batches().count(); const clip = nb2 ? (await s.copy(nb2 - 1)).toString('utf8') : '';
+    return all(eq(kept, `Accepted by ${BY}`, 'Maintainer after opening the other previous SDD'), prevLine.some((l) => l.includes(other)) ? true : `the previous-SDD line does not name ${other}: ${JSON.stringify(prevLine)}`,
+      eq(usage.length, 1, `one E-USAGE row: ${JSON.stringify(usage)}`), usage[0]?.endsWith(`the previous SDD was made from another contract (${other}); this input is ${cur}`) ? true : `the row's detail: ${JSON.stringify(usage[0])}`,
+      eq(nb, 0, 'batches after the refused Build prompt'), eq(nBtn, 1, 'the button Start without previous SDD'),
+      eq(d1 && [d1.testid, d1.text], ['dialog-start-without', "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them."], 'the confirmation dialog and its text'),
+      d1 && ['Export review details', 'Start without previous SDD', 'Cancel'].every((b) => d1.buttons.includes(b)) ? true : `the dialog's buttons: ${JSON.stringify(d1?.buttons)}`,
+      eq(afterCancel, [null, st0], 'after Cancel: no dialog, nothing changed'), eq(afterEsc, [null, st0], 'after Escape: no dialog, nothing changed'),
+      /^sdd-review-.+\.json$/.test(ex.name) ? true : `the export's name ${ex.name}`, acts ? true : 'the export has no acts',
+      (acts || []).some((a) => a.act === 'decide' && a.key === MT && a.by === BY && inWin(a.at, { t0, t1: Date.now() })) ? true : `the export's acts do not hold the Accept of ${MT}: ${JSON.stringify(acts).slice(0, 300)}`,
+      eq(stillOpen?.testid, 'dialog-start-without', 'the dialog is still open after Export review details'),
+      eq(end, { dialog: null, previous: 0, dec: '', replies: 0 }, 'after Start without previous SDD: no dialog, no previous-SDD line, Maintainer undecided, no reply section'),
+      eq(nb2 >= 1, true, 'a batch after Build prompt'), clip.split('\n').includes('previous: none') ? true : `the batch's previous: line: ${JSON.stringify(clip.split('\n').find((l) => l.startsWith('previous:')))}`,
+      eq(s.requests, [], 'request log'));
   });
   await scene('Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)', async (s) => {
     await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
