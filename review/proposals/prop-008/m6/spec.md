@@ -201,3 +201,99 @@ Tool results after the regeneration with `--write`:
 - `registry-check`: ok, 536 rows.
 - `citations`: ok, 252 citations and 6 seam rows.
 - `witness-check`: ok, 240 files, 4,816 digests and 28 prompts.
+
+## 8. Addendum: regression witnesses and scenes for the judge's Task D (2026-12-13)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent),
+who acts for Aaron Damiano, registrar. Branch `p8-m6spec2`, from `prop-008` at `a657d9a`.
+
+The independent judge ran its properties on prop-008 `16090c6` (page 8551a9e7) and found five defects against
+existing spec text (`m6/judge.md` D8). A builder is fixing them on another branch.
+
+What I did:
+
+- made each defect a regression witness or scene, so that the generator can issue fixtures from the text alone and
+  the judge can check them;
+- changed no rule; each item restates a rule the spec already has;
+- set out four open questions for the registrar in `m6/spec-open-questions.md`.
+
+What I read: `spec/`, `harness/UI-CONTRACT.md`, the registry, this folder's notes and the judge's notes. I read none
+of `src/`, `site/`, the rest of `harness/`, `tools/lib/`, `tools/oracle/` or `aids/`. I created and edited no fixture
+file.
+
+### 8.1 What was added
+
+| Finding | Rule pinned | New witness or scene |
+|---|---|---|
+| J-M6-3 (service) | SDD R-S18 ("within a code, the first failing key in key order"), R-S43 | **W-CS6-Δ94**: W-CS6-Δ83 (f)'s command with both entries naming the server-ct report, which covers neither key. `decisions` order is `ot:Person`, then `at:Person/Manager`. Expected: E-ACC-UNCOVERED naming `at:Person/Manager`, first in key order. (b) is the reverse order; the control is Δ83 (f). |
+| sibling of J-M6-3 | R-S18 | **W-CS6-Δ95**: E-ACC-UNCOVERED with no `report` member, using W-CS6-Δ25's inputs. Two uncovered keys come in reverse key order. Expected: `at:Organization/Name`. |
+| sibling of J-M6-3 | R-S18, R-S42 | **W-CS6-Δ96**: E-ACC-RELATION with two failing `relations` members, the first being Name's. Expected: `at:Organization/Cost Center`, first in key order. |
+| J-M6-5 (service) | R-S38, R-S39, R-S40 | **W-CS6-Δ97**: on skeleton v2 over `minimal/sdd-things.jsonld`, a reply names a new thing t1 for Cost Center. The previous `th:at:Organization/Cost Center` is reopened, and t1 takes its key. A confirmation `{"key": "th:at:Organization/Cost Center"}` is refused E-ACC-THING-ACT with that key, and so is a merge naming it. Control 1 (no entry) writes t1 under the key. Control 2 (the entry by `{report, id}`) has no effect. |
+| J-M6-1 (page) | SDD-operator CV-O2, CV-O3, V-O1 | **W-PRO1-Δ24**: a null-equivalents edit is exported (`sdd-relay-material/3`) with the name in **Your name** and its time, after the Accepts. (b) changes the name before the edit. |
+| J-M6-2 (page) | CV-O2, CV-O3, V-O1 | **W-PRO1-Δ25**: two edits in a row on Cost Center give two acts, in order, each with its own entry, name and time. The SDD holds the latest entry. |
+| J-M6-1 and J-M6-2 in a project | CV-O3, CV-O4, V-O1 | **W-PRJ-Δ15**: the same two edits in a project. The work file (`sdd-work/4`) holds two acts with names and times, and the saved SDD's **Export review details** holds the same acts. |
+| J-M6-4 (page) | CV-O2, V-O1 | **W-PRO1-Δ26**: replies A and B are checked, with Cost Center accepted on A and Name on B. A is checked again, and nothing changes: two sections in the order A then B, each item where it was, and `ot:Organization` still in B. Its Accept names B's report. |
+
+Housekeeping:
+
+- **Status notes.** Both specs' status lines have a 2026-12-13 revision note: "on the judge's Task D findings, by the
+  spec author's delegate (Claude, an agent), pending the registrar's review".
+- **Records.** There is an SDD §11 item 9 and an SDD-operator §15 paragraph, *The judge's Task D findings*.
+- **Witness lists.** The new items are in the lists of R-S18, R-S38, R-S39, R-S40, R-S42, R-S43, V-S5 and V-S9, and
+  of CV-O2, CV-O3, CV-O4 and V-O1.
+- **Pending files.** Three are listed in SDD §11 *Pending issue at M2*, all for W-CS6-Δ97:
+  `minimal/proposal-org-cc-new.txt`, `minimal/check-report-org-cc-new.jsonld` and `minimal/sdd-org-cc-new.jsonld`.
+  W-CS6-Δ94 to Δ96 and every scene use only issued files.
+- **Tables.** The reciprocal tables and the registry's "Cited by" column were regenerated with the tools' `--write`.
+
+### 8.2 Readings, and what the text decides
+
+1. **J-M6-4: the text decides the outcome.** CV-O2 says "Pasting and checking the same reply again is not an act and
+   changes nothing: no second section". So the replies keep the order in which they were first checked, and "the
+   latest validated reply that covers it" stays B for an item undecided on B. I did not have to invent an outcome.
+   The judge's remark, that the text would need saying if "latest" meant latest *checked*, is answered by "changes
+   nothing". Q-D2 is not reached, because the scene builds one prompt.
+2. **A null-equivalents act's boundaries.** CV-O2 and V-O1 do not say when an edit of the `Null-equivalents` field
+   becomes an act, or what form its argument takes. The scenes read one entry, typed and then left (Tab), as one
+   action, as G2's "edit null-equivalents" is one action. Its time is within the window from the entry's first
+   keystroke to leaving the field ("the time of the click" read for a field). Its argument is "the entry made", in no
+   fixed form. If the page records an act per keystroke, W-PRO1-Δ24 fails it. I believe that is right ("one act per
+   act-performing action"), but the registrar may want the boundary stated. I added no locator to
+   `harness/UI-CONTRACT.md`, which adds no behaviour.
+3. **W-CS6-Δ97's key.** Control 1 relies on R-S39's "a thing reopened and decided again from the same first evidence
+   key gets its key back", and on R-S40's reopening of a non-referent thing whose one attribute changed. Both are
+   explicit. W-CS6-Δ45 and Δ87's control show the contrast: there the previous thing is carried at the start, holds
+   the key, and the new thing gets `#2`.
+4. **The R-S18 siblings.** The per-key E-ACC-MISMATCH is already pinned against `decisions` order by W-CS6-Δ81. I
+   added none for E-ACC-ABOUT, E-ACC-RANGE or E-ACC-UNCONFIRMED: their keys come from mappings and things, not from an
+   order the caller writes.
+
+### 8.3 Open questions (`m6/spec-open-questions.md`)
+
+- **Q-D1 (R-S39, F3).** The case is a confirmation naming a rejected type's referent that an accepted attribute keeps.
+  I recommend C: the referent goes with its type for reply attributes too, giving E-ACC-ABOUT. This matches R-S35,
+  W-CS6-Δ29 and the page's own hint text, and it makes F3's message true. A, keeping the CLI's behaviour and
+  rewording F3, is the alternative.
+- **Q-D2 (CV-O1, CV-O2).** The question is which prompt a paste is checked against. I recommend A, the current prompts
+  only: "replacement prompt" means the old one is replaced.
+- **Q-D3 (CV-O2, CV-O3, V-O1, R-S43).** The question is a merge or split made with **Your name** empty. I recommend A:
+  attributed acts are not offered while the name is empty. Saving another name invents attribution, and R-S43 forbids
+  an empty `by`.
+- **Q-T (R-S18's tie).** I recommend A: the covering report supplied first, as the product and the generator already
+  do, stated and pinned.
+
+### 8.4 Tool results (after the `--write` regeneration)
+
+- `node tools/citations.mjs`: ok, 255 cross-document citations, recorded identically in both tables; 6 mirrored seam
+  rows identical (252 before).
+- `node tools/registry-check.mjs`: ok, 536 registry rows recompute, 534 governed files listed, every cited prefix
+  resolves, every "Cited by" cell matches.
+- `node tools/witness-check.mjs`: ok, 240 witness files, 4,816 embedded digests, 28 prompts obey R-S11. The 7
+  rerun-plan notes are unchanged.
+
+The three pending files of W-CS6-Δ97 are not issued yet, so no tool checks them. `registry-check` sees only files
+that exist. The judge's runner will report W-CS6-Δ97 as missing its files until the generator issues them. Every other
+new witness and scene uses issued files only.
+
+One tool caveat: `registry-check` treats any 8-hex string in backticks in a spec as a registry hash prefix. So the
+page's hash is cited in the specs without backticks (page 8551a9e7).
