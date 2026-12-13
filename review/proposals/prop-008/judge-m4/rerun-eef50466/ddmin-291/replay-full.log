@@ -1,0 +1,3 @@
+nth 0 fails False pressed True sameRef 3 items [('at:Licence 0/a~1b~0c', 'Accepted by Alice')] left []
+nth 1 fails False pressed True sameRef 3 items [('at:object-type-attribute~1licence-0~1active-0', 'Rejected by Alice')] left []
+nth 2 fails False pressed True sameRef 3 items [('at:Licence 0/Name 2', 'Accepted by Alice')] left []

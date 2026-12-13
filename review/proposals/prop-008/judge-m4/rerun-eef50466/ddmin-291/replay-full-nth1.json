@@ -1,0 +1,515 @@
+{
+ "pressed": true,
+ "blocksWithRef": 3,
+ "block": {
+  "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+  "vis": true,
+  "label": "",
+  "cls": "cco:ont00001348 (Three-Dimensional Position)",
+  "items": [
+   {
+    "key": "at:object-type-attribute~1licence-0~1active-0",
+    "dec": "Rejected by Alice"
+   }
+  ],
+  "buttons": [
+   "Clear decision",
+   "Reject thing"
+  ]
+ },
+ "left": [],
+ "before": {
+  "blocks": [
+   {
+    "ref": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1",
+    "vis": true,
+    "label": "\\",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:Licence 0/Purchase Date",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing",
+     "Merge with…"
+    ]
+   },
+   {
+    "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1",
+    "vis": true,
+    "label": "\\",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "ot:Licence 0",
+      "dec": "Accepted by Alice"
+     },
+     {
+      "key": "at:Licence 0/Name",
+      "dec": "Rejected by Alice"
+     },
+     {
+      "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing",
+     "Merge with…",
+     "Split…"
+    ]
+   },
+   {
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "vis": true,
+    "label": "",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:Licence 0/a~1b~0c",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing"
+    ]
+   },
+   {
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "vis": true,
+    "label": "",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:object-type-attribute~1licence-0~1active-0",
+      "dec": "Rejected by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing"
+    ]
+   },
+   {
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "vis": true,
+    "label": "",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:Licence 0/Name 2",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "at:Licence 0/Purchase Date",
+    "dec": "Accepted by Alice",
+    "block": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1"
+   },
+   {
+    "key": "ot:Licence 0",
+    "dec": "Accepted by Alice",
+    "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+   },
+   {
+    "key": "at:Licence 0/Name",
+    "dec": "Rejected by Alice",
+    "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+   },
+   {
+    "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+    "dec": "Accepted by Alice",
+    "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+   },
+   {
+    "key": "at:Licence 0/a~1b~0c",
+    "dec": "Accepted by Alice",
+    "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+   },
+   {
+    "key": "at:object-type-attribute~1licence-0~1active-0",
+    "dec": "Rejected by Alice",
+    "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+   },
+   {
+    "key": "at:Licence 0/Name 2",
+    "dec": "Accepted by Alice",
+    "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+   },
+   {
+    "key": "at:Licence 0/Owner",
+    "dec": "Accepted by Alice",
+    "block": null
+   },
+   {
+    "key": "at:object-type-attribute~1licence-0~1notes-2",
+    "dec": "Accepted by Alice",
+    "block": null
+   }
+  ],
+  "merges": [
+   "t2 and t1 will be saved as ot:Licence 0. Clear decision",
+   "t2 and t1 will be saved as ot:Licence 0. Clear decision"
+  ],
+  "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+  "name": "Alice"
+ },
+ "after": {
+  "blocks": [
+   {
+    "ref": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1",
+    "vis": true,
+    "label": "\\",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:Licence 0/Purchase Date",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing",
+     "Merge with…"
+    ]
+   },
+   {
+    "ref": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1",
+    "vis": true,
+    "label": "\\",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "ot:Licence 0",
+      "dec": "Accepted by Alice"
+     },
+     {
+      "key": "at:Licence 0/Name",
+      "dec": "Rejected by Alice"
+     },
+     {
+      "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing",
+     "Merge with…",
+     "Split…"
+    ]
+   },
+   {
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "vis": true,
+    "label": "",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:Licence 0/a~1b~0c",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing"
+    ]
+   },
+   {
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "vis": true,
+    "label": "",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:object-type-attribute~1licence-0~1active-0",
+      "dec": "Rejected by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing"
+    ]
+   },
+   {
+    "ref": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|",
+    "vis": true,
+    "label": "",
+    "cls": "cco:ont00001348 (Three-Dimensional Position)",
+    "items": [
+     {
+      "key": "at:Licence 0/Name 2",
+      "dec": "Accepted by Alice"
+     }
+    ],
+    "buttons": [
+     "Clear decision",
+     "Reject thing"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "key": "at:Licence 0/Purchase Date",
+    "dec": "Accepted by Alice",
+    "block": "08f67bd503c625601d11fc6e4587984b918e12185b96905d10c6bc57d590b26c|t1"
+   },
+   {
+    "key": "ot:Licence 0",
+    "dec": "Accepted by Alice",
+    "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+   },
+   {
+    "key": "at:Licence 0/Name",
+    "dec": "Rejected by Alice",
+    "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+   },
+   {
+    "key": "at:object-type-attribute~1licence-0~1capacity-gb-1",
+    "dec": "Accepted by Alice",
+    "block": "c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1"
+   },
+   {
+    "key": "at:Licence 0/a~1b~0c",
+    "dec": "Accepted by Alice",
+    "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+   },
+   {
+    "key": "at:object-type-attribute~1licence-0~1active-0",
+    "dec": "Rejected by Alice",
+    "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+   },
+   {
+    "key": "at:Licence 0/Name 2",
+    "dec": "Accepted by Alice",
+    "block": "split:c3c325d9ed1ec77858a86e2edf00522f2a4ecdecd2f14d60d8e1e96501cdce51|t1|"
+   },
+   {
+    "key": "at:Licence 0/Owner",
+    "dec": "Accepted by Alice",
+    "block": null
+   },
+   {
+    "key": "at:object-type-attribute~1licence-0~1notes-2",
+    "dec": "Accepted by Alice",
+    "block": null
+   }
+  ],
+  "merges": [
+   "t2 and t1 will be saved as ot:Licence 0. Clear decision",
+   "t2 and t1 will be saved as ot:Licence 0. Clear decision"
+  ],
+  "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+  "name": "Alice"
+ },
+ "fails": false,
+ "log": [
+  {
+   "i": 1,
+   "t": "file",
+   "okStep": true
+  },
+  {
+   "i": 2,
+   "t": "build",
+   "okStep": true
+  },
+  {
+   "i": 4,
+   "t": "paste",
+   "okStep": true
+  },
+  {
+   "i": 6,
+   "t": "name",
+   "okStep": true
+  },
+  {
+   "i": 7,
+   "t": "block",
+   "okStep": true
+  },
+  {
+   "i": 8,
+   "t": "mergePick",
+   "okStep": true
+  },
+  {
+   "i": 9,
+   "t": "mergeGo",
+   "okStep": true
+  },
+  {
+   "i": 11,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 13,
+   "t": "build",
+   "okStep": true
+  },
+  {
+   "i": 15,
+   "t": "paste",
+   "okStep": true
+  },
+  {
+   "i": 17,
+   "t": "paste",
+   "okStep": true
+  },
+  {
+   "i": 19,
+   "t": "paste",
+   "okStep": true
+  },
+  {
+   "i": 21,
+   "t": "save",
+   "okStep": true
+  },
+  {
+   "i": 23,
+   "t": "block",
+   "okStep": true
+  },
+  {
+   "i": 25,
+   "t": "block",
+   "okStep": true
+  },
+  {
+   "i": 26,
+   "t": "splitPick",
+   "okStep": true
+  },
+  {
+   "i": 27,
+   "t": "splitGo",
+   "okStep": true
+  },
+  {
+   "i": 29,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 31,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 33,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 35,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 37,
+   "t": "relation",
+   "okStep": true
+  },
+  {
+   "i": 39,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 41,
+   "t": "bulk",
+   "okStep": true
+  },
+  {
+   "i": 42,
+   "t": "dialog",
+   "okStep": true
+  },
+  {
+   "i": 44,
+   "t": "block",
+   "okStep": true
+  },
+  {
+   "i": 45,
+   "t": "splitPick",
+   "okStep": true
+  },
+  {
+   "i": 46,
+   "t": "splitGo",
+   "okStep": true
+  },
+  {
+   "i": 48,
+   "t": "item",
+   "okStep": true
+  },
+  {
+   "i": 50,
+   "t": "block",
+   "okStep": true
+  },
+  {
+   "i": 51,
+   "t": "splitPick",
+   "okStep": true
+  },
+  {
+   "i": 52,
+   "t": "splitGo",
+   "okStep": true
+  },
+  {
+   "i": 54,
+   "t": "paste",
+   "okStep": true
+  },
+  {
+   "i": 56,
+   "t": "relation",
+   "okStep": true
+  },
+  {
+   "i": 58,
+   "t": "paste",
+   "okStep": true
+  },
+  {
+   "i": 61,
+   "t": "block",
+   "okStep": true
+  },
+  {
+   "i": 62,
+   "t": "mergePick",
+   "okStep": true
+  },
+  {
+   "i": 63,
+   "t": "mergeGo",
+   "okStep": true
+  },
+  {
+   "i": 65,
+   "t": "block",
+   "okStep": true
+  }
+ ]
+}
