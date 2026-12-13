@@ -708,7 +708,7 @@ as they were. The new runs are in `judge-m4/rerun-eef50466/aligned/` and `aligne
    - The moved attributes are about the thing the split makes. They do not name the thing they were split from, so
      Reject thing on that thing does not reach them. A split block has no reply id, so no reply item names it beyond
      its own items.
-   - New check: after a split, a split block holds exactly the attributes checked. 1,194 passes, 0 failures.
+   - New check: after a split, a split block holds exactly the attributes checked. 206 passes, 0 failures.
 6. **`--record DIR`** writes every page interaction with its concrete arguments, so that a session can be replayed.
    This needed no spec text.
 
