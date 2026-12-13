@@ -2706,8 +2706,74 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     const ok = promptSet(nsk, nskS, ninv, 200000, null, { previous: nthings });
     assert(ok.prompts.every((p) => promptKnownRaw(p) === knownLines(JSON.parse(nthings))) && promptKnown(ok.prompts[0]).length === JSON.parse(nthings).things.length, 'W-CS3-Δ19: control'); }
 
+  // ===================== the judge's Task D (2026-12-13; spec at 53bf01f): W-CS6-Δ94 to Δ97 =====================
+  // Regression witnesses that restate rules as they stand (no rule changes): R-S18's key order (Δ94 to Δ96) and R-S39's
+  // thing reference by key (Δ97). The three files SDD §11 lists as pending issue for W-CS6-Δ97 are made as the witness
+  // states: the paste written as stated, the report by C-S4, the SDD by C-S6. Every outcome the witnesses state is
+  // asserted; every refusal writes nothing (accept throws before it returns an SDD).
+  const DX = (es, extra = {}) => Object.assign({ by: AAR, decisions: es, nullEquivalents: {} }, extra);
+  // ---- W-CS6-Δ94: key order among entries whose own report does not cover their key (R-S18, R-S43) ----
+  { const prS = read(W + 'full/prompt-server-ct.txt'), rS = read(W + 'full/check-report-server-ct.jsonld'), pS = read(W + 'full/proposal-server-ct.txt');
+    const S = h(rS); const oS = JSON.parse(rS);
+    assert(sameJ(extract(pS).mappings.map((m) => m.key).sort(strCmp), ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server']) && oS.status === 'validated' && oS.previousSddSha256 === h(sddFull)
+      && [rA, rB].every((r) => JSON.parse(r).previousSddSha256 === oS.previousSddSha256), 'W-CS6-Δ94: S covers exactly the three keys and is bound to full/sdd.jsonld, as A and B are');
+    const onABS = [...onAB, { reportS: rS, paste: pS, promptText: prS }];
+    const ePer = E('ot:Person', 'accept', { report: S, by: AAR, at: AT }), eMan = E('at:Person/Manager', 'accept', { report: S, by: 'Dana', at: AT });
+    assert(strCmp('at:Person/Manager', 'ot:Person') < 0, 'W-CS6-Δ94: at:Person/Manager is first in key order (JavaScript string order)');
+    refusal('W-CS6-Δ94', 'E-ACC-UNCOVERED', 'at:Person/Manager', () => accept(fsk, fskS, finv, finvS, fB, DX([ePer, eMan]), onABS, sddFull));
+    refusal('W-CS6-Δ94 (b)', 'E-ACC-UNCOVERED', 'at:Person/Manager', () => accept(fsk, fskS, finv, finvS, fB, DX([eMan, ePer]), onABS, sddFull));
+    refusal('W-CS6-Δ94: control (W-CS6-Δ83 (f))', 'E-ACC-UNCOVERED', 'ot:Person', () => accept(fsk, fskS, finv, finvS, fB, D82({ person: { report: S } }), onABS, sddFull)); }
+  // ---- W-CS6-Δ95: the same key order with no report member (R-S18) ----
+  { assert(sameJ(extract(ccP).mappings.map((m) => m.key), [CC]) && JSON.parse(ccRep).previousSddSha256 === h(sddThings), 'W-CS6-Δ95: the report covers exactly Cost Center and names minimal/sdd-things.jsonld');
+    const eO = E(ORG, 'accept'), eN = E(NAME, 'accept'), eC = E(CC, 'accept');
+    refusal('W-CS6-Δ95', 'E-ACC-UNCOVERED', NAME, () => accept(sk, skS, inv, invS, fxB, DX([eO, eN, eC]), onCC, sddThings));
+    refusal('W-CS6-Δ95 (b)', 'E-ACC-UNCOVERED', NAME, () => accept(sk, skS, inv, invS, fxB, DX([eN, eO, eC]), onCC, sddThings));
+    assert(accept(sk, skS, inv, invS, fxB, DEC([CC], [], { merges: [[{ key: ORG }, { key: THCC }]] }), onCC, sddThings) === read(W + 'minimal/sdd-merged.jsonld'), 'W-CS6-Δ95: control (W-CS6-Δ25) gives minimal/sdd-merged.jsonld'); }
+  // ---- W-CS6-Δ96: the same key order for E-ACC-RELATION, whatever the order of relations' members (R-S18, R-S42) ----
+  { assert(thRep === read(W + 'minimal/check-report-things.jsonld') && thP === read(W + 'minimal/proposal-things.txt'), 'W-CS6-Δ96: W-CS4-Δ21\'s report and paste');
+    const d96 = (rel) => DX([E(ORG, 'accept'), E(NAME, 'accept'), E(CC, 'reject')], { relations: rel });
+    const relNC = { [NAME]: 'bfo:BFO_0000178', [CC]: 'bfo:BFO_0000178' }, relCN = { [CC]: 'bfo:BFO_0000178', [NAME]: 'bfo:BFO_0000178' };
+    assert(sameJ(Object.keys(relNC), [NAME, CC]) && sameJ(Object.keys(relCN), [CC, NAME]), 'W-CS6-Δ96: the members in the stated orders');
+    refusal('W-CS6-Δ96', 'E-ACC-RELATION', CC, () => accept(sk, skS, inv, invS, fxB, d96(relNC), onThings));
+    refusal('W-CS6-Δ96 (b)', 'E-ACC-RELATION', CC, () => accept(sk, skS, inv, invS, fxB, d96(relCN), onThings));
+    refusal('W-CS6-Δ96: control (W-CS6-Δ26)', 'E-ACC-RELATION', NAME, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [], { relations: { [NAME]: 'bfo:BFO_0000178' } }), onThings)); }
+  // ---- W-CS6-Δ97: a thing reference by key to a thing of the previous SDD that this act does not write, while a new
+  // thing takes the key (R-S38, R-S39, R-S40) ----
+  let s97;
+  { // the paste: the bytes of minimal/proposal-org-cc-known.txt with two changes, and no other
+    const ccNewT = read(W + 'minimal/proposal-cost-center-new.txt');
+    const i0 = ccNewT.indexOf('  "things": ['), i1 = ccNewT.indexOf('\n  ],\n', i0);
+    assert(i0 >= 0 && i1 > i0, 'W-CS6-Δ97: the things member of minimal/proposal-cost-center-new.txt');
+    const thingsText = ccNewT.slice(i0 + 2, i1 + 4); // "things": [ … ], as that file lays it out
+    let pNew = replaceOnce(pOC, '"things": []', thingsText, 'W-CS6-Δ97 (things)');
+    pNew = replaceOnce(pNew, '"about": "th:at:Organization/Cost Center"', '"about": "t1"', 'W-CS6-Δ97 (about)');
+    pNew = write(W + 'minimal/proposal-org-cc-new.txt', pNew);
+    { const a = JSON.parse(pOC), b = JSON.parse(pNew), n = JSON.parse(ccNewT);
+      a.things = n.things; a.mappings.find((m) => m.key === CC).about = 't1';
+      assert(ser(a) === pNew && layoutOk(pNew) && sameJ(n.things, [{ id: 't1', class: 'cco:ont00001180', label: 'a cost center', evidence: [CC], rationale: n.things[0].rationale }]) && b.things.length === 1, 'W-CS6-Δ97: the paste is minimal/proposal-org-cc-known.txt with exactly the two stated changes, in its layout'); }
+    // the report: C-S4 on minimal/skeleton-v2.jsonld, the prompt and that paste
+    const rNew = write(W + 'minimal/check-report-org-cc-new.jsonld', reportOf(sk2S, prOC, pNew, check(prOC, pNew)));
+    { const o = expectReport('W-CS6-Δ97 check', rNew, [], []); assert(o.status === 'validated' && o.previousSddSha256 === h(sddThings) && o.skeletonSha256 === h(sk2S) && o.promptSha256 === h(prOC) && o.proposalSha256 === h(pNew), 'W-CS6-Δ97 check', o); }
+    assert(h(prOC).startsWith('4047eb3d') && promptKnown(prOC).map((k) => k.key).join() === [ORG, THCC].join(), 'W-CS6-Δ97: the prompt is W-CS6-Δ80\'s (4047eb3d), its KNOWN lines ot:Organization and th:at:Organization/Cost Center');
+    const onNew = [{ reportS: rNew, paste: pNew, promptText: prOC }];
+    const run97 = (extra) => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC], [], extra), onNew, sddThings);
+    // the previous thing th:at:Organization/Cost Center is reopened (its one attribute changed, not named again)
+    { const p = JSON.parse(rerun(inv2, inv2S, sddThings)); assert(sameJ(p.changed, [CC]), 'W-CS6-Δ97: Cost Center is changed in the rerun plan', p); }
+    refusal('W-CS6-Δ97', 'E-ACC-THING-ACT', THCC, () => run97({ confirmations: [C({ key: THCC })] }));
+    refusal('W-CS6-Δ97 (b)', 'E-ACC-THING-ACT', THCC, () => run97({ merges: [[{ key: THCC }, { key: ORG }]] }));
+    // Control 1: no confirmations → minimal/sdd-org-cc-new.jsonld
+    s97 = write(W + 'minimal/sdd-org-cc-new.jsonld', run97({}));
+    { const d = sddOf(s97), a = ACC(AAR, AT), prov = provOf(rNew, pNew, prOC), t1 = JSON.parse(pNew).things[0];
+      const want = { key: THCC, class: 'cco:ont00001180', label: 'a cost center', evidence: [CC], rationale: t1.rationale, splitFrom: null, provenance: prov, acceptance: a, confirmation: null };
+      assert(sameRec(mapOf(s97, ORG), mapOf(sddThings, ORG)) && sameRec(mapOf(s97, NAME), mapOf(sddThings, NAME)) && sameRec(thingOf(s97, ORG), prevThing(sddThings, ORG))
+        && sameJ(mapOf(s97, CC).provenance, prov) && mapOf(s97, CC).about === THCC && mapOf(s97, CC).role === 'designates' && mapOf(s97, CC).iceClass === 'cco:ont00000077' && mapOf(s97, CC).relation === null && sameJ(mapOf(s97, CC).acceptance, a)
+        && thingKeys(s97).join() === [ORG, THCC].join() && sameRec(thingOf(s97, THCC), want)
+        && !d.open.length && !d.retired.length && !d.retiredThings.length && d.mappings.map((m) => m.key).join() === [ORG, NAME, CC].join(), 'W-CS6-Δ97: Control 1', d); }
+    // Control 2: the entry names t1 itself → the same SDD (t1 is written and not information content: no effect)
+    assert(run97({ confirmations: [C(R(rNew, 't1'))] }) === s97, 'W-CS6-Δ97: Control 2 gives the same SDD'); }
+
   // every SDD this section writes: things and retiredThings disjoint, every mergedInto resolves (V-S9)
-  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95): disjoint, mergedInto resolves');
+  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D): disjoint, mergedInto resolves');
 }
 
 // ---- V-S10 and G4 (./props.cjs, an independent oracle and generator) against this file's R-S8, C-S4 and C-S6 ----
