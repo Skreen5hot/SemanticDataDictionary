@@ -464,3 +464,116 @@ V-O1 failures that are **not** reported as findings:
 - An empty Merge dialog was seen 43 times. **Merge with…** is offered on a thing that has no other thing or known
   thing to merge with, and its dialog lists none. This is observed only, because OO-6 and OO-7 are open.
 - Nothing was pushed or merged. `p8-judge` holds the commits.
+
+## Builder (M4, judge findings)
+
+Written by Claude (an agent), the builder, at the direction of Aaron Damiano (registrar and product owner), on
+2026-12-12. Worktree `p8m4b`, branch `p8-m4b`, from prop-008 at `90d69c7`. It fixes J-M4-1 and J-M4-2 from the judge's
+§3 above. Read: `spec/`, `site/`, `src/`, `context/`, `fixtures/`, `harness/UI-CONTRACT.md` and this folder's notes.
+Not read: the rest of `harness/`, `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/`, `aids/`, `judge-m4/` and
+`judge-m5/`. `judge-m4/repro-j-m4-2.mjs` was run as a program only. No spec, witness, fixture or UI-CONTRACT file
+was edited. Nothing was pushed or merged.
+
+### 1. What was wrong
+
+- **J-M4-1.** **Rerun from current SDD** chose its message before the draft started. It compared only the schema
+  paths, so over the version-3 SDD of the same schema it said `Every mapping is carried. …`. `startSession` had
+  already set the version-3 SDD aside (`earlierSdd`), so the draft itself was right.
+- **J-M4-2.** The page named a reply's thing by the session index of its check report (`r{index}:{id}`). Every
+  paste adds a report. An undecided item moves to the latest validated report that covers it (CV-O2), so after any
+  validated paste, even of the same bytes, the items were under the new report's things (`r1:t1`). The acts stayed
+  held on `r0:t1`, whose section was no longer shown because no item was under it. The save then wrote the new
+  reply's things without the acts: a split or merge was refused as not recorded, and an unconfirmed thing as
+  E-ACC-UNCONFIRMED. The judge also saw a confirmation saved while it was not shown (`pilot2/V-O/4`). That session
+  was not reduced here. After the fix, every act held on a thing of a validated reply is shown on that thing's block.
+
+### 2. What changed, by file
+
+- `site/project-view.mjs`, `onStart`: the message is chosen after the draft starts. A draft whose basis names an
+  `earlierSdd` gets `New SDD started.`, the message **New SDD from this** gives on a version-3 SDD. It never gets the
+  carried text.
+- `site/session.mjs`:
+  - `sameReply(i)`: a validated report whose bytes equal an earlier report's is named by that earlier report.
+    `latestValidatedFor` and `latestValidated` return it, and `outcomeView` uses it for the rows on blocks and items.
+    So the same reply pasted again shows the same things, with the same acts.
+  - `review()`: while a Confirm assessed, Merge or Split act is held on a thing of a validated reply that no item is
+    now shown under, that reply's things section is still shown, with the act and its **Clear decision**. A known
+    thing holding an act is shown under the latest reply that names it. A split block is shown with the thing it was
+    split from even when none of its items is shown there.
+  - `review()`: an attribute that the reply now shown puts about the record or about nothing, and that holds a
+    chosen relation, shows `The relation for {key} was cleared: it no longer fits.`. Before, the choice was hidden.
+- `src/test/browser-scenes.mjs`: 13 new checks, listed in §5.
+
+### 3. Readings
+
+1. **The same reply twice is one reply.** SDD R-S39 names a reply's thing as `{report: H, id}`, where H is the sha256
+   of its CheckReport. §6 holds `confirmations`, `merges` and `splits` as those references. The same bytes pasted
+   for the same prompt give the same report, so they name the same things, and the acts on them hold. RV-O2 and V-O1
+   also say a paste writes none of them.
+2. **A different reply names other things.** Its `t1` is another reference (R-S39). The page does not move an act
+   to it. That would be the page merging, splitting or confirming by itself, which PR-O8(c) forbids. The act stays
+   on the earlier reply's thing, and that thing stays shown (§2). The new reply's thing needs its own acts.
+3. **Saving with such an act.** A confirmation of a thing that no saved mapping names has no effect (R-S38: "Any
+   other confirmation naming a thing that is not written … has no effect"). A merge or split that names such a thing
+   is refused by C-S6 with E-ACC-THING-ACT (R-S39: "A thing reference that names no such thing is E-ACC-THING-ACT").
+   The page already refused it this way (CV-O3 applies C-S6's refusals before saving). The person clears the act or
+   decides the items on the earlier reply.
+4. **The relation of a rejected item (the judge's session 124).** `relations` is held per attribute key (§6). A
+   rejected item shows the latest validated reply (CV-O2, clarified 2026-12-12), and the chooser's candidates follow
+   the thing's current class (CV-O2, Relation). After a different reply, a choice that is still a candidate stays
+   selected; one that is not is cleared, with the cleared text. This matches the text, so it was not changed. The
+   same reply pasted again changes nothing (checked).
+5. **J-M4-1.** CV-O4 v1.0 (restated at `954cc6d`): over a version-3 SDD the rerun "carries nothing, just as **New SDD
+   from this** … carries nothing". So the page gives the same message as New SDD from this.
+
+### 4. Questions for the registrar
+
+1. **Reading 1.** Is a reply pasted again byte for byte the same reply, so that its things and the acts on them are
+   kept? The text implies it through R-S39's reference but does not say so.
+2. **Reading 2.** When a different reply covers the items, should an act on the earlier reply's thing carry to a
+   thing of the new reply (by id, or by evidence)? The text gives no rule, so the page keeps the act where it was made.
+3. **Reading 3.** E-ACC-THING-ACT for a `{report, id}` reference has `key` `null` (R-S39). Its row is therefore shown
+   above the items, not on the block of the act, and the notice beside **Save SDD** reads only `Nothing was saved.`,
+   with no **Go to**. Should the page put that row on the block of the act? RV-O4 does not cover a null key.
+4. **The earlier reply's section shown only for an act** has no items, and no text says why it is there. Should it
+   have one? No text was invented.
+
+### 5. Tests
+
+New checks in `src/test/browser-scenes.mjs`:
+
+- **J-M4-2, the same reply pasted again**, then Accept all and Save SDD:
+  - **Split…** on t1 (`proposal-pasted.txt`): the split block stays, and the SDD equals the one the same acts give
+    without the second paste.
+  - **Merge t2 with t1** (`proposal-things.txt`): the merge note stays, and the SDD is `minimal/sdd-merged-new.jsonld`.
+  - **Confirm assessed** on t2 (`proposal-thing-ice.txt`): the confirmation stays, and the SDD is
+    `minimal/sdd-thing-ice.jsonld`.
+- **J-M4-2, Confirm assessed, a rejected paste (`bad-proposal.txt`), then the valid reply again:** the confirmation
+  is shown throughout, and the SDD is `minimal/sdd-thing-ice.jsonld`.
+- **J-M4-2, a different reply (`proposal-things.txt`) after Confirm assessed:** the earlier reply's section stays,
+  with the confirmation. The save is `minimal/sdd-things.jsonld` (Reading 3).
+- **J-M4-2, a relation chosen and the item rejected, then the same reply again:** the choice stays.
+- **J-M4-1:** the frozen v2.0.0 project, loaded into a folder of the origin's private file system that a stand-in
+  `showDirectoryPicker` returns, on the page served from `http://127.0.0.1`. **Rerun from current SDD** on the
+  minimal schema row gives the earlier-release text, no previous SDD, nothing decided, and the message
+  `New SDD started.`.
+
+On the page before the fix (`48dec72e…`), 10 of the 13 new checks fail. The three that pass are the relation scene,
+the different reply's save, and the check that the current SDD is version 3.
+
+Runs, on the fixed page:
+
+- `node tools/build-site.mjs`: ok, 111 modules.
+- `node src/test/site.mjs`: **69/69**.
+- `node src/test/project-mode.mjs`: **42/42**.
+- `node src/test/witnesses.mjs`: **249/249**.
+- `node src/test/browser-scenes.mjs`, three runs in a row: **35/35**, **35/35**, **35/35** (22 before, and 13 new).
+- `node review/proposals/prop-008/judge-m4/repro-j-m4-2.mjs split|merge|confirm` (run only): each exits 0. After
+  the same reply is pasted again, the split, the merge note and the confirmation are still shown, and Save SDD
+  writes them: `th:at:Organization/Name` with `splitFrom` `ot:Organization`; one thing, `ot:Organization`; and
+  `th:at:Organization/Cost Center` with its `confirmation`.
+
+### 6. The page
+
+`node tools/build-site.mjs` → `dist/index.html`: 2,414,450 bytes, 111 modules, sha256
+`eef50466646f474fd9577005a252a932c83c9ece9c5956a0510a85b93cfd9bc3`. `site.mjs` checks that two builds are identical.
