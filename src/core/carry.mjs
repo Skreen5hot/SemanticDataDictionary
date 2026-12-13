@@ -25,7 +25,7 @@
 // (mergedInto null); any other thing is reopened (not written). A term-list change or a change of source carries no
 // thing.
 
-import { NO_RELATION } from './terms.mjs';
+import { NO_RELATION, AGENT_CURIE, MATERIAL_ENTITY_CURIE } from './terms.mjs';
 import { itemSha256, NSC_FORMAT } from './canonical.mjs';
 
 /** an attribute mapping's `about` names a thing (it is neither "record" nor null). */
@@ -103,6 +103,9 @@ export function carryPrevious({ slots, inventory, previous, terms }) {
   // type is not carried, which R4 already reopens) and the class of the previous SDD's thing it is about.
   const referentOf = (typeKey) => (candidates.get(typeKey)?.slot.kind === 'type' ? candidates.get(typeKey).mapping.referentClass : null);
   const relationHolds = (relation, d, r) => terms.judgeRelation(terms.get(relation), d, r).status !== 'error';
+  const agentCaseOf = (f) =>
+    (terms.isOrDescends(f.required, AGENT_CURIE) && terms.isOrDescends(f.given, MATERIAL_ENTITY_CURIE)) ||
+    (terms.isOrDescends(f.given, AGENT_CURIE) && terms.isOrDescends(f.required, MATERIAL_ENTITY_CURIE));
   for (const [key, c] of candidates) {
     const k = c.slot.kind;
     if (k === 'attribute') {
@@ -110,7 +113,14 @@ export function carryPrevious({ slots, inventory, previous, terms }) {
       if (typeof rel !== 'string') continue;
       const d = referentOf(c.source.owner);
       const thing = namesThing(c.mapping.about) ? prevThingByKey.get(c.mapping.about) : undefined;
-      if (d === null || !thing || !termOk(thing.class, 'class')) continue;
+      if (!thing || !termOk(thing.class, 'class')) continue;
+      // R-S17 (2026-12-13, F2): the range side, the thing's class, is judged even when the owning type has no carried
+      // mapping; only the domain side waits for it.
+      if (d === null) {
+        const j = terms.judgeRelation(terms.get(rel), null, thing.class);
+        if (j.failures.some((f) => f.side === 'range' && !agentCaseOf(f))) candidates.delete(key);
+        continue;
+      }
       if (!relationHolds(rel, d, thing.class)) candidates.delete(key);
       continue;
     }
