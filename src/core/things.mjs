@@ -278,7 +278,10 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
   // E-ACC-THING-ACT; one naming a thing that is not written, or not information content, has no effect (R-S38).
   for (const c of decisions.confirmations) {
     const ref = c.thing;
-    const names = 'key' in ref ? prevThingByKey.has(ref.key) : Boolean(replies.get(ref.report)?.thingById.has(ref.id));
+    // R-S39 (F3): a confirmation naming a rejected type's referent is not refused and has no effect, in either form and
+    // with or without a previous SDD (the reference generator's reading 8, 2026-12-13).
+    if (rejectedTypeOf(ref) !== null) continue;
+    const names ='key' in ref ? prevThingByKey.has(ref.key) : Boolean(replies.get(ref.report)?.thingById.has(ref.id));
     if (!names) fails.push({ key: refKey(ref), rejected: false });
   }
   if (fails.length) {

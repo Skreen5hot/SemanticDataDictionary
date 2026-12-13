@@ -2100,16 +2100,20 @@ witness('W-CS6-Δ86 (an attribute relation whose owning type has no mapping: the
     expect(eq(v.open, ['at:Organization/Name', 'ot:Organization']), `control: open ${JSON.stringify(v.open)}`),
     issuedOr('minimal/sdd-cc-only.jsonld', () => sddMatches(ctl, ctl.stdout, 'minimal/sdd-cc-only.jsonld')));
 });
-witness('W-CS6-Δ87 (a thing reference to the referent of a type this act rejects: E-ACC-THING-ACT, the type\'s key; a confirmation has no effect; control)', () => {
+witness('W-CS6-Δ87 (a thing reference to the referent of a type this act rejects: E-ACC-THING-ACT, the type\'s key; a confirmation has no effect, with or without a previous SDD; control)', () => {
   const MSG = 'A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.';
   const run = (extra) => { const out = tmp('never.jsonld'); const r = accept(MSK, MIN, REJ2_CC(extra), [TH_PAIR], '--previous', ST, '--out', out); return all(refusedKey(r, 'E-ACC-THING-ACT', 'ot:Organization', out), messageIs(r, MSG)); };
   const ctl = accept(MSK, MIN, REJ2_CC(), [TH_PAIR], '--previous', ST);
   const d = accept(MSK, MIN, REJ2_CC({ confirmations: [C({ key: 'ot:Organization' })] }), [TH_PAIR], '--previous', ST);
+  // The reference generator's reading 8 (2026-12-13): the same with no previous SDD; the confirmation still has no effect.
+  const dn = accept(MSK, MIN, REJ2_CC({ confirmations: [C({ key: 'ot:Organization' })] }), [TH_PAIR]);
+  const cn = accept(MSK, MIN, REJ2_CC(), [TH_PAIR]);
   if (ctl.status !== 0) return `control exit ${ctl.status} ${ctl.stderr}`;
   const v = json(ctl.stdout);
   return all(run({ merges: [[{ report: R_TH, id: 't2' }, { key: 'ot:Organization' }]] }),
     run({ merges: [[{ report: R_TH, id: 't2' }, { report: R_TH, id: 't1' }]] }),
     run({ splits: [{ thing: { key: 'ot:Organization' }, attributes: ['at:Organization/Name'] }] }),
+    expect(dn.status === 0 && cn.status === 0 && JSON.stringify(maskAt(json(dn.stdout))) === JSON.stringify(maskAt(json(cn.stdout))), `(d) without a previous SDD: ${dn.status} ${dn.stderr}`),
     expect(d.status === 0 && json(d.stdout).things.length === v.things.length && JSON.stringify(maskAt(json(d.stdout))) === JSON.stringify(maskAt(v)), `(d) ${d.status} ${d.stderr}`),
     expect(eq(v.things.map((t) => t.key), ['th:at:Organization/Cost Center#2']) && v.things[0].label === 'the cost center an organization is charged to' && eq(v.things[0].provenance, prov(TH_PAIR)), `control: things ${JSON.stringify(v.things.map((t) => t.key))}`),
     expect(eq(v.mappings.map((m) => m.key), ['at:Organization/Cost Center']) && eq(v.open, ['at:Organization/Name', 'ot:Organization']), 'control: mappings or open'));
