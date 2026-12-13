@@ -224,3 +224,196 @@ keeps `ot:Organization` in `retiredThings`: a `mergedInto` names it and no thing
 
 All 15 mutants are caught, 12 of them by a witness. Before the G4 extension, the tie and type-slot mutants passed
 every check.
+
+## 7. Addendum: the judge's Task D (2026-12-13)
+
+Written by the reference generator, Claude, an agent, at the direction of the orchestrator (also Claude), who acts for
+Aaron Damiano, registrar and product owner. Branch `p8-m6spec2`, on the spec author's delegate's commits `e381912` to
+`53bf01f`. The work is three commits:
+
+- `e0be4b1` changes how `gen.cjs` reads a `{key}` confirmation, and adds a Q-D1 detector. No output changes.
+- `6aec124` issues the three files and asserts W-CS6-Δ94 to Δ97.
+- The commit that adds this section names `6aec124` in §11.
+
+I read the same sources as before (§1's list), and also `m6/spec.md` §8 and `m6/spec-open-questions.md`. I did not read
+`src/`, `site/`, `harness/`, `tools/run-witnesses.mjs`, `tools/lib/` or `tools/oracle/`. I did not run `src/cli/sdd.mjs`
+or the page.
+
+### 7.1 The files issued
+
+SDD §11 listed three files as pending issue for W-CS6-Δ97. All three are issued, Ver `1.0`:
+
+| File | sha256 | Bytes | Cited by |
+|---|---|---|---|
+| `minimal/proposal-org-cc-new.txt` | `e89d69dd1928040a4be9f8bbd845616eee2ed78483c16db07223990df85ce788` | 847 | W-CS6-Δ97 |
+| `minimal/check-report-org-cc-new.jsonld` | `c08d962c26b29ec46c278743f9cbc2b9b5bb1a99fd299e478fb2d54294d0d94a` | 652 | W-CS6-Δ97 |
+| `minimal/sdd-org-cc-new.jsonld` | `a7bbee9522684e56f303257159d35785d67c26361b6812e364ebd5bf56ccb7a7` | 5635 | W-CS6-Δ97 |
+
+The "Cited by" column is the registry's, as `tools/registry-check.mjs --write` regenerated it. §11 names these files
+by base name under `minimal/`, so §11 is not a citer, as for the 23 files of §1.
+
+**How each was made.**
+
+- **`proposal-org-cc-new.txt`** is a text edit. It is the bytes of `minimal/proposal-org-cc-known.txt` with exactly the
+  two changes W-CS6-Δ97 states:
+  - `"things": []` is replaced by the `things` member of `minimal/proposal-cost-center-new.txt`, cut from that file's
+    bytes as it lays it out;
+  - Cost Center's `"about": "th:at:Organization/Cost Center"` becomes `"about": "t1"`. Each replaced text occurs once.
+
+  The result is also checked by parsing. It equals `proposal-org-cc-known.txt`'s object with those two members changed,
+  in two-space JSON with one final LF. It is in `minimal/proposal-cost-center.txt`'s layout.
+- **`check-report-org-cc-new.jsonld`** is C-S4 on `minimal/skeleton-v2.jsonld`, `minimal/prompt-org-cc-known.txt`
+  (`4047eb3d`, unchanged) and the paste. It is `validated`, with `errors` and `warnings` `[]`. Its
+  `previousSddSha256` is the sha256 of `minimal/sdd-things.jsonld` (`d23460ac`), copied from the prompt's `previous:`
+  line.
+- **`sdd-org-cc-new.jsonld`** is C-S6, W-CS6-Δ97's Control 1, with `--previous minimal/sdd-things.jsonld`. Its
+  decisions are `by` "Aaron Damiano", Cost Center `accept`, and no confirmation. Its `acceptance` is by
+  "Aaron Damiano" at `2026-10-27T18:00:00Z`, as §11 fixes. Every member the witness states is asserted:
+  - the mappings of `ot:Organization` and Name, and the thing `ot:Organization`, are byte-identical to
+    `sdd-things.jsonld`'s (carried);
+  - Cost Center's mapping has R's provenance, `about` `th:at:Organization/Cost Center`, `role` `designates`, `iceClass`
+    `cco:ont00000077`, `relation` null and this act's acceptance;
+  - the second thing is t1's record under that key;
+  - `open`, `retired` and `retiredThings` are `[]`.
+
+  Against `minimal/sdd-org-cc-known.jsonld`, it differs only where the witness says it should:
+  - `ot:Organization` is carried, not decided;
+  - the Cost Center thing is t1's;
+  - the provenance names the new paste and report;
+  - every acceptance is the fixed one.
+
+`python review/proposals/prop-008/aids/validate.py` prints `ok` with the new files counted: check-report-v4 46,
+proposal-v3 44 and sdd-v4 56. Shapes: 56 of 56 SDD v4 files are as expected, and 55 conform.
+
+### 7.2 A change to `gen.cjs` the witness found (`e0be4b1`)
+
+`gen.cjs` resolved a confirmation's `{"key": K}` too loosely. It took any key that one of these held:
+
+- the act's pool, a new thing included;
+- the previous SDD's `things`.
+
+So in W-CS6-Δ97 it resolved `th:at:Organization/Cost Center` to t1 and exited 0. This is the reading the judge found in
+the CLI (J-M6-5). R-S39 reads otherwise. `{"key": K}` is "a thing of the previous SDD that this act writes before its
+merges and splits (carried, or named again in this act)". Anything else "names no thing of the act", which is
+E-ACC-THING-ACT (R-S38).
+
+`gen.cjs` now resolves a confirmation's `{key}` as it already resolved a merge's or a split's:
+
+- a thing of the previous SDD in the pool, carried or named again;
+- or a key a merge of this act took away.
+
+The rerun reproduces all 271 earlier files byte for byte, and the manifest is unchanged. Every G4 figure is identical,
+so no issued witness or property depended on the loose reading.
+
+**Mutants** (each in a scratch copy, run on this tree):
+
+| Mutant | Caught by |
+|---|---|
+| a `{key}` confirmation resolved by any key in the pool or the previous SDD's `things` (the old reading) | W-CS6-Δ97 (no refusal) |
+| E-ACC-UNCOVERED names the first failing entry in `decisions` order | W-CS6-Δ94 (`ot:Person`); before Task D, no witness |
+| E-ACC-RELATION names the first failing member of `relations` | W-CS6-Δ96 (Name); before Task D, no witness |
+
+In the second and third mutants, every earlier witness passed, and the run failed first at the new witness.
+
+### 7.3 Re-derivations from the rule text
+
+Each outcome below follows from the rules as written. The generator asserts each, with its code and key.
+
+- **W-CS6-Δ94** follows (R-S18, R-S43).
+  - S, `full/check-report-server-ct.jsonld`, covers exactly `ct:ot:Blade Server`, `ct:ot:Hard Drive` and
+    `ot:Server`. It is validated and bound to `full/sdd.jsonld`, as A and B are. So no earlier refusal applies: the
+    paste, the skeleton and the known binding all hold.
+  - Both entries name S, which covers neither `ot:Person` nor `at:Person/Manager`. Both are E-ACC-UNCOVERED, and an
+    entry's `report` overrides any other covering report (R-S43).
+  - "Within a code, the first failing key in key order" is `at:Person/Manager`, since `"at:…" < "ot:…"` in JavaScript
+    string order. This holds in both entry orders, (a) and (b).
+  - In the control, W-CS6-Δ83 (f), only `ot:Person`'s entry names S. Manager's names A, which covers it, so the key
+    is `ot:Person`.
+- **W-CS6-Δ95** follows (R-S18).
+  - `check-report-cost-center.jsonld` covers exactly Cost Center, bound to `sdd-things.jsonld`, the `--previous`.
+  - `ot:Organization` and Name are carried keys. A decision on them needs a covering report, and none is supplied. Both
+    are E-ACC-UNCOVERED.
+  - `at:Organization/Name < ot:Organization`, so Name is named in both orders.
+  - The control, W-CS6-Δ25's decisions, gives `minimal/sdd-merged.jsonld` byte for byte.
+- **W-CS6-Δ96** follows (R-S18, R-S42).
+  - There are no merges, splits or confirmations, so E-ACC-THING-ACT does not arise. E-ACC-RELATION comes next in
+    R-S18's order.
+  - Name's relation fails because its `about` is t1, its own type's referent. Cost Center's fails because Cost Center
+    is rejected, so it is not accepted in this act.
+  - `at:Organization/Cost Center < at:Organization/Name` (`C` < `N`), so Cost Center is named, whatever the order of
+    the members.
+  - In the control, W-CS6-Δ26 (Name's relation alone, every slot accepted), the key is Name.
+- **W-CS6-Δ97** follows (R-S38, R-S39, R-S40).
+  - In `minimal/skeleton-v2.jsonld` only Cost Center changed: the rerun plan's `changed` is `[Cost Center]`.
+  - `sdd-things.jsonld`'s `th:at:Organization/Cost Center` has one attribute about it, Cost Center. Cost Center is
+    still a slot but fails R1, so the thing is neither carried nor retired. No mapping accepted in this act names it,
+    since Cost Center is accepted about t1. It is therefore reopened and not written (R-S40).
+  - t1's candidate key is `th:` + its first evidence key. Neither a thing keyed in this SDD nor `retiredThings`
+    (empty) holds that key, so t1 takes it, as "a thing reopened and decided again … gets its key back" (R-S39).
+  - `{"key": "th:at:Organization/Cost Center"}` must name a previous thing the act writes before merges and splits.
+    None exists. Keys are opaque, so the key does not name t1. The entry "names no thing of the act": E-ACC-THING-ACT
+    (R-S38), with `key` the reference's `key` (R-S39).
+  - (b) The merge pair's reference fails the same way, giving the same refusal and key.
+  - Control 1 is the SDD issued above. In Control 2, `{report: R, id: t1}` names t1. t1 is written and its class,
+    `cco:ont00001180`, is not information content, so the entry has no effect (R-S38). The SDD is the same, byte for
+    byte.
+
+**A note on (b)'s key, not a disagreement.** R-S39 says E-ACC-THING-ACT names "of a merge pair, the earlier of its two
+keys", "or, for a reference that names no thing, the reference's `key`". In (b) the earlier key of the pair in key
+order would be `ot:Organization`. The witness, and this generator, take the specific clause: the reference names no
+thing, so the refusal carries its key, `th:at:Organization/Cost Center`. I read the text as settling this, since only
+the specific clause applies to a pair one of whose references names nothing. The registrar may want the clause to say
+so outright.
+
+### 7.4 Q-D1: does any issued witness or fixture write a rejected type's reply referent as a `th:` thing?
+
+**No.** The evidence comes from two independent checks:
+
+1. **The acts `gen.cjs` makes.** `accept()` now records every act that both:
+   - rejects a type whose reply referent is a reply thing;
+   - and writes that thing as a thing that is not a referent.
+
+   It records nothing else and changes no output. Over a full run, 0 witness-section acts hit it, and no issued file
+   is among the SDDs recorded. 29 G4 acts do. They are drawn decisions, they issue no file, and in each an accepted
+   attribute is about the rejected type's referent.
+2. **The fixtures on disk.** For each of the 45 `th:` things, in the `things` and `retiredThings` of the 56 SDD v4
+   files under `fixtures/witnesses/` (superseded excluded), I found the reply its provenance names (all 45 were found),
+   and in it the reply thing with that thing's class and label. I then asked whether any type mapping of that reply
+   names the thing as its `referent` while the type is not in the SDD's `mappings`. None does.
+
+I also read W-CS6-Δ91 to Δ93, which the generator does not assert. None of them rejects a type while accepting an
+attribute about its reply referent (W-CS6-Δ93's Cost Center is about t2, not the referent t1).
+
+So under C, no issued file changes, and the same holds under A or B. One fact for the registrar: on this case
+`gen.cjs` takes reading A, as the CLI does. It writes the referent as a `th:` thing, and a `{report, id}` confirmation
+naming it takes effect. Under B or C, `gen.cjs` changes, but only on G4 draws.
+
+### 7.5 Tool results
+
+Run in the worktree after `6aec124`:
+
+- **`node review/proposals/prop-008/aids/gen.cjs .`** exits 0: *274 files written, 82 retained under superseded/v8/, 89
+  refusals, 19 figures (0 differ from the text)*. The 271 earlier files are reproduced byte for byte.
+- **`python review/proposals/prop-008/aids/validate.py`** prints `ok` (§7.1).
+- **`node tools/registry-check.mjs`** reports *ok: 539 registry rows recompute (current and superseded), the term-list
+  hash matches, all 537 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the
+  rule*. It was run with `--write` once, for the three rows I added.
+- **`node tools/citations.mjs`** reports *ok: 255 cross-document citations, recorded identically in both tables; 6
+  mirrored seam rows identical*.
+- **`node tools/witness-check.mjs`** reports *ok: 243 witness files, 4843 embedded digests; all name current governed
+  files (or, for NSC contractSha256, recompute) and agree with each other; 28 prompts obey R-S11*. It lists the same
+  seven plan-only RerunPlans as before.
+
+### 7.6 Left to the spec author
+
+As in reading 9 (§3), I changed only:
+
+- the three markers in W-CS6-Δ97;
+- the §11 entry, which now says *issued … at `6aec124`*;
+- the registry rows.
+
+Three passages still say the files are pending, and are left for the spec author's delegate:
+
+- the status line's *Three new files are pending issue (§11)*;
+- §11's Prop-008 review item 9, *Three files are pending issue*;
+- the Task D block's header, *The files marked *pending* are issued …*.
