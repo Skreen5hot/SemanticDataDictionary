@@ -1,0 +1,58 @@
+02:28:06 OS-3 property run m4-v1.0-vs1, work dir C:\Users\aaron\AppData\Local\Temp\sdd-props-XECEHy
+02:28:07 V-S1 start
+02:53:34 V-S1 CLI part done: 10 cases finished early, 431 for browser parity
+02:54:53 V-S1 browser 25/431
+02:56:31 V-S1 browser 50/431
+02:58:31 V-S1 browser 75/431
+02:59:26 V-S1 browser 100/431
+03:00:53 V-S1 browser 125/431
+03:02:24 V-S1 browser 150/431
+03:03:22 V-S1 browser 175/431
+03:04:46 V-S1 browser 200/431
+03:06:59 V-S1 browser 225/431
+03:08:51 V-S1 browser 250/431
+03:10:54 V-S1 browser 275/431
+03:12:54 V-S1 browser 300/431
+03:14:53 V-S1 browser 325/431
+03:16:56 V-S1 browser 350/431
+03:19:04 V-S1 browser 375/431
+03:21:21 V-S1 browser 400/431
+03:23:09 V-S1 browser 425/431
+03:23:40 V-S1: n=441 pass=441 fail=0 (3332 s)
+
+V-S1: n=441 pass=441 fail=0
+  ok   two runs identical: parse: 441 pass, 0 fail
+  ok   R-S1 canonical bytes (JSON.stringify(v,null,2)+LF): 3457 pass, 0 fail
+  ok   pinned W-CS1-N: 1 pass, 0 fail
+  ok   two runs identical: skeleton: 429 pass, 0 fail
+  ok   pinned W-CS2-N: 1 pass, 0 fail
+  ok   two runs identical: prompt (default budget): 429 pass, 0 fail
+  ok   two runs identical: prompt (budget 69000): 429 pass, 0 fail
+  ok   pinned W-CS3-N: 1 pass, 0 fail
+  ok   pinned W-CS4-N: 1 pass, 0 fail
+  ok   two runs identical: check (valid paste): 429 pass, 0 fail
+  ok   two runs identical: check (rejected paste): 429 pass, 0 fail
+  ok   two runs identical: repair: 429 pass, 0 fail
+  ok   two runs identical: check (round 2): 429 pass, 0 fail
+  ok   harness: correct proposal validates: 429 pass, 0 fail
+  ok   two runs identical: accept (acceptance.at masked): 429 pass, 0 fail
+  ok   acceptance.at is ISO-8601 UTC within ±5 s of the act: 1470 pass, 0 fail
+  ok   two runs identical: rerun: 155 pass, 0 fail
+  ok   pinned W-CS1-N2 (v0.8, extra): 1 pass, 0 fail
+  ok   browser = CLI: batch count: 429 pass, 0 fail
+  ok   browser = CLI: prompt bytes (Copy prompt): 642 pass, 0 fail
+  ok   browser = CLI: saved SDD bytes (acceptance.at masked): 244 pass, 0 fail
+  ok   browser SDD is canonical (R-S1): 244 pass, 0 fail
+  ok   browser = CLI: repair prompt bytes: 244 pass, 0 fail
+  ok   browser: no request after load: 431 pass, 0 fail
+  ok   browser = CLI (C-S1): the FL-NSC-FINDING rows are the CLI inventory's findings (RV-O4): 222 pass, 0 fail
+  ok   browser = CLI (C-S1): the readiness text is the CLI inventory's (RV-O1): 222 pass, 0 fail
+  ok   browser = CLI (C-S7, NSC): the plan lists are the CLI RerunPlan's: 187 pass, 0 fail
+  ok   browser = CLI (C-S7, NSC): one plan flag row per RerunPlan flag (extra): 187 pass, 0 fail
+  ok   browser = CLI (C-S1, refused contract): the E-SRC-NSC-INVALID rows are the CLI inventory's errors (RV-O4): 2 pass, 0 fail
+  ok   browser (refused contract): no items (PR-O7(a)): 2 pass, 0 fail
+  ok   browser = CLI (C-S3 after C-S7, NSC): batch count for the open keys: 44 pass, 0 fail
+  ok   browser = CLI (C-S3 after C-S7, NSC): prompt bytes: 44 pass, 0 fail
+  ok   browser = CLI (C-S6 --previous after C-S7, NSC): saved SDD bytes (acceptance.at masked): 41 pass, 0 fail
+  ok   browser = CLI (C-S3 after C-S7, NSC): a refused prompt builds no batch and shows the CLI code: 8 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
