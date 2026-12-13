@@ -382,9 +382,11 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
 
   // 4. Decisions: each decided key covered (R-S18) by its entry's own report, if it names one (R-S43), else by the
   // covering report with the highest round; null-equivalents only on attributes accepted in this act (R-S15).
+  // R-S18 (J-M6-3, 2026-12-13): "within a code, the first failing key in key order is named", so the entries are judged
+  // in key order, not in the order the decisions list them.
   const chosen = new Map(); // decided key -> its cover
   const entryOf = new Map(dec.decisions.map((d) => [d.key, d]));
-  for (const d of dec.decisions) {
+  for (const d of [...dec.decisions].sort((x, y) => cmp(x.key, y.key))) {
     const c = d.report !== undefined ? coverOf.get(d.report)?.get(d.key) : cover.get(d.key);
     if (!c) {
       throw refuse('E-ACC-UNCOVERED', d.key, d.decision, 'R-S18', d.report !== undefined
