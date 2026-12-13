@@ -417,8 +417,8 @@ try {
   // Each scene's SDD is compared, `at` masked, with what `sdd` (src/cli) gives for the same decisions as ONE act: parse,
   // skeleton, prompt (with --previous), check, then accept with each decision's report, name and time (R-S43). The CLI's
   // times follow the order of the page's clicks; a click whose time must differ from the one before waits until the
-  // page's clock has passed to the next second. Where a witness file is pending (fixtures/witnesses, p8-m6gen), the
-  // scene builds its inputs itself; where one is issued, the scene compares with it.
+  // page's clock has passed to the next second. The replies, schemas and SDDs are the issued M6 fixtures (p8-m6gen,
+  // merged on prop-008 at ed93b47); a saved SDD is also compared, at masked, with its witness file where the scene names one.
   const CLI_DIR = path.join(WORK, 'cli');
   fs.mkdirSync(CLI_DIR, { recursive: true });
   let cliN = 0;
@@ -503,15 +503,17 @@ try {
   const mapOf = (t, k) => parsed(t).mappings.find((m) => m.key === k);
   const thingOf = (t, k) => parsed(t).things.find((m) => m.key === k);
   const noAcceptance = (t) => JSON.stringify(parsed(t), (k, v) => (k === 'acceptance' ? undefined : v));
-  const witnessOr = (file, fn) => (fs.existsSync(W(file)) ? fn(fs.readFileSync(W(file), 'utf8')) : true);
+  const witnessOr = (file, fn) => fn(fs.readFileSync(W(file), 'utf8'));
 
   // W-PRO1-Δ18 (a) and (b): the registrar's sequence, a known thing decided again by two people at two times.
   const d18 = async (step, first) => {
     await fresh(step);
     const x = cliInputs('minimal-organization-v2.json', 'minimal/sdd-things.jsonld', [CCK, ORGK]);
-    const r = replyOf(x, [], [ORG_M, CC_M]);
+    const r = fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8');
     const c = cliCheck(x, r);
     await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const built = await exportOf(`document.getElementById('export-review').click();`);
+    const promptOk = Boolean(built.prompts && built.prompts.length === 1 && built.prompts[0].text === fs.readFileSync(W('minimal/prompt-org-cc-known.txt'), 'utf8'));
     const status = await pasteText(r);
     const steps = first === 'org' ? [['Aaron Damiano', ORGK], ['Dana', CCK]] : [['Dana', CCK], ['Aaron Damiano', ORGK]];
     const w = {};
@@ -521,7 +523,7 @@ try {
     await typeName(steps[1][0]);
     w[steps[1][1]] = await acceptIn(steps[1][1]);
     const decided = await ev(`${HELPERS} return [txt(item(${JSON.stringify(ORGK)}).querySelector('[data-testid="decision"]')), txt(item(${JSON.stringify(CCK)}).querySelector('[data-testid="decision"]'))];`);
-    return { x, c, status, steps, w, decided };
+    return { x, c, status, steps, w, decided, promptOk };
   };
   const d18cli = (x, c, steps) => cliOne(x, [c], { by: steps[1][0], decisions: [E(ORGK, c, 'Aaron Damiano', T(steps[0][1] === ORGK ? 1 : 2)), E(CCK, c, 'Dana', T(steps[0][1] === CCK ? 1 : 2))] });
   const d18a = await d18('W-PRO1-Δ18 (a)', 'org');
@@ -530,7 +532,7 @@ try {
   {
     const t = out18a.text;
     check('W-PRO1-Δ18 (a) the registrar\'s sequence: Reconsider ot:Organization; Aaron Damiano accepts it, Dana Cost Center a second later; Save SDD -> one download, the CLI\'s one act (at masked); each mapping and thing by its accepter, at within its click\'s window, Dana\'s the later; Name byte-identical to sdd-things',
-      d18a.status.startsWith('Validated:') && !out18a.refused && t && want18a.text && mask(t) === mask(want18a.text) &&
+      d18a.promptOk && d18a.status.startsWith('Validated:') && !out18a.refused && t && want18a.text && mask(t) === mask(want18a.text) &&
       mapOf(t, ORGK).acceptance.by === 'Aaron Damiano' && thingOf(t, ORGK).acceptance.by === 'Aaron Damiano' && mapOf(t, CCK).acceptance.by === 'Dana' && thingOf(t, CCT).acceptance.by === 'Dana' &&
       within(mapOf(t, ORGK).acceptance.at, d18a.w[ORGK]) && within(mapOf(t, CCK).acceptance.at, d18a.w[CCK]) && mapOf(t, ORGK).acceptance.at < mapOf(t, CCK).acceptance.at &&
       JSON.stringify(mapOf(t, NAMEK)) === JSON.stringify(mapOf(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8'), NAMEK)) &&
@@ -565,16 +567,13 @@ try {
       gone && !again.refused && again.text && out18a.text && mask(again.text) === mask(out18a.text), JSON.stringify({ gone, refused: again.refused, text: again.text ? 'differs' : again.why }));
   }
 
-  // W-PRO1-Δ19 (a) and (b): two known things decided at different times. minimal-organization-v4.json is pending: made
-  // here as the spec describes it (minimal-organization-v2.json with Organization's description changed).
-  const V4 = path.join(WORK, 'minimal-organization-v4.json');
-  fs.writeFileSync(V4, fs.readFileSync(SCHEMA('minimal-organization-v2.json'), 'utf8').replace('"description": "An organizational unit that people belong to"', '"description": "An organizational unit that people belong to, as finance records it"'));
-  const V4F = fs.existsSync(SCHEMA('minimal-organization-v4.json')) ? SCHEMA('minimal-organization-v4.json') : V4;
+  // W-PRO1-Δ19 (a) and (b): two known things decided at different times (minimal-organization-v4.json, the issued schema).
+  const V4F = SCHEMA('minimal-organization-v4.json');
   let out19a = null;
   for (const [step, first] of [['W-PRO1-Δ19 (a)', 'aaron'], ['W-PRO1-Δ19 (b)', 'dana']]) {
     await fresh(step);
     const x = cliInputs(V4F, 'minimal/sdd-things.jsonld', null);
-    const r = replyOf(x, [], [ORG_M, NAME_M, CC_M]);
+    const r = fs.readFileSync(W('minimal/proposal-two-known.txt'), 'utf8');
     const c = cliCheck(x, r);
     await rerunInPage('minimal/sdd-things.jsonld', V4F, []);
     const plan = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="summary"]'));`);
@@ -595,10 +594,9 @@ try {
   }
 
   // W-PRO1-Δ20 (a) and (b): an attribute relation whose owning type is decided on another reply. Reply B
-  // (minimal/proposal-org-process.txt, pending) is made here: proposal-things with t1 and the type read as a process.
+  // is minimal/proposal-org-process.txt: proposal-things with t1 and the type read as a process.
   const PROP_A = fs.readFileSync(W('minimal/proposal-things.txt'), 'utf8');
-  const PROP_B = fs.existsSync(W('minimal/proposal-org-process.txt')) ? fs.readFileSync(W('minimal/proposal-org-process.txt'), 'utf8')
-    : PROP_A.replace('"class": "cco:ont00001180",\n      "label": "an organizational unit"', '"class": "bfo:BFO_0000015",\n      "label": "an organizational unit"').replace('"referentClass": "cco:ont00001180"', '"referentClass": "bfo:BFO_0000015"');
+  const PROP_B = fs.readFileSync(W('minimal/proposal-org-process.txt'), 'utf8');
   let out20a = null;
   for (const [step, rel] of [['W-PRO1-Δ20 (a)', 'bfo:BFO_0000171'], ['W-PRO1-Δ20 (b)', 'bfo:BFO_0000178']]) {
     await fresh(step);

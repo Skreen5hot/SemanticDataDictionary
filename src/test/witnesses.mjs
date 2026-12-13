@@ -1303,7 +1303,8 @@ witness('W-CS4-Δ40 (a thing no mapping names) -> minimal/check-report-unreferen
 // check passes (R-S20, R-S36). The prompt, pastes and reports are compared byte for byte once the generator has issued
 // them; until then the outcome is checked from the spec's text on pastes made as it describes.
 const PENDING = new Set();
-const issuedOr = (file, fn) => (fs.existsSync(W(file)) ? fn() : (PENDING.add(file), true));
+// Until the M6 files were issued (p8-m6gen, ed93b47) a missing file was listed as pending; now a missing file fails.
+const issuedOr = (file, fn) => (fs.existsSync(W(file)) ? fn() : `${file} is not issued`);
 const KNOWN_BLOCK = (text) => { const L = text.split('\n'); return L.slice(L.indexOf('-----BEGIN KNOWN THINGS (untrusted)-----') + 1, L.indexOf('-----END KNOWN THINGS-----')); };
 const orgPersonPrompt = () => {
   const { r, d } = promptDir(FSK, FINV, '--keys', put('keys.json', JSON.stringify(['ot:Organization', 'ot:Person'])), '--previous', W('full/sdd.jsonld'));
@@ -1866,20 +1867,21 @@ const MV2SK = W('minimal/skeleton-v2.jsonld'), MV2INV = W('minimal/inventory-v2.
 const ORG_TYPE = { key: 'ot:Organization', referent: 'ot:Organization', referentClass: 'cco:ont00001180', recordClass: 'cco:ont00000853', rationale: 'The Assets object is a descriptive record about an organization.' };
 const NAME_ABOUT = (about, rationale) => ({ key: 'at:Organization/Name', about, role: 'designates', iceClass: 'cco:ont00001014', rationale });
 const CC_KNOWN = { key: 'at:Organization/Cost Center', about: 'th:at:Organization/Cost Center', role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' };
-const proposalFor = (sk, mappings) => put('proposal.txt', JSON.stringify({ skeletonSha256: sha(sk), batch: '1/1', things: [], mappings }, null, 2) + '\n');
-/** C-S3 with --previous, then C-S4 on the paste: [report, paste] in TMP, or a reason. */
-const knownPair = (sk, inv, keys, mappings, prompt = null) => {
+/**
+ * C-S3 with --previous sdd-things, then C-S4 on the issued paste: the prompt must equal the issued prompt and the report
+ * the issued report, byte for byte. Returns {pair: [issued report, issued paste], promptFile}, or a reason.
+ */
+const knownPair = (sk, inv, keys, prompt, paste, report) => {
   const { r: pr, d } = promptDir(sk, inv, ...(keys ? ['--keys', put('keys.json', JSON.stringify(keys))] : []), '--previous', ST);
   if (pr.status !== 0) return { why: `prompt exit ${pr.status} ${pr.stderr}` };
   const promptFile = path.join(d, 'prompt-1-of-1.txt');
-  if (prompt && fs.existsSync(W(prompt)) && !same(read(promptFile), read(W(prompt)))) return { why: `prompt differs from ${prompt}` };
-  const paste = proposalFor(sk, mappings);
-  const c = sdd('check', sk, promptFile, paste);
+  if (!same(read(promptFile), read(W(prompt)))) return { why: `prompt differs from ${prompt}` };
+  const c = sdd('check', sk, promptFile, W(paste));
   if (c.status !== 0) return { why: `check exit ${c.status} ${c.stderr}` };
-  const rep = put('check-report.jsonld', c.stdout);
+  if (!same(c.stdout, read(W(report)))) return { why: `the check report differs from ${report}` };
   const v = json(c.stdout);
   if (v.status !== 'validated' || v.errors.length || v.warnings.length || v.previousSddSha256 !== sha(ST)) return { why: `report ${c.stdout.toString('utf8').slice(0, 400)}` };
-  return { pair: [rep, paste], promptFile };
+  return { pair: [W(report), W(paste)], promptFile };
 };
 const ACC = (key, by, at, report) => ({ key, decision: 'accept', ...(report ? { report } : {}), ...(by ? { by, at } : {}) });
 const acc = (by, at) => ({ decision: 'accepted', by, at });
@@ -1887,10 +1889,11 @@ const T10 = '2026-12-13T10:00:00Z', T05 = '2026-12-13T10:05:00Z', T06 = '2026-12
 const withAcc = (rec, a) => ({ ...rec, acceptance: a });
 const prov = (pr) => provenanceOf(pr);
 
-// W-CS6-Δ78 / Δ79: inventory-v3 (Cost Center removed); its skeleton is pending (C-S2 on it).
+// W-CS6-Δ78 / Δ79: inventory-v3 (Cost Center removed) and its issued skeleton (C-S2 on it gives the same bytes).
 const MV3INV = W('minimal/inventory-v3.jsonld');
-const mv3sk = (() => { let f = null; return () => f || (f = put('skeleton-v3.jsonld', sdd('skeleton', MV3INV).stdout)); })();
-const v3pair = () => knownPair(mv3sk(), MV3INV, null, [ORG_TYPE, NAME_ABOUT('th:at:Organization/Cost Center', 'The name designates the cost center the organization is charged to.')], 'minimal/prompt-v3-known.txt');
+const mv3sk = () => W('minimal/skeleton-v3.jsonld');
+const v3pair = () => (!same(sdd('skeleton', MV3INV).stdout, read(mv3sk())) ? { why: 'C-S2 on inventory-v3 differs from minimal/skeleton-v3.jsonld' }
+  : knownPair(mv3sk(), MV3INV, null, 'minimal/prompt-v3-known.txt', 'minimal/proposal-v3-known.txt', 'minimal/check-report-v3-known.jsonld'));
 
 witness('W-CS6-Δ78 (a known thing named again although no column about it remains: accepted again, in things only; control: a mention alone retires it)', () => {
   const kp = v3pair();
@@ -1934,7 +1937,7 @@ witness('W-CS6-Δ79 (a retired thing named again in a later act: E-ACC-MISMATCH,
 });
 
 // W-CS6-Δ80: the registrar's sequence, one act.
-const orgCcPair = (() => { let p = null; return () => p || (p = knownPair(MV2SK, MV2INV, ['at:Organization/Cost Center', 'ot:Organization'], [ORG_TYPE, CC_KNOWN], 'minimal/prompt-org-cc-known.txt')); })();
+const orgCcPair = (() => { let p = null; return () => p || (p = knownPair(MV2SK, MV2INV, ['at:Organization/Cost Center', 'ot:Organization'], 'minimal/prompt-org-cc-known.txt', 'minimal/proposal-org-cc-known.txt', 'minimal/check-report-org-cc-known.jsonld')); })();
 const D80 = (entries) => DEC(entries);
 const ORG10 = ACC('ot:Organization', 'Aaron Damiano', T10), CC05 = ACC('at:Organization/Cost Center', 'Dana', T05);
 witness('W-CS6-Δ80 (each decision\'s own name and time, in one act: the registrar\'s sequence; as a sequence, and the refused order)', () => {
@@ -1964,17 +1967,16 @@ witness('W-CS6-Δ80 (each decision\'s own name and time, in one act: the registr
 });
 
 // W-CS6-Δ81: two known things, each named by a decision made at another time.
-const ORG_V4 = () => put('minimal-organization-v4.json', read(F('minimal-organization-v2.json')).toString('utf8')
-  .replace('"description": "An organizational unit that people belong to"', '"description": "An organizational unit that people belong to, as finance records it"'));
 witness('W-CS6-Δ81 (two known things decided at different times: one act writes them; no sequence of two acts does)', () => {
-  const schema = ORG_V4();
-  if (read(schema).equals(read(F('minimal-organization-v2.json')))) return 'the v4 schema was not made (the description was not found)';
+  const schema = F('minimal-organization-v4.json');
+  const v2 = read(F('minimal-organization-v2.json')).toString('utf8');
+  if (read(schema).toString('utf8') !== v2.replace('"description": "An organizational unit that people belong to"', '"description": "An organizational unit that people belong to, as finance records it"')) return 'minimal-organization-v4.json is not minimal-organization-v2.json with the one description replaced';
   const { r: rr, d } = rerun(schema, ST);
   if (rr.status !== 0) return `rerun exit ${rr.status} ${rr.stderr}`;
   const plan = json(read(path.join(d, 'rerun-plan.jsonld')));
   const inv = path.join(d, 'inventory.jsonld');
   const sk = put('skeleton-v4.jsonld', sdd('skeleton', inv).stdout);
-  const kp = knownPair(sk, inv, null, [ORG_TYPE, NAME_ABOUT('ot:Organization', 'The label is the organization\'s proper name.'), CC_KNOWN], 'minimal/prompt-two-known.txt');
+  const kp = knownPair(sk, inv, null, 'minimal/prompt-two-known.txt', 'minimal/proposal-two-known.txt', 'minimal/check-report-two-known.jsonld');
   if (kp.why) return kp.why;
   const NAME10 = ACC('at:Organization/Name', 'Aaron Damiano', T10);
   const r = accept(sk, inv, DEC([ORG10, NAME10, CC05]), [kp.pair], '--previous', ST);
@@ -2050,19 +2052,21 @@ const orgProcessPair = (() => {
   let p = null;
   return () => {
     if (p) return p;
+    // The issued paste must be minimal/proposal-things.txt with W-CS6-Δ85's two replacements and nothing else.
     const text = read(TH_PAIR[1]).toString('utf8');
-    const changed = text.replace('"class": "cco:ont00001180",\n      "label": "an organizational unit"', '"class": "bfo:BFO_0000015",\n      "label": "an organizational unit"')
+    const want = text.replace('"class": "cco:ont00001180",\n      "label": "an organizational unit"', '"class": "bfo:BFO_0000015",\n      "label": "an organizational unit"')
       .replace('"referentClass": "cco:ont00001180"', '"referentClass": "bfo:BFO_0000015"');
-    const paste = put('proposal-org-process.txt', changed);
+    const paste = W('minimal/proposal-org-process.txt'), rep = W('minimal/check-report-org-process.jsonld');
+    const changed = read(paste).toString('utf8');
     const c = sdd('check', MSK, MPR, paste);
-    const rep = put('check-report-org-process.jsonld', c.stdout);
-    p = { pair: [rep, paste], c, changes: changed.split('bfo:BFO_0000015').length - 1 };
+    p = { pair: [rep, paste], c, changes: changed === want ? changed.split('bfo:BFO_0000015').length - 1 : -1, same: same(c.stdout, read(rep)) };
     return p;
   };
 })();
 witness('W-CS6-Δ85 (the owner type decided on another reply: judged as the one SDD they make; negative E-ACC-RANGE)', () => {
   const B = orgProcessPair();
-  if (B.changes !== 2) return `the paste B has ${B.changes} changes`;
+  if (B.changes !== 2) return `the paste B has ${B.changes} changes (-1: not proposal-things with the two replacements)`;
+  if (!B.same) return 'C-S4 on the paste B differs from minimal/check-report-org-process.jsonld';
   const cv = json(B.c.stdout);
   const ws = cv.warnings.map((w) => [w.code, w.key, w.field, w.value]);
   const RA = sha(TH_PAIR[0]), RB = sha(B.pair[0]);
@@ -2155,6 +2159,49 @@ witness('W-CS6-Δ90 (a version-3 --known SDD: E-USAGE naming the known SDD; --pr
     sddMatches(ctl, ctl.stdout, 'minimal/sdd-v2.jsonld'));
 });
 
+// W-CS6-Δ91 to Δ93 (2026-12-13, prop-008 at ac2f9fa, on the reference generator's mutants and reading 8).
+const TS = '2026-12-13T10:00:00Z';
+const stripAcc = (v) => JSON.parse(JSON.stringify(v), (k, x) => (k === 'acceptance' ? undefined : x));
+witness('W-CS6-Δ91 (R-S43\'s tie: of equal times, the last attribution wins: mappings in key order, then the merge, then the split)', () => {
+  const base = [ACC('ot:Organization', 'Aaron Damiano', TS), ACC('at:Organization/Name', 'Dana', TS), ACC('at:Organization/Cost Center', 'Dana', TS)];
+  const MERGE = { pair: [{ report: R_TH, id: 't2' }, { report: R_TH, id: 't1' }], by: 'Erin', at: TS };
+  const SPLIT = { thing: { report: R_TH, id: 't1' }, attributes: ['at:Organization/Cost Center'], by: 'Fay', at: TS };
+  const a = accept(MSK, MIN, DEC(base), [TH_PAIR]);
+  const b = accept(MSK, MIN, DEC(base, {}, { merges: [MERGE] }), [TH_PAIR]);
+  const c = accept(MSK, MIN, DEC(base, {}, { merges: [MERGE], splits: [SPLIT] }), [TH_PAIR]);
+  for (const [n, r] of [['a', a], ['b', b], ['c', c]]) if (r.status !== 0) return `(${n}) exit ${r.status} ${r.stderr}`;
+  const va = json(a.stdout), vb = json(b.stdout), vc = json(c.stdout);
+  const th = (v, k) => v.things.find((t) => t.key === k);
+  const own = (v) => eq(v.mappings.map((m) => [m.key, m.acceptance]), [['ot:Organization', acc('Aaron Damiano', TS)], ['at:Organization/Name', acc('Dana', TS)], ['at:Organization/Cost Center', acc('Dana', TS)]]);
+  const merged = json(read(W('minimal/sdd-merged-new.jsonld')));
+  const cc = vc.mappings.find((m) => m.key === 'at:Organization/Cost Center');
+  return all(expect(eq(th(va, 'ot:Organization').acceptance, acc('Aaron Damiano', TS)) && eq(th(va, 'th:at:Organization/Cost Center').acceptance, acc('Dana', TS)) && own(va), `(a) ${JSON.stringify(va.things.map((t) => [t.key, t.acceptance]))}`),
+    expect(eq(vb.things.map((t) => [t.key, t.acceptance]), [['ot:Organization', acc('Erin', TS)]]) && own(vb), `(b) ${JSON.stringify(vb.things.map((t) => [t.key, t.acceptance]))}`),
+    expect(eq(stripAcc(vb), stripAcc(merged)), '(b) differs from minimal/sdd-merged-new.jsonld but for acceptance'),
+    expect(eq(vc.things.map((t) => [t.key, t.acceptance, t.evidence, t.splitFrom]), [['ot:Organization', acc('Fay', TS), ['at:Organization/Name', 'ot:Organization'], null], ['th:at:Organization/Cost Center', acc('Fay', TS), ['at:Organization/Cost Center'], 'ot:Organization']]) && own(vc), `(c) ${JSON.stringify(vc.things.map((t) => [t.key, t.acceptance, t.evidence, t.splitFrom]))}`),
+    expect(cc.about === 'th:at:Organization/Cost Center' && cc.relation === null, '(c) Cost Center'));
+});
+witness('W-CS6-Δ92 (F5: the type-slot exception holds only while a merge needs the entry: sdd-merged-dropped, Cost Center alone)', () => {
+  const P = W('minimal/sdd-merged-dropped.jsonld'), pv = json(read(P));
+  const r = accept(MSK, MIN, DEC([{ key: 'at:Organization/Cost Center', decision: 'accept' }]), [TH_PAIR], '--previous', P);
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), t2 = v.things[0];
+  return all(expect(v.mappings.length === 1 && v.mappings[0].key === 'at:Organization/Cost Center' && v.mappings[0].about === 'th:at:Organization/Cost Center#2' && v.mappings[0].relation === null && eq(v.mappings[0].provenance, prov(TH_PAIR)), `mappings ${JSON.stringify(v.mappings)}`),
+    expect(v.things.length === 1 && t2.key === 'th:at:Organization/Cost Center#2' && eq(t2.evidence, ['at:Organization/Cost Center']) && eq(t2.provenance, prov(TH_PAIR)), `things ${JSON.stringify(v.things.map((t) => t.key))}`),
+    expect(eq(v.open, ['at:Organization/Name', 'ot:Organization']) && eq(v.retired, []), `open ${JSON.stringify(v.open)}`),
+    expect(eq(v.retiredThings, pv.retiredThings) && v.retiredThings.length === 2, `retiredThings ${JSON.stringify(v.retiredThings.map((t) => [t.key, t.mergedInto]))}`));
+});
+witness('W-CS6-Δ93 (F3: a confirmation naming a rejected type\'s referent, no previous SDD: no effect, in either form; control: a merge naming it)', () => {
+  const REL = { relations: { 'at:Organization/Cost Center': 'bfo:BFO_0000178' } };
+  const a = accept(MSK, MIN, REJ2_CC({ ...REL, confirmations: [C({ key: 'ot:Organization' }, 'Aaron Damiano', '2026-10-27T18:00:00Z')] }), [TH_PAIR]);
+  const b = accept(MSK, MIN, REJ2_CC({ ...REL, confirmations: [C({ report: R_TH, id: 't1' }, 'Aaron Damiano', '2026-10-27T18:00:00Z')] }), [TH_PAIR]);
+  const out = tmp('never.jsonld');
+  const ctl = accept(MSK, MIN, REJ2_CC({ ...REL, merges: [[{ report: R_TH, id: 't2' }, { key: 'ot:Organization' }]] }), [TH_PAIR], '--out', out);
+  return all(sddMatches(a, a.stdout, 'minimal/sdd-cc-only.jsonld'), sddMatches(b, b.stdout, 'minimal/sdd-cc-only.jsonld'),
+    refusedKey(ctl, 'E-ACC-THING-ACT', 'ot:Organization', out),
+    messageIs(ctl, 'A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.'));
+});
+
 // ---------- C-S7 ----------
 witness('W-CS7-Δ21 (a version-3 previous SDD: E-USAGE, R-S24\'s detail)', () => {
   const d = tmp('rr');
@@ -2183,7 +2230,8 @@ witness('W-CS7-Δ27 (an attribute relation whose owning type has no mapping, at 
   if (r.status !== 0) return `sdd-cc-only: exit ${r.status} ${r.stderr}`;
   const ccOnly = r.stdout.toString('utf8').replace(AT_RE, `"at": "${WITNESS_AT}"`);
   if (ccOnly.split('"bfo:BFO_0000178"').length !== 2) return 'sdd-cc-only does not hold bfo:BFO_0000178 once';
-  const ONLY = put('sdd-cc-only.jsonld', ccOnly), PREC = put('sdd-cc-precedes.jsonld', ccOnly.replace('"bfo:BFO_0000178"', '"bfo:BFO_0000063"'));
+  const ONLY = W('minimal/sdd-cc-only.jsonld'), PREC = W('minimal/sdd-cc-precedes.jsonld');
+  if (!same(Buffer.from(ccOnly), read(ONLY))) return 'C-S6 (Cost Center alone, bfo:BFO_0000178) differs from minimal/sdd-cc-only.jsonld (at the witness time)';
   const plan = (prev) => { const { r: rr, d } = rerun(F('minimal-organization.json'), prev); return rr.status === 0 ? json(read(path.join(d, 'rerun-plan.jsonld'))) : { why: rr.stderr }; };
   const p = plan(PREC), c = plan(ONLY);
   const a = accept(MSK, MIN, DEC([]), [TH_PAIR], '--previous', PREC);

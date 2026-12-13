@@ -1485,8 +1485,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     // scope (W-PRO8-Δ12 to Δ15), and Start without previous SDD (W-PRO7-Δ2).
     const actsOf = (s, from = 0) => s.reviewDetails().acts.slice(from);
     const PROP_A = text(W('minimal/proposal-things.txt'));
-    const PROP_B = fs.existsSync(path.join(ROOT, 'fixtures', 'witnesses', 'minimal', 'proposal-org-process.txt')) ? text(W('minimal/proposal-org-process.txt'))
-      : PROP_A.replace('"class": "cco:ont00001180",\n      "label": "an organizational unit"', '"class": "bfo:BFO_0000015",\n      "label": "an organizational unit"').replace('"referentClass": "cco:ont00001180"', '"referentClass": "bfo:BFO_0000015"');
+    const PROP_B = text(W('minimal/proposal-org-process.txt'));
 
     test('M6 / W-PRO1-Δ18 Export review details: the Reconsider, then the two Accepts, each with its key, the reply\'s report, its name and the time the SDD records', () => {
       const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
