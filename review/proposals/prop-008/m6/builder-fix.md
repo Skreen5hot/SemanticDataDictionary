@@ -148,10 +148,8 @@ says.
 1. **The null-equivalents act with Your name empty** is recorded, with `by` `""`. The spec says the name of
    Reconsider, Keep as carried and Clear decision "may be empty". It is silent on the null-equivalents entry and does
    not refuse it. Refusing it would add behaviour the text does not give.
-2. **One act per edit is one act per `input` event.** A person who types `N/A` makes three acts. The spec gives no
-   unit smaller or larger than "the action", and every change to `nullEquivalents` must be an act (V-O1). If the
-   registrar wants one act per completed entry (on `change`, at blur or Enter), the spec would have to say so. The
-   UI-CONTRACT row for the field names only the `<input>`.
+2. ~~**One act per edit is one act per `input` event.**~~ *Superseded by §6:* W-PRO1-Δ24, Δ25 and W-PRJ-Δ15 now
+   settle the unit as one act per committed entry.
 3. **A run of Your name keystrokes** is still recorded in the work file as its last one. That run is not one of
    V-O1's exported acts. Every act's `by` on replay is the same either way, and the judge did not report it.
 4. **"Latest validated reply" is by first check** (J-M6-4, above), because a second check "changes nothing".
@@ -185,3 +183,70 @@ rebuilt; the service tests with `src/core/` reverted.
   scenes J-M6-1/J-M6-2 (three edits through the field; Export review details; Save SDD) and J-M6-4 (A, B, A again;
   the sections; Accept takes B). Before the page fix: 55/57.
 - `node tools/build-site.mjs` → `dist/index.html`, **2,440,000 bytes**, sha256 **`0c4eac8f768153e0ed42b27adede3296f5b04735a39456ebd2eec01e4e268b50`**.
+
+## 6. Follow-up: one act per committed entry (W-PRO1-Δ24, Δ25, Δ26, W-PRJ-Δ15)
+
+*Added 2026-12-13 at the orchestrator's direction.* The spec author's delegate added scenes on `p8-m6spec2` (commit
+`3fb1c34`). The builder read them read-only in that worktree, in `spec/sdd-operator.md` only.
+
+**The scenes.**
+
+- W-PRO1-Δ24: in the field "enter ` N/A , -, ` and leave the field (Tab)". The export then holds "exactly one
+  null-equivalents act", with "a time within the window from the entry's first keystroke to leaving the field".
+- W-PRO1-Δ25: a second entry `TBD, N/A`, also left with Tab, gives "exactly two null-equivalents acts", each "within
+  its own entry's window". The SDD holds `["N/A", "TBD"]`.
+- W-PRJ-Δ15: the same two acts in the work file (`sdd-work/4`) and in the saved SDD's review details.
+
+So the unit is one act per committed entry, not one per keystroke. §3's reading 2 is superseded.
+
+**The change.**
+
+- `site/app.mjs`: the Null-equivalents field records its act on the field's `change` event, which fires when the
+  person leaves the field (Tab or a click elsewhere) or presses Enter. Typing records nothing and changes no session
+  state.
+- The act's `at` is the time of that commit, and its `by` is Your name then.
+- Each committed entry is its own act; entries are never folded together. A click on Save SDD, Accept or Export review
+  details first leaves the field, so a committed entry is recorded before that click's act.
+- Text typed and not yet committed is kept by the view only (`neTyped`), so a re-render does not lose it. It is not
+  session state and records no act.
+- `site/session.mjs` and `site/project-mode.mjs` are unchanged in behaviour (comments only).
+
+**J-M6-4 against W-PRO1-Δ26.** The scene's expected outcome matches the builder's reading, that "latest" means latest
+by first check, which is section order. After A, Accept Cost Center, B, Accept Name and A checked again:
+
+- there are still two sections, A's then B's;
+- Cost Center is in A's section; Name and `ot:Organization` are in B's;
+- no section shows the kept-for-acts text, and the second check records no act;
+- Accept `ot:Organization` takes B's report;
+- the SDD gives Organization and Name B's provenance and Cost Center A's, and equals the session without the second
+  check except `at`.
+
+The scene's own text gives the same reason: "the replies keep the order in which they were first checked". No change
+was needed.
+
+**Tests.**
+
+- Browser scene J-M6-1/J-M6-2 now drives the field as a person does: it focuses the field, selects its text, types
+  the entry key by key (one input event each) and leaves with Tab. It makes Δ24's and Δ25's entries on Cost Center,
+  then one on Name after Your name becomes Dana. It checks:
+  - exactly three acts, one per entry, in order;
+  - each act's key, entry and name, and a time within its entry's window;
+  - the Accepts keep "Aaron Damiano" and come earlier;
+  - the SDD's `["N/A", "TBD"]`.
+
+  This scene fails on `1b5146b`'s page, which recorded one act per keystroke: 56/57.
+- New browser scene W-PRO1-Δ26, run as the spec states it, against a control session without the second check.
+- The site and project-mode J-M6-1/J-M6-2 tests now use Δ24's and Δ25's entries. They call the session and the work
+  session directly with two committed entries and check two acts.
+
+The W-PRO1-Δ26 scene, the J-M6-4 scene and the J-M6-1/J-M6-2 scene each fail on `a657d9a`'s `site/session.mjs`
+(55/58).
+
+**Counts after the follow-up** (they supersede §5's):
+
+- witnesses: **269/269**;
+- site: **89/89**;
+- project-mode: **43/43**;
+- browser scenes: **58/58**, three runs in a row: 58/58, 58/58, 58/58. That is §5's 57 plus W-PRO1-Δ26.
+- `node tools/build-site.mjs` → `dist/index.html`, **2,440,904 bytes**, sha256
+  **`96c1b02e183cb8ccf07fa8c1d4ff40a118c67e15e1e3bf11459f8cf210c270b9`** (the same before and after the runs).
