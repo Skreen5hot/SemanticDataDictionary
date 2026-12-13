@@ -197,7 +197,14 @@ async function observe(page) {
 /** The state V-O1 holds still across a non-act: per key (decision text, chooser value, null-equivalents), per thing its
  *  confirmation, the merge notes, the splits, the name. */
 const stateOf = (o) => ({ name: o.name, items: Object.fromEntries(o.items.map((i) => [i.key, { dec: i.dec, rel: i.chooser ? i.chooser.value : null, ne: i.ne, cl: i.cleared }])),
-  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: o.blocks.filter((b) => b.splitFrom).map((b) => `${b.report ?? ''}|${b.splitFrom}`).sort() });
+  conf: o.blocks.filter((b) => !b.splitFrom && !b.known).reduce((m, b) => { m[b.ref] = m[b.ref] ?? b.confirmation; return m; }, {}), merges: [...new Set(o.mergeNotes.map((m) => m.text))].sort(), splits: splitRefs(o) });
+/** A split is identified by its act's thing reference (SDD R-S39): {report, id} for a thing of a reply, {key} for a known
+ *  thing. A known thing is shown under each reply's section that shows it, and its split block with it (that section's
+ *  data-report): one act, counted once (the most any one section shows). */
+const splitRefs = (o) => { const known = new Set(o.blocks.filter((b) => b.known).map((b) => b.id)); const out = []; const perK = new Map();
+  for (const b of o.blocks.filter((z) => z.splitFrom)) { if (known.has(b.splitFrom)) { const m = perK.get(b.splitFrom) || new Map(); m.set(b.report, (m.get(b.report) || 0) + 1); perK.set(b.splitFrom, m); } else out.push(`${b.report ?? ''}|${b.splitFrom}`); }
+  for (const [K, m] of perK) for (let n = 0; n < Math.max(...m.values()); n++) out.push(`key:${K}`);
+  return out.sort(); };
 
 // ---------- one session ----------
 const sessions = []; let done = 0;

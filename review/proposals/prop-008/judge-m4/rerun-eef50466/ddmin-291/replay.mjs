@@ -55,7 +55,7 @@ async function run(units, { verbose = false } = {}) {
     const flat = units.flat();
     for (let k = 0; k < flat.length; k++) { const e = flat[k]; const last = k === flat.length - 1; let okStep = true;
       if (!['mergePick', 'mergeGo', 'splitPick', 'splitGo', 'dlgCancel', 'dialog'].includes(e.t)) await closeDialogs();
-      if (e.t === 'load') continue;
+      if (e.t === 'load') { if (k > 0) { await context.setOffline(false); await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); } continue; }
       else if (e.t === 'file') await page.setInputFiles(e.sel, { name: e.name, mimeType: e.mime, buffer: Buffer.from(e.b64, 'base64') });
       else if (e.t === 'build') { await page.getByLabel('Lines per batch', { exact: true }).fill(e.lines ? String(e.lines) : ''); await page.getByRole('button', { name: 'Build prompt', exact: true }).click(); }
       else if (e.t === 'paste') { await page.getByLabel('Paste reply').fill(e.text); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); }
@@ -82,6 +82,7 @@ async function run(units, { verbose = false } = {}) {
       }
       await settle(); if (verbose) log.push({ i: e.i, t: e.t, okStep });
     }
+    if (!result) result = { fails: false, obs: await page.evaluate(OBS) }; // the trace ends in no Reject thing: the page as it stands
   } catch (err) { result = { error: String(err.message || err).slice(0, 300), fails: false }; }
   finally { await context.close(); }
   return { ...(result || { fails: false }), log };
