@@ -316,7 +316,9 @@ async function runSession(i, browser) {
   };
 
   // ---- page steps
-  const markClick = async (fn, arg) => { const found = await page.evaluate(fn, arg); if (!found) return false; await page.locator('[data-vo-go]').first().click(); await page.evaluate(() => { for (const e of document.querySelectorAll('[data-vo-go]')) e.removeAttribute('data-vo-go'); }); await settle(); return true; };
+  // the marked element can be replaced by a re-render between marking and clicking (session 169 of the m6 run): it is
+  // found and marked again, up to three times
+  const markClick = async (fn, arg) => { for (let t = 0; ; t++) { const found = await page.evaluate(fn, arg); if (!found) return false; try { await page.locator('[data-vo-go]').first().click({ timeout: 10000 }); break; } catch (e) { if (t >= 2) throw e; rec.push({ t: 'remark' }); } } await page.evaluate(() => { for (const e of document.querySelectorAll('[data-vo-go]')) e.removeAttribute('data-vo-go'); }); await settle(); return true; };
   const itemButton = (idx, name) => { const it = o.items.find((z) => z.idx === idx); rec.push({ t: 'item', key: it?.key, nth: it ? o.items.filter((z) => z.idx < idx && z.key === it.key).length : null, name }); return itemButton0(idx, name); };
   const itemButton0 = (idx, name) => markClick(({ idx, name }) => { const vis = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); const it = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; })[idx]; const b = it && [...it.querySelectorAll('button')].find((x) => x.textContent.replace(/\s+/g, ' ').trim() === name && !x.disabled && vis(x)); if (!b) return false; b.setAttribute('data-vo-go', ''); return true; }, { idx, name });
   // a block is pressed by its position j among the thing blocks, checked against its reference: split blocks have no
@@ -415,7 +417,14 @@ async function runSession(i, browser) {
   const kindOf = (a) => (a && typeof a === 'object' ? (typeof a.act === 'string' ? a.act : Array.isArray(a) && typeof a[0] === 'string' ? a[0] : '') : '');
   const ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
   const inWindow = (a, t0, t1) => strsOf(a).some((x) => ISO.test(x) && Math.floor(Date.parse(x) / 1000) >= Math.floor(t0 / 1000) && Math.floor(Date.parse(x) / 1000) <= Math.floor(t1 / 1000));
-  const refParts = (ref) => (ref.startsWith('known:') ? [ref.slice(6)] : ref.split('|'));
+  // A block's ref (blockRef): `report|thing`, `known:K`, or for a block split off a thing `split:report|from|thing` (thing
+  // empty when the block shows none). The thing such a block's act names is read as its report and its thing, or the
+  // thing it was split from when it shows none.
+  const splitParts = (ref) => { const [rep, from, thing] = ref.slice(6).split('|'); return { rep, id: thing || from, from }; };
+  const refParts = (ref) => (ref.startsWith('known:') ? [ref.slice(6)] : ref.startsWith('split:') ? (({ rep, id }) => [rep, id])(splitParts(ref)) : ref.split('|'));
+  // "Clear decision" on a confirmed split block: the page offers one Clear decision there; when it undid the split (the
+  // block is gone after the click) the act performed is the split's clearing, else the confirmation's
+  const splitUndone = (p, ref) => ref.startsWith('split:') && p.ao.blocks.filter((b) => b.ref === ref).length < p.bo.blocks.filter((b) => b.ref === ref).length;
   const lastRec = (p, t) => [...p.rec].reverse().find((x) => x.t === t);
   const decWord = (d) => (d?.startsWith('Accepted by') ? 'accept' : d?.startsWith('Rejected by') ? 'reject' : null);
   const CLEARING = new Set(['clear', 'clearConfirm', 'clearThingAct']);
@@ -428,8 +437,11 @@ async function runSession(i, browser) {
     if (k === 'acceptAll') { const ch = Object.keys(A).filter((key) => A[key].dec === `Accepted by ${p.by}` && B[key]?.dec !== A[key].dec); return ch.length ? one(/^acceptAll$/i, ch, { exactKeys: ch }) : []; }
     if (k === 'clear') { const w = decWord(B[x.key]?.dec); return one(/^clear ?decision$/i, [x.key, ...(w ? [w] : [])], { clearing: true }); }
     const ref = x.ref ?? [...(x.conf || [])][0] ?? '';
-    if (k === 'confirm') return one(/^confirm$/, refParts(ref));
-    if (k === 'clearConfirm') return one(/^clear ?confirm(ation)?$/i, refParts(ref), { clearing: true });
+    // a split block shows the thing it was split from; after a merge it shows the survivor, and the act may name the thing
+    // merged into it: the id is judged up to the merges exported before the act (`viaMerge`)
+    const sp = ref.startsWith('split:') ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
+    if (k === 'confirm') return one(/^confirm$/, mustOf(ref), sp);
+    if (k === 'clearConfirm') return splitUndone(p, ref) ? one(/^clear ?split$/i, mustOf(ref), { clearing: true, ...sp }) : one(/^clear ?confirm(ation)?$/i, mustOf(ref), { clearing: true, ...sp });
     if (k === 'relation') return one(/^relation$/, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') }); // choosing the value already chosen changes nothing
     if (k === 'nullEq') { const v = lastRec(p, 'nullEq'); return one(/null/i, [x.key, ...(v ? [v.v] : [])]); }
     if (k === 'merge') { const b = lastRec(p, 'block'), m = lastRec(p, 'mergePick'); return one(/^merge$/, [...(b ? refParts(b.ref) : []), ...(m ? [m.label] : [])].filter(Boolean)); }
@@ -441,6 +453,10 @@ async function runSession(i, browser) {
     if (k === 'rejectThing') return [{ group: true }];
     return [{ re: /^$/, must: [], unknownKind: k }];
   }
+  /** The ids (or work-file tokens) joined by the merge acts among `acts` (the thing ids of each merge act are one class). */
+  const mergeClass = (acts, x, idsOf) => { const cls = new Set([x]); let grew = true; const ms = acts.filter((a) => /^merge/i.test(kindOf(a))).map(idsOf); while (grew) { grew = false; for (const m of ms) if (m.some((z) => cls.has(z)) && m.some((z) => !cls.has(z))) { m.forEach((z) => cls.add(z)); grew = true; } } return cls; };
+  const idsOfExport = (a) => (Array.isArray(a.things) ? a.things.map((t) => t?.id).filter(Boolean) : []);
+  const idsOfWork = (a) => a.slice(1).filter((z) => typeof z === 'string' && /^r\d+:/.test(z));
   /** Compares the exported acts with `performed`; one failure per export, at the first disagreement. */
   function actsAgree(acts, what) {
     if (!Array.isArray(acts)) { fail(P1, c1, AC.order, `${what}: the export has no acts array`); return; }
@@ -461,11 +477,14 @@ async function runSession(i, browser) {
         const a = acts[i];
         if (e.unknownKind) { fail(P1, c1, AC.order, `${what}: the harness has no expectation for its act ${e.unknownKind}`); return; }
         // an act that changed nothing (e.g. Accept on an item already accepted by the same name) may or may not be recorded
-        if (e.opt && !(a && e.re.test(kindOf(a)) && e.must.every((z) => strsOf(a).includes(z)))) continue;
+        // (it is taken as recorded only when the act in its place is it in every respect: kind, targets, value, name and
+        // time; else a later act of the same kind and key would be consumed in its place)
+        if (e.opt && !(a && e.re.test(kindOf(a)) && e.must.every((z) => strsOf(a).includes(z)) && !('relationIs' in e && 'relation' in a && (a.relation ?? null) !== e.relationIs) && a.by === p.by && inWindow(a, p.t0, p.t1))) continue;
         if (!a || !e.re.test(kindOf(a))) {
           fail(P1, c1, e.clearing ? AC.clear : AC.order, `${what}: ${p.kind} at step ${p.step} (${JSON.stringify(e.must).slice(0, 200)}) by ${JSON.stringify(p.by)}: ${a ? `the act exported in its place is ${JSON.stringify(a).slice(0, 300)}` : 'no act exported for it (the export ends)'}; context ${ctx(i)}`); return;
         }
         const S = strsOf(a); const miss = e.must.filter((z) => !S.includes(z));
+        if (e.viaMerge && !(a.thing && [...mergeClass(acts.slice(0, i), e.viaMerge, idsOfExport)].includes(a.thing.id))) miss.push(`${e.viaMerge} (or a thing merged with it)`);
         const extraKeys = e.exactKeys ? S.filter((z) => slotKeys.includes(z) && !e.exactKeys.includes(z)) : [];
         const relBad = 'relationIs' in e && 'relation' in a && (a.relation ?? null) !== e.relationIs;
         if (miss.length || extraKeys.length || relBad) { fail(P1, c1, e.clearing ? AC.clear : AC.target, `${what}: ${p.kind} at step ${p.step}: the exported act ${JSON.stringify(a).slice(0, 300)} ${miss.length ? `does not name ${JSON.stringify(miss)}` : ''}${extraKeys.length ? ` names keys not acted on ${JSON.stringify(extraKeys)}` : ''}${relBad ? ` has relation ${JSON.stringify(a.relation)}, chosen ${JSON.stringify(e.relationIs)}` : ''}`); return; }
@@ -477,11 +496,15 @@ async function runSession(i, browser) {
     if (i < acts.length) { fail(P1, c1, AC.order, `${what}: ${acts.length - i} exported act(s) after the last act performed: ${ctx(i)}`); return; }
     pass(P1, c1, AC.order);
   }
+  // a name, time or null-equivalents judgement is made once per act performed and per record (the review details, the
+  // work file): the same act re-read at every later export is not counted again
+  const judged = new WeakMap();
+  const okOnce = (p, chan, clause, cond, detail) => { const k = `${chan}|${clause}`; let m = judged.get(p); if (!m) judged.set(p, (m = new Set())); if (m.has(k)) return; m.add(k); ok(P1, c1, clause, cond, detail); };
   const checkNameTime = (a, p, what) => {
     const nameOk = a && typeof a === 'object' && !Array.isArray(a) && 'by' in a && a.by === p.by;
-    if (p.kind === 'nullEq') { ok(P1, c1, AC.ne, nameOk && inWindow(a, p.t0, p.t1), `${what}: nullEq at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} ${nameOk ? '' : 'carries no name'}${inWindow(a, p.t0, p.t1) ? '' : ' carries no time within its edit'}; Your name was ${JSON.stringify(p.by)}`); return true; }
-    ok(P1, c1, AC.name, nameOk, `${what}: ${p.kind} at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} ${a && 'by' in a ? `names ${JSON.stringify(a.by)}` : 'carries no name'}; Your name was ${JSON.stringify(p.by)}`);
-    ok(P1, c1, AC.time, inWindow(a, p.t0, p.t1), `${what}: ${p.kind} at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} carries no time within its click (${new Date(p.t0).toISOString()} to ${new Date(p.t1).toISOString()})`);
+    if (p.kind === 'nullEq') { okOnce(p, 'x', AC.ne, nameOk && inWindow(a, p.t0, p.t1), `${what}: nullEq at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} ${nameOk ? '' : 'carries no name'}${inWindow(a, p.t0, p.t1) ? '' : ' carries no time within its edit'}; Your name was ${JSON.stringify(p.by)}`); return true; }
+    okOnce(p, 'x', AC.name, nameOk, `${what}: ${p.kind} at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} ${a && 'by' in a ? `names ${JSON.stringify(a.by)}` : 'carries no name'}; Your name was ${JSON.stringify(p.by)}`);
+    okOnce(p, 'x', AC.time, inWindow(a, p.t0, p.t1), `${what}: ${p.kind} at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} carries no time within its click (${new Date(p.t0).toISOString()} to ${new Date(p.t1).toISOString()})`);
     return true; // a name or time fault is counted, and the comparison of the order and targets goes on
   };
   // CV-O4 (project mode): the session's work file, sdd/work/session-*.json, read through OPFS
@@ -498,7 +521,7 @@ async function runSession(i, browser) {
   // read by its kind and strings; operations that are not CV-O2 acts (openSchema, buildPromptSet, checkPaste,
   // activate, …) are passed over, setName sets the name of the acts after it.
   const WORK_ACT = /^(decide|clear|acceptAll|rejectThing|split|merge|confirm|setRelation|relation|setNullEquivalents|reconsider|keep)/i;
-  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); const [rep, id] = ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
+  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); const [rep, id] = ref.startsWith('split:') ? (({ rep, id }) => [rep, id])(splitParts(ref)) : ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
   function workExpect(p) {
     const k = p.kind, B = p.before.items, A = p.after.items; const x = { ...p.extra, key: p.extra.key ?? [...p.rec].reverse().find((z) => z.t === 'item')?.key }; const one = (re, must, extra = {}) => [{ re, must, ...extra }];
     const ref = x.ref ?? [...(x.conf || [])][0] ?? ''; const tok = (r) => { const t = tokenOf(r); return t ? [t] : []; };
@@ -506,9 +529,10 @@ async function runSession(i, browser) {
     if (k === 'acceptAllCancel') return [];
     if (k === 'acceptAll') { const ch = Object.keys(A).filter((key) => A[key].dec === `Accepted by ${p.by}` && B[key]?.dec !== A[key].dec); return ch.length ? one(/^acceptAll$/i, [], { count: ch.length }) : []; }
     if (k === 'clear') return one(/^clearDecision$/i, [x.key], { clearing: true });
-    if (k === 'confirm') return one(/^confirm/i, tok(ref));
-    if (k === 'clearConfirm') return one(/^clearConfirm/i, tok(ref), { clearing: true });
-    if (k === 'relation') return one(/relation$/i, [x.key, ...(x.v ? [x.v] : [])], { clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') });
+    const sp = ref.startsWith('split:') && tok(ref).length ? { viaMerge: tok(ref)[0] } : {}; const tk = ref.startsWith('split:') ? [] : tok(ref);
+    if (k === 'confirm') return one(/^confirm/i, tk, sp);
+    if (k === 'clearConfirm') return one(splitUndone(p, ref) ? /^clearSplit/i : /^clearConfirm/i, tk, { clearing: true, ...sp });
+    if (k === 'relation') return one(/relation$/i, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') });
     if (k === 'nullEq') { const v = [...p.rec].reverse().find((z) => z.t === 'nullEq'); return one(/NullEquivalents/i, [x.key, ...(v ? [v.v] : [])]); }
     if (k === 'merge') { const b = [...p.rec].reverse().find((z) => z.t === 'block'); return one(/^merge/i, tok(b?.ref)); }
     if (k === 'split') { const b = [...p.rec].reverse().find((z) => z.t === 'block'), sp = [...p.rec].reverse().find((z) => z.t === 'splitPick'); return one(/^split/i, [...tok(b?.ref), ...(sp ? sp.labels : [])]); }
@@ -525,15 +549,15 @@ async function runSession(i, browser) {
     let i = 0; const ctx = (j) => JSON.stringify(seq.slice(Math.max(0, j - 1), j + 2).map((z) => z.a)).slice(0, 500);
     for (const p of performed) for (const e of workExpect(p)) {
       const cur = seq[i]; const a = cur?.a;
-      const full = a && e.re.test(String(a[0])) && e.must.every((z) => strsOf(a).includes(z)) && (e.count === undefined || a.includes(e.count));
-      if (e.opt && !full) continue;
+      const full = a && e.re.test(String(a[0])) && e.must.every((z) => strsOf(a).includes(z)) && (e.count === undefined || a.includes(e.count)) && (!('relationIs' in e) || ((a[2] === '' ? null : a[2]) ?? null) === e.relationIs) && (!e.viaMerge || mergeClass(seq.slice(0, i).map((z) => z.a), e.viaMerge, idsOfWork).has(a[1]));
+      if (e.opt && !(full && cur.name === p.by && inWindow(a, p.t0, p.t1))) continue; // as for the review details: taken as recorded only when it is that act in every respect
       if (e.unknownKind) { fail(P1, c1, AC.order, `${what}: the harness has no work-file expectation for its act ${e.unknownKind}`); return; }
       if (!a || !e.re.test(String(a[0]))) { fail(P1, c1, e.clearing ? AC.clear : AC.order, `${what}: ${p.kind} at step ${p.step} (${JSON.stringify(e.must).slice(0, 200)}): ${a ? `the work file's act in its place is ${JSON.stringify(a).slice(0, 300)}` : 'no act in the work file for it'}; context ${ctx(i)}`); return; }
-      if (!full) { fail(P1, c1, e.clearing ? AC.clear : AC.target, `${what}: ${p.kind} at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 300)} does not name ${JSON.stringify(e.must.filter((z) => !strsOf(a).includes(z)))}${e.count !== undefined && !a.includes(e.count) ? ` (or the count ${e.count})` : ''}`); return; }
+      if (!full) { fail(P1, c1, e.clearing ? AC.clear : AC.target, `${what}: ${p.kind} at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 300)} does not name ${JSON.stringify(e.must.filter((z) => !strsOf(a).includes(z)))}${e.count !== undefined && !a.includes(e.count) ? ` (or the count ${e.count})` : ''}${e.viaMerge ? ` (it must name ${e.viaMerge} or a thing merged with it)` : ''}${'relationIs' in e ? ` (relation chosen ${JSON.stringify(e.relationIs)})` : ''}`); return; }
       pass(P1, c1, e.clearing ? AC.clear : AC.target);
-      if (p.kind === 'nullEq') { ok(P1, c1, AC.ne, cur.name === p.by && inWindow(a, p.t0, p.t1), `${what}: nullEq at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 250)} (name ${JSON.stringify(cur.name)}) carries no time within its edit`); i++; continue; }
-      ok(P1, c1, AC.name, cur.name === p.by, `${what}: ${p.kind} at step ${p.step}: the work file's name at the act is ${JSON.stringify(cur.name)}; Your name was ${JSON.stringify(p.by)}`);
-      ok(P1, c1, AC.time, inWindow(a, p.t0, p.t1), `${what}: ${p.kind} at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 250)} carries no time within its click (${new Date(p.t0).toISOString()} to ${new Date(p.t1).toISOString()})`);
+      if (p.kind === 'nullEq') { okOnce(p, 'w', AC.ne, cur.name === p.by && inWindow(a, p.t0, p.t1), `${what}: nullEq at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 250)} (name ${JSON.stringify(cur.name)}) carries no time within its edit`); i++; continue; }
+      okOnce(p, 'w', AC.name, cur.name === p.by, `${what}: ${p.kind} at step ${p.step}: the work file's name at the act is ${JSON.stringify(cur.name)}; Your name was ${JSON.stringify(p.by)}`);
+      okOnce(p, 'w', AC.time, inWindow(a, p.t0, p.t1), `${what}: ${p.kind} at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 250)} carries no time within its click (${new Date(p.t0).toISOString()} to ${new Date(p.t1).toISOString()})`);
       i++;
     }
     if (i < seq.length) { fail(P1, c1, AC.order, `${what}: ${seq.length - i} act(s) in the work file after the last act performed: ${ctx(i)}`); return; }
@@ -545,6 +569,7 @@ async function runSession(i, browser) {
     if (!e || e.missing) { fail(P1, c1, AC.order, `${what}: Export review details ${e?.missing ? 'is not offered' : 'downloaded nothing'}`); return; }
     if (!e.x) { fail(P1, c1, AC.order, `${what}: the review details are not JSON`); return; }
     ok(P1, c1, AC.order, e.x.format === 'sdd-relay-material/3', `${what}: format ${JSON.stringify(e.x.format)}`);
+    if (RECORD) { mkdirSync(RECORD, { recursive: true }); writeFileSync(join(RECORD, `session-${i}-acts.json`), JSON.stringify({ what, acts: e.x.acts, performed: performed.map((p) => ({ kind: p.kind, step: p.step, by: p.by, t0: new Date(p.t0).toISOString(), t1: new Date(p.t1).toISOString(), extra: p.extra, item: p.extra?.key ? [p.before.items[p.extra.key], p.after.items[p.extra.key]] : undefined, rec: p.rec })) }, (k, v) => (v instanceof Set ? [...v] : v), 1)); }
     actsAgree(dropRe && Array.isArray(e.x.acts) ? e.x.acts.filter((a) => !dropRe.test(kindOf(a))) : e.x.acts, what); ex.exportsChecked = (ex.exportsChecked || 0) + 1;
   }
   async function save(what) {
