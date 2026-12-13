@@ -1238,6 +1238,227 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     return all(expect(eq((r.rows || []).map(M.rowText), ['E-USAGE · — · — · — · — — the previous SDD has sddVersion 3; this release reads only sddVersion 4']), JSON.stringify(r)),
       expect(s.state.previous === null && s.items().every((it) => !it.decision), 'carried'));
   });
+
+  // ---------- M6 (the registrar's review of eb3de95, point 2): the page's save sequence ----------
+  // The reviewer's case and the three limits of the save fold (M4-NOTES, Builder (M4), finding 3), each as an executable
+  // case. Where C-S6 accepts the decisions, the page saves exactly them: the SDD is the CLI's for the same decisions (one
+  // act when one name made them; else a sequence of acts, each with its own name, `--known` the opened SDD), `at` masked,
+  // and each mapping keeps its own click's time. Where C-S6 refuses, the page refuses with C-S6's row.
+  {
+    let cliRun = 0;
+    /** `sdd accept` (src/cli) on the session's inputs: acts [{reports, decisions}], the first with --previous the opened
+     * previous SDD, each later one with --previous the act before's SDD and --known the opened one. {bytes} or {refusal}. */
+    const cliAccept = (s, acts) => {
+      const dir = path.join(TMP, `cli-${++cliRun}`);
+      fs.mkdirSync(dir, { recursive: true });
+      const st = s.state;
+      const f = (name, bytes) => { const p = path.join(dir, name); fs.writeFileSync(p, bytes); return p; };
+      const sk = f('skeleton.jsonld', st.skeletonBytes), inv = f('inventory.jsonld', st.inventoryBytes);
+      const P = st.previousBytes ? f('previous.jsonld', st.previousBytes) : null;
+      let prev = P;
+      for (let i = 0; i < acts.length; i++) {
+        const args = [path.join(ROOT, 'src', 'cli', 'sdd.mjs'), 'accept', sk, inv, f(`decisions-${i}.json`, JSON.stringify(acts[i].decisions))];
+        for (const r of acts[i].reports) args.push('--checked', f(`report-${i}-${r}.jsonld`, st.reports[r].reportBytes), f(`paste-${i}-${r}.txt`, st.pastes[st.reports[r].pasteIdx]));
+        if (prev) args.push('--previous', prev);
+        if (i > 0 && P) args.push('--known', P);
+        const out = path.join(dir, `sdd-${i}.jsonld`);
+        const r = spawnSync(process.execPath, [...args, '--out', out], { encoding: 'utf8' });
+        if (r.status !== 0) return { refusal: JSON.parse(r.stderr.trim().split('\n').at(-1)), act: i };
+        prev = out;
+      }
+      return { bytes: fs.readFileSync(prev) };
+    };
+    const accept = (...keys) => keys.map((key) => ({ key, decision: 'accept' }));
+    const replyText = (sk, things, mappings) => JSON.stringify({ skeletonSha256: sk, batch: '1/1', things, mappings }, null, 2);
+    const skOf = (prompt) => /skeleton: ([0-9a-f]{64})/.exec(text(prompt.bytes))[1];
+    const CCT = 'th:at:Organization/Cost Center';
+    const ORG_M = { key: ORG, referent: ORG, referentClass: 'cco:ont00001180', recordClass: 'cco:ont00000853', rationale: 'The Assets object is a descriptive record about an organization.' };
+    const CC_M = { key: CC, about: CCT, role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' };
+    const NAME_M = { key: NAMEK, about: ORG, role: 'designates', iceClass: 'cco:ont00001014', rationale: "The label is the organization's proper name." };
+    /** Open `previous` and `schema`, Reconsider `keys`, Build prompt; the session and its prompt. */
+    const rerun = (previous, schema, keys) => {
+      const s = fresh();
+      s.openPrevious(W(previous));
+      s.openSchema(F(schema));
+      keys.forEach((k) => s.reconsider(k, T(0)));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      return { s, prompt: prompts[0] };
+    };
+    const saved = (out) => JSON.parse(text(out.bytes || '{"mappings":[],"things":[]}'));
+    const atOf = (v, key) => v.mappings.find((m) => m.key === key)?.acceptance.at;
+    const thingAt = (v, key) => v.things.find((t) => t.key === key)?.acceptance;
+    const why = (out) => out.message || JSON.stringify(out.rows) || 'differs';
+
+    test('M6 the reviewer\'s case: sdd-things then minimal-organization-v2; Reconsider Organization; a reply naming the known things; Accept Organization, then Cost Center at another time -> saved, the CLI\'s one act (at masked), each with its own time', () => {
+      const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const c = s.checkPaste(replyText(skOf(prompt), [], [ORG_M, CC_M]));
+      s.setName(NAME);
+      s.decide(ORG, 'accept', T(2));
+      s.decide(CC, 'accept', T(5));
+      const out = s.buildSdd();
+      const v = saved(out);
+      const one = cliAccept(s, [{ reports: [c.reportId], decisions: { by: NAME, decisions: accept(ORG, CC) } }]);
+      // The cause: the sequence as M4 applied it, Organization's act first, then Cost Center's with --known.
+      const old = cliAccept(s, [{ reports: [c.reportId], decisions: { by: NAME, decisions: accept(ORG) } }, { reports: [c.reportId], decisions: { by: NAME, decisions: accept(CC) } }]);
+      const nameCarried = JSON.parse(text(W('minimal/sdd-things.jsonld'))).mappings.find((m) => m.key === NAMEK);
+      return all(expect(c.report.status === 'validated' && c.report.previousSddSha256 !== null, JSON.stringify(c.report.errors)),
+        expect(one.bytes && out.bytes && mask(out.bytes) === mask(one.bytes), why(out)),
+        expect(atOf(v, ORG) === T(2) && atOf(v, CC) === T(5) && thingAt(v, ORG)?.at === T(2) && thingAt(v, CCT)?.at === T(5), JSON.stringify([v.mappings.map((m) => m.acceptance), v.things.map((t) => t.acceptance)])),
+        expect(eq(v.mappings.find((m) => m.key === NAMEK), nameCarried), 'Name not carried byte-identical'),
+        expect(old.refusal && old.refusal.code === 'E-ACC-MISMATCH' && old.refusal.key === CC && old.act === 1, `the M4 sequence: ${JSON.stringify(old.refusal)}`));
+    });
+
+    test('M6 the reviewer\'s case by two names: Alice accepts Organization, Bob Cost Center -> the CLI\'s acts [Cost Center by Bob; Organization by Alice, --known] (at masked)', () => {
+      const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const c = s.checkPaste(replyText(skOf(prompt), [], [ORG_M, CC_M]));
+      s.setName('Alice');
+      s.decide(ORG, 'accept', T(2));
+      s.setName('Bob');
+      s.decide(CC, 'accept', T(5));
+      const out = s.buildSdd();
+      const v = saved(out);
+      const seq = cliAccept(s, [{ reports: [c.reportId], decisions: { by: 'Bob', decisions: accept(CC) } }, { reports: [c.reportId], decisions: { by: 'Alice', decisions: accept(ORG) } }]);
+      return all(expect(seq.bytes && out.bytes && mask(out.bytes) === mask(seq.bytes), why(out)),
+        expect(thingAt(v, ORG)?.by === 'Alice' && thingAt(v, CCT)?.by === 'Bob' && atOf(v, ORG) === T(2) && atOf(v, CC) === T(5), JSON.stringify(v.things.map((t) => t.acceptance))));
+    });
+
+    test('M6 limit 1 (an attribute accepted in a later act about a known thing no earlier act wrote): Reconsider Name; Alice accepts Name (about ot:Organization), Bob Cost Center (about the known th:at:Organization/Cost Center) -> the CLI\'s acts; by one name -> the CLI\'s one act', () => {
+      const run = (two) => {
+        const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [NAMEK]);
+        const c = s.checkPaste(replyText(skOf(prompt), [], [NAME_M, CC_M]));
+        s.setName('Alice');
+        s.decide(NAMEK, 'accept', T(2));
+        if (two) s.setName('Bob');
+        s.decide(CC, 'accept', T(5));
+        const out = s.buildSdd();
+        const cli = two
+          ? cliAccept(s, [{ reports: [c.reportId], decisions: { by: 'Bob', decisions: accept(CC) } }, { reports: [c.reportId], decisions: { by: 'Alice', decisions: accept(NAMEK) } }])
+          : cliAccept(s, [{ reports: [c.reportId], decisions: { by: 'Alice', decisions: accept(NAMEK, CC) } }]);
+        const old = cliAccept(s, [{ reports: [c.reportId], decisions: { by: 'Alice', decisions: accept(NAMEK) } }, { reports: [c.reportId], decisions: { by: two ? 'Bob' : 'Alice', decisions: accept(CC) } }]);
+        return { out, cli, old, v: saved(out) };
+      };
+      const a = run(true), b = run(false);
+      return all(expect(a.cli.bytes && a.out.bytes && mask(a.out.bytes) === mask(a.cli.bytes), `two names: ${why(a.out)}`),
+        expect(atOf(a.v, NAMEK) === T(2) && atOf(a.v, CC) === T(5) && thingAt(a.v, CCT)?.by === 'Bob' && thingAt(a.v, ORG)?.by === 'Alice', JSON.stringify(a.v.things.map((t) => t.acceptance))),
+        expect(b.cli.bytes && b.out.bytes && mask(b.out.bytes) === mask(b.cli.bytes), `one name: ${why(b.out)}`),
+        expect(a.old.refusal?.code === 'E-ACC-MISMATCH' && a.old.refusal.key === CC, `the M4 order: ${JSON.stringify(a.old.refusal)}`));
+    });
+
+    test('M6 limit 2 (a relation R-S17\'s R6 reopens when another act decides its owner type): Cost Center carried with bfo:BFO_0000178; Dana accepts Name, Aaron Damiano Organization as a process -> nothing saved, C-S6\'s own E-ACC-RANGE row on Cost Center (as the CLI\'s one act)', () => {
+      const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization.json', [ORG, NAMEK]);
+      const c = s.checkPaste(replyText(skOf(prompt), [{ id: 't1', class: 'bfo:BFO_0000015', label: 'an organizing process', evidence: [ORG, NAMEK], rationale: 'Read as a process.' }],
+        [{ ...ORG_M, referent: 't1', referentClass: 'bfo:BFO_0000015' }, { ...NAME_M, about: 't1' }]));
+      s.setName('Dana');
+      s.decide(NAMEK, 'accept', T(2));
+      s.setName(NAME);
+      s.decide(ORG, 'accept', T(5));
+      const out = s.buildSdd();
+      const one = cliAccept(s, [{ reports: [c.reportId], decisions: { by: NAME, decisions: accept(ORG, NAMEK) } }]);
+      return all(expect(c.report.status === 'validated', JSON.stringify(c.report.errors)),
+        expect(!out.bytes && out.rows && out.rows.length === 1 && one.refusal && eq(out.rows[0], one.refusal) && one.refusal.code === 'E-ACC-RANGE' && one.refusal.key === CC, `${JSON.stringify(out.rows || out.message)} / ${JSON.stringify(one.refusal)}`));
+    });
+
+    test('M6 limit 2 on two replies (no one act carries them): Reconsider ot:Person; Dana accepts Department on reply a, Aaron Damiano ot:Person (a process) on reply b; Manager carried -> nothing saved, the CLI\'s E-ACC-RANGE row on at:Person/Manager', () => {
+      const { s } = rerun('full/sdd.jsonld', 'synthetic-it-assets.json', ['ot:Person']);
+      const a = s.checkPaste(text(W('full/proposal-person-a.txt')));
+      s.setName('Dana');
+      s.decide('at:Person/Department', 'accept', T(2));
+      const b = s.checkPaste(text(W('full/proposal-person-b.txt')));
+      s.setName(NAME);
+      s.decide('ot:Person', 'accept', T(5));
+      const out = s.buildSdd();
+      const seq = cliAccept(s, [{ reports: [a.reportId], decisions: { by: 'Dana', decisions: accept('at:Person/Department') } }, { reports: [b.reportId], decisions: { by: NAME, decisions: accept('ot:Person') } }]);
+      return all(expect(!out.bytes && out.rows && out.rows.length === 1 && seq.refusal && eq(out.rows[0], seq.refusal) && seq.refusal.code === 'E-ACC-RANGE' && seq.refusal.key === 'at:Person/Manager', `${JSON.stringify(out.rows || out.message)} / ${JSON.stringify(seq.refusal)}`));
+    });
+
+    test('M6 limit 3, a merge of two new things across acts (minimal/proposal-two-things: t3 merged with t2): Alice accepts Organization and Name, Bob Cost Center -> the CLI\'s acts; by one name -> minimal/sdd-merged-two-new.jsonld (at masked)', () => {
+      const run = (two) => {
+        const s = fresh();
+        jo1(s);
+        const c = s.checkPaste(text(W('minimal/proposal-two-things.txt')));
+        s.setName(two ? 'Alice' : NAME);
+        s.mergeThings(M.replyToken(c.reportId, 't3'), M.replyToken(c.reportId, 't2'), T(1));
+        s.decide(ORG, 'accept', T(2));
+        s.decide(NAMEK, 'accept', T(2));
+        if (two) s.setName('Bob');
+        s.decide(CC, 'accept', T(5));
+        const H = s.state.reports[c.reportId].sha256;
+        const seq = cliAccept(s, [{ reports: [c.reportId], decisions: { by: 'Alice', decisions: accept(ORG, NAMEK, CC), merges: [[{ report: H, id: 't3' }, { report: H, id: 't2' }]] } },
+          { reports: [c.reportId], decisions: { by: 'Bob', decisions: accept(CC), merges: [[{ report: H, id: 't2' }, { key: CCT }]] } }]);
+        return { out: s.buildSdd(), seq };
+      };
+      const a = run(true), b = run(false);
+      const va = saved(a.out);
+      return all(expect(a.seq.bytes && a.out.bytes && mask(a.out.bytes) === mask(a.seq.bytes), `two names: ${why(a.out)}`),
+        expect(thingAt(va, CCT)?.by === 'Bob' && atOf(va, NAMEK) === T(2) && atOf(va, CC) === T(5) && va.mappings.find((m) => m.key === NAMEK).about === CCT, JSON.stringify(va.things)),
+        expect(b.out.bytes && mask(b.out.bytes) === mask(W('minimal/sdd-merged-two-new.jsonld')), `one name: ${why(b.out)}`));
+    });
+
+    test('M6 limit 3, a split applied after the other acts on its thing (minimal/proposal-pasted: t1 split, Name moved): Organization, Name and Cost Center each at its own time -> the CLI\'s one act (at masked)', () => {
+      const s = fresh();
+      jo1(s);
+      const c = s.checkPaste(text(W('minimal/proposal-pasted.txt')));
+      s.setName(NAME);
+      s.splitThing(M.replyToken(c.reportId, 't1'), [NAMEK], T(1));
+      s.decide(ORG, 'accept', T(2));
+      s.decide(NAMEK, 'accept', T(3));
+      s.decide(CC, 'accept', T(4));
+      const out = s.buildSdd();
+      const v = saved(out);
+      const H = s.state.reports[c.reportId].sha256;
+      const one = cliAccept(s, [{ reports: [c.reportId], decisions: { by: NAME, decisions: accept(ORG, NAMEK, CC), splits: [{ thing: { report: H, id: 't1' }, attributes: [NAMEK] }] } }]);
+      return all(expect(one.bytes && out.bytes && mask(out.bytes) === mask(one.bytes), why(out)),
+        expect(eq(mappingAts(out.bytes || W('minimal/sdd.jsonld')), [T(2), T(3), T(4)]) && v.things.some((t) => t.splitFrom === ORG), JSON.stringify(v.mappings && v.mappings.map((m) => m.acceptance))));
+    });
+
+    test('M6 limit 3, a merge that retires a known thing (sdd-things, minimal-organization; th:at:Organization/Cost Center merged into ot:Organization): Alice accepts Name, Bob Cost Center -> the CLI\'s acts [Cost Center and the merge by Bob; Name by Alice, --known]', () => {
+      const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization.json', [NAMEK, CC]);
+      const c = s.checkPaste(replyText(skOf(prompt), [], [NAME_M, CC_M]));
+      s.setName('Alice');
+      s.mergeThings(M.knownToken(CCT), M.knownToken(ORG), T(1));
+      s.decide(NAMEK, 'accept', T(2));
+      s.setName('Bob');
+      s.decide(CC, 'accept', T(5));
+      const out = s.buildSdd();
+      const v = saved(out);
+      const merges = [[{ key: CCT }, { key: ORG }]];
+      const seq = cliAccept(s, [{ reports: [c.reportId], decisions: { by: 'Bob', decisions: accept(CC), merges } }, { reports: [c.reportId], decisions: { by: 'Alice', decisions: accept(NAMEK) } }]);
+      return all(expect(seq.bytes && out.bytes && mask(out.bytes) === mask(seq.bytes), why(out)),
+        expect(v.retiredThings && v.retiredThings.length === 1 && v.retiredThings[0].key === CCT && v.retiredThings[0].mergedInto === ORG && atOf(v, NAMEK) === T(2) && atOf(v, CC) === T(5), JSON.stringify(v.retiredThings)));
+    });
+
+    test('M6 limit 3, combinations no sequence of acts records (C-S6 makes a merge or split one act\'s effect): the attributes a split moves accepted in two acts; a known thing a merge retires named by two acts -> nothing saved, the not-recorded text on the later key, its reason; the decisions kept', () => {
+      // A split of t2 (full/proposal-things, Person) moving Email and Start Date; Email accepted in Accept all, Start Date by Bob later.
+      const s = fresh();
+      s.openSchema(F('synthetic-it-assets.json'));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const c = s.checkPaste(text(W('full/proposal-things.txt')));
+      s.setName(NAME);
+      s.splitThing(M.replyToken(c.reportId, 't2'), ['at:Person/Email', 'at:Person/Start Date'], T(1));
+      s.confirmThing(M.replyToken(c.reportId, 't9'), T(1));
+      s.acceptAll(s.bulkKeys().length, T(2));
+      const together = s.buildSdd();
+      s.setName('Bob');
+      s.decide('at:Person/Start Date', 'accept', T(5));
+      const acts = s.state.acts.length;
+      const split = s.buildSdd();
+      // th:at:Organization/Cost Center merged into ot:Organization, and named by Name (Alice) and by Cost Center (Bob).
+      const { s: m, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization.json', [NAMEK, CC]);
+      m.checkPaste(replyText(skOf(prompt), [], [{ ...NAME_M, about: CCT }, CC_M]));
+      m.setName('Alice');
+      m.mergeThings(M.knownToken(CCT), M.knownToken(ORG), T(1));
+      m.decide(NAMEK, 'accept', T(2));
+      m.setName('Bob');
+      m.decide(CC, 'accept', T(5));
+      const merge = m.buildSdd();
+      return all(expect(together.bytes, `in one act: ${why(together)}`),
+        expect(!split.bytes && split.message === M.NOT_RECORDED_TEXT.join('at:Person/Start Date') && split.unrecorded === 'at:Person/Start Date' && split.reason === 'split-across-acts', JSON.stringify(split)),
+        expect(s.state.acts.length === acts && s.items().find((it) => it.key === 'at:Person/Start Date').decision.by === 'Bob', 'the session changed'),
+        expect(!merge.bytes && merge.message === M.NOT_RECORDED_TEXT.join(CC) && merge.unrecorded === CC && merge.reason === 'merge-across-acts', JSON.stringify(merge)));
+    });
+  }
 }
 
 test('the pinned rc.2 engine is bundled byte-unchanged (vendor/sdd-v2.0.0-rc.2, only import/export rewritten)', () => {

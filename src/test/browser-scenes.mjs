@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CHROME = process.argv[2] || process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
@@ -411,6 +412,171 @@ try {
   await paste('minimal/proposal-things.txt');
   const rl1 = await ev(`${HELPERS} ${REL_STATE}`);
   check('J-M4-2 relation on a rejected item: after the same reply again, the chooser still shows bfo:BFO_0000178, nothing cleared', rl0.value === 'bfo:BFO_0000178' && rl0.decision === 'Rejected by Aaron Damiano' && JSON.stringify(rl1) === JSON.stringify(rl0) && !rl1.cleared, JSON.stringify([rl0, rl1]));
+
+  // ---------- M6 (the registrar's review of eb3de95, point 2): the page's save sequence, through the page's controls ----------
+  // Each scene's SDD is compared with what `sdd` (src/cli) gives for the same decisions: parse, skeleton, prompt (with
+  // --previous), check, then accept as one act (one name) or as a sequence of acts (several names; --known the opened SDD).
+  // A click at a different time than the one before waits until the page's clock has passed to the next second.
+  const CLI_DIR = path.join(WORK, 'cli');
+  fs.mkdirSync(CLI_DIR, { recursive: true });
+  let cliN = 0;
+  const sdd = (...args) => spawnSync(process.execPath, [path.join(ROOT, 'src', 'cli', 'sdd.mjs'), ...args], { encoding: 'utf8' });
+  /** The CLI's inputs for a schema, a previous SDD (or null) and the prompt's keys: {d, sk, inv, prompt, previous}. */
+  const cliInputs = (schema, previous, keys) => {
+    const d = path.join(CLI_DIR, String(++cliN));
+    fs.mkdirSync(d);
+    const inv = path.join(d, 'inventory.jsonld'), sk = path.join(d, 'skeleton.jsonld'), k = path.join(d, 'keys.json');
+    sdd('parse', path.join(ROOT, 'fixtures', 'jira-assets', schema), '--out', inv);
+    sdd('skeleton', inv, '--out', sk);
+    fs.writeFileSync(k, JSON.stringify(keys));
+    const pd = path.join(d, 'prompts');
+    sdd('prompt', sk, inv, '--keys', k, ...(previous ? ['--previous', W(previous)] : []), '--out-dir', pd);
+    return { d, sk, inv, prompt: path.join(pd, fs.readdirSync(pd).find((f) => f.startsWith('prompt-1-'))), previous: previous ? W(previous) : null };
+  };
+  /** `sdd check` of a reply against the inputs' prompt: {report, paste}. */
+  const cliCheck = (x, replyText) => {
+    const paste = path.join(x.d, `paste-${++cliN}.txt`), report = path.join(x.d, `report-${cliN}.jsonld`);
+    fs.writeFileSync(paste, replyText);
+    sdd('check', x.sk, x.prompt, paste, '--out', report);
+    return { report, paste };
+  };
+  /** `sdd accept` acts in sequence ([{checked: [{report, paste}], decisions}]): {text} or {refusal}. */
+  const cliAccept = (x, acts) => {
+    let prev = x.previous;
+    for (let i = 0; i < acts.length; i++) {
+      const dec = path.join(x.d, `decisions-${++cliN}.json`), out = path.join(x.d, `sdd-${cliN}.jsonld`);
+      fs.writeFileSync(dec, JSON.stringify(acts[i].decisions));
+      const r = sdd('accept', x.sk, x.inv, dec, ...acts[i].checked.flatMap((c) => ['--checked', c.report, c.paste]),
+        ...(prev ? ['--previous', prev] : []), ...(i > 0 && x.previous ? ['--known', x.previous] : []), '--out', out);
+      if (r.status !== 0) return { refusal: JSON.parse(r.stderr.trim().split('\n').at(-1)) };
+      prev = out;
+    }
+    return { text: fs.readFileSync(prev, 'utf8') };
+  };
+  const accepted = (...keys) => keys.map((key) => ({ key, decision: 'accept' }));
+  const skeletonOf = (x) => createHash('sha256').update(fs.readFileSync(x.sk)).digest('hex');
+  const replyOf = (x, things, mappings) => JSON.stringify({ skeletonSha256: skeletonOf(x), batch: '1/1', things, mappings }, null, 2);
+  const ORGK = 'ot:Organization', NAMEK = 'at:Organization/Name', CCK = 'at:Organization/Cost Center', CCT = 'th:at:Organization/Cost Center';
+  const ORG_M = { key: ORGK, referent: ORGK, referentClass: 'cco:ont00001180', recordClass: 'cco:ont00000853', rationale: 'The Assets object is a descriptive record about an organization.' };
+  const CC_M = { key: CCK, about: CCT, role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' };
+  const NAME_M = { key: NAMEK, about: ORGK, role: 'designates', iceClass: 'cco:ont00001014', rationale: "The label is the organization's proper name." };
+  /** Opens `previous` (if any) and `schema`, Reconsiders `keys`, and builds the prompt. */
+  async function rerunInPage(previous, schema, keys) {
+    if (previous) await setFile('input[aria-label="Open previous SDD"]', W(previous), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', schema), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    for (const k of keys) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+  }
+  async function pasteText(t) {
+    await ev(`${HELPERS} setVal(document.querySelector('textarea[aria-label="Paste reply"]'), ${JSON.stringify(t)}); click('Check reply');`);
+    return waitFor("return txt(document.querySelector('[data-testid=\"status\"]'));", 'the check status');
+  }
+  /** Waits until the page's clock is in a later second than when called, so that the next click has a time of its own. */
+  async function nextSecond() {
+    const t0 = await ev('return new Date().toISOString().slice(0, 19);');
+    await waitFor(`return new Date().toISOString().slice(0, 19) > ${JSON.stringify(t0)};`, 'the next second');
+  }
+  const acceptIn = (k) => ev(`${HELPERS} click('Accept', item(${JSON.stringify(k)}));`);
+  const refusalState = () => ev(`${HELPERS} return { notice: txt(document.querySelector('[data-testid="save-refusal"]')), reason: txt(document.querySelector('[data-testid="save-refusal-reason"]')),
+    link: txt(document.querySelector('[data-testid="save-refusal-link"]')), rows: $$('[data-testid="problem-row"]').map((r) => [r.closest('[data-testid="item"]')?.dataset.key ?? null, txt(r)]) };`);
+  const atsOf = (t) => Object.fromEntries(JSON.parse(t).mappings.map((m) => [m.key, m.acceptance.at]));
+
+  // The reviewer's case.
+  await fresh('M6 the reviewer\'s case');
+  {
+    const x = cliInputs('minimal-organization-v2.json', 'minimal/sdd-things.jsonld', [ORGK, CCK]);
+    const r = replyOf(x, [], [ORG_M, CC_M]);
+    const c = cliCheck(x, r);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const status = await pasteText(r);
+    await typeName('Aaron Damiano');
+    await acceptIn(ORGK);
+    await nextSecond();
+    await acceptIn(CCK);
+    const out = await save();
+    const want = cliAccept(x, [{ checked: [c], decisions: { by: 'Aaron Damiano', decisions: accepted(ORGK, CCK) } }]);
+    const at = out.text ? atsOf(out.text) : {};
+    check('M6 the reviewer\'s case: sdd-things, then minimal-organization-v2; Reconsider Organization; a reply naming the known things; Accept Organization, then Cost Center a second later; Save SDD -> one download, the CLI\'s one act (at masked), Organization accepted before Cost Center',
+      status.startsWith('Validated:') && !out.refused && out.text && want.text && mask(out.text) === mask(want.text) && at[ORGK] < at[CCK], JSON.stringify({ status, refused: out.refused, text: out.text ? 'differs' : out.why, want: want.refusal, at }));
+  }
+
+  // Limit 1, by two names.
+  await fresh('M6 limit 1');
+  {
+    const x = cliInputs('minimal-organization-v2.json', 'minimal/sdd-things.jsonld', [NAMEK, CCK]);
+    const r = replyOf(x, [], [NAME_M, CC_M]);
+    const c = cliCheck(x, r);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [NAMEK]);
+    const status = await pasteText(r);
+    await typeName('Alice');
+    await acceptIn(NAMEK);
+    await typeName('Bob');
+    await acceptIn(CCK);
+    const out = await save();
+    const want = cliAccept(x, [{ checked: [c], decisions: { by: 'Bob', decisions: accepted(CCK) } }, { checked: [c], decisions: { by: 'Alice', decisions: accepted(NAMEK) } }]);
+    check('M6 limit 1: Reconsider Name; Alice accepts Name (about ot:Organization), Bob Cost Center (about the known th:at:Organization/Cost Center); Save SDD -> one download, the CLI\'s acts [Cost Center by Bob; Name by Alice, --known] (at masked)',
+      status.startsWith('Validated:') && !out.refused && out.text && want.text && mask(out.text) === mask(want.text), JSON.stringify({ status, refused: out.refused, text: out.text ? 'differs' : out.why, want: want.refusal }));
+  }
+
+  // Limit 2: C-S6 refuses the decisions; the page refuses with C-S6's row.
+  await fresh('M6 limit 2');
+  {
+    const x = cliInputs('minimal-organization.json', 'minimal/sdd-things.jsonld', [ORGK, NAMEK]);
+    const r = replyOf(x, [{ id: 't1', class: 'bfo:BFO_0000015', label: 'an organizing process', evidence: [ORGK, NAMEK], rationale: 'Read as a process.' }],
+      [{ ...ORG_M, referent: 't1', referentClass: 'bfo:BFO_0000015' }, { ...NAME_M, about: 't1' }]);
+    const c = cliCheck(x, r);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization.json', [ORGK, NAMEK]);
+    const status = await pasteText(r);
+    await typeName('Dana');
+    await acceptIn(NAMEK);
+    await typeName('Aaron Damiano');
+    await acceptIn(ORGK);
+    const out = await save();
+    const st = await refusalState();
+    const want = cliAccept(x, [{ checked: [c], decisions: { by: 'Aaron Damiano', decisions: accepted(ORGK, NAMEK) } }]).refusal || {};
+    check('M6 limit 2: Cost Center carried with bfo:BFO_0000178; Dana accepts Name, Aaron Damiano Organization as a process; Save SDD -> nothing downloaded; beside Save SDD C-S6\'s E-ACC-RANGE on Cost Center with its message (the CLI\'s), its row on the item',
+      status.startsWith('Validated:') && out.refused && out.count === 0 && want.code === 'E-ACC-RANGE' && want.key === CCK && st.reason === want.message && st.notice && st.notice.includes('(E-ACC-RANGE; its row is on the item.)') && st.link === `Go to ${CCK}` && st.rows.some(([k, t]) => k === CCK && t.startsWith(`E-ACC-RANGE · ${CCK} ·`)),
+      JSON.stringify({ status, out, st, want }));
+  }
+
+  // Limit 3: a merge of two new things across two names (saved), and a known thing a merge retires named by two acts (refused).
+  await fresh('M6 limit 3 merge');
+  {
+    const x = cliInputs('minimal-organization.json', null, [ORGK, NAMEK, CCK]);
+    const c = cliCheck(x, fs.readFileSync(W('minimal/proposal-two-things.txt'), 'utf8'));
+    await relayMinimal('minimal/proposal-two-things.txt');
+    await typeName('Alice');
+    await ev(`${HELPERS} click('Merge with…', thing('t3')); const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`);
+    await acceptIn(ORGK);
+    await acceptIn(NAMEK);
+    await typeName('Bob');
+    await acceptIn(CCK);
+    const out = await save();
+    const H = createHash('sha256').update(fs.readFileSync(c.report)).digest('hex');
+    const want = cliAccept(x, [{ checked: [c], decisions: { by: 'Alice', decisions: accepted(ORGK, NAMEK, CCK), merges: [[{ report: H, id: 't3' }, { report: H, id: 't2' }]] } },
+      { checked: [c], decisions: { by: 'Bob', decisions: accepted(CCK), merges: [[{ report: H, id: 't2' }, { key: CCT }]] } }]);
+    check('M6 limit 3: minimal/proposal-two-things; Alice merges t3 with t2 and accepts Organization and Name, Bob Cost Center; Save SDD -> one download, the CLI\'s acts (at masked)',
+      !out.refused && out.text && want.text && mask(out.text) === mask(want.text), JSON.stringify({ refused: out.refused, text: out.text ? 'differs' : out.why, want: want.refusal }));
+  }
+  await fresh('M6 limit 3 merge across acts');
+  {
+    const x = cliInputs('minimal-organization.json', 'minimal/sdd-things.jsonld', [NAMEK, CCK]);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization.json', [NAMEK, CCK]);
+    const status = await pasteText(replyOf(x, [], [{ ...NAME_M, about: CCT }, CC_M]));
+    await typeName('Alice');
+    const known = await ev(`${HELPERS} const b = thing(${JSON.stringify(CCT)}); if (!b) return null; click('Merge with…', b); const d = document.querySelector('[data-testid="dialog-merge"]');
+      const r = $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(ORGK)}); if (!r) return $$('input[type="radio"]', d).map((x) => txt(x.closest('label'))); r.click(); click('Merge', d); return true;`);
+    await acceptIn(NAMEK);
+    await typeName('Bob');
+    await acceptIn(CCK);
+    const out = await save();
+    const st = await refusalState();
+    check('M6 limit 3: th:at:Organization/Cost Center merged into ot:Organization, named by Name (Alice) and Cost Center (Bob); Save SDD -> nothing downloaded; beside Save SDD the not-recorded text on Cost Center, with Go to',
+      status.startsWith('Validated:') && known === true && out.refused && out.count === 0 && st.notice === `This save would not record your decisions as made, on ${CCK}. Nothing was saved, and your decisions are kept. Go to ${CCK}` && st.link === `Go to ${CCK}`,
+      JSON.stringify({ status, known, out, st }));
+  }
 
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
