@@ -1,0 +1,12 @@
+page sha256 eef50466
+batches: 1; first: Batch 1 of 1 · 763cad07 · 75832 bytes Copy prompt
+check run-r1/2-your-reply.txt: status "Rejected: 1 problem(s). Nothing from this reply can be used."; problem rows 3: E-CHK-RANGE · at:Hardware/Owner · relation · cco:ont00001866 · R-S8 — relation cco:ont00001866 does not admit the referent classes it connects (domain/range). | W-CHK-GENERIC · t9 · class · cco:ont00000958 · R-S5 — class cco:ont00000958 (Information Content Entity) is a top-level class; check it is specific enough. | W-CHK-THING-ICE · t9 · class · cco:ont00000958 · R-S38 — class cco:ont00000958 (Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.
+repair prompt: Repair prompt, round 2 · Batch 1 of 1 · 7687d116 · 76237 bytes Copy repair promp
+check run-r1/4-reply.txt: status "Rejected: 1 problem(s). Nothing from this reply can be used."; problem rows 3: E-CHK-RANGE · at:Hardware/Owner · relation · cco:ont00001810 · R-S8 — relation cco:ont00001810 does not admit the referent classes it connects (domain/range). | W-CHK-GENERIC · t9 · class · cco:ont00000958 · R-S5 — class cco:ont00000958 (Information Content Entity) is a top-level class; check it is specific enough. | W-CHK-THING-ICE · t9 · class · cco:ont00000958 · R-S38 — class cco:ont00000958 (Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.
+repair prompt: Repair prompt, round 3 · Batch 1 of 1 · 0495ae68 · 76237 bytes Copy repair promp
+check run-r1/6-reply.txt: status "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."; problem rows 2: W-CHK-GENERIC · t9 · class · cco:ont00000958 · R-S5 — class cco:ont00000958 (Information Content Entity) is a top-level class; check it is specific enough. | W-CHK-THING-ICE · t9 · class · cco:ont00000958 · R-S38 — class cco:ont00000958 (Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.
+items shown: 52
+bulk: Accept all 52 validated
+Confirm assessed pressed: 1
+decisions shown: 52 of 52
+saved sdd-20261213T120524Z.jsonld: sddVersion 4; mappings 52; open 0; things 14; sha256 12baad67
