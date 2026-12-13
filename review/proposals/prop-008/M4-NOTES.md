@@ -665,3 +665,100 @@ harness model.
 - A minimal reproduction for session 291.
 - A V-S1 re-run on `eef50466`: not asked for. The changes are in the review and the project view, not in the
   artifacts' bytes.
+
+#### Harness aligned with the spec text (2026-12-13)
+
+The registrar's instruction is that page-test failures are not waived for final acceptance. A "violated" that rests
+on known harness approximations is therefore not a result. The judge (Claude, an agent, at the direction of Aaron
+Damiano, registrar) brought the V-O harness (`harness/props/v-o10.mjs`) into line with the spec text ruled on. It was
+changed only where the spec text, not the page, settles the question. The results above, and their files, are kept
+as they were. The new runs are in `judge-m4/rerun-eef50466/aligned/` and `aligned-2/`.
+
+**Each change, and the sentence it rests on:**
+
+1. **A split is identified by its act's thing reference**, not by the attributes shown under it.
+   - SDD R-S39: "A **thing reference** is `{"key": K}` for a thing of the previous SDD that this act writes before
+     its merges and splits (carried, or named again in this act), or `{"report": H, "id": "tN"}` for a thing of the
+     reply checked by the supplied CheckReport whose sha256 is H."
+   - A split of a reply's thing is its block's `data-report` and `data-split-from`.
+   - A split of a known thing is its key. The page shows a known thing under each reply section that shows it, and
+     the split block with it, carrying that section's `data-report`. Session 190 showed this. The one act is counted
+     once.
+   - A split on an earlier reply's thing stays held after a paste with other bytes.
+2. **Reject thing's reach, as CV-O2 (revised 2026-12-12) states it.**
+   - The text: "rejects, as one act per item, every item of the review that names the thing (its type, the
+     attributes about it)" and "It also rejects each carried item the previous SDD holds about the thing (the thing a
+     reply's type takes again, or a known thing)".
+   - An item names the thing when the reply it shows has the thing as the type's `referent` or the attribute's
+     `about`. That reply is the one it was accepted on, else the latest validated reply that covers it (CV-O2,
+     clarified 2026-12-12).
+   - Carried items are reached through the known key, or through the key of the type whose referent the thing is.
+   - Unchanged: reach through a merge. CV-O2 says nothing about it. After a merge, any item may change, but only to
+     Reject thing's two forms.
+3. **A relation cleared after a new reply, with the cleared text shown, is not a V-O1 change.**
+   - CV-O2's Relation paragraph: "a choice no longer among them is cleared, and the page says …".
+   - The decision-text check still requires that text.
+4. **Session 291 was a harness defect, now fixed.**
+   - After a merge of t2 into t1, several split blocks carry the same `data-report` and `data-split-from` (the
+     survivor, t1). UI-CONTRACT gives a split block no other locator.
+   - The harness pressed **Reject thing** on the first of three such blocks, then checked the items of another.
+   - It now presses the block it checks, by position, checked against the reference.
+5. **A split's moved attributes.**
+   - CV-O2 Split: "the moved attributes are shown under a new block `Split from {id}`".
+   - The moved attributes are about the thing the split makes. They do not name the thing they were split from, so
+     Reject thing on that thing does not reach them. A split block has no reply id, so no reply item names it beyond
+     its own items.
+   - New check: after a split, a split block holds exactly the attributes checked. 1,194 passes, 0 failures.
+6. **`--record DIR`** writes every page interaction with its concrete arguments, so that a session can be replayed.
+   This needed no spec text.
+
+**Results on `eef50466`, seed `m4-v1.0-vo`, n = 300:**
+
+| Run | Harness | V-O1 | V-O2 | V-O3 | props-verdict |
+|---|---|---|---|---|---|
+| Re-run above (`rerun-eef50466/`) | as first run | 239 | 300 | 297 | `violated`, 64 cases |
+| `aligned/` | changes 1–6, except a known thing's split by key | 297 (90, 190, 260) | 300 | 297 | `violated`, 6 cases |
+| `aligned-2/` | all changes | **298** (90, 260) | **300** | **297** (256, 278, 283: J-M4-3) | `violated`, **5** cases, 0 incomplete |
+
+- `aligned-2/`: 660 SDDs saved (183 after recovery), 481 saves refused.
+- 4,885 mappings and 1,351 things judged; every SDD-content clause passes in every session.
+- V-S1 with its browser half (seed `m4-v1.0-vs1`, `harness/props/v-s.mjs` as fixed in this milestone):
+  **441 of 441** (`rerun-eef50466/v-s1-browser.json`).
+
+**Session 291: not a product defect.**
+
+- The recorded trace (`ddmin-291/session-291.json`) was replayed on the page with `ddmin-291/replay.mjs`.
+- **Reject thing** was pressed on each of the three split blocks that share the reference. Each press rejects every
+  item under its own block (`replay-full.log`).
+- With the original predicate (an item of the pressed block left not rejected), the full trace no longer fails, so
+  there is nothing to reduce.
+- ddmin (177 replays) reduces the circumstance that misled the harness, two split blocks with one reference, to
+  12 units (`ddmin-dupref.json`): load, schema, Build prompt, paste A, name, Accept, Build prompt, paste B, split t1
+  of B, split t2 of B, merge t2 into t1, then Reject thing.
+- With the fixed harness, session 291 passes.
+
+**Still failing, and why:**
+
+- **Sessions 90 and 260 (V-O1), a question of wording.** **Reject thing** on a known thing reconsidered carried
+  **reference** mappings of the thing's type: `at:object-type-attribute~1rack-0~1ip-address-21`; `at:Vendor 0/Status`
+  and `at:Vendor 0/IP Address 2`.
+  - Each is a self-reference: owner and target are the type whose referent the thing is.
+  - SDD R-S37 gives a reference mapping no `about` ("A reference or containment mapping has neither member").
+  - R-S35 does not check a relation whose connected type has no mapping. A carried reference on a rejected type is
+    therefore not refused.
+  - So the text does not say that such a mapping is "about the thing". The harness keeps CV-O2's words, and the page
+    reads them more widely.
+  - This is left for the registrar, not decided in the harness.
+- **Sessions 256, 278 and 283 (V-O3): J-M4-3**, unchanged. The `Go to {key}` link shows the key unquoted. It is with
+  the registrar (OO-3).
+
+**For the registrar (wording, not decided in the harness):**
+
+1. Does Reject thing reach a carried reference or containment mapping whose owner or target is the type whose
+   referent the thing is? Sessions 90 and 260 are self-references only. Whether the page also reaches a reference
+   with only one side on the type was not observed.
+2. Should V-O1 name CV-O2's Relation exception (a relation cleared after a new reply, with the text)?
+3. Reject thing's reach through a merge: CV-O2 is silent on it. The harness allows any item to change, but only to
+   Reject thing's two forms.
+4. UI-CONTRACT gives a split block only `data-report` and `data-split-from`. Two split blocks of one thing cannot be
+   told apart except by position. This is not a defect: a test can only address them by position.
