@@ -1281,10 +1281,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   }
 
   /**
-   * CV-O2 null-equivalents entry. V-O1 (2026-12-13, "Acts as performed"; J-M6-1, J-M6-2): each edit is its own act, in
-   * order, with the name in Your name at the act (which may be empty, as for Reconsider; the entry is not refused
-   * without a name) and the time of the edit; two edits in a row on one item are two acts. Until now the log kept only
-   * the last of a run on one item and recorded neither name nor time.
+   * CV-O2 null-equivalents entry. V-O1 (2026-12-13, "Acts as performed"; J-M6-1, J-M6-2; W-PRO1-Δ24, Δ25): each
+   * committed entry (the view calls this on the field's change: Tab, a click elsewhere, Enter; never per keystroke) is
+   * its own act, in order, with the name in Your name at the act (which may be empty, as for Reconsider; the entry is
+   * not refused without a name) and the time of the commit; two entries in a row on one item are two acts. Until now
+   * the log kept only the last of a run on one item and recorded neither name nor time.
    */
   function setNullEquivalents(key, text, at) {
     s.nullEquivalents.set(key, String(text));

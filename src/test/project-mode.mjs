@@ -1157,16 +1157,16 @@ await test('J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row o
   const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
   relay(s);
   const CC = KEYS[2], T1 = '2026-12-13T10:00:01Z', T2 = '2026-12-13T10:00:02Z', T3 = '2026-12-13T10:00:03Z';
-  s.act('setNullEquivalents', CC, 'N/A', T1);
-  s.act('setNullEquivalents', CC, ' N/A , -, ', T2);
+  s.act('setNullEquivalents', CC, ' N/A , -, ', T1);
+  s.act('setNullEquivalents', CC, 'TBD, N/A', T2);
   s.act('setName', 'Dana');
   s.act('setNullEquivalents', KEYS[1], 'none', T3);
   await s.save();
   const work = await docAt(backend, `sdd/work/${s.name}`);
   const ne = work.acts.filter((a) => a[0] === 'setNullEquivalents');
   const want = [
-    { act: 'setNullEquivalents', key: CC, text: 'N/A', by: 'Aaron Damiano', at: T1 },
-    { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: 'Aaron Damiano', at: T2 },
+    { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: 'Aaron Damiano', at: T1 },
+    { act: 'setNullEquivalents', key: CC, text: 'TBD, N/A', by: 'Aaron Damiano', at: T2 },
     { act: 'setNullEquivalents', key: KEYS[1], text: 'none', by: 'Dana', at: T3 },
   ];
   const exported = p.relayMaterial(s).acts.filter((a) => a.act === 'setNullEquivalents');
@@ -1176,10 +1176,10 @@ await test('J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row o
   const resumed = r.op.reviewDetails().acts.filter((a) => a.act === 'setNullEquivalents');
   const v = JSON.parse(Buffer.from(sddOf(r)).toString());
   return all(
-    expect(work.format === 'sdd-work/4' && eq(ne, [['setNullEquivalents', CC, 'N/A', T1], ['setNullEquivalents', CC, ' N/A , -, ', T2], ['setNullEquivalents', KEYS[1], 'none', T3]]), `work ${JSON.stringify(ne)}`),
+    expect(work.format === 'sdd-work/4' && eq(ne, [['setNullEquivalents', CC, ' N/A , -, ', T1], ['setNullEquivalents', CC, 'TBD, N/A', T2], ['setNullEquivalents', KEYS[1], 'none', T3]]), `work ${JSON.stringify(ne)}`),
     expect(eq(exported, want), `export ${JSON.stringify(exported)}`),
     expect(eq(resumed, want), `resumed ${JSON.stringify(resumed)}`),
-    expect(eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['-', 'N/A']) && eq(v.mappings.find((m) => m.key === KEYS[1]).nullEquivalents, ['none']), 'the SDD\'s nullEquivalents'));
+    expect(eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['N/A', 'TBD']) && eq(v.mappings.find((m) => m.key === KEYS[1]).nullEquivalents, ['none']), 'the SDD\'s nullEquivalents'));
 });
 
 let fails = 0;

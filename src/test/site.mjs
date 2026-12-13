@@ -1674,16 +1674,16 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.setName(NAME);
       decideAll(s);
       const n = actsOf(s).length;
-      s.setNullEquivalents(CC, 'N/A', T(10));
-      s.setNullEquivalents(CC, ' N/A , -, ', T(11));
+      s.setNullEquivalents(CC, ' N/A , -, ', T(10));
+      s.setNullEquivalents(CC, 'TBD, N/A', T(11));
       s.setName('');
       s.setNullEquivalents(NAMEK, 'none', T(12));
       s.setName('Dana');
       s.setNullEquivalents(NAMEK, '', T(13));
       const acts = actsOf(s, n);
       const want = [
-        { act: 'setNullEquivalents', key: CC, text: 'N/A', by: NAME, at: T(10) },
-        { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: NAME, at: T(11) },
+        { act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: NAME, at: T(10) },
+        { act: 'setNullEquivalents', key: CC, text: 'TBD, N/A', by: NAME, at: T(11) },
         { act: 'setNullEquivalents', key: NAMEK, text: 'none', by: '', at: T(12) },
         { act: 'setNullEquivalents', key: NAMEK, text: '', by: 'Dana', at: T(13) },
       ];
@@ -1691,7 +1691,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const v = saved(out);
       return all(expect(eq(acts, want), JSON.stringify(acts)),
         expect(eq(s.reviewDetails().acts.slice(n), want), 'the export differs from the session\'s acts'),
-        expect(out.bytes && eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['-', 'N/A']) && eq(v.mappings.find((m) => m.key === NAMEK).nullEquivalents, []), why(out)));
+        expect(out.bytes && eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['N/A', 'TBD']) && eq(v.mappings.find((m) => m.key === NAMEK).nullEquivalents, []), why(out)));
     });
 
     test('J-M6-4 checking an earlier reply again changes nothing: (a) A, B, then A again -> the same sections, the items stay with B, an Accept takes B, no act, the same SDD; (b) a merge on A kept for its act after B: A again keeps A kept and B\'s items', () => {

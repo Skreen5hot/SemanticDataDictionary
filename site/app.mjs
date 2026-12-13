@@ -219,6 +219,8 @@ function renderOutcome() {
 }
 
 const FIELDS = ['recordClass', 'referentClass', 'iceClass', 'relation'];
+/** View-only (no session state, no act): Null-equivalents text typed and not yet committed, by item key. */
+const neTyped = new Map();
 
 /**
  * One item of an operator session `op`. `marks` (project mode, prop-006 §3): a ✓, ✗ or ○ before the key and the
@@ -243,7 +245,13 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false 
     it.canClear ? h('button', { type: 'button', onclick: () => itemAct('clearDecision', it.key) }, 'Clear decision') : null,
     it.canDecide && it.kind === 'attribute' ? h('label', { class: 'ne' }, 'Null-equivalents ',
       h('input', { type: 'text', 'aria-label': 'Null-equivalents', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. N/A, -',
-        value: it.nullEquivalentsText, oninput: (e) => doAct('setNullEquivalents', it.key, e.target.value, actTime(new Date())) })) : null,
+        // V-O1 (2026-12-13, W-PRO1-Δ24, Δ25, W-PRJ-Δ15): one act per committed entry: the field's change (leaving it
+        // with Tab or a click, or Enter), at the time of that commit, with the name in Your name then. Typing records
+        // nothing and changes no session state; what is typed and not yet committed is kept by the view only, so that a
+        // re-render does not lose it. Each committed entry is its own act; entries are never folded together.
+        value: neTyped.get(it.key) ?? it.nullEquivalentsText,
+        oninput: (e) => { neTyped.set(it.key, e.target.value); },
+        onchange: (e) => { neTyped.delete(it.key); doAct('setNullEquivalents', it.key, e.target.value, actTime(new Date())); } })) : null,
   ].filter(Boolean);
   return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
     'data-reconsidered': it.reconsidered ? true : null, tabindex: marks ? '-1' : null },

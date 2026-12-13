@@ -284,7 +284,8 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       act(method, ...args) {
         const result = op[method](...args);
         // Typing a name is recorded as the last of a run (the name each later act bears is unchanged). V-O1 (2026-12-13;
-        // J-M6-2): a null-equivalents edit is an act of its own, kept in order with its time, never folded into the next.
+        // J-M6-2; W-PRJ-Δ15): a committed null-equivalents entry is an act of its own, kept in order with its time, never
+        // folded into the next.
         const last = doc.acts.at(-1);
         if (last && last[0] === method && method === 'setName') doc.acts.pop();
         doc.acts.push([method, ...args]);
