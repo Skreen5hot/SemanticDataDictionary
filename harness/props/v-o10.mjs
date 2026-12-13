@@ -54,6 +54,9 @@ const TAG = arg('--seed', `vo10-${new Date().toISOString().replace(/[-:.]/g, '')
 const OUT = arg('--out', null);
 // --record DIR: write each session's page interactions, with their concrete arguments, to DIR/session-<i>.json (for replay)
 const RECORD = arg('--record', null);
+// --project-every k: every k-th session that is not a carried one runs in project mode (CV-O4: an OPFS folder as the
+// project), so that its work file can be compared with the acts performed; 0: none
+const PROJ_EVERY = Number(arg('--project-every', '5'));
 const JOBS = Number(arg('--jobs', String(Math.max(1, Math.min(4, Math.floor(cpus().length / 2))))));
 const DIST = arg('--dist', null) ? resolve(arg('--dist')) : join(ROOT, 'dist');
 const WORK = mkdtempSync(join(tmpdir(), 'sdd-v-o10-'));
@@ -142,7 +145,7 @@ const FIXED = new Set([
 ]);
 // Page messages that carry no data and that the spec does not word (listed in the results so a reader can disagree;
 // v-o.mjs counted the same ones as fixed UI labels).
-const PAGE_MESSAGES = ['Nothing was saved.', 'Copied to the clipboard.', 'Check a reply that validates before saving.', 'Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.'];
+const PAGE_MESSAGES = ['Nothing was saved.', 'Copied to the clipboard.', 'Review details downloaded: the prompts, replies, check reports and acts.', 'Check a reply that validates before saving.', 'Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.'];
 for (const m of PAGE_MESSAGES) FIXED.add(m);
 const FIXED_RE = [
   /^Rejected: \d+ problem\(s\)\. Nothing from this reply can be used\.$/, /^Things \(\d+\)$/, /^About the record \(\d+\)$/, /^Not said \(\d+\)$/, /^Accept all \d+ validated$/,
@@ -209,19 +212,20 @@ const splitRefs = (o) => { const known = new Set(o.blocks.filter((b) => b.known)
 // ---------- one session ----------
 const sessions = []; let done = 0;
 async function runSession(i, browser) {
-  const seed = `${TAG}/V-O/${i}`; const r = new Rng(seed); const carriedSession = i % 10 === 0;
+  const seed = `${TAG}/V-O/${i}`; const r = new Rng(seed); const carriedSession = i % 10 === 0; const PROJECT = PROJ_EVERY > 0 && !carriedSession && i % PROJ_EVERY === PROJ_EVERY - 1;
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
   const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
   const trace = []; const rec = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, adopted: {}, actSideEffects: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
-  await context.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
+  await context.addInitScript(({ on }) => { Object.defineProperty(window, 'showDirectoryPicker', on ? { configurable: true, value: async () => (await navigator.storage.getDirectory()).getDirectoryHandle('V-O project', { create: true }) } : { value: undefined, configurable: true }); }, { on: PROJECT });
   const page = await context.newPage(); const requests = []; let loaded = false;
   context.on('request', (q) => { const u = q.url(); if (loaded && !/^(blob|data):/.test(u)) requests.push(u); });
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
   const settle = () => page.evaluate(() => new Promise((res) => requestAnimationFrame(() => setTimeout(res, 0))));
   const lbl = (e) => (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim();
   const setFiles = (sel, file) => { rec.push({ t: 'file', sel, name: file.name, mime: file.mimeType, b64: Buffer.from(file.buffer).toString('base64') }); return page.setInputFiles(sel, file); };
-  const load = async () => { rec.push({ t: 'load' }); loaded = false; await context.setOffline(false); await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); loaded = true; };
+  let performed = []; // the acts performed since the page loaded, for the act record (V-O1, review of eb3de95 point 3)
+  const load = async () => { performed = []; rec.push({ t: 'load' }); loaded = false; await context.setOffline(false); await page.goto(BASE, { waitUntil: 'load' }); await context.setOffline(true); loaded = true; };
   await load();
   let staticTexts = new Set((await observe(page)).texts.filter((t) => !t.q).map((t) => t.t));
   const corpus = new Corpus(); corpus.addJson(TERM_TEXT);
@@ -273,6 +277,7 @@ async function runSession(i, browser) {
   const thingKeysIn = (q) => { const ks = q.match(/th:\S+/g); if (!ks) return false; let r = q; for (const k of ks) { const kk = k.replace(/[.,;:)]+$/, ''); if (!corpus.has(kk)) return false; r = r.split(kk).join('\u0000'); } return r.split('\u0000').every((part) => !part.trim() || corpus.has(part) || CS6_MESSAGES.some((m) => m.message.includes(part.trim()))); };
   const cs6Grounded = (q) => CS6_MESSAGES.some((m) => { const g = m.re.exec(q); return g && g.slice(1).every((x) => corpus.has(x)); });
   const v3 = (obs) => {
+    if (PROJECT) return; // V-O3 is judged on the file-mode sessions; a project session's tree and status texts are not in its fixed list
     for (const t of obs.texts) {
       if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !(t.row && (cs6Grounded(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
       if (!fixedOk(t.t, staticTexts) && !grounded(t)) { ex.unknown[t.t.slice(0, 200)] = (ex.unknown[t.t.slice(0, 200)] || 0) + 1; ex.unknownHtml[t.t.slice(0, 200)] ||= t.html; fail(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary', t.t.slice(0, 200)); } else pass(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary');
@@ -319,7 +324,8 @@ async function runSession(i, browser) {
   const blockButton = (ref, name, j) => { rec.push({ t: 'block', ref, name, nth: j === undefined ? 0 : o.blocks.filter((z) => z.ref === ref && z.j < j).length }); return blockButton0(ref, name, j); };
   const blockButton0 = (ref, name, j) => markClick(({ ref, name, j }) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const refOf = (b) => (b.hasAttribute('data-split-from') ? `split:${b.dataset.report ?? ''}|${b.getAttribute('data-split-from')}|${b.dataset.thing ?? ''}` : b.hasAttribute('data-known') ? `known:${b.dataset.thing}` : `${b.dataset.report}|${b.dataset.thing}`); const all = [...document.querySelectorAll('[data-testid="things"] [data-testid="thing"]')]; const b = j !== undefined && j !== null ? (all[j] && refOf(all[j]) === ref ? all[j] : null) : all.find((x) => refOf(x) === ref); const btn = b && [...b.querySelectorAll('button')].find((x) => x.closest('[data-testid="thing"]') === b && !x.closest('[data-testid="item"]') && norm(x.textContent) === name && !x.disabled); if (!btn) return false; btn.setAttribute('data-vo-go', ''); return true; }, { ref, name, j });
   const copyPrompt = async (bi) => { await page.evaluate(() => navigator.clipboard.writeText('')); await page.locator('[data-testid="batch"]').nth(bi).getByRole('button', { name: 'Copy prompt', exact: true }).click(); await page.waitForFunction(() => navigator.clipboard.readText().then((t) => t.length > 0), null, { timeout: 10000 }); return page.evaluate(() => navigator.clipboard.readText()); };
-  const pasteText = async (text) => { rec.push({ t: 'paste', text }); await page.getByLabel('Paste reply').fill(text); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(); };
+  const pasteLog = []; // every reply checked, in order, with its report's sha256 when the CLI validates it (the work file's r<k> tokens)
+  const pasteText = async (text) => { rec.push({ t: 'paste', text }); pasteLog.push({ text, sha: null }); await page.getByLabel('Paste reply').fill(text); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(); };
   const saveNow = async () => { rec.push({ t: 'save' }); let dl = null; const h = (d) => { dl = d; }; page.on('download', h); await page.getByRole('button', { name: 'Save SDD', exact: true }).click(); await settle(); const t0 = Date.now(); while (!dl && Date.now() - t0 < 2500) await page.waitForTimeout(100); page.off('download', h); if (!dl) return null; M.savedNames.push(dl.suggestedFilename()); return readFileSync(await dl.path()); };
 
   async function buildAndCopy(lines) {
@@ -365,7 +371,7 @@ async function runSession(i, browser) {
     sameState(before, stateOf(o), `paste ${cls}`);
     if (validated && rep && rep.status === 'validated') {
       const obj = cls === 'valid' ? JSON.parse(JSON.stringify(valid)) : answerOf(text);
-      if (obj && Array.isArray(obj.mappings)) { const rp = { obj, text, rep, repText, sha: sha(Buffer.from(repText)) }; M.replies.set(b, rp); for (const m of obj.mappings) M.latest.set(m.key, { rp, m }); }
+      if (obj && Array.isArray(obj.mappings)) { const rp = { obj, text, rep, repText, sha: sha(Buffer.from(repText)) }; M.replies.set(b, rp); if (pasteLog.length) pasteLog.at(-1).sha = rp.sha; for (const m of obj.mappings) M.latest.set(m.key, { rp, m }); }
     } else { M.rejectedSinceSave = true; }
     trace.push({ t: 'paste', b, cls, status: o.status });
   }
@@ -374,9 +380,10 @@ async function runSession(i, browser) {
   async function setName(n) { rec.push({ t: 'name', n }); await page.getByLabel('Your name').fill(n); M.name = n; corpus.addText(n); await settle(); o = await observe(page); trace.push({ t: 'name', n }); }
   // an act on items: returns after observing; `targets` are the keys allowed to change
   async function act(kind, fn, targets, extra = {}) {
-    const before = stateOf(o); const t0 = Date.now(); const done_ = await fn(); const t1 = Date.now();
+    const before = stateOf(o); const bo = o; const by = M.name; const r0 = rec.length; const t0 = Date.now(); const done_ = await fn(); const t1 = Date.now();
     if (!done_) return null;
     o = await observe(page); ex.acts[kind] = (ex.acts[kind] || 0) + 1; M.actSinceSave = true; trace.push({ t: kind, ...extra });
+    performed.push({ kind, extra, by, t0, t1, before, after: stateOf(o), bo, ao: o, rec: rec.slice(r0), targets, step });
     const after = stateOf(o);
     sameState(before, after, `act ${kind}`, { act: kind, keys: targets, thing: extra.thingAct, conf: extra.conf });
     adopt(o, `act ${kind}`);
@@ -388,9 +395,163 @@ async function runSession(i, browser) {
 
   // ---- the session's steps
   const savedFiles = [];
+  // Export review details (CV-O3): the downloaded sdd-review-{session}.json, parsed; null when nothing downloads
+  const exportNow = async () => { rec.push({ t: 'export' }); const b = page.getByRole('button', { name: 'Export review details', exact: true }); if (!(await b.count()) || !(await b.first().isEnabled())) return { missing: true }; let dl = null; const h = (d) => { dl = d; }; page.on('download', h); await b.first().click(); await settle(); const t0 = Date.now(); while (!dl && Date.now() - t0 < 2500) await page.waitForTimeout(100); page.off('download', h); if (!dl) return null; const bytes = readFileSync(await dl.path()); const P = f('review.json'); writeFileSync(P, bytes); try { return { name: dl.suggestedFilename(), x: JSON.parse(bytes.toString('utf8')), path: P }; } catch { return { name: dl.suggestedFilename(), x: null, path: P }; } };
+
+  // ---- V-O1, the act record (registrar's review of eb3de95, point 3): the acts the page exports are the actions
+  // performed, with their targets, names, times and clearing actions. CV-O3: the review details hold "`acts`, every act
+  // in order with its arguments, name and time" (sdd-relay-material/2), and /3 adds "the Confirm assessed, Merge, Split
+  // and Relation acts". The spec does not fix an act's shape; as in harness/relay-material.mjs an act is read by its
+  // strings: its kind (its first string member, `act`), the keys and thing references it names, and an ISO-8601 time.
+  // The name is the act's `by`. Clause names follow the registrar's words until the spec text (p8-m6spec) lands.
+  const AC = { order: 'V-O1 act record: the exported acts are the acts performed, one for one and in order',
+    target: 'V-O1 act record: each exported act names what was acted on', name: 'V-O1 act record: each exported act carries the name in Your name at the act',
+    time: 'V-O1 act record: each exported act carries the time of its action', clear: 'V-O1 act record: each clearing action is exported as its act',
+    ne: 'V-O1 act record: a null-equivalents act carries its name and time (CV-O3: every act with its arguments, name and time)' };
+  // --control-drop-act KIND: a control, not a run: the acts of that kind are removed from what the page exported before the
+  // comparison, as a page that failed to record them would export (e.g. confirm: the Confirm assessed act left out)
+  const DROP = arg('--control-drop-act', null); const dropRe = DROP ? new RegExp(`^${DROP}`, 'i') : null;
+  const strsOf = (v) => { const out = []; const w = (y) => { if (typeof y === 'string') out.push(y); else if (Array.isArray(y)) y.forEach(w); else if (y && typeof y === 'object') Object.values(y).forEach(w); }; w(v); return out; };
+  const kindOf = (a) => (a && typeof a === 'object' ? (typeof a.act === 'string' ? a.act : Array.isArray(a) && typeof a[0] === 'string' ? a[0] : '') : '');
+  const ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
+  const inWindow = (a, t0, t1) => strsOf(a).some((x) => ISO.test(x) && Math.floor(Date.parse(x) / 1000) >= Math.floor(t0 / 1000) && Math.floor(Date.parse(x) / 1000) <= Math.floor(t1 / 1000));
+  const refParts = (ref) => (ref.startsWith('known:') ? [ref.slice(6)] : ref.split('|'));
+  const lastRec = (p, t) => [...p.rec].reverse().find((x) => x.t === t);
+  const decWord = (d) => (d?.startsWith('Accepted by') ? 'accept' : d?.startsWith('Rejected by') ? 'reject' : null);
+  const CLEARING = new Set(['clear', 'clearConfirm', 'clearThingAct']);
+  /** What one performed act must appear as: a list of expectations, each { re, must: [strings], opt, why }. */
+  function expectFor(p) {
+    const k = p.kind, B = p.before.items, A = p.after.items; const x = { ...p.extra, key: p.extra.key ?? lastRec(p, 'item')?.key };
+    const one = (re, must, extra = {}) => [{ re, must, ...extra }];
+    if (k === 'accept' || k === 'reject') { const want = `${k === 'accept' ? 'Accepted' : 'Rejected'} by ${p.by}`; const same = B[x.key]?.dec === want; return A[x.key]?.dec === want ? one(/^decide$/, [x.key, k], { opt: same }) : []; }
+    if (k === 'acceptAllCancel') return [];
+    if (k === 'acceptAll') { const ch = Object.keys(A).filter((key) => A[key].dec === `Accepted by ${p.by}` && B[key]?.dec !== A[key].dec); return ch.length ? one(/^acceptAll$/i, ch, { exactKeys: ch }) : []; }
+    if (k === 'clear') { const w = decWord(B[x.key]?.dec); return one(/^clear ?decision$/i, [x.key, ...(w ? [w] : [])], { clearing: true }); }
+    const ref = x.ref ?? [...(x.conf || [])][0] ?? '';
+    if (k === 'confirm') return one(/^confirm$/, refParts(ref));
+    if (k === 'clearConfirm') return one(/^clear ?confirm(ation)?$/i, refParts(ref), { clearing: true });
+    if (k === 'relation') return one(/^relation$/, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') }); // choosing the value already chosen changes nothing
+    if (k === 'nullEq') { const v = lastRec(p, 'nullEq'); return one(/null/i, [x.key, ...(v ? [v.v] : [])]); }
+    if (k === 'merge') { const b = lastRec(p, 'block'), m = lastRec(p, 'mergePick'); return one(/^merge$/, [...(b ? refParts(b.ref) : []), ...(m ? [m.label] : [])].filter(Boolean)); }
+    if (k === 'split') { const b = lastRec(p, 'block'), sp = lastRec(p, 'splitPick'); return one(/^split$/, [...(b ? refParts(b.ref).filter((z) => !z.startsWith('split:')) : []), ...(sp ? sp.labels : [])].filter(Boolean)); }
+    if (k === 'reconsider') { const nw = Object.keys(A).filter((key) => A[key].dec.startsWith('Reconsidering.') && !B[key]?.dec.startsWith('Reconsidering.')); return one(/^reconsider$/i, [x.key, ...nw]); }
+    if (k === 'keep') return one(/keep/i, [x.key]);
+    if (k === 'clearThingAct') { const lostM = p.before.merges.filter((m) => !p.after.merges.includes(m)); if (lostM.length) return one(/^clear ?merge$/i, [], { clearing: true });
+      const gone = p.bo.blocks.filter((b) => b.splitFrom && !p.ao.blocks.some((z) => z.ref === b.ref && JSON.stringify(z.items) === JSON.stringify(b.items))); return one(/^clear ?split$/i, gone[0] ? gone[0].items : [], { clearing: true }); }
+    if (k === 'rejectThing') return [{ group: true }];
+    return [{ re: /^$/, must: [], unknownKind: k }];
+  }
+  /** Compares the exported acts with `performed`; one failure per export, at the first disagreement. */
+  function actsAgree(acts, what) {
+    if (!Array.isArray(acts)) { fail(P1, c1, AC.order, `${what}: the export has no acts array`); return; }
+    let i = 0; const ctx = (j) => JSON.stringify(acts.slice(Math.max(0, j - 1), j + 2)).slice(0, 500);
+    for (const p of performed) {
+      for (const e of expectFor(p)) {
+        if (e.group) { // Reject thing: "as one act per item" — a decide (reject) per item it rejected, a reconsider per carried item it reconsidered
+          const ch = Object.keys(p.after.items).filter((key) => p.after.items[key].dec !== p.before.items[key]?.dec);
+          const reach = new Set([...ch, ...Object.keys(p.after.items).filter((key) => p.after.items[key].dec === `Rejected by ${p.by}`)]);
+          const got = []; while (i < acts.length && /^(decide|reconsider)$/i.test(kindOf(acts[i])) && strsOf(acts[i]).some((z) => reach.has(z)) && inWindow(acts[i], p.t0, p.t1)) got.push(acts[i++]);
+          const decided = new Set(got.filter((a) => /^decide$/.test(kindOf(a)) && strsOf(a).includes('reject')).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
+          const recon = new Set(got.filter((a) => /^reconsider$/i.test(kindOf(a))).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
+          const missR = ch.filter((key) => p.after.items[key].dec === `Rejected by ${p.by}` && !decided.has(key)), missC = ch.filter((key) => p.after.items[key].dec.startsWith('Reconsidering.') && !recon.has(key) && !decided.has(key));
+          if (missR.length || missC.length) { fail(P1, c1, AC.order, `${what}: Reject thing at step ${p.step} rejected ${JSON.stringify(missR)} and reconsidered ${JSON.stringify(missC)} with no act exported for them; exported here ${ctx(i)}`); return; }
+          for (const a of got) { if (!checkNameTime(a, p, what)) return; }
+          continue;
+        }
+        const a = acts[i];
+        if (e.unknownKind) { fail(P1, c1, AC.order, `${what}: the harness has no expectation for its act ${e.unknownKind}`); return; }
+        // an act that changed nothing (e.g. Accept on an item already accepted by the same name) may or may not be recorded
+        if (e.opt && !(a && e.re.test(kindOf(a)) && e.must.every((z) => strsOf(a).includes(z)))) continue;
+        if (!a || !e.re.test(kindOf(a))) {
+          fail(P1, c1, e.clearing ? AC.clear : AC.order, `${what}: ${p.kind} at step ${p.step} (${JSON.stringify(e.must).slice(0, 200)}) by ${JSON.stringify(p.by)}: ${a ? `the act exported in its place is ${JSON.stringify(a).slice(0, 300)}` : 'no act exported for it (the export ends)'}; context ${ctx(i)}`); return;
+        }
+        const S = strsOf(a); const miss = e.must.filter((z) => !S.includes(z));
+        const extraKeys = e.exactKeys ? S.filter((z) => slotKeys.includes(z) && !e.exactKeys.includes(z)) : [];
+        const relBad = 'relationIs' in e && 'relation' in a && (a.relation ?? null) !== e.relationIs;
+        if (miss.length || extraKeys.length || relBad) { fail(P1, c1, e.clearing ? AC.clear : AC.target, `${what}: ${p.kind} at step ${p.step}: the exported act ${JSON.stringify(a).slice(0, 300)} ${miss.length ? `does not name ${JSON.stringify(miss)}` : ''}${extraKeys.length ? ` names keys not acted on ${JSON.stringify(extraKeys)}` : ''}${relBad ? ` has relation ${JSON.stringify(a.relation)}, chosen ${JSON.stringify(e.relationIs)}` : ''}`); return; }
+        pass(P1, c1, e.clearing ? AC.clear : AC.target);
+        if (!checkNameTime(a, p, what)) return;
+        i++;
+      }
+    }
+    if (i < acts.length) { fail(P1, c1, AC.order, `${what}: ${acts.length - i} exported act(s) after the last act performed: ${ctx(i)}`); return; }
+    pass(P1, c1, AC.order);
+  }
+  const checkNameTime = (a, p, what) => {
+    const nameOk = a && typeof a === 'object' && !Array.isArray(a) && 'by' in a && a.by === p.by;
+    if (p.kind === 'nullEq') { ok(P1, c1, AC.ne, nameOk && inWindow(a, p.t0, p.t1), `${what}: nullEq at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} ${nameOk ? '' : 'carries no name'}${inWindow(a, p.t0, p.t1) ? '' : ' carries no time within its edit'}; Your name was ${JSON.stringify(p.by)}`); return true; }
+    ok(P1, c1, AC.name, nameOk, `${what}: ${p.kind} at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} ${a && 'by' in a ? `names ${JSON.stringify(a.by)}` : 'carries no name'}; Your name was ${JSON.stringify(p.by)}`);
+    ok(P1, c1, AC.time, inWindow(a, p.t0, p.t1), `${what}: ${p.kind} at step ${p.step}: the act ${JSON.stringify(a).slice(0, 250)} carries no time within its click (${new Date(p.t0).toISOString()} to ${new Date(p.t1).toISOString()})`);
+    return true; // a name or time fault is counted, and the comparison of the order and targets goes on
+  };
+  // CV-O4 (project mode): the session's work file, sdd/work/session-*.json, read through OPFS
+  const readWork = () => page.evaluate(async () => { try { const d = await (await (await (await navigator.storage.getDirectory()).getDirectoryHandle('V-O project')).getDirectoryHandle('sdd')).getDirectoryHandle('work'); const out = []; for await (const [n, h] of d.entries()) if (h.kind === 'file') out.push([n, await (await h.getFile()).text()]); return out; } catch (e) { return String(e); } });
+  async function workCheck(what) {
+    await page.waitForTimeout(300); // autosave is one save at a time (CV-O4)
+    const w = await readWork(); if (!Array.isArray(w) || w.length !== 1) { fail(P1, c1, AC.order, `${what}: the project holds ${Array.isArray(w) ? w.length : 'no'} work file(s) ${typeof w === 'string' ? w : ''}`); return; }
+    const P = f('work.json'); writeFileSync(P, w[0][1]); let x; try { x = JSON.parse(w[0][1]); } catch { fail(P1, c1, AC.order, `${what}: the work file is not JSON`); return; }
+    ok(P1, c1, AC.order, x.format === 'sdd-work/4', `${what}: work file format ${JSON.stringify(x.format)}`);
+    workAgree(dropRe && Array.isArray(x.acts) ? x.acts.filter((a) => !(Array.isArray(a) && dropRe.test(String(a[0])))) : x.acts, what); ex.workFilesChecked = (ex.workFilesChecked || 0) + 1;
+  }
+  // The work file (sdd-work/4) is the session's replay log: acts as arrays [kind, …arguments], the name set by its own
+  // setName act, a thing of a reply as `r<k>:<id>` (k the k-th reply checked). As for the review details, an act is
+  // read by its kind and strings; operations that are not CV-O2 acts (openSchema, buildPromptSet, checkPaste,
+  // activate, …) are passed over, setName sets the name of the acts after it.
+  const WORK_ACT = /^(decide|clear|acceptAll|rejectThing|split|merge|confirm|setRelation|relation|setNullEquivalents|reconsider|keep)/i;
+  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); const [rep, id] = ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
+  function workExpect(p) {
+    const k = p.kind, B = p.before.items, A = p.after.items; const x = { ...p.extra, key: p.extra.key ?? [...p.rec].reverse().find((z) => z.t === 'item')?.key }; const one = (re, must, extra = {}) => [{ re, must, ...extra }];
+    const ref = x.ref ?? [...(x.conf || [])][0] ?? ''; const tok = (r) => { const t = tokenOf(r); return t ? [t] : []; };
+    if (k === 'accept' || k === 'reject') { const want = `${k === 'accept' ? 'Accepted' : 'Rejected'} by ${p.by}`; return A[x.key]?.dec === want ? one(/^decide$/, [x.key, k], { opt: B[x.key]?.dec === want }) : []; }
+    if (k === 'acceptAllCancel') return [];
+    if (k === 'acceptAll') { const ch = Object.keys(A).filter((key) => A[key].dec === `Accepted by ${p.by}` && B[key]?.dec !== A[key].dec); return ch.length ? one(/^acceptAll$/i, [], { count: ch.length }) : []; }
+    if (k === 'clear') return one(/^clearDecision$/i, [x.key], { clearing: true });
+    if (k === 'confirm') return one(/^confirm/i, tok(ref));
+    if (k === 'clearConfirm') return one(/^clearConfirm/i, tok(ref), { clearing: true });
+    if (k === 'relation') return one(/relation$/i, [x.key, ...(x.v ? [x.v] : [])], { clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') });
+    if (k === 'nullEq') { const v = [...p.rec].reverse().find((z) => z.t === 'nullEq'); return one(/NullEquivalents/i, [x.key, ...(v ? [v.v] : [])]); }
+    if (k === 'merge') { const b = [...p.rec].reverse().find((z) => z.t === 'block'); return one(/^merge/i, tok(b?.ref)); }
+    if (k === 'split') { const b = [...p.rec].reverse().find((z) => z.t === 'block'), sp = [...p.rec].reverse().find((z) => z.t === 'splitPick'); return one(/^split/i, [...tok(b?.ref), ...(sp ? sp.labels : [])]); }
+    if (k === 'rejectThing') { const b = [...p.rec].reverse().find((z) => z.t === 'block'); return one(/^rejectThing$/i, b?.ref?.startsWith('split:') ? [] : tok(b?.ref)); }
+    if (k === 'reconsider') return one(/^reconsider/i, [x.key]);
+    if (k === 'keep') return one(/keep/i, [x.key]);
+    if (k === 'clearThingAct') return one(/^clear(Merge|Split)/i, [], { clearing: true });
+    return [{ re: /^$/, must: [], unknownKind: k }];
+  }
+  function workAgree(acts, what) {
+    if (!Array.isArray(acts)) { fail(P1, c1, AC.order, `${what}: the work file has no acts array`); return; }
+    let name = ''; const seq = [];
+    for (const a of acts) { if (!Array.isArray(a)) continue; if (a[0] === 'setName') { name = typeof a[1] === 'string' ? a[1] : name; continue; } if (WORK_ACT.test(String(a[0]))) seq.push({ a, name }); else ex.workOther = { ...(ex.workOther || {}), [a[0]]: ((ex.workOther || {})[a[0]] || 0) + 1 }; }
+    let i = 0; const ctx = (j) => JSON.stringify(seq.slice(Math.max(0, j - 1), j + 2).map((z) => z.a)).slice(0, 500);
+    for (const p of performed) for (const e of workExpect(p)) {
+      const cur = seq[i]; const a = cur?.a;
+      const full = a && e.re.test(String(a[0])) && e.must.every((z) => strsOf(a).includes(z)) && (e.count === undefined || a.includes(e.count));
+      if (e.opt && !full) continue;
+      if (e.unknownKind) { fail(P1, c1, AC.order, `${what}: the harness has no work-file expectation for its act ${e.unknownKind}`); return; }
+      if (!a || !e.re.test(String(a[0]))) { fail(P1, c1, e.clearing ? AC.clear : AC.order, `${what}: ${p.kind} at step ${p.step} (${JSON.stringify(e.must).slice(0, 200)}): ${a ? `the work file's act in its place is ${JSON.stringify(a).slice(0, 300)}` : 'no act in the work file for it'}; context ${ctx(i)}`); return; }
+      if (!full) { fail(P1, c1, e.clearing ? AC.clear : AC.target, `${what}: ${p.kind} at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 300)} does not name ${JSON.stringify(e.must.filter((z) => !strsOf(a).includes(z)))}${e.count !== undefined && !a.includes(e.count) ? ` (or the count ${e.count})` : ''}`); return; }
+      pass(P1, c1, e.clearing ? AC.clear : AC.target);
+      if (p.kind === 'nullEq') { ok(P1, c1, AC.ne, cur.name === p.by && inWindow(a, p.t0, p.t1), `${what}: nullEq at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 250)} (name ${JSON.stringify(cur.name)}) carries no time within its edit`); i++; continue; }
+      ok(P1, c1, AC.name, cur.name === p.by, `${what}: ${p.kind} at step ${p.step}: the work file's name at the act is ${JSON.stringify(cur.name)}; Your name was ${JSON.stringify(p.by)}`);
+      ok(P1, c1, AC.time, inWindow(a, p.t0, p.t1), `${what}: ${p.kind} at step ${p.step}: the work file's act ${JSON.stringify(a).slice(0, 250)} carries no time within its click (${new Date(p.t0).toISOString()} to ${new Date(p.t1).toISOString()})`);
+      i++;
+    }
+    if (i < seq.length) { fail(P1, c1, AC.order, `${what}: ${seq.length - i} act(s) in the work file after the last act performed: ${ctx(i)}`); return; }
+    pass(P1, c1, AC.order);
+  }
+  async function exportCheck(what) {
+    if (PROJECT) return;
+    const e = await exportNow(); o = await observe(page);
+    if (!e || e.missing) { fail(P1, c1, AC.order, `${what}: Export review details ${e?.missing ? 'is not offered' : 'downloaded nothing'}`); return; }
+    if (!e.x) { fail(P1, c1, AC.order, `${what}: the review details are not JSON`); return; }
+    ok(P1, c1, AC.order, e.x.format === 'sdd-relay-material/3', `${what}: format ${JSON.stringify(e.x.format)}`);
+    actsAgree(dropRe && Array.isArray(e.x.acts) ? e.x.acts.filter((a) => !dropRe.test(kindOf(a))) : e.x.acts, what); ex.exportsChecked = (ex.exportsChecked || 0) + 1;
+  }
   async function save(what) {
+    if (PROJECT) { await workCheck(`work file at save ${what}`); return null; } // a project session is not saved: saving ends its draft
     const before = stateOf(o); const bytes = await saveNow(); o = await observe(page);
     sameState(before, stateOf(o), `save ${what}`);
+    await exportCheck(`export after save ${what}`);
     trace.push({ t: 'save', what, downloaded: !!bytes });
     if (!bytes) {
       ex.saves.refused++; { const code = (o.rows.find((x) => /^E-[A-Z-]+/.test(x)) || o.refusal[0] || 'none').match(/E-[A-Z-]+|^[^.]*\./)?.[0] || 'none'; ex.refusalCodes[code] = (ex.refusalCodes[code] || 0) + 1; }
@@ -481,6 +642,14 @@ async function runSession(i, browser) {
         for (const it of o.items.filter((x) => x.acts.reconsider)) if (r.bool(0.5)) { const w = await act('reconsider', () => itemButton(it.idx, 'Reconsider'), new Set([it.key, ...slotKeys])); if (w) { for (const x of o.items) if (x.dec.startsWith('Reconsidering.')) M.recon.add(x.key); } }
         if (M.recon.size) { await buildAndCopy(''); for (const p of M.prompts) ok(P1, c1, 'a prompt built over a previous SDD names it', p.previous === sha(Buffer.from(A)), `previous: ${p.previous}`); for (let b = 0; b < M.prompts.length; b++) await paste(b, 'valid'); }
       }
+    } else if (PROJECT) { // CV-O4: a project folder, the schema added to it, a new SDD from it
+      const button = (n) => page.getByRole('button', { name: n, exact: true });
+      await button('Open project folder').click(); await page.locator('[data-testid="tree"], [data-testid="not-a-project"]').first().waitFor(); await settle();
+      await page.getByLabel('Project name').fill('V-O project'); await button('Make this folder a project').click(); await page.getByRole('navigation', { name: 'Project' }).getByRole('tree', { name: 'Project' }).waitFor(); await settle();
+      await setFiles('input[aria-label="Add schema to project"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await page.waitForFunction(() => document.querySelectorAll('[data-testid="schema"]').length > 0); await settle();
+      await page.locator('[data-testid="schema"]').first().click(); await page.waitForFunction(() => /^Schema · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await settle();
+      await page.getByRole('main').getByRole('button', { name: 'New SDD', exact: true }).click(); await page.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await settle(); o = await observe(page);
+      const nSlots = slotKeys.length; await buildAndCopy(r.pick(['', '', Math.max(1, Math.ceil(nSlots / 2)), Math.max(1, Math.ceil(nSlots / 3))]));
     } else {
       await setFiles('input[aria-label="Open schema"]', { name: 'schema.json', mimeType: 'application/json', buffer: schemaBytes }); await settle(); o = await observe(page);
       const nSlots = slotKeys.length; await buildAndCopy(r.pick(['', '', Math.max(1, Math.ceil(nSlots / 2)), Math.max(1, Math.ceil(nSlots / 3))]));
@@ -574,7 +743,7 @@ async function runSession(i, browser) {
       if (!M.mismatch) decTextsOk(o, `step ${step}`);
       v3(o);
     }
-    if (!M.mismatch) {
+    if (!M.mismatch && !PROJECT) {
       let fin = await save('final');
       if (!fin) { // recovery: undo merges and splits, clear rejected items, confirm every thing classed as information content, accept all
         step = 'recovery';
@@ -587,6 +756,8 @@ async function runSession(i, browser) {
         fin = await save('final (recovered)'); if (fin) ex.saves.recovered = (ex.saves.recovered || 0) + 1;
       }
     }
+    await exportCheck('export at the end');
+    if (PROJECT) await workCheck('work file at the end');
     ok(P2, c2, 'the request log after load is empty', requests.length === 0, requests.slice(0, 5).join(', '));
     P1.end(c1); P2.end(c2); P3.end(c3);
     return { seed, ok: c1.ok && c2.ok && c3.ok, trace, ex, carriedSession, slots: slotKeys.length, batches: M.prompts.length };
