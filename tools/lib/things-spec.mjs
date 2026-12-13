@@ -176,7 +176,10 @@ export function historyProblems(prev, o, skeleton) {
     else if (gr.get(m.key) !== canon(m)) out.push(`retired ${m.key} of the previous SDD is ${gr.has(m.key) ? 'changed' : 'dropped'} (R-S17)`);
   }
   for (const t of prev.retiredThings || []) {
-    if (types.has(t.key)) { if (gt.has(t.key)) out.push(`retired thing ${t.key} is written, but its key is a type slot again (R-S40)`); }
+    // R-S40 (2026-12-13, F5): the type-slot exception holds unless a `mergedInto` of the SDD written names the entry and no
+    // thing of `things` has its key; it then stays, byte-identical
+    const needed = (o.retiredThings || []).some((x) => x.mergedInto === t.key) && !(o.things || []).some((x) => x.key === t.key);
+    if (types.has(t.key) && !needed) { if (gt.has(t.key)) out.push(`retired thing ${t.key} is written, but its key is a type slot again and no mergedInto needs it (R-S40)`); }
     else if (gt.get(t.key) !== canon(t)) out.push(`retired thing ${t.key} of the previous SDD is ${gt.has(t.key) ? 'changed' : 'dropped'} (R-S40)`);
   }
   for (const [name, list] of [['retired', o.retired], ['retiredThings', o.retiredThings]]) {
@@ -249,8 +252,8 @@ export function sddProblems(o, { jiraEnds, nsc, mergedNamesThing = true } = {}) 
         const owner = m.source?.owner;
         if (!permittedProperty(m.relation)) push(`attribute ${m.key}: relation ${m.relation} not a permitted object property (R-S42)`);
         else if (m.about === owner || m.about === null || m.about === 'record' || !tk.has(m.about)) push(`attribute ${m.key}: a relation where none can be (R-S42)`);
-        else if (types.has(owner)) { // an owning type with no mapping: not checked (the judge's reading of R-S35, M5)
-          const v = rs8(m.relation, types.get(owner).referentClass, tk.get(m.about).class);
+        else { // R-S35, R-S42 (2026-12-13, F2): an owning type with no mapping leaves only the domain side unjudged; the range side is judged
+          const v = rs8(m.relation, types.has(owner) ? types.get(owner).referentClass : null, tk.get(m.about).class);
           if (v.verdict === 'error') push(`attribute ${m.key}: relation ${m.relation} fails R-S8 (R-S35, R-S42): ${JSON.stringify(v.failures)}`);
         }
       }
@@ -287,8 +290,9 @@ export function carriedV1(prev, slots, sameSource) {
     if ((m.kind === 'reference' || m.kind === 'containment') && m.relation !== 'sdd:NoRelation') {
       const [a, b] = s.ends.map(typeCls); if (a !== null && b !== null && rs8(m.relation, a, b).verdict === 'error') out.delete(k);
     }
-    // (an owning type not carried: R-S35's and R-S8's unresolved case, the relation not checked; the judge's reading, M5)
-    if (m.kind === 'attribute' && m.relation != null && things.has(m.about) && typeCls(s.ends[0]) !== null && rs8(m.relation, typeCls(s.ends[0]), things.get(m.about).class).verdict === 'error') out.delete(k);
+    // R-S17 R6 (2026-12-13, F2): the range side, the class of the thing it is about, is judged even when the owning type
+    // has no carried mapping; only the domain side waits (rs8 skips a null side)
+    if (m.kind === 'attribute' && m.relation != null && things.has(m.about) && rs8(m.relation, typeCls(s.ends[0]), things.get(m.about).class).verdict === 'error') out.delete(k);
   }
   const reopened = (t) => P.get(t)?.kind === 'type' && !out.has(t); // R3, R4 (no further propagation)
   for (const k of [...out]) { const s = S.get(k); if (s.kind !== 'type' && s.ends.some(reopened)) out.delete(k); }
