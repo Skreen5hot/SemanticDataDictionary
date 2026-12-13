@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CHROME = process.argv[2] || process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
@@ -93,7 +94,7 @@ const results = [];
 const check = (name, ok, why = '') => { results.push({ name, ok: Boolean(ok), why }); };
 const mask = (t) => t.replace(/"at": "[0-9TZ:-]+"/g, '"at": "MASK"');
 const PAGE = 'file:///' + path.join(ROOT, 'dist', 'index.html').split(path.sep).join('/');
-/** The downloads each successful save made, by step: the run checks at the end that there are no others. */
+/** The downloads each successful save (or Export review details) made: the run checks at the end that there are no others. */
 const saves = [];
 /** The http server of the J-M4-1 scene (project mode needs a secure context with a folder). */
 let server = null;
@@ -412,6 +413,505 @@ try {
   const rl1 = await ev(`${HELPERS} ${REL_STATE}`);
   check('J-M4-2 relation on a rejected item: after the same reply again, the chooser still shows bfo:BFO_0000178, nothing cleared', rl0.value === 'bfo:BFO_0000178' && rl0.decision === 'Rejected by Aaron Damiano' && JSON.stringify(rl1) === JSON.stringify(rl0) && !rl1.cleared, JSON.stringify([rl0, rl1]));
 
+  // ---------- M6 (the registrar's review of eb3de95, points 2 and 3): the one-act save (SDD R-S43), through the page's controls ----------
+  // Each scene's SDD is compared, `at` masked, with what `sdd` (src/cli) gives for the same decisions as ONE act: parse,
+  // skeleton, prompt (with --previous), check, then accept with each decision's report, name and time (R-S43). The CLI's
+  // times follow the order of the page's clicks; a click whose time must differ from the one before waits until the
+  // page's clock has passed to the next second. The replies, schemas and SDDs are the issued M6 fixtures (p8-m6gen,
+  // merged on prop-008 at ed93b47); a saved SDD is also compared, at masked, with its witness file where the scene names one.
+  const CLI_DIR = path.join(WORK, 'cli');
+  fs.mkdirSync(CLI_DIR, { recursive: true });
+  let cliN = 0;
+  const sdd = (...args) => spawnSync(process.execPath, [path.join(ROOT, 'src', 'cli', 'sdd.mjs'), ...args], { encoding: 'utf8' });
+  const SCHEMA = (s) => (path.isAbsolute(s) ? s : path.join(ROOT, 'fixtures', 'jira-assets', s));
+  /** The CLI's inputs for a schema, a previous SDD (or null) and the prompt's keys (null: every open key): {d, sk, inv, prompt, previous}. */
+  const cliInputs = (schema, previous, keys) => {
+    const d = path.join(CLI_DIR, String(++cliN));
+    fs.mkdirSync(d);
+    const inv = path.join(d, 'inventory.jsonld'), sk = path.join(d, 'skeleton.jsonld'), k = path.join(d, 'keys.json');
+    sdd('parse', SCHEMA(schema), '--out', inv);
+    sdd('skeleton', inv, '--out', sk);
+    if (keys) fs.writeFileSync(k, JSON.stringify(keys));
+    const pd = path.join(d, 'prompts');
+    sdd('prompt', sk, inv, ...(keys ? ['--keys', k] : []), ...(previous ? ['--previous', W(previous)] : []), '--out-dir', pd);
+    return { d, sk, inv, prompt: path.join(pd, fs.readdirSync(pd).find((f) => f.startsWith('prompt-1-'))), previous: previous ? W(previous) : null };
+  };
+  /** `sdd check` of a reply against the inputs' prompt: {report, paste, sha}. */
+  const cliCheck = (x, replyText) => {
+    const paste = path.join(x.d, `paste-${++cliN}.txt`), report = path.join(x.d, `report-${cliN}.jsonld`);
+    fs.writeFileSync(paste, replyText);
+    sdd('check', x.sk, x.prompt, paste, '--out', report);
+    return { report, paste, sha: createHash('sha256').update(fs.readFileSync(report)).digest('hex') };
+  };
+  /** `sdd accept` as one act: {text} or {refusal}. */
+  const cliOne = (x, checked, decisions) => {
+    const dec = path.join(x.d, `decisions-${++cliN}.json`), out = path.join(x.d, `sdd-${cliN}.jsonld`);
+    fs.writeFileSync(dec, JSON.stringify(decisions));
+    const r = sdd('accept', x.sk, x.inv, dec, ...checked.flatMap((c) => ['--checked', c.report, c.paste]), ...(x.previous ? ['--previous', x.previous] : []), '--out', out);
+    if (r.status !== 0) return { refusal: JSON.parse(r.stderr.trim().split('\n').at(-1)) };
+    return { text: fs.readFileSync(out, 'utf8') };
+  };
+  /** A clock for the CLI's decisions: T(i) in click order. */
+  const T = (i) => `2026-12-13T10:${String(i).padStart(2, '0')}:00Z`;
+  const E = (key, c, by, at, decision = 'accept') => ({ key, decision, report: c.sha, by, at });
+  const skeletonOf = (x) => createHash('sha256').update(fs.readFileSync(x.sk)).digest('hex');
+  const replyOf = (x, things, mappings) => JSON.stringify({ skeletonSha256: skeletonOf(x), batch: '1/1', things, mappings }, null, 2);
+  const ORGK = 'ot:Organization', NAMEK = 'at:Organization/Name', CCK = 'at:Organization/Cost Center', CCT = 'th:at:Organization/Cost Center';
+  const ORG_M = { key: ORGK, referent: ORGK, referentClass: 'cco:ont00001180', recordClass: 'cco:ont00000853', rationale: 'The Assets object is a descriptive record about an organization.' };
+  const CC_M = { key: CCK, about: CCT, role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' };
+  const NAME_M = { key: NAMEK, about: ORGK, role: 'designates', iceClass: 'cco:ont00001014', rationale: "The label is the organization's proper name." };
+  /** Opens `previous` (if any) and `schema`, Reconsiders `keys`, and builds the prompt. */
+  async function rerunInPage(previous, schema, keys) {
+    if (previous) await setFile('input[aria-label="Open previous SDD"]', W(previous), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA(schema), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    for (const k of keys) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+  }
+  /** Check reply is synchronous (onCheck): the status is the new paste's when the click returns. */
+  async function pasteText(t) {
+    await ev(`${HELPERS} setVal(document.querySelector('textarea[aria-label="Paste reply"]'), ${JSON.stringify(t)}); click('Check reply');`);
+    return waitFor("return txt(document.querySelector('[data-testid=\"status\"]'));", 'the check status');
+  }
+  /** Waits until the page's clock is in a later second than when called, so that the next click has a time of its own. */
+  async function nextSecond() {
+    const t0 = await ev('return new Date().toISOString().slice(0, 19);');
+    await waitFor(`return new Date().toISOString().slice(0, 19) > ${JSON.stringify(t0)};`, 'the next second');
+  }
+  /** Runs page code and returns the page clock's window around it: [start of its second, end]. */
+  async function timed(code) {
+    const w = await ev(`${HELPERS} const t0 = new Date().toISOString().slice(0, 19) + 'Z'; ${code}; return [t0, new Date().toISOString()];`);
+    return w;
+  }
+  /** Opens another previous SDD over the open one: waits until the page has drawn the previous-SDD line again (the line
+   * names the schema, the same for both files, so the old element is marked). */
+  async function reopenPrevious(file) {
+    await ev(`document.querySelector('[data-testid="previous"]').__old = true;`);
+    await setFile('input[aria-label="Open previous SDD"]', W(file), "const p = document.querySelector('[data-testid=\"previous\"]'); return p && !p.__old;", 'the previous SDD ' + file);
+  }
+  const within = (at, w) => typeof at === 'string' && Date.parse(at) >= Date.parse(w[0]) && Date.parse(at) <= Date.parse(w[1]);
+  const acceptIn = (k) => timed(`click('Accept', item(${JSON.stringify(k)}))`);
+  const mergeIn = (from, to) => timed(`click('Merge with…', thing(${JSON.stringify(from)})); const d = document.querySelector('[data-testid="dialog-merge"]');
+    $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(to)}).click(); click('Merge', d)`);
+  const refusalState = () => ev(`${HELPERS} const n = document.querySelector('[data-testid="save-refusal"]'); return { notice: txt(n), reason: txt(document.querySelector('[data-testid="save-refusal-reason"]')),
+    link: txt(document.querySelector('[data-testid="save-refusal-link"]')), quoted: n ? $$('[data-quoted]', n).map(txt) : [],
+    rows: $$('[data-testid="problem-row"]').map((r) => [(r.closest('[data-testid="merge-note"]') ? 'merge' : null) ?? r.closest('[data-testid="item"]')?.dataset.key ?? r.closest('[data-testid="thing"]')?.dataset.thing ?? null, txt(r)]) };`);
+  /** Clicks Go to and reports what has the focus and whether it is in the viewport. */
+  const goToState = () => ev(`${HELPERS} window.scrollTo(0, 0); document.querySelector('[data-testid="save-refusal-link"]').click(); const a = document.activeElement;
+    const r = a.getBoundingClientRect(); return { testid: a.dataset.testid || null, thing: a.dataset.thing || null, merge: a.dataset.merge || null, inView: r.bottom > 0 && r.top < innerHeight };`);
+  const parsed = (t) => JSON.parse(t);
+  const mapOf = (t, k) => parsed(t).mappings.find((m) => m.key === k);
+  const thingOf = (t, k) => parsed(t).things.find((m) => m.key === k);
+  const noAcceptance = (t) => JSON.stringify(parsed(t), (k, v) => (k === 'acceptance' ? undefined : v));
+  const witnessOr = (file, fn) => fn(fs.readFileSync(W(file), 'utf8'));
+
+  // W-PRO1-Δ18 (a) and (b): the registrar's sequence, a known thing decided again by two people at two times.
+  const d18 = async (step, first) => {
+    await fresh(step);
+    const x = cliInputs('minimal-organization-v2.json', 'minimal/sdd-things.jsonld', [CCK, ORGK]);
+    const r = fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8');
+    const c = cliCheck(x, r);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const plan = await ev(`${HELPERS} const u = document.querySelector('[data-testid="plan-changed"]'); return u ? txt(u.previousElementSibling) : null;`);
+    const built = await exportOf(`document.getElementById('export-review').click();`);
+    const promptOk = Boolean(built.prompts && built.prompts.length === 1 && built.prompts[0].text === fs.readFileSync(W('minimal/prompt-org-cc-known.txt'), 'utf8'));
+    const status = await pasteText(r);
+    const steps = first === 'org' ? [['Aaron Damiano', ORGK], ['Dana', CCK]] : [['Dana', CCK], ['Aaron Damiano', ORGK]];
+    const w = {};
+    await typeName(steps[0][0]);
+    w[steps[0][1]] = await acceptIn(steps[0][1]);
+    await nextSecond();
+    await typeName(steps[1][0]);
+    w[steps[1][1]] = await acceptIn(steps[1][1]);
+    const decided = await ev(`${HELPERS} return [txt(item(${JSON.stringify(ORGK)}).querySelector('[data-testid="decision"]')), txt(item(${JSON.stringify(CCK)}).querySelector('[data-testid="decision"]'))];`);
+    return { x, c, status, steps, w, decided, promptOk, plan };
+  };
+  const d18cli = (x, c, steps) => cliOne(x, [c], { by: steps[1][0], decisions: [E(ORGK, c, 'Aaron Damiano', T(steps[0][1] === ORGK ? 1 : 2)), E(CCK, c, 'Dana', T(steps[0][1] === CCK ? 1 : 2))] });
+  const d18a = await d18('W-PRO1-Δ18 (a)', 'org');
+  const out18a = await save();
+  const want18a = d18cli(d18a.x, d18a.c, d18a.steps);
+  {
+    const t = out18a.text;
+    check('W-PRO1-Δ18 (a) the registrar\'s sequence: Reconsider ot:Organization; Aaron Damiano accepts it, Dana Cost Center a second later; Save SDD -> one download, the CLI\'s one act (at masked); each mapping and thing by its accepter, at within its click\'s window, Dana\'s the later; Name byte-identical to sdd-things',
+      d18a.plan === 'Changed (1)' && d18a.promptOk && d18a.status.startsWith('Validated:') && !out18a.refused && t && want18a.text && mask(t) === mask(want18a.text) &&
+      mapOf(t, ORGK).acceptance.by === 'Aaron Damiano' && thingOf(t, ORGK).acceptance.by === 'Aaron Damiano' && mapOf(t, CCK).acceptance.by === 'Dana' && thingOf(t, CCT).acceptance.by === 'Dana' &&
+      within(mapOf(t, ORGK).acceptance.at, d18a.w[ORGK]) && within(mapOf(t, CCK).acceptance.at, d18a.w[CCK]) && mapOf(t, ORGK).acceptance.at < mapOf(t, CCK).acceptance.at &&
+      JSON.stringify(mapOf(t, NAMEK)) === JSON.stringify(mapOf(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8'), NAMEK)) &&
+      witnessOr('minimal/sdd-org-cc-known.jsonld', (f) => mask(t) === mask(f)),
+      JSON.stringify({ plan: d18a.plan, promptOk: d18a.promptOk, status: d18a.status, decided: d18a.decided, refused: out18a.refused, text: t ? 'differs' : out18a.why, want: want18a.refusal, w: d18a.w }));
+  }
+  const d18b = await d18('W-PRO1-Δ18 (b)', 'cc');
+  const out18b = await save();
+  const want18b = d18cli(d18b.x, d18b.c, d18b.steps);
+  check('W-PRO1-Δ18 (b) the other order (Cost Center by Dana first) -> one download, the CLI\'s one act, and the same SDD as (a) except at',
+    !out18b.refused && out18b.text && want18b.text && mask(out18b.text) === mask(want18b.text) && out18a.text && mask(out18b.text) === mask(out18a.text),
+    JSON.stringify({ refused: out18b.refused, text: out18b.text ? 'differs' : out18b.why, want: want18b.refusal }));
+
+  // W-PRO1-Δ23 (b): the binding's refusal beside the previous SDD, then the right previous SDD again.
+  {
+    const s = await d18('W-PRO1-Δ23 (b)', 'org');
+    await reopenPrevious('minimal/sdd.jsonld');
+    const kept = await ev(`${HELPERS} return $$('[data-testid="decision"]').map(txt).filter((d) => /^Accepted by (Aaron Damiano|Dana)$/.test(d));`);
+    const out = await save();
+    const st = await refusalState();
+    const beside = await ev(`${HELPERS} const p = document.querySelector('[data-testid="previous"]'); const n = p && p.nextElementSibling; return n && n.dataset.testid === 'problem-row' ? txt(n) : null;`);
+    const go = st.link ? await goToState() : null;
+    const msg = 'Check report 1 was made against the known things of the SDD d23460ac091dd9b7a859855034b82ffd032ff3c69686d4eb0a45ef279471af75, which is not the known SDD of this act.';
+    check('W-PRO1-Δ23 (b) W-PRO1-Δ18\'s Accepts, then minimal/sdd.jsonld as the previous SDD (both decisions kept); Save SDD -> nothing downloaded; E-ACC-MISMATCH beside the previous-SDD line; the notice exactly; Go to the previous SDD focuses the line',
+      kept.length >= 2 && out.refused && out.count === 0 && beside && beside.startsWith('E-ACC-MISMATCH') &&
+      st.notice === `Nothing was saved. ${msg} (E-ACC-MISMATCH; its row is beside the previous SDD.) Go to the previous SDD` && st.link === 'Go to the previous SDD' && go && go.testid === 'previous' && go.inView,
+      JSON.stringify({ kept, out, st, beside, go }));
+    await reopenPrevious('minimal/sdd-things.jsonld');
+    const gone = await ev(`${HELPERS} return !document.querySelector('[data-testid="save-refusal"]') && !$$('[data-testid="problem-row"]').some((r) => txt(r).startsWith('E-ACC-MISMATCH'));`);
+    const again = await save();
+    check('W-PRO1-Δ23 (b) sdd-things again -> the notice and the row are gone; Save SDD -> W-PRO1-Δ18 (a)\'s SDD except at',
+      gone && !again.refused && again.text && out18a.text && mask(again.text) === mask(out18a.text), JSON.stringify({ gone, refused: again.refused, text: again.text ? 'differs' : again.why }));
+  }
+
+  // W-PRO1-Δ19 (a) and (b): two known things decided at different times (minimal-organization-v4.json, the issued schema).
+  const V4F = SCHEMA('minimal-organization-v4.json');
+  let out19a = null;
+  for (const [step, first] of [['W-PRO1-Δ19 (a)', 'aaron'], ['W-PRO1-Δ19 (b)', 'dana']]) {
+    await fresh(step);
+    const x = cliInputs(V4F, 'minimal/sdd-things.jsonld', null);
+    const r = fs.readFileSync(W('minimal/proposal-two-known.txt'), 'utf8');
+    const c = cliCheck(x, r);
+    await rerunInPage('minimal/sdd-things.jsonld', V4F, []);
+    const plan = await ev(`${HELPERS} const u = document.querySelector('[data-testid="plan-changed"]'); return u ? txt(u.previousElementSibling) : null;`);
+    const status = await pasteText(r);
+    const w = {};
+    const aaron = async () => { await typeName('Aaron Damiano'); w[ORGK] = await acceptIn(ORGK); w[NAMEK] = await acceptIn(NAMEK); };
+    const dana = async () => { await typeName('Dana'); w[CCK] = await acceptIn(CCK); };
+    if (first === 'aaron') { await aaron(); await nextSecond(); await dana(); } else { await dana(); await nextSecond(); await aaron(); }
+    const out = await save();
+    const ta = first === 'aaron' ? T(1) : T(2), td = first === 'aaron' ? T(2) : T(1);
+    const want = cliOne(x, [c], { by: first === 'aaron' ? 'Dana' : 'Aaron Damiano', decisions: [E(ORGK, c, 'Aaron Damiano', ta), E(NAMEK, c, 'Aaron Damiano', ta), E(CCK, c, 'Dana', td)] });
+    const t = out.text;
+    if (first === 'aaron') out19a = t;
+    check(`${step} sdd-things, then minimal-organization-v4 (${plan}); ${first === 'aaron' ? 'Aaron Damiano accepts ot:Organization and Name, Dana Cost Center a second later' : 'Dana accepts Cost Center, Aaron Damiano the others a second later'}; Save SDD -> one download, the CLI's one act (at masked), each at within its click's window${first === 'dana' ? ', the same SDD as (a) except at' : ''}`,
+      plan === 'Changed (3)' && status.startsWith('Validated:') && !out.refused && t && want.text && mask(t) === mask(want.text) && [ORGK, NAMEK, CCK].every((k) => within(mapOf(t, k).acceptance.at, w[k])) &&
+      (first === 'aaron' || (out19a && mask(t) === mask(out19a))) && witnessOr('minimal/sdd-two-known.jsonld', (f) => mask(t) === mask(f)),
+      JSON.stringify({ plan, status, refused: out.refused, text: t ? 'differs' : out.why, want: want.refusal }));
+  }
+
+  // W-PRO1-Δ20 (a) and (b): an attribute relation whose owning type is decided on another reply. Reply B
+  // is minimal/proposal-org-process.txt: proposal-things with t1 and the type read as a process.
+  const PROP_A = fs.readFileSync(W('minimal/proposal-things.txt'), 'utf8');
+  const PROP_B = fs.readFileSync(W('minimal/proposal-org-process.txt'), 'utf8');
+  let out20a = null;
+  for (const [step, rel] of [['W-PRO1-Δ20 (a)', 'bfo:BFO_0000171'], ['W-PRO1-Δ20 (b)', 'bfo:BFO_0000178']]) {
+    await fresh(step);
+    const x = cliInputs('minimal-organization.json', null, null);
+    const ca = cliCheck(x, PROP_A), cb = cliCheck(x, PROP_B);
+    await relayMinimal('minimal/proposal-things.txt');
+    const statusA = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="status"]'));`);
+    await typeName('Dana');
+    await acceptIn(CCK);
+    const noteA = await ev(`${HELPERS} const s = item(${JSON.stringify(CCK)}).querySelector('select[aria-label="Relation"]'); s.value = ${JSON.stringify(rel)}; s.dispatchEvent(new Event('change', { bubbles: true }));
+      return txt(item(${JSON.stringify(CCK)}).querySelector('[data-testid="relation-note"]'));`);
+    const statusB = await pasteText(PROP_B);
+    const shown = await ev(`${HELPERS} const secs = $$('[data-testid="reply"]'); const where = (k) => secs.findIndex((s) => s.contains(item(k)));
+      const it = item(${JSON.stringify(CCK)}); const sel = it.querySelector('select[aria-label="Relation"]');
+      return { sections: secs.length, org: where(${JSON.stringify(ORGK)}), name: where(${JSON.stringify(NAMEK)}), cc: where(${JSON.stringify(CCK)}),
+        rows: $$('[data-testid="problem-row"]').map(txt), value: sel && sel.value, chosen: sel && sel.options[sel.selectedIndex].text, cleared: txt(it.querySelector('[data-testid="relation-cleared"]')) };`);
+    await nextSecond();
+    await typeName('Aaron Damiano');
+    await acceptIn(ORGK);
+    await acceptIn(NAMEK);
+    const out = await save();
+    const want = cliOne(x, [ca, cb], { by: 'Aaron Damiano', decisions: [E(ORGK, cb, 'Aaron Damiano', T(2)), E(NAMEK, cb, 'Aaron Damiano', T(2)), E(CCK, ca, 'Dana', T(1))], ...(rel === 'bfo:BFO_0000171' ? { relations: { [CCK]: rel } } : {}) });
+    const t = out.text;
+    if (rel === 'bfo:BFO_0000171') {
+      out20a = t;
+      check('W-PRO1-Δ20 (a) reply A; Dana accepts Cost Center, chooses bfo:BFO_0000171 (its note); reply B (one W-CHK-GENERIC row, B\'s section after A\'s, ot:Organization and Name under B, Cost Center under A with bfo:BFO_0000171); Aaron Damiano accepts the type and Name; Save SDD -> the CLI\'s one act (at masked)',
+        statusA.startsWith('Validated:') && statusB.startsWith('Validated:') && noteA && noteA.startsWith('bfo:BFO_0000171 (located in) names no domain or range') &&
+        shown.sections === 2 && shown.org === 1 && shown.name === 1 && shown.cc === 0 && shown.rows.length === 1 && shown.rows[0].startsWith('W-CHK-GENERIC · t1') && shown.value === rel &&
+        !out.refused && t && want.text && mask(t) === mask(want.text) && mapOf(t, CCK).relation === rel && witnessOr('minimal/sdd-org-process-located.jsonld', (f) => mask(t) === mask(f)),
+        JSON.stringify({ statusA, statusB, noteA, shown, refused: out.refused, text: t ? 'differs' : out.why, want: want.refusal }));
+    } else {
+      const strip = (s) => { const v = parsed(s); v.mappings.find((m) => m.key === CCK).relation = null; return mask(JSON.stringify(v, null, 2)); };
+      check('W-PRO1-Δ20 (b) bfo:BFO_0000178 chosen on A; on the paste of B the type\'s referentClass is B\'s process: Cost Center says the relation was cleared, its chooser reads No relation; Save SDD -> the CLI\'s one act with relation null, (a)\'s SDD but for the relation',
+        shown.cleared === `The relation for ${CCK} was cleared: it no longer fits.` && shown.value === '' && shown.chosen === 'No relation' &&
+        !out.refused && t && want.text && mask(t) === mask(want.text) && mapOf(t, CCK).relation === null && out20a && strip(out20a) === mask(JSON.stringify(parsed(t), null, 2)),
+        JSON.stringify({ shown, refused: out.refused, text: t ? 'differs' : out.why, want: want.refusal }));
+    }
+  }
+
+  // W-PRO1-Δ21 (a): a merge among decisions made at several times; the thing takes the latest attribution (the merge).
+  await fresh('W-PRO1-Δ21 (a)');
+  {
+    const x = cliInputs('minimal-organization.json', null, null);
+    const c = cliCheck(x, PROP_A);
+    await relayMinimal('minimal/proposal-things.txt');
+    const status = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="status"]'));`);
+    await typeName('Aaron Damiano');
+    const w = {};
+    w[ORGK] = await acceptIn(ORGK);
+    w[NAMEK] = await acceptIn(NAMEK);
+    await nextSecond();
+    await typeName('Dana');
+    w[CCK] = await acceptIn(CCK);
+    await nextSecond();
+    const wm = await mergeIn('t2', 't1');
+    const note = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); return { text: txt(n), onT1: Boolean(n && thing('t1') && thing('t1').contains(n)) };`);
+    const out = await save();
+    const want = cliOne(x, [c], { by: 'Dana', decisions: [E(ORGK, c, 'Aaron Damiano', T(1)), E(NAMEK, c, 'Aaron Damiano', T(1)), E(CCK, c, 'Dana', T(2))],
+      merges: [{ pair: [{ report: c.sha, id: 't2' }, { report: c.sha, id: 't1' }], by: 'Dana', at: T(3) }] });
+    const t = out.text;
+    check('W-PRO1-Δ21 (a) Aaron Damiano accepts ot:Organization and Name, Dana Cost Center, then merges t2 with t1 (the note on t1); Save SDD -> the CLI\'s one act (at masked); minimal/sdd-merged-new.jsonld but for acceptance; the thing ot:Organization by Dana at the Merge click',
+      status.startsWith('Validated:') && note.text && note.text.startsWith('t2 and t1 will be saved as ot:Organization.') && note.onT1 &&
+      !out.refused && t && want.text && mask(t) === mask(want.text) && noAcceptance(t) === noAcceptance(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')) &&
+      mapOf(t, ORGK).acceptance.by === 'Aaron Damiano' && mapOf(t, NAMEK).acceptance.by === 'Aaron Damiano' && mapOf(t, CCK).acceptance.by === 'Dana' &&
+      thingOf(t, ORGK).acceptance.by === 'Dana' && within(thingOf(t, ORGK).acceptance.at, wm),
+      JSON.stringify({ status, note, refused: out.refused, text: t ? 'differs' : out.why, want: want.refusal, thing: t && thingOf(t, ORGK) }));
+  }
+
+  // W-PRO1-Δ21 (b): a merge whose things are not saved (reply B takes every item): refused, the row on the merge note.
+  await fresh('W-PRO1-Δ21 (b)');
+  {
+    const PROP_B2 = fs.readFileSync(W('minimal/proposal-things-mappings-first.txt'), 'utf8');
+    const x = cliInputs('minimal-organization.json', null, null);
+    const cb = cliCheck(x, PROP_B2);
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName('Aaron Damiano');
+    await mergeIn('t2', 't1');
+    const statusB = await pasteText(PROP_B2);
+    const shown = await ev(`${HELPERS} const secs = $$('[data-testid="reply"]'); const [a, b] = secs;
+      return { sections: secs.length, kept: a ? txt(a.querySelector('[data-testid="kept-for-acts"]')) : null, keptB: Boolean(b && b.querySelector('[data-testid="kept-for-acts"]')),
+        noteInA: Boolean(a && a.querySelector('[data-testid="merge-note"]')), noteInB: Boolean(b && b.querySelector('[data-testid="merge-note"]')),
+        itemsInB: b ? $$('[data-testid="item"]', b).map((x) => x.dataset.key) : null, itemsInA: a ? $$('[data-testid="item"]', a).length : null };`);
+    await acceptAll3();
+    const out = await save();
+    const st = await refusalState();
+    const go = st.link ? await goToState() : null;
+    check('W-PRO1-Δ21 (b) merge on reply A, then reply B (another reply with the same ids): every item under B; A\'s section stays with the kept-for-acts note and the merge note; Accept x3; Save SDD -> nothing downloaded; E-ACC-THING-ACT (key —) on the merge note; the notice exactly; Go to the merge focuses the note',
+      statusB.startsWith('Validated:') && shown.sections === 2 && shown.kept === "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act." && !shown.keptB &&
+      shown.noteInA && !shown.noteInB && shown.itemsInB && shown.itemsInB.length === 3 && shown.itemsInA === 0 &&
+      out.refused && out.count === 0 && st.rows.some(([w, r]) => w === 'merge' && r.startsWith('E-ACC-THING-ACT · — ·')) &&
+      st.notice === 'Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.) Go to the merge' &&
+      st.link === 'Go to the merge' && go && go.testid === 'merge-note' && go.inView,
+      JSON.stringify({ statusB, shown, out, st, go }));
+    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    const after = await ev(`${HELPERS} return { sections: $$('[data-testid="reply"]').length, notice: Boolean(document.querySelector('[data-testid="save-refusal"]')) };`);
+    const again = await save();
+    const t = again.text;
+    check('W-PRO1-Δ21 (b) Clear decision on the merge note -> A\'s section and the notice are gone; Save SDD -> things ot:Organization and th:at:Organization/Cost Center (B\'s), every mapping B\'s provenance, Cost Center\'s relation null, open empty',
+      after.sections === 1 && !after.notice && !again.refused && t && JSON.stringify(parsed(t).things.map((y) => y.key)) === JSON.stringify([ORGK, CCT]) &&
+      parsed(t).mappings.every((m) => m.provenance && JSON.stringify(m.provenance).includes(cb.sha)) && mapOf(t, CCK).relation === null && parsed(t).open.length === 0,
+      JSON.stringify({ after, refused: again.refused, text: t ? JSON.stringify(parsed(t).things.map((y) => y.key)) : again.why }));
+  }
+
+  // W-PRO1-Δ22: the same reply checked again keeps its acts.
+  await fresh('W-PRO1-Δ22');
+  {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName('Aaron Damiano');
+    await mergeIn('t2', 't1');
+    const status = await pasteText(PROP_A);
+    const st = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]');
+      return { sections: $$('[data-testid="reply"]').length, note: txt(n), onT1: Boolean(n && thing('t1') && thing('t1').contains(n)), kept: Boolean(document.querySelector('[data-testid="kept-for-acts"]')) };`);
+    await acceptAll3();
+    const out = await save();
+    check('W-PRO1-Δ22 merge, then the same reply checked again -> one reply section, the merge note still on t1, no kept-for-acts note; Accept x3; Save SDD -> minimal/sdd-merged-new.jsonld except at',
+      status.startsWith('Validated:') && st.sections === 1 && st.note && st.note.startsWith('t2 and t1 will be saved as ot:Organization.') && st.onT1 && !st.kept &&
+      !out.refused && out.text && mask(out.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')),
+      JSON.stringify({ status, st, refused: out.refused, text: out.text ? 'differs' : out.why }));
+  }
+
+  // W-PRO1-Δ23 (a): a refused save's reason for a thing (W-PRO8-Δ1's first Save SDD).
+  await fresh('W-PRO1-Δ23 (a)');
+  {
+    await relayMinimal('minimal/proposal-thing-ice.txt');
+    await typeName('Aaron Damiano');
+    await acceptAll3();
+    const out = await save();
+    const st = await refusalState();
+    const go = st.link ? await goToState() : null;
+    const quotedKey = await ev(`${HELPERS} const l = document.querySelector('[data-testid="save-refusal-link"]'); return $$('[data-quoted]', l).map(txt);`);
+    await ev(`${HELPERS} click('Confirm assessed', thing('t2'));`);
+    const gone = await ev(`return !document.querySelector('[data-testid="save-refusal"]');`);
+    check('W-PRO1-Δ23 (a) W-PRO8-Δ1 to its first Save SDD -> the notice exactly, the key quoted in it and in the link; Go to focuses t2\'s block in the viewport; Confirm assessed -> the notice is gone',
+      out.refused && out.count === 0 &&
+      st.notice === `Nothing was saved. ${CCT}: The thing ${CCT} is classed as information content; confirm that its evidence and rationale were assessed before accepting it. (E-ACC-UNCONFIRMED; its row is on the thing.) Go to ${CCT}` &&
+      st.link === `Go to ${CCT}` && st.quoted[0] === CCT && JSON.stringify(quotedKey) === JSON.stringify([CCT]) && go && go.thing === 't2' && go.inView && gone,
+      JSON.stringify({ out, st, go, quotedKey, gone }));
+  }
+
+  /** Export review details (`code` clicks it): waits for the page's one download and returns the material it holds. */
+  async function exportOf(code) {
+    await downloadsSettled();
+    const start = downloads.length;
+    await ev(`${HELPERS} ${code}`);
+    const t0 = Date.now();
+    while (downloads.length === start && Date.now() - t0 < 15000) await wait(25);
+    await downloadsSettled();
+    const mine = downloads.slice(start);
+    saves.push(...mine.map((d) => d.guid));
+    return mine.length === 1 && mine[0].state === 'completed' ? JSON.parse(fs.readFileSync(path.join(DL, mine[0].guid), 'utf8')) : { count: mine.length };
+  }
+  const escape = () => ev(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));`);
+  const focusedButton = () => ev(`const a = document.activeElement; return a && a.tagName === 'BUTTON' ? [a.textContent.trim(), a.closest('[data-testid="thing"]')?.dataset.thing ?? null] : null;`);
+
+  // W-PRO8-Δ14: Reject thing after a merge; the merge dialog's Cancel and Escape.
+  await fresh('W-PRO8-Δ14');
+  {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName('Aaron Damiano');
+    const STATE = `return { note: Boolean(document.querySelector('[data-testid="merge-note"]')), t2: Boolean(thing('t2')), cc: Boolean(thing('t2') && thing('t2').contains(item('at:Organization/Cost Center'))), dialog: Boolean(document.querySelector('[data-testid="dialog-merge"]')) };`;
+    const s0 = await ev(`${HELPERS} ${STATE}`);
+    await ev(`${HELPERS} click('Merge with…', thing('t2')); const d = document.querySelector('[data-testid="dialog-merge"]'); $$('input[type="radio"]', d)[0].click(); click('Cancel', d);`);
+    const s1 = await ev(`${HELPERS} ${STATE}`);
+    const f1 = await focusedButton();
+    await ev(`${HELPERS} click('Merge with…', thing('t2')); const d = document.querySelector('[data-testid="dialog-merge"]'); $$('input[type="radio"]', d)[0].click();`);
+    await escape();
+    const s2 = await ev(`${HELPERS} ${STATE}`);
+    const f2 = await focusedButton();
+    await mergeIn('t2', 't1');
+    const s3 = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); return { note: txt(n), onT1: Boolean(n && thing('t1').contains(n)), clear: Boolean(n && btn('Clear decision', n)), t2: Boolean(thing('t2')) };`);
+    const material = await exportOf(`click('Export review details');`);
+    await ev(`${HELPERS} click('Reject thing', thing('t1'));`);
+    const texts = await ev(`${HELPERS} return ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'].map((k) => txt(item(k).querySelector('[data-testid="decision"]')));`);
+    const out = await save();
+    const st = await refusalState();
+    check('W-PRO8-Δ14 Merge with… then Cancel, then Escape -> the dialog closes, no merge note, t2 and Cost Center unchanged, focus back on Merge with…; Merge -> the note and Clear decision on t1, t2 gone; the export\'s acts hold one merge',
+      JSON.stringify(s1) === JSON.stringify(s0) && JSON.stringify(s2) === JSON.stringify(s0) && s0.t2 && s0.cc && !s0.note && !s0.dialog &&
+      JSON.stringify(f1) === JSON.stringify(['Merge with…', 't2']) && JSON.stringify(f2) === JSON.stringify(['Merge with…', 't2']) &&
+      s3.note && s3.note.startsWith('t2 and t1 will be saved as ot:Organization.') && s3.onT1 && s3.clear && !s3.t2 &&
+      material.acts && JSON.stringify(material.acts.map((a) => a.act)) === JSON.stringify(['merge']),
+      JSON.stringify({ s0, s1, s2, f1, f2, s3, acts: material.acts || material }));
+    check('W-PRO8-Δ14 Reject thing on t1 -> the three items Rejected by Aaron Damiano; Save SDD -> nothing downloaded; E-ACC-THING-ACT (key —) on the merge note; the notice exactly, with Go to the merge',
+      JSON.stringify(texts) === JSON.stringify(Array(3).fill('Rejected by Aaron Damiano')) && out.refused && out.count === 0 && st.rows.some(([w, r]) => w === 'merge' && r.startsWith('E-ACC-THING-ACT · — ·')) &&
+      st.notice === 'Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.) Go to the merge',
+      JSON.stringify({ texts, out, st }));
+    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    const back = await ev(`${HELPERS} return { t2: Boolean(thing('t2')), cc: txt(item('at:Organization/Cost Center').querySelector('[data-testid="decision"]')), under: Boolean(thing('t2') && thing('t2').contains(item('at:Organization/Cost Center'))) };`);
+    const again = await save();
+    const v = again.text ? JSON.parse(again.text) : null;
+    check('W-PRO8-Δ14 Clear decision on the merge note -> t2\'s block back, Cost Center under it still Rejected by Aaron Damiano; Save SDD -> mappings [], things [], open all three keys',
+      back.t2 && back.under && back.cc === 'Rejected by Aaron Damiano' && v && v.mappings.length === 0 && v.things.length === 0 && JSON.stringify([...v.open].sort()) === JSON.stringify([CCK, NAMEK, ORGK].sort()),
+      JSON.stringify({ back, refused: again.refused, v: v && { m: v.mappings.length, t: v.things.length, open: v.open } }));
+  }
+
+  // W-PRO8-Δ15: Reject thing after a split; the split dialog's Cancel and Escape.
+  await fresh('W-PRO8-Δ15');
+  {
+    await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    await pasteText(fs.readFileSync(W('full/proposal-things.txt'), 'utf8'));
+    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    const OPEN = `click('Split…', thing('t11')); const d = document.querySelector('[data-testid="dialog-split"]'); $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === ${JSON.stringify(PD)}).click();`;
+    const SPLIT = `return { block: Boolean(document.querySelector('[data-testid="thing"][data-split-from="t11"]')), dialog: Boolean(document.querySelector('[data-testid="dialog-split"]')) };`;
+    await ev(`${HELPERS} ${OPEN} click('Cancel', d);`);
+    const c1 = await ev(`${HELPERS} ${SPLIT}`);
+    const f1 = await focusedButton();
+    await ev(`${HELPERS} ${OPEN}`);
+    await escape();
+    const c2 = await ev(`${HELPERS} ${SPLIT}`);
+    const f2 = await focusedButton();
+    await ev(`${HELPERS} ${OPEN} click('Split', d);`);
+    await typeName('Aaron Damiano');
+    const DEC = `return $$('[data-testid="item"]').filter((x) => txt(x.querySelector('[data-testid="decision"]'))).map((x) => [x.dataset.key, txt(x.querySelector('[data-testid="decision"]'))]);`;
+    await ev(`${HELPERS} click('Reject thing', thing('t11'));`);
+    const d1 = await ev(`${HELPERS} ${DEC}`);
+    await ev(`${HELPERS} click('Reject thing', document.querySelector('[data-testid="thing"][data-split-from="t11"]'));`);
+    const d2 = await ev(`${HELPERS} ${DEC}`);
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(PC)})); click('Clear decision', item(${JSON.stringify(PD)})); click('Confirm assessed', thing('t9'));`);
+    const bulk = await ev(`${HELPERS} const b = $$('button').find((x) => /^Accept all \\d+ validated$/.test(x.textContent.trim())); const l = b.textContent.trim(); b.click(); click('Confirm', $$('[role="dialog"]').find((x) => btn('Confirm', x))); return l;`);
+    const out = await save();
+    check('W-PRO8-Δ15 Split… then Cancel, then Escape -> no split block, focus back on Split…; Split; Reject thing on t11 -> Purchase Cost rejected only; on the split block -> Purchase Date rejected; Clear each, Confirm t9, Accept all 52; Save SDD -> full/sdd-split.jsonld except at',
+      !c1.block && !c1.dialog && !c2.block && !c2.dialog && JSON.stringify(f1) === JSON.stringify(['Split…', 't11']) && JSON.stringify(f2) === JSON.stringify(['Split…', 't11']) &&
+      JSON.stringify(d1) === JSON.stringify([[PC, 'Rejected by Aaron Damiano']]) && JSON.stringify(d2.sort()) === JSON.stringify([[PC, 'Rejected by Aaron Damiano'], [PD, 'Rejected by Aaron Damiano']].sort()) &&
+      bulk === 'Accept all 52 validated' && !out.refused && out.text && mask(out.text) === mask(fs.readFileSync(W('full/sdd-split.jsonld'), 'utf8')),
+      JSON.stringify({ c1, c2, f1, f2, d1, d2, bulk, refused: out.refused, text: out.text ? 'differs' : out.why }));
+  }
+
+  // W-PRO7-Δ2 (b): Start without previous SDD with a decision held: the dialog, Cancel, Escape, Export, Start.
+  await fresh('W-PRO7-Δ2 (b)');
+  {
+    const NSCF = (p) => path.join(ROOT, 'fixtures', 'nsc', p);
+    await setFile('input[aria-label="Open previous SDD"]', W('nsc/sdd-things.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', NSCF('teams-maintainer.contract.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the contract summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    await pasteText(fs.readFileSync(W('nsc/proposal-maintainer.txt'), 'utf8'));
+    await typeName('Aaron Damiano');
+    const KEY = 'att:#/Maintainer';
+    await acceptIn(KEY);
+    await reopenPrevious('nsc/sdd-jira-users.jsonld');
+    const held = await ev(`${HELPERS} return txt(item(${JSON.stringify(KEY)}).querySelector('[data-testid="decision"]'));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    const r = await waitFor(`const n = document.querySelector('[data-testid="start-without-previous-note"]'); return n ? { note: txt(n), rows: $$('[data-testid="problem-row"]').map(txt), batches: $$('[data-testid="batch"]').length } : null;`, 'the start-without note');
+    const DLG = `return { dialog: txt(document.querySelector('[data-testid="dialog-start-without"]')), previous: Boolean(document.querySelector('[data-testid="previous"]')), held: txt(item(${JSON.stringify(KEY)})?.querySelector('[data-testid="decision"]')) };`;
+    await ev(`${HELPERS} click('Start without previous SDD', document.querySelector('[data-testid="start-without-previous-note"]'));`);
+    const o1 = await ev(`${HELPERS} ${DLG}`);
+    await ev(`${HELPERS} click('Cancel', document.querySelector('[data-testid="dialog-start-without"]'));`);
+    const o2 = await ev(`${HELPERS} ${DLG}`);
+    await ev(`${HELPERS} click('Start without previous SDD', document.querySelector('[data-testid="start-without-previous-note"]'));`);
+    await escape();
+    const o3 = await ev(`${HELPERS} ${DLG}`);
+    await ev(`${HELPERS} click('Start without previous SDD', document.querySelector('[data-testid="start-without-previous-note"]'));`);
+    const material = await exportOf(`click('Export review details', document.querySelector('[data-testid="dialog-start-without"]'));`);
+    const o4 = await ev(`${HELPERS} ${DLG}`);
+    await ev(`${HELPERS} click('Start without previous SDD', document.querySelector('[data-testid="dialog-start-without"]'));`);
+    const o5 = await ev(`${HELPERS} return { dialog: Boolean(document.querySelector('[data-testid="dialog-start-without"]')), previous: Boolean(document.querySelector('[data-testid="previous"]')), item: txt(item(${JSON.stringify(KEY)})?.querySelector('[data-testid="decision"]') ?? null), replies: $$('[data-testid="reply"]').length };`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor(`return $$('[data-testid="batch"]').length > 0;`, 'a batch');
+    const after = await exportOf(`document.getElementById('export-review').click();`);
+    const batch = after.prompts ? after.prompts.map((p) => p.text).join('\n') : null;
+    const CONFIRM = "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them.";
+    check('W-PRO7-Δ2 (b) Accept Maintainer, then nsc/sdd-jira-users as the previous SDD (Maintainer kept); Build prompt -> E-USAGE, no batch, the note and button; Start without -> the dialog (Cancel, Escape: nothing changes); Export review details -> its acts hold the Accept, the dialog open; Start without -> the previous SDD, the decision and the replies gone; Build prompt -> previous: none',
+      held === 'Accepted by Aaron Damiano' && r.rows.filter((x) => x.startsWith('E-')).length === 1 && r.rows.some((x) => x.startsWith('E-USAGE · — ·') && x.includes('the previous SDD was made from another contract (')) && r.batches === 0 &&
+      r.note === 'This previous SDD was made from another source, so no prompt can name it. Start without previous SDD starts a fresh review of this source: nothing is carried from it, and every item is open. Start without previous SDD' &&
+      o1.dialog && o1.dialog.startsWith(CONFIRM) && !o2.dialog && o2.previous && o2.held === held && !o3.dialog && o3.previous && o3.held === held &&
+      material.acts && material.acts.some((a) => a.act === 'decide' && a.key === KEY) && o4.dialog && o4.dialog.startsWith(CONFIRM) &&
+      !o5.dialog && !o5.previous && o5.item === null && o5.replies === 0 && after.prompts && after.prompts.length === 1 && /^previous: none$/m.test(batch),
+      JSON.stringify({ held, r, o1, o2, o3, acts: material.acts || material, o4, o5, batch: batch && batch.slice(0, 300) }));
+  }
+
+  // The reply sections (UI-CONTRACT 2026-12-13: reply, reply-heading, references, carried) and W-PRO8-Δ12 through the page.
+  await fresh('W-PRO8-Δ12');
+  {
+    await setFile('input[aria-label="Open previous SDD"]', W('full/sdd.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Reconsider', item('ot:Person'));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const status = await pasteText(fs.readFileSync(W('full/proposal-person-a.txt'), 'utf8'));
+    const REFS = ['at:Hardware/Owner', 'at:Person/Department', 'at:Person/Manager'];
+    const sec = await ev(`${HELPERS} const secs = $$('[data-testid="reply"]'); const r = secs[0]; const h = r && r.querySelector('[data-testid="reply-heading"]');
+      const refs = r && r.querySelector('[data-testid="references"]'); const car = document.querySelector('[data-testid="carried"]');
+      const kids = r ? [...r.children].map((x) => x.dataset.testid).filter((x) => ['things', 'about-record', 'not-said', 'references'].includes(x)) : null;
+      const n = {}; for (const it of $$('[data-testid="item"]')) n[it.dataset.key] = (n[it.dataset.key] || 0) + 1;
+      return { count: secs.length, report: r && r.dataset.report, heading: txt(h), quoted: h ? $$('[data-quoted]', h).map(txt) : null, kids,
+        refsHeading: refs ? txt(refs.querySelector('h1, h2, h3, h4, h5')) : null, refItems: refs ? $$('[data-testid="item"]', refs).map((x) => x.dataset.key).sort() : null,
+        carriedHeading: car ? txt(car.querySelector('h1, h2, h3, h4, h5')) : null, carriedAfter: Boolean(car && secs.every((x) => x.compareDocumentPosition(car) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        carriedItems: car ? $$('[data-testid="item"]', car).map((x) => x.dataset.key) : null, onePerKey: Object.values(n).every((c) => c === 1) };`);
+    const slotOrder = JSON.parse(fs.readFileSync(W('full/skeleton.jsonld'), 'utf8')).slots.map((x) => x.key);
+    check('UI-CONTRACT reply sections: one reply with data-report its sha256; heading Reply {h} · batch 1/1 · round 1 (the batch and round of its report), {h} quoted; things before references; references holds the three references; carried after every reply, in skeleton order; one item per key',
+      status.startsWith('Validated:') && sec.count === 1 && /^[0-9a-f]{64}$/.test(sec.report || '') && sec.heading === `Reply ${sec.report.slice(0, 8)} · batch 1/1 · round 1` && JSON.stringify(sec.quoted) === JSON.stringify([sec.report.slice(0, 8)]) &&
+      sec.kids && sec.kids[0] === 'things' && sec.kids.at(-1) === 'references' && sec.refsHeading === 'References and containments' && JSON.stringify(sec.refItems) === JSON.stringify(REFS) &&
+      sec.carriedHeading === 'Carried from the previous SDD' && sec.carriedAfter && sec.carriedItems.length > 0 && JSON.stringify(sec.carriedItems) === JSON.stringify([...sec.carriedItems].sort((a, b) => slotOrder.indexOf(a) - slotOrder.indexOf(b))) && sec.onePerKey,
+      JSON.stringify(sec));
+    await typeName('Dana');
+    await acceptIn('at:Person/Manager');
+    await typeName('Aaron Damiano');
+    await ev(`${HELPERS} click('Reject thing', thing('t1'));`);
+    const ATTRS = ['at:Person/Active', 'at:Person/Email', 'at:Person/Employee Number', 'at:Person/Full Name', 'at:Person/Start Date'];
+    const RECON = 'Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.';
+    const st = await ev(`${HELPERS} const d = (k) => txt(item(k).querySelector('[data-testid="decision"]'));
+      return { person: d('ot:Person'), attrs: ${JSON.stringify(ATTRS)}.map(d), refs: ['at:Person/Department', 'at:Hardware/Owner'].map(d), manager: d('at:Person/Manager'),
+        stale: txt(document.querySelector('[data-testid="prompts-stale"]')), rejectedRefs: ${JSON.stringify(REFS)}.filter((k) => /^Rejected by/.test(d(k) || '')) };`);
+    const out = await save();
+    const rs = await refusalState();
+    check('W-PRO8-Δ12 Dana accepts Manager; Aaron Damiano Reject thing on t1 -> ot:Person rejected; the five attributes and the other references Reconsidering; Manager Carried; the prompts stale; no reference rejected; Save SDD -> nothing downloaded; E-ACC-ABOUT on at:Person/Active with the hint; the notice exactly',
+      st.person === 'Rejected by Aaron Damiano' && st.attrs.every((x) => x === RECON) && st.refs.every((x) => x === RECON) &&
+      st.manager === 'Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.' && st.stale === 'The prompts no longer cover every open item. Build them again.' && st.rejectedRefs.length === 0 &&
+      out.refused && out.count === 0 && rs.rows.some(([k, r]) => k === 'at:Person/Active' && r.startsWith('E-ACC-ABOUT · at:Person/Active ·')) &&
+      rs.notice === 'Nothing was saved. at:Person/Active: at:Person/Active is about ot:Person, which is not a thing of the SDD this act would write. Decide it again. (E-ACC-ABOUT; its row is on the item.) Go to at:Person/Active',
+      JSON.stringify({ st, out, rs }));
+  }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
@@ -450,7 +950,7 @@ try {
       && !j1.previous && !j1.carried && /^0 of [0-9]+ decided$/.test(j1.decided || '') && j1.message === 'New SDD started.' && !/Every mapping is carried/.test(j1.message), JSON.stringify(j1));
   // Every download of the run is one that a successful Save SDD made and waited for: no other, none late.
   await downloadsSettled();
-  check('downloads: exactly one per successful Save SDD, and no other', downloads.length === saves.length && downloads.every((d) => saves.includes(d.guid) && d.state === 'completed'), JSON.stringify(downloads));
+  check('downloads: exactly one per successful Save SDD or Export review details, and no other', downloads.length === saves.length && downloads.every((d) => saves.includes(d.guid) && d.state === 'completed'), JSON.stringify(downloads));
 } catch (e) {
   check('driver', false, e.stack || String(e));
 } finally {
