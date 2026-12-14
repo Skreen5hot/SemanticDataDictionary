@@ -498,7 +498,10 @@ function thingDialogEl() {
   const go = () => {
     const keys = [...document.querySelectorAll('[data-testid="dialog-split"] input[type=checkbox]:checked')].map((x) => x.value);
     thingDialog = null;
-    thingAct('splitThing', b.token, keys);
+    // J-M7-2: the split is judged against this block's attributes, those the dialog listed (its section's).
+    const r = doAct('splitThing', b.token, keys, actTime(new Date()), b.reportId);
+    say(r.message || '');
+    render();
   };
   return h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tdialog-title', 'data-testid': 'dialog-split', class: 'dialog' },
     h('p', { id: 'tdialog-title' }, splitTitle(b.name)),

@@ -1461,18 +1461,31 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { ok: true };
   }
 
-  /** The block a thing token heads in the review (its merge survivor's), or null. */
-  function blockOf(token) {
+  /**
+   * The block a thing token heads in the review (its merge survivor's), or null: in the section of reply `section` when
+   * given (J-M7-2: a known thing has a block in each section that names it), else the first.
+   */
+  function blockOf(token, section = null) {
     const { groups, model } = review(null);
     const t = model.splitOf(token) ? token : model.find(token);
-    for (const g of groups) for (const b of g.blocks) if (b.token === t) return b;
+    const R = Number.isInteger(section) && validatedAnswer(section) ? sameReply(section) : null;
+    for (const g of groups) if (R === null || g.reportId === R) for (const b of g.blocks) if (b.token === t) return b;
     return null;
   }
 
-  /** Split… (SDD R-S39): some but not all of the attributes about the thing move to a thing of their own. */
-  function splitThing(token, attributes, at) {
+  /**
+   * Split… (SDD R-S39): some but not all of the attributes about the thing move to a thing of their own. CV-O2: the
+   * dialog "lists those attributes as checkboxes; **Split** is enabled only when some but not all are checked" and "the
+   * moved attributes are shown under a new block `Split from {id}`"; whether the split can be saved is C-S6's, at the
+   * save (CV-O3, R-S39: a proper subset "of the attributes about the thing in the SDD being written"). J-M7-2: the
+   * act is judged against the block whose Split… was pressed, `section` (the view gives it, as for Merge with…), so
+   * against exactly the attributes its dialog listed. Until J-M7-2 it was judged against the thing's first block in
+   * any section: for a known thing shown in two sections, a split made in the later one was refused here with a text
+   * RV-O1 does not have. Without `section` (an act of an earlier page's work file) the first block, as then.
+   */
+  function splitThing(token, attributes, at, section = null) {
     if (!nameReady()) return { message: NAME_FIRST_TEXT };
-    const b = blockOf(token);
+    const b = blockOf(token, section);
     if (!b || b.split) return NO_THING;
     const moved = [...new Set(attributes)].sort(cmp);
     if (moved.length === 0 || moved.length >= b.splitCandidates.length || !moved.every((k) => b.splitCandidates.includes(k))) {
