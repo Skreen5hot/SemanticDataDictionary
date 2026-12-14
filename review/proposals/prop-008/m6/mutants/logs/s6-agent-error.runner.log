@@ -1,0 +1,20 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 57/59 pass
+   FAIL W-CS4-Δ32: exit 1, want 0
+   FAIL W-CS4-Δ33: exit 1, want 0
+C-S5: 15/15 pass
+C-S6: 218/224 pass
+   FAIL W-CS6-Δ69 chain: full/check-report-person-sides.jsonld (C-S4 on full/prompt-person.txt; the stated warnings): exit 1, want 0
+   FAIL W-CS6-Δ69 (a) (also on the judge's construction): exit 1, want 0
+   FAIL W-CS6-Δ69 (a) reject control (on the judge's construction): exit 1, want 0
+   FAIL W-CS6-Δ72 (also on the judge's construction): exit 1, want 0
+   FAIL W-CS6-Δ72 reject control (on the judge's construction): exit 1, want 0
+   FAIL W-CS6-Δ74 (also on the judge's construction): exit 1, want 0
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 2/2 pass
+static (witness files judged by the spec text): 82/82 pass
+
+569 pass, 8 fail, 0 skip (pending)

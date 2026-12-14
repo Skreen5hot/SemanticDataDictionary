@@ -1,0 +1,16 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 220/224 pass
+   FAIL W-CS6-Δ63 act 2 (constructed: --previous full/sdd-purchase-retired.jsonld --known full/sdd-things.jsonld): retired history (R-S17, R-S40): retired at:Hardware/Purchase Cost of the previous SDD is dropped (R-S17); retired at:Hardware/Purchase Date of the previous SDD is dropped (R-S17)
+   FAIL W-CS6-Δ63 (constructed; sequence: act 1's own output as act 2's --previous): act 2: retired history (R-S17, R-S40): retired at:Hardware/Purchase Cost of the previous SDD is dropped (R-S17); retired at:Hardware/Purchase Date of the previous SDD is dropped (R-S17)
+   FAIL W-CS6-Δ63: retired history (R-S17, R-S40): retired at:Hardware/Purchase Cost of the previous SDD is dropped (R-S17); retired at:Hardware/Purchase Date of the previous SDD is dropped (R-S17)
+   FAIL W-CS6-Δ79 control (act 2 accepting ot:Organization): retired history (R-S17, R-S40): retired at:Organization/Cost Center of the previous SDD is dropped (R-S17)
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 2/2 pass
+static (witness files judged by the spec text): 82/82 pass
+
+573 pass, 4 fail, 0 skip (pending)

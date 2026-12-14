@@ -1,0 +1,13 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 223/224 pass
+   FAIL W-CS6-Δ97 a confirmation {key: th:at:Organization/Cost Center} (reopened, not written; t1 takes the key) → E-ACC-THING-ACT with that key, nothing written: exit 0, want 1
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 2/2 pass
+static (witness files judged by the spec text): 82/82 pass
+
+576 pass, 1 fail, 0 skip (pending)

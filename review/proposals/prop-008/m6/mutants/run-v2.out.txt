@@ -1,0 +1,48 @@
+== clean baseline V-O n=30 on prop-008 (25c0fc1)
+p0-clean V-O exit=0 ::   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 3282 pass, 0 fail
+s1-reserve-before-check planted in src/core/check.mjs ; build exit 0
+s2-range-first planted in src/core/accept.mjs ; build exit 0
+s3-agent-hard planted in src/core/accept.mjs ; build exit 0
+s4-retired-dropped planted in src/core/accept.mjs ; build exit 0
+s5-no-thing-ice planted in src/core/check.mjs ; build exit 0
+s6-agent-error planted in src/core/check.mjs ; build exit 0
+s7-confirm-detail planted in src/core/things.mjs ; build exit 0
+s8-key-suffix planted in src/core/things.mjs ; build exit 0
+s9-no-line-limit planted in src/core/prompt.mjs ; build exit 0
+p1-confirm-no-act planted in site/session.mjs ; build exit 0
+p2-chooser-offers-failing planted in site/session.mjs ; build exit 0
+p3-v3-current-engine planted in site/project-mode.mjs ; build exit 0
+s10-uncovered-decisions-order planted in src/core/accept.mjs ; build exit 0
+s11-key-confirm-any planted in src/core/things.mjs ; build exit 0
+s12-reaccepted-also-retired planted in src/core/things.mjs ; build exit 0
+p4-nulleq-no-by-at planted in site/session.mjs ; build exit 0
+p5-recheck-is-latest planted in site/session.mjs ; build exit 0
+s1-reserve-before-check runner exit=1 :: 575 pass, 2 fail, 0 skip (pending) :: failing: 
+s10-uncovered-decisions-order runner exit=1 :: 575 pass, 2 fail, 0 skip (pending) :: failing: 
+s11-key-confirm-any runner exit=1 :: 576 pass, 1 fail, 0 skip (pending) :: failing: 
+s12-reaccepted-also-retired runner exit=1 :: 576 pass, 1 fail, 0 skip (pending) :: failing: 
+s2-range-first runner exit=1 :: 574 pass, 3 fail, 0 skip (pending) :: failing: 
+s3-agent-hard runner exit=1 :: 575 pass, 2 fail, 0 skip (pending) :: failing: 
+s4-retired-dropped runner exit=1 :: 573 pass, 4 fail, 0 skip (pending) :: failing: 
+s5-no-thing-ice runner exit=1 :: 563 pass, 14 fail, 0 skip (pending) :: failing: 
+s6-agent-error runner exit=1 :: 569 pass, 8 fail, 0 skip (pending) :: failing: 
+s7-confirm-detail runner exit=1 :: 575 pass, 2 fail, 0 skip (pending) :: failing: 
+s8-key-suffix runner exit=1 :: 569 pass, 8 fail, 0 skip (pending) :: failing: 
+s9-no-line-limit runner exit=1 :: 573 pass, 4 fail, 0 skip (pending) :: failing: 
+p1-confirm-no-act H-O1 exit=1 :: 74 PASS, 2 FAIL :: FAIL  W-PRO8-Δ10: confirmed by one person, accepted by anot FAIL  W-PRO1-Δ23 (a): a refused save's reason for a thing;  
+p1-confirm-no-act H-O3 exit=1 :: 16 PASS, 1 FAIL :: FAIL  W-PRJ-Δ12 (v1.0; restated 2026-12-12): things in a pr 
+p1-confirm-no-act V-O exit=1 ::   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 3282 pass, 0 fail
+p2-chooser-offers-failing H-O1 exit=1 :: 74 PASS, 2 FAIL :: FAIL  W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S FAIL  W-PRO1-Δ20 (b): an attribute relation whose owning ty 
+p2-chooser-offers-failing H-O3 exit=0 :: 17 PASS, 0 FAIL :: 
+p2-chooser-offers-failing V-O exit=1 ::   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 3282 pass, 0 fail
+p3-v3-current-engine H-O1 exit=0 :: 76 PASS, 0 FAIL :: 
+p3-v3-current-engine H-O3 exit=1 :: 15 PASS, 2 FAIL :: FAIL  W-PRJ-Δ10 (v1.0, SDD R-S24; restated 2026-12-12): the FAIL  W-PRJ-Δ11 (v1.0; restated 2026-12-12): each unfinishe 
+p4-nulleq-no-by-at H-O1 exit=1 :: 73 PASS, 3 FAIL :: FAIL  W-PRO1-Δ24 (a): a null-equivalents edit is an act lik FAIL  W-PRO1-Δ24 (b) Your name changed to "Dana" just befor FAIL  W-PRO1-Δ25: two null-equivalents edits in a row on on 
+p4-nulleq-no-by-at H-O3 exit=1 :: 16 PASS, 1 FAIL :: FAIL  W-PRJ-Δ15: two null-equivalents entries in a project: 
+p4-nulleq-no-by-at V-O exit=1 ::   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 3282 pass, 0 fail
+p5-recheck-is-latest H-O1 exit=1 :: 74 PASS, 2 FAIL :: FAIL  W-PRO1-Δ22: the same reply checked again keeps its ac FAIL  W-PRO1-Δ26: an earlier reply checked again changes no 
+p5-recheck-is-latest H-O3 exit=0 :: 17 PASS, 0 FAIL :: 
+p5-recheck-is-latest V-O exit=1 ::   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 3358 pass, 0 fail
+DONE
+
+[exited with code 0]
