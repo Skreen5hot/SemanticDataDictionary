@@ -1204,12 +1204,134 @@ async function scenes() {
       sddEquals(saved, W('minimal/sdd-merged-new.jsonld'), s),
       exportJudged(ex, { prompt: rd(W('minimal/prompt.txt')), paste: rd(W('minimal/proposal-things.txt')), report: W('minimal/check-report-things.jsonld'), t0, acts: [['merge', ['t1', 't2', reportSha], BY]] }), eq(s.requests, [], 'request log'));
   });
+  // Task G (G2), from the spec text: SDD R-S39 (*Construction*: "For each type mapping accepted in this act, its referent
+  // thing is written keyed by the type's key"; *Keys*: "A thing that is not a referent is keyed `th:` + the first of its
+  // evidence keys in key order"; *Merge* rules (1) and (4)), CV-O2 ("the survivor is SDD R-S39's, and the page says
+  // which: `{a} and {b} will be saved as {survivor}.`"; the Relation chooser "per attribute whose `about` names a thing
+  // other than its owning type's referent") and CV-O3 (the save is SDD C-S6's act). W-PRO8-N's paste; ot:Organization
+  // left undecided, so t1 is no referent in the act: t1 is th:at:Organization/Name, t2 th:at:Organization/Cost Center,
+  // and by rule (4) t2 survives (the earlier candidate key). Once ot:Organization is accepted, t1 is its referent and
+  // survives by rule (1), as ot:Organization (W-PRO8-Δ2). Judged once Name and Cost Center are accepted, so that a
+  // mapping names the merged thing and it is written. Not an issued scene: the judge's check for Task G.
+  await scene('G2 (judge, Task G): a merge whose referent\'s type is not accepted: the note names R-S39\'s survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))', async (s) => {
+    const CC = 'th:at:Organization/Cost Center';
+    await things8(s); await s.name(BY);
+    await dialogVia(s, s.thing('t2'), 'Merge with…', 'Merge t2 with', (d) => d.getByRole('radio', { name: 't1', exact: true }).check(), 'Merge');
+    await s.accept(KEYS[1]); await s.accept(KEYS[2]);
+    const v1b = await thingsView(s); const chN1b = await chooser(s, KEYS[1]), chC1b = await chooser(s, KEYS[2]);
+    const saved1 = await s.save().catch((e) => ({ error: `no download: ${String(e.message || e).slice(0, 160)}` }));
+    const refusal1 = saved1.error ? await s.page.evaluate(() => [...document.querySelectorAll('[data-testid="save-refusal"], [data-testid="problem-row"]')].map((e) => e.textContent.replace(/\s+/g, ' ').trim()).slice(0, 3)) : null;
+    // the CLI's act (a black box) on the same decisions, every `at` set apart
+    const R = sha(rdb(W('minimal/check-report-things.jsonld'))); const dir = mkdtempSync(join(tmpdir(), 'h-o1-g2-'));
+    const AT = '2026-10-27T18:00:00Z';
+    writeFileSync(join(dir, 'dec.json'), JSON.stringify({ by: BY, decisions: [KEYS[1], KEYS[2]].map((key) => ({ key, decision: 'accept', by: BY, at: AT })), merges: [[{ report: R, id: 't2' }, { report: R, id: 't1' }]] }));
+    const cli = spawnSync(process.execPath, [join(ROOT, 'src/cli/sdd.mjs'), 'accept', W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), join(dir, 'dec.json'), '--checked', W('minimal/check-report-things.jsonld'), W('minimal/proposal-things.txt'), '--out', join(dir, 'out.jsonld')], { cwd: ROOT, encoding: 'utf8' });
+    const want1 = existsSync(join(dir, 'out.jsonld')) ? JSON.parse(readFileSync(join(dir, 'out.jsonld'), 'utf8')) : null;
+    const noAt = (j) => JSON.stringify(j, (k, v) => (k === 'at' ? '*' : v));
+    await s.accept(KEYS[0]);
+    const v2 = await thingsView(s); const chN2 = await chooser(s, KEYS[1]), chC2 = await chooser(s, KEYS[2]);
+    const saved2 = await s.save();
+    return allF(
+      // Not asserted (Task G, on reading the issued scenes): before any Accept no mapping names t1 or t2, so R-S39 writes
+      // neither (R-S36) and gives no survivor key; W-PRO8-Δ14 and W-PRO1-Δ22 pin `t2 and t1 will be saved as
+      // ot:Organization.` in that state.
+      eq(v1b.mergeNotes.map((m) => m.text), [`t2 and t1 will be saved as ${CC}.`], 'the note after Accept on Name and Cost Center'),
+      eq([!!chN1b, !!chC1b], [true, true], 'the Relation chooser on Name and Cost Center after their Accept, ot:Organization still undecided'),
+      eq(cli.status, 0, `harness: the CLI act exits 0 (${(cli.stderr || '').slice(0, 200)})`),
+      saved1.error ? `the save with ot:Organization undecided: ${saved1.error}; shown: ${JSON.stringify(refusal1)}` : true,
+      eq((saved1?.json?.things || []).map((t) => t.key), [CC], 'the things of the SDD saved with ot:Organization undecided'),
+      want1 && saved1?.json ? eq(noAt(saved1.json), noAt(want1), 'the SDD saved = the CLI\'s act on the same decisions, every at set apart') : 'harness: no CLI output or no download',
+      eq(v2.mergeNotes.map((m) => m.text), ['t2 and t1 will be saved as ot:Organization.'], 'the note once ot:Organization is accepted (R-S39 rule (1))'),
+      eq([chN2, chC2], [null, null], 'no Relation chooser on Name or Cost Center once they are about ot:Organization\'s referent'),
+      sddEquals(saved2, W('minimal/sdd-merged-new.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  // Task G (G2 (b)), from the same text: the referent of a type mapping accepted in the act is the thing *that mapping*
+  // names (R-S39 *Construction*; R-S43: the entry's report). Reply A (minimal/proposal-things.txt): ot:Organization is
+  // accepted on A. Reply B (minimal/proposal-things-mappings-first.txt, another report for the same batch) names its own
+  // t1 as ot:Organization's referent, but that mapping of B is not the one accepted, so B's t1 is no referent in the act:
+  // a merge of B's t2 with B's t1 keeps B's t2, th:at:Organization/Cost Center, by rule (4). The CLI's act on the same
+  // decisions (a black box) is the reference for the save.
+  await scene('G2 (b) (judge, Task G): a merge in a later reply whose type was accepted on an earlier reply: the note names R-S39\'s survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)', async (s) => {
+    const CC = 'th:at:Organization/Cost Center';
+    const A = sha(rdb(W('minimal/check-report-things.jsonld')));
+    await things8(s); await s.name(BY); await s.accept(KEYS[0]);
+    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); const stB = await s.status();
+    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
+    const bT2 = s.page.locator(`[data-testid="thing"][data-report="${B}"][data-thing="t2"]`).first();
+    const opened = B ? await dialogVia(s, bT2, 'Merge with…', 'Merge t2 with', (d) => d.getByRole('radio', { name: 't1', exact: true }).check(), 'Merge') : null;
+    await s.accept(KEYS[1]); await s.accept(KEYS[2]);
+    const v2 = await thingsView(s); const chN = await chooser(s, KEYS[1]), chC = await chooser(s, KEYS[2]);
+    const saved = await s.save().catch((e) => ({ error: `no download: ${String(e.message || e).slice(0, 160)}` }));
+    // the CLI's act: C-S4 on reply B against minimal/prompt.txt, then C-S6 with both reports
+    const dir = mkdtempSync(join(tmpdir(), 'h-o1-g2b-')); const AT = '2026-10-27T18:00:00Z';
+    const run = (...a) => spawnSync(process.execPath, [join(ROOT, 'src/cli/sdd.mjs'), ...a], { cwd: ROOT, encoding: 'utf8' });
+    run('check', W('minimal/skeleton.jsonld'), W('minimal/prompt.txt'), W('minimal/proposal-things-mappings-first.txt'), '--out', join(dir, 'repB.jsonld'));
+    const Bc = existsSync(join(dir, 'repB.jsonld')) ? sha(readFileSync(join(dir, 'repB.jsonld'))) : null;
+    writeFileSync(join(dir, 'dec.json'), JSON.stringify({ by: BY, decisions: [[KEYS[0], A], [KEYS[1], Bc], [KEYS[2], Bc]].map(([key, report]) => ({ key, decision: 'accept', report, by: BY, at: AT })), merges: [[{ report: Bc, id: 't2' }, { report: Bc, id: 't1' }]] }));
+    const cli = run('accept', W('minimal/skeleton.jsonld'), W('minimal/inventory.jsonld'), join(dir, 'dec.json'), '--checked', W('minimal/check-report-things.jsonld'), W('minimal/proposal-things.txt'), '--checked', join(dir, 'repB.jsonld'), W('minimal/proposal-things-mappings-first.txt'), '--out', join(dir, 'out.jsonld'));
+    const want = existsSync(join(dir, 'out.jsonld')) ? JSON.parse(readFileSync(join(dir, 'out.jsonld'), 'utf8')) : null;
+    const noAt = (j) => JSON.stringify(j, (k, v) => (k === 'at' ? '*' : v));
+    return allF(eq(stB, VALIDATED, 'reply B validated'), B ? true : 'harness: no section for reply B', eq(Bc, B, 'harness: B\'s section is the report C-S4 gives'),
+      opened && opened.opened === 1 ? true : `the Merge t2 with dialog on B's t2: ${JSON.stringify(opened)}`,
+      // Not asserted (as in G2 (a)): before an Accept on B no mapping accepted on B names B's t1 or t2, so R-S39 writes
+      // neither and gives no survivor key.
+      eq(v2.mergeNotes.map((m) => m.text), [`t2 and t1 will be saved as ${CC}.`], 'the note after Accept on Name and Cost Center (B\'s t1 is no referent: ot:Organization was accepted on A)'),
+      eq([!!chN, !!chC], [true, true], 'the Relation chooser on Name and Cost Center after their Accept, about B\'s merged thing'),
+      eq(cli.status, 0, `harness: the CLI act exits 0 (${(cli.stderr || '').slice(0, 200)})`),
+      saved.error ? `the save: ${saved.error}` : true,
+      want && saved.json ? eq(noAt(saved.json), noAt(want), 'the SDD saved = the CLI\'s act on the same decisions, every at set apart') : 'harness: no CLI output or no download',
+      eq(s.requests, [], 'request log'));
+  });
+  // Task G (G2 (c)), from the same text, with rule (1): reply A is full/proposal-things.txt, reply B the same reply with
+  // its JSON written compactly (another report for the same batch). ot:Organization is accepted on A; ot:Person and
+  // at:Organization/Name (about B's t1) on B. So B's t1 is a thing of the act but no referent (the referent of the
+  // ot:Organization mapping accepted is A's t1), and B's t2 is ot:Person's referent: a merge of B's t1 with B's t2 keeps
+  // B's t2 by rule (1), as ot:Person. Name's about is then ot:Person, not its owning type's referent (ot:Organization),
+  // so its Relation chooser is offered (CV-O2, R-S42). The CLI's act on the same decisions (a black box) writes exactly
+  // that (judge-g/g2c); it is the reference for the save. V-O session 22 of m4-v1.0-vo drew a case of this kind.
+  await scene('G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39\'s survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)', async (s) => {
+    const ORG = 'ot:Organization', PER = 'ot:Person', NAME = 'at:Organization/Name';
+    const A = sha(rdb(W('full/check-report-things.jsonld')));
+    const text = rd(W('full/proposal-things.txt')); const i0 = text.indexOf('{'), i1 = text.lastIndexOf('}');
+    const textB = text.slice(0, i0) + JSON.stringify(JSON.parse(text.slice(i0, i1 + 1))) + text.slice(i1 + 1);
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
+    await s.paste(text); const stA = await s.status();
+    await s.name(BY); await s.accept(ORG);
+    await s.paste(textB); const stB = await s.status();
+    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
+    await s.accept(PER); await s.accept(NAME);
+    const bT1 = s.page.locator(`[data-testid="thing"][data-report="${B}"][data-thing="t1"]`).first();
+    const opened = B ? await dialogVia(s, bT1, 'Merge with…', 'Merge t1 with', (d) => d.getByRole('radio', { name: 't2', exact: true }).check(), 'Merge') : null;
+    const v = await thingsView(s); const chName = await chooser(s, NAME);
+    const saved = await s.save().catch((e) => ({ error: `no download: ${String(e.message || e).slice(0, 160)}` }));
+    const refusal = saved.error ? await s.page.evaluate(() => [...document.querySelectorAll('[data-testid="save-refusal"], [data-testid="problem-row"]')].map((e) => e.textContent.trim()).slice(0, 3)) : null;
+    // the CLI's act: C-S4 on reply B against full/prompt.txt, then C-S6 with both reports
+    const dir = mkdtempSync(join(tmpdir(), 'h-o1-g2c-')); const AT = '2026-10-27T18:00:00Z';
+    const run = (...a) => spawnSync(process.execPath, [join(ROOT, 'src/cli/sdd.mjs'), ...a], { cwd: ROOT, encoding: 'utf8' });
+    writeFileSync(join(dir, 'b.txt'), textB);
+    run('check', W('full/skeleton.jsonld'), W('full/prompt.txt'), join(dir, 'b.txt'), '--out', join(dir, 'repB.jsonld'));
+    const Bc = existsSync(join(dir, 'repB.jsonld')) ? sha(readFileSync(join(dir, 'repB.jsonld'))) : null;
+    writeFileSync(join(dir, 'dec.json'), JSON.stringify({ by: BY, decisions: [[ORG, A], [PER, Bc], [NAME, Bc]].map(([key, report]) => ({ key, decision: 'accept', report, by: BY, at: AT })), merges: [[{ report: Bc, id: 't1' }, { report: Bc, id: 't2' }]] }));
+    const cli = run('accept', W('full/skeleton.jsonld'), W('full/inventory.jsonld'), join(dir, 'dec.json'), '--checked', W('full/check-report-things.jsonld'), W('full/proposal-things.txt'), '--checked', join(dir, 'repB.jsonld'), join(dir, 'b.txt'), '--out', join(dir, 'out.jsonld'));
+    const want = existsSync(join(dir, 'out.jsonld')) ? JSON.parse(readFileSync(join(dir, 'out.jsonld'), 'utf8')) : null;
+    const noAt = (j) => JSON.stringify(j, (k, x) => (k === 'at' ? '*' : x));
+    return allF(eq(stA, VALIDATED, 'reply A validated'), eq(stB, VALIDATED, 'reply B validated'), B ? true : 'harness: no section for reply B', eq(Bc, B, 'harness: B\'s section is the report C-S4 gives'),
+      opened && opened.opened === 1 ? true : `the Merge t1 with dialog on B's t1: ${JSON.stringify(opened)}`,
+      eq(v.mergeNotes.map((m) => m.text), [`t1 and t2 will be saved as ${PER}.`], 'the note (B\'s t2 is ot:Person\'s referent; B\'s t1 is none: ot:Organization was accepted on A)'),
+      eq(!!chName, true, 'the Relation chooser on Name, about ot:Person, not its owning type\'s referent'),
+      eq(cli.status, 0, `harness: the CLI act exits 0 (${(cli.stderr || '').slice(0, 200)})`),
+      saved.error ? `the save: ${saved.error}; shown: ${JSON.stringify(refusal)}` : true,
+      eq((want?.things || []).map((t) => t.key), [ORG, PER], 'harness: the CLI\'s things'),
+      want && saved.json ? eq(noAt(saved.json), noAt(want), 'the SDD saved = the CLI\'s act on the same decisions, every at set apart') : 'harness: no CLI output or no download',
+      eq(s.requests, [], 'request log'));
+  });
   await scene('W-PRO8-Δ3: Split… (v1.0, SDD W-CS4-Δ38, W-CS6-Δ31)', async (s) => {
     const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
     await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
     await s.paste(rd(W('full/proposal-things.txt'))); const st = await s.status();
     const t9 = await thingState(s, 't9'), t11 = await thingState(s, 't11');
-    await s.thingButton('t11', 'Split…');
+    // Task G (W-PRO8-Δ3 as restated 2026-12-14 on Q-D3 A): Aaron Damiano is typed before Split…
+    await s.name(BY); await s.thingButton('t11', 'Split…');
     const dlg = s.page.getByRole('dialog', { name: 'Split t11', exact: true }); const nd = await dlg.count();
     const d = dlg.first(); const tid = nd ? await d.getAttribute('data-testid') : null;
     const boxes = nd ? await d.locator('input[type="checkbox"]').count() : 0;
@@ -1223,38 +1345,7 @@ async function scenes() {
       await splitBtn.click(); await s.settle();
     }
     const v = await thingsView(s);
-    await s.name(BY); await s.confirmAssessed('t9'); await s.bulkAccept(52);
-    const saved = await s.save();
-    return all(eq(st, VALIDATED, 'status'), shows(t9, 'Confirm assessed') ? true : `t9 has no Confirm assessed: ${JSON.stringify([t9.buttons, t9.gated])}`,
-      [PD, PC].every((k) => t11.items.includes(k)) ? true : `t11 does not hold Purchase Date and Purchase Cost: ${JSON.stringify(t11.items)}`,
-      eq(nd, 1, 'one dialog named "Split t11"'), eq(tid, 'dialog-split', 'its data-testid'), eq([boxes, ...named], [2, 1, 1], 'checkboxes (both attributes, by key)'),
-      eq([disNone, disBoth, disOne], [true, true, false], 'Split disabled with none and with both checked, enabled with one'),
-      eq(v.splits.map((x) => ({ from: x.from, text: x.text, items: x.items })), [{ from: 't11', text: 'Split from t11', items: [PD] }], 'the split block'),
-      sddEquals(saved, W('full/sdd-split.jsonld'), s), eq(s.requests, [], 'request log'));
-  });
-  // Task F: W-PRO8-Δ3 as issued makes its Split… before typing a name, which Q-D3 A (CV-O2, 2026-12-14) disables;
-  // the issued scene above is run as written and fails. This variant, not the issued text, types the name right after the
-  // paste so the rest of the scene is judged; it is reported apart, and its pass does not stand for the issued scene.
-  await scene('W-PRO8-Δ3 (variant, not the issued text: Your name typed before Split…, as Q-D3 A requires)', async (s) => {
-    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
-    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
-    await s.paste(rd(W('full/proposal-things.txt'))); await s.name(BY); const st = await s.status();
-    const t9 = await thingState(s, 't9'), t11 = await thingState(s, 't11');
-    await s.thingButton('t11', 'Split…');
-    const dlg = s.page.getByRole('dialog', { name: 'Split t11', exact: true }); const nd = await dlg.count();
-    const d = dlg.first(); const tid = nd ? await d.getAttribute('data-testid') : null;
-    const boxes = nd ? await d.locator('input[type="checkbox"]').count() : 0;
-    const named = nd ? [await d.getByRole('checkbox', { name: PD, exact: true }).count(), await d.getByRole('checkbox', { name: PC, exact: true }).count()] : [0, 0];
-    const splitBtn = d.getByRole('button', { name: 'Split', exact: true });
-    const disNone = nd ? await splitBtn.isDisabled() : null;
-    let disBoth = null, disOne = null;
-    if (nd) {
-      await d.getByRole('checkbox', { name: PD, exact: true }).check(); await d.getByRole('checkbox', { name: PC, exact: true }).check(); disBoth = await splitBtn.isDisabled();
-      await d.getByRole('checkbox', { name: PC, exact: true }).uncheck(); disOne = await splitBtn.isDisabled();
-      await splitBtn.click(); await s.settle();
-    }
-    const v = await thingsView(s);
-    await s.name(BY); await s.confirmAssessed('t9'); await s.bulkAccept(52);
+    await s.confirmAssessed('t9'); await s.bulkAccept(52);
     const saved = await s.save();
     return all(eq(st, VALIDATED, 'status'), shows(t9, 'Confirm assessed') ? true : `t9 has no Confirm assessed: ${JSON.stringify([t9.buttons, t9.gated])}`,
       [PD, PC].every((k) => t11.items.includes(k)) ? true : `t11 does not hold Purchase Date and Purchase Cost: ${JSON.stringify(t11.items)}`,
@@ -1801,11 +1892,13 @@ async function scenes() {
   await scene('W-PRO8-Δ16: a later reply names a known thing merged into an earlier reply\'s thing: the known block by its key with the note and Go to the merge; no duplicate t1; the merge and the confirmation on the authoritative block (CV-O2, CV-O3; SDD W-CS6-Δ104; J-M6-6 option C)', async (s) => {
     const A = repSha('minimal/check-report-org-new-cc-ice-a.jsonld'), B = repSha('minimal/check-report-org-new-cc-ice-b.jsonld'), hA = A.slice(0, 8);
     await s.openPrevious(W('minimal/sdd-thing-ice.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
-    const changed = await s.shows('Changed (1)'); const wr = await timed(() => s.reconsider(KEYS[0]));
+    // Task G (W-PRO8-Δ16 as restated 2026-12-14 on Q-D3 A): Aaron Damiano is typed before Reconsider, and the export's
+    // acts are each with Aaron Damiano, the Reconsider included (it was the empty name as issued)
+    const changed = await s.shows('Changed (1)'); await s.name(BY); const wr = await timed(() => s.reconsider(KEYS[0]));
     await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
     await s.paste(rd(W('minimal/proposal-org-new-cc-ice-a.txt'))); const stA = await s.status(); const secsA = await replySections(s);
     const kA = await blockView(s, A, CCT), tA = await blockView(s, A, 't1');
-    await s.name(BY); const wc = await timed(() => s.confirmAssessed(CCT));
+    const wc = await timed(() => s.confirmAssessed(CCT));
     await s.page.waitForTimeout(1100);
     const wm = await timed(() => dialogVia(s, s.thing('t1'), 'Merge with…', 'Merge t1 with', (d) => d.getByRole('radio', { name: CCT, exact: true }).check(), 'Merge'));
     const tM = await blockView(s, A, 't1'), kM = await blockView(s, A, CCT);
@@ -1837,7 +1930,7 @@ async function scenes() {
     return allF(eq([place.focused, place.inView], [true, true], `Go to the merge: A's merge note focused and in view (${place.active})`),
       eq(ccDec, `Accepted by ${BY}`, 'Cost Center after Accept'), secs2.find((x) => x.report === B)?.items.includes(KEYS[2]) ? true : 'Cost Center is not in B\'s section after Accept',
       acts ? true : 'the export has no acts', eq(X.length, 5, `the acts: Reconsider, Confirm assessed, Merge, the two Accepts: ${JSON.stringify(acts).slice(0, 800)}`),
-      actIs(X[0], /^reconsider$/i, [KEYS[0]], '', wr, 'act 1 (Reconsider)'), actIs(X[1], /^confirm/i, [CCT], BY, wc, 'act 2 (Confirm assessed, by key)'),
+      actIs(X[0], /^reconsider$/i, [KEYS[0]], BY, wr, 'act 1 (Reconsider, by the name typed before it)'), actIs(X[1], /^confirm/i, [CCT], BY, wc, 'act 2 (Confirm assessed, by key)'),
       actIs(X[2], /^merge$/i, [A, 't1', CCT], BY, wm, 'act 3 (Merge: A\'s report and t1, and the key)'), actIs(X[3], /^decide$/, [KEYS[0], A], BY, wOrg, 'act 4 (Accept ot:Organization on A)'),
       actIs(X[4], /^decide$/, [KEYS[2], B], BY, wCC, 'act 5 (Accept Cost Center on B)'),
       sddEquals(saved, W('minimal/sdd-org-merged-known.jsonld'), s), acceptedAt(saved, [[`m:${KEYS[0]}`, BY, wOrg], [`m:${KEYS[2]}`, BY, wCC], ['t:ot:Organization', BY, wCC]]), eq(s.requests, [], 'request log'));
@@ -1980,36 +2073,14 @@ async function scenes() {
     const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
     await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
     await s.paste(rd(W('full/proposal-things.txt'))); const st = await s.status();
+    // Task G (W-PRO8-Δ15 as restated 2026-12-14 on Q-D3 A): Aaron Damiano is typed before Split…
+    await s.name(BY);
     const pick = (d) => d.getByRole('checkbox', { name: PD, exact: true }).check();
     const dc = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Cancel'); const v1 = await thingsView(s);
     const de = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Escape'); const v2 = await thingsView(s);
     await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Split'); const v3 = await thingsView(s);
     const keys = await s.itemKeys(); const before = {}; for (const k of keys) before[k] = await s.decision(k);
-    await s.name(BY); await s.rejectThing('t11');
-    const after = {}; for (const k of keys) after[k] = await s.decision(k);
-    const changed = keys.filter((k) => before[k] !== after[k]);
-    await s.page.locator('[data-testid="thing"][data-split-from="t11"]').first().getByRole('button', { name: 'Reject thing', exact: true }).click(); await s.settle();
-    const pd2 = await s.decision(PD);
-    await s.clear(PC); await s.clear(PD); await s.confirmAssessed('t9'); await s.bulkAccept(52);
-    const saved = await s.save();
-    return all(eq(st, VALIDATED, 'status'), eq([dc.opened, dc.after, de.opened, de.after], [1, 0, 1, 0], 'the dialog opened, then closed by Cancel and by Escape'),
-      eq([v1.splits, v2.splits], [[], []], 'split blocks after Cancel and Escape'), eq(v3.splits.map((x) => [x.from, x.text, x.items]), [['t11', 'Split from t11', [PD]]], 'the split block'),
-      eq(changed, [PC], 'the items changed by Reject thing on t11: Purchase Cost only (t11 is no type\'s referent)'), eq([after[PC], after[PD]], [`Rejected by ${BY}`, ''], 'Purchase Cost rejected, Purchase Date (moved) undecided'),
-      eq(pd2, `Rejected by ${BY}`, 'Purchase Date after Reject thing on the split block'), sddEquals(saved, W('full/sdd-split.jsonld'), s), eq(s.requests, [], 'request log'));
-  });
-  // Task F: W-PRO8-Δ15 as issued makes its Split… before typing a name, which Q-D3 A (CV-O2, 2026-12-14) disables;
-  // the issued scene above is run as written and fails. This variant, not the issued text, types the name right after the
-  // paste so the rest of the scene is judged; it is reported apart, and its pass does not stand for the issued scene.
-  await scene('W-PRO8-Δ15 (variant, not the issued text: Your name typed before Split…, as Q-D3 A requires)', async (s) => {
-    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
-    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
-    await s.paste(rd(W('full/proposal-things.txt'))); await s.name(BY); const st = await s.status();
-    const pick = (d) => d.getByRole('checkbox', { name: PD, exact: true }).check();
-    const dc = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Cancel'); const v1 = await thingsView(s);
-    const de = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Escape'); const v2 = await thingsView(s);
-    await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Split'); const v3 = await thingsView(s);
-    const keys = await s.itemKeys(); const before = {}; for (const k of keys) before[k] = await s.decision(k);
-    await s.name(BY); await s.rejectThing('t11');
+    await s.rejectThing('t11');
     const after = {}; for (const k of keys) after[k] = await s.decision(k);
     const changed = keys.filter((k) => before[k] !== after[k]);
     await s.page.locator('[data-testid="thing"][data-split-from="t11"]').first().getByRole('button', { name: 'Reject thing', exact: true }).click(); await s.settle();

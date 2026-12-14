@@ -1,0 +1,38 @@
+{
+ "by": "Aaron Damiano",
+ "decisions": [
+  {
+   "key": "ot:Organization",
+   "decision": "accept",
+   "report": "1328d80e84dfe35304d526fcd5d0e03e827995cdfb057bead0d7c41675e6eb74",
+   "by": "Aaron Damiano",
+   "at": "2026-10-27T18:00:00Z"
+  },
+  {
+   "key": "ot:Person",
+   "decision": "accept",
+   "report": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba",
+   "by": "Aaron Damiano",
+   "at": "2026-10-27T18:00:00Z"
+  },
+  {
+   "key": "at:Organization/Name",
+   "decision": "accept",
+   "report": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba",
+   "by": "Aaron Damiano",
+   "at": "2026-10-27T18:00:00Z"
+  }
+ ],
+ "merges": [
+  [
+   {
+    "report": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba",
+    "id": "t1"
+   },
+   {
+    "report": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba",
+    "id": "t2"
+   }
+  ]
+ ]
+}
