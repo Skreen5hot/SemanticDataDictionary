@@ -341,7 +341,8 @@ the registrar's review. Branch `p8-m7spec`, from `prop-008` at `b6cd6c4`. The au
     - `nullEquivalents gives {k} a value that is not an array of strings`.
 
     The first faulty member is named, in key order.
-  - R-S39's key: the specific clause decides, and the pair's earlier key applies only when both references resolve.
+  - R-S39's key: the unresolved-reference clause decides, then F3's, and the pair's earlier key applies only when both
+    references resolve (as corrected in §9.7).
   - `notRecorded` is kept; a valid workflow that reaches it is a defect (CV-O3).
   - C-S5 stays faithful to its CheckReport. Richer diagnostics about proposed classes are SDD OS-14, a follow-up.
 
@@ -437,3 +438,30 @@ The eight files did not exist when these tools ran; they were issued afterwards,
    t1's block and has no effect in the SDD (R-S38). The page may want to say so.
 5. **The value check of `nullEquivalents`** (an array of strings) is new in the text. The builder should confirm what
    the CLI does today.
+
+### 9.7 Correction: R-S39's key order (2026-12-14)
+
+*By the spec author's delegate (Claude, an agent), at the orchestrator's direction for the registrar; branch
+`p8-m7spec2`, from `prop-008` at `8c1261c`.* The R-S39 sentence in 9.1 put F3 (a reference to a rejected type's
+referent) ahead of an unresolved reference. That was my reading (9.6, point 1), and it disagrees with the ruling's
+words: "For a refused merge containing an unresolved reference, the specific unresolved-reference clause determines
+the error key; the pair's earlier-key rule applies when both references resolve." It also disagreed with the issued
+scene W-PRO8-Δ14, which expects the key `—` (null) for a pair of an unresolved `{report, id}` and the rejected type's
+referent; the builder's first cut followed my text and broke that scene.
+
+- **R-S39, restated.** A reference is unresolved when it names no thing of the act and is not one of F3's references.
+  The key is: (1) an unresolved reference's (its `key`, or `null` for `{report, id}`), whatever the other reference
+  is; (2) else F3's, the rejected type's key; (3) else, both resolving, the pair's earlier key. A split names one
+  thing: an unresolved reference first, else F3's. F3's fixed message is used only when F3 decides the key; F3's
+  own sentence now says so.
+- **W-CS6-Δ103 (f)–(j).** (f), (g): W-CS6-Δ98 (b)'s act with the merge `[{report R, t9}, {report R, t1}]`, either
+  order → `key` `null`. (h), (i): the same act with `[{key th:at:Organization/Cost Center}, {key ot:Organization}]`,
+  either order → `key` `th:at:Organization/Cost Center`. (j) the control: W-CS6-Δ98 (b), t2 resolving →
+  `ot:Organization` with F3's message. Issued inputs only; no new file.
+- **Checked against the corrected rule.** W-PRO8-Δ14 agrees (key `null`), and its text now says why. W-PRO1-Δ21 (b)
+  (both references unresolved, key `null`), W-CS6-Δ87 and its (b) and (c), W-CS6-Δ93's control and W-CS6-Δ98 (b)
+  (F3 with the other reference resolving), W-CS6-Δ97 (b) (unresolved with a resolved one) and W-CS6-Δ44 (both
+  resolving) are unchanged. The status line, V-S9 and §11 item 10 are reworded to the order.
+- **Still open.** A pair whose two references are both unresolved and both `{key}`: the text does not say which
+  one's key is given (9.6, point 1).
+
