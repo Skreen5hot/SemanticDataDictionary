@@ -40,7 +40,8 @@ const sameKeys = (o, fields) => Object.keys(o).length === fields.length && field
  * S-O3 (v1.0: with R-S39's members; R-S43's attributions): parse and shape-check the decisions input. Not JSON or wrong
  * shape is E-USAGE (bad arguments, R-S23), before any other refusal of C-S6. R-S43 (2026-12-13): a decisions entry may
  * carry `report`, and `by` and `at` together; a merge may be `{pair, by, at}`; a split may carry `by` and `at`. The
- * detail names the first fault, looking at `decisions`, then `merges`, then `splits`, then `confirmations` (R-S39).
+ * detail names the first fault, looking at `decisions`, then `merges`, then `splits`, then `confirmations` (R-S39), then
+ * `relations`, then *(2026-12-14)* `nullEquivalents` (R-S15: not an object here; its members in nullEquivalentsFault).
  * `reportShas` (a Set of the sha256s of the supplied check reports) lets an entry's `report` be checked; when it is
  * omitted only its form is. Merges are returned as `{pair, by, at}` (`by` and `at` null when the entry gave none).
  */
@@ -102,17 +103,35 @@ export function readDecisions(bytes, reportShas = null) {
   const confirmations = d.confirmations === undefined ? [] : d.confirmations;
   const cfault = confirmationsFault(confirmations);
   if (cfault !== null) throw usage(cfault);
-  const ne = d.nullEquivalents === undefined ? {} : d.nullEquivalents;
-  if (!isObj(ne)) throw usage('decisions: "nullEquivalents" must be an object');
-  for (const [k, v] of Object.entries(ne)) {
-    if (!Array.isArray(v) || !v.every(isStr)) throw usage(`decisions: nullEquivalents for ${k} must be an array of strings`);
-  }
   const relations = d.relations === undefined ? {} : d.relations;
   if (!isObj(relations) || !Object.values(relations).every(isStr)) throw usage('decisions: "relations" must be an object from attribute keys to CURIEs');
+  // R-S15 (2026-12-14): `nullEquivalents` is looked at last (R-S43); its members are judged by nullEquivalentsFault once
+  // the skeleton says which keys are attributes.
+  const ne = d.nullEquivalents === undefined ? {} : d.nullEquivalents;
+  if (!isObj(ne)) throw usage('nullEquivalents must be an object');
   return {
     by: d.by, decisions: d.decisions, nullEquivalents: ne, relations, confirmations, merges: mergesRead,
     splits: splits.map((sp) => ({ thing: sp.thing, attributes: sp.attributes, by: has(sp, 'by') ? sp.by : null, at: has(sp, 'at') ? sp.at : null })),
   };
+}
+
+/**
+ * R-S15 (2026-12-14, on the registrar's rulings): the E-USAGE detail for a malformed member of `nullEquivalents`, or
+ * null. Members are judged in key order (JavaScript string order of their names, whatever their order in the object);
+ * for the first faulty one, its name first (not the key of an attribute decided "accept" in these decisions: a type, an
+ * attribute decided "reject" or not decided, or a key that is no slot), then its value (an array of strings).
+ * `kindOf` maps a slot key to its kind.
+ */
+export function nullEquivalentsFault(dec, kindOf) {
+  const decided = new Map(dec.decisions.map((x) => [x.key, x.decision]));
+  for (const k of Object.keys(dec.nullEquivalents).sort(cmp)) {
+    if (decided.get(k) !== 'accept' || kindOf.get(k) !== 'attribute') {
+      return `nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`;
+    }
+    const v = dec.nullEquivalents[k];
+    if (!Array.isArray(v) || !v.every(isStr)) return `nullEquivalents gives ${k} a value that is not an array of strings`;
+  }
+  return null;
 }
 
 function readReport(bytes, i) {
@@ -276,6 +295,10 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   // 1. Each input is readable, of its kind, and in its kind's bundled context (R-S16, R-S23).
   const skeleton = readJsonLd(skeletonBytes, 'skeleton');
   if (skeleton['@type'] !== 'Skeleton' || !Array.isArray(skeleton.slots)) throw usage('skeleton is not a Skeleton');
+  // R-S15, R-S18 (2026-12-14): a malformed `nullEquivalents` is a malformed decision, refused before every binding and
+  // coverage refusal; its members are judged against the skeleton's slots.
+  const neFault = nullEquivalentsFault(dec, new Map(skeleton.slots.filter(isObj).map((s) => [s.key, s.kind])));
+  if (neFault !== null) throw usage(neFault);
   const skeletonFormat = formatOf(skeleton, 'skeleton');
   const inventory = readJsonLd(inventoryBytes, 'inventory');
   if (inventory['@type'] !== 'Inventory' || !Array.isArray(inventory.objectTypes) || !Array.isArray(inventory.attributes) ||
@@ -339,8 +362,9 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   const slotByKey = new Map(slots.map((s) => [s.key, s]));
   const typeKeys = new Set(slots.filter((s) => s.kind === 'type').map((s) => s.key));
 
-  // The reply each validated report checked, re-read from its paste; covering report per key = highest round (the first
-  // such pair in argument order on a tie).
+  // The reply each validated report checked, re-read from its paste; covering report per key = highest round; R-S18
+  // (2026-12-14, the registrar's ruling on the tie, option A): of a tie, the one supplied first (--checked order), unless
+  // the entry names its own `report` (R-S43).
   const cover = new Map(); // key -> {mapping, report, reportSha, reply, provenance}
   const coverOf = new Map(); // report sha256 -> Map key -> the same (R-S43: an entry's own report)
   const replies = new Map(); // report sha256 -> {thingById, referentOf: Map type key -> referent id}
@@ -381,7 +405,7 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
   });
 
   // 4. Decisions: each decided key covered (R-S18) by its entry's own report, if it names one (R-S43), else by the
-  // covering report with the highest round; null-equivalents only on attributes accepted in this act (R-S15).
+  // covering report with the highest round (R-S18, 2026-12-14: of a tie, the first supplied).
   // R-S18 (J-M6-3, 2026-12-13): "within a code, the first failing key in key order is named", so the entries are judged
   // in key order, not in the order the decisions list them.
   const chosen = new Map(); // decided key -> its cover
@@ -396,11 +420,6 @@ export function acceptMappings({ skeletonBytes, inventoryBytes, decisionsBytes, 
     chosen.set(d.key, c);
   }
   const decided = new Map(dec.decisions.map((d) => [d.key, d.decision]));
-  for (const k of Object.keys(dec.nullEquivalents)) {
-    if (decided.get(k) !== 'accept' || slotByKey.get(k).kind !== 'attribute') {
-      throw usage(`nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`);
-    }
-  }
 
   // R-S18 (v1.0): under --known that is not --previous, every known thing a mapping accepted in this act names (as its
   // `about`, or as a type's own referent) must be in --previous's things with --known's class and label. *(2026-12-13.)*

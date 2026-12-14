@@ -31,6 +31,7 @@ import {
   thingsHeading, KNOWN_THING_TEXT, aboutRecordHeading, notSaidHeading, ICE_NOTE_TEXT, mergeTitle, MERGE_NOTE_TEXT, splitTitle,
   splitFromText, NO_RELATION_TEXT, relationGroupHeadings, RELATION_CLEARED_TEXT, CONFIRMATION_TEXT, REFUSAL_HINT_TEXT,
   RELATION_NOT_CARRIED_TEXT, RELATION_NOTE_TEXT, THING_UNSAVED_TEXT,
+  NAME_REQUIRED_TEXT, MERGED_INTO_TEXT, MERGED_FROM_TEXT, SAVE_REFUSED_UNNAMED_TEXT,
 } from './session.mjs';
 import { createProjectView } from './project-view.mjs';
 
@@ -43,7 +44,7 @@ let startDialog = false; // CV-O3 (2026-12-13, OO-8): the confirmation of Start 
 let returnFocus = null; // CV-O2 (2026-12-13, OO-7): {token, label} of the button a dialog left with Cancel or Escape returns to
 let withdrawalNote = false; // CV-O3 (v0.10): the last single-file save rejected a carried acceptance
 // CV-O3 (rc.3 UX review): the last save was refused; shown beside Save SDD, with its reason, until the state changes.
-let saveRefusal = null; // {session, at: refusalStamp(), place, key, thing, merge, code, message, text}
+let saveRefusal = null; // {session, at: refusalStamp(), place, key, thing, merge, code, message, text, unnamed}
 // CV-O3: the notice holds while nothing has changed since the save: no act, save, checked reply or opened file.
 const refusalStamp = () => ({ acts: S.acts.length, pastes: S.pastes.length, schema: S.schemaBytes, previous: S.previousBytes, outcome: S.outcome });
 const sameStamp = (a, b) => a.acts === b.acts && a.pastes === b.pastes && a.schema === b.schema && a.previous === b.previous && a.outcome === b.outcome;
@@ -227,7 +228,7 @@ const neTyped = new Map();
  * word `undecided` on an undecided item, so a border color is never the only sign; the single-file page keeps the
  * v1.1 rendering. `readOnly`: no acts (an opened SDD's review, prop-006 §2).
  */
-function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false } = {}) {
+function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false, nameFor = null } = {}) {
   const m = it.mapping || (it.decision && it.decision.carried ? it.decision.record : null);
   const d = it.decision ? it.decision.decision : null;
   const by = q(it.decision?.by ?? '—');
@@ -238,8 +239,8 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false 
       : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
         : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
   const acts = readOnly ? [] : [
-    it.canDecide ? h('button', { type: 'button', class: 'accept', onclick: () => act(it.key, 'accept') }, 'Accept') : null,
-    it.canDecide ? h('button', { type: 'button', class: 'reject', onclick: () => act(it.key, 'reject') }, 'Reject') : null,
+    it.canDecide ? h('button', { type: 'button', class: 'accept', ...needsName(nameFor), onclick: () => act(it.key, 'accept') }, 'Accept') : null,
+    it.canDecide ? h('button', { type: 'button', class: 'reject', ...needsName(nameFor), onclick: () => act(it.key, 'reject') }, 'Reject') : null,
     it.canReconsider ? h('button', { type: 'button', onclick: () => itemAct('reconsider', it.key) }, 'Reconsider') : null,
     it.canKeep ? h('button', { type: 'button', onclick: () => itemAct('keepCarried', it.key) }, 'Keep as carried') : null,
     it.canClear ? h('button', { type: 'button', onclick: () => itemAct('clearDecision', it.key) }, 'Clear decision') : null,
@@ -301,6 +302,24 @@ function relationEl(op, it, readOnly) {
   return [h('label', { class: 'relation' }, 'Relation ', select), cleared, note];
 }
 
+/**
+ * CV-O2, RV-O1 (2026-12-14, the registrar's ruling on Q-D3, option A): while Your name is empty, Accept, Reject, Accept
+ * all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the `name-required` text
+ * of its place (`nameFor`, that element's id). Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents
+ * never are.
+ */
+const nameMissing = () => S.acceptorName.trim().length === 0;
+const needsName = (nameFor) => (nameMissing() ? { disabled: true, 'aria-describedby': nameFor ?? 'name-required' } : {});
+const nameRequiredEl = (id) => (nameMissing() ? h('p', { 'data-testid': 'name-required', id, class: 'note name-required' }, NAME_REQUIRED_TEXT) : null);
+
+/**
+ * CV-O2 (2026-12-14, J-M6-6): Go to the merge, from a block that shows a merge made in another section: brings the
+ * authoritative merge note into view and focuses it.
+ */
+function goToMergeEl(tokens) {
+  return h('a', { href: '#', 'data-testid': 'go-to-merge', onclick: (e) => { e.preventDefault(); goTo({ place: 'merge', merge: mergeId(tokens[0], tokens[1]) }); } }, 'Go to the merge');
+}
+
 /** RV-O1 (v1.0): `{class} ({label})`, each quoted. */
 const classEl = (op, c) => [q(c), ' (', q(op.terms.label(c) ?? '—'), ')'];
 
@@ -312,9 +331,11 @@ function thingEl(op, b, opts) {
   const readOnly = opts.readOnly;
   const quoted = (tag, testid, v) => h(tag, { 'data-testid': testid, 'data-quoted': true, class: 'q' }, v);
   const T = MERGE_NOTE_TEXT;
+  const passive = Boolean(b.passive);
   return h('div', {
     'data-testid': 'thing', 'data-thing': b.split ? null : b.name, 'data-report': b.reportSha, 'data-known': b.known ? true : null,
-    'data-split-from': b.split ? b.split.from : null, 'data-token': b.token, tabindex: '-1', class: b.split ? 'thing split' : 'thing',
+    'data-split-from': b.split ? b.split.from : null, 'data-token': b.token, 'data-merged-into': b.mergedInto ? b.mergedInto.id : null,
+    tabindex: '-1', class: b.split ? 'thing split' : 'thing',
   },
   h('div', { class: 'thing-head' },
     b.split ? h('span', { 'data-testid': 'split-from' }, 'Split from ', q(b.split.from)) : quoted('span', 'thing-id', b.name),
@@ -327,6 +348,11 @@ function thingEl(op, b, opts) {
     h('div', { class: 'field', 'data-testid': 'thing-evidence' }, sep(b.evidence.map((e) => q(e)), ' ')),
     h('p', { 'data-testid': 'thing-rationale', 'data-quoted': true, class: 'q rationale' }, b.rationale)) : null,
   b.unsaved ? h('p', { 'data-testid': 'thing-unsaved', class: 'note' }, THING_UNSAVED_TEXT) : null,
+  // CV-O2 (2026-12-14, J-M6-6): a merge made in another section, said here, with a link to its note.
+  b.mergedInto ? h('p', { 'data-testid': 'merged-into-note', class: 'note' }, MERGED_INTO_TEXT[0], q(b.mergedInto.thing), MERGED_INTO_TEXT[1], q(b.mergedInto.id),
+    MERGED_INTO_TEXT[2], q(b.mergedInto.h), MERGED_INTO_TEXT[3], readOnly ? null : [' ', goToMergeEl(b.mergedInto.tokens)]) : null,
+  (b.mergedFrom || []).map((m) => h('p', { 'data-testid': 'merged-from-note', class: 'note' }, MERGED_FROM_TEXT[0], q(m.id), MERGED_FROM_TEXT[1], q(m.h),
+    MERGED_FROM_TEXT[2], q(m.thing), MERGED_FROM_TEXT[3], q(m.h), MERGED_FROM_TEXT[4], readOnly ? null : [' ', goToMergeEl(m.tokens)])),
   b.rows.map(problemRow),
   b.ice ? h('p', { 'data-testid': 'thing-ice-note', class: 'note' }, ICE_NOTE_TEXT) : null,
   b.confirmation ? h('p', { 'data-testid': 'confirmation', class: 'note confirmation' }, CONFIRMATION_TEXT[0], q(b.confirmation.by), CONFIRMATION_TEXT[1],
@@ -334,11 +360,11 @@ function thingEl(op, b, opts) {
   b.mergeNotes.map((m) => h('div', { 'data-testid': 'merge-note', 'data-merge': mergeId(m.tokens[0], m.tokens[1]), tabindex: '-1', class: 'note' }, T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3],
     readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearMerge', m.tokens[0], m.tokens[1]) }, 'Clear decision')],
     (m.rows || []).map(problemRow))),
-  readOnly ? null : h('div', { class: 'acts' },
-    b.ice && !b.confirmation ? h('button', { type: 'button', onclick: () => thingAct('confirmThing', b.confirmToken) }, 'Confirm assessed') : null,
-    h('button', { type: 'button', class: 'reject', onclick: () => thingAct('rejectThing', b.token) }, 'Reject thing'),
-    !b.split ? h('button', { type: 'button', onclick: () => { thingDialog = { kind: 'merge', block: b }; render(); } }, 'Merge with…') : null,
-    b.canSplit ? h('button', { type: 'button', onclick: () => { thingDialog = { kind: 'split', block: b }; render(); } }, 'Split…') : null),
+  readOnly || passive ? null : h('div', { class: 'acts' },
+    b.ice && !b.confirmation ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => thingAct('confirmThing', b.confirmToken) }, 'Confirm assessed') : null,
+    h('button', { type: 'button', class: 'reject', ...needsName(opts.nameFor), onclick: () => thingAct('rejectThing', b.token) }, 'Reject thing'),
+    !b.split ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { thingDialog = { kind: 'merge', block: b }; render(); } }, 'Merge with…') : null,
+    b.canSplit ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { thingDialog = { kind: 'split', block: b }; render(); } }, 'Split…') : null),
   h('div', { class: 'thing-items' }, b.items.map((it) => itemEl(op, it, opts))));
 }
 
@@ -351,20 +377,22 @@ function reviewEl(op, o, opts) {
   if (typeof op.review !== 'function') return op.items().map((it) => itemEl(op, it, opts));
   const rv = op.review(o);
   return [
-    rv.groups.map((g) => h('section', { 'data-testid': 'reply', class: 'reply-group', 'data-report': g.reportSha },
+    rv.groups.map((g) => { const go = { ...opts, nameFor: `name-required-${g.reportId}` }; return h('section', { 'data-testid': 'reply', class: 'reply-group', 'data-report': g.reportSha },
       // CV-O2 (2026-12-13, OO-4): each validated reply in its own section, in the order checked.
       h('h3', { 'data-testid': 'reply-heading', class: 'reply-heading' }, replyHeading(g.reportSha, g.batch, g.round, (x) => q(x))),
+      // CV-O2 (2026-12-14, Q-D3): directly after the heading, while Your name is empty.
+      opts.readOnly ? null : nameRequiredEl(go.nameFor),
       g.keptForActs ? h('p', { 'data-testid': 'kept-for-acts', class: 'note' }, KEPT_FOR_ACTS_TEXT) : null,
       h('div', { 'data-testid': 'things', 'data-report': g.reportSha, class: 'things' },
         h('h3', { 'data-testid': 'things-heading' }, thingsHeading(g.thingsCount)),
-        g.blocks.map((b) => thingEl(op, b, opts))),
+        g.blocks.map((b) => thingEl(op, b, go))),
       g.record.n || g.record.items.length ? h('div', { 'data-testid': 'about-record', class: 'about-group' },
-        h('h3', {}, aboutRecordHeading(g.record.n)), g.record.items.map((it) => itemEl(op, it, opts))) : null,
+        h('h3', {}, aboutRecordHeading(g.record.n)), g.record.items.map((it) => itemEl(op, it, go))) : null,
       g.notSaid.n || g.notSaid.items.length ? h('div', { 'data-testid': 'not-said', class: 'about-group' },
-        h('h3', {}, notSaidHeading(g.notSaid.n)), g.notSaid.items.map((it) => itemEl(op, it, opts))) : null,
+        h('h3', {}, notSaidHeading(g.notSaid.n)), g.notSaid.items.map((it) => itemEl(op, it, go))) : null,
       // CV-O2 (2026-12-13, OO-5): the reference and containment items shown with this reply.
       g.others.length ? h('div', { 'data-testid': 'references', class: 'about-group' },
-        h('h3', {}, REFERENCES_HEADING), g.others.map((it) => itemEl(op, it, opts))) : null)),
+        h('h3', {}, REFERENCES_HEADING), g.others.map((it) => itemEl(op, it, go))) : null); }),
     rv.carried && rv.carried.length ? h('section', { 'data-testid': 'carried', class: 'carried-group' },
       h('h3', {}, CARRIED_HEADING), rv.carried.map((it) => itemEl(op, it, opts))) : null,
     rv.loose.map((it) => itemEl(op, it, opts)),
@@ -375,7 +403,10 @@ function renderItems(o) {
   const itemRows = o ? o.itemRows : new Map();
   const n = session.bulkKeys().length;
   const marks = project.mode === 'project' && project.live;
-  fill('bulk', n > 0 ? h('button', { type: 'button', onclick: () => openDialog(n) }, `Accept all ${n} validated`) : null);
+  // CV-O2 (2026-12-14, Q-D3): at the top of 4. Decide, beside Accept all N validated, while Your name is empty.
+  const shown = session.items().length > 0;
+  fill('bulk', n > 0 ? h('button', { type: 'button', ...needsName('name-required'), onclick: () => openDialog(n) }, `Accept all ${n} validated`) : null,
+    shown ? nameRequiredEl('name-required') : null);
   fill('items',
     session.reconsiderPending().length ? h('p', { 'data-testid': 'reconsider-next', class: 'note' }, RECONSIDER_NEXT_TEXT) : null,
     reviewEl(session, o, { itemRows, marks }));
@@ -389,6 +420,7 @@ function goTo(r) {
   const all = (sel) => [...document.querySelectorAll(sel)];
   const el = r.place === 'previous' ? document.querySelector('[data-testid="previous"]')
     : r.place === 'merge' ? all('[data-testid="merge-note"]').find((x) => x.getAttribute('data-merge') === r.merge)
+      : r.place === 'split' && r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
       : r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
         : all('[data-testid="item"]').find((x) => x.getAttribute('data-key') === r.key);
   if (!el) return;
@@ -407,6 +439,13 @@ function refusalEl() {
     : SAVE_REFUSED_LINK_TEXT[r.place] && r.code ? go(SAVE_REFUSED_LINK_TEXT[r.place]) : null;
   // The refusal's own reason (the row's message, quoted), then its code; the row itself stays where the notice says.
   const reason = () => h('span', { 'data-quoted': true, class: 'q', 'data-testid': 'save-refusal-reason' }, r.message);
+  // CV-O3 (2026-12-14, Q-D3): an act the save would record was made with no name.
+  if (r.unnamed) {
+    const U = SAVE_REFUSED_UNNAMED_TEXT;
+    const ul = r.place === 'merge' ? go('Go to the merge') : r.place === 'split' ? go('Go to the split') : go('Go to ', q(r.key));
+    return h('p', { 'data-testid': 'save-refusal', role: 'alert', class: 'note refusal' },
+      h('span', { 'data-testid': 'save-refusal-reason' }, U[0], r.unnamed.act, U[1], q(r.unnamed.target), U[2]), ' ', ul);
+  }
   const onThing = r.place === 'thing';
   const T = onThing ? SAVE_REFUSED_THING_TEXT : SAVE_REFUSED_TEXT, N = onThing ? SAVE_REFUSED_THING_NO_MESSAGE_TEXT : SAVE_REFUSED_NO_MESSAGE_TEXT;
   const K = SAVE_REFUSED_NO_KEY_TEXT[SAVE_REFUSED_NO_KEY_TEXT[r.place] ? r.place : 'none'];
@@ -440,7 +479,10 @@ function thingDialogEl() {
       const c = document.querySelector('[data-testid="dialog-merge"] input[type=radio]:checked');
       if (!c) return;
       thingDialog = null;
-      thingAct('mergeThings', b.token, c.value);
+      // CV-O2 (2026-12-14, J-M6-6): the merge is made in the section of this block.
+      const r = doAct('mergeThings', b.token, c.value, actTime(new Date()), b.reportId);
+      say(r.message || '');
+      render();
     };
     return h('div', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tdialog-title', 'data-testid': 'dialog-merge', class: 'dialog' },
       h('p', { id: 'tdialog-title' }, mergeTitle(b.name)),
@@ -677,7 +719,27 @@ function download(name, bytes, type = 'application/ld+json') {
 
 function onSave() {
   if (project.mode === 'project' && !project.live) { say('Open a project folder, then start or resume an SDD first.'); render(); return; }
+  // CV-O2, CV-O3 (2026-12-14): a save commits a Null-equivalents entry typed and not yet committed, first, as one act.
+  const at = actTime(new Date());
+  for (const input of document.querySelectorAll('input[aria-label="Null-equivalents"]')) {
+    const key = input.closest('[data-testid="item"]')?.getAttribute('data-key');
+    if (!key || !neTyped.has(key)) continue;
+    neTyped.delete(key);
+    doAct('setNullEquivalents', key, input.value, at);
+  }
   const r = session.buildSdd();
+  if (!r.bytes && r.unnamed) {
+    // CV-O3 (2026-12-14, Q-D3): the act with no name, beside Save SDD, with a link to it; nothing is saved.
+    const u = r.unnamed;
+    saveRefusal = {
+      session, at: refusalStamp(), place: u.place.kind, key: u.place.kind === 'item' ? u.place.key : u.place.kind === 'thing' ? u.place.key : null,
+      thing: u.place.token ?? null, merge: u.place.kind === 'merge' ? mergeId(u.place.merge.a, u.place.merge.b) : null,
+      code: null, message: null, text: r.message, unnamed: u,
+    };
+    say(r.message);
+    render();
+    return;
+  }
   if (!r.bytes) {
     say(r.message || 'Nothing was saved.');
     // CV-O3 (v0.10): a C-S6 refusal (R-S35's E-ACC-RANGE) is shown on the item it names; nothing is downloaded.
@@ -718,7 +780,8 @@ function init() {
   $('open-previous').addEventListener('change', onOpenPrevious);
   $('build').addEventListener('click', onBuild);
   $('check').addEventListener('click', onCheck);
-  $('name').addEventListener('input', (e) => doAct('setName', e.target.value));
+  // CV-O2 (2026-12-14, Q-D3): the controls that need a name follow it as it is typed or cleared.
+  $('name').addEventListener('input', (e) => { doAct('setName', e.target.value); render(); });
   $('save').addEventListener('click', onSave);
   $('export-review').addEventListener('click', onExportReview);
   document.addEventListener('keydown', (e) => {
