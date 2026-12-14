@@ -2359,12 +2359,16 @@ witness('W-CS6-Δ103 (E-ACC-THING-ACT\'s key: the reference that names no thing,
     refusedKey(accept(FSK, FINV, FTH_DEC({ merges: [[{ report: R_FTH, id: 't2' }, { report: R_FTH, id: 't1' }]] }), [FTH_PAIR]), 'E-ACC-THING-ACT', 'ot:Organization'),
     sddMatches(ctl, ctl.stdout, 'minimal/sdd-org-cc-new.jsonld'));
 });
-// The builder's case for R-S39's precedence (2026-12-14): a pair with one reference to a rejected type's referent and
-// one that names no thing is F3's, keyed by the type's key with F3's message, whichever comes first.
-witness('R-S39 (2026-12-14): F3 before an unresolved reference in one pair, either order', () => {
-  const run = (pairRefs) => { const out = tmp('never.jsonld'); const r = accept(MSK, MIN, REJ2_CC({ merges: [pairRefs] }), [TH_PAIR], '--out', out); return all(refusedKey(r, 'E-ACC-THING-ACT', 'ot:Organization', out), messageIs(r, 'A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.')); };
-  return all(run([{ report: R_TH, id: 't9' }, { report: R_TH, id: 't1' }]), run([{ report: R_TH, id: 't1' }, { report: R_TH, id: 't9' }]),
-    run([{ key: 'at:Nope' }, { key: 'ot:Organization' }]));
+// The builder's case for R-S39's key (2026-12-14): a pair with one reference to a rejected type's referent and one
+// that names no thing is keyed by the unresolved reference, whichever comes first (the ruling: "the specific
+// unresolved-reference clause determines the error key"; the issued SDD-operator W-PRO8-Δ14 gives key null on such a
+// merge). Before, the pair's two failures were sorted with the act's others, so a {key} after ot:Organization in key
+// order lost to F3's key. R-S39's text reads F3 first here: an open point (builder-m7.md).
+witness('R-S39 (2026-12-14): an unresolved reference keys a pair before F3, either order', () => {
+  const run = (pairRefs, key) => { const out = tmp('never.jsonld'); const r = accept(MSK, MIN, REJ2_CC({ merges: [pairRefs] }), [TH_PAIR], '--out', out); return refusedKey(r, 'E-ACC-THING-ACT', key, out); };
+  return all(run([{ report: R_TH, id: 't9' }, { report: R_TH, id: 't1' }], null), run([{ report: R_TH, id: 't1' }, { report: R_TH, id: 't9' }], null),
+    run([{ key: 'zz:none' }, { key: 'ot:Organization' }], 'zz:none'), run([{ key: 'ot:Organization' }, { key: 'zz:none' }], 'zz:none'),
+    run([{ key: 'ot:Organization' }, { report: R_TH, id: 't1' }], 'ot:Organization'));
 });
 // W-CS6-Δ104: the prompt and the two replies are made here from the spec's text until the generator issues them.
 const ICE_PREV = W('minimal/sdd-thing-ice.jsonld');

@@ -241,12 +241,15 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const pair = merge.pair;
     const ja = judge(pair[0]);
     const jb = judge(pair[1]);
-    // R-S39 (2026-12-14, the registrar's ruling on the key): the specific clauses decide before the pair's. A reference
-    // to a rejected type's referent keys the act (F3); else one that names no thing does, whichever comes first.
+    // R-S39 (2026-12-14, the registrar's ruling on the key): "for a refused merge containing an unresolved reference,
+    // the specific unresolved-reference clause determines the error key"; the pair's earlier key only when both
+    // resolve. So a reference that names no thing keys the act, whichever comes first, whatever the other names; else a
+    // reference to a rejected type's referent (F3). The builder's reading where R-S39's text puts F3 first for a pair
+    // with one of each: the ruling's words and the issued W-PRO8-Δ14 (key null on the merge) decide (builder-m7.md).
     if (ja.fail || jb.fail) {
       const own = [ja, jb].filter((j) => j.fail);
-      const f3 = own.filter((j) => j.fail.rejected);
-      for (const j of f3.length ? f3 : own) fails.push(j.fail);
+      const unresolved = own.filter((j) => !j.fail.rejected);
+      for (const j of unresolved.length ? unresolved : own) fails.push(j.fail);
       continue;
     }
     const ka = ja.key, kb = jb.key;
