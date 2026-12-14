@@ -683,7 +683,7 @@ async function runSession(i, browser) {
     // Task F (CI's rc-vo session 280): a split of a known thing (`split:<report>|<key>|`, its `from` a key, not `tN`) is named
     // by that key (V-O1: "a thing by report and id, or by key"; R-S38: a confirmation of the thing split covers the thing the
     // split makes), not by the section's report
-    const knownSplit = (r) => r.startsWith('split:') && !/^td+$/.test(splitParts(r).from);
+    const knownSplit = (r) => r.startsWith('split:') && !/^t\d+$/.test(splitParts(r).from);
     const sp = ref.startsWith('split:') && !knownSplit(ref) ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (knownSplit(r) ? [splitParts(r).from] : r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
     if (k === 'confirm') return one(/^confirm$/, mustOf(ref), sp);
     // a confirmation is shown on the block of the thing that survives the merges (R-S38: an entry naming a thing merged into
@@ -787,7 +787,7 @@ async function runSession(i, browser) {
   // read by its kind and strings; operations that are not CV-O2 acts (openSchema, buildPromptSet, checkPaste,
   // activate, …) are passed over, setName sets the name of the acts after it.
   const WORK_ACT = /^(decide|clear|acceptAll|rejectThing|split|merge|confirm|setRelation|relation|setNullEquivalents|reconsider|keep)/i;
-  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); if (ref.startsWith('split:') && !/^td+$/.test(splitParts(ref).from)) return splitParts(ref).from; /* a known thing's split, by its key (Task F, session 280) */ const [rep, id] = ref.startsWith('split:') ? (({ rep, id }) => [rep, id])(splitParts(ref)) : ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
+  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); if (ref.startsWith('split:') && !/^t\d+$/.test(splitParts(ref).from)) return splitParts(ref).from; /* a known thing's split, by its key (Task F, session 280) */ const [rep, id] = ref.startsWith('split:') ? (({ rep, id }) => [rep, id])(splitParts(ref)) : ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
   function workExpect(p) {
     const k = p.kind, B = p.before.items, A = p.after.items; const x = { ...p.extra, key: p.extra.key ?? [...p.rec].reverse().find((z) => z.t === 'item')?.key }; const one = (re, must, extra = {}) => [{ re, must, ...extra }];
     const ref = x.ref ?? [...(x.conf || [])][0] ?? ''; const tok = (r) => { const t = tokenOf(r); return t ? [t] : []; };
