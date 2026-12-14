@@ -22,7 +22,9 @@ not read any other part of `harness/`,
 | `c2ac50f` | Page: a merge's survivor follows the act the save makes (R-S39 rule (1)); site test J-M7-1 and browser scene J-M7-1 |
 | `bd09d15` | This record, first version |
 | `180243e` | Page: the key texts and the Relation chooser follow the act's referents (§6, open point 1, at the orchestrator's direction); site test and browser scene |
-| *(this revision's commit)* | This record, §6 and §8 |
+| `6770c6a` | This record, §6 and §8 |
+| `7880539` | Page: J-M7-2, a split is judged against the block whose **Split…** was pressed; site test and browser scene (branch `p8-m7fix2`) |
+| *(this revision's commit)* | This record, §9 (branch `p8-m7fix2`) |
 
 ## 2. The correct outcome, from the text
 
@@ -263,4 +265,113 @@ for when a relation may be given), as with the survivor in §5, reading 1.
 | Browser scenes (`node src/test/browser-scenes.mjs`), three runs | 67/67, 67/67, 67/67 passed (66 + the follow-up; 66/67 on `c2ac50f`) |
 
 `node tools/build-site.mjs` → `dist/index.html`, **2,461,089 bytes**, sha256 **`bc4dc306785f1fe3ced40d3bce60bfa7666bdf8b95d8465e8b613ea807f30145`** (the same before and after the
+browser runs).
+
+## 9. J-M7-2: Split… on a known thing's block in a later reply's section splits nothing
+
+*Added 2026-12-14 at the orchestrator's direction, for the registrar.* The release workflow's V-O run on page
+`bc4dc306` (seed `rc-vo-704f416…`, sessions 120 and 90) found it, and the judge reproduced it in
+`m7/j-m7-2/README.md`. This work is on a new worktree branch, `p8-m7fix2`, from `prop-008` at `fa90049`.
+
+The builder read, besides §1's files, `m7/j-m7-2/` (the README and its inputs), and in `spec/sdd-operator.md`
+CV-O2 (*Split…*, *Things first*, *Each validated reply in its own section*, *Reject thing's scope*), CV-O3 and RV-O1,
+and R-S39's *Split* in `spec/sdd-service.md`. It did not read `m7/judge/`, `m7/judge-g/` or `m7/judge-h/` (the replay
+script there included), `m7/judge.md`, `m7/ci-704f416/`, or any harness file. It edited no file in `spec/`,
+`harness/` or `fixtures/`.
+
+**The finding.** The known thing `ot:Größe 0` has a block in reply 1's section, holding
+`at:object-type-attribute~1gro-e-0~1ip-address-2-6`, and one in reply 2's, holding `at:Größe 0/Start` and
+`at:Größe 0/Cost~0Center`. **Split…** on reply 2's block lists Start and Cost~Center. With Cost~Center checked,
+**Split** is enabled. Pressing it split nothing, recorded no act, and the status read `Choose some but not all of the
+attributes about this thing.`, which is not an RV-O1 text.
+
+**The cause.** The dialog lists `splitCandidates` of the block it was opened on: the attributes shown in that block, in
+its section. `splitThing` found the thing's block with `blockOf(token)`, which returns the first block of that token in
+**any** section. For a known thing shown in two sections, that is reply 1's block, whose only candidate is
+ip-address-2-6. So Cost~Center was "not among the candidates", and the session refused the act with its own text. A
+reply thing has a block only in its reply's section, so the defect needed a known thing, or a survivor, shown in more
+than one section. Session 90 fits too: a second **Split…** of `ot:Rack 1`, on its block in a later section, was judged
+against its block in the earlier one. The builder did not reproduce session 90; it had no inputs for it.
+
+**What the text requires (readings).**
+
+1. **What the dialog lists.** CV-O2: "**Split…** (per thing about which at least two attributes are): a dialog titled
+   `Split {id}` lists those attributes as checkboxes; **Split** is enabled only when some but not all are checked (SDD
+   R-S39); the moved attributes are shown under a new block `Split from {id}`". **Split…** is a control of a block.
+   *Things first* says a block shows "the type whose referent it is and the attributes about it", and *Each validated
+   reply in its own section* puts each item in "the block of the thing it is about in that reply". So the builder reads
+   "those attributes" as the attributes the block shows, in its section. Here that is Start and Cost~Center, as the
+   page lists them. This is the page's behaviour, unchanged.
+   - *Reject thing's scope* defines "the attributes currently about T" across the review, for **Reject thing** only.
+     The text does not carry that definition over to **Split…**.
+   - Listing the thing's attributes from every section, and the carried ones, in one dialog would be a new design that
+     the text does not give. So it was not made.
+2. **Whether the split may be made.** CV-O2 enables **Split** for "some but not all" of the attributes the dialog
+   lists. That is all the page may require when the split is made. Whether the split can be **saved** is R-S39's:
+   "`attributes` MUST be a proper, non-empty subset of the attributes about the thing in the SDD being written (else
+   E-ACC-THING-ACT)". That is judged at the save, as CV-O3 says ("before saving the page applies every C-S6 refusal
+   (E-ACC-THING-ACT, …) and shows the first as an RV-O4 row"; for a split, "`Nothing was saved. {message}
+   ({code}; its row is on the split.)`"). So a split the dialog enables is made and recorded ("Each Confirm assessed,
+   Merge, Split and Relation act is recorded in the session"). Its new block `Split from ot:Größe 0` holds
+   Cost~Center in the section where it was made.
+3. **The other section.** The split's block is also shown, empty, in reply 1's section. Since J-M4-2, "a split is shown
+   with the thing it was split from, even when no item about it is shown here". That is unchanged. Where a block of a
+   thing shown in several sections belongs is open (Q-M7-1 asks it for merges); nothing about it was changed.
+
+**What the save then writes (R-S39, checked against the CLI).** Cost~Center's carried mapping is about `ot:Größe 0`
+in the previous SDD. With Cost~Center undecided, the split moves only a carried attribute: R-S39 says "a moved carried
+attribute is not re-pointed and moves to `open`", and "a split that moves only carried attributes leaves its new thing
+named by no mapping: the thing is not written". The save succeeds, with Cost~Center open, and equals `sdd accept` on the
+one act. After **Accept** of Start and Cost~Center on reply 2, the save writes the new thing, with `splitFrom`
+`ot:Größe 0`, and Cost~Center about it. That too equals the CLI's act.
+
+**The fix** (`7880539`):
+
+- `site/session.mjs`: `splitThing(token, attributes, at, section)` and `blockOf(token, section)` judge the act against
+  the thing's block **in the section of reply `section`**. These are exactly the attributes its dialog listed.
+- `site/app.mjs`: the Split dialog passes the block's section (`b.reportId`), as the Merge dialog has done since
+  J-M6-6.
+- The project's work file records the act with its arguments, so a replay passes the section too.
+- J-M7-1, its follow-up, `notRecorded`, the Q-M7-1 behaviour and the export's act format are unchanged.
+
+**Whether the session's text can still be reached.** From the page, it cannot:
+
+- The dialog enables **Split** only when 0 < checked < n of its block's list. The session now judges against the same
+  block's list.
+- The dialog is modal, so no act can change the block while it is open.
+- **Split…** is offered on no split block and no passive block.
+
+The text stays only as a guard for a call without a section: an act in a work file written by an earlier page
+(`bc4dc306` or before). Such an act is replayed as it was made: the first block, as then. So a split that page refused
+is refused again on replay, and the draft is unchanged. No new message was added.
+
+**Tests.** Both failed on `fa90049` and pass now:
+
+- **Site test** *J-M7-2* (`src/test/site.mjs`; 99/100 before, with the session's text). It runs the README's steps 1
+  to 10 on the bundled session and checks:
+  - the blocks of `ot:Größe 0` in both sections before and after the split (their items, their split lists and
+    whether **Split…** is offered);
+  - the one split act, with Dana Reviewer and its time;
+  - the save, byte for byte the CLI's one act, with Cost~Center open;
+  - after **Accept** of Start and Cost~Center, the save again equal to the CLI's, with Cost~Center about the new thing.
+- **Browser scene** *J-M7-2* (`src/test/browser-scenes.mjs`; 67/68 before). It runs the README's ten steps through
+  the page's controls and checks:
+  - the dialog's two boxes, Split enabled, the dialog closed and no status text (on `bc4dc306`: `Choose some but not
+    all of the attributes about this thing.`, as the judge saw);
+  - the `Split from ot:Größe 0` block in reply 2's section, holding Cost~Center;
+  - reply 1's block unchanged;
+  - **Export review details**' split act;
+  - Save SDD.
+
+**Counts on `7880539`:**
+
+| Suite | Result |
+|---|---|
+| Witnesses (`node src/test/witnesses.mjs`) | 278/278 passed |
+| Schemas (`node src/test/schemas.mjs`) | PASS |
+| Site (`node src/test/site.mjs`) | 100/100 passed (99 + J-M7-2; 99/100 on `fa90049`) |
+| Project mode (`node src/test/project-mode.mjs`) | 45/45 passed |
+| Browser scenes (`node src/test/browser-scenes.mjs`), three runs | 68/68, 68/68, 68/68 passed (67 + J-M7-2; 67/68 on `fa90049`) |
+
+`node tools/build-site.mjs` → `dist/index.html`, **2,462,434 bytes**, sha256 **`b7a1c04f49af71d6666e871aa64479d520114d16ec2c702ba7f13627f9cc82eb`** (the same before and after the
 browser runs).

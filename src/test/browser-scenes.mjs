@@ -1276,6 +1276,56 @@ try {
       JSON.stringify({ st, view, refused: out.refused, things: v && v.things.map((t) => t.key), mappings: v && v.mappings.map((m) => [m.key, m.about, m.relation]) }));
   }
 
+  // ---------- J-M7-2 (the judge's V-O sessions 120 and 90, CI 704f416): Split… on a known thing's block in a later section ----------
+  // The judge's inputs (review/proposals/prop-008/m7/j-m7-2/) and the README's 10 steps, through the page's controls.
+  await fresh('J-M7-2');
+  {
+    const J = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-2');
+    const REC = ['at:object-type-attribute~1gro-e-0~1ip-address-2-6', 'at:Größe 0/Cost~0Center 2', 'at:object-type-attribute~1gro-e-0~1ip-address-0',
+      'at:object-type-attribute~1gro-e-0~1purchase-date-1', 'at:object-type-attribute~1gro-e-0~1ip-address-3-12', 'at:Größe 0/Start', 'at:object-type-attribute~1gro-e-0~1code-2',
+      'at:Größe 0/Cost~0Center', 'at:object-type-attribute~1gro-e-0~1owner-3', 'at:object-type-attribute~1ticket-1~1email-2-8', 'at:Ticket 1/Größe',
+      'at:object-type-attribute~1ticket-1~1cost-center-2-10', 'ct:ot:object-type~1ticket-1-1'];
+    const G0 = 'ot:Größe 0', START = 'at:Größe 0/Start', CC = 'at:Größe 0/Cost~0Center', IP26 = 'at:object-type-attribute~1gro-e-0~1ip-address-2-6';
+    await setFile('input[aria-label="Open previous SDD"]', path.join(J, 'previous-sdd.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', path.join(J, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    for (const k of REC) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st1 = await pasteText(fs.readFileSync(path.join(J, 'paste-1.txt'), 'utf8'));
+    await typeName('Bob');
+    await ev(`${HELPERS} click('Keep as carried', item('ct:ot:object-type~1ticket-1-1'));`);
+    await ev(`${HELPERS} click('Accept', item('at:object-type-attribute~1gro-e-0~1purchase-date-1'));`);
+    await ev(`${HELPERS} click('Keep as carried', item(${JSON.stringify(IP26)}));`);
+    await ev(`${HELPERS} click('Accept', item('at:Ticket 1/Größe'));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st2 = await pasteText(fs.readFileSync(path.join(J, 'paste-2.txt'), 'utf8'));
+    await typeName('Dana Reviewer');
+    const G0_BLOCKS = `$$('[data-testid="reply"]').map((g) => [g.dataset.report.slice(0, 8), $$('[data-testid="thing"]', g).filter((b) => b.dataset.thing === ${JSON.stringify(G0)} || txt(b.querySelector('[data-testid="split-from"]')) === ${JSON.stringify('Split from ' + G0)})
+      .map((b) => [b.dataset.thing ? 'known' : 'split', $$('[data-testid="item"]', b).map((x) => x.dataset.key)])])`;
+    const before = await ev(`${HELPERS} return ${G0_BLOCKS};`);
+    const R2 = await ev(`${HELPERS} const g = $$('[data-testid="reply"]'); return g.length === 2 ? g[1].dataset.report : null;`);
+    const dlg = await ev(`${HELPERS} const b = $$('[data-testid="thing"]').find((x) => x.dataset.thing === ${JSON.stringify(G0)} && x.dataset.report === ${JSON.stringify(R2)});
+      click('Split…', b); const d = document.querySelector('[data-testid="dialog-split"]');
+      const boxes = $$('input[type="checkbox"]', d).map((x) => x.getAttribute('aria-label'));
+      $$('input[type="checkbox"]', d).find((x) => x.getAttribute('aria-label') === ${JSON.stringify(CC)}).click();
+      const enabled = !document.getElementById('tdialog-go').disabled; click('Split', d);
+      return { boxes, enabled, open: Boolean(document.querySelector('[data-testid="dialog-split"]')), message: txt(document.querySelector('[data-testid="message"]')) };`);
+    const after = await ev(`${HELPERS} return ${G0_BLOCKS};`);
+    const material = await exportOf(`click('Export review details');`);
+    const splits = (material.acts || []).filter((a) => a.act === 'split');
+    const out = await save();
+    const h1 = before[0] && before[0][0], h2 = (R2 || '').slice(0, 8);
+    check('J-M7-2 (V-O session 120) the judge\'s steps through the page: Split… on ot:Größe 0\'s block in reply 2\'s section lists Start and Cost~Center; Cost~Center checked, Split enabled, Split -> no status text; reply 2\'s section shows Split from ot:Größe 0 holding Cost~Center and ot:Größe 0 holding Start, reply 1\'s block unchanged; Export review details holds the split act (Dana Reviewer); Save SDD saves',
+      st1.startsWith('Validated:') && st2.startsWith('Validated:') &&
+      JSON.stringify(before) === JSON.stringify([[h1, [['known', [IP26]]]], [h2, [['known', [START, CC]]]]]) &&
+      JSON.stringify(dlg.boxes) === JSON.stringify([START, CC]) && dlg.enabled && !dlg.open && !dlg.message &&
+      JSON.stringify(after) === JSON.stringify([[h1, [['known', [IP26]], ['split', []]]], [h2, [['known', [START]], ['split', [CC]]]]]) &&
+      splits.length === 1 && JSON.stringify(splits[0].thing) === JSON.stringify({ key: G0 }) && JSON.stringify(splits[0].attributes) === JSON.stringify([CC]) && splits[0].by === 'Dana Reviewer' &&
+      !out.refused && Boolean(out.text),
+      JSON.stringify({ st1, st2, before, dlg, after, splits, refused: out.refused }));
+  }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).

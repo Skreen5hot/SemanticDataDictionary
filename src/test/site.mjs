@@ -2094,6 +2094,70 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(y.notes, [['t1', 't1 and t2 will be saved as ot:Contract 0.']]) && eq(y.choosers, [false, false]), `control: ${JSON.stringify([y.notes, y.choosers])}`));
     });
 
+    // ---------- The judge's J-M7-2 (V-O sessions 120 and 90, CI 704f416): Split… on a known thing's block in a later section ----------
+    // The inputs are the judge's own (review/proposals/prop-008/m7/j-m7-2/). The known thing ot:Größe 0 has a block in
+    // reply 1's section (holding ip-address-2-6) and in reply 2's (Start, Cost~Center). Split… on reply 2's block lists
+    // Start and Cost~Center; checking Cost~Center enables Split (CV-O2). The session judged the act against the thing's
+    // first block, reply 1's, and refused it with a text RV-O1 does not have.
+    const J72 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-2');
+    const j72 = (f) => fs.readFileSync(path.join(J72, f));
+    const J72_REC = ['at:object-type-attribute~1gro-e-0~1ip-address-2-6', 'at:Größe 0/Cost~0Center 2', 'at:object-type-attribute~1gro-e-0~1ip-address-0',
+      'at:object-type-attribute~1gro-e-0~1purchase-date-1', 'at:object-type-attribute~1gro-e-0~1ip-address-3-12', 'at:Größe 0/Start', 'at:object-type-attribute~1gro-e-0~1code-2',
+      'at:Größe 0/Cost~0Center', 'at:object-type-attribute~1gro-e-0~1owner-3', 'at:object-type-attribute~1ticket-1~1email-2-8', 'at:Ticket 1/Größe',
+      'at:object-type-attribute~1ticket-1~1cost-center-2-10', 'ct:ot:object-type~1ticket-1-1'];
+    const G0 = 'ot:Größe 0', G0START = 'at:Größe 0/Start', G0CC = 'at:Größe 0/Cost~0Center', IP26 = 'at:object-type-attribute~1gro-e-0~1ip-address-2-6';
+    const PD1 = 'at:object-type-attribute~1gro-e-0~1purchase-date-1', T1G = 'at:Ticket 1/Größe';
+    /** The judge's steps 1 to 9 (README); returns the session and the two replies' check results. */
+    const runJ72 = () => {
+      const s = fresh();
+      s.openPrevious(new Uint8Array(j72('previous-sdd.jsonld')));
+      s.openSchema(new Uint8Array(j72('schema.json')));
+      for (const k of J72_REC) s.reconsider(k, T(0));
+      let { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const r1 = s.checkPaste(text(j72('paste-1.txt')));
+      s.setName('Bob');
+      s.keepCarried('ct:ot:object-type~1ticket-1-1', T(1));
+      s.decide(PD1, 'accept', T(2));
+      s.keepCarried(IP26, T(3));
+      s.decide(T1G, 'accept', T(4));
+      ({ prompts } = s.buildPromptSet(''));
+      s.activate(prompts[0].id);
+      const r2 = s.checkPaste(text(j72('paste-2.txt')));
+      s.setName('Dana Reviewer');
+      return { s, r1, r2 };
+    };
+    const g0Blocks = (s) => s.review().groups.map((g) => [g.reportSha.slice(0, 8), g.blocks.filter((b) => b.name === G0).map((b) => [b.split ? 'split' : b.known ? 'known' : 'thing', b.items.map((it) => it.key), b.splitCandidates, b.canSplit])]);
+    test('J-M7-2 (V-O session 120) Split… on ot:Größe 0\'s block in reply 2\'s section, Cost~Center checked of Start and Cost~Center -> the split is made there: a Split from ot:Größe 0 block holding Cost~Center, Start stays, reply 1\'s block unchanged; one split act with Dana Reviewer; Save SDD is the CLI\'s one act (Cost~Center, a carried attribute moved, open: R-S39); after Accept of Start and Cost~Center on reply 2, again the CLI\'s', () => {
+      const { s, r1, r2 } = runJ72();
+      const h1 = H(s, r1.reportId).slice(0, 8), h2 = H(s, r2.reportId).slice(0, 8);
+      const before = g0Blocks(s);
+      const n = actsOf(s).length;
+      const r = s.splitThing(M.knownToken(G0), [G0CC], T(5), r2.reportId);
+      const after = g0Blocks(s);
+      const acts = actsOf(s, n);
+      const out = s.buildSdd();
+      const split = { thing: { key: G0 }, attributes: [G0CC], by: 'Dana Reviewer', at: T(5) };
+      const base = [E(s, PD1, r1.reportId, 'Bob', T(2)), E(s, T1G, r1.reportId, 'Bob', T(4))];
+      const cli = one(s, [r1.reportId], { by: 'Dana Reviewer', decisions: base, splits: [split] });
+      const v = saved(out);
+      s.decide(G0START, 'accept', T(6));
+      s.decide(G0CC, 'accept', T(7));
+      const out2 = s.buildSdd();
+      const cli2 = one(s, [r1.reportId, r2.reportId], { by: 'Dana Reviewer', decisions: [...base, E(s, G0START, r2.reportId, 'Dana Reviewer', T(6)), E(s, G0CC, r2.reportId, 'Dana Reviewer', T(7))], splits: [split] });
+      const v2 = saved(out2);
+      const cc2 = v2.mappings.find((m) => m.key === G0CC);
+      return all(expect(r1.report.status === 'validated' && r2.report.status === 'validated', 'a reply is not validated'),
+        expect(eq(before, [[h1, [['known', [IP26], [IP26], false]]], [h2, [['known', [G0START, G0CC], [G0START, G0CC], true]]]]), `before: ${JSON.stringify(before)}`),
+        expect(r.ok === true, `the split: ${JSON.stringify(r)}`),
+        expect(eq(after, [[h1, [['known', [IP26], [IP26], false], ['split', [], [], false]]], [h2, [['known', [G0START], [G0START], false], ['split', [G0CC], [], false]]]]), `after: ${JSON.stringify(after)}`),
+        expect(eq(acts, [{ act: 'split', ...split }]), JSON.stringify(acts)),
+        sameAsCli(out, cli),
+        expect(v.open.includes(G0CC) && !v.things.some((t) => t.splitFrom !== null), `the moved carried attribute: ${JSON.stringify(v.things.map((t) => [t.key, t.splitFrom]))}`),
+        sameAsCli(out2, cli2),
+        expect(cc2 && v2.things.some((t) => t.key === cc2.about && t.splitFrom === G0), `Cost~Center accepted: ${JSON.stringify(cc2 && cc2.about)}`));
+    });
+
   }
 }
 
