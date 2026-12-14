@@ -1409,6 +1409,56 @@
       "file": "fixtures/witnesses/minimal/sdd-org-merged-known.jsonld",
       "sha256": "17e805292f0613cdfec0697716fe36dfd61b086472ffbe96838d8825609dd7e0",
       "bytes": 5795
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-cc-known-c.txt",
+      "sha256": "191cde8ae8e48f88fe7f08bfda7e56917f540de0b482de3dc36395371db188f3",
+      "bytes": 645
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-cc-known-c.jsonld",
+      "sha256": "bfc8123710442a0bcb7d661b4402a7e17cb09a936e66c7eae4b6c10d725f5816",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/prompt-org-name-cc-known.txt",
+      "sha256": "94fb1a4ad2e93a9e389220aa3510e1d1a266fbec2d24d15fe44d5cad8cc64270",
+      "bytes": 68632
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-name-cc-known-a.txt",
+      "sha256": "046be4adb97e3710510091169b52278e7c17805812e8c8ef08deffbfce9ea46e",
+      "bytes": 892
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-name-cc-known-b.txt",
+      "sha256": "c2f5aa159dbed0ffe68c11e072368b9a41cc4aae45d6bb10a101666fbc949246",
+      "bytes": 894
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-name-cc-known-a.jsonld",
+      "sha256": "c4f37d22257cb4d4f4290e863834d844a802c0fe15dcea1e4255592b1a4519fd",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-name-cc-known-b.jsonld",
+      "sha256": "578b17e5dcdccdf9c1e407ed8db0549284cf199ffb0aa504329dae0c8cef16c0",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-org-cc-ice-confirmed.jsonld",
+      "sha256": "8830a6a436bd3a7338c817597767d1e6e412df95f73d940a7c7852d2518ed19b",
+      "bytes": 5745
+    },
+    {
+      "file": "fixtures/witnesses/full/proposal-person-known.txt",
+      "sha256": "44eee59590a09e139263aa371f25b47acb2d4482b3f33b3433648eeac390d622",
+      "bytes": 768
+    },
+    {
+      "file": "fixtures/witnesses/full/check-report-person-known.jsonld",
+      "sha256": "6013b7d143a8a012c86ec24af56342ff019a39e5f35c129bc16786b67d7613bf",
+      "bytes": 1209
     }
   ],
   "superseded": [
@@ -2519,6 +2569,60 @@
       "code": "E-ACC-UNCONFIRMED",
       "key": "th:at:Organization/Cost Center",
       "message": "A thing classed as information content needs the person's confirmation that its evidence and rationale were assessed."
+    },
+    {
+      "witness": "W-CS6-Δ106 (b)",
+      "code": "E-ACC-UNCONFIRMED",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A thing classed as information content needs the person's confirmation that its evidence and rationale were assessed."
+    },
+    {
+      "witness": "W-CS6-Δ105 (a)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Location",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ105 (b)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Location",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "R-S39: two unresolved {report, id}",
+      "code": "E-ACC-THING-ACT",
+      "key": null,
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "R-S39: two unresolved {report, id}, the other order",
+      "code": "E-ACC-THING-ACT",
+      "key": null,
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ105 (c)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ105 (d)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ105: control (W-CS6-Δ103 (a))",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ105: control (W-CS6-Δ103 (b))",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
     }
   ],
   "figures": [
@@ -2586,6 +2690,26 @@
       "label": "W-CS6-Δ104: reply B's warnings (the witness states none)",
       "stated": null,
       "computed": "[]"
+    },
+    {
+      "label": "check-report-org-cc-known-c: warnings (the text states none)",
+      "stated": null,
+      "computed": "[]"
+    },
+    {
+      "label": "check-report-org-name-cc-known-a: warnings (the text states none)",
+      "stated": null,
+      "computed": "[]"
+    },
+    {
+      "label": "check-report-org-name-cc-known-b: warnings (the text states none)",
+      "stated": null,
+      "computed": "[]"
+    },
+    {
+      "label": "check-report-person-known: warnings (the text states none)",
+      "stated": null,
+      "computed": "[[\"W-CHK-RANGE-UNRESOLVED\",\"at:Person/Department\",\"relation\",\"cco:ont00001939\"],[\"W-CHK-RANGE-UNRESOLVED\",\"at:Hardware/Owner\",\"relation\",\"cco:ont00001925\"]]"
     },
     {
       "label": "V-S10: 109056 triples (seed 20261212; 100,000 drawn plus the 8 Agent properties with each of 566 material-entity classes on each side): this generator's R-S8 against the oracle",

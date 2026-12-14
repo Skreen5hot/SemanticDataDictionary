@@ -2946,8 +2946,100 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     assert(run({ merges: merge }) === s104, 'W-CS6-Δ104 (b): without confirmations, the same SDD byte for byte');
     refusal('W-CS6-Δ104 (c)', 'E-ACC-UNCONFIRMED', THCC, () => run({})); }
 
+  // ===================== the registrar's review of c9204a6 (spec at 4cff6c7): W-CS6-Δ105, Δ106 and ten files =====================
+  // SDD §11's paragraph "Added 2026-12-14 on the registrar's review of c9204a6 (10 files …)": each file is made as that
+  // paragraph and its witness or scene state; every report is expected validated with errors [] (else a fault of the text,
+  // not issued); W-CS6-Δ105 and Δ106 are asserted with their stated outcomes.
+  let s106;
+  { const T1000 = '2026-12-14T10:00:00Z', T1002 = '2026-12-14T10:02:00Z', T1003 = '2026-12-14T10:03:00Z';
+    const RAT_CC = 'A cost center is a code identifier assigned by finance.', RAT_CC2 = 'The finance department assigns each cost center its code.';
+    const okReport = (label, r, prompt, paste, prev) => { const o = JSON.parse(r);
+      assert(o.status === 'validated' && sameJ(o.errors, []) && o.promptSha256 === h(prompt) && o.proposalSha256 === h(paste) && o.previousSddSha256 === prev, label + ': validated with errors [] (SDD §11)', o);
+      figure(`${label}: warnings (the text states none)`, null, JSON.stringify(entries(o.warnings))); return o; };
+    // ---- W-PRO8-Δ18: reply C, B (minimal/proposal-org-cc-known.txt) with Cost Center's rationale replaced ----
+    const pC = write(W + 'minimal/proposal-org-cc-known-c.txt', replaceOnce(pOC, `"rationale": "${RAT_CC}"`, `"rationale": "${RAT_CC2}"`, 'proposal-org-cc-known-c'));
+    { const a = JSON.parse(pOC); a.mappings.find((m) => m.key === CC).rationale = RAT_CC2; assert(ser(a) === pC && layoutOk(pC), 'proposal-org-cc-known-c: B with exactly Cost Center\'s rationale changed, in its layout'); }
+    const rC = write(W + 'minimal/check-report-org-cc-known-c.jsonld', reportOf(sk2S, prOC, pC, check(prOC, pC)));
+    okReport('check-report-org-cc-known-c', rC, prOC, pC, h(sddThings));
+    assert(h(rC) !== h(rOC), 'W-PRO8-Δ18: reply C\'s report differs from B\'s');
+    // ---- W-PRO8-Δ19, Δ22: the prompt with Name reconsidered, and replies A and B ----
+    const prNC = write(W + 'minimal/prompt-org-name-cc-known.txt', (() => { const x = promptSet(sk2, sk2S, inv2, 200000, [CC, NAME, ORG], { previous: sddThings }); assert(x.prompts.length === 1 && !x.warnings.length, 'prompt-org-name-cc-known: one batch at the default budget and line limit'); return x.prompts[0]; })());
+    assert(promptSlots(prNC).map((s) => s.key).join() === [ORG, NAME, CC].join() && promptKnown(prNC).map((k) => k.key).join() === [ORG, THCC].join() && promptHeader(prNC).previous === h(sddThings) && promptHeader(prNC).skeleton === h(sk2S), 'prompt-org-name-cc-known: three DATA lines, KNOWN ot:Organization and th:at:Organization/Cost Center, previous: sdd-things');
+    let pNA = replaceOnce(pTK, `"skeletonSha256": "${h(sk4S)}"`, `"skeletonSha256": "${h(sk2S)}"`, 'proposal-org-name-cc-known-a (skeletonSha256)');
+    pNA = replaceOnce(pNA, '"about": "ot:Organization"', `"about": "${THCC}"`, 'proposal-org-name-cc-known-a (Name\'s about)');
+    pNA = replaceOnce(pNA, '"rationale": "The label is the organization\'s proper name."', '"rationale": "The label names the cost center the organization is charged to."', 'proposal-org-name-cc-known-a (Name\'s rationale)');
+    pNA = write(W + 'minimal/proposal-org-name-cc-known-a.txt', pNA);
+    { const a = JSON.parse(pTK); a.skeletonSha256 = h(sk2S); const n = a.mappings.find((m) => m.key === NAME); n.about = THCC; n.rationale = 'The label names the cost center the organization is charged to.';
+      assert(ser(a) === pNA && layoutOk(pNA) && a.mappings.filter((m) => m.about === THCC).map((m) => m.key).join() === [NAME, CC].join(), 'proposal-org-name-cc-known-a: minimal/proposal-two-known.txt with exactly the three stated changes; Name and Cost Center about the known Cost Center thing'); }
+    const pNB = write(W + 'minimal/proposal-org-name-cc-known-b.txt', replaceOnce(pNA, `"rationale": "${RAT_CC}"`, `"rationale": "${RAT_CC2}"`, 'proposal-org-name-cc-known-b'));
+    { const a = JSON.parse(pNA); a.mappings.find((m) => m.key === CC).rationale = RAT_CC2; assert(ser(a) === pNB, 'proposal-org-name-cc-known-b: A with exactly Cost Center\'s rationale as in C'); }
+    const rNA = write(W + 'minimal/check-report-org-name-cc-known-a.jsonld', reportOf(sk2S, prNC, pNA, check(prNC, pNA)));
+    const rNB = write(W + 'minimal/check-report-org-name-cc-known-b.jsonld', reportOf(sk2S, prNC, pNB, check(prNC, pNB)));
+    okReport('check-report-org-name-cc-known-a', rNA, prNC, pNA, h(sddThings));
+    okReport('check-report-org-name-cc-known-b', rNB, prNC, pNB, h(sddThings));
+    // ---- W-CS6-Δ106 and W-PRO8-Δ20: a known thing confirmed with no reply of its own, accepted on reply B ----
+    const prIce = read(W + 'minimal/prompt-org-cc-ice.txt'), pBi = read(W + 'minimal/proposal-org-new-cc-ice-b.txt'), rBi = read(W + 'minimal/check-report-org-new-cc-ice-b.jsonld');
+    const B_ = h(rBi), onB = [{ reportS: rBi, paste: pBi, promptText: prIce }];
+    const e106 = [E(ORG, 'accept', { report: B_, by: AAR, at: T1002 }), E(CC, 'accept', { report: B_, by: AAR, at: T1003 })];
+    const conf106 = [{ thing: { key: THCC }, by: AAR, at: T1000 }];
+    const run106 = (extra) => accept(sk2, sk2S, inv2, inv2S, fx2B, DX(e106, extra), onB, sddIce);
+    s106 = write(W + 'minimal/sdd-org-cc-ice-confirmed.jsonld', run106({ confirmations: conf106 }));
+    { const d = sddOf(s106), provB = provOf(rBi, pBi, prIce), tB = extract(pBi).things.find((t) => t.id === 't1');
+      const wantOrg = { key: ORG, class: 'cco:ont00001180', label: 'an organizational unit of the company', evidence: [ORG], rationale: tB.rationale, splitFrom: null, provenance: provB, acceptance: ACC(AAR, T1002), confirmation: null };
+      const wantCC = Object.assign({}, prevThing(sddIce, THCC), { acceptance: ACC(AAR, T1003), confirmation: { by: AAR, at: T1000 } });
+      const mO = mapOf(s106, ORG), mC = mapOf(s106, CC);
+      assert(tB.class === 'cco:ont00001180' && tB.label === 'an organizational unit of the company' && sameJ(tB.evidence, [ORG]) && iceCurie(prevThing(sddIce, THCC).class), 'W-CS6-Δ106: reply B\'s t1, and the known thing classed as information content');
+      assert(thingKeys(s106).join() === [ORG, THCC].join() && sameRec(thingOf(s106, ORG), wantOrg) && sameRec(thingOf(s106, THCC), wantCC)
+        && sameJ(mO.provenance, provB) && mO.referentClass === 'cco:ont00001180' && sameJ(mO.acceptance, ACC(AAR, T1002))
+        && sameRec(mapOf(s106, NAME), mapOf(sddIce, NAME)) && mapOf(s106, NAME).about === ORG
+        && sameJ(mC.provenance, provB) && mC.about === THCC && mC.role === 'designates' && mC.iceClass === 'cco:ont00000077' && mC.relation === null && sameJ(mC.nullEquivalents, []) && sameJ(mC.acceptance, ACC(AAR, T1003))
+        && !d.open.length && !d.retired.length && !d.retiredThings.length && d.mappings.map((m) => m.key).join() === [ORG, NAME, CC].join(), 'W-CS6-Δ106', d); }
+    refusal('W-CS6-Δ106 (b)', 'E-ACC-UNCONFIRMED', THCC, () => run106({}));
+    // the control: W-CS6-Δ104 (the same known thing merged into reply A's referent) still gives its file
+    assert(read(W + 'minimal/sdd-org-merged-known.jsonld') === s104, 'W-CS6-Δ106: control (W-CS6-Δ104)');
+    // ---- W-PRO8-Δ21: reply K, full/proposal-person-b.txt with the known ot:Person as the type's referent ----
+    const i0 = pB.indexOf('"things": ['), i1 = pB.indexOf('\n  ],\n', i0);
+    assert(i0 > 0 && i1 > i0 && pB.indexOf('"things": [', i0 + 1) < 0, 'proposal-person-known: the things member of full/proposal-person-b.txt');
+    let pK = pB.slice(0, i0) + '"things": [],' + pB.slice(i1 + '\n  ],'.length);
+    pK = replaceOnce(pK, '"referent": "t1"', '"referent": "ot:Person"', 'proposal-person-known (referent)');
+    pK = replaceOnce(pK, '"referentClass": "bfo:BFO_0000015"', '"referentClass": "cco:ont00001262"', 'proposal-person-known (referentClass)');
+    pK = replaceOnce(pK, '"rationale": "Reply b: Person read as a process."', '"rationale": "Reply k: each record is about the known person."', 'proposal-person-known (ot:Person\'s rationale)');
+    pK = replaceOnce(pK, '"relation": "bfo:BFO_0000063"', '"relation": "cco:ont00001798"', 'proposal-person-known (Manager\'s relation)');
+    pK = replaceOnce(pK, '"rationale": "Reply b: a person precedes their manager."', '"rationale": "Reply k: a person is supervised by their manager."', 'proposal-person-known (Manager\'s rationale)');
+    pK = write(W + 'full/proposal-person-known.txt', pK);
+    { const a = JSON.parse(pB); a.things = []; const t = a.mappings.find((m) => m.key === 'ot:Person'); t.referent = 'ot:Person'; t.referentClass = 'cco:ont00001262'; t.rationale = 'Reply k: each record is about the known person.';
+      const m = a.mappings.find((x) => x.key === 'at:Person/Manager'); m.relation = 'cco:ont00001798'; m.rationale = 'Reply k: a person is supervised by their manager.';
+      const prev = sddOf(sddFull);
+      assert(ser(a) === pK && pK.includes('\n  "things": [],\n') && prev.things.find((x) => x.key === 'ot:Person').class === 'cco:ont00001262' && mapOf(sddFull, 'at:Person/Manager').relation === 'cco:ont00001798'
+        && promptKnown(prP).some((k) => k.key === 'ot:Person' && k.class === 'cco:ont00001262'), 'proposal-person-known: full/proposal-person-b.txt with exactly the stated changes; the class and relation those of full/sdd.jsonld; ot:Person a KNOWN line of the prompt'); }
+    const rK = write(W + 'full/check-report-person-known.jsonld', reportOf(fskS, prP, pK, check(prP, pK)));
+    okReport('check-report-person-known', rK, prP, pK, h(sddFull));
+    assert(JSON.parse(rK).skeletonSha256 === h(fskS), 'check-report-person-known: on full/skeleton.jsonld');
+
+    // ---- W-CS6-Δ105: two unresolved references by key (R-S39, 2026-12-14) ----
+    const THNAME = 'th:at:Organization/Name', THLOC = 'th:at:Organization/Location';
+    assert(strCmp(THLOC, THNAME) < 0 && strCmp(THCC, THNAME) < 0, 'W-CS6-Δ105: the earlier keys in key order');
+    { const rel = { [CC]: 'bfo:BFO_0000178' };
+      const run21 = (pairRefs) => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [], { relations: rel, merges: [pairRefs] }), onThings);
+      assert(!thingKeys(sddThings).includes(THNAME) && !thingKeys(sddThings).includes(THLOC), 'W-CS6-Δ105 (a): neither key is a thing of W-CS6-Δ21\'s act');
+      const chk = (label, key, fn) => { const r = refusal(label, 'E-ACC-THING-ACT', key, fn); assert(!/the referent of a type this act rejects/.test(r.detail || ''), label + ': not F3\'s message', r.detail); };
+      chk('W-CS6-Δ105 (a)', THLOC, () => run21([{ key: THNAME }, { key: THLOC }]));
+      chk('W-CS6-Δ105 (b)', THLOC, () => run21([{ key: THLOC }, { key: THNAME }]));
+      // not a witness: two unresolved {report, id} references give null, in either order (R-S39)
+      assert(!extract(thP).things.some((t) => t.id === 't8' || t.id === 't9'), 'R-S39: no t8 or t9 in W-CS4-Δ21\'s reply');
+      chk('R-S39: two unresolved {report, id}', null, () => run21([R(thRep, 't9'), R(thRep, 't8')]));
+      chk('R-S39: two unresolved {report, id}, the other order', null, () => run21([R(thRep, 't8'), R(thRep, 't9')])); }
+    { const rNew = read(W + 'minimal/check-report-org-cc-new.jsonld'), pNew = read(W + 'minimal/proposal-org-cc-new.txt');
+      const run97b = (pairRefs) => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC], [], { merges: [pairRefs] }), [{ reportS: rNew, paste: pNew, promptText: prOC }], sddThings);
+      assert(!thingKeys(sddThings).includes(THNAME) && thingKeys(sddThings).includes(THCC) && thingKeys(s97).includes(THCC), 'W-CS6-Δ105 (c): no previous thing keyed th:at:Organization/Name; th:at:Organization/Cost Center reopened while t1 takes its key');
+      refusal('W-CS6-Δ105 (c)', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: THNAME }, { key: THCC }]));
+      refusal('W-CS6-Δ105 (d)', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: THCC }, { key: THNAME }]));
+      // the control: W-CS6-Δ103 (a) and (b), one reference unresolved and the other resolving → the unresolved one's key
+      refusal('W-CS6-Δ105: control (W-CS6-Δ103 (a))', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: THCC }, { key: ORG }]));
+      refusal('W-CS6-Δ105: control (W-CS6-Δ103 (b))', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: ORG }, { key: THCC }])); } }
+
   // every SDD this section writes: things and retiredThings disjoint, every mergedInto resolves (V-S9)
-  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97, tieA, tieB, s104]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D, rulings of 2026-12-14): disjoint, mergedInto resolves');
+  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97, tieA, tieB, s104, s106]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D, rulings of 2026-12-14): disjoint, mergedInto resolves');
 }
 
 // ---- V-S10 and G4 (./props.cjs, an independent oracle and generator) against this file's R-S8, C-S4 and C-S6 ----
