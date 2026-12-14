@@ -1,0 +1,55 @@
+
+V-O1 3/4 · V-O2 4/4 · V-O3 4/4 · crashed 0 · 128 s · CLI calls 47
+  V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 1212 pass, 0 fail
+  V-O1  pass  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 13 pass, 0 fail
+  V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 28 pass, 0 fail
+  V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 28 pass, 0 fail
+  V-O1  pass  the decisions shown are exactly those held: 2110 pass, 0 fail
+  V-O1  pass  acceptorName changes only on the name act: 135 pass, 0 fail
+  V-O1  pass  relations change only on the Relation act: 450 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading: 21 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name: 170 pass, 0 fail
+  V-O1  pass  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report): 170 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name: 149 pass, 0 fail
+  V-O1  pass  V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing: 1 pass, 0 fail
+  V-O1  pass  an act changes decisions only for the keys it names: 980 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply): 4 pass, 0 fail
+  V-O1  pass  V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2): 4 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one: 4 pass, 0 fail
+  V-O1  pass  a merge is recorded as a merge note: 5 pass, 0 fail
+  V-O1  pass  a merge changes no decision: 73 pass, 0 fail
+  V-O1  FAIL  V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made: 76 pass, 3 fail
+  V-O1  pass  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 52 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 270 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 93 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the time of the click: 93 pass, 0 fail
+  V-O1  pass  V-O1 the save: no save gives "This save would not record your decisions as made, on {key}.": 16 pass, 0 fail
+  V-O1  pass  every SDD saved records exactly the decisions held (CV-O3 v1.0): 609 pass, 0 fail
+  V-O1  pass  each thing a saved mapping names has its reply's class and label: 19 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with: 115 pass, 0 fail
+  V-O1  pass  no saved thing classed as information content without a confirmation: 37 pass, 0 fail
+  V-O1  pass  a confirmation is the name and time of its Confirm assessed act: 3 pass, 0 fail
+  V-O1  pass  a split is recorded as a split block: 5 pass, 0 fail
+  V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 5 pass, 0 fail
+  V-O1  pass  a split changes no decision: 78 pass, 0 fail
+  V-O1  pass  Accept all N decides exactly N undecided items: 5 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: every Clear decision with the act it clears: 66 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing: 3 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing: 26 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: an act on an item names the reply it was made on: 12 pass, 0 fail
+  V-O1  pass  no relation outside the chooser's candidates at the act: 9 pass, 0 fail
+  V-O1  pass  a prompt built over a previous SDD names it: 1 pass, 0 fail
+  V-O1  pass  each carried mapping not decided again is byte-identical: 61 pass, 0 fail
+  V-O1  pass  V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own: 12 pass, 0 fail
+  V-O1  pass  V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act: 1 pass, 0 fail
+  V-O1  pass  a refused save shows its refusal: 3 pass, 0 fail
+  V-O1  pass  a session whose previous SDD is not the one its prompts name saves nothing: 1 pass, 0 fail
+  V-O1  pass  confirmations change only on Confirm assessed: 96 pass, 0 fail
+  V-O1  pass  Reject thing rejects the items about the thing: 13 pass, 0 fail
+  V-O1  pass  Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected: 1 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order: 1 pass, 0 fail
+  V-O2  pass  the request log after load is empty: 4 pass, 0 fail
+  V-O3  pass  an unquoted text is fixed UI text or RV-O1 vocabulary: 17026 pass, 0 fail
+  V-O3  pass  a quoted text is a substring of the reliance set: 19697 pass, 0 fail
+  V-O3  pass  no element created from a paste (markup): 99 pass, 0 fail
+  V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 607 pass, 0 fail
