@@ -2761,6 +2761,17 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
       check('W-CS6-Δ103 (c) W-CS6-Δ97\'s inputs with [{key: ot:Organization}, {R, t9}] (no t9) in place of the confirmation → key null', () => refused(D97({ merges: [[{ key: ORG }, ref(R97, 't9')]] }), 'E-ACC-THING-ACT', null));
       check('W-CS6-Δ103 (d) both references resolve: W-CS6-Δ44 (two referents) → key ot:Organization, the earlier', () => refused(FULLC(FULL_ALL({ confirmations: [C(ref(FR, 't9'))], merges: [[ref(FR, 't1'), ref(FR, 't2')]] })), 'E-ACC-THING-ACT', ORG));
       check('W-CS6-Δ103 (e) its pair in the other order → the same key', () => refused(FULLC(FULL_ALL({ confirmations: [C(ref(FR, 't9'))], merges: [[ref(FR, 't2'), ref(FR, 't1')]] })), 'E-ACC-THING-ACT', ORG));
+      // (f)-(j), added 2026-12-14 on the correction to the ruling's words (prop-008 ec46391): one reference unresolved and the
+      // other F3's → the unresolved reference keys the refusal, and the message is not F3's (R-S39 as corrected)
+      const notF3 = (args, key) => { const out = join(TMP, `${n++}-never.jsonld`), r = sdd('accept', ...args, '--out', out); const base = all(exitIs(r, 1), stderrIs(r, 'E-ACC-THING-ACT'), nothing(r, out)); if (base !== true) return base;
+        const o = JSON.parse(r.err.split(String.fromCharCode(10)).filter(Boolean)[0]); return all(deq(o.key, key, 'refusal key'), o.message === THING_ACT_MSG(ORG) ? `the message is F3's: ${JSON.stringify(o.message)}` : true); };
+      const D98b = (merges) => MINC(RT, PTH, decide({ list: REJ_ORG, relations: { [CC]: 'bfo:BFO_0000178' }, merges }));
+      check("static: W-CS6-Δ103 (f) minimal/proposal-things.txt has no thing t9", () => deq((pasteObj(PTH).things || []).some((t) => t.id === 't9'), false, 'a thing t9'));
+      check("W-CS6-Δ103 (f) W-CS6-Δ98 (b)'s act with [{R, t9}, {R, t1}] (t9 no thing; t1 the rejected ot:Organization's referent) → key null, the message not F3's", () => notF3(D98b([[ref(RT, 't9'), ref(RT, 't1')]]), null));
+      check("W-CS6-Δ103 (g) the pair in the other order → the same", () => notF3(D98b([[ref(RT, 't1'), ref(RT, 't9')]]), null));
+      check("W-CS6-Δ103 (h) the same act with [{key: th:at:Organization/Cost Center}, {key: ot:Organization}] (no previous SDD) → key th:at:Organization/Cost Center, the message not F3's", () => notF3(D98b([[{ key: CCK }, { key: ORG }]]), CCK));
+      check("W-CS6-Δ103 (i) the pair in the other order → the same", () => notF3(D98b([[{ key: ORG }, { key: CCK }]]), CCK));
+      check("W-CS6-Δ103 (j) control: W-CS6-Δ98 (b) itself ([{R, t2}, {R, t1}], t2 resolving) → key ot:Organization with F3's message", () => refused(D98b([[ref(RT, 't2'), ref(RT, 't1')]]), 'E-ACC-THING-ACT', ORG, 1, { exact: THING_ACT_MSG(ORG) }));
       check('W-CS6-Δ103 control (W-CS6-Δ97\'s control 1, no merge) → minimal/sdd-org-cc-new.jsonld', () => acceptExact(D97({}), 'minimal/sdd-org-cc-new.jsonld', { maskM: [CC], maskT: [CCK], inspect: SDD97 }));
 
       // ---- W-CS6-Δ104: a known thing merged into a reply's referent, and a later reply's attribute about it (J-M6-6; R-S38, R-S39, R-S40, R-S43) ----
