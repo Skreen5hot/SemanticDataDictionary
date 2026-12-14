@@ -1,0 +1,607 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Ports~1Protocols",
+   "keys": [
+    "at:Network 0/Ports~1Protocols"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 0/Code",
+   "keys": [
+    "at:Network 0/Code"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ct:ot:object-type~1network-0-0",
+   "keys": [
+    "ct:ot:object-type~1network-0-0"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1status-0",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1status-0"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1ports-protocols-1",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1ports-protocols-1"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1notes-3",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1notes-3"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Größe 1/Name 2",
+   "keys": [
+    "at:Größe 1/Name 2"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1version-4",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1version-4"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1licence-2-2",
+   "keys": [
+    "ot:object-type~1licence-2-2",
+    "at:Network 0/Code 2",
+    "at:object-type-attribute~1gro-e-1~1url-8",
+    "at:object-type-attribute~1gro-e-1~1notes-2-9",
+    "at:object-type-attribute~1licence-2~1label-10",
+    "ct:ot:object-type~1licence-2-2"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1site-3-3",
+   "keys": [
+    "ot:object-type~1site-3-3",
+    "at:Größe 1/IP Address",
+    "at:Site 3/Name 3"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1site-3~1serial-number-7",
+   "keys": [
+    "at:object-type-attribute~1site-3~1serial-number-7"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 3/Serial Number 2",
+   "keys": [
+    "at:Site 3/Serial Number 2"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Site 3/Code 2",
+   "keys": [
+    "at:Site 3/Code 2"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1site-3~1active-5",
+   "keys": [
+    "at:object-type-attribute~1site-3~1active-5"
+   ],
+   "by": "",
+   "at": "2026-12-14T12:02:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Network 0/Code 2",
+   "decision": "accept",
+   "report": "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T12:02:41Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:Network 0/Cost~0Center"
+   },
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T12:02:42Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Site 3/Serial Number 2",
+   "decision": "reject",
+   "report": "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T12:02:42Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Größe 1/Name 2",
+   "decision": "accept",
+   "report": "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T12:02:43Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:object-type~1gro-e-1-1"
+    },
+    {
+     "key": "th:at:Network 0/Cost~0Center"
+    }
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T12:02:45Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1gro-e-1~1ports-protocols-1",
+   "relation": "cco:ont00001934",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T12:02:47Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:37.365Z",
+   "t1": "2026-12-14T12:02:37.464Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:37.546Z",
+   "t1": "2026-12-14T12:02:37.602Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:37.669Z",
+   "t1": "2026-12-14T12:02:37.732Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:object-type~1network-0-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:37.787Z",
+   "t1": "2026-12-14T12:02:37.865Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1status-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:37.923Z",
+   "t1": "2026-12-14T12:02:37.985Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1ports-protocols-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.043Z",
+   "t1": "2026-12-14T12:02:38.100Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1notes-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.152Z",
+   "t1": "2026-12-14T12:02:38.218Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Größe 1/Name 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.273Z",
+   "t1": "2026-12-14T12:02:38.332Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1version-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.383Z",
+   "t1": "2026-12-14T12:02:38.433Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1licence-2-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.486Z",
+   "t1": "2026-12-14T12:02:38.533Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1site-3-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.585Z",
+   "t1": "2026-12-14T12:02:38.632Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1site-3~1serial-number-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.685Z",
+   "t1": "2026-12-14T12:02:38.732Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 3/Serial Number 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.784Z",
+   "t1": "2026-12-14T12:02:38.832Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 3/Code 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T12:02:38.887Z",
+   "t1": "2026-12-14T12:02:38.932Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1site-3~1active-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 2,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T12:02:41.161Z",
+   "t1": "2026-12-14T12:02:41.237Z",
+   "extra": {
+    "key": "at:Network 0/Code 2",
+    "rp": "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Network 0/Code 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 4,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T12:02:42.156Z",
+   "t1": "2026-12-14T12:02:42.249Z",
+   "extra": {
+    "conf": [
+     "known:th:at:Network 0/Cost~0Center"
+    ],
+    "ref": "known:th:at:Network 0/Cost~0Center"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Network 0/Cost~0Center",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 5,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T12:02:42.542Z",
+   "t1": "2026-12-14T12:02:42.683Z",
+   "extra": {
+    "key": "at:Site 3/Serial Number 2",
+    "rp": "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Site 3/Serial Number 2",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 7,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T12:02:43.318Z",
+   "t1": "2026-12-14T12:02:43.398Z",
+   "extra": {
+    "key": "at:Größe 1/Name 2",
+    "rp": "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Größe 1/Name 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 11,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T12:02:45.746Z",
+   "t1": "2026-12-14T12:02:45.966Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b|t1",
+     "5cbbe408add9639c852021c228d9ea034a46c3dccb8bbfe46709adf73018338b|t2",
+     "known:ot:object-type~1gro-e-1-1",
+     "known:th:at:Größe 1/Name 2",
+     "known:ot:object-type~1licence-2-2",
+     "known:ot:object-type~1site-3-3",
+     "known:th:at:Network 0/Cost~0Center",
+     "2a761722b93a4b156c90befb2adf289b2d60817e8f400ff94e0b5fc3f242e86f|t1",
+     "2a761722b93a4b156c90befb2adf289b2d60817e8f400ff94e0b5fc3f242e86f|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1gro-e-1-1",
+     "name": "Merge with…",
+     "nth": 1
+    },
+    {
+     "t": "mergePick",
+     "j": 6,
+     "label": "th:at:Network 0/Cost~0Center"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 13,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T12:02:47.872Z",
+   "t1": "2026-12-14T12:02:47.924Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-1~1ports-protocols-1",
+    "v": "cco:ont00001934"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001934",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1gro-e-1~1ports-protocols-1",
+     "nth": 0,
+     "v": "cco:ont00001934"
+    }
+   ]
+  }
+ ]
+}

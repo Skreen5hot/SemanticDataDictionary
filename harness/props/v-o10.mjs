@@ -397,7 +397,7 @@ async function runSession(i, browser) {
       // the note's text names ids only, and ids repeat across replies: two merges of the same ids in two sections are two
       // notes; one merge is one note, in the section where it was made (M.mergeSec: text → the sections of its merge acts)
       for (const [t, secs] of per) { const made = M.mergeSec.get(t); const twice = secs.filter((h, i) => secs.indexOf(h) !== i); const elsewhere = made ? secs.filter((h) => !made.has(h)) : [];
-        ok(P1, c1, RC.oneNote, !twice.length && !elsewhere.length, `${what}: the merge note ${JSON.stringify(t)} shown ${secs.length} time(s), in ${JSON.stringify(secs.map((h) => h?.slice(0, 8)))}${made ? `; its merge was made in ${JSON.stringify([...made].map((h) => h?.slice(0, 8)))}` : ''}`); } }
+        ok(P1, c1, RC.oneNote, !twice.length && !elsewhere.length, `${what}: the merge note ${JSON.stringify(t)} shown ${secs.length} time(s), in ${JSON.stringify(secs.map((h) => h?.slice(0, 8)))}${made ? `; its merge was made in ${JSON.stringify([...made].map((h) => h?.slice(0, 8)))}` : ''}; the sections shown: ${JSON.stringify((g.replies || []).map((h) => h?.slice(0, 8)))}`); } }
     // a known thing merged away (`{thing} is merged into {id} of Reply {h} and will be saved with it.`), and a known survivor
     // (`{id} of Reply {h} is merged into {thing}; the merge is on its block in Reply {h}.`), in sections other than the merge's
     const NOACT = ['Confirm assessed', 'Merge with…', 'Split…', 'Reject thing'];
@@ -680,7 +680,11 @@ async function runSession(i, browser) {
     const ref = x.ref ?? [...(x.conf || [])][0] ?? '';
     // a split block shows the thing it was split from; after a merge it shows the survivor, and the act may name the thing
     // merged into it: the id is judged up to the merges exported before the act (`viaMerge`)
-    const sp = ref.startsWith('split:') ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
+    // Task F (CI's rc-vo session 280): a split of a known thing (`split:<report>|<key>|`, its `from` a key, not `tN`) is named
+    // by that key (V-O1: "a thing by report and id, or by key"; R-S38: a confirmation of the thing split covers the thing the
+    // split makes), not by the section's report
+    const knownSplit = (r) => r.startsWith('split:') && !/^td+$/.test(splitParts(r).from);
+    const sp = ref.startsWith('split:') && !knownSplit(ref) ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (knownSplit(r) ? [splitParts(r).from] : r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
     if (k === 'confirm') return one(/^confirm$/, mustOf(ref), sp);
     // a confirmation is shown on the block of the thing that survives the merges (R-S38: an entry naming a thing merged into
     // the survivor covers it), so the Clear decision pressed on t1's block may clear the Confirm assessed act that named
@@ -713,13 +717,17 @@ async function runSession(i, browser) {
       for (const e of expectFor(p)) {
         if (e.group) { // Reject thing: "as one act per item" — a decide (reject) per item it rejected, a reconsider per carried item it reconsidered
           const ch = Object.keys(p.after.items).filter((key) => p.after.items[key].dec !== p.before.items[key]?.dec);
-          // an item this act left as it was (already rejected by the same name) is in reach, but not when the next action is
-          // an Accept or Reject on it: its act, in the same second, is that action's (Task E, session 105)
-          const nx = performed[performed.indexOf(p) + 1], nxKey = nx && (nx.kind === 'accept' || nx.kind === 'reject') ? nx.extra?.key : null;
-          const reach = new Set([...ch, ...Object.keys(p.after.items).filter((key) => p.after.items[key].dec === `Rejected by ${p.by}` && !(key === nxKey && !ch.includes(key)))]);
+          // an item this act left as it was (already rejected by the same name) is in reach: the page may or may not record
+          // its per-item act. Its act is the group's only while the group's acts stay in key order ("recorded in the key order
+          // of their items"); one out of that order, in the same second, is the next action's (Task E, session 105). Task F:
+          // the earlier rule (not when the next action decides that item) failed CI's rc-vo session 83, where the page
+          // recorded the group's act for the item and none for the next Reject, which changed nothing (no act). Items the act
+          // changed are always the group's, so a page that records them out of key order still fails the key-order clause.
+          const reach = new Set([...ch, ...Object.keys(p.after.items).filter((key) => p.after.items[key].dec === `Rejected by ${p.by}`)]);
+          const chSet = new Set(ch); let lastRejKey = null;
           const got = [], taken = new Set(); // reconsiders, and a reject per item, each item once: an Accept made just after, in the same second, is not taken (sessions 91, 226, 291)
-          const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z));
-          while (i < acts.length && (isRecon(acts[i]) || isRej(acts[i])) && strsOf(acts[i]).some((z) => reach.has(z)) && inWindow(acts[i], p.t0, p.t1)) { if (!isRecon(acts[i])) strsOf(acts[i]).filter((z) => reach.has(z)).forEach((z) => taken.add(z)); got.push(acts[i++]); }
+          const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z) && (chSet.has(z) || lastRejKey === null || lastRejKey < z));
+          while (i < acts.length && (isRecon(acts[i]) || isRej(acts[i])) && strsOf(acts[i]).some((z) => reach.has(z)) && inWindow(acts[i], p.t0, p.t1)) { if (!isRecon(acts[i])) strsOf(acts[i]).filter((z) => reach.has(z)).forEach((z) => { taken.add(z); lastRejKey = z; }); got.push(acts[i++]); }
           const decided = new Set(got.filter((a) => /^decide$/.test(kindOf(a)) && strsOf(a).includes('reject')).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
           const recon = new Set(got.filter((a) => /^reconsider$/i.test(kindOf(a))).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
           const missR = ch.filter((key) => p.after.items[key].dec === `Rejected by ${p.by}` && !decided.has(key)), missC = ch.filter((key) => p.after.items[key].dec.startsWith('Reconsidering.') && !recon.has(key) && !decided.has(key));
@@ -779,7 +787,7 @@ async function runSession(i, browser) {
   // read by its kind and strings; operations that are not CV-O2 acts (openSchema, buildPromptSet, checkPaste,
   // activate, …) are passed over, setName sets the name of the acts after it.
   const WORK_ACT = /^(decide|clear|acceptAll|rejectThing|split|merge|confirm|setRelation|relation|setNullEquivalents|reconsider|keep)/i;
-  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); const [rep, id] = ref.startsWith('split:') ? (({ rep, id }) => [rep, id])(splitParts(ref)) : ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
+  const tokenOf = (ref) => { if (!ref) return null; if (ref.startsWith('known:')) return ref.slice(6); if (ref.startsWith('split:') && !/^td+$/.test(splitParts(ref).from)) return splitParts(ref).from; /* a known thing's split, by its key (Task F, session 280) */ const [rep, id] = ref.startsWith('split:') ? (({ rep, id }) => [rep, id])(splitParts(ref)) : ref.split('|'); const k = pasteLog.findIndex((z) => z.sha === rep); return k < 0 ? `?:${id}` : `r${k}:${id}`; };
   function workExpect(p) {
     const k = p.kind, B = p.before.items, A = p.after.items; const x = { ...p.extra, key: p.extra.key ?? [...p.rec].reverse().find((z) => z.t === 'item')?.key }; const one = (re, must, extra = {}) => [{ re, must, ...extra }];
     const ref = x.ref ?? [...(x.conf || [])][0] ?? ''; const tok = (r) => { const t = tokenOf(r); return t ? [t] : []; };
@@ -789,7 +797,11 @@ async function runSession(i, browser) {
     if (k === 'clear') return one(/^clearDecision$/i, [x.key], { clearing: true });
     const sp = ref.startsWith('split:') && tok(ref).length ? { viaMerge: tok(ref)[0] } : {}; const tk = ref.startsWith('split:') ? [] : tok(ref);
     if (k === 'confirm') return one(/^confirm/i, tk, sp);
-    if (k === 'clearConfirm') return one(splitUndone(p, ref) ? /^clearSplit/i : /^clearConfirm/i, tk, { clearing: true, ...sp });
+    // as in the review details (Task D, session 37): a confirmation is shown on the survivor's block, so the Clear decision
+    // pressed there may clear the Confirm assessed act that named a thing merged into it; the work file's act names that
+    // act's thing, judged up to the merges before it (Task F: CI's rc-vo session 169, ["clearConfirmation", "r1:t2"] for
+    // t2's confirmation shown on t1's block after t2 was merged into t1)
+    if (k === 'clearConfirm') return splitUndone(p, ref) ? one(/^clearSplit/i, tk, { clearing: true, ...sp }) : one(/^clearConfirm/i, ref.startsWith('split:') || ref.startsWith('known:') ? tk : [], { clearing: true, ...(ref.startsWith('split:') ? sp : ref.startsWith('known:') ? {} : { viaMerge: tk[0] }) });
     if (k === 'relation') return one(/relation$/i, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') });
     if (k === 'nullEq') { const v = [...p.rec].reverse().find((z) => z.t === 'nullEq'); if ((B[x.key]?.ne ?? '') === (v?.v ?? '')) return []; return one(/NullEquivalents/i, [x.key, ...(v ? [v.v] : [])]); } // as in the review details (Task F: an unchanged commit is no act, CV-O2 2026-12-14)
     if (k === 'merge') { const b = [...p.rec].reverse().find((z) => z.t === 'block'); return one(/^merge/i, tok(b?.ref)); }
@@ -961,23 +973,27 @@ async function runSession(i, browser) {
       rec.push({ t: 'step', step });
       if (!M.mismatch && rn.bool(0.08)) await unnamedAttempt(`step ${step}`); // Task F (Q-D3 A): rn's draw, so r's are unchanged
       const x = r.next();
-      const items = o.items, blocks = o.blocks;
+      // Task F (CV-O2 as revised 2026-12-14: "While Your name is empty, Accept, Reject, Accept all, Confirm assessed, Merge with…,
+      // Split… and Reject thing are disabled"): a draw that types a name first re-reads items and blocks, as observed after the
+      // name, since those observed before it show the decide controls disabled (sessions 33, 34, 41, 46, 49, 58 of the first F6 run)
+      let items = o.items, blocks = o.blocks;
+      const nameFirst = async () => { if (!M.name) { await setName(r.pick(NAMES)); items = o.items; blocks = o.blocks; } };
       if (x < 0.16 || !M.replies.size) { const b = r.int(0, Math.max(0, M.prompts.length - 1)); const y = r.next(); await paste(b, y < 0.6 ? 'valid' : y < 0.72 ? 'mutated' : y < 0.85 ? 'decides' : 'k2'); }
       else if (x < 0.22) await setName(r.pick(NAMES));
       else if (x < 0.40) { // Accept / Reject an item
-        if (!M.name) await setName(r.pick(NAMES));
+        await nameFirst();
         const c = items.filter((it) => it.acts.accept || it.acts.reject); if (c.length) { const it = r.pick(c); const d = it.acts.accept && (!it.acts.reject || r.bool(0.75)) ? 'accept' : 'reject';
           const src = replyOfKey(it.key); const w = await act(d, () => itemButton(it.idx, d === 'accept' ? 'Accept' : 'Reject'), new Set([it.key]), { key: it.key, rp: src?.rp?.sha });
           if (w) { const old = M.dec.get(it.key); if (!(old && old.d === d && old.by === M.name && old.reply?.rp === src?.rp)) M.dec.set(it.key, { d, by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); M.cleared.delete(it.key); } }
       } else if (x < 0.45) { // Accept all
-        if (!M.name) await setName(r.pick(NAMES));
+        await nameFirst();
         if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const cancel = r.bool(0.2);
           const w = await act(cancel ? 'acceptAllCancel' : 'acceptAll', async () => { rec.push({ t: 'bulk' }); await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); rec.push({ t: 'dialog', name: cancel ? 'Cancel' : 'Confirm' }); await page.getByRole('dialog').getByRole('button', { name: cancel ? 'Cancel' : 'Confirm', exact: true }).click(); await settle(); return true; }, cancel ? new Set() : undec);
           if (w && !cancel) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length} items changed of ${undec.size} undecided`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m }, relAtSave: M.rel.get(it.key) ?? null }); } } }
       } else if (x < 0.50) { // Clear decision on an item
         const c = items.filter((it) => it.acts.clear); if (c.length) { const it = r.pick(c); const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
       } else if (x < 0.57) { // Confirm assessed (or its Clear decision)
-        if (!M.name) await setName(r.pick(NAMES));
+        await nameFirst();
         const c = blocks.filter((b) => b.buttons.includes('Confirm assessed')); const cc = blocks.filter((b) => b.confirmation);
         if (c.length && (!cc.length || r.bool(0.8))) { const b = r.pick(c); const w = await act('confirm', () => blockButton(b.ref, 'Confirm assessed', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) { M.conf.set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(b.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 }); }; }
         else if (cc.length) { const b = r.pick(cc); const w = await act('clearConfirm', () => blockButton(b.ref, 'Clear decision', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref }); if (w) M.conf.delete(b.ref); }
@@ -986,7 +1002,7 @@ async function runSession(i, browser) {
           const w = await act('relation', async () => { rec.push({ t: 'relation', key: it.key, nth: o.items.filter((z) => z.idx < it.idx && z.key === it.key).length, v }); await page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).locator('select[aria-label="Relation"]').selectOption(v); await settle(); return true; }, new Set([it.key]), { key: it.key, v });
           if (w) { if (v) { M.rel.set(it.key, v); M.relOptions.set(it.key, it.chooser.options.filter(Boolean)); } else M.rel.delete(it.key); const d = M.dec.get(it.key); if (d) d.relAtSave = v || null; } }
       } else if (x < 0.71) { // Merge with… (drawn at 3%: most merges of two type referents are refused, R-S39)
-        if (!M.name) await setName(r.pick(NAMES));
+        await nameFirst();
         const c = blocks.filter((b) => b.buttons.includes('Merge with…')); if (c.length) { const b = r.pick(c);
           const w = await act('merge', async () => { if (!(await blockButton(b.ref, 'Merge with…', b.j))) return false; const d = page.locator('[data-testid="dialog-merge"]'); const radios = d.locator('input[type="radio"]'); const nR = await radios.count(); if (nR && r.bool(0.15)) { await dialogDismiss(d, 'merge'); return false; } if (!nR) { ex.emptyMergeDialogs = (ex.emptyMergeDialogs || 0) + 1; rec.push({ t: 'dlgCancel' }); await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; } { const j = r.int(0, nR - 1); rec.push({ t: 'mergePick', j, label: await radios.nth(j).evaluate(lbl) }); await radios.nth(j).check(); } rec.push({ t: 'mergeGo' }); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
           if (w) for (const t of w.after.merges) if (!w.before.merges.includes(t)) M.mergeSec.set(t, new Set([...(M.mergeSec.get(t) || []), b.sec])); // Task F (J-M6-6 C): the section whose Merge with… was pressed
@@ -1003,7 +1019,7 @@ async function runSession(i, browser) {
             // CV-O2 Split: "the moved attributes are shown under a new block `Split from {id}`" (the checkbox labels are the keys)
             { const want = JSON.stringify([...splitPicked].sort()); ok(P1, c1, 'a split shows the moved attributes under a new block Split from {id} (CV-O2)', o.blocks.some((z) => z.splitFrom && JSON.stringify([...z.items].sort()) === want), `moved ${want}; split blocks ${JSON.stringify(o.blocks.filter((z) => z.splitFrom).map((z) => z.items))}`); } for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a split changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } }
       } } else if (x < 0.80) { // Reject thing
-        if (!M.name) await setName(r.pick(NAMES));
+        await nameFirst();
         const c = blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { const b = r.pick(c);
           // CV-O2 (revised 2026-12-12): "rejects, as one act per item, every item of the review that names the thing (its
           // type, the attributes about it)". An item names the thing when the reply it shows (CV-O2, clarified
