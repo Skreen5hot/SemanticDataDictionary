@@ -1,0 +1,53 @@
+h-s1	H-S1 in a container with networking disabled (full n)	﻿2026-12-14T16:38:22.0992313Z ##[group]Run docker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-704f416aa853be23fdb6254b9bb6dac208e00c7b
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:22.0993491Z ^[[36;1mdocker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-704f416aa853be23fdb6254b9bb6dac208e00c7b^[[0m
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:22.1022274Z shell: /usr/bin/bash -e {0}
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:22.1022678Z ##[endgroup]
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.3134137Z Unable to find image 'node:22' locally
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.5257255Z 22: Pulling from library/node
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6635035Z 1e6e7ca511b9: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6635921Z bdae095a5e19: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6636238Z db1d5603818e: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6636641Z 61803e51d379: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6637874Z 525735b95866: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6638184Z fa4cb63d8536: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6638563Z d0755cdab91b: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6638841Z 425e0c338781: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6639316Z 525735b95866: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6639557Z fa4cb63d8536: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6639801Z d0755cdab91b: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6640087Z 425e0c338781: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.6640315Z 61803e51d379: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.9227579Z bdae095a5e19: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:23.9228547Z bdae095a5e19: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.1702880Z 1e6e7ca511b9: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.1705112Z 1e6e7ca511b9: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.2387866Z 525735b95866: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.2390166Z 525735b95866: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.3339298Z db1d5603818e: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.3340165Z db1d5603818e: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.3889980Z d0755cdab91b: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.3890614Z d0755cdab91b: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.4397863Z 425e0c338781: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.4398592Z 425e0c338781: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.8520538Z fa4cb63d8536: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:24.8521063Z fa4cb63d8536: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:25.2514935Z 1e6e7ca511b9: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:25.5762742Z bdae095a5e19: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:26.0650993Z 61803e51d379: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:26.0652615Z 61803e51d379: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:26.7695510Z db1d5603818e: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:29.9403069Z 61803e51d379: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:29.9455791Z 525735b95866: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:31.1322073Z fa4cb63d8536: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:31.1540500Z d0755cdab91b: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:31.1581052Z 425e0c338781: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:31.1606513Z Digest: sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:38:31.1616171Z Status: Downloaded newer image for node:22
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2838006Z PASS  guard control (process): a guarded fetch and net.connect are logged, 2 of 2 lines
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2838888Z PASS  guard control (child): a fetch in a child node process is logged, 1 of 1 line
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2839671Z PASS  runner: 623 pass, 0 fail, 0 pending, exit 0
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2843773Z FAIL  property suites: violated (suite exit 1); see properties-verdict.txt
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2844586Z SCOPE  V-S1 browser half: not in H-S1 (no browser in the container); judged by release verification
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2845232Z PASS  guard log: empty: no network attempt
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.2845585Z H-S1 fail (exit 1): 1 failed, 0 incomplete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-14T16:55:13.3134527Z ##[error]Process completed with exit code 1.
