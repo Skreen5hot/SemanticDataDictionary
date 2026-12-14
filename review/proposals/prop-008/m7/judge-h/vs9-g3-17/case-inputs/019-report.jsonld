@@ -1,0 +1,23 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "b1e707de0254ef1792ad45cb1d778852ad196dea44ba5021838e13f82caeacf3",
+  "previousSddSha256": "e1d554a5a76ac4ee44f046f0a7b2603fa257f785ffc6d1b3abfa9452ce07ac88",
+  "batch": "1/1",
+  "round": 1,
+  "promptSha256": "0d03bd4dd8a795c8b343142ab35c723d5b2211ac8eb9d4f23ae76f44bde02838",
+  "proposalSha256": "b1d499974983ec921078ed9984b909eae92fc417dfe01acd49805eef171ffc85",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "W-CHK-THING-ICE",
+      "key": "t1",
+      "field": "class",
+      "value": "cco:ont00000659",
+      "rule": "R-S38",
+      "message": "class cco:ont00000659 (Measurement Unit of Torque) is information content; assess the thing's evidence and rationale before accepting it."
+    }
+  ]
+}

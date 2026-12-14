@@ -1,0 +1,818 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6",
+   "keys": [
+    "at:object-type-attribute~1gro-e-0~1ip-address-2-6"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Größe 0/Cost~0Center 2",
+   "keys": [
+    "at:Größe 0/Cost~0Center 2"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-0~1ip-address-0",
+   "keys": [
+    "at:object-type-attribute~1gro-e-0~1ip-address-0"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+   "keys": [
+    "at:object-type-attribute~1gro-e-0~1purchase-date-1"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-0~1ip-address-3-12",
+   "keys": [
+    "at:object-type-attribute~1gro-e-0~1ip-address-3-12"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Größe 0/Start",
+   "keys": [
+    "at:Größe 0/Start"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-0~1code-2",
+   "keys": [
+    "at:object-type-attribute~1gro-e-0~1code-2"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Größe 0/Cost~0Center",
+   "keys": [
+    "at:Größe 0/Cost~0Center"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-0~1owner-3",
+   "keys": [
+    "at:object-type-attribute~1gro-e-0~1owner-3"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1email-2-8"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 1/Größe",
+   "keys": [
+    "at:Ticket 1/Größe"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-2-10",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1cost-center-2-10"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ct:ot:object-type~1ticket-1-1",
+   "keys": [
+    "ct:ot:object-type~1ticket-1-1"
+   ],
+   "by": "",
+   "at": "2026-12-14T17:07:06Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2",
+    "id": "t3"
+   },
+   "by": "Bob",
+   "at": "2026-12-14T17:07:09Z"
+  },
+  {
+   "act": "keepCarried",
+   "key": "ct:ot:object-type~1ticket-1-1",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:10Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+   "relation": "cco:ont00001902",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+   "decision": "accept",
+   "report": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:13Z"
+  },
+  {
+   "act": "keepCarried",
+   "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:13Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2",
+    "id": "t2"
+   },
+   "by": "Bob",
+   "at": "2026-12-14T17:07:14Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1gro-e-0~1code-2",
+   "relation": "cco:ont00001993",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:15Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 1/Größe",
+   "decision": "accept",
+   "report": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:17Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1gro-e-0~1code-2",
+   "relation": "cco:ont00001981",
+   "by": "Bob",
+   "at": "2026-12-14T17:07:18Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2",
+    "id": "t1"
+   },
+   "by": "Bob",
+   "at": "2026-12-14T17:07:20Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Ticket 1/Größe",
+   "decision": "accept",
+   "clears": 20,
+   "by": "Bob",
+   "at": "2026-12-14T17:07:29Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:04.150Z",
+   "t1": "2026-12-14T17:07:04.252Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:04.346Z",
+   "t1": "2026-12-14T17:07:04.431Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Größe 0/Cost~0Center 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:04.517Z",
+   "t1": "2026-12-14T17:07:04.640Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1ip-address-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:04.731Z",
+   "t1": "2026-12-14T17:07:04.855Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:04.965Z",
+   "t1": "2026-12-14T17:07:05.053Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1ip-address-3-12",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:05.140Z",
+   "t1": "2026-12-14T17:07:05.256Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Größe 0/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:05.393Z",
+   "t1": "2026-12-14T17:07:05.488Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1code-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:05.574Z",
+   "t1": "2026-12-14T17:07:05.688Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Größe 0/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:05.816Z",
+   "t1": "2026-12-14T17:07:05.995Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1owner-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:06.104Z",
+   "t1": "2026-12-14T17:07:06.294Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:06.387Z",
+   "t1": "2026-12-14T17:07:06.469Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Größe",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:06.564Z",
+   "t1": "2026-12-14T17:07:06.705Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1cost-center-2-10",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-14T17:07:06.803Z",
+   "t1": "2026-12-14T17:07:06.890Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:object-type~1ticket-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 0,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:09.291Z",
+   "t1": "2026-12-14T17:07:09.835Z",
+   "extra": {
+    "conf": [
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t3"
+    ],
+    "ref": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t3"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t3",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "keep",
+   "step": 1,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:10.351Z",
+   "t1": "2026-12-14T17:07:10.506Z",
+   "extra": {
+    "key": "ct:ot:object-type~1ticket-1-1"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:object-type~1ticket-1-1",
+     "nth": 0,
+     "name": "Keep as carried"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 2,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:12.141Z",
+   "t1": "2026-12-14T17:07:12.289Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+    "v": "cco:ont00001902"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001902",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+     "nth": 0,
+     "v": "cco:ont00001902"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 3,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:12.879Z",
+   "t1": "2026-12-14T17:07:13.451Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+    "rp": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "keep",
+   "step": 4,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:13.948Z",
+   "t1": "2026-12-14T17:07:14.110Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6",
+     "nth": 0,
+     "name": "Keep as carried"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 5,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:14.648Z",
+   "t1": "2026-12-14T17:07:14.840Z",
+   "extra": {
+    "conf": [
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t2"
+    ],
+    "ref": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 6,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:15.560Z",
+   "t1": "2026-12-14T17:07:15.671Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-0~1code-2",
+    "v": "cco:ont00001993"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001993",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1gro-e-0~1code-2",
+     "nth": 0,
+     "v": "cco:ont00001993"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 8,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:17.808Z",
+   "t1": "2026-12-14T17:07:17.953Z",
+   "extra": {
+    "key": "at:Ticket 1/Größe",
+    "rp": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Größe",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 9,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:18.555Z",
+   "t1": "2026-12-14T17:07:18.695Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-0~1code-2",
+    "v": "cco:ont00001981"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001993",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001981",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1gro-e-0~1code-2",
+     "nth": 0,
+     "v": "cco:ont00001981"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 10,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:19.313Z",
+   "t1": "2026-12-14T17:07:20.010Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+    "rp": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 11,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:20.502Z",
+   "t1": "2026-12-14T17:07:20.665Z",
+   "extra": {
+    "conf": [
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t1"
+    ],
+    "ref": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t1"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t1",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 16,
+   "by": "Bob",
+   "t0": "2026-12-14T17:07:29.713Z",
+   "t1": "2026-12-14T17:07:30.549Z",
+   "extra": {
+    "key": "at:Ticket 1/Größe"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Größe",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 19,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-14T17:07:32.785Z",
+   "t1": "2026-12-14T17:07:33.693Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t1",
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t2",
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t3",
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t4",
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t5",
+     "8575aebd83e15857d4d9df9a39398b4e0401b923abe287939152f5876a358cb2|t6",
+     "known:ot:Größe 0",
+     "baaa9b7818eb37242ccb6b1fcb9fffb7011eebd7b95ae9a90d8739804a22d2a6|t1",
+     "baaa9b7818eb37242ccb6b1fcb9fffb7011eebd7b95ae9a90d8739804a22d2a6|t2",
+     "baaa9b7818eb37242ccb6b1fcb9fffb7011eebd7b95ae9a90d8739804a22d2a6|t3",
+     "baaa9b7818eb37242ccb6b1fcb9fffb7011eebd7b95ae9a90d8739804a22d2a6|t4",
+     "baaa9b7818eb37242ccb6b1fcb9fffb7011eebd7b95ae9a90d8739804a22d2a6|t5"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Größe 0",
+     "name": "Split…",
+     "nth": 1
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:Größe 0/Cost~0Center"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  }
+ ]
+}

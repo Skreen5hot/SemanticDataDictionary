@@ -1,0 +1,788 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "5338fd7b1d057a6a8464c7ea89ade32ea3af3d2530e37b71b81c705a8212ea73",
+    "schemaName": "G1 schema rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/120/g1",
+    "identification": "mixed",
+    "inventorySha256": "96a3af4001ac63818cdccd5cd3be3c75ab1ea76cc485ebb2ae2c27d246e2b37b"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ot:Größe 0",
+      "class": "cco:ont00001102",
+      "label": "a supplier",
+      "evidence": [
+        "at:object-type-attribute~1gro-e-0~1code-2",
+        "at:object-type-attribute~1gro-e-0~1email-7",
+        "ot:Größe 0"
+      ],
+      "rationale": "The records of ot:Größe 0 are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "ot:object-type~1ticket-1-1",
+      "class": "cco:ont00000085",
+      "label": "the site it is kept at",
+      "evidence": [
+        "at:Ticket 1/Owner 2",
+        "at:object-type-attribute~1ticket-1~1email-3-11",
+        "ot:object-type~1ticket-1-1"
+      ],
+      "rationale": "The records of ot:object-type~1ticket-1-1 are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:at:object-type-attribute~1gro-e-0~1capacity-gb-5",
+      "class": "cco:ont00000672",
+      "label": "the purchase of it",
+      "evidence": [
+        "at:object-type-attribute~1gro-e-0~1capacity-gb-5"
+      ],
+      "rationale": "Evidence 1 for ot:Größe 0.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:at:object-type-attribute~1gro-e-0~1email-7",
+      "class": "cco:ont00000483",
+      "label": "a person who uses it",
+      "evidence": [
+        "at:object-type-attribute~1gro-e-0~1email-7",
+        "at:object-type-attribute~1gro-e-0~1purchase-date-1"
+      ],
+      "rationale": "Evidence 2 for ot:Größe 0.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Größe 0",
+      "kind": "type",
+      "source": {
+        "name": "Größe 0",
+        "externalId": null,
+        "itemSha256": "50af0ee05dbd84f6eaf492be26e333670d3b57546e17fbcdf50e21c38d386d93"
+      },
+      "recordClass": "cco:ont00001010",
+      "referentClass": "cco:ont00001102",
+      "rationale": "Records of ot:Größe 0.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1capacity-gb-5",
+      "kind": "attribute",
+      "source": {
+        "name": "Capacity GB",
+        "externalId": "object-type-attribute/gro-e-0/capacity-gb-5",
+        "owner": "ot:Größe 0",
+        "jiraType": "integer",
+        "itemSha256": "275440900ea6bdcc1c59254db37bc1168696a293ba291d1d2226723d7e1566f6"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1capacity-gb-5",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000683",
+      "datatype": "xsd:integer",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1capacity-gb-5.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6",
+      "kind": "attribute",
+      "source": {
+        "name": "IP Address 2",
+        "externalId": "object-type-attribute/gro-e-0/ip-address-2-6",
+        "owner": "ot:Größe 0",
+        "jiraType": "double",
+        "itemSha256": "3326949037769a4186ecf5b9202e5754c201600c8989188600b655276b0c77a0"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1email-7",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000669",
+      "datatype": "xsd:double",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1ip-address-2-6.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Größe 0/a~1b~0c",
+      "kind": "attribute",
+      "source": {
+        "name": "a/b~c",
+        "externalId": null,
+        "owner": "ot:Größe 0",
+        "jiraType": "date",
+        "itemSha256": "f6b447b8c1c3fbcd7a64ddd019cfdee8bf1f3b67511b7783d4b59a22f10e8428"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000263",
+      "datatype": "xsd:date",
+      "nullEquivalents": [],
+      "rationale": "Column at:Größe 0/a~1b~0c.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Größe 0/Cost~0Center 2",
+      "kind": "reference",
+      "source": {
+        "name": "Cost~Center 2",
+        "externalId": null,
+        "owner": "ot:Größe 0",
+        "jiraType": "referenced_object",
+        "target": "ot:object-type~1ticket-1-1",
+        "itemSha256": "4fb6d6a0f1b1971c86e436c7697c7d28a46386780c620f6e4428e9af932de4ab"
+      },
+      "relation": "bfo:BFO_0000108",
+      "rationale": "Reference at:Größe 0/Cost~0Center 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1ip-address-0",
+      "kind": "attribute",
+      "source": {
+        "name": "IP Address",
+        "externalId": "object-type-attribute/gro-e-0/ip-address-0",
+        "owner": "ot:Größe 0",
+        "jiraType": "textarea",
+        "itemSha256": "b47056944ab7e40e942302636777557bb899fcb405e4bb0eccea29904ad06b41"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1capacity-gb-5",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000198",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1ip-address-0.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+      "kind": "attribute",
+      "source": {
+        "name": "Purchase Date",
+        "externalId": "object-type-attribute/gro-e-0/purchase-date-1",
+        "owner": "ot:Größe 0",
+        "jiraType": "email",
+        "itemSha256": "555eb56cebd14db035d5a4d9b38833f84d308d6f31d5867d17d5e40734509b37"
+      },
+      "about": "ot:Größe 0",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000080",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1purchase-date-1.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1ip-address-3-12",
+      "kind": "reference",
+      "source": {
+        "name": "IP Address 3",
+        "externalId": "object-type-attribute/gro-e-0/ip-address-3-12",
+        "owner": "ot:Größe 0",
+        "jiraType": "referenced_object",
+        "target": "ot:object-type~1ticket-1-1",
+        "itemSha256": "a0eb2c6eff3c4f4b770f7aac7837d1be903d41c6e512bcbbad88893ed5d80c81"
+      },
+      "relation": "bfo:BFO_0000108",
+      "rationale": "Reference at:object-type-attribute~1gro-e-0~1ip-address-3-12.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Größe 0/Start",
+      "kind": "attribute",
+      "source": {
+        "name": "Start",
+        "externalId": null,
+        "owner": "ot:Größe 0",
+        "jiraType": "date",
+        "itemSha256": "34ef7229537f0b865152697a1824cccf1fe91408368bec0dc70973d485e59668"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1email-7",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001014",
+      "datatype": "xsd:date",
+      "nullEquivalents": [],
+      "rationale": "Column at:Größe 0/Start.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1code-2",
+      "kind": "attribute",
+      "source": {
+        "name": "Code",
+        "externalId": "object-type-attribute/gro-e-0/code-2",
+        "owner": "ot:Größe 0",
+        "jiraType": "date_time",
+        "itemSha256": "cd9e22cf163dac35f6f04c656819b93be182089bc6939c91b0e7e9ed763fd784"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1email-7",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000833",
+      "datatype": "xsd:dateTime",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1code-2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Größe 0/Cost~0Center",
+      "kind": "attribute",
+      "source": {
+        "name": "Cost~Center",
+        "externalId": null,
+        "owner": "ot:Größe 0",
+        "jiraType": "ipaddress",
+        "itemSha256": "41ac94eadeff612e2463f62177aa70e720b0d8e7d54dd174cf197ebf9e8ec031"
+      },
+      "about": "ot:Größe 0",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000683",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Größe 0/Cost~0Center.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1url-4",
+      "kind": "attribute",
+      "source": {
+        "name": "URL",
+        "externalId": "object-type-attribute/gro-e-0/url-4",
+        "owner": "ot:Größe 0",
+        "jiraType": "email",
+        "itemSha256": "30b63ff7bb3f534e8a2d621dfd3de8e333c1aa7900ad998f067fda65d8b4ee57"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1email-7",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00001238",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1url-4.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1owner-3",
+      "kind": "attribute",
+      "source": {
+        "name": "Owner",
+        "externalId": "object-type-attribute/gro-e-0/owner-3",
+        "owner": "ot:Größe 0",
+        "jiraType": "select",
+        "itemSha256": "f403009f1ace2da4bbaa49ccb7dfb40fea6f559a9aa0cf741e07c5ee495ec31d"
+      },
+      "about": "ot:Größe 0",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000496",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1owner-3.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1gro-e-0~1email-7",
+      "kind": "attribute",
+      "source": {
+        "name": "Email",
+        "externalId": "object-type-attribute/gro-e-0/email-7",
+        "owner": "ot:Größe 0",
+        "jiraType": "double",
+        "itemSha256": "fe02ece2c2156d8e4bc62dd6693338c339e35eeb1860fb117fe5979c7a23ad9c"
+      },
+      "about": "th:at:object-type-attribute~1gro-e-0~1email-7",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000186",
+      "datatype": "xsd:double",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1gro-e-0~1email-7.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "ot:object-type~1ticket-1-1",
+      "kind": "type",
+      "source": {
+        "name": "Ticket 1",
+        "externalId": "object-type/ticket-1-1",
+        "itemSha256": "febf2ee682ef8bf0cfcfcb12a066f63f9e95d03b508e3bb9b92427599e4a98b5"
+      },
+      "recordClass": "cco:ont00000958",
+      "referentClass": "cco:ont00000085",
+      "rationale": "Records of ot:object-type~1ticket-1-1.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Ticket 1/Owner 2",
+      "kind": "attribute",
+      "source": {
+        "name": "Owner 2",
+        "externalId": null,
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "email",
+        "itemSha256": "bf759079e85d87970f187668977491ef60dcd505fb029e92b9417023db3b260d"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000292",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:Ticket 1/Owner 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+      "kind": "attribute",
+      "source": {
+        "name": "Email 2",
+        "externalId": "object-type-attribute/ticket-1/email-2-8",
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "time",
+        "itemSha256": "b2d7469822ca908fe4b400af6000858331a29de35ccd1c91dd24d1bd4e63d9d5"
+      },
+      "about": "ot:object-type~1ticket-1-1",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": null,
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ticket-1~1email-2-8.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Ticket 1/Größe",
+      "kind": "attribute",
+      "source": {
+        "name": "Größe",
+        "externalId": null,
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "double",
+        "itemSha256": "b6fb90c71c6603fe1283a81d562294e9e33504209f26e16ced738bedd262d16b"
+      },
+      "about": "ot:object-type~1ticket-1-1",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": null,
+      "datatype": "xsd:double",
+      "nullEquivalents": [],
+      "rationale": "Column at:Ticket 1/Größe.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ticket-1~1a-b-c-2-9",
+      "kind": "attribute",
+      "source": {
+        "name": "a/b~c 2",
+        "externalId": "object-type-attribute/ticket-1/a-b-c-2-9",
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "text",
+        "itemSha256": "5b31f1a6c2b0c32848287837714fdb69c37d052c0e9c77943728bed4e8fa5ef5"
+      },
+      "about": "ot:object-type~1ticket-1-1",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000292",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ticket-1~1a-b-c-2-9.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ticket-1~1cost-center-2-10",
+      "kind": "attribute",
+      "source": {
+        "name": "Cost~Center 2",
+        "externalId": "object-type-attribute/ticket-1/cost-center-2-10",
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "boolean",
+        "itemSha256": "0bde2a2a63c2da187d1751c46fec1a363e6266bf69970c7b39893159fa058b74"
+      },
+      "about": "ot:object-type~1ticket-1-1",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000731",
+      "datatype": "xsd:boolean",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ticket-1~1cost-center-2-10.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ticket-1~1email-3-11",
+      "kind": "attribute",
+      "source": {
+        "name": "Email 3",
+        "externalId": "object-type-attribute/ticket-1/email-3-11",
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "select",
+        "itemSha256": "26030a645c92d8febc7caef7d0df0899dc67e897f53766f23ae80cc8a4d00367"
+      },
+      "about": "ot:object-type~1ticket-1-1",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00000374",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ticket-1~1email-3-11.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "at:Ticket 1/Code 2",
+      "kind": "reference",
+      "source": {
+        "name": "Code 2",
+        "externalId": null,
+        "owner": "ot:object-type~1ticket-1-1",
+        "jiraType": "referenced_object",
+        "target": "ot:Größe 0",
+        "itemSha256": "77f427e84d1955b6789b9b1c82218aebd6a90ec7ffe850ef59b61e571ec73f21"
+      },
+      "relation": "cco:ont00001874",
+      "rationale": "Reference at:Ticket 1/Code 2.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    },
+    {
+      "key": "ct:ot:object-type~1ticket-1-1",
+      "kind": "containment",
+      "source": {
+        "child": "ot:object-type~1ticket-1-1",
+        "container": "ot:Größe 0",
+        "selector": "sel0.n0",
+        "itemSha256": "dda8416351deb405fa20f9791e8bc10158c1d6bea522a16e3be624b3b357ba63"
+      },
+      "relation": "cco:ont00001874",
+      "rationale": "Containment ct:ot:object-type~1ticket-1-1.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "3a02421ada9fa132d1c48e880c114d53089f1ede55cc1ac8fd10c005d0949bb9",
+        "proposalSha256": "214600a144ebbecfba0c0df434537f89369660c9f883d6f32becbf0273f836b4",
+        "checkReportSha256": "4e3fe6a0a998f2e5cac87de7f68dee18054231abaafb75ad8a23d951f6522a97"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Eve <b>x</b>",
+        "at": "2026-12-14T17:07:02Z"
+      }
+    }
+  ],
+  "open": [],
+  "retired": [],
+  "retiredThings": []
+}

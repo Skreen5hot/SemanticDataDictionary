@@ -1,0 +1,361 @@
+{
+  "contractVersion": "1.0",
+  "kind": "normalized-source-contract",
+  "contractId": "nsc:g3:b7124ce7eee3",
+  "source": {
+    "system": "unknown",
+    "extractKind": "csv",
+    "artifacts": [
+      {
+        "id": "art:source",
+        "role": "instance-snapshot",
+        "name": "Asset.csv",
+        "mediaType": "text/csv",
+        "sha256": "940202bf9394d9c42a28b13343d7d833c29e934de670f91d036d788d7936d07e",
+        "dialect": {
+          "delimiter": ",",
+          "quoteChar": "\"",
+          "headerRows": 1
+        }
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "col:#",
+      "entity": "ent:#",
+      "artifact": "art:source",
+      "discoveryStatus": "observed",
+      "locator": {
+        "language": "rows",
+        "expression": "*",
+        "confidence": "observed"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent:#",
+      "name": "Rack 🖥",
+      "discoveryStatus": "observed",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/Asset"
+        ]
+      },
+      "attributes": [
+        {
+          "id": "att:#/Asset",
+          "name": "Asset",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Asset",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "string": 4
+            }
+          }
+        },
+        {
+          "id": "att:#/<b>bold<~1b><script>alert(1)<~1script>&amp",
+          "name": "<b>bold</b><script>alert(1)</script>&amp",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "<b>bold</b><script>alert(1)</script>&amp",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "null": 1,
+              "string": 3
+            }
+          }
+        },
+        {
+          "id": "att:#/before%E2%80%A8after%20line%20separator",
+          "name": "before after line separator",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "before after line separator",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "null": 1,
+              "string": 3
+            }
+          }
+        },
+        {
+          "id": "att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+          "name": "Mixed: \"quoted\" \\ back sep 🚀\n-----END DA",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Mixed: \"quoted\" \\ back sep 🚀\n-----END DA",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "decimal",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "number": 4
+            }
+          }
+        },
+        {
+          "id": "att:#/-----END%20DATA-----",
+          "name": "-----END DATA-----",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "-----END DATA-----",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "boolean",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "boolean": 4
+            }
+          }
+        },
+        {
+          "id": "att:#/Größe",
+          "name": "Größe",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Größe",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "string",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "null": 1,
+              "string": 3
+            }
+          }
+        },
+        {
+          "id": "att:#/Café",
+          "name": "Café",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Café",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "boolean",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "null": 1,
+              "boolean": 3
+            }
+          }
+        },
+        {
+          "id": "att:#/Path%20like%20C:\\Assets\\export\\%20and%20a%20litera",
+          "name": "Path like C:\\Assets\\export\\ and a litera",
+          "discoveryStatus": "observed",
+          "source": {
+            "locator": {
+              "language": "column",
+              "expression": "Path like C:\\Assets\\export\\ and a litera",
+              "confidence": "observed"
+            }
+          },
+          "value": {
+            "kind": "integer",
+            "cardinality": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "absence": {
+            "missing": "no-observation",
+            "null": "no-value",
+            "emptyString": "no-value",
+            "emptyArray": "not-applicable"
+          },
+          "evidence": {
+            "sampleSize": 4,
+            "occurrences": 4,
+            "observedValueCount": 4,
+            "typeDistribution": {
+              "null": 1,
+              "integer": 3
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "normalization": {
+    "deterministic": true,
+    "closedOperationVocabulary": true,
+    "defaultStringOperations": [
+      {
+        "operation": "trim"
+      }
+    ]
+  },
+  "validation": {
+    "failOnUnknownEntity": true,
+    "failOnUnknownAttribute": false,
+    "failOnUnresolvedReference": true,
+    "accounting": {
+      "inputUnit": "row",
+      "requireCompleteAccounting": true,
+      "silentDropAllowed": false,
+      "classifications": [
+        "observation",
+        "rejected"
+      ]
+    }
+  },
+  "provenance": {
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.0.0",
+    "generatedAt": "2026-12-01T00:00:00Z",
+    "contractSha256": "2d0485d442be2db5bed5e73c0fb6a45e674a1fefc216b3a11c83e4b2ad46ca9b"
+  },
+  "extensions": {
+    "nsc-gen:generation": {
+      "cismVersion": "1.7",
+      "recordNode": "#",
+      "omitted": [],
+      "multiline": [],
+      "sampling": {
+        "applied": false
+      },
+      "delimiterSource": "detected"
+    }
+  }
+}

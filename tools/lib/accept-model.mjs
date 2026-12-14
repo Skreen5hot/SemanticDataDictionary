@@ -44,6 +44,11 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const refuse = (code, key, exit = 1, message, why) => ({ refusal: { code, key, exit, ...(message !== undefined ? { message } : {}), ...(why ? { why } : {}) }, ambiguous, readings, preMerge });
   // ---- malformed decisions (R-S18 refusal order: before every refusal of C-S6). R-S43: the first fault is looked for in
   // decisions, then merges, then splits, then confirmations (R-S39's detail)
+  // Task H (judge; V-S9 g3/17 of h-s1-704f416…): R-S39's decisions shape, "`splits` (an array of `{thing, attributes}`,
+  // `attributes` a non-empty array of attribute keys)": a split whose `attributes` is not that is a malformed decision,
+  // E-USAGE (exit 2) before every other refusal (R-S18's order). The text fixes no detail for it, so no message is
+  // expected, and it is checked first so that no fixed detail of another fault is expected in its place.
+  if (Array.isArray(dec.splits) && dec.splits.some((sp) => sp && typeof sp === 'object' && !Array.isArray(sp) && !(Array.isArray(sp.attributes) && sp.attributes.length > 0 && sp.attributes.every((k) => typeof k === 'string')))) return refuse('E-USAGE', undefined, 2, undefined, 'shape');
   { const d = T.attributionsDetail(dec, new Set(reports.map((r) => r.sha))); if (d) return refuse('E-USAGE', undefined, 2, d, 'attribution'); }
   if ('confirmations' in dec) { const d = T.confirmationsDetail(dec.confirmations); if (d) return refuse('E-USAGE', undefined, 2, d, 'confirmation'); }
   // R-S15, R-S18, R-S23, R-S43 (2026-12-14, the registrar's ruling): a malformed `nullEquivalents` is E-USAGE among the
