@@ -295,6 +295,11 @@ const RECONSIDERING = (n) => `Reconsidering. The acceptance by ${n} from the pre
 const CARRIED = (n) => `Carried. The acceptance by ${n} from the previous SDD is what will be saved.`;
 const STALE = 'The prompts no longer cover every open item. Build them again.';
 const WITHDRAWN = 'The SDD does not record withdrawals. Keep the review details: Export review details.';
+// Task F (Q-D3 A; CV-O2 as revised 2026-12-14: "While Your name is empty, Accept, Reject, … Confirm assessed, …, Split…
+// and Reject thing are disabled", each described by the name-required text; W-PRO1-Δ28): such a control is still shown.
+// A scene issued before the ruling that says a control "shows" before a name is typed is met by the control enabled,
+// or disabled and described by the name-required text; `buttons` alone (enabled) was the reading before the gate.
+const shows = (x, b) => !!x && (x.buttons.includes(b) || (x.gated || []).includes(b));
 /** One item as shown: decision text, its quoted parts, visible button names, data-reconsidered, the undecided marker,
  *  the text of its "From the LLM's reply" region and its problem rows. */
 const itemState = (s, key) => s.item(key).first().evaluate((it) => {
@@ -302,7 +307,8 @@ const itemState = (s, key) => s.item(key).first().evaluate((it) => {
   const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
   const d = it.querySelector('[data-testid="decision"]'); const u = it.querySelector('[data-testid="undecided"]');
   return { key: it.dataset.key, dec: norm(d?.textContent), quoted: d ? [...d.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)) : [],
-    buttons: [...it.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent)), reconsidered: it.hasAttribute('data-reconsidered'),
+    buttons: [...it.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent)),
+    gated: [...it.querySelectorAll('button')].filter((b) => vis(b) && b.disabled && (b.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)).some((e) => e && e.matches('[data-testid="name-required"]'))).map((b) => norm(b.textContent)), reconsidered: it.hasAttribute('data-reconsidered'),
     undecided: u ? norm(u.textContent) : null, reply: norm([...it.querySelectorAll('[aria-label="From the LLM\'s reply"]')].map((r) => r.textContent).join(' ')),
     rows: [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => norm(r.textContent)) };
 });
@@ -479,7 +485,8 @@ const thingState = (s, id) => s.thing(id).first().evaluate((b) => {
     confirmation: conf ? norm(conf.textContent.replace(/Clear decision\s*$/, '')) : null, confirmationQuoted: quoted(conf),
     unsaved: one('[data-testid="thing-unsaved"]') ? norm(one('[data-testid="thing-unsaved"]').textContent) : null,
     knownText: one('[data-testid="thing-known"]') ? norm(one('[data-testid="thing-known"]').textContent) : null,
-    buttons: own('button').filter((x) => !x.disabled && !x.closest('[data-testid="item"]')).map((x) => norm(x.textContent)) };
+    buttons: own('button').filter((x) => !x.disabled && !x.closest('[data-testid="item"]')).map((x) => norm(x.textContent)),
+    gated: own('button').filter((x) => !x.closest('[data-testid="item"]')).filter((b) => b.disabled && (b.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)).some((e) => e && e.matches('[data-testid="name-required"]'))).map((b) => norm(b.textContent)) };
 });
 /** The Relation chooser of an item: null when it has none. */
 const chooser = (s, key) => s.item(key).first().evaluate((it) => {
@@ -897,11 +904,11 @@ async function scenes() {
     const name = await itemState(s, KEYS[1]);
     const saved = await s.save();
     return all(eq(opened.map((x) => x.dec), KEYS.map(() => `Accepted by ${BY}`), 'the 3 items on opening (carried)'),
-      opened.every((x) => x.buttons.includes('Reconsider') && !x.buttons.includes('Accept') && !x.buttons.includes('Reject')) ? true : `each carried item has Reconsider and no Accept or Reject: ${JSON.stringify(opened.map((x) => x.buttons))}`,
+      opened.every((x) => x.buttons.includes('Reconsider') && !shows(x, 'Accept') && !shows(x, 'Reject')) ? true : `each carried item has Reconsider and no Accept or Reject: ${JSON.stringify(opened.map((x) => x.buttons))}`,
       reconsidering(after[1], BY, 'Name after Reconsider'),
       eq([after[0].dec, after[2].dec], [`Accepted by ${BY}`, `Accepted by ${BY}`], 'the other two unchanged'),
       eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-name.txt')), 'clipboard vs minimal/prompt-name.txt (SDD W-CS6-Δ20)'), eq(st, VALIDATED, 'status'),
-      name.buttons.includes('Accept') && name.buttons.includes('Reject') ? true : `Name shows Accept and Reject after the reply: ${JSON.stringify(name.buttons)}`,
+      shows(name, 'Accept') && shows(name, 'Reject') ? true : `Name shows Accept and Reject after the reply: ${JSON.stringify([name.buttons, name.gated])}`,
       name.reply.includes('Reconsidered witness mapping.') ? true : `Name does not show the reply's proposal: ${JSON.stringify(name.reply)}`,
       eq(name.dec, RECONSIDERING(BY), 'Name decision text unchanged by the reply'),
       savedName(saved), bytesEq(saved.bytes, prevBytes, 'saved SDD vs minimal/sdd.jsonld (byte for byte)'), eq(s.requests, [], 'request log'));
@@ -1168,7 +1175,7 @@ async function scenes() {
     await s.confirmAssessed('t2'); const t2c = await thingState(s, 't2');
     const saved = await s.save(); const th = (saved.json.things || []).find((t) => t.key === 'th:at:Organization/Cost Center');
     return all(eq(st, VALIDATED, 'status'), eq(rows, [THING_ICE_ROW('t2')], 'rows'), eq(t2.rows, [THING_ICE_ROW('t2')], 'the row is on t2\'s block'),
-      eq(t2.iceNote, ICE_NOTE, 't2\'s information-content note'), t2.buttons.includes('Confirm assessed') ? true : `t2 has no Confirm assessed: ${JSON.stringify(t2.buttons)}`,
+      eq(t2.iceNote, ICE_NOTE, 't2\'s information-content note'), shows(t2, 'Confirm assessed') ? true : `t2 has no Confirm assessed: ${JSON.stringify([t2.buttons, t2.gated])}`,
       none === null ? true : `a download (${none.suggestedFilename()}) though no Confirm assessed is held`,
       t2r.rows.some((r) => r.startsWith('E-ACC-UNCONFIRMED · th:at:Organization/Cost Center · ')) ? true : `t2's block has no E-ACC-UNCONFIRMED row keyed th:at:Organization/Cost Center: ${JSON.stringify(t2r.rows)}`,
       eq(t2c.confirmation, CONFIRMED(BY), 't2 after Confirm assessed'), t2c.confirmationQuoted.includes(BY) ? true : `{name} is not quoted: ${JSON.stringify(t2c.confirmationQuoted)}`,
@@ -1218,7 +1225,38 @@ async function scenes() {
     const v = await thingsView(s);
     await s.name(BY); await s.confirmAssessed('t9'); await s.bulkAccept(52);
     const saved = await s.save();
-    return all(eq(st, VALIDATED, 'status'), t9.buttons.includes('Confirm assessed') ? true : `t9 has no Confirm assessed: ${JSON.stringify(t9.buttons)}`,
+    return all(eq(st, VALIDATED, 'status'), shows(t9, 'Confirm assessed') ? true : `t9 has no Confirm assessed: ${JSON.stringify([t9.buttons, t9.gated])}`,
+      [PD, PC].every((k) => t11.items.includes(k)) ? true : `t11 does not hold Purchase Date and Purchase Cost: ${JSON.stringify(t11.items)}`,
+      eq(nd, 1, 'one dialog named "Split t11"'), eq(tid, 'dialog-split', 'its data-testid'), eq([boxes, ...named], [2, 1, 1], 'checkboxes (both attributes, by key)'),
+      eq([disNone, disBoth, disOne], [true, true, false], 'Split disabled with none and with both checked, enabled with one'),
+      eq(v.splits.map((x) => ({ from: x.from, text: x.text, items: x.items })), [{ from: 't11', text: 'Split from t11', items: [PD] }], 'the split block'),
+      sddEquals(saved, W('full/sdd-split.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  // Task F: W-PRO8-Δ3 as issued makes its Split… before typing a name, which Q-D3 A (CV-O2, 2026-12-14) disables;
+  // the issued scene above is run as written and fails. This variant, not the issued text, types the name right after the
+  // paste so the rest of the scene is judged; it is reported apart, and its pass does not stand for the issued scene.
+  await scene('W-PRO8-Δ3 (variant, not the issued text: Your name typed before Split…, as Q-D3 A requires)', async (s) => {
+    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
+    await s.paste(rd(W('full/proposal-things.txt'))); await s.name(BY); const st = await s.status();
+    const t9 = await thingState(s, 't9'), t11 = await thingState(s, 't11');
+    await s.thingButton('t11', 'Split…');
+    const dlg = s.page.getByRole('dialog', { name: 'Split t11', exact: true }); const nd = await dlg.count();
+    const d = dlg.first(); const tid = nd ? await d.getAttribute('data-testid') : null;
+    const boxes = nd ? await d.locator('input[type="checkbox"]').count() : 0;
+    const named = nd ? [await d.getByRole('checkbox', { name: PD, exact: true }).count(), await d.getByRole('checkbox', { name: PC, exact: true }).count()] : [0, 0];
+    const splitBtn = d.getByRole('button', { name: 'Split', exact: true });
+    const disNone = nd ? await splitBtn.isDisabled() : null;
+    let disBoth = null, disOne = null;
+    if (nd) {
+      await d.getByRole('checkbox', { name: PD, exact: true }).check(); await d.getByRole('checkbox', { name: PC, exact: true }).check(); disBoth = await splitBtn.isDisabled();
+      await d.getByRole('checkbox', { name: PC, exact: true }).uncheck(); disOne = await splitBtn.isDisabled();
+      await splitBtn.click(); await s.settle();
+    }
+    const v = await thingsView(s);
+    await s.name(BY); await s.confirmAssessed('t9'); await s.bulkAccept(52);
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status'), shows(t9, 'Confirm assessed') ? true : `t9 has no Confirm assessed: ${JSON.stringify([t9.buttons, t9.gated])}`,
       [PD, PC].every((k) => t11.items.includes(k)) ? true : `t11 does not hold Purchase Date and Purchase Cost: ${JSON.stringify(t11.items)}`,
       eq(nd, 1, 'one dialog named "Split t11"'), eq(tid, 'dialog-split', 'its data-testid'), eq([boxes, ...named], [2, 1, 1], 'checkboxes (both attributes, by key)'),
       eq([disNone, disBoth, disOne], [true, true, false], 'Split disabled with none and with both checked, enabled with one'),
@@ -1942,6 +1980,30 @@ async function scenes() {
     const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
     await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
     await s.paste(rd(W('full/proposal-things.txt'))); const st = await s.status();
+    const pick = (d) => d.getByRole('checkbox', { name: PD, exact: true }).check();
+    const dc = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Cancel'); const v1 = await thingsView(s);
+    const de = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Escape'); const v2 = await thingsView(s);
+    await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Split'); const v3 = await thingsView(s);
+    const keys = await s.itemKeys(); const before = {}; for (const k of keys) before[k] = await s.decision(k);
+    await s.name(BY); await s.rejectThing('t11');
+    const after = {}; for (const k of keys) after[k] = await s.decision(k);
+    const changed = keys.filter((k) => before[k] !== after[k]);
+    await s.page.locator('[data-testid="thing"][data-split-from="t11"]').first().getByRole('button', { name: 'Reject thing', exact: true }).click(); await s.settle();
+    const pd2 = await s.decision(PD);
+    await s.clear(PC); await s.clear(PD); await s.confirmAssessed('t9'); await s.bulkAccept(52);
+    const saved = await s.save();
+    return all(eq(st, VALIDATED, 'status'), eq([dc.opened, dc.after, de.opened, de.after], [1, 0, 1, 0], 'the dialog opened, then closed by Cancel and by Escape'),
+      eq([v1.splits, v2.splits], [[], []], 'split blocks after Cancel and Escape'), eq(v3.splits.map((x) => [x.from, x.text, x.items]), [['t11', 'Split from t11', [PD]]], 'the split block'),
+      eq(changed, [PC], 'the items changed by Reject thing on t11: Purchase Cost only (t11 is no type\'s referent)'), eq([after[PC], after[PD]], [`Rejected by ${BY}`, ''], 'Purchase Cost rejected, Purchase Date (moved) undecided'),
+      eq(pd2, `Rejected by ${BY}`, 'Purchase Date after Reject thing on the split block'), sddEquals(saved, W('full/sdd-split.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  // Task F: W-PRO8-Δ15 as issued makes its Split… before typing a name, which Q-D3 A (CV-O2, 2026-12-14) disables;
+  // the issued scene above is run as written and fails. This variant, not the issued text, types the name right after the
+  // paste so the rest of the scene is judged; it is reported apart, and its pass does not stand for the issued scene.
+  await scene('W-PRO8-Δ15 (variant, not the issued text: Your name typed before Split…, as Q-D3 A requires)', async (s) => {
+    const PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    await s.openSchema(F('synthetic-it-assets.json')); await s.build(); await s.copy(0);
+    await s.paste(rd(W('full/proposal-things.txt'))); await s.name(BY); const st = await s.status();
     const pick = (d) => d.getByRole('checkbox', { name: PD, exact: true }).check();
     const dc = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Cancel'); const v1 = await thingsView(s);
     const de = await dialogVia(s, s.thing('t11'), 'Split…', 'Split t11', pick, 'Escape'); const v2 = await thingsView(s);
