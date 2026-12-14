@@ -3,7 +3,8 @@
 **For:** Aaron Damiano, registrar, in one sitting (about 60 minutes).
 **From:** SDD orchestrator (Claude Opus 5.5, an agent, at the direction of Aaron Damiano), 2026-12-14, under the
 registrar's rulings of the same day (`m6/registrar-rulings-2026-12-14.md`).
-**Status:** ready. No result recorded yet.
+**Status:** ready. No result recorded yet. Revised the same day for the candidate `b7a1c04f…`, which replaces `bc4dc306…`.
+The replacement fixes a Split… on a known thing's block in a later reply's section (J-M7-2). The checks are unchanged.
 
 This is the **v3** record. The v2 (rc.3) record is `project/RC3-CHECK.md` on branch `prop-009`, and it stays
 separate. Results from that record are carried forward below as rc.3 results. They were not repeated on this
@@ -13,10 +14,10 @@ candidate, and this file does not record them as v3 passes.
 
 | | |
 |---|---|
-| File | `dist/sdd-v3.0.0-candidate-bc4dc306.html` (a copy of `dist/index.html` built from prop-008) |
-| Size | 2,461,089 bytes |
-| SHA-256 | `bc4dc306785f1fe3ced40d3bce60bfa7666bdf8b95d8465e8b613ea807f30145` |
-| Built by | `node tools/build-site.mjs` on prop-008 at `6c46deb` or later. Commits after `6c46deb` change only records under `review/`. |
+| File | `dist/sdd-v3.0.0-candidate-b7a1c04f.html` (a copy of `dist/index.html` built from prop-008) |
+| Size | 2,462,434 bytes |
+| SHA-256 | `b7a1c04f49af71d6666e871aa64479d520114d16ec2c702ba7f13627f9cc82eb` |
+| Built by | `node tools/build-site.mjs` on prop-008 at `5274a24` or later. Commits after `5274a24` change only records under `review/`. |
 
 Your local `dist/index.html` is still rc.3 (`47a82a54…`), and this check does not replace it. Open the candidate file
 directly from disk. The fixtures are under `fixtures/jira-assets/` (schemas) and `fixtures/witnesses/` (`minimal/`,
@@ -159,6 +160,8 @@ directly from disk. The fixtures are under `fixtures/jira-assets/` (schemas) and
 
 - **Project mode with this candidate.** The project's refusal of an unnamed act from an earlier page (W-PRJ-Δ16)
   needs the old page `96c1b02e`. It is covered by the judge's H-O3 only.
+- **Q-M7-2 and Q-M7-3 (open, awaiting your ruling).** Reject thing on one reply's thing when the type is shown
+  with a later reply, and what a merge note names before a survivor is settled. See `m7/spec-open-questions.md`.
 - **Q-M7-1 (open, awaiting your ruling).** A merge of known things whose reply section stops being shown, because a
   later reply covers all its items. The page currently moves the merge to the latest section showing the
   survivor. Check 7 does not reach this case.
@@ -167,7 +170,7 @@ directly from disk. The fixtures are under `fixtures/jira-assets/` (schemas) and
 
 | | |
 |---|---|
-| Date; page hash matched `bc4dc306…0145` (yes / no) | |
+| Date; page hash matched `b7a1c04f…82eb` (yes / no) | |
 | Check 1: gate text as expected; Clear decision works without a name (yes / no); clear to you? | |
 | Check 2: file attributes Organization to you and Cost Center to Dana (yes / no); clear on the page? | |
 | Check 3: refusal text exact; Go to moves to `ct:ot:Blade Server` (yes / no) | |
