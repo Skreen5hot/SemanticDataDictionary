@@ -1182,6 +1182,77 @@ await test('J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row o
     expect(eq(v.mappings.find((m) => m.key === CC).nullEquivalents, ['N/A', 'TBD']) && eq(v.mappings.find((m) => m.key === KEYS[1]).nullEquivalents, ['none']), 'the SDD\'s nullEquivalents'));
 });
 
+// ---------- The registrar's rulings of 2026-12-14 (Q-D3, option A; CV-O2, CV-O3, CV-O4) ----------
+const THINGS_PASTE = text('fixtures/witnesses/minimal/proposal-things.txt');
+const T14 = (n) => `2026-12-14T09:00:${String(n).padStart(2, '0')}Z`;
+const maskAt = (b) => Buffer.from(b).toString('utf8').replace(/"at": "[0-9TZ:-]+"/g, '"at": "MASK"');
+const startMinimal = async () => {
+  const backend = await newProject();
+  const p = await pm(backend);
+  await p.addSchema(SCHEMA);
+  const s = await p.startSession({ input: p.candidates(await p.evaluate())[0] });
+  s.act('buildPromptSet', '');
+  return { backend, p, s };
+};
+const resumed = async (backend) => {
+  const p2 = await pm(backend);
+  const { sessions } = await p2.listSessions();
+  return { p2, r: await p2.resumeSession(sessions[0].files[0]) };
+};
+
+await test('W-PRJ-Δ16: a merge an earlier page made with no name, continued with this page: the note and the three Accepts are shown; the save is refused with the unnamed-act text and the draft is unchanged; Clear decision and the merge by name -> minimal/sdd-merged-new.jsonld, each at its own act\'s', async () => {
+  const { backend, s } = await startMinimal();
+  const c = s.act('checkPaste', THINGS_PASTE);
+  const t1 = replyToken(c.reportId, 't1'), t2 = replyToken(c.reportId, 't2');
+  // Page 96c1b02e offered Merge with… with Your name empty: its work file holds that merge as it was made, with no name.
+  s.op.state.replaying = true;
+  s.act('mergeThings', t2, t1, T14(1));
+  s.op.state.replaying = false;
+  s.act('setName', 'Aaron Damiano');
+  KEYS.forEach((k, i) => s.act('decide', k, 'accept', T14(2 + i)));
+  await s.save();
+  const unnamedInWork = (await docAt(backend, `sdd/work/${s.name}`)).acts.findIndex((a) => a[0] === 'mergeThings') < (await docAt(backend, `sdd/work/${s.name}`)).acts.findIndex((a) => a[0] === 'setName');
+  const { p2, r } = await resumed(backend);
+  const t1Block = r.op.review().groups[0].blocks.find((b) => b.name === 't1');
+  const note = t1Block ? t1Block.mergeNotes.map((m) => `${m.a} and ${m.b} will be saved as ${m.survivor}.`) : null;
+  const decided = itemsOf(r.op).map(([k, d, by]) => [k, d, by]);
+  const before = JSON.stringify((await docAt(backend, `sdd/work/${r.name}`)).acts);
+  const refused = r.op.buildSdd();
+  await r.save();
+  const after = JSON.stringify((await docAt(backend, `sdd/work/${r.name}`)).acts);
+  r.act('clearMerge', t2, t1, T14(5));
+  r.act('mergeThings', t2, t1, T14(6));
+  const ok = r.op.buildSdd();
+  const v = ok.bytes ? JSON.parse(Buffer.from(ok.bytes).toString('utf8')) : null;
+  const out = ok.bytes ? await p2.commitSdd(r, { sddBytes: ok.bytes, confirmedHeads: r.doc.basis.heads }) : null;
+  return all(
+    expect(unnamedInWork, 'the work file does not hold the merge before the name'),
+    expect(eq(note, ['t2 and t1 will be saved as ot:Organization.']), `note ${JSON.stringify(note)}`),
+    expect(eq(decided, KEYS.map((k) => [k, 'accept', 'Aaron Damiano'])), `items ${JSON.stringify(decided)}`),
+    expect(!refused.bytes && refused.message === 'Nothing was saved. A Merge act was made with no name (t2 and t1), and an SDD records who made each decision. Clear it and make it again with your name.'
+      && refused.unnamed && refused.unnamed.place.kind === 'merge', `refusal ${JSON.stringify(refused)}`),
+    expect(before === after, `the refused save changed the draft's acts: ${before} ${after}`),
+    expect(ok.bytes && maskAt(ok.bytes) === maskAt(read('fixtures/witnesses/minimal/sdd-merged-new.jsonld')), `after the merge by name: ${ok.message}`),
+    expect(v && v.things.every((t) => t.acceptance.at === T14(6)) && eq(v.mappings.map((m) => m.acceptance.at), [T14(2), T14(3), T14(4)]), `at ${JSON.stringify(v && [v.things, v.mappings.map((m) => m.acceptance)])}`),
+    expect(out && out.sdd && out.sdd.path.startsWith('sdd/'), `commit ${JSON.stringify(out)}`));
+});
+
+await test('Q-D3 in a project: an act the session refuses for want of a name is not written to the work file, so the continued draft does not make it', async () => {
+  const { backend, s } = await startMinimal();
+  s.act('checkPaste', PASTE);
+  const tries = [s.act('decide', KEYS[0], 'accept', T14(1)), s.act('acceptAll', 3, T14(2))];
+  s.act('setName', 'Aaron Damiano');
+  s.act('decide', KEYS[1], 'accept', T14(3));
+  await s.save();
+  const work = await docAt(backend, `sdd/work/${s.name}`);
+  const { r } = await resumed(backend);
+  const items = itemsOf(r.op).map(([k, d, by]) => [k, d, by]);
+  return all(
+    expect(tries.every((x) => x && x.message === 'Type your name first.'), `tries ${JSON.stringify(tries)}`),
+    expect(eq(work.acts.filter((a) => ['decide', 'acceptAll'].includes(a[0])), [['decide', KEYS[1], 'accept', T14(3)]]), `work ${JSON.stringify(work.acts)}`),
+    expect(eq(items, [[KEYS[0], null, null], [KEYS[1], 'accept', 'Aaron Damiano'], [KEYS[2], null, null]]), `continued ${JSON.stringify(items)}`));
+});
+
 let fails = 0;
 for (const { name, ok, why } of results) {
   if (!ok) fails++;

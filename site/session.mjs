@@ -142,6 +142,8 @@ export const START_WITHOUT_NOTE_TEXT = 'This previous SDD was made from another 
 export const START_WITHOUT_CONFIRM_TEXT = "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them.";
 export const KEPT_FOR_ACTS_TEXT = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.";
 
+/** CV-O2 (2026-12-14, Q-D3): what a session act that needs a name answers when Your name is empty. */
+export const NAME_FIRST_TEXT = 'Type your name first.';
 /**
  * RV-O1 (2026-12-14, the registrar's ruling on Q-D3, option A): while Your name is empty, beside the controls it turns
  * off (CV-O2).
@@ -1264,7 +1266,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   /** Per-item Accept / Reject. `at` is the time of this click (YYYY-MM-DDTHH:MM:SSZ). */
   function decide(key, decision, at) {
     if (decision !== 'accept' && decision !== 'reject') throw new TypeError('decision');
-    if (!nameReady()) return { message: 'Type your name first.' };
+    if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const reportId = proposalReportFor(key);
     if (reportId === null) return { message: 'This item has no validated mapping to decide on.' };
     const prev = effectiveDecision(key);
@@ -1338,7 +1340,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
 
   /** Accept all N validated (after the person confirms). `n` must be the N the person was shown. */
   function acceptAll(n, at) {
-    if (!nameReady()) return { message: 'Type your name first.' };
+    if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const keys = bulkKeys();
     if (keys.length !== n) return { message: 'The list changed; nothing was done.' };
     const h = keys.length ? heldForAct() : null;
@@ -1372,7 +1374,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * repeats it by the same name changes nothing.
    */
   function confirmThing(token, at) {
-    if (!nameReady()) return { message: 'Type your name first.' };
+    if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const model = thingModel();
     if (!model.info(token)) return NO_THING;
     if (!terms.isIce(model.expected(model.find(token)).class)) return { message: 'Only a thing classed as information content is confirmed.' };
@@ -1400,7 +1402,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * reply of `a`, else of `b`, when a reply thing (a work file of an earlier page gives none).
    */
   function mergeThings(a, b, at, section = null) {
-    if (!nameReady()) return { message: 'Type your name first.' };
+    if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const model = thingModel();
     if (!model.info(a) || !model.info(b)) return NO_THING;
     if (model.find(a) === model.find(b)) return { message: 'These things are already merged.' };
@@ -1432,7 +1434,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
 
   /** Split… (SDD R-S39): some but not all of the attributes about the thing move to a thing of their own. */
   function splitThing(token, attributes, at) {
-    if (!nameReady()) return { message: 'Type your name first.' };
+    if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const b = blockOf(token);
     if (!b || b.split) return NO_THING;
     const moved = [...new Set(attributes)].sort(cmp);
@@ -1481,7 +1483,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * one with neither is left as it is. Its acts are those per-item acts, in the key order of their items.
    */
   function rejectThing(token, at) {
-    if (!nameReady()) return { message: 'Type your name first.' };
+    if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const { groups, model } = review(null);
     const t = model.splitOf(token) ? token : model.find(token);
     const block = groups.flatMap((g) => g.blocks).find((b) => b.token === t);

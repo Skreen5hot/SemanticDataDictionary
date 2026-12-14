@@ -40,7 +40,7 @@ import { createSession as createSessionRc2 } from '../vendor/sdd-v2.0.0-rc.2/sit
 // prop-008 (v1.0): a sdd-work/3 file is replayed by v2.0.0's session and core (the final rc.3 code), with v2.0.0's
 // resources, pinned byte for byte (vendor/sdd-v2.0.0/PROVENANCE.md).
 import { createSession as createSessionV200 } from '../vendor/sdd-v2.0.0/site/session.mjs';
-import { actsFromWork, RELAY_MATERIAL_FORMAT } from './session.mjs';
+import { actsFromWork, RELAY_MATERIAL_FORMAT, NAME_FIRST_TEXT } from './session.mjs';
 
 export const TOOL = 'sdd';
 export const TOOL_VERSION = '3.0.0'; // SDD-operator W-PRJ-N (v1.0; 2.0.0 from N-4, 1.2.0 before)
@@ -283,6 +283,9 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       /** Applies an act to the operator session and records it. Returns the session method's result. */
       act(method, ...args) {
         const result = op[method](...args);
+        // CV-O2, CV-O3 (2026-12-14, Q-D3): an act the session refused for want of a name is not recorded: a replay
+        // (which allows an earlier page's unnamed act) would otherwise make it.
+        if (result && result.message === NAME_FIRST_TEXT && !result.ok) return result;
         // Typing a name is recorded as the last of a run (the name each later act bears is unchanged). V-O1 (2026-12-13;
         // J-M6-2; W-PRJ-Δ15): a committed null-equivalents entry is an act of its own, kept in order with its time, never
         // folded into the next.
