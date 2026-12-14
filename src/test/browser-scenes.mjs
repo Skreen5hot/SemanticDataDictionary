@@ -1243,6 +1243,39 @@ try {
       JSON.stringify({ st, RA, before4, after4, gate, view, acts, refused: out.refused, refusal, things: v && v.things, mappings: v && v.mappings }));
   }
 
+  // The builder's open point after J-M7-1 (m7/builder-fix.md §6): t1, no referent of the act (ot:Contract 0 not
+  // accepted), survives a merge by R-S39 rule (4). The judge's paste-6 with t2's evidence cut to Status.
+  await fresh('J-M7-1 follow-up');
+  {
+    const J = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-1');
+    const reply = JSON.parse(fs.readFileSync(path.join(J, 'paste-6.txt'), 'utf8'));
+    reply.things.find((t) => t.id === 't2').evidence = ['at:Contract 0/Status'];
+    const NM = 'Ж. Тестер 😀';
+    const K = (a) => `at:Contract 0/${a}`;
+    const IPK = 'th:at:Contract 0/IP Address';
+    await setFile('input[aria-label="Open schema"]', path.join(J, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st = await pasteText(JSON.stringify(reply, null, 2));
+    await typeName(NM);
+    await ev(`${HELPERS} click('Merge with…', thing('t1')); const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`);
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(K('Email'))})); click('Accept', item(${JSON.stringify(K('IP Address'))}));`);
+    const view = await ev(`${HELPERS} const note = $$('[data-testid="merge-note"]');
+      const sel = (k) => item(k).querySelector('select[aria-label="Relation"]');
+      const s = sel(${JSON.stringify(K('IP Address'))}); const opt = s ? $$('option', s).find((o) => o.value) : null;
+      if (opt) { s.value = opt.value; s.dispatchEvent(new Event('change', { bubbles: true })); }
+      return { notes: note.map((n) => [n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n).map(txt)]),
+        selects: [Boolean(sel(${JSON.stringify(K('Email'))})), Boolean(s)], chosen: opt ? opt.value : null, held: sel(${JSON.stringify(K('IP Address'))})?.value ?? null };`);
+    const out = await save();
+    const v = out.text ? JSON.parse(out.text) : null;
+    check('J-M7-1 follow-up: Merge with… t1, t2 and Accept Email and IP Address, ot:Contract 0 undecided (t1 survives by R-S39 rule (4)) -> the note on t1 names th:at:Contract 0/IP Address; Email and IP Address show the Relation chooser; a relation chosen on IP Address -> Save SDD holds th:at:Contract 0/IP Address with it',
+      st.startsWith('Validated:') && JSON.stringify(view.notes) === JSON.stringify([['t1', ['t1', 't2', IPK]]]) && JSON.stringify(view.selects) === JSON.stringify([true, true]) &&
+      view.chosen && view.held === view.chosen && !out.refused && v && JSON.stringify(v.things.map((t) => t.key)) === JSON.stringify([IPK]) &&
+      JSON.stringify(v.mappings.map((m) => [m.key, m.about, m.relation])) === JSON.stringify([[K('Email'), IPK, null], [K('IP Address'), IPK, view.chosen]]),
+      JSON.stringify({ st, view, refused: out.refused, things: v && v.things.map((t) => t.key), mappings: v && v.mappings.map((m) => [m.key, m.about, m.relation]) }));
+  }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).

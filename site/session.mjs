@@ -653,7 +653,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   /**
    * The keys SDD R-S39 gives the new things of a reply if every mapping of it were accepted in one act (for the page's
    * texts only; the save takes C-S6's own): referents their type's key, the others `th:` + their first evidence key,
-   * `#n` while taken.
+   * `#n` while taken. (J-M7-1 follow-up) A thing its reply gives a type as referent is keyed as a referent only while
+   * it is one of the act (`actReferentOf`): one that an attribute accepted on its reply is about, its type not
+   * accepted on that reply, is written `th:` + its first evidence key, and so is keyed here.
    */
   function predictedKeys(reportId) {
     const a = validatedAnswer(reportId);
@@ -665,7 +667,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const referents = new Set();
     for (const m of a.mappings) {
       if (!m) continue;
-      if (tk.has(m.key)) { taken.add(m.key); referents.add(m.referent); if (ids.has(m.referent)) out.set(m.referent, m.key); } else if (namesThing(m.about) && !ids.has(m.about)) taken.add(m.about);
+      if (tk.has(m.key)) {
+        taken.add(m.key);
+        if (ids.has(m.referent) && thingInfo(replyToken(reportId, m.referent))?.actReferentOf === null) continue;
+        referents.add(m.referent);
+        if (ids.has(m.referent)) out.set(m.referent, m.key);
+      } else if (namesThing(m.about) && !ids.has(m.about)) taken.add(m.about);
     }
     if (s.previous) for (const t of [...s.previous.things, ...s.previous.retiredThings]) taken.add(t.key);
     const seen = new Set();
@@ -729,7 +736,10 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         if (sp) return 'th:' + [...sp.attributes].sort(cmp)[0];
         const i = info(eff);
         if (!i) return null;
-        if (i.referentOf !== null) return i.referentOf;
+        // J-M7-1 follow-up: the key the save writes (CV-O2: the merge note says which thing survives, and the Relation
+        // chooser is offered on an attribute about a thing other than its owning type's referent): a reply thing is
+        // keyed by its type's key only while it is a referent of the act.
+        if (i.actReferentOf !== null) return i.actReferentOf;
         if (i.known) return i.key;
         if (!keyCache.has(i.reportId)) keyCache.set(i.reportId, predictedKeys(i.reportId));
         return keyCache.get(i.reportId).get(i.id) ?? i.candidate;
