@@ -21,7 +21,12 @@ jobs:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-24.04
     steps:
+      # H-O3's W-PRJ-Δ7 and Δ8 build the rc.2 page from tag v2.0.0-rc.2 (`git archive`): the checkout needs the full
+      # history and the tags, which actions/checkout's default shallow clone (depth 1, no tags) does not have.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22

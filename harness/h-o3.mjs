@@ -496,13 +496,14 @@ async function rc2Page() {
   if (rc2Base) return rc2Base;
   let dir = arg('--rc2-dist') ? resolve(arg('--rc2-dist')) : null;
   if (!dir) {
-    const tag = 'v2.0.0-rc.2'; const commit = spawnSync('git', ['-C', ROOT, 'rev-parse', `${tag}^{commit}`], { encoding: 'utf8' }).stdout.trim();
-    if (!commit) throw new Error(`git tag ${tag} not found: give --rc2-dist <dir>`);
+    const tag = 'v2.0.0-rc.2'; const rp = spawnSync('git', ['-C', ROOT, 'rev-parse', '--verify', '--quiet', `${tag}^{commit}`], { encoding: 'utf8' }); const commit = rp.status ? '' : rp.stdout.trim();
+    // a shallow clone without tags (actions/checkout's default) has no such tag: say so, and do not hand `git archive` the unresolved name (Task F, F5)
+    if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`git tag ${tag} not found (a shallow clone without tags? check out with fetch-depth: 0): give --rc2-dist <dir>`);
     const base = join(tmpdir(), `sdd-judge-rc2-${commit.slice(0, 12)}`); dir = join(base, 'dist');
     if (!existsSync(join(dir, 'index.html'))) {
       mkdirSync(join(base, 'src'), { recursive: true }); const tar = join(base, 'src.tar');
       let r = spawnSync('git', ['-C', ROOT, 'archive', '--format=tar', '-o', tar, commit], { encoding: 'utf8' }); if (r.status) throw new Error('git archive: ' + r.stderr);
-      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); // relative paths: GNU tar reads `C:` as a host if (r.status) throw new Error('tar: ' + r.stderr);
+      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); if (r.status) throw new Error('tar: ' + r.stderr); // relative paths: GNU tar reads `C:` as a host
       r = spawnSync(process.execPath, [join(base, 'src/tools/build-site.mjs'), '--out', dir], { encoding: 'utf8' }); if (r.status) throw new Error('rc.2 build: ' + r.stderr);
     }
   }
