@@ -952,9 +952,19 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     // (1) A pair with an unresolved reference is keyed by that reference (its key, null for {report, id}), whatever the
     // other names, F3's included, and whichever comes first; its message is not F3's. (2) Else a pair naming a rejected
     // type's referent is F3's, keyed by the type's key. (3) Else the pair's earlier key (below). Neither (1) nor (2) is
-    // applied. Before the correction this generator put F3 first. When both references are unresolved, the text does not
-    // say which (m6/spec.md §9.6, point 1): this generator takes the first in the pair. No witness depends on it.
+    // applied. Before the correction this generator put F3 first.
+    // (2026-12-14, on the registrar's review of c9204a6, §5; spec at 4cff6c7) Within (1), a pair both of whose references
+    // are unresolved {key} references is keyed by the earlier of their two keys in key order (JavaScript string order, by
+    // UTF-16 code units), whichever comes first in the pair (W-CS6-Δ105); two unresolved {report, id} references give
+    // null. Before this revision the text did not say, and this generator took the first in the pair (m6/generator.md
+    // §8.1, §8.6). One unresolved {key} with one unresolved {report, id} is Q-M8-1, which the text leaves open: this
+    // generator assumes no answer and stops if any act reaches it, so no issued file or figure can depend on it.
     const unresolved = pair.filter((ref) => rejectedTypeOf(ref) === null && resolve(ref).fail !== undefined);
+    if (unresolved.length === 2) {
+      const forms = unresolved.map((ref) => (has(ref, 'key') ? 'key' : 'report'));
+      if (forms[0] !== forms[1]) throw new Error('R-S39: a pair of one unresolved {key} and one unresolved {report, id} reference is Q-M8-1, open in the text; no key is assumed: ' + JSON.stringify(pair));
+      thingActFail.push(forms[0] === 'key' ? minKey(unresolved.map((ref) => ref.key)) : null); continue;
+    }
     if (unresolved.length) { thingActFail.push(resolve(unresolved[0]).fail); continue; }
     if (f3(pair)) continue;
     const [a, b] = pair.map(resolve);
@@ -2936,8 +2946,100 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     assert(run({ merges: merge }) === s104, 'W-CS6-Δ104 (b): without confirmations, the same SDD byte for byte');
     refusal('W-CS6-Δ104 (c)', 'E-ACC-UNCONFIRMED', THCC, () => run({})); }
 
+  // ===================== the registrar's review of c9204a6 (spec at 4cff6c7): W-CS6-Δ105, Δ106 and ten files =====================
+  // SDD §11's paragraph "Added 2026-12-14 on the registrar's review of c9204a6 (10 files …)": each file is made as that
+  // paragraph and its witness or scene state; every report is expected validated with errors [] (else a fault of the text,
+  // not issued); W-CS6-Δ105 and Δ106 are asserted with their stated outcomes.
+  let s106;
+  { const T1000 = '2026-12-14T10:00:00Z', T1002 = '2026-12-14T10:02:00Z', T1003 = '2026-12-14T10:03:00Z';
+    const RAT_CC = 'A cost center is a code identifier assigned by finance.', RAT_CC2 = 'The finance department assigns each cost center its code.';
+    const okReport = (label, r, prompt, paste, prev) => { const o = JSON.parse(r);
+      assert(o.status === 'validated' && sameJ(o.errors, []) && o.promptSha256 === h(prompt) && o.proposalSha256 === h(paste) && o.previousSddSha256 === prev, label + ': validated with errors [] (SDD §11)', o);
+      figure(`${label}: warnings (the text states none)`, null, JSON.stringify(entries(o.warnings))); return o; };
+    // ---- W-PRO8-Δ18: reply C, B (minimal/proposal-org-cc-known.txt) with Cost Center's rationale replaced ----
+    const pC = write(W + 'minimal/proposal-org-cc-known-c.txt', replaceOnce(pOC, `"rationale": "${RAT_CC}"`, `"rationale": "${RAT_CC2}"`, 'proposal-org-cc-known-c'));
+    { const a = JSON.parse(pOC); a.mappings.find((m) => m.key === CC).rationale = RAT_CC2; assert(ser(a) === pC && layoutOk(pC), 'proposal-org-cc-known-c: B with exactly Cost Center\'s rationale changed, in its layout'); }
+    const rC = write(W + 'minimal/check-report-org-cc-known-c.jsonld', reportOf(sk2S, prOC, pC, check(prOC, pC)));
+    okReport('check-report-org-cc-known-c', rC, prOC, pC, h(sddThings));
+    assert(h(rC) !== h(rOC), 'W-PRO8-Δ18: reply C\'s report differs from B\'s');
+    // ---- W-PRO8-Δ19, Δ22: the prompt with Name reconsidered, and replies A and B ----
+    const prNC = write(W + 'minimal/prompt-org-name-cc-known.txt', (() => { const x = promptSet(sk2, sk2S, inv2, 200000, [CC, NAME, ORG], { previous: sddThings }); assert(x.prompts.length === 1 && !x.warnings.length, 'prompt-org-name-cc-known: one batch at the default budget and line limit'); return x.prompts[0]; })());
+    assert(promptSlots(prNC).map((s) => s.key).join() === [ORG, NAME, CC].join() && promptKnown(prNC).map((k) => k.key).join() === [ORG, THCC].join() && promptHeader(prNC).previous === h(sddThings) && promptHeader(prNC).skeleton === h(sk2S), 'prompt-org-name-cc-known: three DATA lines, KNOWN ot:Organization and th:at:Organization/Cost Center, previous: sdd-things');
+    let pNA = replaceOnce(pTK, `"skeletonSha256": "${h(sk4S)}"`, `"skeletonSha256": "${h(sk2S)}"`, 'proposal-org-name-cc-known-a (skeletonSha256)');
+    pNA = replaceOnce(pNA, '"about": "ot:Organization"', `"about": "${THCC}"`, 'proposal-org-name-cc-known-a (Name\'s about)');
+    pNA = replaceOnce(pNA, '"rationale": "The label is the organization\'s proper name."', '"rationale": "The label names the cost center the organization is charged to."', 'proposal-org-name-cc-known-a (Name\'s rationale)');
+    pNA = write(W + 'minimal/proposal-org-name-cc-known-a.txt', pNA);
+    { const a = JSON.parse(pTK); a.skeletonSha256 = h(sk2S); const n = a.mappings.find((m) => m.key === NAME); n.about = THCC; n.rationale = 'The label names the cost center the organization is charged to.';
+      assert(ser(a) === pNA && layoutOk(pNA) && a.mappings.filter((m) => m.about === THCC).map((m) => m.key).join() === [NAME, CC].join(), 'proposal-org-name-cc-known-a: minimal/proposal-two-known.txt with exactly the three stated changes; Name and Cost Center about the known Cost Center thing'); }
+    const pNB = write(W + 'minimal/proposal-org-name-cc-known-b.txt', replaceOnce(pNA, `"rationale": "${RAT_CC}"`, `"rationale": "${RAT_CC2}"`, 'proposal-org-name-cc-known-b'));
+    { const a = JSON.parse(pNA); a.mappings.find((m) => m.key === CC).rationale = RAT_CC2; assert(ser(a) === pNB, 'proposal-org-name-cc-known-b: A with exactly Cost Center\'s rationale as in C'); }
+    const rNA = write(W + 'minimal/check-report-org-name-cc-known-a.jsonld', reportOf(sk2S, prNC, pNA, check(prNC, pNA)));
+    const rNB = write(W + 'minimal/check-report-org-name-cc-known-b.jsonld', reportOf(sk2S, prNC, pNB, check(prNC, pNB)));
+    okReport('check-report-org-name-cc-known-a', rNA, prNC, pNA, h(sddThings));
+    okReport('check-report-org-name-cc-known-b', rNB, prNC, pNB, h(sddThings));
+    // ---- W-CS6-Δ106 and W-PRO8-Δ20: a known thing confirmed with no reply of its own, accepted on reply B ----
+    const prIce = read(W + 'minimal/prompt-org-cc-ice.txt'), pBi = read(W + 'minimal/proposal-org-new-cc-ice-b.txt'), rBi = read(W + 'minimal/check-report-org-new-cc-ice-b.jsonld');
+    const B_ = h(rBi), onB = [{ reportS: rBi, paste: pBi, promptText: prIce }];
+    const e106 = [E(ORG, 'accept', { report: B_, by: AAR, at: T1002 }), E(CC, 'accept', { report: B_, by: AAR, at: T1003 })];
+    const conf106 = [{ thing: { key: THCC }, by: AAR, at: T1000 }];
+    const run106 = (extra) => accept(sk2, sk2S, inv2, inv2S, fx2B, DX(e106, extra), onB, sddIce);
+    s106 = write(W + 'minimal/sdd-org-cc-ice-confirmed.jsonld', run106({ confirmations: conf106 }));
+    { const d = sddOf(s106), provB = provOf(rBi, pBi, prIce), tB = extract(pBi).things.find((t) => t.id === 't1');
+      const wantOrg = { key: ORG, class: 'cco:ont00001180', label: 'an organizational unit of the company', evidence: [ORG], rationale: tB.rationale, splitFrom: null, provenance: provB, acceptance: ACC(AAR, T1002), confirmation: null };
+      const wantCC = Object.assign({}, prevThing(sddIce, THCC), { acceptance: ACC(AAR, T1003), confirmation: { by: AAR, at: T1000 } });
+      const mO = mapOf(s106, ORG), mC = mapOf(s106, CC);
+      assert(tB.class === 'cco:ont00001180' && tB.label === 'an organizational unit of the company' && sameJ(tB.evidence, [ORG]) && iceCurie(prevThing(sddIce, THCC).class), 'W-CS6-Δ106: reply B\'s t1, and the known thing classed as information content');
+      assert(thingKeys(s106).join() === [ORG, THCC].join() && sameRec(thingOf(s106, ORG), wantOrg) && sameRec(thingOf(s106, THCC), wantCC)
+        && sameJ(mO.provenance, provB) && mO.referentClass === 'cco:ont00001180' && sameJ(mO.acceptance, ACC(AAR, T1002))
+        && sameRec(mapOf(s106, NAME), mapOf(sddIce, NAME)) && mapOf(s106, NAME).about === ORG
+        && sameJ(mC.provenance, provB) && mC.about === THCC && mC.role === 'designates' && mC.iceClass === 'cco:ont00000077' && mC.relation === null && sameJ(mC.nullEquivalents, []) && sameJ(mC.acceptance, ACC(AAR, T1003))
+        && !d.open.length && !d.retired.length && !d.retiredThings.length && d.mappings.map((m) => m.key).join() === [ORG, NAME, CC].join(), 'W-CS6-Δ106', d); }
+    refusal('W-CS6-Δ106 (b)', 'E-ACC-UNCONFIRMED', THCC, () => run106({}));
+    // the control: W-CS6-Δ104 (the same known thing merged into reply A's referent) still gives its file
+    assert(read(W + 'minimal/sdd-org-merged-known.jsonld') === s104, 'W-CS6-Δ106: control (W-CS6-Δ104)');
+    // ---- W-PRO8-Δ21: reply K, full/proposal-person-b.txt with the known ot:Person as the type's referent ----
+    const i0 = pB.indexOf('"things": ['), i1 = pB.indexOf('\n  ],\n', i0);
+    assert(i0 > 0 && i1 > i0 && pB.indexOf('"things": [', i0 + 1) < 0, 'proposal-person-known: the things member of full/proposal-person-b.txt');
+    let pK = pB.slice(0, i0) + '"things": [],' + pB.slice(i1 + '\n  ],'.length);
+    pK = replaceOnce(pK, '"referent": "t1"', '"referent": "ot:Person"', 'proposal-person-known (referent)');
+    pK = replaceOnce(pK, '"referentClass": "bfo:BFO_0000015"', '"referentClass": "cco:ont00001262"', 'proposal-person-known (referentClass)');
+    pK = replaceOnce(pK, '"rationale": "Reply b: Person read as a process."', '"rationale": "Reply k: each record is about the known person."', 'proposal-person-known (ot:Person\'s rationale)');
+    pK = replaceOnce(pK, '"relation": "bfo:BFO_0000063"', '"relation": "cco:ont00001798"', 'proposal-person-known (Manager\'s relation)');
+    pK = replaceOnce(pK, '"rationale": "Reply b: a person precedes their manager."', '"rationale": "Reply k: a person is supervised by their manager."', 'proposal-person-known (Manager\'s rationale)');
+    pK = write(W + 'full/proposal-person-known.txt', pK);
+    { const a = JSON.parse(pB); a.things = []; const t = a.mappings.find((m) => m.key === 'ot:Person'); t.referent = 'ot:Person'; t.referentClass = 'cco:ont00001262'; t.rationale = 'Reply k: each record is about the known person.';
+      const m = a.mappings.find((x) => x.key === 'at:Person/Manager'); m.relation = 'cco:ont00001798'; m.rationale = 'Reply k: a person is supervised by their manager.';
+      const prev = sddOf(sddFull);
+      assert(ser(a) === pK && pK.includes('\n  "things": [],\n') && prev.things.find((x) => x.key === 'ot:Person').class === 'cco:ont00001262' && mapOf(sddFull, 'at:Person/Manager').relation === 'cco:ont00001798'
+        && promptKnown(prP).some((k) => k.key === 'ot:Person' && k.class === 'cco:ont00001262'), 'proposal-person-known: full/proposal-person-b.txt with exactly the stated changes; the class and relation those of full/sdd.jsonld; ot:Person a KNOWN line of the prompt'); }
+    const rK = write(W + 'full/check-report-person-known.jsonld', reportOf(fskS, prP, pK, check(prP, pK)));
+    okReport('check-report-person-known', rK, prP, pK, h(sddFull));
+    assert(JSON.parse(rK).skeletonSha256 === h(fskS), 'check-report-person-known: on full/skeleton.jsonld');
+
+    // ---- W-CS6-Δ105: two unresolved references by key (R-S39, 2026-12-14) ----
+    const THNAME = 'th:at:Organization/Name', THLOC = 'th:at:Organization/Location';
+    assert(strCmp(THLOC, THNAME) < 0 && strCmp(THCC, THNAME) < 0, 'W-CS6-Δ105: the earlier keys in key order');
+    { const rel = { [CC]: 'bfo:BFO_0000178' };
+      const run21 = (pairRefs) => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [], { relations: rel, merges: [pairRefs] }), onThings);
+      assert(!thingKeys(sddThings).includes(THNAME) && !thingKeys(sddThings).includes(THLOC), 'W-CS6-Δ105 (a): neither key is a thing of W-CS6-Δ21\'s act');
+      const chk = (label, key, fn) => { const r = refusal(label, 'E-ACC-THING-ACT', key, fn); assert(!/the referent of a type this act rejects/.test(r.detail || ''), label + ': not F3\'s message', r.detail); };
+      chk('W-CS6-Δ105 (a)', THLOC, () => run21([{ key: THNAME }, { key: THLOC }]));
+      chk('W-CS6-Δ105 (b)', THLOC, () => run21([{ key: THLOC }, { key: THNAME }]));
+      // not a witness: two unresolved {report, id} references give null, in either order (R-S39)
+      assert(!extract(thP).things.some((t) => t.id === 't8' || t.id === 't9'), 'R-S39: no t8 or t9 in W-CS4-Δ21\'s reply');
+      chk('R-S39: two unresolved {report, id}', null, () => run21([R(thRep, 't9'), R(thRep, 't8')]));
+      chk('R-S39: two unresolved {report, id}, the other order', null, () => run21([R(thRep, 't8'), R(thRep, 't9')])); }
+    { const rNew = read(W + 'minimal/check-report-org-cc-new.jsonld'), pNew = read(W + 'minimal/proposal-org-cc-new.txt');
+      const run97b = (pairRefs) => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC], [], { merges: [pairRefs] }), [{ reportS: rNew, paste: pNew, promptText: prOC }], sddThings);
+      assert(!thingKeys(sddThings).includes(THNAME) && thingKeys(sddThings).includes(THCC) && thingKeys(s97).includes(THCC), 'W-CS6-Δ105 (c): no previous thing keyed th:at:Organization/Name; th:at:Organization/Cost Center reopened while t1 takes its key');
+      refusal('W-CS6-Δ105 (c)', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: THNAME }, { key: THCC }]));
+      refusal('W-CS6-Δ105 (d)', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: THCC }, { key: THNAME }]));
+      // the control: W-CS6-Δ103 (a) and (b), one reference unresolved and the other resolving → the unresolved one's key
+      refusal('W-CS6-Δ105: control (W-CS6-Δ103 (a))', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: THCC }, { key: ORG }]));
+      refusal('W-CS6-Δ105: control (W-CS6-Δ103 (b))', 'E-ACC-THING-ACT', THCC, () => run97b([{ key: ORG }, { key: THCC }])); } }
+
   // every SDD this section writes: things and retiredThings disjoint, every mergedInto resolves (V-S9)
-  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97, tieA, tieB, s104]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D, rulings of 2026-12-14): disjoint, mergedInto resolves');
+  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97, tieA, tieB, s104, s106]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D, rulings of 2026-12-14): disjoint, mergedInto resolves');
 }
 
 // ---- V-S10 and G4 (./props.cjs, an independent oracle and generator) against this file's R-S8, C-S4 and C-S6 ----
@@ -3075,6 +3177,11 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     const f2 = { acts: 0, refused: 0, written: 0 };
     const f1 = { acts: 0, refused: {}, written: 0, knownNamedAgain: 0 };
     const f5 = { sequences: 0, merged: 0, act3Written: 0, act3Refused: 0, act4Written: 0, act4Refused: 0, mergedIntoNull: 0 };
+    const f5even = Object.assign({}, f5); // the even seeds, the sequences this block ran before 2026-12-14
+    // (2026-12-14) V-S9 reproducible from the seed alone: the two sets, reported apart, each with a digest of its commands and outputs
+    const VS9_OTHER = '2030-01-01T00:00:00Z'; // another time of the act, for the own-attribution set
+    const vs9set = () => ({ sequences: 0, acts: 0, refused: 0, ownAttributions: 0, timeFree: 0, fallbackAttributions: 0, acceptancesFromAct: 0, actsWithFallback: 0, rule1: 0, rule3ByAt: 0, rule3SameAt: 0, digest: c.createHash('sha256') });
+    const vs9 = { own: vs9set(), dflt: vs9set() };
     const ctx8 = [
       { name: 'minimal', p: pr1, sk, skS, inv, invS, b: fxB },
       { name: 'full', p: fpr, sk: fsk, skS: fskS, inv: finv, invS: finvS, b: fB },
@@ -3122,21 +3229,53 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
           let out = null, err = null; try { out = run(d); } catch (e) { if (!(e instanceof Refusal)) throw e; err = e; }
           if (o.expected) { assert(err && err.code === o.expected.code && err.key === o.expected.key && err.detail === o.expected.message, `G4 F2 ${c.name} seed ${seed}: the range side of a relation whose owner is rejected`, { want: o.expected, got: err && [err.code, err.key, err.detail] }); f2.refused++; }
           else { assert(out !== null, `G4 F2 ${c.name} seed ${seed}: refused`, err && [err.code, err.key, err.detail]); f2.written++; } }
-        // (5) F5 and V-S9: act 1 every slot accepted; act 2 a merge of two carried things; act 3 rejections; act 4 all again
-        if (s % 2) continue;
-        let s1; try { s1 = run(PR.g4Decisions(r, prompt, g.reply, sha, 'valid')); } catch (e) { if (!(e instanceof Refusal)) throw e; continue; }
-        const p1 = JSON.parse(s1); if (p1.things.length < 2) continue; f5.sequences++;
-        const runP = (d, prev) => accept(c.sk, c.skS, c.inv, c.invS, c.b, d, sup, prev);
+        // (5) F5 and V-S9: act 1 every slot accepted; act 2 a merge of two carried things; act 3 rejections; act 4 all again.
+        // (2026-12-14, V-S9 and H-S1 as revised on the registrar's review of c9204a6, §5; spec at 4cff6c7) Reproducible from
+        // the seed alone: every seed now runs a sequence (before, the even seeds only: 77 sequences, under V-S9's n >= 100).
+        // The acts' structure is drawn from r as before; their attributions and the act's times from r9 = rngOf(seed + 900),
+        // so no draw depends on a value a command wrote. A sequence with s % 5 === 4 is in the set "V-S9 default time"
+        // (some entries, merges and splits without their own by and at, taking the act's); in every other sequence every
+        // entry decided accept, every merge and every split carries its own (R-S43), and each act is run again at another
+        // time of the act to show that no byte depends on it. Every act is judged against props.cjs expectedAttributed
+        // over the same act without attributions. The model has no clock: a command's time is the parameter actAt, its run
+        // window [actAt, actAt].
+        const dflt = s % 5 === 4, even = s % 2 === 0, V = dflt ? vs9.dflt : vs9.own;
+        const r9 = PR.rngOf(seed + 900), TA = PR.vs9Times(r9, 4);
+        const cmd = (i, d0, prev) => {
+          const d = PR.vs9Attribute(r9, d0, dflt); const go = (dd, t) => accept(c.sk, c.skS, c.inv, c.invS, c.b, dd, sup, prev, undefined, t);
+          const lab = `V-S9 (${dflt ? 'default time' : 'own attributions'}) ${c.name} seed ${seed} act ${i + 1}`;
+          V.acts++; V.digest.update(JSON.stringify([c.name, seed, i, d, TA[i]]) + '\n');
+          const base = sameOutcome(() => go(PR.withoutAttributions(d), TA[i]));
+          let out; try { out = go(d, TA[i]); } catch (e) { if (!(e instanceof Refusal)) throw e;
+            assert(base === 'refused ' + JSON.stringify([e.code, e.key, e.detail]), lab + ': attributions change a refusal', [base.slice(0, 200), e.code, e.key]);
+            V.refused++; V.digest.update(base + '\n'); throw e; }
+          V.digest.update(out);
+          const want = PR.expectedAttributed(JSON.parse(base), d, { by: d.by, at: TA[i] });
+          assert(JSON.stringify(JSON.parse(out)) === JSON.stringify(want), lab + ': R-S43\'s latest attribution', { got: JSON.parse(out).things.map((t) => [t.key, t.acceptance]), want: want.things.map((t) => [t.key, t.acceptance]) });
+          const o = JSON.parse(out); const own = PR.vs9Own(d); V.ownAttributions += own.length;
+          const accepted = d.decisions.filter((e) => e.decision === 'accept'); const fallback = accepted.filter((e) => !('by' in e)).length + (d.merges || []).filter((m) => Array.isArray(m)).length + (d.splits || []).filter((x) => !('by' in x)).length;
+          if (!dflt) { assert(!fallback && go(d, VS9_OTHER) === out, lab + ': a byte depends on the time of the act'); V.timeFree++; }
+          else { // each acceptance.at taken from the act: the fixed form, within the command's run window, one at for all
+            const owned = new Set(accepted.filter((e) => 'by' in e).map((e) => e.key));
+            const fromAct = [...o.mappings.filter((m) => accepted.some((e) => e.key === m.key) && !owned.has(m.key)).map((m) => m.acceptance), ...o.things.map((t) => t.acceptance).filter((a) => !own.some((x) => x.by === a.by && x.at === a.at) && a.at === TA[i])];
+            assert(fromAct.every((a) => a.by === d.by && PR.isTime(a.at) && TA[i] <= a.at && a.at <= TA[i]) && new Set(fromAct.map((a) => a.at)).size <= 1, lab + ': an acceptance taken from the act', fromAct);
+            V.fallbackAttributions += fallback; V.acceptancesFromAct += fromAct.length; if (fallback) V.actsWithFallback++; }
+          return out;
+        };
+        let s1; try { s1 = cmd(0, PR.g4Decisions(r, prompt, g.reply, sha, 'valid')); } catch (e) { if (!(e instanceof Refusal)) throw e; continue; }
+        const p1 = JSON.parse(s1); if (p1.things.length < 2) continue; f5.sequences++; V.sequences++; if (even) f5even.sequences++;
         const isRef1 = (k) => p1.mappings.some((m) => m.kind === 'type' && m.key === k);
         const pairs = []; for (const a of p1.things) for (const b of p1.things) if (a.key < b.key && !(isRef1(a.key) && isRef1(b.key))) pairs.push([a.key, b.key]);
         if (!pairs.length) continue;
         const pr0 = pairs[Math.floor(r() * pairs.length)]; const [ka, kb] = r() < 0.5 ? pr0 : [pr0[1], pr0[0]];
         // the survivor takes this act's acceptance, so one classed as information content needs an entry (R-S38)
         const conf2 = [ka, kb].filter((k) => isIce(byCurie[p1.things.find((t) => t.key === k).class])).map((k) => ({ thing: { key: k }, by: 'Aaron Damiano', at: AT }));
-        const s2 = runP(Object.assign({ by: 'Aaron Damiano', decisions: [], nullEquivalents: {}, merges: [[{ key: ka }, { key: kb }]] }, conf2.length ? { confirmations: conf2 } : {}), s1); const p2 = JSON.parse(s2);
+        const s2 = cmd(1, Object.assign({ by: 'Aaron Damiano', decisions: [], nullEquivalents: {}, merges: [[{ key: ka }, { key: kb }]] }, conf2.length ? { confirmations: conf2 } : {}), s1); const p2 = JSON.parse(s2);
+        // R-S39 rule (3) is judged on the previous SDD as written (p1's acceptance.at), never on values drawn here
         const sv = PR.survivorOfKeys(p1, ka, kb), lo = sv === ka ? kb : ka;
+        if (isRef1(ka) === isRef1(kb)) { const ta = p1.things.find((t) => t.key === ka).acceptance.at, tb = p1.things.find((t) => t.key === kb).acceptance.at; V[ta === tb ? 'rule3SameAt' : 'rule3ByAt']++; } else V.rule1++;
         assert(p2.things.some((t) => t.key === sv) && p2.retiredThings.some((t) => t.key === lo && t.mergedInto === sv) && !p2.things.some((t) => t.key === lo), `G4 F5 ${c.name} seed ${seed}: act 2's survivor`, { ka, kb, sv, things: p2.things.map((t) => t.key), rt: p2.retiredThings.map((t) => [t.key, t.mergedInto]) });
-        inv8(s2, `G4 F5 ${c.name} seed ${seed} act 2`); f5.merged++;
+        inv8(s2, `G4 F5 ${c.name} seed ${seed} act 2`); f5.merged++; if (even) f5even.merged++;
         // act 3: the survivor's type, or an attribute about it, rejected among others drawn
         const keys = prompt.slots.map((x) => x.key);
         const aboutSv = p2.mappings.filter((m) => m.about === sv || (m.kind === 'type' && m.key === sv)).map((m) => m.key);
@@ -3149,14 +3288,14 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
         const qd1 = keys.filter((k) => d3.decisions.some((x) => x.key === k && x.decision === 'accept')).filter((k) => {
           const am = g.reply.mappings.find((m) => m.key === k); if (!am || !('about' in am)) return false;
           return g.reply.mappings.some((tm) => 'referent' in tm && tm.referent === am.about && rej.has(tm.key)); }).sort(strCmp);
-        let s3; try { s3 = runP(d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e;
+        let s3; try { s3 = cmd(2, d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e;
           assert(qd1.length && e.code === 'E-ACC-ABOUT' && e.key === qd1[0], `G4 F5 ${c.name} seed ${seed} act 3: refused ${e.code} ${e.key}; Q-D1 expects ${qd1[0] || 'no refusal'}`, e.detail);
-          f5.act3Refused++; continue; }
+          f5.act3Refused++; if (even) f5even.act3Refused++; continue; }
         assert(!qd1.length, `G4 F5 ${c.name} seed ${seed} act 3: written although ${qd1[0]} is about a rejected type's referent`);
-        inv8(s3, `G4 F5 ${c.name} seed ${seed} act 3`); f5.act3Written++;
-        const p3 = JSON.parse(s3); if (p3.retiredThings.some((t) => t.key === sv && t.mergedInto === null)) f5.mergedIntoNull++;
-        let s4; try { s4 = runP(Object.assign({}, d3, { decisions: keys.map((k) => ({ key: k, decision: 'accept' })) }), s3); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act4Refused++; continue; }
-        inv8(s4, `G4 F5 ${c.name} seed ${seed} act 4`); f5.act4Written++;
+        inv8(s3, `G4 F5 ${c.name} seed ${seed} act 3`); f5.act3Written++; if (even) f5even.act3Written++;
+        const p3 = JSON.parse(s3); if (p3.retiredThings.some((t) => t.key === sv && t.mergedInto === null)) { f5.mergedIntoNull++; if (even) f5even.mergedIntoNull++; }
+        let s4; try { s4 = cmd(3, Object.assign({}, d3, { decisions: keys.map((k) => ({ key: k, decision: 'accept' })) }), s3); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act4Refused++; if (even) f5even.act4Refused++; continue; }
+        inv8(s4, `G4 F5 ${c.name} seed ${seed} act 4`); f5.act4Written++; if (even) f5even.act4Written++;
       }
     }
     // (4) F1 on the prompts that list known things, accepted over the SDD those prompts list
@@ -3189,6 +3328,11 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     figure('G4 F2 (seeds from ' + (SEED + 800000) + '): the range side with the owner rejected', null, JSON.stringify(f2));
     figure('G4 F1 (seeds from ' + (SEED + 850000) + '): known things named again', null, JSON.stringify(f1));
     figure('G4 F5 and V-S9 (seeds from ' + (SEED + 800000) + '): merge, reject, accept again', null, JSON.stringify(f5));
+    figure('G4 F5 and V-S9, the even seeds only (the sequences run before 2026-12-14, now with drawn attributions)', null, JSON.stringify(f5even));
+    { const out = (x) => JSON.stringify(Object.assign({}, x, { digest: x.digest.digest('hex') }));
+      assert(vs9.dflt.sequences >= 10 && vs9.dflt.sequences * 10 >= f5.sequences && vs9.own.fallbackAttributions === 0 && vs9.dflt.actsWithFallback > 0, 'V-S9: the set "V-S9 default time" holds at least one sequence in ten, and at least 10', [vs9.dflt.sequences, f5.sequences]);
+      figure('V-S9 own attributions (seeds from ' + (SEED + 800000) + ', s % 5 !== 4; attributions from seed + 900)', null, out(vs9.own));
+      figure('V-S9 default time (seeds from ' + (SEED + 800000) + ', s % 5 === 4; attributions from seed + 900)', null, out(vs9.dflt)); }
   }
 }
 

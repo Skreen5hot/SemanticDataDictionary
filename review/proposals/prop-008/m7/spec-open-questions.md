@@ -217,3 +217,140 @@ changes from `ot:Organization` to `th:at:Organization/Cost Center` when Name and
 
 **Recommendation (the orchestrator's).** A. It is what the issued scenes and the page already do, and the note
 changes only when a decision changes what the save would write.
+
+---
+
+# Open questions from M8, for the registrar (2026-12-14)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar and product owner. Branch `p8-m8spec`, from `prop-008` at `a4aa4d4`, on the
+registrar's review of `c9204a6` (`m7/registrar-review-c9204a6.md`). The record of what was written into the specs is
+`review/proposals/prop-008/m8/spec.md`.
+
+These questions are what the review leaves undecided. No product rule is written for any of them: the normative text
+names each question where it applies and says that no answer is assumed, and no scene judges the open case. Each
+states what I assumed in writing the scenes around it.
+
+| Question | Recommendation |
+|---|---|
+| Q-M8-1 | A: an unresolved `{key}` paired with an unresolved `{report, id}` gives the `{key}`'s key |
+| Q-M8-2 | A: the merge stays on the block it was first shown on; only the note's text follows the save |
+| Q-M8-3 | A: keep R-S39 as it reads (every supplied reply's referent of a rejected type), and say so outright |
+| Q-M8-4 | A: make a type's current `referentClass` the class of its effective referent's proposal |
+| Q-M8-5 | A: keep the pointer's wording for a known thing merged away |
+
+## Q-M8-1. The key of a merge whose two references are unresolved, one by key and one by report and id (SDD R-S39)
+
+**The text.** As revised on the review's §5, R-S39 keys a pair of two unresolved `{key}` references by the earlier
+key in key order, whatever the pair's order (W-CS6-Δ105), and a pair of two unresolved `{report, id}` references by
+`null` (each gives `null`). The ruling names the `{key}` case only. When one reference is an unresolved `{key}` and the
+other an unresolved `{report, id}`, rule (1) says "keyed by that reference", and both are.
+
+**Reachable.** On the page, a merge of a known thing that the save would not write with a reply thing that no mapping
+held names, both left undecided, is saved with exactly this pair.
+
+**Options.**
+- **A. The `{key}` reference's key**, whatever the pair's order. A refusal names a key where one exists, and the row
+  goes on the known thing's block.
+- **B. `null`**, the row on the merge's note. This treats the pair like W-PRO8-Δ14's, whose refusal is on the note.
+- **C. The first reference in the pair.** This is what the reference generator did for the `{key}` case, and the
+  registrar ruled it out there.
+
+**Recommendation.** A. It extends "the earlier invalid key" to the only key the pair has, and it is independent of
+the pair's order, as the ruling asks for the `{key}` case.
+
+**Assumed.** Nothing. No witness or scene draws this pair.
+
+## Q-M8-2. Which block shows a merge once its determined survivor is not the thing it was shown on (SDD-operator CV-O2)
+
+**The text.** Under Q-M7-3, option B, the note names a key only once the decisions held determine R-S39's survivor.
+While the survivor is undetermined, CV-O2 now says that the merge is shown on the block of the thing R-S39 keeps for
+the replies as proposed. This is the block the issued scenes already name: t1's in W-PRO8-Δ14, W-PRO1-Δ21 (b) and
+W-PRO1-Δ22, and the known thing's in W-PRO8-Δ17. The decisions can later determine another survivor. In W-PRO8-Δ23
+(2), with Name and Cost Center accepted and `ot:Organization` undecided, R-S39 rule (4) keeps t2, while the merge was
+shown on t1's block. CV-O2 says "the note and its Clear decision … are on the survivor's block", and does not say
+whether that block moves.
+
+There is a second, smaller case. A pair of two referents has no survivor under R-S39, as proposed or as decided.
+
+**Options.**
+- **A. The block stays where the merge was first shown.** Only the note's text changes. For two referents, the block
+  is the one whose **Merge with…** was pressed. `Go to the merge` always leads to the same place, as the registrar
+  ruled for Q-M7-1's anchor.
+- **B. The block follows the determined survivor.** t1's block is removed and its items move under t2's block while
+  `ot:Organization` is undecided, and they move back when it is accepted. The page then shows the save's view, but
+  blocks move as decisions are made.
+
+**Recommendation.** A.
+
+**Assumed.** Nothing normative. W-PRO8-Δ23 judges the note's text in that state, not its block, and the UI contract
+tells the harness to find the note by `data-testid="merge-note"` alone there.
+
+## Q-M8-3. What a rejected type takes with it when several replies are supplied (SDD R-S39 *Construction*)
+
+**The text.** R-S39 *Construction*, on the Q-D1 ruling: "The referent of a type whose decision in this act is
+`reject` (the reply thing that type names as its `referent`, or the known thing keyed by the type's key) is not
+written". At the CLI a `reject` entry has no reply of its own: R-S43 gives its `report` no effect. F3 reads the same
+words for any supplied report: "`{"report": H, "id": "tN"}` naming the thing H's reply gives as that type's
+referent". I read *Construction* the same way: every supplied reply's referent of the rejected type is not written.
+I wrote that reading into SDD §11 as a reading, with no rule change. It does not use the page's effective referent.
+
+**The page case that Q-M7-2 makes reachable.** Take W-PRO8-Δ22 (c)'s replies. **Accept** Name on reply A (about A's
+t1). Paste B, so the type is shown with B. **Reject** `ot:Organization` (on B), and save. The save passes both reports,
+since Name's decision names A. By the reading above, A's t1 is taken with the rejected type, and the save is refused
+E-ACC-ABOUT on Name, with CV-O2's hint. **Reject thing** on A's t1 recovers, since it reaches Name, which is
+currently about A's t1. Under Q-M7-2 the person no longer sees A's t1 as the type's referent: A's proposal for the
+type is historical.
+
+**Options.**
+- **A. Keep it.** A rejected type takes the referent that any supplied reply gives it, and the known thing keyed by
+  its key. Say so outright in *Construction*, and add a CLI witness and this page scene. Nothing in the product
+  changes if the CLI already reads it so.
+- **B. Only the referent of the decision's own reply.** Give a `reject` entry's `report` an effect for this purpose
+  (R-S43), and have the page pass the reply the type was rejected on. A's t1 would then be written as a thing that is
+  no referent, keyed `th:at:Organization/Name`. This is the shape Q-D1 ruled out for the reply that proposed it.
+
+**Recommendation.** A. It refuses the save rather than writing a thing that a reply proposed as the rejected type's
+referent, and the page already gives the way on. The builder should confirm what the CLI does today with two
+supplied replies.
+
+**Assumed.** Nothing. No new scene saves in this state.
+
+## Q-M8-4. A type's current `referentClass` and its effective referent (SDD-operator CV-O2)
+
+**The text.** CV-O2's **Relation** bullet (2026-12-13): "A type's current `referentClass` is that of the reply it was
+accepted on in this session; else, for a carried type not reconsidered, its carried record's; else that of the latest
+validated reply that covers it. A type with none of these gives no domain side." The registrar's effective referent
+(Q-M7-2): "If accepted, the reply it was accepted on. Otherwise, the latest applicable validated reply. For an
+unchanged carried mapping, the previous SDD."
+
+The two differ for one state only. A carried type that is reconsidered, has no decision in this session, and is
+covered by no validated reply has no current `referentClass`, so the domain is not judged. Its effective referent,
+however, is the previous SDD's known thing, because the save carries the mapping unchanged. I wrote the effective
+referent as the registrar worded it and left the `referentClass` rule as it stands.
+
+**Options.**
+- **A. Align them.** The current `referentClass` becomes the class of the effective referent's proposal, here the
+  carried record's. The chooser's domain side is then judged against what the save will write, which R-S35 checks.
+- **B. Leave them apart.** The chooser does not judge the domain while the reconsidered type waits for a reply.
+
+**Recommendation.** A, for one rule in place of two.
+
+**Assumed.** No scene reaches the state with a chooser in it.
+
+## Q-M8-5. The pointer's wording when the thing merged away is a known key (SDD-operator CV-O2, RV-O1)
+
+**The text.** Dropping the rule (2) parenthetical, as Q-M7-1's options described, makes the known-survivor pointer
+apply to a merge of two known things. W-PRO8-Δ18 then reads `th:at:Organization/Cost Center of Reply {hB} is merged
+into ot:Organization; the merge is on its block in Reply {hB}.` Q-M7-1 noted that "of Reply {h}" reads as if the
+known thing belonged to that reply. The registrar's review did not address the wording.
+
+**Options.**
+- **A. Keep the template.** "of Reply {h}" names where the merge was made.
+- **B. A separate template for a known thing merged away**, for example `{id} is merged into {thing} in Reply {h};
+  the merge is on its block there.`
+
+**Recommendation.** A for this round, since a new template means another locator and another restatement. B if the
+hands-on review finds the text unclear.
+
+**Assumed.** A: W-PRO8-Δ18 expects the existing template.

@@ -1,0 +1,247 @@
+# prop-008 M8: the spec delegate's record (2026-12-14)
+
+Written by Claude, an agent, the SDD spec author's delegate, at the direction of the orchestrator (Claude, an agent),
+who acts for Aaron Damiano, registrar and product owner. Worktree `C:/Users/aaron/sdd-wt/m8spec`, branch `p8-m8spec`,
+from `prop-008` at `a4aa4d4`. Not pushed or merged.
+
+The work is the registrar's review of `c9204a6` (`review/proposals/prop-008/m7/registrar-review-c9204a6.md`): its
+rulings on Q-M7-1 (option A, widened), Q-M7-2 (option A, with the effective referent), Q-M7-3 (option B), J-M7-3, and
+its §5 (the loose scene texts, the key of two unresolved references, V-S9's seed, the UI contract).
+
+## 1. What I read
+
+- The registrar's review of `c9204a6`, in full, and `review/proposals/prop-008/m7/spec-open-questions.md` (Q-M7-1 to
+  Q-M7-3, for their options and form), and `review/proposals/prop-008/m7/spec.md`, for this record's form.
+- `spec/sdd-operator.md`: CV-O2 (Things first, Reject thing's scope, the section rules, Merge with…, Split…,
+  Relation), CV-O3, RV-O1, V-O1, §13's scenes named in this record and those of W-PRO8, W-PRO1-Δ8 to Δ27, W-PRO7 and
+  W-PRJ, the Status line and §15.
+- `spec/sdd-service.md`: R-S39 (references, survivor rules, *Construction*, the 2026-12-14 key clause), R-S43, F3, V-S9,
+  H-S1, the W-CS6-Δ97 to Δ104 witnesses, §11's pending-issue paragraphs, the Status line.
+- `harness/UI-CONTRACT.md`, the whole file.
+- Fixtures, read and not changed, to write the scenes and the new files from issued bytes: `minimal/sdd-things.jsonld`,
+  `minimal/sdd-thing-ice.jsonld`, `minimal/proposal-org-cc-known.txt`, `minimal/proposal-two-known.txt`,
+  `minimal/proposal-things.txt`, `minimal/proposal-org-new-cc-ice-a.txt` and `-b.txt`, `minimal/prompt-org-cc-known.txt`,
+  `minimal/prompt-org-cc-ice.txt`, `full/sdd.jsonld` (`ot:Person`'s thing and mapping, Manager's relation),
+  `full/proposal-person-a.txt` and `-b.txt`.
+
+I did not read `src/`, `site/`, `aids/`, `tools/lib/`, `tools/oracle/`, any part of `harness/` other than
+`UI-CONTRACT.md`, `m7/judge*`, `m7/builder-fix.md`, `m7/ci-*` or `m7/j-m7-*`. `m7/ci-704f416` V-S9 `g3/17` is cited in
+V-S9 as data only; I did not open it. I created and edited no fixture.
+
+## 2. Changes, with before and after
+
+Every changed or added passage carries a dated note naming the review and me. Quotations are shortened with "…".
+
+### 2.1 Q-M7-1, option A, widened (CV-O2)
+
+- **Section rule.** Before: "An earlier reply's section is shown while an item is shown with it or an act of the session
+  names one of its things." After: "… while an item is shown with it, or an act of the session names one of its things
+  or was made in it", and the section goes when the last such act is cleared "unless an item shown with it, or another
+  act, still keeps it".
+- **New bullet, *Where an act on a thing is made*.** A merge, split or **Confirm assessed** is made in the section of the
+  block where it was pressed; that section stays while the act stands, also when the act names known things by key; its
+  authoritative block holds the note and **Clear decision**. Other sections link to it: (i) merges, as before; (ii) a
+  split of a known thing: a `Split from {thing}` block in another section only when it holds moved attributes, reading
+  `The split of {thing} is on its block in Reply {h}.` with `Go to the split`, no **Clear decision** and no acts; no empty
+  duplicate; the authoritative block stays even when empty; (iii) a confirmation of a known thing: other sections show no
+  confirmation, no ICE note and no **Confirm assessed**, and read `The confirmation of {thing} is on its block in Reply
+  {h}.` with `Go to the confirmation`.
+- **Merge with…, the removal clause.** Added: it governs every section that shows a block for the survivor, also when that
+  section's reply names the known thing merged away; the following clause (pointer to a survivor elsewhere) applies only
+  in a section that shows no block for the survivor.
+- **Rule (2) parenthetical dropped.** Before: "When the survivor is a known thing (SDD R-S39 rule (2): a reply's new thing
+  merged into it) …". After: "(… by any of SDD R-S39's rules, a merge of two known things included …)". `{id}` is now
+  "its id, or for a known thing its key".
+- **RV-O1.** Four templates added: the neutral merge note, the split and confirmation pointers, and the two link texts.
+- **V-O1.** The exception for acts kept with a section is widened to acts made in it; W-PRO8-Δ18 to Δ23 are pinned.
+
+### 2.2 Q-M7-2, option A, with the effective referent (CV-O2, Reject thing's scope)
+
+- (a) Before: "the type whose referent T is". After: adds "(*restated 2026-12-14:* the type whose **effective referent**,
+  below, T is)". (c) Before: "when T is a type's referent". After: "when T is a type's effective referent".
+- The carried-attribute sentence is restated: a carried attribute about a type's referent (the known thing keyed by the
+  type's key) is about T when T is that known thing or that type's effective referent.
+- New paragraph: **the proposal shown** for an item (accepted → the reply accepted on; carried and decided by its carried
+  record → the previous SDD; else the latest validated covering reply, a rejected item included) and a type's
+  **effective referent** (the referent of that proposal). A thing that another reply gives as the type's referent is
+  not that type's referent for Reject thing; it reaches only (b).
+- **SDD R-S39 / Q-D1, E-ACC-ABOUT.** The review asked whether this keeps the save's referent rule. It does at the CLI:
+  R-S39 *Construction* is unchanged. I read it, with F3, as: every supplied reply's referent of a rejected type is not
+  written. I recorded that reading in SDD §11, with no rule change. The page can now reach a state where that reading
+  takes a thing that the page no longer shows as the type's referent, and refuses with E-ACC-ABOUT. **Reject thing** on
+  that thing still recovers, through (b). That is Q-M8-3. No scene saves in that state.
+
+### 2.3 J-M7-3, Reject thing's scope across sections
+
+New paragraph, **Scope across sections**: the scope is computed from the current assignments of every item, whatever
+section shows it, never from the pressed block's items or the first block naming T. A known key is one thing in every
+section. A reply-local id is scoped to its report. Things first's sentence now points to the scope.
+
+### 2.4 Q-M7-3, option B, the merge note (CV-O2, Merge with…)
+
+- Before: the note always read `{a} and {b} will be saved as {survivor}.` After: that text only once the survivor is
+  **determined**. Determined means that both references resolve as R-S39 would at a save made now, and the two are not
+  the referents of two types. Until then the note reads `{a} and {b} are to be merged; the key they will be saved as is
+  not yet determined.`
+- **The block that shows the merge** while undetermined is the one R-S39's rules keep when applied to the replies as
+  proposed. This is the block that the issued scenes name. Where the merge is shown once a determined survivor differs
+  is left to Q-M8-2, and no scene judges it.
+- **The Relation chooser follows the same rule.** It has no key text, but whether it is present depends on the
+  survivor, by the same determined/undetermined split. When a decision removes the chooser, the choice it held is
+  cleared with `The relation for {key} was cleared: it no longer fits.` and no act. The **Relation** bullet says so.
+  W-PRO8-Δ23 covers it.
+
+### 2.5 R-S39, two unresolved `{key}` references (SDD)
+
+Before (the 2026-12-14 ruling): "keyed by that reference" for an unresolved reference. That clause did not say which
+key, when both references are unresolved `{key}` references. After: within (1), such a pair "is keyed by the earlier of
+their two keys in key order (JavaScript string order, by UTF-16 code units, the order this rule uses throughout),
+whichever comes first in the pair". The case of a `{key}` paired with a `{report, id}`
+is Q-M8-1. Witness W-CS6-Δ105 covers both orders, with two pairs.
+
+### 2.6 The loose scene texts (§5): absent, present and disabled, present and enabled
+
+Restated, each with the note "*(Restated 2026-12-14 on the registrar's review of `c9204a6`, §5 (the loose scene texts);
+by Claude, …: …)*":
+
+| Scene | What changed |
+|---|---|
+| W-PRO1-Δ8 | The bulk control is present and disabled while **Your name** is empty. |
+| W-PRO1-Δ9 | Each control is named as absent, present and disabled, or present and enabled. Until then Name "shows" controls. |
+| W-PRO1-Δ12 | (a) starts from W-JO1 steps 1–4, since steps 1–3 paste no reply. (c) names each control as present or absent. |
+| W-PRO1-Δ27 | Cost Center's controls are stated by their state. |
+| W-PRO7-N | The decide controls are enabled only once a name is typed (W-JO1 step 5). Until then "every control of steps 2–6 is enabled". |
+| W-PRO7-Δ2 | The button's state is stated. |
+| W-PRO8-N | The chooser is present and enabled with its stated text. |
+| W-PRO8-Δ1 | Controls stated by state. |
+| W-PRO8-Δ3 | t9's **Confirm assessed** is stated by state. |
+| W-PRO8-Δ4 | Each chooser is present and enabled, or absent. |
+| W-PRJ-Δ4 | **Save SDD** is present. The scene does not judge whether it is enabled. |
+| W-PRJ-Δ8, Δ11, Δ13 | Each control is stated by state. |
+
+Scenes restated for the merge note (Q-M7-3, option B). Their outcomes change: see §4.
+
+- W-PRO8-Δ14 and W-PRO1-Δ22 make no **Accept** before the merge is judged. The note reads the neutral text throughout.
+- W-PRO1-Δ21 (b) reads the neutral text until the three Accepts determine the survivor.
+- W-PRO8-Δ16 reads the neutral text until Cost Center's Accept names the known thing again. Then it reads `… will be
+  saved as ot:Organization.`
+- W-PRO8-Δ17 reads the neutral text throughout.
+
+### 2.7 V-S9 and H-S1 (SDD)
+
+V-S9 now says:
+
+- **Reproducible from the seed alone.** Every drawn entry, merge and split carries its own `by` and `at` (R-S43), drawn
+  from the seed. No draw depends on a value that a command wrote. SDD needs no option to set the act's time.
+- **Default times.** A separate, named set, *V-S9 default time*, holds at least one sequence in ten and at least 10. It
+  judges `acceptance.at` taken from the act by its form and by the command's run window. Rule (3) is judged on the SDD
+  as written. A run reports the two sets apart.
+- **Regressions.** The saved inputs of `review/proposals/prop-008/m7/ci-704f416`, V-S9 `g3/17`, are replayed on every
+  run.
+
+H-S1 says that its sequences come from the seed alone.
+
+### 2.8 UI contract
+
+Added a section to `harness/UI-CONTRACT.md`, "The registrar's review of `c9204a6`", with rows for:
+
+- the merge note by the survivor's state (found by `data-testid="merge-note"` alone where Q-M8-2 is open);
+- a section kept for an act made in it;
+- a known survivor shown in another reply;
+- a split shown in another reply: `data-split-elsewhere`, `split-elsewhere-note`, `go-to-split`;
+- a confirmation in another reply: `confirmed-elsewhere-note`, `go-to-confirmation`;
+- **Reject thing** on a block;
+- the Relation chooser after a merge.
+
+### 2.9 Status and §15
+
+Both specs' Status lines carry a 2026-12-14 revision note. SDD-operator §15 has a new paragraph, "**The registrar's
+review of c9204a6**". SDD §11 has "**Prop-008 review of c9204a6**", items 1–3, and the pending-issue paragraph for the
+ten new files.
+
+## 3. New scenes and witnesses
+
+| Id | What it judges |
+|---|---|
+| W-PRO8-Δ18 | A merge of two known things in reply B (survivor `ot:Organization`, rule (1)), and reply C covering every item. B is kept. C's `ot:Organization` block holds Cost Center, with no `th:at:Organization/Cost Center` block, under the removal clause. The pointer is used where C shows no survivor block. The note becomes determined on Accept of Cost Center. Export and save. The session-60 case. |
+| W-PRO8-Δ19 | A split of known `th:at:Organization/Cost Center` in A; then B. (a) B's `Split from` block gets the pointer and `Go to the split`. A's authoritative block stays, empty. (b) With the moved attribute in A only, B shows no empty duplicate. |
+| W-PRO8-Δ20 | **Confirm assessed** on known Cost Center in A of `org-new-cc-ice`. B's known block gets the confirmation pointer and no control. The save equals `minimal/sdd-org-cc-ice-confirmed.jsonld` except `at`. (b) Clear decision on the confirmation, then save, gives E-ACC-UNCONFIRMED. |
+| W-PRO8-Δ21 | The effective referent. (a) **Reject thing** on A's t1, after K gives known `ot:Person`, changes nothing. On K's known block it gives W-PRO1-Δ12's outcomes. (b) Control: the type accepted on A, so A's t1 is the effective referent. (c) Control: a carried type kept. |
+| W-PRO8-Δ22 | The registrar's reproduction: **Reject thing** on B's known block rejects Name (in A) and Cost Center (in B). (b) The same on A's block. (c) Reply-local ids: the same id in two reports are two things. |
+| W-PRO8-Δ23 | The note's transitions (1) to (6): neutral; rule (4) gives Cost Center; Accept `ot:Organization` gives `ot:Organization` and clears the chosen relation `bfo:BFO_0000178` with no act; the Clear decisions; the save equals `minimal/sdd-merged-new.jsonld` except `at`. |
+| W-CS6-Δ105 | Two unresolved `{key}` references. (a)/(b) Name and Location, each order, → `th:at:Organization/Location`. (c)/(d) Name and Cost Center, each order, → `th:at:Organization/Cost Center`. Writes nothing. |
+| W-CS6-Δ106 | The CLI act of W-PRO8-Δ20 → `minimal/sdd-org-cc-ice-confirmed.jsonld`, with times 10:00, 10:02, 10:03. (b) Without the confirmation → E-ACC-UNCONFIRMED. |
+
+## 4. Files for the generator, and issued witnesses whose outcomes change
+
+**New files (10), pending issue.** The exact text is SDD §11's paragraph "*Added 2026-12-14 on the registrar's review of
+`c9204a6` (10 files, pending issue …)*". In short:
+
+- `minimal/proposal-org-cc-known-c.txt`: `minimal/proposal-org-cc-known.txt` with Cost Center's `rationale` replaced by
+  `The finance department assigns each cost center its code.`
+- `minimal/check-report-org-cc-known-c.jsonld`: C-S4 on `minimal/skeleton-v2.jsonld`, `minimal/prompt-org-cc-known.txt`
+  and that paste.
+- `minimal/prompt-org-name-cc-known.txt`: C-S3 on `minimal/skeleton-v2.jsonld` and `minimal/inventory-v2.jsonld` with
+  `--keys ["at:Organization/Cost Center", "at:Organization/Name", "ot:Organization"]` and
+  `--previous minimal/sdd-things.jsonld`.
+- `minimal/proposal-org-name-cc-known-a.txt`: `minimal/proposal-two-known.txt` with three changes:
+  - `skeletonSha256` becomes that of `minimal/skeleton-v2.jsonld`;
+  - Name's `about` becomes `th:at:Organization/Cost Center`;
+  - Name's `rationale` becomes `The label names the cost center the organization is charged to.`
+- `minimal/proposal-org-name-cc-known-b.txt`: A with Cost Center's `rationale` as in C.
+- `minimal/check-report-org-name-cc-known-a.jsonld` and `-b.jsonld`.
+- `minimal/sdd-org-cc-ice-confirmed.jsonld`: C-S6 as W-CS6-Δ106 states.
+- `full/proposal-person-known.txt`: `full/proposal-person-b.txt` with these changes:
+  - `"things": [],`;
+  - `ot:Person`'s `referent` becomes `ot:Person`, its `referentClass` `cco:ont00001262`, and its `rationale`
+    `Reply k: each record is about the known person.`;
+  - Manager's `relation` becomes `cco:ont00001798`, and its `rationale` `Reply k: a person is supervised by their
+    manager.`
+- `full/check-report-person-known.jsonld`: C-S4 on `full/skeleton.jsonld`, `full/prompt-person.txt` and that paste.
+
+Every report is expected `validated`, with `errors` `[]`. No issued file changes bytes.
+
+**Issued witnesses whose outcomes change.**
+
+- SDD-operator W-PRO8-Δ14, W-PRO8-Δ16, W-PRO8-Δ17, W-PRO1-Δ21 (b) and W-PRO1-Δ22: the merge note's text, as in §2.6.
+- The §5 scenes in §2.6 now state each control's state. Where the old wording said "shows" or "is enabled", an outcome
+  that was loose is now exact. W-PRO1-Δ12 (a) now pastes a reply.
+- No SDD (CLI) witness changes outcome. W-CS6-Δ105 is new. If the CLI already names the earlier key, nothing changes.
+  If it names the first reference, it is wrong for W-CS6-Δ105 (a) and (c), the orders where the later key comes first.
+
+## 5. Tool results
+
+After `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`:
+
+- `node tools/citations.mjs`: `ok: 285 cross-document citations, recorded identically in both tables; 6 mirrored seam
+  rows identical` (was 267).
+- `node tools/registry-check.mjs`: `ok: 547 registry rows recompute (current and superseded), the term-list hash
+  matches, all 545 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule`.
+- `node tools/witness-check.mjs`: `ok: 251 witness files, 5361 embedded digests; …; 29 prompts obey R-S11`, with the
+  same 7 rerun-plan notes as before.
+
+One fault, found and fixed: I first cited the page builds `bc4dc306` and `b7a1c04f` with eight hex digits. The
+registry check took them for hash prefixes and failed. They are now cited as `bc4dc30` and `b7a1c04`, as the spec
+cites `c9204a6`.
+
+## 6. Open questions
+
+Written as "Open questions from M8" in `review/proposals/prop-008/m7/spec-open-questions.md`. No answer is assumed in
+the normative text, except Q-M8-5, where W-PRO8-Δ18 uses the existing template.
+
+- **Q-M8-1.** The key of an unresolved `{key}` paired with an unresolved `{report, id}`. Recommendation A: the
+  `{key}`'s key.
+- **Q-M8-2.** Which block shows the merge once a determined survivor is not the thing it was shown on, and for two
+  referents. Recommendation A: it stays where it was first shown.
+- **Q-M8-3.** R-S39 *Construction*: a rejected type takes every supplied reply's referent, not the page's effective
+  referent. Recommendation A: keep it, state it outright, add a witness.
+- **Q-M8-4.** A type's current `referentClass` and its effective referent differ for one state. Recommendation A:
+  align them.
+- **Q-M8-5.** The wording of the pointer when the thing merged away is a known key. Recommendation A: keep it this
+  round.
+
+**Asked in the brief:**
+
+- Does the Relation chooser follow the merge note? Yes. Its presence follows the same determined/undetermined rule, and
+  a choice it loses is cleared with no act.
+- Does Q-M7-2 keep R-S39/Q-D1's E-ACC-ABOUT? Yes at the CLI, with no rule change. The page case is Q-M8-3.

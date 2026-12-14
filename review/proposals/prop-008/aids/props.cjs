@@ -536,7 +536,36 @@ function survivorOfKeys(prev, a, b) {
   return ta < tb ? a : tb < ta ? b : a < b ? a : b;
 }
 
-module.exports = { attributionFault, g4Attribute, withoutAttributions, expectedAttributed, g4RejectedReferent, g4OwnerRejected, survivorOfKeys, oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, g4Sides, sides, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
+// ---------- (2026-12-14) V-S9 as revised on the registrar's review of c9204a6, §5: reproducible from the seed alone ----------
+// Every draw below is a function of the rng it is given, so of the seed; nothing reads a clock or a value a command wrote.
+// vs9Times(r, n)              n different act times of the fixed form, increasing, all in 2027: apart from every
+//                             attribution time vs9Attribute draws (2026), so an act's time never equals an attribution's.
+//                             In this model a command's run window is the act's time itself (start = exit).
+// vs9Attribute(r, d, dflt)    a copy of d in which every decisions entry decided accept, every merge and every split
+//                             carries its own by and at (R-S43), a name of NAMES and a time of 2026, one in four from a
+//                             pool of two so that ties of at occur; with dflt (the set "V-S9 default time") each of them
+//                             independently with probability 1/2 carries none, so that it takes the act's.
+// vs9Own(d)                   the attributions d carries: by, at of each accepted entry, merge and split that has its own.
+const pad2 = (n) => String(n).padStart(2, '0');
+const drawTime = (r, year) => `${year}-${pad2(int(r, 1, 12))}-${pad2(int(r, 1, 28))}T${pad2(int(r, 0, 23))}:${pad2(int(r, 0, 59))}:${pad2(int(r, 0, 59))}Z`;
+const VS9_TIES = ['2026-12-14T10:00:00Z', '2026-12-14T10:01:00Z'];
+function vs9Times(r, n) { const xs = new Set(); while (xs.size < n) xs.add(drawTime(r, 2027)); return [...xs].sort(); }
+function vs9Attribute(r, d0, dflt) {
+  const d = JSON.parse(JSON.stringify(d0)); const own = () => !dflt || r() < 0.5;
+  const at = () => (r() < 0.25 ? pick(r, VS9_TIES) : drawTime(r, 2026));
+  for (const e of d.decisions) if (e.decision === 'accept' && own()) { e.by = pick(r, NAMES); e.at = at(); }
+  if (d.merges) d.merges = d.merges.map((m) => (own() ? { pair: Array.isArray(m) ? m : m.pair, by: pick(r, NAMES), at: at() } : m));
+  if (d.splits) for (const s of d.splits) if (own()) { s.by = pick(r, NAMES); s.at = at(); }
+  return d;
+}
+function vs9Own(d) {
+  const xs = d.decisions.filter((e) => e.decision === 'accept' && 'by' in e).map((e) => ({ by: e.by, at: e.at }));
+  for (const m of d.merges || []) if (isObj(m) && 'by' in m) xs.push({ by: m.by, at: m.at });
+  for (const s of d.splits || []) if ('by' in s) xs.push({ by: s.by, at: s.at });
+  return xs;
+}
+
+module.exports = { vs9Times, vs9Attribute, vs9Own, isTime, attributionFault, g4Attribute, withoutAttributions, expectedAttributed, g4RejectedReferent, g4OwnerRejected, survivorOfKeys, oracle, groups, vs10Triples, g4, g4Decisions, g4MergeSplit, g4Sides, sides, confirmationsMalformed, expectedConfirmation, rngOf, NAMING_AGENT, MATERIAL_CLASSES, PROPS, CLASSES, UNDER_ICE, iri };
 
 if (require.main === module) {
   const seed = +(process.argv[2] || 20261212);
