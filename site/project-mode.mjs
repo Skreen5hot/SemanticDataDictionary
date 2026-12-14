@@ -40,7 +40,7 @@ import { createSession as createSessionRc2 } from '../vendor/sdd-v2.0.0-rc.2/sit
 // prop-008 (v1.0): a sdd-work/3 file is replayed by v2.0.0's session and core (the final rc.3 code), with v2.0.0's
 // resources, pinned byte for byte (vendor/sdd-v2.0.0/PROVENANCE.md).
 import { createSession as createSessionV200 } from '../vendor/sdd-v2.0.0/site/session.mjs';
-import { actsFromWork, RELAY_MATERIAL_FORMAT } from './session.mjs';
+import { actsFromWork, RELAY_MATERIAL_FORMAT, NAME_FIRST_TEXT } from './session.mjs';
 
 export const TOOL = 'sdd';
 export const TOOL_VERSION = '3.0.0'; // SDD-operator W-PRJ-N (v1.0; 2.0.0 from N-4, 1.2.0 before)
@@ -283,6 +283,9 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       /** Applies an act to the operator session and records it. Returns the session method's result. */
       act(method, ...args) {
         const result = op[method](...args);
+        // CV-O2, CV-O3 (2026-12-14, Q-D3): an act the session refused for want of a name is not recorded: a replay
+        // (which allows an earlier page's unnamed act) would otherwise make it.
+        if (result && result.message === NAME_FIRST_TEXT && !result.ok) return result;
         // Typing a name is recorded as the last of a run (the name each later act bears is unchanged). V-O1 (2026-12-13;
         // J-M6-2; W-PRJ-Δ15): a committed null-equivalents entry is an act of its own, kept in order with its time, never
         // folded into the next.
@@ -319,9 +322,16 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       if (!bytes || sha256(bytes) !== b.sha256) throw new ProjectModeError('BASIS-GONE', `${b.path} is no longer the file this session started from`, { path: b.path });
       bytesFor[role] = bytes;
     }
-    for (const [method, ...args] of doc.acts) {
-      if (OPENERS[method]) op[method](bytesFor[OPENERS[method]]);
-      else op[method](...args);
+    // CV-O2, CV-O3 (2026-12-14): an act is replayed as it was made, one an earlier page recorded with no name included
+    // (the save then refuses it rather than filling it in); after the replay a person's act needs a name again.
+    if (op.state) op.state.replaying = true;
+    try {
+      for (const [method, ...args] of doc.acts) {
+        if (OPENERS[method]) op[method](bytesFor[OPENERS[method]]);
+        else op[method](...args);
+      }
+    } finally {
+      if (op.state) op.state.replaying = false;
     }
     return op;
   }

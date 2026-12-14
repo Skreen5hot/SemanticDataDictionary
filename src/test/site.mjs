@@ -1736,6 +1736,236 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(x.out.bytes && y.out.bytes && mask(x.out.bytes) === mask(y.out.bytes), `(a) the SDD differs: ${why(y.out)}`),
         expect(z.after === z.before && z.m === z.n && eq(z.kept, [true, false]), `(b) ${z.before} -> ${z.after} ${JSON.stringify(z.kept)}`));
     });
+    // ---------- The registrar's rulings of 2026-12-14 (SDD-operator W-PRO1-Δ27 to Δ31, W-PRO8-Δ16, Δ17; the builder's cases) ----------
+    const { checkProposal: coreCheck } = await import('../core/check.mjs');
+    const { canonicalBytes: coreCanonical } = await import('../core/canonical.mjs');
+    const reportFor = (s, promptBytes, paste) => text(coreCanonical(coreCheck({ skeletonBytes: s.state.skeletonBytes, promptBytes, pasteBytes: new TextEncoder().encode(paste), proposalSchema: RES.proposalSchema, terms: coreIndexTerms(RES.termList) })));
+    const PROP_K = text(W('minimal/proposal-org-cc-known.txt'));
+
+    test('W-PRO1-Δ27 (Q-D2) a paste is checked against the current prompt: rebuilt unchanged, the same reply; after Reconsider and a rebuild, R is rejected against P2; R\'s section and acts kept; Cost Center still decidable on R', () => {
+      const { s, prompt: p1 } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const p1same = text(p1.bytes) === text(W('minimal/prompt-org-cc-known.txt'));
+      const c1 = s.checkPaste(PROP_K);
+      const { prompts: again } = s.buildPromptSet('');
+      const c2 = s.checkPaste(PROP_K);
+      const sameReply = c2.reportId !== c1.reportId && H(s, c2.reportId) === H(s, c1.reportId) && s.review().groups.length === 1 && actsOf(s).length === 1;
+      s.setName(NAME);
+      s.decide(ORG, 'accept', T(2));
+      s.reconsider(NAMEK, T(3));
+      const stale = s.promptsStale();
+      const { prompts: p2s } = s.buildPromptSet('');
+      const p2 = p2s[0];
+      const want = cs3(s, [CC, NAMEK], W('minimal/sdd-things.jsonld'));
+      const c3 = s.checkPaste(PROP_K);
+      const rows = (c3.report.errors || []).map((e) => [e.code, e.key]);
+      const groups = s.review().groups;
+      const cc = itemIn(s, CC);
+      s.setName('Dana');
+      s.decide(CC, 'accept', T(5));
+      const acts = actsOf(s).map((a) => [a.act, a.key, a.report ?? null]);
+      const out = s.buildSdd();
+      const R = H(s, c1.reportId);
+      return all(expect(p1same && again.length === 1 && text(again[0].bytes) === text(p1.bytes), 'P1 or its rebuild differs from minimal/prompt-org-cc-known.txt'),
+        expect(c1.report.status === 'validated' && sameReply, '(the same reply) a second section or an act'),
+        expect(stale && p2s.length === 1 && text(p2.bytes) === text(want[0].bytes), 'P2 is not C-S3 on the open keys with --previous sdd-things'),
+        expect(c3.report.status === 'rejected' && c3.report.promptSha256 === p2.sha256 && text(s.state.reports[c3.reportId].reportBytes) === reportFor(s, p2.bytes, PROP_K), `not checked against P2: ${JSON.stringify(c3.report.promptSha256)}`),
+        expect(rows.some(([c, k]) => c === 'E-CHK-MISSING' && k === NAMEK) && rows.some(([c, k]) => c === 'E-CHK-UNKNOWN-KEY' && k === ORG), JSON.stringify(rows)),
+        expect(groups.length === 1 && groups[0].reportSha === R && decisionText(itemIn(s, ORG)) === `Accepted by ${NAME}`, 'R\'s section or Organization\'s acceptance changed'),
+        expect(cc && cc.canDecide && cc.reportId === c1.reportId, 'Cost Center is not decidable on R'),
+        expect(eq(acts, [['reconsider', ORG, null], ['decide', ORG, R], ['reconsider', NAMEK, null], ['decide', CC, R]]), JSON.stringify(acts)),
+        expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-org-cc-known.jsonld')), `the SDD differs from minimal/sdd-org-cc-known.jsonld: ${why(out)}`));
+    });
+    test('Q-D2 (the builder\'s case): a paste naming a batch of a replaced prompt set is checked against the current batch 1 (E-CHK-BATCH), never the replaced prompt', () => {
+      const s = fresh();
+      s.openSchema(F('synthetic-it-assets.json'));
+      const { prompts: many } = s.buildPromptSet('', '10');
+      const { prompts: now } = s.buildPromptSet('');
+      const old = many.at(-1);
+      if (many.length < 2 || now.some((p) => p.batch === old.batch)) return `batches ${many.map((p) => p.batch)} then ${now.map((p) => p.batch)}`;
+      s.activate(old.id); // as a copy of the replaced batch would, on a page that still offered it
+      const paste = JSON.stringify({ skeletonSha256: skOf(old), batch: old.batch, things: [], mappings: [] }, null, 2);
+      const c = s.checkPaste(paste);
+      const codes = c.report.errors.map((e) => e.code);
+      const b1 = now.find((p) => p.index === 1);
+      return all(expect(c.report.promptSha256 === b1.sha256, `checked against ${c.report.promptSha256.slice(0, 8)}, not the current batch 1 ${b1.sha256.slice(0, 8)}`),
+        expect(codes.includes('E-CHK-BATCH') && text(s.state.reports[c.reportId].reportBytes) === reportFor(s, b1.bytes, paste), JSON.stringify(codes)));
+    });
+
+    test('W-PRO1-Δ28 (Q-D3) with Your name empty: Accept, Reject, Accept all, Merge, Split, Reject thing and Confirm assessed record nothing; Clear decision, Reconsider and Keep as carried are done unnamed', () => {
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+      const tries = [s.decide(CC, 'accept', T(1)), s.decide(CC, 'reject', T(1)), s.acceptAll(3, T(1)), s.mergeThings(t2, t1, T(1)), s.splitThing(t1, [NAMEK], T(1)), s.rejectThing(t1, T(1))];
+      const none = actsOf(s).length === 0 && s.review().groups[0].blocks.every((b) => b.mergeNotes.length === 0 && !b.split) && [ORG, NAMEK, CC].every((k) => !itemIn(s, k).decision);
+      s.setName(NAME);
+      s.decide(CC, 'accept', T(2));
+      s.setName('');
+      const kept = decisionText(itemIn(s, CC));
+      const cleared = s.clearDecision(CC, T(3));
+      // (b) a carried session: Reconsider and Keep as carried with the name empty.
+      const b = fresh();
+      b.openPrevious(W('minimal/sdd.jsonld'));
+      b.openSchema(minimal());
+      const rec = b.reconsider(NAMEK, T(4)), keep = b.keepCarried(NAMEK, T(5));
+      const bActs = actsOf(b).map((a) => [a.act, a.by, a.at]);
+      // (c) Confirm assessed on an information-content thing.
+      const d = fresh();
+      const cd = pasteMinimal(d, 'minimal/proposal-thing-ice.txt');
+      const conf = d.confirmThing(M.replyToken(cd.reportId, 't2'), T(6));
+      return all(expect(tries.every((r) => r && r.message === 'Type your name first.') && none, `${JSON.stringify(tries)} ${JSON.stringify(actsOf(s))}`),
+        expect(kept === `Accepted by ${NAME}` && cleared.ok && !itemIn(s, CC).decision, `${kept} ${JSON.stringify(cleared)}`),
+        expect(rec.ok && keep.ok && eq(bActs, [['reconsider', '', T(4)], ['keepCarried', '', T(5)]]), JSON.stringify(bActs)),
+        expect(conf.message === 'Type your name first.' && actsOf(d).length === 0, JSON.stringify(conf)));
+    });
+
+    /** An act an earlier page (96c1b02e) recorded with Your name empty, as a work file replays it. */
+    const earlierPage = (s, fn) => { s.state.replaying = true; try { return fn(); } finally { s.state.replaying = false; } };
+    test('W-PRO1-Δ29 (Q-D3) a save keeps each act\'s own name and time: under another name or none, the SDD is the one the acts made; an unnamed merge from an earlier page is refused, never filled in (W-PRJ-Δ16\'s session)', () => {
+      const run = (saver) => {
+        const s = fresh();
+        const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+        s.setName(NAME);
+        s.decide(ORG, 'accept', T(1));
+        s.decide(NAMEK, 'accept', T(2));
+        s.setName('Dana');
+        s.decide(CC, 'accept', T(3));
+        s.mergeThings(M.replyToken(c.reportId, 't2'), M.replyToken(c.reportId, 't1'), T(4));
+        s.setName(saver);
+        return { s, c, out: s.buildSdd() };
+      };
+      const a = run('Erin'), b = run('');
+      const cli = one(a.s, [a.c.reportId], { by: NAME, decisions: [E(a.s, ORG, a.c.reportId, NAME, T(1)), E(a.s, NAMEK, a.c.reportId, NAME, T(2)), E(a.s, CC, a.c.reportId, 'Dana', T(3))],
+        merges: [{ pair: [{ report: H(a.s, a.c.reportId), id: 't2' }, { report: H(a.s, a.c.reportId), id: 't1' }], by: 'Dana', at: T(4) }] });
+      const names = (out) => [...text(out.bytes).matchAll(/"by": "([^"]*)"/g)].map((m) => m[1]);
+      // W-PRJ-Δ16: the merge an earlier page made with Your name empty, then three Accepts by name.
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+      earlierPage(s, () => s.mergeThings(t2, t1, T(1)));
+      s.setName(NAME);
+      accept3(s, 2);
+      const note = blockNamed(s, 't1').mergeNotes.map((m) => `${m.a} and ${m.b} will be saved as ${m.survivor}.`);
+      const refused = s.buildSdd();
+      s.clearMerge(t2, t1, T(6));
+      s.mergeThings(t2, t1, T(7));
+      const ok = s.buildSdd();
+      const v = saved(ok);
+      return all(sameAsCli(a.out, cli), expect(b.out.bytes && text(b.out.bytes) === text(a.out.bytes), `(b) the save with no name differs: ${why(b.out)}`),
+        expect(!names(a.out).includes('Erin') && !names(a.out).includes('') && !ats(a.out.bytes).some((x) => ![T(1), T(2), T(3), T(4)].includes(x)), `names ${names(a.out)}`),
+        expect(eq(note, ['t2 and t1 will be saved as ot:Organization.']), JSON.stringify(note)),
+        expect(!refused.bytes && refused.message === 'Nothing was saved. A Merge act was made with no name (t2 and t1), and an SDD records who made each decision. Clear it and make it again with your name.' &&
+          refused.unnamed && refused.unnamed.place.kind === 'merge', JSON.stringify(refused)),
+        expect(ok.bytes && mask(ok.bytes) === mask(W('minimal/sdd-merged-new.jsonld')) && v.things[0].acceptance.at === T(7) && eq(v.mappings.map((m) => m.acceptance.at), [T(2), T(3), T(4)]), `after the merge again: ${why(ok)} ${JSON.stringify(v.things)}`));
+    });
+
+    test('W-PRO1-Δ30 (session) a null-equivalents commit equal to the text at the last commit is no act', () => {
+      const s = fresh();
+      jo1(s);
+      s.checkPaste(text(W('minimal/proposal-pasted.txt')));
+      s.setName(NAME);
+      decideAll(s);
+      const n = actsOf(s).length;
+      const r0 = s.setNullEquivalents(CC, '', T(9));
+      const r1 = s.setNullEquivalents(CC, ' N/A , -, ', T(10));
+      const r2 = s.setNullEquivalents(CC, ' N/A , -, ', T(11));
+      return all(expect(r0.unchanged && r1.ok && r2.unchanged, JSON.stringify([r0, r1, r2])),
+        expect(eq(actsOf(s, n), [{ act: 'setNullEquivalents', key: CC, text: ' N/A , -, ', by: NAME, at: T(10) }]), JSON.stringify(actsOf(s, n))));
+    });
+
+    test('W-PRO1-Δ31 (Q-D1 C) Reject the type alone: the save is refused E-ACC-ABOUT on Name; Reject thing on t1 recovers -> Cost Center\'s thing and mapping only', () => {
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      s.setName(NAME);
+      s.decide(ORG, 'reject', T(1));
+      s.decide(NAMEK, 'accept', T(2));
+      s.decide(CC, 'accept', T(3));
+      const refused = s.buildSdd();
+      const o = asView(s, refused);
+      const rows = (o.itemRows.get(NAMEK) || []).map((r) => [r.code, r.key]);
+      s.rejectThing(M.replyToken(c.reportId, 't1'), T(4));
+      const nameText = decisionText(itemIn(s, NAMEK));
+      const out = s.buildSdd();
+      const v = saved(out);
+      return all(expect(!refused.bytes && refused.rows && refused.rows[0].code === 'E-ACC-ABOUT' && refused.rows[0].key === NAMEK && refused.place.kind === 'item', JSON.stringify(refused)),
+        expect(eq(rows, [['E-ACC-ABOUT', NAMEK]]), JSON.stringify(rows)),
+        expect(nameText === `Rejected by ${NAME}`, nameText),
+        expect(out.bytes && eq(v.things.map((t) => t.key), [CCT]) && eq(v.mappings.map((m) => [m.key, m.relation]), [[CC, null]]) && eq(v.open, [NAMEK, ORG]), `${why(out)} ${JSON.stringify(v)}`));
+    });
+
+    // W-PRO8-Δ16: the prompt and the two replies, made from the spec's text until the generator issues them (SDD §11).
+    const ICE = 'minimal/sdd-thing-ice.jsonld';
+    const iceReply = (sk, label) => JSON.stringify({ skeletonSha256: sk, batch: '1/1',
+      things: [{ id: 't1', class: 'cco:ont00001180', label, evidence: [ORG], rationale: 'Each record is about one organizational unit.' }],
+      mappings: [{ ...ORG_M, referent: 't1' }, CC_M] }, null, 2) + '\n';
+    const issuedOrMade = (file, made) => { const p = path.join(ROOT, 'fixtures', 'witnesses', file); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : made; };
+    test('W-PRO8-Δ16 (J-M6-6) a later reply names a known thing merged into an earlier reply\'s thing: B shows it by its key with the note and the link, no duplicate t1; A keeps the merge note and the confirmation; save -> W-CS6-Δ104\'s SDD, as the CLI writes it', () => {
+      const { s, prompt } = rerun(ICE, 'minimal-organization-v2.json', [ORG]);
+      const want = cs3(s, [CC, ORG], W(ICE));
+      const promptOk = text(prompt.bytes) === text(want[0].bytes) && text(prompt.bytes) === issuedOrMade('minimal/prompt-org-cc-ice.txt', text(prompt.bytes));
+      const A = s.checkPaste(issuedOrMade('minimal/proposal-org-new-cc-ice-a.txt', iceReply(skOf(prompt), 'an organizational unit')));
+      const blocksA = blocksOf(s).map((b) => [b.name, b.known, b.ice]);
+      s.setName(NAME);
+      const kt = M.knownToken(CCT), at1 = M.replyToken(A.reportId, 't1');
+      s.confirmThing(kt, T(1));
+      s.mergeThings(at1, kt, T(2), A.reportId);
+      const afterMerge = blocksOf(s).map((b) => [b.name, b.mergeNotes.length, Boolean(b.confirmation), b.items.map((it) => it.key)]);
+      s.decide(ORG, 'accept', T(3));
+      const B = s.checkPaste(issuedOrMade('minimal/proposal-org-new-cc-ice-b.txt', iceReply(skOf(prompt), 'an organizational unit of the company')));
+      const rv = s.review();
+      const [gA, gB] = rv.groups;
+      const hA = H(s, A.reportId).slice(0, 8);
+      const tA = gA && gA.blocks.find((b) => b.name === 't1');
+      const shapeB = gB ? gB.blocks.map((b) => ({ name: b.name, known: b.known, report: b.reportSha === H(s, B.reportId), items: b.items.map((it) => [it.key, it.reportId, Boolean(it.decision)]),
+        merged: b.mergedInto, notes: b.mergeNotes.length, conf: Boolean(b.confirmation), passive: b.passive, ice: b.ice })) : null;
+      s.decide(CC, 'accept', T(4));
+      const ccAfter = itemIn(s, CC);
+      const acts = actsOf(s).map((a) => [a.act, a.key ?? null, a.report ?? null, a.thing ?? a.things ?? null, a.by, a.at]);
+      const out = s.buildSdd();
+      const RA = H(s, A.reportId), RB = H(s, B.reportId);
+      const cli = one(s, [A.reportId, B.reportId], { by: NAME, decisions: [E(s, ORG, A.reportId, NAME, T(3)), E(s, CC, B.reportId, NAME, T(4))],
+        confirmations: [{ thing: { key: CCT }, by: NAME, at: T(1) }], merges: [{ pair: [{ report: RA, id: 't1' }, { key: CCT }], by: NAME, at: T(2) }] });
+      const fixture = path.join(ROOT, 'fixtures', 'witnesses', 'minimal', 'sdd-org-merged-known.jsonld');
+      return all(expect(promptOk, 'the prompt differs from C-S3 on the two keys with --previous sdd-thing-ice'),
+        expect(A.report.status === 'validated' && B.report.status === 'validated', 'a reply is not validated'),
+        expect(eq(blocksA, [['t1', false, false], [CCT, true, true]]), JSON.stringify(blocksA)),
+        expect(eq(afterMerge, [['t1', 1, true, [ORG, CC]]]), JSON.stringify(afterMerge)),
+        expect(rv.groups.length === 2 && gA.reportSha === RA && tA && tA.mergeNotes.length === 1 && tA.confirmation && decisionText(itemIn(s, ORG)) === `Accepted by ${NAME}`, 'A\'s section'),
+        expect(eq(shapeB, [
+          { name: 't1', known: false, report: true, items: [], merged: null, notes: 0, conf: false, passive: false, ice: false },
+          { name: CCT, known: true, report: true, items: [[CC, B.reportId, false]], merged: { thing: CCT, id: 't1', h: hA, tokens: [at1, kt] }, notes: 0, conf: false, passive: true, ice: false },
+        ]), JSON.stringify(shapeB)),
+        expect(ccAfter && ccAfter.reportId === B.reportId && s.review().groups[1].blocks[1].items[0].key === CC, 'Cost Center did not stay in B\'s known block'),
+        expect(eq(acts, [['reconsider', ORG, null, null, '', T(0)], ['confirm', null, null, { key: CCT }, NAME, T(1)], ['merge', null, null, [{ report: RA, id: 't1' }, { key: CCT }], NAME, T(2)],
+          ['decide', ORG, RA, null, NAME, T(3)], ['decide', CC, RB, null, NAME, T(4)]]), JSON.stringify(acts)),
+        sameAsCli(out, cli),
+        expect(!fs.existsSync(fixture) || mask(out.bytes) === mask(fs.readFileSync(fixture)), 'differs from minimal/sdd-org-merged-known.jsonld (at masked)'));
+    });
+    test('W-PRO8-Δ17 (J-M6-6) a reply\'s new thing merged into a known thing, and that known thing in a later reply: the authoritative block in N\'s section; K\'s block says where the merge is, with no note or act; Clear decision removes both', () => {
+      const { s, prompt } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const N = s.checkPaste(text(W('minimal/proposal-org-cc-new.txt')));
+      s.setName(NAME);
+      const nt1 = M.replyToken(N.reportId, 't1'), kt = M.knownToken(CCT);
+      s.mergeThings(nt1, kt, T(1), N.reportId);
+      const inN = blocksOf(s).map((b) => [b.name, b.known, b.mergeNotes.map((m) => `${m.a} and ${m.b} will be saved as ${m.survivor}.`), b.items.map((it) => it.key)]);
+      const K = s.checkPaste(PROP_K);
+      const rv = s.review();
+      const [gN, gK] = rv.groups;
+      const hN = H(s, N.reportId).slice(0, 8);
+      const kb = gK && gK.blocks.find((b) => b.name === CCT);
+      const nb = gN && gN.blocks.find((b) => b.name === CCT);
+      const kShape = kb && { items: kb.items.map((it) => it.key), from: kb.mergedFrom, notes: kb.mergeNotes.length, conf: Boolean(kb.confirmation), passive: kb.passive };
+      s.clearMerge(nt1, kt, T(2));
+      const rv2 = s.review();
+      const kb2 = rv2.groups.find((g) => g.reportSha === H(s, K.reportId)).blocks.find((b) => b.name === CCT);
+      const acts = actsOf(s).map((a) => a.act);
+      return all(expect(prompt && N.report.status === 'validated' && K.report.status === 'validated', 'a reply is not validated'),
+        expect(eq(inN, [[CCT, true, [`t1 and ${CCT} will be saved as ${CCT}.`], [CC]], [ORG, true, [], [ORG]]]), JSON.stringify(inN)),
+        expect(rv.groups.length === 2 && gN.keptForActs && nb && nb.mergeNotes.length === 1 && !nb.passive, 'N\'s section is not kept with the authoritative block'),
+        expect(eq(kShape, { items: [CC], from: [{ id: 't1', thing: CCT, h: hN, tokens: [nt1, kt] }], notes: 0, conf: false, passive: true }), JSON.stringify(kShape)),
+        expect(rv2.groups.length === 1 && kb2 && kb2.mergedFrom.length === 0 && !kb2.passive, 'after Clear decision'),
+        expect(eq(acts, ['reconsider', 'merge', 'clearMerge']), JSON.stringify(acts)));
+    });
+
   }
 }
 

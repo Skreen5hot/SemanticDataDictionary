@@ -111,6 +111,20 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     things.set(key, entryOfPrevious(rec, true));
   };
 
+  // R-S39 (2026-12-13, F3): a reference to the referent of a type this act rejects names that type's key.
+  const rejectedTypeOf = (ref) => {
+    if ('key' in ref) return typeKeys.has(ref.key) && decided.get(ref.key) === 'reject' ? ref.key : null;
+    const rep = replies.get(ref.report);
+    if (!rep || !rep.referentOf) return null;
+    for (const [k, id] of rep.referentOf) if (id === ref.id && decided.get(k) === 'reject') return k;
+    return null;
+  };
+  // R-S39 *Construction* (2026-12-14, the registrar's ruling on Q-D1, option C): the referent of a type this act rejects
+  // (the reply thing it names as its `referent`, or the known thing keyed by its key) is not written, whatever names it.
+  // An attribute accepted about it keeps that type's key as its `about`, a thing the SDD does not hold: E-ACC-ABOUT
+  // (R-S35), whether or not a confirmation names it; R-S40's *named again* does not reach it.
+  const rejectedAbout = (about, cover) => rejectedTypeOf(cover.reply.thingById.has(about) ? { report: cover.reportSha, id: about } : { key: about });
+
   // 1. Referents: for each type mapping accepted in this act, its referent keyed by the type's key.
   for (const slot of slots) {
     const row = rows.get(slot.key);
@@ -133,6 +147,7 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const about = row.reply.about;
     if (!namesThing(about)) continue;
     const { cover } = row;
+    if (rejectedAbout(about, cover) !== null) continue;
     const t = cover.reply.thingById.get(about);
     if (t) {
       const tok = replyToken(cover.reportSha, t.id);
@@ -171,7 +186,8 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const row = rows.get(slot.key);
     if (slot.kind !== 'attribute' || !row || !row.accepted) continue;
     const about = row.reply.about;
-    row.mapping.about = !namesThing(about) ? about
+    const rejected = namesThing(about) ? rejectedAbout(about, row.cover) : null;
+    row.mapping.about = !namesThing(about) ? about : rejected !== null ? rejected
       : row.cover.reply.thingById.has(about) ? replyKey.get(replyToken(row.cover.reportSha, about)) : about;
   }
 
@@ -200,14 +216,6 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     if (!attributions.has(key)) attributions.set(key, []);
     attributions.get(key).push(x.by !== null && x.by !== undefined ? { by: x.by, at: x.at } : { by: acceptance.by, at: acceptance.at });
   };
-  // R-S39 (2026-12-13, F3): a reference to the referent of a type this act rejects names that type's key.
-  const rejectedTypeOf = (ref) => {
-    if ('key' in ref) return typeKeys.has(ref.key) && decided.get(ref.key) === 'reject' ? ref.key : null;
-    const rep = replies.get(ref.report);
-    if (!rep || !rep.referentOf) return null;
-    for (const [k, id] of rep.referentOf) if (id === ref.id && decided.get(k) === 'reject') return k;
-    return null;
-  };
   // A reference's key, or the failure it records: F3's first, else one that names no thing of this act.
   const judge = (ref) => {
     const rk = rejectedTypeOf(ref);
@@ -233,7 +241,17 @@ export function constructThings({ slots, typeKeys, rows, carried, previous, repl
     const pair = merge.pair;
     const ja = judge(pair[0]);
     const jb = judge(pair[1]);
-    if (ja.fail || jb.fail) { for (const j of [ja, jb]) if (j.fail) fails.push(j.fail); continue; }
+    // R-S39 (2026-12-14, the registrar's ruling on the key): "for a refused merge containing an unresolved reference,
+    // the specific unresolved-reference clause determines the error key"; the pair's earlier key only when both
+    // resolve. So a reference that names no thing keys the act, whichever comes first, whatever the other names; else a
+    // reference to a rejected type's referent (F3). The builder's reading where R-S39's text puts F3 first for a pair
+    // with one of each: the ruling's words and the issued W-PRO8-Δ14 (key null on the merge) decide (builder-m7.md).
+    if (ja.fail || jb.fail) {
+      const own = [ja, jb].filter((j) => j.fail);
+      const unresolved = own.filter((j) => !j.fail.rejected);
+      for (const j of unresolved.length ? unresolved : own) fails.push(j.fail);
+      continue;
+    }
     const ka = ja.key, kb = jb.key;
     if (ka === kb) { fails.push({ key: ka, rejected: false }); continue; }
     const A = things.get(ka), B = things.get(kb);

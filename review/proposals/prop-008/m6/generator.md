@@ -638,3 +638,66 @@ I changed only:
 
 These passages still say *pending issue*: the status line's *Eight new files, pending issue (§11)*, and §11's Prop-008
 review item 10, *Eight files are pending issue*. They are for the spec author's delegate, as in §7.6.
+
+### 8.6 R-S39's key, corrected to the ruling's words (spec at `7e0e345`)
+
+The spec author's delegate corrected R-S39 at `7e0e345` to match the ruling's words: *"For a refused merge containing
+an unresolved reference, the specific unresolved-reference clause determines the error key; the pair's earlier-key rule
+applies when both references resolve."*
+
+R-S39 now defines a reference as **unresolved** when it names no thing of the act and is not one of F3's references to
+a rejected type's referent. A refused merge is then keyed in this order:
+
+1. by its unresolved reference (its `key`, or `null`), whatever the other reference names, F3's included. The message is
+   then not F3's.
+2. else, by F3: the rejected type's key, with F3's message.
+3. else, by the pair's earlier key.
+
+§8.1 records that `gen.cjs` applied F3 first. That order was wrong under the corrected text. `gen.cjs` now finds the
+pair's unresolved references first: those that fail to resolve and are not F3's. Then it applies F3, then the pair's
+rule.
+
+A split is unchanged. Its one reference cannot be both unresolved and F3's, so the two orders give the same key.
+
+When both references are unresolved, `gen.cjs` still takes the first in the pair (§9.6, point 1). No witness reaches
+this case.
+
+The rerun reproduces all 282 issued files byte for byte, the manifest gains only the new refusals, and no figure
+changes.
+
+**Re-derivation of W-CS6-Δ103 (f) to (j).** All five are W-CS6-Δ98 (b)'s act:
+
+- `minimal/skeleton.jsonld` with W-CS4-Δ21's report R and paste, and no `--previous`;
+- `ot:Organization` is rejected, and Name and Cost Center are accepted;
+- Cost Center's relation is `bfo:BFO_0000178`.
+
+In that act t1 is the rejected type's referent. t2 is written, keyed `th:at:Organization/Cost Center`, and the reply
+has no t9. Each case follows from the corrected text:
+
+- **(f)** `[{report: R, id: t9}, {report: R, id: t1}]`. t9 names no thing and is not F3's, so it is unresolved.
+  Clause (1) applies, the key is `null`, and the message is not F3's.
+- **(g)** The same pair in the other order gives the same result: (1) holds whichever reference comes first.
+- **(h)** `[{key: th:at:Organization/Cost Center}, {key: ot:Organization}]`.
+  - With no previous SDD, `{key: …}` names no thing of the previous SDD, although t2 takes that key (W-CS6-Δ97).
+  - It is not F3's, so it is unresolved.
+  - `{key: ot:Organization}` is F3's (W-CS6-Δ93).
+  - Clause (1) gives the key `th:at:Organization/Cost Center`, and the message is not F3's.
+- **(i)** The same pair in the other order gives the same result.
+- **(j)** `[{report: R, id: t2}, {report: R, id: t1}]`. t2 resolves and t1 is F3's, so nothing is unresolved. Clause
+  (2) applies: the key is `ot:Organization`, with F3's message. This is W-CS6-Δ98 (b) itself.
+
+`gen.cjs` asserts each case's key, and whether its message is F3's. Each holds, and no witness disagrees with the rules.
+
+**Mutant.** Putting F3 back first, the old order, is caught by (f): the key becomes `ot:Organization` with F3's
+message. With (f) and (g) disabled, (h) catches it the same way.
+
+**Tools**, run in the worktree:
+
+- `node tools/registry-check.mjs`: *ok: 547 registry rows recompute (current and superseded), the term-list hash
+  matches, all 545 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule*;
+- `node tools/citations.mjs`: *ok: 267 cross-document citations, recorded identically in both tables; 6 mirrored seam
+  rows identical*;
+- `node tools/witness-check.mjs`: *ok: 251 witness files, 5361 embedded digests; …; 29 prompts obey R-S11*. It lists
+  the same seven plan-only RerunPlans.
+- The generator reports *282 files written, 82 retained under superseded/v8/, 116 refusals, 21 figures (0 differ from
+  the text)*.
