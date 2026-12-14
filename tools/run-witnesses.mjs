@@ -2677,6 +2677,125 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
           deq([o.open, o.retired, o.retiredThings], [[], [], []], 'open/retired/retiredThings'), disjoint(o)); };
       check('W-CS6-Δ97 control 1 (no confirmations) → minimal/sdd-org-cc-new.jsonld (a7bbee95; acceptance.at masked)', () => all(pre(MW('sdd-org-cc-new.jsonld'), 'a7bbee95'), acceptExact(D97({}), 'minimal/sdd-org-cc-new.jsonld', { maskM: [CC], maskT: [CCK], inspect: SDD97 })));
       check('W-CS6-Δ97 control 2 (the entry names t1 by {report: R, id: t1}) → the same SDD (t1 is not information content: no effect)', () => acceptExact(D97({ confirmations: [C(ref(R97, 't1'))] }), 'minimal/sdd-org-cc-new.jsonld', { maskM: [CC], maskT: [CCK], inspect: SDD97 }));
+      // ---------------- The registrar's rulings of 2026-12-14: W-CS6-Δ98 to Δ104 ----------------
+      // Written by the judge (Claude, an agent) for Task F from the witness text at prop-008 68d836f (SDD §15, the
+      // rulings on Q-D1 option C, the tie option A, malformed nullEquivalents, R-S39's key, J-M6-6): each refusal by
+      // its exit, its one-line {code, key} (and the message where the text gives it) and nothing written; each file
+      // the text names by its bytes and its sha256 prefix; each fact the text states, asserted.
+      const REJ_ORG = [[ORG, 'reject'], [NAME, 'accept'], [CC, 'accept']];
+
+      // ---- W-CS6-Δ98: a type rejected, an attribute about its reply referent accepted (Q-D1 C; R-S35, R-S39) ----
+      check('static: W-CS6-Δ98 minimal/proposal-things.txt: t1 is ot:Organization\'s referent, Name is about t1, Cost Center about t2', () => {
+        const ms = pasteObj(PTH).mappings; return deq([ms.find((m) => m.key === ORG)?.referent, ms.find((m) => m.key === NAME)?.about, ms.find((m) => m.key === CC)?.about], ['t1', 't1', 't2'], 'referent/about'); });
+      check('W-CS6-Δ98 ot:Organization rejected, Name and Cost Center accepted (W-CS6-Δ21\'s relations) → E-ACC-ABOUT at:Organization/Name, nothing written', () =>
+        refused(MINC(RT, PTH, decide({ list: REJ_ORG, relations: { [CC]: 'bfo:BFO_0000178' } })), 'E-ACC-ABOUT', NAME));
+      check('W-CS6-Δ98 (b) with merges [[{R, t2}, {R, t1}]] → E-ACC-THING-ACT ot:Organization, W-CS6-Δ87\'s message exactly (it precedes E-ACC-ABOUT)', () =>
+        refused(MINC(RT, PTH, decide({ list: REJ_ORG, relations: { [CC]: 'bfo:BFO_0000178' }, merges: [[ref(RT, 't2'), ref(RT, 't1')]] })), 'E-ACC-THING-ACT', ORG, 1, { exact: THING_ACT_MSG(ORG) }));
+      check('W-CS6-Δ98 control 1 (W-CS6-Δ21: the type accepted) → minimal/sdd-things.jsonld', () => accept(MINC(RT, PTH, MIN_ALL({ relations: { [CC]: 'bfo:BFO_0000178' } })), null, 'minimal/sdd-things.jsonld'));
+      check('W-CS6-Δ98 control 2 (W-CS6-Δ86\'s control: Name rejected with its type) → minimal/sdd-cc-only.jsonld', () => accept(MINC(RT, PTH, decide({ list: REJ2, relations: { [CC]: 'bfo:BFO_0000178' } })), [CC], 'minimal/sdd-cc-only.jsonld', null, CC_ONLY));
+
+      // ---- W-CS6-Δ99: the same with an information-content referent, confirmed (Q-D1 C; R-S35, R-S38, R-S39) ----
+      const SW = 'ot:Software', SW5 = ['at:Software/Last Scanned', 'at:Software/Name', 'at:Software/Notes', 'at:Software/Vendor Site', 'at:Software/Version'];
+      const D99 = (extra) => [FW('skeleton.jsonld'), FW('inventory.jsonld'), decide({ list: FULL_KEYS().map((k) => [k, k === SW ? 'reject' : 'accept']), ...extra }), '--checked', RAG, FW('proposal-agent.txt')];
+      check('static: W-CS6-Δ99 full/proposal-agent.txt: t9 (cco:ont00000853) is ot:Software\'s referent, and exactly the five attributes are about it', () => {
+        const o = pasteObj(FW('proposal-agent.txt')); return all(deq(o.things.find((t) => t.id === 't9')?.class, 'cco:ont00000853', "t9's class"), deq(o.mappings.find((m) => m.key === SW)?.referent, 't9', "ot:Software's referent"),
+          deq(o.mappings.filter((m) => m.about === 't9').map((m) => m.key).sort(T.jsOrder), SW5, 'the attributes about t9')); });
+      check('W-CS6-Δ99 ot:Software rejected, every other key accepted, C({R, t9}) → E-ACC-ABOUT at:Software/Last Scanned (first in key order), nothing written', () => refused(D99({ confirmations: [C(ref(RAG, 't9'))] }), 'E-ACC-ABOUT', SW5[0]));
+      check('W-CS6-Δ99 (b) without confirmations → the same refusal, not E-ACC-UNCONFIRMED', () => refused(D99({}), 'E-ACC-ABOUT', SW5[0]));
+      check('W-CS6-Δ99 (c) the entry\'s thing {key: ot:Software} → the same refusal', () => refused(D99({ confirmations: [C({ key: SW })] }), 'E-ACC-ABOUT', SW5[0]));
+      check('W-CS6-Δ99 control (W-CS6-Δ28: the type accepted) → full/sdd-agent.jsonld', () => accept([FW('skeleton.jsonld'), FW('inventory.jsonld'), FULL_ALL({ confirmations: [C(ref(RAG, 't9'))] }), '--checked', RAG, FW('proposal-agent.txt')], null, 'full/sdd-agent.jsonld'));
+
+      // ---- W-CS6-Δ100: the same with a known referent (Q-D1 C; R-S35, R-S39, R-S40) ----
+      const E100 = () => [E(ORG, 'reject', BY, T10), E81[1], E81[2]];
+      const D100 = (extra = {}) => [...V4, decideE({ entries: E100(), ...extra }), ...D81, '--previous', PREV_THINGS];
+      check('static: W-CS6-Δ100 minimal/proposal-two-known.txt: ot:Organization names the known ot:Organization as its referent, and Name is about it', () => {
+        const ms = pasteObj(D81[2]).mappings; return deq([ms.find((m) => m.key === ORG)?.referent, ms.find((m) => m.key === NAME)?.about, ms.find((m) => m.key === CC)?.about], [ORG, ORG, CCK], 'referent/about'); });
+      check('W-CS6-Δ100 ot:Organization\'s entry reject (Aaron Damiano, 10:00) → E-ACC-ABOUT at:Organization/Name, nothing written', () => refused(D100(), 'E-ACC-ABOUT', NAME));
+      check('W-CS6-Δ100 (b) with a confirmation {key: ot:Organization} (Aaron Damiano, 10:00) → the same refusal (no effect, F3)', () => refused(D100({ confirmations: [{ thing: { key: ORG }, by: BY, at: T10 }] }), 'E-ACC-ABOUT', NAME));
+      check('W-CS6-Δ100 control (W-CS6-Δ81: the type accepted) → minimal/sdd-two-known.jsonld', () => acceptExact([...V4, decideE({ entries: E81 }), ...D81, '--previous', PREV_THINGS], 'minimal/sdd-two-known.jsonld'));
+
+      // ---- W-CS6-Δ101: the tie between covering reports of one round (the tie, option A; R-S18, R-S43) ----
+      const D101 = (entries, aFirst) => [FW('skeleton.jsonld'), FW('inventory.jsonld'), decideE({ entries }), '--checked', ...(aFirst ? FA : FB), '--checked', ...(aFirst ? FB : FA), '--previous', FW('sdd.jsonld')];
+      const E101 = () => [E('ot:Person', 'accept', BY, T18), E('at:Person/Manager', 'accept', DANA, T18)];
+      const TIE = (from, rationale) => (o) => { const two = J(FW('sdd-person-two-replies.jsonld')), pr = provOfR(from[0]), p = pasteObj(from[1]), t1 = p.things.find((t) => t.id === p.mappings.find((m) => m.key === 'ot:Person').referent);
+        const rest = (x) => canon({ ...x, mappings: x.mappings.filter((m) => m.key !== 'ot:Person' && m.key !== 'at:Person/Manager'), things: x.things.filter((t) => t.key !== 'ot:Person') });
+        return all(deq([mapOf(o, 'ot:Person').provenance, mapOf(o, 'at:Person/Manager').provenance], [pr, pr], 'both mappings\' provenance'),
+          deq(['ot:Person', 'at:Person/Manager'].map((k) => mapOf(o, k).rationale), ['ot:Person', 'at:Person/Manager'].map((k) => p.mappings.find((m) => m.key === k).rationale), 'both mappings\' rationale from that reply'),
+          deq([thingOf(o, 'ot:Person')?.rationale, thingOf(o, 'ot:Person')?.provenance], [rationale, pr], "the thing ot:Person: that reply's t1"), deq(t1?.rationale, rationale, 'fixture: the reply\'s t1 rationale'),
+          deq(rest(o), rest(two), 'every other member as in full/sdd-person-two-replies.jsonld')); };
+      check('static: W-CS6-Δ101 A and B validated, round 1, covering the same four keys, bound to full/sdd.jsonld', () => {
+        const ks = (p) => pasteObj(p).mappings.map((m) => m.key).sort(T.jsOrder);
+        return all(deq([FA, FB].map(([r]) => [J(r).status, J(r).round, J(r).previousSddSha256]), [['validated', 1, shaOf(FW('sdd.jsonld'))], ['validated', 1, shaOf(FW('sdd.jsonld'))]], 'status/round/previousSddSha256'),
+          deq(ks(FA[1]), ks(FB[1]), 'the same keys'), deq(ks(FA[1]).length, 4, 'four keys'), pre(FW('sdd-person-tie-a.jsonld'), 'a21583d8'), pre(FW('sdd-person-tie-b.jsonld'), 'a312b6b4')); });
+      check('W-CS6-Δ101 (a) entries with no report, A supplied first → full/sdd-person-tie-a.jsonld (both mappings and the thing from A)', () =>
+        acceptExact(D101(E101(), true), 'full/sdd-person-tie-a.jsonld', { inspect: TIE(FA, 'Reply a: Person read as a process.') }));
+      check('W-CS6-Δ101 (b) the two --checked pairs in the other order → full/sdd-person-tie-b.jsonld (both mappings and the thing from B)', () =>
+        acceptExact(D101(E101(), false), 'full/sdd-person-tie-b.jsonld', { inspect: TIE(FB, 'Reply b: Person read as a process.') }));
+      check('W-CS6-Δ101 (c) W-CS6-Δ82\'s entries, each with its report, pairs B first → full/sdd-person-two-replies.jsonld (an entry\'s report overrides the first supplied)', () =>
+        acceptExact(D101(E82(), false), 'full/sdd-person-two-replies.jsonld'));
+      check('W-CS6-Δ101 control (W-CS6-Δ82) → full/sdd-person-two-replies.jsonld', () => acceptExact(D82(E82()), 'full/sdd-person-two-replies.jsonld'));
+
+      // ---- W-CS6-Δ102: a malformed nullEquivalents, alone and with other faults (R-S15, R-S18, R-S43) ----
+      const NE_NAMES = (k) => `nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`, NE_OBJ = 'nullEquivalents must be an object';
+      const ACC_ALL95 = [[ORG, 'accept'], [NAME, 'accept'], [CC, 'accept']];
+      const D102_95 = (nullEquivalents) => [SK, INV, decide({ list: ACC_ALL95, nullEquivalents }), '--checked', ...D25, '--previous', PREV_THINGS];
+      const D102_N = (nullEquivalents, list = [[ORG, 'accept'], [NAME, 'reject'], [CC, 'accept']]) => [SK, INV, decisions(list, nullEquivalents), ...R1];
+      for (const [part, args, msg] of [
+        ['(a) W-CS6-Δ95\'s command with {ot:Organization: ["N/A"]} (before E-ACC-UNCOVERED)', D102_95({ [ORG]: ['N/A'] }), NE_NAMES(ORG)],
+        ['(b) the same with nullEquivalents []', D102_95([]), NE_OBJ],
+        ['(c) the same with {Cost Center: "N/A"}', D102_95({ [CC]: 'N/A' }), `nullEquivalents gives ${CC} a value that is not an array of strings`],
+        ['(d) W-CS6-N\'s inputs, Name reject, {ot:Organization, Name} in that member order → Name, first in key order', D102_N({ [ORG]: ['N/A'], [NAME]: ['-'] }), NE_NAMES(NAME)],
+        ['(e) its members in the other order → the same', D102_N({ [NAME]: ['-'], [ORG]: ['N/A'] }), NE_NAMES(NAME)],
+        ['(f) W-CS6-Δ8\'s inputs (wrong skeleton) with nullEquivalents [] (before the binding)', [MW('skeleton-v2.jsonld'), INV, decisions(ACCEPT3, []), ...R1], NE_OBJ],
+        ['(g) W-CS6-N\'s inputs with confirmations "x" and nullEquivalents [] (confirmations first)', [SK, INV, tmp('decisions.json', JSON.stringify({ by: BY, decisions: ACCEPT3.map(([key, decision]) => ({ key, decision })), nullEquivalents: [], confirmations: 'x' })), ...R1], 'confirmations must be an array'],
+      ]) check(`W-CS6-Δ102 ${part} → exit 2, E-USAGE, message exactly`, () => refused(args, 'E-USAGE', undefined, 2, { exact: msg }));
+      check('W-CS6-Δ102 control 1 (W-CS6-Δ4: a well-formed nullEquivalents) → exit 0, minimal/sdd.jsonld with Cost Center\'s ["-", "N/A"]', () => accept([SK, INV, decisions(ACCEPT3, { [CC]: ['N/A', '-'] }), ...R1], KEYS, 'minimal/sdd.jsonld', (w) => { mapOf(w, CC).nullEquivalents = ['-', 'N/A']; }));
+      check('W-CS6-Δ102 control 2 (W-CS6-Δ95 with nullEquivalents {}) → E-ACC-UNCOVERED at:Organization/Name', () => refused(D102_95({}), 'E-ACC-UNCOVERED', NAME));
+
+      // ---- W-CS6-Δ103: which clause gives E-ACC-THING-ACT's key (R-S39) ----
+      check('static: W-CS6-Δ103 the reply of W-CS6-Δ97 has no thing t9; full/proposal-things.txt\'s t1 and t2 are the referents of ot:Organization and ot:Person', () => {
+        const fp = pasteObj(FP).mappings; return all(deq(pasteObj(P97).things.some((t) => t.id === 't9'), false, 'a t9 in the reply'),
+          deq([fp.find((m) => m.key === ORG)?.referent, fp.find((m) => m.key === 'ot:Person')?.referent], ['t1', 't2'], 'referents')); });
+      check('W-CS6-Δ103 (a) W-CS6-Δ97 (b): [{key: th:at:Organization/Cost Center}, {key: ot:Organization}] → key th:at:Organization/Cost Center (the reference that names no thing)', () => refused(D97({ merges: [[{ key: CCK }, { key: ORG }]] }), 'E-ACC-THING-ACT', CCK));
+      check('W-CS6-Δ103 (b) the pair in the other order → the same key', () => refused(D97({ merges: [[{ key: ORG }, { key: CCK }]] }), 'E-ACC-THING-ACT', CCK));
+      check('W-CS6-Δ103 (c) W-CS6-Δ97\'s inputs with [{key: ot:Organization}, {R, t9}] (no t9) in place of the confirmation → key null', () => refused(D97({ merges: [[{ key: ORG }, ref(R97, 't9')]] }), 'E-ACC-THING-ACT', null));
+      check('W-CS6-Δ103 (d) both references resolve: W-CS6-Δ44 (two referents) → key ot:Organization, the earlier', () => refused(FULLC(FULL_ALL({ confirmations: [C(ref(FR, 't9'))], merges: [[ref(FR, 't1'), ref(FR, 't2')]] })), 'E-ACC-THING-ACT', ORG));
+      check('W-CS6-Δ103 (e) its pair in the other order → the same key', () => refused(FULLC(FULL_ALL({ confirmations: [C(ref(FR, 't9'))], merges: [[ref(FR, 't2'), ref(FR, 't1')]] })), 'E-ACC-THING-ACT', ORG));
+      check('W-CS6-Δ103 control (W-CS6-Δ97\'s control 1, no merge) → minimal/sdd-org-cc-new.jsonld', () => acceptExact(D97({}), 'minimal/sdd-org-cc-new.jsonld', { maskM: [CC], maskT: [CCK], inspect: SDD97 }));
+
+      // ---- W-CS6-Δ104: a known thing merged into a reply's referent, and a later reply's attribute about it (J-M6-6; R-S38, R-S39, R-S40, R-S43) ----
+      const ICE = MW('sdd-thing-ice.jsonld'), PR104 = MW('prompt-org-cc-ice.txt'), PA = MW('proposal-org-new-cc-ice-a.txt'), PB = MW('proposal-org-new-cc-ice-b.txt');
+      const RA = MW('check-report-org-new-cc-ice-a.jsonld'), RB = MW('check-report-org-new-cc-ice-b.jsonld'), M104 = MW('sdd-org-merged-known.jsonld');
+      const T14 = (hm) => `2026-12-14T${hm}:00Z`;
+      const D104 = ({ conf = true, merge = true } = {}) => [...V2, decideE({ entries: [E(ORG, 'accept', BY, T14('10:02'), shaOf(RA)), E(CC, 'accept', BY, T14('10:03'), shaOf(RB))],
+        ...(conf ? { confirmations: [{ thing: { key: CCK }, by: BY, at: T14('10:00') }] } : {}), ...(merge ? { merges: [{ pair: [{ report: shaOf(RA), id: 't1' }, { key: CCK }], by: BY, at: T14('10:01') }] } : {}) }),
+        '--checked', RA, PA, '--checked', RB, PB, '--previous', ICE];
+      check('static: W-CS6-Δ104 the replies: A is minimal/proposal-org-cc-known.txt with things = exactly t1 as stated and ot:Organization\'s referent t1, in that file\'s layout (f6af3fe3); B is A\'s bytes with t1\'s label changed (f0b86b97)', () => {
+        const k = JSON.parse(rd(MW('proposal-org-cc-known.txt'))); k.things = [{ id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORG], rationale: 'Each record is about one organizational unit.' }];
+        k.mappings.find((m) => m.key === ORG).referent = 't1'; const wantA = JSON.stringify(k, null, 2) + '\n', a = rd(PA);
+        return all(deq(rd(MW('proposal-org-cc-known.txt')) === JSON.stringify(JSON.parse(rd(MW('proposal-org-cc-known.txt'))), null, 2) + '\n', true, "harness: minimal/proposal-org-cc-known.txt's layout is two-space JSON with one final LF"),
+          deq(a === wantA, true, "reply A's bytes"), deq(a.split('"label": "an organizational unit"').length, 2, 'the label occurs once in A'),
+          deq(rd(PB) === a.replace('"label": "an organizational unit"', '"label": "an organizational unit of the company"'), true, "reply B's bytes"), pre(PA, 'f6af3fe3'), pre(PB, 'f0b86b97')); });
+      check('W-CS6-Δ104 chain: C-S3 on skeleton-v2, inventory-v2 --keys [Cost Center, ot:Organization] --previous minimal/sdd-thing-ice.jsonld → minimal/prompt-org-cc-ice.txt (d806571b; two DATA, two KNOWN lines, the second classed cco:ont00000965; previous: its sha256); C-S4 on each paste → the two reports (4deea2dc, 3cc841b5; validated, no error)', () => {
+        const { p, text } = promptOf(...V2, ['--keys', tmp('k.json', JSON.stringify([CC, ORG])), '--previous', ICE]); if (p.code !== 0) return 'C-S3: ' + exitIs(p, 0);
+        const kl = (knownLines(text) || []).map((l) => JSON.parse(l)), prevLine = (text.match(/\nprevious: ([^\n]*)\n/) || [])[1];
+        const chk = (paste, rep) => { const c = sdd('check', V2[0], PR104, paste); if (c.code !== 0) return 'C-S4: ' + exitIs(c, 0); const o = JSON.parse(c.out);
+          return all(sameFile(c.out, rep), deq([o.status, o.errors, o.previousSddSha256, o.promptSha256, o.proposalSha256], ['validated', [], shaOf(ICE), shaOf(PR104), shaOf(paste)], `${relp(rep)}`)); };
+        return all(sameFile(text, PR104), pre(PR104, 'd806571b'), deq(dataLines(text).length, 2, 'DATA lines'), deq(kl.map((x) => x.key), [ORG, CCK], 'KNOWN lines'), deq(kl[1]?.class, 'cco:ont00000965', 'the second KNOWN line\'s class'),
+          deq(prevLine, shaOf(ICE), 'the previous: line'), chk(PA, RA), chk(PB, RB), pre(RA, '4deea2dc'), pre(RB, '3cc841b5'), deq(shaOf(RA) !== shaOf(RB), true, 'two different replies'));
+      });
+      const SDD104 = (o) => { const prev = J(ICE), a = pasteObj(PA), t = thingOf(o, ORG), mo = mapOf(o, ORG), mc = mapOf(o, CC);
+        return all(deq(o.things.map((x) => x.key), [ORG], 'things = exactly ot:Organization'),
+          deq(t && [t.class, t.label, t.evidence, t.rationale, t.splitFrom, t.provenance, t.acceptance, t.confirmation], ['cco:ont00001180', 'an organizational unit', [CC, ORG], a.things[0].rationale, null, provOfR(RA), ACC(BY, T14('10:03')), null], "the survivor, A's t1 (evidence the union; acceptance Cost Center's, 10:03; confirmation null)"),
+          deq(mo && [mo.provenance, mo.referentClass, mo.acceptance], [provOfR(RA), 'cco:ont00001180', ACC(BY, T14('10:02'))], "ot:Organization's mapping"),
+          deq(canon(mapOf(o, NAME)), canon(mapOf(prev, NAME)), "Name's mapping byte-identical to minimal/sdd-thing-ice.jsonld's"), deq(mapOf(o, NAME)?.about, ORG, "Name about ot:Organization"),
+          deq(mc && [mc.provenance, mc.about, mc.role, mc.iceClass, mc.relation, mc.nullEquivalents, mc.acceptance], [provOfR(RB), ORG, 'designates', 'cco:ont00000077', null, [], ACC(BY, T14('10:03'))], "Cost Center's mapping (B's, re-pointed to the survivor)"),
+          deq(o.retiredThings, [{ ...thingOf(prev, CCK), mergedInto: ORG }], 'retiredThings = exactly the known thing, mergedInto ot:Organization'),
+          deq([o.open, o.retired], [[], []], 'open/retired'), disjoint(o), mergedIntoResolves(o)); };
+      check('W-CS6-Δ104 the confirmation, the merge {A, t1} with {key: th:at:Organization/Cost Center}, ot:Organization from A and Cost Center from B → minimal/sdd-org-merged-known.jsonld (17e80529) byte for byte', () =>
+        all(pre(M104, '17e80529'), acceptExact(D104(), 'minimal/sdd-org-merged-known.jsonld', { inspect: SDD104 })));
+      check('W-CS6-Δ104 (b) without confirmations → the same SDD byte for byte', () => acceptExact(D104({ conf: false }), 'minimal/sdd-org-merged-known.jsonld', { inspect: SDD104 }));
+      check('W-CS6-Δ104 (c) without confirmations and merges → E-ACC-UNCONFIRMED th:at:Organization/Cost Center, nothing written', () => refused(D104({ conf: false, merge: false }), 'E-ACC-UNCONFIRMED', CCK));
     }
 
     // ---- W-CS6-Δ32 restated (F4): keys as assigned, before splits; W-CS6-Δ31 its control ----
