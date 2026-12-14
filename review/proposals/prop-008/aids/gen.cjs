@@ -757,10 +757,30 @@ function attributionsUsage(decisions, reportShas) {
     if (has(sp, 'by')) byAt('splits', sp, i);
   });
 }
+// R-S15 (2026-12-14, on the registrar's rulings of that date): decisions MAY carry nullEquivalents, an object from
+// attribute key to an array of strings. One that is not such an object, or that names a key that is not an attribute
+// decided "accept" in these decisions, is malformed: E-USAGE among the malformed decisions, looked at last (after
+// R-S43's decisions, merges, splits and R-S39's confirmations), so before every binding and coverage refusal (R-S18).
+// The detail names the first fault: not an object; else, for the first member in key order (JavaScript string order of
+// the member names) with a fault, the first of: not an attribute decided accept; a value that is not an array of strings.
+// "An attribute" is a slot of kind attribute: R-S15's "every attribute mapping MUST carry nullEquivalents". Before,
+// this generator did not validate nullEquivalents.
+function nullEquivalentsUsage(decisions, sk) {
+  if (!has(decisions, 'nullEquivalents')) return;
+  const ne = decisions.nullEquivalents;
+  if (!isObjX(ne)) throw new Usage('nullEquivalents must be an object');
+  const kinds = Object.fromEntries(sk.slots.map((x) => [x.key, x.kind]));
+  const acc = new Set((Array.isArray(decisions.decisions) ? decisions.decisions : []).filter((d) => isObjX(d) && d.decision === 'accept').map((d) => d.key));
+  for (const k of Object.keys(ne).sort(strCmp)) {
+    if (kinds[k] !== 'attribute' || !acc.has(k)) throw new Usage(`nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`);
+    if (!Array.isArray(ne[k]) || !ne[k].every((v) => typeof v === 'string')) throw new Usage(`nullEquivalents gives ${k} a value that is not an array of strings`);
+  }
+}
 // actAt: the time of the act (the witness files fix it at AT, R-S9's masked acceptance.at; W-CS6-Δ84 (c) gives a later one)
 function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known, actAt = AT) {
   attributionsUsage(decisions, checked.map((x) => h(x.reportS)));
   confirmationsUsage(decisions);
+  nullEquivalentsUsage(decisions, sk);
   previous = previous || null; known = known || null;
   if (known && !previous) throw new Usage('--known without --previous');
   const prevO = previous ? readSdd(previous, 'previous') : null; if (known) readSdd(known, 'known');
@@ -785,8 +805,11 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
   if (prevO && prevO.source.format !== sk.source.format) throw fmtUsage('previous', prevO.source.format);
   if (known && JSON.parse(known).source.format !== sk.source.format) throw fmtUsage('known', JSON.parse(known).source.format);
   const provOf = (r) => ({ round: r.rep.round, batch: r.rep.batch, promptSha256: h(r.promptText), proposalSha256: h(r.paste), checkReportSha256: r.sha });
-  const cov = {}; // key -> {m, prov, r}: R-S18's covering report with the highest round
-  for (const r of reps) for (const m of r.prop.mappings) if (!cov[m.key] || cov[m.key].prov.round <= r.rep.round) cov[m.key] = { m, prov: provOf(r), r };
+  // R-S18 (2026-12-14, the registrar's ruling on the tie, option A): of two or more covering reports with the highest
+  // round, the one supplied first (--checked order); an entry's own report overrides it (R-S43, below). Before, this
+  // generator took the last supplied of equal rounds (m6/generator.md §4, question 1, where it was misreported as first).
+  const cov = {}; // key -> {m, prov, r}: R-S18's covering report with the highest round, the first supplied of a tie
+  for (const r of reps) for (const m of r.prop.mappings) if (!cov[m.key] || cov[m.key].prov.round < r.rep.round) cov[m.key] = { m, prov: provOf(r), r };
   const dec = Object.fromEntries(decisions.decisions.map((d) => [d.key, d.decision]));
   const entryOf = Object.fromEntries(decisions.decisions.map((d) => [d.key, d]));
   // R-S43: an accept entry's report takes the place of the covering report with the highest round, and MUST cover its key
@@ -862,10 +885,17 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     if (isReplyId(r, m.referent)) { const rec = newRec(replyThing(r, m.referent), prov); rec.key = s.key; T.set(s.key, { rec, origin: 'new', fresh: true, rsha: r.sha, id: m.referent, candidate: s.key, referent: true, merges: [], splits: [] }); refKey.set(r.sha + '|' + m.referent, s.key); }
     else reaccept(m.referent); // its own known key (R-S36)
   }
+  // R-S39 Construction (2026-12-14, the registrar's ruling on Q-D1, option C): the referent of a type this act rejects
+  // (the reply thing a reply gives as that type's referent, or the known thing keyed by the type's key) is not written,
+  // whatever names it. An attribute accepted about it names nothing written: E-ACC-ABOUT (R-S35), confirmed or not.
+  // Before, a reply referent was written as a thing that is no referent (keyed th:…), as a confirmation could then cover.
+  const isRejectedTypeKey = (k) => dec[k] === 'reject' && Boolean(slotOf[k]) && slotOf[k].kind === 'type';
+  const isRejectedReferent = (r, about) => (isReplyId(r, about) ? r.prop.mappings.some((x) => isRejectedTypeKey(x.key) && x.referent === about) : isRejectedTypeKey(about));
   const pending = [];
   for (const s of accepted.filter((x) => x.kind === 'attribute')) {
     const { m, prov, r } = cov[s.key];
     if (!isThingRef(m.about)) continue;
+    if (isRejectedReferent(r, m.about)) continue; // not written; the mapping's about names no thing of the SDD
     if (isReplyId(r, m.about)) { if (!refKey.has(r.sha + '|' + m.about) && !pending.some((p) => p.rsha === r.sha && p.id === m.about)) { const t = replyThing(r, m.about); pending.push({ rec: newRec(t, prov), rsha: r.sha, id: m.about, candidate: 'th:' + sortKeys(t.evidence)[0] }); } }
     else reaccept(m.about);
   }
@@ -919,6 +949,10 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     const pair = pairOf(entry);
     if (f3(pair)) continue;
     const [a, b] = pair.map(resolve);
+    // R-S39's key (2026-12-14, the registrar's ruling): F3's clause first (f3 above), then a reference that names no thing
+    // is keyed by that reference (its key, null for {report, id}), whatever the other names and whichever comes first;
+    // the pair's earlier key only when both resolve (below). When both name no thing, the text does not say which
+    // (m6/spec.md §9.6, point 1): this generator takes the first in the pair. No witness depends on it.
     if (a.fail !== undefined || b.fail !== undefined) { thingActFail.push(a.fail !== undefined ? a.fail : b.fail); continue; }
     const ka = follow(a.key), kb = follow(b.key);
     if (ka === kb) { thingActFail.push(minKey([a.key, b.key])); continue; }
@@ -2772,8 +2806,120 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     // Control 2: the entry names t1 itself → the same SDD (t1 is written and not information content: no effect)
     assert(run97({ confirmations: [C(R(rNew, 't1'))] }) === s97, 'W-CS6-Δ97: Control 2 gives the same SDD'); }
 
+  // ===================== the registrar's rulings of 2026-12-14 (spec at f6ef047): W-CS6-Δ98 to Δ104 =====================
+  // Q-D1 option C (Δ98–Δ100), the tie (Δ101), malformed nullEquivalents (Δ102), R-S39's key (Δ103) and J-M6-6's act at the
+  // CLI (Δ104). The eight files SDD §11 lists as pending issue for Δ101 and Δ104 are made as those witnesses state.
+  const MSG_F3 = (k) => `A merge or split names ${k}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.`;
+  // ---- W-CS6-Δ98: a type rejected, an attribute about its reply referent accepted (Q-D1, option C) ----
+  { const rel = { relations: { [CC]: 'bfo:BFO_0000178' } }; const p = extract(thP);
+    assert(p.mappings.find((m) => m.key === ORG).referent === 't1' && p.mappings.find((m) => m.key === NAME).about === 't1' && p.mappings.find((m) => m.key === CC).about === 't2', 'W-CS6-Δ98: t1 is ot:Organization\'s referent, Name about t1, Cost Center about t2');
+    refusal('W-CS6-Δ98', 'E-ACC-ABOUT', NAME, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [ORG], rel), onThings));
+    refusal('W-CS6-Δ98 (b)', 'E-ACC-THING-ACT', ORG, () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [ORG], Object.assign({ merges: [[R(thRep, 't2'), R(thRep, 't1')]] }, rel)), onThings), MSG_F3(ORG));
+    assert(accept(sk, skS, inv, invS, fxB, DEC(ALL3, [], rel), onThings) === sddThings, 'W-CS6-Δ98: control (W-CS6-Δ21) gives minimal/sdd-things.jsonld');
+    assert(accept(sk, skS, inv, invS, fxB, DEC(ALL3, [ORG, NAME], rel), onThings) === ccOnly, 'W-CS6-Δ98: control (W-CS6-Δ86\'s) gives minimal/sdd-cc-only.jsonld'); }
+  // ---- W-CS6-Δ99: the same with a referent classed as information content, confirmed ----
+  { const p = extract(agP); const sw = p.mappings.find((m) => m.key === 'ot:Software'); const t9 = p.things.find((t) => t.id === 't9');
+    const about9 = p.mappings.filter((m) => m.about === 't9').map((m) => m.key).sort(strCmp);
+    assert(sw.referent === 't9' && t9.class === 'cco:ont00000853' && iceCurie(t9.class) && sameJ(about9, ['at:Software/Last Scanned', 'at:Software/Name', 'at:Software/Notes', 'at:Software/Vendor Site', 'at:Software/Version']), 'W-CS6-Δ99: t9, ICE, is ot:Software\'s referent and the five attributes are about it', about9);
+    const onAg = [{ reportS: agRep, paste: agP, promptText: fpr }];
+    const run99 = (extra) => accept(fsk, fskS, finv, finvS, fB, DEC(ALLF, ['ot:Software'], extra), onAg);
+    refusal('W-CS6-Δ99', 'E-ACC-ABOUT', 'at:Software/Last Scanned', () => run99({ confirmations: [C(R(agRep, 't9'))] }));
+    refusal('W-CS6-Δ99 (b)', 'E-ACC-ABOUT', 'at:Software/Last Scanned', () => run99({}));
+    refusal('W-CS6-Δ99 (c)', 'E-ACC-ABOUT', 'at:Software/Last Scanned', () => run99({ confirmations: [C({ key: 'ot:Software' })] }));
+    assert(accept(fsk, fskS, finv, finvS, fB, DEC(ALLF, [], { confirmations: [C(R(agRep, 't9'))] }), onAg) === read(W + 'full/sdd-agent.jsonld'), 'W-CS6-Δ99: control (W-CS6-Δ28) gives full/sdd-agent.jsonld'); }
+  // ---- W-CS6-Δ100: the same with a known referent ----
+  { const p = extract(pTK); assert(p.mappings.find((m) => m.key === ORG).referent === ORG && p.mappings.find((m) => m.key === NAME).about === ORG && p.mappings.find((m) => m.key === CC).about === THCC, 'W-CS6-Δ100: the reply names the known ot:Organization as referent and Name about it');
+    const eOrgRej = E(ORG, 'reject', { by: AAR, at: T10 });
+    refusal('W-CS6-Δ100', 'E-ACC-ABOUT', NAME, () => accept(sk4, sk4S, inv4, inv4S, fx4B, D80([eOrgRej, eName10, eCC]), onTK, sddThings));
+    refusal('W-CS6-Δ100 (b)', 'E-ACC-ABOUT', NAME, () => accept(sk4, sk4S, inv4, inv4S, fx4B, D80([eOrgRej, eName10, eCC], { confirmations: [{ thing: { key: ORG }, by: AAR, at: T10 }] }), onTK, sddThings));
+    assert(accept(sk4, sk4S, inv4, inv4S, fx4B, D80([eOrg10, eName10, eCC]), onTK, sddThings) === s81, 'W-CS6-Δ100: control (W-CS6-Δ81) gives minimal/sdd-two-known.jsonld'); }
+  // ---- W-CS6-Δ101: the tie between covering reports of one round (R-S18, R-S43) ----
+  let tieA, tieB;
+  { const onBA = [onAB[1], onAB[0]];
+    const oA = JSON.parse(rA), oB = JSON.parse(rB);
+    assert(oA.status === 'validated' && oB.status === 'validated' && oA.round === 1 && oB.round === 1 && h(rA) !== h(rB), 'W-CS6-Δ101: A and B validated, round 1, different reports');
+    const D101 = DX([E('ot:Person', 'accept', { by: AAR, at: AT }), E('at:Person/Manager', 'accept', { by: 'Dana', at: AT })]);
+    tieA = write(W + 'full/sdd-person-tie-a.jsonld', accept(fsk, fskS, finv, finvS, fB, D101, onAB, sddFull));
+    tieB = write(W + 'full/sdd-person-tie-b.jsonld', accept(fsk, fskS, finv, finvS, fB, D101, onBA, sddFull));
+    const two = sddOf(twoReplies);
+    const fromRep = (s, rep, paste) => { const d = sddOf(s); return ['ot:Person', 'at:Person/Manager'].every((k) => { const m = d.mappings.find((x) => x.key === k); return m.provenance.checkReportSha256 === h(rep) && m.provenance.proposalSha256 === h(paste) && m.rationale === extract(paste).mappings.find((x) => x.key === k).rationale; }); };
+    const pThing = (paste) => { const p = extract(paste); return p.things.find((t) => t.id === p.mappings.find((m) => m.key === 'ot:Person').referent); };
+    { const d = sddOf(tieA), t = d.things.find((x) => x.key === 'ot:Person');
+      assert(fromRep(tieA, rA, pA) && t.rationale === 'Reply a: Person read as a process.' && t.rationale === pThing(pA).rationale && t.provenance.checkReportSha256 === h(rA) && t.label === pThing(pA).label && t.class === pThing(pA).class, 'W-CS6-Δ101: both mappings and the thing from A, the first supplied', d.things); }
+    { const d = sddOf(tieB), t = d.things.find((x) => x.key === 'ot:Person');
+      assert(fromRep(tieB, rB, pB) && t.rationale === pThing(pB).rationale && t.provenance.checkReportSha256 === h(rB), 'W-CS6-Δ101 (b): both mappings and the thing from B', d.things); }
+    // every other member as in full/sdd-person-two-replies.jsonld: the two decided mappings and the thing ot:Person aside
+    const rest = (s) => { const d = sddOf(s); d.mappings = d.mappings.filter((m) => !['ot:Person', 'at:Person/Manager'].includes(m.key)); d.things = d.things.filter((t) => t.key !== 'ot:Person'); return ser(d); };
+    assert(rest(tieA) === rest(twoReplies) && rest(tieB) === rest(twoReplies), 'W-CS6-Δ101: every other member as in full/sdd-person-two-replies.jsonld');
+    // (c) each entry's report overrides the first supplied, in either order
+    assert(accept(fsk, fskS, finv, finvS, fB, D82(), onBA, sddFull) === twoReplies, 'W-CS6-Δ101 (c): an entry\'s report overrides the first supplied');
+    void two; }
+  // ---- W-CS6-Δ102: a malformed nullEquivalents, alone and with other faults (R-S15, R-S18, R-S43) ----
+  { const eO = E(ORG, 'accept'), eN = E(NAME, 'accept'), eC = E(CC, 'accept');
+    const u = (label, fn, detail) => refusal(label, 'E-USAGE', null, fn, detail);
+    const d95 = (ne) => DX([eO, eN, eC], { nullEquivalents: ne });
+    const NOT = (k) => `nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`;
+    u('W-CS6-Δ102 (a)', () => accept(sk, skS, inv, invS, fxB, d95({ [ORG]: ['N/A'] }), onCC, sddThings), NOT(ORG));
+    u('W-CS6-Δ102 (b)', () => accept(sk, skS, inv, invS, fxB, d95([]), onCC, sddThings), 'nullEquivalents must be an object');
+    u('W-CS6-Δ102 (c)', () => accept(sk, skS, inv, invS, fxB, d95({ [CC]: 'N/A' }), onCC, sddThings), `nullEquivalents gives ${CC} a value that is not an array of strings`);
+    const neOrd = { [ORG]: ['N/A'], [NAME]: ['-'] }, neRev = { [NAME]: ['-'], [ORG]: ['N/A'] };
+    assert(sameJ(Object.keys(neOrd), [ORG, NAME]) && sameJ(Object.keys(neRev), [NAME, ORG]), 'W-CS6-Δ102 (d), (e): member orders');
+    u('W-CS6-Δ102 (d)', () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [NAME], { nullEquivalents: neOrd }), onN), NOT(NAME));
+    u('W-CS6-Δ102 (e)', () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [NAME], { nullEquivalents: neRev }), onN), NOT(NAME));
+    u('W-CS6-Δ102 (f)', () => accept(sk2, sk2S, inv, invS, fxB, DEC(ALL3, [], { nullEquivalents: [] }), onN), 'nullEquivalents must be an object');
+    u('W-CS6-Δ102 (g)', () => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [], { confirmations: 'x', nullEquivalents: [] }), onN), 'confirmations must be an array');
+    // controls: W-CS6-Δ4 (exit 0) and W-CS6-Δ95 with {} (E-ACC-UNCOVERED, Name); without the fault (a) is E-ACC-UNCOVERED, (f) E-ACC-MISMATCH
+    { const s = accept(sk, skS, inv, invS, fxB, Object.assign(DEC(ALL3), { nullEquivalents: { [CC]: ['N/A', '-'] } }), onN); assert(sameJ(mapOf(s, CC).nullEquivalents, ['-', 'N/A']), 'W-CS6-Δ102: control (W-CS6-Δ4)'); }
+    refusal('W-CS6-Δ102: control (W-CS6-Δ95)', 'E-ACC-UNCOVERED', NAME, () => accept(sk, skS, inv, invS, fxB, d95({}), onCC, sddThings));
+    refusal('W-CS6-Δ102 (f) without the fault (W-CS6-Δ8)', 'E-ACC-MISMATCH', null, () => accept(sk2, sk2S, inv, invS, fxB, DEC(ALL3), onN)); }
+  // ---- W-CS6-Δ103: which clause gives E-ACC-THING-ACT's key (R-S39) ----
+  { const rNew = read(W + 'minimal/check-report-org-cc-new.jsonld'), pNew = read(W + 'minimal/proposal-org-cc-new.txt');
+    const run = (extra) => accept(sk2, sk2S, inv2, inv2S, fx2B, DEC([CC], [], extra), [{ reportS: rNew, paste: pNew, promptText: prOC }], sddThings);
+    assert(!extract(pNew).things.some((t) => t.id === 't9'), 'W-CS6-Δ103 (c): no thing t9 in that reply');
+    refusal('W-CS6-Δ103 (a)', 'E-ACC-THING-ACT', THCC, () => run({ merges: [[{ key: THCC }, { key: ORG }]] }));
+    refusal('W-CS6-Δ103 (b)', 'E-ACC-THING-ACT', THCC, () => run({ merges: [[{ key: ORG }, { key: THCC }]] }));
+    refusal('W-CS6-Δ103 (c)', 'E-ACC-THING-ACT', null, () => run({ merges: [[{ key: ORG }, R(rNew, 't9')]] }));
+    refusal('W-CS6-Δ103 (d)', 'E-ACC-THING-ACT', 'ot:Organization', () => accept(fsk, fskS, finv, finvS, fB, DEC(ALLF, [], Object.assign({ merges: [[R(fThRep, 't1'), R(fThRep, 't2')]] }, C9)), onFT));
+    refusal('W-CS6-Δ103 (e)', 'E-ACC-THING-ACT', 'ot:Organization', () => accept(fsk, fskS, finv, finvS, fB, DEC(ALLF, [], Object.assign({ merges: [[R(fThRep, 't2'), R(fThRep, 't1')]] }, C9)), onFT));
+    assert(run({}) === s97, 'W-CS6-Δ103: control (W-CS6-Δ97\'s Control 1) gives minimal/sdd-org-cc-new.jsonld'); }
+  // ---- W-CS6-Δ104: a known thing merged into a reply's referent, and a later reply's attribute about it (J-M6-6) ----
+  let s104;
+  { const T1000 = '2026-12-14T10:00:00Z', T1001 = '2026-12-14T10:01:00Z', T1002 = '2026-12-14T10:02:00Z', T1003 = '2026-12-14T10:03:00Z';
+    // the prompt: C-S3 on skeleton-v2 and inventory-v2, --keys [Cost Center, ot:Organization], --previous sdd-thing-ice
+    const prIce = write(W + 'minimal/prompt-org-cc-ice.txt', (() => { const x = promptSet(sk2, sk2S, inv2, 200000, [CC, ORG], { previous: sddIce }); assert(x.prompts.length === 1, 'W-CS6-Δ104: one prompt'); return x.prompts[0]; })());
+    { const kn = promptKnown(prIce);
+      assert(promptSlots(prIce).map((s) => s.key).sort(strCmp).join() === [CC, ORG].join() && kn.map((k) => k.key).join() === [ORG, THCC].join() && kn[1].class === 'cco:ont00000965' && promptHeader(prIce).previous === h(sddIce), 'W-CS6-Δ104: the prompt (two DATA lines; KNOWN ot:Organization and th:at:Organization/Cost Center, classed cco:ont00000965)', kn); }
+    // reply A in minimal/proposal-org-cc-known.txt's layout: one thing t1; ot:Organization that file's with referent t1;
+    // Cost Center that file's
+    const oA = JSON.parse(pOC);
+    oA.things = [{ id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORG], rationale: 'Each record is about one organizational unit.' }];
+    oA.mappings.find((m) => m.key === ORG).referent = 't1';
+    const pAi = write(W + 'minimal/proposal-org-new-cc-ice-a.txt', ser(oA));
+    assert(layoutOk(pAi) && sameJ(Object.keys(JSON.parse(pAi)), Object.keys(JSON.parse(pOC))) && sameJ(JSON.parse(pAi).mappings.find((m) => m.key === CC), JSON.parse(pOC).mappings.find((m) => m.key === CC)), 'W-CS6-Δ104: reply A in the layout of minimal/proposal-org-cc-known.txt');
+    const pBi = write(W + 'minimal/proposal-org-new-cc-ice-b.txt', replaceOnce(pAi, '"label": "an organizational unit"', '"label": "an organizational unit of the company"', 'W-CS6-Δ104 (reply B)'));
+    const rAi = write(W + 'minimal/check-report-org-new-cc-ice-a.jsonld', reportOf(sk2S, prIce, pAi, check(prIce, pAi)));
+    const rBi = write(W + 'minimal/check-report-org-new-cc-ice-b.jsonld', reportOf(sk2S, prIce, pBi, check(prIce, pBi)));
+    for (const [lab, r] of [['A', rAi], ['B', rBi]]) { const o = expectReport('W-CS6-Δ104 check ' + lab, r, []); assert(o.status === 'validated' && o.previousSddSha256 === h(sddIce), 'W-CS6-Δ104 check ' + lab, o); figure(`W-CS6-Δ104: reply ${lab}'s warnings (the witness states none)`, null, JSON.stringify(entries(o.warnings))); }
+    const A_ = h(rAi), B_ = h(rBi);
+    const onIceAB = [{ reportS: rAi, paste: pAi, promptText: prIce }, { reportS: rBi, paste: pBi, promptText: prIce }];
+    const entries104 = [E(ORG, 'accept', { report: A_, by: AAR, at: T1002 }), E(CC, 'accept', { report: B_, by: AAR, at: T1003 })];
+    const conf = [{ thing: { key: THCC }, by: AAR, at: T1000 }], merge = [{ pair: [{ report: A_, id: 't1' }, { key: THCC }], by: AAR, at: T1001 }];
+    const run = (extra) => accept(sk2, sk2S, inv2, inv2S, fx2B, DX(entries104, extra), onIceAB, sddIce);
+    s104 = write(W + 'minimal/sdd-org-merged-known.jsonld', run({ confirmations: conf, merges: merge }));
+    { const d = sddOf(s104), provA = provOf(rAi, pAi, prIce), provB = provOf(rBi, pBi, prIce), prevCC = prevThing(sddIce, THCC);
+      const want = { key: ORG, class: 'cco:ont00001180', label: 'an organizational unit', evidence: [CC, ORG], rationale: 'Each record is about one organizational unit.', splitFrom: null, provenance: provA, acceptance: ACC(AAR, T1003), confirmation: null };
+      const mO = mapOf(s104, ORG), mC = mapOf(s104, CC);
+      assert(thingKeys(s104).join() === ORG && sameRec(thingOf(s104, ORG), want)
+        && sameJ(mO.provenance, provA) && mO.referentClass === 'cco:ont00001180' && sameJ(mO.acceptance, ACC(AAR, T1002))
+        && sameRec(mapOf(s104, NAME), mapOf(sddIce, NAME)) && mapOf(s104, NAME).about === ORG
+        && sameJ(mC.provenance, provB) && mC.about === ORG && mC.role === 'designates' && mC.iceClass === 'cco:ont00000077' && mC.relation === null && sameJ(mC.nullEquivalents, []) && sameJ(mC.acceptance, ACC(AAR, T1003))
+        && d.retiredThings.length === 1 && sameRec(d.retiredThings[0], retiredOf(prevCC, ORG)) && !d.open.length && !d.retired.length
+        && d.mappings.map((m) => m.key).join() === [ORG, NAME, CC].join(), 'W-CS6-Δ104', d); }
+    assert(run({ merges: merge }) === s104, 'W-CS6-Δ104 (b): without confirmations, the same SDD byte for byte');
+    refusal('W-CS6-Δ104 (c)', 'E-ACC-UNCONFIRMED', THCC, () => run({})); }
+
   // every SDD this section writes: things and retiredThings disjoint, every mergedInto resolves (V-S9)
-  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D): disjoint, mergedInto resolves');
+  for (const s of [s78, s78c, s80, s81, s85, ccOnly, ccPrec, s97, tieA, tieB, s104]) assert(disjoint(s) && mergedIntoResolves(s), 'V-S9 (eb3de95, Task D, rulings of 2026-12-14): disjoint, mergedInto resolves');
 }
 
 // ---- V-S10 and G4 (./props.cjs, an independent oracle and generator) against this file's R-S8, C-S4 and C-S6 ----
@@ -2979,7 +3125,16 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
         const rej = new Set(keys.filter(() => r() < 0.3)); for (const k of aboutSv) if (r() < 0.7) rej.add(k);
         const d3 = { by: 'Aaron Damiano', decisions: keys.map((k) => ({ key: k, decision: rej.has(k) ? 'reject' : 'accept' })), nullEquivalents: {} };
         const conf3 = PR.g4Decisions(r, prompt, g.reply, sha, 'valid').confirmations; if (conf3) d3.confirmations = conf3;
-        let s3; try { s3 = runP(d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act3Refused++; continue; }
+        // (2026-12-14, Q-D1 option C) act 3 is refused exactly when it rejects a type while accepting an attribute about
+        // that type's referent (the reply's referent of the type): E-ACC-ABOUT, the first such attribute in key order.
+        // Judged here from the reply and the decisions alone, not from accept's construction.
+        const qd1 = keys.filter((k) => d3.decisions.some((x) => x.key === k && x.decision === 'accept')).filter((k) => {
+          const am = g.reply.mappings.find((m) => m.key === k); if (!am || !('about' in am)) return false;
+          return g.reply.mappings.some((tm) => 'referent' in tm && tm.referent === am.about && rej.has(tm.key)); }).sort(strCmp);
+        let s3; try { s3 = runP(d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e;
+          assert(qd1.length && e.code === 'E-ACC-ABOUT' && e.key === qd1[0], `G4 F5 ${c.name} seed ${seed} act 3: refused ${e.code} ${e.key}; Q-D1 expects ${qd1[0] || 'no refusal'}`, e.detail);
+          f5.act3Refused++; continue; }
+        assert(!qd1.length, `G4 F5 ${c.name} seed ${seed} act 3: written although ${qd1[0]} is about a rejected type's referent`);
         inv8(s3, `G4 F5 ${c.name} seed ${seed} act 3`); f5.act3Written++;
         const p3 = JSON.parse(s3); if (p3.retiredThings.some((t) => t.key === sv && t.mergedInto === null)) f5.mergedIntoNull++;
         let s4; try { s4 = runP(Object.assign({}, d3, { decisions: keys.map((k) => ({ key: k, decision: 'accept' })) }), s3); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act4Refused++; continue; }
@@ -3031,6 +3186,8 @@ for (const [label, stated, computed] of figures) { const same = stated === null 
   const wit = QD1.filter((x) => x.phase === 'witnesses'), g4 = QD1.filter((x) => x.phase === 'G4');
   const issued = written.filter(([, hh]) => QD1.some((x) => x.sha === hh)).map(([r]) => r.replace(W, ''));
   console.log(`Q-D1: ${wit.length} witness-section acts and ${g4.length} G4 acts wrote a rejected type's reply referent as a thing that is not a referent; issued files among them: ${issued.length ? issued.join(', ') : 'none'}`);
-  for (const x of wit) console.log('Q-D1 witness act', x.sha.slice(0, 8), shas.has(x.sha) ? 'issued' : 'not issued', JSON.stringify(x.hits)); }
+  for (const x of wit) console.log('Q-D1 witness act', x.sha.slice(0, 8), shas.has(x.sha) ? 'issued' : 'not issued', JSON.stringify(x.hits));
+  // (2026-12-14, the registrar's ruling on Q-D1, option C; V-S5) no SDD written may hold such a thing
+  assert(!QD1.length, 'Q-D1 (option C): an SDD was written with a rejected type referent', QD1.slice(0, 3)); }
 console.log(`${written.length} files written, ${superseded.length} retained under superseded/v8/, ${refused.length} refusals, ${figures.length} figures (${disagree} differ from the text)`);
 fs.writeFileSync(P('review/proposals/prop-008/aids/gen-manifest.json'), JSON.stringify({ written: written.map(([r, hh, n]) => ({ file: r, sha256: hh, bytes: n })), superseded: superseded.map(([r, hh, n]) => ({ file: r, sha256: hh, bytes: n })), refused: refused.map(([label, r]) => ({ witness: label, code: r.code, key: r.key, message: r.detail })), figures: figures.map(([label, stated, computed]) => ({ label, stated, computed })) }, null, 2) + '\n');

@@ -1369,6 +1369,46 @@
       "file": "fixtures/witnesses/minimal/sdd-org-cc-new.jsonld",
       "sha256": "a7bbee9522684e56f303257159d35785d67c26361b6812e364ebd5bf56ccb7a7",
       "bytes": 5635
+    },
+    {
+      "file": "fixtures/witnesses/full/sdd-person-tie-a.jsonld",
+      "sha256": "a21583d8d8ef63b762b1fabff42560535de3397b69c9765311ca420ce7ba2d54",
+      "bytes": 58824
+    },
+    {
+      "file": "fixtures/witnesses/full/sdd-person-tie-b.jsonld",
+      "sha256": "a312b6b4befe35fc12b80223da363139c1572c0c663fa16789259e2775d5457a",
+      "bytes": 58824
+    },
+    {
+      "file": "fixtures/witnesses/minimal/prompt-org-cc-ice.txt",
+      "sha256": "d806571b07d905f833cdfad283f9cea6657138c179497a42fe3495a1d0eebd8c",
+      "bytes": 68490
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-new-cc-ice-a.txt",
+      "sha256": "f6af3fe397a828a91b07c71f873b3089d4f26eecb5a49c3944747069fd9e9aef",
+      "bytes": 860
+    },
+    {
+      "file": "fixtures/witnesses/minimal/proposal-org-new-cc-ice-b.txt",
+      "sha256": "f0b86b976c012632bdb8c3323d037649f49d1ff4c05bdb4785373b0b0c636e6c",
+      "bytes": 875
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-new-cc-ice-a.jsonld",
+      "sha256": "4deea2dcdd0dc495e05539a49f7da69a60615f36885062b2c4c55dc0cba3397d",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/check-report-org-new-cc-ice-b.jsonld",
+      "sha256": "3cc841b53d4688f469206b0cc1e766975b7996f1f2b7b4da6419988e86a57a29",
+      "bytes": 652
+    },
+    {
+      "file": "fixtures/witnesses/minimal/sdd-org-merged-known.jsonld",
+      "sha256": "17e805292f0613cdfec0697716fe36dfd61b086472ffbe96838d8825609dd7e0",
+      "bytes": 5795
     }
   ],
   "superseded": [
@@ -2317,6 +2357,138 @@
       "code": "E-ACC-THING-ACT",
       "key": "th:at:Organization/Cost Center",
       "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ98",
+      "code": "E-ACC-ABOUT",
+      "key": "at:Organization/Name",
+      "message": "An attribute is about a thing this dictionary would not hold."
+    },
+    {
+      "witness": "W-CS6-Δ98 (b)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+    },
+    {
+      "witness": "W-CS6-Δ99",
+      "code": "E-ACC-ABOUT",
+      "key": "at:Software/Last Scanned",
+      "message": "An attribute is about a thing this dictionary would not hold."
+    },
+    {
+      "witness": "W-CS6-Δ99 (b)",
+      "code": "E-ACC-ABOUT",
+      "key": "at:Software/Last Scanned",
+      "message": "An attribute is about a thing this dictionary would not hold."
+    },
+    {
+      "witness": "W-CS6-Δ99 (c)",
+      "code": "E-ACC-ABOUT",
+      "key": "at:Software/Last Scanned",
+      "message": "An attribute is about a thing this dictionary would not hold."
+    },
+    {
+      "witness": "W-CS6-Δ100",
+      "code": "E-ACC-ABOUT",
+      "key": "at:Organization/Name",
+      "message": "An attribute is about a thing this dictionary would not hold."
+    },
+    {
+      "witness": "W-CS6-Δ100 (b)",
+      "code": "E-ACC-ABOUT",
+      "key": "at:Organization/Name",
+      "message": "An attribute is about a thing this dictionary would not hold."
+    },
+    {
+      "witness": "W-CS6-Δ102 (a)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "nullEquivalents names ot:Organization, which is not an attribute decided \"accept\" in these decisions"
+    },
+    {
+      "witness": "W-CS6-Δ102 (b)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "nullEquivalents must be an object"
+    },
+    {
+      "witness": "W-CS6-Δ102 (c)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "nullEquivalents gives at:Organization/Cost Center a value that is not an array of strings"
+    },
+    {
+      "witness": "W-CS6-Δ102 (d)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "nullEquivalents names at:Organization/Name, which is not an attribute decided \"accept\" in these decisions"
+    },
+    {
+      "witness": "W-CS6-Δ102 (e)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "nullEquivalents names at:Organization/Name, which is not an attribute decided \"accept\" in these decisions"
+    },
+    {
+      "witness": "W-CS6-Δ102 (f)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "nullEquivalents must be an object"
+    },
+    {
+      "witness": "W-CS6-Δ102 (g)",
+      "code": "E-USAGE",
+      "key": null,
+      "message": "confirmations must be an array"
+    },
+    {
+      "witness": "W-CS6-Δ102: control (W-CS6-Δ95)",
+      "code": "E-ACC-UNCOVERED",
+      "key": "at:Organization/Name",
+      "message": "No supplied validated report covers the key."
+    },
+    {
+      "witness": "W-CS6-Δ102 (f) without the fault (W-CS6-Δ8)",
+      "code": "E-ACC-MISMATCH",
+      "key": null,
+      "message": "The report checked another skeleton."
+    },
+    {
+      "witness": "W-CS6-Δ103 (a)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (b)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (c)",
+      "code": "E-ACC-THING-ACT",
+      "key": null,
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (d)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (e)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ104 (c)",
+      "code": "E-ACC-UNCONFIRMED",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A thing classed as information content needs the person's confirmation that its evidence and rationale were assessed."
     }
   ],
   "figures": [
@@ -2376,6 +2548,16 @@
       "computed": "cco:ont00001844, cco:ont00001866, cco:ont00001889, cco:ont00001922, cco:ont00001954, cco:ont00001978, cco:ont00001984, cco:ont00001993"
     },
     {
+      "label": "W-CS6-Δ104: reply A's warnings (the witness states none)",
+      "stated": null,
+      "computed": "[]"
+    },
+    {
+      "label": "W-CS6-Δ104: reply B's warnings (the witness states none)",
+      "stated": null,
+      "computed": "[]"
+    },
+    {
       "label": "V-S10: 109056 triples (seed 20261212; 100,000 drawn plus the 8 Agent properties with each of 566 material-entity classes on each side): this generator's R-S8 against the oracle",
       "stated": null,
       "computed": "agree (pass 41418, agent 4044, error 63594)"
@@ -2413,7 +2595,7 @@
     {
       "label": "G4 F5 and V-S9 (seeds from 21061212): merge, reject, accept again",
       "stated": null,
-      "computed": "{\"sequences\":77,\"merged\":77,\"act3Written\":77,\"act3Refused\":0,\"act4Written\":77,\"act4Refused\":0,\"mergedIntoNull\":57}"
+      "computed": "{\"sequences\":77,\"merged\":77,\"act3Written\":48,\"act3Refused\":29,\"act4Written\":48,\"act4Refused\":0,\"mergedIntoNull\":34}"
     }
   ]
 }
