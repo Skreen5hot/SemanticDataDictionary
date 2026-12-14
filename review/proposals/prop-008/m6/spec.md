@@ -372,7 +372,7 @@ the registrar's review. Branch `p8-m7spec`, from `prop-008` at `b6cd6c4`. The au
   there.
 - W-PRJ-Δ16: an unnamed merge from page 96c1b02e, continued in a project, is refused at save and never filled in.
 
-### 9.3 Files pending issue (8)
+### 9.3 Files for the generator (8; issued at `c604b46`)
 
 All are under `fixtures/witnesses/`.
 
@@ -388,9 +388,13 @@ All are under `fixtures/witnesses/`.
 - `minimal/check-report-org-new-cc-ice-a.jsonld` and `minimal/check-report-org-new-cc-ice-b.jsonld`: C-S4 on
   skeleton-v2, that prompt and each paste. Each is expected `validated`, with no error.
 - `minimal/sdd-org-merged-known.jsonld`: C-S6 as W-CS6-Δ104 states, with its stated times.
-- `full/sdd-person-tie-a.jsonld`: `full/sdd-person-two-replies.jsonld` with `ot:Person`'s mapping provenance and its
-  thing taken from reply a.
-- `full/sdd-person-tie-b.jsonld`: the same file with Manager's provenance taken from B.
+- `full/sdd-person-tie-a.jsonld`: `full/sdd-person-two-replies.jsonld` with `ot:Person`'s mapping and its thing
+  taken from reply a: each one's `rationale` and provenance.
+- `full/sdd-person-tie-b.jsonld`: the same file with Manager's mapping taken from reply b: its `rationale` and
+  provenance.
+
+*Issued 2026-12-14 by the reference generator at `c604b46` (record `99c8cff`). Corrected the same day: the tie files
+differ from `full/sdd-person-two-replies.jsonld` in each mapping's `rationale` as well as its provenance.*
 
 ### 9.4 Issued witnesses whose outcome changes
 
@@ -417,7 +421,7 @@ The product changes in these places:
 - `node tools/witness-check.mjs`: ok, 243 witness files, 4,843 embedded digests, 28 prompts obey R-S11. The 7
   rerun-plan notes are unchanged.
 
-The eight pending files do not exist yet, so no tool checks them.
+The eight files did not exist when these tools ran; they were issued afterwards, at `c604b46`.
 
 ### 9.6 What the rulings leave unsettled
 
