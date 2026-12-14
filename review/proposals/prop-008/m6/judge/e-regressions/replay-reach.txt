@@ -1,0 +1,76 @@
+=== regd-5
+UNCOVERED op 2: 1 uncovered ["at:Ticket 13/Owner"]; CLI "at:Ticket 13/Owner"
+UNCOVERED op 3: 2 uncovered ["at:object-type-attribute~1organization-6~1code-17","at:Ticket 30/Status"]; CLI "at:Ticket 30/Status"
+REACH op 3: 2 uncovered; first in decisions order "at:object-type-attribute~1organization-6~1code-17", first in key order "at:Ticket 30/Status"; CLI names "at:Ticket 30/Status" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Ticket 30/Status","exit":1}
+=== regd-6
+UNCOVERED op 4: 4 uncovered ["at:Licence 24/Label 🏷 2","at:Hardware 1/Purchase Date 2","at:Ports~1Protocols 8/Email","at:Data \"Center\" 11/a~1b~0c"]; CLI "at:Data \"Center\" 11/a~1b~0c"
+REACH op 4: 4 uncovered; first in decisions order "at:Licence 24/Label 🏷 2", first in key order "at:Data \"Center\" 11/a~1b~0c"; CLI names "at:Data \"Center\" 11/a~1b~0c" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Data \"Center\" 11/a~1b~0c","exit":1}
+=== regd-7
+UNCOVERED op 3: 1 uncovered ["at:object-type-attribute~1software-0~1email-2-8"]; CLI "at:object-type-attribute~1software-0~1email-2-8"
+UNCOVERED op 4: 5 uncovered ["at:object-type-attribute~1organization-5~1url-3-86","ot:object-type~1location-11-11","at:object-type-attribute~1network-3~1cost-center-2-28","ot:object-type~1network-8-8"]; CLI "at:object-type-attribute~1network-3~1cost-center-2-28"
+REACH op 4: 5 uncovered; first in decisions order "at:object-type-attribute~1organization-5~1url-3-86", first in key order "at:object-type-attribute~1network-3~1cost-center-2-28"; CLI names "at:object-type-attribute~1network-3~1cost-center-2-28" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:object-type-attribute~1network-3~1cost-center-2-28","exit":1}
+UNCOVERED op 5: 2 uncovered ["at:object-type-attribute~1network-8~1a-b-c-59","at:object-type-attribute~1rack-4~1ports-protocols-37"]; CLI "at:object-type-attribute~1network-8~1a-b-c-59"
+=== regd-11
+op 8: code E-ACC-MISMATCH; CLI key null; model key undefined; ambiguous []
+   CLI message: Check report 1 was made against the known things of the SDD 55ec6620880c541ed9bc05d62b186650f3fbe0d35f1bbcae7685d71e77497173, which is not the known SDD of this act.
+UNCOVERED op 9: 4 uncovered ["at:object-type-attribute~1ticket-6~1serial-number-35","ot:object-type~1rack-12-12","at:object-type-attribute~1rack-14~1ip-address-3-119","at:object-type-attribute~1contract-13~1ip-address-2-67"]; CLI "at:object-type-attribute~1contract-13~1ip-address-2-67"
+REACH op 9: 4 uncovered; first in decisions order "at:object-type-attribute~1ticket-6~1serial-number-35", first in key order "at:object-type-attribute~1contract-13~1ip-address-2-67"; CLI names "at:object-type-attribute~1contract-13~1ip-address-2-67" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:object-type-attribute~1contract-13~1ip-address-2-67","exit":1}
+=== regd-12
+UNCOVERED op 2: 1 uncovered ["at:object-type-attribute~1cafe-32~1start-2-165"]; CLI "at:object-type-attribute~1cafe-32~1start-2-165"
+UNCOVERED op 4: 5 uncovered ["ot:object-type~1location-11-11","at:object-type-attribute~1person-5~1serial-number-30","at:object-type-attribute~1rack-29~1ip-address-148","ot:object-type~1vendor-18-18"]; CLI "at:object-type-attribute~1person-5~1serial-number-30"
+REACH op 4: 5 uncovered; first in decisions order "ot:object-type~1location-11-11", first in key order "at:object-type-attribute~1person-5~1serial-number-30"; CLI names "at:object-type-attribute~1person-5~1serial-number-30" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:object-type-attribute~1person-5~1serial-number-30","exit":1}
+=== regd-49
+=== regd-57
+UNCOVERED op 2: 1 uncovered ["at:Vendor 1/Active"]; CLI "at:Vendor 1/Active"
+UNCOVERED op 3: 2 uncovered ["ot:Vendor 12","at:Laptop 26/Name"]; CLI "at:Laptop 26/Name"
+REACH op 3: 2 uncovered; first in decisions order "ot:Vendor 12", first in key order "at:Laptop 26/Name"; CLI names "at:Laptop 26/Name" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Laptop 26/Name","exit":1}
+UNCOVERED op 4: 5 uncovered ["ot:Laptop 3","at:Data \"Center\" 22/Größe 3","at:Contract 4/Größe 3","at:Location 31/a~1b~0c"]; CLI "at:Contract 4/Größe 3"
+REACH op 4: 5 uncovered; first in decisions order "ot:Laptop 3", first in key order "at:Contract 4/Größe 3"; CLI names "at:Contract 4/Größe 3" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Contract 4/Größe 3","exit":1}
+UNCOVERED op 5: 3 uncovered ["at:Vendor 16/IP Address#2","at:Contract 4/Code 2","at:Location 9/IP Address"]; CLI "at:Contract 4/Code 2"
+REACH op 5: 3 uncovered; first in decisions order "at:Vendor 16/IP Address#2", first in key order "at:Contract 4/Code 2"; CLI names "at:Contract 4/Code 2" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Contract 4/Code 2","exit":1}
+UNCOVERED op 6: 1 uncovered ["at:Ticket 24/Capacity GB"]; CLI "at:Ticket 24/Capacity GB"
+=== regd-63
+UNCOVERED op 4: 4 uncovered ["at:Network 5/Serial Number 4","at:Data \"Center\" 17/Capacity GB 2","at:Ports~1Protocols 4/a~1b~0c 2","at:Person 29/URL"]; CLI "at:Data \"Center\" 17/Capacity GB 2"
+REACH op 4: 4 uncovered; first in decisions order "at:Network 5/Serial Number 4", first in key order "at:Data \"Center\" 17/Capacity GB 2"; CLI names "at:Data \"Center\" 17/Capacity GB 2" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Data \"Center\" 17/Capacity GB 2","exit":1}
+UNCOVERED op 5: 3 uncovered ["at:Network 5/Active 2","at:Größe 37/Active","at:Café 22/Status"]; CLI "at:Café 22/Status"
+REACH op 5: 3 uncovered; first in decisions order "at:Network 5/Active 2", first in key order "at:Café 22/Status"; CLI names "at:Café 22/Status" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Café 22/Status","exit":1}
+=== regd-64
+op 4: CLI exit 0 ; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Ticket 9/Start 2","exit":1} ambiguous []
+   merges [{"pair":[{"key":"th:at:object-type-attribute~1cost-center-15~1notes-39"},{"key":"th:at:object-type-attribute~1cafe-18~1capacity-gb-50"}],"by":"Aaron Damiano","at":"2020-11-05T09:42:56Z"}]
+   splits [{"thing":{"key":"th:at:object-type-attribute~1cafe-18~1capacity-gb-50"},"attributes":["at:object-type-attribute~1organization-10~1ip-address-4-27"],"by":"Aaron Damiano","at":"2021-07-02T23:33:17Z"},{"thing":{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t25"},"attributes":["at:object-type-attribute~1software-3~1notes-13"]}]
+   confirmations [{"thing":{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t8"},"by":"Aaron Damiano","at":"2028-10-11T09:53:47Z"},{"thing":{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t1"},"by":"Alice","at":"2029-03-03T09:53:15Z"},{"thing":{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t17"},"by":"Dana","at":"2026-07-23T09:33:04Z"},{"thing":{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t18"},"by":"Ж. Тестер 😀","at":"2022-11-20T19:00:13Z"},{"thing":{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t20"},"by":"Alice","at":"2025-12-19
+   preMerge [["ot:Site 23",{"key":"ot:Site 23"},"carried",true],["th:at:Cost~0Center 15/Start",{"key":"th:at:Cost~0Center 15/Start"},"carried",false],["th:at:Rack 13/Code",{"key":"th:at:Rack 13/Code"},"carried",false],["th:at:object-type-attribute~1cost-center-15~1notes-39",{"key":"th:at:object-type-attribute~1cost-center-15~1notes-39"},"carried",false],["ot:Server 2",{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t13"},"referent-new",true],["ot:object-type~1location-8-8",{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t14"},"referent-new",true],["ot:Network 24",{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t20"},"referent-new",true],["ot:object-type~1software-3-3",{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t25"},"referent-new",true],["th:at:object-type-attribute~1cafe-18~1capacity-gb-50",{"key":"th:at:object-type-attribute~1cafe-18~1capacity-gb-50"},"reaccepted",false],["th:at:Location 20/Name",{"report":"9d87161768f9883b0cf3f5e7312d103e67ba6730779929903268b45991da8b7d","id":"t26"},"reply",false],["th:at:Organization 10/Owner 3",{"report":"9d87161
+   prev things ["ot:Site 23","th:at:Cost~0Center 15/Start","th:at:Rack 13/Code","th:at:object-type-attribute~1cafe-18~1capacity-gb-50","th:at:object-type-attribute~1cost-center-15~1notes-39"] prev retired []
+UNCOVERED op 7: 4 uncovered ["at:object-type-attribute~1network-19~1cost-center-56","at:Rack 16/Purchase Date","at:Network 24/Serial Number 3","ot:object-type~1laptop-11-11"]; CLI "at:Network 24/Serial Number 3"
+REACH op 7: 4 uncovered; first in decisions order "at:object-type-attribute~1network-19~1cost-center-56", first in key order "at:Network 24/Serial Number 3"; CLI names "at:Network 24/Serial Number 3" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Network 24/Serial Number 3","exit":1}
+=== regd-81
+UNCOVERED op 2: 2 uncovered ["at:Network 8/Notes","ot:Cost~0Center 2"]; CLI "at:Network 8/Notes"
+UNCOVERED op 3: 1 uncovered ["at:Ticket 7/Label 🏷 2"]; CLI "at:Ticket 7/Label 🏷 2"
+UNCOVERED op 4: 2 uncovered ["at:Ticket 7/Notes 3","at:Cost~0Center 3/Email #10"]; CLI "at:Cost~0Center 3/Email #10"
+REACH op 4: 2 uncovered; first in decisions order "at:Ticket 7/Notes 3", first in key order "at:Cost~0Center 3/Email #10"; CLI names "at:Cost~0Center 3/Email #10" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Cost~0Center 3/Email #10","exit":1}
+UNCOVERED op 6: 1 uncovered ["at:Vendor 1/Notes 2"]; CLI "at:Vendor 1/Notes 2"
+=== regd-85
+op 5: code E-ACC-MISMATCH; CLI key null; model key undefined; ambiguous []
+   CLI message: Check report 1 was made against the known things of the SDD 0e1ac9dc8586cb8369a0715e2c96189903cea6af351b86c8f8555e985eda365f, which is not the known SDD of this act.
+=== regd-93
+UNCOVERED op 1: 2 uncovered ["at:Network 12/Version","at:Vendor 18/Ports~1Protocols 2"]; CLI "at:Network 12/Version"
+UNCOVERED op 2: 1 uncovered ["at:Vendor 1/Version"]; CLI "at:Vendor 1/Version"
+UNCOVERED op 6: 3 uncovered ["at:Location 16/Start #10","at:Cost~0Center 25/Active","at:Network 24/Notes"]; CLI "at:Cost~0Center 25/Active"
+REACH op 6: 3 uncovered; first in decisions order "at:Location 16/Start #10", first in key order "at:Cost~0Center 25/Active"; CLI names "at:Cost~0Center 25/Active" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Cost~0Center 25/Active","exit":1}
+UNCOVERED op 7: 1 uncovered ["at:Cost~0Center 25/Active"]; CLI "at:Cost~0Center 25/Active"
+UNCOVERED op 8: 1 uncovered ["at:Organization 7/Label 🏷 #10"]; CLI "at:Organization 7/Label 🏷 #10"
+UNCOVERED op 9: 2 uncovered ["at:Network 5/URL","at:Person 20/Größe #2"]; CLI "at:Network 5/URL"
+UNCOVERED op 10: 3 uncovered ["at:Network 12/Version","at:Network 12/Ports~1Protocols 3#2","at:Rack 17/Version 4"]; CLI "at:Network 12/Ports~1Protocols 3#2"
+REACH op 10: 3 uncovered; first in decisions order "at:Network 12/Version", first in key order "at:Network 12/Ports~1Protocols 3#2"; CLI names "at:Network 12/Ports~1Protocols 3#2" (key order); model {"code":"E-ACC-UNCOVERED","key":"at:Network 12/Ports~1Protocols 3#2","exit":1}
+UNCOVERED op 12: 1 uncovered ["at:Network 9/Active #2"]; CLI "at:Network 9/Active #2"
+=== regd-96
+op 3: code E-ACC-MISMATCH; CLI key null; model key undefined; ambiguous []
+   CLI message: Check report 1 was made against the known things of the SDD d173321cfd1fcd39f17c9f50b582a1559c18eef4a5ab12d359ff14951d75787c, which is not the known SDD of this act.
+op 5: CLI exit 0 ; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb-171","exit":1} ambiguous []
+   merges []
+   splits [{"thing":{"key":"th:ot:object-type~1ports-protocols-19-19"},"attributes":["at:object-type-attribute~1ports-protocols-19~1code-134"]},{"thing":{"report":"b2c095bd15f9b84b6613a7c9d610bf31fdc6efefac387944bcb421590fb5c9e1","id":"t1"},"attributes":["at:object-type-attribute~1cost-center-24~1email-165","at:object-type-attribute~1cost-center-24~1status-2-167"],"by":"Name \"quoted\" \\ back","at":"2028-02-22T02:28:18Z"}]
+   confirmations [{"thing":{"key":"th:at:object-type-attribute~1ticket-8~1serial-number-57"},"by":"Aaron Damiano","at":"2027-11-22T14:31:27Z"},{"thing":{"report":"b2c095bd15f9b84b6613a7c9d610bf31fdc6efefac387944bcb421590fb5c9e1","id":"t2"},"by":"Alice","at":"2025-02-20T12:00:04Z"},{"thing":{"key":"th:at:object-type-attribute~1ticket-8~1ip-address-2-60"},"by":"Aaron Damiano","at":"2025-04-05T22:52:36Z"},{"thing":{"key":"th:at:object-type-attribute~1ticket-8~1serial-number-57"},"by":"Alice","at":"2023-04-04T15:16:28Z"},{"thing":{"key":"th:at:object-type-attribute~1vendor-16~1name-95"},"by":"Aaron Damiano","at":"2022-10-23T14:18:31Z"}]
+   preMerge [["ot:object-type~1rack-17-17",{"key":"ot:object-type~1rack-17-17"},"carried",true],["ot:object-type~1vendor-26-26",{"report":"b2c095bd15f9b84b6613a7c9d610bf31fdc6efefac387944bcb421590fb5c9e1","id":"t3"},"referent-new",true],["th:at:object-type-attribute~1cost-center-24~1email-165",{"key":"th:at:object-type-attribute~1cost-center-24~1email-165"},"reaccepted",false],["th:at:object-type-attribute~1ticket-8~1ip-address-2-60",{"key":"th:at:object-type-attribute~1ticket-8~1ip-address-2-60"},"carried",false],["th:at:object-type-attribute~1ticket-8~1serial-number-57",{"key":"th:at:object-type-attribute~1ticket-8~1serial-number-57"},"carried",false],["th:at:object-type-attribute~1vendor-16~1name-95",{"key":"th:at:object-type-attribute~1vendor-16~1name-95"},"carried",false],["th:at:object-type-attribute~1vendor-16~1serial-number-93",{"key":"th:at:object-type-attribute~1vendor-16~1serial-number-93"},"carried",false],["th:ot:object-type~1ports-protocols-19-19",{"key":"th:ot:object-type~1ports-protocols-19-19"},"carried",false],["ot:object-type~1cost-center-24-24",{"report":"b2c095bd15f9b84b6613a7c9d610bf31fdc6efefac387944bcb421590fb5c9e1","id":"t1"},"referent-new",true],["th:at:object-type-at
+   prev things ["ot:object-type~1rack-17-17","ot:object-type~1vendor-26-26","th:at:object-type-attribute~1cost-center-24~1email-165","th:at:object-type-attribute~1ticket-8~1ip-address-2-60","th:at:object-type-attribute~1ticket-8~1serial-number-57","th:at:object-type-attribute~1vendor-16~1name-95","th:at:object-type-attribute~1vendor-16~1serial-number-93","th:ot:object-type~1ports-protocols-19-19"] prev retired []
+UNCOVERED op 6: 2 uncovered ["at:object-type-attribute~1ticket-8~1ip-address-2-60","at:object-type-attribute~1vendor-18~1ports-protocols-116"]; CLI "at:object-type-attribute~1ticket-8~1ip-address-2-60"
+=== regd-97

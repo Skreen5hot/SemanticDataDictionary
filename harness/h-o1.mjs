@@ -1428,6 +1428,91 @@ async function scenes() {
       eq(kept, [], 'a section saying it is kept for acts'), acts ? true : 'the export has no acts', eq((acts || []).map((a) => a.act), ['merge'], 'the export\'s acts: the merge once, nothing for the second check'),
       sddEquals(saved, W('minimal/sdd-merged-new.jsonld'), s), eq(s.requests, [], 'request log'));
   });
+  // ----- the judge's Task D findings (2026-12-13): W-PRO1-Δ24, Δ25, Δ26 (CV-O2, CV-O3, V-O1). Written by the judge
+  // (Claude, an agent) for Task E from the scene text at prop-008 ea847f4. A null-equivalents entry is made as the scenes
+  // say: the field focused, its text replaced key by key, then left with Tab; its window runs from the first keystroke
+  // to leaving the field. -----
+  /** Type `text` into `key`'s Null-equivalents field as a person does and leave it with Tab; the entry's window. */
+  const nullEntry = async (s, key, text) => {
+    const f = s.item(key).getByLabel('Null-equivalents'); await f.click(); await f.press('Control+a'); await f.press('Delete');
+    const t0 = Date.now(); await s.page.keyboard.type(text); await s.page.keyboard.press('Tab'); await s.settle(); return { t0, t1: Date.now() };
+  };
+  const isNullAct = (a) => /null/i.test(String(a?.act ?? ''));
+  /** W-PRO1-Δ24 (a)'s steps: W-JO1 steps 1–4, "Aaron Damiano", Accept ×3 (each timed), a pause, then [the name] and the entry. */
+  const delta24 = async (s, nameBefore) => {
+    await jo1to3(s); await s.paste(pasted); const st = await s.status(); await s.name(BY);
+    const w = []; for (const k of KEYS) w.push(await timedAccept(s, k));
+    await s.page.waitForTimeout(1100); if (nameBefore) await s.name(nameBefore);
+    const e1 = await nullEntry(s, KEYS[2], ' N/A , -, ');
+    return { st, w, e1 };
+  };
+  /** The three Accepts first in `acts`, each with its key, the reply's report, the name and a time within its click. */
+  const threeAccepts = (acts, rep, w, what) => all(...KEYS.map((k, i) => { const a = acts[i]; const S = strsIn(a);
+    return all(eq(a?.act, 'decide', `${what}: act ${i + 1}'s kind`), S.includes(k) ? true : `${what}: act ${i + 1} does not name ${k}: ${JSON.stringify(a)}`,
+      S.includes(rep) ? true : `${what}: act ${i + 1} does not name the reply's report ${rep.slice(0, 8)}…: ${JSON.stringify(a)}`,
+      eq(a?.by, BY, `${what}: act ${i + 1}'s name`), inWin(a?.at, w[i]) ? true : `${what}: act ${i + 1}'s time ${a?.at} is not within its click`); }));
+  /** One null-equivalents act on Cost Center with `entry`, `by`, a time within `win` and later than `after`. */
+  const nullActOk = (a, entry, by, win, after, what) => all(isNullAct(a) ? true : `${what}: not a null-equivalents act: ${JSON.stringify(a)}`,
+    strsIn(a).includes(KEYS[2]) ? true : `${what}: its target is not ${KEYS[2]}: ${JSON.stringify(a)}`, strsIn(a).includes(entry) ? true : `${what}: its argument is not the entry ${JSON.stringify(entry)}: ${JSON.stringify(a)}`,
+    eq(a?.by, by, `${what}: its name`), inWin(a?.at, win) ? true : `${what}: its time ${a?.at} is not within the entry's window (${new Date(win.t0).toISOString()} – ${new Date(win.t1).toISOString()})`,
+    Date.parse(a?.at) > Date.parse(after) ? true : `${what}: its time ${a?.at} is not later than ${after}`);
+  for (const [part, nameBefore] of [['(a)', null], ['(b) Your name changed to "Dana" just before the entry', 'Dana']]) {
+    await scene(`W-PRO1-Δ24 ${part}: a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)`, async (s) => {
+      const { st, w, e1 } = await delta24(s, nameBefore);
+      const { x, acts } = await exportedActs(s); const saved = await s.save();
+      const rep = saved.json.mappings?.find((m) => m.key === KEYS[0])?.provenance?.checkReportSha256 || '';
+      return all(eq(st, VALIDATED, 'status'), eq(x?.format, 'sdd-relay-material/3', 'the review details\' format'), acts ? true : 'the export has no acts',
+        eq((acts || []).length, 4, `the acts are the three Accepts and exactly one null-equivalents act: ${JSON.stringify(acts).slice(0, 700)}`),
+        threeAccepts(acts || [], rep, w, 'export'), nullActOk((acts || [])[3], ' N/A , -, ', nameBefore || BY, e1, (acts || [])[2]?.at, 'act 4'),
+        sddEquals(saved, W('minimal/sdd.jsonld'), s, (v) => { v.mappings.find((m) => m.key === KEYS[2]).nullEquivalents = ['-', 'N/A']; }), eq(s.requests, [], 'request log'));
+    });
+  }
+  await scene('W-PRO1-Δ25: two null-equivalents edits in a row on one item give two acts, each with its own window; the SDD holds the latest (CV-O2, CV-O3, V-O1; J-M6-2)', async (s) => {
+    const { st, w, e1 } = await delta24(s, null);
+    await s.page.waitForTimeout(1100); const e2 = await nullEntry(s, KEYS[2], 'TBD, N/A');
+    const { acts } = await exportedActs(s); const saved = await s.save();
+    const rep = saved.json.mappings?.find((m) => m.key === KEYS[0])?.provenance?.checkReportSha256 || '';
+    const A = acts || [];
+    return all(eq(st, VALIDATED, 'status'), acts ? true : 'the export has no acts',
+      eq(A.length, 5, `the acts are the three Accepts and exactly two null-equivalents acts: ${JSON.stringify(acts).slice(0, 800)}`), threeAccepts(A, rep, w, 'export'),
+      nullActOk(A[3], ' N/A , -, ', BY, e1, A[2]?.at, 'act 4 (the first entry)'), nullActOk(A[4], 'TBD, N/A', BY, e2, A[3]?.at, 'act 5 (the second entry)'),
+      sddEquals(saved, W('minimal/sdd.jsonld'), s, (v) => { v.mappings.find((m) => m.key === KEYS[2]).nullEquivalents = ['N/A', 'TBD']; }), eq(s.requests, [], 'request log'));
+  });
+  /** W-PRO1-Δ26's session; `again` checks reply A a second time after Accept Name. */
+  const delta26 = async (s, again) => {
+    const r = {}; await s.openSchema(F('minimal-organization.json')); await s.build(); r.nb = await s.batches().count(); r.clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-things.txt'))); r.stA = await s.status();
+    await s.name(BY); await s.accept(KEYS[2]);
+    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); r.stB = await s.status(); r.secsB = await replySections(s); r.decsB = [await s.decision(KEYS[0]), await s.decision(KEYS[1]), await s.decision(KEYS[2])];
+    await s.accept(KEYS[1]);
+    if (again) { await s.paste(rd(W('minimal/proposal-things.txt'))); r.stA2 = await s.status(); r.secsA2 = await replySections(s); r.decsA2 = [await s.decision(KEYS[0]), await s.decision(KEYS[1]), await s.decision(KEYS[2])]; }
+    r.ex1 = await exportedActs(s); await s.accept(KEYS[0]); r.ex2 = await exportedActs(s); r.saved = await s.save(); return r;
+  };
+  const maskAll = (j) => { const o = JSON.parse(JSON.stringify(j)); for (const m of o.mappings || []) if (m.acceptance) m.acceptance.at = '—'; for (const t of o.things || []) for (const f of ['acceptance', 'confirmation']) if (t[f]) t[f].at = '—'; return canon(o); };
+  await scene('W-PRO1-Δ26: an earlier reply checked again changes nothing: the sections, the reply each item is shown with, the reply an Accept takes (CV-O2, V-O1; J-M6-4)', async (s) => {
+    const r = await delta26(s, true);
+    const A = repSha('minimal/check-report-things.jsonld'); const repB = r.secsB[1]?.report || null;
+    // B's report "equals minimal/check-report-things.jsonld but for proposalSha256" (SDD W-CS4-Δ39)
+    const wantB = (() => { const o = JSON.parse(rd(W('minimal/check-report-things.jsonld'))); o.proposalSha256 = sha(rdb(W('minimal/proposal-things-mappings-first.txt'))); return sha(Buffer.from(canon(o))); })();
+    const where = (secs, k) => secs.findIndex((x) => x.items.includes(k));
+    const a1 = r.ex1.acts || [], a2 = r.ex2.acts || [];
+    const prov = (k) => r.saved.json.mappings?.find((m) => m.key === k)?.provenance?.checkReportSha256;
+    const control = await (async () => { const c = await session(); try { const q = await delta26(c, false); return q.saved; } finally { await c.close(); } })();
+    return all(eq(r.nb, 1, 'one batch'), bytesEq(r.clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq([r.stA, r.stB, r.stA2], [VALIDATED, VALIDATED, VALIDATED], 'status after A, B, A again'),
+      eq(r.secsB.map((x) => x.report), [A, wantB], 'after B: the sections are A\'s, then B\'s (B\'s report: W-CS4-Δ39)'), eq(repB, wantB, 'B\'s report'),
+      eq([where(r.secsB, KEYS[2]), where(r.secsB, KEYS[0]), where(r.secsB, KEYS[1])], [0, 1, 1], 'after B: Cost Center in A\'s section; ot:Organization and Name in B\'s'),
+      eq(r.decsB, ['', '', `Accepted by ${BY}`], 'after B: decisions'),
+      eq(r.secsA2.map((x) => x.report), [A, wantB], 'after A again: still exactly two sections, A\'s then B\'s, no second section for A'),
+      eq([where(r.secsA2, KEYS[2]), where(r.secsA2, KEYS[1]), where(r.secsA2, KEYS[0])], [0, 1, 1], 'after A again: Cost Center in A\'s section, Name and ot:Organization in B\'s'),
+      eq(r.decsA2, ['', `Accepted by ${BY}`, `Accepted by ${BY}`], 'after A again: ot:Organization undecided, Name and Cost Center accepted'),
+      eq(r.secsA2.flatMap((x) => x.kept), [], 'no section shows the kept-for-acts text'),
+      eq(a1.map((a) => [a.act, strsIn(a).includes(KEYS[2]) ? 'CC' : strsIn(a).includes(KEYS[1]) ? 'Name' : '?', strsIn(a).includes(A) ? 'A' : strsIn(a).includes(wantB) ? 'B' : '?']), [['decide', 'CC', 'A'], ['decide', 'Name', 'B']], 'the export\'s acts: Accept Cost Center on A, Accept Name on B, nothing for the second check'),
+      eq(a2.length, 3, 'the second export: three acts'), eq(a2.slice(0, 2), a1, 'the second export: the first two acts unchanged'),
+      eq([a2[2]?.act, strsIn(a2[2]).includes(KEYS[0]), strsIn(a2[2]).includes(wantB), strsIn(a2[2]).includes(A)], ['decide', true, true, false], 'the act after those two: Accept ot:Organization naming B\'s report'),
+      eq([prov(KEYS[0]), prov(KEYS[1]), prov(KEYS[2])], [wantB, wantB, A], 'saved provenance: ot:Organization and Name B\'s, Cost Center A\'s'), eq(r.saved.json.open, [], 'open'),
+      control ? eq(maskAll(r.saved.json) === maskAll(control.json), true, 'the SDD equals the control session\'s (no second check) except at') : 'control session did not save',
+      eq(s.requests, [], 'request log'));
+  });
   await scene('W-PRO1-Δ23 (a): a refused save\'s reason for a thing; keys quoted; the link focuses the thing\'s block (CV-O3, RV-O4)', async (s) => {
     await things8(s, rd(W('minimal/proposal-thing-ice.txt'))); await s.name(BY); for (const k of KEYS) await s.accept(k);
     const none = await s.saveNone(); const shown = await refusalState(s); const q = await refusalQuoted(s);

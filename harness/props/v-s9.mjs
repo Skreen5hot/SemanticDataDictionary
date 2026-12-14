@@ -58,12 +58,18 @@ export async function VS9(results, ctx) {
   // since: `m6` off): the judge's full H-S1 at 92fb46c found M5-NOTES F1 (a key both in things and retiredThings, a
   // retired key keying a thing again) in m6-h-s1-host/V-S9/3, /43 and /60 (m6/judge.md §4.1; Task D3).
   const REGRESSIONS = ['m6-h-s1-host/V-S9/3', 'm6-h-s1-host/V-S9/43', 'm6-h-s1-host/V-S9/60'].map((sd) => ({ i: 'reg-' + sd.split('/').pop(), seed: sd, reg: true }));
+  // Task E: the judge's Task D cases of the two service defects fixed since (m6/judge.md D6.4, D8; m6/builder-fix.md), run
+  // under their original seeds with the generator of that run (`m6` on): J-M6-3 (R-S18's key order) in d-h-s1-host/V-S9/5,
+  // /6, /7, /11, /12, /49, /57, /63, /64, /81, /85, /93, /96, and J-M6-5 (a thing reference by key, R-S39) in /97. Which
+  // act of a case reaches the defect can move between runs (the CLI's outputs carry the act's time), so each case is
+  // judged in full, as any V-S9 case is.
+  REGRESSIONS.push(...[5, 6, 7, 11, 12, 49, 57, 63, 64, 81, 85, 93, 96, 97].map((k) => ({ i: 'regd-' + k, seed: `d-h-s1-host/V-S9/${k}`, reg: true, regM6: true })));
   const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: N(30) }, (_, k) => ({ i: 'g3-' + k, g3: k })), ...REGRESSIONS].filter((x) => !CASES || CASES.has(String(x.i)));
-  await pool(items, 4, async ({ i, g3: k3, seed: regSeed, reg }) => {
+  await pool(items, 4, async ({ i, g3: k3, seed: regSeed, reg, regM6 }) => {
     const nsc = k3 !== undefined, seed = regSeed ?? (nsc ? `${TAG}/V-S9/g3/${k3}` : `${TAG}/V-S9/${i}`);
     // 2026-12-13 (the registrar's review of `eb3de95`): draws for R-S43's attributions and F3's references, from their own
     // stream so that every earlier draw of a seed is unchanged; off for the named regressions
-    const m6 = !reg, rng6 = new Rng(seed + '/m6');
+    const m6 = !reg || !!regM6, rng6 = new Rng(seed + '/m6');
     const c = P.begin(seed); c.dir = caseDir('V-S9', i); const c5 = P5.begin(seed), c6 = P6.begin(seed); if (reg) stats.regressions++;
     const rng = new Rng(seed + '/ops'), asg = new Assignment(seed + '/asg', { iceReferentRate: 0.12 }), asgAlt = new Assignment(seed + '/asg-alt', { iceReferentRate: 0.12 });
     const g4 = new G4(asg, { iceThingRate: 0.3 }), g4alt = new G4(asgAlt, { iceThingRate: 0.3 });
@@ -463,7 +469,7 @@ export async function VS9(results, ctx) {
       for (let k = 0; k < L; k++) { let x = rng.next() * tot, op = table[0]; for (const t of table) { x -= t[1]; if (x < 0) { op = t; break; } } await op[2](); }
       P.extra.sequenceLengths = P.extra.sequenceLengths || []; P.extra.sequenceLengths.push(ops.length);
     } catch (e) { P.check(c, 'harness exception', e.stack.slice(0, 600), { input: c.dir }); }
-    finally { if (!c.ok || !c5.ok || !c6.ok) writeFileSync(join(c.dir, 'ops.json'), JSON.stringify(ops, null, 1)); P5.end(c5); P6.end(c6); finish(P, c); }
+    finally { if (!c.ok || !c5.ok || !c6.ok || process.argv.includes('--keep')) writeFileSync(join(c.dir, 'ops.json'), JSON.stringify(ops, null, 1)); P5.end(c5); P6.end(c6); finish(P, c); }
   });
   P.extra.stats = stats;
   P.notes.push('Each act is judged against the judge\'s model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter.');

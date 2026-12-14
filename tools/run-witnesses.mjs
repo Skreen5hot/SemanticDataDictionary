@@ -2619,6 +2619,66 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
     check('W-CS7-Δ27 control (minimal/sdd-cc-only.jsonld)', () => { const x = rerun(F('jira-assets/minimal-organization.json'), MW('sdd-cc-only.jsonld')); if (x.r.code !== 0) return exitIs(x.r, 0); const p = x.plan();
       return deq([p.unchanged, p.changed, p.added], [[CC], [], [NAME, ORG]], 'unchanged/changed/added'); });
 
+    // ---------------- The judge's Task D findings (2026-12-13): W-CS6-Δ94 to Δ97 (J-M6-3, J-M6-5) ----------------
+    // Written by the judge (Claude, an agent) for Task E from the witness text at prop-008 ea847f4 (SDD §11, "The judge's
+    // Task D findings"): each refusal is judged by its exit, its one-line {code, key} and nothing written; each file the
+    // text names by its bytes; each fact the text states, asserted.
+    {
+      // ---- W-CS6-Δ94: key order among entries whose own `report` does not cover their key (R-S18, R-S43) ----
+      const SCT = [FW('check-report-server-ct.jsonld'), FW('proposal-server-ct.txt')], S = shaOf(SCT[0]);
+      const E94 = () => [E('ot:Person', 'accept', BY, T18, S), E('at:Person/Manager', 'accept', DANA, T18, S)];
+      check('static: W-CS6-Δ94 full/check-report-server-ct.jsonld covers exactly ct:ot:Blade Server, ct:ot:Hard Drive and ot:Server, and is bound to full/sdd.jsonld as A and B are', () => {
+        const keys = pasteObj(SCT[1]).mappings.map((m) => m.key).sort(T.jsOrder), r = J(SCT[0]);
+        return all(deq(keys, ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'], 'the keys its reply covers'), deq([r.status, r.previousSddSha256], ['validated', shaOf(FW('sdd.jsonld'))], 'status, previousSddSha256'),
+          deq([J(FA[0]).previousSddSha256, J(FB[0]).previousSddSha256], [shaOf(FW('sdd.jsonld')), shaOf(FW('sdd.jsonld'))], 'A and B bound to full/sdd.jsonld'));
+      });
+      check('W-CS6-Δ94 (a) both entries name S, ot:Person first in decisions → E-ACC-UNCOVERED at:Person/Manager (first in key order)', () => refused(D82(E94(), ['--checked', ...SCT]), 'E-ACC-UNCOVERED', 'at:Person/Manager'));
+      check('W-CS6-Δ94 (b) the two entries in the other order → the same refusal', () => refused(D82(E94().reverse(), ['--checked', ...SCT]), 'E-ACC-UNCOVERED', 'at:Person/Manager'));
+      check('W-CS6-Δ94 control (W-CS6-Δ83 (f): only ot:Person names S) → key ot:Person', () => { const e = E82(); e[0].report = S; return refused(D82(e, ['--checked', ...SCT]), 'E-ACC-UNCOVERED', 'ot:Person'); });
+
+      // ---- W-CS6-Δ95: the same key order with no `report` member (R-S18) ----
+      const D95 = (list) => [SK, INV, decide({ list }), '--checked', ...D25, '--previous', PREV_THINGS];
+      check('static: W-CS6-Δ95 minimal/check-report-cost-center.jsonld covers exactly Cost Center and names minimal/sdd-things.jsonld', () => all(
+        deq(pasteObj(D25[1]).mappings.map((m) => m.key), [CC], 'the keys its reply covers'), deq([J(D25[0]).status, J(D25[0]).previousSddSha256], ['validated', shaOf(PREV_THINGS)], 'status, previousSddSha256')));
+      check('W-CS6-Δ95 (a) ot:Organization, Name, Cost Center accepted, none uncovered by its own report → E-ACC-UNCOVERED at:Organization/Name', () => refused(D95([[ORG, 'accept'], [NAME, 'accept'], [CC, 'accept']]), 'E-ACC-UNCOVERED', NAME));
+      check('W-CS6-Δ95 (b) the first two entries in the other order → the same', () => refused(D95([[NAME, 'accept'], [ORG, 'accept'], [CC, 'accept']]), 'E-ACC-UNCOVERED', NAME));
+      check('W-CS6-Δ95 control (W-CS6-Δ25\'s decisions) → minimal/sdd-merged.jsonld', () => accept([SK, INV, decide({ list: [[CC, 'accept']], merges: [[{ key: ORG }, { key: CCK }]] }), '--checked', ...D25, '--previous', PREV_THINGS], null, 'minimal/sdd-merged.jsonld'));
+
+      // ---- W-CS6-Δ96: the same key order for E-ACC-RELATION, whatever the order of relations' members (R-S18, R-S42) ----
+      const D96 = (relations) => MINC(RT, PTH, decide({ list: [[ORG, 'accept'], [NAME, 'accept'], [CC, 'reject']], relations }));
+      check('W-CS6-Δ96 (a) relations {Name, Cost Center} in that order → E-ACC-RELATION at:Organization/Cost Center', () => refused(D96({ [NAME]: 'bfo:BFO_0000178', [CC]: 'bfo:BFO_0000178' }), 'E-ACC-RELATION', CC));
+      check('W-CS6-Δ96 (b) the two members in the other order → the same', () => refused(D96({ [CC]: 'bfo:BFO_0000178', [NAME]: 'bfo:BFO_0000178' }), 'E-ACC-RELATION', CC));
+      check('W-CS6-Δ96 control (W-CS6-Δ26: Name\'s relation alone, Cost Center accepted) → key at:Organization/Name', () => refused(MINC(RT, PTH, MIN_ALL({ relations: { [NAME]: 'bfo:BFO_0000178' } })), 'E-ACC-RELATION', NAME));
+
+      // ---- W-CS6-Δ97: a thing reference by key to a thing of the previous SDD that this act does not write (R-S38, R-S39, R-S40) ----
+      const P97 = MW('proposal-org-cc-new.txt'), R97 = MW('check-report-org-cc-new.jsonld'), PR97 = MW('prompt-org-cc-known.txt');
+      const D97 = (extra) => [...V2, decide({ list: [[CC, 'accept']], ...extra }), '--checked', R97, P97, '--previous', PREV_THINGS];
+      const pre = (p, h) => (shaOf(p).startsWith(h) ? true : `${relp(p)}: sha256 ${shaOf(p).slice(0, 8)}…, the text cites ${h}`);
+      check('static: W-CS6-Δ97 minimal/proposal-org-cc-new.txt is minimal/proposal-org-cc-known.txt with the two changes the text states (e89d69dd)', () => {
+        const k = rd(MW('proposal-org-cc-known.txt')), c = rd(MW('proposal-cost-center-new.txt')); const i = c.indexOf('"things": ['); let d = 0, j = i + 10;
+        for (; j < c.length; j++) { if (c[j] === '[') d++; else if (c[j] === ']' && --d === 0) break; }
+        const want = k.split('"things": []').length === 2 && k.split(`"about": "${CCK}"`).length === 2 ? k.replace('"things": []', c.slice(i, j + 1)).replace(`"about": "${CCK}"`, '"about": "t1"') : null;
+        return all(want === null ? 'harness: minimal/proposal-org-cc-known.txt does not hold each replaced text once' : deq(rd(P97) === want, true, 'the paste\'s bytes'), pre(P97, 'e89d69dd'), pre(PR97, '4047eb3d'),
+          deq(pasteObj(P97).things.map((t) => [t.id, t.class, t.label, t.evidence]), [['t1', 'cco:ont00001180', 'a cost center', [CC]]], 'its one new thing t1'));
+      });
+      check('W-CS6-Δ97 chain: C-S4 on minimal/skeleton-v2.jsonld, minimal/prompt-org-cc-known.txt and the paste → minimal/check-report-org-cc-new.jsonld (c08d962c; validated, no error or warning, previousSddSha256 of minimal/sdd-things.jsonld)', () => {
+        const c = sdd('check', V2[0], PR97, P97); if (c.code !== 0) return 'C-S4: ' + exitIs(c, 0); const rep = JSON.parse(c.out);
+        return all(sameFile(c.out, R97), pre(R97, 'c08d962c'), deq([rep.status, rep.errors, rep.warnings, rep.previousSddSha256], ['validated', [], [], shaOf(PREV_THINGS)], 'report'),
+          deq((knownLines(rd(PR97)) || []).map((l) => JSON.parse(l).key), [ORG, CCK], 'the prompt\'s KNOWN lines'));
+      });
+      check('W-CS6-Δ97 a confirmation {key: th:at:Organization/Cost Center} (reopened, not written; t1 takes the key) → E-ACC-THING-ACT with that key, nothing written', () => refused(D97({ confirmations: [C({ key: CCK })] }), 'E-ACC-THING-ACT', CCK));
+      check('W-CS6-Δ97 (b) a merge [{key: th:at:Organization/Cost Center}, {key: ot:Organization}] in its place → the same refusal', () => refused(D97({ merges: [[{ key: CCK }, { key: ORG }]] }), 'E-ACC-THING-ACT', CCK));
+      const SDD97 = (o) => { const prev = J(PREV_THINGS), m = mapOf(o, CC);
+        return all(...[ORG, NAME].map((k) => deq(canon(mapOf(o, k)), canon(mapOf(prev, k)), `${k}'s mapping byte-identical to minimal/sdd-things.jsonld's (carried)`)),
+          deq(canon(thingOf(o, ORG)), canon(thingOf(prev, ORG)), 'the thing ot:Organization byte-identical (carried)'),
+          deq([m.provenance, m.about, m.role, m.iceClass, m.relation, m.acceptance?.by], [provOfR(R97), CCK, 'designates', 'cco:ont00000077', null, BY], 'Cost Center\'s mapping'),
+          deq(o.things.map((t) => t.key), [ORG, CCK], 'things = exactly ot:Organization and th:at:Organization/Cost Center'),
+          deq(noAt(thingOf(o, CCK)), noAt(replyThing(P97, R97, 't1', CCK, ACC(BY, null))), "th:at:Organization/Cost Center is t1's record"),
+          deq([o.open, o.retired, o.retiredThings], [[], [], []], 'open/retired/retiredThings'), disjoint(o)); };
+      check('W-CS6-Δ97 control 1 (no confirmations) → minimal/sdd-org-cc-new.jsonld (a7bbee95; acceptance.at masked)', () => all(pre(MW('sdd-org-cc-new.jsonld'), 'a7bbee95'), acceptExact(D97({}), 'minimal/sdd-org-cc-new.jsonld', { maskM: [CC], maskT: [CCK], inspect: SDD97 })));
+      check('W-CS6-Δ97 control 2 (the entry names t1 by {report: R, id: t1}) → the same SDD (t1 is not information content: no effect)', () => acceptExact(D97({ confirmations: [C(ref(R97, 't1'))] }), 'minimal/sdd-org-cc-new.jsonld', { maskM: [CC], maskT: [CCK], inspect: SDD97 }));
+    }
+
     // ---- W-CS6-Δ32 restated (F4): keys as assigned, before splits; W-CS6-Δ31 its control ----
     check('static: W-CS6-Δ32 restated (F4): the original keeps its key as assigned although its first evidence key is now Purchase Date; no key is recomputed after the split', () => {
       const o = J(FW('sdd-split-suffix.jsonld')), t = thingOf(o, PC);

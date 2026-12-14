@@ -1,0 +1,27 @@
+minimal/proposal-things.txt things: [["t1","cco:ont00001180",["ot:Organization","at:Organization/Name"]],["t2","cco:ont00001180",["at:Organization/Cost Center"]]]
+mappings: [["ot:Organization","t1"],["at:Organization/Name","t1"],["at:Organization/Cost Center","t2"]]
+R5 control: Cost Center accepted alone, no confirmation
+   exit 0; things [["th:at:Organization/Cost Center",null]]
+R5 (a) a confirmation {report: R, id: t1}, t1 named by no mapping accepted in the act
+   exit 0; things [["th:at:Organization/Cost Center",null]]
+   equal to the control (acceptance.at masked): true
+R5 control (b) the same t1 in a merge (the 2026-12-13 narrowing: names no thing of this act)
+   exit 1 {"code":"E-ACC-THING-ACT","key":null,"field":null,"value":null,"rule":"R-S39","message":"A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."}
+R5 control (c) a confirmation {report: R, id: t9}, no such thing in the reply
+   exit 1 {"code":"E-ACC-THING-ACT","key":null,"field":null,"value":null,"rule":"R-S39","message":"A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."}
+R5 control (d) a confirmation naming a report not supplied
+   exit 1 {"code":"E-ACC-THING-ACT","key":null,"field":null,"value":null,"rule":"R-S39","message":"A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."}
+N alone: nullEquivalents names ot:Organization (a type), every key covered
+   exit 2 {"code":"E-USAGE","message":"nullEquivalents names ot:Organization, which is not an attribute decided \"accept\" in these decisions"}
+N alone: nullEquivalents names Name, decided reject
+   exit 2 {"code":"E-USAGE","message":"nullEquivalents names at:Organization/Name, which is not an attribute decided \"accept\" in these decisions"}
+N + uncovered: nullEquivalents names ot:Organization; ot:Organization and Name accepted, uncovered by the Cost Center report
+   exit 1 {"code":"E-ACC-UNCOVERED","key":"at:Organization/Name","field":null,"value":"accept","rule":"R-S18","message":"No supplied validated check report covers at:Organization/Name."}
+control: the same with a malformed entry (decision "maybe") and the uncovered keys
+   exit 2 {"code":"E-USAGE","message":"decisions: each decision must be {\"key\": string, \"decision\": \"accept\" | \"reject\"}, with an optional \"report\", and \"by\" and \"at\" together"}
+control: nullEquivalents not an object (an array) with the uncovered keys
+   exit 2 {"code":"E-USAGE","message":"decisions: \"nullEquivalents\" must be an object"}
+N order: nullEquivalents names Name (rejected) and ot:Organization (a type), members in that order
+   exit 2 {"code":"E-USAGE","message":"nullEquivalents names at:Organization/Name, which is not an attribute decided \"accept\" in these decisions"}
+N order: the same members in the other order
+   exit 2 {"code":"E-USAGE","message":"nullEquivalents names ot:Organization, which is not an attribute decided \"accept\" in these decisions"}

@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "harness": "H-O1",
+    "chromium": "141.0.7390.37",
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "runnerImage": null,
+    "mode": "dist/ served on 127.0.0.1",
+    "startedAt": "2026-12-14T00:11:36.132Z"
+  },
+  "measurements": {
+    "E-O3 bytes served": 2451267
+  },
+  "results": [
+    {
+      "id": "E-O3: payload ≤ 3 MB",
+      "ok": true,
+      "detail": "2451267 bytes"
+    },
+    {
+      "id": "W-PRO1-Δ24 (a): a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)",
+      "ok": false,
+      "detail": "act 4: its name: got undefined, want \"Aaron Damiano\""
+    },
+    {
+      "id": "W-PRO1-Δ24 (b) Your name changed to \"Dana\" just before the entry: a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)",
+      "ok": false,
+      "detail": "act 4: its name: got undefined, want \"Dana\""
+    },
+    {
+      "id": "W-PRO1-Δ25: two null-equivalents edits in a row on one item give two acts, each with its own window; the SDD holds the latest (CV-O2, CV-O3, V-O1; J-M6-2)",
+      "ok": false,
+      "detail": "the acts are the three Accepts and exactly two null-equivalents acts: [{\"act\":\"decide\",\"key\":\"ot:Organization\",\"decision\":\"accept\",\"report\":\"627d6bac3ac4238d791f33083936a57c7d31d1fd648b9d814e3b316545ca0407\",\"by\":\"Aaron Damiano\",\"at\":\"2026-12-14T00:11:42Z\"},{\"act\":\"decide\",\"key\":\"at:Organization/Name\",\"decision\":\"accept\",\"report\":\"627d6bac3ac4238d791f33083936a57c7d31d1fd648b9d814e3b316545ca0407\",\"by\":\"Aaron Damiano\",\"at\":\"2026-12-14T00:11:42Z\"},{\"act\":\"decide\",\"key\":\"at:Organization/Cost Center\",\"decision\":\"accept\",\"report\":\"627d6bac3ac4238d791f33083936a57c7d31d1fd648b9d814e3b316545ca0407\",\"by\":\"Aaron Damiano\",\"at\":\"2026-12-14T00:11:42Z\"},{\"act\":\"setNullEquivalents\",\"key\":\"at:Organization/Cost Center\",\"text\":\"TBD, N/A\"}]: got 4, want 5"
+    },
+    {
+      "id": "W-PRO1-Δ26: an earlier reply checked again changes nothing: the sections, the reply each item is shown with, the reply an Accept takes (CV-O2, V-O1; J-M6-4)",
+      "ok": false,
+      "detail": "after A again: Cost Center in A's section, Name and ot:Organization in B's: got [0,1,0], want [0,1,1]"
+    }
+  ]
+}

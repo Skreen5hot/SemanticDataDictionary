@@ -978,6 +978,51 @@ await scene('W-PRJ-Δ12 (v1.0; restated 2026-12-12): things in a project: W-PRO8
   await c.close(); return r;
 });
 
+// ---------------------------------------------------------------------------------------------------------------------
+// The judge's Task D findings (2026-12-13): W-PRJ-Δ15, null-equivalents acts in a project's work file and review
+// details (CV-O3, CV-O4, V-O1; J-M6-1, J-M6-2). Written by the judge (Claude, an agent) for Task E from the scene text at
+// prop-008 ea847f4. Each entry is typed into the field and left with Tab, as W-PRO1-Δ25 makes it; the work file is read
+// as the session's replay log (sdd-work/4): acts as arrays, the name of each act set by the setName act before it.
+await scene('W-PRJ-Δ15: two null-equivalents entries in a project: two acts in the work file, each with its name and its own window; the SDD saved holds the latest; the saved SDD\'s review details hold the work file\'s acts (CV-O3, CV-O4, V-O1; J-M6-1, J-M6-2)', async () => {
+  const c = await computer(); const s = await page(c);
+  await s.openFolder(); await s.makeProject('P15 null-equivalents');
+  await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s);
+  const field = () => s.p.getByRole('main').locator(`[data-testid="item"][data-key="${KEYS[2]}"]`).first().getByLabel('Null-equivalents');
+  const entry = async (text) => { const f = field(); await f.click(); await f.press('Control+a'); await f.press('Delete'); const t0 = Date.now(); await s.p.keyboard.type(text); await s.p.keyboard.press('Tab'); await s.settle(); return { t0, t1: Date.now() }; };
+  await s.p.waitForTimeout(1100); const e1 = await entry(' N/A , -, ');
+  await s.p.waitForTimeout(1100); const e2 = await entry('TBD, N/A');
+  await s.waitSaved(); await s.p.waitForTimeout(300);
+  const works = []; for (const f of await s.list('sdd/work')) works.push(JSON.parse(await s.readFile(`sdd/work/${f}`)));
+  const w = works.length === 1 ? works[0] : null;
+  // the work file's CV-O2 acts with the name at each (setName before it); operations that are not acts are passed over
+  const seq = []; { let name = ''; for (const a of (w?.acts || [])) { if (!Array.isArray(a)) continue; if (a[0] === 'setName') { name = a[1]; continue; } if (/^(decide|setNullEquivalents|acceptAll|clear|reject)/i.test(String(a[0]))) seq.push({ a, name }); } }
+  const strs = (v) => { const o = []; const r = (y) => { if (typeof y === 'string') o.push(y); else if (Array.isArray(y)) y.forEach(r); else if (y && typeof y === 'object') Object.values(y).forEach(r); }; r(v); return o; };
+  const ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/; const timeOf = (a) => strs(a).find((x) => ISO.test(x));
+  const inWin = (at, win) => !!at && Date.parse(at) >= Math.floor(win.t0 / 1000) * 1000 && Date.parse(at) <= win.t1;
+  const ne = seq.filter((z) => /NullEquivalents/i.test(String(z.a[0])));
+  const neOk = (z, text, win, what) => all(z ? true : `${what}: no act`, strs(z?.a).includes(KEYS[2]) ? true : `${what}: not on ${KEYS[2]}: ${JSON.stringify(z?.a)}`,
+    strs(z?.a).includes(text) ? true : `${what}: not the entry ${JSON.stringify(text)}: ${JSON.stringify(z?.a)}`, eq(z?.name, BY, `${what}: the name at the act`),
+    inWin(timeOf(z?.a), win) ? true : `${what}: its time ${timeOf(z?.a)} is not within the entry's window (${new Date(win.t0).toISOString()} – ${new Date(win.t1).toISOString()})`);
+  await s.save(); const path = await s.waitCommitted(); const text = await s.readFile(path);
+  const ex = await exportFromPane(s); let x = null; try { x = JSON.parse(ex.bytes.toString('utf8')); } catch { /* judged below */ }
+  const acts = Array.isArray(x?.acts) ? x.acts : [];
+  // the export's acts against the work file's, one for one: the same kind of act, target, entry, name and time
+  const same = acts.length === seq.length ? all(...acts.map((a, i) => { const z = seq[i]; const kind = /null/i.test(a.act) ? /NullEquivalents/i : /^decide/i;
+    return all(kind.test(String(z.a[0])) ? true : `export act ${i + 1} ${a.act} vs the work file's ${z.a[0]}`, strs(z.a).includes(a.key) ? true : `export act ${i + 1}: the work file's act does not name ${a.key}`,
+      a.text === undefined || strs(z.a).includes(a.text) ? true : `export act ${i + 1}: the work file's act does not hold ${JSON.stringify(a.text)}`, eq(a.by, z.name, `export act ${i + 1}'s name vs the work file's`),
+      eq(a.at, timeOf(z.a), `export act ${i + 1}'s time vs the work file's`)); })) : `the export has ${acts.length} acts, the work file ${seq.length}: ${JSON.stringify(acts).slice(0, 500)} | ${JSON.stringify(seq.map((z) => z.a)).slice(0, 500)}`;
+  const sddOk = (() => { const got = JSON.parse(text), want = JSON.parse(rd(W('minimal/sdd.jsonld'))); want.mappings.find((m) => m.key === KEYS[2]).nullEquivalents = ['N/A', 'TBD'];
+    const canon = (v) => JSON.stringify(v, null, 2) + '\n'; if (canon(got) !== text) return 'the SDD is not canonical JSON (R-S1)'; const bad = maskAts(got); maskAts(want);
+    return bad.length ? `malformed at on ${bad.join(', ')}` : canon(got) === canon(want) ? true : eq(got, want, 'the SDD vs minimal/sdd.jsonld with Cost Center\'s nullEquivalents ["N/A", "TBD"] (at masked)'); })();
+  const r = all(eq(works.map((y) => y.format), ['sdd-work/4'], 'the session\'s work file and its format'),
+    eq(seq.slice(0, 3).map((z) => [String(z.a[0]), KEYS.find((k) => strs(z.a).includes(k)), z.name]), KEYS.map((k) => ['decide', k, BY]), 'the work file\'s first acts: the three Accepts by Aaron Damiano'),
+    eq(seq.length, 5, `the work file holds, after the three Accepts, exactly two null-equivalents acts: ${JSON.stringify(seq.map((z) => z.a)).slice(0, 600)}`),
+    eq(ne.length, 2, 'null-equivalents acts in the work file'), neOk(ne[0], ' N/A , -, ', e1, 'the first'), neOk(ne[1], 'TBD, N/A', e2, 'the second'),
+    Date.parse(timeOf(ne[1]?.a)) > Date.parse(timeOf(ne[0]?.a)) ? true : 'the second\'s time is not the later',
+    sddOk, eq(x?.format, 'sdd-relay-material/3', 'the review details\' format'), same, eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
 await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close();
 const failed = results.filter((x) => x.ok === false).length, skipped = results.filter((x) => x.ok === null).length;
 console.log((failed ? `\n${failed} of ${results.length - skipped} H-O3 checks failed` : `\nok: all ${results.length - skipped} H-O3 checks pass`) + (skipped ? `; ${skipped} skipped (pending fixtures)` : ''));

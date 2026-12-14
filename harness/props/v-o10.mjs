@@ -49,7 +49,18 @@ import { sha, canon, Prop } from './common.mjs';
 import { isIce, label as termLabel } from '../../tools/lib/things-spec.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const N = Number(arg('--n', '300')), FROM = Number(arg('--from', '0'));
+const N0 = Number(arg('--n', '300')), FROM = Number(arg('--from', '0'));
+// Task E: the judge's Task D sessions of the page defects fixed since (m6/judge.md D6.1, D8; m6/builder-fix.md), named
+// regressions under seed m4-v1.0-vo: every n = 300 run with that seed runs them (they are sessions 0-299), and
+// `--regressions` (or `--sessions 4,6,209`) runs only them. J-M6-1: the null-equivalents act with no name and no time;
+// J-M6-2: two edits in a row on one item, one act in the work file; J-M6-4: an earlier reply checked again moved items.
+const REGRESSIONS = {
+  'J-M6-1': [0, 1, 2, 5, 6, 8, 9, 10, 15, 16, 19, 22, 23, 24, 27, 31, 34, 41, 42, 44, 47, 48, 49, 50, 52, 54, 56, 58, 59, 61, 66, 67, 72, 75, 78, 82, 83, 86, 87, 88, 89, 93, 95, 96, 97, 99, 101, 102, 103, 104, 110, 111, 114, 116, 118, 124, 125, 126, 129, 134, 136, 139, 142, 146, 149, 151, 152, 154, 155, 164, 167, 168, 175, 177, 178, 183, 186, 187, 191, 193, 194, 195, 198, 204, 208, 212, 213, 217, 221, 223, 224, 228, 231, 232, 236, 238, 239, 242, 243, 244, 248, 251, 256, 257, 258, 260, 264, 268, 271, 272, 273, 275, 276, 280, 281, 283, 285, 286, 287, 288, 291, 292, 293, 294, 297],
+  'J-M6-2': [209],
+  'J-M6-4': [4, 6, 7, 12, 15, 49, 67, 78, 88, 93, 96, 110, 122, 143, 149, 164, 176, 177, 222, 248, 255, 257, 271, 273, 280],
+};
+const SESSIONS = arg('--sessions', null) ? arg('--sessions').split(',').map(Number) : process.argv.includes('--regressions') ? [...new Set(Object.values(REGRESSIONS).flat())].sort((a, b) => a - b) : null;
+const N = SESSIONS ? SESSIONS.length : N0;
 const TAG = arg('--seed', `vo10-${new Date().toISOString().replace(/[-:.]/g, '').slice(0, 15)}`);
 const OUT = arg('--out', null);
 // --record DIR: write each session's page interactions, with their concrete arguments, to DIR/session-<i>.json (for replay)
@@ -433,7 +444,7 @@ async function runSession(i, browser) {
     sameState(before, stateOf(o), `paste ${cls}`);
     if (validated && rep && rep.status === 'validated') {
       const obj = cls === 'valid' ? JSON.parse(JSON.stringify(valid)) : answerOf(text);
-      if (obj && Array.isArray(obj.mappings)) { const rp = { obj, text, rep, repText, sha: sha(Buffer.from(repText)) }; M.replies.set(bEff, rp); if (pasteLog.length) pasteLog.at(-1).sha = rp.sha; for (const m of obj.mappings) M.latest.set(m.key, { rp, m }); }
+      if (obj && Array.isArray(obj.mappings)) { const rp = { obj, text, rep, repText, sha: sha(Buffer.from(repText)) }; M.replies.set(bEff, rp); if (pasteLog.length) pasteLog.at(-1).sha = rp.sha; if (!sameReply) for (const m of obj.mappings) M.latest.set(m.key, { rp, m }); } // Task E: the same reply checked again "changes nothing" (CV-O2): the replies keep the order in which they were first checked, and an undecided item stays with "the latest validated reply that covers it" (W-PRO1-Δ26)
     } else { M.rejectedSinceSave = true; }
     trace.push({ t: 'paste', b, cls, status: o.status });
   }
@@ -535,7 +546,10 @@ async function runSession(i, browser) {
     // t2, merged into t1 (Task D, session 37): the act cleared is judged by `clears`, and its thing up to the merges
     if (k === 'clearConfirm') return splitUndone(p, ref) ? one(/^clear ?split$/i, mustOf(ref), { clearing: true, ...sp }) : one(/^clear ?confirm(ation)?$/i, ref.startsWith('split:') ? mustOf(ref) : [refParts(ref)[0]], { clearing: true, ...(ref.startsWith('split:') ? sp : { viaMerge: refParts(ref)[1] }), clearsKind: /^confirm$/ });
     if (k === 'relation') return one(/^relation$/, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') }); // choosing the value already chosen changes nothing
-    if (k === 'nullEq') { const v = lastRec(p, 'nullEq'); return one(/null/i, [x.key, ...(v ? [v.v] : [])]); }
+    // an entry that leaves the field's text as it was (the same text typed again) commits no change: W-PRO1-Δ24 and Δ25
+    // speak of entries made, and the spec does not say whether such an entry is an act, so either is taken, an act only
+    // when it is that act in every respect (as for choosing the relation already chosen); counted (nullEqUnchanged)
+    if (k === 'nullEq') { const v = lastRec(p, 'nullEq'); return one(/null/i, [x.key, ...(v ? [v.v] : [])], { opt: (B[x.key]?.ne ?? '') === (v?.v ?? '') }); }
     if (k === 'merge') { const b = lastRec(p, 'block'), m = lastRec(p, 'mergePick'); return one(/^merge$/, [...(b ? refParts(b.ref) : []), ...(m ? [m.label] : [])].filter(Boolean)); }
     if (k === 'split') { const b = lastRec(p, 'block'), sp = lastRec(p, 'splitPick'); return one(/^split$/, [...(b ? refParts(b.ref).filter((z) => !z.startsWith('split:')) : []), ...(sp ? sp.labels : [])].filter(Boolean)); }
     if (k === 'reconsider') { const nw = Object.keys(A).filter((key) => A[key].dec.startsWith('Reconsidering.') && !B[key]?.dec.startsWith('Reconsidering.')); return one(/^reconsider$/i, [x.key, ...nw]); }
@@ -632,7 +646,7 @@ async function runSession(i, browser) {
     if (k === 'confirm') return one(/^confirm/i, tk, sp);
     if (k === 'clearConfirm') return one(splitUndone(p, ref) ? /^clearSplit/i : /^clearConfirm/i, tk, { clearing: true, ...sp });
     if (k === 'relation') return one(/relation$/i, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') });
-    if (k === 'nullEq') { const v = [...p.rec].reverse().find((z) => z.t === 'nullEq'); return one(/NullEquivalents/i, [x.key, ...(v ? [v.v] : [])]); }
+    if (k === 'nullEq') { const v = [...p.rec].reverse().find((z) => z.t === 'nullEq'); return one(/NullEquivalents/i, [x.key, ...(v ? [v.v] : [])], { opt: (B[x.key]?.ne ?? '') === (v?.v ?? '') }); } // as in the review details
     if (k === 'merge') { const b = [...p.rec].reverse().find((z) => z.t === 'block'); return one(/^merge/i, tok(b?.ref)); }
     if (k === 'split') { const b = [...p.rec].reverse().find((z) => z.t === 'block'), sp = [...p.rec].reverse().find((z) => z.t === 'splitPick'); return one(/^split/i, [...tok(b?.ref), ...(sp ? sp.labels : [])]); }
     if (k === 'rejectThing') { const b = [...p.rec].reverse().find((z) => z.t === 'block'); return one(/^rejectThing$/i, b?.ref?.startsWith('split:') ? [] : tok(b?.ref)); }
@@ -868,7 +882,7 @@ async function runSession(i, browser) {
           if (w) { if (kind === 'keep') { M.recon.delete(it.key); M.cleared.delete(it.key); } else for (const z of o.items) if (z.dec.startsWith('Reconsidering.')) { M.recon.add(z.key); M.cleared.delete(z.key); } } }
       } else if (x < 0.87) { // null-equivalents
         const c = items.filter((it) => it.ne !== null); if (c.length) { const it = r.pick(c); const v = r.pick(NULL_EQ); corpus.addText(v);
-          const w = await act('nullEq', async () => { rec.push({ t: 'nullEq', key: it.key, nth: o.items.filter((z) => z.idx < it.idx && z.key === it.key).length, v }); { const ne = page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).getByLabel('Null-equivalents'); await ne.fill(v); await ne.blur(); } await settle(); /* leaving the field ends the edit, as a person moving on does (session 209: the last edit, still focused, was not yet in the work file) */ return true; }, new Set([it.key]), { key: it.key }); if (w) M.ne.set(it.key, v); }
+          const w = await act('nullEq', async () => { rec.push({ t: 'nullEq', key: it.key, nth: o.items.filter((z) => z.idx < it.idx && z.key === it.key).length, v }); { const ne = page.locator('[data-testid="item"]').filter({ visible: true }).nth(it.idx).getByLabel('Null-equivalents'); await ne.click(); await ne.press('Control+a'); await ne.press('Delete'); await page.keyboard.type(v); await page.keyboard.press('Tab'); } await settle(); /* Task E: one committed entry, as W-PRO1-Δ24 enters it: "enter ` N/A , -, ` and leave the field (Tab)" (the act's time within "the window from the entry's first keystroke to leaving the field"); W-PRO1-Δ25 and W-PRJ-Δ15 the same for each entry */ return true; }, new Set([it.key]), { key: it.key }); if (w) { if ((it.ne ?? '') === v) ex.nullEqUnchanged = (ex.nullEqUnchanged || 0) + 1; M.ne.set(it.key, v); } }
       } else if (x < 0.90) { const before = stateOf(o); const nb = await buildAndCopy(r.pick(['', 1, 2, 3])); trace.push({ t: 'build', nb }); void before; }
       else if (x < 0.95 || !carriedSession) { const Sv = await save(`step ${step}`); void Sv; }
       else { // a carried session: another previous SDD than the one the prompts name (E-ACC-MISMATCH)
@@ -908,11 +922,11 @@ async function runSession(i, browser) {
 function termCls(t) { const m = /^(\S+) \(/.exec(t || ''); return m ? m[1] : null; }
 
 // ---------- run ----------
-const t0 = Date.now(); let next = FROM;
+const t0 = Date.now(); let next = FROM; const queue = SESSIONS ? [...SESSIONS] : null;
 const env = { node: process.version, os: `${platform()} ${release()} ${arch()}`, cpuCount: cpus().length, pageSha256: sha(readFileSync(join(DIST, 'index.html'))), startedAt: new Date().toISOString() };
 async function worker() {
   const browser = await chromium.launch({ headless: true }); env.chromium = browser.version(); // one browser per worker: the clipboard is per browser
-  try { while (next < FROM + N) { const i = next++; const s = await runSession(i, browser); sessions.push(s); done++; if (done % 10 === 0) { console.log(`${done}/${N}  V-O1 ${P1.casePass}/${P1.cases}  V-O2 ${P2.casePass}/${P2.cases}  V-O3 ${P3.casePass}/${P3.cases}  ${Math.round((Date.now() - t0) / 1000)} s`); if (OUT) write(false); } } }
+  try { while (queue ? queue.length : next < FROM + N) { const i = queue ? queue.shift() : next++; const s = await runSession(i, browser); sessions.push(s); done++; if (done % 10 === 0) { console.log(`${done}/${N}  V-O1 ${P1.casePass}/${P1.cases}  V-O2 ${P2.casePass}/${P2.cases}  V-O3 ${P3.casePass}/${P3.cases}  ${Math.round((Date.now() - t0) / 1000)} s`); if (OUT) write(false); } } }
   finally { await browser.close(); }
 }
 const sum = (pick) => sessions.reduce((acc, s) => { for (const [k, v] of Object.entries(pick(s) || {})) acc[k] = (acc[k] || 0) + v; return acc; }, {});
@@ -923,7 +937,8 @@ function write(final) {
     properties: [P1.json(), P2.json(), P3.json()],
     acts: sum((s) => s.ex?.acts), pastes: sum((s) => s.ex?.pastes), saves: sum((s) => s.ex?.saves), refusalCodes: sum((s) => s.ex?.refusalCodes), observations: sum((s) => Object.fromEntries(Object.entries(s.ex || {}).filter(([, v]) => typeof v === 'number'))), unknownTexts: sum((s) => s.ex?.unknown), unknownHtml: Object.assign({}, ...sessions.map((s) => s.ex?.unknownHtml || {})), quotedMissing: sum((s) => s.ex?.quotedMissing),
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
-    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'againSupersededValidated'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
+    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'againSupersededValidated', 'nullEqUnchanged'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
+    regressions: Object.fromEntries(Object.entries(REGRESSIONS).map(([k, ids]) => { const ran = sessions.filter((s) => ids.includes(Number(s.seed.split('/').pop()))); return [k, { sessions: ids.length, ran: ran.length, failing: ran.filter((s) => !s.ok).map((s) => Number(s.seed.split('/').pop())).sort((a, b) => a - b) }]; })),
     sessions: sessions.map((s) => ({ seed: s.seed, ok: s.ok, crashed: s.crashed, error: s.error, slots: s.slots, batches: s.batches, carried: s.carriedSession, notes: s.ex?.notes, trace: (s.trace || []).slice(0, 60) })) }, null, 1) + '\n');
 }
 await cs6Messages();
