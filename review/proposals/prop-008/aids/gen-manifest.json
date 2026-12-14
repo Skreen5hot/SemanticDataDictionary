@@ -2749,7 +2749,22 @@
     {
       "label": "G4 F5 and V-S9 (seeds from 21061212): merge, reject, accept again",
       "stated": null,
+      "computed": "{\"sequences\":152,\"merged\":152,\"act3Written\":90,\"act3Refused\":62,\"act4Written\":90,\"act4Refused\":0,\"mergedIntoNull\":64}"
+    },
+    {
+      "label": "G4 F5 and V-S9, the even seeds only (the sequences run before 2026-12-14, now with drawn attributions)",
+      "stated": null,
       "computed": "{\"sequences\":77,\"merged\":77,\"act3Written\":48,\"act3Refused\":29,\"act4Written\":48,\"act4Refused\":0,\"mergedIntoNull\":34}"
+    },
+    {
+      "label": "V-S9 own attributions (seeds from 21061212, s % 5 !== 4; attributions from seed + 900)",
+      "stated": null,
+      "computed": "{\"sequences\":125,\"acts\":518,\"refused\":49,\"ownAttributions\":3897,\"timeFree\":469,\"fallbackAttributions\":0,\"acceptancesFromAct\":0,\"actsWithFallback\":0,\"rule1\":111,\"rule3ByAt\":13,\"rule3SameAt\":1,\"digest\":\"fd1c210005a7380fc5ca16e7faf7801d362cab9214bde7d327cb3789fd48e814\"}"
+    },
+    {
+      "label": "V-S9 default time (seeds from 21061212, s % 5 === 4; attributions from seed + 900)",
+      "stated": null,
+      "computed": "{\"sequences\":27,\"acts\":116,\"refused\":13,\"ownAttributions\":441,\"timeFree\":0,\"fallbackAttributions\":499,\"acceptancesFromAct\":732,\"actsWithFallback\":85,\"rule1\":16,\"rule3ByAt\":4,\"rule3SameAt\":7,\"digest\":\"c7edfaf0c19854991f77d6f7aa188bcf5610e70cb27ac7b204b6d323f83a87b7\"}"
     }
   ]
 }

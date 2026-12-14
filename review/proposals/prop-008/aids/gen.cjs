@@ -3177,6 +3177,11 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     const f2 = { acts: 0, refused: 0, written: 0 };
     const f1 = { acts: 0, refused: {}, written: 0, knownNamedAgain: 0 };
     const f5 = { sequences: 0, merged: 0, act3Written: 0, act3Refused: 0, act4Written: 0, act4Refused: 0, mergedIntoNull: 0 };
+    const f5even = Object.assign({}, f5); // the even seeds, the sequences this block ran before 2026-12-14
+    // (2026-12-14) V-S9 reproducible from the seed alone: the two sets, reported apart, each with a digest of its commands and outputs
+    const VS9_OTHER = '2030-01-01T00:00:00Z'; // another time of the act, for the own-attribution set
+    const vs9set = () => ({ sequences: 0, acts: 0, refused: 0, ownAttributions: 0, timeFree: 0, fallbackAttributions: 0, acceptancesFromAct: 0, actsWithFallback: 0, rule1: 0, rule3ByAt: 0, rule3SameAt: 0, digest: c.createHash('sha256') });
+    const vs9 = { own: vs9set(), dflt: vs9set() };
     const ctx8 = [
       { name: 'minimal', p: pr1, sk, skS, inv, invS, b: fxB },
       { name: 'full', p: fpr, sk: fsk, skS: fskS, inv: finv, invS: finvS, b: fB },
@@ -3224,21 +3229,53 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
           let out = null, err = null; try { out = run(d); } catch (e) { if (!(e instanceof Refusal)) throw e; err = e; }
           if (o.expected) { assert(err && err.code === o.expected.code && err.key === o.expected.key && err.detail === o.expected.message, `G4 F2 ${c.name} seed ${seed}: the range side of a relation whose owner is rejected`, { want: o.expected, got: err && [err.code, err.key, err.detail] }); f2.refused++; }
           else { assert(out !== null, `G4 F2 ${c.name} seed ${seed}: refused`, err && [err.code, err.key, err.detail]); f2.written++; } }
-        // (5) F5 and V-S9: act 1 every slot accepted; act 2 a merge of two carried things; act 3 rejections; act 4 all again
-        if (s % 2) continue;
-        let s1; try { s1 = run(PR.g4Decisions(r, prompt, g.reply, sha, 'valid')); } catch (e) { if (!(e instanceof Refusal)) throw e; continue; }
-        const p1 = JSON.parse(s1); if (p1.things.length < 2) continue; f5.sequences++;
-        const runP = (d, prev) => accept(c.sk, c.skS, c.inv, c.invS, c.b, d, sup, prev);
+        // (5) F5 and V-S9: act 1 every slot accepted; act 2 a merge of two carried things; act 3 rejections; act 4 all again.
+        // (2026-12-14, V-S9 and H-S1 as revised on the registrar's review of c9204a6, §5; spec at 4cff6c7) Reproducible from
+        // the seed alone: every seed now runs a sequence (before, the even seeds only: 77 sequences, under V-S9's n >= 100).
+        // The acts' structure is drawn from r as before; their attributions and the act's times from r9 = rngOf(seed + 900),
+        // so no draw depends on a value a command wrote. A sequence with s % 5 === 4 is in the set "V-S9 default time"
+        // (some entries, merges and splits without their own by and at, taking the act's); in every other sequence every
+        // entry decided accept, every merge and every split carries its own (R-S43), and each act is run again at another
+        // time of the act to show that no byte depends on it. Every act is judged against props.cjs expectedAttributed
+        // over the same act without attributions. The model has no clock: a command's time is the parameter actAt, its run
+        // window [actAt, actAt].
+        const dflt = s % 5 === 4, even = s % 2 === 0, V = dflt ? vs9.dflt : vs9.own;
+        const r9 = PR.rngOf(seed + 900), TA = PR.vs9Times(r9, 4);
+        const cmd = (i, d0, prev) => {
+          const d = PR.vs9Attribute(r9, d0, dflt); const go = (dd, t) => accept(c.sk, c.skS, c.inv, c.invS, c.b, dd, sup, prev, undefined, t);
+          const lab = `V-S9 (${dflt ? 'default time' : 'own attributions'}) ${c.name} seed ${seed} act ${i + 1}`;
+          V.acts++; V.digest.update(JSON.stringify([c.name, seed, i, d, TA[i]]) + '\n');
+          const base = sameOutcome(() => go(PR.withoutAttributions(d), TA[i]));
+          let out; try { out = go(d, TA[i]); } catch (e) { if (!(e instanceof Refusal)) throw e;
+            assert(base === 'refused ' + JSON.stringify([e.code, e.key, e.detail]), lab + ': attributions change a refusal', [base.slice(0, 200), e.code, e.key]);
+            V.refused++; V.digest.update(base + '\n'); throw e; }
+          V.digest.update(out);
+          const want = PR.expectedAttributed(JSON.parse(base), d, { by: d.by, at: TA[i] });
+          assert(JSON.stringify(JSON.parse(out)) === JSON.stringify(want), lab + ': R-S43\'s latest attribution', { got: JSON.parse(out).things.map((t) => [t.key, t.acceptance]), want: want.things.map((t) => [t.key, t.acceptance]) });
+          const o = JSON.parse(out); const own = PR.vs9Own(d); V.ownAttributions += own.length;
+          const accepted = d.decisions.filter((e) => e.decision === 'accept'); const fallback = accepted.filter((e) => !('by' in e)).length + (d.merges || []).filter((m) => Array.isArray(m)).length + (d.splits || []).filter((x) => !('by' in x)).length;
+          if (!dflt) { assert(!fallback && go(d, VS9_OTHER) === out, lab + ': a byte depends on the time of the act'); V.timeFree++; }
+          else { // each acceptance.at taken from the act: the fixed form, within the command's run window, one at for all
+            const owned = new Set(accepted.filter((e) => 'by' in e).map((e) => e.key));
+            const fromAct = [...o.mappings.filter((m) => accepted.some((e) => e.key === m.key) && !owned.has(m.key)).map((m) => m.acceptance), ...o.things.map((t) => t.acceptance).filter((a) => !own.some((x) => x.by === a.by && x.at === a.at) && a.at === TA[i])];
+            assert(fromAct.every((a) => a.by === d.by && PR.isTime(a.at) && TA[i] <= a.at && a.at <= TA[i]) && new Set(fromAct.map((a) => a.at)).size <= 1, lab + ': an acceptance taken from the act', fromAct);
+            V.fallbackAttributions += fallback; V.acceptancesFromAct += fromAct.length; if (fallback) V.actsWithFallback++; }
+          return out;
+        };
+        let s1; try { s1 = cmd(0, PR.g4Decisions(r, prompt, g.reply, sha, 'valid')); } catch (e) { if (!(e instanceof Refusal)) throw e; continue; }
+        const p1 = JSON.parse(s1); if (p1.things.length < 2) continue; f5.sequences++; V.sequences++; if (even) f5even.sequences++;
         const isRef1 = (k) => p1.mappings.some((m) => m.kind === 'type' && m.key === k);
         const pairs = []; for (const a of p1.things) for (const b of p1.things) if (a.key < b.key && !(isRef1(a.key) && isRef1(b.key))) pairs.push([a.key, b.key]);
         if (!pairs.length) continue;
         const pr0 = pairs[Math.floor(r() * pairs.length)]; const [ka, kb] = r() < 0.5 ? pr0 : [pr0[1], pr0[0]];
         // the survivor takes this act's acceptance, so one classed as information content needs an entry (R-S38)
         const conf2 = [ka, kb].filter((k) => isIce(byCurie[p1.things.find((t) => t.key === k).class])).map((k) => ({ thing: { key: k }, by: 'Aaron Damiano', at: AT }));
-        const s2 = runP(Object.assign({ by: 'Aaron Damiano', decisions: [], nullEquivalents: {}, merges: [[{ key: ka }, { key: kb }]] }, conf2.length ? { confirmations: conf2 } : {}), s1); const p2 = JSON.parse(s2);
+        const s2 = cmd(1, Object.assign({ by: 'Aaron Damiano', decisions: [], nullEquivalents: {}, merges: [[{ key: ka }, { key: kb }]] }, conf2.length ? { confirmations: conf2 } : {}), s1); const p2 = JSON.parse(s2);
+        // R-S39 rule (3) is judged on the previous SDD as written (p1's acceptance.at), never on values drawn here
         const sv = PR.survivorOfKeys(p1, ka, kb), lo = sv === ka ? kb : ka;
+        if (isRef1(ka) === isRef1(kb)) { const ta = p1.things.find((t) => t.key === ka).acceptance.at, tb = p1.things.find((t) => t.key === kb).acceptance.at; V[ta === tb ? 'rule3SameAt' : 'rule3ByAt']++; } else V.rule1++;
         assert(p2.things.some((t) => t.key === sv) && p2.retiredThings.some((t) => t.key === lo && t.mergedInto === sv) && !p2.things.some((t) => t.key === lo), `G4 F5 ${c.name} seed ${seed}: act 2's survivor`, { ka, kb, sv, things: p2.things.map((t) => t.key), rt: p2.retiredThings.map((t) => [t.key, t.mergedInto]) });
-        inv8(s2, `G4 F5 ${c.name} seed ${seed} act 2`); f5.merged++;
+        inv8(s2, `G4 F5 ${c.name} seed ${seed} act 2`); f5.merged++; if (even) f5even.merged++;
         // act 3: the survivor's type, or an attribute about it, rejected among others drawn
         const keys = prompt.slots.map((x) => x.key);
         const aboutSv = p2.mappings.filter((m) => m.about === sv || (m.kind === 'type' && m.key === sv)).map((m) => m.key);
@@ -3251,14 +3288,14 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
         const qd1 = keys.filter((k) => d3.decisions.some((x) => x.key === k && x.decision === 'accept')).filter((k) => {
           const am = g.reply.mappings.find((m) => m.key === k); if (!am || !('about' in am)) return false;
           return g.reply.mappings.some((tm) => 'referent' in tm && tm.referent === am.about && rej.has(tm.key)); }).sort(strCmp);
-        let s3; try { s3 = runP(d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e;
+        let s3; try { s3 = cmd(2, d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e;
           assert(qd1.length && e.code === 'E-ACC-ABOUT' && e.key === qd1[0], `G4 F5 ${c.name} seed ${seed} act 3: refused ${e.code} ${e.key}; Q-D1 expects ${qd1[0] || 'no refusal'}`, e.detail);
-          f5.act3Refused++; continue; }
+          f5.act3Refused++; if (even) f5even.act3Refused++; continue; }
         assert(!qd1.length, `G4 F5 ${c.name} seed ${seed} act 3: written although ${qd1[0]} is about a rejected type's referent`);
-        inv8(s3, `G4 F5 ${c.name} seed ${seed} act 3`); f5.act3Written++;
-        const p3 = JSON.parse(s3); if (p3.retiredThings.some((t) => t.key === sv && t.mergedInto === null)) f5.mergedIntoNull++;
-        let s4; try { s4 = runP(Object.assign({}, d3, { decisions: keys.map((k) => ({ key: k, decision: 'accept' })) }), s3); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act4Refused++; continue; }
-        inv8(s4, `G4 F5 ${c.name} seed ${seed} act 4`); f5.act4Written++;
+        inv8(s3, `G4 F5 ${c.name} seed ${seed} act 3`); f5.act3Written++; if (even) f5even.act3Written++;
+        const p3 = JSON.parse(s3); if (p3.retiredThings.some((t) => t.key === sv && t.mergedInto === null)) { f5.mergedIntoNull++; if (even) f5even.mergedIntoNull++; }
+        let s4; try { s4 = cmd(3, Object.assign({}, d3, { decisions: keys.map((k) => ({ key: k, decision: 'accept' })) }), s3); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act4Refused++; if (even) f5even.act4Refused++; continue; }
+        inv8(s4, `G4 F5 ${c.name} seed ${seed} act 4`); f5.act4Written++; if (even) f5even.act4Written++;
       }
     }
     // (4) F1 on the prompts that list known things, accepted over the SDD those prompts list
@@ -3291,6 +3328,11 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     figure('G4 F2 (seeds from ' + (SEED + 800000) + '): the range side with the owner rejected', null, JSON.stringify(f2));
     figure('G4 F1 (seeds from ' + (SEED + 850000) + '): known things named again', null, JSON.stringify(f1));
     figure('G4 F5 and V-S9 (seeds from ' + (SEED + 800000) + '): merge, reject, accept again', null, JSON.stringify(f5));
+    figure('G4 F5 and V-S9, the even seeds only (the sequences run before 2026-12-14, now with drawn attributions)', null, JSON.stringify(f5even));
+    { const out = (x) => JSON.stringify(Object.assign({}, x, { digest: x.digest.digest('hex') }));
+      assert(vs9.dflt.sequences >= 10 && vs9.dflt.sequences * 10 >= f5.sequences && vs9.own.fallbackAttributions === 0 && vs9.dflt.actsWithFallback > 0, 'V-S9: the set "V-S9 default time" holds at least one sequence in ten, and at least 10', [vs9.dflt.sequences, f5.sequences]);
+      figure('V-S9 own attributions (seeds from ' + (SEED + 800000) + ', s % 5 !== 4; attributions from seed + 900)', null, out(vs9.own));
+      figure('V-S9 default time (seeds from ' + (SEED + 800000) + ', s % 5 === 4; attributions from seed + 900)', null, out(vs9.dflt)); }
   }
 }
 
