@@ -729,3 +729,391 @@ V-O1 counts it as a failure".
   them. Every key-order failure in both runs was checked and is J-M6-3. The exact set is not reproducible run to run.
 - **The run of record predates fixes 5 and 6.** Those fixes were checked on the four sessions they can change, not by a
   third full run.
+
+---
+
+# Task E: judging the fixed build (prop-008 `ea847f4`, page `96c1b02e`)
+
+Written by the independent judge (Claude, an agent) at the direction of Aaron Damiano, registrar, relayed by the
+orchestrator. Worktree `p8-m6judge2`, from prop-008 at `ea847f4`. `node tools/build-site.mjs` gives `dist/index.html`,
+2,440,904 bytes, sha256 `96c1b02e183cb8ccf07fa8c1d4ff40a118c67e15e1e3bf11459f8cf210c270b9`, as the orchestrator gave
+it. The rules are unchanged: `src/`, `site/` and `aids/` were not read; the page and `src/cli/sdd.mjs` were used as
+black boxes; Docker was not started; nothing was pushed or merged. `m6/builder-fix.md` was read as claims to test.
+
+## E0. Summary
+
+**Verdict: the five fixes hold. The release still fails H-S1 and V-O1, but on nothing the builder was asked to fix.**
+
+- No fixed defect fails in any run. J-M6-1 to J-M6-5 each pass their witnesses, their scenes, and the Task D cases kept
+  as regressions.
+- Every remaining failure is one of two things:
+  - open for the registrar: Q-D1 (6 H-S1 cases) and Q-D3 (V-O session 68), as in Task D;
+  - one new page defect, J-M6-6 (V-O session 110). It is not a regression: the page of Task D, `8551a9e7`, does the
+    same on the same steps.
+- No harness defect is left. One was found in the run of record (session 105) and fixed, and the session passes when
+  rerun by seed.
+
+**Counts per suite, on `96c1b02e` and prop-008 `ea847f4`**
+
+| Suite | Result | Failures |
+|---|---|---|
+| Runner (`tools/run-witnesses.mjs`) | 577 pass, 0 fail, 0 pending | none |
+| H-O1 | 76/76 | none |
+| H-O3 | 17/17 | none |
+| H-S1 on the host, guard on | exit 1: runner 577/0/0, guard controls 2/2 and 1/1, guard log empty | 6 cases, all Q-D1 |
+| V-S1 (CLI half, in H-S1) | 441/441 | |
+| V-S1 browser half (alone, after the other runs) | 441/441, exit 0 | none |
+| V-S2, V-S3, V-S4 | 400/400, 200/200, 400/400 | |
+| V-S5 | 343/347 | /17, /18, /97, g3/53: Q-D1 |
+| V-S6, V-S7, V-S8 | 720/720, 200/200, 200/200 | |
+| V-S9 (with the 14 Task D regressions) | 145/147 | regd-64, regd-96: Q-D1 |
+| V-S10 | 18/18 | |
+| V-O1, seed `m4-v1.0-vo`, n = 300 | 297/300, 0 crashed | 68: Q-D3; 105: harness, fixed; 110: J-M6-6 |
+| V-O2, V-O3 | 300/300, 300/300 | |
+| drop-confirm control (n = 12) | V-O1 4/12: 27 failures of the order clause | the 8 sessions with a Confirm assessed act, as it should |
+
+**Remaining failures, grouped by cause**
+
+| Cause | Cases | Count |
+|---|---|---|
+| Open, Q-D1 (R-S39, F3) | V-S5/17, /18, /97, g3/53; V-S9 regd-64, regd-96 | 6 cases (12 clause failures) |
+| Open, Q-D3 (an attributed act with Your name empty) | V-O 68 | 1 session (4 clause failures) |
+| Open, Q-D2 or R-S18's tie | none fails on them | 0 |
+| New page defect J-M6-6 (CV-O2) | V-O 110 | 1 session (2 clause failures) |
+| Fixed-defect regression | none | 0 |
+| Harness defect still open | none (105 fixed, passes by seed) | 0 |
+
+## E1. Runner (`tools/run-witnesses.mjs`; commit `f579bdd`)
+
+**577 pass, 0 fail, 0 pending** (`m6/judge/e-runner/run-witnesses.txt`; it was 560).
+
+- `witness-check`: ok, 243 files, 4,843 digests, 28 prompts.
+- `registry-check`: ok, 539 rows, 537 governed files.
+
+Seventeen checks were added, each from the witness text at `ea847f4`. A refusal is judged by its exit, its one-line
+`{code, key}` and nothing written. A file is judged by its bytes, and every fact the text states is asserted.
+
+| Witness | What the runner checks |
+|---|---|
+| W-CS6-Δ94 | The server report covers exactly `ct:ot:Blade Server`, `ct:ot:Hard Drive` and `ot:Server`, and is bound to `full/sdd.jsonld` as A and B are. (a) and (b) give `at:Person/Manager` in both orders. The control (Δ83 (f)) gives `ot:Person`. |
+| W-CS6-Δ95 | The Cost Center report covers exactly Cost Center. (a) and (b) give Name. The control, Δ25's decisions, gives `minimal/sdd-merged.jsonld`. |
+| W-CS6-Δ96 | E-ACC-RELATION on Cost Center, with `relations`' members in either order. The control, Δ26, gives Name. |
+| W-CS6-Δ97 | `proposal-org-cc-new.txt` is rebuilt byte for byte from the two changes the text states. The sha256 prefixes `e89d69dd`, `4047eb3d`, `c08d962c` and `a7bbee95` are checked. C-S4 gives the report's bytes. The confirmation and the merge (b) by `{key}` are E-ACC-THING-ACT with that key. Control 1 gives `minimal/sdd-org-cc-new.jsonld`, with every fact the text lists. Control 2 (`{report, id}` of t1) gives the same SDD. |
+
+## E2. Scenes (`harness/h-o1.mjs`, `harness/h-o3.mjs`; commit `f579bdd`)
+
+H-O1 **76/76** (it was 72) and H-O3 **17/17** (it was 16), on `96c1b02e` (`m6/judge/e-scenes/`).
+
+New scenes:
+
+- W-PRO1-Δ24 (a) and (b);
+- W-PRO1-Δ25;
+- W-PRO1-Δ26, with its control session that has no second check;
+- W-PRJ-Δ15.
+
+**How the field is driven.** Each null-equivalents entry is made as the scenes say: "enter ` N/A , -, ` and leave the
+field (Tab)". The harness focuses the field, replaces its text key by key, and presses Tab. The act's window runs from
+the first keystroke to leaving the field ("a time within the window from the entry's first keystroke to leaving the
+field").
+
+**Controls.** The new scenes were run on Task D's page `8551a9e7`, built from `a657d9a`
+(`e-scenes/*-on-8551a9e7.*`). Each fails there as its finding says:
+
+- Δ24 (a) and (b): act 4 has no name (J-M6-1).
+- Δ25: one null-equivalents act, not two (J-M6-2).
+- Δ26: after A is checked again, `ot:Organization` is back in A's section (J-M6-4).
+- W-PRJ-Δ15: the work file holds one act, `["setNullEquivalents", key, "TBD, N/A"]`, with no time (J-M6-1, J-M6-2).
+
+## E3. Regressions
+
+- **V-S9** (`harness/props/v-s9.mjs`): `d-h-s1-host/V-S9/5`, /6, /7, /11, /12, /49, /57, /63, /64, /81, /85, /93 and /96
+  (J-M6-3), and /97 (J-M6-5).
+  - They run in every V-S9 run, under their own seeds and with Task D's generator, as `regd-N`.
+  - `--cases regd-5,…` runs them alone.
+- **V-O** (`harness/props/v-o10.mjs`): the 125 J-M6-1 sessions, 209 (J-M6-2) and the 25 J-M6-4 sessions of Task D.
+  - They are sessions of seed `m4-v1.0-vo`, so every n = 300 run with that seed runs them.
+  - `--regressions` runs them alone, and the output names each set with its failing sessions.
+
+**Run alone on `96c1b02e`** (`e-regressions/`, kept with `--keep`):
+
+- V-S9 regressions: 15/17 pass. The two that fail, /64 and /96, fail only Q-D1's clause (open).
+- `e-regressions/replay-reach.txt` replays each case on the CLI. 14 acts in 11 cases reach J-M6-3: two or more
+  uncovered entries, the first in `decisions` order not the first in key order. The CLI names the first in key order in
+  every one.
+- /49, /85 and /96 no longer reach it. Their draws move, because the CLI's outputs carry the act's time.
+- /97 reaches J-M6-5: op 12's confirmation `{key: th:at:object-type-attribute~1vendor-2~1serial-number-13}` is refused
+  E-ACC-THING-ACT with that key, as the model says.
+
+**Harness changes in V-O for the fixed page.** Each cites the text it follows; no clause was loosened.
+
+1. **The null-equivalents entry** is typed and left with Tab (W-PRO1-Δ24, Δ25, W-PRJ-Δ15). Before, it was `fill` and
+   then `blur`, which also commits one entry.
+2. **An entry that leaves the text as it was** (the same text typed again) commits no change. The scenes speak of
+   entries made, and the spec does not say whether such an entry is an act. So either is taken, and an act only when it
+   is that act in every respect, as for choosing the relation already chosen. Counted as `nullEqUnchanged`.
+3. **The same reply checked again no longer makes it the harness's latest reply.** CV-O2: "changes nothing". W-PRO1-Δ26:
+   "the replies keep the order in which they were first checked", and an undecided item stays with "the latest validated
+   reply that covers it".
+   - Before, the harness moved its model to the reply checked again, as the page at `8551a9e7` did. J-M6-4's own clause
+     caught the page.
+   - On `96c1b02e`, session 4 showed the old expectation was wrong: Reject thing on the later reply's t2. It is a harness
+     defect, fixed before the run of record.
+4. **Reject thing's group no longer takes the next action's act** (found in the run of record, session 105; E5.2).
+   CV-O2: Reject thing's "acts are those per-item acts, recorded in the key order of their items". An item that
+   Reject thing left as it was, and that the next action (an Accept or Reject) decides, is not in the group's reach.
+   The next action's act is still required by "one act per act-performing action". The fix was made after the run of
+   record started, so the run used the harness without it. 105 was rerun by seed with it.
+5. **A different-reply failure now prints every block shown**, with its report, id, items and confirmation. This is
+   for diagnosis only: no assertion changed.
+
+## E4. Runs on `96c1b02e`
+
+### E4.1 V-O1 to V-O3, seed `m4-v1.0-vo`, n = 300 (`m6/judge/e-v-o-96c1b02e/`)
+
+`node harness/props/v-o10.mjs --n 300 --seed m4-v1.0-vo --jobs 4`, with the harness of `f579bdd`. The result is
+**V-O1 297/300, V-O2 300/300, V-O3 300/300, 0 crashed**, in 3,920 s, with 3,125 CLI calls. `tools/props-verdict.mjs
+--expect V-O1,V-O2,V-O3 --require-full`: violated, 3 cases, 0 incomplete (`props-verdict.txt`).
+
+The run covered 4,000 mappings, 1,118 exports and 193 work files. It made 200 null-equivalents entries. 302
+same-reply checks were made, 43 of them validated against a prompt that a later Build prompt had
+replaced (Q-D2's case, which no clause judges).
+
+**The fixed defects' clauses**, all on the run of record:
+
+| Clause | Pass | Fail |
+|---|---|---|
+| each act with the name in Your name (J-M6-1) | 3,952 | 0 |
+| each act with the time of the click (J-M6-1) | 3,952 | 0 |
+| one act per act-performing action, in order (J-M6-2) | 2,622 | 0 |
+| checking the same reply again changes nothing (J-M6-4) | 302 | 0 |
+| checking the same reply again keeps every decision and act made on it and records none (J-M6-4) | 302 | 0 |
+
+**The Task D sessions kept as regressions** (the JSON's `regressions`):
+
+- J-M6-1: 125 sessions run. Only 110 fails, and not on a name or time clause (J-M6-6, E5).
+- J-M6-2: session 209 passes.
+- J-M6-4: 25 sessions run. Only 110 fails, and not on a same-reply clause.
+
+**The drop-confirm control** (`--control-drop-act confirm`, n = 12, `drop-confirm-n12.*`). V-O1 is 4/12, with 79
+pass and 27 fail on "one act per act-performing action, in order". The 8 failing sessions are exactly those with a
+Confirm assessed act, and the 4 that pass have none. The harness still sees a dropped act.
+
+**Rerun by seed** with the final harness (`rerun-by-seed/v-o10-68-105-110.*`; `--sessions 68,105,110`): 105 passes;
+68 and 110 fail as in the run of record.
+
+### E4.2 H-S1 on the host (`m6/judge/e-h-s1-host/`)
+
+`sh harness/h-s1.sh` at full scale, seed `e-h-s1-host`, guard on, no Docker, prop-008 `ea847f4`. The result is
+**exit 1 (fail)**, 0 incomplete:
+
+- the guard controls pass, 2/2 and 1/1;
+- the runner is 577/0/0;
+- the guard log is empty: no network attempt.
+
+| Suite | n | pass | violated |
+|---|---|---|---|
+| V-S1 (CLI half) | 441 | 441 | 0 |
+| V-S2 | 400 | 400 | 0 |
+| V-S3 | 200 | 200 | 0 |
+| V-S4 | 400 | 400 | 0 |
+| V-S5 | 347 | 343 | 4 |
+| V-S6 | 720 | 720 | 0 |
+| V-S7 | 200 | 200 | 0 |
+| V-S8 | 200 | 200 | 0 |
+| V-S9 | 147 | 145 | 2 |
+| V-S10 | 18 | 18 | 0 |
+
+V-S9's 147 are Task D's 133 and the 14 regressions of E3. **No case fails on key order (J-M6-3) or on a thing reference
+(J-M6-5)**; in Task D, 12 cases did.
+
+### E4.3 V-S1's browser half (`m6/judge/e-vs1-browser/`)
+
+Command: `node harness/props/v-s.mjs --only V-S1 --seed e-vs1-browser --jobs 4`. It ran on the page `96c1b02e`,
+after the V-O runs and H-S1, with nothing else running.
+
+The result is **V-S1 441/441, exit 0**, in 1,744 s. The CLI half runs every case. Of those, 10 finish early and 431 go
+on to browser parity. Every browser clause passes:
+
+- batch count: 429;
+- prompt bytes (Copy prompt): 619;
+- saved SDD bytes, with `acceptance.at` masked: 246;
+- the browser SDD is canonical: 246;
+- repair prompt bytes: 246;
+- no request after load: 431;
+- the FL-NSC-FINDING rows and the readiness text are the CLI inventory's: 222 each;
+- the NSC plan lists: 194;
+- the refused contract: 2;
+- C-S3 and C-S6 after C-S7: 49, 49, 43 and 7.
+
+The guard log is empty for every CLI call.
+
+## E5. Every failure, by case
+
+### E5.1 H-S1's 6 V-S cases: open, Q-D1
+
+Each case was replayed on the CLI (black box) from its kept inputs, with the judge's model on the same inputs
+(`m6/judge/e-classify/replay-accepts.mjs`, outputs in `m6/judge/e-h-s1-classify/`). The detector prints Q-D1's shape:
+the CLI exits 0, the model refuses E-ACC-UNCONFIRMED, and a confirmation `{report, id}` names the referent of a type
+rejected in the act while an attribute accepted in the act is about it.
+
+| Case | Clauses | Class | The act |
+|---|---|---|---|
+| V-S5/17 | C-S6 refuses exactly when the model does; a refused accept writes nothing | **open, Q-D1** | op 0: `13012d0a\|t8`, type `ot:object-type~1cafe-4-4` rejected, `…cafe-4~1start-25` accepted about it (and `t14` likewise) |
+| V-S5/18 | the same | **open, Q-D1** | op 1: `cac8a76c\|t8`, type `ot:object-type~1rack-26-26` rejected, `…rack-26~1label-153` accepted about it |
+| V-S5/97 | the same | **open, Q-D1** | op 2: `57cc18d0\|t4`, type `ot:Data "Center" 11` rejected, `at:Data "Center" 11/Status 4` accepted about it |
+| V-S5/g3/53 | the same | **open, Q-D1** | op 1: `fd36e01d\|t5`, type `ent:e2` rejected, an `att:e2/…` attribute accepted about it |
+| V-S9/regd-64 | the same (V-S9's wording) | **open, Q-D1** | op 4: `75083012\|t17`, type `ot:object-type~1ticket-9-9` rejected, `…ticket-9~1ip-address-2-25` accepted about it. Its J-M6-3 act (op 7, four uncovered entries) now names the first in key order |
+| V-S9/regd-96 | the same | **open, Q-D1** | op 5: `d4ae6c4e\|t2`, type `ot:object-type~1cost-center-25-25` rejected, `…cost-center-25~1serial-number-172` accepted about it |
+
+In every case the model's refused key is the key of that thing, and the CLI writes the SDD with the confirmation
+applied. Nothing else fails. The model's ties are empty in all six (`ambiguous []`), so none depends on R-S18's tie.
+
+### E5.2 V-O: 68, 105, 110
+
+| Session | Clauses | Class |
+|---|---|---|
+| 68 | every SDD saved records exactly the decisions held (CV-O3 v1.0), 4 failures | **open, Q-D3**, as in Task D. The split at trace step 2 is made with Your name empty. The saves at steps 12 and 26 attribute the thing to the name at the save (Bob, then `Name "quoted" \ back`). |
+| 105 | Reject thing as CV-O2's per-item acts, in key order | **harness defect, fixed and rerun by seed** (below) |
+| 110 | a different reply inherits nothing from an earlier one (CV-O2); confirmations change only on Confirm assessed | **new page defect J-M6-6** (below) |
+
+**105, the harness.** Here is what happened in the recording (`diag/rec/session-105-acts.json`):
+
+- Alice rejected `at:Rack 🖥 0/Start` at 00:46:25.
+- At 00:46:30.7, Alice pressed Reject thing on `t2`. Its acts are the three rejects of `Active`, `a~1b~0c` and
+  `object-type-attribute~1rack-0~1name-0`, in key order.
+- At 00:46:31.6, she rejected `Start` again, on another reply. That act is stamped 00:46:31Z.
+
+The harness counts in Reject thing's reach any item already "Rejected by" the same name. It took `Start`'s act, made
+in the same second, as a fourth act of the group, and then found the group out of key order. Item 4 of the harness
+changes fixes this: an item the act did not change, which the next action decides, is not in the group's reach. The
+next action's own act is still required, so a missing or extra act still fails "one act per act-performing action".
+The page `8551a9e7` fails the same way on the same seed (`diag/s105-110-on-8551a9e7.*`). With the final harness,
+105 passes when rerun by seed.
+
+**110, J-M6-6.** It was reproduced by replaying the session's recorded interactions on the page
+(`diag/repro-110/replay.mjs` on `diag/rec/session-110.json`; `replay-96c1b02e.txt`). These are the steps:
+
+1. The previous SDD has the known thing `th:at:Network 0/Email`. Its block holds
+   `at:object-type-attribute~1network-0~1owner-2`.
+   It gets Confirm assessed by `Name "quoted" \ back`.
+2. Reply `6cbf33d9`'s `t1` is merged with `th:at:Network 0/Email`. The known block goes, and `6cbf33d9`'s `t1` now
+   shows the confirmation. This agrees with "The block of the thing merged away is removed, its items shown under the
+   survivor's block".
+3. A different reply is checked (`280cb684` in the replay). It maps `owner-2` with `"about": "th:at:Network 0/Email"`,
+   and its own `t1` is `ot:Network 0` and `at:Network 0/Email`.
+4. The new reply's section then shows **two blocks, each headed `t1` and marked as that reply's `t1`**:
+   - one with `ot:Network 0` and `at:Network 0/Email`, unconfirmed;
+   - one with `owner-2`, carrying the step-1 confirmation
+     `Evidence and rationale assessed by Name "quoted" \ back. …`.
+
+The text:
+
+- CV-O2: "Thing ids repeat across replies (`t1`); a thing's block is told apart by its section and its report." Here
+  two blocks in one section, with one report, both say `t1`.
+- CV-O2: "Any other CheckReport is a **different reply** and inherits nothing from an earlier one, whatever ids … they
+  share: an act on an earlier reply's thing stays on that thing and names that reply's report." The confirmation was
+  made on the known thing, which is merged into `6cbf33d9`'s `t1`. The page shows it on a block that it presents as
+  the new reply's `t1`.
+
+What the text gives for `owner-2` is clear: it is shown with the new reply, "inside the block of the thing it is about
+in that reply", and that thing is merged away into the survivor. What the text does not give is how that survivor,
+a thing of an earlier reply, is headed in a later reply's section. The page heads it as the later reply's `t1`, and
+that cannot be right under either sentence above.
+
+- The same replay on `8551a9e7` shows the same two blocks (`replay-8551a9e7.txt`; that replay diverges harmlessly at
+  one dismissed Split dialog). So the defect predates the fixes and is not a regression.
+- No save or export was compared at this point. Whether the SDD's confirmation is right is not shown here (E7).
+
+### E5.3 Where the open questions stand
+
+- **Q-D1:** 6 cases (E5.1). In Task D there were 9 cases.
+- **Q-D3:** 1 session (68).
+- **Q-D2:** no failure, because no clause judges which prompt a paste is checked against. 43 same-reply checks were
+  validated against a replaced prompt.
+- **R-S18's tie:** no failure. The model reports no tie in any failing act.
+- **R-S39's key for E-ACC-THING-ACT** (the generator's note): the runner's W-CS6-Δ97 (b) check passes, so the CLI
+  gives the reference's own key (`CCK`), the more specific clause, as the witness says. V-S9/regd-97 gives the key
+  the model expects.
+### E5.4 The builder's readings tested (`m6/judge/e-readings/`, CLI as a black box)
+
+**Reading 5: a confirmation's `{report, id}` still names any thing of a supplied reply. Agrees with the spec text.**
+
+- R-S39 defines a thing reference as `{"report": H, "id": "tN"}` "for a thing of the reply checked by the supplied
+  CheckReport whose sha256 is H".
+- The 2026-12-13 narrowing is stated for "A `{report, id}` reference in a merge or split".
+- R-S38: "Any other confirmation naming a thing that is not written … has no effect".
+- On the CLI, a confirmation of t1, which no mapping accepted in the act names, exits 0 with the control's SDD. The same
+  t1 in a merge is E-ACC-THING-ACT, `key` null, as the narrowing says. An id that is not in the reply, and a report not
+  supplied, are E-ACC-THING-ACT, `key` null.
+
+**The nullEquivalents E-USAGE and R-S18's order. The spec text does not give this refusal, so it cannot agree or
+disagree. Its place is open.**
+
+- The CLI refuses E-USAGE (exit 2) with `nullEquivalents names {k}, which is not an attribute decided "accept" in these
+  decisions` for a type, or for an attribute decided reject.
+- With uncovered keys in the same act, it gives **E-ACC-UNCOVERED** instead. Every other malformed-decisions E-USAGE
+  comes first, before E-ACC-UNCOVERED: a malformed entry, and a `nullEquivalents` that is not an object.
+- Its detail names the first such key in member order: Name before `ot:Organization`, and the reverse when the members
+  are swapped.
+- R-S18: "malformed decisions … keep their earlier precedence over every refusal below". If this check is a malformed
+  decision, the CLI's order disagrees with R-S18, and its detail does not follow "the first failing key in key order".
+- No rule states the check (S-O3 and R-S39 list `nullEquivalents` only as a member). This is the builder's open point 2,
+  for the registrar.
+
+## E6. Findings for the registrar
+
+**The builder's fixes, tested as claims**
+
+| Defect | Claim | Evidence on `96c1b02e` | Result |
+|---|---|---|---|
+| J-M6-1 (page) | the null-equivalents act carries name and time | W-PRO1-Δ24 (a), (b), W-PRJ-Δ15; V-O1 name and time clauses 3,952/0; the 125 Task D sessions | **holds** |
+| J-M6-2 (page) | two entries in a row are two acts | W-PRO1-Δ25, W-PRJ-Δ15; V-O1 order clause 2,622/0; session 209 | **holds** |
+| J-M6-3 (service) | refusals name the first key in key order | W-CS6-Δ94, Δ95, Δ96; the V-S9 regressions (14 acts in 11 cases reach it, all in key order); no key-order failure in H-S1 | **holds** |
+| J-M6-4 (page) | checking an earlier reply again changes nothing | W-PRO1-Δ26 and its control; V-O1 same-reply clauses 302/0 each; the 25 Task D sessions | **holds** |
+| J-M6-5 (service) | a confirmation `{key}` names only a thing the act writes | W-CS6-Δ97; V-S9/regd-97 | **holds** |
+
+**Page defect, new**
+
+- **J-M6-6 (page; CV-O2, "a thing's block is told apart by its section and its report"; "a different reply inherits
+  nothing").**
+  - A known thing confirmed and then merged into an earlier reply's thing is shown, when a later reply maps an attribute
+    `about` it, as a second block of the later reply's section.
+  - That block is headed and marked as the later reply's `t1`, and it carries the confirmation.
+  - V-O session 110. It reproduces on `8551a9e7`, so it is not a regression of the fixes.
+  - The text does not say how an earlier reply's survivor is headed in a later reply's section. That may need a
+    sentence from the spec, as well as a fix.
+
+**Open, for the spec (unchanged from Task D)**
+
+- **Q-D1:** 6 H-S1 cases. Every one has Q-D1's shape and no other failure.
+- **Q-D3:** V-O session 68.
+- **Q-D2:** 43 replies were validated against a replaced prompt, and no clause fails on it.
+- **R-S18's tie:** nothing depends on it.
+- **The nullEquivalents E-USAGE's place** (the builder's open point 2; E5.4).
+
+**Readings**
+
+- The builder's reading 5 (`{report, id}` in a confirmation) agrees with the spec text.
+- The nullEquivalents E-USAGE ordering cannot be judged, because no rule states the check. If it is a malformed
+  decision, the CLI's order disagrees with R-S18.
+
+**Harness**
+
+- One defect was found in the run of record (session 105) and fixed (E3, item 4).
+- Session 4's defect was fixed before the run (E3, item 3).
+- The drop-confirm control still catches a dropped act.
+
+## E7. Not verified
+
+- **The run of record predates harness fix 4.** It was checked on 105 by seed, not by a second full run. The fix can
+  only remove an act from a Reject thing group when the next action decides an item the group left unchanged.
+- **J-M6-6's SDD.** No save was compared at the step where the two `t1` blocks show. Whether the saved confirmation
+  and merge are right there is not known. The case was not reduced to a minimal scene. The reproduction is the
+  session's 86 recorded interactions.
+- **Which cases reach J-M6-3** still moves between runs, because the CLI's outputs carry the act's time. Three of
+  Task D's cases (/49, /85, /96) no longer reach it. In the 11 that do, the CLI names the first key in key order.
+- **The kept H-S1 case directories** were classified in place, in the run's temporary work directory. They are not
+  committed, because they hold 21 MB. Every case is named by its seed, and H-S1 regenerates them.
+- **Project mode** in V-O: J-M6-2's export, as in D9.
+- **The builder's reading 1** (a null-equivalents act with Your name empty records `by` `""`) was not judged; it was
+  not asked. V-O1's name clause passed for every null-equivalents act.
