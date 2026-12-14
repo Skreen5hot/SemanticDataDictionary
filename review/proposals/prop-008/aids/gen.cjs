@@ -947,13 +947,18 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
   const confirmedVia = new Map(); // a merged-away key -> survivor, for R-S38
   for (const entry of decisions.merges || []) {
     const pair = pairOf(entry);
+    // R-S39's key (2026-12-14, the registrar's ruling, corrected the same day to its words, spec at 7e0e345): a reference is
+    // unresolved when it names no thing of the act and is not one of F3's references to a rejected type's referent.
+    // (1) A pair with an unresolved reference is keyed by that reference (its key, null for {report, id}), whatever the
+    // other names, F3's included, and whichever comes first; its message is not F3's. (2) Else a pair naming a rejected
+    // type's referent is F3's, keyed by the type's key. (3) Else the pair's earlier key (below). Neither (1) nor (2) is
+    // applied. Before the correction this generator put F3 first. When both references are unresolved, the text does not
+    // say which (m6/spec.md §9.6, point 1): this generator takes the first in the pair. No witness depends on it.
+    const unresolved = pair.filter((ref) => rejectedTypeOf(ref) === null && resolve(ref).fail !== undefined);
+    if (unresolved.length) { thingActFail.push(resolve(unresolved[0]).fail); continue; }
     if (f3(pair)) continue;
     const [a, b] = pair.map(resolve);
-    // R-S39's key (2026-12-14, the registrar's ruling): F3's clause first (f3 above), then a reference that names no thing
-    // is keyed by that reference (its key, null for {report, id}), whatever the other names and whichever comes first;
-    // the pair's earlier key only when both resolve (below). When both name no thing, the text does not say which
-    // (m6/spec.md §9.6, point 1): this generator takes the first in the pair. No witness depends on it.
-    if (a.fail !== undefined || b.fail !== undefined) { thingActFail.push(a.fail !== undefined ? a.fail : b.fail); continue; }
+    assert(a.fail === undefined && b.fail === undefined, 'R-S39: every reference of the pair resolves here', pair);
     const ka = follow(a.key), kb = follow(b.key);
     if (ka === kb) { thingActFail.push(minKey([a.key, b.key])); continue; }
     const A = T.get(ka), B = T.get(kb);
@@ -974,6 +979,8 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
   // ---- splits (R-S39), after merges, in array order ----
   const splitOf = new Map(); // new key -> original key
   for (const sp of decisions.splits || []) {
+    // a split names one thing: an unresolved reference keys it by that reference, else F3's by the type's key (R-S39); an
+    // F3 reference is by definition not unresolved, so the two orders agree
     if (f3([sp.thing])) continue;
     const t = resolve(sp.thing);
     if (t.fail !== undefined) { thingActFail.push(t.fail); continue; }
@@ -2881,6 +2888,17 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
     refusal('W-CS6-Δ103 (c)', 'E-ACC-THING-ACT', null, () => run({ merges: [[{ key: ORG }, R(rNew, 't9')]] }));
     refusal('W-CS6-Δ103 (d)', 'E-ACC-THING-ACT', 'ot:Organization', () => accept(fsk, fskS, finv, finvS, fB, DEC(ALLF, [], Object.assign({ merges: [[R(fThRep, 't1'), R(fThRep, 't2')]] }, C9)), onFT));
     refusal('W-CS6-Δ103 (e)', 'E-ACC-THING-ACT', 'ot:Organization', () => accept(fsk, fskS, finv, finvS, fB, DEC(ALLF, [], Object.assign({ merges: [[R(fThRep, 't2'), R(fThRep, 't1')]] }, C9)), onFT));
+    // (f)–(j) (added 2026-12-14 on the correction to the ruling's words, spec at 7e0e345): an unresolved reference keys
+    // the act although the other names a rejected type's referent, and the message is then not F3's
+    { const rel = { [CC]: 'bfo:BFO_0000178' };
+      const run98 = (pairRefs) => accept(sk, skS, inv, invS, fxB, DEC(ALL3, [ORG], { relations: rel, merges: [pairRefs] }), onThings);
+      assert(!extract(thP).things.some((t) => t.id === 't9') && extract(thP).mappings.find((m) => m.key === ORG).referent === 't1', 'W-CS6-Δ103 (f): no t9 in W-CS4-Δ21\'s reply; t1 is ot:Organization\'s referent');
+      const chk = (label, key, refs, isF3) => { const r = refusal(label, 'E-ACC-THING-ACT', key, () => run98(refs)); assert((r.detail === MSG_F3(ORG)) === isF3, label + (isF3 ? ': F3\'s message' : ': not F3\'s message'), r.detail); };
+      chk('W-CS6-Δ103 (f)', null, [R(thRep, 't9'), R(thRep, 't1')], false);
+      chk('W-CS6-Δ103 (g)', null, [R(thRep, 't1'), R(thRep, 't9')], false);
+      chk('W-CS6-Δ103 (h)', THCC, [{ key: THCC }, { key: ORG }], false);
+      chk('W-CS6-Δ103 (i)', THCC, [{ key: ORG }, { key: THCC }], false);
+      chk('W-CS6-Δ103 (j)', ORG, [R(thRep, 't2'), R(thRep, 't1')], true); }
     assert(run({}) === s97, 'W-CS6-Δ103: control (W-CS6-Δ97\'s Control 1) gives minimal/sdd-org-cc-new.jsonld'); }
   // ---- W-CS6-Δ104: a known thing merged into a reply's referent, and a later reply's attribute about it (J-M6-6) ----
   let s104;

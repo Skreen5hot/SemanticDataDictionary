@@ -2485,6 +2485,36 @@
       "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
     },
     {
+      "witness": "W-CS6-Δ103 (f)",
+      "code": "E-ACC-THING-ACT",
+      "key": null,
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (g)",
+      "code": "E-ACC-THING-ACT",
+      "key": null,
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (h)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (i)",
+      "code": "E-ACC-THING-ACT",
+      "key": "th:at:Organization/Cost Center",
+      "message": "A merge, split or confirmation names no thing of the act, or is not allowed."
+    },
+    {
+      "witness": "W-CS6-Δ103 (j)",
+      "code": "E-ACC-THING-ACT",
+      "key": "ot:Organization",
+      "message": "A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+    },
+    {
       "witness": "W-CS6-Δ104 (c)",
       "code": "E-ACC-UNCONFIRMED",
       "key": "th:at:Organization/Cost Center",
