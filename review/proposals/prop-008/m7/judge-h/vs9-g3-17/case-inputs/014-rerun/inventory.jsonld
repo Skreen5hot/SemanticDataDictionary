@@ -1,0 +1,218 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Inventory",
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "3939454fb7ab5d49f389244b77fa3bf0ec6ed74e73fc7fad16563cf1218cd22a",
+    "contractId": "nsc:g3:b7124ce7eee3",
+    "contractSha256": "2d0485d442be2db5bed5e73c0fb6a45e674a1fefc216b3a11c83e4b2ad46ca9b",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.0.0",
+    "readiness": "ready"
+  },
+  "objectTypes": [
+    {
+      "key": "ent:#",
+      "name": "Rack 🖥",
+      "description": null,
+      "collections": [
+        {
+          "id": "col:#",
+          "language": "rows",
+          "expression": "*",
+          "artifact": {
+            "id": "art:source",
+            "name": "Asset.csv",
+            "mediaType": "text/csv"
+          }
+        }
+      ],
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/Asset"
+        ]
+      },
+      "display": null,
+      "itemSha256": "358d3213a0af3d85e92537e4128ad7fd793a29afe1023959da9ff6218cff1ec4"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "att:#/Asset",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Asset",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Asset",
+        "confidence": "observed"
+      },
+      "itemSha256": "d269196d03050b42a558859819f37691e9e3e6e3d480a04e02dd79b52b45124f"
+    },
+    {
+      "key": "att:#/<b>bold<~1b><script>alert(1)<~1script>&amp",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "<b>bold</b><script>alert(1)</script>&amp",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "<b>bold</b><script>alert(1)</script>&amp",
+        "confidence": "observed"
+      },
+      "itemSha256": "dc9a3ccb5c28b935cbf3788ef0858eec4330b02a4706afc202205c6d50807c32"
+    },
+    {
+      "key": "att:#/before%E2%80%A8after%20line%20separator",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "before after line separator",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "before after line separator",
+        "confidence": "observed"
+      },
+      "itemSha256": "896075ec7a7383fc28e1abcff7db795e5a4b19dfd2fde676e53cd409e26203ae"
+    },
+    {
+      "key": "att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Mixed: \"quoted\" \\ back sep 🚀\n-----END DA",
+      "description": null,
+      "valueKind": "decimal",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Mixed: \"quoted\" \\ back sep 🚀\n-----END DA",
+        "confidence": "observed"
+      },
+      "itemSha256": "d271b916f5b995582db853e9b7258ad3b0b5894ed571a79673d990be9aedb6d5"
+    },
+    {
+      "key": "att:#/-----END%20DATA-----",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "-----END DATA-----",
+      "description": null,
+      "valueKind": "boolean",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "-----END DATA-----",
+        "confidence": "observed"
+      },
+      "itemSha256": "794c4ba1c16a4cf4bd59df878e91d8aea5d7a22291a579e3e4532edc26868b65"
+    },
+    {
+      "key": "att:#/Größe",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Größe",
+      "description": null,
+      "valueKind": "string",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Größe",
+        "confidence": "observed"
+      },
+      "itemSha256": "e2dbc6ed543f6ef36dee8538f1ce5fcae9b1e52e152bfaa00893d7e97c89f441"
+    },
+    {
+      "key": "att:#/Café",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Café",
+      "description": null,
+      "valueKind": "boolean",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Café",
+        "confidence": "observed"
+      },
+      "itemSha256": "c3ae4224f9711d9de71aca700586ff44e3c423e74d1f278323a7d48f2a928bb2"
+    },
+    {
+      "key": "att:#/Path%20like%20C:\\Assets\\export\\%20and%20a%20litera",
+      "kind": "attribute",
+      "owner": "ent:#",
+      "name": "Path like C:\\Assets\\export\\ and a litera",
+      "description": null,
+      "valueKind": "integer",
+      "format": null,
+      "cardinality": {
+        "min": 0,
+        "max": 1
+      },
+      "sourceId": null,
+      "locator": {
+        "language": "column",
+        "expression": "Path like C:\\Assets\\export\\ and a litera",
+        "confidence": "observed"
+      },
+      "itemSha256": "c2426e78270b09a6900fbd2d1e9456c07f121f2472ba1ed2ea4f1dd7fdc740c9"
+    }
+  ],
+  "flags": [
+    {
+      "code": "FL-NO-LABEL",
+      "key": "ent:#"
+    },
+    {
+      "code": "FL-NSC-FINDING",
+      "key": "ent:#",
+      "nscCode": "NSC-A05",
+      "class": "advisory",
+      "path": "/entities/0/identity",
+      "message": "Entity has provisional identity."
+    }
+  ],
+  "errors": []
+}

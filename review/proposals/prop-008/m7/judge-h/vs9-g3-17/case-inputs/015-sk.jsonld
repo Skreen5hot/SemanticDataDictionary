@@ -1,0 +1,74 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "nsc/1.0",
+    "contractId": "nsc:g3:b7124ce7eee3"
+  },
+  "inventorySha256": "20efa5dea051319fec78b5291d9e0b025704990a68c8afb7b14aef6c6957f3a5",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ent:#",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "att:#/Asset",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/<b>bold<~1b><script>alert(1)<~1script>&amp",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/before%E2%80%A8after%20line%20separator",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+      "kind": "attribute",
+      "valueKind": "decimal",
+      "datatype": "xsd:decimal",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/-----END%20DATA-----",
+      "kind": "attribute",
+      "valueKind": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/Größe",
+      "kind": "attribute",
+      "valueKind": "string",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/Café",
+      "kind": "attribute",
+      "valueKind": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    },
+    {
+      "key": "att:#/Path%20like%20C:\\Assets\\export\\%20and%20a%20litera",
+      "kind": "attribute",
+      "valueKind": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    }
+  ]
+}

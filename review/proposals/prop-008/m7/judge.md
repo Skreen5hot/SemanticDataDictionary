@@ -476,3 +476,99 @@ page `bc4dc306`.
 - **`g2Save`** was judged 16 times at n=300 and twice in the CI seeds, and always passed. It was not shown failing on
   `9d48efce`: there, every save holding such a merge was refused (G2 (a)–(c), CI 175), so there was no SDD to compare.
 - Full H-S1 was not run: the CLI is unchanged since Task F (`2e2152e` changed `site/` only), as the brief says.
+
+---
+
+# Task H: the GitHub Actions failures on `704f416` (page `bc4dc306`)
+
+The independent judge (Claude, an agent) wrote this at the direction of Aaron Damiano, registrar, relayed by the
+orchestrator. The worktree is `p8-m7judgeH`, from prop-008 `aadc40e`, whose `m7/ci-704f416/` holds the CI evidence.
+The page was built locally from that tree: 2,461,089 bytes, sha256 `bc4dc306…0145`, as in CI. The rules were as
+before: `src/`, `site/`, `aids/` and `m7/builder-fix.md` were not read; the page and `sdd.mjs` ran as black boxes; no
+Docker, `git stash`, `node_modules` change or push. The evidence is in `m7/judge-h/`.
+
+## Summary
+
+| Failure | Class | Account |
+|---|---|---|
+| H-S1, V-S9 `g3/17` (seed `h-s1-704f416…`): the model wants E-ACC-THING-ACT, the CLI gives E-USAGE | **Harness defect** (the judge's model), fixed | The decisions drawn hold a split whose `attributes` is `[]`. R-S39 gives `splits` as "an array of `{thing, attributes}`, `attributes` a non-empty array of attribute keys", so the decisions are malformed and E-USAGE comes first (R-S18's order). The CLI is right. The model did not check that shape. It now does, and the CI case's inputs give E-USAGE from both. The U+2028 in the thing key plays no part. |
+| V-O sessions 90 and 120 (seed `rc-vo-704f416…`): a split recorded wrongly; `Choose some but not all of the attributes about this thing.` | **Page defect**, J-M7-2 | **Split…** on a known thing's block in a later reply's section: the dialog lists two attributes, one is checked, **Split** is enabled, and pressing it splits nothing and shows that text. CV-O2 says the moved attributes are shown under a new block `Split from {id}`; RV-O1 has no such text. The bug report is `m7/j-m7-2/`. |
+
+No CLI defect, no text left open and no spec inconsistency was found in these cases.
+
+## H1. V-S9 `g3/17`
+
+**Reproduction.**
+- The case alone (`v-s.mjs --only V-S9 --cases g3-17`, the CI seed) passes, on Node 25 and on Node 24.
+- The whole V-S9 suite with the CI seed and `--jobs 4` reproduces it: 154/155, the same case, the same model
+  expectation and the same CLI refusal (`judge-h/vs9-full/v-s9.*`).
+- The two runs' decisions files are byte-identical up to act 022. The SDDs the CLI wrote differ only in `at` (the
+  act's own time). From act 026 the draws differ. So a V-S9 case is not reproduced by its seed alone: its draw
+  depends on the time its acts were run. Where in the draw that enters was not found, and this was not fixed. It is a
+  reproducibility defect of the harness, and it shows no fault in the CLI or in the model.
+
+**The act** (`judge-h/vs9-g3-17/case-inputs/`, copied from the reproducing run).
+- `026-decisions.json` holds two splits.
+- The second, on `{"key": "th:att:#/Mixed:…"}`, has `"attributes": []`. It is V-S9's "invalid split" draw (all of
+  the thing's attributes), made on a thing about which, in that act, no attribute is.
+- The CLI refuses it E-USAGE, exit 2.
+
+**The text.**
+- SDD R-S39, *Decisions*: `splits` is "an array of `{thing, attributes}`, `attributes` a non-empty array of attribute
+  keys".
+- R-S18: malformed decisions are refused E-USAGE before every other refusal.
+- So the CLI is right. The model went on to R-S39's split rule and wanted E-ACC-THING-ACT.
+
+**Fix** (`tools/lib/accept-model.mjs`): a split whose `attributes` is not a non-empty array of strings is a malformed
+decision, E-USAGE, exit 2. No message is expected, because the text fixes no detail for it. This adds a check that
+was missing; no assertion is weakened.
+
+**Checked again.**
+- `judge-h/vs9-g3-17/model-on-026.mjs` on the CI case's inputs: the model now gives E-USAGE (exit 2), and so does the
+  CLI. The unfixed model gave E-ACC-THING-ACT, as CI recorded.
+- V-S5 and V-S9 with the CI seed and the fixed model: 380/380 and 155/155 (`judge-h/vs9-full/v-s5-v-s9-fixed-model.*`).
+  Because the draw depends on time, that run need not have drawn the empty split again. The case's own inputs above
+  are the check that it did.
+
+**Not a defect of the text, but worth noting:** the CLI's E-USAGE detail says "[distinct attribute keys]". R-S39
+does not say "distinct". No draw reached a repeated key, and it is not judged here.
+
+## H2. V-O sessions 90 and 120
+
+**Reproduction.**
+- `v-o10.mjs --seed rc-vo-704f416… --sessions 90,120` on the local build of `bc4dc306` fails both sessions with the
+  CI's four clauses (`judge-h/vo/v-o-90-120.*`, recordings in `judge-h/vo/rec/`).
+- Locally, session 120 also fails the two split clauses. In CI it failed only the text clause, but its V-O1 failure is
+  the same act.
+- `v-o10.mjs` itself was not changed.
+
+**What happens** (from a dump of the dialog and the blocks at the Split, made with a temporary copy of the harness,
+and from `judge-h/replay-vo.mjs`, which replays a recording on the page):
+- In session 120, two sections each show a block for the known thing `ot:Größe 0`:
+  - reply 1's section, holding one attribute;
+  - reply 2's section, holding `at:Größe 0/Start` and `at:Größe 0/Cost~0Center`.
+- **Split…** on the second block lists those two. Cost Center is checked, and **Split** is enabled.
+- After **Split**, the dialog closes, no `Split from` block appears, the status message is
+  `Choose some but not all of the attributes about this thing.`, and no split act is recorded.
+- Session 90 is the same, on `ot:Rack 1`, after an earlier split of that thing made in another section.
+
+**The text.**
+- CV-O2, Split…: "**Split** is enabled only when some but not all are checked (SDD R-S39); the moved attributes are
+  shown under a new block `Split from {id}`". Each Split act is recorded (CV-O2), and so appears in the export
+  (CV-O3).
+- RV-O1 fixes the page's status texts, and this text is not among them.
+- If the split could not be saved, CV-O3 has the save refuse it with R-S39's E-ACC-THING-ACT row on the split.
+- So V-O1 and V-O3 judged correctly. This is a page defect.
+
+**Bug report** (`m7/j-m7-2/`): the schema, the previous SDD and two replies, all extracted byte for byte from the
+session 120 recording, with 10 steps in plain words.
+- The steps are a shortened form of session 120. The replay script checked them: from a fresh load, with every other
+  act of the session skipped (`judge-h/vo/session-120-minimal-skip.txt`), the page shows the defect.
+- Neither the recording nor the replay script is needed to use the report.
+
+## Notes
+
+- The CI's `browser-properties/v-o-results.json` is not in `ci-704f416/`: `.gitignore` excludes `v-o-results.json`.
+  The failures were read from `failed-jobs.log`, and the sessions were reproduced by seed.
+- Because the V-S9 draw depends on the act time (H1), a CI V-S9 failure may not reproduce from its seed alone. Here
+  `g3/17` reproduced only in a run of the whole suite (`--jobs 4`), not when run alone.

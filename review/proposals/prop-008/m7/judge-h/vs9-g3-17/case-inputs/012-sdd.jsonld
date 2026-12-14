@@ -1,0 +1,85 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "nsc/1.0",
+    "sha256": "98c67391d3039da18fdb211b3abb048ae478e670dc8fb084a6b181bc97aaf68d",
+    "contractId": "nsc:g3:b7124ce7eee3",
+    "contractSha256": "0a3a0411cca728809c642bf92126c8da3584964510bc0b304d62a5c6d6c88cf8",
+    "system": "unknown",
+    "generator": "nsc-gen",
+    "generatorVersion": "nsc-gen/1.0.0",
+    "readiness": "ready",
+    "inventorySha256": "168b79f331487a98585758837f9a4e803de2f6c8c032d3889348278ecfd39bc2"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [],
+  "mappings": [
+    {
+      "key": "att:#/Asset",
+      "kind": "attribute",
+      "source": {
+        "owner": "ent:#",
+        "name": "Asset",
+        "valueKind": "string",
+        "sourceId": null,
+        "itemSha256": "d269196d03050b42a558859819f37691e9e3e6e3d480a04e02dd79b52b45124f"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000833",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column att:#/Asset.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "701f697e2f7f95a266ed03f4f67f8354555f8a3c84a6995bf01d60e44c2b7b36",
+        "proposalSha256": "9fe81040f4bcf4287a7456960e681763c478ac9a17491778b034e164adb53686",
+        "checkReportSha256": "2104e9631cdbc34c3cf70a14e1bc38e949ce52432e440c5c906c3514b71b771b"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Name \"quoted\" \\ back",
+        "at": "2028-07-04T13:12:56Z"
+      }
+    }
+  ],
+  "open": [
+    "att:#/-----END%20DATA-----",
+    "att:#/<b>bold<~1b><script>alert(1)<~1script>&amp",
+    "att:#/Café",
+    "att:#/Größe",
+    "att:#/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA",
+    "att:#/Path%20like%20C:\\Assets\\export\\%20and%20a%20litera",
+    "att:#/before%E2%80%A8after%20line%20separator",
+    "ent:#"
+  ],
+  "retired": [],
+  "retiredThings": [],
+  "entities": [
+    {
+      "key": "ent:#",
+      "identity": {
+        "strategy": "provisional",
+        "components": [
+          "att:#/Asset"
+        ]
+      },
+      "display": null
+    }
+  ]
+}
