@@ -296,3 +296,183 @@ These claims in `m6/builder-m7.md` were tested:
   - the keys a merge or split gives, which are judged through the page's note and `splitFrom`, and by V-S5 and V-S9
     for the CLI.
 - **The case of two unresolved `{key}` references** was not judged on its key.
+
+---
+
+# Task G: the corrected scenes, the merge note's survivor, and the runs on `bc4dc306`
+
+The independent judge (Claude, an agent) wrote this at the direction of Aaron Damiano, registrar, relayed by the
+orchestrator. The worktree is `p8-m7judgeG`, from prop-008 `2e2152e`. The page under test is `dist/index.html`,
+built by `node tools/build-site.mjs`: 2,461,089 bytes, sha256
+`bc4dc306785f1fe3ced40d3bce60bfa7666bdf8b95d8465e8b613ea807f30145`. Both figures match the orchestrator's. The
+earlier page `9d48efce` was built from `ec46391`, and `96c1b02e` from `b6cd6c4` (for W-PRJ-Δ16). The evidence is in
+`m7/judge-g/`.
+
+The rules were unchanged from Task F: `src/`, `site/`, `aids/` and `m7/builder-fix.md` were not read; the page and
+`sdd.mjs` ran as black boxes; no Docker, `git stash`, `node_modules` change or push; no assertion was weakened to get
+a pass. Where an expectation of the judge's own changed, the reason and the text are given below.
+
+## Summary
+
+**Verdict.** On `2e2152e` and the page `bc4dc306`, every run completed and **no page defect was found**. The one
+failure is V-O1 session 60, which is open in the text (Q-M7-1, with the registrar). The builder's two changes hold: the
+judge's new checks of the merge note's survivor pass on `bc4dc306` and fail on `9d48efce`. CI session 175, the page
+defect of Task F, now passes. The judge can pass the build once Q-M7-1 is ruled, if the ruling leaves session 60's
+behaviour as it is; otherwise the page must follow the ruling. Task G also found one gap in the text and two slips in
+scene texts (G1, open points), none of which fails a run.
+
+| Suite | Result on `bc4dc306` | Evidence |
+|---|---|---|
+| Runner (W-*), `witness-check`, `registry-check` | 623 pass, 0 fail, 0 pending; both checks ok | `g3-runner/` |
+| H-O1 | **89/89**: the 86 issued checks (W-PRO8-Δ3, Δ15 and Δ16 as restated) and the judge's G2 (a), (b), (c) | `g3-scenes/h-o1.*` |
+| H-O3 | **19/19**, W-PRJ-Δ16 with page `96c1b02e` | `g3-scenes/h-o3.*` |
+| V-S1, browser half (`v-s.mjs --only V-S1`, seed `m7-g3-v-s1`) | **441/441**; 431 browser cases | `g3-v-s1-browser/` |
+| V-O1 / V-O2 / V-O3, n=300, seed `m4-v1.0-vo` | **299/300** / 300/300 / 300/300, no crash; session 60 fails (Q-M7-1) | `g3-v-o/v-o10.*` |
+| The G2 clauses in that run | `g2Survivor`: 309 notes judged, 0 fail (11 with a referent's type unaccepted on that reply, 19 with two referents and 11 with a rejected type counted apart); `g2Save`: 16 saves judged, 0 fail | the same |
+| Named regressions in that run | J-M6-1 125/125, J-M6-2 1/1, J-M6-4 25/25, Q-D3 1/1, J-M6-6 1/1, Task-E-105 1/1 | the same |
+| Recorded failing seeds, `m4-v1.0-vo` 60, 68, 101, 105, 110, 179, 271 | 6/7; 60 fails (Q-M7-1) | `g3-v-o/seeds.*`, `g3-v-o/seeds-rec/` |
+| CI trial seeds (`rc-vo-b6cd6c4…`) 22, 83, 144, 169, 175, 265, 280 | **7/7**; 175 passes (it failed in Task F) | `g3-v-o/v-o-ci-seeds.*`, `g3-v-o/ci-rec/` |
+| Drop-confirm control (n=12, `--control-drop-act confirm`) | fails as it must: V-O1 4/12, every failure on "one act per act-performing action" | `g3-v-o/drop-confirm-n12.*` |
+| G2 on the earlier page `9d48efce` | H-O1 G2 (a), (b), (c) all fail; CI session 175 fails `g2Survivor` (the note names `ot:Contract 0`; R-S39 rule (4) gives `th:at:Contract 0/Größe`) | `g2/h-o1-g2-9d48efce.*`, `g2/v-o-ci-seeds-9d48efce.*` |
+
+**Failures, by cause:**
+- **Page defect:** none on `bc4dc306`.
+- **Open in the text (Q-M7-1):** V-O1 session 60, as in Task F. The merge was made in section `1dd53bed`; that section
+  is no longer shown, and the note is in `5165705a`.
+- **Spec inconsistency:** none that fails a run. W-PRO8-Δ3 and Δ15 no longer contradict Q-D3 A. Three points in the
+  text are listed under G1.
+- **Harness defects, found and fixed in Task G:** one. V-O3's reliance corpus lacked R-S42's E-ACC-RELATION message, so
+  a correct refusal row in session 6 was counted as unknown text. The judge's first version of the G2 check also
+  over-reached in two ways (G2 below). Both were corrected before the G3 runs, and session 6 and session 22 pass in
+  them.
+
+## G1. The scenes on the corrected texts
+
+The delegate's restatements (`m7/spec.md`) were applied to the harness, and the scenes were run on `bc4dc306`.
+
+- **W-PRO8-Δ3, Δ15:** "Aaron Damiano" is typed right after the paste, before the first **Split…**. The later
+  `name` calls that the Task F harness made are removed. The two "variant, not the issued text" scenes are retired.
+- **W-PRO8-Δ16:** the name is typed before **Reconsider**. The export's first act is now asserted with "Aaron
+  Damiano", as the restated text says ("each with "Aaron Damiano""). Task F asserted `""` for it (open point 3 of
+  Task F, now closed by the text).
+- **W-JO2, W-PRO1-Δ4, W-PRO3-Δ3 (H-O1) and W-PRJ-Δ1, W-PRJ-Δ16 (H-O3):** the harness already typed the name first
+  (Task F), and W-PRJ-Δ16 already did W-JO1 steps 2–4 before the unnamed merge. No change was needed.
+
+All of them pass (H-O1 89/89, H-O3 19/19).
+
+**Still wrong or loose in the corrected texts** (not fixed here):
+1. **W-PRO1-Δ12 (a)** reads "W-JO1 steps 1–3 (3 items undecided); type "Dana"; **Accept** Name". Steps 1–3 paste no
+   reply, so there is no item to accept; it probably means steps 1–4. The delegate noted the same and left it.
+2. **W-PRO1-Δ9 and W-PRO8-Δ1** still say that controls "show" before a name is typed. Under CV-O2 (2026-12-14) such
+   controls are disabled and described, not hidden. The harness reads "shows" as enabled, or disabled and described
+   (Task F). The texts could say so.
+3. **The merge note when R-S39 gives no survivor.** See G2 below, point (a). This is a gap the corrected texts did not
+   touch.
+
+## G2. The merge note's key, the save's key, and an unaccepted referent type
+
+**Did anything check this before?** No. The Task F harness checked that the note's text was well formed and that
+it sat on the survivor's block, and the issued scenes check the note only where the type is accepted (W-PRO8-Δ2)
+or where nothing is accepted (W-PRO8-Δ14, W-PRO1-Δ22). Nothing compared the note's survivor with R-S39's rules
+(1)–(4) under the decisions held, or with the key the save writes, and nothing covered a referent whose type is not
+accepted on the merge's reply.
+
+**The reading, from the text alone.**
+- SDD R-S39, *Construction*: "For each type mapping accepted in this act, its referent thing is written keyed by the
+  type's key". *Keys*: a thing that is not a referent is keyed `th:` + the first of its evidence keys. *Merge*: rule
+  (1), a referent survives a non-referent, two referents are E-ACC-THING-ACT; rule (4), of two new things, the earlier
+  candidate key.
+- R-S43: a decision carries its own report, so the referent of an accepted type mapping is the thing *that* reply
+  names. A reply's thing is a referent only while the type mapping naming it is accepted on that reply.
+- R-S36: a thing that no accepted mapping names is checked and not written. A merge that names one is refused
+  E-ACC-THING-ACT (W-PRO1-Δ21 (b)).
+- CV-O2: "the survivor is SDD R-S39's, and the page says which: `{a} and {b} will be saved as {survivor}.`" The
+  Relation chooser is offered "per attribute whose `about` names a thing other than its owning type's referent"
+  (R-S42).
+
+The CLI, run as a black box, agrees with this reading in all three cases below (`judge-g/g2c/`, and the scenes'
+own CLI acts).
+
+**What was added.**
+- **H-O1, three judge's scenes** (marked "judge, Task G"; not issued scenes):
+  - **G2 (a):** W-PRO8-N's paste; merge t2 with t1, `ot:Organization` undecided; accept Name and Cost Center. The
+    note must be `t2 and t1 will be saved as th:at:Organization/Cost Center.` (rule (4)), with a Relation chooser on
+    both, and the save must equal the CLI's act on the same decisions. Then accept `ot:Organization`: the note must
+    become `… as ot:Organization.` (rule (1)), with no chooser, and the save must equal `minimal/sdd-merged-new.jsonld`.
+  - **G2 (b):** `ot:Organization` accepted on reply A; reply B (`minimal/proposal-things-mappings-first.txt`); merge
+    B's t2 with B's t1; accept Name and Cost Center on B. B's t1 is no referent, so the note must name
+    `th:at:Organization/Cost Center`, with choosers, and the save must equal the CLI's act.
+  - **G2 (c):** the rule (1) case across replies. Reply A is `full/proposal-things.txt`, reply B the same reply
+    with compact JSON. `ot:Organization` is accepted on A; `ot:Person` and Name on B; merge B's t1 with B's t2. The
+    note must be `t1 and t2 will be saved as ot:Person.`, Name must have a chooser, and the save must equal the
+    CLI's act (things `ot:Organization`, and `ot:Person` with both evidences).
+- **V-O1, two clauses** (`harness/props/v-o10.mjs`):
+  - `g2Survivor`, after every step: each merge note of two things of one reply names the survivor R-S39 gives for
+    the decisions held, once a mapping accepted on that reply names each thing. Chains of merges, F3 (a rejected
+    type) and two referents are counted apart.
+  - `g2Save`, at every save that downloads: each held merge note names the key the SDD written gives the thing that
+    holds both things' evidence.
+- **V-O3's reliance corpus** gains W-CS6-Δ26's E-ACC-RELATION message, from the CLI on that witness's inputs. Without
+  it, a correct E-ACC-RELATION row on the page (session 6) was counted as unknown text. This was a harness gap.
+
+**Shown failing on `9d48efce` where it should** (`judge-g/g2/h-o1-g2-9d48efce.*`): all three scenes fail there. The
+note stays `… as ot:Organization.` after Name and Cost Center are accepted, no chooser is offered, and the save is
+refused ("This save would not record your decisions as made, on at:Organization/Name", or no download at all). On
+`bc4dc306` all three pass (`judge-g/g2/h-o1-g2-bc4dc306.*`).
+
+**Where the judge's first version over-reached, and was corrected before the G3 runs:**
+- **(a) The note before any Accept.** The first version of G2 (a) and (b) also asserted the `th:` key right after
+  the merge, before any Accept. But then no mapping names either thing, so R-S39 writes neither and gives no
+  survivor. The issued scenes W-PRO8-Δ14, W-PRO1-Δ22 and W-PRO1-Δ21 (b) pin `t2 and t1 will be saved as
+  ot:Organization.` in exactly that state, and the page shows that. Those assertions were removed; nothing that the
+  text determines was dropped. The consequence is a point for the text: on `bc4dc306`, with `ot:Organization`
+  undecided, the note reads `ot:Organization` after the merge and changes to `th:at:Organization/Cost Center` when
+  Name and Cost Center are accepted. An attribute's Accept changes the survivor the note names. That follows from
+  R-S39 once something is written, but CV-O2 does not say what the note names before that.
+- **(b) A thing that is no thing of the act.** In V-O session 22 (`m4-v1.0-vo`), one of the merged things was the
+  referent of a type accepted on another reply, and no mapping accepted on the merge's reply named it. The first
+  version judged the note there and failed it (`ot:Server 1` against rule (1)'s `ot:object-type~1licence-0-0`). The
+  CLI refuses such a merge with E-ACC-THING-ACT ("names no thing of this act"; `judge-g/g2c/cli-without-name.txt`),
+  so R-S39 gives no survivor. The clause now requires each thing to be named by a mapping accepted on that reply.
+  G2 (c) is the determinate form of session 22's case, and `bc4dc306` passes it.
+
+## G3. The runs on `bc4dc306`
+
+Every run used the tree of `2e2152e` with the judge's harness at `063f232` and the
+page `bc4dc306`.
+
+- **Runner.** `node tools/run-witnesses.mjs`: 623 pass, 0 fail, 0 pending. `witness-check` and `registry-check`
+  are ok. The CLI and the witnesses are unchanged since Task F.
+- **H-O1, 89/89.** These include the restated W-PRO8-Δ3, Δ15 and Δ16, the judge's G2 (a)–(c), and every other issued
+  scene. No scene fails.
+- **H-O3, 19/19.** W-PRJ-Δ16 makes its draft on `96c1b02e` (`--old-dist`, sha256 confirmed) and passes.
+- **V-S1, browser half, 441/441.** 10 cases finished in the CLI part, and 431 were compared in the browser (prompt,
+  repair-prompt and saved-SDD bytes equal to the CLI's; no request after load).
+- **V-O1 to V-O3, n=300, 299/300, 300/300, 300/300.** No crash. Session 60 fails as in Task F (Q-M7-1). The run
+  checked 1,149 exports and 194 work files against the acts performed, made 597 unnamed attempts and 59 pastes against
+  a replaced prompt (none validated), and followed 12 Go to the merge links. Saves: 567 downloaded and 342 refused.
+- **The recorded failing seeds, by seed.** `m4-v1.0-vo` 68, 101, 105, 110, 179 and 271 pass; 60 fails (Q-M7-1).
+- **The CI trial's V-O seeds, 7/7.** Session 175 passes. In Task F it was a page defect: a valid workflow reached "This
+  save would not record your decisions as made, on at:Contract 0/Email". On `9d48efce` it still fails that way, and
+  it also fails the new `g2Survivor` clause. A merge note there named `ot:Contract 0` while `ot:Contract 0` was
+  not accepted on that reply and both things were things of the act. So both of Task F's 175 failures came from the
+  survivor that the builder's fix corrects.
+- **Drop-confirm control.** V-O1 is 4/12. All eight failing sessions fail "one act per act-performing action"; V-O2
+  and V-O3 pass. The control fails as it must, so V-O1 still sees a dropped Confirm assessed act.
+
+## Readings and open points (Task G)
+
+1. **The merge note before R-S39 gives a survivor** (G2 (a), (b)). CV-O2 says the note names R-S39's survivor. When
+   nothing on the reply names the merged things, or only one of them, R-S39 writes no thing of the pair and gives no
+   survivor. The scenes fill the first case with the type's key. The text could say what the note names until both
+   things are things of the act, or say that the note may change when an attribute is decided.
+2. **Q-M7-1** (session 60) is still with the registrar. Session 60 fails on `bc4dc306` as it did on `9d48efce`.
+3. W-PRO1-Δ12 (a)'s step numbers, and "shows" in W-PRO1-Δ9 and W-PRO8-Δ1 (G1).
+
+## Not verified (Task G)
+
+- **V-O1's G2 clauses on `9d48efce` at n=300.** That run was stopped before the end, to save time, and is not
+  kept. The clause was shown failing there with CI session 175, and the H-O1 scenes G2 (a)–(c) fail there.
+- **`g2Save`** was judged 16 times at n=300 and twice in the CI seeds, and always passed. It was not shown failing on
+  `9d48efce`: there, every save holding such a merge was refused (G2 (a)–(c), CI 175), so there was no SDD to compare.
+- Full H-S1 was not run: the CLI is unchanged since Task F (`2e2152e` changed `site/` only), as the brief says.
