@@ -19,6 +19,7 @@ specs: W-CS6-Δ94 to Δ97, W-PRO1-Δ24 to Δ26 and W-PRJ-Δ15 (`m6/spec.md` §8)
 | Q-D2 | A: check a paste against the current prompts only |
 | Q-D3 | A: do not offer an attributed act while **Your name** is empty |
 | Q-T (R-S18's tie) | A: the report supplied first wins, stated and pinned |
+| J-M6-6 (added from Task E) | C: a later reply shows the merged-away known thing by its key, with a note pointing to the survivor; the duplicate `t1` block is a defect under today's text |
 
 ---
 
@@ -433,3 +434,185 @@ refuses inputs that work today.
 R-S39 gives a merge pair's refusal "the earlier of its two keys" and a reference that names no thing "the reference's
 `key`". W-CS6-Δ97 (b) is a pair one of whose references names no thing, and the witness uses the second clause. Should
 R-S39 say outright that the more specific clause, a reference that names no thing, wins over the pair's?
+
+---
+
+## J-M6-6. How a later reply shows a known thing that a merge has put into an earlier reply's thing (SDD-operator CV-O2)
+
+*Added 2026-12-13 on the judge's Task E (`m6/judge.md`, E5 and E6; V-O session 110). By the same delegate, Claude, an
+agent, at the orchestrator's direction for the registrar. Worktree branch `p8-m6spec3`, from `prop-008` at
+`25c0fc1`.* I read the judge's reproduction (`m6/judge/e-v-o-96c1b02e/diag/repro-110/`) only to understand the case.
+No normative text is changed here.
+
+### The text
+
+SDD-operator CV-O2, *Things first*:
+
+> Under a validated reply, a section headed `Things ({n})` precedes the items: one block per thing, in reply order,
+> then the known things the reply names. A block shows the thing's id (or, for a known thing, its key and `Known from
+> the previous SDD`) […]; then the type whose referent it is and the attributes about it
+
+SDD-operator CV-O2, *Each validated reply in its own section*:
+
+> Each item is shown exactly once, with one reply: an item accepted in this session with the reply it was accepted
+> on; any other item a validated reply covers with the latest validated reply that covers it, the reply an act on it
+> takes (above); a type or an attribute inside the block of the thing it is about in that reply (**Things first**).
+> […] Thing ids repeat across replies (`t1`); a thing's block is told apart by its section and its report.
+
+SDD-operator CV-O2, *the same reply, and another reply*:
+
+> Any other CheckReport is a **different reply** and inherits nothing from an earlier one, whatever ids, labels or
+> evidence they share: an act on an earlier reply's thing stays on that thing and names that reply's report (SDD
+> R-S39).
+
+SDD-operator CV-O2, *Merge with…*:
+
+> The note and its **Clear decision**, which undoes the merge, are on the survivor's block. The block of the thing
+> merged away is removed, its items shown under the survivor's block; it returns when the merge is cleared.
+
+SDD-operator V-O1 names a thing as "a thing by report and id, or by key". A reply names a known thing only by its key
+(SDD R-S41).
+
+### What the judge observed
+
+The judge replayed the session's 86 recorded interactions on page 96c1b02e, and on 8551a9e7 with the same result. In
+short:
+
+1. A known thing of the previous SDD, `th:at:Network 0/Email`, is named by reply `6cbf33d9` and gets **Confirm
+   assessed**.
+2. It is merged with that reply's `t1`. `t1` is the referent of `ot:Network 0`, so `t1` survives (SDD R-S39, rule
+   (1)). The known block goes, and `t1`'s block shows the merge note and the confirmation, as the merge paragraph
+   above says.
+3. A different reply, `280cb684`, is checked. It maps `owner-2` `about` `th:at:Network 0/Email`. Its own `t1` is the
+   referent of `ot:Network 0`.
+4. Reply `280cb684`'s section then shows **two blocks, both headed and marked as that reply's `t1`**:
+   - one holds `ot:Network 0` and `at:Network 0/Email`, unconfirmed;
+   - the other holds `owner-2` and carries the step-1 confirmation.
+
+No save or export was compared at that point (judge E7).
+
+### What the text decides, and what it leaves open
+
+Where `owner-2` goes is settled in part. It is shown with the later reply, the latest that covers it, "inside the
+block of the thing it is about in that reply". That thing is the known thing, and a merge has taken it away.
+
+The text gives two answers that do not fit together:
+
+- the merge paragraph says the known thing's block "is removed, its items shown under the survivor's block";
+- the survivor is a thing of another reply, whose block belongs to that reply's section.
+
+The text does not say how a later reply's section shows a thing that a merge has put into an earlier reply's thing. A
+later reply can name another reply's thing only through a known thing, because a reply names only its own ids and
+known keys (SDD R-S36, R-S41). So the open case is exactly this: a known thing merged away into a thing of an earlier
+reply.
+
+**Is the duplicate block a defect under today's text, whichever option is chosen? Yes.** Two blocks in one section,
+with one report, both marked `t1`, break three things:
+
+- "a thing's block is told apart by its section and its report";
+- "one block per thing";
+- "inherits nothing": the second block presents an earlier reply's survivor, with a confirmation made on another
+  thing, as the later reply's own `t1`.
+
+None of the options below keeps that block. The open part is only what should be shown in its place.
+
+### Options
+
+Each option needs one scene. The scene would use files to be specified when an option is chosen, and issued by the
+generator; none exists today:
+
+- a prompt like `minimal/prompt-org-cc-known.txt`, but built with `--previous minimal/sdd-thing-ice.jsonld`, whose
+  `th:at:Organization/Cost Center` is classed as information content;
+- reply A, with `t1` the referent of `ot:Organization`, Name about `t1`, and Cost Center about the known thing;
+- reply B, which is reply A with `t1`'s label changed, so that it is a different reply.
+
+The steps common to every option are:
+
+1. Open `minimal/sdd-thing-ice.jsonld` as the previous SDD, then `minimal-organization-v2.json`.
+2. **Reconsider** `ot:Organization`, then **Build prompt**.
+3. Paste A.
+4. **Confirm assessed** on the known block `th:at:Organization/Cost Center`.
+5. **Merge with…** on A's `t1`, choosing the known thing. `t1` survives, as a referent (SDD R-S39 rule (1)).
+6. Paste B.
+
+**A. The item goes to the survivor's block, in the survivor's section.**
+
+In CV-O2, after "it returns when the merge is cleared.", add:
+
+> When a later reply's item is about a known thing that a merge of the session took away, it is shown under the
+> survivor's block, in the survivor's section, as an item shown with the later reply: it shows that reply's proposal,
+> and **Accept** takes that reply. The later reply's section has no block for that thing.
+
+Also amend "A section holds that reply's `Things ({n})` …" to allow items of a later reply inside an earlier
+section.
+
+Scene: after step 6, Cost Center is in A's section, inside `t1`'s block, beside the merge note and the confirmation.
+B's section has one thing block, its own `t1`, with no confirmation. **Accept** Cost Center, then **Export review
+details**: the act names B's report.
+
+**B. A reference block for the survivor in the later section.**
+
+In CV-O2, after "it returns when the merge is cleared.", add:
+
+> When a later reply's item is about a known thing that a merge of the session took away, the later reply's
+> `Things ({n})` shows, after its own blocks and the known things it names, one block for the survivor, headed `{id}
+> of Reply {h}` (`{id}` the survivor's id, `{h}` the first 8 hexadecimal digits of its report). It says `{thing} is
+> merged into this thing; the merge and its Clear decision are on its block in Reply {h}.` and has the link `Go to
+> the merge`. It holds the later reply's items about the thing merged away, and offers no act of its own (no Confirm
+> assessed, Merge, Split or Reject thing, and no confirmation text). The survivor's own block keeps the merge note and
+> any confirmation.
+
+Add both texts to RV-O1. Add a locator: the block carries the survivor's `data-report` and `data-thing`, inside the
+later reply's section.
+
+Scene: after step 6, B's section holds B's `t1` (unconfirmed) and a block headed `t1 of Reply {hA}` holding Cost
+Center, with that text and no confirmation. A's `t1` keeps the note and the confirmation. **Go to the merge** focuses
+A's merge note.
+
+**C. The known thing as the later reply names it, with a note that points to the survivor.**
+
+In CV-O2, replace "The block of the thing merged away is removed, its items shown under the survivor's block; it
+returns when the merge is cleared." with:
+
+> In the sections that hold the survivor, the block of the thing merged away is removed, its items shown under the
+> survivor's block; it returns when the merge is cleared. A later reply that names a known thing merged away shows
+> it, as **Things first** shows any known thing it names: by its key, with `Known from the previous SDD`, holding that
+> reply's items about it. The block also says `{thing} is merged into {id} of Reply {h} and will be saved with it.`,
+> with the link `Go to the merge`. It offers no act of its own; the merge note, its **Clear decision** and any
+> confirmation stay on the survivor's block.
+
+Add the text to RV-O1, and a locator row (a known block with `data-merged-into`).
+
+Scene: after step 6, B's `Things ({n})` holds B's `t1` block (`ot:Organization`, Name; no confirmation) and the
+known block `th:at:Organization/Cost Center` (`Known from the previous SDD`, holding Cost Center, with the text
+`th:at:Organization/Cost Center is merged into t1 of Reply {hA} and will be saved with it.` and no Confirm assessed
+control). No block of B's section is marked as B's `t1` other than the first. **Go to the merge** focuses A's merge
+note. **Accept** Cost Center, then **Export review details**: the act names B's report. **Save SDD**: Cost Center is
+`about` `ot:Organization` (the survivor), whose `confirmation` is the step-4 act's name and time (SDD R-S38: an entry
+naming a thing merged away names the survivor).
+
+### Recommendation
+
+I recommend **C**, for four reasons:
+
+1. **The block is the thing the reply names.** The later reply names the known thing by key. A known thing is one
+   thing in every reply (V-O1: "a thing by report and id, or by key"). **Things first** already shows "the known
+   things the reply names" in the reply's own section. So the block shown is exactly the thing the reply's item is
+   about, and no thing of another reply is put into this section.
+2. **No other rule is bent.** "Each item shown exactly once, with one reply" holds. So does "a section holds that
+   reply's things", and so does "the reply an act on it takes".
+3. **Nothing is inherited.** The block carries no act. The merge note, its **Clear decision** and the confirmation
+   stay on the survivor's block in the earlier reply's section.
+4. **The change is narrow.** Only "the block of the thing merged away is removed" is narrowed, to the sections that
+   hold the survivor.
+
+A puts a later reply's item inside an earlier reply's section, against "each item … with one reply". B shows another
+reply's thing inside this section, which makes two blocks for one thing. I do not recommend either.
+
+Under today's text the duplicate `t1` block is a page defect whichever option is chosen, and the builder can remove it
+now. What replaces it waits for the ruling.
+
+One case is left out of all three options: the merge's survivor is the known thing itself, because an earlier reply's
+new thing was merged into it (SDD R-S39 rule (2)). The known thing then has a block in each reply that names it, and
+the text does not say which block carries the merge note. That case was not observed, and I raise it only so that
+the ruling can cover it.
