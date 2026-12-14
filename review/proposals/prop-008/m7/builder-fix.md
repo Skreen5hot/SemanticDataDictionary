@@ -20,7 +20,9 @@ not read any other part of `harness/`,
 | Commit | What |
 |---|---|
 | `c2ac50f` | Page: a merge's survivor follows the act the save makes (R-S39 rule (1)); site test J-M7-1 and browser scene J-M7-1 |
-| *(this record's commit)* | This record |
+| `bd09d15` | This record, first version |
+| `180243e` | Page: the key texts and the Relation chooser follow the act's referents (§6, open point 1, at the orchestrator's direction); site test and browser scene |
+| *(this revision's commit)* | This record, §6 and §8 |
 
 ## 2. The correct outcome, from the text
 
@@ -103,7 +105,8 @@ accepted attribute: rule (2) against a known thing, for one.
     `t1 and th:at:Organization/Cost Center will be saved as ot:Organization.`
 - `survivorOf` applies rules (1) and the two-referents tie to `actReferentOf` instead of `referentOf`.
 - `referentOf` (the reply's proposal) is unchanged everywhere else. That covers where a type is shown (in its
-  referent's block), **Reject thing**'s scope, the key texts (`savedKey`) and the Relation chooser.
+  referent's block), **Reject thing**'s scope, the key texts (`savedKey`) and the Relation chooser. *(The key texts
+  and the chooser were changed afterwards, at `180243e`: §8.)*
 
 `notRecorded`, `NOT_RECORDED_TEXT`, `notRecordedRefusal` and the call in `buildSdd` are unchanged. The check runs on
 every save as before, against the model, and the model now predicts R-S39's survivor. Nothing for the name gate,
@@ -136,7 +139,8 @@ another reply, the survivor stays t2 (control C), as C-S6 has it.
 
 ## 6. Open points
 
-1. **The key texts (`savedKey`) still follow the reply's proposal.** If a reply thing that is not a referent of the act
+1. ~~**The key texts (`savedKey`) still follow the reply's proposal.**~~ *Fixed at `180243e`, at the orchestrator's
+   direction: §8.* If a reply thing that is not a referent of the act
    (its type not accepted on its reply, an accepted attribute about it) itself survives a merge by rule (4), the note
    would name the type's key, though the save writes its `th:` key. The same applies to the Relation chooser:
    CV-O2 offers it on "an attribute whose `about` names a thing other than its owning type's referent", which the page
@@ -175,7 +179,7 @@ back, rebuilding (that page is `9d48efce`) and running them.
   it fails with the judge's refusal: `This save would not record your decisions as made, on at:Contract 0/Email.
   Nothing was saved, and your decisions are kept. Go to at:Contract 0/Email`.
 
-Counts on the final tree (`c2ac50f`):
+Counts on `c2ac50f` (superseded by §8's):
 
 | Suite | Result |
 |---|---|
@@ -187,3 +191,76 @@ Counts on the final tree (`c2ac50f`):
 
 `node tools/build-site.mjs` → `dist/index.html`, **2,460,325 bytes**, sha256
 **`7f214f92a8a28b0ce5ae2626d801a58a3155f9a7b9369a29da3993256b91e130`** (the same before and after the browser runs).
+
+## 8. Follow-up: the key the save writes, in the merge note and the Relation chooser (§6, open point 1)
+
+*Added 2026-12-14 at the orchestrator's direction, under the same reading rules.* The orchestrator asked the builder to
+fix §6's open point 1: when a thing that is no referent of the act survives a merge by R-S39 rule (4), the merge note
+and the Relation chooser must name the key the save writes. CV-O2: "the survivor is SDD R-S39's, and the page says
+which"; the chooser is offered on an attribute "whose `about` names a thing other than its owning type's referent";
+R-S39: "A relation may be given only for an attribute accepted in this act whose final `about` names a thing other than
+its owning type's referent".
+
+**The case is reachable through the page.** The builder used the judge's `paste-6.txt` with t2's evidence cut to
+`["at:Contract 0/Status"]`, which validates against the same prompt. t1's candidate key, `th:at:Contract 0/IP Address`,
+then comes before t2's, `th:at:Contract 0/Status`. Then: **Merge with…** on t1, `t2`; **Accept** Email (about t2) and
+IP Address (about t1); `ot:Contract 0` left undecided. The J-M7-1 fix already gives the right survivor, t1, and the save
+writes one thing, `th:at:Contract 0/IP Address`, which both attributes are about. On `c2ac50f`'s page:
+
+- the note read `t1 and t2 will be saved as ot:Contract 0.`, a key the save does not write;
+- neither Email nor IP Address offered the Relation chooser. The page compared the reply's referent key,
+  `ot:Contract 0`, with the owning type's key. The save, though, admits a relation on both, because their final
+  `about` is not the owning type's referent (that type is not in the act).
+
+**Tests first.** Both failed on `c2ac50f`:
+
+- **Site test** *J-M7-1 follow-up* (`src/test/site.mjs`; 98/99 before). It checks:
+  - the note `t1 and t2 will be saved as th:at:Contract 0/IP Address.` on t1's block;
+  - the chooser on Email and IP Address;
+  - a relation chosen on IP Address (the first candidate the chooser offers) and saved;
+  - the save, byte for byte the CLI's one act, with that relation;
+  - a control with `ot:Contract 0` accepted on A: the note names `ot:Contract 0`, there is no chooser, and the save
+    equals the CLI's.
+- **Browser scene** *J-M7-1 follow-up* (`src/test/browser-scenes.mjs`; 66/67 before). It runs the same steps through
+  the page's controls and checks:
+  - the note's quoted keys;
+  - the two `select[aria-label="Relation"]`;
+  - a relation chosen in the select;
+  - the downloaded SDD's thing and mappings, the relation included.
+
+**The fix** (`site/session.mjs`, `180243e`):
+
+- `savedKey` keys a reply thing by its type's key only while `actReferentOf` says it is a referent of the act. That is
+  the J-M7-1 rule of §4: still the reply's proposal for a thing that no accepted mapping writes, so W-PRO8-Δ16's note
+  is unchanged.
+- `predictedKeys` treats such a thing as a thing that is not a referent: `th:` + its first evidence key, with `#n`
+  while taken.
+
+The merge note's `{survivor}`, the Relation chooser's test (`savedKey` against the owning type's key) and the placing of
+a refusal on a thing block (`thingTokenFor`) now all use the key the save writes. `survivorOf`, `actReferentOf`,
+`notRecorded` and the Q-M7-1 section-display point are unchanged.
+
+**What a person sees change.** An accepted attribute about a thing whose type is not accepted on that reply offers the
+Relation chooser, and a relation can be chosen and saved, as R-S39 allows. If the type is then accepted on that reply,
+the thing becomes its referent, and the chosen relation no longer fits. It is cleared with CV-O2's existing text, `The
+relation for {key} was cleared: it no longer fits.` (the one change to `relations` that is not an act, V-O1). The builder
+checked this in the bundled session, though not in a committed test: with `bfo:BFO_0000056` chosen and
+`ot:Contract 0` then accepted on A, the item shows the relation as cleared, and the save writes IP Address about
+`ot:Contract 0` with relation `null`. The chooser is also offered on the undecided attributes about the merged thing
+(Ports/Protocols, Cost~Center, Größe, Purchase Date), since an Accept of one of them now would be about
+`th:at:Contract 0/IP Address` too. The
+builder reads CV-O2's "owning type's referent" here as the referent **in the act the save writes** (R-S39's own words
+for when a relation may be given), as with the survivor in §5, reading 1.
+
+**Counts on the final tree (`180243e`)** (they supersede §7's):
+
+| Suite | Result |
+|---|---|
+| Witnesses (`node src/test/witnesses.mjs`) | 278/278 passed |
+| Schemas (`node src/test/schemas.mjs`) | PASS |
+| Site (`node src/test/site.mjs`) | 99/99 passed (98 + the follow-up; 98/99 on `c2ac50f`) |
+| Project mode (`node src/test/project-mode.mjs`) | 45/45 passed |
+| Browser scenes (`node src/test/browser-scenes.mjs`), three runs | 67/67, 67/67, 67/67 passed (66 + the follow-up; 66/67 on `c2ac50f`) |
+
+`node tools/build-site.mjs` → `dist/index.html`, **2,461,089 bytes**, sha256 **`bc4dc306785f1fe3ced40d3bce60bfa7666bdf8b95d8465e8b613ea807f30145`** (the same before and after the
+browser runs).
