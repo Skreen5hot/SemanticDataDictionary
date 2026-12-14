@@ -1,0 +1,776 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Notes 2",
+   "decision": "reject",
+   "report": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Ports~1Protocols",
+   "decision": "reject",
+   "report": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Purchase Date",
+   "decision": "reject",
+   "report": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Start",
+   "decision": "reject",
+   "report": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Laptop 0",
+   "decision": "reject",
+   "report": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:41Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Purchase Date",
+   "decision": "accept",
+   "report": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:42Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:Laptop 0/Notes",
+    "at:Laptop 0/Notes 3",
+    "at:Laptop 0/Serial Number",
+    "at:Laptop 0/Status"
+   ],
+   "reports": [
+    "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e",
+    "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e",
+    "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e",
+    "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:43Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Serial Number",
+   "decision": "accept",
+   "clears": 6,
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:43Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Laptop 0/Notes",
+   "text": "<b>x</b>, approved",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:46Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Laptop 0/Start"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Start",
+   "decision": "reject",
+   "report": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Start",
+   "decision": "accept",
+   "report": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:49Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Notes",
+   "decision": "accept",
+   "clears": 6,
+   "by": "Aaron Damiano",
+   "at": "2026-12-14T18:55:49Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Laptop 0/Start",
+   "relation": "cco:ont00001934",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:55:50Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "at:Laptop 0/Notes",
+    "at:Laptop 0/Serial Number"
+   ],
+   "reports": [
+    "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e",
+    "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:55:51Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Laptop 0/Purchase Date",
+   "decision": "accept",
+   "report": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:55:52Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Serial Number",
+   "decision": "accept",
+   "clears": 14,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:55:59Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Laptop 0/Purchase Date",
+   "relation": "cco:ont00001872",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:55:59Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Laptop 0/Start"
+   ],
+   "clears": 9,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:56:03Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:Laptop 0",
+   "decision": "reject",
+   "clears": 4,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:56:03Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Ports~1Protocols",
+   "decision": "reject",
+   "clears": 1,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:56:03Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Laptop 0/Notes 2",
+   "decision": "reject",
+   "clears": 0,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:56:03Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Laptop 0",
+    "at:Laptop 0/Ports~1Protocols",
+    "at:Laptop 0/Notes 2",
+    "at:Laptop 0/Serial Number"
+   ],
+   "reports": [
+    "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+    "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+    "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578",
+    "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T18:56:04Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "rejectThing",
+   "step": 2,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:41.559Z",
+   "t1": "2026-12-14T18:55:41.641Z",
+   "extra": {
+    "ref": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4|t1",
+    "items": [
+     "ot:Laptop 0",
+     "at:Laptop 0/Ports~1Protocols",
+     "at:Laptop 0/Purchase Date",
+     "at:Laptop 0/Notes 2",
+     "at:Laptop 0/Start"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Laptop 0/Notes 3",
+     "at:Laptop 0/Serial Number",
+     "at:Laptop 0/Status"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "a14234d9799448f358e18f4f050826555913b05bf6e7435bd4cbd0ef2b7c33c4|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 4,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:42.668Z",
+   "t1": "2026-12-14T18:55:42.993Z",
+   "extra": {
+    "key": "at:Laptop 0/Purchase Date",
+    "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Purchase Date",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 5,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:43.109Z",
+   "t1": "2026-12-14T18:55:43.799Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 6,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:43.901Z",
+   "t1": "2026-12-14T18:55:43.974Z",
+   "extra": {
+    "key": "at:Laptop 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Serial Number",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 12,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:46.547Z",
+   "t1": "2026-12-14T18:55:46.560Z",
+   "extra": {
+    "key": "at:Laptop 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:Laptop 0/Notes",
+     "nth": 0,
+     "v": "<b>x</b>, approved",
+     "mode": "tab"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 14,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:47.313Z",
+   "t1": "2026-12-14T18:55:47.672Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e|t1",
+     "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:Laptop 0/Start"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 17,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:48.832Z",
+   "t1": "2026-12-14T18:55:48.895Z",
+   "extra": {
+    "ref": "split:93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1|",
+    "items": [
+     "at:Laptop 0/Start"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "split:93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1|",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 19,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:49.379Z",
+   "t1": "2026-12-14T18:55:49.491Z",
+   "extra": {
+    "key": "at:Laptop 0/Start",
+    "rp": "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 20,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-14T18:55:49.613Z",
+   "t1": "2026-12-14T18:55:49.690Z",
+   "extra": {
+    "key": "at:Laptop 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "<b>x</b>, approved",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Notes",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 22,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:55:50.316Z",
+   "t1": "2026-12-14T18:55:50.411Z",
+   "extra": {
+    "key": "at:Laptop 0/Start",
+    "v": "cco:ont00001934"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "cco:ont00001934",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Laptop 0/Start",
+     "nth": 0,
+     "v": "cco:ont00001934"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 24,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:55:51.865Z",
+   "t1": "2026-12-14T18:55:52.024Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 26,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:55:52.190Z",
+   "t1": "2026-12-14T18:55:52.273Z",
+   "extra": {
+    "key": "at:Laptop 0/Purchase Date",
+    "rp": "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Purchase Date",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 30,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:55:59.044Z",
+   "t1": "2026-12-14T18:55:59.140Z",
+   "extra": {
+    "key": "at:Laptop 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Serial Number",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 31,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:55:59.312Z",
+   "t1": "2026-12-14T18:55:59.380Z",
+   "extra": {
+    "key": "at:Laptop 0/Purchase Date",
+    "v": "cco:ont00001872"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "cco:ont00001872",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Laptop 0/Purchase Date",
+     "nth": 0,
+     "v": "cco:ont00001872"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:56:03.161Z",
+   "t1": "2026-12-14T18:56:03.275Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "0f53d51d21251830ddc4f8bc02f8fb8b4d164dff64b57b446beffa4a65c0df4e|t1",
+     "93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1",
+     "split:93cb0ce4203a16e0561d53d223299f1a5923642da9198aa2d68ac7e6c1b3b578|t1|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:56:03.366Z",
+   "t1": "2026-12-14T18:56:03.439Z",
+   "extra": {
+    "key": "ot:Laptop 0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Laptop 0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:56:03.486Z",
+   "t1": "2026-12-14T18:56:03.598Z",
+   "extra": {
+    "key": "at:Laptop 0/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:56:03.630Z",
+   "t1": "2026-12-14T18:56:03.707Z",
+   "extra": {
+    "key": "at:Laptop 0/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Laptop 0/Notes 2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T18:56:03.748Z",
+   "t1": "2026-12-14T18:56:04.073Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}
