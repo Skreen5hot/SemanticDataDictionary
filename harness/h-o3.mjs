@@ -6,7 +6,7 @@
 // origin-private file system: a real FileSystemDirectoryHandle, written by the page's real browser backend. The page
 // loads, then the context goes offline; every request after load is logged and must be none.
 //
-//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>] [--rc2-dist <dir>]
+//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>] [--rc2-dist <dir>] [--old-dist <dir>]
 //
 // SDD-operator v0.10 (prop-009): W-PRJ-Δ7 to Δ9 at the end; revised again on the registrar's rc.3 UX review, W-PRJ-Δ13
 // (one route to reopen an SDD) and W-PRJ-Δ14 (New SDD from this with no version of its schema) after them, and W-PRJ-Δ5 and W-PRJ-Δ6 restated (New SDD from this enabled on the SDD's
@@ -496,13 +496,14 @@ async function rc2Page() {
   if (rc2Base) return rc2Base;
   let dir = arg('--rc2-dist') ? resolve(arg('--rc2-dist')) : null;
   if (!dir) {
-    const tag = 'v2.0.0-rc.2'; const commit = spawnSync('git', ['-C', ROOT, 'rev-parse', `${tag}^{commit}`], { encoding: 'utf8' }).stdout.trim();
-    if (!commit) throw new Error(`git tag ${tag} not found: give --rc2-dist <dir>`);
+    const tag = 'v2.0.0-rc.2'; const rp = spawnSync('git', ['-C', ROOT, 'rev-parse', '--verify', '--quiet', `${tag}^{commit}`], { encoding: 'utf8' }); const commit = rp.status ? '' : rp.stdout.trim();
+    // a shallow clone without tags (actions/checkout's default) has no such tag: say so, and do not hand `git archive` the unresolved name (Task F, F5)
+    if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error(`git tag ${tag} not found (a shallow clone without tags? check out with fetch-depth: 0): give --rc2-dist <dir>`);
     const base = join(tmpdir(), `sdd-judge-rc2-${commit.slice(0, 12)}`); dir = join(base, 'dist');
     if (!existsSync(join(dir, 'index.html'))) {
       mkdirSync(join(base, 'src'), { recursive: true }); const tar = join(base, 'src.tar');
       let r = spawnSync('git', ['-C', ROOT, 'archive', '--format=tar', '-o', tar, commit], { encoding: 'utf8' }); if (r.status) throw new Error('git archive: ' + r.stderr);
-      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); // relative paths: GNU tar reads `C:` as a host if (r.status) throw new Error('tar: ' + r.stderr);
+      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); if (r.status) throw new Error('tar: ' + r.stderr); // relative paths: GNU tar reads `C:` as a host
       r = spawnSync(process.execPath, [join(base, 'src/tools/build-site.mjs'), '--out', dir], { encoding: 'utf8' }); if (r.status) throw new Error('rc.2 build: ' + r.stderr);
     }
   }
@@ -1023,7 +1024,135 @@ await scene('W-PRJ-Δ15: two null-equivalents entries in a project: two acts in 
   await c.close(); return r;
 });
 
-await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close();
+// ---------------------------------------------------------------------------------------------------------------------
+// The registrar's rulings of 2026-12-14 (SDD-operator v1.0 as revised 2026-12-14; UI-CONTRACT "The registrar's rulings
+// of 2026-12-14"): W-PRJ-Δ16 and W-PRO1-Δ30 (c). Written by the judge (Claude, an agent) for Task F at the registrar's
+// direction relayed by the orchestrator. W-PRJ-Δ16 makes its draft with page 96c1b02e: --old-dist names a built page;
+// by default it is built once from commit b6cd6c4 into the temp directory and its index.html must hash 96c1b02e…. The
+// project's files are carried from that page's origin to this one byte for byte (each origin has its own OPFS).
+const OLD_SHA = '96c1b02e183cb8ccf07fa8c1d4ff40a118c67e15e1e3bf11459f8cf210c270b9';
+let oldBase = null;
+async function oldPage() {
+  if (oldBase) return oldBase;
+  let dir = arg('--old-dist') ? resolve(arg('--old-dist')) : null;
+  if (!dir) {
+    const rp = spawnSync('git', ['-C', ROOT, 'rev-parse', '--verify', '--quiet', 'b6cd6c4^{commit}'], { encoding: 'utf8' }); const commit = rp.status ? '' : rp.stdout.trim();
+    if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('harness: commit b6cd6c4 (page 96c1b02e) not found: give --old-dist <dir>');
+    const base = join(tmpdir(), `sdd-judge-old-${commit.slice(0, 12)}`); dir = join(base, 'dist');
+    if (!existsSync(join(dir, 'index.html'))) {
+      mkdirSync(join(base, 'src'), { recursive: true }); const tar = join(base, 'src.tar');
+      let r = spawnSync('git', ['-C', ROOT, 'archive', '--format=tar', '-o', tar, commit], { encoding: 'utf8' }); if (r.status) throw new Error('git archive: ' + r.stderr);
+      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); if (r.status) throw new Error('tar: ' + r.stderr);
+      r = spawnSync(process.execPath, [join(base, 'src/tools/build-site.mjs'), '--out', dir], { encoding: 'utf8' }); if (r.status) throw new Error('page 96c1b02e build: ' + r.stderr);
+    }
+  }
+  const got = createHash('sha256').update(readFileSync(join(dir, 'index.html'))).digest('hex');
+  if (got !== OLD_SHA) throw new Error(`harness: the old page's index.html hashes ${got.slice(0, 8)}…, not 96c1b02e…`);
+  const srv = await serve(dir); oldBase = { url: `http://127.0.0.1:${srv.address().port}/`, srv, dir };
+  return oldBase;
+}
+/** Every file of the context's project folder, base64, by path (loadProject's input). */
+const projectFiles = (s) => s.p.evaluate(async () => {
+  const out = {};
+  const walk = async (dir, pre) => { for await (const [n, hd] of dir.entries()) { const q = pre ? `${pre}/${n}` : n; if (hd.kind === 'directory') { await walk(hd, q); continue; }
+    const b = new Uint8Array(await (await hd.getFile()).arrayBuffer()); let str = ''; for (let i = 0; i < b.length; i += 0x8000) str += String.fromCharCode(...b.subarray(i, i + 0x8000)); out[q] = btoa(str); } };
+  await walk(await (await navigator.storage.getDirectory()).getDirectoryHandle('M3 project'), ''); return out;
+});
+/** The work file's acts (sdd-work/4: arrays) with the name at each, from the setName before it; operations that are not acts passed over. */
+const strsOf = (v) => { const o = []; const r = (y) => { if (typeof y === 'string') o.push(y); else if (Array.isArray(y)) y.forEach(r); else if (y && typeof y === 'object') Object.values(y).forEach(r); }; r(v); return o; };
+const ISO_AT = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/; const timeIn = (a) => strsOf(a).find((x) => ISO_AT.test(x));
+const winOk = (at, w) => !!at && ISO_AT.test(at) && Date.parse(at) >= Math.floor(w.t0 / 1000) * 1000 && Date.parse(at) <= w.t1;
+const workActs = (w) => { const seq = []; let name = ''; for (const a of (w?.acts || [])) { if (!Array.isArray(a)) continue; if (a[0] === 'setName') { name = a[1]; continue; } if (/^(decide|setNullEquivalents|acceptAll|clear|reject|merge|split|confirm|reconsider|keep)/i.test(String(a[0]))) seq.push({ a, name }); } return seq; };
+async function workFiles(s) { const out = []; for (const f of await s.list('sdd/work')) out.push({ f, text: await s.readFile(`sdd/work/${f}`) }); return out; }
+const mainThing = (s, id) => s.p.getByRole('main').locator(`[data-testid="thing"][data-thing="${id}"]`);
+async function mergeT2t1(s) {
+  await mainThing(s, 't2').first().getByRole('button', { name: 'Merge with…', exact: true }).click(); await s.settle();
+  const d = s.p.getByRole('dialog', { name: 'Merge t2 with', exact: true }); if (!(await d.count())) return false;
+  await d.first().getByRole('radio', { name: 't1', exact: true }).check(); await d.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); return true;
+}
+/** The visible merge notes of the main pane and the refused-save notice beside Save SDD to project. */
+const draftState = (s) => s.p.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+  const main = document.querySelector('main') || document.body;
+  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm(m.textContent.replace(/Clear decision\s*$/, '')) }));
+  const items = [...main.querySelectorAll('[data-testid="item"]')].filter(vis).map((i) => [i.dataset.key, norm(i.querySelector('[data-testid="decision"]')?.textContent)]);
+  const e = [...document.querySelectorAll('[data-testid="save-refusal"]')].find(vis); let refusal = null;
+  if (e) { const link = e.querySelector('[data-testid="save-refusal-link"]'); const c = e.cloneNode(true); c.querySelector('[data-testid="save-refusal-link"]')?.remove();
+    const save = [...document.querySelectorAll('button')].find((b) => vis(b) && norm(b.textContent) === 'Save SDD to project'); let a = e; while (a && save && !a.contains(save)) a = a.parentElement;
+    refusal = { text: norm(c.textContent), link: link ? norm(link.textContent) : null, beside: !!save && !!a && a.querySelectorAll('[data-testid="item"]').length === 0 }; }
+  return { notes, items, refusal, name: document.querySelector('input[aria-label="Your name"]')?.value ?? null, message: norm(document.querySelector('[data-testid="message"]')?.textContent) };
+});
+await scene('W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is never saved under the saver\'s name: the save refused with the act named, Go to the merge; made again by name, each acceptance its own act\'s time (CV-O3, CV-O4; Q-D3 option A)', async () => {
+  const old = await oldPage();
+  // page 96c1b02e: the draft, its merge made with Your name empty
+  const c0 = await computer(); const o = await page(c0, old.url);
+  await o.openFolder(); await o.makeProject('P16 unnamed merge'); await o.addSchema(F('minimal-organization.json')); await o.openSchema(); await o.start();
+  await o.build(); await o.copy(); await o.paste(rd(W('minimal/proposal-things.txt')));
+  const t0m = Date.now(); const merged = await mergeT2t1(o); const wm1 = { t0: t0m, t1: Date.now() };
+  if (!merged) { await c0.close(); return 'harness: page 96c1b02e opened no "Merge t2 with" dialog with Your name empty'; }
+  await o.name(BY); const wa = []; for (const k of KEYS) { const t = Date.now(); await o.accept(k); wa.push({ t0: t, t1: Date.now() }); }
+  await o.waitSaved(); await o.p.waitForTimeout(300); const files = await projectFiles(o); await c0.close();
+  // this page: the project carried over, the draft continued
+  const c = await computer(); const s = await page(c); await loadProject(s, files); await s.openFolder();
+  const rows = await s.tree.locator('[data-testid="draft"]').evaluateAll((els) => els.map((e) => e.dataset.key));
+  if (rows.length !== 1) { await c.close(); return `the project from page 96c1b02e lists ${rows.length} drafts, want 1`; }
+  await openDraft(s, rows[0]); const v0 = await draftState(s);
+  const opened = allF(eq(v0.notes, [{ thing: 't1', text: 't2 and t1 will be saved as ot:Organization.' }], 'the continued draft: the merge note on t1\'s block'),
+    eq(v0.items.map(([, d]) => d), KEYS.map(() => `Accepted by ${BY}`), 'the continued draft: the three items'));
+  if (opened !== true) { await c.close(); return opened; }
+  const work0 = await workFiles(s); const sdd0 = (await s.list('sdd')).filter((f) => f.endsWith('.jsonld'));
+  const ts0 = Date.now(); await s.save(); await s.p.waitForTimeout(2000); await s.settle(); const ts1 = Date.now();
+  const sdd1 = (await s.list('sdd')).filter((f) => f.endsWith('.jsonld')); const made = sdd1.filter((f) => !sdd0.includes(f)); const v1 = await draftState(s);
+  if (made.length) {
+    const j = JSON.parse(await s.readFile(`sdd/${made[0]}`)); const th = (j.things || []).find((t) => t.key === 'ot:Organization');
+    const r = `Save SDD to project saved sdd/${made[0]} though the merge was made with no name: ot:Organization's acceptance ${JSON.stringify(th?.acceptance)}${th?.acceptance?.by === BY ? ' (the saver\'s name)' : ''}${winOk(th?.acceptance?.at, { t0: ts0, t1: ts1 }) ? ' (the save\'s time)' : ''}; the message ${JSON.stringify(v1.message)}`;
+    await c.close(); return r;
+  }
+  const want = 'Nothing was saved. A Merge act was made with no name (t2 and t1), and an SDD records who made each decision. Clear it and make it again with your name.';
+  const refused = allF(v1.refusal ? true : 'no notice beside Save SDD to project', eq(v1.refusal?.text, want, 'the notice'), eq(v1.refusal?.link, 'Go to the merge', 'its link'), eq(v1.refusal?.beside, true, 'the notice is beside Save SDD to project'));
+  let place = { focused: false };
+  const link = s.p.locator('[data-testid="save-refusal"] [data-testid="save-refusal-link"]');
+  if (await link.count()) { await s.p.evaluate(() => window.scrollTo(0, 0)); await link.first().click(); await s.settle(); await s.p.waitForTimeout(300);
+    place = await s.p.evaluate(() => { const a = document.activeElement; return { focused: !!(a && a.matches('[data-testid="merge-note"]')), active: a ? `${a.tagName.toLowerCase()}[data-testid=${a.dataset?.testid}]` : null }; }); }
+  const work1 = await workFiles(s);
+  const before = allF(refused, eq(place.focused, true, `Go to the merge: the merge note focused (${place.active})`), eq(work1, work0, 'the draft (its work file) after the refused save'));
+  if (before !== true) { await c.close(); return before; }
+  await s.p.getByRole('main').locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+  const t2m = Date.now(); const again = await mergeT2t1(s); const wm2 = { t0: t2m, t1: Date.now() };
+  if (!again) { await c.close(); return 'no "Merge t2 with" dialog for the merge made again'; }
+  const nameNow = (await draftState(s)).name;
+  await s.waitSaved(); const tsa = Date.now(); await s.save(); let path; try { path = await s.waitCommitted(); } catch { const v = await draftState(s); await c.close(); return `the save after the merge made again (Your name ${JSON.stringify(nameNow)}) was not made: ${JSON.stringify(v.refusal ?? v.message)}`; }
+  const tsb = Date.now(); const text = await s.readFile(path); const j = JSON.parse(text);
+  const ats = [...KEYS.map((k, i) => [`mapping ${k}`, (j.mappings || []).find((m) => m.key === k)?.acceptance, wa[i]]), ['thing ot:Organization', (j.things || []).find((t) => t.key === 'ot:Organization')?.acceptance, wm2]];
+  const r = allF(sddBytesMatch(text, 'minimal/sdd-merged-new.jsonld'),
+    ...ats.map(([what, acc, w]) => all(eq(acc?.by, BY, `${what}: acceptance.by`), winOk(acc?.at, w) ? true : `${what}: acceptance.at ${acc?.at} is not the time of its own act (${new Date(w.t0).toISOString()} – ${new Date(w.t1).toISOString()})`,
+      !winOk(acc?.at, { t0: tsa, t1: tsb }) || winOk(acc?.at, w) ? true : `${what}: acceptance.at ${acc?.at} is the save's time`)),
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+await scene('W-PRO1-Δ30 (c): in a project, an entry typed and not left records no act in the work file; left (Tab), exactly one, with that entry (CV-O2, CV-O3, V-O1; J-M6-2)', async () => {
+  const c = await computer(); const s = await page(c);
+  await s.openFolder(); await s.makeProject('P30 null-equivalents'); await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s);
+  await s.waitSaved(); await s.p.waitForTimeout(1100);
+  const f = s.p.getByRole('main').locator(`[data-testid="item"][data-key="${KEYS[2]}"]`).first().getByLabel('Null-equivalents'); const entry = ' N/A , -, ';
+  await f.click(); await f.press('Control+a'); await f.press('Delete'); const t0 = Date.now(); await s.p.keyboard.type(entry); await s.settle();
+  await s.p.waitForTimeout(1500); await s.waitSaved(); await s.p.waitForTimeout(300);
+  const w1 = await workFiles(s); const seq1 = w1.length === 1 ? workActs(JSON.parse(w1[0].text)) : null;
+  const ne1 = (seq1 || []).filter((z) => /NullEquivalents/i.test(String(z.a[0])));
+  const typed = allF(eq(w1.length, 1, 'work files'), eq(ne1.map((z) => z.a), [], 'the entry typed, the field not left, Draft saved: null-equivalents acts in the work file'));
+  if (typed !== true) { await c.close(); return typed; }
+  await s.p.keyboard.press('Tab'); await s.settle(); const win = { t0, t1: Date.now() };
+  await s.p.waitForTimeout(1500); await s.waitSaved(); await s.p.waitForTimeout(300);
+  const w2 = await workFiles(s); const seq2 = w2.length === 1 ? workActs(JSON.parse(w2[0].text)) : [];
+  const ne2 = seq2.filter((z) => /NullEquivalents/i.test(String(z.a[0])));
+  const r = allF(eq(ne2.length, 1, `the field left (Tab), Draft saved: null-equivalents acts in the work file: ${JSON.stringify(ne2.map((z) => z.a)).slice(0, 400)}`),
+    strsOf(ne2[0]?.a).includes(KEYS[2]) ? true : `the act is not on ${KEYS[2]}: ${JSON.stringify(ne2[0]?.a)}`, strsOf(ne2[0]?.a).includes(entry) ? true : `the act does not hold the entry ${JSON.stringify(entry)}: ${JSON.stringify(ne2[0]?.a)}`,
+    eq(ne2[0]?.name, BY, 'the name at the act'), winOk(timeIn(ne2[0]?.a), win) ? true : `its time ${timeIn(ne2[0]?.a)} is not within the entry's window`, eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close(); if (oldBase) oldBase.srv.close();
 const failed = results.filter((x) => x.ok === false).length, skipped = results.filter((x) => x.ok === null).length;
 console.log((failed ? `\n${failed} of ${results.length - skipped} H-O3 checks failed` : `\nok: all ${results.length - skipped} H-O3 checks pass`) + (skipped ? `; ${skipped} skipped (pending fixtures)` : ''));
 const out = arg('--out'); if (out) writeFileSync(out, JSON.stringify({ chromium: browser.version(), results }, null, 2) + '\n');

@@ -1,0 +1,30 @@
+
+V-O1 0/1 · V-O2 1/1 · V-O3 1/1 · crashed 0 · 54 s · CLI calls 14
+  V-O1  pass  a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split: 266 pass, 0 fail
+  V-O1  pass  V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2): 2 pass, 0 fail
+  V-O1  pass  a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts): 6 pass, 0 fail
+  V-O1  pass  the page validates a reply exactly when the CLI does (reliance): 6 pass, 0 fail
+  V-O1  pass  the decisions shown are exactly those held: 798 pass, 0 fail
+  V-O1  pass  acceptorName changes only on the name act: 38 pass, 0 fail
+  V-O1  pass  relations change only on the Relation act: 141 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading: 5 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name: 48 pass, 0 fail
+  V-O1  pass  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report): 48 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name: 43 pass, 0 fail
+  V-O1  pass  an act changes decisions only for the keys it names: 369 pass, 0 fail
+  V-O1  pass  confirmations change only on Confirm assessed: 54 pass, 0 fail
+  V-O1  pass  Reject thing rejects the items about the thing: 10 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing: 8 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing: 1 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails): 11 pass, 0 fail
+  V-O1  FAIL  V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails): 67 pass, 3 fail
+  V-O1  pass  V-O1 acts as performed: each act with the name in Your name (a misattributed act fails): 18 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: each act with the time of the click: 18 pass, 0 fail
+  V-O1  pass  Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected: 1 pass, 0 fail
+  V-O1  pass  V-O1 acts as performed: every Clear decision with the act it clears: 14 pass, 0 fail
+  V-O1  pass  Accept all N decides exactly N undecided items: 1 pass, 0 fail
+  V-O1  pass  a split is recorded as a split block: 2 pass, 0 fail
+  V-O1  pass  a split shows the moved attributes under a new block Split from {id} (CV-O2): 2 pass, 0 fail
+  V-O1  pass  a split changes no decision: 42 pass, 0 fail
+  V-O1  pass  V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one: 1 pass, 0 fail
+  V-O2  pass  the request log after load is empty: 1 pass, 0 fail

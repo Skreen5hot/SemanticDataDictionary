@@ -802,10 +802,19 @@ async function VS5(results) {
   };
   // v0.8: sequences over G1 schemas, then over G3 contracts (C-S6 and C-S7 on NSC input: R-S17 with R7, R-S31 item
   // hashes, R-S32, R-S33's snapshot; the expected carry is the judge's tools/lib/nsc-spec.mjs carriedKeys/expectedPlan).
-  const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: NG3(100) }, (_, k) => ({ i: 'g3-' + k, g3: k }))];
-  await pool(items, 4, async ({ i, g3: k3 }) => {
+  // Task F (the registrar's ruling on Q-D1, option C, 2026-12-14): every V-S5 case the judge or CI found with Q-D1's shape
+  // (a type rejected, an attribute accepted about its referent, a confirmation naming it; the CLI wrote, the model wanted
+  // E-ACC-UNCONFIRMED) runs in every V-S5 run under its original seed, judged in full; the model now wants E-ACC-ABOUT
+  // (m6/judge.md D6.4 and E5.1; m7/judge.md F5). `--cases regq-…` (with any --seed) runs only those.
+  const QD1 = { 'd-h-s1-host': ['16', '35', '62', 'g3/69', 'g3/79', 'g3/83', 'g3/93'], 'e-h-s1-host': ['17', '18', '97', 'g3/53'],
+    'h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153': ['8', '11', '13', '43', '63', '78', '80', '87'], 'rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153': ['47', '55', '68', '71', 'g3/68', 'g3/94'] };
+  const REGQ = Object.entries(QD1).flatMap(([tag, ks]) => ks.map((k) => ({ i: `regq-${tag.split('-').slice(0, 3).join('-').slice(0, 14)}-${k.replace('/', '-')}`, seed: `${tag}/V-S5/${k}`, ...(k.startsWith('g3/') ? { g3: Number(k.slice(3)) } : {}), reg: true })));
+  const CASES5 = (() => { const j = process.argv.indexOf('--cases'); return j > 0 ? new Set(process.argv[j + 1].split(',')) : null; })();
+  const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: NG3(100) }, (_, k) => ({ i: 'g3-' + k, g3: k })), ...REGQ].filter((x) => !CASES5 || CASES5.has(String(x.i)));
+  P.extra.regressions = REGQ.length;
+  await pool(items, 4, async ({ i, g3: k3, seed: regSeed }) => {
     const nsc = k3 !== undefined;
-    const seed = nsc ? g3Seed('V-S5', k3) : `${TAG}/V-S5/${i}`; const c = P.begin(seed); c.dir = caseDir('V-S5', i);
+    const seed = regSeed ?? (nsc ? g3Seed('V-S5', k3) : `${TAG}/V-S5/${i}`); const c = P.begin(seed); c.dir = caseDir('V-S5', i);
     const rng = new Rng(seed + '/ops'); const asg = new Assignment(seed + '/asg');
     // v0.8.1 (R-S35): a second, equally valid assignment. Its replies validate alone, but mixed with asg's (across batches,
     // rounds, or over a previous SDD) a relation can fail against the final referent classes, so refusals are drawn.
@@ -937,6 +946,7 @@ async function VS5(results) {
         const model = AM.modelAccept({ skeleton: st.sk, slots: slotsV1, prev: prev?.obj ?? null, prevSha: prevPath ? sha(rd(prevPath)) : null, reports: inc.map((x) => ({ rep: x.rep, sha: sha(rd(x.path)), paste: { sha: sha(rd(x.paste)), obj: x.obj } })), dec: decObj, skeletonSha: sha(rd(st.K)), sameSource: nsc ? prev?.obj.source?.contractId === st.contract.contractId : true });
         const MS = (P.extra.model ||= { acts: 0, refusals: {}, ambiguous: 0, written: 0 }); MS.acts++;
         const e = stderrCode(r);
+        for (const a of model.readings || []) { (P.extra.readings ||= {}); P.extra.readings[a] = (P.extra.readings[a] || 0) + 1; }
         if (model.ambiguous.length) { MS.ambiguous++; (P.extra.ambiguousReasons ||= {}); for (const a of model.ambiguous) P.extra.ambiguousReasons[a.replace(/[^ ]*[:/][^ ]*/g, '…')] = (P.extra.ambiguousReasons[a.replace(/[^ ]*[:/][^ ]*/g, '…')] || 0) + 1; }
         if (model.refusal) {
           const w = model.refusal; MS.refusals[w.code] = (MS.refusals[w.code] || 0) + 1;

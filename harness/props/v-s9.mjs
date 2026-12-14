@@ -64,6 +64,10 @@ export async function VS9(results, ctx) {
   // act of a case reaches the defect can move between runs (the CLI's outputs carry the act's time), so each case is
   // judged in full, as any V-S9 case is.
   REGRESSIONS.push(...[5, 6, 7, 11, 12, 49, 57, 63, 64, 81, 85, 93, 96, 97].map((k) => ({ i: 'regd-' + k, seed: `d-h-s1-host/V-S9/${k}`, reg: true, regM6: true })));
+  // Task F (the ruling on Q-D1, option C): CI's V-S9 cases of Q-D1's shape on b6cd6c4 (m7/judge.md F5), under their seeds
+  // with the generator of that run (`m6` on); with regd-64 and regd-96 above, the model now wants E-ACC-ABOUT
+  for (const [tag, ks] of [['h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153', ['4', '15', '74', '97', 'g3/15', 'g3/18', 'g3/25']], ['rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153', ['50']]])
+    REGRESSIONS.push(...ks.map((k) => ({ i: `regq-${tag.slice(0, 4).replace(/-$/, '')}-${k.replace('/', '-')}`, seed: `${tag}/V-S9/${k}`, ...(k.startsWith('g3/') ? { g3: Number(k.slice(3)) } : {}), reg: true, regM6: true })));
   const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: N(30) }, (_, k) => ({ i: 'g3-' + k, g3: k })), ...REGRESSIONS].filter((x) => !CASES || CASES.has(String(x.i)));
   await pool(items, 4, async ({ i, g3: k3, seed: regSeed, reg, regM6 }) => {
     const nsc = k3 !== undefined, seed = regSeed ?? (nsc ? `${TAG}/V-S9/g3/${k3}` : `${TAG}/V-S9/${i}`);

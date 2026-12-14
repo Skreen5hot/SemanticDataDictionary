@@ -1,0 +1,21 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 249/258 pass
+   FAIL W-CS6-Δ98 ot:Organization rejected, Name and Cost Center accepted (W-CS6-Δ21's relations) → E-ACC-ABOUT at:Organization/Name, nothing written: exit 0, want 1
+   FAIL W-CS6-Δ99 ot:Software rejected, every other key accepted, C({R, t9}) → E-ACC-ABOUT at:Software/Last Scanned (first in key order), nothing written: exit 0, want 1
+   FAIL W-CS6-Δ99 (b) without confirmations → the same refusal, not E-ACC-UNCONFIRMED: stderr code E-ACC-UNCONFIRMED, want E-ACC-ABOUT
+   FAIL W-CS6-Δ99 (c) the entry's thing {key: ot:Software} → the same refusal: stderr code E-ACC-UNCONFIRMED, want E-ACC-ABOUT
+   FAIL W-CS6-Δ102 (a) W-CS6-Δ95's command with {ot:Organization: ["N/A"]} (before E-ACC-UNCOVERED) → exit 2, E-USAGE, message exactly: exit 1, want 2 (stderr: {"code":"E-ACC-UNCOVERED","key":"at:Organization/Name","field":null,"value":"accept","rule":"R-S18","message":"No suppli)
+   FAIL W-CS6-Δ102 (b) the same with nullEquivalents [] → exit 2, E-USAGE, message exactly: stderr message "decisions: \"nullEquivalents\" must be an object", want exactly "nullEquivalents must be an object"
+   FAIL W-CS6-Δ102 (c) the same with {Cost Center: "N/A"} → exit 2, E-USAGE, message exactly: stderr message "decisions: nullEquivalents for at:Organization/Cost Center must be an array of strings", want exactly "nullEquivalents gives at:Organization/Cost Center a value that is not an array of strings"
+   FAIL W-CS6-Δ102 (d) W-CS6-N's inputs, Name reject, {ot:Organization, Name} in that member order → Name, first in key order → exit 2, E-USAGE, message exactly: stderr message "nullEquivalents names ot:Organization, which is not an attribute decided \"accept\" in these decisions", want exactly "nullEquivalents names at:Organization/Name, which is not an attribute decided \"accept\" in these decisions"
+   FAIL W-CS6-Δ102 (f) W-CS6-Δ8's inputs (wrong skeleton) with nullEquivalents [] (before the binding) → exit 2, E-USAGE, message exactly: stderr message "decisions: \"nullEquivalents\" must be an object", want exactly "nullEquivalents must be an object"
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 2/2 pass
+static (witness files judged by the spec text): 88/88 pass
+
+608 pass, 9 fail, 0 skip (pending)

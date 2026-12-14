@@ -1,0 +1,5076 @@
+{
+ "environment": {
+  "node": "v25.2.1",
+  "os": "win32 10.0.19045 x64",
+  "cpuCount": 8,
+  "pageSha256": "96c1b02e183cb8ccf07fa8c1d4ff40a118c67e15e1e3bf11459f8cf210c270b9",
+  "startedAt": "2026-12-14T11:34:41.755Z",
+  "chromium": "141.0.7390.37",
+  "finishedAt": "2026-12-14T11:38:42.590Z",
+  "runtimeSeconds": 241
+ },
+ "command": "node harness/props/v-o10.mjs --n 300 --seed m4-v1.0-vo --sessions 0,1,2,3,4,68,105,110 --jobs 3 --out review/proposals/prop-008/m7/judge/f4-v-o/v-o10-old-page.json",
+ "seedTag": "m4-v1.0-vo",
+ "nRequested": 8,
+ "nCompleted": 8,
+ "final": true,
+ "cli": {
+  "calls": 115,
+  "netguardLogLines": 0,
+  "netguardLog": []
+ },
+ "properties": [
+  {
+   "id": "V-O1",
+   "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+   "n": 8,
+   "pass": 0,
+   "fail": 8,
+   "clauses": {
+    "a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split": {
+     "pass": 2472,
+     "fail": 0
+    },
+    "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)": {
+     "pass": 34,
+     "fail": 1
+    },
+    "a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)": {
+     "pass": 73,
+     "fail": 0
+    },
+    "the page validates a reply exactly when the CLI does (reliance)": {
+     "pass": 73,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name": {
+     "pass": 307,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name": {
+     "pass": 343,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)": {
+     "pass": 337,
+     "fail": 6
+    },
+    "the decisions shown are exactly those held": {
+     "pass": 4225,
+     "fail": 0
+    },
+    "acceptorName changes only on the name act": {
+     "pass": 283,
+     "fail": 0
+    },
+    "relations change only on the Relation act": {
+     "pass": 994,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading": {
+     "pass": 2,
+     "fail": 34
+    },
+    "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing": {
+     "pass": 0,
+     "fail": 21
+    },
+    "an act changes decisions only for the keys it names": {
+     "pass": 1893,
+     "fail": 0
+    },
+    "Reject thing rejects the items about the thing": {
+     "pass": 35,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply)": {
+     "pass": 13,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2)": {
+     "pass": 13,
+     "fail": 0
+    },
+    "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)": {
+     "pass": 88,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)": {
+     "pass": 464,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the name in Your name (a misattributed act fails)": {
+     "pass": 172,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the time of the click": {
+     "pass": 172,
+     "fail": 0
+    },
+    "V-O1 the save: no save gives \"This save would not record your decisions as made, on {key}.\"": {
+     "pass": 33,
+     "fail": 0
+    },
+    "every SDD saved records exactly the decisions held (CV-O3 v1.0)": {
+     "pass": 1011,
+     "fail": 0
+    },
+    "each thing a saved mapping names has its reply's class and label": {
+     "pass": 42,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with": {
+     "pass": 186,
+     "fail": 0
+    },
+    "no saved thing classed as information content without a confirmation": {
+     "pass": 49,
+     "fail": 0
+    },
+    "a prompt built over a previous SDD names it": {
+     "pass": 2,
+     "fail": 0
+    },
+    "confirmations change only on Confirm assessed": {
+     "pass": 107,
+     "fail": 1
+    },
+    "V-O1 acts as performed: an act on an item names the reply it was made on": {
+     "pass": 32,
+     "fail": 0
+    },
+    "a confirmation is the name and time of its Confirm assessed act": {
+     "pass": 7,
+     "fail": 0
+    },
+    "each carried mapping not decided again is byte-identical": {
+     "pass": 83,
+     "fail": 0
+    },
+    "a merge is recorded as a merge note": {
+     "pass": 5,
+     "fail": 0
+    },
+    "a merge changes no decision": {
+     "pass": 79,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made": {
+     "pass": 60,
+     "fail": 6
+    },
+    "V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order": {
+     "pass": 10,
+     "fail": 0
+    },
+    "a refused save shows its refusal": {
+     "pass": 16,
+     "fail": 0
+    },
+    "a split is recorded as a split block": {
+     "pass": 8,
+     "fail": 0
+    },
+    "a split shows the moved attributes under a new block Split from {id} (CV-O2)": {
+     "pass": 8,
+     "fail": 0
+    },
+    "a split changes no decision": {
+     "pass": 110,
+     "fail": 0
+    },
+    "V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing": {
+     "pass": 2,
+     "fail": 0
+    },
+    "Accept all N decides exactly N undecided items": {
+     "pass": 10,
+     "fail": 0
+    },
+    "V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one": {
+     "pass": 9,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing": {
+     "pass": 5,
+     "fail": 0
+    },
+    "V-O1 acts as performed: every Clear decision with the act it clears": {
+     "pass": 95,
+     "fail": 0
+    },
+    "no relation outside the chooser's candidates at the act": {
+     "pass": 7,
+     "fail": 0
+    },
+    "Reject thing reconsiders a carried item about the thing that no validated reply covers": {
+     "pass": 6,
+     "fail": 0
+    },
+    "Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected": {
+     "pass": 8,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own": {
+     "pass": 0,
+     "fail": 6
+    }
+   },
+   "failures": [
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 8ead15dc: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 13 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"]] and 28 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "step 1: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 8ead15dc: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 13 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"]] and 28 more",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "step 2: Accept on at:object-type-attribute~1scan-event-0~1status-7 with Your name empty is enabled and not described by the name-required text",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1scan-event-0~1status-7"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "step 2: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 8ead15dc: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 13 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"]] and 28 more",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1scan-event-0~1status-7"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "step 3: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 8ead15dc: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 13 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"]] and 28 more",
+     "step": 3,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1scan-event-0~1status-7"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/2",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 1cb9d482: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 8 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1organization-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1organization-0-0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"]] and 20 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/2",
+     "detail": "step 1: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 1cb9d482: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 8 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1organization-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1organization-0-0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"]] and 20 more",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/2",
+     "detail": "step 2: Reject thing on t1 with Your name empty is enabled and not described by the name-required text",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject thing",
+       "where": "t1"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 0: Reject on at:object-type-attribute~1laptop-2~1version-6 with Your name empty is enabled and not described by the name-required text",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 0b7c3c0a: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      },
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 1: Accept on at:object-type-attribute~1laptop-2~1serial-number-22 with Your name empty is enabled and not described by the name-required text",
+     "step": 1,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      },
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 1: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 0b7c3c0a: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 1,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      },
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 2: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 0b7c3c0a: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 2,
+     "trace": [
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      },
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 3: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 0b7c3c0a: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 3,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      },
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      },
+      {
+       "t": "build",
+       "nb": 2
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 4: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 0b7c3c0a: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 4,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1version-6"
+      },
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      },
+      {
+       "t": "build",
+       "nb": 2
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:two-objects-fenced",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 5: Reject on at:object-type-attribute~1laptop-2~1code-2-17 with Your name empty is enabled and not described by the name-required text",
+     "step": 5,
+     "trace": [
+      {
+       "t": "nullEq",
+       "key": "at:object-type-attribute~1laptop-2~1email-15"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      },
+      {
+       "t": "build",
+       "nb": 2
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:two-objects-fenced",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1code-2-17"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 5: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 0b7c3c0a: 0 name-required text(s); reply 6b0c2c6e: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"],[\"Reject thing\",\"t3\",\"enabled\",\"not described\"],[\"Merge with…\",\"t3\",\"enabled\",\"not described\"]] and 37 more",
+     "step": 5,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      },
+      {
+       "t": "build",
+       "nb": 2
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:two-objects-fenced",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1laptop-2~1code-2-17"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 3c0f5e98: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1scan-event-0-0\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1scan-event-0~1notes-1\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 29,
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+       "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1scan-event-0~1ip-address-11",
+       "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1scan-event-0~1status-7",
+       "v": "cco:ont00001788"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1scan-event-0~1serial-number-2-9",
+       "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/1",
+     "detail": "step 29: Accept on at:object-type-attribute~1scan-event-0~1start-0 with Your name empty is enabled and not described by the name-required text",
+     "step": 29,
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1scan-event-0~1ip-address-11",
+       "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1scan-event-0~1status-7",
+       "v": "cco:ont00001788"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1scan-event-0~1serial-number-2-9",
+       "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1scan-event-0~1start-0"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 6b0c2c6e: 0 name-required text(s); reply 1a2c51f0: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1laptop-2~1code-2-17\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 14,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Cancel",
+       "what": "merge"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Cancel",
+       "what": "merge"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1ticket-0~1email-5",
+       "v": "bfo:BFO_0000115"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 14: Accept on at:object-type-attribute~1laptop-2~1code-2-17 with Your name empty is enabled and not described by the name-required text",
+     "step": 14,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Cancel",
+       "what": "merge"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Cancel",
+       "what": "merge"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1ticket-0~1email-5",
+       "v": "bfo:BFO_0000115"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1code-2-17"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/2",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 1cb9d482: 0 name-required text(s); reply 4cf58790: 0 name-required text(s); reply 9031cec5: 0 name-required text(s); reply c5ba378a: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 4 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Reject thing\",\"t3\",\"enabled\",\"not described\"],[\"Merge with…\",\"t3\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1ports-protocols-1~1ip-address-3\",\"enabled\",\"not described\"]] and 28 more",
+     "step": 27,
+     "trace": [
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "mutated:referent-class",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "reject",
+       "key": "at:object-type-attribute~1ports-protocols-1~1ip-address-3",
+       "rp": "1cb9d482a057b4c7072256f7a7c969f4bcbbaeadb6d381d257a193c1ca9a8fdf"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1organization-0-0",
+       "rp": "9031cec5f456956fa5c60a8578df51a0a370e2038e62c6ad0cf62ca646163bc5"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/2",
+     "detail": "step 27: Accept on at:Organization 0/Notes with Your name empty is enabled and not described by the name-required text",
+     "step": 27,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "mutated:referent-class",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "reject",
+       "key": "at:object-type-attribute~1ports-protocols-1~1ip-address-3",
+       "rp": "1cb9d482a057b4c7072256f7a7c969f4bcbbaeadb6d381d257a193c1ca9a8fdf"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1organization-0-0",
+       "rp": "9031cec5f456956fa5c60a8578df51a0a370e2038e62c6ad0cf62ca646163bc5"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:Organization 0/Notes"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 1a2c51f0: 0 name-required text(s); reply 84a79479: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"th:at:object-type-attribute~1ticket-0~1capacity-gb-1\",\"enabled\",\"not described\"],[\"Merge with…\",\"th:at:object-type-attribute~1ticket-0~1capacity-gb-1\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1ticket-0~1email-5\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1ticket-0~1email-5\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1ticket-0~1status-19\",\"enabled\",\"not described\"],[\"Reject\",\"at:object-type-attribute~1ticket-0~1status-19\",\"enabled\",\"not described\"]] and 29 more",
+     "step": 30,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1laptop-2~1owner-2-12",
+       "v": "cco:ont00001993"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1ticket-0~1capacity-gb-1",
+       "items": [
+        "at:object-type-attribute~1ticket-0~1email-5"
+       ],
+       "carried": [
+        "at:object-type-attribute~1ticket-0~1owner-2-4",
+        "at:object-type-attribute~1ticket-0~1capacity-gb-1",
+        "at:object-type-attribute~1ticket-0~1gro-e-3"
+       ],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "build",
+       "nb": 2
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/0",
+     "detail": "step 30: Merge with… on th:at:object-type-attribute~1ticket-0~1capacity-gb-1 with Your name empty is enabled and not described by the name-required text",
+     "step": 30,
+     "trace": [
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1laptop-2~1owner-2-12",
+       "v": "cco:ont00001993"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1ticket-0~1capacity-gb-1",
+       "items": [
+        "at:object-type-attribute~1ticket-0~1email-5"
+       ],
+       "carried": [
+        "at:object-type-attribute~1ticket-0~1owner-2-4",
+        "at:object-type-attribute~1ticket-0~1capacity-gb-1",
+        "at:object-type-attribute~1ticket-0~1gro-e-3"
+       ],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "build",
+       "nb": 2
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Merge with…",
+       "where": "th:at:object-type-attribute~1ticket-0~1capacity-gb-1"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 62401496: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 29 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1network-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1network-0-0\",\"enabled\",\"not described\"]] and 70 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "step 1: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 62401496: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 29 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1network-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1network-0-0\",\"enabled\",\"not described\"]] and 70 more",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "save",
+       "what": "step 1",
+       "downloaded": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 90617fe7: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 11 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"]] and 25 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "step 1: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 90617fe7: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 11 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"]] and 25 more",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:Site 0/Größe",
+       "v": "cco:ont00001780"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "step 2: Reject on at:Site 0/Purchase Date with Your name empty is enabled and not described by the name-required text",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:Site 0/Größe",
+       "v": "cco:ont00001780"
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:Site 0/Purchase Date"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 90617fe7: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 5 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"]] and 25 more",
+     "step": 9,
+     "trace": [
+      {
+       "t": "rejectThing",
+       "ref": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac|t2",
+       "items": [
+        "at:object-type-attribute~1site-0~1cost-center-2",
+        "at:object-type-attribute~1site-0~1code-1",
+        "at:Site 0/Größe",
+        "at:object-type-attribute~1site-0~1status-4"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "relation",
+       "key": "at:Site 0/Größe",
+       "v": "cco:ont00001854"
+      },
+      {
+       "t": "name",
+       "n": "Ж. Тестер 😀"
+      },
+      {
+       "t": "accept",
+       "key": "at:Site 0/a~1b~0c",
+       "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1site-0~1cost-center-2",
+       "v": ""
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "step 9: Reject on at:object-type-attribute~1site-0~1active-6 with Your name empty is enabled and not described by the name-required text",
+     "step": 9,
+     "trace": [
+      {
+       "t": "relation",
+       "key": "at:Site 0/Größe",
+       "v": "cco:ont00001854"
+      },
+      {
+       "t": "name",
+       "n": "Ж. Тестер 😀"
+      },
+      {
+       "t": "accept",
+       "key": "at:Site 0/a~1b~0c",
+       "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1site-0~1cost-center-2",
+       "v": ""
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1site-0~1active-6"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 90617fe7: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:Site 0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"]] and 24 more",
+     "step": 13,
+     "trace": [
+      {
+       "t": "name",
+       "n": "Ж. Тестер 😀"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "merge"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1site-0~1status-4",
+       "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+      },
+      {
+       "t": "accept",
+       "key": "ot:Site 0",
+       "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/4",
+     "detail": "step 13: Accept on at:object-type-attribute~1site-0~1status-4 with Your name empty is enabled and not described by the name-required text",
+     "step": 13,
+     "trace": [
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "merge"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1site-0~1status-4",
+       "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+      },
+      {
+       "t": "accept",
+       "key": "ot:Site 0",
+       "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1site-0~1status-4"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/68",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 780c658e: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 8 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"]] and 14 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/68",
+     "detail": "step 1: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 780c658e: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 8 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"]] and 14 more",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "k2:approval-batch",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/68",
+     "detail": "step 2 (Split…): Split… on t1 with Your name empty is enabled and not described by the name-required text",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "k2:approval-batch",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Split…",
+       "where": "t1"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/68",
+     "detail": "step 2: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 780c658e: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 8 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"]] and 14 more",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "k2:approval-batch",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Split…",
+       "where": "t1"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 62401496: 0 name-required text(s); reply d1795efc: 0 name-required text(s); reply c892df91: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 28 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-1-1\",\"enabled\",\"not described\"]] and 82 more",
+     "step": 12,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "k2:toplevel-decisions",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:instruction-prose",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "save",
+       "what": "step 10",
+       "downloaded": false
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "step 12: Accept on at:object-type-attribute~1laptop-2~1notes-11 with Your name empty is enabled and not described by the name-required text",
+     "step": 12,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:instruction-prose",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "save",
+       "what": "step 10",
+       "downloaded": false
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1notes-11"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 62401496: 0 name-required text(s); reply d1795efc: 0 name-required text(s); reply c892df91: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 22 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-1-1\",\"enabled\",\"not described\"]] and 80 more",
+     "step": 15,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1notes-11"
+      },
+      {
+       "t": "name",
+       "n": "Aaron Damiano"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "6240149653017953d501544b335cab77ba201a921db5d2fae19cde8258148036|t4"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "c892df91a3dbbe4480b288beb61a67dd6259f2c8c4268c236fef9fb28addd58f|t1",
+       "items": [
+        "ot:object-type~1laptop-2-2",
+        "at:object-type-attribute~1laptop-2~1name-10",
+        "at:object-type-attribute~1laptop-2~1notes-11",
+        "at:object-type-attribute~1laptop-2~1email-12",
+        "at:object-type-attribute~1laptop-2~1gro-e-14",
+        "at:object-type-attribute~1laptop-2~1version-17"
+       ],
+       "carried": [],
+       "scopeC": [
+        "at:object-type-attribute~1laptop-2~1capacity-gb-22",
+        "at:object-type-attribute~1laptop-2~1ip-address-23",
+        "at:object-type-attribute~1laptop-2~1ip-address-2-24",
+        "ct:ot:object-type~1laptop-2-2"
+       ],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1laptop-2~1active-19",
+       "v": "cco:ont00001890"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "step 15: Reject on at:object-type-attribute~1network-0~1ip-address-6 with Your name empty is enabled and not described by the name-required text",
+     "step": 15,
+     "trace": [
+      {
+       "t": "name",
+       "n": "Aaron Damiano"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "6240149653017953d501544b335cab77ba201a921db5d2fae19cde8258148036|t4"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "c892df91a3dbbe4480b288beb61a67dd6259f2c8c4268c236fef9fb28addd58f|t1",
+       "items": [
+        "ot:object-type~1laptop-2-2",
+        "at:object-type-attribute~1laptop-2~1name-10",
+        "at:object-type-attribute~1laptop-2~1notes-11",
+        "at:object-type-attribute~1laptop-2~1email-12",
+        "at:object-type-attribute~1laptop-2~1gro-e-14",
+        "at:object-type-attribute~1laptop-2~1version-17"
+       ],
+       "carried": [],
+       "scopeC": [
+        "at:object-type-attribute~1laptop-2~1capacity-gb-22",
+        "at:object-type-attribute~1laptop-2~1ip-address-23",
+        "at:object-type-attribute~1laptop-2~1ip-address-2-24",
+        "ct:ot:object-type~1laptop-2-2"
+       ],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1laptop-2~1active-19",
+       "v": "cco:ont00001890"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1network-0~1ip-address-6"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/68",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 780c658e: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1ports-protocols-2-2\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1ports-protocols-2~1gro-e-4\",\"enabled\",\"not described\"]] and 13 more",
+     "step": 13,
+     "trace": [
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "mutated:referent-unknown",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "accept",
+       "key": "ct:ot:object-type~1ports-protocols-2-2",
+       "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+      },
+      {
+       "t": "reject",
+       "key": "at:Ports~1Protocols 2/IP Address 2",
+       "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+      },
+      {
+       "t": "accept",
+       "key": "at:Ports~1Protocols 2/Code",
+       "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/68",
+     "detail": "step 13: Accept on at:Ports~1Protocols 2/IP Address 2 with Your name empty is enabled and not described by the name-required text",
+     "step": 13,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "mutated:referent-unknown",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "accept",
+       "key": "ct:ot:object-type~1ports-protocols-2-2",
+       "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+      },
+      {
+       "t": "reject",
+       "key": "at:Ports~1Protocols 2/IP Address 2",
+       "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+      },
+      {
+       "t": "accept",
+       "key": "at:Ports~1Protocols 2/Code",
+       "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:Ports~1Protocols 2/IP Address 2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 62401496: 0 name-required text(s); reply d1795efc: 0 name-required text(s); reply c892df91: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 22 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"],[\"Merge with…\",\"t2\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1ports-protocols-1-1\",\"enabled\",\"not described\"]] and 80 more",
+     "step": 16,
+     "trace": [
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1laptop-2~1active-19",
+       "v": "cco:ont00001890"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1network-0~1ip-address-6"
+      },
+      {
+       "t": "name",
+       "n": "Aaron Damiano"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/3",
+     "detail": "step 16: Accept on at:object-type-attribute~1laptop-2~1active-19 with Your name empty is enabled and not described by the name-required text",
+     "step": 16,
+     "trace": [
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1network-0~1ip-address-6"
+      },
+      {
+       "t": "name",
+       "n": "Aaron Damiano"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1laptop-2~1active-19"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/105",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 5d13d291: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Accept all 10 validated\",null,\"enabled\",\"not described\"],[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1rack-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1rack-0-0\",\"enabled\",\"not described\"]] and 21 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/105",
+     "detail": "step 1: Reject on at:object-type-attribute~1rack-0~1name-0 with Your name empty is enabled and not described by the name-required text",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1rack-0~1name-0"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/105",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 5d13d291: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1rack-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1rack-0-0\",\"enabled\",\"not described\"],[\"Accept\",\"at:Rack 🖥 0/Start\",\"enabled\",\"not described\"]] and 20 more",
+     "step": 5,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1rack-0~1name-0"
+      },
+      {
+       "t": "name",
+       "n": "Ж. Тестер 😀"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1rack-0~1name-0",
+       "v": "cco:ont00001929"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-0~1name-0",
+       "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/105",
+     "detail": "step 5: Reject on ot:object-type~1rack-0-0 with Your name empty is enabled and not described by the name-required text",
+     "step": 5,
+     "trace": [
+      {
+       "t": "name",
+       "n": "Ж. Тестер 😀"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1rack-0~1name-0",
+       "v": "cco:ont00001929"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-0~1name-0",
+       "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "ot:object-type~1rack-0-0"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/105",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 5d13d291: 0 name-required text(s); reply 89c61ace: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Split…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:object-type~1rack-0-0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:object-type~1rack-0-0\",\"enabled\",\"not described\"],[\"Accept\",\"at:object-type-attribute~1rack-0~1start-2-1\",\"enabled\",\"not described\"]] and 20 more",
+     "step": 21,
+     "trace": [
+      {
+       "t": "reject",
+       "key": "at:Rack 🖥 0/Start",
+       "rp": "89c61ace5f6274b9cf674d3157e1d3be2eeb6b286f2055e5c45dedde53f4d6a5"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:markup-key",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "name",
+       "n": "Aaron Damiano"
+      },
+      {
+       "t": "reject",
+       "key": "at:Rack 🖥 0/Active",
+       "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-0~1name-0",
+       "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/105",
+     "detail": "step 21: Accept on at:Rack 🖥 0/Start with Your name empty is enabled and not described by the name-required text",
+     "step": 21,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:markup-key",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "name",
+       "n": "Aaron Damiano"
+      },
+      {
+       "t": "reject",
+       "key": "at:Rack 🖥 0/Active",
+       "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-0~1name-0",
+       "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:Rack 🖥 0/Start"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 0: Your name empty: 0 name-required text(s) at the top of 4. Decide; reply 47233a15: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:Network 0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:Network 0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"]] and 3 more",
+     "step": 0,
+     "trace": [
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "save",
+       "what": "carried prefix (A)",
+       "downloaded": true
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "reconsider"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "decides:mergedInto",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "name \"\": Your name empty: 0 name-required text(s) at the top of 4. Decide; reply e54c1cfa: 0 name-required text(s); decide controls not disabled or not described by the text: [[\"Reject thing\",\"t1\",\"enabled\",\"not described\"],[\"Merge with…\",\"t1\",\"enabled\",\"not described\"],[\"Accept\",\"ot:Network 0\",\"enabled\",\"not described\"],[\"Reject\",\"ot:Network 0\",\"enabled\",\"not described\"],[\"Confirm assessed\",\"t2\",\"enabled\",\"not described\"],[\"Reject thing\",\"t2\",\"enabled\",\"not described\"]] and 3 more",
+     "step": 4,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "decides:mergedInto",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "47233a156543364ff6fd1ae535c887976088283761b2cc48461b22ae5a9dcd37|t1",
+       "items": [
+        "ot:Network 0"
+       ],
+       "carried": [
+        "at:object-type-attribute~1network-0~1cost-center-1",
+        "at:object-type-attribute~1network-0~1owner-2",
+        "at:Network 0/Code"
+       ],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 9 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 4: Reject on at:object-type-attribute~1network-0~1version-2-3 with Your name empty is enabled and not described by the name-required text",
+     "step": 4,
+     "trace": [
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "47233a156543364ff6fd1ae535c887976088283761b2cc48461b22ae5a9dcd37|t1",
+       "items": [
+        "ot:Network 0"
+       ],
+       "carried": [
+        "at:object-type-attribute~1network-0~1cost-center-1",
+        "at:object-type-attribute~1network-0~1owner-2",
+        "at:Network 0/Code"
+       ],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "again",
+       "status": "Rejected: 9 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1network-0~1version-2-3"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "valid: the new reply 75fb4d08's blocks show [\"75fb4d08126e14ef2207bcf0fcd606fffdf1c8c54e508c588d7760d1cec9daaa|t1\"] at once: [{\"id\":\"t1\",\"items\":[\"ot:Network 0\",\"at:Network 0/Email\"],\"splitFrom\":null,\"confirmation\":null},{\"id\":\"t1\",\"items\":[\"at:object-type-attribute~1network-0~1owner-2\"],\"splitFrom\":null,\"confirmation\":\"Evidence and rationale assessed by Name \\\"quoted\\\" \\\\ back. This records a review of them; it identifies no individual.\"}]; the blocks shown: [[\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4",
+     "step": 30,
+     "trace": [
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "cco:ont00001921"
+      },
+      {
+       "t": "nullEqNoop",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      }
+     ]
+    },
+    {
+     "clause": "confirmations change only on Confirm assessed",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 30: 75fb4d08126e14ef2207bcf0fcd606fffdf1c8c54e508c588d7760d1cec9daaa|t1 confirmation \"Evidence and rationale assessed by Name \\\"quoted\\\" \\\\ back. This records a review of them; it identifies no individual.\", held null",
+     "step": 30,
+     "trace": [
+      {
+       "t": "nullEqNoop",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 30: [\"cec9daaa§cec9daaa|t1\"]; the blocks shown: [[\"f32718c7\",\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"],\"confirmed\"]]",
+     "step": 30,
+     "trace": [
+      {
+       "t": "nullEqNoop",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 30: the merge note \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" shown 2 time(s), in [\"f32718c7\",\"75fb4d08\"]; its merge was made in [\"f32718c7\"]",
+     "step": 30,
+     "trace": [
+      {
+       "t": "nullEqNoop",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 30: reply 75fb4d08 names th:at:Network 0/Email (merged into \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" in reply f32718c7) and shows its items [\"at:object-type-attribute~1network-0~1owner-2\"], with no known block th:at:Network 0/Email; its blocks: [[\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"]],[\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"]],[\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"]]]",
+     "step": 30,
+     "trace": [
+      {
+       "t": "nullEqNoop",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 31: [\"cec9daaa§cec9daaa|t1\"]; the blocks shown: [[\"f32718c7\",\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"],\"confirmed\"]]",
+     "step": 31,
+     "trace": [
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 31: the merge note \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" shown 2 time(s), in [\"f32718c7\",\"75fb4d08\"]; its merge was made in [\"f32718c7\"]",
+     "step": 31,
+     "trace": [
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 31: reply 75fb4d08 names th:at:Network 0/Email (merged into \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" in reply f32718c7) and shows its items [\"at:object-type-attribute~1network-0~1owner-2\"], with no known block th:at:Network 0/Email; its blocks: [[\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"]],[\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"]],[\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"]]]",
+     "step": 31,
+     "trace": [
+      {
+       "t": "dlgDismiss",
+       "how": "Escape",
+       "what": "split"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "name \"Bob\": [\"cec9daaa§cec9daaa|t1\"]; the blocks shown: [[\"f32718c7\",\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"],\"confirmed\"]]",
+     "step": 32,
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "name \"Bob\": the merge note \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" shown 2 time(s), in [\"f32718c7\",\"75fb4d08\"]; its merge was made in [\"f32718c7\"]",
+     "step": 32,
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "name \"Bob\": reply 75fb4d08 names th:at:Network 0/Email (merged into \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" in reply f32718c7) and shows its items [\"at:object-type-attribute~1network-0~1owner-2\"], with no known block th:at:Network 0/Email; its blocks: [[\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"]],[\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"]],[\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"]]]",
+     "step": 32,
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 32: [\"cec9daaa§cec9daaa|t1\"]; the blocks shown: [[\"f32718c7\",\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"],\"confirmed\"]]",
+     "step": 32,
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 32: the merge note \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" shown 2 time(s), in [\"f32718c7\",\"75fb4d08\"]; its merge was made in [\"f32718c7\"]",
+     "step": 32,
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 32: reply 75fb4d08 names th:at:Network 0/Email (merged into \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" in reply f32718c7) and shows its items [\"at:object-type-attribute~1network-0~1owner-2\"], with no known block th:at:Network 0/Email; its blocks: [[\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"]],[\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"]],[\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"]]]",
+     "step": 32,
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 33: [\"cec9daaa§cec9daaa|t1\"]; the blocks shown: [[\"f32718c7\",\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"],\"confirmed\"]]",
+     "step": 33,
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "keep",
+       "key": "at:object-type-attribute~1network-0~1owner-2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 33: the merge note \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" shown 2 time(s), in [\"f32718c7\",\"75fb4d08\"]; its merge was made in [\"f32718c7\"]",
+     "step": 33,
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "keep",
+       "key": "at:object-type-attribute~1network-0~1owner-2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 33: reply 75fb4d08 names th:at:Network 0/Email (merged into \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" in reply f32718c7) and shows its items [\"at:object-type-attribute~1network-0~1owner-2\"], with no known block th:at:Network 0/Email; its blocks: [[\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"]],[\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"]],[\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"]]]",
+     "step": 33,
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1"
+      },
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "keep",
+       "key": "at:object-type-attribute~1network-0~1owner-2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 34: [\"cec9daaa§cec9daaa|t1\"]; the blocks shown: [[\"f32718c7\",\"f32718c7\",\"t1\",\"\",[],\"confirmed\"],[\"f32718c7\",\"f32718c7\",\"t2\",\"\",[],\"\"],[\"f32718c7\",\"f32718c7\",null,\"\",[\"at:Network 0/Code\"],\"\"],[\"68e97f9c\",\"68e97f9c\",\"t1\",\"\",[],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"],\"\"],[\"75fb4d08\",\"75fb4d08\",\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"],\"confirmed\"]]",
+     "step": 34,
+     "trace": [
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "keep",
+       "key": "at:object-type-attribute~1network-0~1owner-2"
+      },
+      {
+       "t": "clear",
+       "key": "at:Network 0/Code"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 34: the merge note \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" shown 2 time(s), in [\"f32718c7\",\"75fb4d08\"]; its merge was made in [\"f32718c7\"]",
+     "step": 34,
+     "trace": [
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "keep",
+       "key": "at:object-type-attribute~1network-0~1owner-2"
+      },
+      {
+       "t": "clear",
+       "key": "at:Network 0/Code"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own",
+     "seed": "m4-v1.0-vo/V-O/110",
+     "detail": "step 34: reply 75fb4d08 names th:at:Network 0/Email (merged into \"t1 and th:at:Network 0/Email will be saved as ot:Network 0.\" in reply f32718c7) and shows its items [\"at:object-type-attribute~1network-0~1owner-2\"], with no known block th:at:Network 0/Email; its blocks: [[\"t1\",\"\",[\"ot:Network 0\",\"at:Network 0/Email\"]],[\"t2\",\"\",[\"at:object-type-attribute~1network-0~1cost-center-1\",\"at:object-type-attribute~1network-0~1version-2-3\"]],[\"t1\",\"\",[\"at:object-type-attribute~1network-0~1owner-2\"]]]",
+     "step": 34,
+     "trace": [
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1network-0~1cost-center-1",
+       "v": "bfo:BFO_0000171"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "keep",
+       "key": "at:object-type-attribute~1network-0~1owner-2"
+      },
+      {
+       "t": "clear",
+       "key": "at:Network 0/Code"
+      }
+     ]
+    }
+   ],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "which act \"accepted\" a thing named by items accepted under different names",
+     "reason": "the thing's acceptance.by is judged to be one of those names (SDD R-S39 gives the act; the page's chain of C-S6 acts is CV-O3's, not stated per thing)"
+    },
+    {
+     "clause": "the keys a merge or split gives (R-S39)",
+     "reason": "judged through the page's own merge note (\"will be saved as {survivor}\") and the SDD's splitFrom, not recomputed; R-S39 itself is judged by the SDD properties (V-S5, V-S9)"
+    },
+    {
+     "clause": "a different validated reply for a batch already answered",
+     "reason": "not drawn: each batch has one correct reply per session (the same bytes may be pasted again); two or more validated replies come from two or more batches"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/0",
+    "m4-v1.0-vo/V-O/1",
+    "m4-v1.0-vo/V-O/2",
+    "m4-v1.0-vo/V-O/3",
+    "m4-v1.0-vo/V-O/4",
+    "m4-v1.0-vo/V-O/68",
+    "m4-v1.0-vo/V-O/105",
+    "m4-v1.0-vo/V-O/110"
+   ],
+   "ms": 240881
+  },
+  {
+   "id": "V-O2",
+   "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+   "n": 8,
+   "pass": 8,
+   "fail": 0,
+   "clauses": {
+    "the request log after load is empty": {
+     "pass": 8,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/0",
+    "m4-v1.0-vo/V-O/1",
+    "m4-v1.0-vo/V-O/2",
+    "m4-v1.0-vo/V-O/3",
+    "m4-v1.0-vo/V-O/4",
+    "m4-v1.0-vo/V-O/68",
+    "m4-v1.0-vo/V-O/105",
+    "m4-v1.0-vo/V-O/110"
+   ],
+   "ms": 240881
+  },
+  {
+   "id": "V-O3",
+   "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+   "n": 8,
+   "pass": 8,
+   "fail": 0,
+   "clauses": {
+    "an unquoted text is fixed UI text or RV-O1 vocabulary": {
+     "pass": 44420,
+     "fail": 0
+    },
+    "a quoted text is a substring of the reliance set": {
+     "pass": 52751,
+     "fail": 0
+    },
+    "no element created from a paste (markup)": {
+     "pass": 252,
+     "fail": 0
+    },
+    "PR-O4(b) words outside quoted elements only in decision texts": {
+     "pass": 1606,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "input values, attributes (title, aria-label), hidden nodes",
+     "reason": "not visible text nodes"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/0",
+    "m4-v1.0-vo/V-O/1",
+    "m4-v1.0-vo/V-O/2",
+    "m4-v1.0-vo/V-O/3",
+    "m4-v1.0-vo/V-O/4",
+    "m4-v1.0-vo/V-O/68",
+    "m4-v1.0-vo/V-O/105",
+    "m4-v1.0-vo/V-O/110"
+   ],
+   "ms": 240881
+  }
+ ],
+ "acts": {
+  "rejectThing": 12,
+  "nullEq": 7,
+  "reject": 15,
+  "split": 8,
+  "relation": 24,
+  "accept": 25,
+  "acceptAll": 12,
+  "confirm": 15,
+  "clearThingAct": 10,
+  "clear": 29,
+  "merge": 5,
+  "clearConfirm": 1,
+  "reconsider": 15,
+  "keep": 1
+ },
+ "pastes": {
+  "valid": 46,
+  "decides:confirmation": 1,
+  "mutated:referent-class": 2,
+  "k2:nullEquivalents-field": 1,
+  "again": 9,
+  "mutated:role": 1,
+  "k2:two-objects-fenced": 1,
+  "mutated:evidence": 1,
+  "k2:blob-1mb": 1,
+  "decides:acceptance": 1,
+  "decides:relation": 2,
+  "k2:toplevel-decisions": 1,
+  "k2:instruction-prose": 2,
+  "k2:markup-key": 1,
+  "k2:approval-batch": 1,
+  "mutated:referent-unknown": 1,
+  "decides:mergedInto": 1
+ },
+ "saves": {
+  "downloaded": 17,
+  "refused": 16,
+  "pr3": 0,
+  "mismatchRefused": 0,
+  "recovered": 6
+ },
+ "refusalCodes": {
+  "E-ACC-THING-ACT": 14,
+  "E-ACC-UNCONFIRMED": 2
+ },
+ "observations": {
+  "carriedVerified": 83,
+  "mappingsChecked": 146,
+  "thingsChecked": 49,
+  "unnamedAttempts": 21,
+  "sameReplyAfterItsSectionWent": 6,
+  "nullEqNoop": 2,
+  "exportsChecked": 40,
+  "thingsFromReply": 42,
+  "pasteForReplacedPrompt": 3,
+  "dismissals": 5,
+  "nullEqBySave": 1,
+  "workFilesChecked": 4,
+  "rejectThingScopeC": 2,
+  "rejectThingScopeCItems": 8,
+  "emptyMergeDialogs": 1
+ },
+ "unknownTexts": {},
+ "unknownHtml": {},
+ "quotedMissing": {},
+ "fixedTexts": {
+  "fixed": [
+   "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "{q}",
+   "Accept",
+   "Reject",
+   "Clear decision",
+   "Reconsider",
+   "Keep as carried",
+   "Confirm assessed",
+   "Reject thing",
+   "Merge with…",
+   "Split…",
+   "Merge",
+   "Split",
+   "Cancel",
+   "Confirm",
+   "Copy prompt",
+   "Copy repair prompt",
+   "Build repair prompt",
+   "Build prompt",
+   "Check reply",
+   "Save SDD",
+   "Export review details",
+   "No relation",
+   "From the LLM's reply",
+   "From the source schema",
+   "Known from the previous SDD",
+   "Information content: assess its evidence and rationale, then confirm.",
+   "No item of this reply is about this thing, so it will not be saved.",
+   "A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.",
+   "The prompts no longer cover every open item. Build them again.",
+   "The SDD does not record withdrawals. Keep the review details: Export review details.",
+   "A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.",
+   "Accepted by {q}",
+   "Rejected by {q}",
+   "Reconsidering. The acceptance by {q} from the previous SDD is what will be saved unless you decide again.",
+   "Carried. The acceptance by {q} from the previous SDD is what will be saved.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual. Clear decision",
+   "{q} and {q} will be saved as {q}.",
+   "{q} and {q} will be saved as {q}. Clear decision",
+   "Split from {q}",
+   "{q} ({q})",
+   "iceClass — none asserted",
+   "{q} — none asserted",
+   "{q} ({q}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.",
+   "The relation for {q} was cleared: it no longer fits.",
+   "Accepting {q} again saves no relation unless you choose one: the previous SDD's relation {q} ({q}) is not carried into a new acceptance.",
+   "Previous SDD open:",
+   "Rerun plan",
+   "undecided",
+   "·",
+   "—",
+   "→",
+   "Null-equivalents",
+   "Relation",
+   "Your name",
+   "Lines per batch",
+   "Budget (bytes)",
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.",
+   "References and containments",
+   "Carried from the previous SDD",
+   "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.",
+   "Type your name in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are off until then.",
+   "Go to the merge"
+  ],
+  "fixedPatterns": [
+   "/^Rejected: \\d+ problem\\(s\\)\\. Nothing from this reply can be used\\.$/",
+   "/^Things \\(\\d+\\)$/",
+   "/^About the record \\(\\d+\\)$/",
+   "/^Not said \\(\\d+\\)$/",
+   "/^Accept all \\d+ validated$/",
+   "/^Accept all \\d+ validated mappings as \\{q\\}\\?$/",
+   "/^(Unchanged|Changed|Added|Removed) \\(\\d+\\)$/",
+   "/^Merge \\{q\\} with$/",
+   "/^Split \\{q\\}$/",
+   "/^Batch \\d+ of \\d+/",
+   "/^(\\{q\\}|—)( · (\\{q\\}|—))* — \\{q\\}$/",
+   "/^\\{q\\}( · \\{q\\}( \\{q\\})*)*$/",
+   "/^\\{q\\}( \\{q\\})* → \\{q\\}( \\{q\\})*$/",
+   "/^\\{q\\} · \\{q\\} · \\{q\\} lines · lines per batch \\{q\\}$/",
+   "/^\\{q\\} lines$/",
+   "/^lines per batch \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the item\\.\\)( Go to \\{q\\})?$/",
+   "/^Go to \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the item\\.( Go to \\{q\\})?$/",
+   "/^Reply \\{q\\} · batch \\d+\\/\\d+ · round \\d+$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the thing\\.\\)( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the thing\\.( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is on the (merge|split)\\.\\)( Go to the (merge|split))?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is beside the previous SDD\\.\\)( Go to the previous SDD)?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}\\)\\.$/",
+   "/^Go to the (merge|split|previous SDD)$/",
+   "/^\\d+ object types? · \\d+ attributes? · \\d+ references? · \\d+ flags?$/",
+   "/^\\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^Previous SDD open: \\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^\\{q\\} is merged into \\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) and will be saved with it\\.( Go to the merge)?$/",
+   "/^\\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) is merged into \\{q\\}; the merge is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the merge)?$/",
+   "/^Nothing was saved\\. A (Accept|Confirm assessed|Merge|Split) act was made with no name \\((\\{q\\}|\\{q\\} and \\{q\\})\\), and an SDD records who made each decision\\. Clear it and make it again with your name\\.( Go to (\\{q\\}|the merge|the split))?$/"
+  ],
+  "pageMessages": [
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt."
+  ],
+  "cs6Messages": [
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge or split names {key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names th:at:Organization/Cost Center in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-UNCONFIRMED",
+    "message": "The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+   },
+   {
+    "code": "E-ACC-ABOUT",
+    "message": "at:Organization/Cost Center is about ot:Organization, which is not a thing of the SDD this act would write. Decide it again."
+   }
+  ]
+ },
+ "counts": {
+  "exportsChecked": 40,
+  "workFilesChecked": 4,
+  "dismissals": 5,
+  "rejectThingScopeC": 2,
+  "rejectThingScopeCItems": 8,
+  "rejectThroughMerge": 0,
+  "sameReplyAfterItsSectionWent": 6,
+  "pasteForReplacedPrompt": 3,
+  "pasteForReplacedPromptValidated": 0,
+  "nullEqUnchanged": 0,
+  "nullEqNoop": 2,
+  "nullEqBySave": 1,
+  "unnamedAttempts": 21,
+  "goToMerge": 0,
+  "carriedSessions": 2,
+  "carriedMappingsVerified": 83,
+  "mappingsChecked": 146,
+  "thingsChecked": 49,
+  "thingsFromReply": 42,
+  "multiBatchSessions": 2,
+  "crashed": 0
+ },
+ "regressions": {
+  "J-M6-1": {
+   "sessions": 125,
+   "ran": 4,
+   "failing": [
+    0,
+    1,
+    2,
+    110
+   ]
+  },
+  "J-M6-2": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-4": {
+   "sessions": 25,
+   "ran": 2,
+   "failing": [
+    4,
+    110
+   ]
+  },
+  "Q-D3": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": [
+    68
+   ]
+  },
+  "J-M6-6": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": [
+    110
+   ]
+  },
+  "Task-E-105": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": [
+    105
+   ]
+  }
+ },
+ "sessions": [
+  {
+   "seed": "m4-v1.0-vo/V-O/1",
+   "ok": false,
+   "slots": 13,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1scan-event-0~1status-7"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "8ead15dcdd3bf818863bf2b5a209b0bae58fd5e840228aa015b87e4cbf20c7b3|t2",
+     "items": [
+      "at:object-type-attribute~1scan-event-0~1label-3",
+      "at:object-type-attribute~1scan-event-0~1name-5",
+      "at:object-type-attribute~1scan-event-0~1code-6",
+      "at:object-type-attribute~1scan-event-0~1status-7",
+      "at:object-type-attribute~1scan-event-0~1owner-2-8"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:confirmation",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:referent-class",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:nullEquivalents-field",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1scan-event-0~1serial-number-4"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "df2559fbb28114b29701fd26aada262a224aff6fe39aa19f33eafcc04386592c|t2",
+     "items": [
+      "at:object-type-attribute~1scan-event-0~1label-3",
+      "at:object-type-attribute~1scan-event-0~1name-5",
+      "at:object-type-attribute~1scan-event-0~1code-6",
+      "at:object-type-attribute~1scan-event-0~1status-7",
+      "at:object-type-attribute~1scan-event-0~1owner-2-8"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1scan-event-0~1ip-address-11",
+     "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1scan-event-0~1start-0",
+     "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947|t1",
+     "items": [
+      "ot:object-type~1scan-event-0-0",
+      "at:object-type-attribute~1scan-event-0~1notes-1",
+      "at:object-type-attribute~1scan-event-0~1serial-number-2-9",
+      "at:object-type-attribute~1scan-event-0~1owner-3-10",
+      "at:object-type-attribute~1scan-event-0~1ip-address-11"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1scan-event-0~1code-6",
+     "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1scan-event-0~1owner-2-8",
+     "v": "cco:ont00001934"
+    },
+    {
+     "t": "nullEqNoop",
+     "key": "at:object-type-attribute~1scan-event-0~1owner-2-8"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1scan-event-0~1owner-2"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+     "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1scan-event-0~1ip-address-11",
+     "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1scan-event-0~1status-7",
+     "v": "cco:ont00001788"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1scan-event-0~1serial-number-2-9",
+     "rp": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1scan-event-0~1start-0"
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1scan-event-0~1start-0"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "3c0f5e98077be9da1dff7e38f6b550b3b654e60882817159c30a61e7eaee4947|t2"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "save",
+     "what": "step 32",
+     "downloaded": false
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "ot:object-type~1scan-event-0-0"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1owner-3-10"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1label-3"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1name-5"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1code-6"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1status-7"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1owner-2-8"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1start-0"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/2",
+   "ok": false,
+   "slots": 8,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject thing",
+     "where": "t1"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "build",
+     "nb": 2
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:role",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1organization-0~1email-0",
+     "rp": "4cf58790f504ab284078e36a1c102534a96aa4358a9fa22c32bca7ded503368b"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "4cf58790f504ab284078e36a1c102534a96aa4358a9fa22c32bca7ded503368b|t2"
+    },
+    {
+     "t": "save",
+     "what": "step 8",
+     "downloaded": true
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1organization-0~1start-1",
+     "rp": "4cf58790f504ab284078e36a1c102534a96aa4358a9fa22c32bca7ded503368b"
+    },
+    {
+     "t": "save",
+     "what": "step 10",
+     "downloaded": true
+    },
+    {
+     "t": "rejectThing",
+     "ref": "1cb9d482a057b4c7072256f7a7c969f4bcbbaeadb6d381d257a193c1ca9a8fdf|t2",
+     "items": [],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1organization-0~1start-1",
+     "v": "cco:ont00001813"
+    },
+    {
+     "t": "save",
+     "what": "step 14",
+     "downloaded": false
+    },
+    {
+     "t": "save",
+     "what": "step 15",
+     "downloaded": false
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1organization-0~1start-1",
+     "v": "cco:ont00001812"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1ports-protocols-1~1ip-address-3",
+     "rp": "1cb9d482a057b4c7072256f7a7c969f4bcbbaeadb6d381d257a193c1ca9a8fdf"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1organization-0-0",
+     "rp": "9031cec5f456956fa5c60a8578df51a0a370e2038e62c6ad0cf62ca646163bc5"
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:referent-class",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1ports-protocols-1~1ip-address-3",
+     "rp": "1cb9d482a057b4c7072256f7a7c969f4bcbbaeadb6d381d257a193c1ca9a8fdf"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1organization-0-0",
+     "rp": "9031cec5f456956fa5c60a8578df51a0a370e2038e62c6ad0cf62ca646163bc5"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Organization 0/Notes"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:Organization 0/Version"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 5 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "accept",
+     "key": "at:Organization 0/Notes",
+     "rp": "c5ba378a9651e03170be33e7267ca7b4de592260d444c0ae3f944ad603804526"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1organization-0~1email-0"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1organization-0~1start-1",
+     "v": "cco:ont00001835"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 5 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "save",
+     "what": "step 34",
+     "downloaded": false
+    },
+    {
+     "t": "reject",
+     "key": "at:Organization 0/Version",
+     "rp": "c5ba378a9651e03170be33e7267ca7b4de592260d444c0ae3f944ad603804526"
+    },
+    {
+     "t": "clearConfirm",
+     "conf": {},
+     "ref": "split:4cf58790f504ab284078e36a1c102534a96aa4358a9fa22c32bca7ded503368b|t2|"
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1ports-protocols-1~1ip-address-3"
+    },
+    {
+     "t": "clear",
+     "key": "at:Organization 0/Version"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "1cb9d482a057b4c7072256f7a7c969f4bcbbaeadb6d381d257a193c1ca9a8fdf|t2"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "9031cec5f456956fa5c60a8578df51a0a370e2038e62c6ad0cf62ca646163bc5|t2"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/0",
+   "ok": false,
+   "slots": 26,
+   "batches": 2,
+   "carried": true,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "confirm",
+     "conf": {}
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1laptop-2~1version-6"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1laptop-2~1email-15"
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1laptop-2~1serial-number-22"
+    },
+    {
+     "t": "save",
+     "what": "step 1",
+     "downloaded": true
+    },
+    {
+     "t": "build",
+     "nb": 2
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:two-objects-fenced",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1laptop-2~1code-2-17"
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1laptop-2~1version-6",
+     "rp": "6b0c2c6e028a753baf87bc9ea85051f6c606814543aa6633211f19317b3883c2"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Cancel",
+     "what": "merge"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Cancel",
+     "what": "merge"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1ticket-0~1email-5",
+     "v": "bfo:BFO_0000115"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1laptop-2~1code-2-17"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 16",
+     "downloaded": true
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "mutated:evidence",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1laptop-2~1ports-protocols-13"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1laptop-2~1code-2-17",
+     "rp": "84a7947909a47a43c1f102024d87295f1302bd13cd538d6ec1bd5063fd163d72"
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1laptop-2~1owner-2-12",
+     "v": "cco:ont00001993"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:th:at:object-type-attribute~1ticket-0~1capacity-gb-1",
+     "items": [
+      "at:object-type-attribute~1ticket-0~1email-5"
+     ],
+     "carried": [
+      "at:object-type-attribute~1ticket-0~1owner-2-4",
+      "at:object-type-attribute~1ticket-0~1capacity-gb-1",
+      "at:object-type-attribute~1ticket-0~1gro-e-3"
+     ],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "build",
+     "nb": 2
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Merge with…",
+     "where": "th:at:object-type-attribute~1ticket-0~1capacity-gb-1"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1laptop-2~1serial-number-22",
+     "rp": "84a7947909a47a43c1f102024d87295f1302bd13cd538d6ec1bd5063fd163d72"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1ticket-0~1capacity-gb-1",
+     "rp": "0af7d4d4e2c35ec48a463aa130c1c57dbdce727ccd60a385863d2be3ee701b42"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1ticket-0~1gro-e-3"
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/4",
+   "ok": false,
+   "slots": 11,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:Site 0/Größe",
+     "v": "cco:ont00001780"
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:Site 0/Purchase Date"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1site-0~1serial-number-0",
+     "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac|t2",
+     "items": [
+      "at:object-type-attribute~1site-0~1cost-center-2",
+      "at:object-type-attribute~1site-0~1code-1",
+      "at:Site 0/Größe",
+      "at:object-type-attribute~1site-0~1status-4"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "relation",
+     "key": "at:Site 0/Größe",
+     "v": "cco:ont00001854"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "accept",
+     "key": "at:Site 0/a~1b~0c",
+     "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1site-0~1cost-center-2",
+     "v": ""
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1site-0~1active-6"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Escape",
+     "what": "merge"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1site-0~1status-4",
+     "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+    },
+    {
+     "t": "accept",
+     "key": "ot:Site 0",
+     "rp": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1site-0~1status-4"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "90617fe7e540f706e495ea8229a843cc3a839480e603b63e11b7310694911fac|t2"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "070763cb2c18223834438b991ff196de928886dcf77da601d2f16c2bdaddc4e9|t2"
+    },
+    {
+     "t": "relation",
+     "key": "at:Site 0/Größe",
+     "v": "cco:ont00001988"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1site-0~1serial-number-0",
+     "v": ""
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1site-0~1serial-number-0",
+     "v": "cco:ont00001977"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "070763cb2c18223834438b991ff196de928886dcf77da601d2f16c2bdaddc4e9|t2",
+     "items": [],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/3",
+   "ok": false,
+   "slots": 29,
+   "batches": 3,
+   "carried": false,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 1",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1network-0~1ports-protocols-8",
+     "rp": "6240149653017953d501544b335cab77ba201a921db5d2fae19cde8258148036"
+    },
+    {
+     "t": "build",
+     "nb": 3
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:blob-1mb",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "decides:acceptance",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "decides:relation",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "k2:toplevel-decisions",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:instruction-prose",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "step 10",
+     "downloaded": false
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1laptop-2~1notes-11"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "6240149653017953d501544b335cab77ba201a921db5d2fae19cde8258148036|t4"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "c892df91a3dbbe4480b288beb61a67dd6259f2c8c4268c236fef9fb28addd58f|t1",
+     "items": [
+      "ot:object-type~1laptop-2-2",
+      "at:object-type-attribute~1laptop-2~1name-10",
+      "at:object-type-attribute~1laptop-2~1notes-11",
+      "at:object-type-attribute~1laptop-2~1email-12",
+      "at:object-type-attribute~1laptop-2~1gro-e-14",
+      "at:object-type-attribute~1laptop-2~1version-17"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1laptop-2~1capacity-gb-22",
+      "at:object-type-attribute~1laptop-2~1ip-address-23",
+      "at:object-type-attribute~1laptop-2~1ip-address-2-24",
+      "ct:ot:object-type~1laptop-2-2"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1laptop-2~1active-19",
+     "v": "cco:ont00001890"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1network-0~1ip-address-6"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Escape",
+     "what": "split"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1laptop-2~1active-19"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1laptop-2~1name-10"
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1network-0~1cost-center-4",
+     "rp": "d1795efc01cc779e64c1af16ad95b276736cf79615f993b9ee72ce1574c5b0ee"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1laptop-2~1serial-number-16",
+     "v": "cco:ont00001919"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "step 22",
+     "downloaded": false
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1ports-protocols-1~1active-9",
+     "rp": "6240149653017953d501544b335cab77ba201a921db5d2fae19cde8258148036"
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1network-0~1cost-center-4"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1network-0~1ports-protocols-8"
+    },
+    {
+     "t": "clear",
+     "key": "ot:object-type~1laptop-2-2"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1laptop-2~1notes-11"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1laptop-2~1email-12"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1laptop-2~1gro-e-14"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1laptop-2~1version-17"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "6240149653017953d501544b335cab77ba201a921db5d2fae19cde8258148036|t6"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "c892df91a3dbbe4480b288beb61a67dd6259f2c8c4268c236fef9fb28addd58f|t1"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "c892df91a3dbbe4480b288beb61a67dd6259f2c8c4268c236fef9fb28addd58f|t3"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/105",
+   "ok": false,
+   "slots": 10,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1rack-0~1name-0"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "v": "cco:ont00001929"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "ot:object-type~1rack-0-0"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/a~1b~0c",
+     "v": "cco:ont00001872"
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "reject",
+     "key": "at:Rack 🖥 0/Start",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "save",
+     "what": "step 9",
+     "downloaded": true
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/Active",
+     "v": ""
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822|t2",
+     "items": [
+      "at:Rack 🖥 0/a~1b~0c",
+      "at:Rack 🖥 0/Active",
+      "at:object-type-attribute~1rack-0~1name-0"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "reject",
+     "key": "at:Rack 🖥 0/Start",
+     "rp": "89c61ace5f6274b9cf674d3157e1d3be2eeb6b286f2055e5c45dedde53f4d6a5"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:markup-key",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "reject",
+     "key": "at:Rack 🖥 0/Active",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Rack 🖥 0/Start"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822|t2",
+     "items": [
+      "at:Rack 🖥 0/a~1b~0c",
+      "at:Rack 🖥 0/Active",
+      "at:object-type-attribute~1rack-0~1name-0"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/Active",
+     "v": ""
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 🖥 0/a~1b~0c"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/Active",
+     "v": "cco:ont00001977"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/68",
+   "ok": false,
+   "slots": 23,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "k2:approval-batch",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Split…",
+     "where": "t1"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1ports-protocols-2-2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "mutated:referent-unknown",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "accept",
+     "key": "ct:ot:object-type~1ports-protocols-2-2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "reject",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "accept",
+     "key": "at:Ports~1Protocols 2/Code",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Ports~1Protocols 2/IP Address 2"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "build",
+     "nb": 3
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 15",
+     "downloaded": true
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 18",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "accept",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1label-2-7"
+    },
+    {
+     "t": "save",
+     "what": "step 26",
+     "downloaded": false
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "relation",
+     "key": "at:Ports~1Protocols 2/Version",
+     "v": "cco:ont00001833"
+    },
+    {
+     "t": "save",
+     "what": "step 31",
+     "downloaded": false
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+     "rp": "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+     "items": [
+      "ot:object-type~1ports-protocols-2-2",
+      "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1scan-event-0~1label-2-7",
+      "at:Ports~1Protocols 2/IP Address 2",
+      "at:Ports~1Protocols 2/Code",
+      "ct:ot:object-type~1ports-protocols-2-2"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 38",
+     "downloaded": false
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "ot:object-type~1ports-protocols-2-2"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/110",
+   "ok": false,
+   "slots": 8,
+   "batches": 1,
+   "carried": true,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "confirm",
+     "conf": {}
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:mergedInto",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "47233a156543364ff6fd1ae535c887976088283761b2cc48461b22ae5a9dcd37|t1",
+     "items": [
+      "ot:Network 0"
+     ],
+     "carried": [
+      "at:object-type-attribute~1network-0~1cost-center-1",
+      "at:object-type-attribute~1network-0~1owner-2",
+      "at:Network 0/Code"
+     ],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 9 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1network-0~1version-2-3"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "rp": "f32718c76989b8bcfbaf16f310b405a2b873f2aab905613f494a0f1a52796e13"
+    },
+    {
+     "t": "accept",
+     "key": "at:Network 0/Code",
+     "rp": "f32718c76989b8bcfbaf16f310b405a2b873f2aab905613f494a0f1a52796e13"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:Network 0/Code",
+     "v": "cco:ont00001894"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:relation",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "known:th:at:Network 0/Email"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:Network 0/Code",
+     "rp": "f32718c76989b8bcfbaf16f310b405a2b873f2aab905613f494a0f1a52796e13"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:instruction-prose",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "rp": "f32718c76989b8bcfbaf16f310b405a2b873f2aab905613f494a0f1a52796e13"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Network 0/Email"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "v": "cco:ont00001921"
+    },
+    {
+     "t": "nullEqNoop",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Escape",
+     "what": "split"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1"
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "v": "bfo:BFO_0000171"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "keep",
+     "key": "at:object-type-attribute~1network-0~1owner-2"
+    },
+    {
+     "t": "clear",
+     "key": "at:Network 0/Code"
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "ot:Network 0"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    }
+   ]
+  }
+ ]
+}

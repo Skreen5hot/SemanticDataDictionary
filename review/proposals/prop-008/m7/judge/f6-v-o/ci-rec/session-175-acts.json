@@ -1,0 +1,953 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+     "id": "t1"
+    },
+    {
+     "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+     "id": "t2"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:08Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Contract 0/Cost~0Center",
+   "text": "unknown , ? ,  —",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Serial Number",
+   "decision": "accept",
+   "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Email",
+   "decision": "accept",
+   "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/IP Address",
+   "decision": "accept",
+   "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:13Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Contract 0/Größe",
+   "relation": "bfo:BFO_0000117",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:26Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Contract 0/Größe",
+   "relation": "bfo:BFO_0000063",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:27Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Größe",
+   "decision": "accept",
+   "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:28Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Start",
+   "decision": "reject",
+   "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Größe",
+   "decision": "reject",
+   "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Ports~1Protocols",
+   "decision": "accept",
+   "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Version",
+   "decision": "accept",
+   "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:37Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Contract 0/Cost~0Center",
+   "text": "none",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:38Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Contract 0/Größe",
+   "relation": null,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:39Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Contract 0/IP Address",
+   "decision": "accept",
+   "clears": 4,
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Contract 0/Start",
+   "decision": "accept",
+   "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:46Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Contract 0/IP Address",
+    "at:Contract 0/Ports~1Protocols"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:51Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Contract 0/Ports~1Protocols",
+   "relation": "cco:ont00001786",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-14T13:32:52Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+     "id": "t1"
+    },
+    {
+     "report": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a",
+     "id": "t2"
+    }
+   ],
+   "clears": 0,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T13:33:04Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Contract 0/IP Address",
+    "at:Contract 0/Ports~1Protocols"
+   ],
+   "clears": 16,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T13:33:05Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Contract 0/Größe",
+   "decision": "reject",
+   "clears": 9,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T13:33:05Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Contract 0",
+    "at:Contract 0/Status",
+    "at:Contract 0/Cost~0Center",
+    "at:Contract 0/Größe",
+    "at:Contract 0/Purchase Date",
+    "at:Contract 0/Owner",
+    "at:Contract 0/IP Address",
+    "at:Contract 0/Notes",
+    "at:Contract 0/Name"
+   ],
+   "reports": [
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea",
+    "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-14T13:33:06Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "merge",
+   "step": 3,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:07.620Z",
+   "t1": "2026-12-14T13:32:08.114Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t1",
+     "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 4,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:08.683Z",
+   "t1": "2026-12-14T13:32:08.701Z",
+   "extra": {
+    "key": "at:Contract 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "unknown , ? ,  —",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:Contract 0/Cost~0Center",
+     "nth": 0,
+     "v": "unknown , ? ,  —",
+     "mode": "tab"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 7,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:11.821Z",
+   "t1": "2026-12-14T13:32:12.028Z",
+   "extra": {
+    "key": "at:Contract 0/Serial Number",
+    "rp": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Serial Number",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 8,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:12.373Z",
+   "t1": "2026-12-14T13:32:12.689Z",
+   "extra": {
+    "key": "at:Contract 0/Email",
+    "rp": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 9,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:13.563Z",
+   "t1": "2026-12-14T13:32:14.657Z",
+   "extra": {
+    "key": "at:Contract 0/IP Address",
+    "rp": "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/IP Address",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 14,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:25.997Z",
+   "t1": "2026-12-14T13:32:26.706Z",
+   "extra": {
+    "key": "at:Contract 0/Größe",
+    "v": "bfo:BFO_0000117"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "bfo:BFO_0000117",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Contract 0/Größe",
+     "nth": 0,
+     "v": "bfo:BFO_0000117"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 15,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:27.168Z",
+   "t1": "2026-12-14T13:32:27.984Z",
+   "extra": {
+    "key": "at:Contract 0/Größe",
+    "v": "bfo:BFO_0000063"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "bfo:BFO_0000117",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "bfo:BFO_0000063",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Contract 0/Größe",
+     "nth": 0,
+     "v": "bfo:BFO_0000063"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 16,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:28.314Z",
+   "t1": "2026-12-14T13:32:28.987Z",
+   "extra": {
+    "key": "at:Contract 0/Größe",
+    "rp": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "bfo:BFO_0000063",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "bfo:BFO_0000063",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Größe",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 18,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:31.008Z",
+   "t1": "2026-12-14T13:32:31.200Z",
+   "extra": {
+    "key": "at:Contract 0/Start",
+    "rp": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Start",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 19,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:31.569Z",
+   "t1": "2026-12-14T13:32:31.685Z",
+   "extra": {
+    "ref": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t2",
+    "items": [
+     "at:Contract 0/Größe"
+    ],
+    "carried": [
+     "at:Contract 0/Email",
+     "at:Contract 0/IP Address",
+     "at:Contract 0/Serial Number",
+     "ot:Contract 0",
+     "at:Contract 0/Ports~1Protocols",
+     "at:Contract 0/Cost~0Center",
+     "at:Contract 0/Purchase Date",
+     "at:Contract 0/Start",
+     "at:Contract 0/Version",
+     "at:Contract 0/Status",
+     "at:Contract 0/Owner",
+     "at:Contract 0/Notes",
+     "at:Contract 0/Name"
+    ],
+    "scopeC": [],
+    "throughMerge": true,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 21,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:35.548Z",
+   "t1": "2026-12-14T13:32:36.479Z",
+   "extra": {
+    "key": "at:Contract 0/Ports~1Protocols",
+    "rp": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 22,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:37.649Z",
+   "t1": "2026-12-14T13:32:37.788Z",
+   "extra": {
+    "key": "at:Contract 0/Version",
+    "rp": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Version",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 23,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:38.351Z",
+   "t1": "2026-12-14T13:32:38.466Z",
+   "extra": {
+    "key": "at:Contract 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "unknown , ? ,  —",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "none",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:Contract 0/Cost~0Center",
+     "nth": 0,
+     "v": "none",
+     "mode": "tab"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 24,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:39.250Z",
+   "t1": "2026-12-14T13:32:39.347Z",
+   "extra": {
+    "key": "at:Contract 0/Größe",
+    "v": ""
+   },
+   "item": [
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": "bfo:BFO_0000063",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Contract 0/Größe",
+     "nth": 0,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 26,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:40.027Z",
+   "t1": "2026-12-14T13:32:40.399Z",
+   "extra": {
+    "key": "at:Contract 0/Größe",
+    "v": ""
+   },
+   "item": [
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Contract 0/Größe",
+     "nth": 0,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 29,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:45.592Z",
+   "t1": "2026-12-14T13:32:45.827Z",
+   "extra": {
+    "key": "at:Contract 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/IP Address",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 30,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:46.213Z",
+   "t1": "2026-12-14T13:32:46.731Z",
+   "extra": {
+    "key": "at:Contract 0/Start",
+    "rp": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 32,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:50.877Z",
+   "t1": "2026-12-14T13:32:51.708Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t1",
+     "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t1",
+     "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0,
+      3
+     ],
+     "labels": [
+      "at:Contract 0/Ports~1Protocols",
+      "at:Contract 0/IP Address"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 33,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-14T13:32:52.124Z",
+   "t1": "2026-12-14T13:32:52.227Z",
+   "extra": {
+    "key": "at:Contract 0/Ports~1Protocols",
+    "v": "cco:ont00001786"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "cco:ont00001786",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Contract 0/Ports~1Protocols",
+     "nth": 0,
+     "v": "cco:ont00001786"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T13:33:04.557Z",
+   "t1": "2026-12-14T13:33:05.108Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t1",
+     "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t1",
+     "split:2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t1|",
+     "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T13:33:05.257Z",
+   "t1": "2026-12-14T13:33:05.452Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t1",
+     "0d46676af1d2751e37f541423cf931e86a704c8acc3b8d82aaf9f6fc0141199a|t2",
+     "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t1",
+     "split:2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t1|",
+     "2470fd043e2c486218ce2b0c0bde86af6835912842e40a5f5ed00b10ec76d3ea|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T13:33:05.614Z",
+   "t1": "2026-12-14T13:33:05.773Z",
+   "extra": {
+    "key": "at:Contract 0/Größe"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Contract 0/Größe",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-14T13:33:05.897Z",
+   "t1": "2026-12-14T13:33:06.218Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

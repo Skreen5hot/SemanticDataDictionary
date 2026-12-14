@@ -46,6 +46,19 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   // decisions, then merges, then splits, then confirmations (R-S39's detail)
   { const d = T.attributionsDetail(dec, new Set(reports.map((r) => r.sha))); if (d) return refuse('E-USAGE', undefined, 2, d, 'attribution'); }
   if ('confirmations' in dec) { const d = T.confirmationsDetail(dec.confirmations); if (d) return refuse('E-USAGE', undefined, 2, d, 'confirmation'); }
+  // R-S15, R-S18, R-S23, R-S43 (2026-12-14, the registrar's ruling): a malformed `nullEquivalents` is E-USAGE among the
+  // malformed decisions, after `confirmations` (W-CS6-Δ102 (g)) and before the binding and coverage refusals; its detail
+  // names the first faulty member in key order. "An attribute decided accept": a slot of kind attribute whose entry in
+  // `decisions` is `accept` (R-S15: "every attribute mapping MUST carry nullEquivalents").
+  if ('nullEquivalents' in dec) {
+    const ne = dec.nullEquivalents;
+    if (ne === null || typeof ne !== 'object' || Array.isArray(ne)) return refuse('E-USAGE', undefined, 2, 'nullEquivalents must be an object', 'nullEquivalents');
+    const kinds = new Map(skeleton.slots.map((x) => [x.key, x.kind])), dd = new Map((dec.decisions || []).map((d) => [d.key, d.decision]));
+    for (const k of Object.keys(ne).sort(jsOrder)) {
+      if (kinds.get(k) !== 'attribute' || dd.get(k) !== 'accept') return refuse('E-USAGE', undefined, 2, `nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`, 'nullEquivalents');
+      const v = ne[k]; if (!Array.isArray(v) || !v.every((x) => typeof x === 'string')) return refuse('E-USAGE', undefined, 2, `nullEquivalents gives ${k} a value that is not an array of strings`, 'nullEquivalents');
+    }
+  }
   // ---- R-S18
   for (const r of reports) if (r.rep.status !== 'validated') return refuse('E-ACC-UNVALIDATED');
   for (const r of reports) if (r.paste.sha !== r.rep.proposalSha256 || r.rep.skeletonSha256 !== skeletonSha) return refuse('E-ACC-MISMATCH');
@@ -57,8 +70,8 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const slotInfo = new Map(slots.map((s) => [s.key, s]));
   const decided = new Map((dec.decisions || []).map((d) => [d.key, d.decision]));
   const entryOf = new Map((dec.decisions || []).map((d) => [d.key, d]));
-  // covering report of each key: the highest round; of equal rounds the reading is open (R-S18 says "the highest"), so
-  // the model flags it. R-S43: an entry's `report` names the report its mapping and provenance come from, in place of the
+  // covering report of each key: the highest round; of equal rounds the first supplied (R-S18, R-S43 as ruled 2026-12-14,
+  // option A: "Among reports with the same highest round, the first supplied wins"). R-S43: an entry's `report` names the report its mapping and provenance come from, in place of the
   // highest round; that report MUST cover the entry's key, else E-ACC-UNCOVERED with the entry's key.
   const cover = new Map();
   reports.forEach((r, i) => { for (const m of r.paste.obj.mappings) { const c = cover.get(m.key); if (!c || r.rep.round > c.r.rep.round) cover.set(m.key, { r, m, i }); else if (c && r.rep.round === c.r.rep.round && c.r !== r) cover.get(m.key).tie = true; } });
@@ -71,7 +84,7 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   }
   uncovered.sort(jsOrder);
   if (uncovered.length) return refuse('E-ACC-UNCOVERED', uncovered[0]);
-  for (const k of decided.keys()) if (cover.get(k).tie && !cover.get(k).own) ambiguous.push(`${k} is covered by two reports of equal round`);
+  for (const k of decided.keys()) if (cover.get(k).tie && !cover.get(k).own) readings.push('tie: the first supplied of equal rounds');
   const accepted = [...decided].filter(([, d]) => d === 'accept').map(([k]) => k).sort((a, b) => order.get(a) - order.get(b));
   const acceptedSet = new Set(accepted);
   const replyIds = (r) => new Set((r.paste.obj.things || []).map((t) => t.id));
@@ -145,10 +158,19 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
       things.set(k, { rec: { ...clone(p), acceptance: act }, prevThing: true, act: true, reply: null, origin: 'reaccepted' });
     }
   }
+  // R-S39 *Construction* (2026-12-14, the registrar's ruling on Q-D1, option C): the referent of a type rejected in this
+  // act is not written, whatever names it: a reply thing that a supplied reply's mapping of that type names as `referent`
+  // (as F3 reads a {report, id} reference), or the known thing keyed by the type's key (R-S40's exception). An attribute
+  // accepted about it names nothing the SDD holds: E-ACC-ABOUT (below), with or without a confirmation.
+  const rejTypeRefs = new Map();
+  for (const [k, d] of decided) if (d === 'reject' && kindOf.get(k) === 'type') for (const r of reports) { const m = r.paste.obj.mappings.find((mm) => mm.key === k); if (m && isReplyRef(r, m.referent)) rejTypeRefs.set(r.sha + '|' + m.referent, k); }
+  const UNWRITTEN = '\u0000not written: '; // an `about` that names a rejected type's referent
   // things named by accepted attributes
   for (const k of accepted) {
     if (kindOf.get(k) !== 'attribute') continue;
     const { r, m } = cover.get(k);
+    if (isReplyRef(r, m.about) && rejTypeRefs.has(r.sha + '|' + m.about)) { readings.push('Q-D1 C: an accepted attribute about a rejected type\'s reply referent'); continue; }
+    if (typeof m.about === 'string' && kindOf.get(m.about) === 'type' && decided.get(m.about) === 'reject') { readings.push('Q-D1 C: an accepted attribute about a rejected type\'s known referent'); continue; }
     if (isReplyRef(r, m.about)) { const id = r.sha + '|' + m.about; if (!byReply.has(id) && !pendingReply.some((x) => x.ref === id)) pendingReply.push({ r, id: m.about, ref: id, t: replyThing(r, m.about) }); }
     else if (typeof m.about === 'string' && m.about !== 'record') {
       const x = m.about, cur = things.get(x);
@@ -175,7 +197,7 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const about = new Map();
   for (const [k, mm] of mappings) if (mm.kind === 'attribute') {
     if (mm.carried) about.set(k, mm.rec.about);
-    else { const a = mm.m.about; about.set(k, isReplyRef(mm.r, a) ? byReply.get(mm.r.sha + '|' + a) : a); }
+    else { const a = mm.m.about; about.set(k, isReplyRef(mm.r, a) ? (rejTypeRefs.has(mm.r.sha + '|' + a) ? UNWRITTEN + mm.r.sha + '|' + a : byReply.get(mm.r.sha + '|' + a)) : a); }
   }
   // thing references (R-S39): {key} a thing of --previous this act writes before its merges and splits; {report, id} a
   // thing of a supplied report's reply
@@ -191,9 +213,7 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const follow = (k) => { while (alias.has(k)) k = alias.get(k); return k; };
   // R-S39 (2026-12-13, F3): the referent thing of a type whose decision in this act is `reject`: `{key: K}` with K that
   // type's key, or `{report: H, id}` naming the thing H's reply gives as that type's referent. Returns the type's key.
-  const rejRefs = new Map();
-  for (const [k, d] of decided) if (d === 'reject' && kindOf.get(k) === 'type') for (const r of reports) { const m = r.paste.obj.mappings.find((mm) => mm.key === k); if (m && isReplyRef(r, m.referent)) rejRefs.set(r.sha + '|' + m.referent, k); }
-  const rejectedRef = (ref) => (!ref || typeof ref !== 'object' ? null : typeof ref.key === 'string' ? (kindOf.get(ref.key) === 'type' && decided.get(ref.key) === 'reject' ? ref.key : null) : rejRefs.get(ref.report + '|' + ref.id) ?? null);
+  const rejectedRef = (ref) => (!ref || typeof ref !== 'object' ? null : typeof ref.key === 'string' ? (kindOf.get(ref.key) === 'type' && decided.get(ref.key) === 'reject' ? ref.key : null) : rejTypeRefs.get(ref.report + '|' + ref.id) ?? null);
   const f3 = (k) => ({ key: k, msg: `A merge or split names ${k}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.` });
   const resolve = (ref) => {
     if (!ref || typeof ref !== 'object') return { fail: true, key: null };
@@ -218,12 +238,18 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   for (const entry of dec.merges || []) {
     const pair = T.pairOf(entry);
     if (!Array.isArray(pair) || pair.length !== 2) { ambiguous.push('a merge that is not a pair'); continue; }
-    const rj = pair.map(rejectedRef).filter((x) => x !== null);
+    // R-S39's key (2026-12-14, corrected the same day on the ruling's words): (1) a pair one of whose references is
+    // unresolved (names no thing of the act and is not F3's) is keyed by that reference, with no F3 message; (2) else a
+    // pair one of whose references names a rejected type's referent is keyed by that type's key, with F3's message;
+    // (3) else the pair's earlier key. A {report, id} reference that names no thing of the act keys it `null`.
+    const rjOf = pair.map(rejectedRef);
+    const res = pair.map((ref, j) => (rjOf[j] !== null ? null : resolve(ref)));
+    const unres = res.map((x, j) => (x && (x.fail || x.unwritten) ? { j, key: x.key } : null)).filter(Boolean);
+    if (unres.length === 2 && unres[0].key !== unres[1].key) { ambiguous.push('both references of a merge are unresolved (open in the text, 2026-12-14)'); thingAct.push(fk(unres[0].key)); continue; }
+    if (unres.length) { thingAct.push(fk(unres[0].key)); continue; }
+    const rj = rjOf.filter((x) => x !== null);
     if (rj.length) { thingAct.push(f3(rj.sort(jsOrder)[0])); continue; }
-    const a = resolve(pair[0]), b = resolve(pair[1]);
-    // R-S39 (2026-12-13): a {report, id} reference that no accepted mapping names names no thing of this act (key null)
-    if (a.unwritten || b.unwritten) { thingAct.push(fk(null)); continue; }
-    if (a.fail || b.fail) { thingAct.push(fk(a.fail ? a.key : b.key)); continue; }
+    const [a, b] = res;
     if (a.key === b.key) { thingAct.push(fk(a.key)); continue; }
     const A = things.get(a.key), B = things.get(b.key);
     const side = (k, v) => ({ referent: isReferent(k), previous: v.prevThing, at: v.prevThing ? prevThings.get(k)?.acceptance?.at : null, key: k, candidate: v.candidate ?? T.candidateKey(v.rec.evidence), report: v.reply?.sha ?? '', id: v.reply?.id ?? '' });
@@ -298,7 +324,11 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
   const ownerOf = (k) => slotInfo.get(k)?.ends?.[0];
   const relBad = [];
   for (const [k, rel] of Object.entries(relations)) {
-    const a = about.get(k);
+    const a0 = about.get(k);
+    // Task F (Q-D1 C, 2026-12-14): an attribute about its own rejected type's reply referent still names its owning type's
+    // referent (R-S42: "whose final about names a thing other than its owning type's referent"), so a relation for it is
+    // E-ACC-RELATION, which R-S18 orders before its E-ACC-ABOUT (V-S9 regression m6-h-s1-host/V-S9/3, at:Licence 5/Version)
+    const a = typeof a0 === 'string' && a0.startsWith(UNWRITTEN) ? (rejTypeRefs.get(a0.slice(UNWRITTEN.length)) ?? a0) : a0;
     if (!acceptedSet.has(k) || kindOf.get(k) !== 'attribute' || !mappings.has(k) || typeof a !== 'string' || a === 'record' || a === ownerOf(k)) relBad.push(k);
     else if (!T.permittedProperty(rel)) ambiguous.push(`relation ${rel} for ${k} is not a permitted object property (its code is not stated)`);
   }
