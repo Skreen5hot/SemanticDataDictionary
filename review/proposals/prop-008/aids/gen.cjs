@@ -952,9 +952,19 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     // (1) A pair with an unresolved reference is keyed by that reference (its key, null for {report, id}), whatever the
     // other names, F3's included, and whichever comes first; its message is not F3's. (2) Else a pair naming a rejected
     // type's referent is F3's, keyed by the type's key. (3) Else the pair's earlier key (below). Neither (1) nor (2) is
-    // applied. Before the correction this generator put F3 first. When both references are unresolved, the text does not
-    // say which (m6/spec.md §9.6, point 1): this generator takes the first in the pair. No witness depends on it.
+    // applied. Before the correction this generator put F3 first.
+    // (2026-12-14, on the registrar's review of c9204a6, §5; spec at 4cff6c7) Within (1), a pair both of whose references
+    // are unresolved {key} references is keyed by the earlier of their two keys in key order (JavaScript string order, by
+    // UTF-16 code units), whichever comes first in the pair (W-CS6-Δ105); two unresolved {report, id} references give
+    // null. Before this revision the text did not say, and this generator took the first in the pair (m6/generator.md
+    // §8.1, §8.6). One unresolved {key} with one unresolved {report, id} is Q-M8-1, which the text leaves open: this
+    // generator assumes no answer and stops if any act reaches it, so no issued file or figure can depend on it.
     const unresolved = pair.filter((ref) => rejectedTypeOf(ref) === null && resolve(ref).fail !== undefined);
+    if (unresolved.length === 2) {
+      const forms = unresolved.map((ref) => (has(ref, 'key') ? 'key' : 'report'));
+      if (forms[0] !== forms[1]) throw new Error('R-S39: a pair of one unresolved {key} and one unresolved {report, id} reference is Q-M8-1, open in the text; no key is assumed: ' + JSON.stringify(pair));
+      thingActFail.push(forms[0] === 'key' ? minKey(unresolved.map((ref) => ref.key)) : null); continue;
+    }
     if (unresolved.length) { thingActFail.push(resolve(unresolved[0]).fail); continue; }
     if (f3(pair)) continue;
     const [a, b] = pair.map(resolve);
