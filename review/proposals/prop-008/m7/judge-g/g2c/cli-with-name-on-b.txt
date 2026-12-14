@@ -1,0 +1,4 @@
+check B 0 
+A 1328d80e B e8e2430d
+accept 0  
+[["ot:Organization",["ot:Organization"]],["ot:Person",["ot:Organization","ot:Person"]]]

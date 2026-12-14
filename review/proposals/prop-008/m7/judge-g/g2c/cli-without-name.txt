@@ -1,0 +1,4 @@
+check B 0 
+A 1328d80e B e8e2430d
+accept 1  {"code":"E-ACC-THING-ACT","key":null,"field":null,"value":null,"rule":"R-S39","message":"A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."}
+

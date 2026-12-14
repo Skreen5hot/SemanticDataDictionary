@@ -1,0 +1,39 @@
+{
+  "environment": {
+    "harness": "H-O1",
+    "chromium": "141.0.7390.37",
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "runnerImage": null,
+    "mode": "dist/ served on 127.0.0.1",
+    "startedAt": "2026-12-14T15:25:57.917Z"
+  },
+  "measurements": {
+    "E-O3 bytes served": 2471271
+  },
+  "results": [
+    {
+      "id": "E-O3: payload ≤ 3 MB",
+      "ok": true,
+      "detail": "2471271 bytes"
+    },
+    {
+      "id": "G2 (judge, Task G): a merge whose referent's type is not accepted: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))",
+      "ok": false,
+      "detail": "the note after Accept on Name and Cost Center: got [\"t2 and t1 will be saved as ot:Organization.\"], want [\"t2 and t1 will be saved as th:at:Organization/Cost Center.\"] | the Relation chooser on Name and Cost Center after their Accept, ot:Organization still undecided: got [false,false], want [true,true] | the save with ot:Organization undecided: no download: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"d; shown: [\"This save would not record your decisions as made, on at:Organization/Name. Nothing was saved, and your decisions are kept. Go to at:Organization/Name\"] | the things of the SDD saved with ot:Organization undecided: got [], want [\"th:at:Organization/Cost Center\"] | harness: no CLI output or no download"
+    },
+    {
+      "id": "G2 (b) (judge, Task G): a merge in a later reply whose type was accepted on an earlier reply: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)",
+      "ok": false,
+      "detail": "the note after Accept on Name and Cost Center (B's t1 is no referent: ot:Organization was accepted on A): got [\"t2 and t1 will be saved as ot:Organization.\"], want [\"t2 and t1 will be saved as th:at:Organization/Cost Center.\"] | the Relation chooser on Name and Cost Center after their Accept, about B's merged thing: got [false,false], want [true,true] | the save: no download: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"d | harness: no CLI output or no download"
+    },
+    {
+      "id": "G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39's survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)",
+      "ok": false,
+      "detail": "the note (B's t2 is ot:Person's referent; B's t1 is none: ot:Organization was accepted on A): got [\"t1 and t2 will be saved as ot:Organization.\"], want [\"t1 and t2 will be saved as ot:Person.\"] | the Relation chooser on Name, about ot:Person, not its owning type's referent: got false, want true | the save: no download: page.waitForEvent: Timeout 30000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"d; shown: [\"W-CHK-THING-ICE · t9 · class · cco:ont00000853 · R-S38 — class cco:ont00000853 (Descriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it.\",\"This save would not record your decisions as made, on at:Organization/Name. Nothing was saved, and your decisions are kept. Go to at:Organization/Name\"] | harness: no CLI output or no download"
+    }
+  ]
+}

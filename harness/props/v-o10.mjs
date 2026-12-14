@@ -96,7 +96,7 @@ const P2 = new Prop('V-O2', 'the request log after load is empty (netguard.log o
 const P3 = new Prop('V-O3', 'every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.');
 P1.notChecked.push(
   { clause: 'which act "accepted" a thing named by items accepted under different names', reason: 'the thing\'s acceptance.by is judged to be one of those names (SDD R-S39 gives the act; the page\'s chain of C-S6 acts is CV-O3\'s, not stated per thing)' },
-  { clause: 'the keys a merge or split gives (R-S39)', reason: 'judged through the page\'s own merge note ("will be saved as {survivor}") and the SDD\'s splitFrom, not recomputed; R-S39 itself is judged by the SDD properties (V-S5, V-S9)' },
+  { clause: 'the keys a merge or split gives (R-S39)', reason: 'Task G: a merge note\'s survivor is judged against the key of the SDD saved (at each save) and, for two things of one reply, against R-S39 rules (1) and (4) at each step; a merge with a known thing (rules (2), (3)) and a chain of merges only at the save, when one written thing holds both evidences; a split\'s key only through splitFrom. R-S39 itself is judged by the SDD properties (V-S5, V-S9)' },
   { clause: 'a different validated reply for a batch already answered', reason: 'not drawn: each batch has one correct reply per session (the same bytes may be pasted again); two or more validated replies come from two or more batches' },
 );
 P3.notChecked.push({ clause: 'input values, attributes (title, aria-label), hidden nodes', reason: 'not visible text nodes' });
@@ -113,6 +113,8 @@ const RC = {
   dup: 'V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing\'s block is told apart by its section and its report)',
   mergedInto: 'V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own',
   mergedFrom: 'V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own',
+  g2Survivor: 'V-O1 (Task G; CV-O2, SDD R-S39 rules (1) and (4)): a merge note of two things of one reply names, once a mapping accepted on that reply names each thing (so that both are things of the act), the survivor R-S39 gives for the decisions held, a thing being a referent only while its type is accepted on that reply',
+  g2Save: 'V-O1 (Task G; CV-O2, CV-O3, SDD R-S39): at a save, each merge note names as its survivor the key the SDD written gives the merged thing',
   oneNote: 'V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor\'s authoritative block in the section where the merge was made',
   goTo: 'V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act',
   neSave: 'V-O1 (CV-O2, 2026-12-14): a save commits an uncommitted null-equivalents entry first and includes it',
@@ -148,6 +150,9 @@ async function cs6Messages() {
     ['check-report-two-things.jsonld', 'proposal-two-things.txt', { by: 'Alice', decisions: all, merges: [[{ report: H('check-report-two-things.jsonld'), id: 't2' }, { report: H('check-report-two-things.jsonld'), id: 't9' }]] }],
     ['check-report-thing-ice.jsonld', 'proposal-thing-ice.txt', { by: 'Alice', decisions: all }],
     ['check-report.jsonld', 'proposal-pasted.txt', { by: 'Alice', decisions: [acc('ot:Organization', 'reject')] }, 'sdd.jsonld'], // W-CS6-Δ29: E-ACC-ABOUT
+    // Task G (judge): W-CS6-Δ26, E-ACC-RELATION (R-S42), which CV-O3 has the page apply before saving; its message
+    // was missing here, so the page's row quoting it was counted unknown (session 6 of m4-v1.0-vo)
+    ['check-report-things.jsonld', 'proposal-things.txt', { by: 'Alice', decisions: all, relations: { 'at:Organization/Name': 'bfo:BFO_0000178' } }],
   ];
   for (const [rep, paste, dec, prev] of acts) {
     const D = join(WORK, `cs6-${CS6_MESSAGES.length}.json`); writeFileSync(D, JSON.stringify(dec));
@@ -364,10 +369,73 @@ async function runSession(i, browser) {
     for (const it of obs.items) if (it.chooser) { const want = M.rel.get(it.key) ?? ''; ok(P1, c1, 'relations change only on the Relation act', it.chooser.value === want || (want !== '' && it.chooser.value === '' && it.cleared), `${what}: ${it.key} chooser ${JSON.stringify(it.chooser.value)}, held ${JSON.stringify(want)}`); if (want !== '' && it.chooser.value === '' && it.cleared) M.rel.delete(it.key); }
     for (const [ref, shown] of Object.entries(stateOf(obs).conf)) { const c = M.conf.get(ref); const want = c ? CONFIRMED(c.by) : null; if (want || shown) ok(P1, c1, 'confirmations change only on Confirm assessed', shown === want, `${what}: ${ref} confirmation ${JSON.stringify(shown)}, held ${JSON.stringify(want)}`); }
     adopt(obs, `check ${what}`);
-    rulingsCheck(obs, what);
+    rulingsCheck(obs, what); survivorOracle(obs, what);
   };
   // Task F: the registrar's rulings of 2026-12-14, judged at every observation that decTextsOk judges
   const pairOf = (n) => { const q = n.quoted || []; if (q.length < 3) return null; const [a, b, sv] = q; let away, surv; if (sv === a || sv === b) { surv = sv; away = sv === a ? b : a; } else if (/^t\d+$/.test(a) !== /^t\d+$/.test(b)) { surv = /^t\d+$/.test(a) ? a : b; away = surv === a ? b : a; } else return null; return { away, surv, sv, sec: n.sec }; };
+  // Task G (G2). CV-O2: "the survivor is SDD R-S39's, and the page says which: `{a} and {b} will be saved as {survivor}.`"
+  // SDD R-S39, *Construction*: "For each type mapping accepted in this act, its referent thing is written keyed by the
+  // type's key"; *Keys*: "A thing that is not a referent is keyed `th:` + the first of its evidence keys in key order";
+  // *Merge*: "(1) a referent survives a thing that is not one, and two referents are E-ACC-THING-ACT, a referent's key
+  // being its type's; … (4) of two new things, the one earlier in key-assignment order: the earlier candidate key, then
+  // the earlier report sha256, then the earlier id". So a reply thing is a referent only while the type mapping naming
+  // it is accepted (on that reply); while that type is undecided, the thing is keyed and survives as any other new thing.
+  // Judged here for a merge of two things of one reply (a known thing brings rules (2) and (3), judged at the save
+  // below), not part of a chain of merges (whose inner note's survivor is not stated by the text).
+  const isTid = (x) => /^t\d+$/.test(x);
+  const heldNotes = (obs) => obs.mergeNotes.map((n) => { const q = n.quoted || []; return q.length >= 3 ? { n, a: q[0], b: q[1], S: q[2] } : null; }).filter(Boolean);
+  const chained = (all, x) => all.some((y) => y !== x && [y.a, y.b].some((z) => (z === x.a || z === x.b) && (!isTid(z) || y.n.sec === x.n.sec)));
+  const replyThing = (sec, id) => (M.rpBySha.get(sec)?.obj?.things || []).find((t) => t.id === id) || null;
+  const referentType = (sec, id) => { const rp = M.rpBySha.get(sec); if (!rp) return null; for (const m of rp.obj.mappings || []) if (m && m.referent === id) { const d = M.dec.get(m.key); if (d?.d === 'accept' && d.reply?.rp?.sha === sec) return m.key; } return null; };
+  const firstKey = (ev) => [...ev].sort()[0];
+  function survivorOracle(obs, what) {
+    const all = heldNotes(obs);
+    for (const x of all) {
+      if (!isTid(x.a) || !isTid(x.b) || chained(all, x)) { ex.g2NoteNotJudged = (ex.g2NoteNotJudged || 0) + 1; continue; }
+      const A = replyThing(x.n.sec, x.a), B = replyThing(x.n.sec, x.b);
+      if (!A || !B || !Array.isArray(A.evidence) || !Array.isArray(B.evidence)) { ex.g2NoteNotJudged = (ex.g2NoteNotJudged || 0) + 1; continue; }
+      // whether a mapping accepted on this reply names each thing (a type as its referent, an attribute as its about)
+      const namesOf = (id) => (M.rpBySha.get(x.n.sec)?.obj.mappings || []).filter((m) => m && (m.referent === id || m.about === id) && M.dec.get(m.key)?.d === 'accept' && M.dec.get(m.key).reply?.rp?.sha === x.n.sec).map((m) => m.key);
+      const nA = namesOf(x.a), nB = namesOf(x.b); const named = [...nA, ...nB];
+      // A thing that no such mapping names is no thing of the act (R-S36: "a thing no mapping names is checked and not
+      // written"); a merge naming one is refused E-ACC-THING-ACT (W-PRO1-Δ21 (b); the CLI likewise, judge-g/g2c), so the
+      // text gives no survivor key. The issued scenes W-PRO8-Δ14, W-PRO1-Δ22 and W-PRO1-Δ21 (b) pin the type's key while
+      // nothing is accepted (`t2 and t1 will be saved as ot:Organization.` before any Accept). Not judged here.
+      if (!nA.length || !nB.length) { ex.g2NoteNoWrite = (ex.g2NoteNoWrite || 0) + 1; continue; }
+      const rA = referentType(x.n.sec, x.a), rB = referentType(x.n.sec, x.b);
+      if ((M.rpBySha.get(x.n.sec)?.obj.mappings || []).some((m) => m && (m.referent === x.a || m.referent === x.b) && M.dec.get(m.key)?.d === 'reject')) { ex.g2RejectedType = (ex.g2RejectedType || 0) + 1; continue; } // F3 at the save
+      if (rA && rB) { ex.g2TwoReferents = (ex.g2TwoReferents || 0) + 1; continue; } // E-ACC-THING-ACT at the save
+      let exp, why;
+      if (rA || rB) { exp = rA || rB; why = `rule (1): ${rA ? x.a : x.b} is the referent of ${exp}, accepted on this reply`; }
+      else {
+        const cA = 'th:' + firstKey(A.evidence), cB = 'th:' + firstKey(B.evidence);
+        const aWins = cA < cB || (cA === cB && x.a < x.b); exp = aWins ? cA : cB;
+        why = `rule (4): candidate keys ${cA} (${x.a}) and ${cB} (${x.b})`;
+        const unacc = [x.a, x.b].map((id) => (M.rpBySha.get(x.n.sec)?.obj.mappings || []).find((m) => m && m.referent === id)).filter(Boolean);
+        if (unacc.length) { ex.g2UnacceptedType = (ex.g2UnacceptedType || 0) + 1; why += `; the type naming ${unacc.map((m) => m.referent).join(', ')} as its referent (${unacc.map((m) => m.key).join(', ')}) is not accepted on this reply`; }
+      }
+      ex.g2NoteJudged = (ex.g2NoteJudged || 0) + 1;
+      ok(P1, c1, RC.g2Survivor, x.S === exp || x.S.startsWith(exp + '#'), `${what}: the note ${JSON.stringify(x.n.text)} in reply ${(x.n.sec || '').slice(0, 8)} names ${x.S}; R-S39 gives ${exp} (${why}); mappings accepted on this reply naming either thing: ${named.length ? named.join(', ') : 'none'}`);
+    }
+  }
+  // At a save that downloads: each held merge note names as its survivor the key the SDD written gives the thing that
+  // holds the union of both things' evidence (R-S39: "the survivor keeps its key … and takes the sorted union of both
+  // evidences"). Not judged when no single written thing holds that union (a split moved evidence away, or neither thing
+  // is named by a mapping and so is not written), or for a chain of merges.
+  function noteVsSave(J, what) {
+    const all = heldNotes(o); const things = J.things || [];
+    for (const x of all) {
+      if (chained(all, x)) { ex.g2SaveNotJudged = (ex.g2SaveNotJudged || 0) + 1; continue; }
+      const evOf = (id) => (isTid(id) ? replyThing(x.n.sec, id)?.evidence : ((M.prev?.things || []).find((t) => t.key === id)?.evidence));
+      const ea = evOf(x.a), eb = evOf(x.b);
+      if (!Array.isArray(ea) || !Array.isArray(eb)) { ex.g2SaveNotJudged = (ex.g2SaveNotJudged || 0) + 1; continue; }
+      const E = [...new Set([...ea, ...eb])];
+      const T = things.filter((t) => Array.isArray(t.evidence) && E.every((k) => t.evidence.includes(k)));
+      if (T.length !== 1) { ex.g2SaveNotJudged = (ex.g2SaveNotJudged || 0) + 1; continue; }
+      ex.g2SaveJudged = (ex.g2SaveJudged || 0) + 1;
+      ok(P1, c1, RC.g2Save, T[0].key === x.S, `${what}: the note ${JSON.stringify(x.n.text)} in reply ${(x.n.sec || '').slice(0, 8)} names ${x.S}; the SDD saved writes the merged thing (evidence ${JSON.stringify(T[0].evidence)}) as ${T[0].key}`);
+    }
+  }
   const rulingsCheck = (obs, what) => {
     const g = obs.gate; if (!g) return;
     // Q-D3, option A (CV-O2): "While Your name is empty, Accept, Reject, Accept all N validated, Confirm assessed, Merge
@@ -864,7 +932,7 @@ async function runSession(i, browser) {
     if (M.mismatch) fail(P1, c1, 'a session whose previous SDD is not the one its prompts name saves nothing', 'a download after opening another previous SDD than the prompts name');
     const text = bytes.toString('utf8'); corpus.addJson(text); savedFiles.push(text); M.savedShas.push(sha(bytes));
     if (M.lastSave && !M.actSinceSave && M.rejectedSinceSave) { ex.saves.pr3++; ok(P1, c1, 'after a rejected paste the next save is byte-identical (PR-O3(a))', text === M.lastSave, 'bytes differ'); }
-    judgeSdd(JSON.parse(text), what);
+    judgeSdd(JSON.parse(text), what); noteVsSave(JSON.parse(text), what);
     M.lastSave = text; M.actSinceSave = false; M.rejectedSinceSave = false;
     return text;
   }
@@ -1143,7 +1211,7 @@ function write(final) {
     properties: [P1.json(), P2.json(), P3.json()],
     acts: sum((s) => s.ex?.acts), pastes: sum((s) => s.ex?.pastes), saves: sum((s) => s.ex?.saves), refusalCodes: sum((s) => s.ex?.refusalCodes), observations: sum((s) => Object.fromEntries(Object.entries(s.ex || {}).filter(([, v]) => typeof v === 'number'))), unknownTexts: sum((s) => s.ex?.unknown), unknownHtml: Object.assign({}, ...sessions.map((s) => s.ex?.unknownHtml || {})), quotedMissing: sum((s) => s.ex?.quotedMissing),
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
-    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
+    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
     regressions: Object.fromEntries(Object.entries(REGRESSIONS).map(([k, ids]) => { const ran = sessions.filter((s) => ids.includes(Number(s.seed.split('/').pop()))); return [k, { sessions: ids.length, ran: ran.length, failing: ran.filter((s) => !s.ok).map((s) => Number(s.seed.split('/').pop())).sort((a, b) => a - b) }]; })),
     sessions: sessions.map((s) => ({ seed: s.seed, ok: s.ok, crashed: s.crashed, error: s.error, slots: s.slots, batches: s.batches, carried: s.carriedSession, notes: s.ex?.notes, trace: (s.trace || []).slice(0, 60) })) }, null, 1) + '\n');
 }

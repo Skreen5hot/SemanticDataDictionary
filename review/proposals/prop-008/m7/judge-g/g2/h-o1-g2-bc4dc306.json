@@ -1,0 +1,39 @@
+{
+  "environment": {
+    "harness": "H-O1",
+    "chromium": "141.0.7390.37",
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "runnerImage": null,
+    "mode": "dist/ served on 127.0.0.1",
+    "startedAt": "2026-12-14T15:25:50.377Z"
+  },
+  "measurements": {
+    "E-O3 bytes served": 2474321
+  },
+  "results": [
+    {
+      "id": "E-O3: payload ≤ 3 MB",
+      "ok": true,
+      "detail": "2474321 bytes"
+    },
+    {
+      "id": "G2 (judge, Task G): a merge whose referent's type is not accepted: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G2 (b) (judge, Task G): a merge in a later reply whose type was accepted on an earlier reply: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39's survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

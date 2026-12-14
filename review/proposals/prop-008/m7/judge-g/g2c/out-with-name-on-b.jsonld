@@ -1,0 +1,206 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "2794d08cdf3a87d72151d4c8dc84ac999291010bf04ccc5ca8d22ad736b4eded",
+    "schemaName": "Synthetic IT Asset Register",
+    "identification": "name",
+    "inventorySha256": "bf299f40fad25fd88301b2218a74f31fd9ecb28818455e764c0a047478a51031"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ot:Organization",
+      "class": "cco:ont00001180",
+      "label": "Organization",
+      "evidence": [
+        "ot:Organization"
+      ],
+      "rationale": "Witness mapping.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+        "proposalSha256": "c76301c8dd9dff4ee16c15388c86f8814bc477d9d32ffa6eaf0c8d01e57b826c",
+        "checkReportSha256": "1328d80e84dfe35304d526fcd5d0e03e827995cdfb057bead0d7c41675e6eb74"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "ot:Person",
+      "class": "cco:ont00001262",
+      "label": "Person",
+      "evidence": [
+        "ot:Organization",
+        "ot:Person"
+      ],
+      "rationale": "Witness mapping.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+        "proposalSha256": "0e925fcd17eaaa51c6b4c4b7fe88afa95ac711ab2e1d503f205798c438accf48",
+        "checkReportSha256": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-14T15:27:41Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:Organization",
+      "kind": "type",
+      "source": {
+        "name": "Organization",
+        "externalId": null,
+        "itemSha256": "379cf42a71e7fe1d351b13ee2e722faf0cdd38bb3eb1c1029b0dd9c22fb58bf1"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001180",
+      "rationale": "Witness mapping.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+        "proposalSha256": "c76301c8dd9dff4ee16c15388c86f8814bc477d9d32ffa6eaf0c8d01e57b826c",
+        "checkReportSha256": "1328d80e84dfe35304d526fcd5d0e03e827995cdfb057bead0d7c41675e6eb74"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "at:Organization/Name",
+      "kind": "attribute",
+      "source": {
+        "name": "Name",
+        "externalId": null,
+        "owner": "ot:Organization",
+        "jiraType": "text",
+        "itemSha256": "e56b7ed82ef5798d26f070fdb75ffe6bb35d76ea4982b0aa526ac79a7380a897"
+      },
+      "about": "ot:Person",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000853",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Witness mapping.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+        "proposalSha256": "0e925fcd17eaaa51c6b4c4b7fe88afa95ac711ab2e1d503f205798c438accf48",
+        "checkReportSha256": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    },
+    {
+      "key": "ot:Person",
+      "kind": "type",
+      "source": {
+        "name": "Person",
+        "externalId": null,
+        "itemSha256": "22f8085f5623b963d61ffc3c07191f45bfc838b04c27f9504bedeebab0bc74cb"
+      },
+      "recordClass": "cco:ont00000853",
+      "referentClass": "cco:ont00001262",
+      "rationale": "Witness mapping.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30",
+        "proposalSha256": "0e925fcd17eaaa51c6b4c4b7fe88afa95ac711ab2e1d503f205798c438accf48",
+        "checkReportSha256": "e8e2430da0fee4a7fdd4a232ec29429148cc7dbf9d6de1babcbdb66fcb8128ba"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-10-27T18:00:00Z"
+      }
+    }
+  ],
+  "open": [
+    "at:Blade Server/Chassis Slot",
+    "at:Hard Drive/Capacity GB",
+    "at:Hardware/Asset Tag",
+    "at:Hardware/Location",
+    "at:Hardware/Owner",
+    "at:Hardware/Purchase Cost",
+    "at:Hardware/Purchase Date",
+    "at:Hardware/Serial Number",
+    "at:Hardware/Status",
+    "at:Hardware/Warranty URL",
+    "at:Laptop/Encrypted",
+    "at:Laptop/RAM GB",
+    "at:Location/Address",
+    "at:Location/Country",
+    "at:Location/Latitude",
+    "at:Location/Longitude",
+    "at:Location/Name",
+    "at:Location/Site Code",
+    "at:Organization/Cost Center",
+    "at:Person/Active",
+    "at:Person/Department",
+    "at:Person/Email",
+    "at:Person/Employee Number",
+    "at:Person/Full Name",
+    "at:Person/Manager",
+    "at:Person/Start Date",
+    "at:Scan Event/Items Found",
+    "at:Scan Event/Started",
+    "at:Server/Hostname",
+    "at:Server/IP Address",
+    "at:Server/Maintenance Window Start",
+    "at:Server/Ports~1Protocols",
+    "at:Server/Rack Position",
+    "at:Software/Installed On",
+    "at:Software/Last Scanned",
+    "at:Software/Name",
+    "at:Software/Notes",
+    "at:Software/Vendor Site",
+    "at:Software/Version",
+    "ct:ot:Blade Server",
+    "ct:ot:Hard Drive",
+    "ot:Blade Server",
+    "ot:Hard Drive",
+    "ot:Hardware",
+    "ot:Laptop",
+    "ot:Location",
+    "ot:Scan Event",
+    "ot:Server",
+    "ot:Software"
+  ],
+  "retired": [],
+  "retiredThings": []
+}
