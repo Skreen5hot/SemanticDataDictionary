@@ -297,3 +297,139 @@ new witness and scene uses issued files only.
 
 One tool caveat: `registry-check` treats any 8-hex string in backticks in a spec as a registry hash prefix. So the
 page's hash is cited in the specs without backticks (page 8551a9e7).
+
+## 9. Addendum: the registrar's rulings of 2026-12-14, written into the specs
+
+*By the spec author's delegate (Claude, an agent), at the orchestrator's direction for the registrar; still pending
+the registrar's review. Branch `p8-m7spec`, from `prop-008` at `b6cd6c4`. The authority is
+`m6/registrar-rulings-2026-12-14.md`. Commits `61bf9f3` (SDD) and `b4c92d5` (SDD-operator, `harness/UI-CONTRACT.md`).*
+
+### 9.1 What each ruling changed
+
+- **Q-D1, option C (SDD R-S39 *Construction*, R-S40 *named again*, R-S35).** The referent of a type rejected in the
+  act is not written, whatever names it: the reply thing the type names as `referent`, or the known thing keyed by the
+  type's key. An attribute accepted about it is E-ACC-ABOUT, whether or not a confirmation names it. F3's *no effect*
+  is restated: the entry is not refused, writes nothing and keeps nothing. F3's message is unchanged, and now true in
+  every case. On the page: W-PRO1-Δ31.
+- **Q-D2, option A (SDD-operator CV-O1).** A paste is checked against the current prompt of its batch: the latest
+  **Build prompt**'s, or a repair prompt built after it. A replaced prompt is never used. Earlier replies and their
+  acts are kept, and byte-identical CheckReports stay the same reply.
+- **Q-D3, option A (CV-O2, CV-O3, RV-O1).**
+  - Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are disabled while **Your name** is
+    empty. The explanation sits at the top of 4. Decide and under each reply heading, with this text: `Type your name
+    in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge,
+    Split and Reject thing are off until then.`
+  - Reconsider, Keep as carried and Clear decision stay allowed with the name empty.
+  - A save gives every act its own name and time. An act held with no name is refused with a fixed notice; it is never
+    filled in.
+- **J-M6-6, option C (CV-O2, RV-O1).**
+  - A later reply shows a known thing merged away by its key, with `{thing} is merged into {id} of Reply {h} and will
+    be saved with it.` and `Go to the merge`. The block has no act and no confirmation of its own.
+  - The merge note, its Clear decision and any confirmation are on the survivor's authoritative block, in the section
+    where the merge was made.
+  - A known survivor shown in other replies says `{id} of Reply {h} is merged into {thing}; the merge is on its block
+    in Reply {h}.` and links there.
+- **The tie, option A (SDD R-S18, R-S43).** The first supplied covering report wins; an entry's own `report`
+  overrides it.
+- **The smaller points.**
+  - Null-equivalents: one act per committed change (blur, Enter, or a save, which commits first), with the commit's
+    name and time (CV-O2).
+  - A malformed `nullEquivalents` is E-USAGE among the malformed decisions, before the binding and coverage (R-S15,
+    R-S18, R-S23, R-S43). Its fixed details are:
+    - `nullEquivalents must be an object`;
+    - `nullEquivalents names {k}, which is not an attribute decided "accept" in these decisions`;
+    - `nullEquivalents gives {k} a value that is not an array of strings`.
+
+    The first faulty member is named, in key order.
+  - R-S39's key: the specific clause decides, and the pair's earlier key applies only when both references resolve.
+  - `notRecorded` is kept; a valid workflow that reaches it is a defect (CV-O3).
+  - C-S5 stays faithful to its CheckReport. Richer diagnostics about proposed classes are SDD OS-14, a follow-up.
+
+### 9.2 New witnesses and scenes
+
+- W-CS6-Δ98: a type rejected, an attribute about its reply referent accepted → E-ACC-ABOUT; (b) with a merge naming
+  the referent, E-ACC-THING-ACT with F3's message.
+- W-CS6-Δ99: the same with an information-content referent, confirmed → E-ACC-ABOUT, not E-ACC-UNCONFIRMED.
+- W-CS6-Δ100: the same with a known referent → E-ACC-ABOUT; (b) with a confirmation by key, the same.
+- W-CS6-Δ101: the tie. The first supplied wins; with the order reversed, the other report wins; an entry's `report`
+  overrides either order.
+- W-CS6-Δ102: malformed `nullEquivalents`, alone and with E-ACC-UNCOVERED, E-ACC-MISMATCH and a malformed
+  `confirmations`; key order, not member order.
+- W-CS6-Δ103: E-ACC-THING-ACT's key, for an unresolved reference (either order, `{key}` or `{report, id}`) and for two
+  resolved ones (either order).
+- W-CS6-Δ104: J-M6-6's act at the CLI. A known thing is merged into reply A's referent, and Cost Center is accepted on
+  reply B. Variants: (b) without the confirmation, the same SDD; (c) with neither, E-ACC-UNCONFIRMED.
+- W-PRO1-Δ27: build, rebuild unchanged (the same reply), reconsider, rebuild, then paste the first reply again. It is
+  rejected against the current prompt, and the earlier reply and its acts are kept.
+- W-PRO1-Δ28: the decide controls are disabled with the explanation; Reconsider, Keep as carried and Clear decision
+  are allowed unnamed.
+- W-PRO1-Δ29: a save under another name, or with no name, keeps every act's own name and time.
+- W-PRO1-Δ30: one null-equivalents act per committed change; a save commits an uncommitted entry; a project draft holds
+  committed acts only.
+- W-PRO1-Δ31: Q-D1 on the page. Rejecting the type alone is refused E-ACC-ABOUT, with the hint; Reject thing recovers.
+- W-PRO8-Δ16: J-M6-6's scene. B's section shows the known block with the note and the link, and no duplicate `t1`.
+- W-PRO8-Δ17: a known survivor. Its authoritative block is in the merge's section, and the later reply's block links
+  there.
+- W-PRJ-Δ16: an unnamed merge from page 96c1b02e, continued in a project, is refused at save and never filled in.
+
+### 9.3 Files pending issue (8)
+
+All are under `fixtures/witnesses/`.
+
+- `minimal/prompt-org-cc-ice.txt`: C-S3 on `minimal/skeleton-v2.jsonld` and `minimal/inventory-v2.jsonld`, with
+  `--keys ["at:Organization/Cost Center", "ot:Organization"]` and `--previous minimal/sdd-thing-ice.jsonld`.
+- `minimal/proposal-org-new-cc-ice-a.txt` (reply A), in the layout of `minimal/proposal-org-cc-known.txt`:
+  - one thing, t1: class `cco:ont00001180`, label `an organizational unit`, evidence `["ot:Organization"]`, rationale
+    `Each record is about one organizational unit.`;
+  - `ot:Organization` with `referent` `t1`;
+  - Cost Center as in that file, `about` the known thing `th:at:Organization/Cost Center`.
+- `minimal/proposal-org-new-cc-ice-b.txt` (reply B): A's bytes with t1's label changed to `an organizational unit of
+  the company`.
+- `minimal/check-report-org-new-cc-ice-a.jsonld` and `minimal/check-report-org-new-cc-ice-b.jsonld`: C-S4 on
+  skeleton-v2, that prompt and each paste. Each is expected `validated`, with no error.
+- `minimal/sdd-org-merged-known.jsonld`: C-S6 as W-CS6-Δ104 states, with its stated times.
+- `full/sdd-person-tie-a.jsonld`: `full/sdd-person-two-replies.jsonld` with `ot:Person`'s mapping provenance and its
+  thing taken from reply a.
+- `full/sdd-person-tie-b.jsonld`: the same file with Manager's provenance taken from B.
+
+### 9.4 Issued witnesses whose outcome changes
+
+None. Every issued witness that rejects a type also rejects or carries the attributes about its referent: W-CS6-Δ29,
+Δ39, Δ86–Δ88 and Δ93. None gives a malformed `nullEquivalents`, or two covering reports of one round without
+`report`. W-PRO1-Δ24 and Δ25 still hold, because each entry is left with Tab.
+
+The product changes in these places:
+
+- acts of Q-D1's shape (the judge's H-S1 cases) now exit 1 with E-ACC-ABOUT;
+- the nullEquivalents E-USAGE moves before E-ACC-UNCOVERED and the binding, and names the first faulty member in key
+  order;
+- a null-equivalents act is recorded per commit, not per keystroke;
+- the decide controls require a name, and the unnamed-act save notice is new;
+- the current-prompt rule;
+- J-M6-6's block.
+
+### 9.5 Tool results (after the `--write` regeneration)
+
+- `node tools/citations.mjs`: ok, 266 cross-document citations, recorded identically in both tables; 6 mirrored seam
+  rows identical.
+- `node tools/registry-check.mjs`: ok, 539 registry rows recompute, 537 governed files listed, every cited prefix
+  resolves, every "Cited by" cell matches.
+- `node tools/witness-check.mjs`: ok, 243 witness files, 4,843 embedded digests, 28 prompts obey R-S11. The 7
+  rerun-plan notes are unchanged.
+
+The eight pending files do not exist yet, so no tool checks them.
+
+### 9.6 What the rulings leave unsettled
+
+1. **A pair whose two references both name no thing.** The text does not say whether the first or the second gives
+   E-ACC-THING-ACT's key. A pair with one reference to a rejected type's referent and one unresolved reference is
+   F3's: F3 names its case outright. That precedence is my reading, and it is stated in R-S39.
+2. **The decisions' own `by` at a page save made with Your name empty.** Every entry, merge, split and confirmation
+   carries its own name, so nothing falls back to that `by`. Whether C-S6 accepts an empty one is not written down;
+   W-PRO1-Δ29 (b) assumes the save goes ahead.
+3. **Relation choices and null-equivalents entries with no name.** The ruling's list leaves them out, so they stay
+   allowed. No SDD attributes them.
+4. **A confirmation shown on a survivor that is not information content.** In W-PRO8-Δ16 the confirmation moves to
+   t1's block and has no effect in the SDD (R-S38). The page may want to say so.
+5. **The value check of `nullEquivalents`** (an array of strings) is new in the text. The builder should confirm what
+   the CLI does today.
