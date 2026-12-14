@@ -1,0 +1,54 @@
+=== sdd-props-IY56lD V-S5/11
+QD1 op 0: Q-D1 shape: 18e44ef0|t10: type ot:Cost~0Center 14 rejected, at:Cost~0Center 14/IP Address 2 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Cost~0Center 14/IP Address 2","exit":1}
+=== sdd-props-IY56lD V-S5/13
+QD1 op 4: Q-D1 shape: 52b3e264|t1: type ot:Größe 0 rejected, at:object-type-attribute~1gro-e-0~1capacity-gb-0 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:ot:Größe 0","exit":1}
+=== sdd-props-IY56lD V-S5/43
+QD1 op 1: Q-D1 shape: ab0fc03d|t4: type ot:object-type~1rack-12-12 rejected, at:Rack 12/URL accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Rack 12/Notes","exit":1}
+QD1 op 2: Q-D1 shape: 811a5185|t24: type ot:Software 15 rejected, at:Software 15/Owner 3 accepted about it; 44f06e28|t19: type ot:Größe 19 rejected, at:Größe 19/Capacity GB accepted about it; ab0fc03d|t4: type ot:object-type~1rack-12-12 rejected, at:Rack 1
+=== sdd-props-IY56lD V-S5/63
+QD1 op 1: Q-D1 shape: f1d3f7a9|t19: type ot:object-type~1location-34-34 rejected, at:Location 34/Name accepted about it; 64fd4dfb|t21: type ot:Location 6 rejected, at:Location 6/Active accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-ty
+=== sdd-props-IY56lD V-S5/78
+QD1 op 0: Q-D1 shape: 4c3ec103|t15: type ot:Data "Center" 9 rejected, at:Data "Center" 9/Owner 3 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Data \"Center\" 9/Capacity GB 2","exit":1}
+=== sdd-props-IY56lD V-S5/8
+QD1 op 0: Q-D1 shape: 12a54944|t19: type ot:object-type~1ports-protocols-4-4 rejected, at:object-type-attribute~1ports-protocols-4~1owner-11 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1ports-protocols-4~1url-13","ex
+=== sdd-props-IY56lD V-S5/80
+QD1 op 1: Q-D1 shape: 6d5252a3|t1: type ot:Contract 21 rejected, at:Contract 21/Cost~0Center accepted about it; 270f0b8b|t4: type ot:Contract 27 rejected, at:Contract 27/Owner accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Contract 27/Capaci
+=== sdd-props-IY56lD V-S5/87
+QD1 op 3: Q-D1 shape: 7e5923c4|t1: type ot:Cost~0Center 20 rejected, at:Cost~0Center 20/Purchase Date accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Cost~0Center 20/Purchase Date","exit":1}
+=== sdd-props-IY56lD V-S9/15
+QD1 op 2: Q-D1 shape: 31d06b99|t3: type ot:Rack 🖥 12 rejected, at:Rack 🖥 12/Label 🏷 accepted about it; 31d06b99|t3: type ot:Rack 🖥 12 rejected, at:Rack 🖥 12/Label 🏷 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Rack 🖥 1
+=== sdd-props-IY56lD V-S9/4
+QD1 op 0: Q-D1 shape: 4dc2a437|t10: type ot:object-type~1rack-19-19 rejected, at:Rack 🖥 19/Capacity GB 2 accepted about it; 4dc2a437|t10: type ot:object-type~1rack-19-19 rejected, at:Rack 🖥 19/Capacity GB 2 accepted about it; model {"code":"E-ACC-UNCONFI
+=== sdd-props-IY56lD V-S9/74
+QD1 op 0: Q-D1 shape: e455a4f4|t4: type ot:object-type~1location-3-3 rejected, at:object-type-attribute~1location-3~1owner-19 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1location-3~1purchase-date-20","exit":1}
+=== sdd-props-IY56lD V-S9/97
+QD1 op 4: Q-D1 shape: c2bd385f|t6: type ot:Laptop 2 rejected, at:Laptop 2/Email accepted about it; c2bd385f|t6: type ot:Laptop 2 rejected, at:Laptop 2/Email accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1laptop-2~1seri
+=== sdd-props-IY56lD V-S9/g3-15
+QD1 op 4: Q-D1 shape: d8379da1|t1: type ent:# rejected, att:#/Größe/Path%20like%20C:\Assets\export\%20and%20a%20litera/paragraph%E2%80%A9separator accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:att:#/Größe/Path%20like%20C:\\Assets\\export\\
+=== sdd-props-IY56lD V-S9/g3-18
+=== sdd-props-IY56lD V-S9/g3-25
+QD1 op 0: Q-D1 shape: caf0592e|t7: type ent:e4 rejected, att:e4/Person accepted about it; caf0592e|t1: type ent:# rejected, att:#/Created%202024-01-15T10:00:00Z%20by%20the%20nigh accepted about it; caf0592e|t7: type ent:e4 rejected, att:e4/Person accepted abou
+=== sdd-props-IY56lD V-S9/regd-64
+QD1 op 4: Q-D1 shape: 24518279|t17: type ot:object-type~1ticket-9-9 rejected, at:object-type-attribute~1ticket-9~1ip-address-2-25 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Ticket 9/Start 2","exit":1}
+=== sdd-props-IY56lD V-S9/regd-96
+QD1 op 6: Q-D1 shape: 941a8bb9|t2: type ot:object-type~1cost-center-25-25 rejected, at:object-type-attribute~1cost-center-25~1serial-number-172 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb
+QD1 op 7: Q-D1 shape: 941a8bb9|t2: type ot:object-type~1cost-center-25-25 rejected, at:object-type-attribute~1cost-center-25~1capacity-gb-171 accepted about it; 941a8bb9|t2: type ot:object-type~1cost-center-25-25 rejected, at:object-type-attribute~1cost-center
+=== sdd-props-G7cotX V-S5/47
+QD1 op 1: Q-D1 shape: effa7fef|t4: type ot:object-type~1network-9-9 rejected, at:object-type-attribute~1network-9~1owner-21 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1network-9~1serial-number-2-23","exit":1}
+=== sdd-props-G7cotX V-S5/55
+QD1 op 3: Q-D1 shape: f49e24f7|t20: type ot:object-type~1rack-6-6 rejected, at:object-type-attribute~1rack-6~1a-b-c-3-53 accepted about it; 5fd5b16e|t7: type ot:object-type~1hardware-17-17 rejected, at:object-type-attribute~1hardware-17~1capacity-gb-118 accept
+=== sdd-props-G7cotX V-S5/68
+QD1 op 0: Q-D1 shape: 6b8c9077|t21: type ot:object-type~1network-13-13 rejected, at:Network 13/Notes 2 accepted about it; 0c250428|t4: type ot:Café 10 rejected, at:Café 10/Label 🏷 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:ot:Café 10"
+=== sdd-props-G7cotX V-S5/71
+QD1 op 2: Q-D1 shape: 59f07751|t6: type ot:object-type~1software-1-1 rejected, at:object-type-attribute~1software-1~1notes-12 accepted about it; 59f07751|t15: type ot:object-type~1hardware-4-4 rejected, at:object-type-attribute~1hardware-4~1name-36 accepted ab
+QD1 op 3: Q-D1 shape: 549c152d|t10: type ot:object-type~1cafe-28-28 rejected, at:object-type-attribute~1cafe-28~1status-185 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cafe-28~1status-185","exit":1}
+=== sdd-props-G7cotX V-S5/g3-68
+QD1 op 3: Q-D1 shape: 5d6e9614|t1: type ent:#/\/[] rejected, att:#/\/[]/a~1b~0c accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:att:#/\\/[]/Ticket","exit":1}
+=== sdd-props-G7cotX V-S5/g3-94
+QD1 op 0: Q-D1 shape: 5ec4e10a|t1: type ent:# rejected, att:#/Asset accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:att:#/Owner","exit":1}
+=== sdd-props-G7cotX V-S9/50
+QD1 op 1: Q-D1 shape: 84297ece|t7: type ot:Rack 🖥 1 rejected, at:Rack 🖥 1/Status accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Rack 🖥 1/Cost~0Center 2","exit":1}
+=== sdd-props-G7cotX V-S9/regd-64
+QD1 op 4: Q-D1 shape: db321f7a|t17: type ot:object-type~1ticket-9-9 rejected, at:object-type-attribute~1ticket-9~1ip-address-2-25 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:Ticket 9/Start 2","exit":1}
+=== sdd-props-G7cotX V-S9/regd-96
+QD1 op 5: Q-D1 shape: a8e20119|t2: type ot:object-type~1cost-center-25-25 rejected, at:object-type-attribute~1cost-center-25~1serial-number-172 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cost-center-25~1capacity-gb
