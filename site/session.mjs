@@ -142,6 +142,25 @@ export const START_WITHOUT_NOTE_TEXT = 'This previous SDD was made from another 
 export const START_WITHOUT_CONFIRM_TEXT = "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them.";
 export const KEPT_FOR_ACTS_TEXT = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.";
 
+/**
+ * RV-O1 (2026-12-14, the registrar's ruling on Q-D3, option A): while Your name is empty, beside the controls it turns
+ * off (CV-O2).
+ */
+export const NAME_REQUIRED_TEXT = 'Type your name in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are off until then.';
+/**
+ * RV-O1 (2026-12-14, the registrar's ruling on J-M6-6, option C): in a later reply, a known thing merged away, around
+ * {thing}, {id} and {h}, which the view quotes; and a known survivor shown in a reply other than the merge's, around
+ * {id}, {h}, {thing} and {h}. The link beside each reads `Go to the merge`.
+ */
+export const MERGED_INTO_TEXT = ['', ' is merged into ', ' of Reply ', ' and will be saved with it.'];
+export const MERGED_FROM_TEXT = ['', ' of Reply ', ' is merged into ', '; the merge is on its block in Reply ', '.'];
+/**
+ * CV-O3, RV-O1 (2026-12-14, the registrar's ruling on Q-D3, option A): a save refused because an act it would record was
+ * made with no name (an act an earlier page recorded): around {act} and {target}, which the view quotes.
+ */
+export const SAVE_REFUSED_UNNAMED_TEXT = ['Nothing was saved. A ', ' act was made with no name (', '), and an SDD records who made each decision. Clear it and make it again with your name.'];
+export const unnamedRefusalText = (act, target) => SAVE_REFUSED_UNNAMED_TEXT[0] + act + SAVE_REFUSED_UNNAMED_TEXT[1] + target + SAVE_REFUSED_UNNAMED_TEXT[2];
+
 /** Thing tokens (see the header). */
 export const replyToken = (reportId, id) => `r${reportId}:${id}`;
 export const knownToken = (key) => `k:${key}`;
@@ -255,11 +274,14 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     reconsidered: new Map(), // skeletonSha -> Set(key): carried acceptances being reconsidered (v0.10)
     cleared: new Map(), // skeletonSha -> Set(key): carried items whose decision in this session was cleared (v0.10)
     acceptorName: '',
+    // A work file's acts replayed (project mode): an act an earlier page recorded with no name is held as it was made,
+    // so that the save can refuse it (CV-O3, 2026-12-14); a person's act needs a name (CV-O2).
+    replaying: false,
     nullEquivalents: new Map(), // key -> entered text
     acts: [], // the CV-O2 acts, in order, each with the name at the act and its time (v0.10), append-only
     // v1.0, each per skeleton (RV-O2): skeletonSha -> ...
     confirmations: new Map(), // -> Map(token -> {by, at}): the latest Confirm assessed act on each thing
-    merges: new Map(), // -> [{a, b, by, at}] (tokens), in act order
+    merges: new Map(), // -> [{a, b, by, at, section}] (tokens; section the reply whose block it was made on), in act order
     splits: new Map(), // -> [{thing, attributes, by, at}] (token, sorted keys), in act order
     relations: new Map(), // -> Map(attribute key -> CURIE)
     savedFiles: [],
@@ -652,8 +674,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       const ra = find(m.a), rb = find(m.b);
       if (ra === rb) continue;
       const S = survivorOf(info(ra), info(rb));
-      parent.set(S.token === ra ? rb : ra, S.token);
-      merges.push({ ...m, survivor: S.token });
+      const away = S.token === ra ? rb : ra;
+      parent.set(away, S.token);
+      merges.push({ ...m, survivor: S.token, away });
     }
     const merged = new Set(merges.flatMap((m) => [m.a, m.b]));
     const members = (rep) => [...new Set([rep, ...[...merged].filter((t) => find(t) === rep)])];
@@ -809,10 +832,34 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         for (const k of knownNamedBy(R)) shown.add(knownToken(k));
       }
     }
+    // CV-O2 (2026-12-14, the registrar's ruling on J-M6-6, option C): a merge is made in the section of the block whose
+    // Merge with… was pressed; the survivor's block there is its authoritative block, the only one with the merge note,
+    // its Clear decision and any confirmation. A later reply that names a known thing merged away shows it by its key,
+    // with that reply's items about it, `{thing} is merged into {id} of Reply {h} …` and Go to the merge, and no act or
+    // confirmation of its own; a known survivor shown in another reply says `{id} of Reply {h} is merged into {thing} …`.
+    // Until now a later reply showed the survivor's block again, a second block marked as another reply's thing with the
+    // merge note and the confirmation (the judge's J-M6-6).
+    const rawOrder = (R) => (kept.has(R) ? [...kept.get(R)]
+      : [...validatedAnswer(R).things.map((t) => model.find(replyToken(R, t.id))), ...knownNamedBy(R).map((k) => model.find(knownToken(k)))]);
+    const auth = new Map(); // merge -> the report id of its section, or null when no section shows its survivor
+    for (const m of model.merges) {
+      const root = model.find(m.survivor);
+      let R = Number.isInteger(m.section) && byReport.has(m.section) && rawOrder(m.section).includes(root) ? m.section : null;
+      if (R === null) for (const X of [...byReport.keys()].sort((x, y) => y - x)) if (rawOrder(X).includes(root)) { R = X; break; }
+      auth.set(m, R);
+    }
+    const takenBy = (tok) => model.merges.find((m) => m.away === tok) ?? null;
+    const h8 = (R) => s.reports[R].sha256.slice(0, 8);
     const groups = [];
     for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
       const a = validatedAnswer(R);
       const knownNamed = knownNamedBy(R);
+      /** The block a known thing this reply names is shown in: its own (merged away by a merge made elsewhere), else its survivor's. */
+      const placeKnown = (tok) => {
+        const m = takenBy(tok);
+        return m && auth.get(m) !== null && auth.get(m) !== R ? tok : model.find(tok);
+      };
+      const place = (tok) => (parseToken(tok)?.known ? placeKnown(tok) : model.find(tok));
       const replyIds = [...new Set(a.things.map((t) => t.id))];
       const named = new Set();
       for (const m of a.mappings) {
@@ -825,6 +872,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         if (blocks.has(tok)) return blocks.get(tok);
         const sp = model.splitOf(tok);
         const i = model.info(sp ? sp.rep : tok);
+        const awayBy = !sp && model.find(tok) !== tok ? takenBy(tok) : null;
+        const notes = model.merges.filter((m) => m.survivor === tok);
+        const here = (m) => auth.get(m) === null || auth.get(m) === R;
         const b = {
           token: tok, reportId: R, reportSha: s.reports[R].sha256, split: sp ? { from: model.info(sp.rep).name, thing: sp.thing, attributes: sp.attributes, rep: sp.rep } : null,
           known: !sp && Boolean(i && i.known), name: i ? i.name : parseToken(tok)?.key ?? tok,
@@ -832,11 +882,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           label: i ? i.label : null, evidence: i ? i.evidenceOrder : [], rationale: i ? i.rationale : null,
           items: [], rows: thingRows.get(tok) || [],
           unsaved: Boolean(!sp && i && !i.known && i.reportId === R && !named.has(i.id)),
-          mergeNotes: model.merges.filter((m) => m.survivor === tok).map((m) => ({
+          mergeNotes: notes.filter(here).map((m) => ({
             a: model.info(m.a).name, b: model.info(m.b).name, survivor: model.savedKey(tok), tokens: [m.a, m.b], rows: mergeRows.get(`${m.a} ${m.b}`) || [],
           })),
+          mergedFrom: notes.filter((m) => !here(m)).map((m) => ({ id: model.info(m.away).name, thing: i ? i.name : tok, h: h8(auth.get(m)), tokens: [m.a, m.b] })),
+          mergedInto: awayBy && !here(awayBy) ? { thing: i.name, id: model.info(model.find(tok)).name, h: h8(auth.get(awayBy)), tokens: [awayBy.a, awayBy.b] } : null,
         };
-        const exp = i ? model.expected(tok) : null;
+        // A block that only shows another section's merge offers no act and holds no confirmation or row of its own.
+        b.passive = Boolean(b.mergedInto) || (b.mergedFrom.length > 0 && b.mergeNotes.length === 0);
+        if (b.passive) b.rows = [];
+        const exp = i && !b.passive ? model.expected(tok) : null;
         b.ice = Boolean(exp && terms.isIce(exp.class));
         b.confirmation = exp ? model.confirmation(tok) : null;
         b.confirmToken = sp ? sp.thing : tok;
@@ -848,7 +903,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         for (const t of kept.get(R)) if (model.splitOf(t)) blockFor(t);
       } else {
         for (const id of replyIds) order.push(model.find(replyToken(R, id)));
-        for (const k of knownNamed) order.push(model.find(knownToken(k)));
+        for (const k of knownNamed) order.push(placeKnown(knownToken(k)));
         // J-M4-2: a split is shown with the thing it was split from, even when no item about it is shown here.
         for (const sp of model.splits) if (order.includes(sp.rep)) blockFor(sp.token);
       }
@@ -862,7 +917,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       for (const it of byReport.get(R)) {
         const base = baseTokenOf(it);
         if (it.kind === 'type') {
-          blockFor(model.find(base)).items.push(it);
+          blockFor(place(base)).items.push(it);
         } else if (it.kind === 'attribute') {
           if (base === 'record') { clearedRelation(it); record.push(it); continue; }
           if (base === null || base === undefined) { clearedRelation(it); notSaid.push(it); continue; }
@@ -879,7 +934,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           } else {
             clearedRelation(it);
           }
-          blockFor(eff).items.push(it);
+          blockFor(place(base) === base && model.find(base) !== base ? base : eff).items.push(it);
         } else {
           others.push(it);
         }
@@ -1127,14 +1182,21 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return s.prompts[promptId];
   }
 
+  /**
+   * CV-O1 (2026-12-14, the registrar's ruling on Q-D2, option A): a paste is checked against the **current prompt** of
+   * its batch: of the prompts made since the latest Build prompt (that set and the repair prompts built since for its
+   * batches), the latest for that batch (copying one makes it the latest). A prompt a later Build prompt replaced, and a
+   * repair prompt built from one, is never used. A paste whose batch no current prompt has (or that names none) is
+   * checked against the current prompt of batch 1, which gives C-S4's E-CHK-BATCH row. Until now every prompt of the
+   * skeleton was a candidate, so a paste was checked against a replaced prompt with its batch label (the judge's Q-D2).
+   */
   function targetPrompt(answer) {
-    const live = s.recency.filter((id) => s.prompts[id].skeletonSha === s.skeletonSha);
+    const currentIds = new Set(batches().prompts.map((p) => p.id));
+    const live = s.recency.filter((id) => currentIds.has(id));
     if (live.length === 0) return null;
     const batch = answer && typeof answer.batch === 'string' ? answer.batch : null;
-    if (batch !== null) {
-      for (let i = live.length - 1; i >= 0; i--) if (s.prompts[live[i]].batch === batch) return s.prompts[live[i]];
-    }
-    return s.prompts[live[live.length - 1]];
+    const latestWhere = (test) => { for (let i = live.length - 1; i >= 0; i--) if (test(s.prompts[live[i]])) return s.prompts[live[i]]; return null; };
+    return (batch !== null ? latestWhere((p) => p.batch === batch) : null) ?? latestWhere((p) => p.index === 1) ?? s.prompts[live[live.length - 1]];
   }
 
   /** Check a pasted reply (C-S4). Appends the paste and its report; changes no decision (PR-O3, RV-O2). */
@@ -1192,7 +1254,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     s.acceptorName = String(name);
   }
 
-  const nameReady = () => s.acceptorName.trim().length > 0;
+  /**
+   * CV-O2 (2026-12-14, the registrar's ruling on Q-D3, option A): Accept, Reject, Accept all, Confirm assessed, Merge,
+   * Split and Reject thing need a name; Reconsider, Keep as carried, Clear decision, a Relation choice and a
+   * null-equivalents entry do not. A replayed work file's acts are taken as they were made.
+   */
+  const nameReady = () => s.replaying || s.acceptorName.trim().length > 0;
 
   /** Per-item Accept / Reject. `at` is the time of this click (YYYY-MM-DDTHH:MM:SSZ). */
   function decide(key, decision, at) {
@@ -1288,8 +1355,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * the log kept only the last of a run on one item and recorded neither name nor time.
    */
   function setNullEquivalents(key, text, at) {
+    // CV-O2 (2026-12-14): a commit whose text equals the text at the last commit (or as shown) is no act.
+    if (String(text) === (s.nullEquivalents.get(key) ?? '')) return { unchanged: true };
     s.nullEquivalents.set(key, String(text));
     s.acts.push({ act: 'setNullEquivalents', key, text: String(text), by: s.acceptorName, at });
+    return { ok: true };
   }
 
   // ---------- CV-O2 (v1.0): acts on things ----------
@@ -1324,12 +1394,19 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { ok: true };
   }
 
-  /** Merge with… (SDD R-S39): `a` the thing the dialog was opened on, `b` the one chosen. */
-  function mergeThings(a, b, at) {
+  /**
+   * Merge with… (SDD R-S39): `a` the thing the dialog was opened on, `b` the one chosen. CV-O2 (2026-12-14, J-M6-6): a
+   * merge is made in the section of the block whose Merge with… was pressed: `section` (the view gives it), else the
+   * reply of `a`, else of `b`, when a reply thing (a work file of an earlier page gives none).
+   */
+  function mergeThings(a, b, at, section = null) {
+    if (!nameReady()) return { message: 'Type your name first.' };
     const model = thingModel();
     if (!model.info(a) || !model.info(b)) return NO_THING;
     if (model.find(a) === model.find(b)) return { message: 'These things are already merged.' };
-    mergesHeld(true).push({ a, b, by: s.acceptorName, at });
+    const replyOf = (tok) => { const t = parseToken(tok); return t && !t.known ? sameReply(t.reportId) : null; };
+    const where = Number.isInteger(section) && validatedAnswer(section) ? sameReply(section) : replyOf(a) ?? replyOf(b);
+    mergesHeld(true).push({ a, b, by: s.acceptorName, at, section: where });
     s.acts.push({ act: 'merge', things: [refOf(a), refOf(b)], by: s.acceptorName, at });
     return { ok: true };
   }
@@ -1355,6 +1432,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
 
   /** Split… (SDD R-S39): some but not all of the attributes about the thing move to a thing of their own. */
   function splitThing(token, attributes, at) {
+    if (!nameReady()) return { message: 'Type your name first.' };
     const b = blockOf(token);
     if (!b || b.split) return NO_THING;
     const moved = [...new Set(attributes)].sort(cmp);
@@ -1481,6 +1559,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     }
     const withdrawn = effective.filter((d) => d.decision === 'reject' && carry.has(d.key)).map((d) => d.key);
 
+    // CV-O3 (2026-12-14, the registrar's ruling on Q-D3, option A): attribution is never invented. An act the save would
+    // record that was made with no name is refused, never filled in with the saver's name or the save's time.
+    const unnamed = unnamedAct(effective, model);
+    if (unnamed !== null) return { message: unnamedRefusalText(unnamed.act, unnamed.target), unnamed };
+
     const act = saveAct(effective, model, relations);
     if (act === null) return { message: 'Check a reply that validates before saving.' };
     const r = applyAct(act);
@@ -1491,10 +1574,28 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   }
 
   /**
+   * CV-O3 (2026-12-14): the first act the save would record with a name (Accept, Confirm assessed, Merge, Split) that
+   * was made with none, in the order C-S6 reads the decisions (SDD R-S43: decisions, merges, splits, confirmations), as
+   * {act, target, place}; or null. A Reject held with no name is saved (no SDD records who rejected).
+   */
+  function unnamedAct(effective, model) {
+    const nameless = (x) => typeof x.by !== 'string' || x.by.length === 0;
+    for (const d of effective) if (d.decision === 'accept' && nameless(d)) return { act: 'Accept', target: d.key, place: { kind: 'item', key: d.key } };
+    for (const m of model.merges) {
+      if (nameless(m)) return { act: 'Merge', target: `${model.info(m.a).name} and ${model.info(m.b).name}`, place: { kind: 'merge', merge: m } };
+    }
+    for (const sp of model.splits) if (nameless(sp)) return { act: 'Split', target: model.info(sp.rep).name, place: { kind: 'split', token: sp.token } };
+    for (const [tok, c] of confirmationsHeld()) {
+      if (model.info(tok) && nameless(c)) return { act: 'Confirm assessed', target: model.info(tok).name, place: { kind: 'thing', token: model.find(tok), key: model.info(tok).name } };
+    }
+    return null;
+  }
+
+  /**
    * SDD R-S43's one act for the save (see buildSdd): {reports (report ids, in the order checked), decisions (S-O3's
-   * object)}; null when there is nothing to save on (no validated reply). A merge or split made before a name was typed
-   * carries no attribution and so bears the act's: the name in Your name (else the latest decision's) and the time of
-   * the save.
+   * object)}; null when there is nothing to save on (no validated reply). CV-O3 (2026-12-14): every decision, merge,
+   * split and confirmation carries the name and time it was made with (unnamedAct refuses one with none first), so
+   * none takes the decisions' own `by`; that `by`, which C-S6 requires, is the latest act's name, never the saver's.
    */
   function saveAct(effective, model, relations) {
     const ids = new Set(effective.map((d) => d.reportId));
@@ -1528,8 +1629,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (values.length) ne[d.key] = values;
       if (relations.has(d.key)) rel[d.key] = relations.get(d.key);
     }
-    const latest = effective.reduce((x, d) => (x === null || cmp(d.at, x.at) > 0 ? d : x), null);
-    const by = s.acceptorName.trim() ? s.acceptorName : latest ? latest.by : '-';
+    const namedActs = [...effective, ...model.merges, ...model.splits, ...conf].filter((x) => typeof x.by === 'string' && x.by.length > 0);
+    const latest = namedActs.reduce((x, d) => (x === null || cmp(d.at, x.at) > 0 ? d : x), null);
+    const by = latest ? latest.by : '-';
     return {
       reports: [...ids].sort((a, b) => a - b),
       decisions: {

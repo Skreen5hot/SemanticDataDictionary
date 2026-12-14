@@ -319,9 +319,16 @@ export async function openProjectMode(backend, { now = () => new Date(), randomI
       if (!bytes || sha256(bytes) !== b.sha256) throw new ProjectModeError('BASIS-GONE', `${b.path} is no longer the file this session started from`, { path: b.path });
       bytesFor[role] = bytes;
     }
-    for (const [method, ...args] of doc.acts) {
-      if (OPENERS[method]) op[method](bytesFor[OPENERS[method]]);
-      else op[method](...args);
+    // CV-O2, CV-O3 (2026-12-14): an act is replayed as it was made, one an earlier page recorded with no name included
+    // (the save then refuses it rather than filling it in); after the replay a person's act needs a name again.
+    if (op.state) op.state.replaying = true;
+    try {
+      for (const [method, ...args] of doc.acts) {
+        if (OPENERS[method]) op[method](bytesFor[OPENERS[method]]);
+        else op[method](...args);
+      }
+    } finally {
+      if (op.state) op.state.replaying = false;
     }
     return op;
   }
