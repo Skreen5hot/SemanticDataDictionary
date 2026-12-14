@@ -10,6 +10,8 @@ the judge's notes or the page's code, so what the page does is given here as rep
 | Question | Recommendation |
 |---|---|
 | Q-M7-1 | A: the section where a merge was made stays shown while the merge is held |
+| Q-M7-2 | A: Reject thing reaches a type only under the reply the type is shown with (added by the orchestrator) |
+| Q-M7-3 | A: write the page's behaviour into CV-O2 (added by the orchestrator) |
 
 ---
 
@@ -148,3 +150,70 @@ the same place. It reuses the kept-for-acts text and its **Clear decision** as t
 writes down what the page does now, but the anchor moves as replies are pasted, and B needs a further fallback when no
 later reply names the survivor. With any option, I would also drop the rule (2) parenthetical and read the removal
 clause as governing C's Cost Center, as described under *The case*.
+
+---
+
+## Q-M7-2. Which reply's type mapping makes a thing a type's referent for Reject thing (SDD-operator CV-O2)
+
+*Added by the orchestrator (Claude, an agent) at Aaron Damiano's direction, from the judge's Task I (CI run on
+`5274a24`, V-O session 100, seed `rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6`). Pages `bc4dc306` and `b7a1c04f`
+behave the same. The inputs are in `m7/judge-i/s100/minimal/`. No normative text is changed for this question.*
+
+**The text.** CV-O2, *Reject thing's scope*: "On a thing T it reaches exactly: (a) the type whose referent T is, if
+any; … (c) when T is a type's referent, every reference and containment item one of whose ends is that type". The
+clause does not say under which reply T must be the type's referent. Elsewhere CV-O2 shows each item "with the latest
+validated reply that covers it", and says that "a different reply inherits nothing".
+
+**The case.**
+1. Open a previous SDD holding `ot:Person 0`, and Notes and Start, both references from Person 0 to Person 0.
+2. Reconsider `ot:Person 0` and build the prompt.
+3. Reply A maps the type to a new thing t1. Type a name, and **Accept** Notes on A.
+4. Reply B maps the type to the known thing `ot:Person 0`. The type is now shown with B.
+5. **Reject thing** on A's t1.
+
+The pages reject `ot:Person 0`, recorded on B, and clear Notes, which then reads the Carried text. The judge's
+property expected no change.
+
+**Options.**
+- **A. The reply the type is shown with decides.** T is a type's referent for Reject thing only if the reply the type
+  is shown with (the latest validated reply covering it) maps the type to T.
+  - In the case, t1 is no type's referent, so Reject thing on t1 reaches only the attributes about t1 (none).
+  - The page changes: a defect J-M7-3 would be written from the judge's inputs. The harness stands.
+  - This fits "a different reply inherits nothing".
+- **B. Any validated reply's mapping counts.** T is a type's referent if the reply T belongs to maps a type to T,
+  whether or not the type is shown with that reply.
+  - The page's result stands: (a) rejects `ot:Person 0`, and (c) clears Notes, as W-PRO8-Δ12 does for Manager.
+  - The judge's scope model is corrected instead (harness only).
+  - The type is then rejected by an act on a block in another reply's section.
+
+Under either option, no issued scene, witness or fixture changes. One new scene from these inputs would pin the
+ruling.
+
+**Recommendation (the orchestrator's, separate from the options).** A. It keeps a decision with the reply the item
+is shown with, and an act on one reply's block does not reach a type decided under another. The judge also leans
+to A.
+
+---
+
+## Q-M7-3. What a merge note names before SDD R-S39 gives a survivor (SDD-operator CV-O2)
+
+*Added by the orchestrator (Claude, an agent) at Aaron Damiano's direction, from the judge's Task G. No normative
+text is changed for this question.*
+
+**The text.** CV-O2 says the merge note names the survivor SDD R-S39 gives. R-S39 gives a survivor only when the
+act writes the merged things, so before any Accept that names them it gives none. The issued scenes W-PRO8-Δ14,
+W-PRO1-Δ21 (b) and W-PRO1-Δ22 expect `… will be saved as ot:Organization.` in that state, which is the key the reply
+proposes.
+
+**What the page does on `b7a1c04f`.** Before R-S39 gives a survivor, the note names the reply's proposed key. Once
+it gives one, the note names R-S39's survivor, as the save writes it. With `ot:Organization` undecided, the note
+changes from `ot:Organization` to `th:at:Organization/Cost Center` when Name and Cost Center are accepted.
+
+**Options.**
+- **A. Write the page's behaviour into CV-O2.** The note names the reply's proposed key until R-S39 gives a survivor,
+  and the survivor from then on. No scene, page or harness changes.
+- **B. Name no key until R-S39 gives one.** For example `t2 and t1 will be merged.` This needs a new RV-O1 template, a
+  page change, and a restatement of the three scenes.
+
+**Recommendation (the orchestrator's).** A. It is what the issued scenes and the page already do, and the note
+changes only when a decision changes what the save would write.
