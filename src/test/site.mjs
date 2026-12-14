@@ -1966,6 +1966,134 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(acts, ['reconsider', 'merge', 'clearMerge']), JSON.stringify(acts)));
     });
 
+    // ---------- The judge's J-M7-1 (V-O1, CI trial seed, session 175): a valid workflow refused at save ----------
+    // The inputs are the judge's own (review/proposals/prop-008/m7/j-m7-1/). Reply A's t1 is the referent its reply gives
+    // ot:Contract 0, which is never accepted; t1 and t2 are merged on A, and attributes about each are accepted on A. SDD
+    // R-S39: t1 is then not a referent of the act ("For each type mapping accepted in this act, its referent thing is
+    // written keyed by the type's key"), so the survivor is the earlier candidate key, t2's th:at:Contract 0/Größe (rule
+    // (4)). The page predicted t1 (rule (1)), and the save gave CV-O3's not-recorded text on Email.
+    const J71 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-1');
+    const j71 = (n) => fs.readFileSync(path.join(J71, `paste-${n}.txt`), 'utf8');
+    const J71_NAME = 'Ж. Тестер 😀';
+    const CN = (a) => `at:Contract 0/${a}`;
+    /**
+     * The judge's steps 1 to 16. Controls: `acceptType` 'A' also accepts ot:Contract 0 after step 13, on A (its latest
+     * reply then); 'C' after step 15, on C (the latest reply that covers it then).
+     */
+    const runJ71 = (acceptType = null) => {
+      const s = fresh();
+      s.openSchema(new Uint8Array(fs.readFileSync(path.join(J71, 'schema.json'))));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const c1 = s.checkPaste(j71(1));
+      const c2 = s.checkPaste(j71(2));
+      const A = s.checkPaste(j71(3));
+      s.setName(J71_NAME);
+      const merged = s.mergeThings(M.replyToken(A.reportId, 't1'), M.replyToken(A.reportId, 't2'), T(1), A.reportId);
+      s.setNullEquivalents(CN('Cost~0Center'), 'unknown , ? ,  —', T(2));
+      const c4 = s.checkPaste(j71(4));
+      s.decide(CN('Serial Number'), 'accept', T(3));
+      s.decide(CN('Email'), 'accept', T(4));
+      s.setName('');
+      const gated = s.decide(CN('Start'), 'reject', T(5));
+      s.setName(J71_NAME);
+      s.decide(CN('IP Address'), 'accept', T(6));
+      if (acceptType === 'A') s.decide('ot:Contract 0', 'accept', T(7));
+      const c5 = s.checkPaste(j71(5));
+      const c6 = s.checkPaste(j71(6));
+      if (acceptType === 'C') s.decide('ot:Contract 0', 'accept', T(7));
+      const rv = s.review();
+      const sections = rv.groups.map((g) => [g.reportSha.slice(0, 8), g.blocks.flatMap((b) => b.items.map((it) => it.key)).sort()]);
+      const notes = rv.groups.flatMap((g) => g.blocks.flatMap((b) => b.mergeNotes.map((n) => [g.reportSha.slice(0, 8), b.name, `${n.a} and ${n.b} will be saved as ${n.survivor}.`])));
+      const out = s.buildSdd();
+      return { s, A, c1, c2, c4, c5, c6, merged, gated, sections, notes, out, acts: actsOf(s) };
+    };
+    test('J-M7-1 (V-O1 session 175) the judge\'s workflow: reply A, Merge t1 with t2 on A, a null-equivalents entry, A pasted again twice (the same reply), three Accepts on A, a Reject refused for want of a name, reply C (the same JSON without prose: another reply) -> Save SDD records the decisions as made: one thing th:at:Contract 0/Größe (R-S39 rule (4): t1 is no referent while ot:Contract 0 is not accepted on A), as the CLI writes the one act; controls: ot:Contract 0 accepted on A too -> t1 survives as ot:Contract 0; accepted on C -> t2 still survives, and reply C\'s t1 is ot:Contract 0', () => {
+      const x = runJ71(), y = runJ71('A'), z = runJ71('C');
+      const { s, A } = x;
+      const RA = H(s, A.reportId), hA = RA.slice(0, 8), hC = H(s, x.c6.reportId).slice(0, 8);
+      const v = saved(x.out);
+      const ent = (k, at) => E(s, CN(k), A.reportId, J71_NAME, at);
+      const mergeAct = { pair: [{ report: RA, id: 't1' }, { report: RA, id: 't2' }], by: J71_NAME, at: T(1) };
+      const cli = one(s, [A.reportId], { by: J71_NAME, decisions: [ent('Serial Number', T(3)), ent('Email', T(4)), ent('IP Address', T(6))], merges: [mergeAct] });
+      const cliY = one(y.s, [y.A.reportId], { by: J71_NAME, decisions: [ent('Serial Number', T(3)), ent('Email', T(4)), ent('IP Address', T(6)), E(y.s, 'ot:Contract 0', y.A.reportId, J71_NAME, T(7))], merges: [mergeAct] });
+      const vy = saved(y.out), vz = saved(z.out);
+      const cliZ = one(z.s, [z.A.reportId, z.c6.reportId], { by: J71_NAME, decisions: [ent('Serial Number', T(3)), ent('Email', T(4)), ent('IP Address', T(6)), E(z.s, 'ot:Contract 0', z.c6.reportId, J71_NAME, T(7))], merges: [mergeAct] });
+      const GR = 'th:at:Contract 0/Größe';
+      const shown = new Map(x.sections);
+      const allKeys = s.items().map((it) => it.key);
+      return all(
+        expect(x.c1.report.status === 'rejected' && x.c2.report.status === 'rejected' && A.report.status === 'validated' && hA === '0d46676a', `the checks: ${x.c1.report.status} ${x.c2.report.status} ${hA}`),
+        // CV-O2: a reply checked again is the same reply (byte-identical CheckReport); paste-6 is another reply.
+        expect(H(s, x.c4.reportId) === RA && H(s, x.c5.reportId) === RA && x.c6.report.status === 'validated' && hC !== hA, 'paste-4, paste-5 are not A, or paste-6 is'),
+        expect(x.merged.ok && x.gated.message === M.NAME_FIRST_TEXT, `merge ${JSON.stringify(x.merged)}; Reject with no name ${JSON.stringify(x.gated)}`),
+        // V-O1: the acts as performed; no act for a paste, a check again or the refused Reject.
+        expect(eq(x.acts.map((a) => [a.act, a.key ?? null, a.report ?? null, a.by, a.at]), [['merge', null, null, J71_NAME, T(1)], ['setNullEquivalents', CN('Cost~0Center'), null, J71_NAME, T(2)],
+          ['decide', CN('Serial Number'), RA, J71_NAME, T(3)], ['decide', CN('Email'), RA, J71_NAME, T(4)], ['decide', CN('IP Address'), RA, J71_NAME, T(6)]]), JSON.stringify(x.acts)),
+        // CV-O2: sections A then C; the items accepted on A shown with A, every other item with C, the latest reply.
+        expect(eq(x.sections.map(([h]) => h), [hA, hC]) && eq(shown.get(hA), [CN('Email'), CN('IP Address')]) &&
+          !(shown.get(hC) || []).some((k) => [CN('Email'), CN('IP Address')].includes(k)) && s.items().every((it) => it.reportId === ([CN('Serial Number'), CN('Email'), CN('IP Address')].includes(it.key) ? A.reportId : x.c6.reportId)),
+        JSON.stringify(x.sections)),
+        // CV-O3: the SDD records the decisions held, in one act, as C-S6 writes it (before the fix: the not-recorded text on Email).
+        sameAsCli(x.out, cli),
+        // CV-O2: the merge note, in A's section, on the survivor's block, names R-S39's survivor.
+        expect(eq(x.notes, [[hA, 't2', `t1 and t2 will be saved as ${GR}.`]]), JSON.stringify(x.notes)),
+        expect(eq(y.notes, [[hA, 't1', 't1 and t2 will be saved as ot:Contract 0.']]), `control A: ${JSON.stringify(y.notes)}`),
+        expect(eq(v.things.map((t) => [t.key, t.class, t.label, t.evidence, t.acceptance.by]), [[GR, 'cco:ont00000465', 'the purchase of it', [CN('Größe'), CN('IP Address'), CN('Start'), CN('Status'), 'ot:Contract 0'], J71_NAME]]), JSON.stringify(v.things)),
+        expect(eq(v.mappings.map((m) => [m.key, m.about ?? null, m.relation ?? null, m.acceptance.by, m.acceptance.at]), [[CN('Email'), GR, null, J71_NAME, T(4)], [CN('IP Address'), GR, null, J71_NAME, T(6)], [CN('Serial Number'), null, 'cco:ont00001803', J71_NAME, T(3)]]), JSON.stringify(v.mappings)),
+        expect(eq([...(v.open || [])].sort(), allKeys.filter((k) => ![CN('Serial Number'), CN('Email'), CN('IP Address')].includes(k)).sort()), JSON.stringify(v.open)),
+        sameAsCli(y.out, cliY),
+        expect(eq(vy.things.map((t) => [t.key, t.class]), [['ot:Contract 0', 'cco:ont00000613']]), `control A: ${JSON.stringify(vy.things)}`),
+        expect(eq(z.notes, [[hA, 't2', `t1 and t2 will be saved as ${GR}.`]]), `control C: ${JSON.stringify(z.notes)}`),
+        sameAsCli(z.out, cliZ),
+        expect(eq(vz.things.map((t) => [t.key, t.class]), [['ot:Contract 0', 'cco:ont00000613'], [GR, 'cco:ont00000465']]), `control C: ${JSON.stringify(vz.things)}`));
+    });
+
+    // The builder's open point after J-M7-1 (m7/builder-fix.md §6): a thing that is no referent of the act survives a
+    // merge by R-S39 rule (4). The judge's reply (paste-6) with t2's evidence cut to Status, so that t1's candidate key
+    // th:at:Contract 0/IP Address comes first. ot:Contract 0 is not accepted, so t1 is written keyed th:at:Contract 0/IP
+    // Address; the merge note must name that key (CV-O2: "the page says which"), and Email and IP Address, about a thing
+    // other than their owning type's referent, take the Relation chooser (CV-O2, R-S39, R-S42).
+    const j71Rule4 = () => { const r = JSON.parse(j71(6)); r.things.find((t) => t.id === 't2').evidence = [CN('Status')]; return JSON.stringify(r, null, 2); };
+    test('J-M7-1 follow-up: Merge t1 with t2 where t1 (no referent of the act: ot:Contract 0 not accepted) survives by R-S39 rule (4) -> the note says t1 and t2 will be saved as th:at:Contract 0/IP Address; Email and IP Address offer the Relation chooser; a relation chosen is saved; the save is the CLI\'s one act; control: ot:Contract 0 accepted -> ot:Contract 0, no chooser', () => {
+      const IPK = 'th:at:Contract 0/IP Address';
+      const run = (acceptType) => {
+        const s = fresh();
+        s.openSchema(new Uint8Array(fs.readFileSync(path.join(J71, 'schema.json'))));
+        const { prompts } = s.buildPromptSet('');
+        s.activate(prompts[0].id);
+        const A = s.checkPaste(j71Rule4());
+        s.setName(J71_NAME);
+        s.mergeThings(M.replyToken(A.reportId, 't1'), M.replyToken(A.reportId, 't2'), T(1), A.reportId);
+        s.decide(CN('Email'), 'accept', T(2));
+        s.decide(CN('IP Address'), 'accept', T(3));
+        if (acceptType) s.decide('ot:Contract 0', 'accept', T(4));
+        const rv = s.review();
+        const notes = rv.groups.flatMap((g) => g.blocks.flatMap((b) => b.mergeNotes.map((n) => [b.name, `${n.a} and ${n.b} will be saved as ${n.survivor}.`])));
+        const its = rv.groups.flatMap((g) => g.blocks.flatMap((b) => b.items));
+        const chooser = (k) => { const it = its.find((x) => x.key === k); return Boolean(it && it.relation && it.relation.groups); };
+        const choosers = [chooser(CN('Email')), chooser(CN('IP Address'))];
+        const ipIt = its.find((x) => x.key === CN('IP Address'));
+        const curie = !acceptType && ipIt && ipIt.relation && ipIt.relation.groups ? [...ipIt.relation.groups.a, ...ipIt.relation.groups.b, ...ipIt.relation.groups.c][0] : null;
+        const rel = curie ? s.setRelation(CN('IP Address'), curie, T(5)) : null;
+        return { s, A, notes, choosers, curie, rel, out: s.buildSdd() };
+      };
+      const x = run(false), y = run(true);
+      const RA = H(x.s, x.A.reportId);
+      const ent = (s, k, at) => E(s, k, x.A.reportId, J71_NAME, at);
+      const merges = [{ pair: [{ report: RA, id: 't1' }, { report: RA, id: 't2' }], by: J71_NAME, at: T(1) }];
+      const cli = one(x.s, [x.A.reportId], { by: J71_NAME, decisions: [ent(x.s, CN('Email'), T(2)), ent(x.s, CN('IP Address'), T(3))], merges, relations: x.curie ? { [CN('IP Address')]: x.curie } : {} });
+      const cliY = one(y.s, [y.A.reportId], { by: J71_NAME, decisions: [ent(y.s, CN('Email'), T(2)), ent(y.s, CN('IP Address'), T(3)), ent(y.s, 'ot:Contract 0', T(4))], merges });
+      const v = saved(x.out);
+      return all(expect(x.A.report.status === 'validated', JSON.stringify(x.A.report.errors)),
+        sameAsCli(x.out, cli),
+        expect(eq(v.things.map((t) => [t.key, t.class]), [[IPK, 'cco:ont00000613']]) && eq(v.mappings.map((m) => [m.key, m.about, m.relation]), [[CN('Email'), IPK, null], [CN('IP Address'), IPK, x.curie]]), JSON.stringify([v.things, v.mappings])),
+        expect(eq(x.notes, [['t1', `t1 and t2 will be saved as ${IPK}.`]]), JSON.stringify(x.notes)),
+        expect(eq(x.choosers, [true, true]) && x.curie && x.rel && x.rel.ok, `choosers ${JSON.stringify(x.choosers)} ${x.curie} ${JSON.stringify(x.rel)}`),
+        sameAsCli(y.out, cliY),
+        expect(eq(y.notes, [['t1', 't1 and t2 will be saved as ot:Contract 0.']]) && eq(y.choosers, [false, false]), `control: ${JSON.stringify([y.notes, y.choosers])}`));
+    });
+
   }
 }
 

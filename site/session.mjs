@@ -584,6 +584,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       return {
         token, known: true, key: t.key, name: t.key, class: rec.class, label: rec.label, evidence: [...new Set(rec.evidence)].sort(cmp),
         evidenceOrder: rec.evidence, rationale: rec.rationale, referentOf: tk.has(t.key) ? t.key : null, at: rec.acceptance.at,
+        actReferentOf: tk.has(t.key) ? t.key : null,
       };
     }
     const a = validatedAnswer(t.reportId);
@@ -593,9 +594,32 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const ref = a.mappings.find((m) => m && tk.has(m.key) && m.referent === t.id);
     return {
       token, known: false, reportId: t.reportId, id: t.id, name: t.id, class: th.class, label: th.label, evidence: ev,
-      evidenceOrder: th.evidence, rationale: th.rationale, referentOf: ref ? ref.key : null, candidate: 'th:' + ev[0],
+      evidenceOrder: th.evidence, rationale: th.rationale, referentOf: ref ? ref.key : null, actReferentOf: actReferentOf(t, ref), candidate: 'th:' + ev[0],
       reportSha: s.reports[t.reportId].sha256,
     };
+  }
+
+  /**
+   * J-M7-1: whether a reply thing is a **referent** for SDD R-S39's survivor rule (1), as the save's act will make it
+   * (its type's key, or null). R-S39: "For each type mapping accepted in this act, its referent thing is written keyed
+   * by the type's key"; "A thing that is not a referent is keyed `th:` + the first of its evidence keys"; and a
+   * `{report, id}` reference names a thing of the act if "a mapping accepted in this act names that reply thing, as its
+   * `about` or as the referent of a type accepted from that report". So:
+   *   - its type accepted in this session on its reply: a referent (the type's key);
+   *   - else, an attribute accepted in this session on its reply about it: the act writes it as a thing that is **not**
+   *     a referent (null), whatever its reply says of its type (undecided, or accepted on another reply);
+   *   - else the act does not write it at all, and the page shows what its reply proposes: the referent of the type the
+   *     reply names (W-PRO8-Δ16: a merge made before the type is accepted reads `… will be saved as ot:Organization.`).
+   * Until J-M7-1 the page took the reply's proposal in every case, so a merge of a type's reply referent, whose type was
+   * undecided, with another thing of the act predicted the wrong survivor, and the save gave CV-O3's not-recorded text.
+   */
+  function actReferentOf(t, ref) {
+    if (!ref) return null;
+    const r = sameReply(t.reportId);
+    const onReply = (k) => { const d = effectiveDecision(k); return d && d.decision === 'accept' && sameReply(d.reportId) === r ? d : null; };
+    if (onReply(ref.key)) return ref.key;
+    const written = slots().some((x) => { if (x.kind !== 'attribute') return false; const d = onReply(x.key); const m = d ? mappingIn(d.reportId, x.key) : null; return Boolean(m && m.about === t.id); });
+    return written ? null : ref.key;
   }
 
   /** SDD R-S39's thing reference for a token. */
@@ -607,12 +631,15 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   /**
    * SDD R-S39's survivor of a merge, as C-S6 chooses it: (1) a referent; (2) a thing of the previous SDD over a new one;
    * (3) the earlier acceptance, then key; (4) the earlier candidate key, then report sha256, then id. Two referents
-   * cannot be merged (C-S6 refuses it, E-ACC-THING-ACT): the earlier key is named here.
+   * cannot be merged (C-S6 refuses it, E-ACC-THING-ACT): the earlier key is named here. J-M7-1: a referent is one of the
+   * act the save makes (`actReferentOf`): a reply thing whose type is accepted from its reply, or a known thing keyed by
+   * a type's key; not a reply thing that an attribute accepted on its reply is about while its type is not accepted on
+   * that reply.
    */
   function survivorOf(A, B) {
-    const ra = A.referentOf !== null, rb = B.referentOf !== null;
+    const ra = A.actReferentOf !== null, rb = B.actReferentOf !== null;
     if (ra !== rb) return ra ? A : B;
-    if (ra) return cmp(A.referentOf, B.referentOf) <= 0 ? A : B;
+    if (ra) return cmp(A.actReferentOf, B.actReferentOf) <= 0 ? A : B;
     if (A.known !== B.known) return A.known ? A : B;
     if (A.known) {
       const c = cmp(A.at, B.at);
@@ -626,7 +653,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   /**
    * The keys SDD R-S39 gives the new things of a reply if every mapping of it were accepted in one act (for the page's
    * texts only; the save takes C-S6's own): referents their type's key, the others `th:` + their first evidence key,
-   * `#n` while taken.
+   * `#n` while taken. (J-M7-1 follow-up) A thing its reply gives a type as referent is keyed as a referent only while
+   * it is one of the act (`actReferentOf`): one that an attribute accepted on its reply is about, its type not
+   * accepted on that reply, is written `th:` + its first evidence key, and so is keyed here.
    */
   function predictedKeys(reportId) {
     const a = validatedAnswer(reportId);
@@ -638,7 +667,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const referents = new Set();
     for (const m of a.mappings) {
       if (!m) continue;
-      if (tk.has(m.key)) { taken.add(m.key); referents.add(m.referent); if (ids.has(m.referent)) out.set(m.referent, m.key); } else if (namesThing(m.about) && !ids.has(m.about)) taken.add(m.about);
+      if (tk.has(m.key)) {
+        taken.add(m.key);
+        if (ids.has(m.referent) && thingInfo(replyToken(reportId, m.referent))?.actReferentOf === null) continue;
+        referents.add(m.referent);
+        if (ids.has(m.referent)) out.set(m.referent, m.key);
+      } else if (namesThing(m.about) && !ids.has(m.about)) taken.add(m.about);
     }
     if (s.previous) for (const t of [...s.previous.things, ...s.previous.retiredThings]) taken.add(t.key);
     const seen = new Set();
@@ -702,7 +736,10 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         if (sp) return 'th:' + [...sp.attributes].sort(cmp)[0];
         const i = info(eff);
         if (!i) return null;
-        if (i.referentOf !== null) return i.referentOf;
+        // J-M7-1 follow-up: the key the save writes (CV-O2: the merge note says which thing survives, and the Relation
+        // chooser is offered on an attribute about a thing other than its owning type's referent): a reply thing is
+        // keyed by its type's key only while it is a referent of the act.
+        if (i.actReferentOf !== null) return i.actReferentOf;
         if (i.known) return i.key;
         if (!keyCache.has(i.reportId)) keyCache.set(i.reportId, predictedKeys(i.reportId));
         return keyCache.get(i.reportId).get(i.id) ?? i.candidate;

@@ -1182,6 +1182,100 @@ try {
       JSON.stringify({ n0, st, go, after }));
   }
 
+  // ---------- J-M7-1 (the judge's V-O1 session 175): a valid workflow refused at save ----------
+  // The judge's inputs (review/proposals/prop-008/m7/j-m7-1/) and steps 1 to 16, through the page's controls. Reply A's
+  // t1 is the referent its reply gives ot:Contract 0, which is never accepted; so the act's survivor of t1 and t2 is
+  // t2 (SDD R-S39 rule (4)), and on pages 96c1b02e and 9d48efce Save SDD gave CV-O3's not-recorded text on Email.
+  await fresh('J-M7-1');
+  {
+    const J = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-1');
+    const P = (n) => fs.readFileSync(path.join(J, `paste-${n}.txt`), 'utf8');
+    const NM = 'Ж. Тестер 😀';
+    const K = (a) => `at:Contract 0/${a}`;
+    const GR = 'th:at:Contract 0/Größe';
+    await setFile('input[aria-label="Open schema"]', path.join(J, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const sections = () => ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => [g.dataset.report.slice(0, 8), $$('[data-testid="item"]', g).map((x) => x.dataset.key).sort()]);`);
+    const st = [];
+    st.push(await pasteText(P(1)));
+    st.push(await pasteText(P(2)));
+    st.push(await pasteText(P(3)));
+    const RA = await ev(`${HELPERS} const g = $$('[data-testid="reply"]'); return g.length === 1 ? g[0].dataset.report : null;`);
+    await typeName(NM);
+    const blockIn = (id) => `document.querySelector('[data-testid="thing"][data-thing="${id}"][data-report="${RA}"]')`;
+    await ev(`${HELPERS} click('Merge with…', ${blockIn('t1')}); const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`);
+    await ev(`${HELPERS} const el = item(${JSON.stringify(K('Cost~0Center'))}).querySelector('input[aria-label="Null-equivalents"]'); el.focus(); el.select();`);
+    for (const ch of 'unknown , ? ,  —') await cdp('Input.insertText', { text: ch });
+    for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9 });
+    const before4 = await sections();
+    st.push(await pasteText(P(4)));
+    const after4 = await sections();
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(K('Serial Number'))}));`);
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(K('Email'))}));`);
+    await typeName('');
+    const gate = await ev(`${HELPERS} const b = btn('Reject', item(${JSON.stringify(K('Start'))})); const d = b.disabled; b.click(); return [d, txt(item(${JSON.stringify(K('Start'))}).querySelector('[data-testid="decision"]'))];`);
+    await typeName(NM);
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(K('IP Address'))}));`);
+    st.push(await pasteText(P(5)));
+    st.push(await pasteText(P(6)));
+    const view = await ev(`${HELPERS} const note = $$('[data-testid="merge-note"]');
+      return { sections: $$('[data-testid="reply"]').map((g) => [g.dataset.report.slice(0, 8), $$('[data-testid="item"]', g).map((x) => x.dataset.key).sort()]),
+        notes: note.map((n) => [n.closest('[data-testid="reply"]').dataset.report.slice(0, 8), n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n).map(txt)]),
+        decisions: [${JSON.stringify(K('Serial Number'))}, ${JSON.stringify(K('Email'))}, ${JSON.stringify(K('IP Address'))}].map((k) => txt(item(k).querySelector('[data-testid="decision"]'))) };`);
+    const material = await exportOf(`click('Export review details');`);
+    const out = await save();
+    const refusal = out.refused ? await ev(`${HELPERS} return txt(document.querySelector('[data-testid="save-refusal"]'));`) : null;
+    const v = out.text ? JSON.parse(out.text) : null;
+    const hA = (RA || '').slice(0, 8);
+    const acts = (material.acts || []).map((a) => [a.act, a.key ?? null, a.report ? a.report.slice(0, 8) : null, a.things ? a.things.map((t) => `${t.report.slice(0, 8)}:${t.id}`) : null, a.by]);
+    check('J-M7-1 (V-O1 session 175) the judge\'s steps through the page: paste-1 and paste-2 rejected, paste-3 (A) validated; Merge with… on A\'s t1, t2; a null-equivalents entry left with Tab; paste-4 the same reply (nothing changes); Accept Serial Number and Email; Reject disabled with Your name empty (Start stays undecided); Accept IP Address; paste-5 the same reply, paste-6 another (C) -> sections A then C, the three Accepts shown with A, the other 11 items with C; A\'s merge note on t2: t1 and t2 will be saved as th:at:Contract 0/Größe; the acts as performed; Save SDD saves (not the not-recorded text): one thing th:at:Contract 0/Größe, class cco:ont00000465, Email and IP Address about it, Serial Number with its relation',
+      st[0].startsWith('Rejected') && st[1].startsWith('Rejected') && [2, 3, 4, 5].every((i) => st[i].startsWith('Validated:')) && hA === '0d46676a' &&
+      JSON.stringify(after4) === JSON.stringify(before4) && gate[0] === true && gate[1] === '' &&
+      view.sections.length === 2 && view.sections[0][0] === hA && view.sections[1][0] !== hA &&
+      JSON.stringify(view.sections[0][1]) === JSON.stringify([K('Email'), K('IP Address'), K('Serial Number')]) && view.sections[1][1].length === 11 && !view.sections[1][1].some((k) => view.sections[0][1].includes(k)) &&
+      JSON.stringify(view.notes) === JSON.stringify([[hA, 't2', ['t1', 't2', GR]]]) && view.decisions.every((d) => d === `Accepted by ${NM}`) &&
+      JSON.stringify(acts) === JSON.stringify([['merge', null, null, [`${hA}:t1`, `${hA}:t2`], NM], ['setNullEquivalents', K('Cost~0Center'), null, null, NM],
+        ['decide', K('Serial Number'), hA, null, NM], ['decide', K('Email'), hA, null, NM], ['decide', K('IP Address'), hA, null, NM]]) &&
+      !out.refused && v && JSON.stringify(v.things.map((t) => [t.key, t.class, t.label])) === JSON.stringify([[GR, 'cco:ont00000465', 'the purchase of it']]) &&
+      JSON.stringify(v.mappings.map((m) => [m.key, m.about ?? null, m.relation ?? null, m.acceptance.by])) === JSON.stringify([[K('Email'), GR, null, NM], [K('IP Address'), GR, null, NM], [K('Serial Number'), null, 'cco:ont00001803', NM]]),
+      JSON.stringify({ st, RA, before4, after4, gate, view, acts, refused: out.refused, refusal, things: v && v.things, mappings: v && v.mappings }));
+  }
+
+  // The builder's open point after J-M7-1 (m7/builder-fix.md §6): t1, no referent of the act (ot:Contract 0 not
+  // accepted), survives a merge by R-S39 rule (4). The judge's paste-6 with t2's evidence cut to Status.
+  await fresh('J-M7-1 follow-up');
+  {
+    const J = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm7', 'j-m7-1');
+    const reply = JSON.parse(fs.readFileSync(path.join(J, 'paste-6.txt'), 'utf8'));
+    reply.things.find((t) => t.id === 't2').evidence = ['at:Contract 0/Status'];
+    const NM = 'Ж. Тестер 😀';
+    const K = (a) => `at:Contract 0/${a}`;
+    const IPK = 'th:at:Contract 0/IP Address';
+    await setFile('input[aria-label="Open schema"]', path.join(J, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st = await pasteText(JSON.stringify(reply, null, 2));
+    await typeName(NM);
+    await ev(`${HELPERS} click('Merge with…', thing('t1')); const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`);
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(K('Email'))})); click('Accept', item(${JSON.stringify(K('IP Address'))}));`);
+    const view = await ev(`${HELPERS} const note = $$('[data-testid="merge-note"]');
+      const sel = (k) => item(k).querySelector('select[aria-label="Relation"]');
+      const s = sel(${JSON.stringify(K('IP Address'))}); const opt = s ? $$('option', s).find((o) => o.value) : null;
+      if (opt) { s.value = opt.value; s.dispatchEvent(new Event('change', { bubbles: true })); }
+      return { notes: note.map((n) => [n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n).map(txt)]),
+        selects: [Boolean(sel(${JSON.stringify(K('Email'))})), Boolean(s)], chosen: opt ? opt.value : null, held: sel(${JSON.stringify(K('IP Address'))})?.value ?? null };`);
+    const out = await save();
+    const v = out.text ? JSON.parse(out.text) : null;
+    check('J-M7-1 follow-up: Merge with… t1, t2 and Accept Email and IP Address, ot:Contract 0 undecided (t1 survives by R-S39 rule (4)) -> the note on t1 names th:at:Contract 0/IP Address; Email and IP Address show the Relation chooser; a relation chosen on IP Address -> Save SDD holds th:at:Contract 0/IP Address with it',
+      st.startsWith('Validated:') && JSON.stringify(view.notes) === JSON.stringify([['t1', ['t1', 't2', IPK]]]) && JSON.stringify(view.selects) === JSON.stringify([true, true]) &&
+      view.chosen && view.held === view.chosen && !out.refused && v && JSON.stringify(v.things.map((t) => t.key)) === JSON.stringify([IPK]) &&
+      JSON.stringify(v.mappings.map((m) => [m.key, m.about, m.relation])) === JSON.stringify([[K('Email'), IPK, null], [K('IP Address'), IPK, view.chosen]]),
+      JSON.stringify({ st, view, refused: out.refused, things: v && v.things.map((t) => t.key), mappings: v && v.mappings.map((m) => [m.key, m.about, m.relation]) }));
+  }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
