@@ -2413,7 +2413,7 @@
     {
       "label": "G4 F5 and V-S9 (seeds from 21061212): merge, reject, accept again",
       "stated": null,
-      "computed": "{\"sequences\":77,\"merged\":77,\"act3Written\":77,\"act3Refused\":0,\"act4Written\":77,\"act4Refused\":0,\"mergedIntoNull\":57}"
+      "computed": "{\"sequences\":77,\"merged\":77,\"act3Written\":48,\"act3Refused\":29,\"act4Written\":48,\"act4Refused\":0,\"mergedIntoNull\":34}"
     }
   ]
 }

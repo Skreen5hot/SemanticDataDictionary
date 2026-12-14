@@ -757,10 +757,30 @@ function attributionsUsage(decisions, reportShas) {
     if (has(sp, 'by')) byAt('splits', sp, i);
   });
 }
+// R-S15 (2026-12-14, on the registrar's rulings of that date): decisions MAY carry nullEquivalents, an object from
+// attribute key to an array of strings. One that is not such an object, or that names a key that is not an attribute
+// decided "accept" in these decisions, is malformed: E-USAGE among the malformed decisions, looked at last (after
+// R-S43's decisions, merges, splits and R-S39's confirmations), so before every binding and coverage refusal (R-S18).
+// The detail names the first fault: not an object; else, for the first member in key order (JavaScript string order of
+// the member names) with a fault, the first of: not an attribute decided accept; a value that is not an array of strings.
+// "An attribute" is a slot of kind attribute: R-S15's "every attribute mapping MUST carry nullEquivalents". Before,
+// this generator did not validate nullEquivalents.
+function nullEquivalentsUsage(decisions, sk) {
+  if (!has(decisions, 'nullEquivalents')) return;
+  const ne = decisions.nullEquivalents;
+  if (!isObjX(ne)) throw new Usage('nullEquivalents must be an object');
+  const kinds = Object.fromEntries(sk.slots.map((x) => [x.key, x.kind]));
+  const acc = new Set((Array.isArray(decisions.decisions) ? decisions.decisions : []).filter((d) => isObjX(d) && d.decision === 'accept').map((d) => d.key));
+  for (const k of Object.keys(ne).sort(strCmp)) {
+    if (kinds[k] !== 'attribute' || !acc.has(k)) throw new Usage(`nullEquivalents names ${k}, which is not an attribute decided "accept" in these decisions`);
+    if (!Array.isArray(ne[k]) || !ne[k].every((v) => typeof v === 'string')) throw new Usage(`nullEquivalents gives ${k} a value that is not an array of strings`);
+  }
+}
 // actAt: the time of the act (the witness files fix it at AT, R-S9's masked acceptance.at; W-CS6-Δ84 (c) gives a later one)
 function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known, actAt = AT) {
   attributionsUsage(decisions, checked.map((x) => h(x.reportS)));
   confirmationsUsage(decisions);
+  nullEquivalentsUsage(decisions, sk);
   previous = previous || null; known = known || null;
   if (known && !previous) throw new Usage('--known without --previous');
   const prevO = previous ? readSdd(previous, 'previous') : null; if (known) readSdd(known, 'known');
@@ -785,8 +805,11 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
   if (prevO && prevO.source.format !== sk.source.format) throw fmtUsage('previous', prevO.source.format);
   if (known && JSON.parse(known).source.format !== sk.source.format) throw fmtUsage('known', JSON.parse(known).source.format);
   const provOf = (r) => ({ round: r.rep.round, batch: r.rep.batch, promptSha256: h(r.promptText), proposalSha256: h(r.paste), checkReportSha256: r.sha });
-  const cov = {}; // key -> {m, prov, r}: R-S18's covering report with the highest round
-  for (const r of reps) for (const m of r.prop.mappings) if (!cov[m.key] || cov[m.key].prov.round <= r.rep.round) cov[m.key] = { m, prov: provOf(r), r };
+  // R-S18 (2026-12-14, the registrar's ruling on the tie, option A): of two or more covering reports with the highest
+  // round, the one supplied first (--checked order); an entry's own report overrides it (R-S43, below). Before, this
+  // generator took the last supplied of equal rounds (m6/generator.md §4, question 1, where it was misreported as first).
+  const cov = {}; // key -> {m, prov, r}: R-S18's covering report with the highest round, the first supplied of a tie
+  for (const r of reps) for (const m of r.prop.mappings) if (!cov[m.key] || cov[m.key].prov.round < r.rep.round) cov[m.key] = { m, prov: provOf(r), r };
   const dec = Object.fromEntries(decisions.decisions.map((d) => [d.key, d.decision]));
   const entryOf = Object.fromEntries(decisions.decisions.map((d) => [d.key, d]));
   // R-S43: an accept entry's report takes the place of the covering report with the highest round, and MUST cover its key
@@ -862,10 +885,17 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     if (isReplyId(r, m.referent)) { const rec = newRec(replyThing(r, m.referent), prov); rec.key = s.key; T.set(s.key, { rec, origin: 'new', fresh: true, rsha: r.sha, id: m.referent, candidate: s.key, referent: true, merges: [], splits: [] }); refKey.set(r.sha + '|' + m.referent, s.key); }
     else reaccept(m.referent); // its own known key (R-S36)
   }
+  // R-S39 Construction (2026-12-14, the registrar's ruling on Q-D1, option C): the referent of a type this act rejects
+  // (the reply thing a reply gives as that type's referent, or the known thing keyed by the type's key) is not written,
+  // whatever names it. An attribute accepted about it names nothing written: E-ACC-ABOUT (R-S35), confirmed or not.
+  // Before, a reply referent was written as a thing that is no referent (keyed th:…), as a confirmation could then cover.
+  const isRejectedTypeKey = (k) => dec[k] === 'reject' && Boolean(slotOf[k]) && slotOf[k].kind === 'type';
+  const isRejectedReferent = (r, about) => (isReplyId(r, about) ? r.prop.mappings.some((x) => isRejectedTypeKey(x.key) && x.referent === about) : isRejectedTypeKey(about));
   const pending = [];
   for (const s of accepted.filter((x) => x.kind === 'attribute')) {
     const { m, prov, r } = cov[s.key];
     if (!isThingRef(m.about)) continue;
+    if (isRejectedReferent(r, m.about)) continue; // not written; the mapping's about names no thing of the SDD
     if (isReplyId(r, m.about)) { if (!refKey.has(r.sha + '|' + m.about) && !pending.some((p) => p.rsha === r.sha && p.id === m.about)) { const t = replyThing(r, m.about); pending.push({ rec: newRec(t, prov), rsha: r.sha, id: m.about, candidate: 'th:' + sortKeys(t.evidence)[0] }); } }
     else reaccept(m.about);
   }
@@ -919,6 +949,10 @@ function accept(sk, skS, inv, invS, fxBytes, decisions, checked, previous, known
     const pair = pairOf(entry);
     if (f3(pair)) continue;
     const [a, b] = pair.map(resolve);
+    // R-S39's key (2026-12-14, the registrar's ruling): F3's clause first (f3 above), then a reference that names no thing
+    // is keyed by that reference (its key, null for {report, id}), whatever the other names and whichever comes first;
+    // the pair's earlier key only when both resolve (below). When both name no thing, the text does not say which
+    // (m6/spec.md §9.6, point 1): this generator takes the first in the pair. No witness depends on it.
     if (a.fail !== undefined || b.fail !== undefined) { thingActFail.push(a.fail !== undefined ? a.fail : b.fail); continue; }
     const ka = follow(a.key), kb = follow(b.key);
     if (ka === kb) { thingActFail.push(minKey([a.key, b.key])); continue; }
@@ -2979,7 +3013,16 @@ refusal('W-CS6-Δ15', 'E-ACC-MISMATCH', null, () => accept(NSCX.tsk, NSCX.tskS, 
         const rej = new Set(keys.filter(() => r() < 0.3)); for (const k of aboutSv) if (r() < 0.7) rej.add(k);
         const d3 = { by: 'Aaron Damiano', decisions: keys.map((k) => ({ key: k, decision: rej.has(k) ? 'reject' : 'accept' })), nullEquivalents: {} };
         const conf3 = PR.g4Decisions(r, prompt, g.reply, sha, 'valid').confirmations; if (conf3) d3.confirmations = conf3;
-        let s3; try { s3 = runP(d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act3Refused++; continue; }
+        // (2026-12-14, Q-D1 option C) act 3 is refused exactly when it rejects a type while accepting an attribute about
+        // that type's referent (the reply's referent of the type): E-ACC-ABOUT, the first such attribute in key order.
+        // Judged here from the reply and the decisions alone, not from accept's construction.
+        const qd1 = keys.filter((k) => d3.decisions.some((x) => x.key === k && x.decision === 'accept')).filter((k) => {
+          const am = g.reply.mappings.find((m) => m.key === k); if (!am || !('about' in am)) return false;
+          return g.reply.mappings.some((tm) => 'referent' in tm && tm.referent === am.about && rej.has(tm.key)); }).sort(strCmp);
+        let s3; try { s3 = runP(d3, s2); } catch (e) { if (!(e instanceof Refusal)) throw e;
+          assert(qd1.length && e.code === 'E-ACC-ABOUT' && e.key === qd1[0], `G4 F5 ${c.name} seed ${seed} act 3: refused ${e.code} ${e.key}; Q-D1 expects ${qd1[0] || 'no refusal'}`, e.detail);
+          f5.act3Refused++; continue; }
+        assert(!qd1.length, `G4 F5 ${c.name} seed ${seed} act 3: written although ${qd1[0]} is about a rejected type's referent`);
         inv8(s3, `G4 F5 ${c.name} seed ${seed} act 3`); f5.act3Written++;
         const p3 = JSON.parse(s3); if (p3.retiredThings.some((t) => t.key === sv && t.mergedInto === null)) f5.mergedIntoNull++;
         let s4; try { s4 = runP(Object.assign({}, d3, { decisions: keys.map((k) => ({ key: k, decision: 'accept' })) }), s3); } catch (e) { if (!(e instanceof Refusal)) throw e; f5.act4Refused++; continue; }
@@ -3031,6 +3074,8 @@ for (const [label, stated, computed] of figures) { const same = stated === null 
   const wit = QD1.filter((x) => x.phase === 'witnesses'), g4 = QD1.filter((x) => x.phase === 'G4');
   const issued = written.filter(([, hh]) => QD1.some((x) => x.sha === hh)).map(([r]) => r.replace(W, ''));
   console.log(`Q-D1: ${wit.length} witness-section acts and ${g4.length} G4 acts wrote a rejected type's reply referent as a thing that is not a referent; issued files among them: ${issued.length ? issued.join(', ') : 'none'}`);
-  for (const x of wit) console.log('Q-D1 witness act', x.sha.slice(0, 8), shas.has(x.sha) ? 'issued' : 'not issued', JSON.stringify(x.hits)); }
+  for (const x of wit) console.log('Q-D1 witness act', x.sha.slice(0, 8), shas.has(x.sha) ? 'issued' : 'not issued', JSON.stringify(x.hits));
+  // (2026-12-14, the registrar's ruling on Q-D1, option C; V-S5) no SDD written may hold such a thing
+  assert(!QD1.length, 'Q-D1 (option C): an SDD was written with a rejected type referent', QD1.slice(0, 3)); }
 console.log(`${written.length} files written, ${superseded.length} retained under superseded/v8/, ${refused.length} refusals, ${figures.length} figures (${disagree} differ from the text)`);
 fs.writeFileSync(P('review/proposals/prop-008/aids/gen-manifest.json'), JSON.stringify({ written: written.map(([r, hh, n]) => ({ file: r, sha256: hh, bytes: n })), superseded: superseded.map(([r, hh, n]) => ({ file: r, sha256: hh, bytes: n })), refused: refused.map(([label, r]) => ({ witness: label, code: r.code, key: r.key, message: r.detail })), figures: figures.map(([label, stated, computed]) => ({ label, stated, computed })) }, null, 2) + '\n');
