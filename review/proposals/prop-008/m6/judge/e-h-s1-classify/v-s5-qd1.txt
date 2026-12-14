@@ -1,0 +1,8 @@
+=== V-S5/17
+QD1 op 0: Q-D1 shape: 13012d0a|t8: type ot:object-type~1cafe-4-4 rejected, at:object-type-attribute~1cafe-4~1start-25 accepted about it; 13012d0a|t14: type ot:object-type~1rack-6-6 rejected, at:object-type-attribute~1rack-6~1gro-e-47 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:at:object-type-attribute~1cafe-4~1start-2-26","exit":1}
+=== V-S5/18
+QD1 op 1: Q-D1 shape: cac8a76c|t8: type ot:object-type~1rack-26-26 rejected, at:object-type-attribute~1rack-26~1label-153 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:ot:object-type~1rack-26-26","exit":1}
+=== V-S5/97
+QD1 op 2: Q-D1 shape: 57cc18d0|t4: type ot:Data "Center" 11 rejected, at:Data "Center" 11/Status 4 accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:ot:Data \"Center\" 11","exit":1}
+=== V-S5/g3-53
+QD1 op 1: Q-D1 shape: fd36e01d|t5: type ent:e2 rejected, att:e2/Mixed:%20"quoted"%20\%20back%E2%80%A8sep%20🚀%0A-----END%20DA accepted about it; model {"code":"E-ACC-UNCONFIRMED","key":"th:att:e2/Mixed:%20\"quoted\"%20\\%20back%E2%80%A8sep%20🚀%0A-----END%20DA","exit":1}

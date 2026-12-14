@@ -428,7 +428,7 @@ async function runSession(i, browser) {
       else if (shaR && o.status === VALIDATED) { // a known thing is one thing in every reply, named by key (V-O1: "a thing by report and id, or by key"; SDD R-S39): its
         // confirmation and its split are on the key, shown under whichever section shows it, and are not inherited
         const knownIds = new Set(o.blocks.filter((z) => z.known).map((z) => z.id)); // a split of a known thing names it by key (`th:…`, a type's key), a reply's thing by id (`tN`), also when the known block itself is not shown, and a confirmation shown on such a split block is the known thing's (R-S38: an entry naming the original covers both; Task D, session 110)
-        const inh = o.blocks.filter((z) => z.report === shaR && !z.known && !(z.splitFrom && (knownIds.has(z.splitFrom) || !/^t\d+$/.test(z.splitFrom))) && (z.confirmation || z.splitFrom)).map((z) => z.ref); ok(P1, c1, AC.diff, !inh.length, `${cls}: the new reply ${shaR.slice(0, 8)}'s blocks show ${JSON.stringify(inh)} at once`); }
+        const inh = o.blocks.filter((z) => z.report === shaR && !z.known && !(z.splitFrom && (knownIds.has(z.splitFrom) || !/^t\d+$/.test(z.splitFrom))) && (z.confirmation || z.splitFrom)).map((z) => z.ref); ok(P1, c1, AC.diff, !inh.length, `${cls}: the new reply ${shaR.slice(0, 8)}'s blocks show ${JSON.stringify(inh)} at once${inh.length ? `: ${JSON.stringify(o.blocks.filter((z) => z.report === shaR && inh.includes(z.ref)).map((z) => ({ id: z.id, items: z.items, splitFrom: z.splitFrom, confirmation: z.confirmation }))).slice(0, 600)}; the blocks shown: ${JSON.stringify(o.blocks.map((z) => [z.report?.slice(0, 8), z.id, z.known ? 'known' : '', z.items, z.confirmation ? 'confirmed' : ''])).slice(0, 900)}` : ''}`); }
       await relClearedCheck(before, aft, `paste ${cls}`); }
     { const aft = stateOf(o); const lostConf = Object.entries(before.conf).filter(([k, v]) => v && k in aft.conf && aft.conf[k] !== v).map(([k]) => k);
       const lostM = before.merges.filter((x) => !aft.merges.includes(x)), lostS = before.splits.filter((x) => !aft.splits.includes(x));
@@ -571,7 +571,10 @@ async function runSession(i, browser) {
       for (const e of expectFor(p)) {
         if (e.group) { // Reject thing: "as one act per item" — a decide (reject) per item it rejected, a reconsider per carried item it reconsidered
           const ch = Object.keys(p.after.items).filter((key) => p.after.items[key].dec !== p.before.items[key]?.dec);
-          const reach = new Set([...ch, ...Object.keys(p.after.items).filter((key) => p.after.items[key].dec === `Rejected by ${p.by}`)]);
+          // an item this act left as it was (already rejected by the same name) is in reach, but not when the next action is
+          // an Accept or Reject on it: its act, in the same second, is that action's (Task E, session 105)
+          const nx = performed[performed.indexOf(p) + 1], nxKey = nx && (nx.kind === 'accept' || nx.kind === 'reject') ? nx.extra?.key : null;
+          const reach = new Set([...ch, ...Object.keys(p.after.items).filter((key) => p.after.items[key].dec === `Rejected by ${p.by}` && !(key === nxKey && !ch.includes(key)))]);
           const got = [], taken = new Set(); // reconsiders, and a reject per item, each item once: an Accept made just after, in the same second, is not taken (sessions 91, 226, 291)
           const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z));
           while (i < acts.length && (isRecon(acts[i]) || isRej(acts[i])) && strsOf(acts[i]).some((z) => reach.has(z)) && inWindow(acts[i], p.t0, p.t1)) { if (!isRecon(acts[i])) strsOf(acts[i]).filter((z) => reach.has(z)).forEach((z) => taken.add(z)); got.push(acts[i++]); }
