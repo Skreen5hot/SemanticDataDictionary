@@ -179,7 +179,7 @@ All runs are against the tree of `a79d1e8` (this record changes no code), with `
 | Witnesses (`node src/test/witnesses.mjs`) | 278/278 passed, none pending (the issued files are all present) |
 | Site (`node src/test/site.mjs`) | 97/97 passed |
 | Project mode (`node src/test/project-mode.mjs`) | 45/45 passed |
-| Browser scenes (`node src/test/browser-scenes.mjs`), three runs | BROWSER |
+| Browser scenes (`node src/test/browser-scenes.mjs`), three runs | 65/65, 65/65, 65/65 passed |
 
 Before the changes, as checked by putting `f6ef047`'s `site/` and `src/core/` files back, rebuilding and running:
 - The browser scenes gave 55/60: every new scene failed, and the driver stopped at W-PRO8-Δ16.
