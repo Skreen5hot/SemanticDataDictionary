@@ -1,0 +1,66 @@
+{
+  "by": "Mallory",
+  "decisions": [
+    {
+      "key": "ot:Contract 0",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Ports~1Protocols",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Email",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Status",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Cost~0Center",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Größe",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Start",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Purchase Date",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Owner",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Version",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/IP Address",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Serial Number",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Notes",
+      "decision": "accept"
+    },
+    {
+      "key": "at:Contract 0/Name",
+      "decision": "accept"
+    }
+  ],
+  "nullEquivalents": {
+    "ot:Contract 0": [
+      "N/A"
+    ]
+  }
+}
