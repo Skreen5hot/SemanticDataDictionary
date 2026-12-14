@@ -1,0 +1,55 @@
+event 16: paste (945 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 35: paste (648 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+before event 37 (block Reject thing af281725bcef083d21f657d251e06398b15522c6435594ed352251113003b709|t1): {
+ "message": "",
+ "sections": [
+  "af281725",
+  "83dd4520"
+ ],
+ "items": [
+  {
+   "key": "at:Person 0/Notes",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "af281725",
+   "block": null
+  },
+  {
+   "key": "ot:Person 0",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "83dd4520",
+   "block": "known:ot:Person 0"
+  },
+  {
+   "key": "at:Person 0/Start",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "83dd4520",
+   "block": null
+  }
+ ]
+}
+after event 37: {
+ "message": "",
+ "sections": [
+  "83dd4520"
+ ],
+ "items": [
+  {
+   "key": "ot:Person 0",
+   "dec": "Rejected by Ж. Тестер 😀",
+   "section": "83dd4520",
+   "block": "known:ot:Person 0"
+  },
+  {
+   "key": "at:Person 0/Notes",
+   "dec": "Carried. The acceptance by Alice from the previous SDD is what will be saved.",
+   "section": "83dd4520",
+   "block": null
+  },
+  {
+   "key": "at:Person 0/Start",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "83dd4520",
+   "block": null
+  }
+ ]
+}

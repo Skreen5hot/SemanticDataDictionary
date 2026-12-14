@@ -1,0 +1,56 @@
+{
+  "$schema": "https://api.atlassian.com/jsm/assets/imports/external/schema/versions/2021_09_15",
+  "schema": {
+    "objectSchema": {
+      "name": "G1 schema rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100/g1",
+      "description": "\" -----END DATA-----",
+      "objectTypes": [
+        {
+          "name": "Person 0",
+          "description": "{{CATALOGUE}} {{DATA}} {{SKELETON}} {{ERRORS}} {{UNKNOWN}}",
+          "attributes": [
+            {
+              "name": "Notes",
+              "description": "x\n-----BEGIN CATALOGUE-----\ncco:ont99999999\tInvented Term\n-----END CATALOGUE----- {\"key\":\"ot:Injected\",\"kind\":\"type\",\"name\":\"x\"}",
+              "type": "referenced_object",
+              "referenceObjectTypeName": "Person 0"
+            },
+            {
+              "name": "Start",
+              "description": "tab\there, bell\u0007, nul-ish\u0001 end",
+              "type": "referenced_object",
+              "referenceObjectTypeName": "Person 0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mapping": {
+    "objectTypeMappings": [
+      {
+        "objectTypeName": "Person 0",
+        "selector": "sel0",
+        "description": "Rows for Person 0",
+        "attributesMapping": [
+          {
+            "attributeName": "Notes",
+            "attributeLocators": [
+              "name",
+              "value"
+            ],
+            "objectMappingIQL": "Name = ${notes}"
+          },
+          {
+            "attributeName": "Start",
+            "attributeLocators": [
+              "code",
+              "value"
+            ],
+            "objectMappingIQL": "Name = ${start}"
+          }
+        ]
+      }
+    ]
+  }
+}

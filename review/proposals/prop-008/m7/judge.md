@@ -572,3 +572,123 @@ session 120 recording, with 10 steps in plain words.
   The failures were read from `failed-jobs.log`, and the sessions were reproduced by seed.
 - Because the V-S9 draw depends on the act time (H1), a CI V-S9 failure may not reproduce from its seed alone. Here
   `g3/17` reproduced only in a run of the whole suite (`--jobs 4`), not when run alone.
+
+---
+
+# Task I: the J-M7-2 fix on `b7a1c04f`, and CI session 100
+
+The independent judge (Claude, an agent) wrote this at the direction of Aaron Damiano, registrar, relayed by the
+orchestrator. The worktree is `p8-m7judgeI`, from prop-008 `5274a24`, with prop-008 `5026f33` merged in for the CI
+evidence in `m7/ci-5274a24/` (that merge adds review files only). The page under test is `dist/index.html`, built by
+`node tools/build-site.mjs`: 2,462,434 bytes, sha256 `b7a1c04f49af71d6666e871aa64479d520114d16ec2c702ba7f13627f9cc82eb`.
+Both figures match the orchestrator's. For the comparison, page `bc4dc306` was built again from `git archive aadc40e`
+(the Task H worktree is gone) and its sha256 checked. The rules were as before: `src/`, `site/`, `aids/` and
+`m7/builder-fix.md` were not read (but see *Notes*); the page and `sdd.mjs` ran as black boxes; no Docker,
+`git stash`, `node_modules` change or push; no assertion was weakened. **No harness file was changed in Task I**, so
+the workflows need not run again on the judge's account. The evidence is in `m7/judge-i/`.
+
+## Summary
+
+**Verdict.** The J-M7-2 fix holds: the bug report's steps now split, and CI 704f416 sessions 90 and 120 pass. On
+`b7a1c04f` every run completed and **no page defect was found**. Two failures are left, and both are open in the
+text: V-O1 session 60 (Q-M7-1, as before), and **CI session 100**, a new question (I1 below, proposed as
+**Q-M7-2**). Session 100 is **not** written up as `j-m7-3`: the page does what one reading of CV-O2 says, and the
+harness does what the other says. Page `bc4dc306` already shows it, identically, so the J-M7-2 fix did not cause it.
+
+| Suite | Result on `b7a1c04f` | Evidence |
+|---|---|---|
+| Runner (W-*), `witness-check`, `registry-check` | 623 pass, 0 fail, 0 pending; both checks ok | `judge-i/runner/` |
+| H-O1 | **89/89** (the 86 issued checks and the judge's G2 (a), (b), (c)) | `judge-i/scenes/h-o1.*` |
+| H-O3 | **19/19**, W-PRJ-Δ16 with page `96c1b02e` | `judge-i/scenes/h-o3.*` |
+| V-S1, browser half (`v-s.mjs --only V-S1`, seed `m7-i-v-s1`) | **441/441**; 431 browser cases | `judge-i/v-s1-browser/` |
+| V-O1 / V-O2 / V-O3, n=300, seed `m4-v1.0-vo` | **299/300** / 300/300 / 300/300, no crash; session 60 fails (Q-M7-1) | `judge-i/v-o/v-o10.*` |
+| In that run | splits 179/179 recorded and shown under `Split from {id}` with the moved attributes; Reject thing 250 acts, scope (c) 246/246; `g2Survivor` 309 judged, 0 fail; `g2Save` 16 judged, 0 fail; regressions J-M6-1 125/125, J-M6-2 1/1, J-M6-4 25/25, Q-D3 1/1, J-M6-6 1/1, Task-E-105 1/1 | the same |
+| Recorded failing seeds, `m4-v1.0-vo` 60, 68, 101, 105, 110, 179, 271 | 6/7; 60 fails (Q-M7-1) | `judge-i/v-o/seeds.*`, `seeds-rec/` |
+| CI trial seeds (`rc-vo-b6cd6c4…`) 22, 83, 144, 169, 175, 265, 280 | **7/7** | `judge-i/v-o/v-o-ci-seeds.*`, `ci-rec/` |
+| CI 704f416 seeds (`rc-vo-704f416…`) 90, 120 (J-M7-2) | **2/2**; split clauses 3/3 | `judge-i/v-o/v-o-ci704-seeds.*`, `ci704-rec/` |
+| J-M7-2's steps, by the judge's replay | **fixed**: the dialog lists Start and Cost Center, Cost Center is checked, **Split** is enabled; after it, no message, and `Split from ot:Größe 0` holds Cost Center | `judge-i/j-m7-2/` |
+| Drop-confirm control (n=12, `--control-drop-act confirm`) | fails as it must: V-O1 4/12, every failure on "one act per act-performing action" | `judge-i/v-o/drop-confirm-n12.*` |
+| CI 5274a24 session 100 (`rc-vo-5274a24…`), by seed | fails on `b7a1c04f` **and on `bc4dc306`**, with CI's four V-O1 clauses; open in the text (I1) | `judge-i/s100/` |
+
+**Failures, by cause:**
+- **Page defect:** none.
+- **CLI defect:** none. The CLI is unchanged, and H-S1 was not run, as the brief says.
+- **Open in the text:** V-O1 session 60 (Q-M7-1); CI session 100 (I1, proposed Q-M7-2).
+- **Spec inconsistency:** none found.
+- **Harness defect:** none found, and no harness file changed.
+
+## I1. CI session 100: Reject thing on an earlier reply's thing, when a later reply maps the type to a known thing
+
+**Reproduction.** `v-o10.mjs --seed rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6 --sessions 100` fails on
+`b7a1c04f` with the four clauses CI recorded: "an act changes decisions only for the keys it names", "the decisions
+shown are exactly those held", "acts as performed" and "every SDD saved records exactly the decisions held". The last
+three follow from the first, at one act. With `--dist` on `bc4dc306`, the same four fail (`s100-b7a1c04f.*`,
+`s100-bc4dc306.*`, recordings in `rec-*`). The reply hashes differ from CI's (`ad531a91` there, `af281725` here)
+because the prompt names a previous SDD whose save time differs; the case is the same.
+
+**What happens.** `judge-i/s100/replay-s100.mjs` is the Task H replayer with `--to` and `--dump` added. It replays the
+recording and prints every item before and after the act. Six steps are enough (`minimal-skip.txt`,
+`replay-minimal.txt`). The inputs are in `judge-i/s100/minimal/`, taken byte for byte from the recording.
+1. Open `previous.jsonld` as the previous SDD and `schema.json` as the schema. The previous SDD holds the type
+   `ot:Person 0`, its thing `ot:Person 0`, and two references, `at:Person 0/Notes` and `at:Person 0/Start`, each
+   from `Person 0` to `Person 0`, all accepted by Alice.
+2. **Reconsider** `ot:Person 0`. The page records one Reconsider whose keys are the type and both references.
+   **Build prompt**.
+3. Paste `reply-a.txt` (reply A): one new thing, `t1`, the referent of `ot:Person 0`. Validated.
+4. Type `Ж. Тестер 😀`. **Accept** Notes (on reply A).
+5. Paste `reply-b.txt` (reply B): no new thing; `ot:Person 0`'s referent is the known thing `ot:Person 0`. Validated.
+
+Before the act, the page shows two sections. Reply A's (`af281725`) holds `t1`'s block, with no item in it, and
+Notes under its references, `Accepted by Ж. Тестер 😀`. Reply B's (`83dd4520`) holds the known block `ot:Person 0`
+with the type in it, and Start; both read the Reconsidering text.
+
+6. **Reject thing** on reply A's `t1`.
+
+The page then shows `ot:Person 0` as `Rejected by Ж. Тестер 😀` and Notes as `Carried. The acceptance by Alice from
+the previous SDD is what will be saved.` Start is unchanged. Reply A's section is gone. The export records a Clear
+decision on Notes, then a Reject of `ot:Person 0` on report `83dd4520` (B), both at the click. The harness expected no
+item to change (`items: []`, `carried: []`, `scopeC: []`). The same replay on `bc4dc306` prints the same, byte for
+byte (`replay-to-37-bc4dc306.txt`).
+
+**The text.** CV-O2's Reject thing scope reaches "(a) the type whose referent T is, if any"; and "when T is a type's
+referent", (c) every reference with that type at an end, reconsidered and not rejected, where "one with a decision
+in this session has it cleared". The earlier paragraph says it "also rejects each carried item the previous SDD holds
+about the thing (the thing a reply's type takes again, or a known thing)". The text does not say whether reply A's
+`t1` is still `ot:Person 0`'s referent once reply B covers the type and names another thing.
+- **Reading A (the harness's).** An item is shown "exactly once, with one reply". An undecided type is shown with
+  "the latest validated reply that covers it, the reply an act on it takes", here B. In B the type's referent is the
+  known thing, and "any other CheckReport is a different reply and inherits nothing from an earlier one". So A's `t1`
+  is no type's referent, and nothing is in scope: (a) and (c) do not apply, and Notes, a reference, is not in (b).
+- **Reading B (the page's).** A is still a validated reply; in A the type's referent is `t1`, "the thing a reply's
+  type takes again". So (a) reaches the type: carried, reconsidered and covered by a validated reply, it is rejected.
+  (c) reaches Notes and Start. Notes, accepted in this session, has its decision cleared, which gives the Carried
+  text, as W-PRO8-Δ12 shows for `at:Person/Manager`. Start, reconsidered and undecided, is left as it is.
+
+Under reading B, each of the page's three results is what CV-O2 says. Under reading A, both of the page's changes are
+wrong and the harness is right. The judge leans to A: the type is shown inside the known thing's block in B's
+section, its Reject is recorded on B, and A's `t1` block held no item. But the scope paragraph names no reply, so
+this is a question for the registrar, not a defect. **Proposed Q-M7-2:** when a later validated reply covers a type
+and names another referent, does Reject thing on an earlier reply's thing, which was that type's referent there,
+still reach the type and its references? A ruling for A makes session 100 a page defect, to be written up as J-M7-3
+from `judge-i/s100/minimal/`. A ruling for B makes it a harness defect in `v-o10.mjs`'s scope model.
+
+## I2. The J-M7-2 fix, and one observation
+
+- J-M7-2's steps, replayed from the Task H recording with the Task H skip list, now split. The dialog lists
+  `at:Größe 0/Start` and `at:Größe 0/Cost~0Center`; Cost Center is checked; **Split** is enabled. After **Split**
+  the message is empty, `ot:Größe 0` in section `baaa9b78` holds Start, and `Split from ot:Größe 0` in that section
+  holds Cost Center. The full session 120 replay gives the same. The session 90 replay stops at its merge events,
+  which the replayer does not support; session 90 passes by seed in V-O.
+- **Observation, not judged.** After the split, section `8575aebd` shows an empty `Split from ot:Größe 0` block as
+  well. That section is reply 1's, which also shows the known block `ot:Größe 0` with one other attribute. CV-O2 says
+  the moved attributes are shown under a new block `Split from {id}`. It does not say in which sections the split of
+  a known thing shown in several sections appears, nor whether an empty one is shown. No clause fails on it. It is
+  the same ground as Q-M7-1: where a known thing's act is anchored across sections.
+
+## Notes
+
+- **A slip of the judge's.** A `grep` for `Q-M7-1` over `m7/` printed three lines of `m7/builder-fix.md` (its lines
+  243, 319 and 335, which say that Q-M7-1's section-display point and J-M7-1 are unchanged). The file was not opened,
+  and those lines play no part in any classification here.
+- V-O was run at n=300 with the seed `m4-v1.0-vo`, as asked. The CI seed `rc-vo-5274a24…` was run for session 100
+  only.
