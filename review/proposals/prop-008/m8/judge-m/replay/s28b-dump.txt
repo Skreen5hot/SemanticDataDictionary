@@ -1,0 +1,1092 @@
+event 4: paste (6040 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 6: paste (6014 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 17: Split dialog lists ["at:Rack 🖥 0/Cost~0Center","at:Rack 🖥 0/Owner","at:Rack 🖥 0/Active","at:Rack 🖥 0/a~1b~0c"]; checking ["at:Rack 🖥 0/Cost~0Center"]
+event 18: Split enabled: true
+event 18: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"d20b5345","items":["at:Rack 🖥 0/Cost~0Center"]}]}
+event 31: Split dialog lists ["at:Data \"Center\" 1/Version","at:Data \"Center\" 1/Code","at:Data \"Center\" 1/Name","at:Data \"Center\" 1/Email 2","at:Data \"Center\" 1/Cost~0Center 2","at:Data \"Center\" 1/URL","at:Data \"Center\" 1/Label 🏷","at:Data \"Center\" 1/Version 2","at:Data \"Center\" 1/Owner 2"]; checking ["at:Data \"Center\" 1/Version 2","at:Data \"Center\" 1/Version","at:Data \"Center\" 1/Cost~0Center 2","at:Data \"Center\" 1/Label 🏷","at:Data \"Center\" 1/Email 2","at:Data \"Center\" 1/Owner 2","at:Data \"Center\" 1/URL","at:Data \"Center\" 1/Name"]
+event 32: Split enabled: true
+event 32: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"d20b5345","items":["at:Rack 🖥 0/Cost~0Center"]},{"thing":null,"known":false,"splitFrom":"t2","section":"d20b5345","items":["at:Data \"Center\" 1/Version","at:Data \"Center\" 1/Name","at:Data \"Center\" 1/Email 2","at:Data \"Center\" 1/Cost~0Center 2","at:Data \"Center\" 1/URL","at:Data \"Center\" 1/Label 🏷","at:Data \"Center\" 1/Version 2","at:Data \"Center\" 1/Owner 2"]}]}
+event 39: paste (6014 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 90: paste (5906 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 102: Split dialog lists ["at:Rack 🖥 0/Cost~0Center","at:Rack 🖥 0/Owner","at:Rack 🖥 0/Active","at:Rack 🖥 0/a~1b~0c"]; checking ["at:Rack 🖥 0/Owner","at:Rack 🖥 0/a~1b~0c"]
+event 103: Split enabled: true
+event 103: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"320ee0d0","items":["at:Rack 🖥 0/Owner","at:Rack 🖥 0/a~1b~0c"]},{"thing":"ot:Data \"Center\" 1","known":true,"splitFrom":null,"section":"320ee0d0","items":["ot:Data \"Center\" 1","at:Data \"Center\" 1/Version","at:Data \"Center\" 1/Code","at:Data \"Center\" 1/Name","at:Data \"Center\" 1/Email 2","at:Data \"Center\" 1/Cost~0Center 2","at:Data \"Center\" 1/URL","at:Data \"Center\" 1/Label 🏷","at:Data \"Center\" 1/Version 2","at:Data \"Center\" 1/Owner 2"]}]}
+event 105: paste (5872 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 109: Merge dialog, choosing "ot:Data \"Center\" 1" (recorded "ot:Data \"Center\" 1")
+event 112: paste (6984 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 113: Go to the merge on block #5 {"thing":"ot:Data \"Center\" 1","known":true,"section":"7cbaa682","own":"ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t2 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge","link":true}
+event 113: focus: {"text":"t2 and ot:Data \"Center\" 1 will be saved as ot:Data \"Center\" 1. Clear decision","section":"320ee0d0","block":"ot:Data \"Center\" 1"}; merge notes: [{"text":"t2 and ot:Data \"Center\" 1 will be saved as ot:Data \"Center\" 1. Clear decision","section":"320ee0d0","block":"ot:Data \"Center\" 1"}]
+event 115: paste (5900 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 117: paste (5906 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 123: Merge dialog, choosing "ot:Data \"Center\" 1" (recorded "ot:Data \"Center\" 1")
+before event 124 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "320ee0d0",
+  "c89e0a1e"
+ ],
+ "items": [
+  {
+   "key": "ot:Rack 🖥 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Active",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Code",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Scan Event 2/Status",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Serial Number",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Owner",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Scan Event 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "ot:Data \"Center\" 1",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Code",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Name",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/URL",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Code 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Purchase Date",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=t1 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-split-from=t1 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "t1",
+   "section": "320ee0d0",
+   "own": "Split from t1 cco:ont00001110 (Evening) Clear decision Reject thing"
+  },
+  {
+   "thing": "t2",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=t2 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t2 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) Reject thingMerge with…Split…"
+  }
+ ]
+}
+after event 124: {
+ "message": "",
+ "sections": [
+  "320ee0d0",
+  "c89e0a1e"
+ ],
+ "items": [
+  {
+   "key": "ot:Rack 🖥 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Active",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Code",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Scan Event 2/Status",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Serial Number",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Owner",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Scan Event 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "ot:Data \"Center\" 1",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Code",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Name",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/URL",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Code 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Purchase Date",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c89e0a1e",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "320ee0d0",
+   "block": "ot:Data \"Center\" 1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-split-from=ot:Data \"Center\" 1 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Data \"Center\" 1",
+   "section": "320ee0d0",
+   "own": "Split from ot:Data \"Center\" 1 cco:ont00001273 (Sensor Modality Function) Clear decision Reject thing"
+  },
+  {
+   "thing": "t2",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=t2 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t2 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge"
+  }
+ ]
+}
+event 127: Go to the merge on block #5 {"thing":"ot:Data \"Center\" 1","known":true,"section":"c89e0a1e","own":"ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge","link":true}
+event 127: focus: {"text":"t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"320ee0d0","block":"ot:Data \"Center\" 1"}; merge notes: [{"text":"t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"320ee0d0","block":"ot:Data \"Center\" 1"}]
+event 131: paste (4412 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+before event 133 (block Clear decision split:320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f|ot:Data "Center" 1|): {
+ "message": "",
+ "sections": [
+  "320ee0d0",
+  "c89e0a1e",
+  "e73da842"
+ ],
+ "items": [
+  {
+   "key": "at:Scan Event 2/Code",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Scan Event 2/Status",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Serial Number",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Rack 🖥 0",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Cost~0Center",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Owner",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Active",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Scan Event 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "ot:Data \"Center\" 1",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Code",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Name",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email 2",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/URL",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Label 🏷",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version 2",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Code 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Purchase Date",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "320ee0d0",
+   "block": "ot:Data \"Center\" 1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-split-from=ot:Data \"Center\" 1 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Data \"Center\" 1",
+   "section": "320ee0d0",
+   "own": "Split from ot:Data \"Center\" 1 cco:ont00001273 (Sensor Modality Function) Clear decision Reject thing"
+  },
+  {
+   "thing": "t2",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=t2 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t2 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "e73da842",
+   "attrs": "data-testid=thing data-thing=t1 data-report=e73da842f95741bf2b019c248cd1e6b6d3590a74cb065c64839dc43fa9771bfa data-token=r5:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "e73da842",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "e73da842",
+   "attrs": "data-testid=thing data-thing=t2 data-report=e73da842f95741bf2b019c248cd1e6b6d3590a74cb065c64839dc43fa9771bfa data-token=r5:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "e73da842",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "e73da842",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=e73da842f95741bf2b019c248cd1e6b6d3590a74cb065c64839dc43fa9771bfa data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "e73da842",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge"
+  }
+ ]
+}
+after event 133: {
+ "message": "",
+ "sections": [
+  "320ee0d0",
+  "c89e0a1e",
+  "e73da842"
+ ],
+ "items": [
+  {
+   "key": "at:Scan Event 2/Code",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Scan Event 2/Status",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Serial Number",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "320ee0d0",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Owner 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c89e0a1e",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Rack 🖥 0",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Cost~0Center",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Owner",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Active",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Scan Event 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "ot:Data \"Center\" 1",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Code",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Name",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Email 2",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Cost~0Center 2",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/URL",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Label 🏷",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Version 2",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "e73da842",
+   "block": "known:ot:Data \"Center\" 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Code 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 1/Purchase Date",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Scan Event 2/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 🖥 0/a~1b~0c 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "e73da842",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "320ee0d0",
+   "block": "ot:Data \"Center\" 1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "320ee0d0",
+   "attrs": "data-testid=thing data-thing=t2 data-report=320ee0d056b38cc7dbc105b27f9a35edebe7ff53fb1d887aa90bbafad8a75f0f data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "320ee0d0",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=t2 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "c89e0a1e",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=c89e0a1e94d5506ecfdb597ec30642174d799d8f5592859fa1df798b9277d121 data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "c89e0a1e",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "e73da842",
+   "attrs": "data-testid=thing data-thing=t1 data-report=e73da842f95741bf2b019c248cd1e6b6d3590a74cb065c64839dc43fa9771bfa data-token=r5:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "e73da842",
+   "own": "t1 cco:ont00001110 (Evening) From the LLM's replythe site it is kept atot:Rack 🖥 0 at:Rack 🖥 0/Cost~0Center at:Rack 🖥 0/a~1b~0cThe records of ot:Rack 🖥 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "e73da842",
+   "attrs": "data-testid=thing data-thing=t2 data-report=e73da842f95741bf2b019c248cd1e6b6d3590a74cb065c64839dc43fa9771bfa data-token=r5:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "e73da842",
+   "own": "t2 cco:ont00001209 (UPC-E Barcode) From the LLM's replya supplierot:Scan Event 2 at:Scan Event 2/Code 2 at:Scan Event 2/CodeThe records of ot:Scan Event 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Data \"Center\" 1",
+   "report": "e73da842",
+   "attrs": "data-testid=thing data-thing=ot:Data \"Center\" 1 data-report=e73da842f95741bf2b019c248cd1e6b6d3590a74cb065c64839dc43fa9771bfa data-known= data-token=k:ot:Data \"Center\" 1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "e73da842",
+   "own": "ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge"
+  }
+ ]
+}
+event 134: Go to the merge on block #7 {"thing":"ot:Data \"Center\" 1","known":true,"section":"e73da842","own":"ot:Data \"Center\" 1 Known from the previous SDD cco:ont00001273 (Sensor Modality Function) t1 of Reply 320ee0d0 is merged into ot:Data \"Center\" 1; the merge is on its block in Reply 320ee0d0. Go to the merge","link":true}
+event 134: focus: {"text":"t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"320ee0d0","block":"ot:Data \"Center\" 1"}; merge notes: [{"text":"t1 and ot:Data \"Center\" 1 are to be merged; the key they will be saved as is not yet determined. Clear decision","section":"320ee0d0","block":"ot:Data \"Center\" 1"}]

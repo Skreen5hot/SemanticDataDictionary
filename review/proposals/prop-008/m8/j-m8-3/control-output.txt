@@ -1,0 +1,3 @@
+event 76: paste (4025 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 86: paste (4627 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 94: saved review\proposals\prop-008\m8\j-m8-3\control\save-event-94.jsonld

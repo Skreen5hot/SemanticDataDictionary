@@ -1,0 +1,369 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Vendor 1",
+    "at:Vendor 1/URL",
+    "at:Vendor 1/Capacity GB",
+    "at:Vendor 1/Status",
+    "ct:ot:Vendor 1",
+    "ot:Ticket 2",
+    "at:Ticket 2/a~1b~0c"
+   ],
+   "reports": [
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+    "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:30:48Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:Server 3",
+    "at:Server 3/Label 🏷 3",
+    "at:Server 3/Label 🏷 2",
+    "at:Server 3/a~1b~0c 2",
+    "at:Server 3/Email",
+    "at:Server 3/Größe",
+    "at:Server 3/Label 🏷",
+    "at:Server 3/Größe 2",
+    "ct:ot:Server 3"
+   ],
+   "reports": [
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+    "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:30:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 2/a~1b~0c",
+   "decision": "reject",
+   "report": "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:30:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Ticket 2",
+   "decision": "reject",
+   "report": "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-15T16:30:56Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Server 3/a~1b~0c 2",
+   "decision": "accept",
+   "clears": 1,
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T16:30:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Vendor 1/URL",
+   "decision": "accept",
+   "report": "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T16:30:58Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 3/Label 🏷 3",
+   "decision": "accept",
+   "report": "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T16:31:03Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Software 0/Größe",
+   "relation": "cco:ont00001881",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T16:31:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 3/Email",
+   "decision": "accept",
+   "report": "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T16:31:05Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "acceptAll",
+   "step": 5,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:30:48.015Z",
+   "t1": "2026-12-15T16:30:48.124Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 10,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:30:53.100Z",
+   "t1": "2026-12-15T16:30:53.274Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 13,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-15T16:30:55.964Z",
+   "t1": "2026-12-15T16:30:56.061Z",
+   "extra": {
+    "ref": "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92|t2",
+    "items": [
+     "at:Ticket 2/a~1b~0c",
+     "ot:Ticket 2"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 16,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T16:30:56.765Z",
+   "t1": "2026-12-15T16:30:56.836Z",
+   "extra": {
+    "key": "at:Server 3/a~1b~0c 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 3/a~1b~0c 2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 19,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T16:30:58.138Z",
+   "t1": "2026-12-15T16:30:58.237Z",
+   "extra": {
+    "key": "at:Vendor 1/URL",
+    "rp": "22a1a963470d243020c641076f27f9b76d143803c09e733d60106eaf3ce12b92"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Vendor 1/URL",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 26,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T16:31:03.488Z",
+   "t1": "2026-12-15T16:31:03.603Z",
+   "extra": {
+    "key": "at:Server 3/Label 🏷 3",
+    "rp": "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 3/Label 🏷 3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 29,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T16:31:04.369Z",
+   "t1": "2026-12-15T16:31:04.432Z",
+   "extra": {
+    "key": "at:Software 0/IP Address",
+    "v": ""
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Software 0/IP Address",
+     "nth": 0,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 30,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T16:31:04.727Z",
+   "t1": "2026-12-15T16:31:04.819Z",
+   "extra": {
+    "key": "at:Software 0/Größe",
+    "v": "cco:ont00001881"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001881",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Software 0/Größe",
+     "nth": 0,
+     "v": "cco:ont00001881"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 31,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T16:31:05.098Z",
+   "t1": "2026-12-15T16:31:05.214Z",
+   "extra": {
+    "key": "at:Server 3/Email",
+    "rp": "89c6b345802c6c3a57c4c46898de7bf9e85e43bfde1f73edf586a43a4c6d8ae6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 3/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  }
+ ]
+}

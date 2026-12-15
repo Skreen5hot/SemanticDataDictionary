@@ -1,0 +1,1579 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1location-0-0",
+   "keys": [
+    "ot:object-type~1location-0-0",
+    "at:object-type-attribute~1location-0~1email-2-18",
+    "at:object-type-attribute~1vendor-1~1serial-number-2-19",
+    "ct:ot:object-type~1vendor-1-1"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-0~1serial-number-1",
+   "keys": [
+    "at:object-type-attribute~1location-0~1serial-number-1"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-0~1notes-2",
+   "keys": [
+    "at:object-type-attribute~1location-0~1notes-2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:14Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-0~1ports-protocols-3",
+   "keys": [
+    "at:object-type-attribute~1location-0~1ports-protocols-3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:14Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1ip-address-6",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1ip-address-6"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:14Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1ports-protocols-7"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1ports-protocols-2-8"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1email-10",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1email-10"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1cost-center-11",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1cost-center-11"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1name-12",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1name-12"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1email-3-16"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:16Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1notes-17",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1notes-17"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:16Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1vendor-1-1",
+   "keys": [
+    "ot:object-type~1vendor-1-1"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:16Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1ports-protocols-3-9"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:16Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1email-2-13",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1email-2-13"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:16Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+   "keys": [
+    "at:object-type-attribute~1vendor-1~1serial-number-14"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1location-0~1email-2-18",
+   "decision": "accept",
+   "report": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1vendor-1-1",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:23Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1name-12",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:23Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ip-address-6",
+   "decision": "accept",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:25Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1location-0~1email-4"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:26Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:object-type~1vendor-1-1"
+    },
+    {
+     "key": "ot:object-type~1location-0-0"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1location-0~1email-2-18",
+   "decision": "accept",
+   "clears": 16,
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1location-0~1gro-e-5",
+   "decision": "reject",
+   "report": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1location-0~1notes-2",
+   "decision": "reject",
+   "report": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1location-0~1ports-protocols-3",
+   "decision": "reject",
+   "report": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1active-15",
+   "decision": "reject",
+   "report": "e87288a8fa59148f4d6543664b624d51f0a1748b692564cac38110455ddc453e",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1cost-center-11",
+   "decision": "reject",
+   "report": "e87288a8fa59148f4d6543664b624d51f0a1748b692564cac38110455ddc453e",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1email-2-13",
+   "decision": "reject",
+   "report": "e87288a8fa59148f4d6543664b624d51f0a1748b692564cac38110455ddc453e",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1name-12",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1location-0-0",
+   "decision": "reject",
+   "report": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1vendor-1-1",
+   "decision": "reject",
+   "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1active-15",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1cost-center-11",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1email-2-13",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1name-12",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1vendor-1-1",
+   "decision": "reject",
+   "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:31Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1vendor-1~1cost-center-11"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:33Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:object-type~1location-0-0",
+   "decision": "reject",
+   "clears": 40,
+   "by": "Bob",
+   "at": "2026-12-15T16:30:35Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:object-type~1location-0-0"
+    },
+    {
+     "report": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411",
+     "id": "t1"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:36Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:13.440Z",
+   "t1": "2026-12-15T16:30:13.531Z",
+   "extra": {
+    "key": "ot:object-type~1location-0-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1location-0-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:13.608Z",
+   "t1": "2026-12-15T16:30:13.687Z",
+   "extra": {
+    "key": "at:object-type-attribute~1location-0~1serial-number-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1location-0~1serial-number-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:13.741Z",
+   "t1": "2026-12-15T16:30:14.089Z",
+   "extra": {
+    "key": "at:object-type-attribute~1location-0~1notes-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1location-0~1notes-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:14.154Z",
+   "t1": "2026-12-15T16:30:14.454Z",
+   "extra": {
+    "key": "at:object-type-attribute~1location-0~1ports-protocols-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1location-0~1ports-protocols-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:14.514Z",
+   "t1": "2026-12-15T16:30:14.617Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ip-address-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ip-address-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:15.022Z",
+   "t1": "2026-12-15T16:30:15.176Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:15.262Z",
+   "t1": "2026-12-15T16:30:15.338Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:15.411Z",
+   "t1": "2026-12-15T16:30:15.499Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1email-10"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1email-10",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:15.588Z",
+   "t1": "2026-12-15T16:30:15.671Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1cost-center-11"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1cost-center-11",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:15.741Z",
+   "t1": "2026-12-15T16:30:15.824Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1name-12"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1name-12",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:15.896Z",
+   "t1": "2026-12-15T16:30:16.287Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1email-3-16"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:16.346Z",
+   "t1": "2026-12-15T16:30:16.404Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1notes-17"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1notes-17",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:16.463Z",
+   "t1": "2026-12-15T16:30:16.776Z",
+   "extra": {
+    "key": "ot:object-type~1vendor-1-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1vendor-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:16.842Z",
+   "t1": "2026-12-15T16:30:16.921Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:16.972Z",
+   "t1": "2026-12-15T16:30:17.260Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1email-2-13"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1email-2-13",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:17.313Z",
+   "t1": "2026-12-15T16:30:17.388Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1serial-number-14"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:21.655Z",
+   "t1": "2026-12-15T16:30:21.771Z",
+   "extra": {
+    "key": "at:object-type-attribute~1location-0~1email-2-18",
+    "rp": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1location-0~1email-2-18",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:21.911Z",
+   "t1": "2026-12-15T16:30:22.269Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:22.403Z",
+   "t1": "2026-12-15T16:30:22.571Z",
+   "extra": {
+    "key": "ot:object-type~1vendor-1-1",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1vendor-1-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:22.689Z",
+   "t1": "2026-12-15T16:30:23.196Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:23.318Z",
+   "t1": "2026-12-15T16:30:23.571Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:23.702Z",
+   "t1": "2026-12-15T16:30:23.828Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1name-12",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1name-12",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:24.180Z",
+   "t1": "2026-12-15T16:30:24.289Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1serial-number-14",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:24.404Z",
+   "t1": "2026-12-15T16:30:25.088Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1email-3-16",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:25.281Z",
+   "t1": "2026-12-15T16:30:25.638Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-1~1ip-address-6",
+    "rp": "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-1~1ip-address-6",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 0",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:25.880Z",
+   "t1": "2026-12-15T16:30:26.345Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1",
+     "known:ot:object-type~1location-0-0",
+     "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411|t1",
+     "known:ot:object-type~1vendor-1-1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1location-0~1email-4"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 3",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:28.772Z",
+   "t1": "2026-12-15T16:30:29.163Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1",
+     "split:1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1|",
+     "known:ot:object-type~1location-0-0",
+     "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411|t1",
+     "known:ot:object-type~1vendor-1-1",
+     "e87288a8fa59148f4d6543664b624d51f0a1748b692564cac38110455ddc453e|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1vendor-1-1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:object-type~1location-0-0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 4",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:29.416Z",
+   "t1": "2026-12-15T16:30:29.520Z",
+   "extra": {
+    "ref": "known:ot:object-type~1location-0-0",
+    "items": [
+     "at:object-type-attribute~1location-0~1notes-2",
+     "at:object-type-attribute~1location-0~1ports-protocols-3",
+     "at:object-type-attribute~1location-0~1gro-e-5",
+     "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+     "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+     "at:object-type-attribute~1vendor-1~1name-12",
+     "at:object-type-attribute~1vendor-1~1email-2-13",
+     "at:object-type-attribute~1vendor-1~1serial-number-14",
+     "at:object-type-attribute~1vendor-1~1active-15",
+     "at:object-type-attribute~1vendor-1~1email-3-16",
+     "ot:object-type~1location-0-0",
+     "at:object-type-attribute~1vendor-1~1ports-protocols-2-8",
+     "at:object-type-attribute~1vendor-1~1cost-center-11",
+     "ot:object-type~1vendor-1-1"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1location-0~1email-2-18",
+     "at:object-type-attribute~1vendor-1~1serial-number-2-19",
+     "ct:ot:object-type~1vendor-1-1"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1location-0-0",
+     "name": "Reject thing",
+     "nth": 1
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 6",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:31.738Z",
+   "t1": "2026-12-15T16:30:31.836Z",
+   "extra": {
+    "ref": "known:ot:object-type~1location-0-0",
+    "items": [
+     "at:object-type-attribute~1location-0~1notes-2",
+     "at:object-type-attribute~1location-0~1ports-protocols-3",
+     "at:object-type-attribute~1location-0~1gro-e-5",
+     "at:object-type-attribute~1vendor-1~1ports-protocols-7",
+     "at:object-type-attribute~1vendor-1~1ports-protocols-3-9",
+     "at:object-type-attribute~1vendor-1~1name-12",
+     "at:object-type-attribute~1vendor-1~1email-2-13",
+     "at:object-type-attribute~1vendor-1~1serial-number-14",
+     "at:object-type-attribute~1vendor-1~1active-15",
+     "at:object-type-attribute~1vendor-1~1email-3-16",
+     "ot:object-type~1location-0-0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1location-0~1email-2-18",
+     "at:object-type-attribute~1vendor-1~1serial-number-2-19",
+     "ct:ot:object-type~1vendor-1-1"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1location-0-0",
+     "name": "Reject thing",
+     "nth": 1
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 7",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:32.767Z",
+   "t1": "2026-12-15T16:30:33.454Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1",
+     "split:1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1|",
+     "known:ot:object-type~1location-0-0",
+     "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411|t1",
+     "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf|t1",
+     "known:ot:object-type~1vendor-1-1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1vendor-1~1cost-center-11"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 9",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:35.353Z",
+   "t1": "2026-12-15T16:30:35.897Z",
+   "extra": {
+    "key": "ot:object-type~1location-0-0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Alice from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1location-0-0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 10",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:36.393Z",
+   "t1": "2026-12-15T16:30:37.119Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1",
+     "split:1c4d6f35a48cb2432a6eebd4e56e7aa18e70d93a81139e5cd2b8b261fa4afff9|t1|",
+     "known:ot:object-type~1location-0-0",
+     "02c81c19813cb18b94b9738dcb54b265cd36043fb327ee914d77cb78cc4f9411|t1",
+     "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf|t1",
+     "split:58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf|t1|",
+     "known:ot:object-type~1vendor-1-1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1location-0-0",
+     "name": "Merge with…",
+     "nth": 1
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 11",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:37.533Z",
+   "t1": "2026-12-15T16:30:37.639Z",
+   "extra": {
+    "ref": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf|t1",
+    "items": [
+     "at:object-type-attribute~1vendor-1~1ports-protocols-2-8"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "58eede731778902915804c4d6261bb0a3e54d7e0819444c0069a47784c56a7cf|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

@@ -90,6 +90,14 @@ const RECORDED = {
   '704f416': { seed: 'rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b', sessions: [90, 120] },
   '5274a24': { seed: 'rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6', sessions: [100] },
   '620b72b': { seed: 'rc-vo-620b72b1f35b99cd169cb41f753006936689e5ed', sessions: [53, 61, 80, 172, 183, 206, 266] },
+  // Task M: CI 135afc1's three V-O1 failures (m8/judge.md M2)
+  '135afc1': { seed: 'rc-vo-135afc11cbd14bdd8c750e52570eebd3bc4c957b', sessions: [58, 148, 198] },
+  // Task M: the judge's fresh local seeds at n = 300 (m8/judge.md M4, M7): m8-m-a's five sessions (237 is the page
+  // defect J-M8-2, and fails until the page is fixed)
+  'm8-m-a': { seed: 'm8-m-a', sessions: [41, 162, 197, 237, 246] },
+  // m8-m-b: session 28, and session 243, the page defect J-M8-3, found by the rerun on the final harness; it fails in
+  // most runs, not all (its second phase's previous SDD carries the first phase's times)
+  'm8-m-b': { seed: 'm8-m-b', sessions: [28, 243] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -726,7 +734,11 @@ async function runSession(i, browser, opts = {}) {
           // other split's: neither is this split's block in s2
           const otherHere = M.made.some((z) => z !== e && z.kind === 'split' && z.known && z.from === e.from && z.sec === s2.h);
           const otherSecs = new Set(M.made.filter((z) => z !== e && z.kind === 'split' && z.known && z.from === e.from && z.sec !== e.sec).map((z) => z.sec.slice(0, 8)));
-          const mine = (z) => (z.splitElsewhere ? !(z.splitElsewhereNote.length === 1 && [...otherSecs].some((h) => z.splitElsewhereNote[0].includes(`in Reply ${h}.`))) : !otherHere);
+          // Task M (CI 135afc1, V-O session 148): another split of the same known thing made in the same section has a block of
+          // its own in s2, with the same label and note (CV-O2 (ii): per split); the two are told apart by the attributes moved
+          const sameSec = M.made.some((z) => z !== e && z.kind === 'split' && z.known && z.from === e.from && z.sec === e.sec);
+          const mine = (z) => (z.splitElsewhere ? !(z.splitElsewhereNote.length === 1 && [...otherSecs].some((h) => z.splitElsewhereNote[0].includes(`in Reply ${h}.`))) : !otherHere) && (!sameSec || z.items.some((k) => moved.has(k)));
+          if (sameSec) ex.splitTwoInOneSection = (ex.splitTwoInOneSection || 0) + 1;
           if (otherHere || otherSecs.size) ex.splitTwoSections = (ex.splitTwoSections || 0) + 1;
           const bs = obs.blocks.filter((z) => z.sec === s2.h && z.splitFrom === e.from && mine(z)); const here = obs.items.filter((it) => it.sec === s2.h && moved.has(it.key)).map((it) => it.key); const bad2 = [];
           if (!here.length) { if (bs.length) bad2.push(`${bs.length} block(s) Split from ${e.from} holding ${JSON.stringify(bs.map((z) => z.items))}, though the section shows none of the moved attributes`); }
@@ -775,8 +787,12 @@ async function runSession(i, browser, opts = {}) {
       // split (CV-O2: a merge or a split stands until its Clear decision), and its moved attributes are about its new thing,
       // not about a merged thing; the model follows the page's label (counted, splitRelabelled). Until Task L the harness
       // dropped the split, and then judged its moved attributes by the merge's chooser rule
-      if (!there && e.kind === 'split' && !e.known) { const z = o.blocks.find((y) => y.splitFrom && y.splitFrom !== e.from && !y.splitElsewhere && y.sec === e.sec && y.items.length && y.items.every((k) => e.moved.includes(k)) && !M.made.some((x) => x !== e && x.kind === 'split' && x.from === y.splitFrom && x.sec === e.sec));
-        if (z) { e.from = z.splitFrom; e.desc = madeDesc(e); there = true; ex.splitRelabelled = (ex.splitRelabelled || 0) + 1; } }
+      // Task M (m8-m-b V-O session 28): also when the block holds no item, its moved attributes being shown with a later
+      // reply that covers them (the section kept for the act): then it is the block labelled with the thing that a merge
+      // made in this section paired with the thing split, and no other split of the model has that label there
+      if (!there && e.kind === 'split' && !e.known) { const paired = (y) => o.mergeNotes.some((n) => n.sec === e.sec && (n.quoted || []).slice(0, 2).includes(e.from) && (n.quoted || []).slice(0, 2).includes(y.splitFrom));
+        const z = o.blocks.find((y) => y.splitFrom && y.splitFrom !== e.from && !y.splitElsewhere && y.sec === e.sec && (y.items.length ? y.items.every((k) => e.moved.includes(k)) : paired(y) && !M.made.some((x) => x !== e && x.kind === 'split' && x.sec === e.sec && x.from === y.splitFrom))); // Task M (CI 135afc1, V-O session 198): also when another split of the session already has that label (the moved attributes tell them apart)
+        if (z) { if (isTid(e.from) && !isTid(z.splitFrom)) (M.relabelledKnown ||= new Map()).set(`${e.sec}|${z.splitFrom}`, [...e.moved]); e.from = z.splitFrom; e.desc = madeDesc(e); there = true; ex.splitRelabelled = (ex.splitRelabelled || 0) + 1; } }
       if (!there) { M.made.splice(M.made.indexOf(e), 1); ex.madeGone = (ex.madeGone || 0) + 1; } }
   }
   // Task L: the thing a pointer names: `{id} of Reply {h} is merged into {survivor}; the merge is on its block in Reply {h}.`
@@ -836,8 +852,17 @@ async function runSession(i, browser, opts = {}) {
       const later = (h) => (g.replies.indexOf(h) > g.replies.indexOf(n.sec)); // UI-CONTRACT: the merged-into block is "inside a later reply"; the merged-from block "inside a reply other than the one where the merge was made"
       for (const b of obs.blocks.filter((z) => z.known && z.sec !== n.sec && ((z.id === pr.away && later(z.sec) && !survIn(pr, z.sec)) || z.id === pr.surv))) {
         const into = b.id === pr.away; const want = into ? `${pr.away} is merged into ${pr.surv} of Reply ${h} and will be saved with it.` : `${pr.away} of Reply ${h} is merged into ${pr.surv}; the merge is on its block in Reply ${h}.`;
-        const notes = into ? b.mergedIntoNote : b.mergedFromNote; const strip = (t) => t.replace(/\s*Go to the merge$/, '');
+        let notes = into ? b.mergedIntoNote : b.mergedFromNote; const strip = (t) => t.replace(/\s*Go to the merge$/, '');
         const bad = []; const nSurv = into ? 1 : obs.mergeNotes.filter((z) => { const p2 = pairOf(z); return p2 && !twoRefs(p2) && p2.surv === pr.surv && z.sec !== b.sec; }).length;
+        // Task M (m8-m-a V-O sessions 41, 162, 197): CV-O2's rules "are per merge", so a known survivor's block in another
+        // section says one pointer per merge into it made elsewhere, also for a merge this check does not judge: a pair of
+        // two referents (Q-M8-2: which block is the survivor's is open; sessions 41 and 162) or a chain's earlier merge,
+        // whose note pairOf cannot place (Q-M8-2 as extended, K-Q2; session 197). Until Task M such pointers counted
+        // against "one pointer per merge judged". A pointer is set aside (counted, pointerNotJudged) only when a merge note
+        // of the section its text names holds the pointer's thing and is not judged here; the pointer for this merge stays judged
+        const notJudged = (t) => { if (strip(t) === want) return false; const id = ptrId(t), hm = /of Reply ([0-9a-f]{8}) is merged into /.exec(t)?.[1]; if (!id || !hm) return false;
+          return obs.mergeNotes.some((z) => z.sec !== b.sec && (z.sec || '').startsWith(hm) && (z.quoted || []).slice(0, 2).includes(id) && (() => { const p2 = pairOf(z); return !p2 || twoRefs(p2) || p2.surv !== pr.surv; })()); };
+        if (!into) { const nj = notes.filter(notJudged); if (nj.length) { ex.pointerNotJudged = (ex.pointerNotJudged || 0) + nj.length; notes = notes.filter((t) => !notJudged(t)); } }
         if (!into && !isTid(pr.away)) { ex.q85Wording = (ex.q85Wording || 0) + 1; if (!notes.length) bad.push('no merged-from note'); } // Q-M8-5: the wording for a known thing merged away is open
         else if (notes.length !== nSurv || !notes.map(strip).includes(want)) bad.push(`note ${JSON.stringify(notes)}, want ${JSON.stringify(want)}${nSurv > 1 ? ` among ${nSurv} pointers (one per merge into ${pr.surv})` : ''}`);
         if (!b.goToMerge.includes('Go to the merge')) bad.push('no Go to the merge');
@@ -928,7 +953,7 @@ async function runSession(i, browser, opts = {}) {
     const nb = await page.locator('[data-testid="batch"]').count(); M.prompts = []; M.replies = new Map();
     for (let b = 0; b < nb; b++) {
       const text = await copyPrompt(b); const p = parsePromptV4(text); const P = f(`prompt-${allPrompts.length}.txt`); /* Task F: one file per prompt built; before, `prompt-${b}.txt` was written again at each build, so a replaced prompt's file held its replacement */ writeFileSync(P, text); corpus.addText(text); for (const l of [...p.dataLines, ...p.knownLines]) corpus.addJson(l);
-      M.prompts.push({ text, path: P, keys: p.data.map((d) => d.key), known: p.known, previous: p.previous });
+      M.prompts.push({ text, path: P, keys: p.data.map((d) => d.key), known: p.known, previous: p.previous, batch: p.batch });
       allPrompts.push({ sha: sha(Buffer.from(text, 'utf8')), bytes: Buffer.byteLength(text, 'utf8'), path: P, batch: b, nb });
     }
     { // reliance: the CLI's C-S3 PromptSet for the same inputs (its warnings, e.g. W-PROMPT-LINES, are shown by the page)
@@ -945,7 +970,7 @@ async function runSession(i, browser, opts = {}) {
     const pmt = M.prompts[b]; if (!pmt) return;
     const valid = kind === 'fixed' ? null : g4.reply(pmt.text); let text, expect = null, cls = kind;
     const earlier = pasteLog.filter((z) => z.sha && z.b === b);
-    const ckPrompt = pmt.path; // the prompt the CLI checks the reply against (reliance): the current prompt of its batch
+    let ckPrompt = pmt.path; // the prompt the CLI checks the reply against (reliance): the current prompt of its batch
     let replaced = false;
     // the same reply checked again (CV-O2): an earlier validated paste's exact text. Task F (Q-D2, option A; CV-O1 as revised
     // 2026-12-14: "A reply is checked against the current prompt of its batch: the last one built for that batch. A reply
@@ -964,6 +989,13 @@ async function runSession(i, browser, opts = {}) {
       text = toPaste(x); expect = 'rejected'; cls = `decides:${w}`;
     } else { const k = k2Paste(r, valid); text = k.text; expect = k.expect === 'either' ? null : k.expect; cls = `k2:${k.id}`; }
     ex.pastes[cls] = (ex.pastes[cls] || 0) + 1; corpus.addPaste(text);
+    // Task M (m8-m-a V-O session 246): CV-O1 (Q-D2, option A): "A paste is checked (SDD C-S4) against the **current prompt** of
+    // the reply's `batch` … A paste whose `batch` no current prompt has is rejected with C-S4's E-CHK-BATCH row against the
+    // current prompt of batch 1." Until Task M the CLI's reliance check took the prompt of the batch the session pasted for,
+    // so a reply made for a replaced prompt set (`2/3` after a rebuild into two batches) was checked against batch 2/2 while
+    // the page, as the text says, checks it against batch 1/2; the page's E-CHK-BATCH message then was not in the corpus
+    { const lab = /"batch"\s*:\s*"([^"]*)"/.exec(text)?.[1];
+      if (lab !== undefined && pmt.batch != null && lab !== pmt.batch) { const cur = M.prompts.find((z) => z.batch === lab); ckPrompt = (cur || M.prompts[0]).path; if (!cur) ex.batchNoCurrent = (ex.batchNoCurrent || 0) + 1; } }
     const PP = f('paste.txt'); writeFileSync(PP, text);
     const bEff = b;
     let repText = '', rep = null;
@@ -1275,8 +1307,12 @@ async function runSession(i, browser, opts = {}) {
     // Task F (CI's rc-vo session 280): a split of a known thing (`split:<report>|<key>|`, its `from` a key, not `tN`) is named
     // by that key (V-O1: "a thing by report and id, or by key"; R-S38: a confirmation of the thing split covers the thing the
     // split makes), not by the section's report
-    const knownSplit = (r) => r.startsWith('split:') && !/^t\d+$/.test(splitParts(r).from);
-    const sp = ref.startsWith('split:') && !knownSplit(ref) ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (knownSplit(r) ? [splitParts(r).from] : r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
+    // Task M (V-O m8-m-b session 28): a split of a reply's thing that a merge into a known thing relabels `Split from {key}`
+    // (Q-M8-11, either admitted) is still that split: its acts name the thing split (by report and id) and its moved
+    // attributes, not the key (SDD R-S39: a split is saved as made); judged by the split's moved attributes (the block may hold none)
+    const relabelled = (r) => r.startsWith('split:') && !!M.relabelledKnown?.has(`${splitParts(r).rep}|${splitParts(r).from}`);
+    const knownSplit = (r) => r.startsWith('split:') && !/^t\d+$/.test(splitParts(r).from) && !relabelled(r);
+    const sp = ref.startsWith('split:') && !knownSplit(ref) && !relabelled(ref) ? { viaMerge: refParts(ref)[1] } : {}; const mustOf = (r) => (relabelled(r) ? (M.relabelledKnown.get(`${splitParts(r).rep}|${splitParts(r).from}`) || []) : knownSplit(r) ? [splitParts(r).from] : r.startsWith('split:') ? [refParts(r)[0]] : refParts(r));
     if (k === 'confirm') return one(/^confirm$/, mustOf(ref), sp);
     // a confirmation is shown on the block of the thing that survives the merges (R-S38: an entry naming a thing merged into
     // the survivor covers it), so the Clear decision pressed on t1's block may clear the Confirm assessed act that named
@@ -1318,7 +1354,10 @@ async function runSession(i, browser, opts = {}) {
           const reach = new Set([...ch, ...Object.keys(p.after.items).filter((key) => p.after.items[key].dec === `Rejected by ${p.by}`)]);
           const chSet = new Set(ch); let lastRejKey = null;
           const got = [], taken = new Set(); // reconsiders, and a reject per item, each item once: an Accept made just after, in the same second, is not taken (sessions 91, 226, 291)
-          const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z) && (chSet.has(z) || lastRejKey === null || lastRejKey < z));
+          // Task M (CI 135afc1, V-O session 58): an act for an item this act left as it was is the group's only when it carries the
+          // act's name (CV-O2: each act carries the name in Your name at the act); an act by another name, in the same second,
+          // is a later action's. Until Task M a later Reject thing's acts, by another name, were taken by a Reject thing that changed nothing
+          const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z) && (chSet.has(z) || (a.by === p.by && (lastRejKey === null || lastRejKey < z))));
           while (i < acts.length && (isRecon(acts[i]) || isRej(acts[i])) && strsOf(acts[i]).some((z) => reach.has(z)) && inWindow(acts[i], p.t0, p.t1)) { if (!isRecon(acts[i])) strsOf(acts[i]).filter((z) => reach.has(z)).forEach((z) => { taken.add(z); lastRejKey = z; }); got.push(acts[i++]); }
           const decided = new Set(got.filter((a) => /^decide$/.test(kindOf(a)) && strsOf(a).includes('reject')).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
           const recon = new Set(got.filter((a) => /^reconsider$/i.test(kindOf(a))).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
@@ -1536,7 +1575,10 @@ async function runSession(i, browser, opts = {}) {
       const th = kind === 'split' ? tgt : tgt.closest('[data-testid="thing"]'); const r = tgt.getBoundingClientRect();
       return { ok: true, from: th?.getAttribute('data-split-from') ?? null, thing: th?.dataset.thing ?? null, known: !!th?.hasAttribute('data-known'), elsewhere: !!th?.hasAttribute('data-split-elsewhere'), sec: th?.closest('[data-testid="reply"]')?.dataset.report ?? null, inView: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; }, { kind });
     o = await observe(page);
-    const want = kind === 'split' ? fz.ok && fz.from === b.splitFrom && !fz.elsewhere && fz.sec !== b.sec && fz.inView : fz.ok && fz.known && fz.thing === b.id && fz.sec !== b.sec && fz.inView;
+    // Task M (CI 135afc1, V-O session 148): a split block of a known thing may say where the thing's confirmation is (R-S38:
+    // a confirmation naming the thing split covers the thing the split makes); its Go to the confirmation brings the known
+    // thing's confirmation (the block has no data-thing: it is named by its Split from key)
+    const want = kind === 'split' ? fz.ok && fz.from === b.splitFrom && !fz.elsewhere && fz.sec !== b.sec && fz.inView : fz.ok && fz.known && fz.thing === (b.id ?? b.splitFrom) && fz.sec !== b.sec && fz.inView;
     ok(P1, c1, RC.goToElse, want, `${what}: Go to the ${kind} on ${b.id ?? b.splitFrom} in reply ${b.sec?.slice(0, 8)}: ${fz.ok ? `the focus is in ${JSON.stringify(fz)}` : `the focus is on ${fz.at}`}`);
     sameState(before, stateOf(o), `${what}: Go to the ${kind}`);
   }
@@ -1831,7 +1873,7 @@ function write(final) {
     properties: [P1.json(), P2.json(), P3.json()],
     acts: sum((s) => s.ex?.acts), pastes: sum((s) => s.ex?.pastes), saves: sum((s) => s.ex?.saves), refusalCodes: sum((s) => s.ex?.refusalCodes), observations: sum((s) => Object.fromEntries(Object.entries(s.ex || {}).filter(([, v]) => typeof v === 'number'))), unknownTexts: sum((s) => s.ex?.unknown), unknownHtml: Object.assign({}, ...sessions.map((s) => s.ex?.unknownHtml || {})), quotedMissing: sum((s) => s.ex?.quotedMissing),
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
-    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1),
+    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain', 'splitTwoInOneSection', 'batchNoCurrent', 'pointerNotJudged'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1),
       // Task K: the open states, counted apart (Q-M8-6, Q-M8-8 by outcome; Q-M8-7 by what the block offers), with their sessions
       openScope: sum((s) => s.ex?.openScope), openScopeSessions: sessions.filter((s) => s.ex?.openScope).map((s) => Number(s.seed.split('/').pop())), q87: sum((s) => s.ex?.q87), q87Sessions: sessions.filter((s) => s.ex?.q87).map((s) => Number(s.seed.split('/').pop())), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
     regressions: Object.fromEntries(Object.entries(REGRESSIONS).map(([k, ids]) => { const ran = sessions.filter((s) => ids.includes(Number(s.seed.split('/').pop()))); return [k, { sessions: ids.length, ran: ran.length, failing: ran.filter((s) => !s.ok).map((s) => Number(s.seed.split('/').pop())).sort((a, b) => a - b) }]; })),
