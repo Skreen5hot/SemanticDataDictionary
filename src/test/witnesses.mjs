@@ -2426,6 +2426,42 @@ witness('W-CS6-Δ104 (J-M6-6 at the CLI: a known thing merged into reply A\'s re
     refusedKey(c, 'E-ACC-UNCONFIRMED', CCKEY, out));
 });
 
+// ---------- 2026-12-14, the registrar's review of c9204a6 (SDD W-CS6-Δ105, Δ106) ----------
+witness('W-CS6-Δ105 (two unresolved {key} references: the earlier key in key order, either order; (c)(d) one names a reopened known thing; control W-CS6-Δ103)', () => {
+  const run = (sk, inv, dec, pairs, more, key) => { const out = tmp('never.jsonld'); return refusedKey(accept(sk, inv, dec, pairs, ...more, '--out', out), 'E-ACC-THING-ACT', key, out); };
+  const NM = { key: 'th:at:Organization/Name' }, LO = { key: 'th:at:Organization/Location' }, CCK = { key: 'th:at:Organization/Cost Center' };
+  const kp = knownPair(MV2SK, MV2INV, ['at:Organization/Cost Center', 'ot:Organization'], 'minimal/prompt-org-cc-known.txt', 'minimal/proposal-org-cc-new.txt', 'minimal/check-report-org-cc-new.jsonld');
+  if (kp.why) return kp.why;
+  return all(run(MSK, MIN, D21({ merges: [[NM, LO]] }), [TH_PAIR], [], 'th:at:Organization/Location'),
+    run(MSK, MIN, D21({ merges: [[LO, NM]] }), [TH_PAIR], [], 'th:at:Organization/Location'),
+    run(MV2SK, MV2INV, DEC(CC, {}, { merges: [[NM, CCK]] }), [kp.pair], ['--previous', ST], 'th:at:Organization/Cost Center'),
+    run(MV2SK, MV2INV, DEC(CC, {}, { merges: [[CCK, NM]] }), [kp.pair], ['--previous', ST], 'th:at:Organization/Cost Center'));
+});
+witness('W-CS6-Δ106 (a known thing confirmed with no reply of its own, accepted on reply B) -> minimal/sdd-org-cc-ice-confirmed.jsonld; (b) without the confirmation: E-ACC-UNCONFIRMED', () => {
+  const ps = orgIcePairs();
+  if (ps.why) return ps.why;
+  const B = sha(ps.b[0]);
+  const CCKEY = 'th:at:Organization/Cost Center';
+  const entries = [ACC('ot:Organization', 'Aaron Damiano', T14(2), B), ACC('at:Organization/Cost Center', 'Aaron Damiano', T14(3), B)];
+  const a = accept(MV2SK, MV2INV, DEC(entries, {}, { confirmations: [C({ key: CCKEY }, 'Aaron Damiano', T14(0))] }), [ps.b], '--previous', ICE_PREV);
+  const out = tmp('never.jsonld');
+  const b = accept(MV2SK, MV2INV, DEC(entries), [ps.b], '--previous', ICE_PREV, '--out', out);
+  if (a.status !== 0) return `exit ${a.status} ${a.stderr}`;
+  const v = json(a.stdout), m = byKeyOf(v), prev = json(read(ICE_PREV));
+  const t1 = { key: 'ot:Organization', class: 'cco:ont00001180', label: 'an organizational unit of the company', evidence: ['ot:Organization'], rationale: 'Each record is about one organizational unit.',
+    splitFrom: null, provenance: provenanceOf(ps.b), acceptance: acc('Aaron Damiano', T14(2)), confirmation: null };
+  const known = { ...prev.things.find((t) => t.key === CCKEY), acceptance: acc('Aaron Damiano', T14(3)), confirmation: { by: 'Aaron Damiano', at: T14(0) } };
+  const cc = m.get('at:Organization/Cost Center'), org = m.get('ot:Organization');
+  return all(expect(eq(v.things, [t1, known]), `things ${JSON.stringify(v.things)}`),
+    expect(eq(org.provenance, provenanceOf(ps.b)) && org.referentClass === 'cco:ont00001180' && eq(org.acceptance, acc('Aaron Damiano', T14(2))), `ot:Organization ${JSON.stringify(org)}`),
+    expect(eq(m.get('at:Organization/Name'), prev.mappings.find((x) => x.key === 'at:Organization/Name')), 'Name is not carried byte-identical'),
+    expect(eq(cc.provenance, provenanceOf(ps.b)) && cc.about === CCKEY && cc.role === 'designates' && cc.iceClass === 'cco:ont00000077' && cc.relation === null &&
+      eq(cc.nullEquivalents, []) && eq(cc.acceptance, acc('Aaron Damiano', T14(3))), `Cost Center ${JSON.stringify(cc)}`),
+    expect(eq(v.open, []) && eq(v.retired, []) && eq(v.retiredThings, []), 'open, retired or retiredThings'),
+    sddExact(a, 'minimal/sdd-org-cc-ice-confirmed.jsonld'),
+    refusedKey(b, 'E-ACC-UNCONFIRMED', CCKEY, out));
+});
+
 // ---------- C-S7 ----------
 witness('W-CS7-Δ21 (a version-3 previous SDD: E-USAGE, R-S24\'s detail)', () => {
   const d = tmp('rr');
