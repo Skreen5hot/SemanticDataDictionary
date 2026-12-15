@@ -1524,7 +1524,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         sameAsCli(out, cli), expect(saved(out).mappings.find((m) => m.key === CC).relation === null, 'relation'));
     });
 
-    test('M6 / W-PRO1-Δ22 the same reply checked again keeps its acts: the merge once, no act for the second check; save -> minimal/sdd-merged-new.jsonld except at', () => {
+    // CV-O2 (2026-12-14, the registrar's review of c9204a6, Q-M7-3, option B): the merge note's text, by whether the
+    // saved survivor is determined: the key the save writes, or the neutral text, which names no key.
+    const PENDING = (a, b) => `${a} and ${b} are to be merged; the key they will be saved as is not yet determined.`;
+    const noteOf = (n) => (n.determined ? `${n.a} and ${n.b} will be saved as ${n.survivor}.` : PENDING(n.a, n.b));
+    /** Every merge note of the review: [section's 8 hex digits, the block's name, its text]. */
+    const notesOf = (s) => s.review().groups.flatMap((g) => g.blocks.flatMap((b) => b.mergeNotes.map((n) => [g.reportSha.slice(0, 8), b.name, noteOf(n)])));
+    test('M6 / W-PRO1-Δ22 the same reply checked again keeps its acts: the merge once, no act for the second check; save -> minimal/sdd-merged-new.jsonld except at; (restated 2026-12-14) the note reads the neutral text until the three Accepts, then ot:Organization', () => {
       const s = fresh();
       jo1(s);
       const c = s.checkPaste(PROP_A);
@@ -1532,10 +1538,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.mergeThings(M.replyToken(c.reportId, 't2'), M.replyToken(c.reportId, 't1'), T(1));
       const c2 = s.checkPaste(PROP_A);
       const rv = s.review();
+      const notes0 = notesOf(s).map((x) => x.slice(1));
       const acts = actsOf(s);
       accept3(s, 2);
+      const notes1 = notesOf(s).map((x) => x.slice(1));
       const out = s.buildSdd();
       return all(expect(c2.report.status === 'validated' && rv.groups.length === 1 && !rv.groups[0].keptForActs, `${rv.groups.length} ${rv.groups.map((g) => g.keptForActs)}`),
+        expect(eq(notes0, [['t1', PENDING('t2', 't1')]]) && eq(notes1, [['t1', 't2 and t1 will be saved as ot:Organization.']]), JSON.stringify([notes0, notes1])),
         expect(eq(acts.map((x) => x.act), ['merge']), JSON.stringify(acts)),
         expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-merged-new.jsonld')), why(out)));
     });
@@ -1549,7 +1558,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.mergeThings(t2, t1, T(1));
       const b = s.checkPaste(text(W('minimal/proposal-things-mappings-first.txt')));
       const rv = s.review();
+      const notes0 = notesOf(s).map((x) => x.slice(1));
       accept3(s, 2);
+      const notes1 = notesOf(s).map((x) => x.slice(1));
       const refused = s.buildSdd();
       s.clearMerge(t2, t1, T(6));
       const rv2 = s.review();
@@ -1559,6 +1570,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       return all(expect(b.report.status === 'validated' && rv.groups.length === 2 && rv.groups[0].keptForActs && !rv.groups[1].keptForActs &&
         rv.groups[0].blocks.every((x) => x.items.length === 0) && rv.groups[0].blocks.some((x) => x.mergeNotes.length === 1) && rv.groups[1].blocks.every((x) => x.mergeNotes.length === 0), JSON.stringify(rv.groups.map((g) => [g.keptForActs, g.blocks.map((x) => [x.name, x.items.length, x.mergeNotes.length])]))),
         expect(M.KEPT_FOR_ACTS_TEXT === "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.", 'the kept-for-acts text'),
+        // Restated 2026-12-14 (Q-M7-3, option B): no mapping held names A's t1 or t2, so the note names no key.
+        expect(eq(notes0, [['t1', PENDING('t2', 't1')]]) && eq(notes1, notes0), JSON.stringify([notes0, notes1])),
         expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-THING-ACT' && refused.rows[0].key === null && refused.place && refused.place.kind === 'merge', JSON.stringify(refused)),
         expect(rv2.groups.length === 1 && out.bytes && eq(v.things.map((x) => x.key), [ORG, CCT]) && v.open.length === 0 && v.mappings.find((m) => m.key === CC).relation === null && pb.split(H(s, b.reportId)).length === 4, why(out)));
     });
@@ -1626,7 +1639,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
       s.mergeThings(t2, t1, T(1));
       const acts = actsOf(s);
+      const notes0 = notesOf(s).map((x) => x.slice(1));
       const r = s.rejectThing(t1, T(2));
+      const notes1 = notesOf(s).map((x) => x.slice(1));
       const texts = [ORG, NAMEK, CC].map((k) => decisionText(itemIn(s, k)));
       const refused = s.buildSdd();
       s.clearMerge(t2, t1, T(3));
@@ -1635,6 +1650,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const out = s.buildSdd();
       const v = saved(out);
       return all(expect(eq(acts.map((x) => x.act), ['merge']), JSON.stringify(acts)),
+        // Restated 2026-12-14 (Q-M7-3, option B): no item accepted, so the note names no key, before and after.
+        expect(eq(notes0, [['t1', PENDING('t2', 't1')]]) && eq(notes1, notes0), JSON.stringify([notes0, notes1])),
         expect(r.ok && eq(texts, Array(3).fill('Rejected by Aaron Damiano')), JSON.stringify(texts)),
         expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-THING-ACT' && refused.rows[0].key === null && refused.place && refused.place.kind === 'merge', JSON.stringify(refused)),
         expect(t2Back && ccAfter === 'Rejected by Aaron Damiano' && out.bytes && eq(v.mappings, []) && eq(v.things, []) && eq([...v.open].sort(), [CC, NAMEK, ORG].sort()), `${t2Back} ${ccAfter} ${why(out)} ${JSON.stringify(v.open)}`));
@@ -1909,7 +1926,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.confirmThing(kt, T(1));
       s.mergeThings(at1, kt, T(2), A.reportId);
       const afterMerge = blocksOf(s).map((b) => [b.name, b.mergeNotes.length, Boolean(b.confirmation), b.items.map((it) => it.key)]);
+      const note0 = notesOf(s).map((x) => x.slice(1));
       s.decide(ORG, 'accept', T(3));
+      const note1 = notesOf(s).map((x) => x.slice(1));
       const B = s.checkPaste(issuedOrMade('minimal/proposal-org-new-cc-ice-b.txt', iceReply(skOf(prompt), 'an organizational unit of the company')));
       const rv = s.review();
       const [gA, gB] = rv.groups;
@@ -1918,6 +1937,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const shapeB = gB ? gB.blocks.map((b) => ({ name: b.name, known: b.known, report: b.reportSha === H(s, B.reportId), items: b.items.map((it) => [it.key, it.reportId, Boolean(it.decision)]),
         merged: b.mergedInto, notes: b.mergeNotes.length, conf: Boolean(b.confirmation), passive: b.passive, ice: b.ice })) : null;
       s.decide(CC, 'accept', T(4));
+      const note2 = notesOf(s).map((x) => x.slice(1));
       const ccAfter = itemIn(s, CC);
       const acts = actsOf(s).map((a) => [a.act, a.key ?? null, a.report ?? null, a.thing ?? a.things ?? null, a.by, a.at]);
       const out = s.buildSdd();
@@ -1929,6 +1949,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(A.report.status === 'validated' && B.report.status === 'validated', 'a reply is not validated'),
         expect(eq(blocksA, [['t1', false, false], [CCT, true, true]]), JSON.stringify(blocksA)),
         expect(eq(afterMerge, [['t1', 1, true, [ORG, CC]]]), JSON.stringify(afterMerge)),
+        // Restated 2026-12-14 (Q-M7-3, option B): the neutral text until Cost Center's Accept names the known thing again.
+        expect(eq(note0, [['t1', PENDING('t1', CCT)]]) && eq(note1, note0) && eq(note2, [['t1', `t1 and ${CCT} will be saved as ot:Organization.`]]), JSON.stringify([note0, note1, note2])),
         expect(rv.groups.length === 2 && gA.reportSha === RA && tA && tA.mergeNotes.length === 1 && tA.confirmation && decisionText(itemIn(s, ORG)) === `Accepted by ${NAME}`, 'A\'s section'),
         expect(eq(shapeB, [
           { name: 't1', known: false, report: true, items: [], merged: null, notes: 0, conf: false, passive: false, ice: false },
@@ -1946,7 +1968,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.setName(NAME);
       const nt1 = M.replyToken(N.reportId, 't1'), kt = M.knownToken(CCT);
       s.mergeThings(nt1, kt, T(1), N.reportId);
-      const inN = blocksOf(s).map((b) => [b.name, b.known, b.mergeNotes.map((m) => `${m.a} and ${m.b} will be saved as ${m.survivor}.`), b.items.map((it) => it.key)]);
+      const inN = blocksOf(s).map((b) => [b.name, b.known, b.mergeNotes.map(noteOf), b.items.map((it) => it.key)]);
       const K = s.checkPaste(PROP_K);
       const rv = s.review();
       const [gN, gK] = rv.groups;
@@ -1959,7 +1981,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const kb2 = rv2.groups.find((g) => g.reportSha === H(s, K.reportId)).blocks.find((b) => b.name === CCT);
       const acts = actsOf(s).map((a) => a.act);
       return all(expect(prompt && N.report.status === 'validated' && K.report.status === 'validated', 'a reply is not validated'),
-        expect(eq(inN, [[CCT, true, [`t1 and ${CCT} will be saved as ${CCT}.`], [CC]], [ORG, true, [], [ORG]]]), JSON.stringify(inN)),
+        // Restated 2026-12-14 (Q-M7-3, option B): no Accept is made, so the note names no key.
+        expect(eq(inN, [[CCT, true, [PENDING('t1', CCT)], [CC]], [ORG, true, [], [ORG]]]), JSON.stringify(inN)),
         expect(rv.groups.length === 2 && gN.keptForActs && nb && nb.mergeNotes.length === 1 && !nb.passive, 'N\'s section is not kept with the authoritative block'),
         expect(eq(kShape, { items: [CC], from: [{ id: 't1', thing: CCT, h: hN, tokens: [nt1, kt] }], notes: 0, conf: false, passive: true }), JSON.stringify(kShape)),
         expect(rv2.groups.length === 1 && kb2 && kb2.mergedFrom.length === 0 && !kb2.passive, 'after Clear decision'),
@@ -2150,12 +2173,309 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       return all(expect(r1.report.status === 'validated' && r2.report.status === 'validated', 'a reply is not validated'),
         expect(eq(before, [[h1, [['known', [IP26], [IP26], false]]], [h2, [['known', [G0START, G0CC], [G0START, G0CC], true]]]]), `before: ${JSON.stringify(before)}`),
         expect(r.ok === true, `the split: ${JSON.stringify(r)}`),
-        expect(eq(after, [[h1, [['known', [IP26], [IP26], false], ['split', [], [], false]]], [h2, [['known', [G0START], [G0START], false], ['split', [G0CC], [], false]]]]), `after: ${JSON.stringify(after)}`),
+        // Restated 2026-12-14 (Q-M7-1, widened): the split's block is in reply 2's section only; reply 1 shows no empty
+        // duplicate Split from block.
+        expect(eq(after, [[h1, [['known', [IP26], [IP26], false]]], [h2, [['known', [G0START], [G0START], false], ['split', [G0CC], [], false]]]]), `after: ${JSON.stringify(after)}`),
         expect(eq(acts, [{ act: 'split', ...split }]), JSON.stringify(acts)),
         sameAsCli(out, cli),
         expect(v.open.includes(G0CC) && !v.things.some((t) => t.splitFrom !== null), `the moved carried attribute: ${JSON.stringify(v.things.map((t) => [t.key, t.splitFrom]))}`),
         sameAsCli(out2, cli2),
         expect(cc2 && v2.things.some((t) => t.key === cc2.about && t.splitFrom === G0), `Cost~Center accepted: ${JSON.stringify(cc2 && cc2.about)}`));
+    });
+
+    // ---------- M8 (2026-12-14, the registrar's review of c9204a6: Q-M7-1 A widened, Q-M7-2 A, J-M7-3, Q-M7-3 B) ----------
+    /** Open `previous` and `schema`, type the name, Reconsider `keys` at T(0), Build prompt; the session and its prompt. */
+    const rerunNamed = (previous, schema, keys) => {
+      const s = fresh();
+      s.openPrevious(W(previous));
+      s.openSchema(F(schema));
+      s.setName(NAME);
+      keys.forEach((k) => s.reconsider(k, T(0)));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      return { s, prompt: prompts[0] };
+    };
+    const keyed = (b) => b.items.map((it) => it.key);
+    const ORG_T = M.knownToken(ORG), CC_T = M.knownToken(CCT);
+    /** The decision text of every item, by key (the page's lines: Accepted/Rejected by, or undecided). */
+    const allDecisions = (s) => JSON.stringify(s.items().map((x) => [x.key, x.decision ? [x.decision.decision ?? null, x.decision.by ?? null, Boolean(x.decision.carried), Boolean(x.decision.reconsidered), Boolean(x.decision.cleared)] : null]));
+    const choose = (it) => (it && it.relation && it.relation.groups ? (it.relation.effective ?? 'No relation') : null);
+
+    test('W-PRO8-Δ18 a merge of two known things in reply B, then reply C covering every item of B: B stays holding the merge, with the undetermined note; C\'s ot:Organization block says where the merge is, with the link and no act; Accept Cost Center determines the note, Clear decision undoes it; clearing the merge removes B\'s section', () => {
+      const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const B = s.checkPaste(PROP_K);
+      const b0 = blocksOf(s).map((b) => [b.name, b.known, keyed(b)]);
+      const r = s.mergeThings(CC_T, ORG_T, T(1), B.reportId);
+      const b1 = blocksOf(s).map((b) => [b.name, keyed(b), b.mergeNotes.map(noteOf)]);
+      const C = s.checkPaste(text(W('minimal/proposal-org-cc-known-c.txt')));
+      const hB = H(s, B.reportId).slice(0, 8), hC = H(s, C.reportId).slice(0, 8);
+      const shape = () => s.review().groups.map((g) => [g.reportSha.slice(0, 8), g.keptForActs, g.blocks.map((b) => [b.name, keyed(b), b.mergeNotes.map(noteOf), b.mergedFrom, b.passive])]);
+      const two = shape();
+      s.decide(CC, 'accept', T(2));
+      const ccOn = itemIn(s, CC).reportId;
+      const notesAcc = notesOf(s);
+      s.clearDecision(CC, T(3));
+      const notesClr = notesOf(s);
+      const acts = actsOf(s).map((a) => [a.act, a.key ?? a.things ?? null, a.report ?? null, a.by, a.at]);
+      s.clearMerge(CC_T, ORG_T, T(4));
+      const after = shape();
+      const PEND = PENDING(CCT, ORG);
+      return all(expect(text(prompt.bytes) === text(W('minimal/prompt-org-cc-known.txt')) && B.report.status === 'validated' && C.report.status === 'validated', 'the prompt or a reply'),
+        expect(eq(b0, [[ORG, true, [ORG]], [CCT, true, [CC]]]), JSON.stringify(b0)),
+        expect(r.ok && eq(b1, [[ORG, [ORG, CC], [PEND]]]), JSON.stringify(b1)),
+        expect(eq(two, [[hB, true, [[ORG, [], [PEND], [], false]]], [hC, false, [[ORG, [ORG, CC], [], [{ id: CCT, thing: ORG, h: hB, tokens: [CC_T, ORG_T] }], true]]]]), JSON.stringify(two)),
+        expect(ccOn === C.reportId && eq(notesAcc, [[hB, ORG, `${CCT} and ${ORG} will be saved as ${ORG}.`]]), JSON.stringify([ccOn, notesAcc])),
+        expect(eq(notesClr, [[hB, ORG, PEND]]), JSON.stringify(notesClr)),
+        expect(eq(acts, [['reconsider', ORG, null, NAME, T(0)], ['merge', [{ key: CCT }, { key: ORG }], null, NAME, T(1)], ['decide', CC, H(s, C.reportId), NAME, T(2)], ['clearDecision', CC, null, NAME, T(3)]]), JSON.stringify(acts)),
+        expect(eq(after, [[hC, false, [[ORG, [ORG], [], [], false], [CCT, [CC], [], [], false]]]]), JSON.stringify(after)));
+    });
+
+    const NCK = 'minimal/prompt-org-name-cc-known.txt', NCK_A = 'minimal/proposal-org-name-cc-known-a.txt', NCK_B = 'minimal/proposal-org-name-cc-known-b.txt';
+    /** W-PRO8-Δ19 and Δ22: sdd-things, minimal-organization-v2, Reconsider Organization and Name, reply A. */
+    const nameCcKnown = () => {
+      const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG, NAMEK]);
+      const A = s.checkPaste(text(W(NCK_A)));
+      return { s, prompt, A };
+    };
+    const splitShape = (s) => s.review().groups.map((g) => [g.reportSha.slice(0, 8), g.keptForActs, g.blocks.map((b) => [b.split ? `Split from ${b.split.from}` : b.name, keyed(b), b.splitElsewhere ? [b.splitElsewhere.thing, b.splitElsewhere.h] : null, b.passive])]);
+    test('W-PRO8-Δ19 (a) a split of a known thing, then reply B covering every item: A keeps the split block with no item; B\'s Split from block says where the split is, with no act; exactly two Split from blocks; Clear decision removes A\'s section and B\'s Split from block', () => {
+      const { s, prompt, A } = nameCcKnown();
+      const a0 = blocksOf(s).map((b) => [b.name, b.known, keyed(b)]);
+      const r = s.splitThing(CC_T, [CC], T(1), A.reportId);
+      const a1 = splitShape(s);
+      const B = s.checkPaste(text(W(NCK_B)));
+      const hA = H(s, A.reportId).slice(0, 8), hB = H(s, B.reportId).slice(0, 8);
+      const two = splitShape(s);
+      const splits = s.review().groups.flatMap((g) => g.blocks.filter((b) => b.split));
+      s.clearSplit(CC_T, [CC], T(2));
+      const after = splitShape(s);
+      const acts = actsOf(s).map((a) => [a.act, a.key ?? a.thing ?? null, a.attributes ?? null, a.by, a.at]);
+      const SF = `Split from ${CCT}`;
+      return all(expect(text(prompt.bytes) === text(W(NCK)) && A.report.status === 'validated' && B.report.status === 'validated', 'the prompt or a reply'),
+        expect(eq(a0, [[ORG, true, [ORG]], [CCT, true, [NAMEK, CC]]]), JSON.stringify(a0)),
+        expect(r.ok && eq(a1, [[hA, false, [[ORG, [ORG], null, false], [CCT, [NAMEK], null, false], [SF, [CC], null, false]]]]), JSON.stringify(a1)),
+        expect(eq(two, [[hA, true, [[SF, [], null, false]]], [hB, false, [[ORG, [ORG], null, false], [CCT, [NAMEK], null, false], [SF, [CC], [CCT, hA], true]]]]), JSON.stringify(two)),
+        expect(splits.length === 2, `${splits.length} Split from blocks`),
+        expect(eq(after, [[hB, false, [[ORG, [ORG], null, false], [CCT, [NAMEK, CC], null, false]]]]), JSON.stringify(after)),
+        expect(eq(acts, [['reconsider', ORG, null, NAME, T(0)], ['reconsider', NAMEK, null, NAME, T(0)], ['split', { key: CCT }, [CC], NAME, T(1)], ['clearSplit', { key: CCT }, [CC], NAME, T(2)]]), JSON.stringify(acts)));
+    });
+    test('W-PRO8-Δ19 (b) no empty duplicate: Cost Center accepted on A\'s Split from block stays there; B shows no Split from block and no text; B\'s known block holds Name only', () => {
+      const { s, A } = nameCcKnown();
+      s.splitThing(CC_T, [CC], T(1), A.reportId);
+      s.decide(CC, 'accept', T(2));
+      const B = s.checkPaste(text(W(NCK_B)));
+      const hA = H(s, A.reportId).slice(0, 8), hB = H(s, B.reportId).slice(0, 8);
+      const sh = splitShape(s);
+      const gA = sh.find((g) => g[0] === hA), gB = sh.find((g) => g[0] === hB);
+      return all(expect(B.report.status === 'validated' && itemIn(s, CC).reportId === A.reportId && decisionText(itemIn(s, CC)) === `Accepted by ${NAME}`, 'Cost Center'),
+        expect(gA && !gA[1] && gA[2].some((b) => eq(b, [`Split from ${CCT}`, [CC], null, false])), JSON.stringify(gA)),
+        expect(gB && !gB[2].some((b) => b[0].startsWith('Split from') || b[2] !== null) && gB[2].some((b) => eq(b, [CCT, [NAMEK], null, false])) && gB[2].some((b) => eq(b, [ORG, [ORG], null, false])), JSON.stringify(gB)));
+    });
+
+    const ICE_A = 'minimal/proposal-org-new-cc-ice-a.txt', ICE_B = 'minimal/proposal-org-new-cc-ice-b.txt';
+    const iceTwo = () => {
+      const { s, prompt } = rerunNamed('minimal/sdd-thing-ice.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const A = s.checkPaste(text(W(ICE_A)));
+      const ka = blockNamed(s, CCT);
+      const a0 = ka && [ka.ice, ka.confirmation, ka.passive, keyed(ka)];
+      const r = s.confirmThing(CC_T, T(1), A.reportId);
+      const conf = blockNamed(s, CCT).confirmation;
+      const B = s.checkPaste(text(W(ICE_B)));
+      return { s, prompt, A, B, a0, r, conf };
+    };
+    const confShape = (s) => s.review().groups.map((g) => [g.reportSha.slice(0, 8), g.keptForActs, g.blocks.map((b) => [b.name, keyed(b), b.ice, b.confirmation ? b.confirmation.by : null, b.confirmedElsewhere ? [b.confirmedElsewhere.thing, b.confirmedElsewhere.h] : null])]);
+    test('W-PRO8-Δ20 (a) Confirm assessed on A\'s known block, then reply B: A keeps the confirmation; B\'s known block says where it is, with no ICE note and no Confirm assessed; one confirmation; save -> minimal/sdd-org-cc-ice-confirmed.jsonld except at (W-CS6-Δ106)', () => {
+      const { s, prompt, A, B, a0, r, conf } = iceTwo();
+      const hA = H(s, A.reportId).slice(0, 8), hB = H(s, B.reportId).slice(0, 8);
+      const sh = confShape(s);
+      const confirmations = s.review().groups.flatMap((g) => g.blocks.filter((b) => b.confirmation)).length;
+      s.decide(ORG, 'accept', T(2));
+      s.decide(CC, 'accept', T(3));
+      const out = s.buildSdd();
+      const v = saved(out);
+      const acts = actsOf(s).map((a) => [a.act, a.key ?? a.thing ?? null, a.report ?? null, a.by, a.at]);
+      const RB = H(s, B.reportId);
+      return all(expect(text(prompt.bytes) === text(W('minimal/prompt-org-cc-ice.txt')) && A.report.status === 'validated' && B.report.status === 'validated', 'the prompt or a reply'),
+        expect(eq(a0, [true, null, false, [CC]]) && r.ok && conf && conf.by === NAME, JSON.stringify([a0, r, conf])),
+        expect(eq(sh, [[hA, true, [[CCT, [], true, NAME, null]]], [hB, false, [['t1', [ORG], false, null, null], [CCT, [CC], false, null, [CCT, hA]]]]]), JSON.stringify(sh)),
+        expect(confirmations === 1, `${confirmations} confirmations`),
+        expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-org-cc-ice-confirmed.jsonld')), `differs from minimal/sdd-org-cc-ice-confirmed.jsonld: ${why(out)}`),
+        expect(eq(v.things.find((t) => t.key === CCT)?.confirmation, { by: NAME, at: T(1) }), JSON.stringify(v.things)),
+        expect(eq(acts, [['reconsider', ORG, null, NAME, T(0)], ['confirm', { key: CCT }, null, NAME, T(1)], ['decide', ORG, RB, NAME, T(2)], ['decide', CC, RB, NAME, T(3)]]), JSON.stringify(acts)));
+    });
+    test('W-PRO8-Δ20 (b) Clear decision on A\'s confirmation: A\'s section gone; B\'s known block has the ICE note and Confirm assessed again; save refused with E-ACC-UNCONFIRMED on th:at:Organization/Cost Center, on B\'s known block', () => {
+      const { s, B } = iceTwo();
+      s.clearConfirmation(CC_T, T(2));
+      const hB = H(s, B.reportId).slice(0, 8);
+      const sh = confShape(s);
+      s.decide(ORG, 'accept', T(3));
+      s.decide(CC, 'accept', T(4));
+      const out = s.buildSdd();
+      const row = out.rows && out.rows[0];
+      return all(expect(eq(sh, [[hB, false, [['t1', [ORG], false, null, null], [CCT, [CC], true, null, null]]]]), JSON.stringify(sh)),
+        expect(!out.bytes && row && row.code === 'E-ACC-UNCONFIRMED' && row.key === CCT && out.place && out.place.kind === 'thing' && eq(out.things, [CC_T]), JSON.stringify(out)));
+    });
+
+    const PERSON_REFS = ['at:Person/Department', 'at:Person/Manager', 'at:Hardware/Owner'];
+    const PERSON_ATTRS = ['at:Person/Active', 'at:Person/Email', 'at:Person/Employee Number', 'at:Person/Full Name', 'at:Person/Start Date'];
+    /** W-PRO8-Δ21: full/sdd.jsonld, synthetic-it-assets, Reconsider ot:Person, reply A, Dana accepts Manager. */
+    const personA = () => {
+      const s = fresh();
+      s.openPrevious(W('full/sdd.jsonld'));
+      s.openSchema(F('synthetic-it-assets.json'));
+      s.reconsider('ot:Person', T(0));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const A = s.checkPaste(text(W('full/proposal-person-a.txt')));
+      return { s, prompts, A };
+    };
+    const item = (s, k) => s.items().find((x) => x.key === k);
+    /** W-PRO8-Δ12's acts of a Reject thing on ot:Person at `at`. */
+    const personRejectActs = (at) => [...PERSON_ATTRS.slice(0, 4).map((k) => ['reconsider', k, null, NAME, at]), ['clearDecision', 'at:Person/Manager', 'accept', NAME, at], ['reconsider', PERSON_ATTRS[4], null, NAME, at], ['decide', 'ot:Person', 'reject', NAME, at]];
+    const personRejected = (s) => all(expect(decisionText(item(s, 'ot:Person')) === `Rejected by ${NAME}`, JSON.stringify(item(s, 'ot:Person').decision)),
+      expect(PERSON_ATTRS.every((k) => item(s, k).decision && item(s, k).decision.carried && item(s, k).decision.reconsidered) && s.promptsStale(), 'the five attributes or the stale-prompts text'),
+      expect(item(s, 'at:Person/Manager').decision.carried && item(s, 'at:Person/Manager').decision.cleared, JSON.stringify(item(s, 'at:Person/Manager').decision)),
+      expect(['at:Person/Department', 'at:Hardware/Owner'].every((k) => item(s, k).decision.carried && item(s, k).decision.reconsidered && !item(s, k).decision.cleared), 'Department or Owner'),
+      expect(!PERSON_REFS.some((k) => item(s, k).decision && !item(s, k).decision.carried && item(s, k).decision.decision === 'reject'), 'a reference rejected'));
+    test('W-PRO8-Δ21 (a) Reject thing on A\'s t1 once K gives the known ot:Person as the type\'s referent: nothing changes, no act; on K\'s known block: W-PRO8-Δ12\'s rejection', () => {
+      const { s, prompts, A } = personA();
+      s.setName('Dana');
+      s.decide('at:Person/Manager', 'accept', T(1));
+      const K = s.checkPaste(text(W('full/proposal-person-known.txt')));
+      const kb = s.review().groups.find((g) => g.reportId === K.reportId)?.blocks.find((b) => b.name === 'ot:Person');
+      const place = [item(s, 'ot:Person').reportId === K.reportId && kb && kb.known && keyed(kb).includes('ot:Person'), ['at:Person/Department', 'at:Hardware/Owner'].every((k) => item(s, k).reportId === K.reportId),
+        item(s, 'at:Person/Manager').reportId === A.reportId && decisionText(item(s, 'at:Person/Manager')) === 'Accepted by Dana'];
+      s.setName(NAME);
+      const n = actsOf(s).length;
+      const before = allDecisions(s);
+      s.rejectThing(M.replyToken(A.reportId, 't1'), T(2));
+      const same1 = allDecisions(s) === before && actsOf(s).length === n && !s.promptsStale();
+      const r = s.rejectThing(M.knownToken('ot:Person'), T(3));
+      const acts = actsOf(s, n).map((x) => [x.act, x.key, x.decision ?? null, x.by, x.at]);
+      return all(expect(same(prompts[0].bytes, W('full/prompt-person.txt')) && A.report.status === 'validated' && K.report.status === 'validated', 'the prompt or a reply'),
+        expect(place.every(Boolean), JSON.stringify(place)),
+        expect(same1, 'Reject thing on A\'s t1 changed something'),
+        expect(r.ok, JSON.stringify(r)),
+        personRejected(s),
+        expect(eq(acts, personRejectActs(T(3))), JSON.stringify(acts)));
+    });
+    test('W-PRO8-Δ21 (b) the control: ot:Person accepted on A, then K -> A\'s t1 stays its effective referent; Reject thing on A\'s t1: W-PRO8-Δ12\'s rejection', () => {
+      const { s, A } = personA();
+      s.setName('Dana');
+      s.decide('at:Person/Manager', 'accept', T(1));
+      s.setName(NAME);
+      s.decide('ot:Person', 'accept', T(2));
+      const K = s.checkPaste(text(W('full/proposal-person-known.txt')));
+      const place = [item(s, 'ot:Person').reportId === A.reportId && decisionText(item(s, 'ot:Person')) === `Accepted by ${NAME}`, ['at:Person/Department', 'at:Hardware/Owner'].every((k) => item(s, k).reportId === K.reportId)];
+      const n = actsOf(s).length;
+      const r = s.rejectThing(M.replyToken(A.reportId, 't1'), T(3));
+      const acts = actsOf(s, n).map((x) => [x.act, x.key, x.decision ?? null, x.by, x.at]);
+      return all(expect(K.report.status === 'validated' && place.every(Boolean), JSON.stringify(place)),
+        expect(r.ok, JSON.stringify(r)),
+        personRejected(s),
+        expect(eq(acts, personRejectActs(T(3))), JSON.stringify(acts)));
+    });
+    test('W-PRO8-Δ21 (c) a carried type: Keep as carried on ot:Person, then Reject thing on A\'s t1 -> nothing changes, no act', () => {
+      const { s, A } = personA();
+      s.keepCarried('ot:Person', T(1));
+      const kept = item(s, 'ot:Person');
+      const keptOk = kept.decision && kept.decision.carried && !kept.decision.reconsidered && kept.decision.by === NAME;
+      s.setName(NAME);
+      const n = actsOf(s).length;
+      const before = allDecisions(s);
+      s.rejectThing(M.replyToken(A.reportId, 't1'), T(2));
+      return all(expect(keptOk, JSON.stringify(kept.decision)),
+        expect(allDecisions(s) === before && actsOf(s).length === n, 'Reject thing on A\'s t1 changed something'),
+        expect(PERSON_ATTRS.every((k) => item(s, k).decision && item(s, k).decision.carried && !item(s, k).decision.reconsidered), 'the five attributes'));
+    });
+
+    test('W-PRO8-Δ22 (a)(b) the registrar\'s reproduction: Name accepted on A, B covers Cost Center and ot:Organization; Reject thing on B\'s (a) or A\'s (b) known block th:at:Organization/Cost Center -> Name and Cost Center rejected, ot:Organization untouched; two acts in key order', () => {
+      const run = () => {
+        const { s, A } = nameCcKnown();
+        s.decide(NAMEK, 'accept', T(1));
+        const B = s.checkPaste(text(W(NCK_B)));
+        const where = [itemIn(s, NAMEK).reportId === A.reportId, itemIn(s, CC).reportId === B.reportId, itemIn(s, ORG).reportId === B.reportId];
+        const n = actsOf(s).length;
+        const r = s.rejectThing(CC_T, T(2));
+        const texts = [NAMEK, CC].map((k) => decisionText(itemIn(s, k)));
+        const org = item(s, ORG).decision;
+        const acts = actsOf(s, n).map((x) => [x.act, x.key, x.decision ?? null, x.by, x.at]);
+        return { ok: where.every(Boolean) && r.ok && eq(texts, [`Rejected by ${NAME}`, `Rejected by ${NAME}`]) && org && org.carried && org.reconsidered && !org.cleared
+          && eq(acts, [['decide', CC, 'reject', NAME, T(2)], ['decide', NAMEK, 'reject', NAME, T(2)]]), why: JSON.stringify([where, r, texts, org, acts]) };
+      };
+      const a = run(), b = run();
+      return all(expect(a.ok, `(a) ${a.why}`), expect(b.ok, `(b) ${b.why}`));
+    });
+    test('W-PRO8-Δ22 (c) the control, reply-local ids: Name accepted on A (about A\'s t1); B the same ids; Reject thing on B\'s t1, B\'s t2, A\'s t1, A\'s t2 reach only what each thing is', () => {
+      const s = fresh();
+      const A = pasteMinimal(s, 'minimal/proposal-things.txt');
+      s.setName(NAME);
+      s.decide(NAMEK, 'accept', T(1));
+      const B = s.checkPaste(text(W('minimal/proposal-things-mappings-first.txt')));
+      const where = [itemIn(s, NAMEK).reportId === A.reportId, itemIn(s, ORG).reportId === B.reportId, itemIn(s, CC).reportId === B.reportId];
+      const n = actsOf(s).length;
+      const st = () => [ORG, NAMEK, CC].map((k) => decisionText(itemIn(s, k)));
+      const RJ = `Rejected by ${NAME}`, AC = `Accepted by ${NAME}`, U = 'undecided';
+      s.rejectThing(M.replyToken(B.reportId, 't1'), T(2));
+      const s1 = st();
+      s.clearDecision(ORG, T(3));
+      s.rejectThing(M.replyToken(B.reportId, 't2'), T(4));
+      const s2 = st();
+      s.clearDecision(CC, T(5));
+      s.rejectThing(M.replyToken(A.reportId, 't1'), T(6));
+      const s3 = st();
+      s.rejectThing(M.replyToken(A.reportId, 't2'), T(7));
+      const s4 = st();
+      const acts = actsOf(s, n).map((x) => [x.act, x.key, x.decision ?? null, x.at]);
+      return all(expect(B.report.status === 'validated' && where.every(Boolean), JSON.stringify(where)),
+        expect(eq(s1, [RJ, AC, U]), `B's t1: ${s1}`),
+        expect(eq(s2, [U, AC, RJ]), `B's t2: ${s2}`),
+        expect(eq(s3, [U, RJ, U]), `A's t1: ${s3}`),
+        expect(eq(s4, s3), `A's t2: ${s4}`),
+        expect(eq(acts, [['decide', ORG, 'reject', T(2)], ['clearDecision', ORG, 'reject', T(3)], ['decide', CC, 'reject', T(4)], ['clearDecision', CC, 'reject', T(5)], ['decide', NAMEK, 'reject', T(6)]]), JSON.stringify(acts)));
+    });
+
+    test('W-PRO8-Δ23 the merge note before and after its survivor is determined, and a relation cleared when the type is accepted: (1)-(6); save -> minimal/sdd-merged-new.jsonld except at', () => {
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      s.setName(NAME);
+      const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+      const h = H(s, c.reportId).slice(0, 8);
+      const ch = () => [choose(itemIn(s, NAMEK)), choose(itemIn(s, CC))];
+      const PEND = PENDING('t2', 't1'), AS_CC = `t2 and t1 will be saved as ${CCT}.`, AS_ORG = 't2 and t1 will be saved as ot:Organization.';
+      s.mergeThings(t2, t1, T(1));
+      const st1 = [notesOf(s), blocksOf(s).map((b) => [b.token === t1, keyed(b)]), ch()];
+      s.decide(NAMEK, 'accept', T(2));
+      const st1b = notesOf(s);
+      s.decide(CC, 'accept', T(3));
+      const st2 = [notesOf(s).map((x) => x[2]), ch()];
+      const rel = s.setRelation(CC, 'bfo:BFO_0000178', T(4));
+      const inA = itemIn(s, CC).relation && itemIn(s, CC).relation.groups.a.includes('bfo:BFO_0000178');
+      s.decide(ORG, 'accept', T(5));
+      const ccr = itemIn(s, CC).relation;
+      const st3 = [notesOf(s), ch(), Boolean(ccr && ccr.cleared && ccr.effective === null)];
+      s.clearDecision(ORG, T(6));
+      const st4 = [notesOf(s).map((x) => x[2]), ch()];
+      s.clearDecision(CC, T(7));
+      const st5 = notesOf(s).map((x) => x[2]);
+      const acts = actsOf(s).map((x) => [x.act, x.key ?? x.things ?? null, x.relation ?? x.decision ?? null, x.at]);
+      s.decide(ORG, 'accept', T(8));
+      s.decide(CC, 'accept', T(9));
+      const st6 = notesOf(s).map((x) => x[2]);
+      const out = s.buildSdd();
+      const v = saved(out);
+      const R = H(s, c.reportId);
+      return all(expect(eq(st1, [[[h, 't1', PEND]], [[true, [ORG, NAMEK, CC]]], [null, null]]), `(1) ${JSON.stringify(st1)}`),
+        expect(eq(st1b, st1[0]), `(1) after Accept Name: ${JSON.stringify(st1b)}`),
+        expect(eq(st2, [[AS_CC], ['No relation', 'No relation']]), `(2) ${JSON.stringify(st2)}`),
+        expect(rel.ok && inA, `(2) the relation: ${JSON.stringify(rel)}`),
+        expect(eq(st3, [[[h, 't1', AS_ORG]], [null, null], true]), `(3) ${JSON.stringify(st3)}`),
+        expect(eq(st4, [[AS_CC], ['No relation', 'No relation']]), `(4) ${JSON.stringify(st4)}`),
+        expect(eq(st5, [PEND]), `(5) ${JSON.stringify(st5)}`),
+        expect(eq(acts, [['merge', [{ report: R, id: 't2' }, { report: R, id: 't1' }], null, T(1)], ['decide', NAMEK, 'accept', T(2)], ['decide', CC, 'accept', T(3)], ['relation', CC, 'bfo:BFO_0000178', T(4)],
+          ['decide', ORG, 'accept', T(5)], ['clearDecision', ORG, 'accept', T(6)], ['clearDecision', CC, 'accept', T(7)]]), JSON.stringify(acts)),
+        expect(eq(st6, [AS_ORG]), `(6) ${JSON.stringify(st6)}`),
+        expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-merged-new.jsonld')) && v.mappings.find((m) => m.key === CC).relation === null, `(6) the save: ${why(out)}`));
     });
 
   }

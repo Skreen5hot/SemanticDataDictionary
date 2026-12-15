@@ -30,14 +30,14 @@
 
 import { canonicalBytes, fromUtf8, utf8, sha256Hex, toU8, cmp, NSC_FORMAT } from '../src/core/canonical.mjs';
 import { parseInput, detectFormat } from '../src/core/parse.mjs';
-import { buildSkeleton, DomainError, UsageError } from '../src/core/skeleton.mjs';
+import { buildSkeleton, buildSlots, DomainError, UsageError } from '../src/core/skeleton.mjs';
 import { buildPrompts, DEFAULT_BUDGET, DEFAULT_MAX_LINES } from '../src/core/prompt.mjs';
 import { checkProposal, extractAnswer } from '../src/core/check.mjs';
 import { buildRepairPrompt } from '../src/core/repair.mjs';
 import { indexTerms, NO_RELATION } from '../src/core/terms.mjs';
 import { acceptMappings, readPrevious } from '../src/core/accept.mjs';
 import { rerunPlan } from '../src/core/rerun.mjs';
-import { sourceOf, namesThing } from '../src/core/carry.mjs';
+import { sourceOf, namesThing, carryPrevious } from '../src/core/carry.mjs';
 
 /** RV-O1 status texts. */
 export const VALIDATED_TEXT =
@@ -112,6 +112,20 @@ export const ICE_NOTE_TEXT = 'Information content: assess its evidence and ratio
 export const mergeTitle = (id) => `Merge ${id} with`;
 /** `{a} and {b} will be saved as {survivor}.` around its three names, which the view quotes. */
 export const MERGE_NOTE_TEXT = ['', ' and ', ' will be saved as ', '.'];
+/**
+ * RV-O1 (2026-12-14, the registrar's review of c9204a6, Q-M7-3, option B): the merge note while the saved survivor is
+ * undetermined, `{a} and {b} are to be merged; the key they will be saved as is not yet determined.`, around its two
+ * names, which the view quotes. It names no key.
+ */
+export const MERGE_PENDING_TEXT = ['', ' and ', ' are to be merged; the key they will be saved as is not yet determined.'];
+/**
+ * RV-O1 (2026-12-14, Q-M7-1, option A, widened): in a section other than the one where a split or a Confirm assessed of
+ * a known thing was made, around {thing} and {h}, which the view quotes; and the links beside them.
+ */
+export const SPLIT_ELSEWHERE_TEXT = ['The split of ', ' is on its block in Reply ', '.'];
+export const CONFIRMED_ELSEWHERE_TEXT = ['The confirmation of ', ' is on its block in Reply ', '.'];
+export const GO_TO_SPLIT_TEXT = 'Go to the split';
+export const GO_TO_CONFIRMATION_TEXT = 'Go to the confirmation';
 export const splitTitle = (id) => `Split ${id}`;
 export const splitFromText = (id) => `Split from ${id}`;
 export const NO_RELATION_TEXT = 'No relation';
@@ -282,10 +296,15 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     nullEquivalents: new Map(), // key -> entered text
     acts: [], // the CV-O2 acts, in order, each with the name at the act and its time (v0.10), append-only
     // v1.0, each per skeleton (RV-O2): skeletonSha -> ...
-    confirmations: new Map(), // -> Map(token -> {by, at}): the latest Confirm assessed act on each thing
+    // 2026-12-14 (Q-M7-1, option A, widened): every act on a thing keeps the section it was made in (`section`, the
+    // report id of the reply whose block's control was pressed).
+    confirmations: new Map(), // -> Map(token -> {by, at, section}): the latest Confirm assessed act on each thing
     merges: new Map(), // -> [{a, b, by, at, section}] (tokens; section the reply whose block it was made on), in act order
-    splits: new Map(), // -> [{thing, attributes, by, at}] (token, sorted keys), in act order
+    splits: new Map(), // -> [{thing, attributes, by, at, section}] (token, sorted keys), in act order
     relations: new Map(), // -> Map(attribute key -> CURIE)
+    // 2026-12-14 (CV-O2, W-PRO8-Δ23): the relations a change of the review cleared with no act (V-O1's exception); each
+    // item says so until a Relation act on it.
+    relationsCleared: new Map(), // -> Set(attribute key)
     savedFiles: [],
     outcome: null, // {kind: 'check', reportId} | {kind: 'refusal', rows}
   };
@@ -399,7 +418,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     }
     s.prompts = []; s.promptSets = []; s.repairIds = []; s.recency = []; s.pastes = []; s.reports = [];
     s.decisions = new Map(); s.reconsidered = new Map(); s.cleared = new Map(); s.nullEquivalents = new Map(); s.acts = [];
-    s.confirmations = new Map(); s.merges = new Map(); s.splits = new Map(); s.relations = new Map();
+    s.confirmations = new Map(); s.merges = new Map(); s.splits = new Map(); s.relations = new Map(); s.relationsCleared = new Map();
     s.outcome = null;
     return { ok: true };
   }
@@ -567,6 +586,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   const mergesHeld = (forAct = false) => perSkeleton(s.merges, () => [], forAct);
   const splitsHeld = (forAct = false) => perSkeleton(s.splits, () => [], forAct);
   const relationsHeld = (forAct = false) => perSkeleton(s.relations, () => new Map(), forAct);
+  const relationsClearedHeld = (forAct = false) => perSkeleton(s.relationsCleared, () => new Set(), forAct);
   const typeKeys = () => new Set(slots().filter((x) => x.kind === 'type').map((x) => x.key));
   const validatedAnswer = (id) => {
     const r = s.reports[id];
@@ -629,19 +649,159 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   }
 
   /**
-   * SDD R-S39's survivor of a merge, as C-S6 chooses it: (1) a referent; (2) a thing of the previous SDD over a new one;
-   * (3) the earlier acceptance, then key; (4) the earlier candidate key, then report sha256, then id. Two referents
-   * cannot be merged (C-S6 refuses it, E-ACC-THING-ACT): the earlier key is named here. J-M7-1: a referent is one of the
-   * act the save makes (`actReferentOf`): a reply thing whose type is accepted from its reply, or a known thing keyed by
-   * a type's key; not a reply thing that an attribute accepted on its reply is about while its type is not accepted on
-   * that reply.
+   * SDD R-S39's survivor rules **applied to the replies as proposed** (CV-O2, 2026-12-14, Q-M7-3, option B): the thing
+   * whose block shows a merge while its saved survivor is undetermined. (1) a referent: a reply's thing that its own
+   * reply gives as a type's `referent`, or a known thing keyed by a type's key; (2) a thing of the previous SDD over a
+   * new one; (3) the earlier `acceptance.at` there, then key; (4) the earlier candidate key, then report sha256, then id.
+   * Two referents: the earlier key (which block then shows the merge is Q-M8-2; the page keeps this). Once the survivor
+   * is determined, the act's own rules decide it (thingModel, actThings). Until this revision the rules were applied to
+   * the act's referents throughout (J-M7-1), and the note named their survivor's key before the save could write it.
    */
   function survivorOf(A, B) {
-    const ra = A.actReferentOf !== null, rb = B.actReferentOf !== null;
+    const ra = A.referentOf !== null, rb = B.referentOf !== null;
     if (ra !== rb) return ra ? A : B;
-    if (ra) return cmp(A.actReferentOf, B.actReferentOf) <= 0 ? A : B;
+    if (ra) return cmp(A.referentOf, B.referentOf) <= 0 ? A : B;
     if (A.known !== B.known) return A.known ? A : B;
     if (A.known) {
+      const c = cmp(A.at, B.at);
+      if (c !== 0) return c < 0 ? A : B;
+      return cmp(A.key, B.key) <= 0 ? A : B;
+    }
+    const c = cmp(A.candidate, B.candidate) || cmp(A.reportSha, B.reportSha) || cmp(A.id, B.id);
+    return c <= 0 ? A : B;
+  }
+
+  /**
+   * CV-O2 (2026-12-14, the registrar's review of c9204a6, Q-M7-2, option A, with the registrar's clarification): the
+   * proposal currently shown for an item. For an item accepted in this session, that of the reply it was accepted on
+   * ({reportId, mapping}); else, for a carried item decided by its carried record (not reconsidered, or reconsidered with
+   * no decision in this session and covered by no validated reply), its carried record ({carried}); else that of the
+   * latest validated reply that covers it, a rejected item included; else null.
+   */
+  function shownProposal(key) {
+    const d = effectiveDecision(key);
+    if (d && d.decision === 'accept') return { reportId: d.reportId, mapping: mappingIn(d.reportId, key) };
+    const c = carried().get(key);
+    const R = latestValidatedFor(key);
+    if (c && !d && (!reconsideredKeys().has(key) || R === null)) return { carried: c };
+    return R === null ? null : { reportId: R, mapping: mappingIn(R, key) };
+  }
+
+  /** The token of a thing a reply's mapping names (`referent` or `about`): a thing of that reply, else a known thing. */
+  function tokenIn(reportId, v) {
+    const a = validatedAnswer(reportId);
+    return a && a.things.some((t) => t && t.id === v) ? replyToken(reportId, v) : knownToken(v);
+  }
+
+  /**
+   * CV-O2 (2026-12-14): a type's **effective referent**, the referent of the proposal currently shown for it, as a
+   * token: the thing the reply it was accepted on gives as its `referent`; for an unchanged carried mapping, the known
+   * thing keyed by the type's key; else the thing the latest validated reply that covers it gives. Null if none.
+   */
+  function effectiveReferent(typeKey) {
+    const p = shownProposal(typeKey);
+    if (!p) return null;
+    if (p.carried) return knownToken(typeKey);
+    return p.mapping && typeof p.mapping.referent === 'string' ? tokenIn(p.reportId, p.mapping.referent) : null;
+  }
+
+  /** SDD R-S40: what the previous SDD carries into a save under this skeleton (core/carry), cached per pair. */
+  let carryCache = null;
+  function carriedThings() {
+    if (!s.previous || !s.inventory || !s.skeleton) return { things: new Map(), retiredThings: [] };
+    if (!carryCache || carryCache.previous !== s.previous || carryCache.inventory !== s.inventory) {
+      carryCache = { previous: s.previous, inventory: s.inventory, value: carryPrevious({ slots: buildSlots(s.inventory), inventory: s.inventory, previous: s.previous, terms }) };
+    }
+    return carryCache.value;
+  }
+
+  /**
+   * CV-O2 (2026-12-14, Q-M7-3, option B): the things the save made now would write **before its merges and splits**,
+   * as C-S6 builds them (SDD R-S39 *Construction* and *Keys*, steps 1 to 3 of core/things): the things the previous SDD
+   * carries; each type accepted in this session keys its referent by the type's key; each attribute accepted in this
+   * session writes the thing it is about, a reply's thing as a new thing and a known thing named again; the referent of
+   * a type this session rejects is not written (F3); then the new things are keyed, `th:` + the first evidence key,
+   * `#n` while taken. `judge(token)` is how SDD R-S39 resolves a thing reference against them: {key} when it names a
+   * thing of the act, else {fail: 'unresolved'} or, for a rejected type's referent, {fail: 'rejected'}. The merge note
+   * names a key only through this, so it is the key the save writes (W-PRO8-Δ23).
+   */
+  function actThings() {
+    const tk = typeKeys();
+    const decided = new Map();
+    for (const slot of slots()) { const d = effectiveDecision(slot.key); if (d) decided.set(slot.key, d); }
+    const carry = carriedThings();
+    const prevByKey = new Map((s.previous ? s.previous.things : []).map((t) => [t.key, t]));
+    const entries = new Map(); // key -> {key, previous, takesAct, referent, at | candidate, reportSha, id, token}
+    const ofPrevious = (rec, takesAct) => ({ key: rec.key, previous: true, takesAct, referent: tk.has(rec.key), at: rec.acceptance ? rec.acceptance.at : '' });
+    for (const [k, rec] of carry.things) entries.set(k, ofPrevious(rec, false));
+    const tokenKey = new Map(); // reply token -> key
+    const reaccepted = new Set();
+    const reaccept = (key) => { reaccepted.add(key); const rec = prevByKey.get(key); if (rec) entries.set(key, ofPrevious(rec, true)); };
+    const newEntry = (reportId, th, key, referent) => ({
+      key, previous: false, takesAct: true, referent, candidate: 'th:' + [...new Set(th.evidence)].sort(cmp)[0],
+      reportSha: s.reports[reportId].sha256, id: th.id, token: replyToken(reportId, th.id),
+    });
+    const thingOf = (reportId, id) => { const a = validatedAnswer(reportId); return a ? a.things.find((x) => x && x.id === id) : undefined; };
+    // F3: the referent of a type rejected in this session: a known thing keyed by its key, or a thing a reply gives as
+    // its `referent`.
+    const rejectedType = (token) => {
+      const t = parseToken(token);
+      if (!t) return null;
+      if (t.known) return tk.has(t.key) && decided.get(t.key)?.decision === 'reject' ? t.key : null;
+      for (const [k, d] of decided) if (d.decision === 'reject' && tk.has(k) && mappingIn(t.reportId, k)?.referent === t.id) return k;
+      return null;
+    };
+    // 1. Referents of the types accepted in this session.
+    for (const slot of slots()) {
+      const d = decided.get(slot.key);
+      if (slot.kind !== 'type' || !d || d.decision !== 'accept') continue;
+      const m = mappingIn(d.reportId, slot.key);
+      const th = m ? thingOf(d.reportId, m.referent) : undefined;
+      if (th) { entries.set(slot.key, newEntry(d.reportId, th, slot.key, true)); tokenKey.set(replyToken(d.reportId, th.id), slot.key); } else reaccept(slot.key);
+    }
+    // 2. The things the attributes accepted in this session are about.
+    const pending = new Map();
+    for (const slot of slots()) {
+      const d = decided.get(slot.key);
+      if (slot.kind !== 'attribute' || !d || d.decision !== 'accept') continue;
+      const m = mappingIn(d.reportId, slot.key);
+      if (!m || !namesThing(m.about)) continue;
+      const tok = tokenIn(d.reportId, m.about);
+      if (rejectedType(tok) !== null) continue;
+      if (parseToken(tok).known) { const e = entries.get(m.about); if (!e || !e.takesAct) reaccept(m.about); continue; }
+      if (!tokenKey.has(tok) && !pending.has(tok)) pending.set(tok, newEntry(d.reportId, thingOf(d.reportId, m.about), null, false));
+    }
+    // 3. Keys: a key is taken by a thing already keyed or one kept in retiredThings.
+    const retired = [...(s.previous ? s.previous.retiredThings : []), ...carry.retiredThings.filter((t) => !reaccepted.has(t.key))];
+    const taken = new Set([...entries.keys(), ...retired.filter((t) => !tk.has(t.key)).map((t) => t.key)]);
+    for (const e of [...pending.values()].sort((x, y) => cmp(x.candidate, y.candidate) || cmp(x.reportSha, y.reportSha) || cmp(x.id, y.id))) {
+      let k = e.candidate;
+      for (let n = 2; taken.has(k); n++) k = `${e.candidate}#${n}`;
+      e.key = k;
+      taken.add(k);
+      entries.set(k, e);
+      tokenKey.set(e.token, k);
+    }
+    const prevWritten = new Set([...entries.values()].filter((e) => e.previous).map((e) => e.key));
+    const keyOf = (token) => {
+      const t = parseToken(token);
+      if (!t) return undefined;
+      return t.known ? (prevWritten.has(t.key) ? t.key : undefined) : tokenKey.get(token);
+    };
+    const judge = (token) => {
+      const r = rejectedType(token);
+      if (r !== null) return { fail: 'rejected', key: r };
+      const k = keyOf(token);
+      return k === undefined ? { fail: 'unresolved' } : { key: k };
+    };
+    return { entries, keyOf, judge };
+  }
+
+  /** SDD R-S39's survivor of two things of the act (actThings' entries), as C-S6 decides it: rules (1) to (4). */
+  function actSurvivor(A, B) {
+    if (A.referent !== B.referent) return A.referent ? A : B;
+    if (A.previous !== B.previous) return A.previous ? A : B;
+    if (A.previous) {
       const c = cmp(A.at, B.at);
       if (c !== 0) return c < 0 ? A : B;
       return cmp(A.key, B.key) <= 0 ? A : B;
@@ -705,14 +865,28 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const parent = new Map();
     const find = (t) => { while (parent.has(t)) t = parent.get(t); return t; };
     const merges = [];
+    // CV-O2 (2026-12-14, Q-M7-3, option B): a merge's saved survivor is **determined** when both its references resolve
+    // to things the save made now writes before its merges (actThings) and they are not the referents of two types; its
+    // survivor is then the act's (R-S39's rules by the decisions held) and the note names the key the save writes. Else
+    // it is undetermined: the merge is shown on the thing R-S39's rules keep for the replies as proposed (survivorOf),
+    // the note names no key, and every later merge into that thing is undetermined too (`pending`). The page shows a
+    // determined merge on its act's survivor's block, which may be another block than while undetermined (Q-M8-2: the
+    // builder kept the behaviour the page had, the survivor's block, as the brief directs).
+    const act = actThings();
+    const pending = new Set();
     for (const m of mergesHeld()) {
       if (!info(m.a) || !info(m.b)) continue;
       const ra = find(m.a), rb = find(m.b);
       if (ra === rb) continue;
-      const S = survivorOf(info(ra), info(rb));
+      const ka = act.keyOf(ra), kb = act.keyOf(rb);
+      const A = ka === undefined ? null : act.entries.get(ka), B = kb === undefined ? null : act.entries.get(kb);
+      const determined = Boolean(A && B) && ka !== kb && !(A.referent && B.referent) && !pending.has(ra) && !pending.has(rb) &&
+        !act.judge(m.a).fail && !act.judge(m.b).fail;
+      const S = determined ? (actSurvivor(A, B) === A ? info(ra) : info(rb)) : survivorOf(info(ra), info(rb));
       const away = S.token === ra ? rb : ra;
       parent.set(away, S.token);
-      merges.push({ ...m, survivor: S.token, away });
+      if (!determined) pending.add(S.token);
+      merges.push({ ...m, survivor: S.token, away, determined, survivorKey: determined ? (S.token === ra ? ka : kb) : null });
     }
     const merged = new Set(merges.flatMap((m) => [m.a, m.b]));
     const members = (rep) => [...new Set([rep, ...[...merged].filter((t) => find(t) === rep)])];
@@ -724,6 +898,10 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const keyCache = new Map();
     const model = {
       info, find, merges, splits, members, splitOf,
+      /** Whether `tok` survives a merge whose saved survivor is undetermined (CV-O2, Q-M7-3 option B). */
+      undetermined: (tok) => pending.has(tok),
+      /** Whether `tok` survives any merge (it has members other than itself). */
+      merged: (tok) => merges.some((m) => find(m.survivor) === tok),
       /** The effective thing of an attribute about `baseTok`: a split block that moved it, else the merge survivor. */
       effOfAttr(key, baseTok) {
         const rep = find(baseTok);
@@ -736,6 +914,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         if (sp) return 'th:' + [...sp.attributes].sort(cmp)[0];
         const i = info(eff);
         if (!i) return null;
+        // 2026-12-14 (Q-M7-3, option B): a thing the save made now writes is given the key that save assigns it.
+        if (!pending.has(eff)) { const k = act.keyOf(eff); if (k !== undefined) return k; }
         // J-M7-1 follow-up: the key the save writes (CV-O2: the merge note says which thing survives, and the Relation
         // chooser is offered on an attribute about a thing other than its owning type's referent): a reply thing is
         // keyed by its type's key only while it is a referent of the act.
@@ -828,6 +1008,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const thingRows = o ? o.thingRows : new Map();
     const mergeRows = o && o.mergeRows ? o.mergeRows : new Map();
     const relations = relationsHeld();
+    const relationsCleared = relationsClearedHeld();
     /** The known things (previous SDD keys) a validated reply names, in mapping order. */
     const knownNamedBy = (R) => {
       const a = validatedAnswer(R);
@@ -840,20 +1021,37 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       }
       return out;
     };
-    // v1.0 (J-M4-2; RV-O2, V-O1): a paste never removes or hides an act on a thing. While a Confirm assessed, Merge or
-    // Split act is held on a thing of a validated reply that no item is now shown under (a later, different reply
-    // covers its items), that reply's things are still shown, with the act and its Clear decision. A known thing
-    // holding an act is shown under the latest reply that names it.
-    // CV-O2 (2026-12-13, OO-4): such a section holds only the blocks its acts name (kept: R -> their block tokens).
+    // CV-O2 (2026-12-14, the registrar's review of c9204a6, Q-M7-1, option A, widened to splits and confirmations): a
+    // merge, a split or a Confirm assessed is **made in** the section of the block whose control was pressed (its
+    // `section`). That section is shown while the act stands, whether the act names that reply's own things or known
+    // things by key; when no item is shown with it, it reads the kept-for-acts text and holds the blocks the acts made in
+    // it name (kept: R -> their block tokens): a merge's survivor, a split's `Split from` block, a confirmed thing. Until
+    // this revision a section was kept only for an act that named one of its own reply's things, and a known thing's act
+    // moved to the latest reply that named it (the judge's V-O session 60).
+    const valid = (R) => Number.isInteger(R) && sameReply(R) === R && validatedAnswer(R) !== null;
     const kept = new Map();
+    const forced = new Map(); // R -> the blocks a section with items shows for the acts made in it
+    const anchor = (R, tok) => {
+      if (byReport.has(R) && !kept.has(R)) { if (!forced.has(R)) forced.set(R, new Set()); forced.get(R).add(tok); return; }
+      if (!byReport.has(R)) { byReport.set(R, []); kept.set(R, new Set()); }
+      kept.get(R).add(tok);
+    };
+    for (const m of model.merges) if (valid(m.section)) anchor(m.section, model.find(m.survivor));
+    for (const sp of model.splits) if (valid(sp.section)) anchor(sp.section, sp.token);
+    for (const [tok, c] of confirmationsHeld()) if (model.info(tok) && valid(c.section)) anchor(c.section, model.find(tok));
+    // v1.0 (J-M4-2; RV-O2, V-O1): an act a work file of an earlier page recorded with no section keeps the rule of that
+    // page: while it is held on a thing of a validated reply that no item is now shown under, that reply's things are
+    // still shown; a known thing holding such an act is shown under the latest reply that names it.
     {
       const shown = new Set();
       for (const R of byReport.keys()) {
+        if (kept.has(R)) continue;
         for (const t of validatedAnswer(R).things) shown.add(replyToken(R, t.id));
         for (const k of knownNamedBy(R)) shown.add(knownToken(k));
       }
-      const acted = new Set([...confirmationsHeld().keys(), ...mergesHeld().flatMap((m) => [m.a, m.b]), ...splitsHeld().map((x) => x.thing)]);
-      for (const tok of acted) {
+      const legacy = [...[...confirmationsHeld()].filter(([, c]) => !valid(c.section)).map(([t]) => t),
+        ...model.merges.filter((m) => !valid(m.section)).flatMap((m) => [m.a, m.b]), ...model.splits.filter((x) => !valid(x.section)).map((x) => x.thing)];
+      for (const tok of new Set(legacy)) {
         if (shown.has(tok) || !model.info(tok)) continue;
         const t = parseToken(tok);
         let R = null;
@@ -863,27 +1061,26 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         if (!byReport.has(R)) { byReport.set(R, []); kept.set(R, new Set()); }
         if (kept.has(R)) {
           const k = kept.get(R);
-          for (const sp of model.splits) if (sp.thing === tok) k.add(sp.token);
-          if (confirmationsHeld().has(tok) || mergesHeld().some((m) => m.a === tok || m.b === tok)) k.add(model.find(tok));
+          for (const sp of model.splits) if (sp.thing === tok && !valid(sp.section)) k.add(sp.token);
+          if (confirmationsHeld().has(tok) || model.merges.some((m) => m.a === tok || m.b === tok)) k.add(model.find(tok));
           continue;
         }
         for (const x of validatedAnswer(R).things) shown.add(replyToken(R, x.id));
         for (const k of knownNamedBy(R)) shown.add(knownToken(k));
       }
     }
-    // CV-O2 (2026-12-14, the registrar's ruling on J-M6-6, option C): a merge is made in the section of the block whose
-    // Merge with… was pressed; the survivor's block there is its authoritative block, the only one with the merge note,
-    // its Clear decision and any confirmation. A later reply that names a known thing merged away shows it by its key,
-    // with that reply's items about it, `{thing} is merged into {id} of Reply {h} …` and Go to the merge, and no act or
-    // confirmation of its own; a known survivor shown in another reply says `{id} of Reply {h} is merged into {thing} …`.
-    // Until now a later reply showed the survivor's block again, a second block marked as another reply's thing with the
-    // merge note and the confirmation (the judge's J-M6-6).
+    // CV-O2 (2026-12-14, the registrar's ruling on J-M6-6, option C): the survivor's block in the section where a merge
+    // was made is its authoritative block, the only one with the merge note, its Clear decision and any confirmation. A
+    // later reply that names a known thing merged away shows it by its key, with that reply's items about it, `{thing} is
+    // merged into {id} of Reply {h} …` and Go to the merge, and no act or confirmation of its own; a known survivor shown
+    // in another reply says `{id} of Reply {h} is merged into {thing} …`.
     const rawOrder = (R) => (kept.has(R) ? [...kept.get(R)]
-      : [...validatedAnswer(R).things.map((t) => model.find(replyToken(R, t.id))), ...knownNamedBy(R).map((k) => model.find(knownToken(k)))]);
+      : [...validatedAnswer(R).things.map((t) => model.find(replyToken(R, t.id))), ...knownNamedBy(R).map((k) => model.find(knownToken(k))),
+        ...(forced.get(R) || [])]);
     const auth = new Map(); // merge -> the report id of its section, or null when no section shows its survivor
     for (const m of model.merges) {
       const root = model.find(m.survivor);
-      let R = Number.isInteger(m.section) && byReport.has(m.section) && rawOrder(m.section).includes(root) ? m.section : null;
+      let R = valid(m.section) && byReport.has(m.section) ? m.section : null;
       if (R === null) for (const X of [...byReport.keys()].sort((x, y) => y - x)) if (rawOrder(X).includes(root)) { R = X; break; }
       auth.set(m, R);
     }
@@ -893,10 +1090,18 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
       const a = validatedAnswer(R);
       const knownNamed = knownNamedBy(R);
-      /** The block a known thing this reply names is shown in: its own (merged away by a merge made elsewhere), else its survivor's. */
+      // The survivors this section shows a block for: its own things' and those of the known things it names, but for a
+      // known thing merged away by a merge made in another section.
+      const survivorsHere = new Set([...a.things.map((t) => model.find(replyToken(R, t.id))), ...(forced.get(R) || []),
+        ...knownNamedBy(R).filter((k) => { const m = takenBy(knownToken(k)); return !m || auth.get(m) === null || auth.get(m) === R; }).map((k) => model.find(knownToken(k)))]);
+      /**
+       * The block a known thing this reply names is shown in: its survivor's; but its own, when a merge made in another
+       * section took it away and this section shows no block for the survivor (CV-O2, 2026-12-14, Q-M7-1: the removal
+       * clause governs every section that shows a block for the survivor).
+       */
       const placeKnown = (tok) => {
         const m = takenBy(tok);
-        return m && auth.get(m) !== null && auth.get(m) !== R ? tok : model.find(tok);
+        return m && auth.get(m) !== null && auth.get(m) !== R && !survivorsHere.has(model.find(tok)) ? tok : model.find(tok);
       };
       const place = (tok) => (parseToken(tok)?.known ? placeKnown(tok) : model.find(tok));
       const replyIds = [...new Set(a.things.map((t) => t.id))];
@@ -912,8 +1117,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         const sp = model.splitOf(tok);
         const i = model.info(sp ? sp.rep : tok);
         const awayBy = !sp && model.find(tok) !== tok ? takenBy(tok) : null;
-        const notes = model.merges.filter((m) => m.survivor === tok);
+        const notes = model.merges.filter((m) => model.find(m.survivor) === tok);
         const here = (m) => auth.get(m) === null || auth.get(m) === R;
+        // CV-O2 (2026-12-14, Q-M7-1, widened): a split made in another section is shown here only with the moved
+        // attributes shown with this reply, in a block that says where the split is and offers no act.
+        const elsewhere = sp && valid(sp.section) && sp.section !== R ? sp.section : null;
         const b = {
           token: tok, reportId: R, reportSha: s.reports[R].sha256, split: sp ? { from: model.info(sp.rep).name, thing: sp.thing, attributes: sp.attributes, rep: sp.rep } : null,
           known: !sp && Boolean(i && i.known), name: i ? i.name : parseToken(tok)?.key ?? tok,
@@ -921,19 +1129,31 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           label: i ? i.label : null, evidence: i ? i.evidenceOrder : [], rationale: i ? i.rationale : null,
           items: [], rows: thingRows.get(tok) || [],
           unsaved: Boolean(!sp && i && !i.known && i.reportId === R && !named.has(i.id)),
+          // CV-O2 (2026-12-14, Q-M7-3, option B): the note names the key the save writes only while it is determined.
           mergeNotes: notes.filter(here).map((m) => ({
-            a: model.info(m.a).name, b: model.info(m.b).name, survivor: model.savedKey(tok), tokens: [m.a, m.b], rows: mergeRows.get(`${m.a} ${m.b}`) || [],
+            a: model.info(m.a).name, b: model.info(m.b).name, determined: m.determined, survivor: m.determined ? model.savedKey(tok) : null,
+            tokens: [m.a, m.b], rows: mergeRows.get(`${m.a} ${m.b}`) || [],
           })),
+          splitElsewhere: elsewhere !== null ? { thing: model.info(sp.rep).name, h: h8(elsewhere), token: sp.token } : null,
           mergedFrom: notes.filter((m) => !here(m)).map((m) => ({ id: model.info(m.away).name, thing: i ? i.name : tok, h: h8(auth.get(m)), tokens: [m.a, m.b] })),
           mergedInto: awayBy && !here(awayBy) ? { thing: i.name, id: model.info(model.find(tok)).name, h: h8(auth.get(awayBy)), tokens: [awayBy.a, awayBy.b] } : null,
         };
-        // A block that only shows another section's merge offers no act and holds no confirmation or row of its own.
-        b.passive = Boolean(b.mergedInto) || (b.mergedFrom.length > 0 && b.mergeNotes.length === 0);
+        // A block that only shows another section's merge or split offers no act and holds no confirmation or row of its own.
+        b.passive = Boolean(b.mergedInto) || (b.mergedFrom.length > 0 && b.mergeNotes.length === 0) || Boolean(b.splitElsewhere);
         if (b.passive) b.rows = [];
         const exp = i && !b.passive ? model.expected(tok) : null;
         b.ice = Boolean(exp && terms.isIce(exp.class));
         b.confirmation = exp ? model.confirmation(tok) : null;
         b.confirmToken = sp ? sp.thing : tok;
+        // CV-O2 (2026-12-14, Q-M7-1, widened): a Confirm assessed made in another section is held there; this block shows
+        // no confirmation, no ICE note and no Confirm assessed, and says where it is, unless it is the authoritative block
+        // of a merge, which holds any confirmation of either thing.
+        b.confirmedElsewhere = null;
+        if (b.confirmation && valid(b.confirmation.section) && b.confirmation.section !== R && b.mergeNotes.length === 0) {
+          b.confirmedElsewhere = { thing: model.info(b.confirmation.token).name, h: h8(b.confirmation.section), token: b.confirmation.token };
+          b.confirmation = null;
+          b.ice = false;
+        }
         blocks.set(tok, b);
         return b;
       };
@@ -943,15 +1163,21 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       } else {
         for (const id of replyIds) order.push(model.find(replyToken(R, id)));
         for (const k of knownNamed) order.push(placeKnown(knownToken(k)));
-        // J-M4-2: a split is shown with the thing it was split from, even when no item about it is shown here.
-        for (const sp of model.splits) if (order.includes(sp.rep)) blockFor(sp.token);
+        for (const t of forced.get(R) || []) if (!model.splitOf(t) && !order.includes(t)) order.push(t);
+        // CV-O2 (2026-12-14, Q-M7-1, widened): a split's authoritative block stays in the section where it was made, even
+        // when it holds no item; another section shows a block for it only with the moved attributes shown there (the
+        // items place it), so no empty duplicate. J-M4-2: a split an earlier page recorded with no section is shown, as
+        // then, with the thing it was split from.
+        for (const sp of model.splits) if (valid(sp.section) ? sp.section === R : order.includes(sp.rep)) blockFor(sp.token);
       }
       const record = [], notSaid = [], others = [];
       // CV-O2: a relation chosen for an attribute that the reply shown now says is about the record or about nothing no
       // longer fits; the page says it was cleared rather than hiding it.
+      // 2026-12-14 (W-PRO8-Δ23): a choice that a change of the review cleared (settleRelations) is said until the next
+      // Relation act on the item.
       const clearedRelation = (it) => {
         const chosen = relations.get(it.key) ?? null;
-        it.relation = chosen === null ? null : { groups: null, chosen, effective: null, cleared: true, unchecked: false };
+        it.relation = chosen === null && !relationsCleared.has(it.key) ? null : { groups: null, chosen, effective: null, cleared: true, unchecked: false };
       };
       for (const it of byReport.get(R)) {
         const base = baseTokenOf(it);
@@ -963,13 +1189,19 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           const eff = model.effOfAttr(it.key, base);
           const owner = sourceOf(it.slot, s.inventory).source.owner;
           it.thing = eff;
-          const saved = model.savedKey(eff);
-          if (saved !== owner && model.info(model.splitOf(eff) ? model.splitOf(eff).rep : eff)) {
+          // CV-O2 (2026-12-14, Q-M7-3, option B): an attribute about a merged thing whose saved survivor is undetermined
+          // has the chooser unless the thing that shows the merge is its owning type's effective referent; otherwise the
+          // chooser is offered when the key the save writes for its thing is not the owning type's key.
+          const fits = !model.splitOf(eff) && model.undetermined(eff)
+            ? model.find(effectiveReferent(owner) ?? '') !== eff
+            : model.savedKey(eff) !== owner;
+          if (fits && model.info(model.splitOf(eff) ? model.splitOf(eff).rep : eff)) {
             const d = currentReferentClass(owner);
             const g = relationGroups(d, model.expected(eff).class);
             const chosen = relations.get(it.key) ?? null;
             const effective = chosen !== null && g.all.has(chosen) ? chosen : null;
-            it.relation = { groups: g, chosen, effective, cleared: chosen !== null && effective === null, unchecked: effective !== null && g.c.includes(effective) };
+            const cleared = effective === null && (chosen !== null || relationsCleared.has(it.key));
+            it.relation = { groups: g, chosen, effective, cleared, unchecked: effective !== null && g.c.includes(effective) };
           } else {
             clearedRelation(it);
           }
@@ -1040,6 +1272,26 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const p = s.previous.mappings.find((m) => m.key === it.key);
     if (!p || typeof p.relation !== 'string') return null;
     return { key: it.key, curie: p.relation, label: terms.label(p.relation) };
+  }
+
+  /**
+   * CV-O2, V-O1's one exception (2026-12-13; widened 2026-12-14, W-PRO8-Δ23): a chosen relation that a later reply, a
+   * merge or a decision that changes a merge's survivor makes unavailable is cleared, with no act: removed from the
+   * relations held, so that a chooser that comes back reads `No relation` (the cleared choice is not restored), and the
+   * item says `The relation for {key} was cleared: it no longer fits.` until a Relation act on it. Run after every
+   * session method that can change the review (never inside a review).
+   */
+  function settleRelations() {
+    if (s.skeletonSha === null) return;
+    const held = relationsHeld();
+    if (held.size === 0) return;
+    for (const g of review(null).groups) {
+      for (const it of [...g.blocks.flatMap((b) => b.items), ...g.record.items, ...g.notSaid.items]) {
+        if (!it.relation || it.relation.chosen === null || it.relation.effective !== null || !held.has(it.key)) continue;
+        held.delete(it.key);
+        relationsClearedHeld(true).add(it.key);
+      }
+    }
   }
 
   /** The relation each attribute is to be saved with (the chosen one while it still fits), by key. */
@@ -1410,7 +1662,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * click, saved as the thing's `confirmation` whoever accepts it and whenever. One per thing, the latest; a click that
    * repeats it by the same name changes nothing.
    */
-  function confirmThing(token, at) {
+  function confirmThing(token, at, section = null) {
     if (!nameReady()) return { message: NAME_FIRST_TEXT };
     const model = thingModel();
     if (!model.info(token)) return NO_THING;
@@ -1418,7 +1670,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const held = confirmationsHeld();
     const prev = held.get(token);
     if (prev && prev.by === s.acceptorName) return { unchanged: true };
-    confirmationsHeld(true).set(token, { by: s.acceptorName, at });
+    // CV-O2 (2026-12-14, Q-M7-1, widened): made in the section of the block whose Confirm assessed was pressed (the view
+    // gives it); without one (a work file of an earlier page), that of the thing's first block.
+    confirmationsHeld(true).set(token, { by: s.acceptorName, at, section: sectionOf(token, section) });
     s.acts.push({ act: 'confirm', thing: refOf(token), by: s.acceptorName, at });
     return { ok: true };
   }
@@ -1444,7 +1698,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     if (!model.info(a) || !model.info(b)) return NO_THING;
     if (model.find(a) === model.find(b)) return { message: 'These things are already merged.' };
     const replyOf = (tok) => { const t = parseToken(tok); return t && !t.known ? sameReply(t.reportId) : null; };
-    const where = Number.isInteger(section) && validatedAnswer(section) ? sameReply(section) : replyOf(a) ?? replyOf(b);
+    const where = Number.isInteger(section) && validatedAnswer(section) ? sameReply(section) : replyOf(a) ?? replyOf(b) ?? sectionOf(a, null);
     mergesHeld(true).push({ a, b, by: s.acceptorName, at, section: where });
     s.acts.push({ act: 'merge', things: [refOf(a), refOf(b)], by: s.acceptorName, at });
     return { ok: true };
@@ -1459,6 +1713,17 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const things = [refOf(a), refOf(b)];
     s.acts.push({ act: 'clearMerge', things, clears: lastActIndex((x) => x.act === 'merge' && JSON.stringify(x.things) === JSON.stringify(things)), by: s.acceptorName, at });
     return { ok: true };
+  }
+
+  /**
+   * The section an act on a thing is made in (CV-O2, 2026-12-14, Q-M7-1, widened): `section` when it is a validated reply
+   * of the current skeleton (the view gives the section of the block whose control was pressed); else, for an act of a
+   * work file an earlier page wrote, the section of the thing's first block; else null.
+   */
+  function sectionOf(token, section) {
+    if (Number.isInteger(section) && validatedAnswer(section)) return sameReply(section);
+    const b = blockOf(token);
+    return b ? b.reportId : null;
   }
 
   /**
@@ -1491,7 +1756,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     if (moved.length === 0 || moved.length >= b.splitCandidates.length || !moved.every((k) => b.splitCandidates.includes(k))) {
       return { message: 'Choose some but not all of the attributes about this thing.' };
     }
-    splitsHeld(true).push({ thing: b.token, attributes: moved, by: s.acceptorName, at });
+    // CV-O2 (2026-12-14, Q-M7-1, widened): the split is made in the section of the block it was judged against.
+    splitsHeld(true).push({ thing: b.token, attributes: moved, by: s.acceptorName, at, section: b.reportId });
     s.acts.push({ act: 'split', thing: refOf(b.token), attributes: moved, by: s.acceptorName, at });
     return { ok: true };
   }
@@ -1518,13 +1784,15 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const held = relationsHeld();
     if ((held.get(key) ?? null) === value) return { unchanged: true };
     if (value === null) held.delete(key); else relationsHeld(true).set(key, value);
+    relationsClearedHeld().delete(key);
     s.acts.push({ act: 'relation', key, relation: value, by: s.acceptorName, at });
     return { ok: true };
   }
 
   /**
-   * Reject thing (CV-O2, v1.0; scope revised 2026-12-13 on the registrar's review of eb3de95, point 4). On a thing T it
-   * reaches (a) the type whose referent T is, (b) the attributes currently about T (after merges, about T or a thing
+   * Reject thing (CV-O2, v1.0; scope revised 2026-12-13 on the registrar's review of eb3de95, point 4; 2026-12-14 on the
+   * review of c9204a6: the effective referent and the scope across sections). On a thing T it
+   * reaches (a) the type whose effective referent T is, (b) the attributes currently about T (after merges, about T or a thing
    * merged into it; after a split of T, not those moved), and each carried item the previous SDD holds about it (the
    * thing a reply's type takes again, or a known thing): one that a validated reply covers is reconsidered and
    * rejected; one that none covers is reconsidered, so that it counts as open for Build prompt; and (c) when T is a
@@ -1534,25 +1802,37 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    */
   function rejectThing(token, at) {
     if (!nameReady()) return { message: NAME_FIRST_TEXT };
-    const { groups, model } = review(null);
+    const model = thingModel();
     const t = model.splitOf(token) ? token : model.find(token);
-    const block = groups.flatMap((g) => g.blocks).find((b) => b.token === t);
-    if (!block) return NO_THING;
-    const keys = new Set(block.items.map((it) => it.key));
-    // The previous SDD's keys of the thing: its known tokens, and the type keys whose referent it is.
-    const prevKeys = new Set();
-    const toks = model.splitOf(t) ? [] : model.members(t);
-    for (const x of toks) {
-      const i = model.info(x);
-      if (!i) continue;
-      if (i.known) prevKeys.add(i.key);
-      if (i.referentOf !== null) prevKeys.add(i.referentOf);
-    }
+    if (!model.splitOf(t) && !model.info(t)) return NO_THING;
+    // CV-O2 (2026-12-14, the registrar's review of c9204a6, J-M7-3): the scope is computed from the current assignments
+    // of every item of the review, whatever section shows it, never from the items of the block whose Reject thing was
+    // pressed or of the first block that names T. A known thing is one thing in every section (its token is its key); a
+    // reply's thing is named by its report and id. Until this revision the scope was the first block's items, so on a
+    // known thing shown in two sections the attributes shown in the other were missed (the registrar's reproduction).
+    // Q-M7-2 (option A, with the registrar's clarification): (a) and (c) only when T is the type's effective referent,
+    // the referent of the proposal currently shown for it, never a thing another reply gave as its referent.
     const carry = carried();
+    const tk = typeKeys();
+    /** An attribute about the thing `base` is about T once the session's merges and splits are applied. */
+    const onT = (base, key) => model.effOfAttr(key, base) === t;
+    const keys = new Set();
+    // (a) The types whose effective referent T is.
+    for (const k of tk) { const r = effectiveReferent(k); if (r !== null && !model.splitOf(t) && model.find(r) === t) keys.add(k); }
     for (const slot of slots()) {
+      if (slot.kind !== 'attribute') continue;
+      // (b) The attributes currently about T: the proposal currently shown for each, after the session's merges and
+      // splits.
+      const p = shownProposal(slot.key);
+      let base = null;
+      if (p && p.carried) base = namesThing(p.carried.about) ? knownToken(p.carried.about) : null;
+      else if (p && p.mapping && namesThing(p.mapping.about)) base = tokenIn(p.reportId, p.mapping.about);
+      if (base !== null && onT(base, slot.key)) { keys.add(slot.key); continue; }
+      // A carried attribute about a known thing T, or about a type's referent (the known thing keyed by the type's key)
+      // when T is that type's effective referent, is about T (CV-O2, restated 2026-12-14).
       const c = carry.get(slot.key);
-      if (!c || keys.has(slot.key)) continue;
-      if ((slot.kind === 'type' && prevKeys.has(slot.key)) || (slot.kind === 'attribute' && namesThing(c.about) && prevKeys.has(c.about))) keys.add(slot.key);
+      if (!c || !namesThing(c.about)) continue;
+      if (onT(knownToken(c.about), slot.key) || (tk.has(c.about) && keys.has(c.about) && !model.splitOf(t))) keys.add(slot.key);
     }
     // (c) The types whose referent T is, and the references and containments that connect them.
     const types = new Set(slots().filter((x) => x.kind === 'type' && keys.has(x.key)).map((x) => x.key));
@@ -1893,14 +2173,18 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     s.savedFiles.push({ name, sha256: sha256Hex(bytes) });
   }
 
+  // The session methods that can change the review settle the relations held after they run (settleRelations).
+  const settling = (fn) => (...args) => { const r = fn(...args); settleRelations(); return r; };
   return {
     state: s, terms,
-    openSchema, openPrevious, canStartWithoutPrevious, startWithoutNeedsConfirm, startWithoutPrevious,
+    openSchema: settling(openSchema), openPrevious: settling(openPrevious), canStartWithoutPrevious, startWithoutNeedsConfirm, startWithoutPrevious,
     summary, readiness, contractFindings, otherFlags, previousLine, isContract, notAdmitted, items, carried, openKeys, outcomeView, batches,
     promptsStale, reconsiderPending,
-    buildPromptSet, activate, checkPaste, buildRepair,
-    setName, decide, bulkKeys, acceptAll, setNullEquivalents, reconsider, keepCarried, clearDecision,
-    review, confirmThing, clearConfirmation, mergeThings, clearMerge, splitThing, clearSplit, setRelation, rejectThing,
+    buildPromptSet, activate, checkPaste: settling(checkPaste), buildRepair,
+    setName, decide: settling(decide), bulkKeys, acceptAll: settling(acceptAll), setNullEquivalents, reconsider: settling(reconsider),
+    keepCarried: settling(keepCarried), clearDecision: settling(clearDecision),
+    review, confirmThing: settling(confirmThing), clearConfirmation: settling(clearConfirmation), mergeThings: settling(mergeThings),
+    clearMerge: settling(clearMerge), splitThing: settling(splitThing), clearSplit: settling(clearSplit), setRelation, rejectThing: settling(rejectThing),
     buildSdd, recordSaved, reviewDetails,
   };
 }
