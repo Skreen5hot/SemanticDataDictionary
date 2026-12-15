@@ -245,3 +245,114 @@ the normative text, except Q-M8-5, where W-PRO8-Δ18 uses the existing template.
 - Does the Relation chooser follow the merge note? Yes. Its presence follows the same determined/undetermined rule, and
   a choice it loses is cleared with no act.
 - Does Q-M7-2 keep R-S39/Q-D1's E-ACC-ABOUT? Yes at the CLI, with no rule change. The page case is Q-M8-3.
+
+## Addendum: the judge's Task J questions (2026-12-14)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar. Worktree `C:/Users/aaron/sdd-wt/m8spec2`, branch `p8-m8spec2`, from `prop-008` at
+`86fc9d6`. Not pushed or merged.
+
+**Read.** Of the judge's record, only `review/proposals/prop-008/m8/judge.md`, *Questions on the text*. Also
+`m7/registrar-review-c9204a6.md`, CV-O2 of `spec/sdd-operator.md` (Reject thing, the sections, **Where an act on a
+thing is made**, **Merge with…**), W-PRO8-Δ22, W-PRO8-Δ18 and W-PRO1-Δ27, and R-S43 and V-S9 of
+`spec/sdd-service.md`. I did not read `m8/builder.md`, any other part of the judge's record, `src/`, `site/`,
+`aids/`, `tools/lib/`, `tools/oracle/` or `harness/`. I created no fixture.
+
+Each change below carries a dated note naming the judge's question and me.
+
+### 1. Carried items held about T (CV-O2, Reject thing)
+
+**Answer: partly a clarification, partly open.**
+
+**Decided.** The scope "reaches exactly" (a), (b) and (c). It is later than the *Revised 2026-12-12* sentence on
+carried items ("each carried item the previous SDD holds about the thing"), and (b)'s sentence on carried attributes
+restates that set. So the scope governs, and the earlier sentence says how a carried item within it is decided. I
+added this clarification after *Scope across sections*.
+
+**Open, Q-M8-6.** Which carried attributes (b) reaches when the proposal shown puts one about another thing U than its
+carried record does. There are two states:
+1. Accepted in this session on a reply that puts it about U.
+2. Reconsidered, undecided, and covered by a reply that puts it about U. The save still writes it as carried, about T.
+
+I recommend option C: reach what a save made now would write about T, which is state 2 and not state 1. The judge's
+V-O (both rules together) is option A.
+
+### 2. V-O session 48: an attribute moved by a split (CV-O2)
+
+**Answer: decided, a clarification.** (b) governs. After a split of T, the moved attributes are not in T's scope:
+**Reject thing** on the split's block reaches them "instead". The clarification is in the same note as question 1.
+
+### 3. A known survivor of merges made in two sections (CV-O2, Merge with…)
+
+**Answer: partly a clarification, partly open.**
+
+**Decided.** The rules are per merge. The general bullet says "no note, no **Clear decision** and no confirmation of
+that act". The pointer clause says "no **Clear decision** for the merge". The review's §1 says "Its authoritative note,
+undo and confirmation must remain there; other appearances link to it". So K's block in each section holds the
+note and **Clear decision** of the merge made there, plus the pointer to the other merge. I added this after the
+known-survivor pointer clause.
+
+**Open, Q-M8-7.** Whether such a block offers acts, and where a confirmation of K is shown. I recommend option A: an
+ordinary block of its section, with the confirmation where its **Confirm assessed** was made.
+
+### 4. W-PRO8-Δ22 (c), its last step
+
+**Answer: the step is dropped.** After **Reject thing** on A's t1, Name is rejected, so it is shown with B. A's section
+then goes, and A's t2 has no block. Reordering would not help: before that step, it is not settled whether A's
+section shows a block for A's t2, which has no item shown with A.
+
+The scene now ends with the export, whose last act is the Reject of Name. The phrase "no act for the last Reject
+thing" is removed. Reply-local scoping is still judged by the steps on B's t1, B's t2 and A's t1.
+
+### 5. Reject thing's (a) and (c) through a merge
+
+**Answer: open, Q-M8-8.** The text gives the membership only to (b). Read literally, (a) and (c) need T itself, and
+the review's §2 says "only when the targeted thing is the type's effective referent". Yet the type is shown under T's
+block, and a thing merged away has no block. I recommend option A: through the membership. The case is reached by a
+pair of two referents (Q-M8-2). Meanwhile no scene reaches it.
+
+### 6. V-S9 default time (SDD V-S9)
+
+**Answer: decided, a clarification, plus Q-M8-9.**
+
+"A function of the seed alone" bounds what the draws depend on, not the method. A draw may use a value a command wrote
+only when the seed fixes it, given that the acts run in order. In the default-time set, a value that compares a time
+taken from an act (R-S43's *latest*, rule (3), and what follows from them) is fixed only when the generator fixes
+that order.
+- **Distinct seconds?** Not required. Distinct seconds plus own times before any run is one way to fix the order. A
+  generator whose draws use no such value needs neither.
+- **Must own times precede any run?** No. R-S43 sets no order between an own `at` and the act's time.
+
+**Open, Q-M8-9.** Whether the default-time set should also draw own times later than any run, to cover that side of
+*latest*. I recommend option A. Meanwhile the judge's method (a new second per act, own times in 2020–2025) meets
+V-S9.
+
+### What the page and the judge's harness must change
+
+**The page:**
+- Question 2: **Reject thing** on T must not reach an attribute that a split of T moved to its new thing, even when
+  the previous SDD held it about T. If the page reaches it today, that is a fault.
+- Question 3: a known survivor of merges made in two sections must show, in each section, that section's merge note
+  and **Clear decision**, plus the pointer to the other. Nothing else changes until Q-M8-6 to Q-M8-8 are answered.
+
+**The judge's harness:**
+- W-PRO8-Δ22 (c): drop the step on A's t2 and the expected "no act for the last Reject thing".
+- V-O: apply (b)'s exclusion of attributes moved by a split (question 2).
+- V-O: judge merge notes and **Clear decision**s per merge (question 3).
+- V-O: admit either outcome in the open states:
+  - Q-M8-6's states 1 and 2 (its current union is option A);
+  - the acts and the confirmation of Q-M8-7's block;
+  - (a) and (c) through a merge (Q-M8-8).
+- V-S9: no change.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`. Neither changed any file.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 285 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` |
+| `registry-check.mjs` | `ok: 557 registry rows recompute (current and superseded), …, all 555 governed files are listed, every cited prefix resolves, …` |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11`, with the same 7 rerun-plan notes |
+
+The Status lines of both specs, and SDD-operator §15, carry a short note on these clarifications.
