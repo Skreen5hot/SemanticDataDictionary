@@ -1,0 +1,5 @@
+NODE_OPTIONS=--import=file:///C:/Users/aaron/sdd-wt/m8judgek3/harness/netguard.mjs
+node v25.2.1
+MINGW64_NT-10.0-19045 x86_64
+scale 1, seed m8-k3-h-s1, suites V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8,V-S9,V-S10
+network interfaces:

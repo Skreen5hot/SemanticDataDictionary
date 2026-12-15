@@ -747,3 +747,74 @@ node harness/props/v-o10.mjs --seed m4-v1.0-vo --sessions 60,68,101,105,110,179,
 ```
 
 Without `--no-pins` the run also replays the four pins first. Its exit code is 0 only when every property passes.
+
+# Task K, phase 2b: the full runs on page `8bad6d02`
+
+The independent judge wrote this: Claude, an agent, working at the direction of Aaron Damiano, registrar, as relayed
+by the coordinator. The worktree is `C:/Users/aaron/sdd-wt/m8judgek3`, branch `p8-m8judgek3`, from prop-008 `0247356`
+(phase 2a merged). The page is `dist/index.html` built from `0247356`: sha256
+`8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1`. Its hash was checked before and after each browser
+run (`page-hash.txt` in each evidence folder); it did not change. The CLI is `src/cli/sdd.mjs` at `0247356` (sha256
+`3dbf6ecc…3b1c`); Node v25.2.1 on Windows 10 (`h-s1/environment.txt`). The harness is phase 2a's, unchanged. The rules
+were those of phase 1; `m8/builder*` was not read and no sub-agent was used. The evidence is in `m8/judge-k/phase2b/`.
+
+## K11. Results on `8bad6d02`
+
+| Suite | Result | Evidence |
+|---|---|---|
+| Runner `witness-check` | **ok**, exit 0: 261 witness files, 5409 digests, 30 prompts obey R-S11 | `phase2b/runner/witness-check.txt` |
+| Runner `registry-check` | **ok**, exit 0: 557 rows recompute, 555 governed files listed | `phase2b/runner/registry-check.txt` |
+| Runner (W-*), in H-S1 | **641 pass, 0 fail, 0 pending**, exit 0 | `phase2b/h-s1/runner.txt` |
+| H-O1 | **102/102**, exit 0; nothing counted apart | `phase2b/scenes/h-o1.*` |
+| H-O3 | **19/19**, exit 0 | `phase2b/scenes/h-o3.*` |
+| H-S1 on the host, `sh harness/h-s1.sh <out> 1 m8-k3-h-s1` | **pass, exit 0**: 0 failed, 0 incomplete; guard controls 2/2 and 1/1; **guard log empty** (`netguard.log`, 0 bytes) | `phase2b/h-s1/summary.txt`, `h-s1.out` |
+| V-S1 (CLI half) / V-S2 / V-S3 / V-S4 | **441/441** / **400/400** / **200/200** / **400/400** | `phase2b/h-s1/properties.*` |
+| V-S5 / V-S6 / V-S7 / V-S8 | **380/380** / **676/676** / **200/200** / **200/200** | the same |
+| V-S9 (n=130, with its named regressions and the replay of `ci-704f416` V-S9 g3/17's saved inputs) | **130/130**; the g3/17 replay passes ("the judge model refuses E-USAGE, exit 2": 1 pass, 0 fail) | the same |
+| V-S9 default time (the second set) | **26/26** | the same |
+| V-S10 | **18/18** | the same |
+| `props-verdict --require-full` | **pass**: 0 violations, 0 incomplete, every suite at its stated n | `phase2b/h-s1/properties-verdict.txt` |
+| V-S1 browser half, seed `m8-k3-v-s1` | **441/441**, exit 0: all 35 clauses ok; 431 browser cases ran; saved files equal the CLI's bytes (`acceptance.at` masked) 246/246, and after C-S7 (NSC) 57/57; guard log empty | `phase2b/v-s1-browser/` |
+| V-O1 / V-O2 / V-O3, n=300, seed `m4-v1.0-vo` | **300/300** / **300/300** / **300/300**, no crash; `chainNote` 186 pass, 0 fail | `phase2b/v-o/vo-n300.*` |
+| V-O pins: J-M7-3 (a), (b), control (c); CI session 100 (W-PRO8-Δ21 (a)) | **4/4 pass** | the same log |
+| V-O regression lists (J-M6-1, J-M6-2, J-M6-4, Q-D3, J-M6-6, Task-E-105, Q-M7-1) | **none failing** | the same |
+| V-O, recorded seeds: m4 (60, 68, 101, 105, 110, 179, 271) | **7/7** all three | `phase2b/v-o/seed-m4.*` |
+| V-O, CI `b6cd6c4` (22, 83, 144, 169, 175, 265, 280) | **7/7** all three | `phase2b/v-o/seed-b6cd6c4.*` |
+| V-O, CI `704f416` (90, 120) | **2/2** all three | `phase2b/v-o/seed-704f416.*` |
+| V-O, CI `5274a24` (100) | **1/1** all three | `phase2b/v-o/seed-5274a24.*` |
+| Drop-confirm control: `--n 12 --control-drop-act confirm --no-pins` | **bites**: V-O1 4/12; "acts as performed" fails 33 times, in exactly the 8 sessions holding a Confirm act (0, 1, 2, 3, 4, 6, 7, 10) and in no other; V-O2, V-O3 12/12 | `phase2b/v-o/control-drop-confirm.*` |
+
+The recorded seeds were run with the K10 command lines. The page under the V-O runs, H-O1 and H-O3 was checked
+before and after (`v-o/page-hash.txt`, 6 lines; `scenes/page-hash.txt`, 2 lines; all `8bad6d02…`).
+
+## K12. Every failure, classified
+
+There is no failure on `8bad6d02` other than the control's, which is the intended one (K11). Phase 2a's one failure
+class is gone: sessions 32, 35, 85 and 223, whose chain notes named a key while a later merge was undetermined
+(J-M8-1 and the two-referent case), pass, and `chainNote` holds in all 300 sessions. No J-M8-n bug report is written.
+
+## K13. Counted apart (open)
+
+Counted in the n=300 V-O run; either outcome is admitted only in the form the text allows (K1, K8).
+- **Q-M8-6:** state 1, 18; state 2, T the carried record's thing, 66; state 2, T the shown proposal's thing, 28. The
+  page reaches the item each time.
+- **Q-M8-8:** 5. Of these, (a), a type whose effective referent is merged with T: the page reaches 1 and leaves 1;
+  (c), a reference or containment with an end such a type: the page leaves 3.
+- The Q-M8-6 and Q-M8-8 cases fall in 46 sessions.
+- **Q-M8-7:** 7, all in session 223, all "acts offered, confirmation not shown".
+- **Q-M8-2 and its extension (K-Q2, K-Q3):** notes 153; two-referent pairs 233; the chooser of a two-referent pair
+  291 (no chooser: 197 about the thing that does not show the merge, 94 about the one that does); chain pointers 18;
+  notes of chains not modelled 217.
+- **Q-M8-5 (wording):** 63.
+- **K-Q2's key, not computed:** 16 determined chain notes, whose keys agree in every chain.
+
+Judged in the same run, for scale: chain notes 178 (162 neutral, 16 determined); choosers 2345, of which 481 for a
+split-moved attribute; T's membership through a merge 64 (unknown 0); `Split from` blocks in another section 30, and attributes a split moved elsewhere in Reject thing's scope 3; a
+previous SDD's about 100; known survivors in two sections 7. Nothing was counted apart in H-O1, H-O3 or H-S1.
+
+## K14. Not verified
+
+- The mutants: not asked for in phase 2b.
+- The key a determined chain names is checked for agreement across the chain's notes, not computed (as in K10).
+- The withdrawn Task J classifications (K4) were not rechecked on `b7a1c04f`.
+- H-S1 ran on the host, not in the container; the V-S1 browser half ran apart, as H-S1's `SCOPE` line says.
