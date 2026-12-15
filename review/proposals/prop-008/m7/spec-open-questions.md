@@ -602,3 +602,68 @@ shows `Split from t1`, in CI `620b72b`, V-O sessions 172, 206 and 266.
 
 **Admit meanwhile.** Either `{id}` in `Split from {id}` after such a merge. The harness already does this
 (`splitRelabelled`). No scene draws the case.
+
+---
+
+# An open question from the judge's Task M, for the registrar (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar and product owner. Branch `p8-m8spec5`, from `prop-008` at `5d8a3db`. The judge's
+question is M-Q1 (`review/proposals/prop-008/m8/judge.md`, M5), and the case is `m8/j-m8-2/README.md`.
+
+## Q-M8-12. What an earlier section's block says of a known thing merged in a later section, and where a confirmation made there goes (SDD-operator CV-O2)
+
+**The case (J-M8-2).**
+1. With `minimal/sdd-thing-ice.jsonld` as the previous SDD, reply A names the known thing
+   `th:at:Organization/Cost Center`.
+2. **Confirm assessed** is made on its block in A's section, and Cost Center is accepted on A.
+3. Reply B is checked.
+4. In B's section, B's `t1` is merged with the known thing. B's `t1` is a referent, and so the survivor.
+
+**What the text decides** (CV-O2, clarified 2026-12-15):
+- A's section stays, for the item and the confirmation.
+- It shows the known thing's block by its key, `Known from the previous SDD`, holding Cost Center.
+- No block in A is marked as `t1` other than A's own `t1`. The page's second `t1` block is a defect.
+
+**What it does not decide.**
+- (i) **What the known block in A says of the merge.** CV-O2 gives a later reply's block for a known thing merged away
+  the text `{thing} is merged into {id} of Reply {h} and will be saved with it.`, with `Go to the merge`, and no act
+  of its own. It says this only for "a later reply".
+- (ii) **Where the confirmation made in A is shown once the merge stands.** Two rules point different ways:
+  - **Where an act on a thing is made** (iii), on the review's widened Q-M7-1: a **Confirm assessed** has its
+    authoritative block in the section where it was made, and other sections link to it.
+  - **Merge with…** (J-M6-6, option C): the merge's authoritative block "alone holds the merge note, its **Clear
+    decision** and any confirmation of either thing".
+
+  They differ only when the confirmation and the merge were made in different sections. Page `8bad6d02` puts the
+  confirmation on B's `t1`.
+
+**Options for (i).**
+- **A. The later reply's rendering.** The block holds that section's items and says `{thing} is merged into {id} of
+  Reply {h} and will be saved with it.` with `Go to the merge`. It offers no **Merge with…**, **Split…** or
+  **Reject thing**. This is what the page does when there is no confirmation (J-M8-2's control).
+- **B. A plain known block.** It says nothing of the merge and offers its acts as before. The person then sees no
+  sign there that the thing will be saved with B's `t1`.
+
+**Options for (ii).**
+- **A1. The confirmation stays where it was made.** It stays on the known block in A, with its **Clear decision**. B's
+  `t1` block says `The confirmation of {thing} is on its block in Reply {hA}.` with `Go to the confirmation`. Nothing
+  moves when the merge is made or cleared. The confirmation keeps the anchor the review gave it.
+- **A2. The confirmation moves to the merge's block.** It is shown on B's `t1`, the merge's authoritative block, and
+  the known block in A says the confirmation pointer, naming B. This is the page's behaviour. It moves back when the
+  merge is cleared.
+
+**Recommendation.** A for (i), and A1 for (ii).
+- A for (i) gives one rendering for a known thing merged away in every section other than the merge's.
+- A1 follows the later and wider ruling (the review's §1, "Apply the same principle consistently to splits and
+  confirmations made on known things"), and keeps an act's anchor fixed, as Q-M8-2's recommendation does for merges.
+- J-M6-6's "any confirmation of either thing" would then read: any confirmation made in the section where the merge
+  was made.
+- What is saved is the same either way: a confirmation of the thing merged away names the survivor (SDD R-S39).
+
+**Admit meanwhile.**
+- Either rendering of the known block's merge text, and its acts, in an earlier section.
+- Either placement of a confirmation made in that section.
+- The decided parts are to be judged: one block by key, holding the section's items about it, and nothing else in
+  that section marked with the survivor's id or as the survivor.
+- No scene draws the case.
