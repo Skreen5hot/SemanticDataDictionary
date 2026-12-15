@@ -1189,7 +1189,7 @@ enumerated from both documents:
 | C-S3 | CV-O2, CV-O3, SDD-operator §4, W-JO3, W-PRO1-Δ27 |
 | C-S4 | CV-O1, CV-O2, NP-O5, SDD-operator §4, W-JO3, W-PRO1-Δ27 |
 | C-S5 | PR-O5 |
-| C-S6 | CV-O3, OO-3, PR-O8, RV-O4, SDD-operator §4, SDD-operator §5, SDD-operator §15, V-O1, W-JO3, W-PRJ-Δ6, W-PRO1-Δ14, W-PRO8-Δ8, W-PRO8-Δ11 |
+| C-S6 | CV-O2, CV-O3, OO-3, PR-O8, RV-O4, SDD-operator §4, SDD-operator §5, SDD-operator §15, V-O1, W-JO3, W-PRJ-Δ6, W-PRO1-Δ14, W-PRO8-Δ8, W-PRO8-Δ11 |
 | C-S7 | RV-O2, SDD-operator §4, W-JO3 |
 | G1 | G2 |
 | H-S1 | H-O1, H-O2, SDD-operator §15, W-JO1, W-JO2, W-JO3, W-JO4 |
@@ -1211,7 +1211,7 @@ enumerated from both documents:
 | R-S13 | W-PRO3-Δ1, W-PRO8-Δ5 |
 | R-S14 | NP-O3, NP-O6, PR-O4, RV-O3, RV-O4, SDD-operator §2 |
 | R-S16 | PR-O2, SDD-operator §2, W-PRO2-Δ2 |
-| R-S17 | G2, PR-O1, RV-O2, W-PRJ-Δ6, W-PRO1-Δ5, W-PRO1-Δ6, W-PRO1-Δ20 |
+| R-S17 | CV-O3, G2, PR-O1, RV-O2, W-PRJ-Δ6, W-PRO1-Δ5, W-PRO1-Δ6, W-PRO1-Δ20 |
 | R-S18 | CV-O3, PR-O1, RV-O2, SDD-operator §2, W-PRO1-Δ6, W-PRO8-Δ11 |
 | R-S20 | RV-O4, W-PRO5-Δ1 |
 | R-S21 | RV-O4, SDD-operator §2, W-PRO2-Δ2, W-PRO4-Δ1, W-PRO5-N |
@@ -1224,6 +1224,7 @@ enumerated from both documents:
 | R-S36 | CV-O2, PR-O8, RV-O1 |
 | R-S38 | CV-O2, CV-O3, PR-O8, W-PRO8-Δ1, W-PRO8-Δ10, W-PRO8-Δ11 |
 | R-S39 | CV-O2, CV-O3, PR-O8, RV-O4, SDD-operator §6, SDD-operator §15, V-O1, W-PRO1-Δ21, W-PRO8-Δ14, W-PRO8-Δ16, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ23 |
+| R-S40 | CV-O2, PR-O8, SDD-operator §15 |
 | R-S41 | CV-O2, CV-O3, W-PRO7-Δ2 |
 | R-S42 | CV-O2, PR-O8, RV-O1, W-PRO8-Δ4 |
 | R-S43 | CV-O2, CV-O3, OO-3, PR-O8, V-O1, W-PRO1-Δ14, W-PRO1-Δ18, W-PRO1-Δ21, W-PRO8-Δ11, W-PRO8-Δ20 |
@@ -1271,6 +1272,9 @@ enumerated from both documents:
 | W-CS6-Δ38 | W-PRO8-Δ8 |
 | W-CS6-Δ39 | CV-O2, W-PRO8-Δ7 |
 | W-CS6-Δ43 | CV-O3 |
+| W-CS6-Δ48 | CV-O2, CV-O3 |
+| W-CS6-Δ49 | CV-O2 |
+| W-CS6-Δ50 | CV-O3 |
 | W-CS6-Δ54 | W-PRO8-Δ9 |
 | W-CS6-Δ55 | W-PRO8-Δ10 |
 | W-CS6-Δ56 | W-PRO8-Δ10 |
@@ -1280,6 +1284,7 @@ enumerated from both documents:
 | W-CS6-Δ82 | W-PRO1-Δ14 |
 | W-CS6-Δ84 | W-PRO1-Δ21 |
 | W-CS6-Δ85 | W-PRO1-Δ20 |
+| W-CS6-Δ88 | CV-O2 |
 | W-CS6-Δ94 | SDD-operator §15 |
 | W-CS6-Δ97 | W-PRO8-Δ17 |
 | W-CS6-Δ98 | SDD-operator §15, W-PRO1-Δ31 |

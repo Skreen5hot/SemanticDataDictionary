@@ -667,3 +667,87 @@ question is M-Q1 (`review/proposals/prop-008/m8/judge.md`, M5), and the case is 
 - The decided parts are to be judged: one block by key, holding the section's items about it, and nothing else in
   that section marked with the survivor's id or as the survivor.
 - No scene draws the case.
+
+---
+
+# An open question from the builder's J-M8-3 fix, for the registrar (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar and product owner. Branch `p8-m8spec6`, from `prop-008` at `62deda9`. The builder
+could not settle three points after fixing J-M8-2 and J-M8-3 (`m8/j-m8-3/README.md`); they are N-Q1 to N-Q3 in
+`review/proposals/prop-008/m8/spec.md`. N-Q2 and N-Q3 are decided by the text. N-Q1 is this question.
+
+| Question | Recommendation |
+|---|---|
+| Q-M8-13 | A: keep R-S39; the item says, while the merge or split stands, that it will be saved open |
+
+## Q-M8-13. A carried item that a merge or split reopens (SDD-operator CV-O2, CV-O3; SDD R-S39)
+
+**The case (J-M8-3).**
+1. The previous SDD holds the known things `th:at:…capacity-gb-2` and `th:at:…version-8`, accepted by Dana Reviewer at
+   the same second, and the item `at:…version-8`, accepted by her, `about` `th:at:…version-8`.
+2. `at:…version-8` is reconsidered and not decided again. It reads `Reconsidering. The acceptance by Dana Reviewer
+   from the previous SDD is what will be saved unless you decide again.`
+3. `th:at:…version-8` is merged with `th:at:…capacity-gb-2`. With equal acceptance times, SDD R-S39 rule (3) keeps
+   `th:at:…capacity-gb-2`, the earlier key.
+4. The save writes `at:…version-8` in `open`. Without the merge, it writes the carried acceptance.
+
+The same holds for a carried item that is not reconsidered (it reads `Accepted by {name}`), and for a carried item
+that a split moves to its new thing (SDD W-CS6-Δ50).
+
+**The text.** Three passages meet, and they disagree here:
+- SDD R-S39, *Merge*: "A carried attribute about the other thing is not re-pointed, since a carried mapping is
+  byte-identical (R-S17): it moves to `open`, for the person to decide again." *Split* says the same of a moved carried
+  attribute. W-CS6-Δ48, W-CS6-Δ49 and W-CS6-Δ50 witness it, and the CLI does it.
+- CV-O2, **Reconsider**: "A reconsidered item with no decision in this session is decided by its carried record". Its
+  text says that record "is what will be saved unless you decide again".
+- CV-O3, *The SDD records the decisions held*: "for each carried item not decided in this session, its carried record
+  byte-identical", and in the same paragraph "each merge and split as SDD R-S39 applies it". A save whose SDD would
+  differ is to be refused with `This save would not record your decisions as made, …`, and the registrar ruled on
+  2026-12-14 that any valid workflow reaching that text is a page defect.
+
+No passage says that a merge or a split reopens a carried item on the page. The page today saves the item open, as
+R-S39 does, with no refusal, and the item keeps its Reconsidering or Accepted text.
+
+**Options.**
+- **A. Keep R-S39, and say it on the item.** While a merge or split of the session stands, its survivor is determined,
+  and a carried item with no decision in this session is about the thing taken away (or is moved by the split), the
+  item reads a fixed text instead of its carried text. For example:
+  `Open after the merge: {thing} is merged into {survivor}, and a carried record is saved only as it was, so this item
+  will be saved open. Accept or Reject it to decide it again.` For a split: `Open after the split: …`.
+  - The item counts as open for **Build prompt**, as a carried item reached by **Reject thing** does.
+  - CV-O3's sentence gains "unless a merge or split of the session moves it to `open` (SDD R-S39)".
+  - It needs RV-O1 templates and one scene. The CLI and its witnesses are unchanged.
+  - **Clear decision** on the merge or split restores the carried text.
+- **B. Refuse the save.** A save in which a merge or split would move a carried item with no decision in this session
+  to `open` saves nothing and names the item, for example `Nothing was saved. {key}: the merge of {a} and {b} takes
+  away the thing this carried item is about, so it would be saved open. Accept or Reject it, or clear the merge.`
+  - Nothing changes silently, but the page refuses what C-S6 accepts (W-CS6-Δ48 exits 0). CV-O3 says the page applies
+    C-S6's refusals, so this is a page-only refusal, a new rule.
+- **C. Re-point carried attributes in R-S39.** A carried attribute about the thing taken away is written about the
+  survivor.
+  - This is a CLI change against W-CS6-Δ48, W-CS6-Δ49 and W-CS6-Δ50, and needs its own witness.
+  - The mapping is then no longer the carried record. Either it keeps Dana Reviewer's acceptance, which recorded
+    `about` another thing, or it takes the merge's name and time, which records an acceptance that nobody made. Both
+    go against "Attribution is never invented" (CV-O3, the ruling on Q-D3) and SDD R-S43.
+
+**Recommendation.** A.
+- R-S39's rule was ruled on 2026-12-12 ("M1's four rules accepted"), and its reason stands: a carried record is saved
+  only as it was.
+- A tells the person before the save what the save will write. The merge or split is a decision held, so CV-O3's
+  "records exactly the decisions held" still holds.
+- B blocks a valid act and adds a refusal that C-S6 does not have. C changes the CLI and records a decision that was not
+  made.
+
+**What follows for the merge note in J-M8-3.** Under A or B, in J-M8-3's order no mapping names
+`th:at:…capacity-gb-2`, and the note reads the neutral text (CV-O2, N-Q3). Under C, `at:…version-8` would name it,
+and the note would read `… will be saved as th:at:…capacity-gb-2.`
+
+**Admit meanwhile.**
+- A save that writes such an item open, as R-S39 does.
+- The item's carried text (`Reconsidering. …` or `Accepted by {name}`) while the merge or split stands. No fixed text
+  is in RV-O1 yet, so none can be judged.
+- Not admitted: the save writing the carried record for an item that R-S39 moves to `open`. The page's save must equal
+  C-S6's. The text `This save would not record your decisions as made, …` is not admitted either: it is still a page
+  defect wherever a valid workflow reaches it.
+- No scene draws the case. It is V-O `m8-m-b` session 243.

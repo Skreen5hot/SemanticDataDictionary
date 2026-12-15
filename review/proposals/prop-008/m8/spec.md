@@ -585,3 +585,136 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
 
 SDD-operator's Status line and §15 carry a short note. `spec/sdd-service.md` is unchanged.
+
+## Addendum: the builder's J-M8-2 and J-M8-3 points (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar. Worktree `C:/Users/aaron/sdd-wt/m8spec6`, branch `p8-m8spec6`, from `prop-008` at
+`62deda9`. Not pushed or merged.
+
+**Read.**
+- `m8/j-m8-2/README.md` and `m8/j-m8-3/README.md`, the judge's M4 item 5 and M5 in `m8/judge.md`.
+- The builder's three points, as the orchestrator described them (behaviour only).
+- CV-O2 and CV-O3 of `spec/sdd-operator.md`, and R-S39, R-S40, W-CS6-Δ48, W-CS6-Δ49, W-CS6-Δ50 and W-CS6-Δ88 in
+  `spec/sdd-service.md`.
+
+I read no builder record and nothing under `src/`, `site/`, `aids/`, `tools/lib/`, `tools/oracle/` or `harness/`. I
+created no fixture.
+
+### N-Q1. The carried item that a merge reopens (J-M8-3's Version)
+
+**Answer: open, Q-M8-13.** Three passages disagree:
+- R-S39, *Merge*: a carried attribute about the thing taken away "is not re-pointed … it moves to `open`"
+  (W-CS6-Δ48). *Split* says the same (W-CS6-Δ50).
+- CV-O2: the item "is decided by its carried record", which "is what will be saved unless you decide again".
+- CV-O3 holds both "for each carried item not decided in this session, its carried record byte-identical" and "each
+  merge and split as SDD R-S39 applies it". Its self-check text is a page defect wherever a valid workflow reaches it.
+
+Nothing says that a merge reopens a carried item on the page.
+
+I recommend option A: keep R-S39. While the merge or split stands, the item says that it will be saved open, and it
+counts as open for **Build prompt**.
+- B, refusing the save, refuses what C-S6 accepts.
+- C, re-pointing in R-S39, changes the CLI against three witnesses. It would also record an acceptance that nobody
+  made, against "Attribution is never invented" and SDD R-S43.
+
+CV-O3 now names the question in a dated note.
+
+### N-Q2. A J-M8-2 variant made by merges
+
+**Answer: decided, by M-Q1's points (1) and (2) and by Q-M7-1 A. I added a clarification in CV-O2.**
+
+The case:
+- In A, the known Cost Center (T) is merged with the known `ot:Organization` (K). K survives by rule (1).
+- In B, B's `t1` is merged with K.
+
+A must show:
+- **One block for K, by its key**, `Known from the previous SDD`, with A's report and no `data-thing` of B's.
+  M-Q1 (1): an earlier section shows a known thing that a later merge put into a later reply's thing "by its key …
+  as **Things first** does". The removal clause governs only a section that shows a block for the survivor, and A
+  shows none for B's `t1`.
+- **The first merge's note and its Clear decision on that block.** "The act's authoritative block is in that
+  section" (**Where an act on a thing is made**, Q-M7-1 A), and "The survivor's block in that section is its
+  authoritative block" (**Merge with…**). The first merge's survivor is K. A's section must therefore stay while that
+  merge stands.
+- **A's items about K and about T in that block.** A shows a block for the first merge's survivor, so T has no block
+  in A (the removal clause).
+- **No other block marked as `t1`** but A's own `t1` (if A has one), holding only its own items. M-Q1 (2): "never
+  marked as another reply's thing".
+- **The note's text** is the chain's (K-Q2). It is neutral while either merge is undetermined, and otherwise names
+  the key that a save made now writes for the thing that survives the chain.
+
+What the text leaves open:
+- What K's block says of B's merge, and whether it offers acts other than the first merge's Clear decision. This is
+  Q-M8-12 (i). Recommended: the merged-into text with `Go to the merge`.
+- What B's `t1` block shows for the first merge (a pointer, and its `{id}`). This is Q-M8-2 as extended.
+
+The page's second block marked as B's `t1` is a defect, as in J-M8-2.
+
+### N-Q3. What "carries" means for the survivor
+
+**Answer: decided, a clarification in CV-O2.** "The save carries it" is SDD R-S40's **carried**, judged before
+R-S39's merges and splits. It does not mean "writes to `things`". The text says so in four places:
+- "C-S6 starts from the things the previous SDD carries (R-S40)".
+- A `{"key": K}` reference names "a thing of the previous SDD that this act writes before its merges and splits
+  (carried, or named again in this act)". CV-O2's definition of determined repeats "as things of its act before its
+  merges and splits".
+- Dropping a thing that no mapping names comes after the merges and splits ("Then merges are applied, then splits;
+  then every thing that no mapping of the SDD names is dropped").
+- R-S39 and W-CS6-Δ88 give a determined survivor that is then not written: "A survivor of the previous SDD that this
+  act then does not write to `things` … moves to `retiredThings` … `mergedInto` null".
+
+What this means for J-M8-3:
+- Both things resolve, and the page's survivor is right: `th:at:…capacity-gb-2` by rule (3), equal times and then
+  key order, as in W-CS6-Δ48. In the other order, `th:at:…version-8` survives by the earlier time (W-CS6-Δ49).
+- Read as "writes", W-CS6-Δ88's merge would be refused, E-ACC-THING-ACT, since its survivor is not written. It exits 0.
+
+The note:
+- In the failing order, no "key that a save made now writes for the thing that survives" exists. The survivor is
+  written only to `retiredThings` (R-S39 uses "write" for `things`, apart from "moves to `retiredThings`"). So the
+  note reads the neutral text, the only text that names no key. This is the same reasoning as K-Q2's for a chain.
+- In the passing order, it reads `… will be saved as th:at:…version-8.`
+- The builder's fix is right.
+
+I added the sentence after **A chain of merges**: a determined survivor that a save made now would not write to
+`things`, and every note of such a chain, gets the neutral text.
+
+### What the page and the judge's harness must change
+
+**The page:**
+- **N-Q2:** fix the merge variant as J-M8-2 was fixed. In A's section, show K's known block by key, holding the first
+  merge's note, its **Clear decision** and A's items about K and T. Remove the second block marked as B's `t1`. If A
+  shows no block for K at all now, restore it.
+- **N-Q3:** no change. The J-M8-3 note fix stands.
+- **N-Q1:** no change until Q-M8-13 is answered. The save must keep writing such an item open, as C-S6 does.
+
+**The judge's harness:**
+- **N-Q2:** judge M-Q1's decided points for an earlier section that a merge made there keeps:
+  - one known block by key;
+  - the first merge's note and Clear decision on it;
+  - T's items under it;
+  - no block in that section with the later reply's report or marked as its `t1`.
+
+  Admit either Q-M8-12 (i) rendering, and Q-M8-2's chain outcomes in B (`noteChain`, `mergeChainPointer`).
+- **N-Q3:** judge J-M8-3's note.
+  - The survivor follows R-S39 with R-S40's carried (the times decide, rule (3)).
+  - The note names a key only when the save writes that key to `things`, and then exactly that key. Look the key up in
+    the save's `things`, not by evidence.
+  - When the save moves the survivor to `retiredThings`, the note must read the neutral text.
+  - Session 243 should then pass in either order.
+- **N-Q1:** admit a save that writes such an item open, and the item's carried text while the merge stands. Count it
+  apart. Do not admit a save that writes the carried record, or the text `This save would not record your decisions
+  as made, …`.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 295 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`. It added the new citations to the generated tables: R-S40 (CV-O2, PR-O8, §15), W-CS6-Δ48, Δ49, Δ50 and Δ88, and CV-O2 under C-S6, CV-O3 under R-S17. |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, all 555 governed files are listed, every cited prefix resolves, …`; no file changed |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+SDD-operator's Status line and §15 carry a short note. In `spec/sdd-service.md`, only the generated citation tables
+changed.
