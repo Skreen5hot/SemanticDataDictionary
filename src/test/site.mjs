@@ -2449,6 +2449,9 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const st1b = notesOf(s);
       s.decide(CC, 'accept', T(3));
       const st2 = [notesOf(s).map((x) => x[2]), ch()];
+      // Q-M8-2 (unruled; the builder's choice, not judged by the scene): a determined survivor's block shows the merge,
+      // as before M8 (the act's survivor, t2, by R-S39 rule (4)), with every item about either thing.
+      const q82 = blocksOf(s).map((b) => [b.name, b.mergeNotes.length, keyed(b)]);
       const rel = s.setRelation(CC, 'bfo:BFO_0000178', T(4));
       const inA = itemIn(s, CC).relation && itemIn(s, CC).relation.groups.a.includes('bfo:BFO_0000178');
       s.decide(ORG, 'accept', T(5));
@@ -2469,6 +2472,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(st1b, st1[0]), `(1) after Accept Name: ${JSON.stringify(st1b)}`),
         expect(eq(st2, [[AS_CC], ['No relation', 'No relation']]), `(2) ${JSON.stringify(st2)}`),
         expect(rel.ok && inA, `(2) the relation: ${JSON.stringify(rel)}`),
+        expect(eq(q82, [['t2', 1, [ORG, NAMEK, CC]]]), `(2) Q-M8-2, the builder's choice: ${JSON.stringify(q82)}`),
         expect(eq(st3, [[[h, 't1', AS_ORG]], [null, null], true]), `(3) ${JSON.stringify(st3)}`),
         expect(eq(st4, [[AS_CC], ['No relation', 'No relation']]), `(4) ${JSON.stringify(st4)}`),
         expect(eq(st5, [PEND]), `(5) ${JSON.stringify(st5)}`),
