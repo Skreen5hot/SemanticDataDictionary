@@ -21,7 +21,8 @@ used; no `node_modules` was touched.
 |---|---|
 | `ca788e5` | Page (`site/session.mjs`, `site/app.mjs`): anchoring, Reject thing on the effective referent and across sections, the merge note's neutral text, the Relation chooser and the relation's clearing; site tests W-PRO8-Δ18 to Δ23, six restated |
 | `b081b8c` | Witnesses W-CS6-Δ105 and Δ106 (no CLI change) |
-| *(this commit)* | Browser scenes W-PRO8-Δ18 to Δ23, the relation's clearing, the restated control states and five restated scenes; the Q-M8-2 choice in the site test; this record |
+| `53043b6` | Browser scenes W-PRO8-Δ18 to Δ23, the relation's clearing, the restated control states and five restated scenes; the Q-M8-2 choice in the site test; this record |
+| *(this commit)* | This record: the commit table |
 
 Each new page test was run first on the page built from `5b46b00` (`b7a1c04f…`, the page the registrar reviewed),
 then on this branch's page (§11). It failed on `b7a1c04f` except the controls that are meant to pass there: W-PRO8-Δ20
