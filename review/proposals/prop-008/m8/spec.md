@@ -465,3 +465,64 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
 
 SDD-operator's Status line and §15 carry a short note on these clarifications. `spec/sdd-service.md` is unchanged.
+
+## Addendum: the judge's Task L questions (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar. Worktree `C:/Users/aaron/sdd-wt/m8spec4`, branch `p8-m8spec4`, from `prop-008` at
+`135afc1`. Not pushed or merged.
+
+**Read.**
+- Of the judge's record, only `review/proposals/prop-008/m8/judge.md`, the Task L questions: L5, and L2 item 5 and L3
+  items 2 and 5, which they cite.
+- CV-O2 of `spec/sdd-operator.md`: *Each validated reply in its own section*, *The same reply, and another reply*,
+  **Split…**, **Merge with…**.
+- R-S39's *Merge* and *Split* in `spec/sdd-service.md`.
+
+I did not read any builder record, `src/`, `site/`, `aids/`, `tools/lib/`, `tools/oracle/` or `harness/`. I created no
+fixture.
+
+**Result.** The text decides neither question. CV-O2 now names each as open where it applies, in a dated note.
+
+### L-Q1. A reply every item of which is accepted on an earlier reply
+
+**Answer: open, Q-M8-10.**
+- "The validated replies of the session are shown … each in a section" shows the section.
+- The keep rule is written for "an earlier reply". Its text, `This reply's items are now shown under a later reply.`,
+  fits no latest reply.
+- Neither passage says what such a section holds.
+
+I recommend option A: show the section with no blocks, and a fixed text saying that its items are accepted on an
+earlier reply and shown there.
+
+### L-Q2. `Split from {id}` after a later merge takes the thing split away
+
+**Answer: open, Q-M8-11.**
+- `{id}` is the thing split.
+- The thing merged away has no block.
+- R-S39 applies merges before splits. It names a merged-away thing by its survivor for a merge's pair and for a
+  confirmation, but says nothing of a split's `thing`. "A thing reference that names no such thing is
+  E-ACC-THING-ACT" could even be read to refuse it.
+
+I recommend option A: name the merge's survivor, which is what the page shows. R-S39 should then say the same of a
+split's `thing`, with a CLI witness. The builder should report what the CLI and the page's save do with such a split
+today.
+
+### What the page and the judge's harness must change
+
+- **The page:** nothing until the questions are answered. If the CLI refuses a split whose `thing` a merge of the
+  same act took away, the page's save of sessions 172, 206 and 266 is a separate fault. The builder should check.
+- **The harness:** nothing. It already admits either outcome for both (`lQ1`, `splitRelabelled`). No scene draws
+  either case.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`. Neither changed any file.
+
+| Tool | Result |
+|---|---|
+| `citations.mjs` | `ok: 285 cross-document citations, …` |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, all 555 governed files are listed, …` |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+SDD-operator's Status line and §15 carry a short note. `spec/sdd-service.md` is unchanged.

@@ -527,3 +527,78 @@ not drawn now.
 
 **Assumed meanwhile.** A generator that draws own times only before any run meets V-S9. The judge's harness, which
 draws 2020–2025, needs no change until this is answered.
+
+---
+
+# Open questions from the judge's Task L, for the registrar (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar and product owner. Branch `p8-m8spec4`, from `prop-008` at `135afc1`. The judge's
+questions are in `review/proposals/prop-008/m8/judge.md`, L5. The text decides neither question, and CV-O2 now says
+so where each applies.
+
+| Question | Recommendation |
+|---|---|
+| Q-M8-10 | A: show the section, with a fixed text saying where its items are |
+| Q-M8-11 | A: `Split from {id}` names the merge's survivor, and R-S39 says the same of a split's `thing` |
+
+## Q-M8-10. The section of a reply every item of which is accepted on an earlier reply (SDD-operator CV-O2)
+
+**The case.** A paste is checked against the current prompt and validates. It is a different reply, with another
+CheckReport. Every item it covers is accepted in this session on an earlier reply, so each is shown with that reply
+("an item accepted in this session with the reply it was accepted on"). No item is shown with the new reply, and no
+act names its things. CI `620b72b`, V-O session 80: the reply covers only `ot:Ticket 0`, which is accepted on reply
+`1efa52c3`. The page shows no section for it.
+
+**The text.** Two passages meet, and neither decides:
+- "The validated replies of the session are shown in the order they were checked, each in a section" shows the
+  section.
+- "An earlier reply's section is shown while an item is shown with it, or an act of the session names one of its
+  things or was made in it" keeps a section only while something keeps it. It is written for "an earlier reply",
+  though, and its text, `This reply's items are now shown under a later reply. …`, fits no latest reply.
+
+Neither says what such a section would hold. Its things' blocks would hold no item.
+
+**Options.**
+- **A. Show the section, holding no blocks**, with a fixed text such as `Every item of this reply is accepted on an
+  earlier reply and shown there. Clear decision on an item there to decide it on this reply.` A paste that the page
+  reports as validated is then never without a trace. The section goes as any earlier reply's does once a later
+  reply is checked and nothing keeps it.
+- **B. No section.** The rule for an earlier reply applies to every reply: a section is shown only while an item is
+  shown with it or an act keeps it. This is the page's behaviour. The validated status is then the only sign of the
+  paste.
+- **C. Show the section as Things first would**, with its things' blocks and no items. This adds blocks that hold
+  nothing to decide.
+
+**Recommendation.** A. It needs one template in RV-O1 and a locator, and it tells the person why a validated reply
+shows nothing to decide.
+
+**Admit meanwhile.** Either a section or none, for such a reply. The harness already does this (`lQ1`). No scene
+draws the case.
+
+## Q-M8-11. Which thing `Split from {id}` names once a later merge takes the thing split away (SDD-operator CV-O2; SDD R-S39)
+
+**The case.** A split of the session is made on `t2`, and a later merge of the session takes `t2` into `t1`. The page
+shows `Split from t1`, in CI `620b72b`, V-O sessions 172, 206 and 266.
+
+**The text.**
+- `{id}` is the thing split, as the dialog's title `Split {id}` names it.
+- The thing merged away has no block.
+- In a save, merges are applied before splits (SDD R-S39, *Split*).
+- R-S39 says that a reference to a thing that an earlier merge took away names that merge's survivor, but it says so
+  only for a merge's pair and for a `confirmations` entry's `thing` (*Merge*). It says nothing of a split's `thing`.
+  There, "a thing reference that names no such thing is E-ACC-THING-ACT" could also be read to refuse it.
+
+**Options.**
+- **A. The merge's survivor (`Split from t1`).** This is the page's behaviour, and it matches the thing the attributes
+  are moved from in a save. It follows Q-M8-2's recommendation for a chain's pointer, which names the thing that
+  survives. R-S39 should then say outright that a split's `thing` naming a thing merged away names the thing that
+  survives the merges, as it says for a confirmation, with a CLI witness.
+- **B. The thing split (`Split from t2`).** The label keeps the person's act as made. It then names a thing that has
+  no block.
+
+**Recommendation.** A, together with the R-S39 sentence. Ask the builder what the CLI does today with a split whose
+`thing` a merge of the same act took away, and what the page passes for it.
+
+**Admit meanwhile.** Either `{id}` in `Split from {id}` after such a merge. The harness already does this
+(`splitRelabelled`). No scene draws the case.
