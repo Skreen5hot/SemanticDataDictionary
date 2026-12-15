@@ -30,7 +30,7 @@ const names = new Set([...guide.matchAll(/`([A-Za-z0-9_./-]+\.(?:jsonld|json|txt
 const files = [];
 const missing = [];
 for (const n of [...names].sort()) {
-  if (n.startsWith('dist/') || n.startsWith('review/') || n.startsWith('project/')) continue;
+  if (n.startsWith('dist/') || n.startsWith('review/') || n.startsWith('project/') || n === 'SHA256SUMS.txt') continue;
   const hit = roots.map((r) => join(r, n)).find((p) => existsSync(p) && statSync(p).isFile());
   if (hit) files.push(hit); else missing.push(n);
 }
