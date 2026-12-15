@@ -1536,6 +1536,79 @@ try {
       JSON.stringify({ sB, org0, texts, acts }));
   } catch (e) { check('W-PRO8-Δ22 (a) (driver)', false, e.stack || String(e)); }
 
+  // W-PRO8-Δ22 (c), corrected 2026-12-14 on the judge's Task J question 4 (the step on A's t2 dropped).
+  await fresh('W-PRO8-Δ22 (c)');
+  try {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName(ND);
+    await acceptIn(NAMEK);
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-things-mappings-first.txt'), 'utf8'));
+    const where = await ev(`${HELPERS} const sec = (k) => $$('[data-testid="reply"]').indexOf(item(k).closest('[data-testid="reply"]')); return [sec(${JSON.stringify(NAMEK)}), sec(${JSON.stringify(ORGK)}), sec(${JSON.stringify(CCK)})];`);
+    const n0 = ((await exportOf(`click('Export review details');`)).acts || []).length;
+    const st = async () => [await decisionOf(ORGK), await decisionOf(NAMEK), await decisionOf(CCK)];
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(1, 't1')});`);
+    const s1 = await st();
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(ORGK)}));`);
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(1, 't2')});`);
+    const s2 = await st();
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(CCK)}));`);
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(0, 't1')});`);
+    const s3 = await st();
+    const acts = ((await exportOf(`click('Export review details');`)).acts || []).slice(n0).map((a) => [a.act, a.key, a.decision]);
+    const RJ = `Rejected by ${ND}`, AC = `Accepted by ${ND}`;
+    check('W-PRO8-Δ22 (c) reply-local ids (corrected 2026-12-14: the step on A\'s t2 dropped): Reject thing on B\'s t1 -> ot:Organization only; on B\'s t2 -> Cost Center only; on A\'s t1 -> Name only; the export\'s acts after the Accept of Name',
+      sB.startsWith('Validated:') && JSON.stringify(where) === JSON.stringify([0, 1, 1]) &&
+      JSON.stringify(s1) === JSON.stringify([RJ, AC, '']) && JSON.stringify(s2) === JSON.stringify(['', AC, RJ]) && JSON.stringify(s3) === JSON.stringify(['', RJ, '']) &&
+      JSON.stringify(acts) === JSON.stringify([['decide', ORGK, 'reject'], ['clearDecision', ORGK, 'reject'], ['decide', CCK, 'reject'], ['clearDecision', CCK, 'reject'], ['decide', NAMEK, 'reject']]),
+      JSON.stringify({ sB, where, s1, s2, s3, acts }));
+  } catch (e) { check('W-PRO8-Δ22 (c) (driver)', false, e.stack || String(e)); }
+
+  // ---------- The judge's Task J questions (2026-12-14), as the spec delegate answered them in CV-O2 ----------
+  const ORG_NEW = (() => { const r = JSON.parse(fs.readFileSync(W('minimal/proposal-org-cc-new.txt'), 'utf8'));
+    r.things = [{ id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORGK], rationale: 'Each record is about one organizational unit.' }];
+    r.mappings = [{ ...ORG_M, referent: 't1' }, { ...NAME_M, about: 't1' }, { ...CC_M, about: 't1' }];
+    return JSON.stringify(r, null, 2); })();
+  await fresh('Task J question 2');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK, NAMEK]);
+    const sR = await pasteText(ORG_NEW);
+    await ev(`${HELPERS} click('Split…', thing('t1')); const d = document.querySelector('[data-testid="dialog-split"]');
+      $$('input[type="checkbox"]', d).find((x) => x.getAttribute('aria-label') === ${JSON.stringify(NAMEK)}).click(); click('Split', d);`);
+    const name0 = await decisionOf(NAMEK);
+    await ev(`${HELPERS} click('Reject thing', thing('t1'));`);
+    const s1 = [await decisionOf(ORGK), await decisionOf(NAMEK), await decisionOf(CCK)];
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(0, 'Split from t1')});`);
+    const s2 = await decisionOf(NAMEK);
+    const RJ = `Rejected by ${ND}`;
+    check('Task J question 2 (CV-O2, clarified 2026-12-14): Name, carried about ot:Organization and put about t1 by the reply, split from t1; Reject thing on t1 -> ot:Organization and Cost Center rejected, Name unchanged; Reject thing on the Split from block -> Name rejected',
+      sR.startsWith('Validated:') && name0 && name0.startsWith('Reconsidering.') && JSON.stringify(s1) === JSON.stringify([RJ, name0, RJ]) && s2 === RJ,
+      JSON.stringify({ sR, name0, s1, s2 }));
+  } catch (e) { check('Task J question 2 (driver)', false, e.stack || String(e)); }
+  await fresh('Task J question 3');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const N = fs.readFileSync(W('minimal/proposal-org-cc-new.txt'), 'utf8');
+    const sN = await pasteText(N);
+    await mergeIn('t1', CCT);
+    await nextSecond();
+    const sN2 = await pasteText(N.replace('"a cost center"', '"a finance cost center"'));
+    await mergeIn('t1', CCT);
+    const st = await sectionsOf();
+    const hN = st[0] ? st[0].h : '', hN2 = st[1] ? st[1].h : '';
+    const P = PEND('t1', CCT);
+    const blk = (g) => g && g.blocks.filter((b) => b.name === CCT).map((b) => [b.items, b.notes, b.from, b.buttons.includes('Clear decision')]);
+    const count = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').length;`);
+    const go = await goFrom(1, 'go-to-merge');
+    check('Task J question 3 (CV-O2, clarified 2026-12-14): the known survivor of a merge made in N and one made in N2: in each section its block holds that section\'s merge note and Clear decision and the pointer to the other merge; two notes; Go to the merge from N2 focuses N\'s note',
+      sN.startsWith('Validated:') && sN2.startsWith('Validated:') && st.length === 2 && st[0].kept && !st[1].kept &&
+      JSON.stringify(blk(st[0])) === JSON.stringify([[[], [P], `t1 of Reply ${hN2} is merged into ${CCT}; the merge is on its block in Reply ${hN2}. Go to the merge`, true]]) &&
+      JSON.stringify(blk(st[1])) === JSON.stringify([[[CCK], [P], `t1 of Reply ${hN} is merged into ${CCT}; the merge is on its block in Reply ${hN}. Go to the merge`, true]]) &&
+      !st[1].blocks.some((b) => b.name === 't1') && count === 2 && go.testid === 'merge-note' && go.section === 0 && go.inView,
+      JSON.stringify({ sN, sN2, st, count, go }));
+  } catch (e) { check('Task J question 3 (driver)', false, e.stack || String(e)); }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {

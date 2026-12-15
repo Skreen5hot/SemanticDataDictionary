@@ -210,3 +210,60 @@ Restated in the suites (expected outcomes changed by M8, not by the builder): si
 W-PRO8-Δ14, Δ16, Δ17 (the note's text) and J-M7-2 (no empty `Split from` block in reply 1); browser J-M4-2 (merge),
 W-PRO1-Δ22, W-PRO8-Δ14, Δ17 (the note's text) and J-M7-2 (the same). The new browser scenes are each wrapped so that a
 missing element fails that scene alone (`… (driver)`), not the run.
+
+## 12. The judge's Task J questions, as the spec delegate answered them (branch `p8-m8build2`)
+
+*Added 2026-12-14 at the orchestrator's direction, for the registrar.* Worktree `C:/Users/aaron/sdd-wt/m8build2`,
+branch `p8-m8build2`, from `prop-008` at `2c9ccba` (this branch's first part merged). The builder read, besides the header's
+files, CV-O2's notes of 2026-12-14 on the judge's Task J questions in `spec/sdd-operator.md` (Reject thing's scope,
+**Merge with…**, W-PRO8-Δ22 (c)) and `m8/spec.md`, *Addendum: the judge's Task J questions*. It did not read
+`m8/judge.md`, `m8/judge-j/` or any other `judge*` file, nor any of `harness/` but `UI-CONTRACT.md`.
+
+**Question 2: an attribute a split of T moved (a change).** The text: the scope is exact, so after a split of T an
+attribute moved to the split's new thing is outside T's scope even when the previous SDD held it about T; **Reject
+thing** on the split's block reaches it "instead". The page at `2c9ccba` (`71d4f8cf…`) took it through the carried
+clause when its carried record was about T's **type** and T was that type's effective referent: the shown-proposal
+branch excluded it (the split), but the clause `tk.has(c.about) && keys.has(c.about)` did not look at splits. Case:
+`minimal/sdd-things.jsonld`, `minimal-organization-v2.json`, Reconsider `ot:Organization` and Name; a reply giving t1
+as `ot:Organization`'s referent with Name and Cost Center about t1; **Split…** t1, Name; **Reject thing** on t1
+rejected `ot:Organization`, Cost Center **and Name**. The fix: an attribute that a split of T moved is skipped before
+(b) and the carried clause (`movedFromT`). Now **Reject thing** on t1 rejects Cost Center and `ot:Organization`, and on
+the `Split from t1` block, Name. Site test and browser scene *Task J question 2*: both fail on `71d4f8cf`, pass now.
+
+**Question 3: a known survivor of merges made in two sections (no change).** The text: the rules are per merge; in
+each section the authoritative block of the merge made there holds that merge's note and **Clear decision**, and the
+pointer for the other merge. The page already did so (notes filtered by the merge's section, `mergedFrom` for the
+others). Case: `minimal/sdd-things.jsonld`, Reconsider `ot:Organization`; reply N (`proposal-org-cc-new.txt`), merge
+N's t1 into `th:at:Organization/Cost Center` on N; reply N2 (N with another label), merge N2's t1 into the same known
+thing on N2 → N's section (kept for acts) and N2's each show the known block with its own note, **Clear decision** and
+`t1 of Reply {h} is merged into th:at:Organization/Cost Center; the merge is on its block in Reply {h}.` for the other;
+two notes on the page; **Go to the merge** from N2 focuses N's note. **Clear decision** on N2's merge leaves N's, and
+N2's t1 returns. Site test and browser scene *Task J question 3*: pass on `71d4f8cf` and now.
+
+**W-PRO8-Δ22 (c), corrected (no change).** The site test drops the step on A's t2; a new browser scene performs the
+corrected scene through the page (the three **Reject thing**s, the two **Clear decision**s, the export's five acts after
+the Accept of Name). Both pass, on `71d4f8cf` and now.
+
+**Q-M8-6 to Q-M8-9: no rule built; the page's current behaviour.**
+- Q-M8-6 (carried attributes the proposal shown puts about another thing U): the union (option A). **Reject thing** on
+  T reaches such an attribute through the carried clause (carried about T, or about T's type when T is its effective
+  referent), and **Reject thing** on U reaches it through the proposal shown; in both states 1 and 2.
+- Q-M8-7 (the block of a known survivor of two merges): each authoritative block is an ordinary block: it offers
+  **Reject thing**, **Merge with…**, **Split…** (two or more attributes) and **Confirm assessed** (information content,
+  unconfirmed). A confirmation of that survivor is shown on **each** of those blocks, with its **Clear decision**: a
+  block holding a merge note never shows the confirmation pointer (§9, item 2), so the anchoring of the confirmation
+  to its section does not apply there.
+- Q-M8-8 ((a) and (c) through a merge): through the membership (option A): (a) takes a type whose effective referent
+  resolves, through the session's merges, to T.
+- Q-M8-9 (V-S9's default times): the generator's, not the page's; nothing here.
+
+**Page and suites.** `dist/index.html`: 2,486,522 bytes, sha256
+`4e738d38f30488cef9610425da5d2b482319e513ac74291fe991c705441b4391` (two builds, the same bytes).
+
+| Suite | `2c9ccba`'s page (`71d4f8cf…`), new tests | This branch |
+|---|---|---|
+| Witnesses | (CLI unchanged) | 280/280 |
+| Schemas | — | PASS |
+| Site | 112/113 (Task J question 2) | 113/113 |
+| Project mode | — | 45/45 |
+| Browser scenes, three runs | 81/82 (Task J question 2) | 82/82, 82/82, 82/82 |

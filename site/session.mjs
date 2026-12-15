@@ -1819,8 +1819,13 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const keys = new Set();
     // (a) The types whose effective referent T is.
     for (const k of tk) { const r = effectiveReferent(k); if (r !== null && !model.splitOf(t) && model.find(r) === t) keys.add(k); }
+    // CV-O2 (clarified 2026-12-14 on the judge's Task J question 2): an attribute that a split of T moved to its new
+    // thing is outside T's scope, even when the previous SDD held it about T (or about the type whose effective
+    // referent T is); Reject thing on the split's block reaches it instead. Until this revision the carried clause
+    // below still took it, when its carried record was about T's type.
+    const movedFromT = (key) => !model.splitOf(t) && model.splits.some((sp) => sp.rep === t && sp.attributes.includes(key));
     for (const slot of slots()) {
-      if (slot.kind !== 'attribute') continue;
+      if (slot.kind !== 'attribute' || movedFromT(slot.key)) continue;
       // (b) The attributes currently about T: the proposal currently shown for each, after the session's merges and
       // splits.
       const p = shownProposal(slot.key);

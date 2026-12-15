@@ -2406,7 +2406,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const a = run(), b = run();
       return all(expect(a.ok, `(a) ${a.why}`), expect(b.ok, `(b) ${b.why}`));
     });
-    test('W-PRO8-Δ22 (c) the control, reply-local ids: Name accepted on A (about A\'s t1); B the same ids; Reject thing on B\'s t1, B\'s t2, A\'s t1, A\'s t2 reach only what each thing is', () => {
+    test('W-PRO8-Δ22 (c) the control, reply-local ids: Name accepted on A (about A\'s t1); B the same ids; Reject thing on B\'s t1, B\'s t2 and A\'s t1 reach only what each thing is (the step on A\'s t2 dropped, 2026-12-14, Task J question 4)', () => {
       const s = fresh();
       const A = pasteMinimal(s, 'minimal/proposal-things.txt');
       s.setName(NAME);
@@ -2424,14 +2424,11 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       s.clearDecision(CC, T(5));
       s.rejectThing(M.replyToken(A.reportId, 't1'), T(6));
       const s3 = st();
-      s.rejectThing(M.replyToken(A.reportId, 't2'), T(7));
-      const s4 = st();
       const acts = actsOf(s, n).map((x) => [x.act, x.key, x.decision ?? null, x.at]);
       return all(expect(B.report.status === 'validated' && where.every(Boolean), JSON.stringify(where)),
         expect(eq(s1, [RJ, AC, U]), `B's t1: ${s1}`),
         expect(eq(s2, [U, AC, RJ]), `B's t2: ${s2}`),
         expect(eq(s3, [U, RJ, U]), `A's t1: ${s3}`),
-        expect(eq(s4, s3), `A's t2: ${s4}`),
         expect(eq(acts, [['decide', ORG, 'reject', T(2)], ['clearDecision', ORG, 'reject', T(3)], ['decide', CC, 'reject', T(4)], ['clearDecision', CC, 'reject', T(5)], ['decide', NAMEK, 'reject', T(6)]]), JSON.stringify(acts)));
     });
 
@@ -2480,6 +2477,47 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
           ['decide', ORG, 'accept', T(5)], ['clearDecision', ORG, 'accept', T(6)], ['clearDecision', CC, 'accept', T(7)]]), JSON.stringify(acts)),
         expect(eq(st6, [AS_ORG]), `(6) ${JSON.stringify(st6)}`),
         expect(out.bytes && mask(out.bytes) === mask(W('minimal/sdd-merged-new.jsonld')) && v.mappings.find((m) => m.key === CC).relation === null, `(6) the save: ${why(out)}`));
+    });
+
+    // ---------- The judge's Task J questions (2026-12-14), as the spec delegate answered them in CV-O2 ----------
+    test('Task J question 2 (CV-O2, clarified 2026-12-14): after a split of T, Reject thing on T does not reach the moved attribute, though the previous SDD held it about T\'s type; Reject thing on the Split from block reaches it instead', () => {
+      const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG, NAMEK]);
+      const T1 = { id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORG], rationale: 'Each record is about one organizational unit.' };
+      const R = s.checkPaste(replyText(skOf(prompt), [T1], [{ ...ORG_M, referent: 't1' }, { ...NAME_M, about: 't1' }, { ...CC_M, about: 't1' }]));
+      const t1 = M.replyToken(R.reportId, 't1');
+      const carriedAbout = s.items().find((x) => x.key === NAMEK).carriedRecord?.about;
+      const sp = s.splitThing(t1, [NAMEK], T(1), R.reportId);
+      const split = blocksOf(s).find((b) => b.split);
+      const n = actsOf(s).length;
+      const r1 = s.rejectThing(t1, T(2));
+      const acts1 = actsOf(s, n).map((x) => [x.act, x.key, x.decision ?? null]);
+      const r2 = split ? s.rejectThing(split.token, T(3)) : null;
+      const acts2 = actsOf(s, n + acts1.length).map((x) => [x.act, x.key, x.decision ?? null]);
+      return all(expect(R.report.status === 'validated' && carriedAbout === ORG && sp.ok && split && eq(keyed(split), [NAMEK]), JSON.stringify([R.report.status, carriedAbout, sp, split && keyed(split)])),
+        expect(r1.ok && eq(acts1, [['decide', CC, 'reject'], ['decide', ORG, 'reject']]), `Reject thing on t1: ${JSON.stringify(acts1)}`),
+        expect(r2 && r2.ok && eq(acts2, [['decide', NAMEK, 'reject']]), `Reject thing on the split block: ${JSON.stringify(acts2)}`));
+    });
+    test('Task J question 3 (CV-O2, clarified 2026-12-14): a known survivor of two merges made in two sections shows, in each, that section\'s merge note and Clear decision and the pointer to the other merge; clearing the merge made in N2 leaves the one made in N, and the t1 of N2 returns', () => {
+      const { s } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const N = s.checkPaste(text(W('minimal/proposal-org-cc-new.txt')));
+      const nt1 = M.replyToken(N.reportId, 't1');
+      const m1 = s.mergeThings(nt1, CC_T, T(1), N.reportId);
+      const N2 = s.checkPaste(text(W('minimal/proposal-org-cc-new.txt')).replace('"a cost center"', '"a finance cost center"'));
+      const n2t1 = M.replyToken(N2.reportId, 't1');
+      const m2 = s.mergeThings(n2t1, CC_T, T(2), N2.reportId);
+      const hN = H(s, N.reportId).slice(0, 8), hN2 = H(s, N2.reportId).slice(0, 8);
+      const shape = () => s.review().groups.map((g) => [g.reportSha.slice(0, 8), g.keptForActs, g.blocks.filter((b) => b.name === CCT || b.name === 't1')
+        .map((b) => [b.name, keyed(b), b.mergeNotes.map((m) => [noteOf(m), m.tokens]), b.mergedFrom.map((m) => [m.id, m.h, m.tokens]), b.passive])]);
+      const two = shape();
+      const notes = s.review().groups.flatMap((g) => g.blocks.flatMap((b) => b.mergeNotes)).length;
+      s.clearMerge(n2t1, CC_T, T(3));
+      const after = shape();
+      const P = PENDING('t1', CCT);
+      return all(expect(N.report.status === 'validated' && N2.report.status === 'validated' && N2.reportId !== N.reportId && hN2 !== hN && m1.ok && m2.ok, 'the replies or the merges'),
+        expect(eq(two, [[hN, true, [[CCT, [], [[P, [nt1, CC_T]]], [['t1', hN2, [n2t1, CC_T]]], false]]],
+          [hN2, false, [[CCT, [CC], [[P, [n2t1, CC_T]]], [['t1', hN, [nt1, CC_T]]], false]]]]), JSON.stringify(two)),
+        expect(notes === 2, `${notes} merge notes`),
+        expect(eq(after, [[hN, true, [[CCT, [], [[P, [nt1, CC_T]]], [], false]]], [hN2, false, [['t1', [CC], [], [], false]]]]), JSON.stringify(after)));
     });
 
   }
