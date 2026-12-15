@@ -1,0 +1,483 @@
+event 4: paste (3444 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 7: paste (1014 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 35: paste (868 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 41: paste (3220 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 51: paste (1014 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 63: paste (3220 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 70: Split dialog lists ["at:Cost~0Center 0/Notes","at:Cost~0Center 0/Active","at:Cost~0Center 0/Purchase Date"]; checking ["at:Cost~0Center 0/Notes","at:Cost~0Center 0/Active"]
+event 71: Split enabled: true
+event 71: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t2","section":"4b83c096","items":["at:Cost~0Center 0/Notes","at:Cost~0Center 0/Active"]}]}
+event 82: paste (3220 characters): Rejected: 4 problem(s). Nothing from this reply can be used.
+event 115: paste (3396 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 128: paste (4456 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 136: paste (4484 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 139: Go to the confirmation on block #9 {"thing":"th:at:Cost~0Center 0/Active","splitFrom":null,"known":true,"section":"ae852153","own":"th:at:Cost~0Center 0/Active Known from the previous SDD cco:ont00000444 (Measurement Unit of Energy) The confirmation of th:at:Cost~0Center 0/Active is on its block in Reply 78e3316c. Go to the confirmation Reject thingMerge with…","link":true}
+event 139: focus: {"at":"P[confirmation]","inConfirmation":true,"thing":"th:at:Cost~0Center 0/Active","splitFrom":null,"known":true,"section":"78e3316c"}
+event 143: Merge dialog, choosing "t2" (recorded "t2")
+before event 144 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "78e3316c",
+  "ae852153"
+ ],
+ "items": [
+  {
+   "key": "at:Organization 1/Status 2",
+   "dec": "Accepted by Alice",
+   "section": "78e3316c",
+   "block": "known:th:at:Cost~0Center 0/Active",
+   "chooser": true
+  },
+  {
+   "key": "at:Organization 1/URL 3",
+   "dec": "Accepted by Alice",
+   "section": "78e3316c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/URL",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/URL 2",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "ot:Organization 1",
+   "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+   "section": "ae852153",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/Correct",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "ot:Cost~0Center 0",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Email",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Purchase Date",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Capacity GB",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Active",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": "known:th:at:Cost~0Center 0/Ports~1Protocols",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/IP Address",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:th:at:Cost~0Center 0/Ports~1Protocols",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": "known:th:at:Cost~0Center 0/Active",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/Status",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Notes",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/a~1b~0c",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Name",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Organization 1",
+   "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=t1 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "t1 cco:ont00000087 (Ordinal Date Identifier) From the LLM's replyx -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE-----at:Cost~0Center 0/URL at:Cost~0Center 0/URL 2Evidence 1 for ot:Cost~0Center 0. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Alice. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=t2 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "t2 cco:ont00001094 (Act of Espionage) From the LLM's replythe act of inspecting itot:Organization 1 at:Organization 1/Status 2The records of ot:Organization 1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Cost~0Center 0",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=ot:Cost~0Center 0 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-known= data-token=k:ot:Cost~0Center 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "ot:Cost~0Center 0 Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Cost~0Center 0/Ports~1Protocols",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=th:at:Cost~0Center 0/Ports~1Protocols data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-known= data-token=k:th:at:Cost~0Center 0/Ports~1Protocols tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "th:at:Cost~0Center 0/Ports~1Protocols Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Cost~0Center 0/Active",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=th:at:Cost~0Center 0/Active data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-known= data-token=k:th:at:Cost~0Center 0/Active tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "th:at:Cost~0Center 0/Active Known from the previous SDD cco:ont00000444 (Measurement Unit of Energy) Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Alice. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=t1 data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-token=r2:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "t1 cco:ont00000087 (Ordinal Date Identifier) From the LLM's replyx -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE-----at:Cost~0Center 0/URL at:Cost~0Center 0/URL 2Evidence 1 for ot:Cost~0Center 0. W-CHK-THING-ICE · t1 · class · cco:ont00000087 · R-S38 — class cco:ont00000087 (Ordinal Date Identifier) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=t2 data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-token=r2:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "t2 cco:ont00001094 (Act of Espionage) From the LLM's replythe act of inspecting itot:Organization 1 at:Organization 1/Status 2The records of ot:Organization 1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Cost~0Center 0",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=ot:Cost~0Center 0 data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-known= data-token=k:ot:Cost~0Center 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "ot:Cost~0Center 0 Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:Cost~0Center 0/Ports~1Protocols",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=th:at:Cost~0Center 0/Ports~1Protocols data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-known= data-token=k:th:at:Cost~0Center 0/Ports~1Protocols tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "th:at:Cost~0Center 0/Ports~1Protocols Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:Cost~0Center 0/Active",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=th:at:Cost~0Center 0/Active data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-known= data-token=k:th:at:Cost~0Center 0/Active tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "th:at:Cost~0Center 0/Active Known from the previous SDD cco:ont00000444 (Measurement Unit of Energy) The confirmation of th:at:Cost~0Center 0/Active is on its block in Reply 78e3316c. Go to the confirmation Reject thingMerge with…"
+  }
+ ]
+}
+after event 144: {
+ "message": "",
+ "sections": [
+  "78e3316c",
+  "ae852153"
+ ],
+ "items": [
+  {
+   "key": "at:Organization 1/Status 2",
+   "dec": "Accepted by Alice",
+   "section": "78e3316c",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/URL 3",
+   "dec": "Accepted by Alice",
+   "section": "78e3316c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/URL",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/URL 2",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "ot:Organization 1",
+   "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+   "section": "ae852153",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Ports~1Protocols",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Organization 1/Correct",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": "t2",
+   "chooser": false
+  },
+  {
+   "key": "ot:Cost~0Center 0",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Email",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Purchase Date",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Capacity GB",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:ot:Cost~0Center 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Active",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": "known:th:at:Cost~0Center 0/Ports~1Protocols",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/IP Address",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": "known:th:at:Cost~0Center 0/Ports~1Protocols",
+   "chooser": true
+  },
+  {
+   "key": "at:Cost~0Center 0/Status",
+   "dec": "Rejected by Alice",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Notes",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/a~1b~0c",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Name",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Cost~0Center 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Organization 1",
+   "dec": "Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.",
+   "section": "ae852153",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Cost~0Center 0/Active and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "ae852153",
+   "block": "t2"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=t1 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "t1 cco:ont00000087 (Ordinal Date Identifier) From the LLM's replyx -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE-----at:Cost~0Center 0/URL at:Cost~0Center 0/URL 2Evidence 1 for ot:Cost~0Center 0. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Alice. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=t2 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "t2 cco:ont00001094 (Act of Espionage) From the LLM's replythe act of inspecting itot:Organization 1 at:Organization 1/Status 2The records of ot:Organization 1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Cost~0Center 0",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=ot:Cost~0Center 0 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-known= data-token=k:ot:Cost~0Center 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "ot:Cost~0Center 0 Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Cost~0Center 0/Ports~1Protocols",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=th:at:Cost~0Center 0/Ports~1Protocols data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-known= data-token=k:th:at:Cost~0Center 0/Ports~1Protocols tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "th:at:Cost~0Center 0/Ports~1Protocols Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "78e3316c",
+   "attrs": "data-testid=thing data-thing=t2 data-report=78e3316c011fd4480ecff5630d13614af7ba4103e0b3050b7ae57207f00374cf data-token=r2:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "78e3316c",
+   "own": "t2 cco:ont00001094 (Act of Espionage) From the LLM's replythe act of inspecting itot:Organization 1 at:Organization 1/Status 2The records of ot:Organization 1 are about this. th:at:Cost~0Center 0/Active of Reply ae852153 is merged into t2; the merge is on its block in Reply ae852153. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=t1 data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-token=r2:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "t1 cco:ont00000087 (Ordinal Date Identifier) From the LLM's replyx -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE-----at:Cost~0Center 0/URL at:Cost~0Center 0/URL 2Evidence 1 for ot:Cost~0Center 0. W-CHK-THING-ICE · t1 · class · cco:ont00000087 · R-S38 — class cco:ont00000087 (Ordinal Date Identifier) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=t2 data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-token=r2:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "t2 cco:ont00001094 (Act of Espionage) From the LLM's replythe act of inspecting itot:Organization 1 at:Organization 1/Status 2The records of ot:Organization 1 are about this. Evidence and rationale assessed by Alice. This records a review of them; it identifies no individual. Clear decision th:at:Cost~0Center 0/Active and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Cost~0Center 0",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=ot:Cost~0Center 0 data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-known= data-token=k:ot:Cost~0Center 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "ot:Cost~0Center 0 Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:Cost~0Center 0/Ports~1Protocols",
+   "report": "ae852153",
+   "attrs": "data-testid=thing data-thing=th:at:Cost~0Center 0/Ports~1Protocols data-report=ae8521536650c83e9dc54f59f24e3bbab860a1718d053685ae827092bc2407dd data-known= data-token=k:th:at:Cost~0Center 0/Ports~1Protocols tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "ae852153",
+   "own": "th:at:Cost~0Center 0/Ports~1Protocols Known from the previous SDD cco:ont00000144 (Act of Meeting) Reject thingMerge with…Split…"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+event 4: paste (5402 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 20: paste (3963 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 22: saved review\proposals\prop-008\m8\judge-m\replay\s243\save-event-22.jsonld
+event 27: paste (3997 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 33: saved review\proposals\prop-008\m8\judge-m\replay\s243\save-event-33.jsonld
+event 55: saved review\proposals\prop-008\m8\judge-m\replay\s243\save-event-55.jsonld
+event 58: paste (3990 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 62: paste (3997 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 64: saved review\proposals\prop-008\m8\judge-m\replay\s243\save-event-64.jsonld
+event 76: paste (4025 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 86: paste (4627 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 90: Merge dialog, choosing "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2" (recorded "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2")
+event 92: Go to the merge on block #2 {"thing":"th:at:object-type-attribute~1ports-protocols-0~1version-8","known":true,"section":"eb6677fc","own":"th:at:object-type-attribute~1ports-protocols-0~1version-8 Known from the previous SDD cco:ont00000013 (Gain of Generically Dependent Continuant) th:at:object-type-attribute~1ports-protocols-0~1version-8 is merged into th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 of Reply fc1ef5e6 and will be saved with it. Go to the merge","link":true}
+event 92: focus: {"text":"th:at:object-type-attribute~1ports-protocols-0~1version-8 and th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2. Clear decision","section":"fc1ef5e6","block":"th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2"}; merge notes: [{"text":"th:at:object-type-attribute~1ports-protocols-0~1version-8 and th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2. Clear decision","section":"fc1ef5e6","block":"th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2"}]
+event 94: saved review\proposals\prop-008\m8\judge-m\replay\s243\save-event-94.jsonld

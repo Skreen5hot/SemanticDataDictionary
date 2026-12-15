@@ -967,3 +967,264 @@ merge's survivor; the operator text says only "a new block `Split from {id}`". C
   lineage was drawn to show that the clause still catches one on this CLI (its regressions `reg-3`, `reg-43`, `reg-60`
   were found on the CLI before M5-NOTES F1's fix).
 - CI was not rerun; the coordinator runs CI.
+
+# Task M: the V-O failures of GitHub Actions on `135afc1`, classified; two fresh seeds
+
+The independent judge wrote this: Claude, an agent, working at the direction of Aaron Damiano, registrar, as relayed
+by the coordinator. The worktree is `C:/Users/aaron/sdd-wt/m8judgem`, branch `p8-m8judgem`, from prop-008 `b4f66f8`
+(Task L merged; the spec delegate's answers: L-Q1 is Q-M8-10 and L-Q2 is Q-M8-11, both open, either admitted, as the
+harness already counts them, `lQ1` and `splitRelabelled`). The page is `dist/index.html` built from `b4f66f8`: sha256
+`8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1`, CI's `pageSha256`, checked before and after every
+browser run. The rules were those of Task K. No sub-agent was used, and `m8/builder*` was not opened; one search printed three of its lines (M8). The evidence is in
+`m8/judge-m/`.
+
+## M1. What CI found, and the replays by seed
+
+CI on `135afc1`: acceptance passed (full H-S1 in the container, exit 0). Release verification's V-O, seed
+`rc-vo-135afc11cbd14bdd8c750e52570eebd3bc4c957b`, n = 300: V-O1 297/300, V-O2 and V-O3 300/300; sessions 58, 148 and
+198 fail.
+
+Replayed with `node harness/props/v-o10.mjs --seed rc-vo-135afc1… --sessions 58,148,198 --no-pins --record …`
+(`replay/vo-58-148-198.*`, recordings in `replay/rec/`):
+- **148 and 198 reproduce**: the failures per session, clause and step equal CI's.
+- **58 does not reproduce**: it passes locally, with the same 39 actions as CI's trace. M2.1 explains why.
+
+## M2. Every failure, classified
+
+No failure of CI's is a page defect: all four are harness defects. (The fresh seeds found one page defect, M4.)
+
+1. **Session 58 (acts as performed): harness defect, not a misattributed act.**
+   - **The actions.** Three Reject thing actions on the same `t1` follow one another: step 19 and step 22 by Dana
+     Reviewer; **step 24**, by Dana Reviewer, which changes nothing (every item already reads `Rejected by Dana
+     Reviewer`); and **step 28**, after **Your name** is set to "Aaron Damiano", which changes the five items to `Rejected
+     by Aaron Damiano`.
+   - **What the page exported.** Locally, steps 24 and 28 are three seconds apart. The export holds no act for step 24
+     and five acts by Aaron Damiano for step 28, in key order (`replay/rec/session-58-acts.json`). In CI, step 28's five
+     acts carry `14:27:55`, the second of step 24's click.
+   - **What the harness did.** For a Reject thing it takes, as the group's acts, the reject acts of every item in reach,
+     including an item the act left as it was. It did not check whose name those acts carry, so step 24 consumed step
+     28's five acts. Its name clause then saw "Aaron Damiano" on step 24, and step 28 had no acts left.
+   - **Why this is not the page.** "Aaron Damiano" is typed only after step 24 (CI's own trace, event 27), so no act by
+     that name can be step 24's.
+   - **Shown on CI's timing.** `replay/m58-same-second.mjs` takes the local export, moves step 28's acts and window into
+     step 24's second, and applies the grouping as CI ran it and as fixed. It reproduces CI's signature exactly, and the
+     fix binds the acts to step 28 (`replay/m58-same-second.txt`).
+   - **The text.** CV-O2: each act carries the name in **Your name** at the act.
+2. **Session 148, the split blocks in another section: harness defect.**
+   - **The splits.** Two splits of the known `ot:Vendor 0` are made in the same section (CI's b4873756; local
+     d3859c9f), moving `email-2` and `ip-address-1`.
+   - **What the page shows.** Section 611f6ec2 (local a7bc97c0) shows two blocks `Split from ot:Vendor 0`, each
+     `data-split-elsewhere`, each with `The split of ot:Vendor 0 is on its block in Reply …` and **Go to the split**, and
+     each holding its own split's moved attribute (`replay/s148-known.txt`). That is CV-O2 (ii), per split ("the rules
+     are per act").
+   - **What the harness did.** It told two splits of one known thing apart only by section, so with both made in the
+     same section it took both blocks as each split's.
+3. **Session 148, Go to the confirmation: harness defect.**
+   - **What the page does.** The link pressed is on the split block in d3859c9f, which reads `The confirmation of
+     ot:Vendor 0 is on its block in Reply a7bc97c0. Go to the confirmation`. It focuses the known `ot:Vendor 0`'s
+     confirmation in a7bc97c0, in view. That is the thing split, whose confirmation covers the split's thing (R-S38).
+   - **What the harness did.** It compared the focused thing with the pressed block's `data-thing`, which a split block
+     does not have.
+4. **Session 198, the Relation chooser: harness defect (Task L's fix incomplete).**
+   - **The acts.** In reply e2a659e7, a split of `t1` (moving one attribute) and a split of `t2` (moving `Status` and
+     `owner-1`) are made, then a determined merge of `t1` and `t2` that keeps `t1`.
+   - **What the page shows.** The split of `t2` is relabelled `Split from t1` (Q-M8-11, either admitted), and the moved
+     attributes keep their chooser, as they should: they are about the split's new thing, which is no type's referent
+     (CV-O2 (b)).
+   - **What the harness did.** Task L's fix followed a relabel only onto a label no other split of the section had.
+     Here the split of `t1` had it, so the split of `t2` was dropped. The blocks are told apart by their moved
+     attributes: those of two splits are disjoint.
+
+## M3. The harness changes (`harness/props/v-o10.mjs`)
+
+1. **Reject thing.** An act for an item that the Reject thing left as it was is taken as the group's only when it
+   carries the act's name. An act for an item it changed is always the group's, so a misattributed act still fails the
+   name clause.
+2. **Split blocks in another section.** When two splits of one known thing are made in the same section, a split's
+   block in another section is the one holding its moved attributes. Counted: `splitTwoInOneSection`.
+3. **Go to the confirmation.** On a split block of a known thing, the link is judged against the thing split (its
+   `Split from` key).
+4. **`reconcileMade`.** A relabelled split is told by its moved attributes alone, also when another split already
+   has the label.
+5. **`--recorded 135afc1`** runs sessions 58, 148 and 198 of CI's seed.
+
+## M4. The fresh seeds `m8-m-a` and `m8-m-b`, n = 300, classified
+
+Both were run with the pins on the harness of M3, before M6's changes: `node harness/props/v-o10.mjs --seed m8-m-a
+--n 300 --jobs 3` (and `m8-m-b`), with `fresh/vo-m8-m-*.{json,log}` as the evidence. The page was `8bad6d02` before
+and after each run (`fresh/page-hash-*.txt`). Every pin passed, 5/5 on each seed.
+
+| Seed | V-O1 | V-O2 | V-O3 | Failing sessions |
+|---|---|---|---|---|
+| `m8-m-a` | 296/300 | 300/300 | 299/300 | 41, 162, 197, 237 (V-O1); 246 (V-O3) |
+| `m8-m-b` | 299/300 | 300/300 | 300/300 | 28 (V-O1) |
+
+Each case was replayed by its seed, with a recording (`replay/vo-m8-m-a-5.*`, `replay/vo-m8-m-b-28.*`, recordings in
+`replay/rec-a/` and `replay/rec-b/`). **All six reproduce** with the same clause at the same step. One case is a page
+defect; five are harness defects.
+
+1. **`m8-m-a` session 237 (no reply section shows two blocks of one thing): page defect, J-M8-2
+   (`m8/j-m8-2/README.md`).**
+   - **The acts.** The known `th:at:Cost~0Center 0/Active` is confirmed in the earlier section (known step 0). At known
+     step 7, in the later section, its **Merge with…** chooses that section's `t2`. The note goes on `t2`'s block, so
+     the survivor is the later reply's `t2`.
+   - **What the page shows.** The earlier section then shows two blocks with `data-thing="t2"` and its own report:
+     - its own `t2`;
+     - a second one, holding the item accepted there and saying
+       `th:at:Cost~0Center 0/Active of Reply {later} is merged into t2; …`.
+   - **The text.** CV-O2: "a thing's block is told apart by its section and its report"; and a block for a known thing
+     merged away "is never marked as another reply's thing". J-M6-6 holds the duplicate block a defect whichever option
+     is chosen.
+   - **Shorter steps.** W-PRO8-Δ16's fixtures, with the merge made in reply B instead of A (`m8/j-m8-2/repro.mjs`).
+     The confirmation made in A is the trigger: without it, A keeps the known block by its key, with the merged-into
+     note (`control-output.txt`).
+   - **What replaces the block is not judged:** M-Q1 (M5).
+2. **`m8-m-a` sessions 41, 162 and 197 (a known survivor in another reply has the merged-from note …): harness
+   defect.**
+   - **The rule.** CV-O2's rules are per merge. A known survivor's block in another section therefore says one pointer
+     for each merge into it made elsewhere.
+   - **What the page shows.** In each session it shows one pointer for the merge judged, and one for a merge the
+     harness does not judge:
+     - **162:** `ot:Café 1` merged with `t1`, then with `t2`, in one section. The reply gives `t1` as the referent of
+       `ot:Organization 0`, and `ot:Café 1` is a type's key. So the first pair is a pair of two referents (Q-M8-2).
+       The other section's `ot:Café 1` block says both pointers, `t1 of Reply …` and `t2 of Reply …`
+       (`replay/s162-dump.txt`).
+     - **41:** `ot:…vendor-1-1`, a known type key, merged into `ot:…location-0-0`, also a known type key: a pair of
+       two referents.
+     - **197:** a chain. `th:ot:…ticket-2-2` was merged with `…code-3-4#2` in one section, and `…code-3-4#2` with
+       `…code-3-4` in another. The first merge's note moved to `…code-3-4`'s block, where the harness's `pairOf`
+       cannot place it (Q-M8-2 as extended). A third merge, of `t1` into `…code-3-4`, is the judged one
+       (`replay/s197-dump.txt`).
+   - **What the harness did.** It counted the expected pointers only over the merges it judges, so the extra pointer
+     failed "one pointer per merge".
+3. **`m8-m-a` session 246 (V-O3: a quoted text is a substring of the reliance set): harness defect.**
+   - **The paste.** At step 21 the prompt is rebuilt into two batches. At steps 22 and 23 the session pastes again a
+     reply made for batch `2/3` of the earlier prompt set.
+   - **What the page shows.** `The reply names batch 2/3; the prompt is batch 1/2.`
+   - **The text.** CV-O1 (Q-D2, option A): "A paste whose `batch` no current prompt has is rejected with C-S4's
+     E-CHK-BATCH row against the current prompt of batch 1." So the page is right.
+   - **What the harness did.** It checked the reply with the CLI against the prompt of the batch it pasted for (2/2).
+     The page's message (against 1/2) was therefore not in the reliance set.
+4. **`m8-m-b` session 28 (every Clear decision with the act it clears): harness defect (Q-M8-11, the M3.4 relabel).**
+   - **The acts.** A split of `t1` in reply 320ee0d0 (local) moves `at:Rack 🖥 0/Owner` and `at:Rack 🖥 0/a~1b~0c`.
+     A later reply covers those two attributes, so the split's block holds no item; its section is kept for the act.
+     At known step 7, `t1` is merged with the known `ot:Data "Center" 1`.
+   - **What the page shows.** The split block becomes `Split from ot:Data "Center" 1` (Q-M8-11, either admitted;
+     `replay/s28b-dump.txt`). Its **Clear decision** exports `clearSplit` naming `t1` of 320ee0d0 and the two moved
+     attributes. That is right: a split is saved as made.
+   - **What the harness did.** M3.4 follows a relabel by the block's items. This block had none, so the harness
+     dropped the split. It then read the relabelled block as a split of the known key, and wanted the act to name
+     `ot:Data "Center" 1`.
+
+5. **`m8-m-b` session 243 (at a save, each merge note names as its survivor the key the SDD written gives the
+   merged thing): page defect, J-M8-3 (`m8/j-m8-3/README.md`).** The final rerun found it (M7). It passed in the run
+   above.
+   - **The acts.** In the second phase, `at:…version-8` is reconsidered, with no decision. Its carried record is about
+     the known `th:at:…version-8`. That known thing is then merged with the known `th:at:…capacity-gb-2`.
+   - **What the page shows.** The note reads `… will be saved as th:at:…capacity-gb-2.`, and Version still reads
+     `Reconsidering. The acceptance by Dana Reviewer … is what will be saved unless you decide again.`
+   - **What the save writes.** Version is `open`. Neither known thing is written; both are in `retiredThings`. No thing
+     has the key the note names.
+   - **The control.** Without the merge, the same save writes Version's carried acceptance and the known thing.
+   - **The text.** CV-O2: "A reconsidered item with no decision in this session is decided by its carried record".
+     CV-O3: the save "records exactly the decisions held". The merge note (Q-M7-3 B) names "exactly the key that a save
+     made now writes", or no key.
+   - **Not every run.** The session's previous SDD is its own first-phase save, so it carries that run's times. 13 of 18
+     local runs failed.
+   - **Reproduced every time.** The recording holds the previous SDD's bytes, so its replay fails on every run
+     (`replay-m.mjs … --from 68 --to 94 --save-dir`; `replay-m.mjs` now keeps each recorded save's download when given
+     `--save-dir`).
+   - **The harness's check.** It found the merged thing by evidence, and took the reply's `th:at:…capacity-gb-2#2`,
+     whose evidence happens to cover both. The verdict does not rest on that: no thing written has the key the note
+     names, and the save drops a held decision.
+   - **Where the evidence is.** `judge-m/replay/s243/` holds the runs, the recordings, and the save states of a passing
+     and a failing run.
+
+## M5. A question on the text (not a fix; not judged)
+
+- **M-Q1. What an earlier reply's section shows for a known thing that a merge made in a later section put into that
+  later reply's thing.**
+  - **What the text covers.** CV-O2 says what a **later** reply shows for a known thing merged away: the known block
+    by its key, holding that reply's items, with `{thing} is merged into {id} of Reply {h} and will be saved with it.`
+    and no act. The known-survivor pointer is only for a known survivor.
+  - **What it leaves open.** Neither says what an **earlier** section shows when it names the known thing and holds
+    items about it.
+  - **What the page does.** Without a confirmation, it shows the later-reply rendering there (J-M8-2's control).
+    With one, it shows the defective second block.
+  - **The question.** Is the later-reply rendering also the earlier section's? The harness judges it in neither case:
+    the merged-into check stays limited to later replies, as the text is.
+
+## M6. The harness changes for the fresh seeds (`harness/props/v-o10.mjs`)
+
+6. **A pointer for a merge not judged** (M4.2).
+   - A pointer on a known survivor's block is set aside only when a merge note of the section the pointer names holds
+     its thing and is not judged here. Such a merge is a pair of two referents, a chain's earlier merge, or a merge
+     with another survivor. Counted: `pointerNotJudged`.
+   - The pointer for the merge judged is still required, exactly once, with the same count of the merges judged.
+   - Cited: CV-O2, "These rules are per merge"; Q-M8-2 and its extension.
+7. **The prompt a reply is checked against** (M4.3).
+   - The CLI's reliance check now uses the current prompt of the reply's own `batch`. When no current prompt has that
+     batch, it uses the current prompt of batch 1. Counted: `batchNoCurrent`.
+   - Cited: CV-O1 as quoted in M4.3.
+   - A batch label names the number of batches as well, so a label that some current prompt has is always the batch
+     pasted for. This changes only replies made for a replaced prompt set, which both the page and the CLI reject.
+8. **A relabelled split whose block holds no item** (M4.4).
+   - `reconcileMade` also follows the relabel when the block holds no item. The block is then the one in the split's
+     section labelled with the thing that a merge made in that section paired with the thing split, and no other split
+     of the model has that label there.
+   - The act is judged by the split's moved attributes, kept with the relabel, not by the block's items.
+   - Cited: SDD R-S39, a split is saved as made; Q-M8-11.
+9. **`--recorded m8-m-a`** (sessions 41, 162, 197, 237, 246) and **`--recorded m8-m-b`** (sessions 28 and 243).
+   - 237 fails until J-M8-2 is fixed, and is its regression.
+   - 243 is J-M8-3's regression. It fails in most runs, not all.
+
+## M7. Results on the final harness, page `8bad6d02`
+
+| Run | Result | Evidence |
+|---|---|---|
+| `--recorded 135afc1` after M3 | **3/3** V-O1, V-O2, V-O3 | `rerun/vo-135afc1.*` |
+| Session 58 at CI's timing (the grouping as CI ran it, and as fixed) | CI's failure reproduced; with the fix, the five acts are step 28's | `replay/m58-same-second.*` |
+| `m8-m-a` sessions 41, 162, 197, 237, 246 after M6 | V-O1 4/5 (237, J-M8-2), V-O2 5/5, V-O3 5/5 | `replay/vo-m8-m-a-5-fixed.*` |
+| `m8-m-b` session 28 after M6 | **1/1** | `replay/vo-m8-m-b-28-fixed.*` |
+| `--recorded m4` (with the pins) | **7/7**; pins J-M7-3 (a), (b), (c) and Q-M7-2 A pass. Q-M7-1 A's pin is m4's session 60, which this set runs itself | `recorded/vo-m4.*` |
+| `--recorded b6cd6c4` | **7/7** | `recorded/vo-b6cd6c4.*` |
+| `--recorded 704f416` | **2/2** | `recorded/vo-704f416.*` |
+| `--recorded 5274a24` | **1/1** | `recorded/vo-5274a24.*` |
+| `--recorded 620b72b` | **7/7** | `recorded/vo-620b72b.*` |
+| `--recorded 135afc1` | **3/3** | `recorded/vo-135afc1.*` |
+| `--recorded m8-m-a` | V-O1 **4/5**: 237 only (J-M8-2); V-O2 5/5, V-O3 5/5 | `recorded/vo-m8-m-a.*` |
+| `--recorded m8-m-b` (28 and 243, after 243 was added) | V-O1 **1/2**: 243 only (J-M8-3); V-O2 2/2, V-O3 2/2 | `recorded/vo-m8-m-b.*` |
+| **`m8-m-a`, n = 300, again on the final harness, with the pins** | pins 5/5; V-O1 **299/300**: 237 only (J-M8-2); V-O2 300/300, V-O3 300/300; crashed 0 | `final/vo-m8-m-a.*` |
+| **`m8-m-b`, n = 300, again on the final harness, with the pins** | pins 5/5; V-O1 **299/300**: 243 only (J-M8-3); V-O2 300/300, V-O3 300/300; crashed 0 | `final/vo-m8-m-b.*` |
+| `m8-m-b` session 243, 18 local runs | 13 fail, 5 pass (J-M8-3, timing of the previous SDD) | `replay/s243/`, M4.5 |
+
+The page was `8bad6d02` before and after every run (`*/page-hash*.txt`).
+
+Counts on the final n = 300 runs (`m8-m-a` / `m8-m-b`):
+- `pointerNotJudged` 17 / 0;
+- `batchNoCurrent` 30 / 21;
+- `splitRelabelled` 9 / 14;
+- `splitTwoInOneSection` 0 / 0;
+- Q-M8-2 two-referent pairs 324 / 135;
+- chains not judged 121 / 135;
+- exports checked 1389 / 1377.
+
+## M8. Not verified
+
+- **Session 58 was not reproduced live.** Locally, steps 24 and 28 fall in different seconds. The same-second case
+  is shown only on the local export moved to CI's timing (`replay/m58-same-second.*`).
+- **J-M8-2 was not looked at in the page's code.** The judge does not read `src/`. The report gives the shorter steps,
+  and the control without the confirmation. Whether other acts made in the earlier section also trigger it (a split,
+  say) was not tried.
+- **J-M8-3's cause is not established.** That the survivor turns on the two acceptances falling in one second is a
+  supposition. Which side of J-M8-3 is wrong, the note or the save, is not judged.
+- **M-Q1** (what an earlier section shows for a known thing merged into a later reply's thing) is not judged in
+  either case.
+- **CI was not rerun.** The coordinator runs CI.
+- **A breach of the rules, disclosed.** A `grep` for `Q-M8-2` over `m8/*.md`, meant for `spec.md` and `judge.md`,
+  also printed three lines of `m8/builder.md`. They were its table row for `53043b6`, its point 5 (Q-M8-2: "once
+  determined, the merge is shown on the act's survivor's block, as before M8") and a heading ("Kept as they are …").
+  - No classification here draws on them. The Q-M8-2 cases in M4.2 are judged from the page, the recordings and
+    the operator text.
+  - Later searches either left out `m8/builder*`, or printed only identifiers. One counted the `J-M8-n` ids in
+    `prop-008/*.md` to number the new reports, and so counted any in `m8/builder*` as well.

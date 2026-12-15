@@ -1,0 +1,1171 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1ports-protocols-0-0",
+   "keys": [
+    "ot:object-type~1ports-protocols-0-0",
+    "at:object-type-attribute~1ports-protocols-0~1email-19",
+    "at:object-type-attribute~1ports-protocols-0~1code-4-20",
+    "at:object-type-attribute~1gro-e-1~1status-21"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-0~1url-0",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-0~1url-0"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-1",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-0~1code-1"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-0~1capacity-gb-3",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-0~1capacity-gb-3"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-3-4",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-0~1code-3-4"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1gro-e-1-1",
+   "keys": [
+    "ot:object-type~1gro-e-1-1",
+    "at:object-type-attribute~1gro-e-1~1ip-address-2-22",
+    "at:object-type-attribute~1ticket-2~1active-23"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1owner-8"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1cost-center-7",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1cost-center-7"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1gro-e-1~1ip-address-6",
+   "keys": [
+    "at:object-type-attribute~1gro-e-1~1ip-address-6"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1ticket-2-2",
+   "keys": [
+    "ot:object-type~1ticket-2-2",
+    "at:object-type-attribute~1ticket-2~1owner-2-24"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-10",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1cost-center-2-10"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1start-11",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1start-11"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1label-12",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1label-12"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1label-2-13",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1label-2-13"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1status-2-15",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1status-2-15"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1status-3-16",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1status-3-16"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1notes-17",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1notes-17"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1code-18",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1code-18"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-0~1code-2-2",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-0~1code-2-2"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-0~1serial-number-5",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-0~1serial-number-5"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:44Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1status-9",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1status-9"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:44Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1url-14",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1url-14"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+   "decision": "accept",
+   "report": "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:49Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:object-type~1ticket-2-2"
+   },
+   "attributes": [
+    "at:object-type-attribute~1ticket-2~1code-18",
+    "at:object-type-attribute~1ticket-2~1label-12"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:51Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:ot:object-type~1ticket-2-2"
+    },
+    {
+     "key": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:52Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+    },
+    {
+     "key": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:55Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b",
+     "id": "t1"
+    },
+    {
+     "key": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T16:30:56Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:40.757Z",
+   "t1": "2026-12-15T16:30:40.802Z",
+   "extra": {
+    "key": "ot:object-type~1ports-protocols-0-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ports-protocols-0-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:40.846Z",
+   "t1": "2026-12-15T16:30:40.903Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-0~1url-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-0~1url-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:40.952Z",
+   "t1": "2026-12-15T16:30:41.003Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-0~1code-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-0~1code-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.051Z",
+   "t1": "2026-12-15T16:30:41.102Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-0~1capacity-gb-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-0~1capacity-gb-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.147Z",
+   "t1": "2026-12-15T16:30:41.202Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-0~1code-3-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-0~1code-3-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.248Z",
+   "t1": "2026-12-15T16:30:41.312Z",
+   "extra": {
+    "key": "ot:object-type~1gro-e-1-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1gro-e-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.364Z",
+   "t1": "2026-12-15T16:30:41.421Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-1~1owner-8"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.471Z",
+   "t1": "2026-12-15T16:30:41.520Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-1~1cost-center-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1cost-center-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.565Z",
+   "t1": "2026-12-15T16:30:41.619Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-1~1ip-address-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1ip-address-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.668Z",
+   "t1": "2026-12-15T16:30:41.720Z",
+   "extra": {
+    "key": "ot:object-type~1ticket-2-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ticket-2-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.765Z",
+   "t1": "2026-12-15T16:30:41.818Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1cost-center-2-10"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1cost-center-2-10",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.864Z",
+   "t1": "2026-12-15T16:30:41.921Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1start-11"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1start-11",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:41.981Z",
+   "t1": "2026-12-15T16:30:42.047Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1label-12"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1label-12",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:42.123Z",
+   "t1": "2026-12-15T16:30:42.174Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1label-2-13"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1label-2-13",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:42.264Z",
+   "t1": "2026-12-15T16:30:42.560Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1status-2-15"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1status-2-15",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:42.706Z",
+   "t1": "2026-12-15T16:30:42.828Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1status-3-16"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1status-3-16",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:42.946Z",
+   "t1": "2026-12-15T16:30:43.189Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1notes-17"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1notes-17",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:43.307Z",
+   "t1": "2026-12-15T16:30:43.389Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1code-18"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1code-18",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:43.688Z",
+   "t1": "2026-12-15T16:30:43.803Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-0~1code-2-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-0~1code-2-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:44.061Z",
+   "t1": "2026-12-15T16:30:44.147Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-0~1serial-number-5"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-0~1serial-number-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:44.213Z",
+   "t1": "2026-12-15T16:30:44.486Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1status-9"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1status-9",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:44.545Z",
+   "t1": "2026-12-15T16:30:44.790Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1url-14"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1url-14",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 0",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:49.309Z",
+   "t1": "2026-12-15T16:30:49.616Z",
+   "extra": {
+    "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+    "rp": "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1gro-e-1~1owner-8",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 2",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:50.462Z",
+   "t1": "2026-12-15T16:30:51.323Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t1",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t2",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t3",
+     "known:th:ot:object-type~1ticket-2-2",
+     "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b|t1",
+     "known:ot:object-type~1gro-e-1-1",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2",
+     "683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|t1",
+     "known:ot:object-type~1ticket-2-2",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1ticket-2-2",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      3,
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1ticket-2~1code-18",
+      "at:object-type-attribute~1ticket-2~1label-12"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 3",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:52.117Z",
+   "t1": "2026-12-15T16:30:53.146Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t1",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t2",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t3",
+     "known:th:ot:object-type~1ticket-2-2",
+     "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b|t1",
+     "known:ot:object-type~1gro-e-1-1",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2",
+     "683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|t1",
+     "known:ot:object-type~1ticket-2-2",
+     "split:683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|ot:object-type~1ticket-2-2|",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:ot:object-type~1ticket-2-2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 8,
+     "label": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 4",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:54.349Z",
+   "t1": "2026-12-15T16:30:55.390Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t1",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t2",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t3",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2",
+     "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b|t1",
+     "known:ot:object-type~1gro-e-1-1",
+     "683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|t1",
+     "known:ot:object-type~1ticket-2-2",
+     "split:683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|ot:object-type~1ticket-2-2|",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 5,
+     "label": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 5",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T16:30:55.818Z",
+   "t1": "2026-12-15T16:30:57.048Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t1",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t2",
+     "2e28715bf618f652d3148d6f2b045be81c767568fb2a276477296bcbd76481ff|t3",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4",
+     "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b|t1",
+     "known:ot:object-type~1gro-e-1-1",
+     "known:th:at:object-type-attribute~1ports-protocols-0~1code-3-4#2",
+     "683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|t1",
+     "known:ot:object-type~1ticket-2-2",
+     "split:683ff631d85f59ddad7240e7c33bcf69c0b25b2059044b29a97638dbb19ca723|ot:object-type~1ticket-2-2|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "42c8065c10ba211ffdc5005ffa25914f8263bc3b573a654831bdaa5e8097516b|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "th:at:object-type-attribute~1ports-protocols-0~1code-3-4"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  }
+ ]
+}

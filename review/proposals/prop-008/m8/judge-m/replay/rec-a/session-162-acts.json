@@ -1,0 +1,328 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Café 1",
+   "keys": [
+    "ot:Café 1",
+    "at:Café 1/Version 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:29:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Ports~1Protocols",
+   "decision": "accept",
+   "report": "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:00Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Café 1"
+    },
+    {
+     "report": "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c",
+     "id": "t1"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Start",
+   "decision": "accept",
+   "report": "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:06Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Café 1"
+    },
+    {
+     "report": "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c",
+     "id": "t2"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:06Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Organization 0/Cost~0Center",
+    "at:Organization 0/Label 🏷",
+    "at:Organization 0/Start 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T16:30:07Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Ports~1Protocols",
+   "decision": "reject",
+   "report": "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:09Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Café 1",
+   "decision": "reject",
+   "report": "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6",
+   "by": "Bob",
+   "at": "2026-12-15T16:30:09Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-15T16:29:57.320Z",
+   "t1": "2026-12-15T16:29:57.539Z",
+   "extra": {
+    "key": "ot:Café 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Café 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 1",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:00.828Z",
+   "t1": "2026-12-15T16:30:01.054Z",
+   "extra": {
+    "key": "at:Organization 0/Ports~1Protocols",
+    "rp": "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 2",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:01.862Z",
+   "t1": "2026-12-15T16:30:02.522Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c|t1",
+     "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c|t2",
+     "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c|t3",
+     "known:ot:Café 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Café 1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 5",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:05.979Z",
+   "t1": "2026-12-15T16:30:06.053Z",
+   "extra": {
+    "key": "at:Organization 0/Start",
+    "rp": "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 6",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:06.269Z",
+   "t1": "2026-12-15T16:30:06.882Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Café 1",
+     "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c|t2",
+     "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c|t3",
+     "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t1",
+     "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t2",
+     "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Café 1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 7",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:07.376Z",
+   "t1": "2026-12-15T16:30:08.207Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Café 1",
+     "283ccb262f972b7eabcf4f7be478e31528a31e6c6f0cd8f8f3b5de7d5b3b6e9c|t3",
+     "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t1",
+     "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t2",
+     "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "2fb2dc8ce7c9a25a071699c49803b58e99db80df41d46b9b2f6d63f7b06a96f6|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1,
+      4,
+      6
+     ],
+     "labels": [
+      "at:Organization 0/Label 🏷",
+      "at:Organization 0/Start 2",
+      "at:Organization 0/Cost~0Center"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 8",
+   "by": "Bob",
+   "t0": "2026-12-15T16:30:09.316Z",
+   "t1": "2026-12-15T16:30:09.452Z",
+   "extra": {
+    "ref": "known:ot:Café 1",
+    "items": [
+     "at:Organization 0/Ports~1Protocols",
+     "ot:Café 1"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:Café 1/Version 2",
+     "at:Café 1/Notes"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Café 1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

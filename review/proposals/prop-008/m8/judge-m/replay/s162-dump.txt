@@ -1,0 +1,365 @@
+event 4: paste (878 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 44: paste (4539 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 46: paste (3791 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 52: Merge dialog, choosing "t1" (recorded "t1")
+event 55: paste (3819 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 57: paste (3791 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 58: Go to the merge on block #6 {"thing":"ot:Café 1","known":true,"section":"2fb2dc8c","own":"ot:Café 1 Known from the previous SDD cco:ont00000763 (Velocity) t1 of Reply 283ccb26 is merged into ot:Café 1; the merge is on its block in Reply 283ccb26. Go to the merge","link":true}
+event 58: focus: {"text":"ot:Café 1 and t1 will be saved as ot:Café 1. Clear decision","section":"283ccb26","block":"ot:Café 1"}; merge notes: [{"text":"ot:Café 1 and t1 will be saved as ot:Café 1. Clear decision","section":"283ccb26","block":"ot:Café 1"}]
+event 64: Merge dialog, choosing "t2" (recorded "t2")
+before event 65 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "283ccb26",
+  "2fb2dc8c"
+ ],
+ "items": [
+  {
+   "key": "at:Organization 0/Ports~1Protocols",
+   "dec": "Accepted by Bob",
+   "section": "283ccb26",
+   "block": "known:ot:Café 1",
+   "chooser": true
+  },
+  {
+   "key": "ot:Organization 0",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Version",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Label 🏷",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Code 2",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Code",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Start 2",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Email",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Cost~0Center",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Café 1",
+   "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+   "section": "2fb2dc8c",
+   "block": "known:ot:Café 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/IP Address",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Code 3",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Start",
+   "dec": "Accepted by Bob",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Serial Number",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Version 2",
+   "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Notes",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "ot:Café 1 and t1 will be saved as ot:Café 1. Clear decision",
+   "section": "283ccb26",
+   "block": "ot:Café 1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Café 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "283ccb26",
+   "own": "ot:Café 1 Known from the previous SDD cco:ont00000763 (Velocity) ot:Café 1 and t1 will be saved as ot:Café 1. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "283ccb26",
+   "own": "t2 cco:ont00000202 (Act of Terrorist Training Instruction) From the LLM's replythe purchase of itot:Café 1Evidence 1 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "283ccb26",
+   "own": "t3 cco:ont00001204 (Night) From the LLM's replyan organizational unitot:Café 1Evidence 2 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "t1 cco:ont00001271 (Wired Communication Relay Artifact Function) From the LLM's replyan organizational unitot:Organization 0 at:Organization 0/Cost~0CenterThe records of ot:Organization 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "t2 cco:ont00000202 (Act of Terrorist Training Instruction) From the LLM's replythe purchase of itot:Café 1Evidence 1 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "t3 cco:ont00001204 (Night) From the LLM's replyan organizational unitot:Café 1Evidence 2 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Café 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "ot:Café 1 Known from the previous SDD cco:ont00000763 (Velocity) t1 of Reply 283ccb26 is merged into ot:Café 1; the merge is on its block in Reply 283ccb26. Go to the merge"
+  }
+ ]
+}
+after event 65: {
+ "message": "",
+ "sections": [
+  "283ccb26",
+  "2fb2dc8c"
+ ],
+ "items": [
+  {
+   "key": "at:Organization 0/Ports~1Protocols",
+   "dec": "Accepted by Bob",
+   "section": "283ccb26",
+   "block": "known:ot:Café 1",
+   "chooser": true
+  },
+  {
+   "key": "ot:Organization 0",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Version",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Label 🏷",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Code 2",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Code",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Start 2",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Email",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Cost~0Center",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Café 1",
+   "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+   "section": "2fb2dc8c",
+   "block": "known:ot:Café 1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/IP Address",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Code 3",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Start",
+   "dec": "Accepted by Bob",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 0/Serial Number",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Version 2",
+   "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 1/Notes",
+   "dec": "",
+   "section": "2fb2dc8c",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "ot:Café 1 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "283ccb26",
+   "block": "ot:Café 1"
+  },
+  {
+   "text": "ot:Café 1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "283ccb26",
+   "block": "ot:Café 1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "ot:Café 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "283ccb26",
+   "own": "ot:Café 1 Known from the previous SDD cco:ont00000763 (Velocity) ot:Café 1 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision ot:Café 1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "283ccb26",
+   "own": "t3 cco:ont00001204 (Night) From the LLM's replyan organizational unitot:Café 1Evidence 2 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "t1 cco:ont00001271 (Wired Communication Relay Artifact Function) From the LLM's replyan organizational unitot:Organization 0 at:Organization 0/Cost~0CenterThe records of ot:Organization 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "t2 cco:ont00000202 (Act of Terrorist Training Instruction) From the LLM's replythe purchase of itot:Café 1Evidence 1 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "t3 cco:ont00001204 (Night) From the LLM's replyan organizational unitot:Café 1Evidence 2 for ot:Café 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Café 1",
+   "known": true,
+   "splitFrom": null,
+   "section": "2fb2dc8c",
+   "own": "ot:Café 1 Known from the previous SDD cco:ont00000763 (Velocity) t1 of Reply 283ccb26 is merged into ot:Café 1; the merge is on its block in Reply 283ccb26. Go to the merge t2 of Reply 283ccb26 is merged into ot:Café 1; the merge is on its block in Reply 283ccb26. Go to the merge"
+  }
+ ]
+}

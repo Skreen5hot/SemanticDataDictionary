@@ -1,0 +1,665 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:Server 0/a~1b~0c",
+   "decision": "reject",
+   "report": "e6c047ec67a2b27c2ad1b12a203d936065e81720d51b9531f453bf5b484720a1",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T14:50:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1cost-center-2",
+   "decision": "accept",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T14:50:40Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Server 0/Start",
+   "relation": "cco:ont00001833",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:45Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Server 0/a~1b~0c",
+   "decision": "reject",
+   "clears": 0,
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:45Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Server 0/a~1b~0c",
+   "relation": "cco:ont00001778",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:47Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1server-0~1cost-center-2",
+   "decision": "accept",
+   "clears": 1,
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1cost-center-2",
+   "decision": "accept",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:52Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Server 0/Start",
+   "relation": "cco:ont00001953",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/Start",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/a~1b~0c",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1cost-center-2",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1email-0",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 0",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1url-5",
+   "decision": "accept",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:55Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1server-0~1url-5",
+   "decision": "accept",
+   "clears": 13,
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T14:50:55Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/Start",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T14:51:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/a~1b~0c",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T14:51:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1cost-center-2",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T14:51:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1email-0",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T14:51:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 0",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T14:51:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1owner-3",
+   "decision": "reject",
+   "report": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T14:51:05Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reject",
+   "step": 4,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T14:50:35.757Z",
+   "t1": "2026-12-15T14:50:35.900Z",
+   "extra": {
+    "key": "at:Server 0/a~1b~0c",
+    "rp": "e6c047ec67a2b27c2ad1b12a203d936065e81720d51b9531f453bf5b484720a1"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 0/a~1b~0c",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 7,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T14:50:40.548Z",
+   "t1": "2026-12-15T14:50:40.921Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-0~1cost-center-2",
+    "rp": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1cost-center-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 11,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:45.382Z",
+   "t1": "2026-12-15T14:50:45.498Z",
+   "extra": {
+    "key": "at:Server 0/Start",
+    "v": "cco:ont00001833"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001833",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Server 0/Start",
+     "nth": 0,
+     "v": "cco:ont00001833"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 12,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:45.857Z",
+   "t1": "2026-12-15T14:50:46.011Z",
+   "extra": {
+    "key": "at:Server 0/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 0/a~1b~0c",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 13,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:47.160Z",
+   "t1": "2026-12-15T14:50:47.275Z",
+   "extra": {
+    "key": "at:Server 0/a~1b~0c",
+    "v": "cco:ont00001778"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001778",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Server 0/a~1b~0c",
+     "nth": 0,
+     "v": "cco:ont00001778"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 14,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:47.535Z",
+   "t1": "2026-12-15T14:50:47.611Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-0~1cost-center-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1cost-center-2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 17,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:52.639Z",
+   "t1": "2026-12-15T14:50:52.822Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-0~1cost-center-2",
+    "rp": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1cost-center-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 18,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:53.133Z",
+   "t1": "2026-12-15T14:50:53.498Z",
+   "extra": {
+    "key": "at:Server 0/Start",
+    "v": "cco:ont00001953"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": true
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001953",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:Server 0/Start",
+     "nth": 0,
+     "v": "cco:ont00001953"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 19,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:53.795Z",
+   "t1": "2026-12-15T14:50:53.950Z",
+   "extra": {
+    "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+    "items": [
+     "at:object-type-attribute~1server-0~1email-0",
+     "at:Server 0/a~1b~0c",
+     "at:Server 0/Start",
+     "at:object-type-attribute~1server-0~1cost-center-2",
+     "ot:Server 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1server-0~1cost-center-2-4",
+     "at:object-type-attribute~1server-0~1url-5",
+     "at:object-type-attribute~1server-0~1label-6"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 21,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:54.486Z",
+   "t1": "2026-12-15T14:50:55.161Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-0~1url-5",
+    "rp": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1url-5",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 22,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:55.652Z",
+   "t1": "2026-12-15T14:50:56.085Z",
+   "extra": {
+    "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+    "items": [
+     "at:object-type-attribute~1server-0~1email-0",
+     "at:Server 0/a~1b~0c",
+     "at:Server 0/Start",
+     "at:object-type-attribute~1server-0~1cost-center-2",
+     "ot:Server 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1server-0~1cost-center-2-4",
+     "at:object-type-attribute~1server-0~1url-5",
+     "at:object-type-attribute~1server-0~1label-6"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 24,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T14:50:58.012Z",
+   "t1": "2026-12-15T14:50:58.161Z",
+   "extra": {
+    "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+    "items": [
+     "at:object-type-attribute~1server-0~1email-0",
+     "at:Server 0/a~1b~0c",
+     "at:Server 0/Start",
+     "at:object-type-attribute~1server-0~1cost-center-2",
+     "ot:Server 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1server-0~1cost-center-2-4",
+     "at:object-type-attribute~1server-0~1url-5",
+     "at:object-type-attribute~1server-0~1label-6"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 28,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T14:51:01.479Z",
+   "t1": "2026-12-15T14:51:01.576Z",
+   "extra": {
+    "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+    "items": [
+     "at:object-type-attribute~1server-0~1email-0",
+     "at:Server 0/a~1b~0c",
+     "at:Server 0/Start",
+     "at:object-type-attribute~1server-0~1cost-center-2",
+     "ot:Server 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1server-0~1cost-center-2-4",
+     "at:object-type-attribute~1server-0~1url-5",
+     "at:object-type-attribute~1server-0~1label-6"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 33,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T14:51:05.747Z",
+   "t1": "2026-12-15T14:51:05.867Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-0~1owner-3",
+    "rp": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1owner-3",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 37,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T14:51:08.265Z",
+   "t1": "2026-12-15T14:51:08.561Z",
+   "extra": {
+    "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+    "items": [
+     "at:object-type-attribute~1server-0~1email-0",
+     "at:Server 0/a~1b~0c",
+     "at:Server 0/Start",
+     "at:object-type-attribute~1server-0~1cost-center-2",
+     "ot:Server 0"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1server-0~1cost-center-2-4",
+     "at:object-type-attribute~1server-0~1url-5",
+     "at:object-type-attribute~1server-0~1label-6"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "55c66cafc1c92a5351ff916c75a6cb52c3c1b485dd2624f0f6c85c1890e8149c|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}
