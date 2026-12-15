@@ -356,3 +356,112 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11`, with the same 7 rerun-plan notes |
 
 The Status lines of both specs, and SDD-operator §15, carry a short note on these clarifications.
+
+## Addendum: the judge's Task K questions (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar. Worktree `C:/Users/aaron/sdd-wt/m8spec3`, branch `p8-m8spec3`, from `prop-008` at
+`640ad96`. Not pushed or merged.
+
+**Read.**
+- Of the judge's record, only `review/proposals/prop-008/m8/judge.md`, *K6. Questions on the text*.
+- From `spec/sdd-operator.md`, CV-O2:
+  - **Reconsider**, **Keep as carried** and **Clear decision**;
+  - the clarification of 2026-12-12;
+  - the proposal shown and the effective referent;
+  - **Merge with…** and its Q-M7-3 paragraph;
+  - W-PRO1-Δ12.
+- From `spec/sdd-service.md`, R-S39 (*Merge*: array order, chains; rule (1): two referents).
+- Q-M8-2 in `m7/spec-open-questions.md`.
+
+I did not read any builder record, any other part of the judge's record, `src/`, `site/`, `aids/`, `tools/lib/`,
+`tools/oracle/` or `harness/`. I created no fixture.
+
+### K-Q1. A carried item whose session decision was cleared
+
+**Answer: decided, a clarification.** The item is still reconsidered, so the page's reading is the text's. Four
+passages decide it:
+- **Clear decision** "removes that decision", and nothing more.
+- **Keep as carried** "undoes Reconsider on an item with no decision in this session".
+- W-PRO1-Δ12 (c) presses **Keep as carried** after **Clear decision**, which brings back `Accepted by {name}`. That
+  undo would have nothing to undo if Clear decision had ended the Reconsider.
+- The clarification of 2026-12-12 has a reconsidered item with no decision show the latest validated reply that
+  covers it.
+
+The `Carried. …` text says what the save writes, as the Reconsidering text does. It marks no other state.
+
+So for *The proposal shown for an item* and the effective referent, such an item is "reconsidered with no decision in
+this session":
+- covered by a validated reply: its proposal shown is the latest such reply's;
+- covered by none: its proposal shown is its carried record.
+
+I added the clarification after **Clear decision**, with a pointer in the proposal-shown definition.
+
+**V-O sessions 68, 78 and 208.**
+- Sessions 68 and 208 and the type and reference of session 78 (`ot:Hardware 1`, rejected; `at:Hardware 1/Code`,
+  cleared as (c)) follow the text.
+- In session 78, `at:Hardware 1/Version` and `Name 2` are Q-M8-6's state 2: their carried records are about
+  `ot:Hardware 1`, while the reply puts them about `t2`. Either outcome is admitted until Q-M8-6 is answered.
+
+### K-Q2. A chain of merges (V-O session 32)
+
+**The key in the note: decided, a clarification.** In a save, merges are applied in array order. A reference to a
+thing that an earlier merge took away names that merge's survivor (R-S39, *Merge*). So the first merge's things are
+written as the thing that survives the chain, and their key depends on every merge of the chain. Two passages then
+decide it:
+- The determined text's `{survivor}` is "exactly the key that a save made now writes for the thing that survives".
+- The review's §4 asks for "neutral merge-intent text without asserting a saved key".
+
+So every note of a chain names a key only while every merge of the chain is determined. It then names the key of the
+thing that survives the chain. Otherwise it reads the neutral text.
+
+A pair of two referents is never determined. Session 32's second merge (`ot:Rack 0` and `t1`, both referents) is
+such a pair. So the first note's `… will be saved as ot:Café 2.` is a page defect.
+
+**Where the first note goes, and what the pointer's `{id}` names: open.** I extended Q-M8-2 rather than add a
+question. The text decides only that `ot:Rack 0`, merged away, has no block, so the note is not on it.
+
+I recommend option A, which is what page `71d4f8cf` shows:
+- the block of the thing that survives the chain holds every note of the chain;
+- `{id}` names that thing.
+
+### K-Q3. The Relation chooser for a pair of two referents
+
+**Answer: open, under Q-M8-2 as extended.** The rule's input, "the thing that shows the merge", is Q-M8-2's second
+case, so it is not decided for this pair. The options are:
+- **A1:** the rule takes the shown block. Under A1, the 197 observations are page defects.
+- **A2:** each attribute keeps its own type's referent, with no chooser. This is the page's behaviour.
+
+I recommend A2: the save refuses such a pair (E-ACC-THING-ACT), so no attribute's thing changes in any save. The 197
+are not defects meanwhile.
+
+### What the page and the judge's harness must change
+
+**The page:**
+- **K-Q2:** in a chain of merges, every note of the chain must read the neutral text while any merge of the chain is
+  undetermined, including any pair of two referents. Page `71d4f8cf` names `ot:Café 2` in session 32.
+- **K-Q1:** no change.
+- **K-Q3:** no change until Q-M8-2 is answered.
+
+**The judge's harness:**
+- **K-Q1:**
+  - read a carried item that was reconsidered, decided and cleared as still reconsidered;
+  - V-O sessions 68, 208 and 78's type and reference then pass;
+  - 78's `at:Hardware 1/Version` and `Name 2` are admitted either way (Q-M8-6).
+- **K-Q2:**
+  - judge the neutral text for every note of a chain while any of its merges is undetermined (`noteChain`);
+  - admit either block for an earlier merge's note, and either `{id}` in the chain's pointer (`mergeChainPointer`).
+- **K-Q3:** admit either chooser outcome for attributes about the things of a pair of two referents. The 197 are not
+  page defects meanwhile.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`. Neither changed any file.
+
+| Tool | Result |
+|---|---|
+| `citations.mjs` | `ok: 285 cross-document citations, …` |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, all 555 governed files are listed, every cited prefix resolves, …` |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+SDD-operator's Status line and §15 carry a short note on these clarifications. `spec/sdd-service.md` is unchanged.
