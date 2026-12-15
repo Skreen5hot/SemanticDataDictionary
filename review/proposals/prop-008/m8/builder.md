@@ -267,3 +267,60 @@ the Accept of Name). Both pass, on `71d4f8cf` and now.
 | Site | 112/113 (Task J question 2) | 113/113 |
 | Project mode | — | 45/45 |
 | Browser scenes, three runs | 81/82 (Task J question 2) | 82/82, 82/82, 82/82 |
+
+## 13. The judge's Task K question K-Q2: a chain of merges (branch `p8-m8build3`)
+
+*Added 2026-12-15 at the orchestrator's direction, for the registrar.* Worktree `C:/Users/aaron/sdd-wt/m8build3`,
+branch `p8-m8build3`, from `prop-008` at `4f3ce6e` (the second part merged). The builder read, besides the files
+named above, CV-O2's note of 2026-12-15 on K-Q2 in `spec/sdd-operator.md` (*A chain of merges*) and `m8/spec.md`,
+*Addendum: the judge's Task K questions*. It did not read `m8/judge.md`, `m8/judge-j/` or any other `judge*` file,
+nor any of `harness/` but `UI-CONTRACT.md`.
+
+**The text.** When a merge's survivor is merged again by a later merge, the merges form a chain. Every note of the
+chain names a key only while every merge of the chain is determined, and it then names the key of the thing that
+survives the chain. While any merge of the chain is undetermined, every note of the chain reads the neutral text. A
+pair of two referents is never determined.
+
+**The defect.** The page (`4e738d38…`, as `71d4f8cf…`) judged each merge on its own, in order. A later undetermined
+merge made its own survivor and every later merge into it undetermined (`pending`). It left an **earlier** determined
+merge of the same chain as it was. Case, from the issued fixtures:
+1. Open `full/sdd-things.jsonld`, then `synthetic-it-assets.json`.
+2. Reconsider `ot:Person`, then paste `full/proposal-person-a.txt` (t1 is `ot:Person`'s referent). **Accept**
+   `ot:Person`.
+3. **Merge with…** on t1, choose the known `th:at:Hardware/Purchase Cost` → `t1 and th:at:Hardware/Purchase Cost will
+   be saved as ot:Person.` (determined).
+4. **Merge with…** on t1, choose the known `ot:Hardware`. This pair is two referents, so it is never determined.
+
+After step 4 the page showed, on `ot:Hardware`'s block, `t1 and th:at:Hardware/Purchase Cost will be saved as
+ot:Hardware.` beside the neutral note of the second merge. The session-level case (the known
+`th:at:Hardware/Purchase Cost` merged into the known `ot:Hardware`, then `ot:Hardware` with A's t1) showed the same.
+
+**The fix.** After the merges are judged in order, every merge whose chain (its survivor's final root) holds an
+undetermined merge is marked undetermined: no key in its note, and the chain's root counts as undetermined for the
+Relation chooser and the key texts. The structure of the chain is unchanged. When the undetermined merge is cleared, the
+earlier merge is determined again (`… will be saved as ot:Person.`, or `ot:Hardware.` in the session-level case).
+
+**Kept as they are (open, Q-M8-2 extended, K-Q3; K-Q1 needs no change).**
+- Every note of a chain stays on the block of the thing that survives the chain. In the case above that is
+  `ot:Hardware`'s block, chosen by R-S39's rules for the replies as proposed (the known thing over the reply's new
+  thing).
+- The pointer's `{id}` names that thing.
+- The two-referent chooser is unchanged.
+
+**Tests.**
+- Site test: *Task K question K-Q2*, the session-level case. It checks both notes, the block (`ot:Hardware`, the
+  current behaviour), and the first note determined again after the second merge is cleared.
+- Browser scene: *Task K question K-Q2*, the page case (steps 1 to 4), through the controls, then **Clear decision**
+  on the second note.
+- Both fail on `4e738d38` (site 113/114, browser 82/83) and pass now.
+
+**Page and suites.** `dist/index.html`: 2,487,461 bytes, sha256
+`8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1` (two builds, the same bytes).
+
+| Suite | This branch |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 114/114 |
+| Project mode | 45/45 |
+| Browser scenes, three runs | 83/83, 83/83, 83/83 |

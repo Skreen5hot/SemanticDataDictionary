@@ -1609,6 +1609,28 @@ try {
       JSON.stringify({ sN, sN2, st, count, go }));
   } catch (e) { check('Task J question 3 (driver)', false, e.stack || String(e)); }
 
+  // ---------- The judge's Task K question K-Q2 (2026-12-15): a chain of merges ----------
+  await fresh('Task K question K-Q2');
+  try {
+    await typeName(ND);
+    await rerunInPage('full/sdd-things.jsonld', 'synthetic-it-assets.json', ['ot:Person']);
+    const sA = await pasteText(fs.readFileSync(W('full/proposal-person-a.txt'), 'utf8'));
+    await acceptIn('ot:Person');
+    const PC = 'th:at:Hardware/Purchase Cost';
+    const NOTES = `$$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="thing"]').dataset.thing, txt(n).replace(/ Clear decision$/, '')])`;
+    await mergeIn('t1', PC);
+    const one = await ev(`${HELPERS} return ${NOTES};`);
+    await mergeIn('t1', 'ot:Hardware');
+    const two = await ev(`${HELPERS} return ${NOTES};`);
+    await ev(`${HELPERS} click('Clear decision', $$('[data-testid="merge-note"]')[1]);`);
+    const back = await ev(`${HELPERS} return ${NOTES};`);
+    const FIRST = `t1 and ${PC} will be saved as ot:Person.`;
+    check('Task K question K-Q2 (CV-O2, clarified 2026-12-15): t1 (ot:Person\'s accepted referent) merged with the known th:at:Hardware/Purchase Cost -> saved as ot:Person; then t1 merged with the known ot:Hardware (two referents) -> both notes of the chain read the neutral text, on the block of the thing that survives the chain, ot:Hardware (Q-M8-2, open: the current behaviour); Clear decision on the second -> the first names ot:Person again',
+      sA.startsWith('Validated:') && JSON.stringify(one) === JSON.stringify([['t1', FIRST]]) &&
+      JSON.stringify(two) === JSON.stringify([['ot:Hardware', PEND('t1', PC)], ['ot:Hardware', PEND('t1', 'ot:Hardware')]]) && JSON.stringify(back) === JSON.stringify(one),
+      JSON.stringify({ sA, one, two, back }));
+  } catch (e) { check('Task K question K-Q2 (driver)', false, e.stack || String(e)); }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {

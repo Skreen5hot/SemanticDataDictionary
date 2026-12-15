@@ -2520,6 +2520,34 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(after, [[hN, true, [[CCT, [], [[P, [nt1, CC_T]]], [], false]]], [hN2, false, [['t1', [CC], [], [], false]]]]), JSON.stringify(after)));
     });
 
+    // ---------- The judge's Task K question K-Q2 (2026-12-15): a chain of merges ----------
+    test('Task K question K-Q2 (CV-O2, clarified 2026-12-15): a known thing merged into ot:Hardware (determined), then ot:Hardware merged with reply A\'s t1, ot:Person\'s accepted referent (two referents, never determined): every note of the chain reads the neutral text; clearing the second merge determines the first again', () => {
+      const s = fresh();
+      s.openPrevious(W('full/sdd-things.jsonld'));
+      s.openSchema(F('synthetic-it-assets.json'));
+      s.setName(NAME);
+      s.reconsider('ot:Person', T(0));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const A = s.checkPaste(text(W('full/proposal-person-a.txt')));
+      s.decide('ot:Person', 'accept', T(1));
+      const PC = M.knownToken('th:at:Hardware/Purchase Cost'), HW = M.knownToken('ot:Hardware'), t1 = M.replyToken(A.reportId, 't1');
+      const m1 = s.mergeThings(PC, HW, T(2), A.reportId);
+      const one = notesOf(s).map((x) => x[2]);
+      const m2 = s.mergeThings(HW, t1, T(3), A.reportId);
+      const two = notesOf(s);
+      const blocks = new Set(two.map((x) => x[1]));
+      s.clearMerge(HW, t1, T(4));
+      const back = notesOf(s).map((x) => x[2]);
+      const FIRST = 'th:at:Hardware/Purchase Cost and ot:Hardware will be saved as ot:Hardware.';
+      return all(expect(A.report.status === 'validated' && m1.ok && m2.ok, JSON.stringify([A.report.status, m1, m2])),
+        expect(eq(one, [FIRST]), `the first merge alone: ${JSON.stringify(one)}`),
+        expect(eq(two.map((x) => x[2]), [PENDING('th:at:Hardware/Purchase Cost', 'ot:Hardware'), PENDING('ot:Hardware', 't1')]), `the chain: ${JSON.stringify(two)}`),
+        // Q-M8-2 as extended (open; the current behaviour kept): every note of the chain on the block of the thing that survives the chain.
+        expect(eq([...blocks], ['ot:Hardware']), `the chain's notes on ${JSON.stringify([...blocks])}`),
+        expect(eq(back, [FIRST]), `the second merge cleared: ${JSON.stringify(back)}`));
+    });
+
   }
 }
 

@@ -888,6 +888,17 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (!determined) pending.add(S.token);
       merges.push({ ...m, survivor: S.token, away, determined, survivorKey: determined ? (S.token === ra ? ka : kb) : null });
     }
+    // CV-O2 (clarified 2026-12-15 on the judge's Task K question K-Q2): a chain of merges (a survivor merged again by a
+    // later merge) is determined only while every merge of it is: a save writes the first merge's things as the thing
+    // that survives the chain, so while any merge of the chain is undetermined (a pair of two referents included),
+    // every note of the chain reads the neutral text. Until this revision an earlier merge kept its key when a later
+    // merge of its chain was undetermined. Where the earlier notes are shown is Q-M8-2 (extended), open: unchanged,
+    // on the block of the thing that survives the chain.
+    const openChains = new Set(merges.filter((m) => !m.determined).map((m) => find(m.survivor)));
+    for (const m of merges) {
+      if (m.determined && openChains.has(find(m.survivor))) { m.determined = false; m.survivorKey = null; }
+    }
+    for (const r of openChains) pending.add(r);
     const merged = new Set(merges.flatMap((m) => [m.a, m.b]));
     const members = (rep) => [...new Set([rep, ...[...merged].filter((t) => find(t) === rep)])];
     const splits = [];
