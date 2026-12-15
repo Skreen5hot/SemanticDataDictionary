@@ -2570,6 +2570,90 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq([...new Set(two.map((x) => x[1]))], ['t1']), `the chain's notes on ${JSON.stringify(two.map((x) => x[1]))}`));
     });
 
+    // ---------- The judge's bug report J-M8-2 (2026-12-15; CV-O2 clarified the same day on M-Q1) ----------
+    // A known thing confirmed in reply A's section, then merged in reply B's section into B's t1. A's section shows
+    // exactly one block for it, by its key, holding A's items about it, and nothing marked as B's t1 (M-Q1 (1), (2)).
+    // What that block says of the merge and where A's confirmation is shown are Q-M8-12, open: the current behaviour is
+    // kept (the merged-into text with Go to the merge, no acts; the confirmation on B's t1, the merge's authoritative block).
+    const j82 = (confirm, acceptInA) => {
+      const s = fresh();
+      s.openPrevious(W('minimal/sdd-thing-ice.jsonld'));
+      s.openSchema(F('minimal-organization-v2.json'));
+      s.setName(NAME);
+      s.reconsider(ORG, T(0));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const A = s.checkPaste(text(W('minimal/proposal-org-new-cc-ice-a.txt')));
+      const kt = M.knownToken(CCT);
+      if (confirm) s.confirmThing(kt, T(1), A.reportId);
+      if (acceptInA) s.decide(CC, 'accept', T(2));
+      const B = s.checkPaste(text(W('minimal/proposal-org-new-cc-ice-b.txt')));
+      const bt1 = M.replyToken(B.reportId, 't1');
+      const m = s.mergeThings(bt1, kt, T(3), B.reportId);
+      const shape = (g) => g && { kept: g.keptForActs, blocks: g.blocks.map((b) => ({ token: b.token, name: b.name, known: b.known, items: b.items.map((i) => i.key),
+        into: b.mergedInto ? [b.mergedInto.thing, b.mergedInto.id, b.mergedInto.h] : null, from: b.mergedFrom.length, notes: b.mergeNotes.length, conf: Boolean(b.confirmation), passive: b.passive })) };
+      const [gA, gB] = s.review().groups;
+      return { ok: A.report.status === 'validated' && B.report.status === 'validated' && m.ok === true, a: shape(gA), b: shape(gB), hB: H(s, B.reportId).slice(0, 8),
+        at1: M.replyToken(A.reportId, 't1'), bt1, kt };
+    };
+    test('J-M8-2 (CV-O2, clarified 2026-12-15 on M-Q1): a known thing confirmed (and Cost Center accepted) in reply A\'s section, then merged in reply B\'s section into B\'s t1: A shows exactly one block for it, by its key, holding Cost Center, with the merged-into text, and no block marked as B\'s t1; the same with A kept for the confirmation alone; the control without the confirmation unchanged', () => {
+      const x = j82(true, true), c = j82(false, true), k = j82(true, false);
+      const known = (r, items) => ({ token: r.kt, name: CCT, known: true, items, into: [CCT, 't1', r.hB], from: 0, notes: 0, conf: false, passive: true });
+      const ownT1 = (r) => ({ token: r.at1, name: 't1', known: false, items: [], into: null, from: 0, notes: 0, conf: false, passive: false });
+      const bT1 = (r, items, conf) => ({ kept: false, blocks: [{ token: r.bt1, name: 't1', known: false, items, into: null, from: 0, notes: 1, conf, passive: false }] });
+      return all(expect(x.ok && c.ok && k.ok, 'a step failed'),
+        expect(eq(x.a, { kept: false, blocks: [ownT1(x), known(x, [CC])] }), `A, confirmed there: ${JSON.stringify(x.a)}`),
+        // Q-M8-12 (ii), open: the confirmation made in A is shown on B's t1, the merge's authoritative block (the current behaviour).
+        expect(eq(x.b, bT1(x, [ORG], true)), `B, confirmed in A: ${JSON.stringify(x.b)}`),
+        expect(eq(c.a, { kept: false, blocks: [ownT1(c), known(c, [CC])] }) && eq(c.b, bT1(c, [ORG], false)), `the control: ${JSON.stringify([c.a, c.b])}`),
+        expect(eq(k.a, { kept: true, blocks: [known(k, [])] }), `A, kept for the confirmation: ${JSON.stringify(k.a)}`),
+        expect(eq(k.b, bT1(k, [ORG, CC], true)), `B, A kept: ${JSON.stringify(k.b)}`));
+    });
+
+    // ---------- The judge's bug report J-M8-3 (2026-12-15): a merge takes away the known thing a reconsidered item's carried record is about ----------
+    const J83 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-3');
+    const P83 = 'at:object-type-attribute~1ports-protocols-0~1';
+    const V8 = P83 + 'version-8', V8T = 'th:' + V8, CAPT = 'th:' + P83 + 'capacity-gb-2';
+    /** The report's steps 1 to 6 (`merge` false: the control without step 6); `previous` the previous SDD's bytes. */
+    const j83 = (merge, previous = fs.readFileSync(path.join(J83, 'previous.jsonld'))) => {
+      const s = fresh();
+      s.openPrevious(new Uint8Array(previous));
+      s.openSchema(new Uint8Array(fs.readFileSync(path.join(J83, 'schema.json'))));
+      s.setName(NAME);
+      for (const x of ['version-8', 'name-11', 'start-4']) s.reconsider(P83 + x, T(0));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const R1 = s.checkPaste(fs.readFileSync(path.join(J83, 'paste-1.txt'), 'utf8'));
+      ['code-7', 'label-9', 'email-5', 'start-4', 'ip-address-1', 'a-b-c-3'].forEach((x, i) => s.decide(P83 + x, 'accept', T(1 + i)));
+      s.clearDecision(P83 + 'label-9', T(7));
+      const R2 = s.checkPaste(fs.readFileSync(path.join(J83, 'paste-2.txt'), 'utf8'));
+      const m = merge ? s.mergeThings(M.knownToken(V8T), M.knownToken(CAPT), T(8), R2.reportId) : { ok: true };
+      const notes = notesOf(s).map((n) => n.slice(1));
+      const out = s.buildSdd();
+      const v = out.bytes ? JSON.parse(text(out.bytes)) : null;
+      const ver = v && v.mappings.find((x) => x.key === V8);
+      return { ok: R1.report.status === 'validated' && R2.report.status === 'validated' && m.ok === true, notes, saved: Boolean(v),
+        version: v ? (ver ? [ver.about, ver.acceptance.by, ver.acceptance.at] : v.open.includes(V8) ? 'open' : 'missing') : out.message,
+        things: v ? v.things.map((t) => t.key) : null, retired: v ? v.retiredThings.map((t) => [t.key, t.mergedInto]) : null };
+    };
+    test('J-M8-3 (CV-O2, Q-M7-3 option B): the known version-8 merged with the known capacity-gb-2 (equal acceptance times: capacity-gb-2 survives) while the only item about version-8 is Version, reconsidered with no decision: the save writes no thing keyed capacity-gb-2, so the note reads the neutral text; the save itself is SDD R-S39\'s (Version open, both things retired); control without the merge', () => {
+      const x = j83(true), c = j83(false);
+      return all(expect(x.ok && c.ok, 'a step failed'),
+        expect(eq(x.notes, [[CAPT, PENDING(V8T, CAPT)]]), `the note: ${JSON.stringify(x.notes)}`),
+        // SDD R-S39 (*Merge*): "A carried attribute about the other thing is not re-pointed ... it moves to open"
+        // (W-CS6-Δ48). The save is C-S6's and is kept; what the page says on Version meanwhile is for a ruling.
+        expect(x.saved && x.version === 'open' && !x.things.includes(CAPT) && !x.things.includes(V8T) && eq(x.retired, [[CAPT, null], [V8T, CAPT]]), `the save: ${JSON.stringify(x)}`),
+        expect(c.saved && eq(c.version, [V8T, 'Dana Reviewer', '2026-12-15T18:05:39Z']) && c.things.includes(V8T) && eq(c.retired, []) && eq(c.notes, []), `the control: ${JSON.stringify(c)}`));
+    });
+    test('J-M8-3, the passing run\'s order: version-8\'s thing accepted a second before capacity-gb-2\'s, so version-8 survives and Version\'s carried record names it: the note names th:…version-8, which the save writes with both evidences, and Version is saved as carried', () => {
+      const p = JSON.parse(fs.readFileSync(path.join(J83, 'previous.jsonld'), 'utf8'));
+      for (const t of p.things) if (t.key === CAPT) t.acceptance.at = '2026-12-15T18:05:40Z';
+      const x = j83(true, Buffer.from(JSON.stringify(p, null, 2) + '\n'));
+      return all(expect(x.ok, 'a step failed'),
+        expect(eq(x.notes, [[V8T, `${V8T} and ${CAPT} will be saved as ${V8T}.`]]), `the note: ${JSON.stringify(x.notes)}`),
+        expect(x.saved && eq(x.version, [V8T, 'Dana Reviewer', '2026-12-15T18:05:39Z']) && x.things.includes(V8T) && eq(x.retired, [[CAPT, V8T]]), `the save: ${JSON.stringify(x)}`));
+    });
+
   }
 }
 
