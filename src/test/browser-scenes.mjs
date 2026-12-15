@@ -1711,6 +1711,54 @@ try {
       JSON.stringify({ s1, s2, notes, refused: out.refused, open: v && v.open, things: v && v.things.map((t) => t.key) }));
   } catch (e) { check('J-M8-3 (driver)', false, e.stack || String(e)); }
 
+  // ---------- The J-M8-2 variant made by merges (N-Q2, decided 2026-12-15) ----------
+  /** Merge with… on the block `from` of section `i`, choosing `to`. */
+  const mergeAt = (i, from, to) => ev(`${HELPERS} click('Merge with…', ${blockAt(i, from)}); const d = document.querySelector('[data-testid="dialog-merge"]');
+    $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(to)}).click(); click('Merge', d);`);
+  const NQ2_STATE = `$$('[data-testid="reply"]').map((g) => ({ h: g.dataset.report.slice(0, 8), blocks: $$('[data-testid="thing"]', g).map((b) => ({ thing: b.dataset.thing,
+      own: b.dataset.report === g.dataset.report, known: b.hasAttribute('data-known'), into: b.dataset.mergedInto ?? null, items: $$('[data-testid="item"]', b).map((i) => i.dataset.key),
+      intoNote: txt(b.querySelector('[data-testid="merged-into-note"]')), from: $$('[data-testid="merged-from-note"]', b).map(txt),
+      notes: $$('[data-testid="merge-note"]', b).map((n) => txt(n)),
+      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="merged-into-note"]') && !x.closest('[data-testid="merged-from-note"]')).map((x) => x.textContent.trim()) })) }))`;
+  for (const second of [true, false]) {
+    const name = second ? 'N-Q2' : 'N-Q2 control';
+    await fresh(name);
+    try {
+      await typeName(ND);
+      await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization-v2.json', [ORGK]);
+      const sA = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-a.txt'), 'utf8'));
+      await nextSecond();
+      await mergeAt(0, CCT, ORGK);
+      await nextSecond();
+      await acceptIn(CCK);
+      await nextSecond();
+      const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-b.txt'), 'utf8'));
+      await nextSecond();
+      if (second) await mergeAt(1, 't1', ORGK);
+      const st = await ev(`${HELPERS} return ${NQ2_STATE};`);
+      const hB = st[1] ? st[1].h : '';
+      const a = st[0] ? st[0].blocks : [];
+      if (second) {
+        await ev(`${HELPERS} click('Clear decision', $$('[data-testid="merge-note"]', ${blockAt(0, ORGK)})[0]);`);
+        const after = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="reply"]') === $$('[data-testid="reply"]')[1], txt(n)]);`);
+        check('N-Q2 (CV-O2, decided 2026-12-15; the J-M8-2 variant made by merges): in A, Merge with… on the known Cost Center thing choosing ot:Organization, Accept Cost Center; in B, Merge with… on t1 choosing ot:Organization -> A shows exactly two blocks, its own t1 (no item) and ot:Organization by its key (data-known, A\'s report) holding Cost Center, the first merge\'s note in the chain\'s neutral text with Clear decision, and the merged-into text with Go to the merge and no other act (Q-M8-12 (i), open: the current behaviour); nothing in A is marked t1 but A\'s own; Clear decision there leaves only B\'s note',
+          sA.startsWith('Validated:') && sB.startsWith('Validated:') && st.length === 2 && a.length === 2 && a.filter((b) => b.thing === 't1').length === 1 &&
+          a[0].thing === 't1' && a[0].own && !a[0].known && a[0].items.length === 0 && a[0].notes.length === 0 &&
+          a[1].thing === ORGK && a[1].known && a[1].own && a[1].into === 't1' && JSON.stringify(a[1].items) === JSON.stringify([CCK]) &&
+          JSON.stringify(a[1].notes) === JSON.stringify([`${PEND(CCT, ORGK)} Clear decision`]) &&
+          a[1].intoNote === `${ORGK} is merged into t1 of Reply ${hB} and will be saved with it. Go to the merge` && a[1].buttons.length === 0 &&
+          st[1].blocks.length === 1 && st[1].blocks[0].thing === 't1' && JSON.stringify(st[1].blocks[0].notes) === JSON.stringify([`${PEND('t1', ORGK)} Clear decision`]) &&
+          JSON.stringify(after) === JSON.stringify([[true, `${PEND('t1', ORGK)} Clear decision`]]),
+          JSON.stringify({ sA, sB, st, after }));
+      } else {
+        check('N-Q2 control (no merge in B): A shows its own t1 and ot:Organization by its key holding Cost Center and the first merge\'s note, determined, with its acts',
+          sA.startsWith('Validated:') && sB.startsWith('Validated:') && a.length === 2 && a[0].thing === 't1' && a[1].thing === ORGK && a[1].known && a[1].own && a[1].into === null &&
+          JSON.stringify(a[1].items) === JSON.stringify([CCK]) && JSON.stringify(a[1].notes) === JSON.stringify([`${CCT} and ${ORGK} will be saved as ${ORGK}. Clear decision`]) && a[1].buttons.includes('Merge with…'),
+          JSON.stringify({ sA, sB, st }));
+      }
+    } catch (e) { check(`${name} (driver)`, false, e.stack || String(e)); }
+  }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {

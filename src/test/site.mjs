@@ -2654,6 +2654,48 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(x.saved && eq(x.version, [V8T, 'Dana Reviewer', '2026-12-15T18:05:39Z']) && x.things.includes(V8T) && eq(x.retired, [[CAPT, V8T]]), `the save: ${JSON.stringify(x)}`));
     });
 
+    // ---------- The J-M8-2 variant made by merges (N-Q2, decided 2026-12-15; CV-O2 Merge with…, the dated note) ----------
+    // In A, the known Cost Center thing is merged with the known ot:Organization (K survives, rule (1)); in B, B's t1 is
+    // merged with K. A shows K's block by its key, the first merge's authoritative block (its note, the chain's text, and
+    // its Clear decision), holding A's items about K and about Cost Center's thing; no block of A is marked as B's t1.
+    // What K's block says of B's merge and its other acts are Q-M8-12 (i), open: the current behaviour (the merged-into
+    // text with Go to the merge, no acts). What B's t1 shows for the first merge is Q-M8-2 (extended), open: unchanged.
+    const nq2 = (secondMerge) => {
+      const s = fresh();
+      s.openPrevious(W('minimal/sdd-thing-ice.jsonld'));
+      s.openSchema(F('minimal-organization-v2.json'));
+      s.setName(NAME);
+      s.reconsider(ORG, T(0));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const A = s.checkPaste(text(W('minimal/proposal-org-new-cc-ice-a.txt')));
+      const kT = M.knownToken(CCT), kK = M.knownToken(ORG);
+      const m1 = s.mergeThings(kT, kK, T(1), A.reportId);
+      s.decide(CC, 'accept', T(2));
+      const B = s.checkPaste(text(W('minimal/proposal-org-new-cc-ice-b.txt')));
+      const bt1 = M.replyToken(B.reportId, 't1');
+      const m2 = secondMerge ? s.mergeThings(bt1, kK, T(3), B.reportId) : { ok: true };
+      const shape = (g) => g && { kept: g.keptForActs, blocks: g.blocks.map((b) => ({ token: b.token, name: b.name, known: b.known, own: b.reportSha === g.reportSha, items: b.items.map((i) => i.key),
+        into: b.mergedInto ? [b.mergedInto.thing, b.mergedInto.id, b.mergedInto.h] : null, from: b.mergedFrom.map((x) => [x.id, x.thing, x.h]), notes: b.mergeNotes.map(noteOf), passive: b.passive })) };
+      const [gA, gB] = s.review().groups;
+      return { s, ok: A.report.status === 'validated' && B.report.status === 'validated' && m1.ok === true && m2.ok === true, a: shape(gA), b: shape(gB),
+        hA: H(s, A.reportId).slice(0, 8), hB: H(s, B.reportId).slice(0, 8), at1: M.replyToken(A.reportId, 't1'), bt1, kT, kK };
+    };
+    test('N-Q2 (the J-M8-2 variant made by merges): in A the known Cost Center thing merged with the known ot:Organization, then in B B\'s t1 merged with ot:Organization: A shows exactly one block for ot:Organization, by its key, holding the first merge\'s note (the chain\'s neutral text) and Cost Center, and no block marked as B\'s t1; Clear decision on that note undoes the first merge; control without B\'s merge unchanged', () => {
+      const x = nq2(true), c = nq2(false);
+      const ownT1 = (r) => ({ token: r.at1, name: 't1', known: false, own: true, items: [], into: null, from: [], notes: [], passive: false });
+      const a0 = x.a;
+      const b0 = x.b;
+      x.s.clearMerge(x.kT, x.kK, T(4));
+      const after = notesOf(x.s).map((n) => n.slice(1));
+      return all(expect(x.ok && c.ok, 'a step failed'),
+        expect(eq(a0, { kept: false, blocks: [ownT1(x), { token: x.kK, name: ORG, known: true, own: true, items: [CC], into: [ORG, 't1', x.hB], from: [], notes: [PENDING(CCT, ORG)], passive: true }] }), `A: ${JSON.stringify(a0)}`),
+        // Q-M8-2 (extended), open: B's t1 holds B's merge note and a pointer for the first merge (unchanged).
+        expect(eq(b0, { kept: false, blocks: [{ token: x.bt1, name: 't1', known: false, own: true, items: [ORG], into: null, from: [[CCT, 't1', x.hA]], notes: [PENDING('t1', ORG)], passive: false }] }), `B: ${JSON.stringify(b0)}`),
+        expect(eq(after, [['t1', PENDING('t1', ORG)]]), `after Clear decision on A's note: ${JSON.stringify(after)}`),
+        expect(eq(c.a, { kept: false, blocks: [ownT1(c), { token: c.kK, name: ORG, known: true, own: true, items: [CC], into: null, from: [], notes: [`${CCT} and ${ORG} will be saved as ${ORG}.`], passive: false }] }), `the control, A: ${JSON.stringify(c.a)}`));
+    });
+
   }
 }
 
