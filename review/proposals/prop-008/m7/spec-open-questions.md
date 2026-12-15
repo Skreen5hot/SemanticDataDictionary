@@ -286,6 +286,56 @@ There is a second, smaller case. A pair of two referents has no survivor under R
 **Assumed.** Nothing normative. W-PRO8-Δ23 judges the note's text in that state, not its block, and the UI contract
 tells the harness to find the note by `data-testid="merge-note"` alone there.
 
+### Q-M8-2, extended 2026-12-15 on the judge's Task K questions K-Q2 and K-Q3
+
+Added by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar (branch `p8-m8spec3`, from `prop-008` at `640ad96`). The judge's questions are in
+`review/proposals/prop-008/m8/judge.md`, K6. Both are about where a merge is shown, so they belong here.
+
+**K-Q2, a chain (V-O session 32).** In one section, the known `th:at:Rack 0/Label 🏷` is merged into the known
+`ot:Rack 0`, and then `ot:Rack 0` is merged into the reply's `t1`. The text decides two things:
+- `ot:Rack 0`, merged away, has no block, so the first merge's note is not on it.
+- While the second merge is undetermined, the first note names no key (CV-O2, *A chain of merges*, clarified
+  2026-12-15).
+
+It does not decide two others:
+- (i) which block shows the first merge's note and its **Clear decision**;
+- (ii) which thing `{id}` names in another section's pointer for the known thing merged away first, in
+  `{thing} is merged into {id} of Reply {h} and will be saved with it.`: the thing it was merged with (`ot:Rack 0`) or
+  the thing that survives the chain (`t1`).
+
+- **A. The block of the thing that survives the chain.** In that section, the block that holds the items of the
+  thing merged away (here `t1`'s) holds every note of the chain, in the order the merges were made, each with its own
+  **Clear decision**. `{id}` names the thing that survives the chain, where `Go to the merge` leads. If a later
+  merge of the chain is cleared, each note goes back to the block of its own survivor.
+- **B. The merge's own survivor keeps a block.** `ot:Rack 0`'s block stays in that section while it carries a note,
+  holding only the note and its **Clear decision**. `{id}` names `ot:Rack 0`. This is against "a thing merged away
+  has no block".
+
+**Recommendation.** A, which is what page `71d4f8cf` shows. It keeps one block per surviving thing, as the save has.
+
+**K-Q3, the Relation chooser for a pair of two referents.** CV-O2 removes the chooser from an attribute about a
+merged thing "while it is undetermined and the thing that shows the merge is the type's effective referent". A pair of
+two referents is never determined, since the save refuses it, E-ACC-THING-ACT (SDD R-S39 rule (1)). Which block shows
+it is this question's second case, so the rule's input is not decided there.
+
+- **A1. The rule takes the block that shows the merge.** The attributes of the type whose effective referent shows
+  the merge have no chooser. Those of the other type have the chooser, since their thing is now shown as another
+  type's referent. On page `71d4f8cf`, 197 observations would be defects.
+- **A2. Each attribute keeps its own type's referent.** While the pair is of two referents, an attribute about either
+  thing that its own type's effective referent is has no chooser, whichever block shows the merge. This is the page's
+  behaviour.
+
+**Recommendation.** A2. The save never writes such a merge: while both things are referents it is refused, so no
+attribute about either thing changes what it is about in any save. A1 would offer a relation to the other type's
+referent, for a merge that no save writes.
+
+**Admitted meanwhile.**
+- For a chain: either block for an earlier merge's note, and either `{id}` in the pointer. The neutral text while any
+  merge of the chain is undetermined is decided, and is judged.
+- For a pair of two referents: either chooser outcome for the attributes about either thing.
+- No scene draws either case.
+
 ## Q-M8-3. What a rejected type takes with it when several replies are supplied (SDD R-S39 *Construction*)
 
 **The text.** R-S39 *Construction*, on the Q-D1 ruling: "The referent of a type whose decision in this act is
