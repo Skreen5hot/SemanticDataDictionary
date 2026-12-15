@@ -1,0 +1,688 @@
+event 3: paste (3057 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 8: Merge dialog, choosing "t1" (recorded "t1")
+before event 9 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "257c5d19"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Code",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Status",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/IP Address",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Cost~0Center",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Größe",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 3",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t1 cco:ont00000141 (Populace) From the LLM's replythe act of inspecting itot:Ticket 0 at:Ticket 0/CodeThe records of ot:Ticket 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t2 cco:ont00000862 (Sound Process Profile) From the LLM's replyan organizational unitat:Ticket 0/Notes 2Evidence 1 for ot:Ticket 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t3 cco:ont00000276 (Solar Calendar System) From the LLM's replya piece of equipmentat:Ticket 0/Cost~0CenterEvidence 2 for ot:Ticket 0. W-CHK-THING-ICE · t3 · class · cco:ont00000276 · R-S38 — class cco:ont00000276 (Solar Calendar System) is information content; assess the thing's evidence and ration"
+  }
+ ]
+}
+after event 9: {
+ "message": "",
+ "sections": [
+  "257c5d19"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Cost~0Center",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Code",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Status",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Größe",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 3",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t3 and t1 will be saved as ot:Ticket 0. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t1 cco:ont00000141 (Populace) From the LLM's replythe act of inspecting itot:Ticket 0 at:Ticket 0/CodeThe records of ot:Ticket 0 are about this. W-CHK-THING-ICE · t3 · class · cco:ont00000276 · R-S38 — class cco:ont00000276 (Solar Calendar System) is information content; assess the thing's evidence "
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t2 cco:ont00000862 (Sound Process Profile) From the LLM's replyan organizational unitat:Ticket 0/Notes 2Evidence 1 for ot:Ticket 0. Reject thingMerge with…Split…"
+  }
+ ]
+}
+event 11: Merge dialog, choosing "t1" (recorded "t1")
+before event 12 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "257c5d19"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Cost~0Center",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Code",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Status",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 0/Größe",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 3",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t3 and t1 will be saved as ot:Ticket 0. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t1 cco:ont00000141 (Populace) From the LLM's replythe act of inspecting itot:Ticket 0 at:Ticket 0/CodeThe records of ot:Ticket 0 are about this. W-CHK-THING-ICE · t3 · class · cco:ont00000276 · R-S38 — class cco:ont00000276 (Solar Calendar System) is information content; assess the thing's evidence "
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t2 cco:ont00000862 (Sound Process Profile) From the LLM's replyan organizational unitat:Ticket 0/Notes 2Evidence 1 for ot:Ticket 0. Reject thingMerge with…Split…"
+  }
+ ]
+}
+after event 12: {
+ "message": "",
+ "sections": [
+  "257c5d19"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Cost~0Center",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Status",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Code",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Größe",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 3",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t3 and t1 will be saved as ot:Ticket 0. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  },
+  {
+   "text": "t2 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t1 cco:ont00000141 (Populace) From the LLM's replythe act of inspecting itot:Ticket 0 at:Ticket 0/CodeThe records of ot:Ticket 0 are about this. W-CHK-THING-ICE · t3 · class · cco:ont00000276 · R-S38 — class cco:ont00000276 (Solar Calendar System) is information content; assess the thing's evidence "
+  }
+ ]
+}
+before event 13 (step  ): {
+ "message": "",
+ "sections": [
+  "257c5d19"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Cost~0Center",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Status",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Code",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Größe",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 3",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t3 and t1 will be saved as ot:Ticket 0. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  },
+  {
+   "text": "t2 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t1 cco:ont00000141 (Populace) From the LLM's replythe act of inspecting itot:Ticket 0 at:Ticket 0/CodeThe records of ot:Ticket 0 are about this. W-CHK-THING-ICE · t3 · class · cco:ont00000276 · R-S38 — class cco:ont00000276 (Solar Calendar System) is information content; assess the thing's evidence "
+  }
+ ]
+}
+after event 13: {
+ "message": "",
+ "sections": [
+  "257c5d19"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address",
+   "dec": "Accepted by Bob",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Cost~0Center",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Status",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Notes 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Code",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/IP Address 2",
+   "dec": "",
+   "section": "257c5d19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Größe",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 0/Ports~1Protocols 3",
+   "dec": "",
+   "section": "257c5d19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t3 and t1 will be saved as ot:Ticket 0. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  },
+  {
+   "text": "t2 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "257c5d19",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "257c5d19",
+   "own": "t1 cco:ont00000141 (Populace) From the LLM's replythe act of inspecting itot:Ticket 0 at:Ticket 0/CodeThe records of ot:Ticket 0 are about this. W-CHK-THING-ICE · t3 · class · cco:ont00000276 · R-S38 — class cco:ont00000276 (Solar Calendar System) is information content; assess the thing's evidence "
+  }
+ ]
+}

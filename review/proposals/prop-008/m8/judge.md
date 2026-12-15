@@ -656,3 +656,94 @@ session 32 failures, which might have been page defects, turned out to be harnes
 - The full H-S1, the V-S1 browser half and the mutants were not run (phase 2).
 - Page `4e738d38` was not run. The coordinator says that it fixes the K3 Q2 case; phase 2 will show it.
 - The withdrawn Task J classifications (K4) were not rechecked on `b7a1c04f`.
+
+# Task K, phase 2a: the harness brought to the answers to K-Q1 to K-Q3, run on page `4e738d38`
+
+The independent judge wrote this: Claude, an agent, working at the direction of Aaron Damiano, registrar, as relayed
+by the coordinator. The worktree is `C:/Users/aaron/sdd-wt/m8judgek2`, branch `p8-m8judgek2`, from prop-008 `4f3ce6e`
+(the spec delegate's answers, `m8/spec.md` *Addendum: the judge's Task K questions*, and the dated CV-O2 notes). The
+page is `dist/index.html` built from `4f3ce6e`: sha256
+`4e738d38f30488cef9610425da5d2b482319e513ac74291fe991c705441b4391`, checked before the runs. The rules were those of
+phase 1; `m8/builder*` was not read. The evidence is in `m8/judge-k/phase2a/`.
+
+## K8. The harness changes
+
+- **K-Q1 (decided: a carried item reconsidered, decided and cleared is still reconsidered).** `v-o10.mjs`: such an
+  item (`Carried. …`) now counts as reconsidered (`isRecon`) for the proposal shown, and so for a type's effective
+  referent and for Q-M8-6's state 2. Its proposal shown is the latest validated reply that covers it, else its carried
+  record. The decision text it must show is unchanged.
+- **K-Q2 (decided in part: a chain of merges).** `noteJudge` no longer skips a chain. A chain is the set of merges of
+  the session that share a thing. Each merge's determination is the single merge's (both references resolve, and not
+  two referents). Judged (`chainNote`):
+  - while any merge of the chain is undetermined, every note of the chain reads the neutral text;
+  - once every merge is determined, every note has the determined form, and all notes of the chain name the same key.
+  - Not computed: which key that is (the survivor of the chain under R-S39 *Merge*, in array order), counted as
+    `chainKeyNotComputed`. Not judged (Q-M8-2 as extended): which block holds an earlier merge's note, and the
+    pointer's `{id}` (`mergeChainPointer`, as in phase 1).
+  - A chain whose merges are not all modelled is still counted apart (`noteChain`).
+- **K-Q3 (open under Q-M8-2).** Unchanged from phase 1: the chooser for attributes about the things of a pair of two
+  referents is counted apart, either outcome admitted (`chooserQ82`).
+- The Task I replayer, `judge-k/replay/replay-k.mjs`, can now choose a merge partner by its label.
+
+## K9. Results on `4e738d38`
+
+| Suite | Result | Evidence |
+|---|---|---|
+| H-O1 | **102/102** | `judge-k/phase2a/scenes/h-o1.*` |
+| V-O1 / V-O2 / V-O3, n=300, seed `m4-v1.0-vo` | **296/300** / 300/300 / 300/300, no crash | `judge-k/phase2a/v-o/vo-n300.*` |
+| V-O pins: J-M7-3 (a), (b), control (c); CI session 100 | **4/4 pass** | the same log |
+| V-O, recorded seeds: m4 (60, 68, 101, 105, 110, 179, 271) | **7/7** all three | `judge-k/phase2a/v-o/seed-m4.*` |
+| V-O, CI `b6cd6c4` (22, 83, 144, 169, 175, 265, 280) | **7/7** all three | `judge-k/phase2a/v-o/seed-b6cd6c4.*` |
+| V-O, CI `704f416` (90, 120) | **2/2** all three | `judge-k/phase2a/v-o/seed-704f416.*` |
+| V-O, CI `5274a24` (100) | **1/1** all three | `judge-k/phase2a/v-o/seed-5274a24.*` |
+
+Phase 1's two failure classes are gone: the Task J question 2 case (sessions 5, 71, 138, CI 22) is fixed on this page,
+and K-Q1's sessions 68, 78 and 208 pass under the answer. In session 78, `at:Hardware 1/Version` and `Name 2` now fall
+in Q-M8-6's state 2 and are admitted.
+
+**Every failure, classified.** All 24 V-O1 failures are one clause, `chainNote`, in sessions 32, 35, 85 and 223, and
+all are one page defect: a note of a chain of merges names a key while a later merge of the chain is undetermined. In
+each the later merge is undetermined because one of its things does not resolve (no item accepted in this session
+names it). Session 32 also holds the two-referent pair that the addendum names.
+- **Session 32:** `th:at:Rack 0/Label 🏷 and ot:Rack 0 will be saved as ot:Café 2.` while `ot:Rack 0` and the reply's
+  `t1` are undetermined. This is the case the builder is fixing; as directed, no bug report.
+- **Sessions 35, 85 and 223, bug report J-M8-1 (`m8/j-m8-1/`):**
+  - 35: `ot:Laptop 0 and th:at:Laptop 0/Version will be saved as ot:Laptop 0.` and `th:at:Laptop 0/Version#2 and
+    ot:Laptop 0 will be saved as ot:Laptop 0.`, in a chain of three merges whose third, `ot:Laptop 0` with a reply's
+    `t2`, is undetermined.
+  - 85: `th:at:object-type-attribute~1organization-0~1purchase-date-1 and ot:object-type~1organization-0-0 will be
+    saved as ot:object-type~1organization-0-0.`, its second merge (with a reply's `t1`) undetermined.
+  - 223: `t3 and t1 will be saved as ot:Ticket 0.` while `t2` and `t1` are undetermined; and, in its second phase,
+    `ot:Ticket 0 and th:at:Ticket 0/Cost~0Center will be saved as ot:Ticket 0.` while `ot:Ticket 0` and a reply's `t2`
+    are undetermined.
+  - J-M8-1 reduces 223's first case to seven steps on one reply (replayed: `judge-k/phase2a/replay/j-m8-1-*`). It
+    says that a fix that looks only for a pair of two referents does not cover it.
+
+The older regression lists fail only in session 223 (J-M6-1), for this defect.
+
+**Counted apart (open):**
+- Q-M8-6: state 1, 18; state 2, T the carried record's thing 66 and T the shown proposal's thing 28. The page reaches
+  the item each time. Q-M8-8: 5 (the page reaches 1 and leaves 4).
+- Q-M8-7: 7, in session 223.
+- Q-M8-2 notes 153, two-referent pairs 233, Q-M8-5 wording 63; the chooser of a two-referent pair 291 (K-Q3); chain
+  pointers 18; chains not modelled 217 notes.
+
+**Judged that phase 1 counted apart:** chain notes, 178 (162 neutral-text cases, 16 determined, whose keys agree in
+every chain).
+
+## K10. No new questions. Not verified
+
+- The runner, H-O3, the full H-S1, the V-S1 browser half and the mutants were not run (phase 2b).
+- The key a determined chain names is checked for agreement across the chain's notes, not computed.
+
+**V-O on one recorded seed**, from the worktree root, for the mutants (`--dist` names the folder holding the page's
+`index.html`; the default is `dist/`):
+
+```sh
+node harness/props/v-o10.mjs --seed rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b --sessions 90,120 --n 121 --no-pins --jobs 2 --out <file>.json [--dist <folder>]
+node harness/props/v-o10.mjs --seed rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6 --sessions 100 --n 101 --no-pins --jobs 1 --out <file>.json [--dist <folder>]
+node harness/props/v-o10.mjs --seed rc-vo-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153 --sessions 22,83,144,169,175,265,280 --n 281 --no-pins --jobs 3 --out <file>.json [--dist <folder>]
+node harness/props/v-o10.mjs --seed m4-v1.0-vo --sessions 60,68,101,105,110,179,271 --n 272 --no-pins --jobs 3 --out <file>.json [--dist <folder>]
+```
+
+Without `--no-pins` the run also replays the four pins first. Its exit code is 0 only when every property passes.
