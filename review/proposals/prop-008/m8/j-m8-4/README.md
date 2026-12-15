@@ -83,3 +83,25 @@ false; Cost Center in it false; blocks in A marked `t1` 2 (want 1).
   **Clear decision**: Q-M8-12 (i).
 - What B's `t1` shows for the first merge (the pointer and its `{id}`), and which block shows B's pair of two
   referents: Q-M8-2 as extended.
+
+## On the final page `3737e3df` (Task N): fixed
+
+`repro.mjs` was run again on prop-008 `360ba33`'s page, sha256 `3737e3df…acac` (before and after:
+`m8/judge-n/repro/page-hash.txt`). Outputs: `m8/judge-n/repro/j-m8-4-output.txt` (steps 1 to 7) and
+`j-m8-4-control-output.txt` (`--no-merge-b`).
+
+- **After step 7.** A's section shows:
+  - its own `t1`, with no item;
+  - one known block `ot:Organization` (A's report), holding Cost Center (`Accepted by Aaron Damiano`), the
+    merged-into note `ot:Organization is merged into t1 of Reply 3cc841b5 and will be saved with it.` with **Go to the
+    merge**, and the first merge's note (neutral) with its **Clear decision**. It offers no act but that
+    **Clear decision**.
+- **`VERDICT` lines, all as N-Q2 wants:**
+  - known blocks `ot:Organization` in A: 1;
+  - the first merge's note is on it;
+  - Cost Center is in it;
+  - blocks in A with B's report: 0;
+  - blocks in A marked `t1`: 1 (A's own, holding none of A's items about the two things).
+- **What the text leaves open.** The merged-into note on that block is Q-M8-12 (i), option A, admitted. B's `t1` shows
+  the second merge's note and a pointer for the first merge (Q-M8-2 as extended, admitted).
+- **The control** is the same as on `fbd2929e`.
