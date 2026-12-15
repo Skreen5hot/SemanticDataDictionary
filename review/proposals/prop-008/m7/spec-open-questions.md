@@ -354,3 +354,126 @@ known thing belonged to that reply. The registrar's review did not address the w
 hands-on review finds the text unclear.
 
 **Assumed.** A: W-PRO8-Δ18 expects the existing template.
+
+---
+
+# Open questions from the judge's Task J, for the registrar (2026-12-14)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar and product owner. Branch `p8-m8spec2`, from `prop-008` at `86fc9d6`. The judge
+asked six questions on the M8 text (`review/proposals/prop-008/m8/judge.md`, *Questions on the text*). Three are
+answered by the text as clarified, and one by a fix to the scene. The record is
+`review/proposals/prop-008/m8/spec.md`, *Addendum: the judge's Task J questions*. What the text leaves undecided
+follows.
+
+| Question | Recommendation |
+|---|---|
+| Q-M8-6 | C: (b) reaches a carried attribute that a save made now would write about T |
+| Q-M8-7 | A: a block that is the authoritative block of one merge is otherwise an ordinary block of its section |
+| Q-M8-8 | A: (a) and (c) reach a type whose effective referent is T or a thing merged into T |
+| Q-M8-9 | A: the default-time set also draws own times later than any run |
+
+## Q-M8-6. Which carried attributes Reject thing's (b) reaches when a reply puts one about another thing (SDD-operator CV-O2)
+
+**The text.** CV-O2 now says that Reject thing's scope governs the earlier sentence on carried items (*Revised
+2026-12-12*: "each carried item the previous SDD holds about the thing"). Within (b), two sentences meet:
+- "a carried attribute about … a known thing T, is about T";
+- "an attribute is currently about T when the proposal currently shown for it has T as its `about`".
+
+They differ for a carried attribute whose carried record is about T while the proposal currently shown for it is
+about another thing U. That happens in two states:
+
+1. **Accepted on a reply.** The attribute was accepted in this session on a reply that puts it about U. The save
+   writes it about U.
+2. **Covered, not decided.** The attribute was reconsidered, has no decision, and is covered by a validated reply
+   that puts it about U. The proposal shown is that reply's. The save, however, writes it as carried, about T
+   (CV-O2's Reconsidering text: "The acceptance by {name} from the previous SDD is what will be saved unless you
+   decide again"; W-PRO8-Δ18: `ot:Organization`, "reconsidered with no decision, is carried" while two validated
+   replies cover it).
+
+**Options.**
+- **A. The carried record.** Reach every carried attribute that the previous SDD holds about T, as the 2026-12-12
+  sentence reads alone. Both states are reached. In state 1, this rejects an attribute that the person accepted
+  about another thing. This is what the judge's V-O does today, and the page agrees 110 of 110 times.
+- **B. The proposal shown.** Reach neither state. In state 2, if T goes with a rejected type, the save writes the
+  attribute about T and is refused E-ACC-ABOUT. The hint under that refusal says that Reject thing decides those
+  attributes, but here it does not.
+- **C. What a save made now would write.** State 1 is not reached, because it is written about U. State 2 is
+  reached, because it is written about T.
+
+**Recommendation.** C. It reaches exactly the attributes that would otherwise refuse the save, so the hint holds. It
+leaves an accepted decision alone, as Q-M7-2 does for types ("a type accepted on a reply stays governed by that
+reply").
+
+**Assumed meanwhile.** No scene presses Reject thing in either state. V-O should admit either outcome for an
+attribute in state 1 or state 2, and judge the rest of the scope as written. The page need not change until this is
+answered.
+
+## Q-M8-7. A known survivor's block that is authoritative for one merge and points to another (SDD-operator CV-O2)
+
+**The text.** As clarified for the judge's question 3, merge notes, **Clear decision**s and pointers are per merge.
+Take a known survivor K of two merges made in two sections:
+- In each section, K's block holds that section's merge note and **Clear decision**, plus the pointer to the other
+  merge.
+- The pointer clause also says that the pointing block "offers no act of its own" and shows no confirmation.
+- The merge clause says that the authoritative block "alone holds … any confirmation of either thing".
+- **Where an act on a thing is made** (iii) shows a confirmation where its **Confirm assessed** was made.
+
+The text does not say which of these governs a block that is both authoritative and a pointer.
+
+**Options.**
+- **A. The block is a block of its section.** It offers what K's block offers in a section where K was merged in
+  place (**Confirm assessed**, **Merge with…**, **Split…**, **Reject thing**). "Offers no act of its own" applies
+  only to a block that is nothing but a pointer. A confirmation of K is on K's block in the section where the
+  **Confirm assessed** was made, per (iii). Every other K block says (iii)'s pointer.
+- **B. The pointer rule wins.** The block offers no act, and acts on K are made from the other section. The
+  confirmation is on the block of the merge made first.
+
+**Recommendation.** A. A known thing is one thing in every section (J-M7-3), so **Reject thing** reaches the same
+items from either block. A **Merge with…** or **Split…** pressed there is made in that section, like any other act.
+
+**Assumed meanwhile.** No scene draws K. V-O judges each merge's note and **Clear decision** per merge, which is
+decided. For acts offered and for where the confirmation is shown, it admits either outcome.
+
+## Q-M8-8. Whether Reject thing's (a) and (c) reach through a merge (SDD-operator CV-O2)
+
+**The text.** (b) reaches the attributes about T "or about a thing merged into T (the survivor's membership)". (a)
+and (c) apply "only when T is the type's effective referent". The review's §2 says that references and containments
+are reconsidered "only when the targeted thing is the type's effective referent". When the type's effective referent
+U is merged into T, there are two facts in tension:
+- The type is shown under T's block, since U's block is removed.
+- A thing merged away has no block, so no Reject thing at all reaches that type.
+
+**Reachable.** For example, the type is accepted on A with referent A's t1, and B gives B's t1 as its referent. The
+merge of A's t1 with B's t1 is pressed on B's t1, a pair of two referents (Q-M8-2). The case is also reached by
+Q-M8-2's option B.
+
+**Options.**
+- **A. Through the membership.** (a) and (c) reach a type whose effective referent is T or a thing merged into T, as
+  (b) does.
+- **B. T itself only**, as the text reads literally.
+
+**Recommendation.** A. The merged thing is one thing in the save. Under B, the type is shown on a block whose
+**Reject thing** leaves it undecided.
+
+**Assumed meanwhile.** No scene reaches this. V-O should admit either outcome for the type and its references and
+containments there, and judge (b). The judge's V-O now admits only (c)'s clearing.
+
+## Q-M8-9. Own times later than the act in V-S9's default-time set (SDD V-S9)
+
+**The text.** As clarified for the judge's question 6, V-S9 requires that the draws be fixed by the seed. Distinct
+seconds and own times before any run are one way to meet that. R-S43 places no order between an entry's own `at`
+and the act's time. A generator that draws own times only before any run never draws an act in which an own time is
+later than the act's own. In such an act, R-S43's *latest* and rule (3) would choose the own time.
+
+**Options.**
+- **A. Draw both sides.** The default-time set also draws, for some acts that fall back to the act's time, own `at`
+  values later than any possible run (for example, in 2090–2099). Both orders are then drawn, and each is still fixed
+  by the seed.
+- **B. Leave it.** Own times before any run are enough.
+
+**Recommendation.** A. It is a small change to the generator, and it covers the branch of R-S43's *latest* that is
+not drawn now.
+
+**Assumed meanwhile.** A generator that draws own times only before any run meets V-S9. The judge's harness, which
+draws 2020–2025, needs no change until this is answered.
