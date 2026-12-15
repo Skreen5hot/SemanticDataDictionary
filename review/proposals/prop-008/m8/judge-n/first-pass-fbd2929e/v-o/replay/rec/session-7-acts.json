@@ -1,0 +1,1272 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Email",
+   "keys": [
+    "at:Rack 0/Email"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:01Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Status",
+   "keys": [
+    "at:Rack 0/Status"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Notes",
+   "keys": [
+    "at:Rack 0/Notes"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Capacity GB",
+   "keys": [
+    "at:Rack 0/Capacity GB"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Größe",
+   "keys": [
+    "at:Rack 0/Größe"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Active",
+   "keys": [
+    "at:Rack 0/Active"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Name",
+   "keys": [
+    "at:Rack 0/Name"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Server 1",
+   "keys": [
+    "ot:Server 1"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Cost~0Center",
+   "keys": [
+    "at:Server 1/Cost~0Center"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Code",
+   "keys": [
+    "at:Server 1/Code"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Ports~1Protocols",
+   "keys": [
+    "at:Server 1/Ports~1Protocols"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Status",
+   "keys": [
+    "at:Server 1/Status"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Notes",
+   "keys": [
+    "at:Server 1/Notes"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Rack 0",
+   "keys": [
+    "ot:Rack 0",
+    "at:Rack 0/Status 2",
+    "at:Rack 0/Email 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Active",
+   "keys": [
+    "at:Server 1/Active"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Status",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:09Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Notes",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Größe",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 1",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Active",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Status",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Email 2",
+   "decision": "accept",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Email",
+   "decision": "reject",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Notes",
+   "decision": "reject",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Status",
+   "decision": "reject",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:12Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Rack 0/Größe"
+    },
+    {
+     "key": "ot:Rack 0"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Größe",
+   "decision": "reject",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:15Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Cost~0Center",
+   "decision": "reject",
+   "report": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:15Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Server 1/Cost~0Center",
+   "decision": "reject",
+   "clears": 27,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:16Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:Server 1/Code"
+   },
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Cost~0Center",
+   "decision": "accept",
+   "report": "5fe9999839c44484c9e2da18b4991c019dad803ece109edba51a9680e90d7c27",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:20Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Server 1/Code"
+    },
+    {
+     "key": "ot:Rack 0"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:33Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "key": "th:at:Server 1/Code"
+   },
+   "clears": 29,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T19:15:33Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:01.796Z",
+   "t1": "2026-12-15T19:15:01.901Z",
+   "extra": {
+    "key": "at:Rack 0/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:01.985Z",
+   "t1": "2026-12-15T19:15:02.203Z",
+   "extra": {
+    "key": "at:Rack 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:02.287Z",
+   "t1": "2026-12-15T19:15:02.430Z",
+   "extra": {
+    "key": "at:Rack 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:02.517Z",
+   "t1": "2026-12-15T19:15:02.598Z",
+   "extra": {
+    "key": "at:Rack 0/Capacity GB"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Capacity GB",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:02.688Z",
+   "t1": "2026-12-15T19:15:02.777Z",
+   "extra": {
+    "key": "at:Rack 0/Größe"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Größe",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:02.929Z",
+   "t1": "2026-12-15T19:15:03.028Z",
+   "extra": {
+    "key": "at:Rack 0/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:03.120Z",
+   "t1": "2026-12-15T19:15:03.260Z",
+   "extra": {
+    "key": "at:Rack 0/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:03.347Z",
+   "t1": "2026-12-15T19:15:03.432Z",
+   "extra": {
+    "key": "ot:Server 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:03.523Z",
+   "t1": "2026-12-15T19:15:03.627Z",
+   "extra": {
+    "key": "at:Server 1/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:03.715Z",
+   "t1": "2026-12-15T19:15:03.813Z",
+   "extra": {
+    "key": "at:Server 1/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:03.901Z",
+   "t1": "2026-12-15T19:15:03.982Z",
+   "extra": {
+    "key": "at:Server 1/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:04.068Z",
+   "t1": "2026-12-15T19:15:04.142Z",
+   "extra": {
+    "key": "at:Server 1/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:04.236Z",
+   "t1": "2026-12-15T19:15:04.344Z",
+   "extra": {
+    "key": "at:Server 1/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:04.429Z",
+   "t1": "2026-12-15T19:15:04.515Z",
+   "extra": {
+    "key": "ot:Rack 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:04.614Z",
+   "t1": "2026-12-15T19:15:04.787Z",
+   "extra": {
+    "key": "at:Server 1/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:09.542Z",
+   "t1": "2026-12-15T19:15:09.775Z",
+   "extra": {
+    "key": "at:Rack 0/Status",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Status",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:09.980Z",
+   "t1": "2026-12-15T19:15:10.148Z",
+   "extra": {
+    "key": "at:Rack 0/Notes",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Notes",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:10.366Z",
+   "t1": "2026-12-15T19:15:10.601Z",
+   "extra": {
+    "key": "at:Rack 0/Größe",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Größe",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:10.802Z",
+   "t1": "2026-12-15T19:15:11.013Z",
+   "extra": {
+    "key": "ot:Server 1",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:11.238Z",
+   "t1": "2026-12-15T19:15:11.431Z",
+   "extra": {
+    "key": "at:Server 1/Active",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Active",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:11.744Z",
+   "t1": "2026-12-15T19:15:11.917Z",
+   "extra": {
+    "key": "at:Server 1/Status",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Status",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:12.137Z",
+   "t1": "2026-12-15T19:15:12.311Z",
+   "extra": {
+    "key": "at:Rack 0/Email 2",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Email 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 0",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:12.549Z",
+   "t1": "2026-12-15T19:15:12.783Z",
+   "extra": {
+    "ref": "known:th:at:Rack 0/Größe",
+    "items": [
+     "at:Rack 0/Notes",
+     "at:Rack 0/Email",
+     "at:Rack 0/Status"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Rack 0/Größe",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 1",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:13.372Z",
+   "t1": "2026-12-15T19:15:13.866Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963|t1",
+     "known:ot:Rack 0",
+     "known:th:at:Rack 0/Größe",
+     "known:th:at:Server 1/Code",
+     "known:ot:Server 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Rack 0/Größe",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:Rack 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 2",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:14.493Z",
+   "t1": "2026-12-15T19:15:14.686Z",
+   "extra": {
+    "key": "ot:Server 1",
+    "rp": "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 3",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:15.411Z",
+   "t1": "2026-12-15T19:15:15.675Z",
+   "extra": {
+    "ref": "known:th:at:Server 1/Code",
+    "items": [
+     "at:Rack 0/Größe",
+     "at:Server 1/Cost~0Center"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Server 1/Code",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 4",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:16.403Z",
+   "t1": "2026-12-15T19:15:16.622Z",
+   "extra": {
+    "key": "at:Server 1/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Cost~0Center",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 5",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:17.368Z",
+   "t1": "2026-12-15T19:15:17.530Z",
+   "extra": {
+    "conf": [
+     "known:th:at:Server 1/Code"
+    ],
+    "ref": "known:th:at:Server 1/Code"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Server 1/Code",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 7",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:20.086Z",
+   "t1": "2026-12-15T19:15:20.262Z",
+   "extra": {
+    "key": "at:Server 1/Cost~0Center",
+    "rp": "5fe9999839c44484c9e2da18b4991c019dad803ece109edba51a9680e90d7c27"
+   },
+   "item": [
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Cost~0Center",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 11",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:32.665Z",
+   "t1": "2026-12-15T19:15:33.124Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "fffc4c31f1265e008bb107d9c80aa7e5437982cf122dbbe86fa790eacb8bb963|t1",
+     "known:ot:Rack 0",
+     "known:th:at:Server 1/Code",
+     "known:ot:Server 1",
+     "5fe9999839c44484c9e2da18b4991c019dad803ece109edba51a9680e90d7c27|t1",
+     "536f873d5bd8a28aab98c44b720ec331ac84e50f073750cc8c96ca8e93ddffbb|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Server 1/Code",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:Rack 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 12",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T19:15:33.850Z",
+   "t1": "2026-12-15T19:15:33.991Z",
+   "extra": {
+    "conf": [
+     "known:ot:Rack 0"
+    ],
+    "ref": "known:ot:Rack 0"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Rack 0",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

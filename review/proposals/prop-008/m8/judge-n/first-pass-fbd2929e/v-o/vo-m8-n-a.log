@@ -1,0 +1,7 @@
+pin J-M7-3 (a): Reject thing on B's known block (W-PRO8-Δ22 (a)): pass
+pin J-M7-3 (b): Reject thing on A's known block (W-PRO8-Δ22 (b)): pass
+pin Q-M7-1 A: session 60 of m4-v1.0-vo (W-PRO8-Δ18): pass
+pin J-M7-3 (c): reply-local ids (W-PRO8-Δ22 (c)): pass
+pin Q-M7-2 A: CI session 100 of rc-vo-5274a24 (W-PRO8-Δ21 (a)): pass
+10/300  V-O1 9/10  V-O2 10/10  V-O3 10/10  307 s
+20/300  V-O1 17/20  V-O2 20/20  V-O3 20/20  478 s

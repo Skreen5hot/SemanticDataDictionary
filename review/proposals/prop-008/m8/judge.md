@@ -1228,3 +1228,272 @@ Counts on the final n = 300 runs (`m8-m-a` / `m8-m-b`):
     the operator text.
   - Later searches either left out `m8/builder*`, or printed only identifiers. One counted the `J-M8-n` ids in
     `prop-008/*.md` to number the new reports, and so counted any in `m8/builder*` as well.
+
+
+# Task N: the final independent regressions on the corrected v3 candidate
+
+The independent judge wrote this: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for Aaron
+Damiano, registrar and product owner. The worktree is `C:/Users/aaron/sdd-wt/m8judgeN`, branch `p8-m8judgeN`, from
+prop-008 `62deda9`. During the task the orchestrator sent two updates, and the branch merged them:
+- prop-008 `98051cd`: the spec delegate's answers N-Q1 to N-Q3 (`m8/spec.md`, *Addendum: the builder's J-M8-2 and
+  J-M8-3 points*), CV-O2's and CV-O3's dated notes, and Q-M8-13 (`m7/spec-open-questions.md`).
+- prop-008 `360ba33`: the final candidate page, `dist/index.html` built by `node tools/build-site.mjs`, 2,492,214
+  bytes, sha256 `3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac`. Between `62deda9` and `360ba33`,
+  `src/cli/` and `src/core/` did not change, so the CLI under test is the same in both passes.
+
+So Task N has two groups of runs:
+- **The first pass, on `fbd2929e`** (`fbd2929e720977e21c30286dcceee397d2ea1b6d204e5f9ebe7defba8a19ed9c`, 2,490,928
+  bytes, built from `62deda9`). It was stopped when the final page came, as directed. Evidence:
+  `m8/judge-n/first-pass-fbd2929e/`.
+- **The final runs, on `3737e3df`.** Evidence: `m8/judge-n/` (outside `first-pass-fbd2929e/`).
+
+The page hash was recorded before and after each group (`page-hash.txt` in each evidence folder).
+
+**The rules.** `src/`, `site/`, `aids/`, `m7/builder-fix.md` and anything named `m8/builder*` were not read. No search
+ran over `m8/*.md`; the files read in `m8/` were `judge.md`, `spec.md`, the `j-m8-2/` and `j-m8-3/` folders, and the
+judge's own `j-m8-4/` and evidence under `judge-k/`, `judge-m/` and `judge-n/`. The
+merge of `360ba33` brought a changed `m8/builder.md` into the worktree; it was not opened. The page and the CLI ran as
+black boxes. No `git stash`, no change to any `node_modules`, no Docker; nothing was pushed or merged other than the
+two merges into this branch that the orchestrator directed. No sub-agent was used. Playwright 1.56.1 (Chromium 141)
+came from `C:/Users/aaron/sdd-wt/node_modules`.
+
+**A breach of the rules, disclosed.** To find the replay script for session 113, the judge ran one content search
+over the whole worktree for the text `Split dialog lists`. It left out `src/`, `site/`, `aids/` and `node_modules/`,
+but not `m8/builder*` explicitly, as the brief requires. The search listed file names only, no lines. No file named
+`m8/builder*` was among the 17 it listed: all were the judge's own replay scripts and dumps. Nothing in this section
+draws on it.
+
+**In short.**
+- On the final page `3737e3df`, every run of the set passes.
+- The drop-confirm control fails, as it must.
+- 237, 243 (in both of its orders) and J-M8-4 pass.
+- No page defect and no new question was found.
+- J-M8-4 was a page defect on `fbd2929e` (N4).
+- The runs found five harness defects (three on the first pass, two on the final page). All are fixed, and the runs
+  were repeated on the final harness `e596678` (N1, N3).
+
+## N1. The harness brought to M-Q1, N-Q2, N-Q3 and Q-M8-13 (`harness/props/v-o10.mjs`)
+
+All in `harness/props/v-o10.mjs`. Commits: `fe2ff5f` (first pass), `65280bf`, `50a96e9` and its correction `3857460`,
+`e596678`. Each change carries its reason in a comment at the code. Every new clause is in `RC`, and every new
+count is in the summary's `counts`.
+
+**M-Q1, decided points (1) to (3), in both J-M8-2 cases.** An earlier section than the merge's that names a known
+thing K, which a later section's merge puts into that later reply's thing S. The check applies both when the earlier
+section has no merge of its own (J-M8-2) and when it has one (J-M8-4, N-Q2). New clauses:
+- `earlierKnown`, points (1) and (2):
+  - exactly one known block K by key;
+  - that section's items about K, and about the things its own merges put into K, sit in that block;
+  - its own merge notes are on that block, with their **Clear decision**;
+  - no block bears the later reply's report;
+  - no other block stands for S, unless that section has an S of its own;
+  - no merged-from note names K.
+  - An own merge of the earlier section that K does not survive as proposed is counted apart
+    (`earlierOwnMergeNotJudged`).
+- `earlierKnownForm`, Q-M8-12 (i), open: either rendering is admitted and counted (`q812Form`):
+  - A: the merged-into note with **Go to the merge**;
+  - B: no merge text;
+  - for a pair of two referents (Q-M8-2), the survivor's pointer (`q812TwoRefs`).
+- `earlierStays`, point (3): a known Confirm made in the earlier section on a thing that a later section's merge took
+  away keeps that section shown, with items or the kept-for-acts text.
+  - Where the confirmation shows is Q-M8-12 (ii): either is admitted, counted in `q812Conf`.
+  - So is the case where it shows on the block holding the merge note in another section (`q812ConfOnMergeBlock`).
+
+**N-Q3: "carries" is R-S40's carried, judged before R-S39's merges.**
+- A known thing (not a referent) resolves when at least one attribute about it is still a slot and every such
+  attribute is carried unchanged, whether or not it is decided again in this session. Until Task N, a thing whose
+  every attribute was decided again was not judged.
+- A determined note whose survivor a save made now would not write to `things` may read the neutral text
+  (`noteNeutralDetermined`); so may every note of a chain (`chainNeutralAllDetermined`).
+- New clause `noteKeyWritten`: at each save, the key a determined note names is in the saved `things`. The key is
+  looked up in `things`, not by evidence.
+- New clause `noteNeutralSave`: a neutral note on a merge whose survivor is determined, and keyed exactly, is
+  admitted only when that key is not in `things` (`noteNeutralSaveJudged` / `noteNeutralSurvivorRetired`).
+- The evidence-based judgement of the save's key (`g2Save`) is withdrawn; where it would have disagreed is counted
+  (`g2EvidenceDisagrees`).
+
+**Q-M8-13, open.**
+- New clause `q813`: a save does not write the carried record of an attribute about a known thing that a standing
+  determined merge takes away and that is not decided in this session.
+- Writing it `open` is admitted. The open case and the carried case are counted apart (`q813Open`, `q813Written`).
+- So are split-moved items (`q813SplitOpen`, `q813SplitWritten`).
+- The text `This save would not record your decisions as made, …` still fails the property (the clause
+  `V-O1 the save`).
+
+**J-M8-3 neutral text (decided by N-Q3; the judge's reading).** In `m8-m-b` session 243, `capacity-gb-2` is carried
+(R-S40), so both things resolve, and rule (3) decides the survivor by the two `acceptance.at` values:
+- **Failing order.** The survivor goes to `retiredThings`, the note must be neutral, and the save puts Version in
+  `open` (Q-M8-13, admitted).
+- **Other order.** The note names `version-8`, which the save writes.
+
+The harness judges both, and the standalone `j-m8-3-orders.mjs` makes either order on demand.
+
+**Harness defects found by the runs, fixed, and replayed:**
+
+| Found by | Defect | Fix | Replay |
+|---|---|---|---|
+| first pass `m8-n-a` session 7 (`fbd2929e`) | a known survivor's **Clear decision** on the confirmation of a thing merged into it clears that thing's confirmation; the harness expected the export to keep it | the expectation follows the merge (`viaMergeK` in the export, `viaMergeW` in the work file), counted `clearConfirmViaKnownMerge` (`65280bf`) | `first-pass-fbd2929e/v-o/replay/vo-m8-n-a-7.*` |
+| first pass `m8-n-a` session 13 | the `q813` detail threw on an undefined mapping | `String(…)` (`65280bf`) | in the final runs |
+| first pass `m8-n-a` session 16 | the note's key was judged on a neutral note of a determined merge (`q[2]` undefined) | judged only on a determined text (`65280bf`) | in the final runs |
+| `m8-n-b` session 45 (`3737e3df`) | a chain's unjudged note quoting the same `{id}` set aside the pointer of a judged merge into the same known survivor, so that merge lacked its pointer ("one pointer per merge") | a pointer whose `{id}` a judged merge into the same survivor takes away is that merge's pointer, counted `pointerOfJudgedInChain`. A first attempt (`50a96e9`) was wrong; `3857460` corrects it, after a dump showed one pointer per merge (`v-o/replay/s45-dump.txt`) | `v-o/replay/vo-m8-n-b-45-fixed.*` **1/1** |
+| `m8-n-b` session 113 (`3737e3df`) | a chain's determined note (known `th:at:Organization 1/a~1b~0c` merged with `t3`, then with `t1`; both notes on `t1`'s block, both saved as `ot:Contract 0`) was placed by the "reply's thing survives" fallback as `t3`'s; the later reply's merged-into note names `t1`, the chain's block, and failed | such a note is not placed (Q-M8-2 as extended, K-Q2), counted `chainNoteNotPlaced` (`e596678`) | `v-o/replay/vo-m8-n-b-113-fixed.*` (113 and 45) **2/2**; dump `v-o/replay/s113-dump.txt` |
+
+
+## N2. Results on the final page `3737e3df`
+
+The harness at each run is named. The final harness is `e596678`. The page was `3737e3df` before and after every
+run of this group (`page-hash.txt` in each folder).
+
+| Run | Result | Evidence |
+|---|---|---|
+| Runner (`tools/run-witnesses.mjs`), `witness-check`, `registry-check` | **641 pass, 0 fail**, 0 pending; both checks ok (261 witness files, 5409 digests; 557 registry rows) | `runner/` |
+| H-O1 | **102/102** | `scenes/h-o1.*` |
+| H-O3 | **19/19** | `scenes/h-o3.*` |
+| H-S1 on the host, `sh harness/h-s1.sh <out> 1 m8-n-h-s1-final` | **pass** (exit 0): 0 failed, 0 incomplete. Guard controls 2/2 and 1/1; guard log empty; runner 641/0. Properties: V-S1 441, V-S2 400, V-S3 200, V-S4 400, V-S5 382, V-S6 704, V-S7 200, V-S8 200, V-S9 132, V-S9 default time 26, V-S10 18, all pass | `h-s1/` |
+| V-S1 browser half (`v-s.mjs --only V-S1 --scale 1 --g3 1`, seed `m8-n-v-s1-final`) | **441/441** (431 cases for browser parity, each byte-equal to the CLI; 10 finished early); network guard log empty | `v-s1-browser/` |
+| V-S9: the fixed-seed set, the default-time set, the `g3/17` replay | inside H-S1: fixed-seed **132/132**, default time **26/26**, `g3/17` replay (`ci-704f416`, saved inputs: E-USAGE, exit 2) **1/1** | `h-s1/properties.log` |
+| V-O `m8-n-b`, n = 300, with the pins, harness `880793c` (the merge of `360ba33` over `65280bf`) | pins **5/5**; V-O1 **298/300**: sessions 45 and 113 fail, both harness defects (N3); V-O2 300/300, V-O3 300/300; crashed 0 | `v-o/vo-m8-n-b.*` |
+| Sessions 45 and 113 again, on the final harness | **2/2** | `v-o/replay/vo-m8-n-b-113-fixed.*` |
+| V-O `m8-n-b`, n = 300, with the pins, **again on the final harness** | pins **5/5**; V-O1 **300/300**, V-O2 300/300, V-O3 300/300; crashed 0. The harness is `e596678`, with no edits (`harness-commit.txt`) | `v-o/final-harness/` |
+| `--recorded m4` (with the pins) | **7/7**; pins J-M7-3 (a), (b), (c) and Q-M7-2 A pass (Q-M7-1 A's pin is m4's session 60, in the set) | `recorded/vo-m4.*` |
+| `--recorded b6cd6c4` | **7/7** | `recorded/vo-b6cd6c4.*` |
+| `--recorded 704f416` | **2/2** | `recorded/vo-704f416.*` |
+| `--recorded 5274a24` | **1/1** | `recorded/vo-5274a24.*` |
+| `--recorded 620b72b` | **7/7** | `recorded/vo-620b72b.*` |
+| `--recorded 135afc1` | **3/3** | `recorded/vo-135afc1.*` |
+| `--recorded m8-m-a` (41, 162, 197, **237**, 246) | **5/5** | `recorded/vo-m8-m-a.*` |
+| `--recorded m8-m-b` (28, **243**) | **2/2**; 243 drew the failing order | `recorded/vo-m8-m-b.*` |
+| `m8-m-b` session 243, runs 2 to 5, recorded | **4/4**. Runs 2, 3 and 5 drew the failing order; run 4 drew the other | `recorded/vo-m8-m-b-243-run*.*`, `recorded/rec-243-run*/` |
+| Drop-confirm control (`--n 12 --seed m4-v1.0-vo --control-drop-act confirm --no-pins`) | **fails, as it must**: V-O1 4/12. "one act per act-performing action" fails 33 times, in exactly the 8 sessions holding a Confirm act (0 to 6, 10) and in no other. V-O2 12/12, V-O3 12/12 | `v-o/control-drop-confirm.*` |
+| J-M8-2 with the confirmation (`m8/j-m8-2/repro.mjs`) | **conforms** (below) | `repro/j-m8-2-confirm-output.txt` |
+| J-M8-2 control (no confirmation) | **conforms** | `repro/j-m8-2-control-output.txt` |
+| J-M8-4 (`m8/j-m8-4/repro.mjs`) and its control | **conforms**: every `VERDICT` line as N-Q2 wants | `repro/j-m8-4-*.txt` |
+| J-M8-3, failing order (`repro/j-m8-3-orders.mjs --order fail --save`) and its control | **conforms**: the note is neutral; the save retires both things and writes Version `open` (Q-M8-13, admitted) | `repro/j-m8-3-fail-*` |
+| J-M8-3, other order (`--order other --save`) and its control | **conforms**: the note names `…/version-8`, which the save writes to `things` | `repro/j-m8-3-other-*` |
+
+**237, 243 and J-M8-4 on `3737e3df`: all three pass.**
+- **237** (`m8-m-a`; J-M8-2 in a session):
+  - `earlierKnownJudged` 1, `earlierStaysJudged` 1;
+  - `q812Form` "A (merged-into text), acts not offered, no confirmation" 1;
+  - `q812Conf` "elsewhere (A2: on the merge's block)" 1, `q812ConfOnMergeBlock` 1.
+- **243** (`m8-m-b`; J-M8-3) passed in all five runs, in both orders.
+  - In the failing order (four runs): `noteNeutralDetermined` 7, `noteNeutralSaveJudged` 3,
+    `noteNeutralSurvivorRetired` 3, and `q813Open` 3 per run (Version `open` at each of the three saves).
+  - In the other order (run 4): `noteKeyWrittenJudged` 3.
+- **J-M8-4**: see N4.
+
+**J-M8-2 as the page shows it now** (both pages give the same output; the files are byte-identical):
+- Reply A's section shows its own `t1` with no item, and the known block `th:at:Organization/Cost Center` holding
+  Cost Center and `th:at:Organization/Cost Center is merged into t1 of Reply 3cc841b5 and will be saved with it.`
+  with **Go to the merge** (Q-M8-12 (i), option A).
+- The confirmation made in A is shown on B's `t1`, with the merge note (Q-M8-12 (ii), A2).
+- With no confirmation (the control), the same, without it.
+
+**Counts on the `m8-n-b` n = 300 (harness `880793c`).**
+- Exports checked: 1366.
+- Q-M8-13: `q813Open` 32, `q813Written` 0, `q813SplitOpen` 5, `q813SplitWritten` 0.
+- N-Q3:
+  - `noteNeutralDetermined` 6;
+  - `noteNeutralSaveJudged` 1, `noteNeutralSurvivorRetired` 1;
+  - `noteKeyWrittenJudged` 32;
+  - `g2EvidenceDisagrees` 0.
+- M-Q1 and Q-M8-12: `earlierKnownJudged` 0, `earlierStaysJudged` 0. No random session drew the case: M-Q1 was
+  exercised by 237 and the repros only.
+- Q-M8-2: two-referent pairs 292; chains, neutral notes judged 219, determined 118.
+- Pointers: `pointerNotJudged` 27, `mergeChainPointer` 9.
+- Q-M8-7: 11 (acts offered, confirmation shown).
+
+**The run on the final harness** gives the same counts, save three:
+- `pointerNotJudged` falls from 27 to 19;
+- `pointerOfJudgedInChain` is 54 (the session-45 fix);
+- `chainNoteNotPlaced` is 3 (the session-113 fix).
+
+## N3. Every failure, classified
+
+| Where | Failure | Class |
+|---|---|---|
+| First pass, `m8-n-a` sessions 7, 13, 16 | see N1's table | **harness defect**, fixed in `65280bf` |
+| `m8-n-b` session 45 | a known survivor in another reply lacked the pointer of a judged merge | **harness defect**, fixed in `3857460`; 45 passes on the final harness |
+| `m8-n-b` session 113 | the merged-into note of a known thing merged twice in one section (a chain) names `t1`, the chain's block; the harness wanted `t3` | **harness defect**, fixed in `e596678`; 113 passes on the final harness |
+| J-M8-4 on `fbd2929e` | A shows no `ot:Organization` block and a second block marked `t1` | **page defect**, governed by M-Q1 (1), (2) and N-Q2 (decided); fixed on `3737e3df` |
+| Drop-confirm control | V-O1 4/12 | **expected**: the control must fail |
+
+**On `3737e3df`, no page defect was found and no known open question failed.**
+
+On session 113, what the page does (dump: `v-o/replay/s113-dump.txt`; the reply hashes are the replay's):
+- Reply `c19b7d24` merged the known `th:at:Organization 1/a~1b~0c` with `t3`, then with `t1`. Both notes stand on
+  `t1`'s block, and both read `… will be saved as ot:Contract 0.` (`t1` is `ot:Contract 0`'s referent).
+- In the later reply `acd0f1be`, the known block says:
+  - `th:at:Organization 1/a~1b~0c is merged into t1 of Reply c19b7d24 and will be saved with it.`
+    (`data-merged-into="t1"`);
+  - and also `t3 of Reply c19b7d24 is merged into th:at:Organization 1/a~1b~0c; the merge is on its block in Reply
+    c19b7d24.`
+- Which `{id}` a chain's notes and pointers name is Q-M8-2 as extended (K-Q2), admitted either way. The second text,
+  a merged-from pointer on a block that is itself merged away, is admitted under the same question and not judged.
+
+
+## N4. J-M8-4: J-M8-2's variant made by merges
+
+The report is filed in `m8/j-m8-4/`, in the same form as `m8/j-m8-2/`: README, `repro.mjs`, its output, the control
+and the page hash.
+- **On `fbd2929e` it is a page defect.** Reply A's section shows no `ot:Organization` block, and two blocks marked
+  `t1` with A's report. The second holds Cost Center, a merged-from pointer and the first merge's note.
+- **It is governed by M-Q1 (1) and (2), and by N-Q2 (decided)**, not by Q-M8-2. Q-M8-2 covers only what B's `t1`
+  shows for the first merge, and which block shows a pair of two referents in B.
+- **On `3737e3df` it is fixed.** Every `VERDICT` line is as N-Q2 wants. A's known block `ot:Organization` holds Cost
+  Center, the merged-into note (Q-M8-12 (i), option A) and the first merge's neutral note with its **Clear decision**.
+  B's `t1` holds a pointer for the first merge (Q-M8-2 as extended). The README has a section on the final page.
+- **No V-O session drew it.** `earlierOwnMergeJudged` is 0 in every run here, so the harness's check for it
+  (`earlierKnown` with an own merge) was exercised by no session. The repro is its only test.
+
+## N5. The first pass, on `fbd2929e` (stopped when the final page came, as directed)
+
+Evidence: `m8/judge-n/first-pass-fbd2929e/`. The harness was at `fe2ff5f`; the fixes for its V-O failures
+(`65280bf`) came after the run was stopped.
+
+| Run | Result | Evidence |
+|---|---|---|
+| Runner, `witness-check`, `registry-check` | **641 pass, 0 fail**; both checks ok | `runner/` |
+| H-O1 | **102/102** | `scenes/h-o1.*` |
+| H-O3 | **19/19** | `scenes/h-o3.*` |
+| H-S1 on the host, seed `m8-n-h-s1` | **pass** (exit 0): 0 failed, 0 incomplete. Guard controls 2/2 and 1/1; guard log empty; runner 641/0. Properties: V-S1 441, V-S2 400, V-S3 200, V-S4 400, V-S5 382, V-S6 664, V-S7 200, V-S8 200, V-S9 132 (with the `g3/17` replay), V-S9 default time 26, V-S10 18: all pass | `h-s1/` |
+| V-S1 browser half, seed `m8-n-v-s1` | stopped at browser case 150 of 431, none failed; the CLI part done | `v-s1-browser/` |
+| V-O `m8-n-a`, n = 300, with the pins | stopped at 20/300; pins **5/5**; V-O1 **17/20**, sessions 7, 13 and 16, all harness defects (N1); V-O2 20/20, V-O3 20/20 | `v-o/vo-m8-n-a.*`, `v-o/replay/` |
+| J-M8-2 with the confirmation, and its control | **conform** (the same output as on `3737e3df`) | `repro/j-m8-2-*` |
+| J-M8-4 and its control | **page defect** (N4) | `m8/j-m8-4/` |
+| J-M8-3, both orders, with controls and saves | **conform**, as on `3737e3df` | `repro/j-m8-3-*` |
+| `--recorded` sets | not run on this page | |
+
+Notes on this group:
+- H-S1 ran on the `62deda9` tree throughout. Its page-hash file records `fbd2929e` before and `3737e3df` after,
+  because the page was rebuilt while it ran. H-S1 does not use the page, and `src/cli/` and `src/core/` are the same
+  in both trees.
+- The first-pass repro outputs here were moved from `m8/judge-n/repro/`, where `fe2ff5f` had committed them.
+
+## N6. Questions
+
+None. No N-Q-n is raised. The cases found here are covered by:
+- the decided points (M-Q1 (1) to (3), N-Q2, N-Q3);
+- or the open questions that admit either outcome (Q-M8-2 as extended, Q-M8-12 (i) and (ii), Q-M8-13, Q-M8-5,
+  Q-M8-7).
+
+## N7. Not verified
+
+- **CI was not run.** The coordinator runs CI.
+- **No mutants were run** against the new clauses. Two things do show that the checks can fail:
+  - Q-M8-13's, M-Q1's and N-Q2's checks failed on `fbd2929e` where the page was wrong (J-M8-4 by its repro);
+  - the drop-confirm control fails.
+- **M-Q1's and N-Q2's checks are exercised by few cases.** No random V-O session (320 on two seeds) drew a known thing
+  merged into a later reply's thing and named in an earlier section (`earlierKnownJudged` 0). They are exercised by
+  `m8-m-a` session 237 and by the repros only, and N-Q2's case (an own merge in the earlier section) by the J-M8-4
+  repro alone.
+- **The first `m8-n-b` n = 300 ran on harness `880793c`**, before the fixes for sessions 45 and 113. Its two failures
+  were replayed on the final harness. The whole n = 300 was then run again on the final harness with the same seed:
+  300/300.
+- **Q-M8-12 (ii), option A1** (the confirmation on the known block in the earlier section) was not drawn; only A2 was
+  seen.
+- **Session 243's order is not chosen by the harness.** It turns on the times of the previous SDD. Five runs drew the
+  failing order four times and the other order once. `j-m8-3-orders.mjs` makes either order on demand.
+- **The first pass was stopped partway**: the V-O and V-S1 browser runs, as directed. Its recorded sets were not run.
+- **The rules.** `m8/builder.md`, changed by the merge of `360ba33`, was not opened. One search did not leave out
+  `m8/builder*` explicitly. It listed file names only, and no `m8/builder*` file among them (disclosed above).

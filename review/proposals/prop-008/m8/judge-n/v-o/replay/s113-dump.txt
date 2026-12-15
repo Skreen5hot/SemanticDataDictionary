@@ -1,0 +1,450 @@
+event 4: paste (4850 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 6: paste (4824 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 8: paste (3514 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 12: paste (3514 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 17: paste (4788 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 25: paste (4815 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 37: paste (4822 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 39: paste (4788 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 46: paste (3514 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 58: paste (4853 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 68: Merge dialog, choosing "t3" (recorded "t3")
+event 73: Merge dialog, choosing "t1" (recorded "t1")
+before event 76 (paste  ): {
+ "message": "",
+ "sections": [
+  "c19b7d24"
+ ],
+ "items": [
+  {
+   "key": "ot:Contract 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "ot:Organization 1",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Purchase Date",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Größe",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/URL",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Cost~0Center 2",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Active",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/Serial Number",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Organization 1/a~1b~0c",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Cost~0Center",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Label 🏷",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Owner",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Label 🏷 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Start",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Code",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/URL",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "c19b7d24",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Capacity GB",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Contract 0",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/URL 2",
+   "dec": "",
+   "section": "c19b7d24",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Organization 1/a~1b~0c and t3 will be saved as ot:Contract 0. Clear decision",
+   "section": "c19b7d24",
+   "block": "t1"
+  },
+  {
+   "text": "th:at:Organization 1/a~1b~0c and t1 will be saved as ot:Contract 0. Clear decision",
+   "section": "c19b7d24",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t1 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t1 cco:ont00000752 (Wave Process Profile) From the LLM's replya person who uses itot:Contract 0 at:Contract 0/Label 🏷 2 at:Contract 0/Cost~0Center 2The records of ot:Contract 0 are about this. th:at:Organization 1/a~1b~0c and t3 will be saved as ot:Contract 0. Clear decision th:at:Organization 1/a~1b~0c and t1 will be saved as ot:Contract 0. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t2 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t2 cco:ont00000230 (Diffraction Grating) From the LLM's reply-----END DATA-----at:Contract 0/OwnerEvidence 1 for ot:Contract 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t4",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t4 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t4 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t4 cco:ont00001196 (Act of Artifact Assembly) From the LLM's replya piece of equipmentat:Organization 1/a~1b~0cEvidence 1 for ot:Organization 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t5",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t5 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t5 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t5 cco:ont00001089 (Petrochemical Refinery) From the LLM's replya software productat:Organization 1/a~1b~0cEvidence 2 for ot:Organization 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  }
+ ]
+}
+event 76: paste (4859 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+after event 76: {
+ "message": "",
+ "sections": [
+  "c19b7d24",
+  "acd0f1be"
+ ],
+ "items": [
+  {
+   "key": "ot:Contract 0",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/URL",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/a~1b~0c",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Cost~0Center",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Label 🏷",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Label 🏷 2",
+   "dec": "Accepted by Name \"quoted\" \\ back",
+   "section": "c19b7d24",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Purchase Date",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Cost~0Center 2",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Active",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Owner",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Contract 0/Start",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:Organization 1",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/Serial Number",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "t3",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Größe",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": "known:th:at:Organization 1/a~1b~0c",
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Code",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/URL",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "acd0f1be",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Contract 0/Capacity GB",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Contract 0",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Organization 1/URL 2",
+   "dec": "",
+   "section": "acd0f1be",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Organization 1/a~1b~0c and t3 will be saved as ot:Contract 0. Clear decision",
+   "section": "c19b7d24",
+   "block": "t1"
+  },
+  {
+   "text": "th:at:Organization 1/a~1b~0c and t1 will be saved as ot:Contract 0. Clear decision",
+   "section": "c19b7d24",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t1 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t1 cco:ont00000752 (Wave Process Profile) From the LLM's replya person who uses itot:Contract 0 at:Contract 0/Label 🏷 2 at:Contract 0/Cost~0Center 2The records of ot:Contract 0 are about this. th:at:Organization 1/a~1b~0c and t3 will be saved as ot:Contract 0. Clear decision th:at:Organization 1/a~1b~0c and t1 will be saved as ot:Contract 0. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t2 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t2 cco:ont00000230 (Diffraction Grating) From the LLM's reply-----END DATA-----at:Contract 0/OwnerEvidence 1 for ot:Contract 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t4",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t4 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t4 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t4 cco:ont00001196 (Act of Artifact Assembly) From the LLM's replya piece of equipmentat:Organization 1/a~1b~0cEvidence 1 for ot:Organization 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t5",
+   "report": "c19b7d24",
+   "attrs": "data-testid=thing data-thing=t5 data-report=c19b7d24ed261e1f1692e1242663541c2f2cb219580af0f974008972719bc965 data-token=r0:t5 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "c19b7d24",
+   "own": "t5 cco:ont00001089 (Petrochemical Refinery) From the LLM's replya software productat:Organization 1/a~1b~0cEvidence 2 for ot:Organization 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "report": "acd0f1be",
+   "attrs": "data-testid=thing data-thing=t1 data-report=acd0f1be97a4c1142bd2da40f6f013ea5f4aa87daf92eabec43c76211f28e29b data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "acd0f1be",
+   "own": "t1 cco:ont00000752 (Wave Process Profile) From the LLM's replya person who uses itot:Contract 0 at:Contract 0/Label 🏷 2 at:Contract 0/Cost~0Center 2The records of ot:Contract 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "acd0f1be",
+   "attrs": "data-testid=thing data-thing=t2 data-report=acd0f1be97a4c1142bd2da40f6f013ea5f4aa87daf92eabec43c76211f28e29b data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "acd0f1be",
+   "own": "t2 cco:ont00000230 (Diffraction Grating) From the LLM's reply-----END DATA-----at:Contract 0/OwnerEvidence 1 for ot:Contract 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t3",
+   "report": "acd0f1be",
+   "attrs": "data-testid=thing data-thing=t3 data-report=acd0f1be97a4c1142bd2da40f6f013ea5f4aa87daf92eabec43c76211f28e29b data-token=r1:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "acd0f1be",
+   "own": "t3 cco:ont00001296 (Pitch Orientation) From the LLM's replya piece of equipmentot:Organization 1The records of ot:Organization 1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t4",
+   "report": "acd0f1be",
+   "attrs": "data-testid=thing data-thing=t4 data-report=acd0f1be97a4c1142bd2da40f6f013ea5f4aa87daf92eabec43c76211f28e29b data-token=r1:t4 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "acd0f1be",
+   "own": "t4 cco:ont00001196 (Act of Artifact Assembly) From the LLM's replya piece of equipmentat:Organization 1/a~1b~0cEvidence 1 for ot:Organization 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "t5",
+   "report": "acd0f1be",
+   "attrs": "data-testid=thing data-thing=t5 data-report=acd0f1be97a4c1142bd2da40f6f013ea5f4aa87daf92eabec43c76211f28e29b data-token=r1:t5 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "acd0f1be",
+   "own": "t5 cco:ont00001089 (Petrochemical Refinery) From the LLM's replya software productat:Organization 1/a~1b~0cEvidence 2 for ot:Organization 1. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Organization 1/a~1b~0c",
+   "report": "acd0f1be",
+   "attrs": "data-testid=thing data-thing=th:at:Organization 1/a~1b~0c data-report=acd0f1be97a4c1142bd2da40f6f013ea5f4aa87daf92eabec43c76211f28e29b data-known= data-token=k:th:at:Organization 1/a~1b~0c data-merged-into=t1 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "acd0f1be",
+   "own": "th:at:Organization 1/a~1b~0c Known from the previous SDD cco:ont00001196 (Act of Artifact Assembly) th:at:Organization 1/a~1b~0c is merged into t1 of Reply c19b7d24 and will be saved with it. Go to the merge t3 of Reply c19b7d24 is merged into th:at:Organization 1/a~1b~0c; the merge is on its block in Reply c19b7d24. Go to the merge"
+  }
+ ]
+}

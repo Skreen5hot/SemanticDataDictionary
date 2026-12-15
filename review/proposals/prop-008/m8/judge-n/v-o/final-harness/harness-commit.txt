@@ -1,0 +1,2 @@
+e596678 Task N: V-O harness defect found on 3737e3df (m8-n-b session 113): a chain's determined note on a block that is neither of its things was placed by the reply's-thing heuristic
+clean
