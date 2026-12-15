@@ -324,3 +324,46 @@ earlier merge is determined again (`… will be saved as ot:Person.`, or `ot:Har
 | Site | 114/114 |
 | Project mode | 45/45 |
 | Browser scenes, three runs | 83/83, 83/83, 83/83 |
+
+## 14. The judge's bug report J-M8-1, pinned as a regression test (branch `p8-m8build4`)
+
+*Added 2026-12-15 by the SDD builder: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for
+Aaron Damiano.* Worktree `C:/Users/aaron/sdd-wt/m8build4`, branch `p8-m8build4`, from `prop-008` at `0247356` (the
+K-Q2 fix merged). The builder read `m8/j-m8-1/` (README, `schema.json`, `paste-1.txt`). It did not read `m8/judge.md`,
+`m8/judge-j/` or any other `judge*` file.
+
+**The report.** Here a chain's later merge is undetermined because one of its things does not resolve; it is not a
+pair of two referents.
+- `t3` is merged into `t1`. Both resolve (`ot:Ticket 0` and IP Address are accepted), so the note reads
+  `… saved as ot:Ticket 0.`
+- Then `t2` is merged into `t1`. No accepted item names `t2`.
+- CV-O2 (*A chain of merges*) requires both notes to read the neutral text. The `4e738d38…` page kept the first note's
+  key.
+
+**No page change.** §13's fix marks every merge of a chain undetermined whenever any merge of the chain is undetermined,
+whatever the reason. So it already covers this case. The page is unchanged.
+
+**Tests.**
+- Site test: *J-M8-1*. It runs the report's steps through the session, using the report's own `schema.json` and
+  `paste-1.txt`, with 6 lines per batch, and checks:
+  - the first note alone (`t3 and t1 will be saved as ot:Ticket 0.`);
+  - both notes neutral after the second merge;
+  - both notes on `t1`'s block.
+- Browser scene: *J-M8-1*, the report's seven steps through the controls, with the same checks.
+- On `4e738d38…`, built from `4f3ce6e`'s `site/session.mjs`, both fail:
+  - site 113/115, the failures being J-M8-1 and K-Q2;
+  - browser 82/84, the same two scenes.
+  - In both, the first note still reads `t3 and t1 will be saved as ot:Ticket 0.` beside the neutral second note, as
+    the report describes.
+- On the current page, both pass.
+
+**Page and suites.** `dist/index.html`: 2,487,461 bytes, sha256
+`8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1`, unchanged from §13.
+
+| Suite | This branch |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 115/115 |
+| Project mode | 45/45 |
+| Browser scenes, three runs | 84/84, 84/84, 84/84 |

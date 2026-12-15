@@ -2548,6 +2548,28 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(back, [FIRST]), `the second merge cleared: ${JSON.stringify(back)}`));
     });
 
+    // ---------- The judge's bug report J-M8-1 (2026-12-15): a chain whose later merge has a thing that does not resolve ----------
+    test('J-M8-1 (CV-O2, a chain of merges): t3 merged into t1 (both resolve: saved as ot:Ticket 0), then t2 merged into t1 while no accepted item names t2 (undetermined, not two referents): both notes of the chain read the neutral text', () => {
+      const s = fresh();
+      const J = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-1');
+      s.openSchema(new Uint8Array(fs.readFileSync(path.join(J, 'schema.json'))));
+      const { prompts } = s.buildPromptSet('', '6');
+      s.activate(prompts[0].id);
+      const R = s.checkPaste(fs.readFileSync(path.join(J, 'paste-1.txt'), 'utf8'));
+      s.setName('Bob');
+      s.decide('ot:Ticket 0', 'accept', T(0));
+      s.decide('at:Ticket 0/IP Address', 'accept', T(1));
+      const t1 = M.replyToken(R.reportId, 't1'), t2 = M.replyToken(R.reportId, 't2'), t3 = M.replyToken(R.reportId, 't3');
+      const m1 = s.mergeThings(t3, t1, T(2), R.reportId);
+      const one = notesOf(s).map((x) => x[2]);
+      const m2 = s.mergeThings(t2, t1, T(3), R.reportId);
+      const two = notesOf(s);
+      return all(expect(R.report.status === 'validated' && m1.ok && m2.ok, JSON.stringify([R.report.status, m1, m2])),
+        expect(eq(one, ['t3 and t1 will be saved as ot:Ticket 0.']), `the first merge alone: ${JSON.stringify(one)}`),
+        expect(eq(two.map((x) => x[2]), [PENDING('t3', 't1'), PENDING('t2', 't1')]), `the chain: ${JSON.stringify(two)}`),
+        expect(eq([...new Set(two.map((x) => x[1]))], ['t1']), `the chain's notes on ${JSON.stringify(two.map((x) => x[1]))}`));
+    });
+
   }
 }
 

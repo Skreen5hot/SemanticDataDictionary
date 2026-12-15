@@ -1631,6 +1631,28 @@ try {
       JSON.stringify({ sA, one, two, back }));
   } catch (e) { check('Task K question K-Q2 (driver)', false, e.stack || String(e)); }
 
+  // ---------- The judge's bug report J-M8-1 (2026-12-15): its seven steps ----------
+  await fresh('J-M8-1');
+  try {
+    const J = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-1');
+    await setFile('input[aria-label="Open schema"]', path.join(J, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} setVal(document.querySelector('input[aria-label="Lines per batch"]'), '6'); click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const sR = await pasteText(fs.readFileSync(path.join(J, 'paste-1.txt'), 'utf8'));
+    await typeName('Bob');
+    await acceptIn('ot:Ticket 0');
+    await acceptIn('at:Ticket 0/IP Address');
+    const NOTES = `$$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="thing"]').dataset.thing, txt(n).replace(/ Clear decision$/, '')])`;
+    await mergeIn('t3', 't1');
+    const one = await ev(`${HELPERS} return ${NOTES};`);
+    await mergeIn('t2', 't1');
+    const two = await ev(`${HELPERS} return ${NOTES};`);
+    check('J-M8-1 (CV-O2, a chain of merges): t3 merged into t1 -> saved as ot:Ticket 0; then t2 (named by no accepted item) merged into t1 -> both notes of the chain read the neutral text, on the block of t1',
+      sR.startsWith('Validated:') && JSON.stringify(one) === JSON.stringify([['t1', 't3 and t1 will be saved as ot:Ticket 0.']]) &&
+      JSON.stringify(two) === JSON.stringify([['t1', PEND('t3', 't1')], ['t1', PEND('t2', 't1')]]),
+      JSON.stringify({ sR, one, two }));
+  } catch (e) { check('J-M8-1 (driver)', false, e.stack || String(e)); }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {
