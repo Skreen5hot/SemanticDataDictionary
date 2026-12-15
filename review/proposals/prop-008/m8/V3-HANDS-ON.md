@@ -1,6 +1,6 @@
 # SDD v3.0.0 candidate: the registrar's hands-on check (second v3 candidate)
 
-**For:** Aaron Damiano, registrar. About 100 minutes; it can be done in two sittings (checks 1–7, then 8–12).
+**For:** Aaron Damiano, registrar. About 110 minutes; it can be done in two sittings (checks 1–7, then 8–13).
 **From:** SDD orchestrator (Claude Opus 5.5, an agent, at the direction of Aaron Damiano), 2026-12-15, under the
 registrar's review of `c9204a6` (`m7/registrar-review-c9204a6.md`).
 **Status:** ready. No result recorded yet.
@@ -16,10 +16,10 @@ touched.
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-8bad6d02.html` in this folder (a copy of `dist/index.html` built from prop-008) |
-| Size | 2,487,461 bytes |
-| SHA-256 | `8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1` |
-| Built by | `node tools/build-site.mjs` on prop-008 at `e8f8fce` or later |
+| Page | `sdd-v3.0.0-candidate-3737e3df.html` in this folder (a copy of `dist/index.html` built from prop-008) |
+| Size | 2,492,214 bytes |
+| SHA-256 | `3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac` |
+| Built by | `node tools/build-site.mjs` on prop-008 at `360ba33` or later |
 | Fixtures | `fixtures/jira-assets/` (the schemas) and `fixtures/witnesses/minimal/` and `full/` (previous SDDs and replies), copied from the same commit |
 | Hashes | `SHA256SUMS.txt` lists every file in the folder. In PowerShell: `Get-FileHash <file>` |
 
@@ -38,6 +38,11 @@ automatically. So a difference you see is worth reporting.
 - **Reject thing** reaches a type only through the thing currently shown as that type's referent (Q-M7-2). It also
   reaches every current attribute about a known thing, in every section (your §3 reproduction, J-M7-3).
 - A relation chosen while the type was undecided is cleared, with a note, when the type is accepted.
+- An earlier reply's section shows a known thing that a later reply merged into its own thing as **one** block, by the
+  known thing's key. It no longer shows a second block marked as the later reply's `t1` (J-M8-2, with a confirmation;
+  J-M8-4, with a merge; check 13).
+- A merge note names no key when the save would not write the surviving thing to `things` (J-M8-3). That case needs a
+  generated session; the judge runs it automatically, and it is not a hand check.
 
 ## Carried forward from rc.3 (v2 results, not repeated here)
 
@@ -268,18 +273,41 @@ close rc.3's open checks**, which still need the rc.3 page (`dist/index.html`, `
      acceptance by Aaron Damiano from the previous SDD is what will be saved.` No reference reads `Rejected by …`.
 6. **Ask yourself:** is it clear which block stands for the type, and why Reject thing on A's t1 did nothing?
 
+## Check 13. A known thing merged into a later reply's thing (about 8 minutes; J-M8-2)
+
+This check has no issued scene. Its expected texts are those of the judge's repro `m8/j-m8-2/` run on this page
+(`m8/judge-n/repro/j-m8-2-confirm-output.txt`).
+
+1. Reload. Open `minimal/sdd-thing-ice.jsonld` under **Previous SDD**, then `minimal-organization-v2.json`. Type
+   your name. **Reconsider** `ot:Organization`. **Build prompt**.
+2. Paste `minimal/proposal-org-new-cc-ice-a.txt` (reply A), **Check reply**. On A's known block
+   `th:at:Organization/Cost Center`, press **Confirm assessed**. **Accept** `at:Organization/Cost Center`.
+3. Paste `minimal/proposal-org-new-cc-ice-b.txt` (reply B), **Check reply**.
+4. In B's section, on `t1`'s block, **Merge with…**, choose `th:at:Organization/Cost Center`, **Merge**.
+   - Expected: B's `t1` block holds the note `t1 and th:at:Organization/Cost Center are to be merged; the key they
+     will be saved as is not yet determined.` with **Clear decision**.
+   - Expected: A's section shows its own `t1` (no item) and **one** block `th:at:Organization/Cost Center`, holding
+     Cost Center (`Accepted by` your name) and reading `th:at:Organization/Cost Center is merged into t1 of Reply
+     {h} and will be saved with it.` with **Go to the merge**. A's section has no second `t1`. (On the previous
+     candidate it showed a second `t1` holding Cost Center, and no known block.)
+   - Where the confirmation is shown now is open (Q-M8-12 (ii)). The page shows it on B's `t1`. Note where you would
+     expect it.
+5. Press **Go to the merge**. Expected: it moves to B's note.
+6. **Ask yourself:** is it clear that the known thing is merged, where the merge is, and where its confirmation is?
+
 ## Not checked by hand here
 
 - **Project mode with this candidate.** The judge's H-O3 covers it, including the refusal of an unnamed act from
   an earlier page (W-PRJ-Δ16), which needs an old page.
-- **Open questions Q-M8-1 to Q-M8-9** (`m7/spec-open-questions.md`). Their cases are not judged anywhere, and none of
-  the checks above reaches one.
+- **Open questions Q-M8-1 to Q-M8-13** (`m7/spec-open-questions.md`). Check 13 shows the page's current answer to
+  Q-M8-12 (where the merge and the confirmation are shown); you may judge whether it reads well. None of the others is
+  reached by the checks above.
 
-## Return form (v3, page `8bad6d02…`)
+## Return form (v3, page `3737e3df…`)
 
 | | |
 |---|---|
-| Date; page hash matched `8bad6d02…0ce1` (yes / no) | |
+| Date; page hash matched `3737e3df…acac` (yes / no) | |
 | Check 1: gate text as expected; Clear decision works without a name (yes / no); clear to you? | |
 | Check 2: file attributes Organization to you and Cost Center to Dana (yes / no); clear on the page? | |
 | Check 3 (v3 only): refusal text exact; Go to moves to `ct:ot:Blade Server` (yes / no) | |
@@ -292,6 +320,7 @@ close rc.3's open checks**, which still need the rc.3 page (`dist/index.html`, `
 | Check 10: one confirmation, pointer and Go to the confirmation (yes / no); clear to you? | |
 | Check 11: note texts and the cleared relation as expected (yes / no); acceptable? | |
 | Check 12: Reject thing on A's t1 changes nothing; on K's block as expected (yes / no); clear? | |
+| Check 13: one known block in A, nothing in A marked `t1` twice; Go to the merge (yes / no); clear? | |
 | Anything that differed, any error, anything confusing | |
 | Time taken | |
 
