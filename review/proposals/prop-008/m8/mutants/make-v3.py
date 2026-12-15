@@ -98,13 +98,22 @@ M = {
       "m.determined ? [T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3]]",
       "true /* MUTANT p10 */ ? [T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3]]"),
   # Q-M7-1 widened: a Confirm assessed does not keep the section it was made in
+  # (anchor moved at 62deda9, where J-M8-2 rewrote this loop; the fault is the same: no confirmation keeps its section)
   'p11-confirm-not-anchored': ('site/session.mjs',
-      "for (const [tok, c] of confirmationsHeld()) if (model.info(tok) && valid(c.section)) anchor(c.section, model.find(tok));",
-      "// MUTANT p11: confirmations not anchored"),
+      "      if (!model.info(tok) || !valid(c.section)) continue;\n      const root = model.find(tok);",
+      "      continue; // MUTANT p11: confirmations not anchored\n      const root = model.find(tok);"),
   # CV-O2 (W-PRO8-Δ23): a relation the chooser no longer offers is kept, not cleared
   'p12-relation-not-cleared': ('site/session.mjs',
       "        held.delete(it.key);\n        relationsClearedHeld(true).add(it.key);",
       "        // MUTANT p12: relation not cleared"),
+  # J-M8-2 (M-Q1 decided (1), (2)): a confirmation keeps its section by the survivor, though it is another reply's thing
+  'p13-confirm-anchored-on-survivor': ('site/session.mjs',
+      "anchor(c.section, root !== tok && otherReply(root, c.section) ? tok : root);",
+      "anchor(c.section, root); // MUTANT p13"),
+  # J-M8-3 (Q-M7-3 B): the note names a survivor that no mapping the save holds names, a key the save never writes
+  'p14-note-names-unwritten-key': ('site/session.mjs',
+      "const unwritten = new Set(merges.filter((m) => m.determined && !names.has(find(m.survivor)))",
+      "const unwritten = new Set(merges.filter((m) => false /* MUTANT p14 */ && m.determined && !names.has(find(m.survivor)))"),
 }
 os.makedirs(OUT, exist_ok=True)
 for name, (path, old, new) in M.items():
