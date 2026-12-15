@@ -28,7 +28,8 @@ import {
   RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT, SAVE_REFUSED_TEXT, SAVE_REFUSED_NO_MESSAGE_TEXT, RECONSIDER_NEXT_TEXT,
   SAVE_REFUSED_THING_TEXT, SAVE_REFUSED_THING_NO_MESSAGE_TEXT, SAVE_REFUSED_NO_KEY_TEXT, SAVE_REFUSED_LINK_TEXT,
   replyHeading, REFERENCES_HEADING, CARRIED_HEADING, KEPT_FOR_ACTS_TEXT, START_WITHOUT_NOTE_TEXT, START_WITHOUT_CONFIRM_TEXT,
-  thingsHeading, KNOWN_THING_TEXT, aboutRecordHeading, notSaidHeading, ICE_NOTE_TEXT, mergeTitle, MERGE_NOTE_TEXT, splitTitle,
+  thingsHeading, KNOWN_THING_TEXT, aboutRecordHeading, notSaidHeading, ICE_NOTE_TEXT, mergeTitle, MERGE_NOTE_TEXT, MERGE_PENDING_TEXT, splitTitle,
+  SPLIT_ELSEWHERE_TEXT, CONFIRMED_ELSEWHERE_TEXT, GO_TO_SPLIT_TEXT, GO_TO_CONFIRMATION_TEXT,
   splitFromText, NO_RELATION_TEXT, relationGroupHeadings, RELATION_CLEARED_TEXT, CONFIRMATION_TEXT, REFUSAL_HINT_TEXT,
   RELATION_NOT_CARRIED_TEXT, RELATION_NOTE_TEXT, THING_UNSAVED_TEXT,
   NAME_REQUIRED_TEXT, MERGED_INTO_TEXT, MERGED_FROM_TEXT, SAVE_REFUSED_UNNAMED_TEXT,
@@ -320,6 +321,17 @@ function goToMergeEl(tokens) {
   return h('a', { href: '#', 'data-testid': 'go-to-merge', onclick: (e) => { e.preventDefault(); goTo({ place: 'merge', merge: mergeId(tokens[0], tokens[1]) }); } }, 'Go to the merge');
 }
 
+/**
+ * CV-O2 (2026-12-14, Q-M7-1, widened): Go to the split and Go to the confirmation, from a block in another section: bring
+ * the authoritative `Split from` block, or the confirmation, into view and focus it.
+ */
+function goToSplitEl(token) {
+  return h('a', { href: '#', 'data-testid': 'go-to-split', onclick: (e) => { e.preventDefault(); goTo({ place: 'split-made', thing: token }); } }, GO_TO_SPLIT_TEXT);
+}
+function goToConfirmationEl(token) {
+  return h('a', { href: '#', 'data-testid': 'go-to-confirmation', onclick: (e) => { e.preventDefault(); goTo({ place: 'confirmation', thing: token }); } }, GO_TO_CONFIRMATION_TEXT);
+}
+
 /** RV-O1 (v1.0): `{class} ({label})`, each quoted. */
 const classEl = (op, c) => [q(c), ' (', q(op.terms.label(c) ?? '—'), ')'];
 
@@ -332,16 +344,21 @@ function thingEl(op, b, opts) {
   const quoted = (tag, testid, v) => h(tag, { 'data-testid': testid, 'data-quoted': true, class: 'q' }, v);
   const T = MERGE_NOTE_TEXT;
   const passive = Boolean(b.passive);
+  const elsewhere = b.splitElsewhere || null;
   return h('div', {
     'data-testid': 'thing', 'data-thing': b.split ? null : b.name, 'data-report': b.reportSha, 'data-known': b.known ? true : null,
     'data-split-from': b.split ? b.split.from : null, 'data-token': b.token, 'data-merged-into': b.mergedInto ? b.mergedInto.id : null,
+    'data-split-elsewhere': elsewhere ? true : null,
     tabindex: '-1', class: b.split ? 'thing split' : 'thing',
   },
   h('div', { class: 'thing-head' },
     b.split ? h('span', { 'data-testid': 'split-from' }, 'Split from ', q(b.split.from)) : quoted('span', 'thing-id', b.name),
     b.known ? [' ', h('span', { 'data-testid': 'thing-known', class: 'tag' }, KNOWN_THING_TEXT)] : null,
     b.class ? [' ', h('span', { 'data-testid': 'thing-class' }, classEl(op, b.class))] : null),
-  b.split && !readOnly ? h('div', { class: 'acts' }, h('button', { type: 'button', onclick: () => thingAct('clearSplit', b.split.thing, b.split.attributes) }, 'Clear decision')) : null,
+  // CV-O2 (2026-12-14, Q-M7-1, widened): a split made in another section: where it is, and no act of its own.
+  elsewhere ? h('p', { 'data-testid': 'split-elsewhere-note', class: 'note' }, SPLIT_ELSEWHERE_TEXT[0], q(elsewhere.thing), SPLIT_ELSEWHERE_TEXT[1], q(elsewhere.h),
+    SPLIT_ELSEWHERE_TEXT[2], readOnly ? null : [' ', goToSplitEl(elsewhere.token)]) : null,
+  b.split && !readOnly && !elsewhere ? h('div', { class: 'acts' }, h('button', { type: 'button', onclick: () => thingAct('clearSplit', b.split.thing, b.split.attributes) }, 'Clear decision')) : null,
   !b.split && !b.known && b.label !== null ? h('div', { role: 'region', 'aria-label': "From the LLM's reply", class: 'reply' },
     h('div', { class: 'reply-label' }, "From the LLM's reply"),
     h('div', { class: 'field' }, quoted('span', 'thing-label', b.label)),
@@ -355,13 +372,19 @@ function thingEl(op, b, opts) {
     MERGED_FROM_TEXT[2], q(m.thing), MERGED_FROM_TEXT[3], q(m.h), MERGED_FROM_TEXT[4], readOnly ? null : [' ', goToMergeEl(m.tokens)])),
   b.rows.map(problemRow),
   b.ice ? h('p', { 'data-testid': 'thing-ice-note', class: 'note' }, ICE_NOTE_TEXT) : null,
-  b.confirmation ? h('p', { 'data-testid': 'confirmation', class: 'note confirmation' }, CONFIRMATION_TEXT[0], q(b.confirmation.by), CONFIRMATION_TEXT[1],
+  b.confirmation ? h('p', { 'data-testid': 'confirmation', 'data-confirmed': b.confirmation.token, tabindex: '-1', class: 'note confirmation' }, CONFIRMATION_TEXT[0], q(b.confirmation.by), CONFIRMATION_TEXT[1],
     readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearConfirmation', b.confirmation.token) }, 'Clear decision')]) : null,
-  b.mergeNotes.map((m) => h('div', { 'data-testid': 'merge-note', 'data-merge': mergeId(m.tokens[0], m.tokens[1]), tabindex: '-1', class: 'note' }, T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3],
+  // CV-O2 (2026-12-14, Q-M7-1, widened): a Confirm assessed made in another section: where it is.
+  b.confirmedElsewhere ? h('p', { 'data-testid': 'confirmed-elsewhere-note', class: 'note' }, CONFIRMED_ELSEWHERE_TEXT[0], q(b.confirmedElsewhere.thing),
+    CONFIRMED_ELSEWHERE_TEXT[1], q(b.confirmedElsewhere.h), CONFIRMED_ELSEWHERE_TEXT[2], readOnly ? null : [' ', goToConfirmationEl(b.confirmedElsewhere.token)]) : null,
+  // CV-O2 (2026-12-14, Q-M7-3, option B): the key only once the save's survivor is determined; until then the neutral text.
+  b.mergeNotes.map((m) => h('div', { 'data-testid': 'merge-note', 'data-merge': mergeId(m.tokens[0], m.tokens[1]), tabindex: '-1', class: 'note' },
+    m.determined ? [T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3]] : [MERGE_PENDING_TEXT[0], q(m.a), MERGE_PENDING_TEXT[1], q(m.b), MERGE_PENDING_TEXT[2]],
     readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearMerge', m.tokens[0], m.tokens[1]) }, 'Clear decision')],
     (m.rows || []).map(problemRow))),
   readOnly || passive ? null : h('div', { class: 'acts' },
-    b.ice && !b.confirmation ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => thingAct('confirmThing', b.confirmToken) }, 'Confirm assessed') : null,
+    // CV-O2 (2026-12-14, Q-M7-1, widened): the confirmation is made in this block's section.
+    b.ice && !b.confirmation ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { const r = doAct('confirmThing', b.confirmToken, actTime(new Date()), b.reportId); say(r.message || ''); render(); } }, 'Confirm assessed') : null,
     h('button', { type: 'button', class: 'reject', ...needsName(opts.nameFor), onclick: () => thingAct('rejectThing', b.token) }, 'Reject thing'),
     !b.split ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { thingDialog = { kind: 'merge', block: b }; render(); } }, 'Merge with…') : null,
     b.canSplit ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { thingDialog = { kind: 'split', block: b }; render(); } }, 'Split…') : null),
@@ -420,7 +443,10 @@ function goTo(r) {
   const all = (sel) => [...document.querySelectorAll(sel)];
   const el = r.place === 'previous' ? document.querySelector('[data-testid="previous"]')
     : r.place === 'merge' ? all('[data-testid="merge-note"]').find((x) => x.getAttribute('data-merge') === r.merge)
-      : r.place === 'split' && r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
+      // CV-O2 (2026-12-14): the authoritative Split from block, and the authoritative confirmation.
+      : r.place === 'split-made' ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing && !x.hasAttribute('data-split-elsewhere'))
+      : r.place === 'confirmation' ? all('[data-testid="confirmation"]').find((x) => x.getAttribute('data-confirmed') === r.thing)
+      : r.place === 'split' && r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing && !x.hasAttribute('data-split-elsewhere'))
       : r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
         : all('[data-testid="item"]').find((x) => x.getAttribute('data-key') === r.key);
   if (!el) return;

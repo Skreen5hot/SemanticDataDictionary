@@ -347,7 +347,7 @@ try {
   const mg0 = await ev(`${HELPERS} ${MERGE_STATE}`);
   await paste('minimal/proposal-things.txt');
   const mg1 = await ev(`${HELPERS} ${MERGE_STATE}`);
-  check('J-M4-2 merge: after the same reply again, one things section; the merge note still in things, with Clear decision; Cost Center under t1; no t2 block', mg0.note && mg0.note.startsWith('t2 and t1 will be saved as ot:Organization.') && JSON.stringify(mg1) === JSON.stringify(mg0) && mg1.sections.length === 1 && mg1.inThings && mg1.clear && mg1.ccUnderT1 && !mg1.t2 && mg1.onePerKey, JSON.stringify([mg0, mg1]));
+  check('J-M4-2 merge: after the same reply again, one things section; the merge note still in things, with Clear decision; Cost Center under t1; no t2 block', mg0.note && mg0.note.startsWith('t2 and t1 are to be merged; the key they will be saved as is not yet determined.') && JSON.stringify(mg1) === JSON.stringify(mg0) && mg1.sections.length === 1 && mg1.inThings && mg1.clear && mg1.ccUnderT1 && !mg1.t2 && mg1.onePerKey, JSON.stringify([mg0, mg1]));
   const mgBulk = await bulkAccept();
   const mgSave = await save();
   check('J-M4-2 merge: Accept all 3; Save SDD downloads minimal/sdd-merged-new.jsonld except at', mgBulk === 'Accept all 3 validated' && !mgSave.refused && mgSave.text && mask(mgSave.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')), JSON.stringify({ mgBulk, refused: mgSave.refused, text: mgSave.text ? 'differs' : mgSave.why }));
@@ -717,7 +717,7 @@ try {
     await acceptAll3();
     const out = await save();
     check('W-PRO1-Δ22 merge, then the same reply checked again -> one reply section, the merge note still on t1, no kept-for-acts note; Accept x3; Save SDD -> minimal/sdd-merged-new.jsonld except at',
-      status.startsWith('Validated:') && st.sections === 1 && st.note && st.note.startsWith('t2 and t1 will be saved as ot:Organization.') && st.onT1 && !st.kept &&
+      status.startsWith('Validated:') && st.sections === 1 && st.note && st.note.startsWith('t2 and t1 are to be merged; the key they will be saved as is not yet determined.') && st.onT1 && !st.kept &&
       !out.refused && out.text && mask(out.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')),
       JSON.stringify({ status, st, refused: out.refused, text: out.text ? 'differs' : out.why }));
   }
@@ -780,7 +780,7 @@ try {
     check('W-PRO8-Δ14 Merge with… then Cancel, then Escape -> the dialog closes, no merge note, t2 and Cost Center unchanged, focus back on Merge with…; Merge -> the note and Clear decision on t1, t2 gone; the export\'s acts hold one merge',
       JSON.stringify(s1) === JSON.stringify(s0) && JSON.stringify(s2) === JSON.stringify(s0) && s0.t2 && s0.cc && !s0.note && !s0.dialog &&
       JSON.stringify(f1) === JSON.stringify(['Merge with…', 't2']) && JSON.stringify(f2) === JSON.stringify(['Merge with…', 't2']) &&
-      s3.note && s3.note.startsWith('t2 and t1 will be saved as ot:Organization.') && s3.onT1 && s3.clear && !s3.t2 &&
+      s3.note && s3.note.startsWith('t2 and t1 are to be merged; the key they will be saved as is not yet determined.') && s3.onT1 && s3.clear && !s3.t2 &&
       material.acts && JSON.stringify(material.acts.map((a) => a.act)) === JSON.stringify(['merge']),
       JSON.stringify({ s0, s1, s2, f1, f2, s3, acts: material.acts || material }));
     check('W-PRO8-Δ14 Reject thing on t1 -> the three items Rejected by Aaron Damiano; Save SDD -> nothing downloaded; E-ACC-THING-ACT (key —) on the merge note; the notice exactly, with Go to the merge',
@@ -1175,7 +1175,7 @@ try {
     await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
     const after = await ev(`${HELPERS} return { sections: $$('[data-testid="reply"]').length, from: $$('[data-testid="merged-from-note"]').length, links: $$('[data-testid="go-to-merge"]').length };`);
     check('W-PRO8-Δ17 the merge on N: the known block with the note, t1 gone; K pasted: N kept with the authoritative note; K\'s known block holds Cost Center and says t1 of Reply {hN} is merged into it, with Go to the merge, no note, confirmation or act; Go to the merge focuses N\'s note; Clear decision -> N gone, K\'s text and link gone',
-      !n0.t1 && n0.note && n0.note.startsWith(`t1 and ${CCT} will be saved as ${CCT}.`) && st.kept && st.nNote &&
+      !n0.t1 && n0.note && n0.note.startsWith(`t1 and ${CCT} are to be merged; the key they will be saved as is not yet determined.`) && st.kept && st.nNote &&
       st.from === `t1 of Reply ${st.hN} is merged into ${CCT}; the merge is on its block in Reply ${st.hN}. Go to the merge` &&
       JSON.stringify(st.kItems) === JSON.stringify([CCK]) && st.kNotes === 0 && !st.kConf && st.kButtons.length === 0 &&
       JSON.stringify(go) === JSON.stringify(['merge-note', true]) && after.sections === 1 && after.from === 0 && after.links === 0,
@@ -1320,11 +1320,329 @@ try {
       st1.startsWith('Validated:') && st2.startsWith('Validated:') &&
       JSON.stringify(before) === JSON.stringify([[h1, [['known', [IP26]]]], [h2, [['known', [START, CC]]]]]) &&
       JSON.stringify(dlg.boxes) === JSON.stringify([START, CC]) && dlg.enabled && !dlg.open && !dlg.message &&
-      JSON.stringify(after) === JSON.stringify([[h1, [['known', [IP26]], ['split', []]]], [h2, [['known', [START]], ['split', [CC]]]]]) &&
+      JSON.stringify(after) === JSON.stringify([[h1, [['known', [IP26]]]], [h2, [['known', [START]], ['split', [CC]]]]]) &&
       splits.length === 1 && JSON.stringify(splits[0].thing) === JSON.stringify({ key: G0 }) && JSON.stringify(splits[0].attributes) === JSON.stringify([CC]) && splits[0].by === 'Dana Reviewer' &&
       !out.refused && Boolean(out.text),
       JSON.stringify({ st1, st2, before, dlg, after, splits, refused: out.refused }));
   }
+
+  // ---------- M8 (2026-12-14, the registrar's review of c9204a6: Q-M7-1 A widened, Q-M7-2 A, J-M7-3, Q-M7-3 B) ----------
+  const PEND = (a, b) => `${a} and ${b} are to be merged; the key they will be saved as is not yet determined.`;
+  const ND = 'Aaron Damiano';
+  /** Each reply section: its report's 8 hex digits, kept-for-acts, and each block's name, items, notes, texts and controls. */
+  const M8_SECTIONS = `$$('[data-testid="reply"]').map((g) => ({ h: g.dataset.report.slice(0, 8), kept: Boolean(g.querySelector('[data-testid="kept-for-acts"]')),
+    blocks: $$('[data-testid="thing"]', g).map((b) => ({ name: b.dataset.thing ?? 'Split from ' + b.dataset.splitFrom, items: $$('[data-testid="item"]', b).map((i) => i.dataset.key),
+      notes: $$('[data-testid="merge-note"]', b).map((n) => txt(n).replace(/ Clear decision$/, '')),
+      from: txt(b.querySelector('[data-testid="merged-from-note"]')), splitAt: txt(b.querySelector('[data-testid="split-elsewhere-note"]')),
+      confAt: txt(b.querySelector('[data-testid="confirmed-elsewhere-note"]')), conf: Boolean(b.querySelector('[data-testid="confirmation"]')), ice: Boolean(b.querySelector('[data-testid="thing-ice-note"]')),
+      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]')).map((x) => x.textContent.trim() + (x.disabled ? ' (disabled)' : '')) })) }))`;
+  const sectionsOf = () => ev(`${HELPERS} return ${M8_SECTIONS};`);
+  /** Clicks the link `testid` in section `i` and reports the focused element: its testid, section and whether it is in view. */
+  const goFrom = (i, testid) => ev(`${HELPERS} window.scrollTo(0, document.body.scrollHeight); $$('[data-testid="reply"]')[${i}].querySelector('[data-testid="${testid}"]').click(); const a = document.activeElement; const r = a.getBoundingClientRect();
+    return { testid: a.dataset.testid || null, split: a.dataset.splitFrom || null, elsewhere: a.hasAttribute('data-split-elsewhere'), section: $$('[data-testid="reply"]').indexOf(a.closest('[data-testid="reply"]')), inView: r.bottom > 0 && r.top < innerHeight };`);
+  const decisionOf = (k) => ev(`${HELPERS} return txt(item(${JSON.stringify(k)})?.querySelector('[data-testid="decision"]'));`);
+  /** The block `name` in section `i` (page code). */
+  const blockAt = (i, name) => `$$('[data-testid="thing"]', $$('[data-testid="reply"]')[${i}]).find((b) => (b.dataset.thing ?? 'Split from ' + b.dataset.splitFrom) === ${JSON.stringify(name)})`;
+
+  // W-PRO8-Δ18: a merge of two known things in reply B, then reply C covering every item of B.
+  await fresh('W-PRO8-Δ18');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8'));
+    await nextSecond();
+    await mergeIn(CCT, ORGK);
+    const one = await sectionsOf();
+    await nextSecond();
+    const sC = await pasteText(fs.readFileSync(W('minimal/proposal-org-cc-known-c.txt'), 'utf8'));
+    const two = await sectionsOf();
+    const notes = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').length;`);
+    const go = await goFrom(1, 'go-to-merge');
+    await nextSecond();
+    await acceptIn(CCK);
+    const acc = [await decisionOf(CCK), await ev(`${HELPERS} return item(${JSON.stringify(CCK)}).closest('[data-testid="reply"]') === $$('[data-testid="reply"]')[1];`), (await sectionsOf())[0].blocks[0].notes];
+    await nextSecond();
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(CCK)}));`);
+    const clr = (await sectionsOf())[0].blocks[0].notes;
+    const material = await exportOf(`click('Export review details');`);
+    const acts = (material.acts || []).map((a) => [a.act, a.key ?? a.things ?? null, a.by]);
+    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    const after = await sectionsOf();
+    const hB = two[0] ? two[0].h : '', hC = two[1] ? two[1].h : '';
+    const P = PEND(CCT, ORGK);
+    const want2 = [{ h: hB, kept: true, blocks: [{ name: ORGK, items: [], notes: [P], from: null, splitAt: null, confAt: null, conf: false, ice: false, buttons: ['Clear decision', 'Reject thing', 'Merge with…'] }] },
+      { h: hC, kept: false, blocks: [{ name: ORGK, items: [ORGK, CCK], notes: [], from: `${CCT} of Reply ${hB} is merged into ${ORGK}; the merge is on its block in Reply ${hB}. Go to the merge`, splitAt: null, confAt: null, conf: false, ice: false, buttons: [] }] }];
+    check('W-PRO8-Δ18 merge of the two known things on B: the note on B\'s ot:Organization block, undetermined; C pasted: B kept with the note, C\'s block says where the merge is with Go to the merge and no act; one note; Go to focuses it; Accept Cost Center (on C) determines the note, Clear decision undoes it; the acts; Clear decision on the merge removes B',
+      sB.startsWith('Validated:') && sC.startsWith('Validated:') && one.length === 1 && JSON.stringify(one[0].blocks.map((b) => [b.name, b.items, b.notes])) === JSON.stringify([[ORGK, [ORGK, CCK], [P]]]) &&
+      JSON.stringify(two) === JSON.stringify(want2) && notes === 1 && go.testid === 'merge-note' && go.section === 0 && go.inView &&
+      JSON.stringify(acc) === JSON.stringify([`Accepted by ${ND}`, true, [`${CCT} and ${ORGK} will be saved as ${ORGK}.`]]) && JSON.stringify(clr) === JSON.stringify([P]) &&
+      JSON.stringify(acts) === JSON.stringify([['reconsider', ORGK, ND], ['merge', [{ key: CCT }, { key: ORGK }], ND], ['decide', CCK, ND], ['clearDecision', CCK, ND]]) &&
+      after.length === 1 && after[0].h === hC && JSON.stringify(after[0].blocks.map((b) => [b.name, b.items, b.from])) === JSON.stringify([[ORGK, [ORGK], null], [CCT, [CCK], null]]),
+      JSON.stringify({ sB, sC, one, two, notes, go, acc, clr, acts, after }));
+  } catch (e) { check('W-PRO8-Δ18 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ19: a split of a known thing, then a later reply.
+  const splitCc = () => ev(`${HELPERS} click('Split…', thing(${JSON.stringify(CCT)})); const d = document.querySelector('[data-testid="dialog-split"]');
+    $$('input[type="checkbox"]', d).find((x) => x.getAttribute('aria-label') === ${JSON.stringify(CCK)}).click(); click('Split', d);`);
+  const SF = `Split from ${CCT}`;
+  const blockRow = (name, items, extra = {}) => ({ name, items, notes: [], from: null, splitAt: null, confAt: null, conf: false, ice: false, ...extra });
+  const noButtons = (s) => s.map((g) => ({ h: g.h, kept: g.kept, blocks: g.blocks.map(({ buttons, ...b }) => b) }));
+  await fresh('W-PRO8-Δ19 (a)');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK, NAMEK]);
+    const sA = await pasteText(fs.readFileSync(W('minimal/proposal-org-name-cc-known-a.txt'), 'utf8'));
+    await nextSecond();
+    await splitCc();
+    const one = await sectionsOf();
+    await nextSecond();
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-name-cc-known-b.txt'), 'utf8'));
+    const two = await sectionsOf();
+    const count = await ev(`${HELPERS} return $$('[data-testid="split-from"]').filter((x) => txt(x) === ${JSON.stringify(SF)}).length;`);
+    const go = await goFrom(1, 'go-to-split');
+    await nextSecond();
+    await ev(`${HELPERS} click('Clear decision', ${blockAt(0, SF)});`);
+    const after = await sectionsOf();
+    const material = await exportOf(`click('Export review details');`);
+    const acts = (material.acts || []).map((a) => [a.act, a.key ?? a.thing ?? null, a.attributes ?? null, a.by]);
+    const hA = two[0] ? two[0].h : '';
+    check('W-PRO8-Δ19 (a) split of the known thing on A: Split from block with Cost Center; B pasted: A kept with the split block (no item, Clear decision); B\'s Split from block holds Cost Center, says where the split is with Go to the split, no act; exactly two Split from blocks; Go to focuses A\'s; Clear decision on A\'s -> A and B\'s Split from block gone; the acts',
+      sA.startsWith('Validated:') && sB.startsWith('Validated:') &&
+      JSON.stringify(noButtons(one)) === JSON.stringify([{ h: hA, kept: false, blocks: [blockRow(ORGK, [ORGK]), blockRow(CCT, [NAMEK]), blockRow(SF, [CCK])] }]) &&
+      JSON.stringify(noButtons(two)) === JSON.stringify([{ h: hA, kept: true, blocks: [blockRow(SF, [])] }, { h: two[1] && two[1].h, kept: false, blocks: [blockRow(ORGK, [ORGK]), blockRow(CCT, [NAMEK]), blockRow(SF, [CCK], { splitAt: `The split of ${CCT} is on its block in Reply ${hA}. Go to the split` })] }]) &&
+      JSON.stringify(two[0].blocks[0].buttons) === JSON.stringify(['Clear decision', 'Reject thing']) && two[1].blocks[2].buttons.length === 0 &&
+      count === 2 && go.split === CCT && !go.elsewhere && go.section === 0 && go.inView &&
+      after.length === 1 && JSON.stringify(noButtons(after)[0].blocks) === JSON.stringify([blockRow(ORGK, [ORGK]), blockRow(CCT, [NAMEK, CCK])]) &&
+      JSON.stringify(acts) === JSON.stringify([['reconsider', ORGK, null, ND], ['reconsider', NAMEK, null, ND], ['split', { key: CCT }, [CCK], ND], ['clearSplit', { key: CCT }, [CCK], ND]]),
+      JSON.stringify({ sA, sB, one, two, count, go, after, acts }));
+  } catch (e) { check('W-PRO8-Δ19 (a) (driver)', false, e.stack || String(e)); }
+  await fresh('W-PRO8-Δ19 (b)');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK, NAMEK]);
+    await pasteText(fs.readFileSync(W('minimal/proposal-org-name-cc-known-a.txt'), 'utf8'));
+    await splitCc();
+    await acceptIn(CCK);
+    await nextSecond();
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-name-cc-known-b.txt'), 'utf8'));
+    const st = await sectionsOf();
+    const cc = await decisionOf(CCK);
+    const a = st[0], b = st[1];
+    check('W-PRO8-Δ19 (b) no empty duplicate: Cost Center accepted on A\'s Split from block stays there, A not kept-for-acts; B has no Split from block and no split text; B\'s known block holds Name only',
+      sB.startsWith('Validated:') && a && !a.kept && a.blocks.some((x) => x.name === SF && JSON.stringify(x.items) === JSON.stringify([CCK])) && cc === `Accepted by ${ND}` &&
+      b && !b.blocks.some((x) => x.name === SF || x.splitAt) && b.blocks.some((x) => x.name === CCT && JSON.stringify(x.items) === JSON.stringify([NAMEK])),
+      JSON.stringify({ sB, st, cc }));
+  } catch (e) { check('W-PRO8-Δ19 (b) (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ20: a Confirm assessed of a known thing shown in two replies.
+  const iceTwo = async () => {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const sA = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-a.txt'), 'utf8'));
+    const a0 = (await sectionsOf())[0].blocks.find((x) => x.name === CCT);
+    await nextSecond();
+    const wC = await timed(`click('Confirm assessed', thing(${JSON.stringify(CCT)}))`);
+    const conf = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="confirmation"]'));`);
+    await nextSecond();
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-b.txt'), 'utf8'));
+    return { sA, sB, a0, wC, conf };
+  };
+  await fresh('W-PRO8-Δ20 (a)');
+  try {
+    const { sA, sB, a0, wC, conf } = await iceTwo();
+    const st = await sectionsOf();
+    const count = await ev(`${HELPERS} return $$('[data-testid="confirmation"]').length;`);
+    const go = await goFrom(1, 'go-to-confirmation');
+    await nextSecond();
+    await acceptIn(ORGK);
+    await nextSecond();
+    await acceptIn(CCK);
+    const RB = await ev(`${HELPERS} return $$('[data-testid="reply"]')[1].dataset.report;`);
+    const material = await exportOf(`click('Export review details');`);
+    const acts = (material.acts || []).map((a) => [a.act, a.key ?? a.thing ?? null, a.report ?? null]);
+    const out = await save();
+    const hA = st[0] ? st[0].h : '';
+    const cAt = out.text ? thingOf(out.text, CCT)?.confirmation?.at : null;
+    check('W-PRO8-Δ20 (a) Confirm assessed on A\'s known block; B pasted: A kept with the confirmation; B\'s known block says where it is with Go to the confirmation, no ICE note, no Confirm assessed; one confirmation; Go to focuses it; Accept x2 on B; Save SDD -> minimal/sdd-org-cc-ice-confirmed.jsonld except at; the acts',
+      sA.startsWith('Validated:') && sB.startsWith('Validated:') && a0 && a0.ice && a0.buttons.includes('Confirm assessed') &&
+      conf === `Evidence and rationale assessed by ${ND}. This records a review of them; it identifies no individual. Clear decision` &&
+      st.length === 2 && st[0].kept && JSON.stringify(st[0].blocks.map((x) => [x.name, x.items, x.conf])) === JSON.stringify([[CCT, [], true]]) &&
+      JSON.stringify(st[1].blocks.map((x) => [x.name, x.items, x.conf, x.ice, x.confAt, x.buttons.includes('Confirm assessed')])) === JSON.stringify([['t1', [ORGK], false, false, null, false], [CCT, [CCK], false, false, `The confirmation of ${CCT} is on its block in Reply ${hA}. Go to the confirmation`, false]]) &&
+      count === 1 && go.testid === 'confirmation' && go.section === 0 && go.inView &&
+      JSON.stringify(acts) === JSON.stringify([['reconsider', ORGK, null], ['confirm', { key: CCT }, null], ['decide', ORGK, RB], ['decide', CCK, RB]]) &&
+      !out.refused && out.text && mask(out.text) === mask(fs.readFileSync(W('minimal/sdd-org-cc-ice-confirmed.jsonld'), 'utf8')) && within(cAt, wC),
+      JSON.stringify({ sA, sB, a0, conf, st, count, go, acts, refused: out.refused, cAt, wC }));
+  } catch (e) { check('W-PRO8-Δ20 (a) (driver)', false, e.stack || String(e)); }
+  await fresh('W-PRO8-Δ20 (b)');
+  try {
+    await iceTwo();
+    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="confirmation"]'));`);
+    const st = await sectionsOf();
+    await acceptIn(ORGK);
+    await acceptIn(CCK);
+    const out = await save();
+    const rs = await refusalState();
+    const kb = st[0] && st[0].blocks.find((x) => x.name === CCT);
+    check('W-PRO8-Δ20 (b) Clear decision on A\'s confirmation -> A gone; B\'s known block has the ICE note and Confirm assessed, enabled, no text or link; Accept x2; Save SDD -> nothing downloaded; E-ACC-UNCONFIRMED on th:at:Organization/Cost Center, on B\'s known block',
+      st.length === 1 && kb && kb.ice && kb.buttons.includes('Confirm assessed') && !kb.confAt &&
+      out.refused && out.count === 0 && rs.rows.some(([w, t]) => w === CCT && t.startsWith(`E-ACC-UNCONFIRMED · ${CCT}`)),
+      JSON.stringify({ st, out, rs }));
+  } catch (e) { check('W-PRO8-Δ20 (b) (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ21 (a): Reject thing reaches the type only on its effective referent.
+  await fresh('W-PRO8-Δ21 (a)');
+  try {
+    await rerunInPage('full/sdd.jsonld', 'synthetic-it-assets.json', ['ot:Person']);
+    const sA = await pasteText(fs.readFileSync(W('full/proposal-person-a.txt'), 'utf8'));
+    await typeName('Dana');
+    await acceptIn('at:Person/Manager');
+    const sK = await pasteText(fs.readFileSync(W('full/proposal-person-known.txt'), 'utf8'));
+    await typeName(ND);
+    const DEC = `$$('[data-testid="item"]').map((i) => [i.dataset.key, txt(i.querySelector('[data-testid="decision"]'))])`;
+    const STALE = "Boolean($$('*').find((x) => x.children.length === 0 && txt(x) === 'The prompts no longer cover every open item. Build them again.'))";
+    const before = await ev(`${HELPERS} return [${DEC}, ${STALE}];`);
+    const n0 = ((await exportOf(`click('Export review details');`)).acts || []).length;
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(0, 't1')});`);
+    const same1 = await ev(`${HELPERS} return [${DEC}, ${STALE}];`);
+    const n1 = ((await exportOf(`click('Export review details');`)).acts || []).length;
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(1, 'ot:Person')});`);
+    const after = await ev(`${HELPERS} return [${STALE}];`);
+    const person = await decisionOf('ot:Person'), manager = await decisionOf('at:Person/Manager');
+    const acts = ((await exportOf(`click('Export review details');`)).acts || []).slice(n0).map((a) => [a.act, a.key]);
+    check('W-PRO8-Δ21 (a) K gives the known ot:Person: Reject thing on A\'s t1 changes nothing and makes no act; on K\'s known block: ot:Person rejected, the stale-prompts text, Manager cleared to the Carried text; W-PRO8-Δ12\'s acts',
+      sA.startsWith('Validated:') && sK.startsWith('Validated:') && JSON.stringify(same1) === JSON.stringify(before) && !before[1] && n1 === n0 &&
+      after[0] && person === `Rejected by ${ND}` && manager === `Carried. The acceptance by ${ND} from the previous SDD is what will be saved.` &&
+      JSON.stringify(acts) === JSON.stringify([['reconsider', 'at:Person/Active'], ['reconsider', 'at:Person/Email'], ['reconsider', 'at:Person/Employee Number'], ['reconsider', 'at:Person/Full Name'], ['clearDecision', 'at:Person/Manager'], ['reconsider', 'at:Person/Start Date'], ['decide', 'ot:Person']]),
+      JSON.stringify({ sA, sK, before, same1, n0, n1, after, person, manager, acts }));
+  } catch (e) { check('W-PRO8-Δ21 (a) (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ22 (a): the registrar's reproduction (J-M7-3).
+  await fresh('W-PRO8-Δ22 (a)');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK, NAMEK]);
+    await pasteText(fs.readFileSync(W('minimal/proposal-org-name-cc-known-a.txt'), 'utf8'));
+    await acceptIn(NAMEK);
+    await nextSecond();
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-name-cc-known-b.txt'), 'utf8'));
+    const org0 = await decisionOf(ORGK);
+    const n0 = ((await exportOf(`click('Export review details');`)).acts || []).length;
+    await ev(`${HELPERS} click('Reject thing', ${blockAt(1, CCT)});`);
+    const texts = [await decisionOf(NAMEK), await decisionOf(CCK), await decisionOf(ORGK)];
+    const acts = ((await exportOf(`click('Export review details');`)).acts || []).slice(n0).map((a) => [a.act, a.key, a.decision]);
+    check('W-PRO8-Δ22 (a) Name accepted on A; B pasted; Reject thing on B\'s known block th:at:Organization/Cost Center -> Name and Cost Center Rejected by Aaron Damiano, ot:Organization still reconsidering; the two acts in key order',
+      sB.startsWith('Validated:') && JSON.stringify(texts) === JSON.stringify([`Rejected by ${ND}`, `Rejected by ${ND}`, org0]) && org0 && org0.startsWith('Reconsidering.') &&
+      JSON.stringify(acts) === JSON.stringify([['decide', CCK, 'reject'], ['decide', NAMEK, 'reject']]),
+      JSON.stringify({ sB, org0, texts, acts }));
+  } catch (e) { check('W-PRO8-Δ22 (a) (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
+  await fresh('W-PRO8-Δ23');
+  try {
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName(ND);
+    const NOTE = `$$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="thing"]').dataset.thing, txt(n).replace(/ Clear decision$/, '')])`;
+    const REL = `[${JSON.stringify(NAMEK)}, ${JSON.stringify(CCK)}].map((k) => { const s = item(k).querySelector('select[aria-label="Relation"]'); return s ? (s.disabled ? 'disabled' : txt(s.selectedOptions[0])) : null; })`;
+    const CLEARED = `txt(item(${JSON.stringify(CCK)}).querySelector('[data-testid="relation-cleared"]'))`;
+    const state = () => ev(`${HELPERS} return { notes: ${NOTE}, rel: ${REL}, cleared: ${CLEARED} };`);
+    const P = PEND('t2', 't1'), AS_CC = `t2 and t1 will be saved as ${CCT}.`, AS_ORG = 't2 and t1 will be saved as ot:Organization.';
+    await mergeIn('t2', 't1');
+    const s1 = await ev(`${HELPERS} return { t2: Boolean(thing('t2')), cc: item(${JSON.stringify(CCK)}).closest('[data-testid="thing"]').dataset.thing };`);
+    const st1 = await state();
+    await acceptIn(NAMEK);
+    const st1b = await state();
+    await acceptIn(CCK);
+    const st2 = await state();
+    const first = await ev(`${HELPERS} const s = item(${JSON.stringify(CCK)}).querySelector('select[aria-label="Relation"]'); const o = s && [...s.options].find((x) => x.value === 'bfo:BFO_0000178');
+      return Boolean(o && o.parentElement.tagName === 'OPTGROUP' && o.parentElement === s.querySelector('optgroup'));`);
+    await ev(`${HELPERS} setVal(item(${JSON.stringify(CCK)}).querySelector('select[aria-label="Relation"]'), 'bfo:BFO_0000178');`);
+    const chosen = await state();
+    await acceptIn(ORGK);
+    const st3 = await state();
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(ORGK)}));`);
+    const st4 = await state();
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(CCK)}));`);
+    const st5 = await state();
+    const material = await exportOf(`click('Export review details');`);
+    const acts = (material.acts || []).map((a) => [a.act, a.key ?? null, a.relation ?? a.decision ?? null]);
+    await acceptIn(ORGK);
+    await acceptIn(CCK);
+    const st6 = await state();
+    const out = await save();
+    const CLR = `The relation for ${CCK} was cleared: it no longer fits.`;
+    check('W-PRO8-Δ23 (1) Merge t2 with t1 -> the undetermined note on t1, no chooser; Accept Name -> unchanged; (2) Accept Cost Center -> saved as th:at:Organization/Cost Center, both choosers No relation; bfo:BFO_0000178 in the first group chosen; (3) Accept ot:Organization -> saved as ot:Organization, no chooser, Cost Center says the relation was cleared; (4) Clear decision -> the choosers back at No relation; (5) the undetermined text; the acts, no act clearing the relation; (6) Save SDD -> minimal/sdd-merged-new.jsonld except at',
+      !s1.t2 && s1.cc === 't1' && JSON.stringify(st1) === JSON.stringify({ notes: [['t1', P]], rel: [null, null], cleared: null }) && JSON.stringify(st1b) === JSON.stringify(st1) &&
+      JSON.stringify(st2.notes.map((x) => x[1])) === JSON.stringify([AS_CC]) && JSON.stringify(st2.rel) === JSON.stringify(['No relation', 'No relation']) && first &&
+      Boolean(chosen.rel[1] && chosen.rel[1].startsWith('bfo:BFO_0000178')) &&
+      JSON.stringify(st3) === JSON.stringify({ notes: [['t1', AS_ORG]], rel: [null, null], cleared: CLR }) &&
+      JSON.stringify(st4.notes.map((x) => x[1])) === JSON.stringify([AS_CC]) && JSON.stringify(st4.rel) === JSON.stringify(['No relation', 'No relation']) &&
+      JSON.stringify(st5.notes.map((x) => x[1])) === JSON.stringify([P]) &&
+      JSON.stringify(acts) === JSON.stringify([['merge', null, null], ['decide', NAMEK, 'accept'], ['decide', CCK, 'accept'], ['relation', CCK, 'bfo:BFO_0000178'], ['decide', ORGK, 'accept'], ['clearDecision', ORGK, 'accept'], ['clearDecision', CCK, 'accept']]) &&
+      JSON.stringify(st6.notes.map((x) => x[1])) === JSON.stringify([AS_ORG]) &&
+      !out.refused && Boolean(out.text) && mask(out.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')) && mapOf(out.text, CCK).relation === null,
+      JSON.stringify({ s1, st1, st1b, st2, first, chosen, st3, st4, st5, acts, st6, refused: out.refused }));
+  } catch (e) { check('W-PRO8-Δ23 (driver)', false, e.stack || String(e)); }
+
+  // ---------- The loose scene texts (2026-12-14, the registrar's review of c9204a6, §5): each control absent, present
+  // and disabled, or present and enabled, as the restated scenes say ----------
+  /** The state of button `name` in item `k` (or in the page when k is null): 'absent', 'disabled' or 'enabled'. */
+  const CTL = `const ctl = (k, name) => { const r = k === null ? document : item(k); const b = r && $$('button', r).find((x) => x.textContent.trim() === name); return !b ? 'absent' : b.disabled ? 'disabled' : 'enabled'; };`;
+  const ctlOf = (pairs) => ev(`${HELPERS} ${CTL} return ${JSON.stringify(pairs)}.map(([k, n]) => ctl(k, n));`);
+  const BULK = `(() => { const b = $$('button').find((x) => x.textContent.trim().startsWith('Accept all')); return b ? [b.textContent.trim(), b.disabled ? 'disabled' : 'enabled'] : null; })()`;
+  await fresh('restated W-PRO1-Δ8');
+  try {
+    await relayMinimal('minimal/proposal-pasted.txt');
+    const b0 = await ev(`${HELPERS} return ${BULK};`);
+    await setFile('input[aria-label="Open previous SDD"]', W('minimal/sdd-partial.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    const b1 = await ev(`${HELPERS} return ${BULK};`);
+    await typeName('Dana');
+    const b2 = await ev(`${HELPERS} return ${BULK};`);
+    check('restated W-PRO1-Δ8: the bulk control Accept all 3 validated, present and disabled with Your name empty; Accept all 1 validated, still disabled, after the previous SDD; enabled once "Dana" is typed',
+      JSON.stringify([b0, b1, b2]) === JSON.stringify([['Accept all 3 validated', 'disabled'], ['Accept all 1 validated', 'disabled'], ['Accept all 1 validated', 'enabled']]), JSON.stringify([b0, b1, b2]));
+  } catch (e) { check('restated W-PRO1-Δ8 (driver)', false, e.stack || String(e)); }
+  await fresh('restated W-PRO1-Δ9, Δ12 (c)');
+  try {
+    await setFile('input[aria-label="Open previous SDD"]', W('minimal/sdd.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('minimal-organization.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    const KEYS3 = [ORGK, NAMEK, CCK];
+    const c0 = await ctlOf(KEYS3.flatMap((k) => [[k, 'Reconsider'], [k, 'Accept'], [k, 'Reject']]));
+    await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(NAMEK)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st = await pasteText(fs.readFileSync(W('minimal/proposal-name.txt'), 'utf8'));
+    const c1 = await ctlOf([[NAMEK, 'Accept'], [NAMEK, 'Reject'], [NAMEK, 'Keep as carried']]);
+    const described = await ev(`${HELPERS} return $$('button', item(${JSON.stringify(NAMEK)})).filter((b) => ['Accept', 'Reject'].includes(b.textContent.trim())).every((b) => { const d = document.getElementById(b.getAttribute('aria-describedby') || ''); return Boolean(d) && txt(d) === ${JSON.stringify(NAME_REQUIRED)}; });`);
+    await ev(`${HELPERS} click('Keep as carried', item(${JSON.stringify(NAMEK)}));`);
+    const c2 = await ctlOf([[NAMEK, 'Reconsider'], [NAMEK, 'Accept'], [NAMEK, 'Reject']]);
+    const t2 = await decisionOf(NAMEK);
+    check('restated W-PRO1-Δ9: the 3 carried items with Reconsider present and enabled, Accept and Reject absent; Name reconsidered and covered: Accept and Reject present and disabled (Your name empty), described by the name-required text; restated W-PRO1-Δ12 (c): Keep as carried -> Reconsider present and enabled, Accept and Reject absent',
+      st.startsWith('Validated:') && JSON.stringify(c0) === JSON.stringify(Array(3).fill(['enabled', 'absent', 'absent']).flat()) &&
+      JSON.stringify(c1) === JSON.stringify(['disabled', 'disabled', 'enabled']) && described &&
+      JSON.stringify(c2) === JSON.stringify(['enabled', 'absent', 'absent']) && t2 === 'Accepted by Aaron Damiano',
+      JSON.stringify({ st, c0, c1, described, c2, t2 }));
+  } catch (e) { check('restated W-PRO1-Δ9, Δ12 (c) (driver)', false, e.stack || String(e)); }
+  await fresh('restated W-PRO1-Δ27, W-PRO8-N, W-PRO8-Δ1');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const PK = fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8');
+    await pasteText(PK);
+    await acceptIn(ORGK);
+    await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(NAMEK)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st27 = await pasteText(PK);
+    const cc27 = await ctlOf([[CCK, 'Accept']]);
+    await fresh('restated W-PRO8-N');
+    await relayMinimal('minimal/proposal-things.txt');
+    const rel = await ev(`${HELPERS} return [${JSON.stringify(NAMEK)}, ${JSON.stringify(CCK)}].map((k) => { const s = item(k).querySelector('select[aria-label="Relation"]'); return !s ? 'absent' : s.disabled ? 'disabled' : 'enabled'; });`);
+    await fresh('restated W-PRO8-Δ1');
+    await relayMinimal('minimal/proposal-thing-ice.txt');
+    const conf = await ev(`${HELPERS} ${CTL} return ctl(null, 'Confirm assessed');`);
+    check('restated W-PRO1-Δ27: Cost Center covered by R has Accept, present and enabled; restated W-PRO8-N and Δ4: Cost Center\'s Relation chooser present and enabled with Your name empty, Name\'s absent; restated W-PRO8-Δ1: Confirm assessed present and disabled with Your name empty',
+      !st27.startsWith('Validated:') && JSON.stringify(cc27) === JSON.stringify(['enabled']) && JSON.stringify(rel) === JSON.stringify(['absent', 'enabled']) && conf === 'disabled',
+      JSON.stringify({ st27, cc27, rel, conf }));
+  } catch (e) { check('restated W-PRO1-Δ27, W-PRO8-N, W-PRO8-Δ1 (driver)', false, e.stack || String(e)); }
 
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
