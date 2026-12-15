@@ -1,0 +1,646 @@
+event 86: paste (1339 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 87: paste (1663 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 88: paste (3664 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 100: paste (3060 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 104: Merge dialog, choosing "ot:Rack 0" (recorded "ot:Rack 0")
+event 110: Merge dialog, choosing "t1" (recorded "t1")
+before event 111 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "a0ac9974",
+  "26e2682d",
+  "b73c20c6",
+  "ca640a19"
+ ],
+ "items": [
+  {
+   "key": "at:Rack 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 0/Start",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 0/Notes",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:Rack 0",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "known:ot:Rack 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 0/IP Address",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 0/Label 🏷 2",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 0/Owner",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Rack 0",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Approved",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Start 3",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Größe",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Label 🏷 2",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Start 4",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Active",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/IP Address",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "known:th:at:Rack 0/Label 🏷",
+   "chooser": true
+  },
+  {
+   "key": "at:Approved/Capacity GB",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": "known:th:at:Rack 0/Label 🏷",
+   "chooser": true
+  },
+  {
+   "key": "at:Approved/Start 2",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Purchase Date",
+   "dec": "",
+   "section": "26e2682d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Café 2",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Serial Number",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Owner",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Capacity GB",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Active",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Größe",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Cost~0Center 2",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Cost~0Center",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Label 🏷",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Cost~0Center 3",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Code",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "known:ot:Rack 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/IP Address",
+   "dec": "",
+   "section": "ca640a19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Rack 0/Label 🏷 and ot:Rack 0 will be saved as ot:Rack 0. Clear decision",
+   "section": "ca640a19",
+   "block": "ot:Rack 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "a0ac9974",
+   "own": "t1 cco:ont00000612 (Act of Weapon Use) From the LLM's replyFinance cost center codeat:Rack 0/Label 🏷Evidence 1 for ot:Rack 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "a0ac9974",
+   "own": "t2 cco:ont00001208 (High Frequency) From the LLM's replya software productat:Rack 0/Label 🏷Evidence 2 for ot:Rack 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Rack 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "a0ac9974",
+   "own": "ot:Rack 0 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) th:at:Rack 0/Label 🏷 of Reply ca640a19 is merged into ot:Rack 0; the merge is on its block in Reply ca640a19. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "26e2682d",
+   "own": "t1 cco:ont00000731 (Deviation Measurement Information Content Entity) From the LLM's replya person who uses itot:Approved at:Approved/Label 🏷 2The records of ot:Approved are about this. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…Spli"
+  },
+  {
+   "thing": "th:at:Rack 0/Label 🏷",
+   "known": true,
+   "splitFrom": null,
+   "section": "26e2682d",
+   "own": "th:at:Rack 0/Label 🏷 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) th:at:Rack 0/Label 🏷 is merged into ot:Rack 0 of Reply ca640a19 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "t1 cco:ont00000199 (Camera) From the LLM's replythe act of inspecting itot:Café 2 at:Café 2/IP AddressThe records of ot:Café 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "t2 cco:ont00000476 (Objective) From the LLM's replya software productat:Café 2/Serial NumberEvidence 1 for ot:Café 2. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "t3 cco:ont00000013 (Gain of Generically Dependent Continuant) From the LLM's replythe purchase of itat:Café 2/IP AddressEvidence 2 for ot:Café 2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:Rack 0/Label 🏷",
+   "known": true,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "th:at:Rack 0/Label 🏷 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) th:at:Rack 0/Label 🏷 is merged into ot:Rack 0 of Reply ca640a19 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "t1 cco:ont00000199 (Camera) From the LLM's replythe act of inspecting itot:Café 2 at:Café 2/IP AddressThe records of ot:Café 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "t2 cco:ont00000476 (Objective) From the LLM's replya software productat:Café 2/Serial NumberEvidence 1 for ot:Café 2. W-CHK-THING-ICE · t2 · class · cco:ont00000476 · R-S38 — class cco:ont00000476 (Objective) is information content; assess the thing's evidence and rationale before accepting it. Info"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "t3 cco:ont00000013 (Gain of Generically Dependent Continuant) From the LLM's replythe purchase of itat:Café 2/IP AddressEvidence 2 for ot:Café 2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Rack 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "ot:Rack 0 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) th:at:Rack 0/Label 🏷 and ot:Rack 0 will be saved as ot:Rack 0. Clear decision Reject thingMerge with…"
+  }
+ ]
+}
+after event 111: {
+ "message": "",
+ "sections": [
+  "a0ac9974",
+  "26e2682d",
+  "b73c20c6",
+  "ca640a19"
+ ],
+ "items": [
+  {
+   "key": "at:Rack 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 0/Start",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Rack 0/Notes",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:Rack 0",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": "known:ot:Rack 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 0/IP Address",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 0/Label 🏷 2",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Rack 0/Owner",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Rack 0",
+   "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+   "section": "a0ac9974",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Approved",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Start 3",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Größe",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Label 🏷 2",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Start 4",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Active",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/IP Address",
+   "dec": "",
+   "section": "26e2682d",
+   "block": "known:th:at:Rack 0/Label 🏷",
+   "chooser": true
+  },
+  {
+   "key": "at:Approved/Capacity GB",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": "known:th:at:Rack 0/Label 🏷",
+   "chooser": true
+  },
+  {
+   "key": "at:Approved/Start 2",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "26e2682d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Approved/Purchase Date",
+   "dec": "",
+   "section": "26e2682d",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Café 2",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Serial Number",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Owner",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Capacity GB",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Active",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Größe",
+   "dec": "Accepted by Ж. Тестер 😀",
+   "section": "b73c20c6",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Café 2/Cost~0Center 2",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Code",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Cost~0Center",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Label 🏷",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/Cost~0Center 3",
+   "dec": "",
+   "section": "ca640a19",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Café 2/IP Address",
+   "dec": "",
+   "section": "ca640a19",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Rack 0/Label 🏷 and ot:Rack 0 will be saved as ot:Café 2. Clear decision",
+   "section": "ca640a19",
+   "block": "t1"
+  },
+  {
+   "text": "ot:Rack 0 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "ca640a19",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "a0ac9974",
+   "own": "t1 cco:ont00000612 (Act of Weapon Use) From the LLM's replyFinance cost center codeat:Rack 0/Label 🏷Evidence 1 for ot:Rack 0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "a0ac9974",
+   "own": "t2 cco:ont00001208 (High Frequency) From the LLM's replya software productat:Rack 0/Label 🏷Evidence 2 for ot:Rack 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Rack 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "a0ac9974",
+   "own": "ot:Rack 0 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) ot:Rack 0 is merged into t1 of Reply ca640a19 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "26e2682d",
+   "own": "t1 cco:ont00000731 (Deviation Measurement Information Content Entity) From the LLM's replya person who uses itot:Approved at:Approved/Label 🏷 2The records of ot:Approved are about this. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…Spli"
+  },
+  {
+   "thing": "th:at:Rack 0/Label 🏷",
+   "known": true,
+   "splitFrom": null,
+   "section": "26e2682d",
+   "own": "th:at:Rack 0/Label 🏷 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) th:at:Rack 0/Label 🏷 is merged into t1 of Reply ca640a19 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "t1 cco:ont00000199 (Camera) From the LLM's replythe act of inspecting itot:Café 2 at:Café 2/IP AddressThe records of ot:Café 2 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "t2 cco:ont00000476 (Objective) From the LLM's replya software productat:Café 2/Serial NumberEvidence 1 for ot:Café 2. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "t3 cco:ont00000013 (Gain of Generically Dependent Continuant) From the LLM's replythe purchase of itat:Café 2/IP AddressEvidence 2 for ot:Café 2. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "th:at:Rack 0/Label 🏷",
+   "known": true,
+   "splitFrom": null,
+   "section": "b73c20c6",
+   "own": "th:at:Rack 0/Label 🏷 Known from the previous SDD cco:ont00000437 (Enhancing Artifact Function) th:at:Rack 0/Label 🏷 is merged into t1 of Reply ca640a19 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "t1 cco:ont00000199 (Camera) From the LLM's replythe act of inspecting itot:Café 2 at:Café 2/IP AddressThe records of ot:Café 2 are about this. th:at:Rack 0/Label 🏷 and ot:Rack 0 will be saved as ot:Café 2. Clear decision ot:Rack 0 and t1 are to be merged; the key they will be saved as is not yet de"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "t2 cco:ont00000476 (Objective) From the LLM's replya software productat:Café 2/Serial NumberEvidence 1 for ot:Café 2. W-CHK-THING-ICE · t2 · class · cco:ont00000476 · R-S38 — class cco:ont00000476 (Objective) is information content; assess the thing's evidence and rationale before accepting it. Info"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "ca640a19",
+   "own": "t3 cco:ont00000013 (Gain of Generically Dependent Continuant) From the LLM's replythe purchase of itat:Café 2/IP AddressEvidence 2 for ot:Café 2. Reject thingMerge with…Split…"
+  }
+ ]
+}

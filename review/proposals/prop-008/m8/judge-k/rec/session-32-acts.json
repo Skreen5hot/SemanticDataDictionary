@@ -1,0 +1,961 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Rack 0",
+   "keys": [
+    "ot:Rack 0",
+    "at:Rack 0/IP Address",
+    "at:Rack 0/Label 🏷 2",
+    "at:Rack 0/Owner",
+    "ct:ot:Rack 0"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:10:49Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Label 🏷",
+   "keys": [
+    "at:Rack 0/Label 🏷"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:10:49Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Start",
+   "keys": [
+    "at:Rack 0/Start"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:10:49Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Notes",
+   "keys": [
+    "at:Rack 0/Notes"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:10:50Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Approved",
+   "decision": "accept",
+   "report": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:10:59Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Approved/Start 3",
+   "decision": "accept",
+   "report": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Approved/Capacity GB",
+   "decision": "accept",
+   "report": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Approved/Start 2",
+   "decision": "accept",
+   "report": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:03Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Café 2",
+   "decision": "accept",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:03Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Serial Number",
+   "decision": "accept",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Owner",
+   "decision": "accept",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:06Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Capacity GB",
+   "decision": "accept",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:07Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Active",
+   "decision": "accept",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Größe",
+   "decision": "accept",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:09Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Rack 0/Label 🏷"
+    },
+    {
+     "key": "ot:Rack 0"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:15Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Rack 0"
+    },
+    {
+     "report": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4",
+     "id": "t1"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Serial Number",
+   "decision": "reject",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Café 2",
+   "decision": "reject",
+   "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:24Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+     "id": "t1"
+    },
+    {
+     "report": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595",
+     "id": "t2"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:27Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 2/Cost~0Center",
+   "decision": "reject",
+   "report": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:34Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14",
+    "id": "t1"
+   },
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:36Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4",
+    "id": "t2"
+   },
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:38Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "64b6f7ec8e473cc6568272fecfbbe9f7c55b3759bb5e3f1174ea78fde6fdb31c",
+     "id": "t1"
+    },
+    {
+     "report": "64b6f7ec8e473cc6568272fecfbbe9f7c55b3759bb5e3f1174ea78fde6fdb31c",
+     "id": "t2"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T05:11:40Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:10:49.164Z",
+   "t1": "2026-12-15T05:10:49.488Z",
+   "extra": {
+    "key": "ot:Rack 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:10:49.575Z",
+   "t1": "2026-12-15T05:10:49.693Z",
+   "extra": {
+    "key": "at:Rack 0/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:10:49.786Z",
+   "t1": "2026-12-15T05:10:49.899Z",
+   "extra": {
+    "key": "at:Rack 0/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:10:49.972Z",
+   "t1": "2026-12-15T05:10:50.064Z",
+   "extra": {
+    "key": "at:Rack 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:10:59.280Z",
+   "t1": "2026-12-15T05:10:59.733Z",
+   "extra": {
+    "key": "ot:Approved",
+    "rp": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Approved",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:00.365Z",
+   "t1": "2026-12-15T05:11:01.399Z",
+   "extra": {
+    "key": "at:Approved/Start 3",
+    "rp": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Start 3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:02.052Z",
+   "t1": "2026-12-15T05:11:02.468Z",
+   "extra": {
+    "key": "at:Approved/Capacity GB",
+    "rp": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Capacity GB",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:02.996Z",
+   "t1": "2026-12-15T05:11:03.362Z",
+   "extra": {
+    "key": "at:Approved/Start 2",
+    "rp": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Start 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:03.841Z",
+   "t1": "2026-12-15T05:11:04.279Z",
+   "extra": {
+    "key": "ot:Café 2",
+    "rp": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Café 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:04.800Z",
+   "t1": "2026-12-15T05:11:05.148Z",
+   "extra": {
+    "key": "at:Café 2/Serial Number",
+    "rp": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 2/Serial Number",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:05.660Z",
+   "t1": "2026-12-15T05:11:06.586Z",
+   "extra": {
+    "key": "at:Café 2/Owner",
+    "rp": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 2/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:07.575Z",
+   "t1": "2026-12-15T05:11:08.084Z",
+   "extra": {
+    "key": "at:Café 2/Capacity GB",
+    "rp": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 2/Capacity GB",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:08.595Z",
+   "t1": "2026-12-15T05:11:08.966Z",
+   "extra": {
+    "key": "at:Café 2/Active",
+    "rp": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 2/Active",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:09.861Z",
+   "t1": "2026-12-15T05:11:10.214Z",
+   "extra": {
+    "key": "at:Café 2/Größe",
+    "rp": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 2/Größe",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 1",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:13.375Z",
+   "t1": "2026-12-15T05:11:15.634Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "a0ac9974821e6efb2b123f5846fc2e4b03fd591fef7f9c4d12cde5f0ab8ba53f|t1",
+     "a0ac9974821e6efb2b123f5846fc2e4b03fd591fef7f9c4d12cde5f0ab8ba53f|t2",
+     "known:ot:Rack 0",
+     "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1",
+     "known:th:at:Rack 0/Label 🏷",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t2",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t3",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t1",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Rack 0/Label 🏷",
+     "name": "Merge with…",
+     "nth": 2
+    },
+    {
+     "t": "mergePick",
+     "j": 3,
+     "label": "ot:Rack 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 2",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:19.218Z",
+   "t1": "2026-12-15T05:11:20.121Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "a0ac9974821e6efb2b123f5846fc2e4b03fd591fef7f9c4d12cde5f0ab8ba53f|t1",
+     "a0ac9974821e6efb2b123f5846fc2e4b03fd591fef7f9c4d12cde5f0ab8ba53f|t2",
+     "known:ot:Rack 0",
+     "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1",
+     "known:th:at:Rack 0/Label 🏷",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t2",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t3",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t1",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Rack 0",
+     "name": "Merge with…",
+     "nth": 1
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 3",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:21.424Z",
+   "t1": "2026-12-15T05:11:21.880Z",
+   "extra": {
+    "ref": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t2",
+    "items": [],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 4",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:24.849Z",
+   "t1": "2026-12-15T05:11:25.194Z",
+   "extra": {
+    "ref": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+    "items": [
+     "at:Café 2/Serial Number",
+     "ot:Café 2"
+    ],
+    "carried": [],
+    "scopeC": [
+     "ct:ot:Rack 0"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 5",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:26.660Z",
+   "t1": "2026-12-15T05:11:28.065Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "a0ac9974821e6efb2b123f5846fc2e4b03fd591fef7f9c4d12cde5f0ab8ba53f|t1",
+     "a0ac9974821e6efb2b123f5846fc2e4b03fd591fef7f9c4d12cde5f0ab8ba53f|t2",
+     "known:ot:Rack 0",
+     "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1",
+     "known:th:at:Rack 0/Label 🏷",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t2",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t3",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t1",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 7",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:34.187Z",
+   "t1": "2026-12-15T05:11:34.563Z",
+   "extra": {
+    "ref": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+    "items": [
+     "at:Café 2/Cost~0Center"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 8",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:36.050Z",
+   "t1": "2026-12-15T05:11:36.397Z",
+   "extra": {
+    "conf": [
+     "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1"
+    ],
+    "ref": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 9",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:37.984Z",
+   "t1": "2026-12-15T05:11:38.750Z",
+   "extra": {
+    "conf": [
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2"
+    ],
+    "ref": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 10",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T05:11:40.184Z",
+   "t1": "2026-12-15T05:11:41.192Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "26e2682d2914fed2020c7f7183069c80920483dbf3f6616407c8861ae3594a14|t1",
+     "known:th:at:Rack 0/Label 🏷",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t1",
+     "b73c20c626bb838a680a40119bb462d5255e1c7fe1892254cff1b8c1bcc11595|t3",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t1",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t2",
+     "ca640a198901a820a474d17006ae74fc2607a222b03b5d1c2b1e74cf003f7cf4|t3",
+     "64b6f7ec8e473cc6568272fecfbbe9f7c55b3759bb5e3f1174ea78fde6fdb31c|t1",
+     "64b6f7ec8e473cc6568272fecfbbe9f7c55b3759bb5e3f1174ea78fde6fdb31c|t2",
+     "known:ot:Rack 0"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "64b6f7ec8e473cc6568272fecfbbe9f7c55b3759bb5e3f1174ea78fde6fdb31c|t1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  }
+ ]
+}
