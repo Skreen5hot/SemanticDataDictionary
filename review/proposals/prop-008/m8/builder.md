@@ -367,3 +367,69 @@ whatever the reason. So it already covers this case. The page is unchanged.
 | Site | 115/115 |
 | Project mode | 45/45 |
 | Browser scenes, three runs | 84/84, 84/84, 84/84 |
+
+## 15. A split whose thing a later merge takes away (Q-M8-11, the spec delegate's Task L note): checked, no change (branch `p8-m8build5`)
+
+*Added 2026-12-15 by the SDD builder: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for
+Aaron Damiano.* Worktree `C:/Users/aaron/sdd-wt/m8build5`, branch `p8-m8build5`, at `8eaf377` (prop-008 `135afc1` and
+the spec delegate's Task L answers). The builder read `m8/spec.md`, *Addendum: the judge's Task L questions*, and
+Q-M8-11 in `m7/spec-open-questions.md`. It did not read any `judge*` file.
+
+**The case.** It uses the J-M8-1 inputs (`m8/j-m8-1/`): 6 lines per batch, `paste-1.txt`, name `Bob`.
+- `t1` is `ot:Ticket 0`'s referent and the `about` of `at:Ticket 0/Code`, among others.
+- `t2` is the `about` of `at:Ticket 0/Ports~1Protocols 2` and `at:Ticket 0/Status`. Both are accepted.
+- **Split…** on `t2` moves Status. Then **Merge with…** joins `t2` and `t1`, in either order (on `t2` choosing `t1`,
+  or on `t1` choosing `t2`).
+- In every case below the page labels the split block `Split from t1` (Q-M8-11; kept).
+
+**How it was checked.** A scratch driver, not committed:
+1. It drives the session bundled in `dist/index.html`.
+2. It captures the act the save passes to C-S6.
+3. It runs the real CLI (`node src/cli/sdd.mjs accept …`) on the same skeleton, inventory, decisions, reports and
+   pastes.
+4. It compares the two SDDs' things, `about` values and `open` keys.
+
+**1. What the save passes for the split's `thing`.**
+- It passes `t2`'s own reference, `{"report": <sha256>, "id": "t2"}`, with the attributes `["at:Ticket 0/Status"]`.
+- The merge goes in `merges` as made: `[t2, t1]` or `[t1, t2]`.
+- `saveAct` passes the thing split whenever an accepted item names it. Only when none does would it pass the chain's
+  survivor or another member.
+
+**2. What the CLI does with it.** C-S6 resolves a split's `thing` as it resolves a merge's pair: through the merges
+before it, to their survivor (`resolve` follows `mergedInto` in `core/things.mjs`). So it reads R-S39 as Q-M8-11's
+option A, and does not refuse the split. Both merge orders give the same result:
+
+| `ot:Ticket 0` | A `t1` attribute (Code) accepted | CLI `accept` | Page's save |
+|---|---|---|---|
+| accepted | no | exit 0 | saves the same things, `about` values and `open` keys |
+| accepted | yes | exit 0 | the same |
+| undecided | yes | exit 0 | the same |
+| undecided | no | exit 1, `E-ACC-THING-ACT`, key null | refused with the same row, placed on the merge |
+| rejected | yes | exit 1, `E-ACC-THING-ACT`, key `ot:Ticket 0`, R-S39's rejected-referent message | refused with the same row, placed on the thing |
+
+- **Accepted:** the CLI writes the split's new thing `th:at:Ticket 0/Status`.
+  - Its `splitFrom` is `ot:Ticket 0`.
+  - Its class and label are the survivor's: `cco:ont00000141`, `the act of inspecting it`. They are not `t2`'s
+    (`an organizational unit`).
+  - `Status` is about it. `Ports~1Protocols 2` is about `ot:Ticket 0`.
+- **Undecided, with Code accepted:** `t1` is written as a new thing, `th:at:Ticket 0/Code`, and survives by candidate
+  key. The split thing has `splitFrom` `th:at:Ticket 0/Code`.
+
+So the CLI's split takes the class and label of the thing that survives the merges. That is what `Split from t1`
+names, and the class and label the page expects (`model.expected`).
+
+**3. Refusal and `notRecorded`.**
+- **Undecided, with no `t1` item accepted.** No accepted item names `t1`, so it is no thing of the act. The merge is
+  refused `E-ACC-THING-ACT` with key null. This is the existing explained refusal on a merge (W-PRO8-Δ14). The same
+  refusal comes without the split, so the split does not cause it.
+- **Rejected type.** This is R-S39's F3 refusal, whose message tells the person to clear the act or decide the type
+  again.
+- **The not-recorded text.** No case reaches it: `unrecorded` is null throughout. Every save that writes saves as
+  made.
+
+**Result.** No defect under CV-O3. Nothing in `site/` or `src/` changed.
+- `dist/index.html` is unchanged: 2,487,461 bytes, sha256
+  `8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1`.
+- No suite was rerun, because no code changed.
+- For Q-M8-11, today's CLI and page already behave as option A. The R-S39 sentence and a CLI witness that the delegate
+  recommends would pin behaviour that is already built.
