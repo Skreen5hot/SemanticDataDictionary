@@ -566,3 +566,95 @@ which the save does not write.
 | Site | 118/118 |
 | Project mode | 45/45 |
 | Browser scenes, three runs | 86/86, 86/86, 86/86 |
+
+## 17. The J-M8-2 variant made by merges (N-Q2), and N-Q3 checked (branch `p8-m8build6`)
+
+*Added 2026-12-15 by the SDD builder: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for
+Aaron Damiano.*
+
+**Base and reading.**
+- Branch `p8-m8build6`, with `prop-008` at `98051cd` merged in: §16 as `62deda9`, and the spec delegate's N-Q1 to
+  N-Q3.
+- The builder read the new CV-O2 text (**Merge with…**, the dated note on N-Q2, and N-Q3's clarification of
+  *determined*), the CV-O3 note on Q-M8-13, and N-Q1 to N-Q3 in `m8/spec.md`.
+- It read no `judge*` file. `m8/j-m8-4/` is not on the branch.
+
+### N-Q2: the fix
+
+**Case** (§16's related case). The inputs are W-PRO8-Δ16's.
+1. In reply A's section, **Merge with…** on the known `th:at:Organization/Cost Center` (T), choosing the known
+   `ot:Organization` (K). K survives by R-S39 rule (1).
+2. **Accept** Cost Center.
+3. Paste reply B. In B's section, **Merge with…** on B's `t1`, choosing K.
+
+**Before the fix**, A showed:
+- its own `t1`;
+- a second block marked `t1`, with A's report, holding Cost Center, the first merge's note and a pointer to B's merge;
+- no block for K.
+
+**The fix** (`review()`).
+- In a section R, a thing is shown by the thing its merges lead to, but only as far as the merge that puts it into
+  another reply's thing (`localRoot`).
+- So:
+  - a merge made in R keeps R by that thing, as a Confirm assessed already did (§16);
+  - the merge's note is on that thing's block;
+  - R's items about it, and about the things merged into it, are held there.
+- Where no merge crosses into another reply's thing, this is the old rule unchanged.
+- The note keeps the chain's text (K-Q2): it names the key of the thing that survives the chain, or reads the neutral
+  text.
+
+**What A shows now** (CV-O2, N-Q2):
+- its own `t1`, with no item;
+- exactly one block for K, by its key (`data-known`, A's report). It holds:
+  - the first merge's note, in the chain's neutral text (B's `t1` and K are two referents), with its **Clear
+    decision**;
+  - Cost Center.
+- T has no block in A, and nothing in A is marked as B's `t1`.
+- **Clear decision** there undoes the first merge.
+
+**Kept as they are (open):**
+- **Q-M8-12 (i):** K's block also gives the merged-into text for B's merge, `ot:Organization is merged into t1 of
+  Reply {hB} and will be saved with it.`, with **Go to the merge**, and offers no act but the note's **Clear
+  decision**.
+- **Q-M8-2 (extended):** B's `t1` holds B's merge note and the pointer for the first merge (`th:at:Organization/Cost
+  Center of Reply {hA} is merged into t1; …`), as before.
+
+**The control** (no merge in B) is unchanged. A shows K's block with Cost Center, the note `… will be saved as
+ot:Organization.`, and its acts.
+
+### N-Q3: checked, and one exactness fix
+
+**The reading.** N-Q3 says "the save carries it" is R-S40's carried, judged before R-S39's merges, and that a
+determined survivor, or chain, which a save would not write to `things` gets the neutral note.
+- The page already judges *resolves* that way: `actThings` starts from `carryPrevious`, before the merges.
+- §16 added the neutral note for an unwritten survivor.
+
+**What the check found.** §16 counted a survivor as written when any mapping named it. R-S39 step 7 writes a
+referent (a thing keyed by its type's key) "only while its type's mapping is in `mappings`", whatever names it.
+- The page now uses step 7 exactly:
+  - a referent survivor is written while its type is accepted in this session, or carried with no decision;
+  - any other survivor is written while an attribute the save writes names it.
+- The difference can arise only where the type's mapping is neither carried nor decided, and an attribute names its
+  referent. The save is then refused (E-ACC-ABOUT), so the note used to name a key that no save writes.
+- No scene reaches that case: it needs a schema whose type changed, with a reply for it. The builder verified it
+  against `core/things.mjs` step 7, not by a test.
+
+Nothing else changed. Q-M8-13 (N-Q1) is untouched: the save still writes such a carried item open, as C-S6 does.
+
+### Tests
+
+- **Site test** *N-Q2*: A's and B's blocks, **Clear decision** on A's note, and the control.
+- **Browser scenes** *N-Q2* and *N-Q2 control*: through the controls.
+- **Before the fix**, on `fbd2929e`: site 118/119 and browser 87/88. The failure was N-Q2 in both; the control passed.
+- **After the fix**, all pass.
+
+**Page and suites.** `dist/index.html`: 2,492,214 bytes, sha256
+`3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac`.
+
+| Suite | This branch |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 119/119 |
+| Project mode | 45/45 |
+| Browser scenes, three runs | 88/88, 88/88, 88/88 |

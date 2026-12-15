@@ -973,35 +973,42 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     // and is written open (SDD R-S39 *Merge*), so a merge whose only namer is such an item leaves the survivor named by
     // nothing. The chain of such a survivor then reads the neutral text, as an undetermined chain does. Until this
     // revision the note named the survivor's key whenever both things resolved, although the save wrote no thing with it.
+    // *(Clarified 2026-12-15, N-Q3: any determined survivor, or chain, that a save would not write to `things` reads the
+    // neutral text.)* Step 7 exactly: a referent (a type's key) is written only while its type's mapping is written
+    // (accepted in this session, or carried with no decision), whatever names it; any other thing while a mapping names it.
     const names = savedNames(model);
-    const unwritten = new Set(merges.filter((m) => m.determined && !names.has(find(m.survivor))).map((m) => find(m.survivor)));
+    const typeHeld = (k) => { const d = effectiveDecision(k); return d ? d.decision === 'accept' : carried().has(k); };
+    const writes = (r) => {
+      const k = act.keyOf(r);
+      const e = k === undefined ? undefined : act.entries.get(k);
+      return e && e.referent ? typeHeld(e.key) : names.has(r);
+    };
+    const unwritten = new Set(merges.filter((m) => m.determined && !writes(find(m.survivor))).map((m) => find(m.survivor)));
     for (const m of merges) if (m.determined && unwritten.has(find(m.survivor))) { m.determined = false; m.survivorKey = null; }
     for (const r of unwritten) pending.add(r);
     return model;
   }
 
   /**
-   * The things a save made now names by a mapping it writes, after the session's merges and splits, as effective
-   * tokens: the referent of each type it writes (accepted in this session, or carried with no decision), the thing each
-   * attribute accepted in this session is about (re-pointed by the merges and splits), and the thing each carried
-   * attribute with no decision is about, unless a merge or split reopens it (SDD R-S39: a carried mapping is not
-   * re-pointed).
+   * The things a save made now names by an attribute mapping it writes, after the session's merges and splits, as
+   * effective tokens: the thing each attribute accepted in this session is about (re-pointed by the merges and splits),
+   * and the thing each carried attribute with no decision is about, unless a merge or split reopens it (SDD R-S39: a
+   * carried mapping is not re-pointed). A referent is written by its type's mapping alone (thingModel).
    */
   function savedNames(model) {
     const out = new Set();
     const carry = carried();
     for (const slot of slots()) {
-      if (slot.kind !== 'type' && slot.kind !== 'attribute') continue;
+      if (slot.kind !== 'attribute') continue;
       const d = effectiveDecision(slot.key);
       if (d && d.decision === 'accept') {
         const mapping = mappingIn(d.reportId, slot.key);
         const base = mapping ? baseTokenOf({ key: slot.key, kind: slot.kind, reportId: d.reportId, mapping }) : undefined;
         if (typeof base !== 'string' || base === 'record') continue;
-        out.add(slot.kind === 'type' ? model.find(base) : model.effOfAttr(slot.key, base));
+        out.add(model.effOfAttr(slot.key, base));
       } else if (!d && carry.has(slot.key)) {
         const rec = carry.get(slot.key);
-        if (slot.kind === 'type') out.add(model.find(knownToken(slot.key)));
-        else if (namesThing(rec.about) && !model.reopensCarried(slot.key, rec)) out.add(model.find(knownToken(rec.about)));
+        if (namesThing(rec.about) && !model.reopensCarried(slot.key, rec)) out.add(model.find(knownToken(rec.about)));
       }
     }
     return out;
@@ -1085,19 +1092,24 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (!byReport.has(R)) { byReport.set(R, []); kept.set(R, new Set()); }
       kept.get(R).add(tok);
     };
-    for (const m of model.merges) if (valid(m.section)) anchor(m.section, model.find(m.survivor));
+    // CV-O2 (clarified 2026-12-15 on the judge's M-Q1, J-M8-2, and on the builder's variant, N-Q2): a section shows no
+    // block marked as another reply's thing. In section R a thing is shown by the thing its merges lead to, as far as the
+    // merge that puts it into another reply's thing (`localRoot`): a known thing that a merge made in a later section
+    // took into that reply's thing is shown by its key, one block holding R's items about it and about the things merged
+    // into it, and it is the authoritative block of the merges made in R that it survives (their notes, the chain's text,
+    // and their Clear decision). A merge or a Confirm assessed made in R keeps R by that thing, never by the other reply's
+    // survivor. Until this revision R was given the survivor's block, marked with the other reply's id and R's report:
+    // for a confirmation (J-M8-2, fixed the same day) and for a merge (N-Q2).
+    const takenBy = (tok) => model.merges.find((m) => m.away === tok) ?? null;
+    const otherReply = (tok, R) => { const t = parseToken(tok); return Boolean(t && !t.known && sameReply(t.reportId) !== R); };
+    const localRoot = (R, tok) => {
+      let t = tok;
+      for (let m = takenBy(t); m && !otherReply(m.survivor, R); m = takenBy(t)) t = m.survivor;
+      return t;
+    };
+    for (const m of model.merges) if (valid(m.section)) anchor(m.section, localRoot(m.section, m.survivor));
     for (const sp of model.splits) if (valid(sp.section)) anchor(sp.section, sp.token);
-    // CV-O2 (clarified 2026-12-15 on the judge's M-Q1; J-M8-2): a section shows no block marked as another reply's thing.
-    // A Confirm assessed made in a section on a thing that a merge made since has put into another reply's thing keeps
-    // that section by the confirmed thing itself (a known thing by its key, which the section shows as any reply that
-    // names it does: one block, holding the section's items about it), never by that other reply's survivor. Until this
-    // revision the section was given the survivor's block, marked with the other reply's id but this section's report.
-    const otherReply = (root, R) => { const t = parseToken(root); return Boolean(t && !t.known && sameReply(t.reportId) !== R); };
-    for (const [tok, c] of confirmationsHeld()) {
-      if (!model.info(tok) || !valid(c.section)) continue;
-      const root = model.find(tok);
-      anchor(c.section, root !== tok && otherReply(root, c.section) ? tok : root);
-    }
+    for (const [tok, c] of confirmationsHeld()) if (model.info(tok) && valid(c.section)) anchor(c.section, localRoot(c.section, tok));
     // v1.0 (J-M4-2; RV-O2, V-O1): an act a work file of an earlier page recorded with no section keeps the rule of that
     // page: while it is held on a thing of a validated reply that no item is now shown under, that reply's things are
     // still shown; a known thing holding such an act is shown under the latest reply that names it.
@@ -1143,7 +1155,6 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (R === null) for (const X of [...byReport.keys()].sort((x, y) => y - x)) if (rawOrder(X).includes(root)) { R = X; break; }
       auth.set(m, R);
     }
-    const takenBy = (tok) => model.merges.find((m) => m.away === tok) ?? null;
     const h8 = (R) => s.reports[R].sha256.slice(0, 8);
     const groups = [];
     for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
@@ -1151,8 +1162,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       const knownNamed = knownNamedBy(R);
       // The survivors this section shows a block for: its own things' and those of the known things it names, but for a
       // known thing merged away by a merge made in another section.
-      const survivorsHere = new Set([...a.things.map((t) => model.find(replyToken(R, t.id))), ...(forced.get(R) || []),
-        ...knownNamedBy(R).filter((k) => { const m = takenBy(knownToken(k)); return !m || auth.get(m) === null || auth.get(m) === R; }).map((k) => model.find(knownToken(k)))]);
+      const survivorsHere = new Set([...a.things.map((t) => localRoot(R, replyToken(R, t.id))), ...(forced.get(R) || []),
+        ...knownNamedBy(R).filter((k) => { const m = takenBy(knownToken(k)); return !m || auth.get(m) === null || auth.get(m) === R; }).map((k) => localRoot(R, knownToken(k)))]);
       /**
        * The block a known thing this reply names is shown in: its survivor's; but its own, when a merge made in another
        * section took it away and this section shows no block for the survivor (CV-O2, 2026-12-14, Q-M7-1: the removal
@@ -1160,9 +1171,10 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
        */
       const placeKnown = (tok) => {
         const m = takenBy(tok);
-        return m && auth.get(m) !== null && auth.get(m) !== R && !survivorsHere.has(model.find(tok)) ? tok : model.find(tok);
+        const L = localRoot(R, tok);
+        return m && auth.get(m) !== null && auth.get(m) !== R && !survivorsHere.has(L) ? tok : L;
       };
-      const place = (tok) => (parseToken(tok)?.known ? placeKnown(tok) : model.find(tok));
+      const place = (tok) => (parseToken(tok)?.known ? placeKnown(tok) : localRoot(R, tok));
       const replyIds = [...new Set(a.things.map((t) => t.id))];
       const named = new Set();
       for (const m of a.mappings) {
@@ -1176,7 +1188,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         const sp = model.splitOf(tok);
         const i = model.info(sp ? sp.rep : tok);
         const awayBy = !sp && model.find(tok) !== tok ? takenBy(tok) : null;
-        const notes = model.merges.filter((m) => model.find(m.survivor) === tok);
+        // The merges whose survivor this section shows by this block (N-Q2: as far as a merge into another reply's thing).
+        const notes = model.merges.filter((m) => localRoot(R, m.survivor) === tok);
         const here = (m) => auth.get(m) === null || auth.get(m) === R;
         // CV-O2 (2026-12-14, Q-M7-1, widened): a split made in another section is shown here only with the moved
         // attributes shown with this reply, in a block that says where the split is and offers no act.
@@ -1190,7 +1203,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           unsaved: Boolean(!sp && i && !i.known && i.reportId === R && !named.has(i.id)),
           // CV-O2 (2026-12-14, Q-M7-3, option B): the note names the key the save writes only while it is determined.
           mergeNotes: notes.filter(here).map((m) => ({
-            a: model.info(m.a).name, b: model.info(m.b).name, determined: m.determined, survivor: m.determined ? model.savedKey(tok) : null,
+            a: model.info(m.a).name, b: model.info(m.b).name, determined: m.determined, survivor: m.determined ? model.savedKey(model.find(m.survivor)) : null,
             tokens: [m.a, m.b], rows: mergeRows.get(`${m.a} ${m.b}`) || [],
           })),
           splitElsewhere: elsewhere !== null ? { thing: model.info(sp.rep).name, h: h8(elsewhere), token: sp.token } : null,
@@ -1220,7 +1233,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         for (const t of kept.get(R)) if (!model.splitOf(t)) order.push(t);
         for (const t of kept.get(R)) if (model.splitOf(t)) blockFor(t);
       } else {
-        for (const id of replyIds) order.push(model.find(replyToken(R, id)));
+        for (const id of replyIds) order.push(localRoot(R, replyToken(R, id)));
         for (const k of knownNamed) order.push(placeKnown(knownToken(k)));
         for (const t of forced.get(R) || []) if (!model.splitOf(t) && !order.includes(t)) order.push(t);
         // CV-O2 (2026-12-14, Q-M7-1, widened): a split's authoritative block stays in the section where it was made, even
@@ -1264,7 +1277,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           } else {
             clearedRelation(it);
           }
-          blockFor(place(base) === base && model.find(base) !== base ? base : eff).items.push(it);
+          // N-Q2: an item about a thing this section shows short of a merge into another reply's thing is held there.
+          const local = place(base);
+          blockFor(local === base && model.find(base) !== base ? base : local !== model.find(base) && !model.splitOf(eff) ? local : eff).items.push(it);
         } else {
           others.push(it);
         }
