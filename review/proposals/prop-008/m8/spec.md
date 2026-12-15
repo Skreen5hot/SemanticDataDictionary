@@ -526,3 +526,62 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
 
 SDD-operator's Status line and §15 carry a short note. `spec/sdd-service.md` is unchanged.
+
+## Addendum: the judge's Task M question (2026-12-15)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar. Worktree `C:/Users/aaron/sdd-wt/m8spec5`, branch `p8-m8spec5`, from `prop-008` at
+`5d8a3db`. Not pushed or merged.
+
+**Read.**
+- `review/proposals/prop-008/m8/judge.md` M5 (M-Q1), and `m8/j-m8-2/README.md`.
+- CV-O2 of `spec/sdd-operator.md`: *Things first*, *Each validated reply in its own section*, *Where an act on a thing
+  is made* and **Merge with…**.
+- The registrar's review of `c9204a6`, §1.
+
+I read nothing else of the judge's record, no builder record, nothing under `src/`, `site/`, `aids/`, `tools/lib/`,
+`tools/oracle/` or `harness/`, and created no fixture.
+
+### M-Q1. An earlier section's view of a known thing merged in a later section
+
+**Answer: decided in part (a clarification in CV-O2), open in part (Q-M8-12).**
+
+**Decided.**
+- (1) The earlier section shows the known thing's block by its key, `Known from the previous SDD`, holding that
+  section's items about it. This is how **Things first** shows any known thing a reply names. The removal clause
+  governs only a section that shows a block for the survivor, and the earlier reply's `t1` is another thing.
+- (2) That is the only block there for the known thing. Nothing in that section is marked with the survivor's id or
+  as the survivor ("told apart by its section and its report"; "never marked as another reply's thing", J-M6-6 C).
+- (3) The section stays while its items or an act made in it, the confirmation included, keep it.
+
+**Open (Q-M8-12).**
+- (i) What the block says of the merge, and whether it offers acts. I recommend A: the later reply's rendering, the
+  merged-into text with `Go to the merge` and no acts of its own.
+- (ii) Where a confirmation made in that earlier section is shown once the merge stands. Two rules meet: **Where an act
+  on a thing is made** (iii), and J-M6-6's "alone holds … any confirmation of either thing". I recommend A1: the
+  confirmation stays where it was made, and the merge's block gets the confirmation pointer. The page does A2: it
+  moves the confirmation to B's `t1`.
+
+### What the page and the judge's harness must change
+
+**The page:**
+- In the earlier section, show exactly one block for the known thing, by its key, holding that section's items about
+  it, and remove the second block marked as `t1`. This is the builder's J-M8-2 fix. With the confirmation present, the
+  page now shows no known block at all, so the block must also be restored there.
+- What the block says, and where the confirmation goes, wait for Q-M8-12.
+
+**The harness:**
+- It may now judge decided points (1) and (2) in earlier sections too, in both J-M8-2 cases.
+- It should admit either outcome for (i) and (ii).
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`. Neither changed any file.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 285 cross-document citations, …` |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, all 555 governed files are listed, …` |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+SDD-operator's Status line and §15 carry a short note. `spec/sdd-service.md` is unchanged.
