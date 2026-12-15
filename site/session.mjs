@@ -966,7 +966,45 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         return merged.has(t) && find(t) !== t;
       },
     };
+    // CV-O2 (Q-M7-3, option B; the judge's J-M8-3, 2026-12-15): a determined note names "exactly the key that a save made
+    // now writes for the thing that survives", and an undetermined one "names no key that a save would write". A save
+    // writes the survivor only while a mapping it holds names it after the merges and splits (SDD R-S39 *Construction*,
+    // step 7: a thing no mapping names is not written). A carried attribute about the thing merged away is not re-pointed
+    // and is written open (SDD R-S39 *Merge*), so a merge whose only namer is such an item leaves the survivor named by
+    // nothing. The chain of such a survivor then reads the neutral text, as an undetermined chain does. Until this
+    // revision the note named the survivor's key whenever both things resolved, although the save wrote no thing with it.
+    const names = savedNames(model);
+    const unwritten = new Set(merges.filter((m) => m.determined && !names.has(find(m.survivor))).map((m) => find(m.survivor)));
+    for (const m of merges) if (m.determined && unwritten.has(find(m.survivor))) { m.determined = false; m.survivorKey = null; }
+    for (const r of unwritten) pending.add(r);
     return model;
+  }
+
+  /**
+   * The things a save made now names by a mapping it writes, after the session's merges and splits, as effective
+   * tokens: the referent of each type it writes (accepted in this session, or carried with no decision), the thing each
+   * attribute accepted in this session is about (re-pointed by the merges and splits), and the thing each carried
+   * attribute with no decision is about, unless a merge or split reopens it (SDD R-S39: a carried mapping is not
+   * re-pointed).
+   */
+  function savedNames(model) {
+    const out = new Set();
+    const carry = carried();
+    for (const slot of slots()) {
+      if (slot.kind !== 'type' && slot.kind !== 'attribute') continue;
+      const d = effectiveDecision(slot.key);
+      if (d && d.decision === 'accept') {
+        const mapping = mappingIn(d.reportId, slot.key);
+        const base = mapping ? baseTokenOf({ key: slot.key, kind: slot.kind, reportId: d.reportId, mapping }) : undefined;
+        if (typeof base !== 'string' || base === 'record') continue;
+        out.add(slot.kind === 'type' ? model.find(base) : model.effOfAttr(slot.key, base));
+      } else if (!d && carry.has(slot.key)) {
+        const rec = carry.get(slot.key);
+        if (slot.kind === 'type') out.add(model.find(knownToken(slot.key)));
+        else if (namesThing(rec.about) && !model.reopensCarried(slot.key, rec)) out.add(model.find(knownToken(rec.about)));
+      }
+    }
+    return out;
   }
 
   /** Base thing token an item's shown mapping names: a type's referent, an attribute's `about` (or 'record' / null). */
@@ -1049,7 +1087,17 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     };
     for (const m of model.merges) if (valid(m.section)) anchor(m.section, model.find(m.survivor));
     for (const sp of model.splits) if (valid(sp.section)) anchor(sp.section, sp.token);
-    for (const [tok, c] of confirmationsHeld()) if (model.info(tok) && valid(c.section)) anchor(c.section, model.find(tok));
+    // CV-O2 (clarified 2026-12-15 on the judge's M-Q1; J-M8-2): a section shows no block marked as another reply's thing.
+    // A Confirm assessed made in a section on a thing that a merge made since has put into another reply's thing keeps
+    // that section by the confirmed thing itself (a known thing by its key, which the section shows as any reply that
+    // names it does: one block, holding the section's items about it), never by that other reply's survivor. Until this
+    // revision the section was given the survivor's block, marked with the other reply's id but this section's report.
+    const otherReply = (root, R) => { const t = parseToken(root); return Boolean(t && !t.known && sameReply(t.reportId) !== R); };
+    for (const [tok, c] of confirmationsHeld()) {
+      if (!model.info(tok) || !valid(c.section)) continue;
+      const root = model.find(tok);
+      anchor(c.section, root !== tok && otherReply(root, c.section) ? tok : root);
+    }
     // v1.0 (J-M4-2; RV-O2, V-O1): an act a work file of an earlier page recorded with no section keeps the rule of that
     // page: while it is held on a thing of a validated reply that no item is now shown under, that reply's things are
     // still shown; a known thing holding such an act is shown under the latest reply that names it.

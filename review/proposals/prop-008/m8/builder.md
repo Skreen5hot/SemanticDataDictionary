@@ -433,3 +433,136 @@ names, and the class and label the page expects (`model.expected`).
 - No suite was rerun, because no code changed.
 - For Q-M8-11, today's CLI and page already behave as option A. The R-S39 sentence and a CLI witness that the delegate
   recommends would pin behaviour that is already built.
+
+## 16. The judge's bug reports J-M8-2 and J-M8-3 (branch `p8-m8build6`)
+
+*Added 2026-12-15 by the SDD builder: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for
+Aaron Damiano.* Worktree `C:/Users/aaron/sdd-wt/m8build6`, branch `p8-m8build6`, from `prop-008` at `5d8a3db`, then
+`bb83394` merged in (the spec delegate's M-Q1 answer). The builder read:
+- `m8/j-m8-2/` and `m8/j-m8-3/` (the READMEs, inputs and outputs; not `repro.mjs`, which is the judge's driver);
+- `m8/spec.md`, *Addendum: the judge's Task M question*;
+- CV-O2 and CV-O3 of `spec/sdd-operator.md`;
+- R-S39 of `spec/sdd-service.md`.
+
+It read no `judge*` file and nothing under `judge-m/`.
+
+### J-M8-2: an earlier section shows a block marked as a later reply's thing
+
+**Case.** It uses the W-PRO8-Δ16 inputs.
+1. In reply A's section, **Confirm assessed** on the known `th:at:Organization/Cost Center`, and **Accept** Cost
+   Center.
+2. Paste reply B.
+3. In B's section, **Merge with…** on B's `t1`, choosing the known thing. B's `t1` survives (R-S39 rule (1)).
+
+**The defect.** A confirmation keeps the section where it was made, and the page anchored it there by the confirmed
+thing's *survivor*. That is B's `t1`.
+- So A's section showed a block for B's `t1`, marked with A's report.
+- Because A's section now "showed the survivor", the removal clause also took away A's known block.
+- Without the confirmation (the control), the page shows the known block by its key.
+
+**The fix** (`review()`). A confirmation whose thing a merge has put into **another reply's** thing anchors its
+section by the confirmed thing itself, not by that survivor. Everything else is as before:
+- a confirmation's survivor that is a known thing, or a thing of the section's own reply;
+- merges and splits.
+
+**What A shows now** (M-Q1 decided (1) to (3)):
+- exactly one block for the known thing, by its key, `Known from the previous SDD`, holding A's Cost Center;
+- its own `t1`;
+- nothing marked as B's `t1`.
+
+When A holds no item, it is kept for the confirmation alone and shows only that known block (the site test's third
+case).
+
+**Kept as they are (Q-M8-12, open):**
+- (i) The block says `{thing} is merged into t1 of Reply {hB} and will be saved with it.` with **Go to the merge**,
+  and offers no act. This is the later-reply rendering, what the control already showed, and the delegate's
+  recommendation A.
+- (ii) The confirmation made in A is shown on B's `t1`, the merge's authoritative block (A2, the page's current
+  behaviour).
+
+**A related case, not fixed: it needs a ruling.** The same duplicate comes from a **merge** made in A, not a
+confirmation, when a later merge in B extends its chain into B's thing:
+1. In A, merge the known `th:at:Organization/Cost Center` with the known `ot:Organization`.
+2. In B, merge B's `t1` with `ot:Organization`.
+
+A's section then shows a second block marked `t1`, holding Cost Center and the first merge's note. A merge anchors
+its section by the thing that survives the chain, and where a chain's notes go is Q-M8-2 (extended), which K-Q2 told
+the builder to keep. Fixing this needs that answer, so the builder left it.
+
+### J-M8-3: the note names a key no save writes
+
+**Case** (the report's steps).
+- `th:at:…version-8` is merged in the second reply's section with `th:at:…capacity-gb-2`. Both are known.
+- Both were accepted at the same second, so R-S39 rule (3) keeps `capacity-gb-2` by key order.
+- The only item about `version-8` is Version. It is reconsidered with no decision, so its carried record is what is
+  held.
+- Nothing the save holds names `capacity-gb-2`: Start, which named it in the previous SDD, is accepted again about
+  reply 1's `t2`.
+
+**The save is R-S39's, and the CLI is not involved.**
+- C-S6 runs inside the page. R-S39 *Merge* says: "A carried attribute about the other thing is not re-pointed, since
+  a carried mapping is byte-identical (R-S17): it moves to `open`, for the person to decide again."
+- W-CS6-Δ48 pins exactly this in the CLI: Purchase Date's carried mapping "moves to `open`".
+- So Version is written open. The survivor `capacity-gb-2` is then named by no mapping. Step 7 ("Every thing no
+  mapping names is dropped") does not write it, and it goes to `retiredThings` with `mergedInto` null ("every
+  `mergedInto` resolves, a dropped survivor moving to `retiredThings`"). `version-8` goes there with `mergedInto`
+  `capacity-gb-2`.
+- The page's save equals the CLI's. Its own check `notRecorded` agrees: the page has always treated a carried
+  attribute that a merge reopens as open.
+- No CLI change is needed, and none was made.
+
+**The note was wrong, and is fixed.** CV-O2 (Q-M7-3, option B) says: "While it is determined, the note reads `{a} and
+{b} will be saved as {survivor}.`, `{survivor}` exactly the key that a save made now writes for the thing that
+survives", and an undetermined note "names no key that a save would write". The page named `th:at:…capacity-gb-2`,
+which the save does not write.
+- **Fix** (`thingModel`): after the merges, a chain whose survivor no mapping held by a save made now would name reads
+  the neutral text. This is the same treatment as an undetermined chain (K-Q2). A save names the survivor through:
+  - a type it writes (accepted, or carried with no decision);
+  - an attribute accepted in this session, re-pointed;
+  - a carried attribute with no decision that no merge or split reopens (`savedNames`).
+- **The builder's reading.** CV-O2's definition of *determined* says a known thing resolves "when the save carries
+  it". The page, like C-S6's thing references, counts a thing of the previous SDD as carried before step 7, so here
+  both things resolve and R-S39's rules do choose `capacity-gb-2`.
+  - The builder keeps that, and adds only that the note must not name a key the save does not write. This changes the
+    page only where it named such a key.
+  - **The other reading:** "carries" means "writes". Then `capacity-gb-2` would not resolve, and the note would also
+    be neutral in the passing run's order. That is a question for the spec delegate if it matters.
+- **The passing run's order** (a second test): `version-8` accepted a second earlier, so it survives. Version's
+  carried record names it, and the note still reads `… will be saved as th:at:…version-8.`, the key the save writes,
+  with both evidences.
+
+**Not fixed: it needs a ruling.**
+- While the merge stands, Version still reads `Reconsidering. The acceptance by Dana Reviewer from the previous SDD is
+  what will be saved unless you decide again.`, and CV-O2 says "A reconsidered item with no decision in this session
+  is decided by its carried record". But the save writes it open, as R-S39 says.
+- No RV-O1 text says that a merge reopens a carried item. CV-O3's "records exactly the decisions held" reads one way or
+  the other depending on whether that reopening counts as held.
+- The options, for the spec delegate:
+  - (a) a fixed text on such an item, saying the merge reopens it, with the save as now;
+  - (b) a refusal of such a save, with its reason;
+  - (c) R-S39 re-points a carried attribute to the survivor. That is a CLI change, against W-CS6-Δ48, and needs its
+    own witness.
+- The builder changed neither the save nor the item's text.
+
+### Tests
+
+- **Site tests:**
+  - *J-M8-2*: the confirmed case, the control, and A kept for the confirmation alone.
+  - *J-M8-3*: the note, the save as R-S39 writes it, and the control.
+  - *J-M8-3, the passing run's order.*
+- **Browser scenes:** *J-M8-2* and *J-M8-3*, the reports' steps through the controls.
+- **Before the fix**, on the page built from `bb83394` (`8bad6d02…`):
+  - site 116/118 (J-M8-2 and J-M8-3; the passing run's order already passed);
+  - browser 84/86 (J-M8-2 and J-M8-3).
+- **After the fix**, all pass.
+
+**Page and suites.** `dist/index.html`: 2,490,928 bytes, sha256
+`fbd2929e720977e21c30286dcceee397d2ea1b6d204e5f9ebe7defba8a19ed9c`.
+
+| Suite | This branch |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 118/118 |
+| Project mode | 45/45 |
+| Browser scenes, three runs | 86/86, 86/86, 86/86 |

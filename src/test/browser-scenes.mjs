@@ -1653,6 +1653,64 @@ try {
       JSON.stringify({ sR, one, two }));
   } catch (e) { check('J-M8-1 (driver)', false, e.stack || String(e)); }
 
+  // ---------- The judge's bug report J-M8-2 (2026-12-15; CV-O2 clarified the same day on M-Q1) ----------
+  await fresh('J-M8-2');
+  try {
+    await typeName(ND);
+    await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const sA = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-a.txt'), 'utf8'));
+    await ev(`${HELPERS} click('Confirm assessed', thing(${JSON.stringify(CCT)}));`);
+    await nextSecond();
+    await acceptIn(CCK);
+    await nextSecond();
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-b.txt'), 'utf8'));
+    await nextSecond();
+    await ev(`${HELPERS} click('Merge with…', ${blockAt(1, 't1')}); const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(CCT)}).click(); click('Merge', d);`);
+    const st = await ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => ({ h: g.dataset.report.slice(0, 8), blocks: $$('[data-testid="thing"]', g).map((b) => ({ thing: b.dataset.thing,
+      own: b.dataset.report === g.dataset.report, known: b.hasAttribute('data-known'), into: b.dataset.mergedInto ?? null, items: $$('[data-testid="item"]', b).map((i) => i.dataset.key),
+      note: txt(b.querySelector('[data-testid="merged-into-note"]')), from: txt(b.querySelector('[data-testid="merged-from-note"]')), notes: $$('[data-testid="merge-note"]', b).length,
+      conf: Boolean(b.querySelector('[data-testid="confirmation"]')),
+      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="confirmation"]')).map((x) => x.textContent.trim()) })) }));`);
+    const hB = st[1] ? st[1].h : '';
+    const a = st[0] ? st[0].blocks : [];
+    const k = a.find((b) => b.thing === CCT);
+    check('J-M8-2 (CV-O2, clarified 2026-12-15 on M-Q1): Confirm assessed and Accept Cost Center in A, then in B Merge with… on t1 choosing the known thing -> A shows exactly two blocks, its own t1 (no item) and the known block by its key holding Cost Center, with the merged-into text and Go to the merge and no act (Q-M8-12 (i), open: the current behaviour); nothing in A is marked t1 but A\'s own; B\'s t1 holds the merge note and the confirmation (Q-M8-12 (ii), open: the current behaviour)',
+      sA.startsWith('Validated:') && sB.startsWith('Validated:') && st.length === 2 && a.length === 2 && a.filter((b) => b.thing === 't1').length === 1 &&
+      a[0].thing === 't1' && a[0].own && a[0].items.length === 0 && a[0].from === null && a[0].notes === 0 &&
+      k && k.known && k.own && k.into === 't1' && JSON.stringify(k.items) === JSON.stringify([CCK]) && k.note === `${CCT} is merged into t1 of Reply ${hB} and will be saved with it. Go to the merge` &&
+      k.notes === 0 && !k.conf && k.buttons.length === 0 &&
+      st[1].blocks.length === 1 && st[1].blocks[0].thing === 't1' && st[1].blocks[0].notes === 1 && st[1].blocks[0].conf && JSON.stringify(st[1].blocks[0].items) === JSON.stringify([ORGK]),
+      JSON.stringify({ sA, sB, st }));
+  } catch (e) { check('J-M8-2 (driver)', false, e.stack || String(e)); }
+
+  // ---------- The judge's bug report J-M8-3 (2026-12-15): its seven steps ----------
+  await fresh('J-M8-3');
+  try {
+    const J3 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-3');
+    const P3 = 'at:object-type-attribute~1ports-protocols-0~1';
+    const K3 = (x) => P3 + x, V8T = 'th:' + K3('version-8'), CAPT = 'th:' + K3('capacity-gb-2');
+    await setFile('input[aria-label="Open previous SDD"]', path.join(J3, 'previous.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', path.join(J3, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await typeName(ND);
+    for (const x of ['version-8', 'name-11', 'start-4']) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(K3(x))}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const s1 = await pasteText(fs.readFileSync(path.join(J3, 'paste-1.txt'), 'utf8'));
+    for (const x of ['code-7', 'label-9', 'email-5', 'start-4', 'ip-address-1', 'a-b-c-3']) await acceptIn(K3(x));
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(K3('label-9'))}));`);
+    const s2 = await pasteText(fs.readFileSync(path.join(J3, 'paste-2.txt'), 'utf8'));
+    await ev(`${HELPERS} click('Merge with…', ${blockAt(1, V8T)}); const d = document.querySelector('[data-testid="dialog-merge"]');
+      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(CAPT)}).click(); click('Merge', d);`);
+    const notes = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="thing"]').dataset.thing, txt(n).replace(/ Clear decision$/, '')]);`);
+    const out = await save();
+    const v = out.text ? JSON.parse(out.text) : null;
+    check('J-M8-3 (CV-O2, Q-M7-3 option B): in the second reply\'s section, Merge with… on the known th:…version-8 choosing th:…capacity-gb-2 -> the note reads the neutral text (a save made now writes no thing keyed th:…capacity-gb-2); Save SDD writes Version open, as SDD R-S39 says of a carried attribute about the thing merged away',
+      s1.startsWith('Validated:') && s2.startsWith('Validated:') && JSON.stringify(notes) === JSON.stringify([[CAPT, PEND(V8T, CAPT)]]) &&
+      !out.refused && v && v.open.includes(K3('version-8')) && !v.things.some((t) => t.key === CAPT),
+      JSON.stringify({ s1, s2, notes, refused: out.refused, open: v && v.open, things: v && v.things.map((t) => t.key) }));
+  } catch (e) { check('J-M8-3 (driver)', false, e.stack || String(e)); }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {
