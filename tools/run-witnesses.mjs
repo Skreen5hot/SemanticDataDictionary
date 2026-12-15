@@ -2807,6 +2807,83 @@ check('C-S7 end-to-end (W-CS7-Δ1 removal → retired)', () => {
         all(pre(M104, '17e80529'), acceptExact(D104(), 'minimal/sdd-org-merged-known.jsonld', { inspect: SDD104 })));
       check('W-CS6-Δ104 (b) without confirmations → the same SDD byte for byte', () => acceptExact(D104({ conf: false }), 'minimal/sdd-org-merged-known.jsonld', { inspect: SDD104 }));
       check('W-CS6-Δ104 (c) without confirmations and merges → E-ACC-UNCONFIRMED th:at:Organization/Cost Center, nothing written', () => refused(D104({ conf: false, merge: false }), 'E-ACC-UNCONFIRMED', CCK));
+
+      // ---------------- The registrar's review of `c9204a6` (2026-12-14): W-CS6-Δ105, W-CS6-Δ106, SDD §11's ten files ----------------
+      // Written by the judge (Claude, an agent) for Task J from the witness text at prop-008 5b46b00 (R-S39's clause on two
+      // unresolved {key} references; W-CS6-Δ105, Δ106; SDD §11, "Added 2026-12-14 on the registrar's review of c9204a6").
+      // Each refusal by its exit, its {code, key}, that its message is not F3's, and nothing written; each file by its bytes,
+      // rebuilt from the text, and its sha256 prefix; each fact the witness states, asserted.
+      const NAMEK = 'th:at:Organization/Name', LOCK = 'th:at:Organization/Location';
+      const F3_RE = /the referent of a type this act rejects/;
+      const unresolvedKey = (args, key) => { const out = join(TMP, `${n++}-never.jsonld`), r = sdd('accept', ...args, '--out', out); const base = all(exitIs(r, 1), stderrIs(r, 'E-ACC-THING-ACT'), nothing(r, out)); if (base !== true) return base;
+        const o = JSON.parse(r.err.split(String.fromCharCode(10)).filter(Boolean)[0]); return all(deq(o.key, key, 'refusal key'), F3_RE.test(String(o.message)) ? `the message is F3's: ${JSON.stringify(o.message)}` : true); };
+      const D105a = (pair) => MINC(RT, PTH, MIN_ALL({ relations: { [CC]: 'bfo:BFO_0000178' }, merges: [pair] }));
+      check('static: W-CS6-Δ105 key order: th:at:Organization/Location and th:at:Organization/Cost Center each come before th:at:Organization/Name (UTF-16 code units); W-CS6-Δ21\'s act writes exactly ot:Organization and th:at:Organization/Cost Center; minimal/sdd-things.jsonld holds th:at:Organization/Cost Center and no th:at:Organization/Name', () => all(
+        deq([LOCK < NAMEK, CCK < NAMEK, [NAMEK, LOCK].sort(T.jsOrder)[0], [NAMEK, CCK].sort(T.jsOrder)[0]], [true, true, LOCK, CCK], 'key order'),
+        deq(J(MW('sdd-things.jsonld')).things.map((t) => t.key), [ORG, CCK], "minimal/sdd-things.jsonld's things (W-CS6-Δ21's SDD, and Δ105 (c)'s previous SDD)")));
+      check('W-CS6-Δ105 (a) W-CS6-Δ21\'s act with [{key: th:at:Organization/Name}, {key: th:at:Organization/Location}] → key th:at:Organization/Location (the earlier key, second in the pair), not F3\'s, nothing written', () => unresolvedKey(D105a([{ key: NAMEK }, { key: LOCK }]), LOCK));
+      check('W-CS6-Δ105 (b) the pair in the other order → the same key', () => unresolvedKey(D105a([{ key: LOCK }, { key: NAMEK }]), LOCK));
+      check('W-CS6-Δ105 (c) W-CS6-Δ97 (b)\'s act with [{key: th:at:Organization/Name}, {key: th:at:Organization/Cost Center}] → key th:at:Organization/Cost Center (the earlier key, second in the pair), not F3\'s, nothing written', () => unresolvedKey(D97({ merges: [[{ key: NAMEK }, { key: CCK }]] }), CCK));
+      check('W-CS6-Δ105 (d) the pair in the other order → the same key', () => unresolvedKey(D97({ merges: [[{ key: CCK }, { key: NAMEK }]] }), CCK));
+      check('W-CS6-Δ105 control (W-CS6-Δ103 (a)): one reference unresolved, the other resolving → the unresolved one\'s key, although the other key is earlier', () => refused(D97({ merges: [[{ key: CCK }, { key: ORG }]] }), 'E-ACC-THING-ACT', CCK));
+      check('W-CS6-Δ105 control (W-CS6-Δ103 (b)): the pair in the other order → the same key', () => refused(D97({ merges: [[{ key: ORG }, { key: CCK }]] }), 'E-ACC-THING-ACT', CCK));
+
+      // ---- W-CS6-Δ106: a known thing confirmed with no reply of its own and accepted on a later reply (Q-M7-1; R-S38, R-S39, R-S43) ----
+      const CONF106 = MW('sdd-org-cc-ice-confirmed.jsonld');
+      const D106 = ({ conf = true } = {}) => [...V2, decideE({ entries: [E(ORG, 'accept', BY, T14('10:02'), shaOf(RB)), E(CC, 'accept', BY, T14('10:03'), shaOf(RB))],
+        ...(conf ? { confirmations: [{ thing: { key: CCK }, by: BY, at: T14('10:00') }] } : {}) }), '--checked', RB, PB, '--previous', ICE];
+      const SDD106 = (o) => { const prev = J(ICE), b = pasteObj(PB), t = thingOf(o, ORG), k = thingOf(o, CCK), mo = mapOf(o, ORG), mc = mapOf(o, CC);
+        return all(deq(o.things.map((x) => x.key), [ORG, CCK], 'things = exactly ot:Organization and th:at:Organization/Cost Center'),
+          deq(t && [t.class, t.label, t.evidence, t.rationale, t.splitFrom, t.provenance, t.acceptance, t.confirmation], ['cco:ont00001180', 'an organizational unit of the company', [ORG], b.things[0].rationale, null, provOfR(RB), ACC(BY, T14('10:02')), null], "ot:Organization: B's t1, with B's provenance, acceptance 10:02, confirmation null"),
+          deq(k && canon(k), canon({ ...thingOf(prev, CCK), acceptance: ACC(BY, T14('10:03')), confirmation: { by: BY, at: T14('10:00') } }), "th:at:Organization/Cost Center: its record in minimal/sdd-thing-ice.jsonld with acceptance 10:03 and the entry's confirmation"),
+          deq(mo && [mo.provenance, mo.referentClass, mo.acceptance], [provOfR(RB), 'cco:ont00001180', ACC(BY, T14('10:02'))], "ot:Organization's mapping"),
+          deq(canon(mapOf(o, NAME)), canon(mapOf(prev, NAME)), "Name's mapping byte-identical to minimal/sdd-thing-ice.jsonld's"), deq(mapOf(o, NAME)?.about, ORG, 'Name about ot:Organization'),
+          deq(mc && [mc.provenance, mc.about, mc.role, mc.iceClass, mc.relation, mc.nullEquivalents, mc.acceptance], [provOfR(RB), CCK, 'designates', 'cco:ont00000077', null, [], ACC(BY, T14('10:03'))], "Cost Center's mapping (B's, about the known thing)"),
+          deq([o.open, o.retired, o.retiredThings], [[], [], []], 'open/retired/retiredThings'), disjoint(o)); };
+      check('static: W-CS6-Δ106 its one reply B is bound to minimal/sdd-thing-ice.jsonld; th:at:Organization/Cost Center there is classed cco:ont00000965 (information content)', () => all(
+        deq(J(RB).previousSddSha256, shaOf(ICE), "B's report's previousSddSha256"), deq(thingOf(J(ICE), CCK)?.class, 'cco:ont00000965', 'the known thing\'s class')));
+      check('W-CS6-Δ106 the confirmation {key: th:at:Organization/Cost Center} (10:00), ot:Organization (10:02) and Cost Center (10:03) from B, --previous minimal/sdd-thing-ice.jsonld → minimal/sdd-org-cc-ice-confirmed.jsonld (8830a6a4) byte for byte', () =>
+        all(pre(CONF106, '8830a6a4'), acceptExact(D106(), 'minimal/sdd-org-cc-ice-confirmed.jsonld', { inspect: SDD106 })));
+      check('W-CS6-Δ106 (b) without confirmations → E-ACC-UNCONFIRMED th:at:Organization/Cost Center, nothing written', () => refused(D106({ conf: false }), 'E-ACC-UNCONFIRMED', CCK));
+      check('W-CS6-Δ106 control (W-CS6-Δ104: the same known thing merged into reply A\'s referent) → minimal/sdd-org-merged-known.jsonld', () => acceptExact(D104(), 'minimal/sdd-org-merged-known.jsonld', { inspect: SDD104 }));
+
+      // ---- SDD §11: the ten files issued at 1445e10 (the judge's check, "still to come" in §11) ----
+      const once = (s, x) => s.split(x).length === 2;
+      const PK = MW('proposal-org-cc-known.txt'), PC_ = MW('proposal-org-cc-known-c.txt'), RC_ = MW('check-report-org-cc-known-c.jsonld');
+      const PRN = MW('prompt-org-name-cc-known.txt'), PNA = MW('proposal-org-name-cc-known-a.txt'), PNB = MW('proposal-org-name-cc-known-b.txt');
+      const RNA = MW('check-report-org-name-cc-known-a.jsonld'), RNB = MW('check-report-org-name-cc-known-b.jsonld');
+      const CC_OLD = '"rationale": "A cost center is a code identifier assigned by finance."', CC_NEW = '"rationale": "The finance department assigns each cost center its code."';
+      const checked = (sk, prompt, paste, rep, prev, h) => { const c = sdd('check', sk, prompt, paste); if (c.code !== 0) return 'C-S4: ' + exitIs(c, 0); const o = JSON.parse(c.out);
+        return all(sameFile(c.out, rep), pre(rep, h), deq([o.status, o.errors, o.previousSddSha256, o.promptSha256, o.proposalSha256], ['validated', [], shaOf(prev), shaOf(prompt), shaOf(paste)], relp(rep))); };
+      check('static: SDD §11 minimal/proposal-org-cc-known-c.txt (reply C) is minimal/proposal-org-cc-known.txt with Cost Center\'s rationale replaced as stated (191cde8a)', () => {
+        const k = rd(PK); return all(once(k, CC_OLD) ? deq(rd(PC_) === k.replace(CC_OLD, CC_NEW), true, "reply C's bytes") : 'harness: the rationale does not occur once in minimal/proposal-org-cc-known.txt', pre(PC_, '191cde8a')); });
+      check('SDD §11 chain: C-S4 on minimal/skeleton-v2.jsonld, minimal/prompt-org-cc-known.txt and reply C → minimal/check-report-org-cc-known-c.jsonld (bfc81237; validated, errors [], bound to minimal/sdd-things.jsonld)', () => checked(V2[0], PR97, PC_, RC_, PREV_THINGS, 'bfc81237'));
+      check('SDD §11 chain: C-S3 on minimal/skeleton-v2.jsonld and minimal/inventory-v2.jsonld --keys [Cost Center, Name, ot:Organization] --previous minimal/sdd-things.jsonld (default budget and line limit) → one batch, minimal/prompt-org-name-cc-known.txt (94fb1a4a); three DATA lines, KNOWN ot:Organization and th:at:Organization/Cost Center, previous: its sha256', () => {
+        const dir = join(TMP, `${n++}-p`), p = sdd('prompt', ...V2, '--keys', tmp('k.json', JSON.stringify([CC, NAME, ORG])), '--previous', PREV_THINGS, '--out-dir', dir); if (p.code !== 0) return 'C-S3: ' + exitIs(p, 0);
+        const fs_ = readdirSync(dir).filter((f) => /^prompt-\d+-of-\d+\.txt$/.test(f)); if (fs_.length !== 1) return `${fs_.length} batches, want one`;
+        const text = rd(join(dir, fs_[0])), prevLine = (text.match(/\nprevious: ([^\n]*)\n/) || [])[1];
+        return all(sameFile(text, PRN), pre(PRN, '94fb1a4a'), deq(dataLines(text).length, 3, 'DATA lines'), deq((knownLines(text) || []).map((l) => JSON.parse(l).key), [ORG, CCK], 'KNOWN lines'), deq(prevLine, shaOf(PREV_THINGS), 'the previous: line')); });
+      check('static: SDD §11 minimal/proposal-org-name-cc-known-a.txt (reply A) is minimal/proposal-two-known.txt with its skeletonSha256 that of minimal/skeleton-v2.jsonld, Name about th:at:Organization/Cost Center and Name\'s rationale replaced (046be4ad); reply B is A with Cost Center\'s rationale as in reply C (c2f5aa15)', () => {
+        const t = rd(MW('proposal-two-known.txt')), sk = (t.match(/"skeletonSha256": "([0-9a-f]{64})"/) || [])[1];
+        const NA_OLD = '"about": "ot:Organization"', NR_OLD = '"rationale": "The label is the organization\'s proper name."';
+        if (!sk || !once(t, sk) || !once(t, NA_OLD) || !once(t, NR_OLD) || !once(t, CC_OLD)) return 'harness: a replaced text does not occur once in minimal/proposal-two-known.txt';
+        const a = t.replace(sk, shaOf(V2[0])).replace(NA_OLD, `"about": "${CCK}"`).replace(NR_OLD, '"rationale": "The label names the cost center the organization is charged to."');
+        const ma = pasteObj(PNA).mappings;
+        return all(deq(rd(PNA) === a, true, "reply A's bytes"), deq(rd(PNB) === a.replace(CC_OLD, CC_NEW), true, "reply B's bytes"), pre(PNA, '046be4ad'), pre(PNB, 'c2f5aa15'),
+          deq([ma.find((m) => m.key === NAME)?.about, ma.find((m) => m.key === CC)?.about], [CCK, CCK], 'Name and Cost Center both about the known Cost Center thing in A')); });
+      check('SDD §11 chain: C-S4 on minimal/skeleton-v2.jsonld, minimal/prompt-org-name-cc-known.txt and replies A and B → minimal/check-report-org-name-cc-known-a.jsonld (c4f37d22) and -b.jsonld (578b17e5); each validated, errors [], bound to minimal/sdd-things.jsonld', () =>
+        all(checked(V2[0], PRN, PNA, RNA, PREV_THINGS, 'c4f37d22'), checked(V2[0], PRN, PNB, RNB, PREV_THINGS, '578b17e5'), deq(shaOf(RNA) !== shaOf(RNB), true, 'two different replies')));
+      check('static: SDD §11 full/proposal-person-known.txt (reply K) is full/proposal-person-b.txt with things [] (one line), ot:Person\'s referent ot:Person, referentClass cco:ont00001262 and rationale, and Manager\'s relation cco:ont00001798 and rationale, as stated (44eee595); cco:ont00001262 is the known ot:Person\'s class and cco:ont00001798 Manager\'s relation in full/sdd.jsonld; ot:Person is a KNOWN line of full/prompt-person.txt', () => {
+        const bt = rd(FW('proposal-person-b.txt')), b = JSON.parse(bt); if (bt !== JSON.stringify(b, null, 2) + '\n') return "harness: full/proposal-person-b.txt is not two-space JSON with one final LF";
+        if (!once(bt, '"relation": "bfo:BFO_0000063"') || !once(bt, '"referent": "t1"') || !once(bt, '"referentClass": "bfo:BFO_0000015"')) return 'harness: a replaced member does not occur once in full/proposal-person-b.txt';
+        b.things = []; const mp = b.mappings.find((m) => m.key === 'ot:Person'), mm = b.mappings.find((m) => m.key === 'at:Person/Manager');
+        Object.assign(mp, { referent: 'ot:Person', referentClass: 'cco:ont00001262', rationale: 'Reply k: each record is about the known person.' }); Object.assign(mm, { relation: 'cco:ont00001798', rationale: 'Reply k: a person is supervised by their manager.' });
+        const sddF = J(FW('sdd.jsonld'));
+        return all(deq(rd(FW('proposal-person-known.txt')) === JSON.stringify(b, null, 2) + '\n', true, "reply K's bytes"), deq(rd(FW('proposal-person-known.txt')).includes('"things": [],\n'), true, 'things [] on one line'), pre(FW('proposal-person-known.txt'), '44eee595'),
+          deq([thingOf(sddF, 'ot:Person')?.class, mapOf(sddF, 'at:Person/Manager')?.relation], ['cco:ont00001262', 'cco:ont00001798'], 'full/sdd.jsonld: the known ot:Person\'s class, Manager\'s relation'),
+          deq((knownLines(rd(FW('prompt-person.txt'))) || []).map((l) => JSON.parse(l).key).includes('ot:Person'), true, 'ot:Person is a KNOWN line of full/prompt-person.txt')); });
+      check('SDD §11 chain: C-S4 on full/skeleton.jsonld, full/prompt-person.txt and reply K → full/check-report-person-known.jsonld (6013b7d1; validated, errors [], bound to full/sdd.jsonld)', () =>
+        checked(FW('skeleton.jsonld'), FW('prompt-person.txt'), FW('proposal-person-known.txt'), FW('check-report-person-known.jsonld'), FW('sdd.jsonld'), '6013b7d1'));
     }
 
     // ---- W-CS6-Δ32 restated (F4): keys as assigned, before splits; W-CS6-Δ31 its control ----

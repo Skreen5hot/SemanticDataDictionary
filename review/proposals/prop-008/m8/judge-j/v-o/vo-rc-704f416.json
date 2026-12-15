@@ -1,0 +1,3549 @@
+{
+ "environment": {
+  "node": "v25.2.1",
+  "os": "win32 10.0.19045 x64",
+  "cpuCount": 8,
+  "pageSha256": "b7a1c04f49af71d6666e871aa64479d520114d16ec2c702ba7f13627f9cc82eb",
+  "startedAt": "2026-12-15T03:05:25.553Z",
+  "chromium": "141.0.7390.37",
+  "finishedAt": "2026-12-15T03:06:20.579Z",
+  "runtimeSeconds": 55
+ },
+ "command": "node harness/props/v-o10.mjs --seed rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b --sessions 90,120 --n 121 --no-pins --jobs 3 --out review/proposals/prop-008/m8/judge-j/v-o/vo-rc-704f416.json",
+ "seedTag": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b",
+ "nRequested": 2,
+ "nCompleted": 2,
+ "final": true,
+ "cli": {
+  "calls": 36,
+  "netguardLogLines": 0,
+  "netguardLog": []
+ },
+ "properties": [
+  {
+   "id": "V-O1",
+   "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+   "n": 2,
+   "pass": 0,
+   "fail": 2,
+   "clauses": {
+    "a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split": {
+     "pass": 1028,
+     "fail": 0
+    },
+    "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)": {
+     "pass": 10,
+     "fail": 0
+    },
+    "a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)": {
+     "pass": 21,
+     "fail": 0
+    },
+    "the page validates a reply exactly when the CLI does (reliance)": {
+     "pass": 21,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name": {
+     "pass": 72,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name": {
+     "pass": 84,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)": {
+     "pass": 84,
+     "fail": 0
+    },
+    "an act changes decisions only for the keys it names": {
+     "pass": 669,
+     "fail": 0
+    },
+    "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)": {
+     "pass": 22,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)": {
+     "pass": 214,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the name in Your name (a misattributed act fails)": {
+     "pass": 91,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the time of the click": {
+     "pass": 91,
+     "fail": 0
+    },
+    "V-O1 the save: no save gives \"This save would not record your decisions as made, on {key}.\"": {
+     "pass": 8,
+     "fail": 0
+    },
+    "every SDD saved records exactly the decisions held (CV-O3 v1.0)": {
+     "pass": 318,
+     "fail": 0
+    },
+    "each thing a saved mapping names has its reply's class and label": {
+     "pass": 33,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with": {
+     "pass": 61,
+     "fail": 0
+    },
+    "no saved thing classed as information content without a confirmation": {
+     "pass": 24,
+     "fail": 0
+    },
+    "the decisions shown are exactly those held": {
+     "pass": 1649,
+     "fail": 0
+    },
+    "acceptorName changes only on the name act": {
+     "pass": 74,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading": {
+     "pass": 12,
+     "fail": 0
+    },
+    "a confirmation is the name and time of its Confirm assessed act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a prompt built over a previous SDD names it": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one": {
+     "pass": 3,
+     "fail": 0
+    },
+    "relations change only on the Relation act": {
+     "pass": 456,
+     "fail": 0
+    },
+    "confirmations change only on Confirm assessed": {
+     "pass": 58,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation": {
+     "pass": 123,
+     "fail": 4
+    },
+    "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 acts as performed: an act on an item names the reply it was made on": {
+     "pass": 9,
+     "fail": 0
+    },
+    "each carried mapping not decided again is byte-identical": {
+     "pass": 65,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply)": {
+     "pass": 3,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2)": {
+     "pass": 3,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scope, computed from the proposals currently shown for every item of the review, (a) and (c) only on the type's effective referent": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a split is recorded as a split block": {
+     "pass": 4,
+     "fail": 0
+    },
+    "a split shows the moved attributes under a new block Split from {id} (CV-O2)": {
+     "pass": 4,
+     "fail": 0
+    },
+    "a split changes no decision": {
+     "pass": 89,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it": {
+     "pass": 4,
+     "fail": 4
+    },
+    "V-O1 acts as performed: every Clear decision with the act it clears": {
+     "pass": 29,
+     "fail": 0
+    },
+    "a merge is recorded as a merge note": {
+     "pass": 5,
+     "fail": 0
+    },
+    "a merge changes no decision": {
+     "pass": 110,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made": {
+     "pass": 38,
+     "fail": 12
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 Merge with…): a section that shows a block for a merge's survivor shows no block for the thing merged away": {
+     "pass": 41,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined": {
+     "pass": 0,
+     "fail": 19
+    },
+    "V-O1 (Q-M7-3 B; CV-O2 \"The block that shows the merge\"): while the survivor is undetermined the merge note is on the block of the thing R-S39's survivor rules keep for the replies as proposed (and so while a determined survivor is that thing)": {
+     "pass": 17,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order": {
+     "pass": 4,
+     "fail": 0
+    },
+    "a refused save shows its refusal": {
+     "pass": 3,
+     "fail": 0
+    },
+    "Reject thing changes an item only to Rejected or Reconsidering": {
+     "pass": 10,
+     "fail": 0
+    },
+    "Reject thing rejects the items about the thing": {
+     "pass": 14,
+     "fail": 0
+    },
+    "Reject thing reconsiders a carried item about the thing that no validated reply covers": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own": {
+     "pass": 8,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected": {
+     "pass": 3,
+     "fail": 0
+    }
+   },
+   "failures": [
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/120",
+     "detail": "step 19: the split of ot:Größe 0 made in reply b30b8e7b at step 19 (moving [\"at:Größe 0/Cost~0Center\"]), in reply 42ed04da: 1 block(s) Split from ot:Größe 0 holding [[]], though the section shows none of the moved attributes",
+     "step": 19,
+     "trace": [
+      {
+       "t": "build",
+       "nb": 1
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "mutated:evidence",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "clear",
+       "key": "at:Ticket 1/Größe"
+      },
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 17: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 17,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Status"
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Email"
+      },
+      {
+       "t": "relation",
+       "key": "at:Person 0/Purchase Date",
+       "v": "cco:ont00001937"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Serial Number",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 18: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 18,
+     "trace": [
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Status"
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Email"
+      },
+      {
+       "t": "relation",
+       "key": "at:Person 0/Purchase Date",
+       "v": "cco:ont00001937"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Serial Number",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Serial Number"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 19: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 19,
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Email"
+      },
+      {
+       "t": "relation",
+       "key": "at:Person 0/Purchase Date",
+       "v": "cco:ont00001937"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Serial Number",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "reject",
+       "key": "at:Person 0/URL",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 20: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 20,
+     "trace": [
+      {
+       "t": "relation",
+       "key": "at:Person 0/Purchase Date",
+       "v": "cco:ont00001937"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Serial Number",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "reject",
+       "key": "at:Person 0/URL",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 21: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 21,
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Serial Number",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "reject",
+       "key": "at:Person 0/URL",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Person 0/URL"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 22: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 22,
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Person 0/URL"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:Rack 1/Start"
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 23: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 23,
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:Person 0/URL"
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:Rack 1/Start"
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 24: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 24,
+     "trace": [
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:Rack 1/Start"
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 25: the split of ot:Rack 1 made in reply 0ebdaf4d at step 20 (moving [\"at:Rack 1/Start 2\"]), in reply a554de6d: the block has no data-split-elsewhere; note [], want \"The split of ot:Rack 1 is on its block in Reply 0ebdaf4d.\"; no Go to the split; buttons [\"Clear decision\",\"Reject thing\"]",
+     "step": 25,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:Rack 1/Start"
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 25: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 25,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:Rack 1/Start"
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 26: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 26,
+     "trace": [
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 27: the split of ot:Rack 1 (at:Rack 1/Start 2) made in reply 0ebdaf4d at step 20: no block Split from ot:Rack 1 there; the sections shown [\"0ebdaf4d(kept):0\",\"a554de6d:13\"]",
+     "step": 27,
+     "trace": [
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 27: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 27,
+     "trace": [
+      {
+       "t": "save",
+       "what": "step 22",
+       "downloaded": false
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 28: the split of ot:Rack 1 made in reply 0ebdaf4d at step 20 (moving [\"at:Rack 1/Start 2\"]), in reply 3d3d99f9: the block has no data-split-elsewhere; note [], want \"The split of ot:Rack 1 is on its block in Reply 0ebdaf4d.\"; no Go to the split; buttons [\"Clear decision\",\"Reject thing\"]",
+     "step": 28,
+     "trace": [
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 28: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 28,
+     "trace": [
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 29: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 29,
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:Rack 1/a~1b~0c",
+       "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Serial Number"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 30: the split of ot:Rack 1 made in reply 3d3d99f9 at step 30 (moving [\"at:Rack 1/Serial Number\"]), in reply a554de6d: 2 block(s) Split from ot:Rack 1 holding [[],[]], though the section shows none of the moved attributes",
+     "step": 30,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 30: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 30,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 31: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 31,
+     "trace": [
+      {
+       "t": "accept",
+       "key": "ot:Person 0",
+       "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "split:a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7|ot:Rack 1|",
+       "items": [],
+       "carried": [
+        "ot:Person 0",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Serial Number",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/URL",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 32: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 32,
+     "trace": [
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:Rack 1/Code",
+       "items": [
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c"
+       ],
+       "carried": [
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/URL 2",
+        "ot:Person 0",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "split:a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7|ot:Rack 1|",
+       "items": [],
+       "carried": [
+        "ot:Person 0",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Serial Number",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/URL",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Email"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "step 33: [mappings naming t6 of 0ebdaf4d: at:Rack 1/URL 2 undecided; naming th:at:Rack 1/Status: none] the note \"t6 and th:at:Rack 1/Status will be saved as th:at:Rack 1/Status.\" in reply 0ebdaf4d (the merge of t6 of 0ebdaf4d and th:at:Rack 1/Status at step 17): the survivor is\n undetermined (t6 of 0ebdaf4d does not resolve), want \"t6 and th:at:Rack 1/Status are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": 33,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "keep",
+       "key": "at:Rack 1/Serial Number"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "split:a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7|ot:Rack 1|",
+       "items": [],
+       "carried": [
+        "ot:Person 0",
+        "at:Person 0/URL",
+        "at:Person 0/Purchase Date",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Notes",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Serial Number",
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols",
+        "at:Person 0/Serial Number",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/Code",
+        "at:Rack 1/Status",
+        "at:Rack 1/Active",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/URL",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "clear",
+       "key": "at:Rack 1/Email"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "k2:markup-key",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 0: [mappings naming ot:Person 0: none; naming ot:Rack 1: none] the note \"ot:Person 0 and ot:Rack 1 will be saved as ot:Person 0.\" in reply 04080bb3 (the merge of ot:Person 0 and ot:Rack 1 at step known 0): the survivor is\n undetermined (both are referents of types), want \"ot:Person 0 and ot:Rack 1 are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": "known 0",
+     "trace": [
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Start"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/URL 2"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Notes"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Start 2"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 1: [mappings naming ot:Person 0: none; naming ot:Rack 1: none] the note \"ot:Person 0 and ot:Rack 1 will be saved as ot:Person 0.\" in reply 04080bb3 (the merge of ot:Person 0 and ot:Rack 1 at step known 0): the survivor is\n undetermined (both are referents of types), want \"ot:Person 0 and ot:Rack 1 are to be merged; the key they will be saved as is not yet determined.\"",
+     "step": "known 1",
+     "trace": [
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/URL 2"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Notes"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:Rack 1/Start 2"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "04080bb35bea9ef21476935842af2b8cd12b0f854c48d2aee833ffa42a87f2b1|t4"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 9: the merge note \"ot:Person 0|ot:Rack 1\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 9: the merge note \"ot:Person 0|th:at:Rack 1/Status\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 9: the merge note \"ot:Person 0|th:at:Person 0/Email\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 9: the merge ot:Person 0 and ot:Rack 1 made in reply 04080bb3 at step known 0: 0 merge note(s) of ot:Person 0 and ot:Rack 1 there; the sections shown [\"04080bb3(kept):0\",\"27942312:22\"]",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 9: the merge ot:Person 0 and th:at:Rack 1/Status made in reply 04080bb3 at step known 2: 0 merge note(s) of ot:Person 0 and th:at:Rack 1/Status there; the sections shown [\"04080bb3(kept):0\",\"27942312:22\"]",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 9: the merge ot:Person 0 and th:at:Person 0/Email made in reply 04080bb3 at step known 8: 0 merge note(s) of ot:Person 0 and th:at:Person 0/Email there; the sections shown [\"04080bb3(kept):0\",\"27942312:22\"]",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 10: the merge note \"ot:Person 0|ot:Rack 1\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 10",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 10: the merge note \"ot:Person 0|th:at:Rack 1/Status\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 10",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 10: the merge note \"ot:Person 0|th:at:Person 0/Email\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 10",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 11: the merge note \"ot:Person 0|ot:Rack 1\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 11",
+     "trace": [
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 11: the merge note \"ot:Person 0|th:at:Rack 1/Status\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 11",
+     "trace": [
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 11: the merge note \"ot:Person 0|th:at:Person 0/Email\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 11",
+     "trace": [
+      {
+       "t": "goToMerge",
+       "id": "ot:Person 0"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 12: the merge note \"ot:Person 0|ot:Rack 1\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 12",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Person 0/Serial Number"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 12: the merge note \"ot:Person 0|th:at:Rack 1/Status\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 12",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Person 0/Serial Number"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made",
+     "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+     "detail": "known step 12: the merge note \"ot:Person 0|th:at:Person 0/Email\" shown 1 time(s), in [\"27942312\"]; its merge was made in [\"04080bb3\"]; the sections shown: [\"04080bb3\",\"27942312\"]",
+     "step": "known 12",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:ot:Person 0",
+       "items": [
+        "at:Person 0/Serial Number",
+        "at:Person 0/URL",
+        "ot:Person 0"
+       ],
+       "carried": [
+        "at:Person 0/Purchase Date",
+        "at:Person 0/Email",
+        "ot:Rack 1",
+        "at:Rack 1/a~1b~0c",
+        "at:Rack 1/Serial Number",
+        "at:Rack 1/Start 2",
+        "at:Rack 1/Status",
+        "at:Rack 1/Purchase Date",
+        "at:Rack 1/Notes",
+        "at:Rack 1/Start",
+        "at:Rack 1/Email",
+        "at:Rack 1/URL",
+        "at:Rack 1/Code",
+        "at:Rack 1/Active",
+        "at:Rack 1/URL 2",
+        "at:Rack 1/Active 2"
+       ],
+       "scopeC": [
+        "at:Person 0/URL 2",
+        "at:Person 0/Capacity GB",
+        "at:Person 0/Ports~1Protocols"
+       ],
+       "throughMerge": true,
+       "thingAct": true
+      },
+      {
+       "t": "accept",
+       "key": "at:Rack 1/Start",
+       "rp": "2794231241a4663bd7268a3de9b429a8ef44eeb18a1c3627e979e212ce5fbd33"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "clear",
+       "key": "at:Person 0/Serial Number"
+      }
+     ]
+    }
+   ],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "which act \"accepted\" a thing named by items accepted under different names",
+     "reason": "the thing's acceptance.by is judged to be one of those names (SDD R-S39 gives the act; the page's chain of C-S6 acts is CV-O3's, not stated per thing)"
+    },
+    {
+     "clause": "the keys a merge or split gives (R-S39)",
+     "reason": "Task J (Q-M7-3 B): a merge note is judged at each step: undetermined (CV-O2's definition) → the neutral text; determined → R-S39 rules (1)-(4) by the decisions held, for a merge not in a chain whose two things the model resolves (a known thing whose every attribute was decided again, and an id two replies give, are counted apart); and at each save against the key of the SDD written (g2Save). A split's key only through splitFrom. R-S39 itself is judged by the SDD properties (V-S5, V-S9)"
+    },
+    {
+     "clause": "a different validated reply for a batch already answered",
+     "reason": "not drawn: each batch has one correct reply per session (the same bytes may be pasted again); two or more validated replies come from two or more batches"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+    "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/120"
+   ],
+   "ms": 55042
+  },
+  {
+   "id": "V-O2",
+   "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+   "n": 2,
+   "pass": 2,
+   "fail": 0,
+   "clauses": {
+    "the request log after load is empty": {
+     "pass": 2,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+    "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/120"
+   ],
+   "ms": 55042
+  },
+  {
+   "id": "V-O3",
+   "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+   "n": 2,
+   "pass": 2,
+   "fail": 0,
+   "clauses": {
+    "an unquoted text is fixed UI text or RV-O1 vocabulary": {
+     "pass": 18848,
+     "fail": 0
+    },
+    "a quoted text is a substring of the reliance set": {
+     "pass": 24707,
+     "fail": 0
+    },
+    "PR-O4(b) words outside quoted elements only in decision texts": {
+     "pass": 632,
+     "fail": 0
+    },
+    "no element created from a paste (markup)": {
+     "pass": 72,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "input values, attributes (title, aria-label), hidden nodes",
+     "reason": "not visible text nodes"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+    "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/120"
+   ],
+   "ms": 55042
+  }
+ ],
+ "acts": {
+  "acceptAll": 2,
+  "reconsider": 42,
+  "confirm": 7,
+  "keep": 4,
+  "relation": 5,
+  "accept": 9,
+  "clear": 8,
+  "split": 4,
+  "rejectThing": 4,
+  "merge": 5,
+  "reject": 1,
+  "clearThingAct": 3
+ },
+ "pastes": {
+  "valid": 12,
+  "mutated:evidence": 1,
+  "again": 3,
+  "mutated:referent-class": 1,
+  "k2:nullEquivalents-field": 1,
+  "decides:acceptance": 1,
+  "k2:decision-field": 1,
+  "k2:markup-key": 1
+ },
+ "saves": {
+  "downloaded": 5,
+  "refused": 3,
+  "pr3": 0,
+  "mismatchRefused": 0,
+  "recovered": 1
+ },
+ "refusalCodes": {
+  "E-ACC-THING-ACT": 3
+ },
+ "observations": {
+  "carriedVerified": 64,
+  "mappingsChecked": 48,
+  "thingsChecked": 24,
+  "exportsChecked": 11,
+  "thingsFromReply": 33,
+  "unnamedAttempts": 2,
+  "knownInTwoReplies": 2,
+  "knownBlockInTwoSections": 7,
+  "pasteForReplacedPrompt": 2,
+  "nullEqNoop": 1,
+  "noteUndetermined": 19,
+  "noteBlockJudged": 17,
+  "splitElsewhereJudged": 9,
+  "madeRepeatFail": 31,
+  "rtPrevAbout": 3,
+  "rejectThroughMerge": 3,
+  "madeInKeptJudged": 34,
+  "rtTwoSplitsOfOneThing": 1,
+  "madeGone": 3,
+  "knownPhase": 1,
+  "knownSteps": 13,
+  "q82TwoRefs": 13,
+  "noteQ82": 2,
+  "noteChain": 17,
+  "dismissals": 1,
+  "knownLaterPastes": 2,
+  "q85Wording": 4,
+  "goToMerge": 1,
+  "rejectThingScopeC": 1,
+  "rejectThingScopeCItems": 3,
+  "noteNoModel": 12
+ },
+ "unknownTexts": {},
+ "unknownHtml": {},
+ "quotedMissing": {},
+ "fixedTexts": {
+  "fixed": [
+   "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "{q}",
+   "Accept",
+   "Reject",
+   "Clear decision",
+   "Reconsider",
+   "Keep as carried",
+   "Confirm assessed",
+   "Reject thing",
+   "Merge with…",
+   "Split…",
+   "Merge",
+   "Split",
+   "Cancel",
+   "Confirm",
+   "Copy prompt",
+   "Copy repair prompt",
+   "Build repair prompt",
+   "Build prompt",
+   "Check reply",
+   "Save SDD",
+   "Export review details",
+   "No relation",
+   "From the LLM's reply",
+   "From the source schema",
+   "Known from the previous SDD",
+   "Information content: assess its evidence and rationale, then confirm.",
+   "No item of this reply is about this thing, so it will not be saved.",
+   "A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.",
+   "The prompts no longer cover every open item. Build them again.",
+   "The SDD does not record withdrawals. Keep the review details: Export review details.",
+   "A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.",
+   "Accepted by {q}",
+   "Rejected by {q}",
+   "Reconsidering. The acceptance by {q} from the previous SDD is what will be saved unless you decide again.",
+   "Carried. The acceptance by {q} from the previous SDD is what will be saved.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual. Clear decision",
+   "{q} and {q} will be saved as {q}.",
+   "{q} and {q} will be saved as {q}. Clear decision",
+   "Split from {q}",
+   "{q} ({q})",
+   "iceClass — none asserted",
+   "{q} — none asserted",
+   "{q} ({q}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.",
+   "The relation for {q} was cleared: it no longer fits.",
+   "Accepting {q} again saves no relation unless you choose one: the previous SDD's relation {q} ({q}) is not carried into a new acceptance.",
+   "Previous SDD open:",
+   "Rerun plan",
+   "undecided",
+   "·",
+   "—",
+   "→",
+   "Null-equivalents",
+   "Relation",
+   "Your name",
+   "Lines per batch",
+   "Budget (bytes)",
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.",
+   "References and containments",
+   "Carried from the previous SDD",
+   "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.",
+   "Type your name in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are off until then.",
+   "Go to the merge",
+   "{q} and {q} are to be merged; the key they will be saved as is not yet determined.",
+   "{q} and {q} are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "Go to the split",
+   "Go to the confirmation"
+  ],
+  "fixedPatterns": [
+   "/^Rejected: \\d+ problem\\(s\\)\\. Nothing from this reply can be used\\.$/",
+   "/^Things \\(\\d+\\)$/",
+   "/^About the record \\(\\d+\\)$/",
+   "/^Not said \\(\\d+\\)$/",
+   "/^Accept all \\d+ validated$/",
+   "/^Accept all \\d+ validated mappings as \\{q\\}\\?$/",
+   "/^(Unchanged|Changed|Added|Removed) \\(\\d+\\)$/",
+   "/^Merge \\{q\\} with$/",
+   "/^Split \\{q\\}$/",
+   "/^Batch \\d+ of \\d+/",
+   "/^(\\{q\\}|—)( · (\\{q\\}|—))* — \\{q\\}$/",
+   "/^\\{q\\}( · \\{q\\}( \\{q\\})*)*$/",
+   "/^\\{q\\}( \\{q\\})* → \\{q\\}( \\{q\\})*$/",
+   "/^\\{q\\} · \\{q\\} · \\{q\\} lines · lines per batch \\{q\\}$/",
+   "/^\\{q\\} lines$/",
+   "/^lines per batch \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the item\\.\\)( Go to \\{q\\})?$/",
+   "/^Go to \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the item\\.( Go to \\{q\\})?$/",
+   "/^Reply \\{q\\} · batch \\d+\\/\\d+ · round \\d+$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the thing\\.\\)( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the thing\\.( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is on the (merge|split)\\.\\)( Go to the (merge|split))?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is beside the previous SDD\\.\\)( Go to the previous SDD)?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}\\)\\.$/",
+   "/^Go to the (merge|split|previous SDD)$/",
+   "/^\\d+ object types? · \\d+ attributes? · \\d+ references? · \\d+ flags?$/",
+   "/^\\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^Previous SDD open: \\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^\\{q\\} is merged into \\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) and will be saved with it\\.( Go to the merge)?$/",
+   "/^\\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) is merged into \\{q\\}; the merge is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the merge)?$/",
+   "/^Nothing was saved\\. A (Accept|Confirm assessed|Merge|Split) act was made with no name \\((\\{q\\}|\\{q\\} and \\{q\\})\\), and an SDD records who made each decision\\. Clear it and make it again with your name\\.( Go to (\\{q\\}|the merge|the split))?$/",
+   "/^The split of \\{q\\} is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the split)?$/",
+   "/^The confirmation of \\{q\\} is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the confirmation)?$/"
+  ],
+  "pageMessages": [
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt."
+  ],
+  "cs6Messages": [
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge or split names {key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names th:at:Organization/Cost Center in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-UNCONFIRMED",
+    "message": "The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+   },
+   {
+    "code": "E-ACC-ABOUT",
+    "message": "at:Organization/Cost Center is about ot:Organization, which is not a thing of the SDD this act would write. Decide it again."
+   },
+   {
+    "code": "E-ACC-RELATION",
+    "message": "A relation can be given only for an attribute accepted in this act about a thing other than its owning type's referent, as a permitted object property; at:Organization/Name has bfo:BFO_0000178."
+   }
+  ]
+ },
+ "counts": {
+  "exportsChecked": 11,
+  "workFilesChecked": 0,
+  "dismissals": 1,
+  "rejectThingScopeC": 1,
+  "rejectThingScopeCItems": 3,
+  "rejectThroughMerge": 3,
+  "sameReplyAfterItsSectionWent": 0,
+  "pasteForReplacedPrompt": 2,
+  "pasteForReplacedPromptValidated": 0,
+  "g2NoteJudged": 0,
+  "g2NoteNotJudged": 0,
+  "g2NoteNoWrite": 0,
+  "g2UnacceptedType": 0,
+  "g2TwoReferents": 0,
+  "g2RejectedType": 0,
+  "g2SaveJudged": 0,
+  "g2SaveNotJudged": 0,
+  "nullEqUnchanged": 0,
+  "nullEqNoop": 1,
+  "nullEqBySave": 0,
+  "unnamedAttempts": 2,
+  "goToMerge": 1,
+  "goToElse": 0,
+  "noteDetermined": 0,
+  "noteUndetermined": 19,
+  "noteKeyJudged": 0,
+  "noteBlockJudged": 17,
+  "noteQ82": 2,
+  "noteChain": 17,
+  "noteAmbiguous": 0,
+  "noteUncertain": 0,
+  "noteRejectedType": 0,
+  "noteNoModel": 12,
+  "chooserJudged": 0,
+  "madeInKeptJudged": 34,
+  "madeInNotJudged": 0,
+  "madeRepeatFail": 31,
+  "madeGone": 3,
+  "splitElsewhereJudged": 9,
+  "confElsewhereJudged": 0,
+  "sectionGoesJudged": 0,
+  "sectionGoesNotJudged": 0,
+  "mergeNotModelled": 0,
+  "splitNotModelled": 0,
+  "mergeNoteNotByPair": 0,
+  "rtPrevAbout": 3,
+  "q82TwoRefs": 13,
+  "q85Wording": 4,
+  "sceneBlockAbsent": 0,
+  "knownCoverageChecks": 0,
+  "knownSurvivorTwoSections": 0,
+  "rtTwoSplitsOfOneThing": 1,
+  "rejectThroughMergeC": 0,
+  "rtPrevOutcome": {
+   "accepted in this session: page rejects": 1,
+   "reconsidered: page rejects": 2
+  },
+  "carriedSessions": 2,
+  "carriedMappingsVerified": 64,
+  "mappingsChecked": 48,
+  "thingsChecked": 24,
+  "thingsFromReply": 33,
+  "multiBatchSessions": 0,
+  "crashed": 0
+ },
+ "regressions": {
+  "J-M6-1": {
+   "sessions": 125,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-2": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-4": {
+   "sessions": 25,
+   "ran": 0,
+   "failing": []
+  },
+  "Q-D3": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-6": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "Task-E-105": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "Q-M7-1": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  }
+ },
+ "known": {
+  "sessionsWithKnownPhase": 1,
+  "sessionsWithAKnownThingInTwoReplies": 2,
+  "knownSteps": 13,
+  "observationsWithAKnownBlockInTwoSections": 7,
+  "actsOnKnownBlocks": {
+   "split": 3,
+   "rejectThing": 2,
+   "merge": 5
+  },
+  "actsOnAKnownThingShownInTwoOrMoreSections": {
+   "split": 2,
+   "rejectThing": 2,
+   "merge": 1
+  },
+  "sessionsWithAnActOnAKnownThingShownInTwoOrMoreSections": 2,
+  "observationsOfAnActWhoseSectionShowsNoItem": {
+   "merge": 1,
+   "split": 1
+  },
+  "sessionsWithAnActWhoseSectionShowsNoItem": 1
+ },
+ "pins": {
+  "properties": [
+   {
+    "id": "V-O1 (pins)",
+    "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+    "n": 0,
+    "pass": 0,
+    "fail": 0,
+    "clauses": {},
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [],
+    "ms": 55027
+   },
+   {
+    "id": "V-O2 (pins)",
+    "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+    "n": 0,
+    "pass": 0,
+    "fail": 0,
+    "clauses": {},
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [],
+    "ms": 55027
+   },
+   {
+    "id": "V-O3 (pins)",
+    "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+    "n": 0,
+    "pass": 0,
+    "fail": 0,
+    "clauses": {},
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [],
+    "ms": 55027
+   }
+  ],
+  "sessions": [],
+  "inRun": []
+ },
+ "sessions": [
+  {
+   "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/120",
+   "ok": false,
+   "slots": 23,
+   "batches": 1,
+   "carried": true,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "42ed04daeaa7c8c9776b362e8543a7f28265ba8d978d468c197240af9f9be32f|t3"
+    },
+    {
+     "t": "keep",
+     "key": "ct:ot:object-type~1ticket-1-1"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1gro-e-0~1code-2"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1ticket-1~1email-2-8",
+     "v": "cco:ont00001902"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+     "rp": "42ed04daeaa7c8c9776b362e8543a7f28265ba8d978d468c197240af9f9be32f"
+    },
+    {
+     "t": "keep",
+     "key": "at:object-type-attribute~1gro-e-0~1ip-address-2-6"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "42ed04daeaa7c8c9776b362e8543a7f28265ba8d978d468c197240af9f9be32f|t2"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1gro-e-0~1code-2",
+     "v": "cco:ont00001993"
+    },
+    {
+     "t": "save",
+     "what": "step 7",
+     "downloaded": true
+    },
+    {
+     "t": "accept",
+     "key": "at:Ticket 1/Größe",
+     "rp": "42ed04daeaa7c8c9776b362e8543a7f28265ba8d978d468c197240af9f9be32f"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1gro-e-0~1code-2",
+     "v": "cco:ont00001981"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1gro-e-0~1purchase-date-1",
+     "rp": "42ed04daeaa7c8c9776b362e8543a7f28265ba8d978d468c197240af9f9be32f"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "42ed04daeaa7c8c9776b362e8543a7f28265ba8d978d468c197240af9f9be32f|t1"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:evidence",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "clear",
+     "key": "at:Ticket 1/Größe"
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b/V-O/90",
+   "ok": false,
+   "slots": 22,
+   "batches": 1,
+   "carried": true,
+   "notes": [],
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "confirm",
+     "conf": {}
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 15 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:referent-class",
+     "status": "Rejected: 3 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:nullEquivalents-field",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:acceptance",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:decision-field",
+     "status": "Rejected: 13 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 1/Email",
+     "v": "cco:ont00001932"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135|t4",
+     "items": [],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "accept",
+     "key": "at:Rack 1/Email",
+     "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 15 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "nullEqNoop",
+     "key": "at:Rack 1/Start"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Rack 1/Status"
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 1/Email"
+    },
+    {
+     "t": "relation",
+     "key": "at:Person 0/Purchase Date",
+     "v": "cco:ont00001937"
+    },
+    {
+     "t": "accept",
+     "key": "at:Rack 1/Serial Number",
+     "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 1/Serial Number"
+    },
+    {
+     "t": "reject",
+     "key": "at:Person 0/URL",
+     "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:Person 0/URL"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:Rack 1/Start"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "save",
+     "what": "step 22",
+     "downloaded": false
+    },
+    {
+     "t": "keep",
+     "key": "at:Rack 1/Start"
+    },
+    {
+     "t": "accept",
+     "key": "at:Rack 1/a~1b~0c",
+     "rp": "0ebdaf4d3111ca5e94ced3c48b7f7fe2bf2760902dc87365693606d2437b5135"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "ot:Person 0",
+     "rp": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:th:at:Rack 1/Code",
+     "items": [
+      "at:Rack 1/Notes",
+      "at:Rack 1/a~1b~0c"
+     ],
+     "carried": [
+      "at:Rack 1/Email",
+      "at:Rack 1/URL",
+      "at:Person 0/URL",
+      "at:Person 0/Purchase Date",
+      "at:Rack 1/Start",
+      "at:Rack 1/URL 2",
+      "ot:Person 0",
+      "at:Rack 1/Serial Number",
+      "at:Rack 1/Start 2",
+      "at:Person 0/URL 2",
+      "at:Person 0/Capacity GB",
+      "at:Person 0/Ports~1Protocols",
+      "at:Person 0/Serial Number",
+      "at:Person 0/Email",
+      "ot:Rack 1",
+      "at:Rack 1/Code",
+      "at:Rack 1/Status",
+      "at:Rack 1/Active",
+      "at:Rack 1/Purchase Date",
+      "at:Rack 1/Active 2"
+     ],
+     "scopeC": [],
+     "throughMerge": true,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "keep",
+     "key": "at:Rack 1/Serial Number"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "rejectThing",
+     "ref": "split:a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7|ot:Rack 1|",
+     "items": [],
+     "carried": [
+      "ot:Person 0",
+      "at:Person 0/URL",
+      "at:Person 0/Purchase Date",
+      "at:Rack 1/Start",
+      "at:Rack 1/Email",
+      "at:Rack 1/URL 2",
+      "at:Rack 1/Notes",
+      "at:Rack 1/a~1b~0c",
+      "at:Rack 1/Start 2",
+      "at:Rack 1/Serial Number",
+      "at:Person 0/URL 2",
+      "at:Person 0/Capacity GB",
+      "at:Person 0/Ports~1Protocols",
+      "at:Person 0/Serial Number",
+      "at:Person 0/Email",
+      "ot:Rack 1",
+      "at:Rack 1/Code",
+      "at:Rack 1/Status",
+      "at:Rack 1/Active",
+      "at:Rack 1/Purchase Date",
+      "at:Rack 1/URL",
+      "at:Rack 1/Active 2"
+     ],
+     "scopeC": [],
+     "throughMerge": true,
+     "thingAct": true
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 1/Email"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:markup-key",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 1/Notes"
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 1/a~1b~0c"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "a554de6d7075e382cbc7384474cb07f9036bfbd3a1b844574b9dd45a45b1aeb7|t4"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Task J: the CLI at 5b46b00 (black box) on W-CS6-Δ105 (a)/(b)'s act (W-CS6-Δ21's inputs, every item accept, no --previous), both orders
+merges [[{"key":"th:at:Organization/Name"},{"key":"th:at:Organization/Location"}]]
+{"code":"E-ACC-THING-ACT","key":"th:at:Organization/Location","field":null,"value":null,"rule":"R-S39","message":"A merge, split or confirmation of these decisions names th:at:Organization/Location in a way R-S39 does not admit."}
+exit 1
+merges [[{"key":"th:at:Organization/Location"},{"key":"th:at:Organization/Name"}]]
+{"code":"E-ACC-THING-ACT","key":"th:at:Organization/Location","field":null,"value":null,"rule":"R-S39","message":"A merge, split or confirmation of these decisions names th:at:Organization/Location in a way R-S39 does not admit."}
+exit 1
