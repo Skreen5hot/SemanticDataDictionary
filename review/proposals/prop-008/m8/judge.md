@@ -1,5 +1,8 @@
 # Judge: independent coverage for the registrar's review of `c9204a6` (Task J)
 
+*Task K, phase 1 (the harness brought to the spec delegate's answers, run on the builder's page `71d4f8cf`), is at
+the end of this file.*
+
 The independent judge wrote this: Claude, an agent, working at the direction of Aaron Damiano, registrar, as relayed
 by the orchestrator (also Claude, an agent). The worktree is `C:/Users/aaron/sdd-wt/m8judge`, branch `p8-m8judge`,
 from prop-008 `5b46b00`. The page under test is `dist/index.html`, built by `node tools/build-site.mjs`: sha256
@@ -444,3 +447,212 @@ shows neither link. The H-O1 scenes W-PRO8-Δ19 (a) and Δ20 (a) judge both link
 - V-O's classification of each failure rests on the V-O agent's tracing. It traced sessions 2, 6, 32, 37, 48, 58,
   68, 71, 78, 134, 138, 151, 187, 196, 205 and 223, and checked the cascades by script. The judge did not trace them
   again.
+
+# Task K, phase 1: the harness brought to the spec delegate's answers, and the builder's page `71d4f8cf`
+
+The independent judge wrote this: Claude, an agent, working at the direction of Aaron Damiano, registrar, as relayed
+by the coordinator (also Claude, an agent). The worktree is `C:/Users/aaron/sdd-wt/m8judgek`, branch `p8-m8judgek`,
+from prop-008 `2c9ccba` (the spec delegate's answers to the judge's Task J questions, merged). The page under test is
+the builder's corrected page, `dist/index.html` built by `node tools/build-site.mjs`: sha256
+`71d4f8cfdb90604ab52a92b56bf1a602e86c81a0cfd33c4ac04fb8b00f0e2741`, checked when the phase began and again at its end; it was
+not rebuilt in between. The CLI is
+`src/cli/sdd.mjs` at `2c9ccba`. The evidence is in `m8/judge-k/`.
+
+The rules were those of Task J. `src/`, `site/`, `aids/`, `m7/builder-fix.md` and `m8/builder*` were not read; the
+page and the CLI ran as black boxes. No `git stash`, no change to `node_modules`, no Docker; nothing was pushed or
+merged. No assertion was weakened to get a pass: each change below cites the text or the delegate's answer, and each
+case the text leaves open is counted apart, with either outcome admitted only in a form the text allows. No sub-agent
+was used in Task K.
+
+During phase 1 the coordinator said that the page had changed (prop-008 `0225b4b`, page `4e738d38…4391`): the
+builder fixed the Task J question 2 case (below, K3). As directed, phase 1 finished on `71d4f8cf`, that case is
+classified, and no bug report is written for it. The full H-S1, the V-S1 browser half and the mutants were not run
+(phase 2).
+
+## K1. The harness changes, answer by answer
+
+**Q1 (Q-M8-6, open; the scope "reaches exactly" (a)–(c)).** `harness/props/v-o10.mjs` `rtScope`: a carried attribute
+whose proposal currently shown is a reply's and puts it about another thing than its carried record does is open in
+two states: state 1, accepted in this session on that reply, with T its carried record's thing; state 2,
+reconsidered, undecided and covered by that reply, with T either thing. Such an item leaves the scope as judged and
+is checked only for its form: unchanged, or `Rejected by {name}`. Each case is counted by state and outcome
+(`openScope`). Every other carried item is judged as (a)–(c) state it.
+
+**Q2 ((b) wins: an attribute a split of T moved is outside T's scope).** `rtScope`: the attributes that a split of T,
+or of a thing merged with T, moved are outside T's scope wherever they are shown, also when the previous SDD held them
+about T. Until Task K the harness left out the items of every `Split from` block, whatever thing was split; that hid
+Q-M8-6's state 1 behind another thing's split (sessions 5 and 48). It now leaves out only those of splits of T and its
+members.
+
+**Q3 (the rules are per merge).** The pointer check (`mergedFrom`): a known survivor's block in a section where
+another merge into it was made must hold that merge's note, made there, with its **Clear decision**, and the pointer
+for the other merge. Whether that block offers acts, and whether it shows the survivor's confirmation, is Q-M8-7:
+counted (`q87`), not judged.
+
+**Q4 (W-PRO8-Δ22 (c)'s step on A's `t2` dropped).** `harness/h-o1.mjs` and V-O's scripted pin: the step is gone, and
+with it "no act for the last Reject thing". The scene now ends with the export, whose last act is the Reject of Name.
+
+**Q5 (Q-M8-8, open: (a) and (c) through a merge).** `rtScope` now rebuilds T's membership from the merges standing
+(`membersOf`, transitively), so (b) is judged through a merge: `rtMembershipJudged` 64, `rtMembershipUnknown`
+0. A type whose effective referent is a member other than T, and each reference or containment with an end such a
+type and none a type of T, are open: either outcome is admitted, in the form Reject thing gives (a type rejected; a
+reference or containment reconsidered or cleared, never rejected), counted apart.
+
+**Q6 (V-S9 needs no change).** No change.
+
+## K2. Results on `71d4f8cf`
+
+| Suite | Result | Evidence |
+|---|---|---|
+| Runner (W-*), CLI at `2c9ccba` | **641 pass, 0 fail** | `judge-k/runner/run-witnesses.txt` |
+| H-O1 | **102/102**, none counted apart (W-PRO8-Δ22 (c) as corrected) | `judge-k/scenes/h-o1.*` |
+| H-O3 | **19/19** | `judge-k/scenes/h-o3.*` |
+| V-O1 / V-O2 / V-O3, n=300, seed `m4-v1.0-vo`, final harness | **294/300** / 300/300 / 300/300, no crash. The 6 V-O1 failures are classified in K3 | `judge-k/v-o/final/vo-n300.*` |
+| V-O pins: J-M7-3 (a), (b), control (c); CI session 100 (W-PRO8-Δ21 (a)) | **all pass** (4/4) | the same log |
+| V-O, recorded seeds: m4 (60, 68, 101, 105, 110, 179, 271) | V-O1 **6/7** (68 fails: K-Q1); 60, the Q-M7-1 pin session, passes; V-O2, V-O3 7/7 | `judge-k/v-o/final/seed-m4.*` |
+| V-O, CI `b6cd6c4` (22, 83, 144, 169, 175, 265, 280) | V-O1 **6/7** (22 fails: the Q2 case, K3); V-O2, V-O3 7/7 | `judge-k/v-o/final/seed-b6cd6c4.*` |
+| V-O, CI `704f416` (90, 120) | **2/2** all three (90 passes after K4.5) | `judge-k/v-o/final/seed-704f416.*` |
+| V-O, CI `5274a24` (100) | **1/1** all three | `judge-k/v-o/final/seed-5274a24.*` |
+
+The first n=300 run, on the harness as brought to the answers (K1) but before the harness defects of K4 were found,
+gave V-O1 280/300 (`judge-k/v-o/vo-n300.*`). Its 20 failing sessions were traced (K3, K4) and run again on the final
+harness (`judge-k/v-o/recheck*.json`, `check-704.json`).
+
+## K3. Every failure, classified
+
+No failure is a harness defect left, and none is a page defect that needs a bug report. Every V-O1 failure of the
+final run falls in one of two classes; H-O1, H-O3 and the runner have none.
+
+- **Page defect, fixed on `4e738d38` (the coordinator's word), no bug report: the Task J question 2 case.** V-O
+  sessions 5, 71 and 138 of `m4-v1.0-vo`, and CI `b6cd6c4` session 22. Reject thing on a known thing T rejected an
+  attribute that a split of T had moved to `Split from T`, and whose carried record is about T (session 5:
+  `at:Laptop 1/Start`, Reject thing on `ot:Laptop 1`; session 71: `at:Server 0/Start`; session 138:
+  `at:object-type-attribute~1laptop-0~1notes-2-3`; CI 22: `at:object-type-attribute~1location-1~1owner-4-18` and
+  `…email-2-19`). CV-O2's clarification of 2026-12-14 (the answer to question 2): "after a split of T, an attribute
+  moved to the split's new thing is outside T's scope even when the previous SDD held it about T". The failing
+  clauses are "Reject thing changes no item outside its scope" and its echo "an act changes decisions only for the
+  keys it names".
+- **Open in the text: a carried item whose session decision was cleared (question K-Q1).** Sessions 68 and 208 of
+  `m4-v1.0-vo` (and 68 among the recorded m4 seeds), and 78. In each, Reject thing reached a carried item that was
+  reconsidered, decided and then cleared (`Carried. …`) and that a later reply puts about T. Whether it is reached
+  turns on whether such an item is still "reconsidered". In session 78 the same question decides the type
+  `ot:Hardware 1`'s effective referent, and the other failures of that session ("the decisions shown", 10; "acts as
+  performed", 3: the harness's expected acts) follow from it.
+
+The cases the text leaves open are counted apart, not failed:
+- Q-M8-6: state 1 (T the carried record's thing) 18; state 2 with T the carried record's thing 61, and with T the
+  shown proposal's thing 29. The page reaches the item each time.
+- Q-M8-8: a type whose effective referent is merged with T, 2 (the page reaches 1 and leaves 1); a reference or
+  containment with an end such a type, 3 (the page leaves them). The Q-M8-6 and Q-M8-8 cases fall in 46 sessions.
+- Q-M8-7: 7, all in session 223. The block offers acts and shows no confirmation.
+- Carried over from Task J: Q-M8-2 notes 153, two-referent pairs 233, the Q-M8-5 wording 63, chains not judged 395
+  (notes) and 18 (pointers). New: the chooser of a two-referent pair, 291 (K4.2, question K-Q3).
+
+The older regression lists fail only in sessions of the two classes above: J-M6-1 [5, 78, 208], J-M6-4 [78] and
+Q-D3 [68]. J-M6-2, J-M6-6, Task-E-105 and Q-M7-1 pass.
+
+## K4. Harness defects found and fixed in Task K
+
+Each was found by tracing a V-O failure on `71d4f8cf` with a recording (`--record`, `judge-k/rec/`) replayed against
+the page (`judge-k/replay/replay-k.mjs`, the Task I replayer extended to merges, dialogs and a dump of merge notes,
+block texts and Relation choosers; dumps in `judge-k/replay/`). None changes what an earlier passing check required.
+
+1. **The Relation chooser on an attribute a split moved (sessions 58, 101, 126, 177, 271).** The chooser check judged
+   every attribute about either merged thing by the merge's rule. But an attribute that a split of either thing moved
+   is about the split's new thing, and "a split's new thing is no type's referent" (CV-O2 (b)); so by **Relation**
+   ("per attribute whose `about` names a thing other than its owning type's referent") it has the chooser. The page
+   showed it, in a `Split from t1` block (session 58: `at:object-type-attribute~1gro-e-0~1a-b-c-1` and `…active-3`;
+   session 101: `…licence-0~1active-4`, about `t2`, moved by the split of the survivor `t1`). Such an attribute is now
+   judged by its own clause: it must have the chooser (`chooserSplitMoved`, 481 judged, all pass).
+2. **The chooser for a pair of two referents (sessions 22, 91, 93, 164).** In each, both merged things are types'
+   referents as proposed (session 164: `t7`, referent of `ot:object-type~1network-2-2`, and `t8`, of `ot:Network 3`,
+   in both replies). The chooser's rule turns on "the thing that shows the merge", which CV-O2 defines by R-S39's
+   survivor rules applied to the replies as proposed; a pair of two referents has none, and which block shows it is
+   Q-M8-2. These are now counted apart (`chooserQ82`), not judged; see question K-Q3.
+3. **The pointer of a chain of merges (session 32).** `th:at:Rack 0/Label 🏷` was merged into `ot:Rack 0`, and then
+   `ot:Rack 0` into `t1`, both in reply `ca640a19`'s section. The first merge's note then stands on `t1`'s block,
+   which is neither of its two things, and the pointer blocks in the other sections say `th:at:Rack 0/Label 🏷 is
+   merged into t1 of Reply ca640a19`. The harness could not read a note on a third block, so it said that no merge
+   note named the thing. Chains are not judged (Task J: `noteChain`); such a pointer is now counted apart
+   (`mergeChainPointer`), and the chain is put as question K-Q2.
+4. **A split's new thing and an attribute a later reply covers (session 132).** `at:Laptop 0/URL` was moved by the
+   split of `t1` in reply `46d3239f`; a later reply, `5cf44c3a`, then covered it (reconsidered, undecided), about its
+   own `t1`. The harness reached it by Reject thing on `Split from t1`, from the split act's list. But (b) reaches the
+   attributes **currently** about the thing, "the proposal currently shown for it has T as its `about`, after the
+   session's merges and splits", and a reply's id names a thing only within its report: URL is now about
+   `5cf44c3a`'s `t1`, so the split of `46d3239f`'s `t1` no longer applies to it. The page shows it in no `Split from`
+   block and leaves it alone. The harness now reaches only the moved attributes still currently about the split
+   thing, or about a thing merged into it (`rtSplitMovedElsewhere`, 3 in the final n=300). The first form of this
+   fix left out the merge's membership, and a run of all 300 sessions on it failed session 223, where a split of `t1` had moved
+   attributes about `t2`, merged into `t1`, and the page rightly rejected them by Reject thing on `Split from t1`;
+   that run was discarded and the final run made on the corrected form.
+5. **Two splits of one known thing in two sections (CI `704f416` session 90).** `ot:Rack 1` was split in reply
+   `bbf26197`'s section (moving `at:Rack 1/Start 2`) and again in `2459cc68`'s (moving `at:Rack 1/Serial Number`).
+   The page did exactly what the per-act rule (**Where an act on a thing is made**) gives: in `2459cc68`'s section, a
+   pointer block for the first split holding Start 2 and an authoritative block for the second holding Serial Number,
+   with **Clear decision**; in `bbf26197`'s section, the first split's authoritative block, empty, with **Clear
+   decision**. The harness counted a known thing's split blocks as the most any one section showed, so the second
+   split did not add one ("a split is recorded as a split block" failed), and its (ii) check took each split's
+   authoritative block for a pointer of the other. It now counts each authoritative block, and attributes a section's
+   blocks to a split by where the split was made and what its pointer names (`splitTwoSections`,
+   16 times in CI session 90).
+
+**Task J's classifications that these defects touch.** Task J called the chooser failures on `b7a1c04f` (285, in
+sessions 58, 93, 101, 126, 129, 139, 177, 183 and 271) page defects under Q-M7-3 B, and session 32's `mergedInto`
+failures a page defect. The same sessions fail the same way on `71d4f8cf` for the reasons in 1 to 3 above, so those
+Task J classifications are withdrawn: they may rest on these harness defects. Session 90's Q-M7-1 A failure on
+`b7a1c04f` (J-M7-2's case) is not withdrawn: there the page split nothing. The judge did not run `b7a1c04f` again.
+
+## K5. Bug reports
+
+None. The only page defect found on `71d4f8cf` is the Task J question 2 case (K3), which the coordinator says
+`4e738d38` fixes and for which no report is to be written. So no `m8/j-m8-n/` folder is made. Task J's chooser and
+session 32 failures, which might have been page defects, turned out to be harness defects (K4).
+
+## K6. Questions on the text (not fixes; none is judged)
+
+1. **K-Q1. A carried item whose session decision was cleared (V-O sessions 68, 78 and 208).** A carried item was
+   reconsidered, then accepted, then **Clear decision**; it reads `Carried. The acceptance by {name} from the previous
+   SDD is what will be saved.` (CV-O2, Clear decision). A later validated reply covers it. Is it still
+   "reconsidered" for **The proposal shown for an item** ("for a carried item decided by its carried record (not
+   reconsidered, or reconsidered with no decision in this session and covered by no validated reply of this
+   session), its carried record")? **Keep as carried** says it "undoes Reconsider"; **Clear decision** says only that
+   it removes the decision, and its text differs from both `Accepted by {name}` and the Reconsidering text.
+   - If it is not reconsidered, its proposal shown is its carried record, and for a type its effective referent is
+     the known thing keyed by the type's key ("for an unchanged carried mapping"). Then Reject thing on the thing a
+     later reply puts it about must not reach it. The harness reads it so.
+   - If it is still reconsidered, its proposal shown is the latest validated reply's, and the page is right.
+   The page takes the second reading. In session 68 it rejected
+   `at:object-type-attribute~1ports-protocols-2~1gro-e-4` (carried record about
+   `ot:object-type~1ports-protocols-2-2`; the reply puts it about the known thing whose Reject thing was pressed). In session
+   78 it rejected the cleared carried type `ot:Hardware 1` (the reply's referent `t1`, the thing pressed), cleared the
+   reference `at:Hardware 1/Code` as (c), and rejected `at:Hardware 1/Version` and `Name 2`, whose carried records
+   are about `ot:Hardware 1` while the reply puts them about `t2` (Q-M8-6's state 2 under the second reading). In
+   session 208 it rejected `at:object-type-attribute~1ports-protocols-0~1notes-2-7`, whose carried record is about
+   `record`. The judge counts these as failures until the text answers; they are classified as open.
+2. **K-Q2. A chain of merges (V-O session 32).** In one section, the known `th:at:Rack 0/Label 🏷` is merged into
+   the known `ot:Rack 0`, and then `ot:Rack 0` into the reply's `t1`. The page then shows both notes on `t1`'s block: `th:at:Rack
+   0/Label 🏷 and ot:Rack 0 will be saved as ot:Café 2.` and `ot:Rack 0 and t1 are to be merged; the key they will be
+   saved as is not yet determined.` The other sections' blocks for the first thing say `th:at:Rack 0/Label 🏷 is
+   merged into t1 of Reply ca640a19 and will be saved with it.` The text does not say:
+   - which block holds a merge's note once its survivor is itself merged away;
+   - which thing a pointer's `{id}` ("the survivor's id or key") names then: the thing it was merged with, or the last
+     survivor;
+   - whether the first note may name a key (`ot:Café 2`, the key of `t1`'s type) while the second merge, on which
+     that key depends, is undetermined. "While it is determined, the note reads … `{survivor}` exactly the key that a
+     save made now writes", but a save made now may not write either merge.
+   The harness judges no chain (`noteChain`, `mergeChainPointer`).
+3. **K-Q3. The Relation chooser for a pair of two referents.** CV-O2 gives an attribute about a merged thing no
+   chooser "while it is undetermined and the thing that shows the merge is the type's effective referent". For a pair of two
+   referents, which block shows the merge is Q-M8-2, and R-S39 applied to the replies as proposed keeps neither. Does
+   the rule apply to the block the page shows the merge on, whichever it is? Or does such an attribute keep, or lose,
+   the chooser whatever the block? On `71d4f8cf`, with the block the page shows, the attributes whose type's
+   effective referent shows the merge had no chooser 94 times. Those whose type's effective referent is the other
+   thing had no chooser 197 times, and the chooser never. If the rule applies to the shown block, those 197 are page
+   defects; the page treats each as an attribute about its own type's referent.
+
+## K7. Not verified
+
+- The full H-S1, the V-S1 browser half and the mutants were not run (phase 2).
+- Page `4e738d38` was not run. The coordinator says that it fixes the K3 Q2 case; phase 2 will show it.
+- The withdrawn Task J classifications (K4) were not rechecked on `b7a1c04f`.

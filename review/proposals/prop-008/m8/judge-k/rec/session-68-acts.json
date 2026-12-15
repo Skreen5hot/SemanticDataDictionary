@@ -1,0 +1,1386 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Scan Event 0",
+   "keys": [
+    "ot:Scan Event 0",
+    "at:object-type-attribute~1scan-event-0~1label-2-7",
+    "at:object-type-attribute~1scan-event-0~1label-6",
+    "at:Ports~1Protocols 2/Code"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1a-b-c-0"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/IP Address",
+   "keys": [
+    "at:Scan Event 0/IP Address"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1notes-1"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1ports-protocols-2-2",
+   "keys": [
+    "ot:object-type~1ports-protocols-2-2",
+    "at:Ports~1Protocols 2/IP Address 2",
+    "ct:ot:object-type~1ports-protocols-2-2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ports~1Protocols 2/Version",
+   "keys": [
+    "at:Ports~1Protocols 2/Version"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ports~1Protocols 2/Owner",
+   "keys": [
+    "at:Ports~1Protocols 2/Owner"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-2~1label-5",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-2~1label-5"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Server 1",
+   "keys": [
+    "ot:Server 1",
+    "at:Server 1/Status",
+    "at:Server 1/Notes"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Email",
+   "keys": [
+    "at:Server 1/Email"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Name",
+   "keys": [
+    "at:Server 1/Name"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-1~1version-2",
+   "keys": [
+    "at:object-type-attribute~1server-1~1version-2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Capacity GB",
+   "keys": [
+    "at:Server 1/Capacity GB"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-1~1gro-e-3",
+   "keys": [
+    "at:object-type-attribute~1server-1~1gro-e-3"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Scan Event 0/Status",
+   "keys": [
+    "at:Scan Event 0/Status"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 0/IP Address",
+   "decision": "accept",
+   "report": "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:16Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0",
+   "decision": "accept",
+   "report": "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+   "decision": "accept",
+   "report": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ports~1Protocols 2/Owner",
+   "decision": "accept",
+   "report": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ports~1Protocols 2/IP Address 2",
+   "decision": "accept",
+   "report": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 1",
+   "decision": "accept",
+   "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Capacity GB",
+   "decision": "accept",
+   "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-1~1version-2",
+   "decision": "accept",
+   "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-1~1gro-e-3",
+   "decision": "accept",
+   "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Notes",
+   "decision": "accept",
+   "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:21Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Scan Event 0/IP Address",
+    "at:object-type-attribute~1scan-event-0~1notes-1"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:22Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:object-type-attribute~1server-1~1version-2"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:23Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "key": "th:at:object-type-attribute~1server-1~1version-2"
+   },
+   "clears": 27,
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:25Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Server 1/Capacity GB"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+   "decision": "accept",
+   "clears": 18,
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:28Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:object-type-attribute~1server-1~1version-2"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:31Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+   "decision": "reject",
+   "report": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-1~1version-2",
+   "decision": "reject",
+   "report": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T05:13:32Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:06.975Z",
+   "t1": "2026-12-15T05:13:07.087Z",
+   "extra": {
+    "key": "ot:Scan Event 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Scan Event 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:07.170Z",
+   "t1": "2026-12-15T05:13:07.327Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:07.458Z",
+   "t1": "2026-12-15T05:13:07.571Z",
+   "extra": {
+    "key": "at:Scan Event 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:07.680Z",
+   "t1": "2026-12-15T05:13:07.893Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1notes-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:07.973Z",
+   "t1": "2026-12-15T05:13:08.049Z",
+   "extra": {
+    "key": "ot:object-type~1ports-protocols-2-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ports-protocols-2-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:08.144Z",
+   "t1": "2026-12-15T05:13:08.233Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:08.486Z",
+   "t1": "2026-12-15T05:13:08.593Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:08.708Z",
+   "t1": "2026-12-15T05:13:08.821Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:08.931Z",
+   "t1": "2026-12-15T05:13:09.035Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-2~1label-5"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-2~1label-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:09.129Z",
+   "t1": "2026-12-15T05:13:09.596Z",
+   "extra": {
+    "key": "ot:Server 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:09.703Z",
+   "t1": "2026-12-15T05:13:09.785Z",
+   "extra": {
+    "key": "at:Server 1/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:09.875Z",
+   "t1": "2026-12-15T05:13:10.020Z",
+   "extra": {
+    "key": "at:Server 1/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:10.165Z",
+   "t1": "2026-12-15T05:13:10.260Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-1~1version-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-1~1version-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:10.382Z",
+   "t1": "2026-12-15T05:13:10.464Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:10.576Z",
+   "t1": "2026-12-15T05:13:10.713Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-1~1gro-e-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-1~1gro-e-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:10.829Z",
+   "t1": "2026-12-15T05:13:10.916Z",
+   "extra": {
+    "key": "at:Scan Event 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:16.574Z",
+   "t1": "2026-12-15T05:13:16.781Z",
+   "extra": {
+    "key": "at:Scan Event 0/IP Address",
+    "rp": "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Scan Event 0/IP Address",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:17.012Z",
+   "t1": "2026-12-15T05:13:17.293Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0",
+    "rp": "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:17.461Z",
+   "t1": "2026-12-15T05:13:17.660Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+    "rp": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:17.877Z",
+   "t1": "2026-12-15T05:13:18.750Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/Owner",
+    "rp": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:19.094Z",
+   "t1": "2026-12-15T05:13:19.333Z",
+   "extra": {
+    "key": "at:Ports~1Protocols 2/IP Address 2",
+    "rp": "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:19.611Z",
+   "t1": "2026-12-15T05:13:19.781Z",
+   "extra": {
+    "key": "ot:Server 1",
+    "rp": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:20.058Z",
+   "t1": "2026-12-15T05:13:20.375Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB",
+    "rp": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:20.597Z",
+   "t1": "2026-12-15T05:13:20.903Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-1~1version-2",
+    "rp": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-1~1version-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:21.157Z",
+   "t1": "2026-12-15T05:13:21.397Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-1~1gro-e-3",
+    "rp": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-1~1gro-e-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:21.639Z",
+   "t1": "2026-12-15T05:13:21.910Z",
+   "extra": {
+    "key": "at:Server 1/Notes",
+    "rp": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Notes",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 0",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:22.144Z",
+   "t1": "2026-12-15T05:13:23.441Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c|t1",
+     "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6|t1",
+     "known:th:at:object-type-attribute~1server-1~1version-2",
+     "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd|t1",
+     "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1,
+      0
+     ],
+     "labels": [
+      "at:object-type-attribute~1scan-event-0~1notes-1",
+      "at:Scan Event 0/IP Address"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 1",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:23.875Z",
+   "t1": "2026-12-15T05:13:24.264Z",
+   "extra": {
+    "conf": [
+     "known:th:at:object-type-attribute~1server-1~1version-2"
+    ],
+    "ref": "known:th:at:object-type-attribute~1server-1~1version-2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1server-1~1version-2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 2",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:25.034Z",
+   "t1": "2026-12-15T05:13:25.301Z",
+   "extra": {
+    "conf": [
+     "known:th:at:object-type-attribute~1server-1~1version-2"
+    ],
+    "ref": "known:th:at:object-type-attribute~1server-1~1version-2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1server-1~1version-2",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 3",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:26.376Z",
+   "t1": "2026-12-15T05:13:27.196Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c|t1",
+     "split:a39322dc2e1d66d4c337abf0863f4051fcff90b5bed24acc5602f3c2fb1c334c|t1|",
+     "69076ae6bc44c718fa8bf6453ef1faf1e264fc1b13255dd39c102a93167948a6|t1",
+     "known:th:at:object-type-attribute~1server-1~1version-2",
+     "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd|t1",
+     "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:Server 1/Capacity GB"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 4",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:27.687Z",
+   "t1": "2026-12-15T05:13:27.879Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-1~1gro-e-3",
+    "rp": "e4cb0261b7b9d4d65c9c09a3da3ff11d90b07aacbe5217f6728cde1a759724bd"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-1~1gro-e-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 5",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:28.412Z",
+   "t1": "2026-12-15T05:13:28.993Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Bob from the previous SDD is what will be saved.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 7",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:31.757Z",
+   "t1": "2026-12-15T05:13:31.958Z",
+   "extra": {
+    "conf": [
+     "known:th:at:object-type-attribute~1server-1~1version-2"
+    ],
+    "ref": "known:th:at:object-type-attribute~1server-1~1version-2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1server-1~1version-2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 8",
+   "by": "Dana Reviewer",
+   "t0": "2026-12-15T05:13:32.400Z",
+   "t1": "2026-12-15T05:13:32.541Z",
+   "extra": {
+    "ref": "known:th:at:object-type-attribute~1server-1~1version-2",
+    "items": [
+     "at:object-type-attribute~1server-1~1version-2"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1server-1~1version-2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1339 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Café 0",
+   "keys": [
+    "ot:Café 0",
+    "at:Hardware 1/Code",
+    "at:Data \"Center\" 2/IP Address"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Größe",
+   "keys": [
+    "at:Café 0/Größe"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Name",
+   "keys": [
+    "at:Café 0/Name"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Hardware 1",
+   "keys": [
+    "ot:Hardware 1",
+    "at:Hardware 1/Version 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Active",
+   "keys": [
+    "at:Hardware 1/Active"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Name 2",
+   "keys": [
+    "at:Hardware 1/Name 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/a~1b~0c",
+   "keys": [
+    "at:Hardware 1/a~1b~0c"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Purchase Date",
+   "keys": [
+    "at:Hardware 1/Purchase Date"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Status",
+   "keys": [
+    "at:Hardware 1/Status"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Email",
+   "keys": [
+    "at:Hardware 1/Email"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Owner",
+   "keys": [
+    "at:Hardware 1/Owner"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Start 2",
+   "keys": [
+    "at:Hardware 1/Start 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Active 2",
+   "keys": [
+    "at:Hardware 1/Active 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Data \"Center\" 2",
+   "keys": [
+    "ot:Data \"Center\" 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Start",
+   "keys": [
+    "at:Hardware 1/Start"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Cost~0Center",
+   "keys": [
+    "at:Hardware 1/Cost~0Center"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Hardware 1/Version",
+   "keys": [
+    "at:Hardware 1/Version"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Hardware 1",
+   "decision": "accept",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Email",
+   "decision": "accept",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Start",
+   "decision": "accept",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Code",
+   "decision": "accept",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:20Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Hardware 1/Code",
+   "decision": "accept",
+   "clears": 20,
+   "by": "Alice",
+   "at": "2026-12-15T05:13:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Code",
+   "decision": "accept",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:23Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:Hardware 1",
+   "decision": "accept",
+   "clears": 17,
+   "by": "Alice",
+   "at": "2026-12-15T05:13:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Active",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Hardware 1/Code",
+   "decision": "accept",
+   "clears": 22,
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Cost~0Center",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Email",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Name 2",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Owner",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Purchase Date",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Version",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Hardware 1",
+   "decision": "reject",
+   "report": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:26Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:Café 0/Größe"
+   },
+   "attributes": [
+    "at:Hardware 1/Start"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T05:13:29Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Hardware 1/Active",
+   "decision": "reject",
+   "clears": 24,
+   "by": "Alice",
+   "at": "2026-12-15T05:13:30Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537",
+    "id": "t2"
+   },
+   "by": "Alice",
+   "at": "2026-12-15T05:13:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Start 2",
+   "decision": "reject",
+   "report": "b1f411b8e0aa1bb3aac4b27fb81446dad0d014ec4cf8a7fb81e2f148e0a4666c",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:37Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Active 2",
+   "decision": "accept",
+   "report": "b1f411b8e0aa1bb3aac4b27fb81446dad0d014ec4cf8a7fb81e2f148e0a4666c",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Hardware 1/Version",
+   "decision": "accept",
+   "report": "b1f411b8e0aa1bb3aac4b27fb81446dad0d014ec4cf8a7fb81e2f148e0a4666c",
+   "by": "Alice",
+   "at": "2026-12-15T05:13:39Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:09.654Z",
+   "t1": "2026-12-15T05:13:09.799Z",
+   "extra": {
+    "key": "ot:Café 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Café 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:09.913Z",
+   "t1": "2026-12-15T05:13:10.025Z",
+   "extra": {
+    "key": "at:Café 0/Größe"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 0/Größe",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:10.115Z",
+   "t1": "2026-12-15T05:13:10.249Z",
+   "extra": {
+    "key": "at:Café 0/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Café 0/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:10.334Z",
+   "t1": "2026-12-15T05:13:10.479Z",
+   "extra": {
+    "key": "ot:Hardware 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Hardware 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:10.610Z",
+   "t1": "2026-12-15T05:13:10.695Z",
+   "extra": {
+    "key": "at:Hardware 1/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:10.786Z",
+   "t1": "2026-12-15T05:13:10.910Z",
+   "extra": {
+    "key": "at:Hardware 1/Name 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Name 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:11.003Z",
+   "t1": "2026-12-15T05:13:11.130Z",
+   "extra": {
+    "key": "at:Hardware 1/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:11.230Z",
+   "t1": "2026-12-15T05:13:11.325Z",
+   "extra": {
+    "key": "at:Hardware 1/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:11.440Z",
+   "t1": "2026-12-15T05:13:11.606Z",
+   "extra": {
+    "key": "at:Hardware 1/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:11.716Z",
+   "t1": "2026-12-15T05:13:11.892Z",
+   "extra": {
+    "key": "at:Hardware 1/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:12.017Z",
+   "t1": "2026-12-15T05:13:12.124Z",
+   "extra": {
+    "key": "at:Hardware 1/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:12.241Z",
+   "t1": "2026-12-15T05:13:12.419Z",
+   "extra": {
+    "key": "at:Hardware 1/Start 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Start 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:12.516Z",
+   "t1": "2026-12-15T05:13:12.634Z",
+   "extra": {
+    "key": "at:Hardware 1/Active 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Active 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:12.735Z",
+   "t1": "2026-12-15T05:13:12.827Z",
+   "extra": {
+    "key": "ot:Data \"Center\" 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Data \"Center\" 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:12.921Z",
+   "t1": "2026-12-15T05:13:12.996Z",
+   "extra": {
+    "key": "at:Hardware 1/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:13.086Z",
+   "t1": "2026-12-15T05:13:13.288Z",
+   "extra": {
+    "key": "at:Hardware 1/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:13.392Z",
+   "t1": "2026-12-15T05:13:13.499Z",
+   "extra": {
+    "key": "at:Hardware 1/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:18.728Z",
+   "t1": "2026-12-15T05:13:19.200Z",
+   "extra": {
+    "key": "ot:Hardware 1",
+    "rp": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Hardware 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:19.525Z",
+   "t1": "2026-12-15T05:13:19.794Z",
+   "extra": {
+    "key": "at:Hardware 1/Email",
+    "rp": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:20.159Z",
+   "t1": "2026-12-15T05:13:20.368Z",
+   "extra": {
+    "key": "at:Hardware 1/Start",
+    "rp": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:20.701Z",
+   "t1": "2026-12-15T05:13:20.961Z",
+   "extra": {
+    "key": "at:Hardware 1/Code",
+    "rp": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 1",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:22.587Z",
+   "t1": "2026-12-15T05:13:22.813Z",
+   "extra": {
+    "key": "at:Hardware 1/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Code",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 2",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:23.432Z",
+   "t1": "2026-12-15T05:13:23.885Z",
+   "extra": {
+    "key": "at:Hardware 1/Code",
+    "rp": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83"
+   },
+   "item": [
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Code",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 3",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:24.263Z",
+   "t1": "2026-12-15T05:13:25.056Z",
+   "extra": {
+    "key": "ot:Hardware 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Hardware 1",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 4",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:25.908Z",
+   "t1": "2026-12-15T05:13:26.577Z",
+   "extra": {
+    "ref": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83|t1",
+    "items": [
+     "at:Hardware 1/Email",
+     "at:Hardware 1/Active",
+     "at:Hardware 1/Purchase Date",
+     "at:Hardware 1/Owner",
+     "at:Hardware 1/Cost~0Center"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 6",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:28.842Z",
+   "t1": "2026-12-15T05:13:29.631Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4e4b88df162debd315b580c86ecb13d7234257ff32369eaf39f0a7a7616ff0bb|t1",
+     "4e4b88df162debd315b580c86ecb13d7234257ff32369eaf39f0a7a7616ff0bb|t2",
+     "4e4b88df162debd315b580c86ecb13d7234257ff32369eaf39f0a7a7616ff0bb|t3",
+     "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83|t1",
+     "69da152ae3adf6652325f6aa37308edf866de5e22cd77742cf525811f8dc9f83|t2",
+     "known:th:at:Café 0/Größe",
+     "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537|t1",
+     "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537|t2",
+     "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Café 0/Größe",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Hardware 1/Start"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 7",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:30.222Z",
+   "t1": "2026-12-15T05:13:30.409Z",
+   "extra": {
+    "key": "at:Hardware 1/Active"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Active",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 9",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:35.126Z",
+   "t1": "2026-12-15T05:13:35.298Z",
+   "extra": {
+    "conf": [
+     "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537|t2"
+    ],
+    "ref": "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "c0bdaadd9ebd291625b4eeffe3374845899050826cd68d697614655b270dd537|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": "known 11",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:37.610Z",
+   "t1": "2026-12-15T05:13:38.096Z",
+   "extra": {
+    "key": "at:Hardware 1/Start 2",
+    "rp": "b1f411b8e0aa1bb3aac4b27fb81446dad0d014ec4cf8a7fb81e2f148e0a4666c"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Start 2",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 12",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:38.770Z",
+   "t1": "2026-12-15T05:13:39.013Z",
+   "extra": {
+    "key": "at:Hardware 1/Active 2",
+    "rp": "b1f411b8e0aa1bb3aac4b27fb81446dad0d014ec4cf8a7fb81e2f148e0a4666c"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Active 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 13",
+   "by": "Alice",
+   "t0": "2026-12-15T05:13:39.680Z",
+   "t1": "2026-12-15T05:13:39.908Z",
+   "extra": {
+    "key": "at:Hardware 1/Version",
+    "rp": "b1f411b8e0aa1bb3aac4b27fb81446dad0d014ec4cf8a7fb81e2f148e0a4666c"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Hardware 1/Version",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  }
+ ]
+}

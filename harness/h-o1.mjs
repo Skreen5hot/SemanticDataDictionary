@@ -2453,18 +2453,15 @@ async function scenes() {
     const w2 = await timed(() => blockClick(s, blockIn(s, B, 't2'), 'Reject thing')); const d2 = await D();
     const c2 = await timed(() => s.clear(CC));
     const w3 = await timed(() => blockClick(s, blockIn(s, A, 't1'), 'Reject thing')); const d3 = await D();
-    const t2A = blockIn(s, A, 't2'); const t2Abtn = (await t2A.count()) ? await t2A.first().getByRole('button', { name: 'Reject thing', exact: true }).count() : 0;
-    let d4 = null;
-    if (t2Abtn) { await blockClick(s, t2A, 'Reject thing'); d4 = await D(); }
-    else { const sA4 = secOf(await replySections(s), A); apartRec('W-PRO8-Δ22 (c): its last step, Reject thing on A\'s t2', `not followed: ${sA4.blocks.length ? 'A\'s section shows no t2 block with Reject thing' : 'A\'s section is not shown'} once Name is rejected (CV-O2 shows an item not accepted in the session with the latest reply that covers it, B's, and keeps a section only for an item shown with it or an act on its things); a question on the text, not judged`); }
+    // Task K: W-PRO8-Δ22 (c) as corrected 2026-12-14 (the judge's Task J question 4): the step on A's t2 is dropped; the
+    // scene ends with the export, whose last act is the Reject of Name
     const { acts } = await exportedActs(s); const X = (acts || []).slice(n0);
     const R = `Rejected by ${BY}`, AC = `Accepted by ${BY}`;
     return allF(eq(d1, [R, AC, ''], 'Reject thing on B\'s t1: ot:Organization rejected, Name still accepted, Cost Center undecided'),
       eq(d2, ['', AC, R], 'Reject thing on B\'s t2: Cost Center rejected, no other item changes'),
       eq(d3, ['', R, ''], 'Reject thing on A\'s t1: Name rejected; ot:Organization and Cost Center undecided'),
-      d4 === null ? true : eq(d4, d3, 'Reject thing on A\'s t2: no item changes'),
       acts ? true : 'the export has no acts',
-      eq(X.map((a) => (/^clear/i.test(a.act) ? ['clear', a.key] : [a.act, a.key, a.decision])), [['decide', ORG, 'reject'], ['clear', ORG], ['decide', CC, 'reject'], ['clear', CC], ['decide', NAME, 'reject']], 'the acts after the Accept of Name, in order, none for the last Reject thing'),
+      eq(X.map((a) => (/^clear/i.test(a.act) ? ['clear', a.key] : [a.act, a.key, a.decision])), [['decide', ORG, 'reject'], ['clear', ORG], ['decide', CC, 'reject'], ['clear', CC], ['decide', NAME, 'reject']], 'the acts after the Accept of Name, in order, the last, the Reject of Name'),
       actIs(X[0], /^decide$/, [ORG, B], BY, w1, 'act 1'), actIs(X[1], /^clear/i, [ORG], BY, c1, 'act 2'), actIs(X[2], /^decide$/, [CC, B], BY, w2, 'act 3'), actIs(X[3], /^clear/i, [CC], BY, c2, 'act 4'), actIs(X[4], /^decide$/, [NAME, A], BY, w3, 'act 5'),
       eq(s.requests, [], 'request log'));
   });

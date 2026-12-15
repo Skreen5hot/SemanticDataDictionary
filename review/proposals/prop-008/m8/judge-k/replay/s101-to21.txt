@@ -1,0 +1,145 @@
+event 4: paste (1660 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 12: paste (1660 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 16: Merge dialog, choosing "t2" (recorded "t2")
+event 20: Split dialog lists ["at:object-type-attribute~1licence-0~1name-1","at:object-type-attribute~1licence-0~1code-2","at:object-type-attribute~1licence-0~1capacity-gb-3","at:object-type-attribute~1licence-0~1active-4"]; checking ["at:object-type-attribute~1licence-0~1name-1","at:object-type-attribute~1licence-0~1active-4"]
+before event 21 (splitGo  ): {
+ "message": "",
+ "sections": [
+  "d32d556d"
+ ],
+ "items": [
+  {
+   "key": "ot:object-type~1licence-0-0",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1name-1",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1code-2",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1active-4",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+   "dec": "",
+   "section": "d32d556d",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "d32d556d",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "d32d556d",
+   "own": "t1 cco:ont00001316 (Gimbal) From the LLM's replythe purchase of itot:object-type~1licence-0-0 at:object-type-attribute~1licence-0~1capacity-gb-3The records of ot:object-type~1licence-0-0 are about this. t1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision R"
+  }
+ ]
+}
+event 21: Split enabled: true
+event 21: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"d32d556d","items":["at:object-type-attribute~1licence-0~1name-1","at:object-type-attribute~1licence-0~1active-4"]}]}
+after event 21: {
+ "message": "",
+ "sections": [
+  "d32d556d"
+ ],
+ "items": [
+  {
+   "key": "ot:object-type~1licence-0-0",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1code-2",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1name-1",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1active-4",
+   "dec": "",
+   "section": "d32d556d",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+   "dec": "",
+   "section": "d32d556d",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "d32d556d",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "d32d556d",
+   "own": "t1 cco:ont00001316 (Gimbal) From the LLM's replythe purchase of itot:object-type~1licence-0-0 at:object-type-attribute~1licence-0~1capacity-gb-3The records of ot:object-type~1licence-0-0 are about this. t1 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision R"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "t1",
+   "section": "d32d556d",
+   "own": "Split from t1 cco:ont00001316 (Gimbal) Clear decision Reject thing"
+  }
+ ]
+}
