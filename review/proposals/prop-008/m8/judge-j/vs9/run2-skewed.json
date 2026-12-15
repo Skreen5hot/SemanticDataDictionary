@@ -1,0 +1,1820 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 3,
+    "scale": 1,
+    "runTag": "m8-j-vs9",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-Rzfoi7",
+    "startedAt": "2030-07-21T21:27:14.034Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3Factor": 1,
+    "g3": {
+      "contracts": 200,
+      "origin": {
+        "hand": 121,
+        "nsc-gen-json": 38,
+        "nsc-gen-csv": 41
+      },
+      "attempts": {
+        "hand": 131,
+        "nsc-gen-json": 47,
+        "nsc-gen-csv": 45
+      },
+      "admitted": {
+        "hand": 121,
+        "nsc-gen-json": 38,
+        "nsc-gen-csv": 41
+      },
+      "refusalCodes": {
+        "NSC-GEN-E09": 8,
+        "NSC-R06": 10,
+        "NSC-GEN-E08": 4,
+        "NSC-GEN-E05": 1
+      },
+      "valueKinds": {
+        "date": 156,
+        "datetime": 153,
+        "object": 163,
+        "boolean": 187,
+        "string": 297,
+        "decimal": 194,
+        "binary": 166,
+        "time": 148,
+        "uri": 137,
+        "integer": 174
+      },
+      "slotKinds": {
+        "type": 438,
+        "attribute": 1775,
+        "reference": 177,
+        "containment": 161
+      },
+      "readiness": {
+        "blocked": 108,
+        "ready": 92
+      },
+      "noArtifact": 33,
+      "twoArtifacts": 32,
+      "noRecordedDigest": 45,
+      "withExtension": 139,
+      "entities": {
+        "1": 103,
+        "2": 28,
+        "3": 22,
+        "4": 22,
+        "5": 25
+      },
+      "collectionsPerEntity": {
+        "1": 190,
+        "2": 127,
+        "3": 121
+      }
+    },
+    "finishedAt": "2030-07-21T21:55:01.996Z",
+    "totalMs": 1667964,
+    "cliCalls": 3777,
+    "cliMsSum": 4942453
+  },
+  "properties": {
+    "V-S9": {
+      "id": "V-S9",
+      "statement": "Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39's survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split's new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act's acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge's act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.",
+      "n": 130,
+      "pass": 130,
+      "fail": 0,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 777,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 369,
+          "fail": 0
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 369,
+          "fail": 0
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 369,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 369,
+          "fail": 0
+        },
+        "V-S9 (2026-12-14, reproducible from the seed alone): every accepted entry, merge and split carries its own by and at, and no acceptance written takes the act's time (R-S43)": {
+          "pass": 331,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 413,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 412,
+          "fail": 0
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 584,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 69,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 254,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 254,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 170,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 140,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 29,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 30,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 14,
+          "fail": 0
+        },
+        "regression ci-704f416 V-S9 g3/17 (saved inputs): the judge model refuses E-USAGE, exit 2 (a split whose attributes is [] is a malformed decision, R-S39, R-S18)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "Task J: every case but the named regressions is reproducible from its seed alone (V-S9, H-S1 as amended 2026-12-14): own attributions on every accepted entry, merge and split, drawn before any run; branch balancing per case. n counts these sequences, the named regressions and the replay of ci-704f416 V-S9 g3/17's saved inputs; the default-time sequences are reported apart, as 'V-S9 default time'.",
+        "Each act is judged against the judge's model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          17,
+          17,
+          26,
+          32,
+          20,
+          32,
+          23,
+          21,
+          43,
+          28,
+          25,
+          15,
+          31,
+          20,
+          22,
+          39,
+          18,
+          15,
+          35,
+          22,
+          25,
+          17,
+          15,
+          28,
+          18,
+          20,
+          35,
+          24,
+          24,
+          20,
+          32,
+          20,
+          49,
+          41,
+          23,
+          33,
+          16,
+          25,
+          24,
+          15,
+          29,
+          28,
+          24,
+          29,
+          16,
+          22,
+          16,
+          21,
+          16,
+          21,
+          18,
+          21,
+          17,
+          29,
+          31,
+          42,
+          26,
+          21,
+          33,
+          28,
+          20,
+          22,
+          24,
+          24,
+          22,
+          20,
+          21,
+          34,
+          20,
+          20,
+          27,
+          25,
+          22,
+          39,
+          22,
+          35,
+          15,
+          32,
+          26,
+          27,
+          21,
+          25,
+          32,
+          34,
+          32,
+          31,
+          20,
+          45,
+          21,
+          26,
+          24,
+          25,
+          15,
+          19,
+          15,
+          27,
+          31,
+          34,
+          16,
+          25,
+          21,
+          16,
+          27,
+          20,
+          23,
+          27,
+          29,
+          21,
+          19,
+          33,
+          21,
+          21,
+          32,
+          21,
+          19,
+          25,
+          20,
+          17,
+          15,
+          25,
+          24,
+          20,
+          15,
+          17,
+          15,
+          29,
+          20,
+          17,
+          42
+        ],
+        "set": {
+          "sequences": 104,
+          "acts": 772,
+          "refused": 441,
+          "written": 331,
+          "ownAttributions": 15583,
+          "fallbackAttributions": 0,
+          "actsWithFallback": 0,
+          "acceptancesFromAct": 0,
+          "survivors": {
+            "rule (1) referent": 44,
+            "rule (2) previous over new": 14,
+            "rule (3) different at": 7,
+            "rule (3) equal at": 0,
+            "rule (4) new": 20
+          },
+          "mergesTwoUnresolvedKeys": 1,
+          "mergesQM81": 0,
+          "digests": {
+            "0": {
+              "draws": "427c62e48a33eddbc646455dfdb88b817611998cbcd8cbdd945f6111e9bdc194",
+              "outputs": "e94a1ad3a962ba3efd0b1ba168a2d43a6e00384609a49521f5e0355a64f183be",
+              "commands": 32
+            },
+            "1": {
+              "draws": "4f4bfc581f2781d9eeee57abf69321c77e4cf84774342ca100b6a905a1765724",
+              "outputs": "6de71691385ab7bd95c782f800df15fbbdfe9b6cc2beea60d3afa7148b3e612c",
+              "commands": 17
+            },
+            "2": {
+              "draws": "76657003644dea25afe5cab5cff76c73be0a666a39e905ce17d84f5f303e52ce",
+              "outputs": "a00514d24a172903def37ae199d2263e9c35018f39e97d6616d2a1f32239bb21",
+              "commands": 26
+            },
+            "3": {
+              "draws": "ac721339b28a6ddda5c270809dac0b1a756b1c6d3aea433c76a6a03fc8179e52",
+              "outputs": "83c2e96a9a134bb1ef9af2062c8ac17a4f15dadfde0333bd7a0269c17d729f01",
+              "commands": 17
+            },
+            "5": {
+              "draws": "30ce4508efda6ed6d5ba082e8f47044885e7c8a1280cbc5dd1bfcde3c6f89116",
+              "outputs": "939de91e636b97c73fb267c0cfb20068cf3ed3c814db17999cdb66c1847624b5",
+              "commands": 32
+            },
+            "6": {
+              "draws": "23849ea73ecab5ccb146c4cf424df47cde8d35675a77673ea426894d24852fd0",
+              "outputs": "177dc43ff83a3be06be13179fa6bd854a99803a35d75d0c5b6d5ddd8e185dd0c",
+              "commands": 20
+            },
+            "7": {
+              "draws": "652414e5bdeb609688cf80763588ce75080792e37f6dffb6a72a23f74cfa743f",
+              "outputs": "f7892e9000b8ef050b57c4b0be9f541bf5707dccc4534ba805d26e0db3e0715a",
+              "commands": 43
+            },
+            "8": {
+              "draws": "f74e616ccf437a1490e5dd42405010666f19142879e23238af8ef071d44d50cd",
+              "outputs": "ca99ee291802b40aaee2c52381f5cc995a67b98608f9c52a27a53b6a9ec164df",
+              "commands": 23
+            },
+            "10": {
+              "draws": "d81ad868792589fbadc510bc20ca8c3741e3b05e9dbf7add38edfb550821de79",
+              "outputs": "27f13957df5bccf06f7ce14a9a70c5995b93fd2cbb5de9e845aab9d188de832e",
+              "commands": 21
+            },
+            "11": {
+              "draws": "220d6652666ebddffc00ea2a8f65e9867834a1b59cc507d91db612df79d498b0",
+              "outputs": "b4c8dbd2ecb8389e54e208ff6d844df72b6475ba35ea44eccd26846ecbde8c47",
+              "commands": 28
+            },
+            "12": {
+              "draws": "2fad0190621f54c11ca552a54313b7d8c9a82ecc6be1d24231770214e3f9cd8b",
+              "outputs": "3b2253e53e219dadb8ec201df488b9670866ef45521ab6bf10dbd61ff087b90c",
+              "commands": 25
+            },
+            "13": {
+              "draws": "c9c5ec8c6d4b853aefc0814a820064f103bc10e6138daafd0eaca54c461019cf",
+              "outputs": "2ec225eddc09369bd24eaae6a2f0ef138f55025f14262b3f861434a38acb5e61",
+              "commands": 31
+            },
+            "15": {
+              "draws": "006e3b09e55ea57fd221488325ea3d08b1d9d1d38c6be6a7cce53e270b8737bf",
+              "outputs": "2d51a476645c582ea0139c02c2a0bdba36bd87ac440e56bb4dfa7867c4082bac",
+              "commands": 15
+            },
+            "16": {
+              "draws": "6543819779a258537dadd4d4000d4c405de391f7aa032987caefb3e00e1929ea",
+              "outputs": "4429bf64dee8dc8ad8b5ea3ff051d3937747b936050fdfc0058ce8a6069d26de",
+              "commands": 39
+            },
+            "17": {
+              "draws": "02f785c16c4109e6f9b061ab56688c600ee063af81e1ab159dde7dd40e784b89",
+              "outputs": "d5da4008083aada6676e0b633c2c21496285b9e9411f34082186d65b2cf7b3bc",
+              "commands": 22
+            },
+            "18": {
+              "draws": "859673569b1d08a0d5609e6e2323a6bc1af0442a363f9a5764697f3bead7e598",
+              "outputs": "f288a79ced4f161925ff310316c8d6e2140bc5a4527fb03934bef5d29c39b618",
+              "commands": 20
+            },
+            "20": {
+              "draws": "6cb806267e00202797c01a8c7d611bb29c89fd8a9abc3d673d6e02190004ac8f",
+              "outputs": "42e41c9bbbb29c292c26972a3c98a0ea5ae19ecd4acbfc24ca2d481dd9cd7293",
+              "commands": 18
+            },
+            "21": {
+              "draws": "d43a8603d8332261386fae1aac355664c46913261a728cb0c3ed735872558b9d",
+              "outputs": "e8be5a22423d80cd83df8b0c2b3f77e67bfb4a441ac74399e87afa97aee6ee0b",
+              "commands": 35
+            },
+            "22": {
+              "draws": "fd3c9f67fcf838bddcbaf1f803997de93086590ce8261de1a68b73586bb04f00",
+              "outputs": "1af7589422b79cae9cc56b75a523bb8c1d21bca54ffcec4b4966b8bf30089787",
+              "commands": 15
+            },
+            "23": {
+              "draws": "547dbb4df6cbc8a2c1c246c4af2dfd28f21e65777d60e028808d228f55acf990",
+              "outputs": "20c36d6ba20bf1b72df93b95bfc3163d39f66c66698827c37cd9927d458d0131",
+              "commands": 22
+            },
+            "25": {
+              "draws": "31bd99cbdb25d66a9ca455bed144780436165c82fc37a09aac36eed20d7e8d87",
+              "outputs": "96aa1ce5c9033115ac24f6ce6e9d1041e23c6ace3cb775d8b2184ac0494fb45a",
+              "commands": 25
+            },
+            "26": {
+              "draws": "58fd8288fc732c93745d359fd45375007784c4ac573b3380a312f3f3c13f049e",
+              "outputs": "8d23840fe2757e94f5852ccd74a5798dfd4615a94e3a379d38eaacf5d55ca029",
+              "commands": 28
+            },
+            "27": {
+              "draws": "7c1801884b071bbc2b9eb52ab93fe276a735109d4d98468e678272d704d02b8e",
+              "outputs": "68de76f743503b9328a5c2538ab3f9a95b80dfa42771e8643385cec709b97231",
+              "commands": 17
+            },
+            "28": {
+              "draws": "62a9cc753e471bd21ede2cb3ee2ddf8412efd0a3a770cddb5b73acf795514063",
+              "outputs": "5635e63e472483a0b42bbb8d250f072169dfea5c05c5d626655ab8276da9bbfa",
+              "commands": 15
+            },
+            "30": {
+              "draws": "8cea0ca2a54c451bd6cb2f30237203f027673ba00409dfe59f197cccadbc63bd",
+              "outputs": "fff70f3f18b04742da5ccc2abda2083e105534c232adfb9fb99bddc86770dd44",
+              "commands": 35
+            },
+            "31": {
+              "draws": "a90a89ac3b287b269b57dcbb30172e096aa4b283b178664738f42d6cabf692c5",
+              "outputs": "1975d8dbd94afe7304476951f233c0912ace068e6f1b936d16e5bbc0d921239b",
+              "commands": 18
+            },
+            "32": {
+              "draws": "caedb7fea52ab609577df7bac56175cda68522404585d2249163ada54ad42fda",
+              "outputs": "193824ab104309541c481774cb3fe6eee2eeb1f8400f6b4753792f391c8ccc0b",
+              "commands": 20
+            },
+            "33": {
+              "draws": "a67c3fca59584fee999f889a902615e404956774fff08563f88575a1ea5c3c59",
+              "outputs": "07b497eae392244a80c0e0b5b5398c69fa815ddb2fa251ddeeed5e19866ab9e4",
+              "commands": 24
+            },
+            "35": {
+              "draws": "fc3a02725cfe574a266cdd93a1294adfa4cc3ea3f36695348525ef4f4f4a967e",
+              "outputs": "d5f20f2f48041e7fd630672c025312bb426db2df7df17b053d2d2b4dd25a53d2",
+              "commands": 24
+            },
+            "36": {
+              "draws": "ba19b735063011cc74bd6001664ed87853106b91c1765132124120fb10883146",
+              "outputs": "9e2e290a91668759e28eef066ccb69f5da4982fee7e11f242321c00132379e33",
+              "commands": 32
+            },
+            "37": {
+              "draws": "39d8109cf9a6f23c5f2a7f8703c91b5eb1d4691dff5ed439159c6d9ab0b08213",
+              "outputs": "ed1875ca074ea3cd6e69faeeb25970516851aa690c5b63e5b62a7a4f090ec725",
+              "commands": 20
+            },
+            "38": {
+              "draws": "b036f75051bbae92e106d674911c604ea9ee987b5ded04f230111e509d6070d8",
+              "outputs": "69d9d1efdb215675d4044d5f9639993a8957b21f86820a4ef3701aa48e0b36a2",
+              "commands": 49
+            },
+            "40": {
+              "draws": "ff78dee1c6b227cca1fe9dd2223c14e9389ab7ae69b0ce7ec296b88d699564bb",
+              "outputs": "2bc5d91b1fdd1626cdd04afd3fbacff74328ef7fa08b4c403eb528e00e53e9de",
+              "commands": 41
+            },
+            "41": {
+              "draws": "b0a1b298493005ecc4cd9e613f6ccba358b0cbbbc156d65f32d07851783da7d1",
+              "outputs": "776d347cf211ea4aecc77d163c810afec11ea8878c165c90032a61c08887763b",
+              "commands": 20
+            },
+            "42": {
+              "draws": "bb97fff09f42ecd7e84bccee56908f056c5a2e7e0af587c91ac2ed03a5051d7b",
+              "outputs": "8dffcbd8bef5fbd9e1b4e8b7038a66e980f05056f12bacdbe5b3287e329b4cca",
+              "commands": 33
+            },
+            "43": {
+              "draws": "ccd5d2ee6b95135fe7504008c590870ed73b3ceaf9d08d994ade592fdebccc08",
+              "outputs": "d05044327def1de9d85f73e8ac51ff0c7e73f08bb23e29180c9a669a7af4d42d",
+              "commands": 23
+            },
+            "45": {
+              "draws": "7272720209130c19a78a32337b1f46efc3d7fa2bcf67970056e5ce773cab4dbc",
+              "outputs": "e2fdf59f1161c1aa67a4c33fce74ed8dcf0a47f76afca2f0bb473bb5376b2d6e",
+              "commands": 25
+            },
+            "46": {
+              "draws": "163721f148dfbf63634568639aa9b4893629a25f77ceae2a46aae0c77ad0c0de",
+              "outputs": "00805ce024f6a8435a7dadddf89ea21811039865feee260ede04814b374525f5",
+              "commands": 16
+            },
+            "47": {
+              "draws": "a10bcd9b3dd86eb54265a99efee5fbe3da5dd4bca8fcfc44d64e52d6fb1e9cfb",
+              "outputs": "2b970ba6232a27df8edd5fbbb3df1e30ecea2ed3afd1fdcfa916d1916914c985",
+              "commands": 24
+            },
+            "48": {
+              "draws": "f4b411f90636fdee22d7ed2cf7de3dbdb05cf04b4d48d4dddceb427172f2291f",
+              "outputs": "3bbece4b627a11f628ddbabb6dc1fb0cacd4721e4540dfbb881b6ce796e8153b",
+              "commands": 29
+            },
+            "50": {
+              "draws": "3063734b9f2143e87e5dfd70edb9833bb3f23d7d87741ccaa4352a5aeae1c246",
+              "outputs": "ab2fa57a12fcf590064e6ef25a501b2e3e7e563c03575f9670141dfdcfd6e33e",
+              "commands": 28
+            },
+            "51": {
+              "draws": "9245de65fb67f28cf70847908d788a7beafb45d1d7f96243842390d9f4c0bdb7",
+              "outputs": "7e0e296d00e875b07772d4bc86ddb97f6204c96ddeab9097983d9267ccb8564c",
+              "commands": 15
+            },
+            "52": {
+              "draws": "478a42c23cfe3e2955bec15b248d15f22bafdae02aa0a0d53e2ac089c478fa40",
+              "outputs": "ba5877e5991bf7f22287d56dd1a62f8fde139401d1eac08ca6ce2bf1f0a58245",
+              "commands": 24
+            },
+            "53": {
+              "draws": "da922c7226c0a6f1b3b55d1d770c3f82c673d6a7101e0d4d7ede87541b823969",
+              "outputs": "e2ba687c2cae04bfe4c541fad524f4bb3943e33f5f48ef5c6024f5c4b127320a",
+              "commands": 29
+            },
+            "55": {
+              "draws": "33f2c4d74830a678197c741a1c95435aa8eb4215485ca7251c79a462cb34ab22",
+              "outputs": "85a125d525e8f5a04605c50ef3b1b37f0595671ade74f9c9f3e83e262a9450a2",
+              "commands": 16
+            },
+            "56": {
+              "draws": "8a7bcbe350418bbbb68ea531400fa0329240fb28ffad2cd4fd54f53b284be233",
+              "outputs": "57933f7344b774e841c13b5b7cd8acafec291c5f2a301faede517406fd0aa4a9",
+              "commands": 22
+            },
+            "57": {
+              "draws": "aa328b1fe4f3fb71dba3d23f2c727bc8dc2731172e60fc5ea80925d81eb542f9",
+              "outputs": "ff464a9cf7a7685ab9b8b15d7efe5fd60aabfc28e00cea6a46398604fca9cff0",
+              "commands": 21
+            },
+            "58": {
+              "draws": "4c80ede1558d57038ec2194585882ea0a3cdbf17b5588ad0298bff213e149d8f",
+              "outputs": "e99b5a288ddec04ea7f4a3ae1aedbb20ffbc2f451bc153f7eb73f9fd7588b5c2",
+              "commands": 16
+            },
+            "60": {
+              "draws": "118b188f42b1d072d26db799f4c78fd4bc31c3baa8482dca058887cd595fa761",
+              "outputs": "c30d39b3ea26c1965ba5d88c9749311e39ba399e9be8648decc1e3f57701e2eb",
+              "commands": 16
+            },
+            "61": {
+              "draws": "cae9d61c1470ac10aaf9781029dc6bd23576ed2553c3fd64af83de77a5ace0d3",
+              "outputs": "a61974322095504d689a9f106e332dc228c4c0a7633b8891b7d9472dd15aa745",
+              "commands": 21
+            },
+            "62": {
+              "draws": "4b5fbedd24c1029b0dbb87e7fadf061cf06744bd7346d7dca7c3067351245a73",
+              "outputs": "a34cfefa9a55eaff902ddc097414b34b4268d16fa85a4c99b9074301bc721dec",
+              "commands": 18
+            },
+            "63": {
+              "draws": "cee9eccbdbe60ac7252f8abeda5ddf6bebb9a520d9e1a43893a35533c595856a",
+              "outputs": "62ae33333ea978259e1d8d38469d9f8f6d0bfe6f74e1c780860d64cf97db1bc0",
+              "commands": 21
+            },
+            "65": {
+              "draws": "7a6d8bcc9aa89a441d86d8545d0a3b8f583374d472960c3201f95f9dd30f961c",
+              "outputs": "433c313caba42d6a41ee4c81422b16eb2d5a43a99d9c23d68b85c75bd49b3656",
+              "commands": 29
+            },
+            "66": {
+              "draws": "d090719f7ab81c58fa9d480c2e994cd7f80b1a20916b418c6b609ffe6fa2d2ae",
+              "outputs": "7e72157820df31a6021cb5445a80f5df99a8b9a70b9853d0bb4eda98f115a87b",
+              "commands": 17
+            },
+            "67": {
+              "draws": "e652816976fd02f268f25de7c898caddd2aa6f83fce193663436eb817dacaa0c",
+              "outputs": "7483fa942dda768cefdd45ac7a7285e660f2be25d90b07fe49f84cead00c244a",
+              "commands": 42
+            },
+            "68": {
+              "draws": "c6b4703a702475cfe5c8c4901c744312c8626b7be54209f740984f16ea813ff9",
+              "outputs": "aaa678c7444dc32b83fe515905fa436ab0c9c81d4f1071178632061d2e2c22cb",
+              "commands": 31
+            },
+            "70": {
+              "draws": "d343106572b255c85697987834714a397157605fe5d2f4e3c25d461cb08d3375",
+              "outputs": "1d21c7fb4d76de1589e3803dc5d91cc45956a21eec02d2a2a81ea1b9e27a0606",
+              "commands": 26
+            },
+            "71": {
+              "draws": "58c891a6516a738bd19b79cf832b2af3bde820e78726ed53770caf6c5a7086a7",
+              "outputs": "159589d5002b7f458e149affa6ba5e9c7d94f28d493bb338ec2f165c1dfdcf6c",
+              "commands": 33
+            },
+            "72": {
+              "draws": "da79d7d6ad7d5fcab82a2a2b5516c371c48ede744e6ef2838d070c03e76cb3fc",
+              "outputs": "1a765a31b1850002da5087d78e019b9bdb6c63912da2360a4c603da4962ef03c",
+              "commands": 21
+            },
+            "73": {
+              "draws": "5f61d9f42c69aee8fb2873571945213af9497b13f85a5235b580e28de8e275ea",
+              "outputs": "9a747fbb6182dde88a93f49caada1be860cee928443e52586466f865bfa92ea0",
+              "commands": 28
+            },
+            "75": {
+              "draws": "653d983b1bb951c8fa81807b004bbbe681b622874f480792b6a182acd19eda7d",
+              "outputs": "1988e7c743f146f61cd060e4c29fb403946576181ea1a6978864010c3dfa7ab6",
+              "commands": 20
+            },
+            "76": {
+              "draws": "7dcd99eaf8021db222c9e2099685b62fdbe03075318eaa5edbb19d42d889f477",
+              "outputs": "83728b63c7480b22f97fe39cba403b3986951efa78338a7d2510455e092693cd",
+              "commands": 22
+            },
+            "77": {
+              "draws": "29c6a3fac4dca986fb3d105d80d43c6990bf4fefddca9bb2a9e6248c1b081780",
+              "outputs": "1786b8f2fd5f944b7e393d1a6712969d0208cf7947a7841cdc50f36fb329e23f",
+              "commands": 24
+            },
+            "78": {
+              "draws": "a85dc59cf640cb4840e4138b249f64d0f984b1fd16d8bb5db4c5e95842b6489c",
+              "outputs": "61ce8d5e6ff5e9a41e17b1e8654420145a7807bf33827aad9795ee56c5dfdcf3",
+              "commands": 24
+            },
+            "80": {
+              "draws": "656af549eb45fee0f0b914185a751eeb7efef475a1d5e970a39dc43338baab2d",
+              "outputs": "eada96d9efbeaf003192f1d03c748f63c48c2a4bb8af42423beb43ff6a48e367",
+              "commands": 22
+            },
+            "81": {
+              "draws": "42d799c4cacc119346c9bae7a3b1e780024662e0a1e67b99d22905133fc865c9",
+              "outputs": "753e248ae9643ad85f71f8d2f8027cff689cbdfb311fdf80f0b2274f3487d240",
+              "commands": 20
+            },
+            "82": {
+              "draws": "4662c1c7bad8d833e854a1c6d9967548505eb55fcab2aaf70e714cfc835d6b98",
+              "outputs": "d42bcd3853056f4360832cf1a3d1944039f5b5aef4e0d6e0b7b55a519cfcd321",
+              "commands": 34
+            },
+            "83": {
+              "draws": "54f48892429fcd3c407800c3de477b331fc1d3d307c6b0791dc8e43151204910",
+              "outputs": "ee093f0e55ee6bfb54d38d4f16c2d9a67a45e5f03dfa2c73700b4703b11cc319",
+              "commands": 21
+            },
+            "85": {
+              "draws": "ff5b6467e275e4b7663c92fff7aa554e6064351e0626691a1f2c23afbb5bfebb",
+              "outputs": "4d01ad8a6ff11813e73b98cfd9e0bee780dc98094803d014f5fd67eadb19c4d3",
+              "commands": 20
+            },
+            "86": {
+              "draws": "420000117bdfcecc8d1ec7477c37829e86e24f486fd84cd6dbb7e53cea2c9389",
+              "outputs": "c11b89a0e9cbe03baca3901ec7033f685bed73d811190aa33542a9072fadf8b9",
+              "commands": 20
+            },
+            "87": {
+              "draws": "c41cc4580135e2c9905d4416e7745b3d348150eebd7873efa27322ec94db15e5",
+              "outputs": "0d2dfe21643b56336687e7528939bb8d0fe1ab3ba7d6be1e112c39314294bd32",
+              "commands": 27
+            },
+            "88": {
+              "draws": "f065b42c67f7581d6db38732dff3621344f14e8000f6df37278d9669814818ce",
+              "outputs": "3e2fff44e104a54ed1058e312132b398386dafccd248836e8671a71b89bf1b33",
+              "commands": 25
+            },
+            "90": {
+              "draws": "ba962e66fed426f2481a66302cae3602c498502bc05d1e9ba25c250c4e1ffe48",
+              "outputs": "6ada5937e2b108a93ceefd8ccf143c5c5c21e5c13e51bee40b72d38af64879d9",
+              "commands": 39
+            },
+            "91": {
+              "draws": "bf44d3dffb7b2f498f54fa68c6d27c17230dea2af23fe008f5a78f022fb76884",
+              "outputs": "a31daa29a18bfc5e35b5ecdfbe9027534bd7c0701d34a0f300cce1a248162a65",
+              "commands": 22
+            },
+            "92": {
+              "draws": "435843a58220b936193f61ac7af82646de994c8287e7470b0ee606b251150a8f",
+              "outputs": "2e97e4a27c7db13627cb87bb42ff74488b58e8babc3c2e0bb874454e1dd62414",
+              "commands": 35
+            },
+            "93": {
+              "draws": "0ec1f3d88565dcd52d6e6452700d8aff69303f4e2052c41a4080cc3dcafa748b",
+              "outputs": "f451349d0f22126e82141d72788a5b5136fa73aaee97b32cf236244fc6347a34",
+              "commands": 22
+            },
+            "95": {
+              "draws": "5f1c0277323d17b5c063af7854e360fd73b2de8fd479851e9e3847ad515f0a71",
+              "outputs": "2bb709ad52247dbc815c5e9f77255601782b81806e3601644ce826d81c624319",
+              "commands": 15
+            },
+            "96": {
+              "draws": "00ed8f558b48657eafbe45a1976c5c92050e02297d974a8e308e2a810c6210eb",
+              "outputs": "878999dc7692e5b63605ed5e66a205545c572390424c817a4669dc5ac60283ef",
+              "commands": 32
+            },
+            "97": {
+              "draws": "9d4fe8f332224bdc4737359e40cf1018cbfb65aa70e4b1a3472210d39323b7ad",
+              "outputs": "f546a9888822edf3b412afb606ec1010750c6c97decbe32b8d9590e57a4e4379",
+              "commands": 27
+            },
+            "98": {
+              "draws": "53d1554a272ce638d25ecfb6ba2902af8c413cf487f9abae35934e631356dbc0",
+              "outputs": "fc93c27a9f50a8d09a9ceef40c15abdee4cb77d23fcd2ed15196e84855d5803b",
+              "commands": 26
+            },
+            "g3-2": {
+              "draws": "039a1ce3f571c480fe271d0ba7ada664563e23b99a17ea5afd5972b7b8d3f4fc",
+              "outputs": "99be86b1bad10d80454e930469eefd3a456313812a64f68ffbd2fddd6286de09",
+              "commands": 21
+            },
+            "g3-3": {
+              "draws": "7a00a668a9faa324bf9a06630a66b5b0e993717c63a446c649db95229c071cc2",
+              "outputs": "31a2ea0106049c737f6b0eef3a495c07bd9c2b0d6709cb9c6ebee37d5106726f",
+              "commands": 25
+            },
+            "g3-0": {
+              "draws": "4221b77d1c98ac31b0bd4d778b77a8a1c9df9ef501b624ebe27ec42dead518f1",
+              "outputs": "da9dbfffcc4317d4ae019ca72a0d223858e17a1ad19abec3a26d98cd278c5058",
+              "commands": 32
+            },
+            "g3-1": {
+              "draws": "10cba08800d35569a2a94cf518b028a1f39c6bb573adafcf20d71c891c901733",
+              "outputs": "d0315b0a44b08a6c2fee798565dc45ebd20baa9385da4b67fd7ca9d899e9c0dc",
+              "commands": 34
+            },
+            "g3-5": {
+              "draws": "38e756edf45e19bd6594692f6ced59c683ebcb4672c225b90f8c6e6ab60728a8",
+              "outputs": "4807a8f202ab14c86e74084b9707ca80e02d6dd7eaa5678985ea7c23018cefb6",
+              "commands": 32
+            },
+            "g3-7": {
+              "draws": "3c388974a9f17517ea59443a330167ebc64edfb1a5aefec2d854a406442e374d",
+              "outputs": "006165f330b1bcfb3a40e6a3d946acdf26cd0fbd925646ddd14c40a4c79cf102",
+              "commands": 31
+            },
+            "g3-8": {
+              "draws": "2e4af101d53a711c0be61d0d88321b1438903d963a35d2f11637638997c8fd7d",
+              "outputs": "1d7bae762cad11ba30f761cffcb0cb6e83b890e0959bf9568b860dcec0de4a1c",
+              "commands": 20
+            },
+            "g3-6": {
+              "draws": "9fc9705c47081e65c119d3f07af14a997e4d148097ea3bc0a60eed35db01fa11",
+              "outputs": "d96ffc54cd7d80ef1636b1eef76f416ba088428188aff0743104ba72e821cef4",
+              "commands": 45
+            },
+            "g3-10": {
+              "draws": "13dd0fd1c8e68572e4ebd3df62e016577711b1f59f3bfccefe09ad0612beacb0",
+              "outputs": "2a0a49e0998783ecd13af86cfb7585d729def502d894bc2f9f2ab4f00f5da69b",
+              "commands": 21
+            },
+            "g3-11": {
+              "draws": "0b9b45e528a09a4517642c2d697392eaf3430552205baa205add775786e6025f",
+              "outputs": "847fb9f6f464ec43db02ee6cf08ffef37110d5fb34df2d2ef48b355a302d5128",
+              "commands": 26
+            },
+            "g3-12": {
+              "draws": "325807e401f07554a2cbfc2d8dcd7c2e7ddcc3df2cd7d0bbf51a573fad72df2e",
+              "outputs": "24e93b1c40425902921104a31a1473f61fcafa90c21cdceea4c47b8bfc8a0686",
+              "commands": 24
+            },
+            "g3-13": {
+              "draws": "89828530389dada386381b697820b41811ed546ea36df155d1e7788e21e6ab2e",
+              "outputs": "d12db43297e2c03b2f34766c92fc076b55cc22fba9a56b925f57a211a6b6d521",
+              "commands": 25
+            },
+            "g3-15": {
+              "draws": "beac89d0ebe149121a6d07607fbb5dc10ef51076edd42b44624ddc6741fc6a61",
+              "outputs": "cc601ad430a73ae8fa71b6ee04c401b6086d1a8c39be6e4072b6e2dbacde3da5",
+              "commands": 15
+            },
+            "g3-16": {
+              "draws": "2f81a3497743fd4734ba3efd939f296379c1c03297e88506b89874095f35891b",
+              "outputs": "db578d6a3a51e0ebc71882514292e003423329b8c122345264d534b0ebb58c75",
+              "commands": 19
+            },
+            "g3-17": {
+              "draws": "2777e6e0e0f58ab7b54eb8e4541e7fe452a58c78d48cbdcaeb6a662f3881289b",
+              "outputs": "b8dda2d2de21c2708574643f87e2fbe4d72a473e634ad886d3dddef52d275407",
+              "commands": 15
+            },
+            "g3-18": {
+              "draws": "7ed3e6b4b49571066edb3ff07ab088e07b6898fe9cd2fd62f49e3a2d3fc5a2cc",
+              "outputs": "699e34af2278320c52e2768a3d6672a997a80625d620d38bd1327b39a0bebd4a",
+              "commands": 27
+            },
+            "g3-20": {
+              "draws": "af66d569f5a0e06bfb2ed5fd47d52b45710bfb47268079084281697640381f7a",
+              "outputs": "2813036db4fcb00642113a64c8489726be6fe9d43216d484bf7a1d4152f5a7c6",
+              "commands": 31
+            },
+            "g3-21": {
+              "draws": "89578daa8fd54e81e444f99aaddd94152764d76342662582e12e44e2ad54210b",
+              "outputs": "9a5d52b45733859c96cd05af52f448dbf3445c83219bb82a908629b23c87f8fb",
+              "commands": 34
+            },
+            "g3-23": {
+              "draws": "5a581c67d2760c70b7a5958116f84bda678d11e529b53635389ebb6d55eb7ce2",
+              "outputs": "6681b8e446c67a11f3d2aa6d9366030a2d5748b802ececd30e60982ce8018991",
+              "commands": 16
+            },
+            "g3-22": {
+              "draws": "c3f47842e772bb8d44a3b5dcaa15a3f33749dd277d9adad85252e99c97a9d58a",
+              "outputs": "a6d952a6c135fa980268f6f82838bf835eb77098dcec4fc990bf32f86e16112f",
+              "commands": 25
+            },
+            "g3-26": {
+              "draws": "b315cbd97317c1903e6238d480f4712bc89c89905983c4ef27bfa02dc20f9fe6",
+              "outputs": "856e3751b2cd3519700c559a05b274645107729f0fb7c60f2f4fd2599fbd1b48",
+              "commands": 21
+            },
+            "g3-27": {
+              "draws": "c0f69f6743d8b502a25ecc54be1acf6cab56d0c4395a7b4371563fe69f7d631c",
+              "outputs": "60fbc2931959bad107c26a12e6f32663fd0c3b3987e2d37bb2f01404d12db5e4",
+              "commands": 16
+            },
+            "g3-25": {
+              "draws": "57ecbb6646a192d0f1fae80b697ff0af0ca2eca64237a262f39e3b1d7e85b7c8",
+              "outputs": "896c0933d9d9d09fb1c04676e1166a823dc5967b164d08633058a8c90868a93c",
+              "commands": 27
+            },
+            "g3-28": {
+              "draws": "520ae3b2560a3e3015b4a403a7786552312abd1c7348ee45a5bbbe5719da293e",
+              "outputs": "ddccd024c8ca5922195534f97c2aec36afd449958fe3118aec4cb3d30362732f",
+              "commands": 20
+            }
+          },
+          "digestDraws": "22a3f6ff4410958448d786d8ec9aa472696fa1fb2dae5ee573ec4485dd6558a6",
+          "digestOutputs": "6cf514e6f5755ca91cc4cae3dab66f0b031b92117fd0a412177029edb2eb7949",
+          "digestCases": 104
+        },
+        "stats": {
+          "attributions": {
+            "decisions": 21219,
+            "reports": 11710,
+            "uncovered": 192,
+            "merges": 607,
+            "splits": 288,
+            "malformed": 71
+          },
+          "f3": {
+            "merge": 16,
+            "split": 23,
+            "confirmation": 37,
+            "reportForm": 36
+          },
+          "regressions": 26,
+          "branches": {
+            "referent+non": 196,
+            "two-referents": 73,
+            "previous+new": 97,
+            "two-previous-equal-at": 28,
+            "two-previous-different-at": 63,
+            "two-new-different-candidate": 139,
+            "two-new-equal-candidate": 36,
+            "chain": 70,
+            "same-thing-twice": 62,
+            "bad-reference": 6
+          },
+          "splits": {
+            "valid": 325,
+            "invalid": 35,
+            "takesMergedNewKey": 7,
+            "takesMergedPreviousKeyWithSuffix": 0,
+            "inMergeAct": 178,
+            "ofCarried": 73
+          },
+          "acts": 1149,
+          "written": 443,
+          "refusals": {
+            "E-ACC-THING-ACT": 178,
+            "E-ACC-RELATION": 118,
+            "E-ACC-RANGE": 60,
+            "E-ACC-UNCOVERED": 86,
+            "E-USAGE": 97,
+            "E-ACC-ABOUT": 45,
+            "E-ACC-MISMATCH": 40,
+            "E-ACC-UNCONFIRMED": 7
+          },
+          "ambiguous": {
+            "both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)": 26,
+            "more than one E-ACC-THING-ACT failure": 38,
+            "the split of … leaves it no evidence": 8,
+            "the split of … … Address leaves it no evidence": 1,
+            "the split of … … leaves it no evidence": 1,
+            "the split of … … Number leaves it no evidence": 1
+          },
+          "readings": {
+            "Q-D1 C: an accepted attribute about a rejected type's reply referent": 545,
+            "F2: attribute relation range judged, owner unmapped": 75,
+            "Q-D1 C: an accepted attribute about a rejected type's known referent": 8
+          },
+          "keyFromMovedEvidence": 3,
+          "mergedIntoDangling": 0,
+          "mutations": {
+            "role": 42,
+            "about": 35,
+            "evidence": 37,
+            "referent-class": 29,
+            "thing-id": 18,
+            "referent-claim (wrong type after the right one)": 1,
+            "referent-shared": 15,
+            "referent-unknown": 22
+          },
+          "swapChecks": 86,
+          "reopenedReturned": 21,
+          "restorations": 30,
+          "reruns": 165,
+          "hashNames": 2380,
+          "variants": {
+            "changed-class": 21,
+            "drop-previous": 19,
+            "substitute": 30,
+            "wrong-known": 28,
+            "no-known": 20
+          },
+          "known": {
+            "bound": 458,
+            "withKnown": 146
+          },
+          "confirmations": {
+            "entries": 2585,
+            "earlierAct": 87,
+            "duplicates": 305,
+            "mergedOnly": 82,
+            "malformed": 28
+          },
+          "relations": {
+            "a": 586,
+            "b": 112,
+            "c": 599,
+            "err": 316,
+            "misplaced": 536
+          },
+          "namedAgain": 34
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m8-j-vs9/V-S9/0",
+        "m8-j-vs9/V-S9/1",
+        "m8-j-vs9/V-S9/2",
+        "m8-j-vs9/V-S9/3",
+        "m8-j-vs9/V-S9/5",
+        "m8-j-vs9/V-S9/6",
+        "m8-j-vs9/V-S9/7",
+        "m8-j-vs9/V-S9/8",
+        "m8-j-vs9/V-S9/10",
+        "m8-j-vs9/V-S9/11",
+        "m8-j-vs9/V-S9/12",
+        "m8-j-vs9/V-S9/13",
+        "m8-j-vs9/V-S9/15",
+        "m8-j-vs9/V-S9/16",
+        "m8-j-vs9/V-S9/17",
+        "m8-j-vs9/V-S9/18",
+        "m8-j-vs9/V-S9/20",
+        "m8-j-vs9/V-S9/21",
+        "m8-j-vs9/V-S9/22",
+        "m8-j-vs9/V-S9/23",
+        "m8-j-vs9/V-S9/25",
+        "m8-j-vs9/V-S9/26",
+        "m8-j-vs9/V-S9/27",
+        "m8-j-vs9/V-S9/28",
+        "m8-j-vs9/V-S9/30",
+        "m8-j-vs9/V-S9/31",
+        "m8-j-vs9/V-S9/32",
+        "m8-j-vs9/V-S9/33",
+        "m8-j-vs9/V-S9/35",
+        "m8-j-vs9/V-S9/36",
+        "m8-j-vs9/V-S9/37",
+        "m8-j-vs9/V-S9/38",
+        "m8-j-vs9/V-S9/40",
+        "m8-j-vs9/V-S9/41",
+        "m8-j-vs9/V-S9/42",
+        "m8-j-vs9/V-S9/43",
+        "m8-j-vs9/V-S9/45",
+        "m8-j-vs9/V-S9/46",
+        "m8-j-vs9/V-S9/47",
+        "m8-j-vs9/V-S9/48",
+        "m8-j-vs9/V-S9/50",
+        "m8-j-vs9/V-S9/51",
+        "m8-j-vs9/V-S9/52",
+        "m8-j-vs9/V-S9/53",
+        "m8-j-vs9/V-S9/55",
+        "m8-j-vs9/V-S9/56",
+        "m8-j-vs9/V-S9/57",
+        "m8-j-vs9/V-S9/58",
+        "m8-j-vs9/V-S9/60",
+        "m8-j-vs9/V-S9/61",
+        "m8-j-vs9/V-S9/62",
+        "m8-j-vs9/V-S9/63",
+        "m8-j-vs9/V-S9/65",
+        "m8-j-vs9/V-S9/66",
+        "m8-j-vs9/V-S9/67",
+        "m8-j-vs9/V-S9/68",
+        "m8-j-vs9/V-S9/70",
+        "m8-j-vs9/V-S9/71",
+        "m8-j-vs9/V-S9/72",
+        "m8-j-vs9/V-S9/73",
+        "m8-j-vs9/V-S9/75",
+        "m8-j-vs9/V-S9/76",
+        "m8-j-vs9/V-S9/77",
+        "m8-j-vs9/V-S9/78",
+        "m8-j-vs9/V-S9/80",
+        "m8-j-vs9/V-S9/81",
+        "m8-j-vs9/V-S9/82",
+        "m8-j-vs9/V-S9/83",
+        "m8-j-vs9/V-S9/85",
+        "m8-j-vs9/V-S9/86",
+        "m8-j-vs9/V-S9/87",
+        "m8-j-vs9/V-S9/88",
+        "m8-j-vs9/V-S9/90",
+        "m8-j-vs9/V-S9/91",
+        "m8-j-vs9/V-S9/92",
+        "m8-j-vs9/V-S9/93",
+        "m8-j-vs9/V-S9/95",
+        "m8-j-vs9/V-S9/96",
+        "m8-j-vs9/V-S9/97",
+        "m8-j-vs9/V-S9/98",
+        "m8-j-vs9/V-S9/g3/0",
+        "m8-j-vs9/V-S9/g3/1",
+        "m8-j-vs9/V-S9/g3/2",
+        "m8-j-vs9/V-S9/g3/3",
+        "m8-j-vs9/V-S9/g3/5",
+        "m8-j-vs9/V-S9/g3/6",
+        "m8-j-vs9/V-S9/g3/7",
+        "m8-j-vs9/V-S9/g3/8",
+        "m8-j-vs9/V-S9/g3/10",
+        "m8-j-vs9/V-S9/g3/11",
+        "m8-j-vs9/V-S9/g3/12",
+        "m8-j-vs9/V-S9/g3/13",
+        "m8-j-vs9/V-S9/g3/15",
+        "m8-j-vs9/V-S9/g3/16",
+        "m8-j-vs9/V-S9/g3/17",
+        "m8-j-vs9/V-S9/g3/18",
+        "m8-j-vs9/V-S9/g3/20",
+        "m8-j-vs9/V-S9/g3/21",
+        "m8-j-vs9/V-S9/g3/22",
+        "m8-j-vs9/V-S9/g3/23",
+        "m8-j-vs9/V-S9/g3/25",
+        "m8-j-vs9/V-S9/g3/26",
+        "m8-j-vs9/V-S9/g3/27",
+        "m8-j-vs9/V-S9/g3/28",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "ci-704f416/V-S9/g3/17 (saved inputs)",
+        "m8-j-vs9/V-S9/netguard"
+      ],
+      "ms": 1666144
+    },
+    "V-S9 default time": {
+      "id": "V-S9 default time",
+      "statement": "V-S9 (2026-12-14) default times: the same property over a separate, named set of sequences that leave some entries, merges and splits without their own by and at, so that they take the act's (R-S43); judged on the SDD as written: each acceptance.at taken from the act has the fixed form and lies within the command's run, from its start to its exit (UTC, to the second); every attribution that falls back to the act in one act has the same at; rule (3) from the acceptance.at values the previous SDD holds. Draws a function of the seed alone.",
+      "n": 26,
+      "pass": 26,
+      "fail": 0,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 158,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 82,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 82,
+          "fail": 0
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 119,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 29,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 74,
+          "fail": 0
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 74,
+          "fail": 0
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 74,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 74,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 53,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 53,
+          "fail": 0
+        },
+        "V-S9 default time: each acceptance.at taken from the act has the fixed form, the act's by, and lies within the command's run, from its start to its exit (UTC, to the second)": {
+          "pass": 57,
+          "fail": 0
+        },
+        "V-S9 default time: every attribution that falls back to the act in one act has the same at": {
+          "pass": 57,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 17,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 25,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 6,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 2,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 4,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 8,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "The set V-S9 default time: case indices i with i mod 5 = 4 (G1 and G3 alike), 26 of 130 sequences (at least 10 and at least one in ten at the stated n)."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          14,
+          27,
+          37,
+          21,
+          15,
+          30,
+          16,
+          26,
+          32,
+          14,
+          26,
+          26,
+          39,
+          39,
+          21,
+          21,
+          18,
+          28,
+          22,
+          17,
+          21,
+          16,
+          25,
+          20,
+          25,
+          21
+        ],
+        "set": {
+          "sequences": 26,
+          "acts": 194,
+          "refused": 120,
+          "written": 74,
+          "ownAttributions": 2379,
+          "fallbackAttributions": 1958,
+          "actsWithFallback": 57,
+          "acceptancesFromAct": 221,
+          "survivors": {
+            "rule (1) referent": 9,
+            "rule (2) previous over new": 5,
+            "rule (3) different at": 3,
+            "rule (3) equal at": 1,
+            "rule (4) new": 6
+          },
+          "mergesTwoUnresolvedKeys": 0,
+          "mergesQM81": 0,
+          "digests": {
+            "4": {
+              "draws": "f886c5565421c0104d783015fd3c4d2e04287b07face542a042c43ee0253c667",
+              "outputs": "1287303611922573fef98d1b460c33a3b761d4b3a62fab1a2a2a14be9566b4b2",
+              "commands": 14
+            },
+            "9": {
+              "draws": "a14acfe03c2f80edaa7e7c9b9aad476025b8cf4bbda43238fd4c3c1fdc65dce5",
+              "outputs": "20ca609c745caf053bb548dc86e92fdfec71a2f63bc6dffd694d21f6bfbf7a3b",
+              "commands": 27
+            },
+            "14": {
+              "draws": "119b9c7048112ca216b3924f6d966cdac998ac57a9496c328eb2f25bae8d2e9a",
+              "outputs": "b3f8bbc7dc67f32f278ecf92f2c8bfa73a56ff79043eb7886cac0417e5e3b754",
+              "commands": 37
+            },
+            "19": {
+              "draws": "ac6aa3f91ffe34f29cff516fe28d48a7b9f9099048aa9c4ce9ab06d5f9621988",
+              "outputs": "b6c0fa84128d8567a9559e753b7cef502fc4a507dfe414fb900e0c12528573cd",
+              "commands": 21
+            },
+            "24": {
+              "draws": "01b274b64a0287b668ecab3a0b7375e960be1e6eac95e62e575f346d4ac28caa",
+              "outputs": "7ac49dd57501612936bef258fa006db321d67c414489b28e449c42857a5bd3c8",
+              "commands": 15
+            },
+            "29": {
+              "draws": "5db6b4295ceef319ce1d41ef9502155485b07c3a3302c36fc72fd154047c5420",
+              "outputs": "b9ebafc6364268b070cbdb0c38fbc4f040e643e154571e84a6bd0061611f1711",
+              "commands": 30
+            },
+            "34": {
+              "draws": "13edb12dc2a4c9d75ea3e72ac953d96c5a4ffabd2e841a6e1554bf2644246b36",
+              "outputs": "b14c7b624ebdfb4cd75d7751e7243dab897476dac4dfde739c1c00339464f582",
+              "commands": 16
+            },
+            "39": {
+              "draws": "b440c5361fe477824ca1154a8f9a0ad03b7adadb6f65e180ab9c457fc3f168bf",
+              "outputs": "c094d537d625a45563ce9db80407a4f85bd52a6ab56e1b6b212333004ba4b4fd",
+              "commands": 26
+            },
+            "44": {
+              "draws": "039e36719baf7aeec7361c2325c03dcde616ef51e6b1c2b3924082a65c3c0b76",
+              "outputs": "57f22e3ae84fe450dd8a65e3357ce4b70e4c77d9dcb954f3a5e560f038e21d1e",
+              "commands": 32
+            },
+            "49": {
+              "draws": "f3edb271b790662d2ba6fcda75c7ea3e6f59cd5d10b3b1f75902b8a01c68374a",
+              "outputs": "602864179265c296591326ed519d52cf528a561c4fda123143a4703d24215e00",
+              "commands": 14
+            },
+            "54": {
+              "draws": "07e4b38daf201d25f0ab6e2df565a7e2da77a43d9dd32054224929ff37621e85",
+              "outputs": "e8275031a39ac50131e10b3635dc639cb280e54c19c7caff7ada2290b336d73a",
+              "commands": 26
+            },
+            "59": {
+              "draws": "290c6352845df85b56d9e03d48a63e9c004e913efa80b333ae930ac298349a02",
+              "outputs": "b434cfa42f00eb7dcac109ba86e7760967bb64c82522eb90bf19812be19e706c",
+              "commands": 26
+            },
+            "64": {
+              "draws": "bac315189bad35fa2be5e6f4194e12235f4f3af6eca5ecd365df753e8e6c25cb",
+              "outputs": "16027703bbe812aa12b138faacec44e7b414c5c0a5e06e249ac95d26fcf0210d",
+              "commands": 39
+            },
+            "69": {
+              "draws": "a871f2ad46a5c5ec32f2771886441a583700a17a0c91978692e7d9fa7ba29513",
+              "outputs": "8b67d3b1c9d4088cb0e0ba80dabab473c37423d8de61c8b4a407900e537a0437",
+              "commands": 39
+            },
+            "74": {
+              "draws": "e7258793e122c1bd48bdad8050f90160506b414f4a474554c541f88c96a91e80",
+              "outputs": "45fd5fce57207e1733642580266f403a885fec7bd040a70901f98cd92d3c2c86",
+              "commands": 21
+            },
+            "79": {
+              "draws": "242d6f2dd59d566d651b2341a1305a73782056eb2a452a88455d973799c29485",
+              "outputs": "ff865f262100af945c6a4909494dd1d4036cb2a9106647569b8097c7f41c50a6",
+              "commands": 21
+            },
+            "84": {
+              "draws": "a4eda09a66d14794722c1d17395b1fd08c56b7f8ae6dd58ab72db1f00192430a",
+              "outputs": "96b66cd08b4987867187a12f84d31c6cabe14392f647bff65eb50a5dd14e4f2e",
+              "commands": 18
+            },
+            "89": {
+              "draws": "79e29fb7fd00e56d317c20a3e119302d5c22fd5dade56a7f071aa0b975f29bd0",
+              "outputs": "2300fce8b82ae61de5e3e7e6d12a5208c02b09fadd6b95719bac10d16c09277b",
+              "commands": 28
+            },
+            "94": {
+              "draws": "12a66f80b0260baddfacafee25932c0eec9d23bd99d859c9dd38e9e15a641e0d",
+              "outputs": "1877ee7900329a9e2e5448ad9591a99f24700e00587fad19d0f39daf5d380ba3",
+              "commands": 22
+            },
+            "99": {
+              "draws": "be39f5d9edacb1d61497757b39c6168fc5bdda14693300b2cd0e2276acb9549c",
+              "outputs": "6a283b1b06802486e57e3b1165a8b0c1752a001a022a0428ea4f80fb57b59418",
+              "commands": 17
+            },
+            "g3-4": {
+              "draws": "f58d59db1c8a70cfce3ce8b03f36782c17ecd0f6cfe11c5991fc3d2b6ff075e3",
+              "outputs": "273d39e62f7da787236fa45bcb0f72019f2661fed1deb9ea061f72a4ffc9e054",
+              "commands": 21
+            },
+            "g3-9": {
+              "draws": "31197e57810051cf7a4e00444de8addfdbb7c3c2a141c8c7f7c501667c9954cc",
+              "outputs": "bd6412a4c13d79926b4472af440be51c7ad6bfdc4fa4a058e478dd236068c1a0",
+              "commands": 16
+            },
+            "g3-14": {
+              "draws": "e6385501d4b8680942d08d718ae6c7204d7843ea76b979910adb404e0538b17d",
+              "outputs": "e89b0808bc50dd8f50bebfec52a8dedea253a5ecf0357aba8bc15b82c827e34c",
+              "commands": 25
+            },
+            "g3-19": {
+              "draws": "d375d2cdd0172db6abe506a25af1776e07cd31a2f7b9052bf413168a15b997ce",
+              "outputs": "6e8f06eac861f1ba4e5266dec6daf46d331f6f75996388650ee01353830e79b2",
+              "commands": 20
+            },
+            "g3-24": {
+              "draws": "418fbf7da4dad7fcf1d177faaa8434a1d61279d479ca2e0578f013d4a47acba4",
+              "outputs": "f9ab3c922762866c5a4e2e941165a30569bd0cf8878e7117fb269547c572ae5c",
+              "commands": 25
+            },
+            "g3-29": {
+              "draws": "c5ed486c3112b6b5e52b4e45edcc060c9b6f73d82d9eaa9b5feb68170cdee75e",
+              "outputs": "eff5cc49e0b8cc003849cfccbe09bc54e1e390aaf9eeb5ed0caaa9d33bfa5da1",
+              "commands": 21
+            }
+          },
+          "digestDraws": "469a4878b3fc62f726c4898e8a715155adf03c1276c5cf2d2d07923f365b24d8",
+          "digestOutputs": "7ba3b8439bc45ed5d5f008a811da2c9f4ce850218db50bf67eb09cf821406d6d",
+          "digestCases": 26
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "m8-j-vs9/V-S9/4",
+        "m8-j-vs9/V-S9/9",
+        "m8-j-vs9/V-S9/14",
+        "m8-j-vs9/V-S9/19",
+        "m8-j-vs9/V-S9/24",
+        "m8-j-vs9/V-S9/29",
+        "m8-j-vs9/V-S9/34",
+        "m8-j-vs9/V-S9/39",
+        "m8-j-vs9/V-S9/44",
+        "m8-j-vs9/V-S9/49",
+        "m8-j-vs9/V-S9/54",
+        "m8-j-vs9/V-S9/59",
+        "m8-j-vs9/V-S9/64",
+        "m8-j-vs9/V-S9/69",
+        "m8-j-vs9/V-S9/74",
+        "m8-j-vs9/V-S9/79",
+        "m8-j-vs9/V-S9/84",
+        "m8-j-vs9/V-S9/89",
+        "m8-j-vs9/V-S9/94",
+        "m8-j-vs9/V-S9/99",
+        "m8-j-vs9/V-S9/g3/4",
+        "m8-j-vs9/V-S9/g3/9",
+        "m8-j-vs9/V-S9/g3/14",
+        "m8-j-vs9/V-S9/g3/19",
+        "m8-j-vs9/V-S9/g3/24",
+        "m8-j-vs9/V-S9/g3/29",
+        "m8-j-vs9/V-S9/netguard"
+      ],
+      "ms": 1666144
+    },
+    "V-S5 (v1.0, G4 sequences)": {
+      "id": "V-S5 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) the known binding (substituted, dropped or changed previous SDDs; a later act without --known or with the wrong one: E-ACC-MISMATCH), confirmations (R-S38's entry; malformed entries E-USAGE with R-S39's detail), E-ACC-RANGE messages, R-S35's v1.0 checks on every SDD written.",
+      "n": 155,
+      "pass": 155,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41)": {
+          "pass": 3808,
+          "fail": 0
+        },
+        "(v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41)": {
+          "pass": 1134,
+          "fail": 0
+        },
+        "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)": {
+          "pass": 443,
+          "fail": 0
+        },
+        "(v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43)": {
+          "pass": 412,
+          "fail": 0
+        },
+        "(v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38)": {
+          "pass": 443,
+          "fail": 0
+        },
+        "(v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits)": {
+          "pass": 344,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives": {
+          "pass": 60,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 137,
+          "fail": 0
+        },
+        "(v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations)": {
+          "pass": 71,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry": {
+          "pass": 25,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 14,
+          "fail": 0
+        },
+        "(v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18's per-key message": {
+          "pass": 7,
+          "fail": 0
+        },
+        "each later act that names a known thing an earlier act retired is refused E-ACC-MISMATCH with R-S18's retired message": {
+          "pass": 7,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "m8-j-vs9/V-S9/0",
+        "m8-j-vs9/V-S9/1",
+        "m8-j-vs9/V-S9/2",
+        "m8-j-vs9/V-S9/3",
+        "m8-j-vs9/V-S9/4",
+        "m8-j-vs9/V-S9/5",
+        "m8-j-vs9/V-S9/6",
+        "m8-j-vs9/V-S9/7",
+        "m8-j-vs9/V-S9/8",
+        "m8-j-vs9/V-S9/9",
+        "m8-j-vs9/V-S9/10",
+        "m8-j-vs9/V-S9/11",
+        "m8-j-vs9/V-S9/12",
+        "m8-j-vs9/V-S9/13",
+        "m8-j-vs9/V-S9/14",
+        "m8-j-vs9/V-S9/15",
+        "m8-j-vs9/V-S9/16",
+        "m8-j-vs9/V-S9/17",
+        "m8-j-vs9/V-S9/18",
+        "m8-j-vs9/V-S9/19",
+        "m8-j-vs9/V-S9/20",
+        "m8-j-vs9/V-S9/21",
+        "m8-j-vs9/V-S9/22",
+        "m8-j-vs9/V-S9/23",
+        "m8-j-vs9/V-S9/24",
+        "m8-j-vs9/V-S9/25",
+        "m8-j-vs9/V-S9/26",
+        "m8-j-vs9/V-S9/27",
+        "m8-j-vs9/V-S9/28",
+        "m8-j-vs9/V-S9/29",
+        "m8-j-vs9/V-S9/30",
+        "m8-j-vs9/V-S9/31",
+        "m8-j-vs9/V-S9/32",
+        "m8-j-vs9/V-S9/33",
+        "m8-j-vs9/V-S9/34",
+        "m8-j-vs9/V-S9/35",
+        "m8-j-vs9/V-S9/36",
+        "m8-j-vs9/V-S9/37",
+        "m8-j-vs9/V-S9/38",
+        "m8-j-vs9/V-S9/39",
+        "m8-j-vs9/V-S9/40",
+        "m8-j-vs9/V-S9/41",
+        "m8-j-vs9/V-S9/42",
+        "m8-j-vs9/V-S9/43",
+        "m8-j-vs9/V-S9/44",
+        "m8-j-vs9/V-S9/45",
+        "m8-j-vs9/V-S9/46",
+        "m8-j-vs9/V-S9/47",
+        "m8-j-vs9/V-S9/48",
+        "m8-j-vs9/V-S9/49",
+        "m8-j-vs9/V-S9/50",
+        "m8-j-vs9/V-S9/51",
+        "m8-j-vs9/V-S9/52",
+        "m8-j-vs9/V-S9/53",
+        "m8-j-vs9/V-S9/54",
+        "m8-j-vs9/V-S9/55",
+        "m8-j-vs9/V-S9/56",
+        "m8-j-vs9/V-S9/57",
+        "m8-j-vs9/V-S9/58",
+        "m8-j-vs9/V-S9/59",
+        "m8-j-vs9/V-S9/60",
+        "m8-j-vs9/V-S9/61",
+        "m8-j-vs9/V-S9/62",
+        "m8-j-vs9/V-S9/63",
+        "m8-j-vs9/V-S9/64",
+        "m8-j-vs9/V-S9/65",
+        "m8-j-vs9/V-S9/66",
+        "m8-j-vs9/V-S9/67",
+        "m8-j-vs9/V-S9/68",
+        "m8-j-vs9/V-S9/69",
+        "m8-j-vs9/V-S9/70",
+        "m8-j-vs9/V-S9/71",
+        "m8-j-vs9/V-S9/72",
+        "m8-j-vs9/V-S9/73",
+        "m8-j-vs9/V-S9/74",
+        "m8-j-vs9/V-S9/75",
+        "m8-j-vs9/V-S9/76",
+        "m8-j-vs9/V-S9/77",
+        "m8-j-vs9/V-S9/78",
+        "m8-j-vs9/V-S9/79",
+        "m8-j-vs9/V-S9/80",
+        "m8-j-vs9/V-S9/81",
+        "m8-j-vs9/V-S9/82",
+        "m8-j-vs9/V-S9/83",
+        "m8-j-vs9/V-S9/84",
+        "m8-j-vs9/V-S9/85",
+        "m8-j-vs9/V-S9/86",
+        "m8-j-vs9/V-S9/87",
+        "m8-j-vs9/V-S9/88",
+        "m8-j-vs9/V-S9/89",
+        "m8-j-vs9/V-S9/90",
+        "m8-j-vs9/V-S9/91",
+        "m8-j-vs9/V-S9/92",
+        "m8-j-vs9/V-S9/93",
+        "m8-j-vs9/V-S9/94",
+        "m8-j-vs9/V-S9/95",
+        "m8-j-vs9/V-S9/96",
+        "m8-j-vs9/V-S9/97",
+        "m8-j-vs9/V-S9/98",
+        "m8-j-vs9/V-S9/99",
+        "m8-j-vs9/V-S9/g3/0",
+        "m8-j-vs9/V-S9/g3/1",
+        "m8-j-vs9/V-S9/g3/2",
+        "m8-j-vs9/V-S9/g3/3",
+        "m8-j-vs9/V-S9/g3/4",
+        "m8-j-vs9/V-S9/g3/5",
+        "m8-j-vs9/V-S9/g3/6",
+        "m8-j-vs9/V-S9/g3/7",
+        "m8-j-vs9/V-S9/g3/8",
+        "m8-j-vs9/V-S9/g3/9",
+        "m8-j-vs9/V-S9/g3/10",
+        "m8-j-vs9/V-S9/g3/11",
+        "m8-j-vs9/V-S9/g3/12",
+        "m8-j-vs9/V-S9/g3/13",
+        "m8-j-vs9/V-S9/g3/14",
+        "m8-j-vs9/V-S9/g3/15",
+        "m8-j-vs9/V-S9/g3/16",
+        "m8-j-vs9/V-S9/g3/17",
+        "m8-j-vs9/V-S9/g3/18",
+        "m8-j-vs9/V-S9/g3/19",
+        "m8-j-vs9/V-S9/g3/20",
+        "m8-j-vs9/V-S9/g3/21",
+        "m8-j-vs9/V-S9/g3/22",
+        "m8-j-vs9/V-S9/g3/23",
+        "m8-j-vs9/V-S9/g3/24",
+        "m8-j-vs9/V-S9/g3/25",
+        "m8-j-vs9/V-S9/g3/26",
+        "m8-j-vs9/V-S9/g3/27",
+        "m8-j-vs9/V-S9/g3/28",
+        "m8-j-vs9/V-S9/g3/29",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50"
+      ],
+      "ms": 1666144
+    },
+    "V-S6 (v1.0, G4 sequences)": {
+      "id": "V-S6 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form, whichever attribution it comes from (R-S43); no other date or time.",
+      "n": 155,
+      "pass": 155,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43)": {
+          "pass": 443,
+          "fail": 0
+        },
+        "no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on)": {
+          "pass": 443,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "m8-j-vs9/V-S9/0",
+        "m8-j-vs9/V-S9/1",
+        "m8-j-vs9/V-S9/2",
+        "m8-j-vs9/V-S9/3",
+        "m8-j-vs9/V-S9/4",
+        "m8-j-vs9/V-S9/5",
+        "m8-j-vs9/V-S9/6",
+        "m8-j-vs9/V-S9/7",
+        "m8-j-vs9/V-S9/8",
+        "m8-j-vs9/V-S9/9",
+        "m8-j-vs9/V-S9/10",
+        "m8-j-vs9/V-S9/11",
+        "m8-j-vs9/V-S9/12",
+        "m8-j-vs9/V-S9/13",
+        "m8-j-vs9/V-S9/14",
+        "m8-j-vs9/V-S9/15",
+        "m8-j-vs9/V-S9/16",
+        "m8-j-vs9/V-S9/17",
+        "m8-j-vs9/V-S9/18",
+        "m8-j-vs9/V-S9/19",
+        "m8-j-vs9/V-S9/20",
+        "m8-j-vs9/V-S9/21",
+        "m8-j-vs9/V-S9/22",
+        "m8-j-vs9/V-S9/23",
+        "m8-j-vs9/V-S9/24",
+        "m8-j-vs9/V-S9/25",
+        "m8-j-vs9/V-S9/26",
+        "m8-j-vs9/V-S9/27",
+        "m8-j-vs9/V-S9/28",
+        "m8-j-vs9/V-S9/29",
+        "m8-j-vs9/V-S9/30",
+        "m8-j-vs9/V-S9/31",
+        "m8-j-vs9/V-S9/32",
+        "m8-j-vs9/V-S9/33",
+        "m8-j-vs9/V-S9/34",
+        "m8-j-vs9/V-S9/35",
+        "m8-j-vs9/V-S9/36",
+        "m8-j-vs9/V-S9/37",
+        "m8-j-vs9/V-S9/38",
+        "m8-j-vs9/V-S9/39",
+        "m8-j-vs9/V-S9/40",
+        "m8-j-vs9/V-S9/41",
+        "m8-j-vs9/V-S9/42",
+        "m8-j-vs9/V-S9/43",
+        "m8-j-vs9/V-S9/44",
+        "m8-j-vs9/V-S9/45",
+        "m8-j-vs9/V-S9/46",
+        "m8-j-vs9/V-S9/47",
+        "m8-j-vs9/V-S9/48",
+        "m8-j-vs9/V-S9/49",
+        "m8-j-vs9/V-S9/50",
+        "m8-j-vs9/V-S9/51",
+        "m8-j-vs9/V-S9/52",
+        "m8-j-vs9/V-S9/53",
+        "m8-j-vs9/V-S9/54",
+        "m8-j-vs9/V-S9/55",
+        "m8-j-vs9/V-S9/56",
+        "m8-j-vs9/V-S9/57",
+        "m8-j-vs9/V-S9/58",
+        "m8-j-vs9/V-S9/59",
+        "m8-j-vs9/V-S9/60",
+        "m8-j-vs9/V-S9/61",
+        "m8-j-vs9/V-S9/62",
+        "m8-j-vs9/V-S9/63",
+        "m8-j-vs9/V-S9/64",
+        "m8-j-vs9/V-S9/65",
+        "m8-j-vs9/V-S9/66",
+        "m8-j-vs9/V-S9/67",
+        "m8-j-vs9/V-S9/68",
+        "m8-j-vs9/V-S9/69",
+        "m8-j-vs9/V-S9/70",
+        "m8-j-vs9/V-S9/71",
+        "m8-j-vs9/V-S9/72",
+        "m8-j-vs9/V-S9/73",
+        "m8-j-vs9/V-S9/74",
+        "m8-j-vs9/V-S9/75",
+        "m8-j-vs9/V-S9/76",
+        "m8-j-vs9/V-S9/77",
+        "m8-j-vs9/V-S9/78",
+        "m8-j-vs9/V-S9/79",
+        "m8-j-vs9/V-S9/80",
+        "m8-j-vs9/V-S9/81",
+        "m8-j-vs9/V-S9/82",
+        "m8-j-vs9/V-S9/83",
+        "m8-j-vs9/V-S9/84",
+        "m8-j-vs9/V-S9/85",
+        "m8-j-vs9/V-S9/86",
+        "m8-j-vs9/V-S9/87",
+        "m8-j-vs9/V-S9/88",
+        "m8-j-vs9/V-S9/89",
+        "m8-j-vs9/V-S9/90",
+        "m8-j-vs9/V-S9/91",
+        "m8-j-vs9/V-S9/92",
+        "m8-j-vs9/V-S9/93",
+        "m8-j-vs9/V-S9/94",
+        "m8-j-vs9/V-S9/95",
+        "m8-j-vs9/V-S9/96",
+        "m8-j-vs9/V-S9/97",
+        "m8-j-vs9/V-S9/98",
+        "m8-j-vs9/V-S9/99",
+        "m8-j-vs9/V-S9/g3/0",
+        "m8-j-vs9/V-S9/g3/1",
+        "m8-j-vs9/V-S9/g3/2",
+        "m8-j-vs9/V-S9/g3/3",
+        "m8-j-vs9/V-S9/g3/4",
+        "m8-j-vs9/V-S9/g3/5",
+        "m8-j-vs9/V-S9/g3/6",
+        "m8-j-vs9/V-S9/g3/7",
+        "m8-j-vs9/V-S9/g3/8",
+        "m8-j-vs9/V-S9/g3/9",
+        "m8-j-vs9/V-S9/g3/10",
+        "m8-j-vs9/V-S9/g3/11",
+        "m8-j-vs9/V-S9/g3/12",
+        "m8-j-vs9/V-S9/g3/13",
+        "m8-j-vs9/V-S9/g3/14",
+        "m8-j-vs9/V-S9/g3/15",
+        "m8-j-vs9/V-S9/g3/16",
+        "m8-j-vs9/V-S9/g3/17",
+        "m8-j-vs9/V-S9/g3/18",
+        "m8-j-vs9/V-S9/g3/19",
+        "m8-j-vs9/V-S9/g3/20",
+        "m8-j-vs9/V-S9/g3/21",
+        "m8-j-vs9/V-S9/g3/22",
+        "m8-j-vs9/V-S9/g3/23",
+        "m8-j-vs9/V-S9/g3/24",
+        "m8-j-vs9/V-S9/g3/25",
+        "m8-j-vs9/V-S9/g3/26",
+        "m8-j-vs9/V-S9/g3/27",
+        "m8-j-vs9/V-S9/g3/28",
+        "m8-j-vs9/V-S9/g3/29",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50"
+      ],
+      "ms": 1666144
+    }
+  }
+}

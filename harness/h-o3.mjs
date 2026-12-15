@@ -446,8 +446,10 @@ await scene('W-PRJ-Δ4 (M3-7): with no folder access the page says so and the si
   const c = await computer({ folderAccess: false }); const s = await page(c);
   const banner = (await s.p.locator('[data-testid="no-folder-access"]').innerText()).trim();
   const openVisible = await s.p.locator('input[aria-label="Open schema"]').isVisible();
-  const saveLabel = (await s.p.locator('#save').innerText()).trim();
-  const r = all(eq(banner, NO_API, 'banner'), eq(openVisible, true, 'Open schema shown'), eq(saveLabel, 'Save SDD', 'save button'),
+  // Task J (W-PRJ-Δ4 restated 2026-12-14, §5): Open schema present and enabled; Save SDD present, its enabled state not judged
+  const openEnabled = await s.p.locator('input[aria-label="Open schema"]').isEnabled();
+  const saveLabel = (await s.p.locator('#save').innerText()).trim(); const saveVisible = await s.p.getByRole('button', { name: 'Save SDD', exact: true }).isVisible();
+  const r = all(eq(banner, NO_API, 'banner'), eq([openVisible, openEnabled], [true, true], 'Open schema present and enabled'), eq([saveLabel, saveVisible], ['Save SDD', true], 'Save SDD present (its enabled state not judged)'),
     eq(await s.p.getByRole('button', { name: 'Open project folder' }).count(), 0, 'no folder button'),
     eq(await s.p.getByRole('navigation', { name: 'Project' }).count(), 0, 'no sidebar'), eq(await s.p.getByTestId('statusbar').isVisible(), false, 'no status bar'));
   await c.close(); return r;
@@ -612,13 +614,15 @@ async function draftNotContinued(s, sessionId) {
     const main = document.querySelector('main') || document.body;
     const nc = [...document.querySelectorAll('[data-testid="draft-not-continued"]')].filter(vis).map((e) => norm(e.textContent));
     const buttons = [...main.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent || b.getAttribute('aria-label')));
+    // Task J (W-PRJ-Δ8, Δ11 restated 2026-12-14, §5): "no control continues it (absent)": a disabled one is present
+    const disabled = [...main.querySelectorAll('button')].filter((b) => vis(b) && b.disabled).map((b) => norm(b.textContent || b.getAttribute('aria-label')));
     const steps = document.querySelector('#draft-steps'); const items = [...main.querySelectorAll('[data-testid="item"]')].filter(vis).length;
-    return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), nc, buttons, steps: !!(steps && vis(steps)), items };
+    return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), nc, buttons, disabled, steps: !!(steps && vis(steps)), items };
   });
 }
 const notContinuedOk = (v, text, what) => all(eq(v.nc, [text], `${what}: the not-continued text`),
-  v.buttons.includes('Discard draft') ? true : `${what}: no Discard draft button: ${JSON.stringify(v.buttons)}`,
-  eq(v.buttons.filter((b) => ['Accept', 'Reject', 'Build prompt', 'Check reply', 'Save SDD to project', 'Reconsider', 'Accept all'].some((x) => b === x || b.startsWith('Accept all '))), [], `${what}: controls that continue it`),
+  v.buttons.includes('Discard draft') ? true : `${what}: Discard draft is not present and enabled: enabled ${JSON.stringify(v.buttons)}, disabled ${JSON.stringify(v.disabled || [])}`,
+  eq([...v.buttons, ...(v.disabled || [])].filter((b) => ['Accept', 'Reject', 'Build prompt', 'Check reply', 'Save SDD to project', 'Reconsider', 'Accept all'].some((x) => b === x || b.startsWith('Accept all '))), [], `${what}: controls that continue it, enabled or disabled (absent: restated 2026-12-14, §5)`),
   eq(v.steps, false, `${what}: the operator steps (#draft-steps) are shown`));
 /** A draft row as listed: its .light and .sr texts. */
 const draftRows = (s) => s.tree.locator('[data-testid="draft"]').evaluateAll((els) => els.map((e) => ({ key: e.dataset.key, light: e.querySelector('.light')?.textContent.trim() ?? '', sr: e.querySelector('.sr')?.textContent.trim() ?? '' })));

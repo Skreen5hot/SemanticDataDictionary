@@ -250,7 +250,11 @@ export function modelAccept({ skeleton, slots, prev = null, prevSha = null, know
     const rjOf = pair.map(rejectedRef);
     const res = pair.map((ref, j) => (rjOf[j] !== null ? null : resolve(ref)));
     const unres = res.map((x, j) => (x && (x.fail || x.unwritten) ? { j, key: x.key } : null)).filter(Boolean);
-    if (unres.length === 2 && unres[0].key !== unres[1].key) { ambiguous.push('both references of a merge are unresolved (open in the text, 2026-12-14)'); thingAct.push(fk(unres[0].key)); continue; }
+    // Task J (R-S39 as revised on the registrar's review of c9204a6, §5; W-CS6-Δ105): of two unresolved {key} references,
+    // the earlier of their two keys in key order (JavaScript string order), whichever comes first in the pair. An
+    // unresolved {key} with an unresolved {report, id} is Q-M8-1, open: flagged ambiguous, not judged on its key.
+    if (unres.length === 2 && unres[0].key !== null && unres[1].key !== null) { thingAct.push(fk([unres[0].key, unres[1].key].sort(jsOrder)[0])); continue; }
+    if (unres.length === 2 && unres[0].key !== unres[1].key) { ambiguous.push('an unresolved {key} reference paired with an unresolved {report, id} reference (Q-M8-1, open in the text)'); thingAct.push(fk(unres[0].key)); continue; }
     if (unres.length) { thingAct.push(fk(unres[0].key)); continue; }
     const rj = rjOf.filter((x) => x !== null);
     if (rj.length) { thingAct.push(f3(rj.sort(jsOrder)[0])); continue; }
