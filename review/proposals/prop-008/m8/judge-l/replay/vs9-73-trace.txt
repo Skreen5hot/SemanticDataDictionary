@@ -1,0 +1,44 @@
+V-S9 case 73, seed h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73 (replayed on Windows, page-free: CLI only)
+key traced: th:at:Data "Center" 30/Start#2
+
+commands (exit code):
+ 0 exit 0  parse 000-schema.json --out 001-inv.jsonld
+ 1 exit 0  skeleton 001-inv.jsonld --out 002-sk.jsonld
+ 2 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --max-lines 39 --keys 003-keys.json --out-dir 004-prompts
+ 3 exit 0  check 002-sk.jsonld 004-prompts\prompt-1-of-1.txt 005-paste.txt --out 006-report.jsonld
+ 4 exit 0  accept 002-sk.jsonld 001-inv.jsonld 007-decisions.json --checked 006-report.jsonld 005-paste.txt --out 008-sdd.jsonld
+ 5 exit 0  accept 002-sk.jsonld 001-inv.jsonld 009-decisions.json --checked 006-report.jsonld 005-paste.txt --previous 008-sdd.jsonld --out 010-sdd.jsonld
+ 6 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --previous 010-sdd.jsonld --max-lines 8 --out-dir 011-prompts
+ 7 exit 0  accept 002-sk.jsonld 001-inv.jsonld 012-decisions.json --checked 006-report.jsonld 005-paste.txt --previous 010-sdd.jsonld --out 013-sdd.jsonld
+ 8 exit 0  accept 002-sk.jsonld 001-inv.jsonld 014-decisions-swapped.json --checked 006-report.jsonld 005-paste.txt --previous 010-sdd.jsonld --out 015-sdd-swapped.jsonld
+ 9 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --previous 013-sdd.jsonld --keys 016-keys.json --out-dir 017-prompts
+10 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --previous 013-sdd.jsonld --max-lines 39 --keys 018-keys.json --out-dir 019-prompts
+11 exit 0  accept 002-sk.jsonld 001-inv.jsonld 020-decisions.json --checked 006-report.jsonld 005-paste.txt --previous 013-sdd.jsonld --out 021-sdd.jsonld
+12 exit 0  accept 002-sk.jsonld 001-inv.jsonld 022-decisions-swapped.json --checked 006-report.jsonld 005-paste.txt --previous 013-sdd.jsonld --out 023-sdd-swapped.jsonld
+13 exit 0  accept 002-sk.jsonld 001-inv.jsonld 024-decisions.json --checked 006-report.jsonld 005-paste.txt --previous 010-sdd.jsonld --out 025-sdd.jsonld
+14 exit 0  accept 002-sk.jsonld 001-inv.jsonld 026-decisions-swapped.json --checked 006-report.jsonld 005-paste.txt --previous 010-sdd.jsonld --out 027-sdd-swapped.jsonld
+15 exit 0  check 002-sk.jsonld 019-prompts\prompt-6-of-10.txt 028-paste.txt --out 029-report.jsonld
+16 exit 0  check 002-sk.jsonld 019-prompts\prompt-6-of-10.txt 030-paste.txt --out 031-report.jsonld
+17 exit 0  rerun 032-schema.json 025-sdd.jsonld --out-dir 033-rerun
+18 exit 0  skeleton 033-rerun\inventory.jsonld --out 034-sk.jsonld
+19 exit 0  prompt 034-sk.jsonld 033-rerun\inventory.jsonld --previous 025-sdd.jsonld --out-dir 035-prompts
+20 exit 0  check 034-sk.jsonld 035-prompts\prompt-3-of-3.txt 036-paste.txt --out 037-report.jsonld
+21 exit 1  accept 034-sk.jsonld 033-rerun\inventory.jsonld 038-decisions.json --checked 037-report.jsonld 036-paste.txt --previous 025-sdd.jsonld --out 039-sdd.jsonld
+22 exit 2  accept 034-sk.jsonld 033-rerun\inventory.jsonld 040-decisions.json --checked 037-report.jsonld 036-paste.txt --previous 025-sdd.jsonld --out 041-sdd.jsonld
+23 exit 0  rerun 042-schema.json 025-sdd.jsonld --out-dir 043-rerun
+24 exit 0  skeleton 043-rerun\inventory.jsonld --out 044-sk.jsonld
+25 exit 0  prompt 044-sk.jsonld 043-rerun\inventory.jsonld --previous 025-sdd.jsonld --out-dir 045-prompts
+26 exit 0  check 044-sk.jsonld 045-prompts\prompt-1-of-3.txt 046-paste.txt --out 047-report.jsonld
+27 exit 1  accept 044-sk.jsonld 043-rerun\inventory.jsonld 048-decisions.json --checked 047-report.jsonld 046-paste.txt --previous 025-sdd.jsonld --out 049-sdd.jsonld
+28 exit 1  accept 044-sk.jsonld 043-rerun\inventory.jsonld 050-decisions.json --checked 047-report.jsonld 046-paste.txt --previous 025-sdd.jsonld --out 051-sdd.jsonld
+29 exit 0  prompt 044-sk.jsonld 043-rerun\inventory.jsonld --out-dir 052-prompts
+
+where the key is, in each SDD written:
+  008-sdd.jsonld: absent
+  010-sdd.jsonld: in things
+  013-sdd.jsonld: in retiredThings, mergedInto ot:Rack 17
+  015-sdd-swapped.jsonld: in retiredThings, mergedInto ot:Rack 17
+  021-sdd.jsonld: in retiredThings, mergedInto ot:Rack 17
+  023-sdd-swapped.jsonld: in retiredThings, mergedInto ot:Rack 17
+  025-sdd.jsonld: in things
+  027-sdd-swapped.jsonld: in things

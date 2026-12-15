@@ -1,0 +1,184 @@
+event 3: paste (672 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 14: paste (944 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 20: Merge dialog, choosing "ot:Ticket 0" (recorded "ot:Ticket 0")
+before event 36 (build  ): {
+ "message": "",
+ "sections": [
+  "1efa52c3"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "1efa52c3",
+   "block": "t1",
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "1efa52c3",
+   "block": "ot:Ticket 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t1 cco:ont00000654 (Act of Terrorism) From the LLM's replya software productot:Ticket 0The records of ot:Ticket 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Ticket 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "ot:Ticket 0 Known from the previous SDD cco:ont00000654 (Act of Terrorism) t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t3 cco:ont00000468 (Office Building) From the LLM's reply\\ot:Ticket 0Evidence 2 for ot:Ticket 0. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  }
+ ]
+}
+after event 36: {
+ "message": "No open slots: there is nothing to put in a prompt.",
+ "sections": [
+  "1efa52c3"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "1efa52c3",
+   "block": "t1",
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "1efa52c3",
+   "block": "ot:Ticket 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t1 cco:ont00000654 (Act of Terrorism) From the LLM's replya software productot:Ticket 0The records of ot:Ticket 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Ticket 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "ot:Ticket 0 Known from the previous SDD cco:ont00000654 (Act of Terrorism) t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t3 cco:ont00000468 (Office Building) From the LLM's reply\\ot:Ticket 0Evidence 2 for ot:Ticket 0. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  }
+ ]
+}
+before event 38 (paste  ): {
+ "message": "No open slots: there is nothing to put in a prompt.",
+ "sections": [
+  "1efa52c3"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "1efa52c3",
+   "block": "t1",
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "1efa52c3",
+   "block": "ot:Ticket 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t1 cco:ont00000654 (Act of Terrorism) From the LLM's replya software productot:Ticket 0The records of ot:Ticket 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Ticket 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "ot:Ticket 0 Known from the previous SDD cco:ont00000654 (Act of Terrorism) t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t3 cco:ont00000468 (Office Building) From the LLM's reply\\ot:Ticket 0Evidence 2 for ot:Ticket 0. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  }
+ ]
+}
+event 38: paste (672 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+after event 38: {
+ "message": "",
+ "sections": [
+  "1efa52c3"
+ ],
+ "items": [
+  {
+   "key": "ot:Ticket 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "1efa52c3",
+   "block": "t1",
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "1efa52c3",
+   "block": "ot:Ticket 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t1 cco:ont00000654 (Act of Terrorism) From the LLM's replya software productot:Ticket 0The records of ot:Ticket 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Ticket 0",
+   "known": true,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "ot:Ticket 0 Known from the previous SDD cco:ont00000654 (Act of Terrorism) t2 and ot:Ticket 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "known": false,
+   "splitFrom": null,
+   "section": "1efa52c3",
+   "own": "t3 cco:ont00000468 (Office Building) From the LLM's reply\\ot:Ticket 0Evidence 2 for ot:Ticket 0. No item of this reply is about this thing, so it will not be saved. Reject thingMerge with…"
+  }
+ ]
+}

@@ -1,0 +1,1837 @@
+{
+  "harness": "OS-3 (harness/props/v-s.mjs)",
+  "spec": "spec/sdd-service.md §7",
+  "environment": {
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "chromium": null,
+    "jobs": 4,
+    "scale": 1,
+    "runTag": "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed",
+    "workDir": "C:\\Users\\aaron\\AppData\\Local\\Temp\\sdd-props-VInqGW",
+    "startedAt": "2026-12-15T13:01:32.974Z",
+    "termsSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "cliSha256": "3dbf6ecce6dd965d06bd4b0fedb0d002be31059c67903b1a2834b90f479f3b1c",
+    "impl": "src/cli/sdd.mjs",
+    "g3Factor": 1,
+    "g3": {
+      "contracts": 200,
+      "origin": {
+        "nsc-gen-csv": 42,
+        "nsc-gen-json": 45,
+        "hand": 113
+      },
+      "attempts": {
+        "nsc-gen-csv": 46,
+        "nsc-gen-json": 63,
+        "hand": 120
+      },
+      "admitted": {
+        "nsc-gen-csv": 42,
+        "nsc-gen-json": 45,
+        "hand": 113
+      },
+      "refusalCodes": {
+        "NSC-GEN-E08": 4,
+        "NSC-R06": 7,
+        "NSC-GEN-E05": 5,
+        "NSC-GEN-E04": 2,
+        "NSC-GEN-E09": 11
+      },
+      "valueKinds": {
+        "string": 298,
+        "integer": 186,
+        "decimal": 188,
+        "boolean": 156,
+        "binary": 130,
+        "uri": 163,
+        "object": 170,
+        "datetime": 155,
+        "time": 139,
+        "date": 132
+      },
+      "slotKinds": {
+        "type": 440,
+        "attribute": 1717,
+        "containment": 184,
+        "reference": 180
+      },
+      "readiness": {
+        "ready": 102,
+        "blocked": 98
+      },
+      "noArtifact": 23,
+      "twoArtifacts": 30,
+      "noRecordedDigest": 47,
+      "withExtension": 158,
+      "entities": {
+        "1": 112,
+        "2": 18,
+        "3": 15,
+        "4": 28,
+        "5": 27
+      },
+      "collectionsPerEntity": {
+        "1": 191,
+        "2": 124,
+        "3": 125
+      }
+    },
+    "finishedAt": "2026-12-15T13:17:32.262Z",
+    "totalMs": 959290,
+    "cliCalls": 3808,
+    "cliMsSum": 3490223
+  },
+  "properties": {
+    "V-S9": {
+      "id": "V-S9",
+      "statement": "Every thing key is, when first written, a type key or th: + one of its evidence keys, with at most one #n suffix, and opaque afterwards; no key of things is in retiredThings and no key is reassigned; a carried thing is byte-identical; a thing is carried iff R-S40 says so, its attributes changed otherwise (R8); merges leave R-S39's survivor (the same for either order) and retire a previously accepted loser with mergedInto; a split's new thing has splitFrom and only the moved keys; a carried attribute about a thing merged away or moved is open; every thing taking the act's acceptance and classed as information content has the confirmation R-S38 selects; no key is written that the act assigned to a thing it did not write; source names ending #2 and #10; a split in a merge's act taking the merged-away key (new: that key; previous: with #n); retired history kept across acts and restorations (R-S17, R-S40). Sequences of C-S3, C-S4, C-S6 and C-S7 over G4, n ≥ 100.",
+      "n": 132,
+      "pass": 132,
+      "fail": 0,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 825,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 382,
+          "fail": 0
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 382,
+          "fail": 0
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 382,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 382,
+          "fail": 0
+        },
+        "V-S9 (2026-12-14, reproducible from the seed alone): every accepted entry, merge and split carries its own by and at, and no acceptance written takes the act's time (R-S43)": {
+          "pass": 340,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 453,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 452,
+          "fail": 0
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 617,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 263,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 263,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 77,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 135,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 149,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 33,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 33,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 27,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 15,
+          "fail": 0
+        },
+        "regression ci-704f416 V-S9 g3/17 (saved inputs): the judge model refuses E-USAGE, exit 2 (a split whose attributes is [] is a malformed decision, R-S39, R-S18)": {
+          "pass": 1,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "Task J: every case but the named regressions is reproducible from its seed alone (V-S9, H-S1 as amended 2026-12-14): own attributions on every accepted entry, merge and split, drawn before any run; branch balancing per case. n counts these sequences, the named regressions and the replay of ci-704f416 V-S9 g3/17's saved inputs; the default-time sequences are reported apart, as 'V-S9 default time'.",
+        "Each act is judged against the judge's model of C-S6 (tools/lib/accept-model.mjs, from R-S17, R-S18, R-S35, R-S38 to R-S40 and R-S42), and by the clauses stated on the SDD alone. An act the model flags as ambiguous (a case the text leaves open; counts in extra.stats.ambiguous) is judged only by the latter."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          17,
+          21,
+          26,
+          30,
+          18,
+          29,
+          27,
+          23,
+          16,
+          14,
+          32,
+          24,
+          20,
+          18,
+          32,
+          36,
+          20,
+          21,
+          25,
+          16,
+          41,
+          14,
+          25,
+          14,
+          13,
+          23,
+          18,
+          22,
+          32,
+          25,
+          34,
+          26,
+          21,
+          22,
+          30,
+          30,
+          18,
+          22,
+          26,
+          20,
+          23,
+          39,
+          29,
+          29,
+          23,
+          16,
+          17,
+          26,
+          17,
+          25,
+          20,
+          30,
+          17,
+          26,
+          21,
+          22,
+          23,
+          24,
+          26,
+          30,
+          24,
+          23,
+          45,
+          15,
+          38,
+          22,
+          21,
+          31,
+          20,
+          34,
+          18,
+          37,
+          14,
+          28,
+          17,
+          36,
+          18,
+          32,
+          23,
+          20,
+          16,
+          30,
+          20,
+          40,
+          21,
+          30,
+          19,
+          36,
+          24,
+          23,
+          20,
+          35,
+          28,
+          23,
+          25,
+          36,
+          24,
+          37,
+          30,
+          21,
+          32,
+          15,
+          19,
+          29,
+          23,
+          32,
+          21,
+          33,
+          19,
+          33,
+          21,
+          21,
+          35,
+          21,
+          19,
+          25,
+          17,
+          20,
+          15,
+          20,
+          24,
+          30,
+          15,
+          17,
+          15,
+          29,
+          17,
+          21,
+          42,
+          21,
+          30
+        ],
+        "set": {
+          "sequences": 106,
+          "acts": 812,
+          "refused": 472,
+          "written": 340,
+          "ownAttributions": 18199,
+          "fallbackAttributions": 0,
+          "actsWithFallback": 0,
+          "acceptancesFromAct": 0,
+          "survivors": {
+            "rule (1) referent": 45,
+            "rule (2) previous over new": 21,
+            "rule (3) different at": 11,
+            "rule (3) equal at": 1,
+            "rule (4) new": 17
+          },
+          "mergesTwoUnresolvedKeys": 2,
+          "mergesQM81": 0,
+          "digests": {
+            "0": {
+              "draws": "d479de2ac3104606d6fe52ffe055a8a3143ddbd56bb87b3aa7facf48fe28e5c7",
+              "outputs": "8f3cec71d4edb941d30de2d644b421ae051a5fb9a15065bbd3b2fb147e6b7cb7",
+              "commands": 26
+            },
+            "1": {
+              "draws": "77bd6038e97c7c30b5adb36edeb90e947f7231dd6e3713c2158efc03ca2a92a5",
+              "outputs": "6fa9dc448bb72734cd52a479a69dff21c75d0fc25395e66a621be0c52a1ddee8",
+              "commands": 17
+            },
+            "2": {
+              "draws": "84eeaf34d25dd54c9537ed6ade131573001f489c596041351e80aa202b0137e8",
+              "outputs": "69254cf4f32957753d6fe3a5c318e9a47b98c4d305a3dfb2fdf7b05d6f23737d",
+              "commands": 30
+            },
+            "3": {
+              "draws": "bb5a3f3427df7a3ceb0b8c6415ddeb3e3c8db7bddabeda44f5cdffaf96066285",
+              "outputs": "45ab442d1ca0abcff3766c436a3b40ec749f1849445d53ee0e89a5acabf92b35",
+              "commands": 21
+            },
+            "5": {
+              "draws": "cb2615aebf39bc58526fe54fc9c4cd6b198803662b5ab7ce3d3b08f9b2a53103",
+              "outputs": "416de4dff8fac90a155aec3374170b7859a1a3d4ec6891714cc2297a49875659",
+              "commands": 18
+            },
+            "6": {
+              "draws": "93bcf7277f978c8c2cfad83fa341122e97ac2ba3b63ea28e991437d5544ad695",
+              "outputs": "2a998edc5a96c44cee26daaf3764a4e4ef1564dcfcd0207ba5cf7b3c40fcd94c",
+              "commands": 29
+            },
+            "7": {
+              "draws": "82c5363fce3073527f00fba1ae20ffd8e3290d65a669b44d20b1e0b868a93506",
+              "outputs": "a8e1e50d8b5034d43ac4ff57c2cf2219b70e4fb5c138112e44d69b018a33e984",
+              "commands": 27
+            },
+            "8": {
+              "draws": "0495718b8dea3a09ad3a39f9e9739eb7099d301147d4d23c8b3a5b640f239fe0",
+              "outputs": "b230d1c3d2d8e2516db4ef86acb932cb4dfd7f8d5fadc8bdff1f5046b0989865",
+              "commands": 23
+            },
+            "10": {
+              "draws": "3631c55398cd71da22b3df75e655ba71c57748b19aed0728090a4e7960cab153",
+              "outputs": "0f670ffbfad33f10efcdcee8c53c8aa1a07ede0c4c0118670c3638743cb28f8b",
+              "commands": 32
+            },
+            "11": {
+              "draws": "faecb71d9f20e48b0446ec8c33a77129f9c363f182c4491677aac0761de9047a",
+              "outputs": "42bfa80b0f1c01c07ec2d2d7e4b1febef6c5401607455ccf37c6225ab79dedf4",
+              "commands": 16
+            },
+            "12": {
+              "draws": "ff61fb541f39953bca58e0e57d6ba0bfafa9b637f8f2f08013d3c8232434516b",
+              "outputs": "d2707a24c8bf5df060c37af43f9954ab0d747263a5d56de9557f802b2ab80611",
+              "commands": 24
+            },
+            "13": {
+              "draws": "cc5a2551930c56a88978bc2113f924d91e4210ee076617896e97ff7466bc1009",
+              "outputs": "282d698cb82c0e1cf168c0d7fd0cd8604e3641ce3ed7f3e518bb5592d66597f3",
+              "commands": 14
+            },
+            "15": {
+              "draws": "84054f1a0743d7d3073c6403fe5c4e48e3ce3f4217022c9721930bdff3207edb",
+              "outputs": "f59549669dd7a315b272b3bd503f66908326f322dd31b9b98eda1a2f7e18e891",
+              "commands": 20
+            },
+            "16": {
+              "draws": "ca3af2a09af412b38fddbf9e0106e391d9804ab619acb91438dc46ae84c73413",
+              "outputs": "886dd026d453dbe16cc7c63f12f3c228d4436ce667c2ef3dd45933af6a9513bd",
+              "commands": 32
+            },
+            "17": {
+              "draws": "ab1bc32da89168a334de1470971773952203013f0d10ffaf966660828978acb7",
+              "outputs": "9221f5bfb5d21f0e23e80c59b128db953685588ad94f1003592c11f90a156058",
+              "commands": 36
+            },
+            "18": {
+              "draws": "8fc75674982c87c48ed2cbcf6766f11f809a9cb63d6240485a5ed46722ff5b0d",
+              "outputs": "b8a48db56ba1b954f569300d3268b1f0cfe9e8dc1fabf3be12b7627b3e281589",
+              "commands": 18
+            },
+            "20": {
+              "draws": "fb17e802e0cb742c9ccd4ef32929f599df1433d11e1ba4e294c8879e7ac44e64",
+              "outputs": "7f3e32f1e92ed89180d9b71e81ed38129bc71bd99168ba289aa55b5e59d03a14",
+              "commands": 20
+            },
+            "21": {
+              "draws": "2cb780f3ac36f910674e865b1a854823c28b0ecdf04b20040f765053810649ec",
+              "outputs": "12ecb895642257419432cff8251cfc1bb0d3c91c551c57421867bd45d8752850",
+              "commands": 21
+            },
+            "22": {
+              "draws": "3c952df0ede2f38449cae7621d76483c76a0e6071e73185c365f8ee0b1dcf9fe",
+              "outputs": "fe2b24b542eb276ba3c9bfee42cfd317100a601aa57a5d8661f53684482997b4",
+              "commands": 41
+            },
+            "23": {
+              "draws": "36ba12310707b07249f4290500418c6dd22c11a5fbea3dfddb20b577b68a9ad1",
+              "outputs": "c0d7c3dc053e306fa47a170087ee1ddf860ac7645988f5d81431664d2bf1e15f",
+              "commands": 25
+            },
+            "25": {
+              "draws": "df263720145d0cfd95574e1ff7dd9604364f8248217c3c227757eda706a4ed5a",
+              "outputs": "1ba030124575c099ab473ef7e066ce22819d96b0de601e0891badf7e64605f0f",
+              "commands": 16
+            },
+            "26": {
+              "draws": "a619e0f35ff7ab568162b9226fad4db93ad4e230480c9e35318f2a40c456b155",
+              "outputs": "e0bdd405d78e357fccf0824c067bd8e53b24ea8ac28ed4d1733fdad1da8cbdf9",
+              "commands": 25
+            },
+            "27": {
+              "draws": "2a7e76baaab8250186d29d1b88d4239fc9508fa6675cdb46800e4547a8b226e5",
+              "outputs": "6b9cd1ebc1c76b17fe00c5a1c1fa75b63ea455b3dd0d1e3066f833db4aeae65d",
+              "commands": 14
+            },
+            "28": {
+              "draws": "2a72f53a0dd53903f7cbb462c88fcd851e94d85d1ec3a07f1f1a998b727e349f",
+              "outputs": "bb4a18f356f8b05cbc7934d5ae65382e62545aa8d7de5daa87d2859170680ab1",
+              "commands": 14
+            },
+            "30": {
+              "draws": "ae89d262910dc389ecd0532bfd97c8c76545a9b242f71acd40f240ef4f939c62",
+              "outputs": "66e549b73c55f4a8e8cc99b071df3948692dc8223b6e1b92a62bdb5194d460bf",
+              "commands": 23
+            },
+            "31": {
+              "draws": "dc257651b981b8201b1c1e0e6df883c9ecb67907fc3d6da380e0f2b2b0310ab3",
+              "outputs": "bd88a5e5363a701fcf0ebe3c46cfbddaa5ff662c9dbee54ba96f69dffba8fef3",
+              "commands": 13
+            },
+            "32": {
+              "draws": "58708d4397512fef356354db247dcbd790c77f24ba30f6930052322945124753",
+              "outputs": "9ea2cfb84b9e12f8fb52d7d8743ddcdc68e273abeed1720c08d624240dbe7ffe",
+              "commands": 18
+            },
+            "33": {
+              "draws": "b90fbb6599cacf5054c17d10fd7eb769a43f12c73e98c74a000529a34a335742",
+              "outputs": "96bb5e561bf8830f3d199843552f2b8ebade1e28b286aa77d90cda284c0f2800",
+              "commands": 32
+            },
+            "35": {
+              "draws": "2ab29db10887056d6c5b9add6ef3bc01669aeecf84f4edbccdc88e8cd6b365bf",
+              "outputs": "6632b35e72166fcfeeec126cdba2d86a536daa4772de7f730d1c5719e1d6d777",
+              "commands": 22
+            },
+            "36": {
+              "draws": "6e9f191a1ed898f216db61c8305fe629ef95a4bd1911902473525af94a6f7e0d",
+              "outputs": "a8e6f20fcbcf61724754ea99ce3edc4553f72a154d6498ffddd43a0e7ac26a4a",
+              "commands": 34
+            },
+            "37": {
+              "draws": "f4838ae8aa3788ab1d0dd4812093dc9ea1aa692fa05cb2c3809aad74b57998d1",
+              "outputs": "94524b68f4bd613e570ae1b851ad019d2b3b8dff64925aeb223ddd26ac471987",
+              "commands": 25
+            },
+            "38": {
+              "draws": "787a8c69fbf89432dbc51d43d94a3a68629f85b126468649a29516ccb953933a",
+              "outputs": "92a8b740736fba89a434f578b823dfbfc6de0e7307acd1f2c0538f0385cd9044",
+              "commands": 26
+            },
+            "40": {
+              "draws": "ac941ec71c8db60758bf4a6c1f3d2f000b06bcd7268565e6d3ab55b0927b6e0b",
+              "outputs": "1066e259c70cdbc4acc74fab1385d44a773fc8d87ac1246465a011fc2e74becd",
+              "commands": 21
+            },
+            "41": {
+              "draws": "20c8e4083880668700f64affae3cc1b46717c00b02b7f008df6ee5858420b807",
+              "outputs": "1547f78a0f62af9a3106d95a9bfa0778418bc1dd3284ebe3cc505b78852b711d",
+              "commands": 30
+            },
+            "42": {
+              "draws": "623509ac5feb5c6114c2e3845629339cbccd07d3d1136304bf422277b196922c",
+              "outputs": "629a60c71b9c36e1930c3575521eee90934d6bbeb01deb4a44b08b7d0b766447",
+              "commands": 30
+            },
+            "43": {
+              "draws": "b25dc64c8d851547054e94c6568ad1fe761c532cfcabd45c0072d45cbf3c55f1",
+              "outputs": "c5bc1f700d91e2e542cef0a7026ad5ebf9784d0b3b502306a37872df402464a6",
+              "commands": 22
+            },
+            "45": {
+              "draws": "7098446c345fe90df93ba1fbbf87af05c205df1dd9b16e59766d1c6fd92c48e7",
+              "outputs": "7dec1114b54459dff646965822eb26ff11932c6a8011ddfba0241b26ae433735",
+              "commands": 18
+            },
+            "46": {
+              "draws": "054c35363fb4862141d7c7b7fb5b4732ba138f8cd71d4cfdad73b20d26a1d419",
+              "outputs": "57bc7d8001e623454c5e4a82c6ff46968da79bd3929a78df2dff437c841073e5",
+              "commands": 26
+            },
+            "47": {
+              "draws": "38f2ebf7d19d2c0c78535fa1e33fa99aaa024727745e14982c0d6a408afdf719",
+              "outputs": "134a9656818fbcf9faf05579e9d6a387216ddfdb676bbbf414115b51da30307f",
+              "commands": 22
+            },
+            "48": {
+              "draws": "fabc2fe683a22f25bffe28e5eb49ffb76956c0c03c5e44737ac2973c395a3835",
+              "outputs": "ab3c8da7c190d996039fa821bd8f363a2e7b924532d95bb68411eed778bcba2c",
+              "commands": 39
+            },
+            "50": {
+              "draws": "09547785db60f6492fb94088a9b4058464b3319808458de5c0e9424b0ea06894",
+              "outputs": "4ace51ab5a760f10a9ee71ef82893a1af5872d95ea15258ec1e4b1e7c73e6097",
+              "commands": 20
+            },
+            "51": {
+              "draws": "2d82de78f3ec0bece49bbc8f34ddf7fa938969ac7d08e6f01ce784ef49a8f36d",
+              "outputs": "96f970a2fd6468314f122bb9c65200a48a12648ea0a6d4ab347505cf0890b1f8",
+              "commands": 23
+            },
+            "52": {
+              "draws": "f7c5d1c7da03dee5bda114e6aef2c9fb1350b62cbc2470e84436a39edc637b5e",
+              "outputs": "7c0b079879a01e14f9e0a048d0fe7af1a4b7f11ff2558ac48cb5a17993dd0ca7",
+              "commands": 29
+            },
+            "53": {
+              "draws": "cf38e8038378a2dc3b70420bbc1024960aedf14b39955b9cac8635b8ab56ff30",
+              "outputs": "67723e6cfdfb16d3a9ca6de29d6f412a59aab68e4dcd8829969dc92ed90c62c0",
+              "commands": 29
+            },
+            "55": {
+              "draws": "dfa7222535a5cf5d0b5829da9317ddf2a523849b9bff53efa41aa5a5a24b7ceb",
+              "outputs": "4846fcb9f0769ea6cec442c2bb81601911fbf1911a2829b21d87e88887c003ee",
+              "commands": 23
+            },
+            "56": {
+              "draws": "0b35c029a58f19ae7312161326d8f9388df2699ab4b0bef850a370e6ca7b4323",
+              "outputs": "b017fe6c28eccb09288e6076cddd575d3902af4cc9f09d7cf2749a996b1110eb",
+              "commands": 16
+            },
+            "57": {
+              "draws": "ef408867e5c4f2dd865f67bccd4749c8d716ab2ceabd5ed9b928bb8d12aaae10",
+              "outputs": "ce7f5d89af46a81951cc95170ca651463e4c15965de2bda0b63f2f76423cab0f",
+              "commands": 17
+            },
+            "58": {
+              "draws": "19a5bcae4cbb3a51bc21048e532b68a3ff382822a9c1696b1a42c1bd225b90fd",
+              "outputs": "736819f92ec2d91813c699bc5a95e408b692d2c203affff19fa80a11a31d63b1",
+              "commands": 26
+            },
+            "60": {
+              "draws": "87420fd5699b9a4963a7685c526a10cdc939ebb35042b39098c80274f780627b",
+              "outputs": "7af3f623be28da65c652c5e2582f338e8e31f682380305e53c99da88f1c58417",
+              "commands": 17
+            },
+            "61": {
+              "draws": "b1ccc4ca7cd4c66371a6fe2df1a8fcc530f8377fb36f6a35ede6940f5da226da",
+              "outputs": "35e3cecd2a8c7b5524693d59323c37b0e4ef1ee1b2a7b65b7e4c723a3ed8a2a1",
+              "commands": 25
+            },
+            "62": {
+              "draws": "43f09132e5213e022b0bc4b25b39893763a60fdb28914bf9d42c69383e1178f8",
+              "outputs": "45e5d7841f9998ac4de2d64db18cc4486d23b77edeeb9bffe89a974a8fb480a5",
+              "commands": 20
+            },
+            "63": {
+              "draws": "bab5066022a858472129c27e19009308544e81aadeac96df768463a7b9bcedd0",
+              "outputs": "0abecce4d458863a8fbdb5c35c09928d4c06e259474c92c8ac50fa56570b0cb9",
+              "commands": 30
+            },
+            "65": {
+              "draws": "6ad7b707a5fdedf7a82a10b572d8e56819b4da9d25d9636f2bd8f3ae58f4223f",
+              "outputs": "29f0b72fab72678b9548c055fe1eaea2869e0cd067c8702b7303cab123681daf",
+              "commands": 17
+            },
+            "66": {
+              "draws": "b7b574c1b20642c006ff4ce40635770e5a13e5cf533e2f18c336c90be4fe18bf",
+              "outputs": "6c2e41afd9b56c5d0d2c8b8a44813e6361eb981d2899a0e4b86f63a44fc8ca91",
+              "commands": 26
+            },
+            "67": {
+              "draws": "69103097a00238d1ca4810b7d9fdfd8d8ee1d7a43c32de8c1f618a4c68d50e9f",
+              "outputs": "b5dd0261bb56e5565394d154296db93f3f6f114125f8be937ae1e623f4eccbde",
+              "commands": 21
+            },
+            "68": {
+              "draws": "1bdc34ad74726c8ed95ace1e3cd2ac43e74e2c696251b5aea396a837729e95fd",
+              "outputs": "f0c06430183ab59afec22370206c5e34e46da73886c8a54bf2a4bff17bf6768f",
+              "commands": 22
+            },
+            "70": {
+              "draws": "8ed231c17527d6b1a13ddb71e827f420b45c13f1b9ca1791cfc61fe30216086f",
+              "outputs": "f1c071940e831a69fe8fc20e379ddc6562806078a2179a87b9675456c882b08c",
+              "commands": 23
+            },
+            "71": {
+              "draws": "7bac649763452c101423ac5c021bc91560ec0532d0536583666687369f4684c4",
+              "outputs": "5cedd8d1e601f86adbe74fa0310b0ad9ac66eeeb2edb1bfcfc0c2e3c1d17e962",
+              "commands": 24
+            },
+            "72": {
+              "draws": "1fc4c334aa3e2c51109f9017493fa50c9909a0b3b98a88f7916652eae84b0a9b",
+              "outputs": "08412c72050e8c161452318463d2f68072d1077d365d4fba9a1cc6a938fb9bcb",
+              "commands": 26
+            },
+            "73": {
+              "draws": "80afd70ee27c76e9d66bd9c0ca7616cb203a00bbfa81f6f7a5914d088d330c0d",
+              "outputs": "c7e691d9303c1f0c5f13cf1e19e1b9965bb72d8f9deefa15e37b7b6149dbfbcb",
+              "commands": 30
+            },
+            "75": {
+              "draws": "2ef2b30d0ac74166046384ce60943230616a52a5fecb380452351ee5fe2ff528",
+              "outputs": "c3941770915da52ec8b6570fe3c79082d6f10fa60d66854d22cfa8d42701ee61",
+              "commands": 45
+            },
+            "76": {
+              "draws": "6cb0ee080e173eb38190d486fa18e29e4e07e2ba8dc669c1e2e35629acef246e",
+              "outputs": "98c1c34f8804565109871c8b02d6f1d40cc36e937a2ea44254b82f8c57edeec4",
+              "commands": 24
+            },
+            "77": {
+              "draws": "e46f5d2911d6d71df79c395b193eb6a19eb80eecf0bfd846c473d3edc6bda05b",
+              "outputs": "8bfcf5bc687acc5c3150217cbbd55e60499c5b7c5320467b512cd184ddc46b72",
+              "commands": 23
+            },
+            "78": {
+              "draws": "5333b4e34466cd1f2f5754e572f1972d4a776720d4e1abc975b1320c1711401e",
+              "outputs": "4f56f62630181e52835a3e3faeab8c627c043fdde98167116245c60e08a209c5",
+              "commands": 38
+            },
+            "80": {
+              "draws": "14add4fb2f938a5454c53c64b1a76a3a4740d46cc1c9773870be81eab5894f28",
+              "outputs": "15d325c87e34ad50dbc6754037dc1135956a68b743bcc27b63aabfab7bb17f48",
+              "commands": 15
+            },
+            "81": {
+              "draws": "5f426950b77c7769731a671127e853d05722ebbf61c823ea01a0fcfb0af395de",
+              "outputs": "d7235ab50a9eb32b4fb0f4b556db5f7787f4074e130b9ebe756942f760a9f972",
+              "commands": 31
+            },
+            "82": {
+              "draws": "0a43c5e092e78e190e1c57c920056e855cee5413d80f7640b481cb63bbb6f0ba",
+              "outputs": "638b767f32e3fe40e5b1b286bbe293b8a3b69f7cd0c50782d83f877f0828f982",
+              "commands": 22
+            },
+            "83": {
+              "draws": "cb4ba441ccf6eb45cccf169ae0b4c165371af99c02c280c07e4de78e16efb6a8",
+              "outputs": "f206c1d7c3ccd9cc0f86ba64ede34545074a79c1665a8965cc716be24e64fee4",
+              "commands": 21
+            },
+            "85": {
+              "draws": "36957305a5b8fd9dae5578fdb02759ad02793da187bc32b875704f3633a5eeab",
+              "outputs": "17ff2e76f6b4c8b606dcdb11c7c2be4da43297039b68c89bb3f8932da75c90e6",
+              "commands": 20
+            },
+            "86": {
+              "draws": "677361e346a0670e1dc968a9b7debc05a83e48fefe36e944eebc5e903ac8d37a",
+              "outputs": "432f7a52b6cbb9fe66052555347981e05328347447010c3e9043885c1ec5d0a9",
+              "commands": 37
+            },
+            "87": {
+              "draws": "ae3dce834c1bf05d3dc0b13a2a4da3386a2b7e7e404f1578dddc6e57e9a6c36f",
+              "outputs": "33c9541e5ba7e667094e1f975d3d8fd7850adcae6f60235b37e258ba25ae088f",
+              "commands": 34
+            },
+            "88": {
+              "draws": "914ec380796073f2f02b41b3614d949402bb18c7927f81107c8da1610774097f",
+              "outputs": "4b3844ea479c1f6f95dabdc664a397953368b3e3a45576f89692ccbd87ffae68",
+              "commands": 18
+            },
+            "90": {
+              "draws": "9641eef86f0cf43c7398be2188196cd121877349e706320a18bb9e5a156969ba",
+              "outputs": "3d6cfa73f69e66e9aa87b73483c42c92a95cc460c773077221c923279c52c9e3",
+              "commands": 28
+            },
+            "91": {
+              "draws": "54b96f71c24eb9b6a86821d49d66c816aae24f6645d6d9f0ace3b30b64c0786f",
+              "outputs": "ed17f26116e321162c506fb3e9ec842e628ad037001a15fa312b4b66dda696f9",
+              "commands": 14
+            },
+            "92": {
+              "draws": "a3bc8b6010490aa76edee2d1f12c3bb05c68cd9514b399fd12a422a10e2b4c0f",
+              "outputs": "44a83e3ec626ca19e6b0a58c902c3ced87debcf2287019c17e1c24ccaf3ccd92",
+              "commands": 36
+            },
+            "93": {
+              "draws": "7338b318fa5179c94930fe57a5ba4218eba15f2ea16f2d96262e2496f6e331de",
+              "outputs": "1d64d13b92ea33606b14082c2f2d6db4a26a6a3385be1bec13271d9d80bf9a5d",
+              "commands": 17
+            },
+            "95": {
+              "draws": "071e2c91b8fd77f5a5612b48a4e2755813ec5e2d9269daff2543db550e1c8da2",
+              "outputs": "f7b0adff8285954aa9e8850cabe2152e32266a48eeed1fc1f14bbe52497466b0",
+              "commands": 32
+            },
+            "96": {
+              "draws": "baf5a5f87a9b5edb074c93c1d0c6806ae64434dd6b838d539f762a5119a4cb90",
+              "outputs": "5e0a785ebd520314787a7d9cf2975427a60a865b8462f0d3da77b2cb15877f0a",
+              "commands": 18
+            },
+            "97": {
+              "draws": "360db24fc7ac9235a4c66a81a6c50b4619f20157ff3408ce9d019d4956af5642",
+              "outputs": "709e981698723ed253ee5d9873367a40216d143b583e3b0ceed65b8c337ec486",
+              "commands": 23
+            },
+            "98": {
+              "draws": "b9a2543c8743c1828f24796de58bfa641efd6c92e7cacbc66dc9ceb705443c77",
+              "outputs": "55bf4249c21350a75994e903f4b3a3b0908a57fca12ea06e60f26688fc35f658",
+              "commands": 20
+            },
+            "g3-1": {
+              "draws": "7da9bdc355b6e58fc055a8347741571deec1457b63a7c57276af9568d0b3a3ac",
+              "outputs": "c6fc11898c00dec425cea3eeebd2571ec9dd2cd901f3616e50fc531794d57148",
+              "commands": 16
+            },
+            "g3-0": {
+              "draws": "b373ead9a61339d81e498864f6abba528090d5dc46013d0d93b0b7193858d9ad",
+              "outputs": "777bc8c98695dd1e9a0d424929839c55e6e47c0b0faefca6894254efcd583bab",
+              "commands": 30
+            },
+            "g3-3": {
+              "draws": "fc56aa413a6b3c6390fd049f2c763b7272f54f4e03877f0a54879e02fd19a09c",
+              "outputs": "16e4f0111c6d1632538814c7431a7e073509fe434cb693cd1f6763f9bcd09aaa",
+              "commands": 20
+            },
+            "g3-2": {
+              "draws": "3b6d4f6f6582d362bebd0f917c5043f1fc9e289d24515a24ab00d2074a64948a",
+              "outputs": "ebf42c6c0787705321ed4d420165bafa4618c8a6814d6209cc12e19a588195f3",
+              "commands": 40
+            },
+            "g3-6": {
+              "draws": "a266434a97f311066de8663693f336500651cdcaf1f99cd07c3901cf29f5b7fc",
+              "outputs": "5b435c953c2233e66d83f12b5d82bf9db9cf3f72e9849e53581e5c96aa4fac7f",
+              "commands": 21
+            },
+            "g3-5": {
+              "draws": "7194c444d7b75006667e52267a3c4f3b69307823f036858ebd200083d241895c",
+              "outputs": "e5b49561cb50c70ff35845691e6f5234252314aebfd850fafedf4ed5d2b40c24",
+              "commands": 30
+            },
+            "g3-8": {
+              "draws": "0d2c4a27e0370c20608a653bc595e89c572871c705838427abcb9781564a00c2",
+              "outputs": "7bfae1449ab66b402bf0a0b9b4484b10598e5c549961d8e60106a9a384deb6cd",
+              "commands": 19
+            },
+            "g3-7": {
+              "draws": "cc421ca66d47fface5b9300ef53221a7d4f878e25278fbfd3aef0451880c4baa",
+              "outputs": "1e67369bdb8a37c4d8f2410657f485acdab841c48a37517d77c47e5c9f8fffd4",
+              "commands": 36
+            },
+            "g3-10": {
+              "draws": "fc5befabb465297d093dffb67d1f3455a451a1a843094314f98b5205db71f78d",
+              "outputs": "9991583e1cfc86a7c93b33049165e4be4e74653b69725dca60b6491f7968a651",
+              "commands": 24
+            },
+            "g3-11": {
+              "draws": "dc7432b8366cad6d42eb8dcc00808dedccf87526aa9ebe60cdc058192e646160",
+              "outputs": "f55dd1d4cbdfe3db8f4e7f05c46caaeaa0860717476c30e691d8d223654851ea",
+              "commands": 23
+            },
+            "g3-13": {
+              "draws": "61b5766a2f264a8f3c111ebe644bce450a9299333f6704e409acdf2afbd56a40",
+              "outputs": "046da1b82eefadaa3c138dd40475db6942fc4e4de622c995626dd55330d48491",
+              "commands": 20
+            },
+            "g3-12": {
+              "draws": "e9b131d2a07590e11b40631a33956ba9aa53afb82bc1796beed1958284d39082",
+              "outputs": "c925616b784ab638b6a49ae0e55c429c3832ec6492598c60dfd781ac66a21372",
+              "commands": 35
+            },
+            "g3-15": {
+              "draws": "c6f4f7227baaac477dc19abab085d69982d250a9ebacd720805c6b49064398d4",
+              "outputs": "adf5b22f04324a7a4924d69b382eff36d9fc00ab9df9e7406836f672d86069ab",
+              "commands": 28
+            },
+            "g3-16": {
+              "draws": "a44a86627cb68ce7178cea8d31821362645f6519502e60e69022370f14f89041",
+              "outputs": "2a5c9f845ef6b778d3b11b73c6e50e6dd4185702728633c37971902a7bd8d38d",
+              "commands": 23
+            },
+            "g3-17": {
+              "draws": "749dda58ff26b535df0b28e6f528667b7595ebc7925139eacfea332f292eaa93",
+              "outputs": "83dca9ca82dcf72e5d97500915023a1ac41af22d8d374d497bfad60f9861872e",
+              "commands": 25
+            },
+            "g3-18": {
+              "draws": "1784524abf6112d04b486db0b9e8eda35e8569694c1aea5f4cb50037a9a55ed9",
+              "outputs": "6672d0fe534045744ba5cdf1862d9534f6e416d59777446ac303d611164bfc18",
+              "commands": 36
+            },
+            "g3-21": {
+              "draws": "923da8206f53369808877e052c6ea0972157843a3b6959d80523124c57ba2a25",
+              "outputs": "83c9aa893a9eae1e6d8cf240e18e9d56d8edf35bd1974963ff220ddbe0462868",
+              "commands": 24
+            },
+            "g3-20": {
+              "draws": "d2fb865ba69c0daf08e9882854694c748c26995abd9dda0e3b8b94e1eea6ab60",
+              "outputs": "f570f05d09954e1de4e078d6f734b6e990d472901faa7cf591e67dc48e6fe985",
+              "commands": 37
+            },
+            "g3-22": {
+              "draws": "a452f396355cbbca88214575427f2be2d2d189681a2a16bd963d375f93d08ccf",
+              "outputs": "3270e24e4cc31bf3644c176c9d53f00bbba7e4cd81e0a3df112ff90b801ea974",
+              "commands": 30
+            },
+            "g3-25": {
+              "draws": "fa1957b81e96a027a2c8fa469811f7fef86ca85567bab7f85cde8e6564a9e246",
+              "outputs": "bd05e42d6333fdf92a717083faad447efbcc3ed2a2ba8da333fda44d336df2bf",
+              "commands": 21
+            },
+            "g3-23": {
+              "draws": "433ea870403cace46669dff56790c0478a398ae99b2830d062329113867a312a",
+              "outputs": "e77a254a4d8ca0fdb509ed87cb8c09971a231d3be9bb0449e47931e9fe5606fb",
+              "commands": 32
+            },
+            "g3-27": {
+              "draws": "a2d4fffd94d8019945ab056ca4522c6bfd3759155185c2beae407f8fea96165d",
+              "outputs": "a6fa5d6ec9238c85654d00a412c6333af8c258129f030b8ec6b1d6e0b0e1ccfe",
+              "commands": 15
+            },
+            "g3-26": {
+              "draws": "286ef045665bbca7536ffb8745204c124c9a9e9b550f21b80fe00a82c6a03f32",
+              "outputs": "b97711d5dae534c58fc049b10322105322d10369245b32b1ebdab371d123dde5",
+              "commands": 19
+            },
+            "g3-28": {
+              "draws": "04ca902487a72fa5e85cd13e1817936ba142bbcb2dbc22e43423c57394bd3f34",
+              "outputs": "04ae79fc5d003f23e350120846f5c4ef872f6e7f0f36e41e80dce2cbe0f3f778",
+              "commands": 29
+            },
+            "regl-620b-67": {
+              "draws": "69103097a00238d1ca4810b7d9fdfd8d8ee1d7a43c32de8c1f618a4c68d50e9f",
+              "outputs": "b5dd0261bb56e5565394d154296db93f3f6f114125f8be937ae1e623f4eccbde",
+              "commands": 21
+            },
+            "regl-620b-73": {
+              "draws": "80afd70ee27c76e9d66bd9c0ca7616cb203a00bbfa81f6f7a5914d088d330c0d",
+              "outputs": "c7e691d9303c1f0c5f13cf1e19e1b9965bb72d8f9deefa15e37b7b6149dbfbcb",
+              "commands": 30
+            }
+          },
+          "digestDraws": "bd0bd0f334cace84272db1d288d6feb62a31e578ea70296f6d90022f617bac29",
+          "digestOutputs": "8be64bcdd09cbc22de47c8ea0c9d11d48bad736e8e16adb2ba2f14e912c3ab1d",
+          "digestCases": 106
+        },
+        "stats": {
+          "attributions": {
+            "decisions": 23579,
+            "reports": 12573,
+            "uncovered": 249,
+            "merges": 689,
+            "splits": 344,
+            "malformed": 59
+          },
+          "f3": {
+            "merge": 26,
+            "split": 35,
+            "confirmation": 46,
+            "reportForm": 56
+          },
+          "regressions": 28,
+          "branches": {
+            "referent+non": 229,
+            "two-referents": 74,
+            "previous+new": 118,
+            "two-previous-equal-at": 19,
+            "two-previous-different-at": 76,
+            "two-new-different-candidate": 125,
+            "two-new-equal-candidate": 40,
+            "chain": 74,
+            "same-thing-twice": 74,
+            "bad-reference": 8
+          },
+          "splits": {
+            "valid": 379,
+            "invalid": 26,
+            "takesMergedNewKey": 15,
+            "takesMergedPreviousKeyWithSuffix": 1,
+            "inMergeAct": 217,
+            "ofCarried": 103
+          },
+          "acts": 1182,
+          "written": 452,
+          "refusals": {
+            "E-ACC-RELATION": 106,
+            "E-USAGE": 92,
+            "E-ACC-THING-ACT": 188,
+            "E-ACC-RANGE": 55,
+            "E-ACC-UNCOVERED": 111,
+            "E-ACC-ABOUT": 49,
+            "E-ACC-UNCONFIRMED": 9,
+            "E-ACC-MISMATCH": 29
+          },
+          "ambiguous": {
+            "more than one E-ACC-THING-ACT failure": 67,
+            "both E-ACC-ABOUT and E-ACC-RANGE apply (R-S18 lists them together)": 19,
+            "the split of … … leaves it no evidence": 3,
+            "the split of … leaves it no evidence": 1,
+            "the split of … … Number leaves it no evidence": 1
+          },
+          "readings": {
+            "Q-D1 C: an accepted attribute about a rejected type's reply referent": 553,
+            "F2: attribute relation range judged, owner unmapped": 50
+          },
+          "keyFromMovedEvidence": 2,
+          "mergedIntoDangling": 0,
+          "mutations": {
+            "evidence": 24,
+            "role": 32,
+            "referent-unknown": 28,
+            "about": 29,
+            "referent-class": 28,
+            "thing-id": 16,
+            "referent-shared": 16,
+            "referent-claim (wrong type after the right one)": 1
+          },
+          "swapChecks": 97,
+          "reopenedReturned": 20,
+          "restorations": 26,
+          "reruns": 157,
+          "hashNames": 2279,
+          "variants": {
+            "substitute": 41,
+            "wrong-known": 26,
+            "drop-previous": 23,
+            "no-known": 33,
+            "changed-class": 23
+          },
+          "known": {
+            "bound": 410,
+            "withKnown": 145
+          },
+          "confirmations": {
+            "entries": 2518,
+            "earlierAct": 87,
+            "duplicates": 258,
+            "mergedOnly": 69,
+            "malformed": 36
+          },
+          "relations": {
+            "a": 604,
+            "b": 92,
+            "c": 595,
+            "err": 294,
+            "misplaced": 589
+          },
+          "namedAgain": 30
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/0",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/1",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/2",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/3",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/5",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/6",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/7",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/8",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/10",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/11",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/12",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/13",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/15",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/16",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/17",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/18",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/20",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/21",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/22",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/23",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/25",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/26",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/27",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/28",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/30",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/31",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/32",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/33",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/35",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/36",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/37",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/38",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/40",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/41",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/42",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/43",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/45",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/46",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/47",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/48",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/51",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/52",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/53",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/55",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/56",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/57",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/58",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/60",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/61",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/62",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/63",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/65",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/66",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/68",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/70",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/71",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/72",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/75",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/76",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/77",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/78",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/80",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/81",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/82",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/83",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/85",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/86",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/87",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/88",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/90",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/91",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/92",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/93",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/95",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/96",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/97",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/98",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/0",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/1",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/2",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/3",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/5",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/6",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/7",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/8",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/10",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/11",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/12",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/13",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/15",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/16",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/17",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/18",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/20",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/21",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/22",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/23",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/25",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/26",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/27",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/28",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "ci-704f416/V-S9/g3/17 (saved inputs)",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/netguard"
+      ],
+      "ms": 958081
+    },
+    "V-S9 default time": {
+      "id": "V-S9 default time",
+      "statement": "V-S9 (2026-12-14) default times: the same property over a separate, named set of sequences that leave some entries, merges and splits without their own by and at, so that they take the act's (R-S43); judged on the SDD as written: each acceptance.at taken from the act has the fixed form and lies within the command's run, from its start to its exit (UTC, to the second); every attribution that falls back to the act in one act has the same at; rule (3) from the acceptance.at values the previous SDD holds. Draws a function of the seed alone.",
+      "n": 26,
+      "pass": 26,
+      "fail": 0,
+      "clauses": {
+        "G4: a correct reply with things validates (R-S36, R-S37)": {
+          "pass": 137,
+          "fail": 0
+        },
+        "every thing key is, when first written, a type key or th: + one of its evidence keys with at most one #n suffix, and a retired key is never assigned again (R-S39, R-S40)": {
+          "pass": 70,
+          "fail": 0
+        },
+        "`things` and `retiredThings` are disjoint in every SDD written (R-S40; V-S9)": {
+          "pass": 70,
+          "fail": 0
+        },
+        "every `mergedInto` names a key of the `things` or the `retiredThings` of the same SDD (R-S39, R-S40, merge history resolves)": {
+          "pass": 70,
+          "fail": 0
+        },
+        "(model) the SDD written is the judge model's: things (keys, survivors, splits, confirmations, carried records), retiredThings, mappings, about/role/relation, open and retired (R-S17, R-S38 to R-S40, R-S42)": {
+          "pass": 70,
+          "fail": 0
+        },
+        "G4 mutations (R-S36, R-S37): each is rejected with its code on its key": {
+          "pass": 25,
+          "fail": 0
+        },
+        "R-S17, R-S40: the previous SDD's retired and retiredThings are kept byte-identical except a key that is a slot (a type slot) again": {
+          "pass": 47,
+          "fail": 0
+        },
+        "a carried thing is byte-identical to its previous record (R-S40)": {
+          "pass": 47,
+          "fail": 0
+        },
+        "V-S9 default time: each acceptance.at taken from the act has the fixed form, the act's by, and lies within the command's run, from its start to its exit (UTC, to the second)": {
+          "pass": 56,
+          "fail": 0
+        },
+        "V-S9 default time: every attribution that falls back to the act in one act has the same at": {
+          "pass": 56,
+          "fail": 0
+        },
+        "a refused act writes nothing (R-S23)": {
+          "pass": 113,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 66,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 66,
+          "fail": 0
+        },
+        "every merge or split that names the referent of a type rejected in the act is refused E-ACC-THING-ACT with the type's key (R-S39), and R-S39's message": {
+          "pass": 8,
+          "fail": 0
+        },
+        "R-S39: the survivor is the same for either order (the act with every merge pair reversed writes the same SDD)": {
+          "pass": 20,
+          "fail": 0
+        },
+        "C-S7: the plan is R-S17's with R8 (an attribute about a thing not carried by R-S40 is changed)": {
+          "pass": 22,
+          "fail": 0
+        },
+        "every key holds as assigned before splits: the thing a split is applied to keeps its key (R-S39, F4; W-CS6-Δ32)": {
+          "pass": 7,
+          "fail": 0
+        },
+        "a known thing named again by a mapping accepted in the act is in `things` with its key (R-S40, named again; F1)": {
+          "pass": 3,
+          "fail": 0
+        },
+        "R-S36 (M3 review): a referent is reserved only by a type whose referent check passes; only the wrong type has E-CHK-REFERENT": {
+          "pass": 2,
+          "fail": 0
+        },
+        "network guard log empty for every CLI call of this property (R-S16/NG-S4)": {
+          "pass": 1,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [
+        "The set V-S9 default time: case indices i with i mod 5 = 4 (G1 and G3 alike), 26 of 132 sequences (at least 10 and at least one in ten at the stated n)."
+      ],
+      "extra": {
+        "sequenceLengths": [
+          18,
+          18,
+          21,
+          17,
+          20,
+          37,
+          20,
+          16,
+          23,
+          34,
+          17,
+          21,
+          20,
+          18,
+          30,
+          14,
+          29,
+          22,
+          33,
+          19,
+          38,
+          16,
+          33,
+          20,
+          21,
+          23
+        ],
+        "set": {
+          "sequences": 26,
+          "acts": 184,
+          "refused": 114,
+          "written": 70,
+          "ownAttributions": 2340,
+          "fallbackAttributions": 1912,
+          "actsWithFallback": 56,
+          "acceptancesFromAct": 312,
+          "survivors": {
+            "rule (1) referent": 14,
+            "rule (2) previous over new": 8,
+            "rule (3) different at": 3,
+            "rule (3) equal at": 1,
+            "rule (4) new": 3
+          },
+          "mergesTwoUnresolvedKeys": 3,
+          "mergesQM81": 0,
+          "digests": {
+            "4": {
+              "draws": "684eed88e8d9da74f5806d33d65a4e73c88a190d1298b06d92c215254b4eb4c8",
+              "outputs": "0b6bca4e6b161901f4117b6262f53d9fc1963e6fa1d633995eeebf9a9896e72d",
+              "commands": 18
+            },
+            "9": {
+              "draws": "413600e9d3573b6c7a6ff94b72bd49f47a2e5a1b76ca2953154e4fffc97aa802",
+              "outputs": "5ec60dd2e5e8b0a7d39c552d985d46003541db865bc43b5bd7e85aca145a3617",
+              "commands": 18
+            },
+            "14": {
+              "draws": "40fd7f7b8b4779c82e15b5d169de550b6e56586b4994901bf95b3bcc5ea13ba4",
+              "outputs": "e20848eae26953d941ba1d71e85a2d9887fac58f3276a4d6f08a3a66bba1c17e",
+              "commands": 21
+            },
+            "19": {
+              "draws": "1b97ea55df695435ae674be31396813485928f43e53cad45b42e794098463c0a",
+              "outputs": "dc46d48847de9fc38f19a3d59a16c494107eefbbdc9690ae3e7466f1fc4348e6",
+              "commands": 17
+            },
+            "24": {
+              "draws": "f44c74c93cf14ef9e888828bb19b43d0218e1ca6176a7bdc2c384173f8a05a0e",
+              "outputs": "2219fa6208d2b8694471edb46cc100ac1ed3fd6f288f7b42c2d2d6a6bcdb166a",
+              "commands": 20
+            },
+            "29": {
+              "draws": "f3c809d25e0fa0872fe2375dbae32e0834c3aef936268503d7291cb7ea8f89aa",
+              "outputs": "61cac86d3ec89acfb1b29b185d22631382eea41337343b1f9f94bcdaee57af7d",
+              "commands": 37
+            },
+            "34": {
+              "draws": "cc36fc070b0dab43242d4b2aa0ce00df0b338dd98f459a475d1e53ce04574610",
+              "outputs": "8c0e41c182533774580967d0f78c48c2dbbde78bcd299dbd82fdeaa700f5403a",
+              "commands": 20
+            },
+            "39": {
+              "draws": "12bef73e38cfe934b2829a44fb09c582eb56b5e814189212cbb6685f19e86a1f",
+              "outputs": "ea889aaa796609275cefda1ea55494f5f97ec2a0cf9b64b9a0a653e674864109",
+              "commands": 16
+            },
+            "44": {
+              "draws": "e14dc962460279e87a96793e708b1c513d3c1e8375b2528de18cbfeadae2f502",
+              "outputs": "f3b56c31de4c4adfa7829a4d07e84b3a07fd956f6ccc641dec1ba1e8865b3a05",
+              "commands": 23
+            },
+            "49": {
+              "draws": "f830d252b165fe7116a3f9324857de885f57dad81dc8a05f518f943b24203b4b",
+              "outputs": "70f9aacb9523eaa63051c62949a6c3c53d6a4342692f4258a629104cf3539a77",
+              "commands": 34
+            },
+            "54": {
+              "draws": "3848138e101092d474434234579932b80093addc25f5f8172361d9b3eef746cb",
+              "outputs": "eb877b9bc465d4e1f84eabbd15f44dd59705f665d1f41f7bf473206a3d986b40",
+              "commands": 17
+            },
+            "59": {
+              "draws": "8e1bf80c4e70bcab62270f78c8a1bbeb9553bfb7eda301290d43817ad928b186",
+              "outputs": "5b5a6a47387fa8fdcd999195557c700effe2a831e477ebfc832426a19f7bf7be",
+              "commands": 21
+            },
+            "64": {
+              "draws": "e99c9c344b228ab9035a89a60e9a0bbcf3010040369e6ecc3f168a688bcc86c2",
+              "outputs": "d03a6a5520a5d2959083966a30d87a73e2a87527ca657f1150e8fcd150aa9629",
+              "commands": 20
+            },
+            "69": {
+              "draws": "908dc3f291c600f6f2f075a73ff914b174128ddc75f79b752b927100a6b6f90f",
+              "outputs": "99562d58287d972d0605dff5990f976204b68cabff406ddeee8ee6740e4292ef",
+              "commands": 18
+            },
+            "74": {
+              "draws": "0baa32383cd0b9fc88a673fc21cbf48167d981e24defc60ba28d8343f8caeded",
+              "outputs": "dfe8084723650f22786681b9c0daedd4aecd3ef8f035a85ae00dba82e9ec77fb",
+              "commands": 30
+            },
+            "79": {
+              "draws": "22da52c446d71f9fa3450a5ee4a9e2684a1cc1a4dc09a68b12a2dc2f6cbf4126",
+              "outputs": "d5301df173723019b9af7255bd128f8f83f8ee9ae936e99b9ccd7307abaa93e7",
+              "commands": 14
+            },
+            "84": {
+              "draws": "6699fbd7def9f452c974c68a3e8996b5e9fba6a0ab00448e29c08346e649dc3b",
+              "outputs": "6d212dc1dcd21e15b29956108970dde068ba8a090b85f14bd60ee2d27d499143",
+              "commands": 29
+            },
+            "89": {
+              "draws": "3d94442a11b06df2216797547d860c80c2496a8eb26954fce7ec1fc06c4b5d02",
+              "outputs": "6b78078906d63cabeb497c6120e68a99c0aea03130b9dc971c2644172e2ec988",
+              "commands": 22
+            },
+            "94": {
+              "draws": "d9c6cd9ee8fffc003c8067908da1660629cbae8fbece50f2da140c0060537d88",
+              "outputs": "1f68162c8e13b687c33f31d055ef020adda5c9ca10043c54a51bd86e8e20a889",
+              "commands": 33
+            },
+            "99": {
+              "draws": "28c947c84f3b842291e859da6af6d39f2cfc6c70e08b1976a21ac31f3c39ef8d",
+              "outputs": "5a3f8c3c356efb1374103d3cc4d13cd2c8a414359df2bfe4a6ebb4e2c9cfd4d5",
+              "commands": 19
+            },
+            "g3-4": {
+              "draws": "da510d96d2b2854363d28e253783eaf4ce4f83d7e55ea794e1f3c808f2c9c12a",
+              "outputs": "00c4a1bf02259affdf916975f4daf8e1d837951e4d3a44e587f7ff4047502947",
+              "commands": 38
+            },
+            "g3-9": {
+              "draws": "ba787e8172345158174e81f1eb42e82fb7788349beb12f15b58cf76df1f989f2",
+              "outputs": "90703963d363aa6f9c0d3267807c604f0646d811abaf737dc5c7effc8d573dff",
+              "commands": 16
+            },
+            "g3-14": {
+              "draws": "e16beaca1b0b708990555705ddb9bce4f2501f1dc7bb90d5ddf49ac6e1e7d946",
+              "outputs": "bfbc392cdce80e4efc6f381f774dc5d8fffab6b23b969791949e163f0df10237",
+              "commands": 33
+            },
+            "g3-19": {
+              "draws": "9d463529c32102aa48b3410750b9519237be61bc35ceced66b919c40f1cbf72d",
+              "outputs": "8568cd706b6b7a00ad172a899dda721f43b2e826605e993c7c513eb1e7391b9f",
+              "commands": 20
+            },
+            "g3-24": {
+              "draws": "30029f8fd053acc2625fa01f39a1c0118ac4e237c04204c1aa9ce009d134551f",
+              "outputs": "421b7b46814fc7650b84860c934debd8cf4a1c2c22be54ceb68db07074bfd960",
+              "commands": 21
+            },
+            "g3-29": {
+              "draws": "4d94564b45b295929d8ecab7e9ce39ac4ec883d5767877ef7cb994186ab09d1b",
+              "outputs": "f68636323c88a02baad57909f4af527e9384903c25476038e65d60fa7889459b",
+              "commands": 23
+            }
+          },
+          "digestDraws": "d2ab8b98a5b5f0e4788da1195c30c4b46eaeae07afe7804498afee4066d0a8d4",
+          "digestOutputs": "b4a353deea56ee310fc0c3666b32d380ef7afb1ad984649cac388b287035d7ca",
+          "digestCases": 26
+        },
+        "netguardLogBytes": 0
+      },
+      "seeds": [
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/4",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/9",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/14",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/19",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/24",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/29",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/34",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/39",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/44",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/49",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/54",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/59",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/64",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/69",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/74",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/79",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/84",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/89",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/94",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/99",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/4",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/9",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/14",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/19",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/24",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/29",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/netguard"
+      ],
+      "ms": 958081
+    },
+    "V-S5 (v1.0, G4 sequences)": {
+      "id": "V-S5 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) the known binding (substituted, dropped or changed previous SDDs; a later act without --known or with the wrong one: E-ACC-MISMATCH), confirmations (R-S38's entry; malformed entries E-USAGE with R-S39's detail), E-ACC-RANGE messages, R-S35's v1.0 checks on every SDD written.",
+      "n": 157,
+      "pass": 157,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) a prompt's previous: line names the sha256 of --previous, or none (R-S11, R-S41)": {
+          "pass": 3453,
+          "fail": 0
+        },
+        "(v1.0) the CheckReport records the prompt's previous SDD (previousSddSha256, R-S41)": {
+          "pass": 1136,
+          "fail": 0
+        },
+        "(v1.0) every SDD written passes R-S35's v1.0 checks and the static rules of a version-4 SDD (R-S24, R-S36 to R-S39, R-S42)": {
+          "pass": 452,
+          "fail": 0
+        },
+        "(v1.0) every mapping accepted has its entry's attribution, or the act's when the entry has none (R-S43)": {
+          "pass": 416,
+          "fail": 0
+        },
+        "(v1.0) every confirmation written is the by and at of a decisions entry, never the act's own unless an entry's are the same (R-S38)": {
+          "pass": 452,
+          "fail": 0
+        },
+        "(v1.0) every thing written with the act's acceptance has the latest attribution that bears on it (R-S43; of equal times the last: mappings in key order, then merges, then splits)": {
+          "pass": 348,
+          "fail": 0
+        },
+        "(model) C-S6 refuses exactly when the judge model refuses, with its code and exit (R-S18 order)": {
+          "pass": 121,
+          "fail": 0
+        },
+        "(v1.0) a malformed attribution is refused E-USAGE with R-S43's detail for the first fault (decisions, then merges, then splits, then confirmations)": {
+          "pass": 58,
+          "fail": 0
+        },
+        "(v1.0) every E-ACC-RANGE message names the side and the type or thing R-S35 gives": {
+          "pass": 55,
+          "fail": 0
+        },
+        "(model) the refusal names the first failing key in key order (R-S18, R-S39)": {
+          "pass": 9,
+          "fail": 0
+        },
+        "(v1.0) a later act naming a known thing changed in --previous is refused E-ACC-MISMATCH with R-S18's per-key message": {
+          "pass": 5,
+          "fail": 0
+        },
+        "(v1.0) a malformed confirmations entry is refused with the detail of R-S39 for the first faulty entry": {
+          "pass": 33,
+          "fail": 0
+        },
+        "each later act that names a known thing an earlier act retired is refused E-ACC-MISMATCH with R-S18's retired message": {
+          "pass": 4,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/0",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/1",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/2",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/3",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/4",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/5",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/6",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/7",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/8",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/9",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/10",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/11",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/12",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/13",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/14",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/15",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/16",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/17",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/18",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/19",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/20",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/21",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/22",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/23",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/24",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/25",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/26",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/27",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/28",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/29",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/30",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/31",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/32",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/33",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/34",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/35",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/36",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/37",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/38",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/39",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/40",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/41",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/42",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/43",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/44",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/45",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/46",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/47",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/48",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/49",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/51",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/52",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/53",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/54",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/55",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/56",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/57",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/58",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/59",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/60",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/61",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/62",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/63",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/64",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/65",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/66",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/68",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/69",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/70",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/71",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/72",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/74",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/75",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/76",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/77",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/78",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/79",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/80",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/81",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/82",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/83",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/84",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/85",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/86",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/87",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/88",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/89",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/90",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/91",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/92",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/93",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/94",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/95",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/96",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/97",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/98",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/99",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/0",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/1",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/2",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/3",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/4",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/5",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/6",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/7",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/8",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/9",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/10",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/11",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/12",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/13",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/14",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/15",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/16",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/17",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/18",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/19",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/20",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/21",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/22",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/23",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/24",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/25",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/26",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/27",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/28",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/29",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73"
+      ],
+      "ms": 958081
+    },
+    "V-S6 (v1.0, G4 sequences)": {
+      "id": "V-S6 (v1.0, G4 sequences)",
+      "statement": "(v1.0, G4 sequences) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form, whichever attribution it comes from (R-S43); no other date or time.",
+      "n": 157,
+      "pass": 157,
+      "fail": 0,
+      "clauses": {
+        "(v1.0) every acceptance of a mapping or a thing is {decision, by, at} with a non-empty by and an at of the fixed form (R-S43)": {
+          "pass": 452,
+          "fail": 0
+        },
+        "no ISO-8601 date/time value except acceptance.at, confirmation.at and copied text (R-S9; R-S43: the attributions of merges and splits only as the acceptance of the things they bear on)": {
+          "pass": 452,
+          "fail": 0
+        }
+      },
+      "failures": [],
+      "failuresTruncated": false,
+      "notChecked": [],
+      "incomplete": [],
+      "notes": [],
+      "extra": {},
+      "seeds": [
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/0",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/1",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/2",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/3",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/4",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/5",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/6",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/7",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/8",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/9",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/10",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/11",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/12",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/13",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/14",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/15",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/16",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/17",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/18",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/19",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/20",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/21",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/22",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/23",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/24",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/25",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/26",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/27",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/28",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/29",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/30",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/31",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/32",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/33",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/34",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/35",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/36",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/37",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/38",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/39",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/40",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/41",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/42",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/43",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/44",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/45",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/46",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/47",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/48",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/49",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/51",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/52",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/53",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/54",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/55",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/56",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/57",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/58",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/59",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/60",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/61",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/62",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/63",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/64",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/65",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/66",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/68",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/69",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/70",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/71",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/72",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/74",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/75",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/76",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/77",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/78",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/79",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/80",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/81",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/82",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/83",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/84",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/85",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/86",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/87",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/88",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/89",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/90",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/91",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/92",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/93",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/94",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/95",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/96",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/97",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/98",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/99",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/0",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/1",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/2",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/3",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/4",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/5",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/6",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/7",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/8",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/9",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/10",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/11",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/12",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/13",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/14",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/15",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/16",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/17",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/18",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/19",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/20",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/21",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/22",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/23",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/24",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/25",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/26",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/27",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/28",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/g3/29",
+        "m6-h-s1-host/V-S9/3",
+        "m6-h-s1-host/V-S9/43",
+        "m6-h-s1-host/V-S9/60",
+        "d-h-s1-host/V-S9/5",
+        "d-h-s1-host/V-S9/6",
+        "d-h-s1-host/V-S9/7",
+        "d-h-s1-host/V-S9/11",
+        "d-h-s1-host/V-S9/12",
+        "d-h-s1-host/V-S9/49",
+        "d-h-s1-host/V-S9/57",
+        "d-h-s1-host/V-S9/63",
+        "d-h-s1-host/V-S9/64",
+        "d-h-s1-host/V-S9/81",
+        "d-h-s1-host/V-S9/85",
+        "d-h-s1-host/V-S9/93",
+        "d-h-s1-host/V-S9/96",
+        "d-h-s1-host/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/4",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/74",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/97",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/15",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/18",
+        "h-s1-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/g3/25",
+        "rc-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153/V-S9/50",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67",
+        "h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/73"
+      ],
+      "ms": 958081
+    }
+  }
+}

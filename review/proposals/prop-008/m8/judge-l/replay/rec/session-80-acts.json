@@ -1,0 +1,135 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Ticket 0",
+   "keys": [
+    "ot:Ticket 0"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T12:54:06Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "477616d868940be2e2e74e7b5da01776b1756d305d5181aa4cf329a5f14555f2",
+     "id": "t2"
+    },
+    {
+     "key": "ot:Ticket 0"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T12:54:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Ticket 0",
+   "decision": "reject",
+   "report": "b96d0feff92ca2c5a508cf24dce0af3c0ebc7fb25146972eced5813182549fd9",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-15T12:54:10Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T12:54:06.037Z",
+   "t1": "2026-12-15T12:54:06.199Z",
+   "extra": {
+    "key": "ot:Ticket 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Ticket 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 0",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T12:54:08.687Z",
+   "t1": "2026-12-15T12:54:09.024Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "477616d868940be2e2e74e7b5da01776b1756d305d5181aa4cf329a5f14555f2|t1",
+     "477616d868940be2e2e74e7b5da01776b1756d305d5181aa4cf329a5f14555f2|t2",
+     "477616d868940be2e2e74e7b5da01776b1756d305d5181aa4cf329a5f14555f2|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "477616d868940be2e2e74e7b5da01776b1756d305d5181aa4cf329a5f14555f2|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 2,
+     "label": "ot:Ticket 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": "known 4",
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-15T12:54:09.962Z",
+   "t1": "2026-12-15T12:54:10.106Z",
+   "extra": {
+    "key": "ot:Ticket 0",
+    "rp": "b96d0feff92ca2c5a508cf24dce0af3c0ebc7fb25146972eced5813182549fd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Ticket 0",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  }
+ ]
+}

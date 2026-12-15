@@ -1,0 +1,1157 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Data \"Center\" 0",
+   "keys": [
+    "ot:Data \"Center\" 0",
+    "at:object-type-attribute~1data-center-0~1a-b-c-2-13",
+    "at:Data \"Center\" 0/Active",
+    "at:object-type-attribute~1data-center-0~1owner-12",
+    "at:Ticket 1/URL 2",
+    "ct:ot:Ticket 1"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2",
+   "keys": [
+    "at:object-type-attribute~1data-center-0~1ports-protocols-2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+   "keys": [
+    "at:object-type-attribute~1data-center-0~1gro-e-0"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1data-center-0~1start-3",
+   "keys": [
+    "at:object-type-attribute~1data-center-0~1start-3"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Purchase Date",
+   "keys": [
+    "at:Data \"Center\" 0/Purchase Date"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+   "keys": [
+    "at:object-type-attribute~1data-center-0~1a-b-c-1"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Ticket 1",
+   "keys": [
+    "ot:Ticket 1"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 1/Label 🏷 2",
+   "keys": [
+    "at:Ticket 1/Label 🏷 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-7",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1cost-center-7"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 1/Start 2",
+   "keys": [
+    "at:Ticket 1/Start 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1notes-4",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1notes-4"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1start-3-11"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 1/Ports~1Protocols 3",
+   "keys": [
+    "at:Ticket 1/Ports~1Protocols 3"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1url-10",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1url-10"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1cost-center-3-9"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1label-6",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1label-6"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1active-8",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1active-8"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 1/Cost~0Center 2",
+   "keys": [
+    "at:Ticket 1/Cost~0Center 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "keys": [
+    "at:Data \"Center\" 0/Ports~1Protocols 2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Name",
+   "keys": [
+    "at:Data \"Center\" 0/Name"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "keys": [
+    "at:Data \"Center\" 0/Capacity GB"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-1~1status-5",
+   "keys": [
+    "at:object-type-attribute~1ticket-1~1status-5"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Name",
+   "decision": "reject",
+   "report": "8aadf2216c9ae4a6a89129380b5fba383c66f5a8e8c70ed78f7113088a57f8fe",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 1/Label 🏷 2",
+   "decision": "reject",
+   "report": "d10133f2e5040a97def72f64eebccb3052dd201248cf332b55d63a3f1b4ec2e7",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Ticket 1/Start 2",
+   "decision": "reject",
+   "report": "d10133f2e5040a97def72f64eebccb3052dd201248cf332b55d63a3f1b4ec2e7",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-1~1active-8",
+   "decision": "reject",
+   "report": "d10133f2e5040a97def72f64eebccb3052dd201248cf332b55d63a3f1b4ec2e7",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "decision": "reject",
+   "report": "d10133f2e5040a97def72f64eebccb3052dd201248cf332b55d63a3f1b4ec2e7",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "decision": "reject",
+   "report": "8aadf2216c9ae4a6a89129380b5fba383c66f5a8e8c70ed78f7113088a57f8fe",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:36Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+   "decision": "reject",
+   "report": "8aadf2216c9ae4a6a89129380b5fba383c66f5a8e8c70ed78f7113088a57f8fe",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:36Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+   "decision": "reject",
+   "report": "8aadf2216c9ae4a6a89129380b5fba383c66f5a8e8c70ed78f7113088a57f8fe",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:36Z"
+  },
+  {
+   "act": "decide",
+   "key": "ct:ot:Ticket 1",
+   "decision": "accept",
+   "report": "d10133f2e5040a97def72f64eebccb3052dd201248cf332b55d63a3f1b4ec2e7",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:36Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "decision": "accept",
+   "report": "4f4a93aa166678d4552eb75b67e2ca2831f1cdc624a321365a7ac1461360012f",
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:40Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "decision": "reject",
+   "clears": 27,
+   "by": "Aaron Damiano",
+   "at": "2026-12-15T12:55:41Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:29.262Z",
+   "t1": "2026-12-15T12:55:29.338Z",
+   "extra": {
+    "key": "ot:Data \"Center\" 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Data \"Center\" 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:29.409Z",
+   "t1": "2026-12-15T12:55:29.486Z",
+   "extra": {
+    "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:29.544Z",
+   "t1": "2026-12-15T12:55:29.619Z",
+   "extra": {
+    "key": "at:object-type-attribute~1data-center-0~1gro-e-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:29.678Z",
+   "t1": "2026-12-15T12:55:29.753Z",
+   "extra": {
+    "key": "at:object-type-attribute~1data-center-0~1start-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1data-center-0~1start-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:29.809Z",
+   "t1": "2026-12-15T12:55:29.877Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:29.932Z",
+   "t1": "2026-12-15T12:55:29.991Z",
+   "extra": {
+    "key": "at:object-type-attribute~1data-center-0~1a-b-c-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.051Z",
+   "t1": "2026-12-15T12:55:30.121Z",
+   "extra": {
+    "key": "ot:Ticket 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Ticket 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.188Z",
+   "t1": "2026-12-15T12:55:30.240Z",
+   "extra": {
+    "key": "at:Ticket 1/Label 🏷 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Label 🏷 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.304Z",
+   "t1": "2026-12-15T12:55:30.355Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1cost-center-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1cost-center-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.415Z",
+   "t1": "2026-12-15T12:55:30.470Z",
+   "extra": {
+    "key": "at:Ticket 1/Start 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Start 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.531Z",
+   "t1": "2026-12-15T12:55:30.589Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1notes-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1notes-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.639Z",
+   "t1": "2026-12-15T12:55:30.703Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1start-3-11"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.770Z",
+   "t1": "2026-12-15T12:55:30.820Z",
+   "extra": {
+    "key": "at:Ticket 1/Ports~1Protocols 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Ports~1Protocols 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.871Z",
+   "t1": "2026-12-15T12:55:30.925Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1url-10"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1url-10",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:30.985Z",
+   "t1": "2026-12-15T12:55:31.036Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:31.101Z",
+   "t1": "2026-12-15T12:55:31.157Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1label-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1label-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:31.232Z",
+   "t1": "2026-12-15T12:55:31.285Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1active-8"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1active-8",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:31.356Z",
+   "t1": "2026-12-15T12:55:31.438Z",
+   "extra": {
+    "key": "at:Ticket 1/Cost~0Center 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 1/Cost~0Center 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:31.526Z",
+   "t1": "2026-12-15T12:55:31.604Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Ports~1Protocols 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:31.683Z",
+   "t1": "2026-12-15T12:55:31.770Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:31.866Z",
+   "t1": "2026-12-15T12:55:31.944Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Capacity GB"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Capacity GB",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:32.027Z",
+   "t1": "2026-12-15T12:55:32.087Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1status-5"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1status-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 0",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:35.460Z",
+   "t1": "2026-12-15T12:55:35.687Z",
+   "extra": {
+    "ref": "known:th:at:Ticket 1/Label 🏷 2",
+    "items": [
+     "at:Data \"Center\" 0/Name",
+     "at:Ticket 1/Label 🏷 2",
+     "at:Ticket 1/Start 2",
+     "at:object-type-attribute~1ticket-1~1start-3-11",
+     "at:object-type-attribute~1ticket-1~1active-8"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Ticket 1/Label 🏷 2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 1",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:36.274Z",
+   "t1": "2026-12-15T12:55:36.390Z",
+   "extra": {
+    "ref": "known:th:at:Data \"Center\" 0/Ports~1Protocols 2",
+    "items": [
+     "at:Ticket 1/Label 🏷 2",
+     "at:Data \"Center\" 0/Ports~1Protocols 2",
+     "at:object-type-attribute~1data-center-0~1gro-e-0",
+     "at:object-type-attribute~1data-center-0~1a-b-c-1"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Data \"Center\" 0/Ports~1Protocols 2",
+     "name": "Reject thing",
+     "nth": 1
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 2",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:36.826Z",
+   "t1": "2026-12-15T12:55:36.939Z",
+   "extra": {
+    "key": "ct:ot:Ticket 1",
+    "rp": "d10133f2e5040a97def72f64eebccb3052dd201248cf332b55d63a3f1b4ec2e7"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:Ticket 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 6",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:40.712Z",
+   "t1": "2026-12-15T12:55:41.050Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+    "rp": "4f4a93aa166678d4552eb75b67e2ca2831f1cdc624a321365a7ac1461360012f"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 7",
+   "by": "Aaron Damiano",
+   "t0": "2026-12-15T12:55:41.638Z",
+   "t1": "2026-12-15T12:55:41.805Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Ports~1Protocols 2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Bob from the previous SDD is what will be saved.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  }
+ ]
+}

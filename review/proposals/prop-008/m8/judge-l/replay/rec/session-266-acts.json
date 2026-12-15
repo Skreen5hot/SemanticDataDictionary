@@ -1,0 +1,323 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:object-type~1cost-center-0-0",
+    "at:object-type-attribute~1cost-center-0~1start-6",
+    "at:object-type-attribute~1cost-center-0~1version-8",
+    "at:object-type-attribute~1cost-center-0~1ports-protocols-5",
+    "at:object-type-attribute~1cost-center-0~1active-9",
+    "at:object-type-attribute~1cost-center-0~1cost-center-3",
+    "at:object-type-attribute~1cost-center-0~1notes-1",
+    "at:object-type-attribute~1cost-center-0~1url-7",
+    "at:object-type-attribute~1cost-center-0~1name-0",
+    "at:object-type-attribute~1cost-center-0~1email-2",
+    "at:object-type-attribute~1cost-center-0~1notes-2-10",
+    "at:object-type-attribute~1cost-center-0~1owner-4",
+    "at:object-type-attribute~1cost-center-0~1code-11"
+   ],
+   "reports": [
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T12:54:18Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1cost-center-0~1start-6",
+   "relation": "cco:ont00001826",
+   "by": "Bob",
+   "at": "2026-12-15T12:54:18Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:object-type-attribute~1cost-center-0~1ports-protocols-5"
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T12:54:21Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1cost-center-0~1cost-center-3",
+   "decision": "accept",
+   "clears": 0,
+   "by": "Bob",
+   "at": "2026-12-15T12:54:21Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+     "id": "t2"
+    },
+    {
+     "report": "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770",
+     "id": "t1"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-15T12:54:22Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-5",
+   "relation": "cco:ont00001888",
+   "by": "Bob",
+   "at": "2026-12-15T12:54:22Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "acceptAllCancel",
+   "step": 1,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:17.035Z",
+   "t1": "2026-12-15T12:54:17.290Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Cancel"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 2,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:17.552Z",
+   "t1": "2026-12-15T12:54:18.312Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 3,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:18.634Z",
+   "t1": "2026-12-15T12:54:18.729Z",
+   "extra": {
+    "key": "at:object-type-attribute~1cost-center-0~1start-6",
+    "v": "cco:ont00001826"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "cco:ont00001826",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1cost-center-0~1start-6",
+     "nth": 0,
+     "v": "cco:ont00001826"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 4,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:19.884Z",
+   "t1": "2026-12-15T12:54:21.274Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t1",
+     "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t2",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1cost-center-0~1ports-protocols-5"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 5,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:21.564Z",
+   "t1": "2026-12-15T12:54:21.672Z",
+   "extra": {
+    "key": "at:object-type-attribute~1cost-center-0~1cost-center-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1cost-center-0~1cost-center-3",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 6,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:21.969Z",
+   "t1": "2026-12-15T12:54:22.289Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t1",
+     "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t2",
+     "split:1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t2|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 7,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:22.617Z",
+   "t1": "2026-12-15T12:54:22.678Z",
+   "extra": {
+    "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-5",
+    "v": "cco:ont00001888"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "cco:ont00001888",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-5",
+     "nth": 0,
+     "v": "cco:ont00001888"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 8,
+   "by": "Bob",
+   "t0": "2026-12-15T12:54:23.051Z",
+   "t1": "2026-12-15T12:54:23.175Z",
+   "extra": {
+    "key": "at:object-type-attribute~1cost-center-0~1owner-4",
+    "rp": "1bbf32f0512bb9371c8a1ed1242e8e0bd65aa5433f3c3aaa677bd6db565a2770"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1cost-center-0~1owner-4",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  }
+ ]
+}
