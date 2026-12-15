@@ -1,0 +1,580 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Data \"Center\" 0",
+   "keys": [
+    "ot:Data \"Center\" 0"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:21Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Version 2",
+   "keys": [
+    "at:Data \"Center\" 0/Version 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:21Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Code",
+   "keys": [
+    "at:Data \"Center\" 0/Code"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Serial Number",
+   "keys": [
+    "at:Data \"Center\" 0/Serial Number"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Version",
+   "keys": [
+    "at:Data \"Center\" 0/Version"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Name 2",
+   "keys": [
+    "at:Data \"Center\" 0/Name 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:22Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/URL 2",
+   "keys": [
+    "at:Data \"Center\" 0/URL 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:23Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Data \"Center\" 0/Code#2"
+    },
+    {
+     "report": "93dbdb698b4bc7244edd3c4bee6bb6f6417eb6b886c4589bb6c6bee173921ad0",
+     "id": "t1"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:25Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Data \"Center\" 0/Code#2"
+    },
+    {
+     "key": "ot:Data \"Center\" 0"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:28Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Code",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Name 2",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Notes",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Owner",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Serial Number",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/URL",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/URL 2",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Version",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Version 2",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Data \"Center\" 0",
+   "decision": "reject",
+   "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:29Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Data \"Center\" 0/Name"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-15T12:53:30Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:21.705Z",
+   "t1": "2026-12-15T12:53:21.758Z",
+   "extra": {
+    "key": "ot:Data \"Center\" 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Data \"Center\" 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:21.788Z",
+   "t1": "2026-12-15T12:53:21.858Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Version 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Version 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:22.214Z",
+   "t1": "2026-12-15T12:53:22.275Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:22.302Z",
+   "t1": "2026-12-15T12:53:22.374Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:22.401Z",
+   "t1": "2026-12-15T12:53:22.480Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:22.513Z",
+   "t1": "2026-12-15T12:53:23.107Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Name 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Name 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:23.173Z",
+   "t1": "2026-12-15T12:53:23.328Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/URL 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/URL 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 1",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:25.645Z",
+   "t1": "2026-12-15T12:53:25.886Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "93dbdb698b4bc7244edd3c4bee6bb6f6417eb6b886c4589bb6c6bee173921ad0|t1",
+     "known:ot:Data \"Center\" 0",
+     "known:th:at:Data \"Center\" 0/Code#2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Data \"Center\" 0/Code#2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "t1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 4",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:27.831Z",
+   "t1": "2026-12-15T12:53:28.159Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:th:at:Data \"Center\" 0/Code#2",
+     "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9|t1",
+     "known:ot:Data \"Center\" 0"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Data \"Center\" 0/Code#2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "ot:Data \"Center\" 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 6",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:29.022Z",
+   "t1": "2026-12-15T12:53:29.648Z",
+   "extra": {
+    "ref": "known:ot:Data \"Center\" 0",
+    "items": [
+     "at:Data \"Center\" 0/Version 2",
+     "at:Data \"Center\" 0/Code",
+     "at:Data \"Center\" 0/Notes",
+     "at:Data \"Center\" 0/Version",
+     "at:Data \"Center\" 0/Owner",
+     "at:Data \"Center\" 0/URL",
+     "at:Data \"Center\" 0/Name 2",
+     "at:Data \"Center\" 0/URL 2",
+     "ot:Data \"Center\" 0",
+     "at:Data \"Center\" 0/Serial Number"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Data \"Center\" 0",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 7",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:30.496Z",
+   "t1": "2026-12-15T12:53:31.267Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "known:ot:Data \"Center\" 0",
+     "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "9b5adf54c4728ff88cd716d8fa0725e2ccc1378470d1d79515fcf33449cee4f9|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Data \"Center\" 0/Name"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 8",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-15T12:53:31.530Z",
+   "t1": "2026-12-15T12:53:31.627Z",
+   "extra": {
+    "ref": "known:ot:Data \"Center\" 0",
+    "items": [
+     "at:Data \"Center\" 0/Version 2",
+     "at:Data \"Center\" 0/Code",
+     "at:Data \"Center\" 0/Notes",
+     "at:Data \"Center\" 0/Serial Number",
+     "at:Data \"Center\" 0/Version",
+     "at:Data \"Center\" 0/Owner",
+     "at:Data \"Center\" 0/URL",
+     "at:Data \"Center\" 0/Name 2",
+     "at:Data \"Center\" 0/URL 2",
+     "ot:Data \"Center\" 0"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Data \"Center\" 0",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

@@ -94,14 +94,17 @@ export async function VS9(results, ctx) {
   // Task J: the saved inputs of the CI failure m7/ci-704f416 V-S9 g3/17, replayed from their bytes on every run (V-S9 as
   // amended 2026-12-14, *Regressions*)
   REGRESSIONS.push({ i: 'reg-ci704-g3-17', seed: 'ci-704f416/V-S9/g3/17 (saved inputs)', reg: true, replay: true });
+  // Task L: CI's V-S9 cases on 620b72b that the sequence-wide retired-key check failed (m8/judge.md L2), under their seeds
+  // in the reproducible mode they were drawn in (regR; at: their index there, for the default-time set)
+  REGRESSIONS.push(...[67, 73].map((k) => ({ i: 'regl-620b-' + k, seed: `h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/${k}`, reg: true, regR: true, at: k })));
   const items = [...Array.from({ length: N(100) }, (_, i) => ({ i })), ...Array.from({ length: N(30) }, (_, k) => ({ i: 'g3-' + k, g3: k })), ...REGRESSIONS].filter((x) => !CASES || CASES.has(String(x.i)));
-  await pool(items, 4, async ({ i, g3: k3, seed: regSeed, reg, regM6, replay }) => {
+  await pool(items, 4, async ({ i, g3: k3, seed: regSeed, reg, regM6, regR, at, replay }) => {
     if (replay) return replayCi704(i, regSeed);
     const nsc = k3 !== undefined, seed = regSeed ?? (nsc ? `${TAG}/V-S9/g3/${k3}` : `${TAG}/V-S9/${i}`);
     // Task J (V-S9 and H-S1 as amended 2026-12-14): every case but the named regressions runs in the reproducible mode (R):
     // its draws are a function of its seed alone. The named regressions keep the code paths of the generator of their run
     // (so that their seeds still give their original draws), including the run-wide branch counts below.
-    const R = !reg, dflt = R && isDefaultTime(i, k3), P = dflt ? PD : P0, S9 = R ? (dflt ? sets.dflt : sets.own) : null;
+    const R = !reg || !!regR, dflt = R && isDefaultTime(at ?? i, k3), P = dflt ? PD : P0, S9 = R ? (dflt ? sets.dflt : sets.own) : null;
     if (S9) S9.sequences++;
     // R: the "rarest branch first" order of merge draws counts the branches of this case only (the run-wide counts are
     // shared by the cases running at once, so a case's draws depended on scheduling)
@@ -111,7 +114,7 @@ export async function VS9(results, ctx) {
     const drawLog = [], reportOrd = new Map();
     // 2026-12-13 (the registrar's review of `eb3de95`): draws for R-S43's attributions and F3's references, from their own
     // stream so that every earlier draw of a seed is unchanged; off for the named regressions
-    const m6 = !reg || !!regM6, rng6 = new Rng(seed + '/m6');
+    const m6 = !reg || !!regM6 || !!regR, rng6 = new Rng(seed + '/m6');
     const c = P.begin(seed); c.dir = caseDir('V-S9', i); const c5 = P5.begin(seed), c6 = P6.begin(seed); if (reg) stats.regressions++;
     const rng = new Rng(seed + '/ops'), asg = new Assignment(seed + '/asg', { iceReferentRate: 0.12 }), asgAlt = new Assignment(seed + '/asg-alt', { iceReferentRate: 0.12 });
     const g4 = new G4(asg, { iceThingRate: 0.3 }), g4alt = new G4(asgAlt, { iceThingRate: 0.3 });
@@ -123,13 +126,20 @@ export async function VS9(results, ctx) {
     // r.runWindow: the command's own run (its start, taken after the parallelism semaphore, to its exit), for V-S9's
     // default-time clause; r.window, as before, from the call
     const ops = []; const run = async (args) => { const t0 = Date.now(); const r = await sdd(args, { netlog: nl }); const t1 = Date.now(); r.window = [t0, t1]; r.runWindow = [t1 - Math.ceil(r.ms), t1]; lastEnd = t1; ops.push({ argv: args.map((a) => String(a).replace(c.dir, '<case>')), exit: r.code });
-      if (R) drawLog.push({ argv: args.map((a) => normText(String(a))), inputs: args.filter((a) => typeof a === 'string' && INPUT_RE.test(a) && existsSync(a)).map((a) => normHex(readFileSync(a, 'utf8'))) });
+      // Task L: a path in the case directory is digested with / on every OS (the draws digest of CI's Linux run and of a
+      // replay on Windows then compare)
+      if (R) drawLog.push({ argv: args.map((a) => { const t = normText(String(a)); return t.startsWith('<case>') ? t.split(String.fromCharCode(92)).join('/') : t; }), inputs: args.filter((a) => typeof a === 'string' && INPUT_RE.test(a) && existsSync(a)).map((a) => normHex(readFileSync(a, 'utf8'))) });
       return r; };
     // V-S9 default time: before an act, wait until the clock is in a later second than the end of this case's last
     // command, so that the act's own time is strictly later than every earlier act's and the same for every fallback in
     // the act; rule (3) and R-S43's latest attribution then order fallbacks by the act order alone, a function of the seed
     const nextSecond = async () => { const s0 = Math.floor(lastEnd / 1000); while (Math.floor(Date.now() / 1000) <= s0) await sleep(Math.max(5, (s0 + 1) * 1000 - Date.now() + 5)); };
-    const firstWritten = new Map(), retiredEver = new Set(), reopened = new Map(); // V-S9's sequence-wide facts
+    const firstWritten = new Map(), reopened = new Map(); // V-S9's sequence-wide facts
+    // Task L (CI 620b72b, V-S9 67 and 73): the keys retired in the lineage of each SDD written, by its path: the SDD's own
+    // `retiredThings` and those of the SDDs it was written from through --previous. An act without --previous starts a new
+    // SDD, and an act from an earlier SDD starts a branch: neither holds the retirements of another branch (R-S40: "The
+    // previous SDD's `retiredThings` are kept"; V-S9: "a key in the previous SDD's `retiredThings` is never assigned")
+    const retiredLine = new Map();
     try {
       // ---- the source: G1 with some names ending in #2 and #10 (R-S39: keys are opaque), or G3
       let model = null, contract = null, bytes;
@@ -439,6 +449,7 @@ export async function VS9(results, ctx) {
         const prevT = new Map((prev?.obj.things || []).map((t) => [t.key, canon(t)]));
         const actAcc = (t) => isActAtt(t.acceptance) && prevT.get(t.key) !== canon(t);
         const keyBad = [];
+        const retiredEver = new Set(prev ? [...(retiredLine.get(prev.path) || []), ...(prev.obj.retiredThings || []).map((t) => t.key)] : []);
         for (const t of o.things) {
           if (!firstWritten.has(t.key)) {
             firstWritten.set(t.key, t.evidence);
@@ -493,7 +504,7 @@ export async function VS9(results, ctx) {
           const before = new Set((prev?.obj.retiredThings || []).map((t) => t.key)), tk = new Set(o.things.map((t) => t.key)), rk = new Set(o.retiredThings.map((t) => t.key));
           stats.mergedIntoDangling += o.retiredThings.filter((t) => !before.has(t.key) && t.mergedInto !== null && !tk.has(t.mergedInto) && !rk.has(t.mergedInto)).length;
         }
-        for (const t of o.retiredThings) retiredEver.add(t.key);
+        retiredLine.set(O, new Set([...retiredEver, ...o.retiredThings.map((t) => t.key)]));
         if (prev) { // a thing not accepted in this act is carried byte-identical
           const pt = new Map(prev.obj.things.map((t) => [t.key, t])); const bad = [];
           for (const t of o.things) if (!actAcc(t) && canon(t) !== canon(pt.get(t.key) ?? null)) bad.push(t.key);

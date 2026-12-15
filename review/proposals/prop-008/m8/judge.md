@@ -818,3 +818,152 @@ previous SDD's about 100; known survivors in two sections 7. Nothing was counted
 - The key a determined chain names is checked for agreement across the chain's notes, not computed (as in K10).
 - The withdrawn Task J classifications (K4) were not rechecked on `b7a1c04f`.
 - H-S1 ran on the host, not in the container; the V-S1 browser half ran apart, as H-S1's `SCOPE` line says.
+
+# Task L: the failures of GitHub Actions on `620b72b`, classified
+
+The independent judge wrote this: Claude, an agent, working at the direction of Aaron Damiano, registrar, as relayed
+by the coordinator. The worktree is `C:/Users/aaron/sdd-wt/m8judgel`, branch `p8-m8judgel`, from prop-008 `6026adb`
+(phase 2b merged; CI's logs and artifacts in `m8/ci-620b72b/`). The page is `dist/index.html` built from `6026adb`:
+sha256 `8bad6d0283bba725437384a56d936764712435cd55f0313b331983052ea10ce1`, the page CI ran (`pageSha256` in its V-O
+results), checked before and after each browser run. The rules were those of Task K; `m8/builder*` was not read and no
+sub-agent was used. The evidence is in `m8/judge-l/`: `replay/` the replays by seed on the harness as CI ran it,
+`rerun/` the runs on the harness as fixed.
+
+## L1. What failed, and the replays by seed
+
+- **Acceptance (H-S1, docker `node:22`, `--network none`).** Exit 1: V-S9 128/130, run tag
+  `h-s1-620b72b1f35b99cd169cb41f753006936689e5ed`, cases 67 and 73, clause "a retired key is never assigned again
+  (R-S39, R-S40)". Everything else passed: the runner 641/0, every other suite at its n, the guard log empty.
+- **Release verification (browser properties, seed `rc-vo-620b72b1f35b99cd169cb41f753006936689e5ed`, n = 300).**
+  V-O1 293/300; V-O2 and V-O3 300/300. **Seven** sessions fail, not four: 53, 61 (Go to the merge), 80 (Q-D2 A), 172,
+  206, 266 (the Relation chooser) and **183** (a known survivor's pointer with no note naming it). The other suites of
+  the release (`os1-judge`, 608 checks; V-S1 browser half) passed.
+
+Every case reproduces locally, with the same clauses, steps and details (reply hashes aside, which carry the act's
+time):
+
+| Case | Replay | Result |
+|---|---|---|
+| V-S9 67, 73 | `node harness/props/v-s.mjs --only V-S9 --scale 1 --g3 1 --seed h-s1-620b72b1f35b99cd169cb41f753006936689e5ed --cases 67,73 --keep` | both fail, same details (`replay/vs9-67-73.*`) |
+| V-O 53, 61, 80, 172 | `node harness/props/v-o10.mjs --seed rc-vo-620b72b… --sessions 53,61,80,172 --n 173 --no-pins` | 0/4 V-O1; failure counts per session, clause and step equal to CI's (`replay/vo-53-61-80-172.*`) |
+| V-O 183, 206, 266 | the same, `--sessions 183,206,266 --n 267` | 0/3 V-O1; equal to CI's (`replay/vo-183-206-266.*`) |
+
+**V-S9 is reproducible from the seed alone.** On Windows with Node 25, cases 67 and 73 give CI's `outputs` digest
+(every byte of every file of the case, the case directory masked) exactly. Their `draws` digest differed only because
+the harness digested the case's paths with the OS's separator; with paths digested with `/` (L3.1), both digests equal
+CI's, for 67, 73 and for the regressions that run them (`rerun/vs9-67-73.json`). The full V-S9 under CI's tag: L4.
+
+## L2. Every failure, classified
+
+No failure is a page or CLI defect. Five are harness defects (fixed, L3); one is a case the text leaves open (L5).
+
+1. **V-S9 67 and 73: harness defect.** The clause kept one set of retired keys for the whole sequence. A sequence
+   branches: an act with no `--previous` starts a new SDD, and an act from an earlier SDD starts a branch. In 67 the
+   key `th:ot:Software 14` is retired by a merge (`mergedInto ot:Organization 6`) in `011-sdd`, and keys the same thing
+   again in `024-sdd`, which act 13 wrote **without** `--previous`. In 73 `th:at:Data "Center" 30/Start#2` is retired in
+   `013-sdd` (from `010`), and is in `things` of `025-sdd`, which act 13 wrote from `010`, a sibling branch where it was
+   never retired. Neither SDD's own lineage retired the key (`replay/vs9-67-trace.txt`, `vs9-73-trace.txt`). The text
+   reaches the lineage: "The previous SDD's `retiredThings` are kept" and "Every other retired key stays reserved"
+   (R-S40); "a key in the previous SDD's `retiredThings` is never assigned to a thing written" (V-S9).
+2. **V-O 172, 206, 266 (the Relation chooser): harness defect.** In each, a split of `t2` moves some attributes, then
+   a merge of `t1` and `t2`, determined, keeps `t1`, its type's referent. The page then shows the split's block as
+   `Split from t1`, with the moved attributes and their Relation chooser (`replay/s172-to34.txt`, after event 34). The
+   harness kept a split only while a block read `Split from t2`; it dropped the split, and judged its moved attributes
+   by the merge's chooser rule. They are about the split's new thing, which "is no type's referent" (CV-O2 (b)), so they
+   have the chooser (**Relation**: "per attribute whose `about` names a thing other than its owning type's referent"),
+   as Task K's split-moved clause judges. 69, 3 and 3 failures.
+3. **V-O 53 and 61 (Go to the merge): harness defect.** Each is a chain of merges. In 53 (known phase), `Code#2` is
+   merged with `t1` of reply 93dbdb69, then `Code#2` with `ot:Data "Center" 0`. The known block `ot:Data "Center" 0` in
+   another section has two pointers: `t1 of Reply 93dbdb69 is merged into ot:Data "Center" 0; …` and `Code#2 of Reply
+   93dbdb69 is merged into …`. The first one's **Go to the merge** focuses the note `th:at:Data "Center" 0/Code#2 and t1
+   are to be merged; …`, in reply 93dbdb69, in view (`replay/s53-known.txt`). The harness required the note to name the
+   block's thing. In a chain, the note the pointer leads to names the pointer's `{id}` and the thing it was merged with;
+   which note, and which `{id}`, are Q-M8-2 as extended (K-Q2). 61 is the same, with `location-0-0` and `capacity-gb-6`,
+   then `contract-1-1` and `location-0-0`.
+4. **V-O 183 (a known survivor's pointer): harness defect.** A chain of two known merges in two sections:
+   `gro-e-21` with `ticket-2-2` in reply c8746340, then `scan-event-0-0` with `ticket-2-2` in reply ba52f72d. The block
+   `scan-event-0-0` in ba52f72d reads `th:at:…gro-e-21 of Reply c8746340 is merged into ot:…scan-event-0-0; the merge is
+   on its block in Reply c8746340. Go to the merge`; that merge's note, on `scan-event-0-0`'s block in c8746340, names
+   `gro-e-21` and `ticket-2-2` (`replay/s183-known.txt`). Task K's chain exemption took only a note that names the
+   block's own thing; this one names the pointer's `{id}`. Q-M8-2 as extended, as in 3.
+5. **V-O 80 (Q-D2 A): open in the text (L5, question L-Q1); the harness admitted only one outcome.** In the known
+   phase, **Build prompt** made nothing (`No open slots: there is nothing to put in a prompt.`), so the prompt of the
+   first Build prompt after loading stays current; no replaced prompt exists in that load. The first phase's reply is
+   pasted again; it covers only `ot:Ticket 0`. Page and CLI (on the current prompt) both validate. It is a different
+   reply (another CheckReport), but `ot:Ticket 0` is accepted in this session on reply 1efa52c3 and is shown there, so
+   no item is shown with the new reply, and the page shows no section for it (`replay/s80-to38.txt`). The harness read
+   Q-D2 A off "a section shows that check's report": nothing here says that the page checked against a replaced prompt.
+
+## L3. The harness changes
+
+1. `harness/props/v-s9.mjs`: the retired keys a written SDD must not reassign are those of its lineage: the
+   `retiredThings` of its `--previous` and of the SDDs that one was written from (`retiredLine`, by path). An act with
+   no `--previous` has none. The exemption for a restored type's key is unchanged. The draws digest writes case paths
+   with `/`. CI's 67 and 73 are named regressions (`regl-620b-67`, `regl-620b-73`) that run in the reproducible mode
+   they were drawn in, under their seeds (a named regression used to run in the old mode only).
+2. `harness/props/v-o10.mjs`, `reconcileMade`: a split of a reply's thing whose block, after a merge, reads
+   `Split from {another id}` in the same section with only its moved attributes is the same split; the model follows
+   the label (counted, `splitRelabelled`). Which `{id}` that label should name is not judged (L5, L-Q2).
+3. `v-o10.mjs`, **Go to the merge**: the pointer whose link is pressed is read before the click. When the note focused
+   names that pointer's `{id}`, not the block's thing, and another merge note links it to the block's thing (a chain),
+   it is admitted and counted (`goToChain`); the focus must still be in a merge note, in another section, in view.
+4. `v-o10.mjs`, the merged-from and merged-into blocks: a pointer whose `{id}` a note in another section names, linked
+   to the block's thing by another merge note, is a chain pointer (Q-M8-2 as extended): counted (`mergeChainPointer`).
+5. `v-o10.mjs`, Q-D2 A: when the reply is a different reply every key of which is accepted in this session on
+   another reply and shown there, its section is L-Q1: either outcome admitted, counted (`lQ1`). The verdict is still
+   judged against the CLI on the current prompt.
+6. `v-o10.mjs`, `--recorded <name>`: the recorded seeds as named regressions, each with its seed and sessions: `m4`,
+   `b6cd6c4`, `704f416`, `5274a24` (K10) and `620b72b` (sessions 53, 61, 80, 172, 183, 206, 266).
+
+No assertion is weakened beyond what L2 cites: each change admits only the form the text, or the open question,
+allows, and counts it.
+
+## L4. Reruns on the fixed harness, page `8bad6d02`
+
+| Run | Result | Evidence |
+|---|---|---|
+| V-S9 cases 67, 73 and their regressions `regl-620b-67`, `regl-620b-73` (`--cases 67,73,regl-620b-67,regl-620b-73`) | **4/4**; `draws` and `outputs` digests equal CI's | `rerun/vs9-67-73.*` |
+| Full V-S9 under CI's tag (`--only V-S9 --scale 1 --g3 1 --seed h-s1-620b72b…`) | **V-S9 132/132** (CI's 130 and the two new regressions), **V-S9 default time 26/26**, V-S5 and V-S6 157/157, exit 0. Every one of CI's 104 own-attribution cases has CI's `draws` and `outputs` digests; the 26 default-time cases have CI's `draws`, and their outputs differ, as they must, by the act's time (R-S43) | `rerun/vs9-full-ci-tag.*` |
+| V-O `--recorded 620b72b` (sessions 53, 61, 80, 172, 183, 206, 266) | **7/7** V-O1, V-O2, V-O3 | `rerun/vo-620b72b.*` |
+| V-O n = 300, CI's seed `rc-vo-620b72b…`, with the pins (CI's release run) | **300/300 / 300/300 / 300/300**, no crash, pins **5/5**, no regression failing | `rerun/vo-n300-ci-seed.*` |
+| V-O `--recorded m4` / `b6cd6c4` / `704f416` / `5274a24` | **7/7** / **7/7** / **2/2** / **1/1**, all three properties | `rerun/recorded-*.*` |
+
+Counted in the n = 300 run under CI's seed:
+- `splitRelabelled`: 7.
+- `goToChain`: 4 of 54 **Go to the merge** presses.
+- `mergeChainPointer`: 8.
+- `lQ1`: 1, no section, session 80.
+- Split-moved choosers: 266. Choosers judged: 1596. Chain notes: 80 neutral and 46 determined.
+- Q-M8-6: 155. The page reaches the item each time.
+- Q-M8-8: 11. The page reaches 3 and leaves 8.
+- Q-M8-7: 18.
+- K-Q3 choosers: 365. Q-M8-2 notes: 209. Two-referent pairs: 319. Q-M8-5 wording: 106.
+
+The page hash was `8bad6d02…` before and after every browser run (`rerun/page-hash.txt`, `replay/page-hash.txt`).
+
+## L5. Questions on the text (not fixes; none is judged)
+
+**L-Q1 (CV-O2, *Each validated reply in its own section*).** A paste checked against the current prompt validates
+and is a different reply (CV-O2: another CheckReport), but every item it covers is accepted in this session on an
+earlier reply. That item is then shown with the earlier reply ("an item accepted in this session with the reply it
+was accepted on"), so no item is shown with the new reply, and no act names its things. Is the new reply's section
+shown?
+- Yes, read from "The validated replies of the session are shown in the order they were checked, each in a section".
+- No, read from the rule for an earlier reply ("An earlier reply's section is shown while an item is shown with it,
+  or an act of the session names one of its things or was made in it"), if it applies to the latest reply too.
+
+The page shows no section. No scene covers it; W-PRO1-Δ26 covers only the same reply checked again. Case: CI
+`620b72b`, V-O session 80, known step 9 (`rc-vo-620b72b…/V-O/80`).
+
+**L-Q2 (CV-O2, *Split…* after a merge).** A split of the session is made on `t2`, and a later merge of the session
+takes `t2` away into `t1` ("the thing merged away has no block"). Which `{id}` does the split's block name in
+`Split from {id}`: the thing split (`t2`), or the merge's survivor (`t1`)? The page shows `Split from t1` (sessions
+172, 206, 266). SDD R-S39 applies merges before splits, and names a thing that an earlier merge took away by that
+merge's survivor; the operator text says only "a new block `Split from {id}`". Counted, not judged.
+
+## L6. Not verified
+
+- The V-S9 fix narrows the retired-key clause to the lineage the text names. No case of a key reassigned within one
+  lineage was drawn to show that the clause still catches one on this CLI (its regressions `reg-3`, `reg-43`, `reg-60`
+  were found on the CLI before M5-NOTES F1's fix).
+- CI was not rerun; the coordinator runs CI.

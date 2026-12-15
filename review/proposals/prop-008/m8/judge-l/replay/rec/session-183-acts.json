@@ -1,0 +1,2129 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1scan-event-0-0",
+   "keys": [
+    "ot:object-type~1scan-event-0-0",
+    "at:object-type-attribute~1scan-event-0~1a-b-c-2-24",
+    "at:object-type-attribute~1scan-event-0~1email-25",
+    "at:object-type-attribute~1ticket-2~1notes-27"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1code-0",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1code-0"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1start-1",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1start-1"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1ip-address-3"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1cost-center-4",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1cost-center-4"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1status-5",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1status-5"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:55Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1notes-6",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1notes-6"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:55Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1serial-number-7"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:55Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1url-9",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1url-9"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:56Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-10",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1a-b-c-10"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1ports-protocols-1-1",
+   "keys": [
+    "ot:object-type~1ports-protocols-1-1",
+    "at:object-type-attribute~1ports-protocols-1~1purchase-date-26"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ports-protocols-1~1code-11",
+   "keys": [
+    "at:object-type-attribute~1ports-protocols-1~1code-11"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1ticket-2-2",
+   "keys": [
+    "ot:object-type~1ticket-2-2",
+    "at:object-type-attribute~1ticket-2~1capacity-gb-2-28"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1serial-number-2-20"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1name-15",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1name-15"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1active-16",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1active-16"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1code-13",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1code-13"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1code-3-22",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1code-3-22"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:54:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-12",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1cost-center-12"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:00Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1label-18",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1label-18"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:00Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1serial-number-14"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:01Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1capacity-gb-23",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1capacity-gb-23"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:01Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1notes-2-8",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1notes-2-8"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1code-2-17"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-19",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1cost-center-2-19"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-2~1gro-e-21",
+   "keys": [
+    "at:object-type-attribute~1ticket-2~1gro-e-21"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-0~1active-2",
+   "keys": [
+    "at:object-type-attribute~1scan-event-0~1active-2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:03Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1ports-protocols-1-1",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:09Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1scan-event-0-0",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1start-1",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1active-2",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1active-16",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:15Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:object-type~1ticket-2-2"
+   },
+   "attributes": [
+    "at:object-type-attribute~1ticket-2~1serial-number-14"
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:16Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "key": "ot:object-type~1ticket-2-2"
+   },
+   "attributes": [
+    "at:object-type-attribute~1ticket-2~1serial-number-14"
+   ],
+   "clears": 37,
+   "by": "Alice",
+   "at": "2026-12-15T12:55:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ports-protocols-1~1code-11",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1label-18",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:19Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:object-type-attribute~1ports-protocols-1~1code-11"
+   },
+   "by": "Alice",
+   "at": "2026-12-15T12:55:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1notes-27",
+   "decision": "accept",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:20Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+    "id": "t2"
+   },
+   "by": "Alice",
+   "at": "2026-12-15T12:55:24Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1ticket-2~1gro-e-21"
+    },
+    {
+     "key": "ot:object-type~1ticket-2-2"
+    }
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:25Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:object-type~1scan-event-0-0"
+    },
+    {
+     "key": "ot:object-type~1ticket-2-2"
+    }
+   ],
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1a-b-c-10",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1active-2",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1notes-2-8",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1notes-6",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1start-1",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-0~1status-5",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1capacity-gb-23",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1code-13",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1code-3-22",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-12",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1cost-center-2-19",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1gro-e-21",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1label-18",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1name-15",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1ticket-2~1notes-27",
+   "decision": "accept",
+   "clears": 43,
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1scan-event-0-0",
+   "decision": "reject",
+   "report": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1ticket-2-2",
+   "decision": "reject",
+   "report": "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6",
+   "by": "Alice",
+   "at": "2026-12-15T12:55:26Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:53.280Z",
+   "t1": "2026-12-15T12:54:53.459Z",
+   "extra": {
+    "key": "ot:object-type~1scan-event-0-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1scan-event-0-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:53.643Z",
+   "t1": "2026-12-15T12:54:53.882Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1code-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1code-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:54.063Z",
+   "t1": "2026-12-15T12:54:54.257Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1start-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1start-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:54.430Z",
+   "t1": "2026-12-15T12:54:54.594Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1ip-address-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:54.764Z",
+   "t1": "2026-12-15T12:54:54.941Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1cost-center-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1cost-center-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:55.159Z",
+   "t1": "2026-12-15T12:54:55.331Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1status-5"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1status-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:55.518Z",
+   "t1": "2026-12-15T12:54:55.681Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1notes-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:55.870Z",
+   "t1": "2026-12-15T12:54:56.007Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1serial-number-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:56.182Z",
+   "t1": "2026-12-15T12:54:56.887Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1url-9"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1url-9",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:57.045Z",
+   "t1": "2026-12-15T12:54:57.161Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1a-b-c-10"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1a-b-c-10",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:57.332Z",
+   "t1": "2026-12-15T12:54:57.494Z",
+   "extra": {
+    "key": "ot:object-type~1ports-protocols-1-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ports-protocols-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:57.714Z",
+   "t1": "2026-12-15T12:54:57.873Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ports-protocols-1~1code-11"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ports-protocols-1~1code-11",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:58.045Z",
+   "t1": "2026-12-15T12:54:58.157Z",
+   "extra": {
+    "key": "ot:object-type~1ticket-2-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ticket-2-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:58.333Z",
+   "t1": "2026-12-15T12:54:58.464Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:58.751Z",
+   "t1": "2026-12-15T12:54:58.893Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1name-15"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1name-15",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:59.077Z",
+   "t1": "2026-12-15T12:54:59.198Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1active-16"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1active-16",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:59.378Z",
+   "t1": "2026-12-15T12:54:59.491Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1code-13"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1code-13",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:59.671Z",
+   "t1": "2026-12-15T12:54:59.822Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1code-3-22"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1code-3-22",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:54:59.986Z",
+   "t1": "2026-12-15T12:55:00.191Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1cost-center-12"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1cost-center-12",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:00.451Z",
+   "t1": "2026-12-15T12:55:00.671Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1label-18"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1label-18",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:00.994Z",
+   "t1": "2026-12-15T12:55:01.176Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1serial-number-14"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:01.496Z",
+   "t1": "2026-12-15T12:55:01.643Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1capacity-gb-23"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1capacity-gb-23",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:01.907Z",
+   "t1": "2026-12-15T12:55:02.178Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1notes-2-8"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-2-8",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:02.388Z",
+   "t1": "2026-12-15T12:55:02.585Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1code-2-17"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:02.813Z",
+   "t1": "2026-12-15T12:55:02.977Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1cost-center-2-19"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1cost-center-2-19",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:03.243Z",
+   "t1": "2026-12-15T12:55:03.402Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1gro-e-21"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1gro-e-21",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:03.580Z",
+   "t1": "2026-12-15T12:55:03.688Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1active-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1active-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:09.269Z",
+   "t1": "2026-12-15T12:55:09.655Z",
+   "extra": {
+    "key": "ot:object-type~1ports-protocols-1-1",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1ports-protocols-1-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:10.075Z",
+   "t1": "2026-12-15T12:55:10.322Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1code-2-17",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:10.711Z",
+   "t1": "2026-12-15T12:55:10.989Z",
+   "extra": {
+    "key": "ot:object-type~1scan-event-0-0",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1scan-event-0-0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:11.946Z",
+   "t1": "2026-12-15T12:55:12.218Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1start-1",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1start-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:12.581Z",
+   "t1": "2026-12-15T12:55:12.829Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1active-2",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1active-2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:13.131Z",
+   "t1": "2026-12-15T12:55:13.355Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1ip-address-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:13.687Z",
+   "t1": "2026-12-15T12:55:13.910Z",
+   "extra": {
+    "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1scan-event-0~1serial-number-7",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:14.282Z",
+   "t1": "2026-12-15T12:55:14.519Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1serial-number-14",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:14.875Z",
+   "t1": "2026-12-15T12:55:15.104Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:15.576Z",
+   "t1": "2026-12-15T12:55:15.911Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1active-16",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1active-16",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 0",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:16.391Z",
+   "t1": "2026-12-15T12:55:16.995Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t1",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t2",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t3",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t4",
+     "known:ot:object-type~1scan-event-0-0",
+     "known:th:at:object-type-attribute~1ticket-2~1gro-e-21",
+     "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+     "known:ot:object-type~1ticket-2-2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1ticket-2-2",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      4
+     ],
+     "labels": [
+      "at:object-type-attribute~1ticket-2~1serial-number-14"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 1",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:17.607Z",
+   "t1": "2026-12-15T12:55:17.758Z",
+   "extra": {
+    "conf": [
+     "split:c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|ot:object-type~1ticket-2-2|"
+    ],
+    "ref": "split:c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|ot:object-type~1ticket-2-2|"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "split:c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|ot:object-type~1ticket-2-2|",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 2",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:18.322Z",
+   "t1": "2026-12-15T12:55:18.470Z",
+   "extra": {
+    "ref": "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+    "items": [
+     "at:object-type-attribute~1scan-event-0~1serial-number-7",
+     "at:object-type-attribute~1ports-protocols-1~1code-11"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 4",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:19.352Z",
+   "t1": "2026-12-15T12:55:19.487Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1label-18",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1label-18",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 5",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:20.069Z",
+   "t1": "2026-12-15T12:55:20.242Z",
+   "extra": {
+    "conf": [
+     "known:th:at:object-type-attribute~1ports-protocols-1~1code-11"
+    ],
+    "ref": "known:th:at:object-type-attribute~1ports-protocols-1~1code-11"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 6",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:20.727Z",
+   "t1": "2026-12-15T12:55:20.870Z",
+   "extra": {
+    "key": "at:object-type-attribute~1ticket-2~1notes-27",
+    "rp": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1ticket-2~1notes-27",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 8",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:24.430Z",
+   "t1": "2026-12-15T12:55:24.587Z",
+   "extra": {
+    "conf": [
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t2"
+    ],
+    "ref": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 9",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:25.042Z",
+   "t1": "2026-12-15T12:55:25.371Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t1",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t2",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t3",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t4",
+     "known:ot:object-type~1scan-event-0-0",
+     "known:th:at:object-type-attribute~1ticket-2~1gro-e-21",
+     "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+     "known:ot:object-type~1ticket-2-2",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t1",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t2",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t3",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t4"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1ticket-2~1gro-e-21",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 6,
+     "label": "ot:object-type~1ticket-2-2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 10",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:25.813Z",
+   "t1": "2026-12-15T12:55:26.103Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t1",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t2",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t3",
+     "c8746340ac0a546be54da447b19edcf3950b9ebbb8eb6581e5f41cd756612aef|t4",
+     "known:ot:object-type~1scan-event-0-0",
+     "known:ot:object-type~1ticket-2-2",
+     "known:th:at:object-type-attribute~1ports-protocols-1~1code-11",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t1",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t2",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t3",
+     "ba52f72dde809dbcc2191b68840fc86e508bda30b2f2f779f3b4963f4ec4b0f6|t4"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1scan-event-0-0",
+     "name": "Merge with…",
+     "nth": 1
+    },
+    {
+     "t": "mergePick",
+     "j": 5,
+     "label": "ot:object-type~1ticket-2-2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 11",
+   "by": "Alice",
+   "t0": "2026-12-15T12:55:26.517Z",
+   "t1": "2026-12-15T12:55:26.658Z",
+   "extra": {
+    "ref": "known:ot:object-type~1scan-event-0-0",
+    "items": [
+     "at:object-type-attribute~1scan-event-0~1start-1",
+     "at:object-type-attribute~1scan-event-0~1active-2",
+     "at:object-type-attribute~1scan-event-0~1ip-address-3",
+     "at:object-type-attribute~1scan-event-0~1status-5",
+     "at:object-type-attribute~1scan-event-0~1notes-6",
+     "at:object-type-attribute~1scan-event-0~1notes-2-8",
+     "at:object-type-attribute~1ticket-2~1name-15",
+     "at:object-type-attribute~1ticket-2~1code-3-22",
+     "at:object-type-attribute~1ticket-2~1label-18",
+     "at:object-type-attribute~1ticket-2~1cost-center-2-19",
+     "at:object-type-attribute~1ticket-2~1serial-number-14",
+     "at:object-type-attribute~1ticket-2~1capacity-gb-23",
+     "at:object-type-attribute~1scan-event-0~1serial-number-7",
+     "ot:object-type~1scan-event-0-0",
+     "at:object-type-attribute~1scan-event-0~1a-b-c-10",
+     "at:object-type-attribute~1ticket-2~1serial-number-2-20",
+     "at:object-type-attribute~1ticket-2~1code-13",
+     "at:object-type-attribute~1ticket-2~1code-2-17",
+     "at:object-type-attribute~1ticket-2~1cost-center-12",
+     "at:object-type-attribute~1ticket-2~1gro-e-21",
+     "ot:object-type~1ticket-2-2"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1scan-event-0~1a-b-c-2-24",
+     "at:object-type-attribute~1scan-event-0~1email-25",
+     "at:object-type-attribute~1ticket-2~1notes-27"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1scan-event-0-0",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

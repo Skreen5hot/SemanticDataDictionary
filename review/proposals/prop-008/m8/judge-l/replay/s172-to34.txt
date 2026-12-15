@@ -1,0 +1,942 @@
+event 4: paste (7368 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 9: paste (3751 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 17: Split dialog lists ["at:Ticket 1/Label 🏷 2","at:Ticket 1/Start 2","at:object-type-attribute~1ticket-1~1start-3-11","at:object-type-attribute~1ticket-1~1active-8"]; checking ["at:Ticket 1/Label 🏷 2","at:object-type-attribute~1ticket-1~1start-3-11","at:Ticket 1/Start 2"]
+before event 18 (splitGo  ): {
+ "message": "",
+ "sections": [
+  "0957c397",
+  "e90a03fc"
+ ],
+ "items": [
+  {
+   "key": "ot:Data \"Center\" 0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1start-3",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Data \"Center\" 0/Name",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Purchase Date",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-2-13",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Active",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1owner-12",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-7",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1notes-4",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1url-10",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/Cost~0Center 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/Label 🏷 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Start 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1active-8",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Ports~1Protocols 3",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1label-6",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1status-5",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/URL 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "0957c397",
+   "own": "t1 cco:ont00000367 (Act of Military Training Instruction) From the LLM's replyPhysical IT equipment tracked by the asset teamot:Data \"Center\" 0 at:Data \"Center\" 0/Purchase Date at:object-type-attribute~1data-center-0~1start-3The records of ot:Data \"Center\" 0 are about this. Reject thingMerge with…Sp"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "0957c397",
+   "own": "t2 cco:ont00000503 (Power) From the LLM's replya person who uses itat:Data \"Center\" 0/Ports~1Protocols 2 at:Data \"Center\" 0/Purchase DateEvidence 1 for ot:Data \"Center\" 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t1 cco:ont00000681 (External Navigation Lighting System) From the LLM's replyan organizational unitot:Ticket 1 at:object-type-attribute~1ticket-1~1start-3-11The records of ot:Ticket 1 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t2 cco:ont00000308 (Act of Military Service) From the LLM's replytrailing newline at:Ticket 1/Label 🏷 2Evidence 1 for ot:Ticket 1. Reject thingMerge with…Split…"
+  }
+ ]
+}
+event 18: Split enabled: true
+event 18: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t2","section":"e90a03fc","items":["at:Ticket 1/Label 🏷 2","at:Ticket 1/Start 2","at:object-type-attribute~1ticket-1~1start-3-11"]}]}
+after event 18: {
+ "message": "",
+ "sections": [
+  "0957c397",
+  "e90a03fc"
+ ],
+ "items": [
+  {
+   "key": "ot:Data \"Center\" 0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1start-3",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Data \"Center\" 0/Name",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Purchase Date",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-2-13",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Active",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1owner-12",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-7",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1notes-4",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1url-10",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/Cost~0Center 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1active-8",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Label 🏷 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Start 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Ports~1Protocols 3",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1label-6",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1status-5",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/URL 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "0957c397",
+   "own": "t1 cco:ont00000367 (Act of Military Training Instruction) From the LLM's replyPhysical IT equipment tracked by the asset teamot:Data \"Center\" 0 at:Data \"Center\" 0/Purchase Date at:object-type-attribute~1data-center-0~1start-3The records of ot:Data \"Center\" 0 are about this. Reject thingMerge with…Sp"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "0957c397",
+   "own": "t2 cco:ont00000503 (Power) From the LLM's replya person who uses itat:Data \"Center\" 0/Ports~1Protocols 2 at:Data \"Center\" 0/Purchase DateEvidence 1 for ot:Data \"Center\" 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t1 cco:ont00000681 (External Navigation Lighting System) From the LLM's replyan organizational unitot:Ticket 1 at:object-type-attribute~1ticket-1~1start-3-11The records of ot:Ticket 1 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t2 cco:ont00000308 (Act of Military Service) From the LLM's replytrailing newline at:Ticket 1/Label 🏷 2Evidence 1 for ot:Ticket 1. Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "t2",
+   "section": "e90a03fc",
+   "own": "Split from t2 cco:ont00000308 (Act of Military Service) Clear decision Reject thing"
+  }
+ ]
+}
+event 20: paste (3677 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 22: paste (3717 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 26: Merge dialog, choosing "t1" (recorded "t1")
+event 33: Merge dialog, choosing "t2" (recorded "t2")
+before event 34 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "0957c397",
+  "e90a03fc"
+ ],
+ "items": [
+  {
+   "key": "ot:Data \"Center\" 0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1start-3",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Name",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Purchase Date",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-2-13",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Active",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1owner-12",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-7",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1notes-4",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1url-10",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/Cost~0Center 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1active-8",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Label 🏷 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Start 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Ports~1Protocols 3",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1label-6",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1status-5",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/URL 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t2 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "0957c397",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "0957c397",
+   "own": "t1 cco:ont00000367 (Act of Military Training Instruction) From the LLM's replyPhysical IT equipment tracked by the asset teamot:Data \"Center\" 0 at:Data \"Center\" 0/Purchase Date at:object-type-attribute~1data-center-0~1start-3The records of ot:Data \"Center\" 0 are about this. t2 and t1 are to be merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t1 cco:ont00000681 (External Navigation Lighting System) From the LLM's replyan organizational unitot:Ticket 1 at:object-type-attribute~1ticket-1~1start-3-11The records of ot:Ticket 1 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t2 cco:ont00000308 (Act of Military Service) From the LLM's replytrailing newline at:Ticket 1/Label 🏷 2Evidence 1 for ot:Ticket 1. Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "t2",
+   "section": "e90a03fc",
+   "own": "Split from t2 cco:ont00000308 (Act of Military Service) Clear decision Reject thing"
+  }
+ ]
+}
+after event 34: {
+ "message": "",
+ "sections": [
+  "0957c397",
+  "e90a03fc"
+ ],
+ "items": [
+  {
+   "key": "ot:Data \"Center\" 0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Ports~1Protocols 2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1ports-protocols-2",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1gro-e-0",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1start-3",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-1",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Name",
+   "dec": "Rejected by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Purchase Date",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1a-b-c-2-13",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Data \"Center\" 0/Active",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1data-center-0~1owner-12",
+   "dec": "Accepted by Alice",
+   "section": "0957c397",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-7",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1notes-4",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1url-10",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1cost-center-3-9",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1active-8",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/Cost~0Center 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/Label 🏷 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Start 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1start-3-11",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": "split:t1",
+   "chooser": true
+  },
+  {
+   "key": "at:Ticket 1/Ports~1Protocols 3",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1label-6",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1ticket-1~1status-5",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Ticket 1/URL 2",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:Ticket 1",
+   "dec": "Accepted by Alice",
+   "section": "e90a03fc",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "t2 and t1 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "0957c397",
+   "block": "t1"
+  },
+  {
+   "text": "t1 and t2 will be saved as ot:Ticket 1. Clear decision",
+   "section": "e90a03fc",
+   "block": "t1"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "0957c397",
+   "own": "t1 cco:ont00000367 (Act of Military Training Instruction) From the LLM's replyPhysical IT equipment tracked by the asset teamot:Data \"Center\" 0 at:Data \"Center\" 0/Purchase Date at:object-type-attribute~1data-center-0~1start-3The records of ot:Data \"Center\" 0 are about this. t2 and t1 are to be merge"
+  },
+  {
+   "thing": "t1",
+   "known": false,
+   "splitFrom": null,
+   "section": "e90a03fc",
+   "own": "t1 cco:ont00000681 (External Navigation Lighting System) From the LLM's replyan organizational unitot:Ticket 1 at:object-type-attribute~1ticket-1~1start-3-11The records of ot:Ticket 1 are about this. t1 and t2 will be saved as ot:Ticket 1. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "known": false,
+   "splitFrom": "t1",
+   "section": "e90a03fc",
+   "own": "Split from t1 cco:ont00000681 (External Navigation Lighting System) Clear decision Reject thing"
+  }
+ ]
+}

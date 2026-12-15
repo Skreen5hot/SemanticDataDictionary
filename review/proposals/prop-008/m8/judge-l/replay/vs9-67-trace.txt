@@ -1,0 +1,33 @@
+V-S9 case 67, seed h-s1-620b72b1f35b99cd169cb41f753006936689e5ed/V-S9/67 (replayed on Windows, page-free: CLI only)
+key traced: th:ot:Software 14
+
+commands (exit code):
+ 0 exit 0  parse 000-schema.json --out 001-inv.jsonld
+ 1 exit 0  skeleton 001-inv.jsonld --out 002-sk.jsonld
+ 2 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --max-lines 8 --out-dir 003-prompts
+ 3 exit 0  check 002-sk.jsonld 003-prompts\prompt-8-of-21.txt 004-paste.txt --out 005-report.jsonld
+ 4 exit 0  accept 002-sk.jsonld 001-inv.jsonld 006-decisions.json --checked 005-report.jsonld 004-paste.txt --out 007-sdd.jsonld
+ 5 exit 0  check 002-sk.jsonld 003-prompts\prompt-9-of-21.txt 008-paste.txt --out 009-report.jsonld
+ 6 exit 0  accept 002-sk.jsonld 001-inv.jsonld 010-decisions.json --checked 005-report.jsonld 004-paste.txt --checked 009-report.jsonld 008-paste.txt --previous 007-sdd.jsonld --out 011-sdd.jsonld
+ 7 exit 0  accept 002-sk.jsonld 001-inv.jsonld 012-decisions-swapped.json --checked 005-report.jsonld 004-paste.txt --checked 009-report.jsonld 008-paste.txt --previous 007-sdd.jsonld --out 013-sdd-swapped.jsonld
+ 8 exit 0  accept 002-sk.jsonld 001-inv.jsonld 014-decisions.json --checked 005-report.jsonld 004-paste.txt --checked 009-report.jsonld 008-paste.txt --previous 011-sdd.jsonld --out 015-sdd.jsonld
+ 9 exit 0  check 002-sk.jsonld 003-prompts\prompt-9-of-21.txt 016-paste.txt --out 017-report.jsonld
+10 exit 1  check 002-sk.jsonld 003-prompts\prompt-7-of-21.txt 018-paste.txt --out 019-report.jsonld
+11 exit 0  check 002-sk.jsonld 003-prompts\prompt-8-of-21.txt 020-paste.txt --out 021-report.jsonld
+12 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --previous 015-sdd.jsonld --max-lines 39 --out-dir 022-prompts
+13 exit 0  accept 002-sk.jsonld 001-inv.jsonld 023-decisions.json --checked 017-report.jsonld 016-paste.txt --checked 005-report.jsonld 004-paste.txt --out 024-sdd.jsonld
+14 exit 0  prompt 002-sk.jsonld 001-inv.jsonld --previous 024-sdd.jsonld --out-dir 025-prompts
+15 exit 0  accept 002-sk.jsonld 001-inv.jsonld 026-decisions.json --checked 021-report.jsonld 020-paste.txt --checked 017-report.jsonld 016-paste.txt --previous 024-sdd.jsonld --out 027-sdd.jsonld
+16 exit 0  rerun 028-schema.json 027-sdd.jsonld --out-dir 029-rerun
+17 exit 0  skeleton 029-rerun\inventory.jsonld --out 030-sk.jsonld
+18 exit 0  prompt 030-sk.jsonld 029-rerun\inventory.jsonld --previous 027-sdd.jsonld --max-lines 39 --out-dir 031-prompts
+19 exit 0  check 030-sk.jsonld 031-prompts\prompt-2-of-5.txt 032-paste.txt --out 033-report.jsonld
+20 exit 2  accept 030-sk.jsonld 029-rerun\inventory.jsonld 034-decisions.json --checked 033-report.jsonld 032-paste.txt --previous 027-sdd.jsonld --out 035-sdd.jsonld
+
+where the key is, in each SDD written:
+  007-sdd.jsonld: in things
+  011-sdd.jsonld: in retiredThings, mergedInto ot:Organization 6
+  013-sdd-swapped.jsonld: in retiredThings, mergedInto ot:Organization 6
+  015-sdd.jsonld: in retiredThings, mergedInto ot:Organization 6
+  024-sdd.jsonld: in things
+  027-sdd.jsonld: absent
