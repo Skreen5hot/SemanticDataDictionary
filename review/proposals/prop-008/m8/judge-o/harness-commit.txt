@@ -1,0 +1,2 @@
+e624abc Task O: V-O harness defect found by CI 4ab8a6e (session 61): Clear decision on one of two splits of a known thing made in one section left both in the model; recorded set 4ab8a6e
+clean

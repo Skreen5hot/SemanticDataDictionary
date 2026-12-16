@@ -1497,3 +1497,192 @@ None. No N-Q-n is raised. The cases found here are covered by:
 - **The first pass was stopped partway**: the V-O and V-S1 browser runs, as directed. Its recorded sets were not run.
 - **The rules.** `m8/builder.md`, changed by the merge of `360ba33`, was not opened. One search did not leave out
   `m8/builder*` explicitly. It listed file names only, and no `m8/builder*` file among them (disclosed above).
+
+# Task O: CI's two V-O failures on the final page (`4ab8a6e`, sessions 61 and 101), classified
+
+The independent judge wrote this: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for Aaron
+Damiano, registrar and product owner. The worktree is `C:/Users/aaron/sdd-wt/m8judgeN`, branch `p8-m8judgeN`, with
+prop-008 `7410c0b` merged in.
+- `7410c0b` holds CI's evidence for `4ab8a6e` in `m8/ci-4ab8a6e/`.
+- Between Task N and `7410c0b`, nothing changed under `src/`, `site/`, `tools/` or `harness/`. The page is still
+  `3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac`. It was checked before and after each run
+  (`page-hash.txt` in each folder of `m8/judge-o/`).
+
+**What CI found.**
+- Acceptance passed, and so did release verification's `verify` job.
+- `browser-properties` failed. V-O on seed `rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891`, n = 300, with the pins
+  5/5, gave V-O1 298/300. Sessions 61 and 101 failed, and no other (`release.log`, lines 1199 to 1235).
+
+**In short.**
+- **Session 61 is a harness defect.** It is fixed in `e624abc`.
+- The fresh seed `m8-o-a` found one more harness defect, in session 152. It is fixed in `571a21b`, and everything was
+  run again on that harness.
+- **Session 101 is a page defect**, filed as **J-M8-5** with a standalone repro (`m8/j-m8-5/`).
+- One question is raised on the text, **O-Q1**. It was seen in session 61, and no property fails on it.
+- **On the final harness `571a21b`**, every `--recorded` set passes, except 101 in the new set `4ab8a6e`, which is
+  J-M8-5. `m8-o-a` at n = 300 passes 300/300 with the pins, and H-O1 passes 102/102 (O4).
+
+## O1. The replays
+
+Sessions 61 and 101 were run locally on `3737e3df` with the Task N harness (`e596678`), with recordings
+(`m8/judge-o/replay/vo-ci-61-101.*`, `replay/rec/`). Both failed as in CI: V-O1 0/2, on the same four clauses.
+`replay/s61-dump.txt` and `replay/s101-dump.txt` show the page at the failing steps (the judge's replay script,
+`m8/judge-m/replay/replay-m.mjs`).
+
+## O2. Every failing property, classified
+
+| Session | Clause (CI's count) | Class | Cause |
+|---|---|---|---|
+| 61 | "a split of a known thing: a section other than the one where it was made shows the moved attributes … in a block Split from {thing}" (step known 9) | **harness defect** | below |
+| 61 | "an act changes decisions only for the keys it names" (2 fails, step known 10) | **harness defect** | the same |
+| 61 | "Reject thing changes no item outside its scope …" (step known 10) | **harness defect** | the same |
+| 101 | "Go to the split and Go to the confirmation bring the authoritative split block or confirmation into view and focus it" (2 of 50, steps known 9 and 10) | **page defect, J-M8-5** | below |
+| `m8-o-a` 152 (the judge's fresh seed, O4) | "acts as performed: one act per act-performing action, in order" and "Reject thing as CV-O2's per-item acts, in key order" | **harness defect** | below |
+
+**Session 61 (harness).** In one section the session made two splits of the known `ot:Person 0`:
+- the first moved `at:Person 0/Notes` and `…/purchase-date-2`;
+- the second moved `at:Person 0/Owner 2`.
+
+Every moved attribute is shown with a later reply. So that section holds two authoritative blocks
+`Split from ot:Person 0`. Both are empty, each has its **Clear decision**, and both have one ref.
+
+At step known 9, the harness pressed the first block's **Clear decision**. The page undid the first split: its act
+log reads `clearSplit … clears 18`, and the later reply's `Split from` block for Notes and purchase-date went.
+
+The harness took a split as undone only when no block `Split from ot:Person 0` was left in that section. One was left,
+the second split's, so the model kept both splits:
+- At step 9 it wanted a block elsewhere for Notes and purchase-date (the first clause).
+- At step 10 it computed **Reject thing**'s scope on `ot:Person 0`'s known block without Notes and purchase-date,
+  which the page rightly rejected (the other two clauses).
+
+The page conforms here. CV-O2 says **Clear decision** undoes the split, and after it those attributes are about
+`ot:Person 0` again.
+
+The fix (`e624abc`, `doClearConfirm`): failing the old test, the split undone is the one of that thing's splits in that
+section whose moved attributes no block `Split from` that thing holds after the act, when exactly one is. This is
+counted as `splitOfTwoUndone`. On the fixed harness, session 61 passes (`replay/vo-ci-61-fixed.*`, 1/1;
+`splitOfTwoUndone` 1).
+
+**Session 101 (page, J-M8-5).** The steps, cut down, are in `m8/j-m8-5/README.md`:
+- In reply Y's section, **Confirm assessed** on the known `ot:Server 1`.
+- In reply X's section, a merge into the known `ot:Data "Center" 0`. In Y's, `ot:Server 1` is merged with
+  `ot:Data "Center" 0`.
+- The page then shows the confirmation, each with a **Clear decision**, on `ot:Data "Center" 0`'s block in **both**
+  sections.
+- A split of `ot:Data "Center" 0` made in X has a block that says `The confirmation of ot:Server 1 is on its block in
+  Reply b8737c5d.` (Y). Its **Go to the confirmation** focuses the confirmation in **X**, the block's own section.
+
+CV-O2 (iii) gives `{h}` as the section where the act was made and has the link bring "the authoritative confirmation"
+there. The page's text names Y and its focus goes to X.
+
+Q-M8-7 (open) asks where such a known survivor's confirmation is shown: option A puts it where it was made (Y), option
+B on the block of the merge made first (X). The page shows it in both. Its link's text follows A and its target
+follows B. Under either option, one link's text and target disagree, so this is a defect; Q-M8-7 decides only which
+side the fix takes.
+
+`repro.mjs` gives `VERDICT defect: true` (`repro-output.txt`). Its control (`control-output.txt`), without X's merge,
+shows the confirmation in Y only.
+
+**`m8-o-a` session 152 (harness; found by the fresh-seed run in O4).**
+- The failing clauses were "acts as performed: one act per act-performing action, in order" and "Reject thing as
+  CV-O2's per-item acts, in key order".
+- At step 12, **Reject thing** on `t1` cleared, by (c), the carried accept of `at:…/ip-address-12`. Its act for that
+  item is a `clearDecision`. At step 13, **Reject** on that item recorded a `decide` (reject). In the run, the two
+  fell in one second.
+- The harness took a reject of any item the **Reject thing** had changed as the group's. So it took step 13's act into
+  step 12's group, and found the next act, a split, in step 13's place.
+- The replay passes, because there the two acts fell in different seconds.
+- `v-o/replay/o152-same-second.mjs` takes the replay's export and moves step 13's act into step 12's second. It then
+  applies the grouping, copied from the harness. As the run ran it, the group took 12 acts and the next was the split.
+  With the fix, it took 11, and the next was step 13's reject (`o152-same-second.txt`).
+- The page conforms: it recorded one act per action, in key order.
+
+## O3. The harness changes (`harness/props/v-o10.mjs`)
+
+- `e624abc`, `doClearConfirm`: the split undone by a **Clear decision** on one of two splits of one thing in one
+  section (session 61). New count: `splitOfTwoUndone`.
+- `e624abc`, `RECORDED['4ab8a6e']`: seed `rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891`, sessions 61 and 101.
+  Session 101 fails until J-M8-5 is fixed, as 237 did for J-M8-2.
+- `571a21b`, `actsAgree` (the Reject-thing group): a reject for an item the act changed is the group's only when the
+  act left it rejected (session 152).
+- `571a21b`, `RECORDED['m8-o-a']`: session 152.
+
+## O4. Results, page `3737e3df`
+
+**First round, on harness `e624abc`** (`m8/judge-o/scenes/`, `recorded/`, `v-o/`):
+
+| Run | Result | Evidence |
+|---|---|---|
+| H-O1 | **102/102** | `m8/judge-o/scenes/` |
+| `--recorded m4` (with the pins) | **7/7**; pins J-M7-3 (a), (b), (c) and Q-M7-2 A pass | `recorded/vo-m4.*` |
+| `--recorded b6cd6c4` | **7/7** | `recorded/` |
+| `--recorded 704f416` | **2/2** | `recorded/` |
+| `--recorded 5274a24` | **1/1** | `recorded/` |
+| `--recorded 620b72b` | **7/7** | `recorded/` |
+| `--recorded 135afc1` | **3/3** | `recorded/` |
+| `--recorded m8-m-a` | **5/5** | `recorded/` |
+| `--recorded m8-m-b` | **2/2** (243 drew the failing order: `noteNeutralSurvivorRetired` 3) | `recorded/` |
+| `--recorded 4ab8a6e` (new) | V-O1 **1/2**: 61 passes; 101 fails on the Go to clause alone, at known 9 and 10 (J-M8-5); V-O2 2/2, V-O3 2/2 | `recorded/vo-4ab8a6e.*` |
+| V-O `m8-o-a`, n = 300, with the pins | pins **5/5**; V-O1 **299/300**: session 152, a harness defect (O2); V-O2 300/300, V-O3 300/300; crashed 0 | `v-o/vo-m8-o-a.*` |
+| `m8-o-a` session 152 replayed; and at the run's timing | replay **1/1** (the two acts fell in two seconds); at the run's timing, the failure reproduced and the fix shown | `v-o/replay/` |
+
+**Final round, on harness `571a21b`** (no edits: `m8/judge-o/final/harness-commit.txt`):
+
+| Run | Result | Evidence |
+|---|---|---|
+| `--recorded m4` (with the pins) | **7/7**; pins J-M7-3 (a), (b), (c) and Q-M7-2 A pass | `final/recorded/vo-m4.*` |
+| `--recorded` b6cd6c4, 704f416, 5274a24, 620b72b, 135afc1 | **7/7, 2/2, 1/1, 7/7, 3/3** | `final/recorded/` |
+| `--recorded m8-m-a` | **5/5** | `final/recorded/` |
+| `--recorded m8-m-b` | **2/2** (243 drew the failing order) | `final/recorded/` |
+| `--recorded 4ab8a6e` | V-O1 **1/2**: 61 passes; 101 fails on the Go to clause alone (J-M8-5); V-O2 2/2, V-O3 2/2 | `final/recorded/vo-4ab8a6e.*` |
+| `--recorded m8-o-a` (152) | **1/1** | `final/recorded/vo-m8-o-a.*` |
+| V-O `m8-o-a`, n = 300, with the pins, again | pins **5/5**; V-O1, V-O2, V-O3 **300/300**; crashed 0 | `final/v-o/vo-m8-o-a.*` |
+
+H-O1 was not run again for `571a21b`: it does not use `harness/props/v-o10.mjs`. Its first-round result, 102/102 on
+the clean page, stands.
+
+The page was `3737e3df` before and after every run of both rounds (`page-hash.txt` in each folder).
+
+Counts on the `m8-o-a` n = 300 (the same in both rounds):
+- exports checked 1423;
+- `splitTwoInOneSection` 25, `splitOfTwoUndone` 1;
+- Go to the split / confirmation pressed 43;
+- Q-M8-7: 8 (acts offered, no confirmation shown).
+
+No session of `m8-o-a` drew J-M8-5's case.
+| J-M8-5 repro and its control | defect reproduced; control as described | `m8/j-m8-5/` |
+
+## O5. A question on the text (not a failure)
+
+**O-Q1. Two splits of one known thing in one section, each block empty (SDD-operator CV-O2, *Where an act on a thing
+is made* (ii); **Split…**).**
+- **The text.** A split's authoritative block "stays in the section where the split was made, with its **Clear
+  decision**, even when every attribute it moved is shown with another reply". The block is `Split from {id}`.
+  Unlike a merge, a split has no note naming what it did.
+- **The case.** Session 61 made two splits of `ot:Person 0` in one section. All their attributes are shown with later
+  replies, so that section shows two blocks `Split from ot:Person 0`. They have the same text, no item, and a
+  **Clear decision** each (`replay/s61-dump.txt`, before event 112). Which split each **Clear decision** undoes can
+  be told only by **Go to the split** from a later reply's block, which focuses one of them.
+- **Options.**
+  - **A.** An empty authoritative split block names the attributes it moved.
+  - **B.** As now: the blocks are told apart only through **Go to the split**.
+- **Recommendation.** A. A **Clear decision** should say what it undoes where it is pressed.
+- **Assumed meanwhile.** Nothing. V-O judges which split was undone by the page's result, not by the block's text.
+
+## O6. Not verified
+
+- **CI was not rerun.** The coordinator runs CI.
+- **No mutants were run** against the harness changes. The replays of sessions 61 and 152 show the changes in effect.
+- **Session 152's fix is shown at the run's timing by a copy of the grouping**, not by the harness itself; the live
+  replay fell in two seconds.
+- **J-M8-5's repro uses the session's own inputs** (the previous SDD, schema and replies from the recording), not
+  repository fixtures. It was not cut down further.
+  - Whether the confirmation is shown in two sections without a split was not tried apart from the control.
+  - Whether a block that is not a split block shows the same mismatch was not tried apart from the control.
+- **J-M8-5 was not looked at in the page's code.** The judge does not read `src/`.
+- **The rules.**
+  - `m8/builder*` was not opened.
+  - Searches made for Task O left out `m8/builder*` explicitly, except one: a content search over the worktree for
+    `holds the blocks the acts made in it name`. It left out `src/`, `site/`, `aids/` and `node_modules/` but not
+    `m8/builder*`. It listed file names only, and it listed one file, `harness/props/v-o10.mjs`.
+  - No other breach.
