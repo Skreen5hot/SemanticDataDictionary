@@ -1,0 +1,95 @@
+page C:\Users\aaron\sdd-wt\m8judgeQ\dist\index.html sha256 7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e
+reply-1.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-2.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-3.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-4.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-5.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-6.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-7.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+reply-8.txt: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+new sections: {"reply-6.txt":"40f6311a","reply-7.txt":"62d16aac","reply-8.txt":null}
+section A (reply 5) f225f73e; section B (reply 6) 40f6311a; sections ["8fc0c6bb","a5179748","ddaf5568","c9267871","f225f73e","40f6311a","62d16aac"]
+merge partner t2 found: true
+{
+ "what": "after step 8",
+ "blocks": [
+  {
+   "section": "a5179748",
+   "data-thing": "th:at:object-type-attribute~1contract-1~1label-4",
+   "data-known": true,
+   "data-split-from": null,
+   "data-split-elsewhere": false,
+   "items": [],
+   "notes": [
+    "merged-from-note: t2 of Reply 40f6311a is merged into th:at:object-type-attribute~1contract-1~1label-4; the merge is on its block in Reply 40f6311a. Go to the merge"
+   ]
+  },
+  {
+   "section": "c9267871",
+   "data-thing": "th:at:object-type-attribute~1contract-1~1label-4",
+   "data-known": true,
+   "data-split-from": null,
+   "data-split-elsewhere": false,
+   "items": [],
+   "notes": [
+    "merged-from-note: t2 of Reply 40f6311a is merged into th:at:object-type-attribute~1contract-1~1label-4; the merge is on its block in Reply 40f6311a. Go to the merge"
+   ]
+  },
+  {
+   "section": "f225f73e",
+   "data-thing": "th:at:object-type-attribute~1contract-1~1label-4",
+   "data-known": true,
+   "data-split-from": null,
+   "data-split-elsewhere": false,
+   "items": [],
+   "notes": [
+    "merged-from-note: t2 of Reply 40f6311a is merged into th:at:object-type-attribute~1contract-1~1label-4; the merge is on its block in Reply 40f6311a. Go to the merge"
+   ]
+  },
+  {
+   "section": "40f6311a",
+   "data-thing": "th:at:object-type-attribute~1contract-1~1label-4",
+   "data-known": true,
+   "data-split-from": null,
+   "data-split-elsewhere": false,
+   "items": [
+    "at:object-type-attribute~1contract-1~1ip-address-6"
+   ],
+   "notes": [
+    "confirmation: Evidence and rationale assessed by Name \"quoted\" \\ back. This records a review of them; it identifies no individual. Clear decision",
+    "merge-note: th:at:object-type-attribute~1contract-1~1label-4 and t2 are to be merged; the key they will be saved as is not yet determined. Clear decision"
+   ]
+  },
+  {
+   "section": "40f6311a",
+   "data-thing": null,
+   "data-known": false,
+   "data-split-from": "th:at:object-type-attribute~1contract-1~1label-4",
+   "data-split-elsewhere": false,
+   "items": [
+    "at:object-type-attribute~1contract-1~1serial-number-2"
+   ],
+   "notes": [
+    "confirmed-elsewhere-note: The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation"
+   ]
+  },
+  {
+   "section": "62d16aac",
+   "data-thing": "th:at:object-type-attribute~1contract-1~1label-4",
+   "data-known": true,
+   "data-split-from": null,
+   "data-split-elsewhere": false,
+   "items": [
+    "at:object-type-attribute~1hardware-3~1ip-address-2-19"
+   ],
+   "notes": [
+    "merged-from-note: t2 of Reply 40f6311a is merged into th:at:object-type-attribute~1contract-1~1label-4; the merge is on its block in Reply 40f6311a. Go to the merge"
+   ]
+  }
+ ]
+}
+VERDICT the split block (section 40f6311a) says "The confirmation of th:at:object-type-attribute~1contract-1~1label-4 is on its block in Reply f225f73e. Go to the confirmation"; it names Reply f225f73e
+VERDICT confirmations on the page: 1, in ["40f6311a"]
+VERDICT Go to the confirmation focuses a confirmation: true, in section 40f6311a, on th:at:object-type-attribute~1contract-1~1label-4 (the block with the merge note)
+VERDICT the named reply shows a confirmation: false; the focus is in the named reply: false
+VERDICT defect: true

@@ -1,0 +1,389 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "2b3ad2f0dc1f2a3a9e60d763a2fdc6b21b8f570df7ad735ceda853e3a33acdcb",
+    "schemaName": "G1 schema rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152/g1",
+    "identification": "externalId",
+    "inventorySha256": "28469781cc8ec6231e42d504300113b424b454c900a06a8696d9a4243921fc64"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "ot:object-type~1contract-1-1",
+      "class": "cco:ont00000039",
+      "label": "-----BEGIN CATALOGUE-----",
+      "evidence": [
+        "at:object-type-attribute~1contract-1~1email-7",
+        "at:object-type-attribute~1contract-1~1label-4",
+        "ot:object-type~1contract-1-1"
+      ],
+      "rationale": "The records of ot:object-type~1contract-1-1 are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:at:object-type-attribute~1contract-1~1label-4",
+      "class": "cco:ont00001146",
+      "label": "the act of inspecting it",
+      "evidence": [
+        "at:object-type-attribute~1contract-1~1label-4",
+        "at:object-type-attribute~1contract-1~1name-3"
+      ],
+      "rationale": "Evidence 1 for ot:object-type~1contract-1-1.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Bob",
+        "at": "2026-12-16T22:39:36Z"
+      },
+      "confirmation": {
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:50Z"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:object-type~1contract-1-1",
+      "kind": "type",
+      "source": {
+        "name": "Contract 1",
+        "externalId": "object-type/contract-1-1",
+        "itemSha256": "e56058f45e848dbbd7ece83999b581d38dd1c8a96b9952f429878720ea309efa"
+      },
+      "recordClass": "cco:ont00000749",
+      "referentClass": "cco:ont00000039",
+      "rationale": "Records of ot:object-type~1contract-1-1.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1serial-number-2",
+      "kind": "attribute",
+      "source": {
+        "name": "Serial Number",
+        "externalId": "object-type-attribute/contract-1/serial-number-2",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "textarea",
+        "itemSha256": "a479c89b36d48c44b5e8c8c2774958fc40ba748ea156afdcfc7391de1aab7bdf"
+      },
+      "about": "record",
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000686",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1contract-1~1serial-number-2.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Bob",
+        "at": "2026-12-16T22:39:36Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1name-3",
+      "kind": "attribute",
+      "source": {
+        "name": "Name",
+        "externalId": "object-type-attribute/contract-1/name-3",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "date",
+        "itemSha256": "707d86b7b99105f8cec7cd8bc61b52c4e7ba7979477eac4751837cf486d4ea1f"
+      },
+      "about": "th:at:object-type-attribute~1contract-1~1label-4",
+      "role": "designates",
+      "relation": "cco:ont00001935",
+      "iceClass": null,
+      "datatype": "xsd:date",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1contract-1~1name-3.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Bob",
+        "at": "2026-12-16T22:39:36Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1label-4",
+      "kind": "attribute",
+      "source": {
+        "name": "Label 🏷",
+        "externalId": "object-type-attribute/contract-1/label-4",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "double",
+        "itemSha256": "d4d62eafcaa0418d5c7488c231a13b9daf4cf79c0d70b2d010f530ded235781e"
+      },
+      "about": "ot:object-type~1contract-1-1",
+      "role": "designates",
+      "relation": null,
+      "iceClass": "cco:ont00001340",
+      "datatype": "xsd:double",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1contract-1~1label-4.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+      "kind": "attribute",
+      "source": {
+        "name": "Purchase Date",
+        "externalId": "object-type-attribute/contract-1/purchase-date-5",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "integer",
+        "itemSha256": "b80fdb44708249479abd497d6caf5a4a57468fdba06eab4b1e3d93963ff2a59f"
+      },
+      "about": "ot:object-type~1contract-1-1",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000852",
+      "datatype": "xsd:integer",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1contract-1~1purchase-date-5.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1ip-address-6",
+      "kind": "attribute",
+      "source": {
+        "name": "IP Address",
+        "externalId": "object-type-attribute/contract-1/ip-address-6",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "time",
+        "itemSha256": "e22c941bad4f55e172472a2cd7c3152c28bd4d5728c773940582b0c8ab9696d6"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000529",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1contract-1~1ip-address-6.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Bob",
+        "at": "2026-12-16T22:39:36Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1email-7",
+      "kind": "attribute",
+      "source": {
+        "name": "Email",
+        "externalId": "object-type-attribute/contract-1/email-7",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "boolean",
+        "itemSha256": "38cab00fd871ee56de4528d7f4141d7d9f3765d7d63f5c28c5df17e0472c519c"
+      },
+      "about": "ot:object-type~1contract-1-1",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000276",
+      "datatype": "xsd:boolean",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1contract-1~1email-7.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1notes-21",
+      "kind": "reference",
+      "source": {
+        "name": "Notes",
+        "externalId": "object-type-attribute/contract-1/notes-21",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "referenced_object",
+        "target": "ot:object-type~1licence-0-0",
+        "itemSha256": "0b7a9819a2c93c3cb3e29fbb18467c406fcadc8c2c8d9619ee88ab2454bddbc5"
+      },
+      "relation": "bfo:BFO_0000129",
+      "rationale": "Reference at:object-type-attribute~1contract-1~1notes-21.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+      "kind": "reference",
+      "source": {
+        "name": "Notes 2",
+        "externalId": "object-type-attribute/contract-1/notes-2-22",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "referenced_object",
+        "target": "ot:object-type~1contract-1-1",
+        "itemSha256": "8649d76cffa04c83b45e78a7f0ca59940c58701a9bc8ab92a7bf72441e93d016"
+      },
+      "relation": "bfo:BFO_0000129",
+      "rationale": "Reference at:object-type-attribute~1contract-1~1notes-2-22.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1contract-1~1ip-address-2-23",
+      "kind": "reference",
+      "source": {
+        "name": "IP Address 2",
+        "externalId": "object-type-attribute/contract-1/ip-address-2-23",
+        "owner": "ot:object-type~1contract-1-1",
+        "jiraType": "referenced_object",
+        "target": "ot:object-type~1licence-0-0",
+        "itemSha256": "2ad27c4a06968aa6ca87ea66aed8c1430edf99e7cc88724bdf5da77d295841e4"
+      },
+      "relation": "bfo:BFO_0000129",
+      "rationale": "Reference at:object-type-attribute~1contract-1~1ip-address-2-23.",
+      "provenance": {
+        "round": 1,
+        "batch": "2/4",
+        "promptSha256": "356e275e576709a998bcb8b5858cd192edff62d170da8476c9f57eb19959dbf5",
+        "proposalSha256": "c9759d4b0856e8bb4a0ffb17889806726b4da0a8e2278ed451e032c57a840c7a",
+        "checkReportSha256": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-16T22:39:51Z"
+      }
+    }
+  ],
+  "open": [
+    "at:object-type-attribute~1hardware-3~1email-2-18",
+    "at:object-type-attribute~1hardware-3~1email-3-26",
+    "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+    "at:object-type-attribute~1hardware-3~1label-2-27",
+    "at:object-type-attribute~1hardware-3~1name-2-17",
+    "at:object-type-attribute~1hardware-3~1notes-3-16",
+    "at:object-type-attribute~1hardware-3~1owner-28",
+    "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+    "at:object-type-attribute~1licence-0~1code-0",
+    "at:object-type-attribute~1licence-0~1status-1",
+    "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+    "at:object-type-attribute~1rack-2~1a-b-c-9",
+    "at:object-type-attribute~1rack-2~1cost-center-2-11",
+    "at:object-type-attribute~1rack-2~1cost-center-8",
+    "at:object-type-attribute~1rack-2~1ip-address-3-24",
+    "at:object-type-attribute~1rack-2~1notes-14",
+    "at:object-type-attribute~1rack-2~1notes-2-15",
+    "at:object-type-attribute~1rack-2~1purchase-date-2-10",
+    "at:object-type-attribute~1rack-2~1serial-number-2-13",
+    "at:object-type-attribute~1rack-2~1url-12",
+    "ot:object-type~1hardware-3-3",
+    "ot:object-type~1licence-0-0",
+    "ot:object-type~1rack-2-2"
+  ],
+  "retired": [],
+  "retiredThings": []
+}

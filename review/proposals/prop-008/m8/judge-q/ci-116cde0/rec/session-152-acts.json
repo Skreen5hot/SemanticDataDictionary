@@ -1,0 +1,1432 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1contract-1-1",
+   "keys": [
+    "ot:object-type~1contract-1-1",
+    "at:object-type-attribute~1contract-1~1notes-21",
+    "at:object-type-attribute~1contract-1~1notes-2-22",
+    "at:object-type-attribute~1contract-1~1ip-address-2-23"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1contract-1~1name-3",
+   "keys": [
+    "at:object-type-attribute~1contract-1~1name-3"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1contract-1~1label-4",
+   "keys": [
+    "at:object-type-attribute~1contract-1~1label-4"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+   "keys": [
+    "at:object-type-attribute~1contract-1~1purchase-date-5"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1contract-1~1ip-address-6",
+   "keys": [
+    "at:object-type-attribute~1contract-1~1ip-address-6"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1contract-1~1email-7",
+   "keys": [
+    "at:object-type-attribute~1contract-1~1email-7"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1contract-1~1serial-number-2",
+   "keys": [
+    "at:object-type-attribute~1contract-1~1serial-number-2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:54Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1name-3",
+   "decision": "accept",
+   "report": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:39:59Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1label-4",
+   "decision": "accept",
+   "report": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:00Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+   "decision": "accept",
+   "report": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:00Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+   "decision": "accept",
+   "report": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-2~1url-12",
+   "decision": "accept",
+   "report": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+   "decision": "accept",
+   "report": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+   "decision": "accept",
+   "report": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+   "decision": "accept",
+   "report": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+   "decision": "accept",
+   "report": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:03Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1hardware-3-3",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:03Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:05Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:06Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:06Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+   "decision": "accept",
+   "report": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:07Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "th:at:object-type-attribute~1contract-1~1label-4"
+   },
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:08Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1contract-1~1label-4",
+   "decision": "accept",
+   "clears": 8,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1contract-1-1",
+   "decision": "accept",
+   "report": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1ip-address-6",
+   "decision": "reject",
+   "report": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1name-3",
+   "decision": "reject",
+   "report": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1contract-1~1serial-number-2",
+   "decision": "reject",
+   "report": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+   "decision": "reject",
+   "report": "62d16aac0ab7013ee9892ef51c794294af412f6e533d0e019d848cae745a25ec",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:17Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:object-type-attribute~1contract-1~1label-4"
+   },
+   "attributes": [
+    "at:object-type-attribute~1contract-1~1serial-number-2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:18Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1contract-1~1label-4"
+    },
+    {
+     "report": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb",
+     "id": "t2"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:20Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1rack-2~1cost-center-8",
+    "at:object-type-attribute~1rack-2~1serial-number-2-13"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:21Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392",
+    "id": "t2"
+   },
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:22Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1contract-1~1email-7",
+    "at:object-type-attribute~1contract-1~1label-4"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:24Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1contract-1~1label-4"
+    },
+    {
+     "key": "ot:object-type~1contract-1-1"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T22:40:25Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:53.160Z",
+   "t1": "2026-12-16T22:39:53.285Z",
+   "extra": {
+    "key": "ot:object-type~1contract-1-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1contract-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:53.356Z",
+   "t1": "2026-12-16T22:39:53.517Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1name-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1name-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:53.591Z",
+   "t1": "2026-12-16T22:39:53.685Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1label-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1label-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:53.762Z",
+   "t1": "2026-12-16T22:39:53.853Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:53.938Z",
+   "t1": "2026-12-16T22:39:54.052Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1ip-address-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1ip-address-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:54.130Z",
+   "t1": "2026-12-16T22:39:54.252Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1email-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1email-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:54.339Z",
+   "t1": "2026-12-16T22:39:54.422Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1serial-number-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1serial-number-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:39:59.772Z",
+   "t1": "2026-12-16T22:39:59.973Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1name-3",
+    "rp": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Bob from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1name-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:00.210Z",
+   "t1": "2026-12-16T22:40:00.357Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1label-4",
+    "rp": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1label-4",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:00.570Z",
+   "t1": "2026-12-16T22:40:00.735Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+    "rp": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:01.001Z",
+   "t1": "2026-12-16T22:40:01.176Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+    "rp": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:01.380Z",
+   "t1": "2026-12-16T22:40:01.541Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-2~1url-12",
+    "rp": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-2~1url-12",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:01.782Z",
+   "t1": "2026-12-16T22:40:01.968Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+    "rp": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:02.223Z",
+   "t1": "2026-12-16T22:40:02.386Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+    "rp": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:02.577Z",
+   "t1": "2026-12-16T22:40:02.735Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+    "rp": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:03.043Z",
+   "t1": "2026-12-16T22:40:03.433Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+    "rp": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:03.854Z",
+   "t1": "2026-12-16T22:40:04.125Z",
+   "extra": {
+    "key": "ot:object-type~1hardware-3-3",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1hardware-3-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:04.408Z",
+   "t1": "2026-12-16T22:40:04.628Z",
+   "extra": {
+    "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:04.856Z",
+   "t1": "2026-12-16T22:40:05.039Z",
+   "extra": {
+    "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:05.405Z",
+   "t1": "2026-12-16T22:40:05.669Z",
+   "extra": {
+    "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:06.004Z",
+   "t1": "2026-12-16T22:40:06.286Z",
+   "extra": {
+    "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:06.609Z",
+   "t1": "2026-12-16T22:40:06.785Z",
+   "extra": {
+    "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:07.067Z",
+   "t1": "2026-12-16T22:40:07.237Z",
+   "extra": {
+    "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+    "rp": "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 1",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:08.640Z",
+   "t1": "2026-12-16T22:40:08.815Z",
+   "extra": {
+    "conf": [
+     "known:th:at:object-type-attribute~1contract-1~1label-4"
+    ],
+    "ref": "known:th:at:object-type-attribute~1contract-1~1label-4"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "name": "Confirm assessed",
+     "nth": 2
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 3",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:11.732Z",
+   "t1": "2026-12-16T22:40:11.973Z",
+   "extra": {
+    "key": "at:object-type-attribute~1contract-1~1label-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1contract-1~1label-4",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 5",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:14.097Z",
+   "t1": "2026-12-16T22:40:14.221Z",
+   "extra": {
+    "key": "ot:object-type~1contract-1-1",
+    "rp": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1contract-1-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 7",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:17.292Z",
+   "t1": "2026-12-16T22:40:17.528Z",
+   "extra": {
+    "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+    "items": [
+     "at:object-type-attribute~1contract-1~1serial-number-2",
+     "at:object-type-attribute~1contract-1~1ip-address-6",
+     "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+     "at:object-type-attribute~1contract-1~1name-3"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "name": "Reject thing",
+     "nth": 3
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 8",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:18.369Z",
+   "t1": "2026-12-16T22:40:18.736Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t1",
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t2",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t1",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2",
+     "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1",
+     "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t2",
+     "62d16aac0ab7013ee9892ef51c794294af412f6e533d0e019d848cae745a25ec|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "name": "Split…",
+     "nth": 3
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:object-type-attribute~1contract-1~1serial-number-2"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 9",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:19.912Z",
+   "t1": "2026-12-16T22:40:20.250Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t1",
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t2",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t1",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2",
+     "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1",
+     "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t2",
+     "split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|th:at:object-type-attribute~1contract-1~1label-4|",
+     "62d16aac0ab7013ee9892ef51c794294af412f6e533d0e019d848cae745a25ec|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "name": "Merge with…",
+     "nth": 3
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 10",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:20.802Z",
+   "t1": "2026-12-16T22:40:21.500Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t1",
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t2",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t1",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2",
+     "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1",
+     "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1",
+     "split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|th:at:object-type-attribute~1contract-1~1label-4|",
+     "62d16aac0ab7013ee9892ef51c794294af412f6e533d0e019d848cae745a25ec|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      2,
+      0
+     ],
+     "labels": [
+      "at:object-type-attribute~1rack-2~1serial-number-2-13",
+      "at:object-type-attribute~1rack-2~1cost-center-8"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 11",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:22.177Z",
+   "t1": "2026-12-16T22:40:22.310Z",
+   "extra": {
+    "conf": [
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2"
+    ],
+    "ref": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 12",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:23.904Z",
+   "t1": "2026-12-16T22:40:24.288Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t1",
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t2",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t1",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2",
+     "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1",
+     "split:ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1|",
+     "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1",
+     "split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|th:at:object-type-attribute~1contract-1~1label-4|",
+     "62d16aac0ab7013ee9892ef51c794294af412f6e533d0e019d848cae745a25ec|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      2,
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1contract-1~1email-7",
+      "at:object-type-attribute~1contract-1~1label-4"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 13",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T22:40:25.658Z",
+   "t1": "2026-12-16T22:40:26.035Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t1",
+     "8fc0c6bb6f27978b178042959bc8659b516be11b321bacc3d358beeab167c69c|t2",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t1",
+     "a5179748a14f47ec7379a5b4e0ed3e065b266025ce4400cfca4b5d9d0aa40392|t2",
+     "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1",
+     "split:ddaf556845e8fe171ff74745237550c02c6bbdd504b497c65132fd566625259d|t1|",
+     "c92678716c5904f03011276a54f40b6f9729fab94b3935b1966f0167b74eee81|t1",
+     "40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1",
+     "split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|t1|",
+     "split:40f6311a63affb2f7f689274032e13d63a081f07390256068f993a46f05c56bb|th:at:object-type-attribute~1contract-1~1label-4|",
+     "62d16aac0ab7013ee9892ef51c794294af412f6e533d0e019d848cae745a25ec|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+     "name": "Merge with…",
+     "nth": 3
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:object-type~1contract-1-1"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  }
+ ]
+}

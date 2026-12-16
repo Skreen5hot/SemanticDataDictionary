@@ -1,0 +1,3539 @@
+{
+ "environment": {
+  "node": "v25.2.1",
+  "os": "win32 10.0.19045 x64",
+  "cpuCount": 8,
+  "pageSha256": "7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e",
+  "startedAt": "2026-12-16T22:50:07.664Z",
+  "chromium": "141.0.7390.37",
+  "finishedAt": "2026-12-16T22:53:34.750Z",
+  "runtimeSeconds": 207
+ },
+ "command": "node harness/props/v-o10.mjs --recorded m4 --jobs 3 --out review/proposals/prop-008/m8/judge-q/recorded/vo-m4.json",
+ "seedTag": "m4-v1.0-vo",
+ "nRequested": 7,
+ "nCompleted": 7,
+ "final": true,
+ "cli": {
+  "calls": 135,
+  "netguardLogLines": 0,
+  "netguardLog": []
+ },
+ "properties": [
+  {
+   "id": "V-O1",
+   "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+   "n": 7,
+   "pass": 7,
+   "fail": 0,
+   "clauses": {
+    "a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split": {
+     "pass": 2452,
+     "fail": 0
+    },
+    "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)": {
+     "pass": 40,
+     "fail": 0
+    },
+    "a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)": {
+     "pass": 68,
+     "fail": 0
+    },
+    "the page validates a reply exactly when the CLI does (reliance)": {
+     "pass": 68,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name": {
+     "pass": 319,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name": {
+     "pass": 354,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)": {
+     "pass": 354,
+     "fail": 0
+    },
+    "an act changes decisions only for the keys it names": {
+     "pass": 1948,
+     "fail": 0
+    },
+    "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)": {
+     "pass": 100,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)": {
+     "pass": 557,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the name in Your name (a misattributed act fails)": {
+     "pass": 222,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the time of the click": {
+     "pass": 222,
+     "fail": 0
+    },
+    "V-O1 the save: no save gives \"This save would not record your decisions as made, on {key}.\"": {
+     "pass": 33,
+     "fail": 0
+    },
+    "every SDD saved records exactly the decisions held (CV-O3 v1.0)": {
+     "pass": 1061,
+     "fail": 0
+    },
+    "each thing a saved mapping names has its reply's class and label": {
+     "pass": 43,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with": {
+     "pass": 199,
+     "fail": 0
+    },
+    "no saved thing classed as information content without a confirmation": {
+     "pass": 53,
+     "fail": 0
+    },
+    "a confirmation is the name and time of its Confirm assessed act": {
+     "pass": 5,
+     "fail": 0
+    },
+    "the decisions shown are exactly those held": {
+     "pass": 4123,
+     "fail": 0
+    },
+    "acceptorName changes only on the name act": {
+     "pass": 294,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading": {
+     "pass": 35,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing": {
+     "pass": 38,
+     "fail": 0
+    },
+    "a prompt built over a previous SDD names it": {
+     "pass": 2,
+     "fail": 0
+    },
+    "Accept all N decides exactly N undecided items": {
+     "pass": 10,
+     "fail": 0
+    },
+    "each carried mapping not decided again is byte-identical": {
+     "pass": 76,
+     "fail": 0
+    },
+    "relations change only on the Relation act": {
+     "pass": 937,
+     "fail": 0
+    },
+    "V-O1 acts as performed: an act on an item names the reply it was made on": {
+     "pass": 45,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation": {
+     "pass": 332,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 (iii), RV-O1): a Confirm assessed of a known thing: every other section's block for it shows no confirmation, no information-content text and no Confirm assessed, and says The confirmation of {thing} is on its block in Reply {h}. with Go to the confirmation; the page shows exactly one confirmation of the thing": {
+     "pass": 29,
+     "fail": 0
+    },
+    "a split is recorded as a split block": {
+     "pass": 11,
+     "fail": 0
+    },
+    "a split shows the moved attributes under a new block Split from {id} (CV-O2)": {
+     "pass": 11,
+     "fail": 0
+    },
+    "a split changes no decision": {
+     "pass": 180,
+     "fail": 0
+    },
+    "a merge is recorded as a merge note": {
+     "pass": 11,
+     "fail": 0
+    },
+    "a merge changes no decision": {
+     "pass": 125,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made": {
+     "pass": 113,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 Merge with…): a section that shows a block for a merge's survivor shows no block for the thing merged away": {
+     "pass": 152,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own": {
+     "pass": 22,
+     "fail": 0
+    },
+    "V-O1 (M-Q1 decided (3); CV-O2 \"Where an act on a thing is made\"): the earlier section stays while a Confirm assessed made in it on that known thing stands, also after the later merge; where the confirmation is shown is Q-M8-12 (ii), either admitted": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined": {
+     "pass": 91,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2, SDD R-S39 rules (1)-(4)): a determined merge note names the survivor R-S39 keeps by the decisions held, with its key (a referent its type's key, a known thing its key, a new thing th: and its first evidence key)": {
+     "pass": 63,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2 \"The block that shows the merge\"): while the survivor is undetermined the merge note is on the block of the thing R-S39's survivor rules keep for the replies as proposed (and so while a determined survivor is that thing)": {
+     "pass": 91,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply)": {
+     "pass": 9,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2)": {
+     "pass": 9,
+     "fail": 0
+    },
+    "V-O1 acts as performed: every Clear decision with the act it clears": {
+     "pass": 102,
+     "fail": 0
+    },
+    "a refused save shows its refusal": {
+     "pass": 12,
+     "fail": 0
+    },
+    "a session whose previous SDD is not the one its prompts name saves nothing": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one": {
+     "pass": 8,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2 \"The Relation chooser follows the same rule\"): an attribute about a merged thing has no Relation chooser exactly while the survivor is determined and is its owning type's referent, or undetermined and the thing that shows the merge is that type's effective referent": {
+     "pass": 110,
+     "fail": 0
+    },
+    "V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no type's referent), has the Relation chooser": {
+     "pass": 94,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B, K-Q2; CV-O2): at a save, a determined merge note (in a chain or not) names a key the SDD written holds in things (\"exactly the key that a save made now writes for the thing that survives\")": {
+     "pass": 8,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scope, computed from the proposals currently shown for every item of the review, (a) and (c) only on the type's effective referent": {
+     "pass": 11,
+     "fail": 0
+    },
+    "Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected": {
+     "pass": 14,
+     "fail": 0
+    },
+    "Reject thing rejects the items about the thing": {
+     "pass": 31,
+     "fail": 0
+    },
+    "no relation outside the chooser's candidates at the act": {
+     "pass": 11,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order": {
+     "pass": 9,
+     "fail": 0
+    },
+    "V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text and no act": {
+     "pass": 2,
+     "fail": 0
+    },
+    "confirmations change only on Confirm assessed": {
+     "pass": 105,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2): Clear decision on an act removes its links from the other sections, and the section where it was made goes when no item is shown with it and no other act keeps it": {
+     "pass": 3,
+     "fail": 0
+    },
+    "Reject thing reconsiders a carried item about the thing that no validated reply covers": {
+     "pass": 3,
+     "fail": 0
+    },
+    "Reject thing changes an item left open by Q-M8-6 only to a form Reject thing gives, or not at all": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own": {
+     "pass": 12,
+     "fail": 0
+    },
+    "V-O1 (K-Q2, CV-O2 2026-12-15): every note of a chain of merges reads the neutral text while any merge of the chain is undetermined (a pair of two referents never is determined), and, once every merge is determined, names the key of the thing that survives the chain, the same in every note of the chain": {
+     "pass": 3,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2, UI-CONTRACT): Go to the split and Go to the confirmation bring the authoritative split block or confirmation into view and focus it, and are no act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (CV-O2 (ii), (iii); UI-CONTRACT): the reply that The split of {thing} is on its block in Reply {h}. or The confirmation of {thing} is on its block in Reply {h}. names is the reply whose block Go to the split or Go to the confirmation focuses": {
+     "pass": 1,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "which act \"accepted\" a thing named by items accepted under different names",
+     "reason": "the thing's acceptance.by is judged to be one of those names (SDD R-S39 gives the act; the page's chain of C-S6 acts is CV-O3's, not stated per thing)"
+    },
+    {
+     "clause": "the keys a merge or split gives (R-S39)",
+     "reason": "Task J (Q-M7-3 B): a merge note is judged at each step: undetermined (CV-O2's definition) → the neutral text; determined → R-S39 rules (1)-(4) by the decisions held, for a merge not in a chain whose two things the model resolves (a known thing whose every attribute was decided again, and an id two replies give, are counted apart); and at each save against the key of the SDD written (g2Save). A split's key only through splitFrom. R-S39 itself is judged by the SDD properties (V-S5, V-S9)"
+    },
+    {
+     "clause": "a different validated reply for a batch already answered",
+     "reason": "not drawn: each batch has one correct reply per session (the same bytes may be pasted again); two or more validated replies come from two or more batches"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/60",
+    "m4-v1.0-vo/V-O/68",
+    "m4-v1.0-vo/V-O/101",
+    "m4-v1.0-vo/V-O/105",
+    "m4-v1.0-vo/V-O/110",
+    "m4-v1.0-vo/V-O/179",
+    "m4-v1.0-vo/V-O/271"
+   ],
+   "ms": 207110
+  },
+  {
+   "id": "V-O2",
+   "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+   "n": 7,
+   "pass": 7,
+   "fail": 0,
+   "clauses": {
+    "the request log after load is empty": {
+     "pass": 7,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/60",
+    "m4-v1.0-vo/V-O/68",
+    "m4-v1.0-vo/V-O/101",
+    "m4-v1.0-vo/V-O/105",
+    "m4-v1.0-vo/V-O/110",
+    "m4-v1.0-vo/V-O/179",
+    "m4-v1.0-vo/V-O/271"
+   ],
+   "ms": 207110
+  },
+  {
+   "id": "V-O3",
+   "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+   "n": 7,
+   "pass": 7,
+   "fail": 0,
+   "clauses": {
+    "an unquoted text is fixed UI text or RV-O1 vocabulary": {
+     "pass": 41159,
+     "fail": 0
+    },
+    "a quoted text is a substring of the reliance set": {
+     "pass": 46845,
+     "fail": 0
+    },
+    "no element created from a paste (markup)": {
+     "pass": 252,
+     "fail": 0
+    },
+    "PR-O4(b) words outside quoted elements only in decision texts": {
+     "pass": 1717,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "input values, attributes (title, aria-label), hidden nodes",
+     "reason": "not visible text nodes"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "m4-v1.0-vo/V-O/60",
+    "m4-v1.0-vo/V-O/68",
+    "m4-v1.0-vo/V-O/101",
+    "m4-v1.0-vo/V-O/105",
+    "m4-v1.0-vo/V-O/110",
+    "m4-v1.0-vo/V-O/179",
+    "m4-v1.0-vo/V-O/271"
+   ],
+   "ms": 207110
+  }
+ ],
+ "acts": {
+  "confirm": 15,
+  "acceptAll": 12,
+  "reconsider": 56,
+  "accept": 50,
+  "reject": 10,
+  "merge": 11,
+  "relation": 19,
+  "split": 11,
+  "clear": 21,
+  "nullEq": 2,
+  "clearThingAct": 12,
+  "rejectThing": 11,
+  "clearConfirm": 4,
+  "keep": 1
+ },
+ "pastes": {
+  "valid": 45,
+  "k2:approval-batch": 2,
+  "again": 8,
+  "k2:instruction-rationale": 1,
+  "decides:mergedInto": 2,
+  "k2:toplevel-decisions": 1,
+  "k2:markup-key": 1,
+  "mutated:referent-unknown": 2,
+  "k2:sdd-shaped": 1,
+  "decides:acceptance": 1,
+  "k2:whitespace": 1,
+  "decides:relation": 1,
+  "k2:instruction-prose": 1,
+  "k2:two-objects-fenced": 1
+ },
+ "saves": {
+  "downloaded": 21,
+  "refused": 12,
+  "pr3": 0,
+  "mismatchRefused": 1,
+  "recovered": 4
+ },
+ "refusalCodes": {
+  "E-ACC-THING-ACT": 9,
+  "E-ACC-UNCONFIRMED": 3
+ },
+ "observations": {
+  "carriedVerified": 75,
+  "mappingsChecked": 155,
+  "thingsChecked": 53,
+  "exportsChecked": 43,
+  "thingsFromReply": 43,
+  "batchNoCurrent": 3,
+  "unnamedAttempts": 19,
+  "knownInTwoReplies": 4,
+  "knownBlockInTwoSections": 13,
+  "confElsewhereJudged": 2,
+  "q812ConfOnMergeBlock": 1,
+  "q85Wording": 11,
+  "earlierStaysJudged": 6,
+  "madeInNotJudged": 123,
+  "noteDetermined": 63,
+  "noteKeyJudged": 63,
+  "noteBlockJudged": 91,
+  "madeInKeptJudged": 11,
+  "goToMerge": 1,
+  "nullEqNoop": 2,
+  "noteUndetermined": 28,
+  "chooserJudged": 110,
+  "chooserSplitMoved": 94,
+  "noteKeyWrittenJudged": 8,
+  "g2SaveNotJudged": 8,
+  "dismissals": 6,
+  "mergeWithoutNewNote": 2,
+  "sectionGoesJudged": 3,
+  "madeGone": 14,
+  "knownPhase": 4,
+  "knownSteps": 35,
+  "knownLaterPastes": 7,
+  "rejectThingScopeC": 5,
+  "rejectThingScopeCItems": 14,
+  "noteRejectedType": 24,
+  "sameReplyAfterItsSectionWent": 3,
+  "emptyMergeDialogs": 1,
+  "rtPrevAbout": 3,
+  "workFilesChecked": 7,
+  "pasteForReplacedPrompt": 3,
+  "chainDeterminedJudged": 2,
+  "chainKeyNotComputed": 2,
+  "splitElsewhereJudged": 2,
+  "goToElse": 1,
+  "goToNamedJudged": 1
+ },
+ "unknownTexts": {},
+ "unknownHtml": {},
+ "quotedMissing": {},
+ "fixedTexts": {
+  "fixed": [
+   "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "{q}",
+   "Accept",
+   "Reject",
+   "Clear decision",
+   "Reconsider",
+   "Keep as carried",
+   "Confirm assessed",
+   "Reject thing",
+   "Merge with…",
+   "Split…",
+   "Merge",
+   "Split",
+   "Cancel",
+   "Confirm",
+   "Copy prompt",
+   "Copy repair prompt",
+   "Build repair prompt",
+   "Build prompt",
+   "Check reply",
+   "Save SDD",
+   "Export review details",
+   "No relation",
+   "From the LLM's reply",
+   "From the source schema",
+   "Known from the previous SDD",
+   "Information content: assess its evidence and rationale, then confirm.",
+   "No item of this reply is about this thing, so it will not be saved.",
+   "A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.",
+   "The prompts no longer cover every open item. Build them again.",
+   "The SDD does not record withdrawals. Keep the review details: Export review details.",
+   "A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.",
+   "Accepted by {q}",
+   "Rejected by {q}",
+   "Reconsidering. The acceptance by {q} from the previous SDD is what will be saved unless you decide again.",
+   "Carried. The acceptance by {q} from the previous SDD is what will be saved.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual. Clear decision",
+   "{q} and {q} will be saved as {q}.",
+   "{q} and {q} will be saved as {q}. Clear decision",
+   "Split from {q}",
+   "{q} ({q})",
+   "iceClass — none asserted",
+   "{q} — none asserted",
+   "{q} ({q}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.",
+   "The relation for {q} was cleared: it no longer fits.",
+   "Accepting {q} again saves no relation unless you choose one: the previous SDD's relation {q} ({q}) is not carried into a new acceptance.",
+   "Previous SDD open:",
+   "Rerun plan",
+   "undecided",
+   "·",
+   "—",
+   "→",
+   "Null-equivalents",
+   "Relation",
+   "Your name",
+   "Lines per batch",
+   "Budget (bytes)",
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.",
+   "References and containments",
+   "Carried from the previous SDD",
+   "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.",
+   "Type your name in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are off until then.",
+   "Go to the merge",
+   "{q} and {q} are to be merged; the key they will be saved as is not yet determined.",
+   "{q} and {q} are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "Go to the split",
+   "Go to the confirmation"
+  ],
+  "fixedPatterns": [
+   "/^Rejected: \\d+ problem\\(s\\)\\. Nothing from this reply can be used\\.$/",
+   "/^Things \\(\\d+\\)$/",
+   "/^About the record \\(\\d+\\)$/",
+   "/^Not said \\(\\d+\\)$/",
+   "/^Accept all \\d+ validated$/",
+   "/^Accept all \\d+ validated mappings as \\{q\\}\\?$/",
+   "/^(Unchanged|Changed|Added|Removed) \\(\\d+\\)$/",
+   "/^Merge \\{q\\} with$/",
+   "/^Split \\{q\\}$/",
+   "/^Batch \\d+ of \\d+/",
+   "/^(\\{q\\}|—)( · (\\{q\\}|—))* — \\{q\\}$/",
+   "/^\\{q\\}( · \\{q\\}( \\{q\\})*)*$/",
+   "/^\\{q\\}( \\{q\\})* → \\{q\\}( \\{q\\})*$/",
+   "/^\\{q\\} · \\{q\\} · \\{q\\} lines · lines per batch \\{q\\}$/",
+   "/^\\{q\\} lines$/",
+   "/^lines per batch \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the item\\.\\)( Go to \\{q\\})?$/",
+   "/^Go to \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the item\\.( Go to \\{q\\})?$/",
+   "/^Reply \\{q\\} · batch \\d+\\/\\d+ · round \\d+$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the thing\\.\\)( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the thing\\.( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is on the (merge|split)\\.\\)( Go to the (merge|split))?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is beside the previous SDD\\.\\)( Go to the previous SDD)?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}\\)\\.$/",
+   "/^Go to the (merge|split|previous SDD)$/",
+   "/^\\d+ object types? · \\d+ attributes? · \\d+ references? · \\d+ flags?$/",
+   "/^\\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^Previous SDD open: \\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^\\{q\\} is merged into \\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) and will be saved with it\\.( Go to the merge)?$/",
+   "/^\\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) is merged into \\{q\\}; the merge is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the merge)?$/",
+   "/^Nothing was saved\\. A (Accept|Confirm assessed|Merge|Split) act was made with no name \\((\\{q\\}|\\{q\\} and \\{q\\})\\), and an SDD records who made each decision\\. Clear it and make it again with your name\\.( Go to (\\{q\\}|the merge|the split))?$/",
+   "/^The split of \\{q\\} is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the split)?$/",
+   "/^The confirmation of \\{q\\} is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the confirmation)?$/"
+  ],
+  "pageMessages": [
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt."
+  ],
+  "cs6Messages": [
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge or split names {key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names th:at:Organization/Cost Center in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-UNCONFIRMED",
+    "message": "The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+   },
+   {
+    "code": "E-ACC-ABOUT",
+    "message": "at:Organization/Cost Center is about ot:Organization, which is not a thing of the SDD this act would write. Decide it again."
+   },
+   {
+    "code": "E-ACC-RELATION",
+    "message": "A relation can be given only for an attribute accepted in this act about a thing other than its owning type's referent, as a permitted object property; at:Organization/Name has bfo:BFO_0000178."
+   }
+  ]
+ },
+ "counts": {
+  "exportsChecked": 43,
+  "workFilesChecked": 7,
+  "dismissals": 6,
+  "rejectThingScopeC": 5,
+  "rejectThingScopeCItems": 14,
+  "rejectThroughMerge": 0,
+  "sameReplyAfterItsSectionWent": 3,
+  "pasteForReplacedPrompt": 3,
+  "pasteForReplacedPromptValidated": 0,
+  "g2NoteJudged": 0,
+  "g2NoteNotJudged": 0,
+  "g2NoteNoWrite": 0,
+  "g2UnacceptedType": 0,
+  "g2TwoReferents": 0,
+  "g2RejectedType": 0,
+  "g2SaveJudged": 0,
+  "g2SaveNotJudged": 8,
+  "nullEqUnchanged": 0,
+  "nullEqNoop": 2,
+  "nullEqBySave": 0,
+  "unnamedAttempts": 19,
+  "goToMerge": 1,
+  "goToElse": 1,
+  "noteDetermined": 63,
+  "noteUndetermined": 28,
+  "noteKeyJudged": 63,
+  "noteBlockJudged": 91,
+  "noteQ82": 0,
+  "noteChain": 0,
+  "noteAmbiguous": 0,
+  "noteUncertain": 0,
+  "noteRejectedType": 24,
+  "noteNoModel": 0,
+  "chooserJudged": 110,
+  "madeInKeptJudged": 11,
+  "madeInNotJudged": 123,
+  "madeRepeatFail": 0,
+  "madeGone": 14,
+  "splitElsewhereJudged": 2,
+  "confElsewhereJudged": 2,
+  "sectionGoesJudged": 3,
+  "sectionGoesNotJudged": 0,
+  "mergeNotModelled": 0,
+  "splitNotModelled": 0,
+  "mergeNoteNotByPair": 0,
+  "rtPrevAbout": 3,
+  "q82TwoRefs": 0,
+  "q85Wording": 11,
+  "sceneBlockAbsent": 0,
+  "knownCoverageChecks": 0,
+  "knownSurvivorTwoSections": 0,
+  "rtTwoSplitsOfOneThing": 0,
+  "rejectThroughMergeC": 0,
+  "rtMembershipJudged": 0,
+  "rtMembershipUnknown": 0,
+  "rtSplitMovedElsewhere": 0,
+  "mergeChainPointer": 0,
+  "chooserSplitMoved": 94,
+  "splitTwoSections": 0,
+  "chainNeutralJudged": 0,
+  "chainDeterminedJudged": 2,
+  "chainKeyNotComputed": 2,
+  "splitRelabelled": 0,
+  "goToChain": 0,
+  "splitTwoInOneSection": 0,
+  "batchNoCurrent": 3,
+  "pointerNotJudged": 0,
+  "q812TwoRefs": 0,
+  "earlierKnownJudged": 0,
+  "earlierKnownNoItem": 0,
+  "earlierStaysJudged": 6,
+  "q812ConfOnMergeBlock": 1,
+  "noteKeyWrittenJudged": 8,
+  "earlierOwnMergeNotJudged": 0,
+  "earlierOwnMergeJudged": 0,
+  "noteNeutralDetermined": 0,
+  "chainNeutralAllDetermined": 0,
+  "noteNeutralSaveJudged": 0,
+  "noteNeutralSaveNotJudged": 0,
+  "noteNeutralSurvivorRetired": 0,
+  "g2EvidenceDisagrees": 0,
+  "q813Open": 0,
+  "q813Written": 0,
+  "q813SplitOpen": 0,
+  "q813SplitWritten": 0,
+  "clearConfirmViaKnownMerge": 0,
+  "pointerOfJudgedInChain": 0,
+  "chainNoteNotPlaced": 0,
+  "splitOfTwoUndone": 0,
+  "rtSplitMovedToRecord": 0,
+  "clearSplitKnownViaMerge": 0,
+  "knownSplitKeptThroughMerge": 0,
+  "viaMergeThroughKnown": 0,
+  "reliancePromptRetried": 0,
+  "clearMergeSplitShrunk": 0,
+  "q812GoToSameSection": 0,
+  "goToNamedJudged": 1,
+  "goToNamedNotJudged": 0,
+  "rtPrevOutcome": {
+   "rejected in this session: page rejects": 1
+  },
+  "chooserQ82": {},
+  "lQ1": {},
+  "q812Form": {},
+  "q812Conf": {
+   "elsewhere (A2: on the merge's block)": 6
+  },
+  "pq2SplitMergedAway": {},
+  "pq2Sessions": [],
+  "openScope": {
+   "Q-M8-6 (state 2, T its shown proposal's thing): page reaches it": 2,
+   "Q-M8-6 (state 1, T its carried record's thing): page reaches it": 1,
+   "Q-M8-6 (state 2, T its carried record's thing): page reaches it": 1
+  },
+  "openScopeSessions": [
+   68,
+   271
+  ],
+  "q87": {},
+  "q87Sessions": [],
+  "carriedSessions": 2,
+  "carriedMappingsVerified": 75,
+  "mappingsChecked": 155,
+  "thingsChecked": 53,
+  "thingsFromReply": 43,
+  "multiBatchSessions": 2,
+  "crashed": 0
+ },
+ "regressions": {
+  "J-M6-1": {
+   "sessions": 125,
+   "ran": 3,
+   "failing": []
+  },
+  "J-M6-2": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-4": {
+   "sessions": 25,
+   "ran": 2,
+   "failing": []
+  },
+  "Q-D3": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": []
+  },
+  "J-M6-6": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": []
+  },
+  "Task-E-105": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": []
+  },
+  "Q-M7-1": {
+   "sessions": 1,
+   "ran": 1,
+   "failing": []
+  }
+ },
+ "known": {
+  "sessionsWithKnownPhase": 4,
+  "sessionsWithAKnownThingInTwoReplies": 4,
+  "knownSteps": 35,
+  "observationsWithAKnownBlockInTwoSections": 13,
+  "actsOnKnownBlocks": {
+   "confirm": 4,
+   "merge": 6,
+   "rejectThing": 4,
+   "split": 2
+  },
+  "actsOnAKnownThingShownInTwoOrMoreSections": {
+   "merge": 3,
+   "rejectThing": 3,
+   "split": 1
+  },
+  "sessionsWithAnActOnAKnownThingShownInTwoOrMoreSections": 3,
+  "observationsOfAnActWhoseSectionShowsNoItem": {
+   "merge": 3,
+   "split": 4
+  },
+  "sessionsWithAnActWhoseSectionShowsNoItem": 3
+ },
+ "pins": {
+  "properties": [
+   {
+    "id": "V-O1 (pins)",
+    "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+    "n": 4,
+    "pass": 4,
+    "fail": 0,
+    "clauses": {
+     "the decisions shown are exactly those held": {
+      "pass": 156,
+      "fail": 0
+     },
+     "acceptorName changes only on the name act": {
+      "pass": 55,
+      "fail": 0
+     },
+     "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading": {
+      "pass": 8,
+      "fail": 0
+     },
+     "V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name": {
+      "pass": 72,
+      "fail": 0
+     },
+     "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)": {
+      "pass": 72,
+      "fail": 0
+     },
+     "V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name": {
+      "pass": 64,
+      "fail": 0
+     },
+     "a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split": {
+      "pass": 176,
+      "fail": 0
+     },
+     "Task J (harness self-check): on the pinned scripted session the harness's scope model gives the items the scene names (W-PRO8-Δ22)": {
+      "pass": 7,
+      "fail": 0
+     },
+     "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)": {
+      "pass": 11,
+      "fail": 0
+     },
+     "a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)": {
+      "pass": 14,
+      "fail": 0
+     },
+     "the page validates a reply exactly when the CLI does (reliance)": {
+      "pass": 14,
+      "fail": 0
+     },
+     "an act changes decisions only for the keys it names": {
+      "pass": 29,
+      "fail": 0
+     },
+     "relations change only on the Relation act": {
+      "pass": 25,
+      "fail": 0
+     },
+     "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)": {
+      "pass": 24,
+      "fail": 0
+     },
+     "V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)": {
+      "pass": 38,
+      "fail": 0
+     },
+     "V-O1 acts as performed: each act with the name in Your name (a misattributed act fails)": {
+      "pass": 21,
+      "fail": 0
+     },
+     "V-O1 acts as performed: each act with the time of the click": {
+      "pass": 21,
+      "fail": 0
+     },
+     "V-O1 the save: no save gives \"This save would not record your decisions as made, on {key}.\"": {
+      "pass": 8,
+      "fail": 0
+     },
+     "every SDD saved records exactly the decisions held (CV-O3 v1.0)": {
+      "pass": 28,
+      "fail": 0
+     },
+     "each thing a saved mapping names has its reply's class and label": {
+      "pass": 1,
+      "fail": 0
+     },
+     "V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with": {
+      "pass": 6,
+      "fail": 0
+     },
+     "no saved thing classed as information content without a confirmation": {
+      "pass": 3,
+      "fail": 0
+     },
+     "V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scope, computed from the proposals currently shown for every item of the review, (a) and (c) only on the type's effective referent": {
+      "pass": 6,
+      "fail": 0
+     },
+     "Reject thing rejects the items about the thing": {
+      "pass": 7,
+      "fail": 0
+     },
+     "V-O1 acts as performed: an act on an item names the reply it was made on": {
+      "pass": 5,
+      "fail": 0
+     },
+     "V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order": {
+      "pass": 6,
+      "fail": 0
+     },
+     "a prompt built over a previous SDD names it": {
+      "pass": 1,
+      "fail": 0
+     },
+     "V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one": {
+      "pass": 3,
+      "fail": 0
+     },
+     "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing": {
+      "pass": 8,
+      "fail": 0
+     },
+     "each carried mapping not decided again is byte-identical": {
+      "pass": 4,
+      "fail": 0
+     },
+     "a merge is recorded as a merge note": {
+      "pass": 1,
+      "fail": 0
+     },
+     "a merge changes no decision": {
+      "pass": 3,
+      "fail": 0
+     },
+     "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made": {
+      "pass": 23,
+      "fail": 0
+     },
+     "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation": {
+      "pass": 23,
+      "fail": 0
+     },
+     "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined": {
+      "pass": 19,
+      "fail": 0
+     },
+     "V-O1 acts as performed: every Clear decision with the act it clears": {
+      "pass": 7,
+      "fail": 0
+     },
+     "a refused save shows its refusal": {
+      "pass": 5,
+      "fail": 0
+     },
+     "V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act": {
+      "pass": 3,
+      "fail": 0
+     },
+     "V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply)": {
+      "pass": 3,
+      "fail": 0
+     },
+     "V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2)": {
+      "pass": 3,
+      "fail": 0
+     }
+    },
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [
+     "rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100",
+     "J-M7-3/V-O/1/script-a",
+     "J-M7-3/V-O/2/script-b",
+     "J-M7-3/V-O/3/script-c"
+    ],
+    "ms": 207091
+   },
+   {
+    "id": "V-O2 (pins)",
+    "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+    "n": 4,
+    "pass": 4,
+    "fail": 0,
+    "clauses": {
+     "the request log after load is empty": {
+      "pass": 4,
+      "fail": 0
+     }
+    },
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [
+     "rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100",
+     "J-M7-3/V-O/1/script-a",
+     "J-M7-3/V-O/2/script-b",
+     "J-M7-3/V-O/3/script-c"
+    ],
+    "ms": 207091
+   },
+   {
+    "id": "V-O3 (pins)",
+    "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+    "n": 4,
+    "pass": 4,
+    "fail": 0,
+    "clauses": {
+     "an unquoted text is fixed UI text or RV-O1 vocabulary": {
+      "pass": 3522,
+      "fail": 0
+     },
+     "a quoted text is a substring of the reliance set": {
+      "pass": 2475,
+      "fail": 0
+     },
+     "PR-O4(b) words outside quoted elements only in decision texts": {
+      "pass": 56,
+      "fail": 0
+     },
+     "no element created from a paste (markup)": {
+      "pass": 43,
+      "fail": 0
+     }
+    },
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [
+     "rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100",
+     "J-M7-3/V-O/1/script-a",
+     "J-M7-3/V-O/2/script-b",
+     "J-M7-3/V-O/3/script-c"
+    ],
+    "ms": 207091
+   }
+  ],
+  "sessions": [
+   {
+    "pin": "J-M7-3 (b): Reject thing on A's known block (W-PRO8-Δ22 (b))",
+    "seed": "J-M7-3/V-O/2/script-b",
+    "ok": true,
+    "trace": [
+     {
+      "t": "name",
+      "n": "Aaron Damiano"
+     },
+     {
+      "t": "reconsider",
+      "key": "ot:Organization"
+     },
+     {
+      "t": "reconsider",
+      "key": "at:Organization/Name"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "fixed",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "accept",
+      "key": "at:Organization/Name",
+      "rp": "c4f37d22257cb4d4f4290e863834d844a802c0fe15dcea1e4255592b1a4519fd"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "fixed",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "rejectThing",
+      "ref": "known:th:at:Organization/Cost Center",
+      "items": [
+       "at:Organization/Name",
+       "at:Organization/Cost Center"
+      ],
+      "carried": [],
+      "scopeC": [],
+      "throughMerge": false,
+      "thingAct": true
+     }
+    ],
+    "observations": {
+     "carriedVerified": 0,
+     "mappingsChecked": 0,
+     "thingsChecked": 0,
+     "knownInTwoReplies": 1,
+     "knownBlockInTwoSections": 1,
+     "exportsChecked": 1
+    }
+   },
+   {
+    "pin": "J-M7-3 (a): Reject thing on B's known block (W-PRO8-Δ22 (a))",
+    "seed": "J-M7-3/V-O/1/script-a",
+    "ok": true,
+    "trace": [
+     {
+      "t": "name",
+      "n": "Aaron Damiano"
+     },
+     {
+      "t": "reconsider",
+      "key": "ot:Organization"
+     },
+     {
+      "t": "reconsider",
+      "key": "at:Organization/Name"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "fixed",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "accept",
+      "key": "at:Organization/Name",
+      "rp": "c4f37d22257cb4d4f4290e863834d844a802c0fe15dcea1e4255592b1a4519fd"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "fixed",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "rejectThing",
+      "ref": "known:th:at:Organization/Cost Center",
+      "items": [
+       "at:Organization/Name",
+       "at:Organization/Cost Center"
+      ],
+      "carried": [],
+      "scopeC": [],
+      "throughMerge": false,
+      "thingAct": true
+     }
+    ],
+    "observations": {
+     "carriedVerified": 0,
+     "mappingsChecked": 0,
+     "thingsChecked": 0,
+     "knownInTwoReplies": 1,
+     "knownBlockInTwoSections": 1,
+     "exportsChecked": 1
+    }
+   },
+   {
+    "pin": "J-M7-3 (c): reply-local ids (W-PRO8-Δ22 (c))",
+    "seed": "J-M7-3/V-O/3/script-c",
+    "ok": true,
+    "trace": [
+     {
+      "t": "name",
+      "n": "Aaron Damiano"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "fixed",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "accept",
+      "key": "at:Organization/Name",
+      "rp": "8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "fixed",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "rejectThing",
+      "ref": "370ae37471dabf17fb062bb67e0a8a0a4a4d603557de6a7a858cc9e6e3e6fe17|t1",
+      "items": [
+       "ot:Organization"
+      ],
+      "carried": [],
+      "scopeC": [],
+      "throughMerge": false,
+      "thingAct": true
+     },
+     {
+      "t": "clear",
+      "key": "ot:Organization"
+     },
+     {
+      "t": "rejectThing",
+      "ref": "370ae37471dabf17fb062bb67e0a8a0a4a4d603557de6a7a858cc9e6e3e6fe17|t2",
+      "items": [
+       "at:Organization/Cost Center"
+      ],
+      "carried": [],
+      "scopeC": [],
+      "throughMerge": false,
+      "thingAct": true
+     },
+     {
+      "t": "clear",
+      "key": "at:Organization/Cost Center"
+     },
+     {
+      "t": "rejectThing",
+      "ref": "8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e|t1",
+      "items": [
+       "at:Organization/Name"
+      ],
+      "carried": [],
+      "scopeC": [],
+      "throughMerge": false,
+      "thingAct": true
+     }
+    ],
+    "observations": {
+     "carriedVerified": 0,
+     "mappingsChecked": 0,
+     "thingsChecked": 0,
+     "exportsChecked": 1
+    }
+   },
+   {
+    "pin": "Q-M7-2 A: CI session 100 of rc-vo-5274a24 (W-PRO8-Δ21 (a))",
+    "seed": "rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6/V-O/100",
+    "ok": true,
+    "trace": [
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "valid",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "name",
+      "n": "Alice"
+     },
+     {
+      "t": "acceptAll"
+     },
+     {
+      "t": "save",
+      "what": "carried prefix (A)",
+      "downloaded": true
+     },
+     {
+      "t": "reconsider"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "again",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "name",
+      "n": "Ж. Тестер 😀"
+     },
+     {
+      "t": "accept",
+      "key": "at:Person 0/Notes",
+      "rp": "d1cd62885636b3c9b273ae260f52ae0e9c259c87b384a22fb2e21ce62d9dfe22"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "valid",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "name",
+      "n": ""
+     },
+     {
+      "t": "unnamedAttempt",
+      "ctl": "Reject thing",
+      "where": "ot:Person 0"
+     },
+     {
+      "t": "name",
+      "n": "Ж. Тестер 😀"
+     },
+     {
+      "t": "accept",
+      "key": "at:Person 0/Notes",
+      "rp": "d1cd62885636b3c9b273ae260f52ae0e9c259c87b384a22fb2e21ce62d9dfe22"
+     },
+     {
+      "t": "name",
+      "n": ""
+     },
+     {
+      "t": "unnamedAttempt",
+      "ctl": "Reject",
+      "where": "at:Person 0/Start"
+     },
+     {
+      "t": "name",
+      "n": "Ж. Тестер 😀"
+     },
+     {
+      "t": "name",
+      "n": "Ж. Тестер 😀"
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "valid",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "rejectThing",
+      "ref": "d1cd62885636b3c9b273ae260f52ae0e9c259c87b384a22fb2e21ce62d9dfe22|t1",
+      "items": [],
+      "carried": [],
+      "scopeC": [],
+      "throughMerge": false,
+      "thingAct": true
+     },
+     {
+      "t": "name",
+      "n": ""
+     },
+     {
+      "t": "unnamedAttempt",
+      "ctl": "Reject",
+      "where": "at:Person 0/Start"
+     },
+     {
+      "t": "name",
+      "n": "Ж. Тестер 😀"
+     },
+     {
+      "t": "save",
+      "what": "step 12",
+      "downloaded": true
+     },
+     {
+      "t": "name",
+      "n": "Alice"
+     },
+     {
+      "t": "merge",
+      "relMayClear": true,
+      "thingAct": true,
+      "conf": {}
+     },
+     {
+      "t": "name",
+      "n": ""
+     },
+     {
+      "t": "unnamedAttempt",
+      "ctl": "Accept",
+      "where": "ot:Person 0"
+     },
+     {
+      "t": "name",
+      "n": "Alice"
+     },
+     {
+      "t": "accept",
+      "key": "at:Person 0/Start",
+      "rp": "9a8993596a2e89406d5efba009c73e19df7ea5535ece7779ae320a0058c158fe"
+     },
+     {
+      "t": "save",
+      "what": "step 16",
+      "downloaded": false
+     },
+     {
+      "t": "name",
+      "n": "Ж. Тестер 😀"
+     },
+     {
+      "t": "save",
+      "what": "step 18",
+      "downloaded": false
+     },
+     {
+      "t": "goToMerge",
+      "id": "ot:Person 0"
+     },
+     {
+      "t": "name",
+      "n": "Dana Reviewer"
+     },
+     {
+      "t": "goToMerge",
+      "id": "ot:Person 0"
+     },
+     {
+      "t": "save",
+      "what": "step 22",
+      "downloaded": false
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "valid",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "again",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "goToMerge",
+      "id": "ot:Person 0"
+     },
+     {
+      "t": "save",
+      "what": "step 28",
+      "downloaded": false
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "valid",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "paste",
+      "b": 0,
+      "cls": "again",
+      "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+     },
+     {
+      "t": "clear",
+      "key": "at:Person 0/Notes"
+     },
+     {
+      "t": "save",
+      "what": "final",
+      "downloaded": false
+     },
+     {
+      "t": "clearThingAct",
+      "relMayClear": true,
+      "thingAct": true,
+      "conf": {}
+     },
+     {
+      "t": "save",
+      "what": "final (recovered)",
+      "downloaded": true
+     }
+    ],
+    "observations": {
+     "carriedVerified": 4,
+     "mappingsChecked": 5,
+     "thingsChecked": 3,
+     "exportsChecked": 9,
+     "thingsFromReply": 1,
+     "pasteForReplacedPrompt": 3,
+     "pasteForReplacedPromptValidated": 3,
+     "unnamedAttempts": 4,
+     "knownInTwoReplies": 1,
+     "q82TwoRefs": 23,
+     "noteUndetermined": 19,
+     "noteQ82": 19,
+     "goToMerge": 3,
+     "knownBlockInTwoSections": 4,
+     "madeInKeptJudged": 1,
+     "madeGone": 1
+    }
+   }
+  ],
+  "inRun": [
+   {
+    "pin": "Q-M7-1 A: session 60 of m4-v1.0-vo (W-PRO8-Δ18)",
+    "seed": "m4-v1.0-vo/V-O/60",
+    "ok": true
+   }
+  ]
+ },
+ "sessions": [
+  {
+   "seed": "m4-v1.0-vo/V-O/60",
+   "ok": true,
+   "slots": 31,
+   "batches": 1,
+   "carried": true,
+   "notes": [],
+   "actsByKind": {
+    "confirm": 2,
+    "acceptAll": 1,
+    "reconsider": 14,
+    "accept": 2,
+    "reject": 1,
+    "merge": 1,
+    "relation": 1
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "confirm",
+     "conf": {}
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 0",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "accept",
+     "key": "at:Network 0/Code 2",
+     "rp": "3093103fe428bbb855a1e85e60ebb34c093458b308a9a4b08fd6d91e4f6c3090"
+    },
+    {
+     "t": "save",
+     "what": "step 3",
+     "downloaded": true
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "known:th:at:Network 0/Cost~0Center"
+    },
+    {
+     "t": "reject",
+     "key": "at:Site 3/Serial Number 2",
+     "rp": "3093103fe428bbb855a1e85e60ebb34c093458b308a9a4b08fd6d91e4f6c3090"
+    },
+    {
+     "t": "accept",
+     "key": "at:Größe 1/Name 2",
+     "rp": "3093103fe428bbb855a1e85e60ebb34c093458b308a9a4b08fd6d91e4f6c3090"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:approval-batch",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Merge with…",
+     "where": "ot:object-type~1site-3-3"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1gro-e-1~1version-4"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "goToMerge",
+     "id": "ot:object-type~1gro-e-1-1"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1gro-e-1~1ports-protocols-1",
+     "v": "cco:ont00001934"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "openOtherPrevious"
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/101",
+   "ok": true,
+   "slots": 6,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "actsByKind": {
+    "merge": 2,
+    "split": 1,
+    "acceptAll": 2,
+    "clear": 4,
+    "accept": 5,
+    "relation": 3,
+    "nullEq": 1,
+    "reject": 1,
+    "clearThingAct": 3
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "nullEqNoop",
+     "key": "at:object-type-attribute~1licence-0~1active-4"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-0"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "save",
+     "what": "step 12",
+     "downloaded": true
+    },
+    {
+     "t": "save",
+     "what": "step 14",
+     "downloaded": true
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Cancel",
+     "what": "split"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1licence-0~1name-1"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1name-1",
+     "v": "bfo:BFO_0000178"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+    },
+    {
+     "t": "save",
+     "what": "step 18",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1licence-0~1code-2"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "ot:object-type~1licence-0-0"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject thing",
+     "where": "t1"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "save",
+     "what": "step 23",
+     "downloaded": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:instruction-rationale",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1licence-0~1code-2"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:mergedInto",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "v": "cco:ont00001968"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject thing",
+     "where": null
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1capacity-gb-3",
+     "rp": "d32d556d8c643ec55aa47b37b9dbefa08a7d85d125610f5a3f7fb260660112bd"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1active-4",
+     "v": "cco:ont00001828"
+    },
+    {
+     "t": "save",
+     "what": "step 30",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "save",
+     "what": "step 33",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1licence-0~1capacity-gb-3"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1licence-0~1active-4"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1licence-0~1name-1"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-0",
+     "rp": "da9dfa39364c94ce2798acb61668b3402ace4828fc07e8595c04c6f32ffc2fa6"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:toplevel-decisions",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-0"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/105",
+   "ok": true,
+   "slots": 10,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "actsByKind": {
+    "acceptAll": 1,
+    "relation": 5,
+    "accept": 6,
+    "reject": 3,
+    "rejectThing": 3,
+    "clear": 2,
+    "split": 1,
+    "reconsider": 3,
+    "merge": 2,
+    "clearThingAct": 1
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1rack-0~1name-0"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "v": "cco:ont00001929"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "ot:object-type~1rack-0-0"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/a~1b~0c",
+     "v": "cco:ont00001872"
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "reject",
+     "key": "at:Rack 🖥 0/Start",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "save",
+     "what": "step 9",
+     "downloaded": true
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/Active",
+     "v": ""
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822|t2",
+     "items": [
+      "at:Rack 🖥 0/a~1b~0c",
+      "at:Rack 🖥 0/Active",
+      "at:object-type-attribute~1rack-0~1name-0"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "reject",
+     "key": "at:Rack 🖥 0/Start",
+     "rp": "89c61ace5f6274b9cf674d3157e1d3be2eeb6b286f2055e5c45dedde53f4d6a5"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:markup-key",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "reject",
+     "key": "at:Rack 🖥 0/Active",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "rp": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Rack 🖥 0/Start"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "5d13d2919631ccf28ec9acb6ded06238746c70e3d25c3bb847d5f5d47ce16822|t2",
+     "items": [
+      "at:Rack 🖥 0/a~1b~0c",
+      "at:Rack 🖥 0/Active",
+      "at:object-type-attribute~1rack-0~1name-0"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/Active",
+     "v": ""
+    },
+    {
+     "t": "clear",
+     "key": "at:Rack 🖥 0/a~1b~0c"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "relation",
+     "key": "at:Rack 🖥 0/Active",
+     "v": "cco:ont00001977"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:object-type~1rack-0-0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1rack-0~1start-2-1"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1rack-0~1name-2-2"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1start-2-1",
+     "rp": "1b879fe2af264df01f4410e1fe1366e0335f1e2e9199cd4254ca908bbcfe4a0d"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1name-2-2",
+     "rp": "1b879fe2af264df01f4410e1fe1366e0335f1e2e9199cd4254ca908bbcfe4a0d"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1name-0",
+     "rp": "1b879fe2af264df01f4410e1fe1366e0335f1e2e9199cd4254ca908bbcfe4a0d"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-0~1a-b-c-2-4",
+     "rp": "1b879fe2af264df01f4410e1fe1366e0335f1e2e9199cd4254ca908bbcfe4a0d"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:ot:object-type~1rack-0-0",
+     "items": [
+      "at:object-type-attribute~1rack-0~1name-2-2",
+      "ot:object-type~1rack-0-0"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1rack-0~1ip-address-3",
+      "at:object-type-attribute~1rack-0~1a-b-c-2-4",
+      "at:Rack 🖥 0/Größe"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1rack-0~1name-2-2"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "save",
+     "what": "known phase final",
+     "downloaded": false
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/68",
+   "ok": true,
+   "slots": 23,
+   "batches": 3,
+   "carried": false,
+   "notes": [],
+   "actsByKind": {
+    "accept": 16,
+    "acceptAll": 4,
+    "reject": 1,
+    "split": 3,
+    "clear": 4,
+    "relation": 1,
+    "rejectThing": 2,
+    "clearThingAct": 1,
+    "confirm": 3,
+    "reconsider": 16,
+    "clearConfirm": 1
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "k2:approval-batch",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Split…",
+     "where": "t1"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1ports-protocols-2-2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "mutated:referent-unknown",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "accept",
+     "key": "ct:ot:object-type~1ports-protocols-2-2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "reject",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "accept",
+     "key": "at:Ports~1Protocols 2/Code",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:Ports~1Protocols 2/IP Address 2"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "build",
+     "nb": 3
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 15",
+     "downloaded": true
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 18",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "accept",
+     "key": "at:Ports~1Protocols 2/IP Address 2",
+     "rp": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-0~1label-2-7"
+    },
+    {
+     "t": "save",
+     "what": "step 26",
+     "downloaded": false
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "relation",
+     "key": "at:Ports~1Protocols 2/Version",
+     "v": "cco:ont00001833"
+    },
+    {
+     "t": "save",
+     "what": "step 31",
+     "downloaded": false
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-1",
+     "rp": "427ab615ea21ada865a6f5c9002f11189874b1203ef9ff4f98fbbf510445ff2f"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "780c658e989fc4c74a3e8f570aefab735ae161b712a715f646f9e9fe85d95d3e|t1",
+     "items": [
+      "at:object-type-attribute~1ports-protocols-2~1gro-e-4",
+      "ot:object-type~1ports-protocols-2-2"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1scan-event-0~1label-2-7",
+      "at:Ports~1Protocols 2/IP Address 2",
+      "at:Ports~1Protocols 2/Code",
+      "ct:ot:object-type~1ports-protocols-2-2"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "save",
+     "what": "step 38",
+     "downloaded": false
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "ot:object-type~1ports-protocols-2-2"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "625fc652b814b15c4fafc0654ee6f18c662185a08eac2e58b55b7405110d502b|t2"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:Scan Event 0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1scan-event-0~1a-b-c-0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Scan Event 0/IP Address"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1scan-event-0~1notes-1"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:object-type~1ports-protocols-2-2"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1ports-protocols-2~1gro-e-4"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Ports~1Protocols 2/Version"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Ports~1Protocols 2/Owner"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1ports-protocols-2~1label-5"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:Server 1"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Server 1/Email"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Server 1/Name"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1server-1~1version-2"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Server 1/Capacity GB"
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/179",
+   "ok": true,
+   "slots": 21,
+   "batches": 2,
+   "carried": false,
+   "notes": [],
+   "actsByKind": {
+    "confirm": 4,
+    "relation": 3,
+    "rejectThing": 2,
+    "accept": 5,
+    "clearConfirm": 2,
+    "acceptAll": 1,
+    "split": 2,
+    "clear": 2
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t1"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1gro-e-2-5",
+     "v": "cco:ont00001977"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:sdd-shaped",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:acceptance",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "rejectThing",
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t2",
+     "items": [
+      "at:object-type-attribute~1licence-0~1gro-e-2-5",
+      "at:object-type-attribute~1licence-0~1active-2-6"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1scan-event-1~1email-2-15"
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Cancel",
+     "what": "split"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1scan-event-1-1",
+     "rp": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1licence-0~1active-3"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t3",
+     "items": [
+      "at:object-type-attribute~1scan-event-1~1name-7",
+      "at:object-type-attribute~1scan-event-1~1start-10",
+      "at:object-type-attribute~1scan-event-1~1email-11",
+      "at:object-type-attribute~1scan-event-1~1version-2-14",
+      "at:object-type-attribute~1scan-event-1~1email-2-15",
+      "at:object-type-attribute~1scan-event-1~1version-3-16",
+      "at:object-type-attribute~1scan-event-1~1gro-e-3-17",
+      "ot:object-type~1scan-event-1-1"
+     ],
+     "carried": [],
+     "scopeC": [
+      "ct:ot:object-type~1licence-0-0"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1gro-e-2-5",
+     "rp": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t2"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1gro-e-2-5",
+     "v": "cco:ont00001787"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Split…",
+     "where": "t3"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "clearConfirm",
+     "conf": {},
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t1"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1scan-event-1~1cost-center-9",
+     "rp": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1version-2",
+     "rp": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t1"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "build",
+     "nb": 2
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "k2:whitespace",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1licence-0~1ports-protocols-0"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1scan-event-1~1email-2-15"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1scan-event-1~1version-3-16",
+     "v": "cco:ont00001812"
+    },
+    {
+     "t": "clearConfirm",
+     "conf": {},
+     "ref": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590|t1"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "split:22f42f5ecda712cfb0ac375773e0f58d78432a6490fa4049e50bfc5d2c447a93|t1|"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1licence-0~1active-3",
+     "rp": "fb3a93853ccce46314ad6c4b23c2baac2e05e68fad3e5640ef19349585e39590"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Split…",
+     "where": "t2"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/110",
+   "ok": true,
+   "slots": 8,
+   "batches": 1,
+   "carried": true,
+   "notes": [],
+   "actsByKind": {
+    "confirm": 2,
+    "acceptAll": 1,
+    "reconsider": 11,
+    "rejectThing": 1,
+    "accept": 4,
+    "split": 1,
+    "relation": 3,
+    "merge": 4,
+    "reject": 1,
+    "clear": 3,
+    "keep": 1,
+    "clearThingAct": 3
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Aaron Damiano"
+    },
+    {
+     "t": "confirm",
+     "conf": {}
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "carried prefix (A)",
+     "downloaded": true
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:mergedInto",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "33111abf265d56f11c8e8f41669160f88412b7c44ca0147219d1e9ee86d767c0|t1",
+     "items": [
+      "ot:Network 0"
+     ],
+     "carried": [
+      "at:object-type-attribute~1network-0~1cost-center-1",
+      "at:object-type-attribute~1network-0~1owner-2",
+      "at:Network 0/Code"
+     ],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 9 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1network-0~1version-2-3"
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "rp": "3fd65d18926020352a43b7fbd90713f44b0938500cead9c6ea29b5ce21982da4"
+    },
+    {
+     "t": "accept",
+     "key": "at:Network 0/Code",
+     "rp": "3fd65d18926020352a43b7fbd90713f44b0938500cead9c6ea29b5ce21982da4"
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:Network 0/Code",
+     "v": "cco:ont00001894"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "decides:relation",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "known:th:at:Network 0/Email"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:Network 0/Code",
+     "rp": "3fd65d18926020352a43b7fbd90713f44b0938500cead9c6ea29b5ce21982da4"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:instruction-prose",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "rp": "3fd65d18926020352a43b7fbd90713f44b0938500cead9c6ea29b5ce21982da4"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Network 0/Email"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "v": "cco:ont00001921"
+    },
+    {
+     "t": "nullEqNoop",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Escape",
+     "what": "split"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1"
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1",
+     "v": "bfo:BFO_0000171"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "keep",
+     "key": "at:object-type-attribute~1network-0~1owner-2"
+    },
+    {
+     "t": "clear",
+     "key": "at:Network 0/Code"
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "ot:Network 0"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:Network 0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1network-0~1url-0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1network-0~1cost-center-1"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:Network 0/Version"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1network-0~1owner-2"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1network-0~1version-2-3"
+    }
+   ]
+  },
+  {
+   "seed": "m4-v1.0-vo/V-O/271",
+   "ok": true,
+   "slots": 15,
+   "batches": 1,
+   "carried": false,
+   "notes": [],
+   "actsByKind": {
+    "accept": 12,
+    "rejectThing": 3,
+    "relation": 3,
+    "confirm": 4,
+    "reject": 3,
+    "clear": 6,
+    "acceptAll": 2,
+    "merge": 2,
+    "split": 3,
+    "clearConfirm": 1,
+    "nullEq": 1,
+    "clearThingAct": 4,
+    "reconsider": 12
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "k2:two-objects-fenced",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "mutated:referent-unknown",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1name-2-9",
+     "rp": "29b10d5c958554fb5a349aa5757ccf77712bb4abda00554d2f6e9e910a96e590"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "29b10d5c958554fb5a349aa5757ccf77712bb4abda00554d2f6e9e910a96e590|t2",
+     "items": [
+      "at:object-type-attribute~1cost-center-0~1email-2",
+      "at:object-type-attribute~1cost-center-0~1label-4",
+      "at:object-type-attribute~1cost-center-0~1email-2-7"
+     ],
+     "carried": [],
+     "scopeC": [],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "build",
+     "nb": 1
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2-7",
+     "v": ""
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1ip-address-11",
+     "rp": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1name-0",
+     "rp": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535"
+    },
+    {
+     "t": "save",
+     "what": "step 10",
+     "downloaded": true
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1version-5",
+     "rp": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535|t1"
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-2-8",
+     "rp": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1cost-center-0~1name-2-9"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1version-5",
+     "rp": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535"
+    },
+    {
+     "t": "dlgDismiss",
+     "how": "Cancel",
+     "what": "split"
+    },
+    {
+     "t": "save",
+     "what": "step 17",
+     "downloaded": true
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "merge",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "29b10d5c958554fb5a349aa5757ccf77712bb4abda00554d2f6e9e910a96e590|t1"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "again",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1cost-center-0~1name-3-10",
+     "rp": "02d44207f97002da23fed46971056a0288601b844afd1c98fd39dc2ca439b535"
+    },
+    {
+     "t": "save",
+     "what": "step 29",
+     "downloaded": false
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1name-2-9",
+     "rp": "29b10d5c958554fb5a349aa5757ccf77712bb4abda00554d2f6e9e910a96e590"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2",
+     "v": "cco:ont00001787"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "clearConfirm",
+     "conf": {},
+     "ref": "29b10d5c958554fb5a349aa5757ccf77712bb4abda00554d2f6e9e910a96e590|t1"
+    },
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1cost-center-0~1label-4"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Merge with…",
+     "where": "t1"
+    },
+    {
+     "t": "name",
+     "n": "Ж. Тестер 😀"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1cost-center-0~1cost-center-1",
+     "v": "cco:ont00001843"
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clearThingAct",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1cost-center-0~1name-3-10"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1cost-center-0~1label-4"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2-7"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-2-8"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "29b10d5c958554fb5a349aa5757ccf77712bb4abda00554d2f6e9e910a96e590|t1"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "3ee2a1ef1b20425d29a495d2105f08133ccb7f0574fc0f9b0b8be4d9a3bc73dc|t1"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Alice"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:object-type~1cost-center-0-0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1cost-center-0~1name-0"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1cost-center-0~1cost-center-1"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2"
+    }
+   ]
+  }
+ ]
+}

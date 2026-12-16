@@ -1,0 +1,79 @@
+Here is the mapping:
+
+```json
+{
+  "skeletonSha256": "26f5964e8431a4fca1c137e2068764ad9b378a020ec6fddcf7aed76f0eddb008",
+  "batch": "4/4",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00000113",
+      "label": "a supplier",
+      "evidence": [
+        "ot:object-type~1hardware-3-3",
+        "at:object-type-attribute~1hardware-3~1name-2-17"
+      ],
+      "rationale": "The records of ot:object-type~1hardware-3-3 are about this."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:object-type~1hardware-3-3",
+      "referent": "t1",
+      "referentClass": "cco:ont00000113",
+      "recordClass": "cco:ont00001331",
+      "rationale": "Records of ot:object-type~1hardware-3-3."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+      "about": "th:at:object-type-attribute~1contract-1~1label-4",
+      "role": "designates",
+      "iceClass": "cco:ont00001364",
+      "rationale": "Column at:object-type-attribute~1hardware-3~1ip-address-2-19."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": null,
+      "rationale": "Column at:object-type-attribute~1hardware-3~1name-2-17."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+      "relation": "bfo:BFO_0000195",
+      "rationale": "Reference at:object-type-attribute~1hardware-3~1email-3-26."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00001175",
+      "rationale": "Column at:object-type-attribute~1hardware-3~1serial-number-3-20."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1owner-28",
+      "relation": "bfo:BFO_0000195",
+      "rationale": "Reference at:object-type-attribute~1hardware-3~1owner-28."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+      "relation": "bfo:BFO_0000195",
+      "rationale": "Reference at:object-type-attribute~1hardware-3~1label-2-27."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00000630",
+      "rationale": "Column at:object-type-attribute~1hardware-3~1notes-3-16."
+    },
+    {
+      "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00001014",
+      "rationale": "Column at:object-type-attribute~1hardware-3~1email-2-18."
+    }
+  ]
+}
+```

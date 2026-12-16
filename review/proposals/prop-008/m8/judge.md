@@ -1948,3 +1948,194 @@ A change to `RECORDED`, `PINS` or the harness's judgements makes a new version o
   - `spec/sdd-operator.md`, `spec/sdd-service.md` and `m7/spec-open-questions.md` were read. They are not under the
     rules.
   - No other breach.
+
+# Task Q: CI `116cde0`'s one V-O failure (session 152), and the orchestrator's two observations (A) and (B)
+
+The independent judge wrote this: Claude, an agent, at the direction of Aaron Damiano, registrar, dispatched by the
+orchestrator (Claude, an agent). The worktree is `C:/Users/aaron/sdd-wt/m8judgeQ`, branch `p8-m8judgeQ`, from prop-008
+`d5344a6`.
+- `node tools/build-site.mjs` built `dist/index.html`: `7872cf8a…da4e`, the UAT candidate, as CI had it. The page was
+  checked before and after the runs (`page-hash.txt` in each folder of `m8/judge-q/`).
+- Harness at the start: `d5344a6` (= `58eb124`'s `harness/props/v-o10.mjs`). Final: **`5f68f97`**.
+
+**In short.**
+- **Session 152 shows a page defect, J-M8-6** (`m8/j-m8-6/`), the one `m8/ISSUES.md` §1 already lists as "a 'Go to the
+  confirmation' link's text after three chained acts" (Product, minor). **Not a release blocker** by any of the four
+  classes. **No UAT path U1–U4 reaches it.**
+- **The clause CI failed on was itself too strict** (a harness defect against Q-M8-12 (ii)): it failed for the
+  focus being in the link's own section, which A2 admits. The harness now admits that and judges instead what is
+  wrong: the reply the pointer names is not the reply its link focuses (new clause `goToNamed`).
+- **Acceptance seed set, version 2**: recorded set `116cde0` (session 152) added. It fails `goToNamed` until J-M8-6 is
+  fixed, as `4ab8a6e` did for J-M8-5. The 13 sets of version 1 all pass on `5f68f97`; the drop-confirm control fails as
+  it must.
+- **Observation (A)**: the refused save is **what SDD R-S39 requires** (E-ACC-THING-ACT, key null), with CV-O3's notice
+  exactly. Recovery: **Clear decision** on the split. The message does not say that; a routine wording point (Q2).
+- **Observation (B)**: CV-O3 covers project mode in principle; no clause, scene or UI-CONTRACT row covers occlusion
+  there. A routine layout item (Q3). Not reproduced by the judge.
+
+## Q1. Session 152
+
+**Replay.** `node harness/props/v-o10.mjs --seed rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69 --sessions 152
+--no-pins --record …` on `d5344a6`: V-O1 0/1, the same clause, 5 pass and **2 fail**, at `known 11` and `known 12`, as
+in CI (`judge-q/ci-116cde0/vo-ci-152.*`, `rec/`). The report hashes differ from CI's (`40f6311a` here, `e51a1755` in
+CI) because the first phase's saved SDD carries the run's times; the steps are the same. A replay with a dump of every
+confirmation, pointer and merge note after the acts that matter: `judge-q/ci-116cde0/replay/replay-q.mjs` (a copy of
+`judge-p/v-o/replay/replay-p.mjs` with `--conf`), output `replay/replay-152.txt`.
+
+**The steps** (second phase; `L4` = the known `th:at:object-type-attribute~1contract-1~1label-4`):
+1. Previous SDD and schema open; seven carried items reconsidered; prompts built; replies checked; items accepted.
+2. Event 94 (`known 1`): **Confirm assessed** on `L4` in section `f225f73e` (A). The other sections' `L4` blocks say
+   `The confirmation of L4 is on its block in Reply f225f73e.` with **Go to the confirmation**, which focuses A's
+   confirmation (events 97, 102, 105, 108: right).
+3. Event 112–114 (`known 8`): **Split…** on `L4` in section `40f6311a` (B), moving `…/serial-number-2`. B's new block
+   `Split from L4` (authoritative, with **Clear decision**) says the same pointer, naming A (R-S38: the confirmation
+   covers the split's thing). Right.
+4. Event 118–120 (`known 9`): **Merge with…** on `L4` in B, with B's `t2`. The merge note (undetermined) is on B's
+   `L4` block. **The confirmation moves there**: B's `L4` block now shows it with **Clear decision**; A's `L4` block
+   shows none, and it and every other section's `L4` block say the merged-from note with **Go to the merge**. That is
+   Q-M8-12 (ii) **A2** (admitted; `m8/ISSUES.md` §2 recommends it).
+5. **But B's `Split from L4` block still says `… is on its block in Reply f225f73e.`** Reply `f225f73e` shows no
+   confirmation; the only one is in B.
+6. Events 128 and 134 (`known 11`, `known 12`): **Go to the confirmation** on B's split block focuses the confirmation
+   on B's `L4` block, in B itself.
+
+**What the text requires.** CV-O2, *Where an act on a thing is made* (iii): the pointer `The confirmation of {thing}
+is on its block in Reply {h}.` and a link that "brings the authoritative confirmation into view and focuses it".
+Q-M8-12 (ii) admits either placement once a merge made in another section stands: A1, the confirmation stays in A and
+the link brings it there; A2, it moves to the merge's block, "and the known block in A says the confirmation pointer,
+naming B". The page places by A2 and words B's split pointer by A1. Under either, one link's text and its target
+disagree: J-M8-5's reasoning (O2). **A page defect: J-M8-6.**
+
+**The harness's expectation.** The clause `goToElse` wanted the focus in a section other than the block's own
+(`fz.sec !== b.sec`). Under A2, a merge made in the split block's own section holds the confirmation, so the focus
+belongs there. **That expectation conflicts with Q-M8-12 (ii)'s "either admitted"**: on a page that fixed J-M8-6 by
+A2's wording, the clause would still fail. And it did not judge what is wrong here, the text. Both are harness defects,
+fixed in `5f68f97` (Q4). CI's failure was therefore reported under the wrong clause, but it does point at a real
+page defect.
+
+**Is it J-M8-5 again?** No. J-M8-5 (O2) had the confirmation in two sections after merges in two sections; its fix
+(page `7872cf8a`) passes its repro and `--recorded 4ab8a6e`. J-M8-6 has one confirmation, moved by a merge made in the
+split's own section. Both orders (split then merge, merge then split) show it.
+
+**J-M8-6** (`m8/j-m8-6/`: `README.md`, `repro.mjs`, inputs taken from the recording, outputs):
+- `repro.mjs` → `VERDICT defect: true`; `--merge-first` → `true`; the control `--no-merge` → `false` (the confirmation
+  stays in A, the pointer names A, the link focuses A).
+- **User impact:** wording and navigation. The pointer names a reply that shows no confirmation; the link itself goes
+  to the only confirmation. No decision is changed; the act keeps its name and time (CV-O3: "Nothing saved depends on
+  where an act is shown"). In the replay, every other V-O1 clause passed, the acts exported against the actions and
+  every saved SDD against the decisions held among them.
+- **Release-blocker classes:** none. No decision lost; no act misattributed (the reply named as the confirmation's
+  place is wrong, not who made it or when); no incorrect accepted output; no supported workflow prevented.
+
+**UAT (`m8/V3-UAT.md`).** It needs a previous SDD, **Confirm assessed** on a known thing in one reply's section, a
+second validated reply naming that thing, and a split and a merge of it in the second reply's section.
+- U1 opens a previous SDD with known things but makes no confirmation, merge or split.
+- U2 accepts and saves.
+- U3's **Go to** is the refused save's `Go to ct:ot:Blade Server`, not a pointer's.
+- U4's merge (t2 into t1) and split (on t11) are of reply things, with no previous SDD, no confirmation, in separate
+  sessions after a reload.
+- **A UAT tester following U1–U4 cannot meet it.** A tester going off the script with several replies and known
+  things could. V3-UAT's *Known issues* already discloses it.
+
+## Q2. Observation (A): a split, then Reject thing on the thing split, then Save SDD
+
+**Reproduced in single-file mode** (`judge-q/obs-a/split-reject-save.mjs`, `output.txt`): `synthetic-it-assets.json`,
+**Build prompt**, `full/proposal-things.txt`, name "Aaron Damiano", **Split…** on t11 with Purchase Date, **Reject
+thing** on t11, **Save SDD** → nothing downloaded; the notice is exactly the orchestrator's (`… (E-ACC-THING-ACT; its
+row is on the split.)` with **Go to the split**); the row is on the `Split from t11` block; the link focuses that
+block, in view, which offers **Clear decision** and **Reject thing**.
+
+**Classification: expected; the spec requires the refusal.**
+- SDD R-S39: "A `{report, id}` reference in a merge or split names a thing of this act only if a mapping accepted in
+  this act names that reply thing … otherwise it names no thing of this act (E-ACC-THING-ACT, `key` null)". After
+  **Reject thing**, Purchase Cost is rejected and Purchase Date is undecided, so no accepted mapping names t11. t11 is
+  no type's referent, so F3's rule does not apply. *Split* also requires the moved attributes to be a proper subset of
+  the attributes about the thing in the SDD written, and t11 is not written.
+- SDD-operator CV-O2 puts the moved attribute outside t11's **Reject thing** scope (W-PRO8-Δ15, whose save comes only
+  after **Clear decision** on each act).
+- CV-O3: a refusal with no key that fails on a split: `Nothing was saved. {message} ({code}; its row is on the
+  split.)` with **Go to the split**. The page's text is that, with R-S39's fixed message, as W-PRO1-Δ21 and
+  W-PRO8-Δ14 have it for a merge.
+- The 51 undecided items do not cause it; they save as `open`.
+
+**What recovers it** (same script, each from the same start):
+- **Clear decision** on the `Split from t11` block → **Save SDD** downloads; Purchase Cost and Purchase Date are in
+  `open`, no thing of the purchase is written.
+- **Reject thing** on the `Split from t11` block does **not**: still refused the same way (the split still names t11).
+- Not run: making t11 named again (Clear decision on Purchase Cost, then **Accept** it and Purchase Date).
+
+**Is the text adequate?** The link takes the person to the right block, and the block offers the remedy. But the
+message names neither t11 nor what to do, and cites `R-S39`, which a user cannot read. F3's message, by contrast, ends
+`Clear that act or decide the type again.` A user may well try **Reject thing** on the split block next, which does not
+help. **A routine wording item for the spec, not a page defect**: for example, append `Clear that act, or accept an
+item about its thing.` to the key-null message. This changes an SDD message, so SDD's witnesses that quote it (among
+them W-PRO1-Δ21, W-PRO8-Δ14) would change with it. Not judged.
+
+## Q3. Observation (B): the refusal notice covered in project mode
+
+**Not reproduced.** The judge did not run project mode for this. What follows is from the text.
+
+**What the text says.**
+- CV-O3 (*A refused save is explained beside Save SDD*) names project mode: "beside **Save SDD** (**Save SDD to
+  project** in a project)", and "The reason is read beside **Save SDD**, so it can be read without scrolling to the
+  item". So the rule reaches project mode. Its aim is met in the orchestrator's account: the notice is readable after
+  scrolling to the end of the pane, not to the item.
+- The only testable viewport clause is W-PRO1-Δ16's (1280 × 720, single-file page, H-O1 scenes run without folder
+  access). No scene, and no UI-CONTRACT row, says that the notice must not be covered by `data-testid="message"` or by
+  the status bar (`statusbar`, UI-CONTRACT's project rows) in project mode.
+
+**Classification: a routine layout item**, not a defect against any clause. **User impact:** just after a refused
+**Save SDD to project**, the notice's last lines (the reason and its **Go to** link) can be hidden until the person
+scrolls the pane. The "Nothing was saved." message box shows the save failed, so no one is misled into thinking it was
+saved, and no decision is lost. It slows recovery a little. If wanted, a W-PRJ scene could restate W-PRO1-Δ16's
+viewport clause for the project pane, with the status bar.
+
+## Q4. The harness changes (`harness/props/v-o10.mjs`, `5f68f97`)
+
+| Change | Count | For |
+|---|---|---|
+| `goToElse`: **Go to the confirmation** may focus a confirmation in its own block's section when a merge made in that section names the thing, and its **Confirm assessed** was made elsewhere (Q-M8-12 (ii) A2; Q-M8-7's case too) | `q812GoToSameSection` | CI `116cde0` 152 |
+| New clause `goToNamed`: the reply that `The split of … is on its block in Reply {h}.` or `The confirmation of … in Reply {h}.` names is the reply whose block the link focuses (CV-O2 (ii), (iii); J-M8-5, J-M8-6) | `goToNamedJudged`, `goToNamedNotJudged` | the same |
+| `RECORDED['116cde0']`: seed `rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69`, session 152 | | acceptance seed set v2 |
+
+## Q5. Results, page `7872cf8a`, harness `5f68f97`
+
+| Run | Result | Evidence |
+|---|---|---|
+| CI 152 replayed on `d5344a6` | V-O1 0/1: `goToElse` 5/2, as CI | `judge-q/ci-116cde0/vo-ci-152.*` |
+| `--recorded 116cde0` | V-O1 0/1: **`goToElse` 7/0** (`q812GoToSameSection` 2); **`goToNamed` 5/2**, at `known 11` and `known 12` (J-M8-6) | `judge-q/ci-116cde0/vo-ci-152-fixed.*`, `judge-q/recorded/vo-116cde0.*` |
+| every version-1 `--recorded` set | **all pass**: m4 7/7 (its four pins pass), b6cd6c4 7/7, 704f416 2/2, 5274a24 1/1, 620b72b 7/7, 135afc1 3/3, m8-m-a 5/5, m8-m-b 2/2, 4ab8a6e 2/2, m8-o-a 1/1, 05d260d 2/2, m8-p-a 1/1, m8-p-b 2/2. `goToNamed` judged 19 times among them (4 in `4ab8a6e`, J-M8-5's case, now right), none failed; `q812GoToSameSection` 0 | `judge-q/recorded/` |
+| drop-confirm control (`--n 12 --seed m4-v1.0-vo --control-drop-act confirm --no-pins`) | fails as it must: V-O1 4/12, "one act per act-performing action" 33, sessions 0 to 4, 6, 7, 10 | `judge-q/v-o/control-drop-confirm.*` |
+| J-M8-6 repro, `--merge-first`, control | `defect: true`, `true`, `false` | `m8/j-m8-6/*-output.txt` |
+| Observation (A), single-file | refused as R-S39 requires; Clear decision on the split recovers | `judge-q/obs-a/` |
+
+## Q6. The acceptance seed set, version 2
+
+Version 1 (P5) with one change, at harness **`5f68f97`**, page `7872cf8a`:
+- **Added recorded set** `116cde0`: seed `rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69`, session 152. A Confirm
+  assessed of a known thing, then a split and a merge of it in a later section; the page defect J-M8-6. **It fails
+  `goToNamed` until J-M8-6 is fixed**; a candidate that fixes it must pass it.
+- **The judgements changed**: `goToElse` admits Q-M8-12 (ii) A2 in the pointer's own section; `goToNamed` is new.
+- The repros now include `m8/j-m8-6/repro.mjs` and its control.
+- Everything else in P5 (the pins, the other sets, the control, the comparison steps) is unchanged.
+
+## Q7. Not verified
+
+- **No fresh seed at n = 300 on `5f68f97`.** The change touches only the Go to judgement; the recorded sets and the
+  control were run.
+- **CI was not rerun.**
+- **Observation (B) was not reproduced**; Q3 is from the text. Observation (A) was reproduced in single-file mode
+  only, not in project mode or Edge.
+- **The saved SDD after J-M8-6's steps was not examined** in the repro. The V-O replay's save and export clauses
+  passed.
+- **J-M8-6 was not looked at in the page's code.** The judge does not read `src/`.
+- **The rules.**
+  - `src/`, `site/`, `aids/`, `m7/builder-fix.md` and `m8/builder*` were not opened. A directory listing of `m8/`
+    showed the name `builder.md`.
+  - `m8/ISSUES.md` (the orchestrator's issue list) was read. Its rows cite `m8/builder.md` §18 for this defect and
+    summarise, in §3, the builder's read-only check of what the page does for Q-M8-4, 6, 7 and 8 (the table's header
+    was in view). So a summary of builder findings was seen at second hand. The classification above rests on the
+    replay and the repro, not on that row.
+  - Content searches were over named files (`spec/`, `harness/`, `m7/spec-open-questions.md`, `m8/spec.md`,
+    `m8/ISSUES.md`, `m8/registrar-direction-2026-12-16.md`) and never over `m8/builder*`.
+  - No other breach.
