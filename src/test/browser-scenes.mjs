@@ -1759,6 +1759,62 @@ try {
     } catch (e) { check(`${name} (driver)`, false, e.stack || String(e)); }
   }
 
+  // ---------- The judge's bug report J-M8-5 (2026-12-16): every Go to pointer focuses its target in the section it names ----------
+  /** Clicks each Go to link of the page in turn: its kind, its section, the section its note names, and what it focused. */
+  const followPointers = async () => {
+    const n = await ev(`${HELPERS} return $$('[data-testid="go-to-merge"], [data-testid="go-to-split"], [data-testid="go-to-confirmation"]').length;`);
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      out.push(await ev(`${HELPERS} const l = $$('[data-testid="go-to-merge"], [data-testid="go-to-split"], [data-testid="go-to-confirmation"]')[${i}];
+        const names = [...txt(l.parentElement).matchAll(/Reply ([0-9a-f]{8})/g)].map((m) => m[1]).at(-1) ?? null;
+        const from = l.closest('[data-testid="reply"]').dataset.report.slice(0, 8);
+        window.scrollTo(0, 0); l.click(); const a = document.activeElement; const r = a.getBoundingClientRect();
+        const want = { 'go-to-merge': 'merge-note', 'go-to-split': 'thing', 'go-to-confirmation': 'confirmation' }[l.dataset.testid];
+        const at = a.closest('[data-testid="reply"]')?.dataset.report.slice(0, 8) ?? null;
+        return { kind: l.dataset.testid, from, names, focused: a.dataset.testid || null, at, inView: r.bottom > 0 && r.top < innerHeight,
+          ok: names !== null && at === names && a.dataset.testid === want && (want !== 'thing' || a.hasAttribute('data-split-from')) && r.bottom > 0 && r.top < innerHeight };`));
+    }
+    return out;
+  };
+  for (const confirm of [true, false]) {
+    const name = confirm ? 'J-M8-5' : 'J-M8-5 control';
+    await fresh(name);
+    try {
+      const J5 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-5');
+      const DC = 'ot:Data "Center" 0', SV = 'ot:Server 1', N2 = 'th:at:Server 1/Notes 2';
+      await setFile('input[aria-label="Open previous SDD"]', path.join(J5, 'previous.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+      await setFile('input[aria-label="Open schema"]', path.join(J5, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+      await typeName(ND);
+      for (const k of [DC, 'at:Data "Center" 0/Purchase Date', 'at:Data "Center" 0/a~1b~0c', 'at:Data "Center" 0/Active', 'at:Data "Center" 0/Capacity GB', 'at:Data "Center" 0/Label 🏷',
+        'at:Data "Center" 0/a~1b~0c 2', 'at:Data "Center" 0/Version', 'at:Data "Center" 0/Status', 'at:Data "Center" 0/Cost~0Center', SV, 'at:Server 1/Email', 'at:Server 1/Capacity GB 2',
+        'at:Data "Center" 0/Owner', 'at:Server 1/Capacity GB 3', 'at:Server 1/Notes 2', 'at:Data "Center" 0/Notes']) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+      await ev(`${HELPERS} setVal(document.querySelector('input[aria-label="Lines per batch"]'), '3'); click('Build prompt');`);
+      await waitFor("return $$('[data-testid=\"batch\"]').length === 2;", 'two batches');
+      const sX = await pasteText(fs.readFileSync(path.join(J5, 'reply-x.txt'), 'utf8'));
+      await nextSecond();
+      const sY = await pasteText(fs.readFileSync(path.join(J5, 'reply-y.txt'), 'utf8'));
+      await nextSecond();
+      if (confirm) { await ev(`${HELPERS} click('Confirm assessed', ${blockAt(1, SV)});`); await nextSecond(); }
+      await mergeAt(0, N2, DC);
+      await nextSecond();
+      await mergeAt(1, SV, DC);
+      await nextSecond();
+      {
+        await ev(`${HELPERS} click('Split…', ${blockAt(0, DC)}); const d = document.querySelector('[data-testid="dialog-split"]');
+          $$('input[type="checkbox"]', d).find((x) => txt(x.closest('label')).endsWith('a~1b~0c 2')).click(); click('Split', d);`);
+      }
+      const hs = await ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => g.dataset.report.slice(0, 8));`);
+      const ps = await followPointers();
+      const conf = ps.find((p) => p.kind === 'go-to-confirmation');
+      check(confirm
+        ? 'J-M8-5 (CV-O2, Where an act on a thing is made (iii)): Confirm assessed on ot:Server 1 in Y; in X a merge into ot:Data "Center" 0; in Y ot:Server 1 merged with it; in X Split… of it -> the Split from block\'s Go to the confirmation names Y and focuses the confirmation in Y\'s section; every Go to the merge, the split and the confirmation on the page focuses its target in the section its text names'
+        : 'J-M8-5 control (the same steps without Confirm assessed): each Go to the merge, in X and in Y, focuses the merge note in the section its text names',
+        sX.startsWith('Validated:') && sY.startsWith('Validated:') && hs.length === 2 && ps.length === (confirm ? 3 : 2) && ps.every((p) => p.ok) &&
+        (confirm ? conf && conf.from === hs[0] && conf.names === hs[1] : !conf),
+        JSON.stringify({ sX, sY, hs, ps }));
+    } catch (e) { check(`${name} (driver)`, false, e.stack || String(e)); }
+  }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {

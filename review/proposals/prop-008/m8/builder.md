@@ -658,3 +658,93 @@ Nothing else changed. Q-M8-13 (N-Q1) is untouched: the save still writes such a 
 | Site | 119/119 |
 | Project mode | 45/45 |
 | Browser scenes, three runs | 88/88, 88/88, 88/88 |
+
+## 18. The judge's bug report J-M8-5: a Go to pointer names one section and focuses another (branch `p8-m8build7`)
+
+*Added 2026-12-16 by the SDD builder: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for
+Aaron Damiano.*
+
+**Base and reading.**
+- Worktree `C:/Users/aaron/sdd-wt/m8build7`, branch `p8-m8build7`, from `prop-008` at `e5af1f3`.
+- The builder read `m8/j-m8-5/`: the README, the inputs and the two outputs. It did not run `repro.mjs`.
+- It read CV-O2, *Where an act on a thing is made*, and the **Merge with…** pointers, and UI-CONTRACT's `go-to-*`
+  rows.
+- It read no `judge*` file and nothing in `m8/judge-*/` or `m8/ci-*`.
+
+**The case** (the report's steps).
+1. In reply Y's section, **Confirm assessed** on the known `ot:Server 1`.
+2. In X's section, merge `th:at:Server 1/Notes 2` into the known `ot:Data "Center" 0`.
+3. In Y, merge `ot:Server 1` with `ot:Data "Center" 0`.
+4. In X, **Split…** `ot:Data "Center" 0`.
+
+The confirmation is then shown in both X and Y, on `ot:Data "Center" 0`'s block. Each block is authoritative for one
+of the two merges, and so holds "any confirmation of either thing". Whether it should be shown in both is Q-M8-7,
+open, and the builder left it as it is.
+
+X's `Split from` block says `The confirmation of ot:Server 1 is on its block in Reply b8737c5d.` (Y). But its link
+found the first confirmation on the page, which is X's.
+
+**The cause.** Every Go to link (`goTo` in `site/app.mjs`) searched the whole page for its target: the first merge note
+with the merge's id, the first `Split from` block not marked elsewhere, or the first confirmation of the thing. It
+never searched the section its text names.
+- That is right only while one section shows the target.
+- Q-M8-7's case shows a confirmation twice, so a pointer naming the later section focused the earlier copy.
+
+**The fix.**
+- Each pointer the review gives (`confirmedElsewhere`, `splitElsewhere`, `mergedInto`, `mergedFrom`) now carries the
+  full report of the section its `{h}` names (`report`).
+- Its link searches that section first ("brings the authoritative … into view and focuses it", CV-O2 (iii)).
+- This does not change where anything is shown or what any pointer says. It decides nothing of Q-M8-7.
+- If the section a pointer names shows no target, the link falls back to the first target on the page, as before
+  (below).
+
+**The siblings, checked.**
+- **`Go to the merge`, from both the merged-into and the merged-from notes.**
+  - A merge note is shown only in its authoritative section (`here`), so the page-wide search could not go wrong for
+    it today.
+  - It now searches the named section too.
+  - In the J-M8-5 state, both merge pointers (X to Y's note, Y to X's note) focus their notes in the named section,
+    before and after the fix.
+- **`Go to the split`.** The authoritative `Split from` block is shown only in the split's section, and blocks
+  elsewhere are marked `data-split-elsewhere`. So it was right before, and it now searches the named section too.
+- **`Go to the confirmation`.** This was the defect, now fixed.
+- **A related case, not fixed: it needs a ruling (Q-M8-12 (ii)).**
+  - The case: a confirmation made in A on a known thing that a merge in B puts into B's `t1`, then a split of B's `t1`
+    in B.
+  - Under Q-M8-12 (ii) the page shows the confirmation on B's `t1` (A2) and none in A, whose known block only points
+    at the merge.
+  - The split block in B says `The confirmation of th:at:Organization/Cost Center is on its block in Reply {hA}.`, but
+    A shows no confirmation. The link falls back to B's copy, as the page did before.
+  - The text and the target disagree, and only Q-M8-12 (ii) can settle it:
+    - under A1, A would show the confirmation;
+    - under A2, the pointer would name B.
+  - The builder found it with a scratch session: `sdd-thing-ice`, `ot:Organization` and Name reconsidered, two replies
+    in the W-PRO8-Δ16 shape that also map Name about `t1`, Confirm assessed in A, the merge in B, then a split of B's
+    `t1` moving Name. No test pins it.
+
+**Tests.**
+- **Site** *J-M8-5*: the report's inputs and steps through the session. It checks:
+  - every pointer carries the report of the section its `{h}` names;
+  - that section holds the target;
+  - the split block's confirmation pointer is in X and names Y;
+  - the control (the same steps without Confirm assessed) has its two merge pointers right.
+
+  W-PRO8-Δ16, Δ17 and Δ18 compare whole pointer objects, so their expectations now include `report`.
+- **Browser** *J-M8-5* and *J-M8-5 control*: the same steps through the controls. Each Go to link on the page is
+  clicked, and the scene checks that the focused element is the right kind, in view, and in the section the link's
+  text names.
+- **Before the fix**, on `3737e3df`:
+  - browser 89/90: J-M8-5 fails (the confirmation link focused X's copy), and the control passes;
+  - site 119/120 with the test as first written, its control then being the report's (no merge in X).
+- **After the fix**, all pass.
+
+**Page and suites.** `dist/index.html`: 2,493,382 bytes, sha256
+`7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e`.
+
+| Suite | This branch |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 120/120 |
+| Project mode | 45/45 |
+| Browser scenes, three runs | 90/90, 90/90, 90/90 |
