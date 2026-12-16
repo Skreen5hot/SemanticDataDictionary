@@ -1,0 +1,15 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 269/272 pass
+   FAIL W-CS6-Δ69 (a) both sides fail by an error: the domain is named: stderr message "The range of bfo:BFO_0000063 (precedes) does not admit ot:Organization, whose referentClass is cco:ont00001180 (Organization) in this SDD. Decide the relation or the type again.", want exactly "The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again."
+   FAIL W-CS6-Δ69 (b) a reference from a type to itself: the domain, named once: stderr message "The range of cco:ont00001798 (is supervised by) does not admit ot:Person, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.", want exactly "The domain of cco:ont00001798 (is supervised by) does not admit ot:Person, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."
+   FAIL W-CS6-Δ69 (a) (also on the judge's construction): stderr message "The range of bfo:BFO_0000063 (precedes) does not admit ot:Organization, whose referentClass is cco:ont00001180 (Organization) in this SDD. Decide the relation or the type again.", want exactly "The domain of bfo:BFO_0000063 (precedes) does not admit ot:Person, whose referentClass is cco:ont00001262 (Person) in this SDD. Decide the relation or the type again."
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+638 pass, 3 fail, 0 skip (pending)

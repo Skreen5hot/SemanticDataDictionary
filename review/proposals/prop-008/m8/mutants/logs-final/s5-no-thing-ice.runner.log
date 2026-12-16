@@ -1,0 +1,26 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 48/59 pass
+   FAIL W-CS4-Δ15: differs from /fixtures/witnesses/full/check-report-valid.jsonld at byte 586: got "]\n}\n", want "\n    {\n      \"code\": \"W-CHK-THING-ICE\",\n"
+   FAIL W-CS4-Δ5: differs from /fixtures/witnesses/full/check-report-range.jsonld at byte 854: got "]\n}\n", want "\n    {\n      \"code\": \"W-CHK-THING-ICE\",\n"
+   FAIL W-CS4-Δ16: differs from /fixtures/witnesses/full/check-report-batch2.jsonld at byte 614: got "RANGE-UNRESOLVED\",\n      \"key\": \"ct:ot:H", want "THING-ICE\",\n      \"key\": \"t2\",\n      \"fi"
+   FAIL W-CS4-Δ11: warnings: got [], want [["W-CHK-THING-ICE","t1","class","R-S38"]]
+   FAIL W-CS4-Δ17: warnings: got [["W-CHK-GENERIC","t1","class"]], want [["W-CHK-GENERIC","t1","class"],["W-CHK-THING-ICE","t1","class"]]
+   FAIL W-CS4-Δ26: warnings = W-CS4-Δ15's: got [], want [{"code":"W-CHK-THING-ICE","key":"t9","field":"class","value":"cco:ont00000853","rule":"R-S38","message":"class cco:ont00000853 (Descriptive Information Content Entity) is information content; assess the thing's evidence and rationale before accepting it."}]
+   FAIL W-CS4-Δ30: differs from /fixtures/witnesses/minimal/check-report-thing-ice.jsonld at byte 586: got "]\n}\n", want "\n    {\n      \"code\": \"W-CHK-THING-ICE\",\n"
+   FAIL W-CS4-Δ32: differs from /fixtures/witnesses/full/check-report-agent.jsonld at byte 614: got "RANGE-AGENT\",\n      \"key\": \"at:Person/Ma", want "THING-ICE\",\n      \"key\": \"t9\",\n      \"fi"
+   FAIL W-CS4-Δ33: warnings: got [["W-CHK-RANGE-AGENT","at:Person/Department"]], want [["W-CHK-THING-ICE","t9"],["W-CHK-RANGE-AGENT","at:Person/Department"]]
+   FAIL W-CS4-Δ34: warnings: got [], want [["W-CHK-THING-ICE","t9"]]
+   FAIL W-CS4-Δ38: differs from /fixtures/witnesses/full/check-report-things.jsonld at byte 586: got "]\n}\n", want "\n    {\n      \"code\": \"W-CHK-THING-ICE\",\n"
+C-S5: 15/15 pass
+C-S6: 269/272 pass
+   FAIL W-CS6-Δ16 chain: batch 2 warns W-CHK-RANGE-UNRESOLVED on ct:ot:Hard Drive; together, the judge's R-S35 fails ct:ot:Hard Drive only: differs from /fixtures/witnesses/full/check-report-batch2.jsonld at byte 614: got "RANGE-UNRESOLVED\",\n      \"key\": \"ct:ot:H", want "THING-ICE\",\n      \"key\": \"t2\",\n      \"fi"
+   FAIL W-CS6-Δ59 check (C-S4 → minimal/check-report-chain.jsonld): differs from /fixtures/witnesses/minimal/check-report-chain.jsonld at byte 648: got "]\n}\n", want "\n    {\n      \"code\": \"W-CHK-THING-ICE\",\n"
+   FAIL W-CS6-Δ60 check (C-S4 → minimal/check-report-two-things-ice.jsonld): differs from /fixtures/witnesses/minimal/check-report-two-things-ice.jsonld at byte 586: got "]\n}\n", want "\n    {\n      \"code\": \"W-CHK-THING-ICE\",\n"
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+627 pass, 14 fail, 0 skip (pending)

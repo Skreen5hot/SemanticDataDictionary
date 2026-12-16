@@ -1,0 +1,187 @@
+page sha256 c388715d45491b505d8f37cb53d14b36e1a5654663f3643ac33b336694a67114
+paste A: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+Merge dialog lists: [{"value":"r0:t1","label":"t1"},{"value":"k:ot:Organization","label":"ot:Organization"}]
+{
+ "what": "after the merge in A",
+ "sections": [
+  {
+   "report": "4deea2dc",
+   "heading": "Reply 4deea2dc · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "4deea2dc",
+     "data-known": false,
+     "data-split-from": null,
+     "acts": [
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [
+      "ot:Organization: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+     ],
+     "notes": []
+    },
+    {
+     "data-thing": "ot:Organization",
+     "data-report": "4deea2dc",
+     "data-known": true,
+     "data-split-from": null,
+     "acts": [
+      "Clear decision",
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [
+      "at:Organization/Cost Center: Accepted by Aaron Damiano"
+     ],
+     "notes": [
+      "merge-note: th:at:Organization/Cost Center and ot:Organization will be saved as ot:Organization. Clear decision"
+     ]
+    }
+   ]
+  }
+ ]
+}
+paste B: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+{
+ "what": "after reply B",
+ "sections": [
+  {
+   "report": "4deea2dc",
+   "heading": "Reply 4deea2dc · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "4deea2dc",
+     "data-known": false,
+     "data-split-from": null,
+     "acts": [
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [],
+     "notes": []
+    },
+    {
+     "data-thing": "ot:Organization",
+     "data-report": "4deea2dc",
+     "data-known": true,
+     "data-split-from": null,
+     "acts": [
+      "Clear decision",
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [
+      "at:Organization/Cost Center: Accepted by Aaron Damiano"
+     ],
+     "notes": [
+      "merge-note: th:at:Organization/Cost Center and ot:Organization will be saved as ot:Organization. Clear decision"
+     ]
+    }
+   ]
+  },
+  {
+   "report": "3cc841b5",
+   "heading": "Reply 3cc841b5 · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "3cc841b5",
+     "data-known": false,
+     "data-split-from": null,
+     "acts": [
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [
+      "ot:Organization: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+     ],
+     "notes": []
+    },
+    {
+     "data-thing": "th:at:Organization/Cost Center",
+     "data-report": "3cc841b5",
+     "data-known": true,
+     "data-split-from": null,
+     "acts": [],
+     "items": [],
+     "notes": [
+      "merged-into-note: th:at:Organization/Cost Center is merged into ot:Organization of Reply 4deea2dc and will be saved with it. Go to the merge"
+     ]
+    }
+   ]
+  }
+ ]
+}
+Merge dialog lists: [{"value":"k:ot:Organization","label":"ot:Organization"}]
+{
+ "what": "after the merge in B",
+ "sections": [
+  {
+   "report": "4deea2dc",
+   "heading": "Reply 4deea2dc · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "4deea2dc",
+     "data-known": false,
+     "data-split-from": null,
+     "acts": [
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [],
+     "notes": []
+    },
+    {
+     "data-thing": "ot:Organization",
+     "data-report": "4deea2dc",
+     "data-known": true,
+     "data-split-from": null,
+     "acts": [
+      "Clear decision"
+     ],
+     "items": [
+      "at:Organization/Cost Center: Accepted by Aaron Damiano"
+     ],
+     "notes": [
+      "merged-into-note: ot:Organization is merged into t1 of Reply 3cc841b5 and will be saved with it. Go to the merge",
+      "merge-note: th:at:Organization/Cost Center and ot:Organization are to be merged; the key they will be saved as is not yet determined. Clear decision"
+     ]
+    }
+   ]
+  },
+  {
+   "report": "3cc841b5",
+   "heading": "Reply 3cc841b5 · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "3cc841b5",
+     "data-known": false,
+     "data-split-from": null,
+     "acts": [
+      "Clear decision",
+      "Reject thing",
+      "Merge with…"
+     ],
+     "items": [
+      "ot:Organization: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+     ],
+     "notes": [
+      "merged-from-note: th:at:Organization/Cost Center of Reply 4deea2dc is merged into t1; the merge is on its block in Reply 4deea2dc. Go to the merge",
+      "merge-note: t1 and ot:Organization are to be merged; the key they will be saved as is not yet determined. Clear decision"
+     ]
+    }
+   ]
+  }
+ ]
+}
+VERDICT known blocks ot:Organization in A: 1 (want 1)
+VERDICT first merge's note on it: true (want true)
+VERDICT Cost Center in it: true (want true)
+VERDICT blocks in A with B's report: 0 (want 0)
+VERDICT blocks in A marked t1: 1 (A has its own t1: want 1, holding none of A's items about ot:Organization or th:at:Organization/Cost Center)
+VERDICT A's t1 holds: [[[],[]]]

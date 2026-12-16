@@ -1,0 +1,14 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 270/272 pass
+   FAIL W-CS6-Δ89 act 3 (every slot accepted over minimal/sdd-merged-dropped.jsonld): the SDD breaks a v1.0 rule: th:at:Organization/Cost Center both in things and retiredThings (V-S9)
+   FAIL W-CS6-Δ92: the SDD breaks a v1.0 rule: th:at:Organization/Cost Center both in things and retiredThings (V-S9)
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+639 pass, 2 fail, 0 skip (pending)

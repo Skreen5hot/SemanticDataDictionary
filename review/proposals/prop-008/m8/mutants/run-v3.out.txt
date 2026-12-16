@@ -1,0 +1,80 @@
+== clean baselines on prop-008 (86fc9d6)
+p0-clean page 71d4f8cfdb90604a
+p0-clean runner exit=0 :: 641 pass, 0 fail, 0 skip (pending) — ok: all 641 witnesses pass
+p0-clean H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p0-clean H-O3 exit=0 :: 19 PASS, 0 FAIL
+p0-clean V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+s1-reserve-before-check planted in src/core/check.mjs ; build exit 0
+s2-range-first planted in src/core/accept.mjs ; build exit 0
+s3-agent-hard planted in src/core/accept.mjs ; build exit 0
+s4-retired-dropped planted in src/core/accept.mjs ; build exit 0
+s5-no-thing-ice planted in src/core/check.mjs ; build exit 0
+s6-agent-error planted in src/core/check.mjs ; build exit 0
+s7-confirm-detail planted in src/core/things.mjs ; build exit 0
+s8-key-suffix planted in src/core/things.mjs ; build exit 0
+s9-no-line-limit planted in src/core/prompt.mjs ; build exit 0
+p1-confirm-no-act planted in site/session.mjs ; build exit 0
+p2-chooser-offers-failing planted in site/session.mjs ; build exit 0
+p3-v3-current-engine planted in site/project-mode.mjs ; build exit 0
+s10-uncovered-decisions-order planted in src/core/accept.mjs ; build exit 0
+s11-key-confirm-any planted in src/core/things.mjs ; build exit 0
+s12-reaccepted-also-retired planted in src/core/things.mjs ; build exit 0
+p4-nulleq-no-by-at planted in site/session.mjs ; build exit 0
+p5-recheck-is-latest planted in site/session.mjs ; build exit 0
+s13-unresolved-first-ref planted in src/core/things.mjs ; build exit 0
+p6-scope-decided-only planted in site/session.mjs ; build exit 0
+p7-referent-any-reply planted in site/session.mjs ; build exit 0
+p8-merge-not-anchored planted in site/session.mjs ; build exit 0
+p9-split-first-block planted in site/session.mjs ; build exit 0
+p10-note-key-undetermined planted in site/app.mjs ; build exit 0
+p11-confirm-not-anchored planted in site/session.mjs ; build exit 0
+p12-relation-not-cleared planted in site/session.mjs ; build exit 0
+s1-reserve-before-check runner exit=1 :: 639 pass, 2 fail, 0 skip (pending) :: failing: 
+s10-uncovered-decisions-order runner exit=1 :: 638 pass, 3 fail, 0 skip (pending) :: failing: 
+s11-key-confirm-any runner exit=1 :: 640 pass, 1 fail, 0 skip (pending) :: failing: 
+s12-reaccepted-also-retired runner exit=1 :: 640 pass, 1 fail, 0 skip (pending) :: failing: 
+s13-unresolved-first-ref runner exit=1 :: 639 pass, 2 fail, 0 skip (pending) :: failing: 
+s2-range-first runner exit=1 :: 638 pass, 3 fail, 0 skip (pending) :: failing: 
+s3-agent-hard runner exit=1 :: 639 pass, 2 fail, 0 skip (pending) :: failing: 
+s4-retired-dropped runner exit=1 :: 637 pass, 4 fail, 0 skip (pending) :: failing: 
+s5-no-thing-ice runner exit=1 :: 627 pass, 14 fail, 0 skip (pending) :: failing: 
+s6-agent-error runner exit=1 :: 633 pass, 8 fail, 0 skip (pending) :: failing: 
+s7-confirm-detail runner exit=1 :: 638 pass, 3 fail, 0 skip (pending) :: failing: 
+s8-key-suffix runner exit=1 :: 633 pass, 8 fail, 0 skip (pending) :: failing: 
+s9-no-line-limit runner exit=1 :: 637 pass, 4 fail, 0 skip (pending) :: failing: 
+p1-confirm-no-act H-O1 exit=1 :: 98 PASS, 4 FAIL :: FAIL  W-PRO8-Δ10: confirmed by one person, accepted by anot FAIL  W-PRO8-Δ16: a later reply names a known thing merged  FAIL  W-PRO1-Δ23 (a): a refused save's reason for a thing;  FAIL  W-PRO8-Δ20 (a): a Confirm assessed of a known thing s 
+p1-confirm-no-act H-O3 exit=1 :: 18 PASS, 1 FAIL :: FAIL  W-PRJ-Δ12 (v1.0; restated 2026-12-12): things in a pr 
+p1-confirm-no-act V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p10-note-key-undetermined H-O1 exit=1 :: 95 PASS, 7 FAIL :: FAIL  W-PRO1-Δ21 (b): a different reply with the same ids i FAIL  W-PRO1-Δ22: the same reply checked again keeps its ac FAIL  W-PRO8-Δ16: a later reply names a known thing merged  FAIL  W-PRO8-Δ17: a reply's new thing merged into a known t 
+p10-note-key-undetermined H-O3 exit=1 :: 18 PASS, 1 FAIL :: FAIL  W-PRJ-Δ5 (prop-006 change 7 and Q1; restated at the r 
+p10-note-key-undetermined V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p11-confirm-not-anchored H-O1 exit=1 :: 100 PASS, 2 FAIL :: FAIL  W-PRO8-Δ20 (a): a Confirm assessed of a known thing s FAIL  W-PRO8-Δ20 (b): the confirmation cleared: the later r 
+p11-confirm-not-anchored H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p11-confirm-not-anchored V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p12-relation-not-cleared H-O1 exit=1 :: 101 PASS, 1 FAIL :: FAIL  W-PRO8-Δ23: the merge note before and after its survi 
+p12-relation-not-cleared H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p12-relation-not-cleared V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p2-chooser-offers-failing H-O1 exit=1 :: 100 PASS, 2 FAIL :: FAIL  W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S FAIL  W-PRO1-Δ20 (b): an attribute relation whose owning ty 
+p2-chooser-offers-failing H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p2-chooser-offers-failing V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 759 pass, 0 fail
+p3-v3-current-engine H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p3-v3-current-engine H-O3 exit=1 :: 17 PASS, 2 FAIL :: FAIL  W-PRJ-Δ10 (v1.0, SDD R-S24; restated 2026-12-12): the FAIL  W-PRJ-Δ11 (v1.0; restated 2026-12-12): each unfinishe 
+p4-nulleq-no-by-at H-O1 exit=1 :: 98 PASS, 4 FAIL :: FAIL  W-PRO1-Δ24 (a): a null-equivalents edit is an act lik FAIL  W-PRO1-Δ24 (b) Your name changed to "Dana" just befor FAIL  W-PRO1-Δ25: two null-equivalents edits in a row on on FAIL  W-PRO1-Δ30 (a), (b): a null-equivalents act is one co 
+p4-nulleq-no-by-at H-O3 exit=1 :: 18 PASS, 1 FAIL :: FAIL  W-PRJ-Δ15: two null-equivalents entries in a project: 
+p4-nulleq-no-by-at V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p5-recheck-is-latest H-O1 exit=1 :: 100 PASS, 2 FAIL :: FAIL  W-PRO1-Δ22: the same reply checked again keeps its ac FAIL  W-PRO1-Δ26: an earlier reply checked again changes no 
+p5-recheck-is-latest H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p5-recheck-is-latest V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 779 pass, 0 fail
+p6-scope-decided-only H-O1 exit=1 :: 96 PASS, 6 FAIL :: FAIL  W-PRO8-Δ6: Reject thing (v1.0): error: no Clear decis FAIL  W-PRO8-Δ14: Reject thing after a merge reaches the su FAIL  W-PRO8-Δ15: Reject thing after a split: the split blo FAIL  W-PRO8-Δ22 (a): Reject thing on B's known block reach 
+p6-scope-decided-only H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p6-scope-decided-only V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p7-referent-any-reply H-O1 exit=1 :: 99 PASS, 3 FAIL :: FAIL  W-PRO8-Δ21 (a): Reject thing reaches a type only on i FAIL  W-PRO8-Δ21 (c): a carried type: Reject thing on A's t FAIL  W-PRO8-Δ22 (c): the control, reply-local ids: Reject  
+p7-referent-any-reply H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p7-referent-any-reply V-O exit=1 ::   V-O3  pass  PR-O4(b) words outside quoted elements only in decision texts: 3755 pass, 0 fail
+p8-merge-not-anchored H-O1 exit=1 :: 99 PASS, 3 FAIL :: FAIL  W-PRO1-Δ21 (b): a different reply with the same ids i FAIL  W-PRO8-Δ17: a reply's new thing merged into a known t FAIL  W-PRO8-Δ18: a merge of two known things, then a later 
+p8-merge-not-anchored H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p8-merge-not-anchored V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+p9-split-first-block H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p9-split-first-block H-O3 exit=0 :: 19 PASS, 0 FAIL :: 
+p9-split-first-block V-O exit=1 ::   V-O3  pass  no element created from a paste (markup): 796 pass, 0 fail
+DONE

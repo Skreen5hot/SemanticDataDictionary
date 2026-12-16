@@ -1,0 +1,14 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 270/272 pass
+   FAIL W-CS6-Δ105 (a) W-CS6-Δ21's act with [{key: th:at:Organization/Name}, {key: th:at:Organization/Location}] → key th:at:Organization/Location (the earlier key, second in the pair), not F3's, nothing written: refusal key: got "th:at:Organization/Name", want "th:at:Organization/Location"
+   FAIL W-CS6-Δ105 (c) W-CS6-Δ97 (b)'s act with [{key: th:at:Organization/Name}, {key: th:at:Organization/Cost Center}] → key th:at:Organization/Cost Center (the earlier key, second in the pair), not F3's, nothing written: refusal key: got "th:at:Organization/Name", want "th:at:Organization/Cost Center"
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+639 pass, 2 fail, 0 skip (pending)

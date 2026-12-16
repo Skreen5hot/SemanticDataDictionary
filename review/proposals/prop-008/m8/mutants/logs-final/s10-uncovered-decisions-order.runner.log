@@ -1,0 +1,15 @@
+C-S1: 70/70 pass
+C-S2: 14/14 pass
+C-S3: 42/42 pass
+C-S4: 59/59 pass
+C-S5: 15/15 pass
+C-S6: 269/272 pass
+   FAIL W-CS6-Δ94 (a) both entries name S, ot:Person first in decisions → E-ACC-UNCOVERED at:Person/Manager (first in key order): refusal key: got "ot:Person", want "at:Person/Manager"
+   FAIL W-CS6-Δ95 (a) ot:Organization, Name, Cost Center accepted, none uncovered by its own report → E-ACC-UNCOVERED at:Organization/Name: refusal key: got "ot:Organization", want "at:Organization/Name"
+   FAIL W-CS6-Δ102 control 2 (W-CS6-Δ95 with nullEquivalents {}) → E-ACC-UNCOVERED at:Organization/Name: refusal key: got "ot:Organization", want "at:Organization/Name"
+C-S7: 60/60 pass
+journeys (W-JS*): 9/9 pass
+other: 6/6 pass
+static (witness files judged by the spec text): 94/94 pass
+
+638 pass, 3 fail, 0 skip (pending)
