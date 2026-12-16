@@ -6,7 +6,9 @@
 **Written:** 2026-12-16.
 **Status:** merge, release and M4/M5 signoff remain held.
 
-The current page is `7872cf8a…da4e` (prop-008 `7090d96`; guide `05d260d`). Evidence for each row is in the record named
+Updated the same day after CI on `116cde0`, the judge's Task Q and the project-mode UAT guide.
+
+The current page is `7872cf8a…da4e` (prop-008 `7090d96`, unchanged through `79643f4`; UAT guide `2b7d4c4`). Evidence for each row is in the record named
 in its last column.
 
 ## 1. Issue list
@@ -24,7 +26,11 @@ Types:
 | CI `05d260d` V-O session 247 | None: the page was right. The harness wanted Clear decision on a relabelled split block to name the survivor | Test | Fixed (`38d0548`); recorded; passes | None | No |
 | Fresh seed `m8-p-a`, session 25 (a merge cleared while a split of one of its things stands) | None: the page was right | Test | Fixed (`58eb124`); recorded set `m8-p-a`; passes. Raised P-Q1 below | None | No |
 | Fresh seeds `m8-p-b` 1, 97, 222 and `m8-p-d` 3 | None | Test | Fixed (`8b80982`, `8feae62`, `87d55e0`); recorded | None | No |
-| A "Go to the confirmation" link's text after three chained acts. A confirmation in reply A; then a merge into reply B's thing; then a split there. The link's text names reply A, but the confirmation is shown in B, where the link correctly goes | Wording only. No decision is lost or changed, and attribution and the saved SDD are right | Product, minor (builder `m8/builder.md` §18) | Settle Q-M8-12 (ii) as routine (§2), then make one small text fix | Outside the walkthrough | No, but fix before release |
+| **J-M8-6** (CI `116cde0` V-O session 152; the same case the builder reported in `m8/builder.md` §18). A Confirm assessed on a known thing in reply A; then, in a later reply B, a split of it and a merge of it (either order). The page shows the one confirmation in B, as Q-M8-12 (ii) A2 admits. But the split block's pointer says `The confirmation of {thing} is on its block in Reply {A}.` Its Go to the confirmation goes to B | Wording and navigation only: the text names a reply that shows no confirmation; the link reaches the only one. No decision changes; the act keeps its name and time; export and save are right | Product, minor (judge §Q; `m8/j-m8-6/`, repro checked by the orchestrator: defect in both orders, none without the merge) | The link-text fix in the one builder round (§4), with J-M8-6 as its regression. It must pass the recorded set `116cde0` (seed set v2) and a green release workflow | Outside the walkthrough: needs a previous SDD, a confirmation in one reply, and a split and a merge in a later one. Listed in the guide's known issues | No (loses nothing, misattributes nothing, writes nothing wrong). Must be fixed for the release workflow to pass |
+| CI `116cde0` V-O session 152: the harness clause | None: it required Go to the confirmation to land in a section other than the link's own, which Q-M8-12 (ii) A2 allows, and it did not check the text | Test | Fixed (`5f68f97`): the clause admits A2, and the new clause `goToNamed` checks that the reply a pointer names is the one its link reaches. All 13 v1 sets pass; drop-confirm control fails as it must | None | No |
+| The UAT guide assumed the single-file page. In Edge the page shows only project mode, and a project cannot take a previous SDD from outside | Aaron could not follow U1 and U3 in his own browser | Test (the pack) | Fixed (`2b7d4c4`): the guide is now for project mode, with two prepared projects whose current SDDs are byte-identical to the witnesses. The launch and U1–U4 were run in Edge 159 | Setup now about 3 minutes | No |
+| Observation A (found while checking the guide). A split of t11, then Reject thing on t11, then Save: refused with `E-ACC-THING-ACT` and Go to the split | The refusal is what R-S39 requires (the split names a thing nothing saves). The message names neither the thing nor the remedy (Clear decision on the `Split from` block) | Spec, routine wording | After UAT: add the remedy to the message (for example "Clear that act, or accept an item about its thing."). It changes an SDD message and the witnesses that quote it | Not reached: U4 does not save, and the guide says not to | No |
+| Observation B. In project mode, right after a refused save, the `Nothing was saved.` box and the status bar can cover part of the notice until the pane is scrolled | Recovery is a little slower; nothing is hidden for good and nothing is lost | Product, routine layout (no clause covers project mode's viewport) | In the builder round: bring the whole notice into view above the status bar, as W-PRO1-Δ16 requires on the single-file page | The guide says to scroll to the end | No |
 | J-M8-1 to J-M8-5 (this round's page defects) | Wrong blocks, a wrong merge key in a note, and a misdirected link. None lost a decision or changed a saved SDD | Product | All fixed, each with a regression | None | No (fixed) |
 
 ### Open questions
@@ -114,22 +120,21 @@ behaviour as a release blocker.
 | Step | Who | Estimate |
 |---|---|---|
 | 1. Classify `m8-p-a` session 25; publish the versioned acceptance seed set (version 1) | judge | **done**: a test defect; seed set v1 in `m8/judge.md` P5 (harness `58eb124`) |
-| 2a. Merge the judge's harness, then run both GitHub workflows on a commit whose page is still `7872cf8a` | orchestrator | **running** on `116cde0` |
+| 2a. Merge the judge's harness, then run both GitHub workflows on a commit whose page is still `7872cf8a` | orchestrator | **done** on `116cde0`: acceptance passed; release verify 608/0; browser properties failed in one session (152), classified as J-M8-6 (not a blocker) and a harness clause (fixed) |
 | 2b. (Not needed: session 25 was not a page defect) | | |
-| 3. The UAT pack: a 20–30 minute walkthrough guide and a one-page results form, fixed to that page | orchestrator | **done**: `m8/V3-UAT.md` (U1–U4) |
+| 3. The UAT pack: a 20–30 minute walkthrough guide and a one-page results form, fixed to that page | orchestrator | **done**: `m8/V3-UAT.md` (U1–U4), rewritten for Edge's project mode with two prepared projects (`2b7d4c4`); launch and U1–U4 run in Edge 159 |
 
-**When the UAT candidate is expected:**
-- **today, 2026-12-16**, on page `7872cf8a`, if step 2a applies;
-- **2026-12-17**, if step 2b applies.
+**The UAT candidate is ready (2026-12-16):** page `7872cf8a`, pack `dist\sdd-v3-uat-7872cf8a\` (25 files plus
+`SHA256SUMS.txt`), working projects in `C:\Users\aaron\SDD-v3-UAT\`. Its known issues are the guide's list.
 
 The candidate stays fixed during the sitting.
 
 **After UAT, toward the release recommendation:**
 - Aaron's decisions on §3.
 - The spec text for the routine dispositions.
-- The two small text changes (Q-M8-13, the link text).
-- A replacement candidate, naming exactly which UAT checks need repeating. For those two text changes, that is none of
-  the walkthrough's checks.
+- The two small text changes (Q-M8-13, the link text of J-M8-6), and observation B's layout fix.
+- A replacement candidate, naming exactly which UAT checks need repeating. For those text changes, that is none of
+  the walkthrough's checks. Observation B's fix touches U3 step 4 (where the notice shows) only.
 - The full gates and both workflows on the replacement.
 
 Estimate: 1–1.5 days after Aaron's decisions.
@@ -141,7 +146,8 @@ Estimate: 1–1.5 days after Aaron's decisions.
 
   Further random testing may find more of that kind.
 - The judge's usage limit stopped it once (2026-12-16, overnight).
-- §3's recommendations mean one builder round (Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-13, and the link text). That round
+- The release workflow cannot pass until J-M8-6 is fixed: the corrected harness now checks the pointer's text.
+- §3's recommendations mean one builder round (Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-13, J-M8-6's link text, observation B). That round
   repeats the affected checks, then the full gates and both workflows. Estimate: 1–1.5 days after the decisions.
 
 ## 5. Gates for the release recommendation
@@ -149,7 +155,7 @@ Estimate: 1–1.5 days after Aaron's decisions.
 - **Technical:**
   - runner, H-O1, H-O3, H-S1 (host and container);
   - V-S1 browser;
-  - V-O on the versioned seed set plus a fresh seed;
+  - V-O on the versioned seed set (now version 2: the 13 v1 sets plus `116cde0`) plus a fresh seed;
   - both GitHub workflows green on the release commit.
 - **Blocking defects resolved:** none lose decisions, misattribute acts, or write incorrect accepted output.
 - **UAT:** findings addressed or explicitly accepted.
