@@ -1954,7 +1954,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(rv.groups.length === 2 && gA.reportSha === RA && tA && tA.mergeNotes.length === 1 && tA.confirmation && decisionText(itemIn(s, ORG)) === `Accepted by ${NAME}`, 'A\'s section'),
         expect(eq(shapeB, [
           { name: 't1', known: false, report: true, items: [], merged: null, notes: 0, conf: false, passive: false, ice: false },
-          { name: CCT, known: true, report: true, items: [[CC, B.reportId, false]], merged: { thing: CCT, id: 't1', h: hA, tokens: [at1, kt] }, notes: 0, conf: false, passive: true, ice: false },
+          { name: CCT, known: true, report: true, items: [[CC, B.reportId, false]], merged: { thing: CCT, id: 't1', h: hA, report: H(s, A.reportId), tokens: [at1, kt] }, notes: 0, conf: false, passive: true, ice: false },
         ]), JSON.stringify(shapeB)),
         expect(ccAfter && ccAfter.reportId === B.reportId && s.review().groups[1].blocks[1].items[0].key === CC, 'Cost Center did not stay in B\'s known block'),
         expect(eq(acts, [['reconsider', ORG, null, null, '', T(0)], ['confirm', null, null, { key: CCT }, NAME, T(1)], ['merge', null, null, [{ report: RA, id: 't1' }, { key: CCT }], NAME, T(2)],
@@ -1984,7 +1984,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         // Restated 2026-12-14 (Q-M7-3, option B): no Accept is made, so the note names no key.
         expect(eq(inN, [[CCT, true, [PENDING('t1', CCT)], [CC]], [ORG, true, [], [ORG]]]), JSON.stringify(inN)),
         expect(rv.groups.length === 2 && gN.keptForActs && nb && nb.mergeNotes.length === 1 && !nb.passive, 'N\'s section is not kept with the authoritative block'),
-        expect(eq(kShape, { items: [CC], from: [{ id: 't1', thing: CCT, h: hN, tokens: [nt1, kt] }], notes: 0, conf: false, passive: true }), JSON.stringify(kShape)),
+        expect(eq(kShape, { items: [CC], from: [{ id: 't1', thing: CCT, h: hN, report: H(s, N.reportId), tokens: [nt1, kt] }], notes: 0, conf: false, passive: true }), JSON.stringify(kShape)),
         expect(rv2.groups.length === 1 && kb2 && kb2.mergedFrom.length === 0 && !kb2.passive, 'after Clear decision'),
         expect(eq(acts, ['reconsider', 'merge', 'clearMerge']), JSON.stringify(acts)));
     });
@@ -2223,7 +2223,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       return all(expect(text(prompt.bytes) === text(W('minimal/prompt-org-cc-known.txt')) && B.report.status === 'validated' && C.report.status === 'validated', 'the prompt or a reply'),
         expect(eq(b0, [[ORG, true, [ORG]], [CCT, true, [CC]]]), JSON.stringify(b0)),
         expect(r.ok && eq(b1, [[ORG, [ORG, CC], [PEND]]]), JSON.stringify(b1)),
-        expect(eq(two, [[hB, true, [[ORG, [], [PEND], [], false]]], [hC, false, [[ORG, [ORG, CC], [], [{ id: CCT, thing: ORG, h: hB, tokens: [CC_T, ORG_T] }], true]]]]), JSON.stringify(two)),
+        expect(eq(two, [[hB, true, [[ORG, [], [PEND], [], false]]], [hC, false, [[ORG, [ORG, CC], [], [{ id: CCT, thing: ORG, h: hB, report: H(s, B.reportId), tokens: [CC_T, ORG_T] }], true]]]]), JSON.stringify(two)),
         expect(ccOn === C.reportId && eq(notesAcc, [[hB, ORG, `${CCT} and ${ORG} will be saved as ${ORG}.`]]), JSON.stringify([ccOn, notesAcc])),
         expect(eq(notesClr, [[hB, ORG, PEND]]), JSON.stringify(notesClr)),
         expect(eq(acts, [['reconsider', ORG, null, NAME, T(0)], ['merge', [{ key: CCT }, { key: ORG }], null, NAME, T(1)], ['decide', CC, H(s, C.reportId), NAME, T(2)], ['clearDecision', CC, null, NAME, T(3)]]), JSON.stringify(acts)),
@@ -2694,6 +2694,67 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(b0, { kept: false, blocks: [{ token: x.bt1, name: 't1', known: false, own: true, items: [ORG], into: null, from: [[CCT, 't1', x.hA]], notes: [PENDING('t1', ORG)], passive: false }] }), `B: ${JSON.stringify(b0)}`),
         expect(eq(after, [['t1', PENDING('t1', ORG)]]), `after Clear decision on A's note: ${JSON.stringify(after)}`),
         expect(eq(c.a, { kept: false, blocks: [ownT1(c), { token: c.kK, name: ORG, known: true, own: true, items: [CC], into: null, from: [], notes: [`${CCT} and ${ORG} will be saved as ${ORG}.`], passive: false }] }), `the control, A: ${JSON.stringify(c.a)}`));
+    });
+
+    // ---------- The judge's bug report J-M8-5 (2026-12-16): a Go to pointer names one section and focuses another ----------
+    // CV-O2, *Where an act on a thing is made* (iii): `{h}` is the report of the section where the act was made, and the
+    // link brings the authoritative note, block or confirmation there into view. Each pointer carries that section's
+    // report (`report`), and that section holds its target. Where a confirmation of a known survivor of merges made in
+    // two sections is shown is Q-M8-7, open: not decided here, and both copies stay.
+    /** Every Go to pointer of the review: its kind, the section it is in, the section it names and whether that holds its target. */
+    const pointersOf = (s) => {
+      const groups = s.review().groups;
+      const holds = (report, kind, target) => {
+        const g = groups.find((x) => x.reportSha === report);
+        if (!g) return false;
+        if (kind === 'confirmation') return g.blocks.some((b) => b.confirmation && b.confirmation.token === target);
+        if (kind === 'merge') return g.blocks.some((b) => b.mergeNotes.some((n) => eq(n.tokens, target)));
+        return g.blocks.some((b) => b.token === target && b.split && !b.splitElsewhere);
+      };
+      const out = [];
+      for (const g of groups) {
+        for (const b of g.blocks) {
+          const add = (kind, p, target) => out.push({ kind, in: g.reportSha.slice(0, 8), h: p.h, report: p.report ?? null, ok: typeof p.report === 'string' && p.report.slice(0, 8) === p.h && holds(p.report, kind, target) });
+          if (b.confirmedElsewhere) add('confirmation', b.confirmedElsewhere, b.confirmedElsewhere.token);
+          if (b.splitElsewhere) add('split', b.splitElsewhere, b.splitElsewhere.token);
+          if (b.mergedInto) add('merge', b.mergedInto, b.mergedInto.tokens);
+          for (const m of b.mergedFrom) add('merge', m, m.tokens);
+        }
+      }
+      return out;
+    };
+    const J85 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-5');
+    const DC85 = 'ot:Data "Center" 0', SV85 = 'ot:Server 1', N285 = 'th:at:Server 1/Notes 2';
+    const KEYS85 = [DC85, 'at:Data "Center" 0/Purchase Date', 'at:Data "Center" 0/a~1b~0c', 'at:Data "Center" 0/Active', 'at:Data "Center" 0/Capacity GB', 'at:Data "Center" 0/Label 🏷',
+      'at:Data "Center" 0/a~1b~0c 2', 'at:Data "Center" 0/Version', 'at:Data "Center" 0/Status', 'at:Data "Center" 0/Cost~0Center', SV85, 'at:Server 1/Email', 'at:Server 1/Capacity GB 2',
+      'at:Data "Center" 0/Owner', 'at:Server 1/Capacity GB 3', 'at:Server 1/Notes 2', 'at:Data "Center" 0/Notes'];
+    /** The report's steps 1 to 8; `confirm` false: the control, every step but Confirm assessed (one copy of nothing to point at twice). */
+    const j85 = (confirm) => {
+      const s = fresh();
+      s.openPrevious(new Uint8Array(fs.readFileSync(path.join(J85, 'previous.jsonld'))));
+      s.openSchema(new Uint8Array(fs.readFileSync(path.join(J85, 'schema.json'))));
+      s.setName(NAME);
+      KEYS85.forEach((k) => s.reconsider(k, T(0)));
+      const { prompts } = s.buildPromptSet('', '3');
+      s.activate(prompts[0].id);
+      const X = s.checkPaste(fs.readFileSync(path.join(J85, 'reply-x.txt'), 'utf8'));
+      s.activate(prompts[1].id);
+      const Y = s.checkPaste(fs.readFileSync(path.join(J85, 'reply-y.txt'), 'utf8'));
+      const k = M.knownToken;
+      const acts = confirm ? [s.confirmThing(k(SV85), T(1), Y.reportId)] : [];
+      acts.push(s.mergeThings(k(N285), k(DC85), T(2), X.reportId));
+      acts.push(s.mergeThings(k(SV85), k(DC85), T(3), Y.reportId));
+      acts.push(s.splitThing(k(DC85), ['at:Data "Center" 0/a~1b~0c 2'], T(4), X.reportId));
+      return { ok: prompts.length === 2 && X.report.status === 'validated' && Y.report.status === 'validated' && acts.every((a) => a.ok === true),
+        hX: H(s, X.reportId).slice(0, 8), hY: H(s, Y.reportId).slice(0, 8), pointers: pointersOf(s) };
+    };
+    test('J-M8-5 (CV-O2, Where an act on a thing is made (iii)): Confirm assessed on ot:Server 1 in Y, a merge into ot:Data "Center" 0 in X, ot:Server 1 merged with it in Y, a split of it in X: every Go to pointer carries the report of the section its text names, and that section holds its target (the split block\'s confirmation pointer names Y); the control without Confirm assessed likewise (its merge pointers only)', () => {
+      const x = j85(true), c = j85(false);
+      const conf = x.pointers.find((p) => p.kind === 'confirmation');
+      return all(expect(x.ok && c.ok, 'a step failed'),
+        expect(conf && conf.in === x.hX && conf.h === x.hY, `the split block's confirmation pointer: ${JSON.stringify(conf)}`),
+        expect(x.pointers.length >= 3 && x.pointers.every((p) => p.ok), `the pointers: ${JSON.stringify(x.pointers)}`),
+        expect(c.pointers.length === 2 && c.pointers.every((p) => p.ok && p.kind === 'merge'), `the control's pointers: ${JSON.stringify(c.pointers)}`));
     });
 
   }

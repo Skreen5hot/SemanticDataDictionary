@@ -1206,9 +1206,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
             a: model.info(m.a).name, b: model.info(m.b).name, determined: m.determined, survivor: m.determined ? model.savedKey(model.find(m.survivor)) : null,
             tokens: [m.a, m.b], rows: mergeRows.get(`${m.a} ${m.b}`) || [],
           })),
-          splitElsewhere: elsewhere !== null ? { thing: model.info(sp.rep).name, h: h8(elsewhere), token: sp.token } : null,
-          mergedFrom: notes.filter((m) => !here(m)).map((m) => ({ id: model.info(m.away).name, thing: i ? i.name : tok, h: h8(auth.get(m)), tokens: [m.a, m.b] })),
-          mergedInto: awayBy && !here(awayBy) ? { thing: i.name, id: model.info(model.find(tok)).name, h: h8(auth.get(awayBy)), tokens: [awayBy.a, awayBy.b] } : null,
+          // J-M8-5 (2026-12-16): each pointer carries the report of the section its text names (`report`), so that its Go to
+          // focuses the authoritative note, block or confirmation there, not a copy another section shows.
+          splitElsewhere: elsewhere !== null ? { thing: model.info(sp.rep).name, h: h8(elsewhere), report: s.reports[elsewhere].sha256, token: sp.token } : null,
+          mergedFrom: notes.filter((m) => !here(m)).map((m) => ({ id: model.info(m.away).name, thing: i ? i.name : tok, h: h8(auth.get(m)), report: s.reports[auth.get(m)].sha256, tokens: [m.a, m.b] })),
+          mergedInto: awayBy && !here(awayBy) ? { thing: i.name, id: model.info(model.find(tok)).name, h: h8(auth.get(awayBy)), report: s.reports[auth.get(awayBy)].sha256, tokens: [awayBy.a, awayBy.b] } : null,
         };
         // A block that only shows another section's merge or split offers no act and holds no confirmation or row of its own.
         b.passive = Boolean(b.mergedInto) || (b.mergedFrom.length > 0 && b.mergeNotes.length === 0) || Boolean(b.splitElsewhere);
@@ -1222,7 +1224,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         // of a merge, which holds any confirmation of either thing.
         b.confirmedElsewhere = null;
         if (b.confirmation && valid(b.confirmation.section) && b.confirmation.section !== R && b.mergeNotes.length === 0) {
-          b.confirmedElsewhere = { thing: model.info(b.confirmation.token).name, h: h8(b.confirmation.section), token: b.confirmation.token };
+          b.confirmedElsewhere = { thing: model.info(b.confirmation.token).name, h: h8(b.confirmation.section), report: s.reports[b.confirmation.section].sha256, token: b.confirmation.token };
           b.confirmation = null;
           b.ice = false;
         }
