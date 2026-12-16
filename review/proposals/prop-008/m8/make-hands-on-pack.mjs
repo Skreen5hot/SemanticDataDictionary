@@ -1,7 +1,7 @@
 // Assemble the v3 hands-on test pack: the candidate page, the guide, every public fixture the guide names, and
 // SHA256SUMS.txt. Written by the SDD orchestrator (Claude, an agent) at the direction of Aaron Damiano, registrar.
 //
-//   node review/proposals/prop-008/m8/make-hands-on-pack.mjs <outDir> [guide]   (default guide: V3-HANDS-ON.md)
+//   node review/proposals/prop-008/m8/make-hands-on-pack.mjs <outDir> [guide] [projectsDir]   (default guide: V3-HANDS-ON.md)
 //
 // Run from the repository root on the commit the candidate is built from, after `node tools/build-site.mjs`.
 // The guide is review/proposals/prop-008/m8/V3-HANDS-ON.md. Every backticked path in it that names a file under
@@ -38,6 +38,12 @@ if (missing.length) { console.error(`named in the guide but not found under fixt
 
 const put = (src, rel) => { const d = join(out, rel); mkdirSync(dirname(d), { recursive: true }); copyFileSync(src, d); return rel; };
 const listed = [put(page, pageName), put(GUIDE, basename(GUIDE)), ...files.map((f) => put(f, f))];
+// Optional: prepared test projects (m8/uat-projects/make-uat-projects.mjs output), copied as projects/<name>/….
+const PROJECTS = process.argv[4];
+if (PROJECTS) {
+  const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
+  for (const f of walk(PROJECTS).sort()) listed.push(put(f, join('projects', relative(PROJECTS, f))));
+}
 const sums = listed.map((rel) => `${sha(join(out, rel))}  ${rel.replace(/\\/g, '/')}`).join('\n') + '\n';
 writeFileSync(join(out, 'SHA256SUMS.txt'), sums);
 console.log(`pack ${out}: ${listed.length} files; page ${pageName} ${pageSha}`);
