@@ -103,6 +103,9 @@ const RECORDED = {
   // known thing in one section; splitOfTwoUndone); 101, the page defect J-M8-5 (a split block's Go to the confirmation
   // names one reply and focuses a confirmation in another), which fails until the page is fixed
   '4ab8a6e': { seed: 'rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891', sessions: [61, 101] },
+  // Task O: the judge's fresh seed m8-o-a, n = 300 (m8/judge.md O4): session 152, a harness defect in the Reject thing
+  // grouping when the next Reject falls in the same second (shown at the run's timing by m8/judge-o/v-o/replay/o152-same-second.mjs)
+  'm8-o-a': { seed: 'm8-o-a', sessions: [152] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -1497,7 +1500,11 @@ async function runSession(i, browser, opts = {}) {
           // Task M (CI 135afc1, V-O session 58): an act for an item this act left as it was is the group's only when it carries the
           // act's name (CV-O2: each act carries the name in Your name at the act); an act by another name, in the same second,
           // is a later action's. Until Task M a later Reject thing's acts, by another name, were taken by a Reject thing that changed nothing
-          const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z) && (chSet.has(z) || (a.by === p.by && (lastRejKey === null || lastRejKey < z))));
+          // Task O (V-O m8-o-a session 152): a reject for an item this act changed is the group's only when the act left it
+          // rejected; an item it changed otherwise (here a carried accept cleared by (c), or a reconsider) has its own act in
+          // the group, and a Reject of that item in the same second is the next action's. Until Task O such a Reject was
+          // taken by the group, and the next action's act was then missing
+          const isRecon = (a) => /^reconsider$/i.test(kindOf(a)) || (/^clearDecision$/i.test(kindOf(a)) && (p.extra.scopeC || []).includes(a.key)), isRej = (a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes('reject') && strsOf(a).some((z) => reach.has(z) && !taken.has(z) && (chSet.has(z) ? p.after.items[z]?.dec === `Rejected by ${p.by}` : (a.by === p.by && (lastRejKey === null || lastRejKey < z))));
           while (i < acts.length && (isRecon(acts[i]) || isRej(acts[i])) && strsOf(acts[i]).some((z) => reach.has(z)) && inWindow(acts[i], p.t0, p.t1)) { if (!isRecon(acts[i])) strsOf(acts[i]).filter((z) => reach.has(z)).forEach((z) => { taken.add(z); lastRejKey = z; }); got.push(acts[i++]); }
           const decided = new Set(got.filter((a) => /^decide$/.test(kindOf(a)) && strsOf(a).includes('reject')).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
           const recon = new Set(got.filter((a) => /^reconsider$/i.test(kindOf(a))).flatMap((a) => strsOf(a).filter((z) => reach.has(z))));
