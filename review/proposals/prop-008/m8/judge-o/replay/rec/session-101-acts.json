@@ -1,0 +1,1550 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Data \"Center\" 0",
+   "keys": [
+    "ot:Data \"Center\" 0",
+    "at:Data \"Center\" 0/Cost~0Center 2",
+    "at:Data \"Center\" 0/Code",
+    "at:Data \"Center\" 0/Größe",
+    "ct:ot:Data \"Center\" 0",
+    "at:Server 1/Name"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Purchase Date",
+   "keys": [
+    "at:Data \"Center\" 0/Purchase Date"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/a~1b~0c",
+   "keys": [
+    "at:Data \"Center\" 0/a~1b~0c"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Active",
+   "keys": [
+    "at:Data \"Center\" 0/Active"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "keys": [
+    "at:Data \"Center\" 0/Capacity GB"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Label 🏷",
+   "keys": [
+    "at:Data \"Center\" 0/Label 🏷"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/a~1b~0c 2",
+   "keys": [
+    "at:Data \"Center\" 0/a~1b~0c 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Version",
+   "keys": [
+    "at:Data \"Center\" 0/Version"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Status",
+   "keys": [
+    "at:Data \"Center\" 0/Status"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Cost~0Center",
+   "keys": [
+    "at:Data \"Center\" 0/Cost~0Center"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Server 1",
+   "keys": [
+    "ot:Server 1",
+    "at:Server 1/Ports~1Protocols",
+    "at:Server 1/Größe 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Email",
+   "keys": [
+    "at:Server 1/Email"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Capacity GB 2",
+   "keys": [
+    "at:Server 1/Capacity GB 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Owner",
+   "keys": [
+    "at:Data \"Center\" 0/Owner"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Capacity GB 3",
+   "keys": [
+    "at:Server 1/Capacity GB 3"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 1/Notes 2",
+   "keys": [
+    "at:Server 1/Notes 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Data \"Center\" 0/Notes",
+   "keys": [
+    "at:Data \"Center\" 0/Notes"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:07Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Data \"Center\" 0",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:09Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Active",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:09Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Owner",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/a~1b~0c 2",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Version",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Label 🏷",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "ct:ot:Data \"Center\" 0",
+   "decision": "accept",
+   "report": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Notes 2",
+   "decision": "accept",
+   "report": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Server 1",
+   "decision": "accept",
+   "report": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Capacity GB 2",
+   "decision": "accept",
+   "report": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Ports~1Protocols",
+   "decision": "accept",
+   "report": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:12Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "key": "ot:Server 1"
+   },
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:12Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Server 1/Notes 2"
+    },
+    {
+     "key": "ot:Data \"Center\" 0"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:13Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Server 1"
+    },
+    {
+     "key": "ot:Data \"Center\" 0"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 1/Capacity GB 3",
+   "decision": "reject",
+   "report": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:17Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Server 1/Capacity GB 3",
+   "decision": "reject",
+   "clears": 31,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:18Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Capacity GB",
+   "decision": "reject",
+   "report": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Cost~0Center",
+   "decision": "reject",
+   "report": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Notes",
+   "decision": "reject",
+   "report": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/Status",
+   "decision": "reject",
+   "report": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Data \"Center\" 0/a~1b~0c",
+   "decision": "reject",
+   "report": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:19Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:Data \"Center\" 0"
+   },
+   "attributes": [
+    "at:Data \"Center\" 0/a~1b~0c 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:21Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Data \"Center\" 0/Capacity GB",
+    "at:Data \"Center\" 0/a~1b~0c"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T03:50:23Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:05.393Z",
+   "t1": "2026-12-16T03:50:05.521Z",
+   "extra": {
+    "key": "ot:Data \"Center\" 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Data \"Center\" 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:05.617Z",
+   "t1": "2026-12-16T03:50:05.690Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:05.749Z",
+   "t1": "2026-12-16T03:50:05.809Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:05.869Z",
+   "t1": "2026-12-16T03:50:05.924Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:05.976Z",
+   "t1": "2026-12-16T03:50:06.022Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Capacity GB"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Capacity GB",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.072Z",
+   "t1": "2026-12-16T03:50:06.121Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.171Z",
+   "t1": "2026-12-16T03:50:06.238Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/a~1b~0c 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/a~1b~0c 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.289Z",
+   "t1": "2026-12-16T03:50:06.356Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.403Z",
+   "t1": "2026-12-16T03:50:06.456Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.507Z",
+   "t1": "2026-12-16T03:50:06.556Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.604Z",
+   "t1": "2026-12-16T03:50:06.656Z",
+   "extra": {
+    "key": "ot:Server 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.703Z",
+   "t1": "2026-12-16T03:50:06.756Z",
+   "extra": {
+    "key": "at:Server 1/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.803Z",
+   "t1": "2026-12-16T03:50:06.856Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:06.906Z",
+   "t1": "2026-12-16T03:50:06.955Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:07.012Z",
+   "t1": "2026-12-16T03:50:07.073Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:07.123Z",
+   "t1": "2026-12-16T03:50:07.175Z",
+   "extra": {
+    "key": "at:Server 1/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Notes 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:07.231Z",
+   "t1": "2026-12-16T03:50:07.288Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:09.699Z",
+   "t1": "2026-12-16T03:50:09.805Z",
+   "extra": {
+    "key": "ot:Data \"Center\" 0",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Data \"Center\" 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:09.952Z",
+   "t1": "2026-12-16T03:50:10.061Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Active",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Active",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:10.198Z",
+   "t1": "2026-12-16T03:50:10.308Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Owner",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Owner",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:10.418Z",
+   "t1": "2026-12-16T03:50:10.525Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/a~1b~0c 2",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/a~1b~0c 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:10.646Z",
+   "t1": "2026-12-16T03:50:10.758Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Version",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Version",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:10.890Z",
+   "t1": "2026-12-16T03:50:10.990Z",
+   "extra": {
+    "key": "at:Data \"Center\" 0/Label 🏷",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Data \"Center\" 0/Label 🏷",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:11.110Z",
+   "t1": "2026-12-16T03:50:11.224Z",
+   "extra": {
+    "key": "ct:ot:Data \"Center\" 0",
+    "rp": "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ct:ot:Data \"Center\" 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:11.405Z",
+   "t1": "2026-12-16T03:50:11.577Z",
+   "extra": {
+    "key": "at:Server 1/Notes 2",
+    "rp": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Notes 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:11.752Z",
+   "t1": "2026-12-16T03:50:11.856Z",
+   "extra": {
+    "key": "ot:Server 1",
+    "rp": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Server 1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:11.991Z",
+   "t1": "2026-12-16T03:50:12.089Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB 2",
+    "rp": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:12.251Z",
+   "t1": "2026-12-16T03:50:12.397Z",
+   "extra": {
+    "key": "at:Server 1/Ports~1Protocols",
+    "rp": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Ports~1Protocols",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 0",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:12.512Z",
+   "t1": "2026-12-16T03:50:12.605Z",
+   "extra": {
+    "conf": [
+     "known:ot:Server 1"
+    ],
+    "ref": "known:ot:Server 1"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Server 1",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 1",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:12.913Z",
+   "t1": "2026-12-16T03:50:13.173Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9|t1",
+     "known:th:at:Server 1/Notes 2",
+     "known:th:at:Server 1/Capacity GB 3",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t1",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t2",
+     "known:ot:Server 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Server 1/Notes 2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "ot:Data \"Center\" 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 2",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:13.563Z",
+   "t1": "2026-12-16T03:50:14.074Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9|t1",
+     "known:ot:Data \"Center\" 0",
+     "known:th:at:Server 1/Capacity GB 3",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t1",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t2",
+     "known:ot:Server 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Server 1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 2,
+     "label": "ot:Data \"Center\" 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": "known 5",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:17.850Z",
+   "t1": "2026-12-16T03:50:17.972Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB 3",
+    "rp": "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB 3",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 6",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:18.452Z",
+   "t1": "2026-12-16T03:50:18.573Z",
+   "extra": {
+    "key": "at:Server 1/Capacity GB 3"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Eve <b>x</b>",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Server 1/Capacity GB 3",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 7",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:19.045Z",
+   "t1": "2026-12-16T03:50:19.173Z",
+   "extra": {
+    "ref": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be|t1",
+    "items": [
+     "at:Data \"Center\" 0/Notes",
+     "at:Data \"Center\" 0/a~1b~0c",
+     "at:Data \"Center\" 0/Capacity GB",
+     "at:Data \"Center\" 0/Status",
+     "at:Data \"Center\" 0/Cost~0Center"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 9",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:21.545Z",
+   "t1": "2026-12-16T03:50:21.821Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9|t1",
+     "known:ot:Data \"Center\" 0",
+     "known:th:at:Server 1/Capacity GB 3",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t1",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t2",
+     "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be|t1",
+     "known:th:at:Server 1/Notes 2",
+     "4ea269ca109385559e552d317723bb2454a21b06e74e1b0e1ed8bad771be5a5e|t1",
+     "4ea269ca109385559e552d317723bb2454a21b06e74e1b0e1ed8bad771be5a5e|t2",
+     "known:ot:Server 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Data \"Center\" 0",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:Data \"Center\" 0/a~1b~0c 2"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 10",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T03:50:23.276Z",
+   "t1": "2026-12-16T03:50:23.655Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9|t1",
+     "known:ot:Data \"Center\" 0",
+     "split:c3c99168bd2e0c0bcde5def2c0a6d296637c0af19b7d778e9e47d8110111cdd9|ot:Data \"Center\" 0|",
+     "known:th:at:Server 1/Capacity GB 3",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t1",
+     "b8737c5d93897b8b9a86c1164a07456f7674ca5808d85d02cb2f70bf7d54557d|t2",
+     "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be|t1",
+     "known:th:at:Server 1/Notes 2",
+     "4ea269ca109385559e552d317723bb2454a21b06e74e1b0e1ed8bad771be5a5e|t1",
+     "4ea269ca109385559e552d317723bb2454a21b06e74e1b0e1ed8bad771be5a5e|t2",
+     "known:ot:Server 1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "063bc09508c885230320059a487e49d45e3f492d5b6848c9588762115f3210be|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1,
+      2
+     ],
+     "labels": [
+      "at:Data \"Center\" 0/a~1b~0c",
+      "at:Data \"Center\" 0/Capacity GB"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  }
+ ]
+}

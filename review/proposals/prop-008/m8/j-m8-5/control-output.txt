@@ -1,0 +1,93 @@
+page sha256 3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac
+paste X: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+paste Y: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+{
+ "what": "control: no merge in X, after the split",
+ "sections": [
+  {
+   "report": "c3c99168",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-known": false,
+     "data-split-from": null,
+     "data-split-elsewhere": false,
+     "items": [
+      "ot:Data \"Center\" 0",
+      "at:Data \"Center\" 0/Notes",
+      "at:Data \"Center\" 0/a~1b~0c",
+      "at:Data \"Center\" 0/Active",
+      "at:Data \"Center\" 0/Capacity GB",
+      "at:Data \"Center\" 0/Status",
+      "at:Data \"Center\" 0/Cost~0Center"
+     ],
+     "notes": []
+    },
+    {
+     "data-thing": "th:at:Server 1/Notes 2",
+     "data-known": true,
+     "data-split-from": null,
+     "data-split-elsewhere": false,
+     "items": [
+      "at:Data \"Center\" 0/Owner",
+      "at:Data \"Center\" 0/a~1b~0c 2"
+     ],
+     "notes": []
+    },
+    {
+     "data-thing": "th:at:Server 1/Capacity GB 3",
+     "data-known": true,
+     "data-split-from": null,
+     "data-split-elsewhere": false,
+     "items": [
+      "at:Data \"Center\" 0/Version"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "report": "b8737c5d",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-known": false,
+     "data-split-from": null,
+     "data-split-elsewhere": false,
+     "items": [
+      "at:Server 1/Notes 2"
+     ],
+     "notes": []
+    },
+    {
+     "data-thing": "t2",
+     "data-known": false,
+     "data-split-from": null,
+     "data-split-elsewhere": false,
+     "items": [],
+     "notes": []
+    },
+    {
+     "data-thing": "ot:Data \"Center\" 0",
+     "data-known": true,
+     "data-split-from": null,
+     "data-split-elsewhere": false,
+     "items": [
+      "ot:Server 1",
+      "at:Server 1/Email",
+      "at:Server 1/Capacity GB 3"
+     ],
+     "notes": [
+      "confirmation: Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual. Clear decision",
+      "merge-note: ot:Server 1 and ot:Data \"Center\" 0 are to be merged; the key they will be saved as is not yet determined. Clear decision"
+     ]
+    }
+   ]
+  }
+ ]
+}
+VERDICT reply X is c3c99168, reply Y (where Confirm assessed was pressed) is b8737c5d
+VERDICT sections showing the confirmation (Q-M8-7 governs whether more than one may): [["b8737c5d",["ot:Data \"Center\" 0"]]]
+VERDICT X's block with the link says: null; Go to the confirmation present: false
+VERDICT Go to the confirmation focuses: null (want a confirmation in Reply b8737c5d, the one the link names and where the act was made)
+VERDICT defect: false

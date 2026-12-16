@@ -1,0 +1,2 @@
+571a21b Task O: V-O harness defect found on m8-o-a session 152: a Reject of an item that Reject thing cleared by (c), in the same second, was taken into Reject thing's group; recorded set m8-o-a
+clean

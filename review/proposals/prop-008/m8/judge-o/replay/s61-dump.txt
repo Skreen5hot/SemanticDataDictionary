@@ -1,0 +1,334 @@
+event 4: paste (2996 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 32: Split dialog lists ["at:Person 0/Notes","at:Person 0/Notes 2","at:Person 0/Owner","at:object-type-attribute~1person-0~1a-b-c-1","at:Person 0/Owner 2","at:object-type-attribute~1person-0~1purchase-date-2"]; checking ["at:object-type-attribute~1person-0~1purchase-date-2","at:Person 0/Owner","at:object-type-attribute~1person-0~1a-b-c-1","at:Person 0/Notes 2"]
+event 33: Split enabled: true
+event 33: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"df625a84","items":["at:Person 0/Notes 2","at:Person 0/Owner","at:object-type-attribute~1person-0~1a-b-c-1","at:object-type-attribute~1person-0~1purchase-date-2"]}]}
+event 43: Split dialog lists ["at:Person 0/Notes","at:Person 0/Owner 2"]; checking ["at:Person 0/Owner 2"]
+event 44: Split enabled: true
+event 44: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"df625a84","items":["at:Person 0/Notes 2","at:Person 0/Owner","at:object-type-attribute~1person-0~1a-b-c-1","at:object-type-attribute~1person-0~1purchase-date-2"]},{"thing":null,"known":false,"splitFrom":"t1","section":"df625a84","items":["at:Person 0/Owner 2"]}]}
+event 82: paste (3212 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 89: paste (2720 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 91: paste (3212 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 93: paste (3212 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 99: Split dialog lists ["at:Person 0/Notes","at:object-type-attribute~1person-0~1a-b-c-1","at:Person 0/Owner 2","at:object-type-attribute~1person-0~1purchase-date-2"]; checking ["at:object-type-attribute~1person-0~1purchase-date-2","at:Person 0/Notes"]
+event 100: Split enabled: true
+event 100: after Split: {"message":"","blocks":[{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"99ad7803","items":["ot:Person 0","at:Person 0/Notes 2","at:Person 0/Owner"]},{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"35cb3272","items":["at:object-type-attribute~1person-0~1a-b-c-1","at:Person 0/Owner 2"]},{"thing":null,"known":false,"splitFrom":"ot:Person 0","section":"35cb3272","items":["at:Person 0/Notes","at:object-type-attribute~1person-0~1purchase-date-2"]}]}
+event 103: Split dialog lists ["at:object-type-attribute~1person-0~1a-b-c-1","at:Person 0/Owner 2"]; checking ["at:Person 0/Owner 2"]
+event 104: Split enabled: true
+event 104: after Split: {"message":"","blocks":[{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"99ad7803","items":["ot:Person 0","at:Person 0/Notes 2","at:Person 0/Owner"]},{"thing":"ot:Person 0","known":true,"splitFrom":null,"section":"35cb3272","items":["at:object-type-attribute~1person-0~1a-b-c-1"]},{"thing":null,"known":false,"splitFrom":"ot:Person 0","section":"35cb3272","items":["at:Person 0/Notes","at:object-type-attribute~1person-0~1purchase-date-2"]},{"thing":null,"known":false,"splitFrom":"ot:Person 0","section":"35cb3272","items":["at:Person 0/Owner 2"]}]}
+event 110: paste (2748 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+before event 112 (block Clear decision split:35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d|ot:Person 0|): {
+ "message": "",
+ "sections": [
+  "99ad7803",
+  "35cb3272",
+  "0353a067"
+ ],
+ "items": [
+  {
+   "key": "ot:Person 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Notes 2",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Owner",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1cost-center-0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Ports~1Protocols",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Status",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "35cb3272",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1a-b-c-1",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Notes",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "split:ot:Person 0",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1purchase-date-2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "split:ot:Person 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/Owner 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "split:ot:Person 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Code",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1active-3",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "ot:Person 0",
+   "report": "99ad7803",
+   "attrs": "data-testid=thing data-thing=ot:Person 0 data-report=99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725 data-known= data-token=k:ot:Person 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "99ad7803",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00000059 (Telephone Line) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Person 0",
+   "report": "35cb3272",
+   "attrs": "data-testid=thing data-thing=ot:Person 0 data-report=35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d data-known= data-token=k:ot:Person 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "35cb3272",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00000059 (Telephone Line) Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "35cb3272",
+   "attrs": "data-testid=thing data-report=35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d data-split-from=ot:Person 0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Person 0",
+   "section": "35cb3272",
+   "own": "Split from ot:Person 0 cco:ont00000059 (Telephone Line) Clear decision Reject thing"
+  },
+  {
+   "thing": null,
+   "report": "35cb3272",
+   "attrs": "data-testid=thing data-report=35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d data-split-from=ot:Person 0 data-token=s1 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Person 0",
+   "section": "35cb3272",
+   "own": "Split from ot:Person 0 cco:ont00000059 (Telephone Line) Clear decision Reject thing"
+  },
+  {
+   "thing": "ot:Person 0",
+   "report": "0353a067",
+   "attrs": "data-testid=thing data-thing=ot:Person 0 data-report=0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2 data-known= data-token=k:ot:Person 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "0353a067",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00000059 (Telephone Line) Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "0353a067",
+   "attrs": "data-testid=thing data-report=0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2 data-split-from=ot:Person 0 data-token=s0 data-split-elsewhere= tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Person 0",
+   "section": "0353a067",
+   "own": "Split from ot:Person 0 cco:ont00000059 (Telephone Line) The split of ot:Person 0 is on its block in Reply 35cb3272. Go to the split"
+  },
+  {
+   "thing": null,
+   "report": "0353a067",
+   "attrs": "data-testid=thing data-report=0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2 data-split-from=ot:Person 0 data-token=s1 data-split-elsewhere= tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Person 0",
+   "section": "0353a067",
+   "own": "Split from ot:Person 0 cco:ont00000059 (Telephone Line) The split of ot:Person 0 is on its block in Reply 35cb3272. Go to the split"
+  }
+ ]
+}
+after event 112: {
+ "message": "",
+ "sections": [
+  "99ad7803",
+  "35cb3272",
+  "0353a067"
+ ],
+ "items": [
+  {
+   "key": "ot:Person 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Notes 2",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Owner",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1cost-center-0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Ports~1Protocols",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "99ad7803",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Status",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "35cb3272",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Notes",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1a-b-c-1",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1purchase-date-2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "known:ot:Person 0",
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Owner 2",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": "split:ot:Person 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Person 0/Label 🏷",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Person 0/Code",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1person-0~1active-3",
+   "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+   "section": "0353a067",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "ot:Person 0",
+   "report": "99ad7803",
+   "attrs": "data-testid=thing data-thing=ot:Person 0 data-report=99ad780354daebdd7e9f54df9116d3ca960d14d6bc059024a94aa1a81f020725 data-known= data-token=k:ot:Person 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "99ad7803",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00000059 (Telephone Line) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:Person 0",
+   "report": "35cb3272",
+   "attrs": "data-testid=thing data-thing=ot:Person 0 data-report=35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d data-known= data-token=k:ot:Person 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "35cb3272",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00000059 (Telephone Line) Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "35cb3272",
+   "attrs": "data-testid=thing data-report=35cb32722166826f09daeffaae4b16219f0fe60862a4d6436a2f9799961e6d2d data-split-from=ot:Person 0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Person 0",
+   "section": "35cb3272",
+   "own": "Split from ot:Person 0 cco:ont00000059 (Telephone Line) Clear decision Reject thing"
+  },
+  {
+   "thing": "ot:Person 0",
+   "report": "0353a067",
+   "attrs": "data-testid=thing data-thing=ot:Person 0 data-report=0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2 data-known= data-token=k:ot:Person 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "0353a067",
+   "own": "ot:Person 0 Known from the previous SDD cco:ont00000059 (Telephone Line) Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "report": "0353a067",
+   "attrs": "data-testid=thing data-report=0353a067ec48db42b2fb1e38422f0e80b6778c11c66d0fbae2d3bc3a62204ca2 data-split-from=ot:Person 0 data-token=s0 data-split-elsewhere= tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Person 0",
+   "section": "0353a067",
+   "own": "Split from ot:Person 0 cco:ont00000059 (Telephone Line) The split of ot:Person 0 is on its block in Reply 35cb3272. Go to the split"
+  }
+ ]
+}
