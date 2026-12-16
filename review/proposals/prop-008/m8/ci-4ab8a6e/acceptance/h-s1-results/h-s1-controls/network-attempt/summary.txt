@@ -1,0 +1,7 @@
+PASS  guard control (process): a guarded fetch and net.connect are logged, 2 of 2 lines
+PASS  guard control (child): a fetch in a child node process is logged, 1 of 1 line
+PASS  runner: 1 pass, 0 fail, 0 pending, exit 0
+INCOMPLETE  property suites: incomplete (suite exit 0): "reasons":["V-S1: did not run","V-S2: did not run","V-S4: did not run","V-S5: did not run","V-S6: did not run","V-S7: did not run","V-S8: did not run","V-S9: did not run","V-S10: did not run","below the stated n"]
+SCOPE  V-S1 browser half: not in H-S1 (no browser in the container); judged by release verification
+FAIL  guard log: 68 bytes, 1 attempt(s); first: 2026-12-15T23:25:50.865Z pid=4176 fetch ["http://example.invalid/"]
+H-S1 fail (exit 1): 1 failed, 1 incomplete

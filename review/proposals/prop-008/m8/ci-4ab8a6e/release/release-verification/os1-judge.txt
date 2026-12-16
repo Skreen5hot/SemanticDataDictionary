@@ -1,0 +1,2 @@
+witnesses per type: {'CheckReport': 52, 'Inventory': 32, 'PromptSet': 2, 'RerunPlan': 19, 'SemanticDataDictionary': 60, 'Skeleton': 13} (NSC: 46)
+608 checks, 0 failed
