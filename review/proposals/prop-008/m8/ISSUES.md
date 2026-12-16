@@ -1,0 +1,140 @@
+# SDD v3.0.0 candidate: consolidated issue list, remaining-work baseline and route to UAT
+
+**For:** Aaron Damiano, registrar.
+**From:** the SDD orchestrator (Claude, an agent, at Aaron Damiano's direction).
+**Under:** the registrar's direction of 2026-12-16, recorded as `m8/registrar-direction-2026-12-16.md`.
+**Written:** 2026-12-16.
+**Status:** merge, release and M4/M5 signoff remain held.
+
+The current page is `7872cf8a…da4e` (prop-008 `7090d96`; guide `05d260d`). Evidence for each row is in the record named
+in its last column.
+
+## 1. Issue list
+
+Types:
+- **Product**: a page or CLI defect.
+- **Test**: an independent harness defect, corrected against the agreed text, with evidence.
+- **Spec**: the text does not decide the case.
+
+### Failures found by testing
+
+| Issue | User impact | Type | Next action | UAT impact | Release blocker |
+|---|---|---|---|---|---|
+| CI `05d260d` V-O session 148 | None: the page was right. The harness took a split's moved attribute, now proposed `about: record`, as about the split's new thing | Test | Fixed (`38d0548`); in the recorded set `05d260d`; passes | None | No |
+| CI `05d260d` V-O session 247 | None: the page was right. The harness wanted Clear decision on a relabelled split block to name the survivor | Test | Fixed (`38d0548`); recorded; passes | None | No |
+| Fresh seed `m8-p-a`, session 25 (split shown in another section) | Not yet known | **Not yet classified** | The judge is classifying it now (Task P) | Splits across replies; not in the walkthrough | **Open until classified** |
+| Fresh seeds `m8-p-b` 1, 97, 222 and `m8-p-d` 3 | None | Test | Fixed (`8b80982`, `8feae62`, `87d55e0`); recorded | None | No |
+| A "Go to the confirmation" link's text after three chained acts. A confirmation in reply A; then a merge into reply B's thing; then a split there. The link's text names reply A, but the confirmation is shown in B, where the link correctly goes | Wording only. No decision is lost or changed, and attribution and the saved SDD are right | Product, minor (builder `m8/builder.md` §18) | Settle Q-M8-12 (ii) as routine (§2), then make one small text fix | Outside the walkthrough | No, but fix before release |
+| J-M8-1 to J-M8-5 (this round's page defects) | Wrong blocks, a wrong merge key in a note, and a misdirected link. None lost a decision or changed a saved SDD | Product | All fixed, each with a regression | None | No (fixed) |
+
+### Open questions
+
+| Issue | User impact | Type | Next action | UAT impact | Release blocker |
+|---|---|---|---|---|---|
+| Q-M8-3. A rejected type and several replies: the save takes every supplied reply's proposal of it into account (refusal E-ACC-ABOUT) | Changes whether a save is refused | Spec: **for Aaron** (§3) | Decide | None | Text only |
+| Q-M8-4. A type's current `referentClass` and its effective referent | Could change the class written | Spec: **for Aaron** | Decide | None | Text only, unless decided against the page |
+| Q-M8-6. Which carried attributes Reject thing reaches when a reply moves one to another thing | Changes which decisions Reject thing makes | Spec: **for Aaron** | Decide | None | Yes, if decided against the page |
+| Q-M8-7. A known thing merged in two sections: where its confirmation and acts are shown | Where a confirmation appears; whether Reject thing reaches the same items | Spec: **for Aaron** | Decide | None | Yes, if decided against the page |
+| Q-M8-8. Whether Reject thing's (a) and (c) reach through a merge | Changes which decisions Reject thing makes | Spec: **for Aaron** | Decide | None | Yes, if decided against the page |
+| Q-M8-13. A carried item that a merge reopens: the save writes it open, while the page still says the carried acceptance will be saved | The page's text disagrees with the saved result | Spec: **for Aaron** | Decide | Rare, outside the walkthrough | **Yes**, as it bears on a user's decision. Option A is a text change |
+| Q-M8-1. Which key a refusal names when both merge references are unresolved | The wording of a refusal | Spec, routine | Take A | None | No |
+| Q-M8-2. Which block shows a merge whose survivor is another thing; chain pointers | Layout | Spec, routine | Take A, A2 (as the page does) | None | No |
+| Q-M8-5. Pointer wording for a known key merged away | Wording | Spec, routine | Keep (A) | None | No |
+| Q-M8-9. Own times in V-S9's default-time set | None: a test input | Test, routine | Take A (generator) | None | No |
+| Q-M8-10. The section of a reply whose items are all accepted on an earlier reply | Layout and text | Spec, routine | Write the page's current behaviour into the text | None | No |
+| Q-M8-11. Which thing `Split from {id}` names after a later merge | Wording | Spec, routine | Take A (as built) | None | No |
+| Q-M8-12. An earlier section's block for a known thing merged later: (i) its text, (ii) where its confirmation shows | Layout | Spec, routine | Take (i) A and (ii) A2 (as the page does); fix the link text above | None | No |
+| O-Q1. Two splits of one thing in one section leave two identical empty `Split from` blocks | It is unclear which split each Clear decision undoes | Spec, routine | Record it as a known issue. Option A (name the moved attributes) after UAT | Rare; outside the walkthrough | No |
+
+"Take" means: written into the text by the spec delegate, then admitted or judged by the judge. Where the page already
+behaves that way, no page change follows.
+
+## 2. Routine choices made under the existing rulings
+
+The rows marked routine choose the page's current behaviour wherever the text and earlier rulings allow it. This keeps
+the candidate stable.
+
+- **Exception: Q-M8-12 (ii).** The spec delegate had recommended A1. I recommend A2 instead, which is what the page
+  does. The saved SDD is the same either way, and A2 needs only the link-text fix.
+- **To change any of these**, say so. Each changes only wording or placement.
+
+## 3. One consolidated recommendation for Aaron
+
+These six questions change what a save does, or what the page says will be saved.
+
+| Question | Recommendation | Why |
+|---|---|---|
+| Q-M8-3 | A: keep, and state it in R-S39 | It refuses a save rather than writing a thing that another reply proposed for a rejected type |
+| Q-M8-4 | A: one rule (the effective referent) | Two rules for one thing confuse |
+| Q-M8-6 | C: Reject thing reaches exactly the carried attributes that would otherwise make the save refuse | It keeps Reject thing's promise that the save can proceed |
+| Q-M8-7 | A: shown where made | A known thing is one thing in every section |
+| Q-M8-8 | A: (a) and (c) reach through a merge | The merged thing is one thing in the save |
+| Q-M8-13 | A: keep the save as it is. While the merge stands, the item says it will be saved open | The page then says what the save does. Re-pointing (C) would record an acceptance nobody made |
+
+How far the product already matches each recommendation:
+- **Q-M8-3:** matches (the CLI as built).
+- **Q-M8-13:** the save matches. The item's text is a small page change.
+- **Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-8:** not yet confirmed against the current page. The record suggests that for
+  Q-M8-6 the page follows another option: the judge's V-O "agrees 110 of 110" with the current behaviour. Before you
+  decide, I will have the builder report, in one short check, what the page does for each of the four. That way you
+  can see which choices would mean a page change.
+
+## 4. Remaining-work baseline and route to the UAT candidate
+
+**Finished:**
+- the review's corrections (Q-M7-1/2/3, Reject thing across sections, the merge-key texts, V-S9 reproducibility,
+  relation clearing);
+- five page defects, fixed with regressions;
+- 29 of 29 mutants caught: the original 28, plus p15 for J-M8-5;
+- full local gates on page `7872cf8a` (Task P, final harness):
+  - runner 641/0, H-O1 102/102, H-O3 19/19, V-S1 browser 441/441;
+  - H-S1 on the host: exit 0, with V-S9 fixed-seed, default-time and replay sets;
+  - every recorded failure set: 0 failures;
+  - a fresh seed: 300/300;
+- GitHub acceptance passed on `05d260d`.
+
+**Remaining before the UAT candidate:**
+
+| Step | Who | Estimate |
+|---|---|---|
+| 1. Classify `m8-p-a` session 25; publish the versioned acceptance seed set (version 1) | judge (running) | 1–2 h |
+| 2a. If 25 is a test defect or a known open case: merge the judge's harness, and run both GitHub workflows on a commit whose page is still `7872cf8a` | orchestrator | 1 h |
+| 2b. If 25 is a page defect: builder fix, then the affected checks (the recorded sets and the repro), then the full gates and both workflows | builder, judge | +6–8 h |
+| 3. The UAT pack: a 20–30 minute walkthrough guide and a one-page results form, fixed to that page | orchestrator (can start now) | 1–2 h |
+
+**When the UAT candidate is expected:**
+- **today, 2026-12-16**, on page `7872cf8a`, if step 2a applies;
+- **2026-12-17**, if step 2b applies.
+
+The candidate stays fixed during the sitting.
+
+**After UAT, toward the release recommendation:**
+- Aaron's decisions on §3.
+- The spec text for the routine dispositions.
+- The two small text changes (Q-M8-13, the link text).
+- A replacement candidate, naming exactly which UAT checks need repeating. For those two text changes, that is none of
+  the walkthrough's checks.
+- The full gates and both workflows on the replacement.
+
+Estimate: 1–1.5 days after Aaron's decisions.
+
+**Uncertainties:**
+- Every n = 300 fresh-seed run this round found something:
+  - mostly test defects;
+  - five page defects, each in multi-reply chains of merges, splits and confirmations.
+
+  Further random testing may find more of that kind.
+- The judge's usage limit stopped it once (2026-12-16, overnight).
+- Any decision in §3 that the page does not already follow adds a builder round and repeats the affected gates.
+  Q-M8-6 is the likeliest.
+
+## 5. Gates for the release recommendation
+
+- **Technical:**
+  - runner, H-O1, H-O3, H-S1 (host and container);
+  - V-S1 browser;
+  - V-O on the versioned seed set plus a fresh seed;
+  - both GitHub workflows green on the release commit.
+- **Blocking defects resolved:** none lose decisions, misattribute acts, or write incorrect accepted output.
+- **UAT:** findings addressed or explicitly accepted.
+- **Approval:** the registrar's.
