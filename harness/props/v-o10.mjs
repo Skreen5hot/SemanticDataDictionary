@@ -385,7 +385,10 @@ async function runSession(i, browser, opts = {}) {
   const { P1, P2, P3 } = opts.props || MAIN; const SCRIPT = opts.script || null;
   const seed = `${opts.tag || TAG}/V-O/${i}${SCRIPT ? `/script-${SCRIPT}` : ''}`; const r = new Rng(seed); const carriedSession = !SCRIPT && i % 10 === 0; const PROJECT = !SCRIPT && PROJ_EVERY > 0 && !carriedSession && i % PROJ_EVERY === PROJ_EVERY - 1;
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
-  const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
+  // Task P (m8-p-b session 1, m8-p-d session 3; V-O3): a pin and a run's session of the same index shared one work
+  // directory, so the run's `sdd prompt --out-dir` met the pin's (E-OUT-EXISTS) and the reliance set took the pin's
+  // PromptSet. A pin's directory is now its own
+  const dir = join(WORK, opts.props ? `pin-${i}${SCRIPT ? `-${SCRIPT}` : ''}` : String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
   const trace = []; const rec = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, adopted: {}, actSideEffects: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await context.addInitScript(({ on }) => { Object.defineProperty(window, 'showDirectoryPicker', on ? { configurable: true, value: async () => (await navigator.storage.getDirectory()).getDirectoryHandle('V-O project', { create: true }) } : { value: undefined, configurable: true }); }, { on: PROJECT });
@@ -1105,9 +1108,9 @@ async function runSession(i, browser, opts = {}) {
     }
     { // reliance: the CLI's C-S3 PromptSet for the same inputs (its warnings, e.g. W-PROMPT-LINES, are shown by the page)
       const od = f('promptset'); const args = ['prompt', K, I, ...(lines ? ['--max-lines', String(lines)] : []), ...(M.prevPath ? ['--previous', M.prevPath] : []), '--out-dir', od];
-      // Task P (m8-p-b V-O session 1, not reproduced): V-O3 found the page's quoted W-PROMPT-LINES missing from the reliance
-      // set from step 0, as if this call gave no PromptSet; the call is now retried once when it exits non-zero or writes no
-      // PromptSet, and the failure is recorded (notes; counted, reliancePromptRetried)
+      // Task P (m8-p-b V-O session 1, m8-p-d session 3): V-O3 found the page's quoted W-PROMPT-LINES missing from the reliance
+      // set from step 0. The call is retried once when it exits non-zero or writes no PromptSet, and the failure is recorded
+      // (notes; counted, reliancePromptRetried); the note showed the cause, E-OUT-EXISTS (a pin's work directory, fixed above)
       let pr = await sdd(args, { netlog: NETLOG });
       if (pr.code !== 0 || !existsSync(join(od, 'prompt-set.jsonld'))) { ex.reliancePromptRetried = (ex.reliancePromptRetried || 0) + 1; ex.notes.push(`reliance sdd prompt: exit ${pr.code}, PromptSet ${existsSync(join(od, 'prompt-set.jsonld')) ? 'written' : 'absent'}, stderr ${JSON.stringify((pr.stderr || '').slice(0, 300))}; retried`); pr = await sdd(args, { netlog: NETLOG }); }
       corpus.addText(pr.stdout.toString('utf8')); corpus.addText(pr.stderr || '');
