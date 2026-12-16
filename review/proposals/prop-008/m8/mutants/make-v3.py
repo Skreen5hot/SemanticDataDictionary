@@ -115,6 +115,10 @@ M = {
   'p14-note-names-unwritten-key': ('site/session.mjs',
       "const unwritten = new Set(merges.filter((m) => m.determined && !writes(find(m.survivor)))",
       "const unwritten = new Set(merges.filter((m) => false /* MUTANT p14 */ && m.determined && !writes(find(m.survivor)))"),
+  # J-M8-5 (CV-O2 (iii), UI-CONTRACT go-to-confirmation): Go to the confirmation ignores the section its text names
+  'p15-goto-confirmation-any-section': ('site/app.mjs',
+      "goTo({ place: 'confirmation', thing: token, report });",
+      "goTo({ place: 'confirmation', thing: token }); /* MUTANT p15 */"),
 }
 os.makedirs(OUT, exist_ok=True)
 for name, (path, old, new) in M.items():

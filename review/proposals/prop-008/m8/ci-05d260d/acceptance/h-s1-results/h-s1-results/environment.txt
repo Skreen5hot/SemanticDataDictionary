@@ -1,0 +1,6 @@
+NODE_OPTIONS=--import=file:///w/harness/netguard.mjs
+node v22.24.0
+Linux x86_64
+scale 1, seed h-s1-05d260d2842989d07cc6009e5bd2ef088c45000b, suites V-S1,V-S2,V-S3,V-S4,V-S5,V-S6,V-S7,V-S8,V-S9,V-S10
+network interfaces:
+    lo

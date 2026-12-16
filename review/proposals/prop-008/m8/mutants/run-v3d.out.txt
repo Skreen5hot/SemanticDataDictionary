@@ -1,0 +1,14 @@
+p15-goto-confirmation-any-section planted in site/app.mjs ; build exit 0
+== p0-clean page 7872cf8ae2981c99
+p0-clean H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p0-clean H-O3 exit=0 :: 19 PASS, 0 FAIL
+p0-clean V-O n=30 exit=0
+p0-clean --recorded 4ab8a6e exit=0 :: 
+p0-clean J-M8-5 repro exit=0 :: VERDICT reply X is c3c99168, reply Y (where Confirm assessed was pressed) is b8737c5d;VERDICT sections showing the confirmation (Q-M8-7 governs whether more than one may): [["c3c99168",["ot:Data \"Center\" 0"]],["b8737c5d",["ot:Data \"Center\" 0"]]];VERDICT X's split block says: "The confirmation of ot:Server 1 is on its block in Reply b8737c5d. Go to the confirmation"; Go to the confirmation present: true;VERDICT Go to the confirmation focuses: {"focusOn":"P[confirmation]","inConfirmation":true,"section":"b8737c5d","thing":"ot:Data \"Center\" 0"} (want a confirmation in Reply b8737c5d, the one the link names and where the act was made);VERDICT defect: false;
+== p15-goto-confirmation-any-section page 5afd7fd8f36e32dc
+p15-goto-confirmation-any-section H-O1 exit=0 :: 102 PASS, 0 FAIL :: 
+p15-goto-confirmation-any-section H-O3 exit=0 :: 19 PASS, 0 FAIL
+p15-goto-confirmation-any-section V-O n=30 exit=0
+p15-goto-confirmation-any-section --recorded 4ab8a6e exit=1 :: V-O1  FAIL  V-O1 (Q-M7-1 A; CV-O2, UI-CONTRACT): Go to the split and Go to the confirmation bring th;
+p15-goto-confirmation-any-section J-M8-5 repro exit=0 :: VERDICT reply X is c3c99168, reply Y (where Confirm assessed was pressed) is b8737c5d;VERDICT sections showing the confirmation (Q-M8-7 governs whether more than one may): [["c3c99168",["ot:Data \"Center\" 0"]],["b8737c5d",["ot:Data \"Center\" 0"]]];VERDICT X's split block says: "The confirmation of ot:Server 1 is on its block in Reply b8737c5d. Go to the confirmation"; Go to the confirmation present: true;VERDICT Go to the confirmation focuses: {"focusOn":"P[confirmation]","inConfirmation":true,"section":"c3c99168","thing":"ot:Data \"Center\" 0"} (want a confirmation in Reply b8737c5d, the one the link names and where the act was made);VERDICT defect: true;
+DONE

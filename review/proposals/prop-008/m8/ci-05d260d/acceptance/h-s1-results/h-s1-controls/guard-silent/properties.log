@@ -1,0 +1,16 @@
+06:14:46 OS-3 property run h-s1-control-guard-silent, work dir /tmp/sdd-props-orvqJ4
+06:14:46 V-S3 start
+06:14:48 V-S3: n=10 pass=10 fail=0 (2 s)
+
+V-S3: n=10 pass=10 fail=0
+  ok   budget 50,000 ⇒ E-PROMPT-BUDGET (exit 1, nothing written): 10 pass, 0 fail
+  ok   the batches' DATA keys partition the skeleton's slot keys: 20 pass, 0 fail
+  ok   R-S12: every batch is whole groups (starts with a type slot): 20 pass, 0 fail
+  ok   every batch boundary is forced (greedy fill, R-S12): 20 pass, 0 fail
+  ok   (v1.0) every batch holds at most maxLines lines unless it is one group with W-PROMPT-LINES (R-S12): 20 pass, 0 fail
+  ok   (v1.0) the PromptSet's lines equal the DATA line counts, and its maxLines the limit (R-S12): 20 pass, 0 fail
+  ok   R-S12: W-PROMPT-OVERSIZE and (v1.0) W-PROMPT-LINES exactly for oversize groups, in group order (extra): 20 pass, 0 fail
+  ok   validated ⇒ mapping keys = the DATA keys exactly: 2 pass, 0 fail
+  ok   every mutation is caught with its code: 20 pass, 0 fail
+  ok   no error beyond the mutations (extra: the base proposal is correct): 20 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
