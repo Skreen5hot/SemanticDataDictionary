@@ -22,7 +22,7 @@ Types:
 |---|---|---|---|---|---|
 | CI `05d260d` V-O session 148 | None: the page was right. The harness took a split's moved attribute, now proposed `about: record`, as about the split's new thing | Test | Fixed (`38d0548`); in the recorded set `05d260d`; passes | None | No |
 | CI `05d260d` V-O session 247 | None: the page was right. The harness wanted Clear decision on a relabelled split block to name the survivor | Test | Fixed (`38d0548`); recorded; passes | None | No |
-| Fresh seed `m8-p-a`, session 25 (split shown in another section) | Not yet known | **Not yet classified** | The judge is classifying it now (Task P) | Splits across replies; not in the walkthrough | **Open until classified** |
+| Fresh seed `m8-p-a`, session 25 (a merge cleared while a split of one of its things stands) | None: the page was right | Test | Fixed (`58eb124`); recorded set `m8-p-a`; passes. Raised P-Q1 below | None | No |
 | Fresh seeds `m8-p-b` 1, 97, 222 and `m8-p-d` 3 | None | Test | Fixed (`8b80982`, `8feae62`, `87d55e0`); recorded | None | No |
 | A "Go to the confirmation" link's text after three chained acts. A confirmation in reply A; then a merge into reply B's thing; then a split there. The link's text names reply A, but the confirmation is shown in B, where the link correctly goes | Wording only. No decision is lost or changed, and attribution and the saved SDD are right | Product, minor (builder `m8/builder.md` §18) | Settle Q-M8-12 (ii) as routine (§2), then make one small text fix | Outside the walkthrough | No, but fix before release |
 | J-M8-1 to J-M8-5 (this round's page defects) | Wrong blocks, a wrong merge key in a note, and a misdirected link. None lost a decision or changed a saved SDD | Product | All fixed, each with a regression | None | No (fixed) |
@@ -37,6 +37,8 @@ Types:
 | Q-M8-7. A known thing merged in two sections: where its confirmation and acts are shown | Today one confirmation shows in two sections, each with its own Clear decision | Spec: **for Aaron** | Decide (recommend A: a small-to-medium page change) | None | No: placement only, and the save is the same |
 | Q-M8-8. Whether Reject thing's (a) and (c) reach through a merge | Changes which decisions Reject thing makes | Spec: **for Aaron** | Decide (recommend A: as built) | None | No |
 | Q-M8-13. A carried item that a merge reopens: the save writes it open, while the page still says the carried acceptance will be saved | The page's text disagrees with the saved result | Spec: **for Aaron** | Decide | Rare, outside the walkthrough | **Yes**, as it bears on a user's decision. Option A is a text change |
+| P-Q1. A merge is cleared while a split that moved an attribute of the other thing still stands. The page shows the attribute back on its own block. But the save is refused (E-ACC-THING-ACT) until the split is cleared | A save is refused with no visible cause; the person recovers by clearing the split | Spec: **for Aaron** | Decide. I recommend: while such a split stands, the merge's **Clear decision** is disabled, and the page says why. The other option, undoing the split as well, would drop a decision the person made | Outside the walkthrough | No: nothing is lost or written wrongly. Fix before release |
+| P-Q2. A split known thing is merged away. A later section sometimes shows the moved attributes on the merged-away thing's block, and sometimes in a `Split from` pointer block (31 and 19 times on one seed) | Inconsistent layout | Spec, routine | Take the `Split from` pointer block (the judge's recommendation); a small page change | Outside the walkthrough | No |
 | Q-M8-1. Which key a refusal names when both merge references are unresolved | The wording of a refusal | Spec, routine | Take A | None | No |
 | Q-M8-2. Which block shows a merge whose survivor is another thing; chain pointers | Layout | Spec, routine | Take A, A2 (as the page does) | None | No |
 | Q-M8-5. Pointer wording for a known key merged away | Wording | Spec, routine | Keep (A) | None | No |
@@ -60,7 +62,7 @@ the candidate stable.
 
 ## 3. One consolidated recommendation for Aaron
 
-These six questions change what a save does, or what the page says will be saved.
+These seven questions change what a save does, or what the page says will be saved.
 
 | Question | Recommendation | Why |
 |---|---|---|
@@ -70,6 +72,7 @@ These six questions change what a save does, or what the page says will be saved
 | Q-M8-7 | A: shown where made | A known thing is one thing in every section |
 | Q-M8-8 | A: (a) and (c) reach through a merge | The merged thing is one thing in the save |
 | Q-M8-13 | A: keep the save as it is. While the merge stands, the item says it will be saved open | The page then says what the save does. Re-pointing (C) would record an acceptance nobody made |
+| P-Q1 | While a split that moved the other thing's attribute stands, the merge's Clear decision is disabled, and the page says why | The save is never refused without a visible cause, and no decision is dropped silently |
 
 What the current page does, from the builder's read-only check of `7090d96` (reading only, no run):
 
@@ -110,10 +113,10 @@ behaviour as a release blocker.
 
 | Step | Who | Estimate |
 |---|---|---|
-| 1. Classify `m8-p-a` session 25; publish the versioned acceptance seed set (version 1) | judge (running) | 1–2 h |
-| 2a. If 25 is a test defect or a known open case: merge the judge's harness, and run both GitHub workflows on a commit whose page is still `7872cf8a` | orchestrator | 1 h |
-| 2b. If 25 is a page defect: builder fix, then the affected checks (the recorded sets and the repro), then the full gates and both workflows | builder, judge | +6–8 h |
-| 3. The UAT pack: a 20–30 minute walkthrough guide and a one-page results form, fixed to that page | orchestrator (can start now) | 1–2 h |
+| 1. Classify `m8-p-a` session 25; publish the versioned acceptance seed set (version 1) | judge | **done**: a test defect; seed set v1 in `m8/judge.md` P5 (harness `58eb124`) |
+| 2a. Merge the judge's harness, then run both GitHub workflows on a commit whose page is still `7872cf8a` | orchestrator | **running** on `116cde0` |
+| 2b. (Not needed: session 25 was not a page defect) | | |
+| 3. The UAT pack: a 20–30 minute walkthrough guide and a one-page results form, fixed to that page | orchestrator | **done**: `m8/V3-UAT.md` (U1–U4) |
 
 **When the UAT candidate is expected:**
 - **today, 2026-12-16**, on page `7872cf8a`, if step 2a applies;

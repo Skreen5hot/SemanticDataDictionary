@@ -90,12 +90,14 @@ Continue from U1.
 ## Known issues (outside this walkthrough)
 
 These are disclosed and are not reached by the steps above. The full list is `m8/ISSUES.md`.
-- Six open questions await your decision (`m8/ISSUES.md` §3). They concern multi-reply chains of merges, splits and
+- Seven open questions await your decision (`m8/ISSUES.md` §3). They concern multi-reply chains of merges, splits and
   confirmations, and a carried item that a merge reopens (Q-M8-13: the page says the carried acceptance will be saved;
   the save writes it open).
 - A "Go to the confirmation" link's text can name the wrong reply after a confirmation, a merge into another reply's
   thing, and a split there. The link goes to the right place; nothing saved is affected.
 - Two splits of one thing in one section leave two identical empty `Split from` blocks (O-Q1).
+- Clearing a merge while a split of one of its things stands can leave the save refused until the split is cleared
+  (P-Q1).
 
 ## If the candidate is replaced
 
