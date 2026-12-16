@@ -16,10 +16,10 @@ touched.
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-3737e3df.html` in this folder (a copy of `dist/index.html` built from prop-008) |
-| Size | 2,492,214 bytes |
-| SHA-256 | `3737e3df36486408e7abe3cd90187f95f586dfc0fa003245c5ef2cfef4a0acac` |
-| Built by | `node tools/build-site.mjs` on prop-008 at `360ba33` or later |
+| Page | `sdd-v3.0.0-candidate-7872cf8a.html` in this folder (a copy of `dist/index.html` built from prop-008) |
+| Size | 2,493,382 bytes |
+| SHA-256 | `7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e` |
+| Built by | `node tools/build-site.mjs` on prop-008 at `7090d96` or later |
 | Fixtures | `fixtures/jira-assets/` (the schemas) and `fixtures/witnesses/minimal/` and `full/` (previous SDDs and replies), copied from the same commit |
 | Hashes | `SHA256SUMS.txt` lists every file in the folder. In PowerShell: `Get-FileHash <file>` |
 
@@ -41,6 +41,8 @@ automatically. So a difference you see is worth reporting.
 - An earlier reply's section shows a known thing that a later reply merged into its own thing as **one** block, by the
   known thing's key. It no longer shows a second block marked as the later reply's `t1` (J-M8-2, with a confirmation;
   J-M8-4, with a merge; check 13).
+- Every **Go to** link now lands in the reply section its text names, where the same note is shown in more than one
+  section (J-M8-5).
 - A merge note names no key when the save would not write the surviving thing to `things` (J-M8-3). That case needs a
   generated session; the judge runs it automatically, and it is not a hand check.
 
@@ -275,8 +277,8 @@ close rc.3's open checks**, which still need the rc.3 page (`dist/index.html`, `
 
 ## Check 13. A known thing merged into a later reply's thing (about 8 minutes; J-M8-2)
 
-This check has no issued scene. Its expected texts are those of the judge's repro `m8/j-m8-2/` run on this page
-(`m8/judge-n/repro/j-m8-2-confirm-output.txt`).
+This check has no issued scene. Its expected texts are those of the judge's repro `m8/j-m8-2/` run on page `3737e3df`
+(`m8/judge-n/repro/j-m8-2-confirm-output.txt`). The one fix since (J-M8-5) changes only where a **Go to** link lands.
 
 1. Reload. Open `minimal/sdd-thing-ice.jsonld` under **Previous SDD**, then `minimal-organization-v2.json`. Type
    your name. **Reconsider** `ot:Organization`. **Build prompt**.
@@ -303,11 +305,11 @@ This check has no issued scene. Its expected texts are those of the judge's repr
   Q-M8-12 (where the merge and the confirmation are shown); you may judge whether it reads well. None of the others is
   reached by the checks above.
 
-## Return form (v3, page `3737e3df…`)
+## Return form (v3, page `7872cf8a…`)
 
 | | |
 |---|---|
-| Date; page hash matched `3737e3df…acac` (yes / no) | |
+| Date; page hash matched `7872cf8a…da4e` (yes / no) | |
 | Check 1: gate text as expected; Clear decision works without a name (yes / no); clear to you? | |
 | Check 2: file attributes Organization to you and Cost Center to Dana (yes / no); clear on the page? | |
 | Check 3 (v3 only): refusal text exact; Go to moves to `ct:ot:Blade Server` (yes / no) | |
