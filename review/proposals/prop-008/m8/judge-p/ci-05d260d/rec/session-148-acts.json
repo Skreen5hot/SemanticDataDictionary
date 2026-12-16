@@ -1,0 +1,1662 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Organization 0",
+   "keys": [
+    "ot:Organization 0",
+    "at:Organization 0/Capacity GB",
+    "at:Licence 1/Cost~0Center 4"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:26Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Cost~0Center",
+   "keys": [
+    "at:Organization 0/Cost~0Center"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:27Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/URL",
+   "keys": [
+    "at:Organization 0/URL"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:27Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/IP Address 2",
+   "keys": [
+    "at:Organization 0/IP Address 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:27Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Name",
+   "keys": [
+    "at:Organization 0/Name"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:28Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Cost~0Center 2",
+   "keys": [
+    "at:Organization 0/Cost~0Center 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:28Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Serial Number",
+   "keys": [
+    "at:Organization 0/Serial Number"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:28Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/IP Address",
+   "keys": [
+    "at:Organization 0/IP Address"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Active",
+   "keys": [
+    "at:Organization 0/Active"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Email",
+   "keys": [
+    "at:Organization 0/Email"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:29Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Licence 1",
+   "keys": [
+    "ot:Licence 1",
+    "at:Licence 1/a~1b~0c 2",
+    "at:Licence 1/URL 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Capacity GB",
+   "keys": [
+    "at:Licence 1/Capacity GB"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Cost~0Center 3",
+   "keys": [
+    "at:Licence 1/Cost~0Center 3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Ports~1Protocols 2",
+   "keys": [
+    "at:Licence 1/Ports~1Protocols 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Version",
+   "keys": [
+    "at:Licence 1/Version"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/a~1b~0c",
+   "keys": [
+    "at:Licence 1/a~1b~0c"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:32Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/IP Address 3",
+   "keys": [
+    "at:Licence 1/IP Address 3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:32Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Label 🏷",
+   "keys": [
+    "at:Licence 1/Label 🏷"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Größe",
+   "keys": [
+    "at:Licence 1/Größe"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Name 3",
+   "keys": [
+    "at:Licence 1/Name 3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Name 2",
+   "keys": [
+    "at:Organization 0/Name 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Organization 0/Purchase Date",
+   "keys": [
+    "at:Organization 0/Purchase Date"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Ports~1Protocols",
+   "keys": [
+    "at:Licence 1/Ports~1Protocols"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:35Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 1/Start",
+   "keys": [
+    "at:Licence 1/Start"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 1/a~1b~0c",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:42Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Organization 0",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:43Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Cost~0Center",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/IP Address 2",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Email",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:46Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Active",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:46Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 1/Start",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:47Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 1/Größe",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:48Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Capacity GB",
+   "decision": "accept",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:49Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 1/Name 3",
+   "decision": "reject",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:49:55Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Organization 0"
+    },
+    {
+     "key": "th:at:Licence 1/Größe"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:57Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:Licence 1/Capacity GB"
+   },
+   "attributes": [
+    "at:Organization 0/Active"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:49:59Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Cost~0Center 2",
+   "decision": "reject",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:50:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Name",
+   "decision": "reject",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:50:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Purchase Date",
+   "decision": "reject",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:50:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Serial Number",
+   "decision": "reject",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:50:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/URL",
+   "decision": "reject",
+   "report": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6",
+   "by": "Bob",
+   "at": "2026-12-16T07:50:01Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Licence 1"
+    },
+    {
+     "key": "th:at:Licence 1/Name 3"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T07:50:04Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "key": "ot:Licence 1"
+    },
+    {
+     "key": "th:at:Licence 1/Name 3"
+    }
+   ],
+   "clears": 41,
+   "by": "Bob",
+   "at": "2026-12-16T07:50:05Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:26.720Z",
+   "t1": "2026-12-16T07:49:26.834Z",
+   "extra": {
+    "key": "ot:Organization 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Organization 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:27.179Z",
+   "t1": "2026-12-16T07:49:27.309Z",
+   "extra": {
+    "key": "at:Organization 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:27.476Z",
+   "t1": "2026-12-16T07:49:27.620Z",
+   "extra": {
+    "key": "at:Organization 0/URL"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/URL",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:27.832Z",
+   "t1": "2026-12-16T07:49:27.972Z",
+   "extra": {
+    "key": "at:Organization 0/IP Address 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/IP Address 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:28.202Z",
+   "t1": "2026-12-16T07:49:28.445Z",
+   "extra": {
+    "key": "at:Organization 0/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:28.577Z",
+   "t1": "2026-12-16T07:49:28.782Z",
+   "extra": {
+    "key": "at:Organization 0/Cost~0Center 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Cost~0Center 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:28.931Z",
+   "t1": "2026-12-16T07:49:29.048Z",
+   "extra": {
+    "key": "at:Organization 0/Serial Number"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Serial Number",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:29.209Z",
+   "t1": "2026-12-16T07:49:29.332Z",
+   "extra": {
+    "key": "at:Organization 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:29.598Z",
+   "t1": "2026-12-16T07:49:29.722Z",
+   "extra": {
+    "key": "at:Organization 0/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:29.903Z",
+   "t1": "2026-12-16T07:49:30.041Z",
+   "extra": {
+    "key": "at:Organization 0/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:30.294Z",
+   "t1": "2026-12-16T07:49:30.514Z",
+   "extra": {
+    "key": "ot:Licence 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Licence 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:30.665Z",
+   "t1": "2026-12-16T07:49:31.095Z",
+   "extra": {
+    "key": "at:Licence 1/Capacity GB"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Capacity GB",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:31.235Z",
+   "t1": "2026-12-16T07:49:31.358Z",
+   "extra": {
+    "key": "at:Licence 1/Cost~0Center 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Cost~0Center 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:31.492Z",
+   "t1": "2026-12-16T07:49:31.665Z",
+   "extra": {
+    "key": "at:Licence 1/Ports~1Protocols 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Ports~1Protocols 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:31.834Z",
+   "t1": "2026-12-16T07:49:32.052Z",
+   "extra": {
+    "key": "at:Licence 1/Version"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Version",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:32.370Z",
+   "t1": "2026-12-16T07:49:32.595Z",
+   "extra": {
+    "key": "at:Licence 1/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:32.722Z",
+   "t1": "2026-12-16T07:49:32.832Z",
+   "extra": {
+    "key": "at:Licence 1/IP Address 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/IP Address 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:33.278Z",
+   "t1": "2026-12-16T07:49:33.417Z",
+   "extra": {
+    "key": "at:Licence 1/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:33.536Z",
+   "t1": "2026-12-16T07:49:33.674Z",
+   "extra": {
+    "key": "at:Licence 1/Größe"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Größe",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:33.809Z",
+   "t1": "2026-12-16T07:49:34.031Z",
+   "extra": {
+    "key": "at:Licence 1/Name 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Name 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:34.163Z",
+   "t1": "2026-12-16T07:49:34.430Z",
+   "extra": {
+    "key": "at:Organization 0/Name 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Name 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:34.575Z",
+   "t1": "2026-12-16T07:49:34.734Z",
+   "extra": {
+    "key": "at:Organization 0/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:34.884Z",
+   "t1": "2026-12-16T07:49:35.202Z",
+   "extra": {
+    "key": "at:Licence 1/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:35.335Z",
+   "t1": "2026-12-16T07:49:35.474Z",
+   "extra": {
+    "key": "at:Licence 1/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:42.556Z",
+   "t1": "2026-12-16T07:49:42.933Z",
+   "extra": {
+    "key": "at:Licence 1/a~1b~0c",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/a~1b~0c",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:43.457Z",
+   "t1": "2026-12-16T07:49:43.816Z",
+   "extra": {
+    "key": "ot:Organization 0",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Organization 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:44.374Z",
+   "t1": "2026-12-16T07:49:44.796Z",
+   "extra": {
+    "key": "at:Organization 0/Cost~0Center",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Cost~0Center",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:45.277Z",
+   "t1": "2026-12-16T07:49:45.579Z",
+   "extra": {
+    "key": "at:Organization 0/IP Address 2",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/IP Address 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:46.156Z",
+   "t1": "2026-12-16T07:49:46.472Z",
+   "extra": {
+    "key": "at:Organization 0/Email",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Email",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:46.944Z",
+   "t1": "2026-12-16T07:49:47.265Z",
+   "extra": {
+    "key": "at:Organization 0/Active",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Active",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:47.767Z",
+   "t1": "2026-12-16T07:49:48.115Z",
+   "extra": {
+    "key": "at:Licence 1/Start",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:48.588Z",
+   "t1": "2026-12-16T07:49:48.928Z",
+   "extra": {
+    "key": "at:Licence 1/Größe",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Größe",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:49.349Z",
+   "t1": "2026-12-16T07:49:49.682Z",
+   "extra": {
+    "key": "at:Organization 0/Capacity GB",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Organization 0/Capacity GB",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": "known 5",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:55.363Z",
+   "t1": "2026-12-16T07:49:55.741Z",
+   "extra": {
+    "key": "at:Licence 1/Name 3",
+    "rp": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Bob",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 1/Name 3",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 6",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:56.949Z",
+   "t1": "2026-12-16T07:49:57.710Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t1",
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t2",
+     "known:ot:Organization 0",
+     "known:th:at:Licence 1/Capacity GB",
+     "known:ot:Licence 1",
+     "known:th:at:Organization 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Organization 0",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "th:at:Licence 1/Größe"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 7",
+   "by": "Bob",
+   "t0": "2026-12-16T07:49:58.858Z",
+   "t1": "2026-12-16T07:49:59.648Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t1",
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t2",
+     "known:ot:Organization 0",
+     "known:th:at:Licence 1/Capacity GB",
+     "known:ot:Licence 1",
+     "known:th:at:Organization 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Licence 1/Capacity GB",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:Organization 0/Active"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 9",
+   "by": "Bob",
+   "t0": "2026-12-16T07:50:01.579Z",
+   "t1": "2026-12-16T07:50:01.897Z",
+   "extra": {
+    "ref": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t1",
+    "items": [
+     "at:Organization 0/URL",
+     "at:Organization 0/Name",
+     "at:Organization 0/Cost~0Center 2",
+     "at:Organization 0/Serial Number",
+     "at:Organization 0/Purchase Date"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 11",
+   "by": "Bob",
+   "t0": "2026-12-16T07:50:03.497Z",
+   "t1": "2026-12-16T07:50:04.302Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t1",
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t2",
+     "known:ot:Organization 0",
+     "known:th:at:Licence 1/Capacity GB",
+     "split:4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|th:at:Licence 1/Capacity GB|",
+     "known:ot:Licence 1",
+     "known:th:at:Organization 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Licence 1",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "th:at:Licence 1/Name 3"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "known 12",
+   "by": "Bob",
+   "t0": "2026-12-16T07:50:05.523Z",
+   "t1": "2026-12-16T07:50:05.823Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t1",
+     "4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|t2",
+     "known:ot:Organization 0",
+     "known:th:at:Licence 1/Capacity GB",
+     "split:4856c325c7b641b4e518258265c7c1ffbed1f997f957d8584f73a2e0b04382a6|th:at:Licence 1/Capacity GB|",
+     "known:ot:Licence 1",
+     "known:th:at:Organization 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true,
+     "nth": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1137 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1licence-0-0",
+   "keys": [
+    "ot:object-type~1licence-0-0",
+    "at:object-type-attribute~1rack-1~1status-13",
+    "at:object-type-attribute~1rack-1~1capacity-gb-14",
+    "ct:ot:object-type~1rack-1-1"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:55Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1notes-2-10"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:55Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1active-1",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1active-1"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:56Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1owner-7",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1owner-7"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1status-11",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1status-11"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:57Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1notes-2",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1notes-2"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:58Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1a-b-c-4"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-3-6",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1a-b-c-3-6"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1code-8",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1code-8"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:17:59Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1serial-number-9"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:01Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1rack-1-1",
+   "keys": [
+    "ot:object-type~1rack-1-1"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:01Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1rack-1~1purchase-date-12",
+   "keys": [
+    "at:object-type-attribute~1rack-1~1purchase-date-12"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:02Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-2-5",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1a-b-c-2-5"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1purchase-date-3",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1purchase-date-3"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1version-0",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1version-0"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-2-5",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1active-1",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1code-8",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1version-0",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1licence-0-0",
+   "decision": "reject",
+   "report": "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:17Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:object-type~1licence-0-0"
+    },
+    {
+     "key": "th:at:object-type-attribute~1licence-0~1notes-2"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:21Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+   "decision": "reject",
+   "clears": 19,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:22Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:object-type~1licence-0-0",
+   "decision": "reject",
+   "clears": 21,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:23Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:object-type~1licence-0-0"
+   },
+   "attributes": [
+    "at:object-type-attribute~1licence-0~1serial-number-9",
+    "at:object-type-attribute~1licence-0~1status-11"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:27Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "key": "ot:object-type~1licence-0-0"
+    },
+    {
+     "key": "th:at:object-type-attribute~1licence-0~1notes-2"
+    }
+   ],
+   "clears": 22,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:28Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+   "decision": "accept",
+   "report": "1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:34Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:object-type~1licence-0-0"
+   },
+   "attributes": [
+    "at:object-type-attribute~1licence-0~1a-b-c-2-5"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:38Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-1~1purchase-date-12",
+   "decision": "reject",
+   "report": "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:40Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "decision": "accept",
+   "report": "1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:45Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "key": "ot:object-type~1licence-0-0"
+   },
+   "attributes": [
+    "at:object-type-attribute~1licence-0~1serial-number-9",
+    "at:object-type-attribute~1licence-0~1status-11"
+   ],
+   "clears": 25,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T07:18:51Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:55.220Z",
+   "t1": "2026-12-16T07:17:55.470Z",
+   "extra": {
+    "key": "ot:object-type~1licence-0-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1licence-0-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:55.584Z",
+   "t1": "2026-12-16T07:17:56.158Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1notes-2-10"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:56.396Z",
+   "t1": "2026-12-16T07:17:56.911Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1active-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1active-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:57.038Z",
+   "t1": "2026-12-16T07:17:57.408Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1owner-7"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1owner-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:57.522Z",
+   "t1": "2026-12-16T07:17:58.172Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1status-11"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1status-11",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:58.373Z",
+   "t1": "2026-12-16T07:17:58.822Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1notes-2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1notes-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:59.010Z",
+   "t1": "2026-12-16T07:17:59.107Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1a-b-c-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:59.230Z",
+   "t1": "2026-12-16T07:17:59.467Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1a-b-c-3-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1a-b-c-3-6",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:17:59.586Z",
+   "t1": "2026-12-16T07:18:00.472Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1code-8"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1code-8",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:00.630Z",
+   "t1": "2026-12-16T07:18:01.242Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1serial-number-9"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:01.491Z",
+   "t1": "2026-12-16T07:18:01.865Z",
+   "extra": {
+    "key": "ot:object-type~1rack-1-1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1rack-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:02.134Z",
+   "t1": "2026-12-16T07:18:02.621Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-1~1purchase-date-12"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-1~1purchase-date-12",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:02.795Z",
+   "t1": "2026-12-16T07:18:03.922Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1a-b-c-2-5"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1a-b-c-2-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:04.040Z",
+   "t1": "2026-12-16T07:18:04.447Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1purchase-date-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1purchase-date-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:04.559Z",
+   "t1": "2026-12-16T07:18:04.755Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1version-0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1version-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 0",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:17.291Z",
+   "t1": "2026-12-16T07:18:18.062Z",
+   "extra": {
+    "ref": "known:ot:object-type~1licence-0-0",
+    "items": [
+     "ot:object-type~1licence-0-0",
+     "at:object-type-attribute~1licence-0~1a-b-c-2-5",
+     "at:object-type-attribute~1licence-0~1active-1",
+     "at:object-type-attribute~1licence-0~1a-b-c-4",
+     "at:object-type-attribute~1licence-0~1code-8",
+     "at:object-type-attribute~1licence-0~1version-0",
+     "at:object-type-attribute~1licence-0~1serial-number-9"
+    ],
+    "carried": [],
+    "scopeC": [
+     "at:object-type-attribute~1rack-1~1status-13",
+     "at:object-type-attribute~1rack-1~1capacity-gb-14",
+     "ct:ot:object-type~1rack-1-1"
+    ],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1licence-0-0",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 1",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:18.821Z",
+   "t1": "2026-12-16T07:18:21.889Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|t1",
+     "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|t2",
+     "known:ot:object-type~1licence-0-0",
+     "known:th:at:object-type-attribute~1licence-0~1notes-2",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t1",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1licence-0-0",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "th:at:object-type-attribute~1licence-0~1notes-2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 2",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:22.641Z",
+   "t1": "2026-12-16T07:18:22.988Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1serial-number-9"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 3",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:23.755Z",
+   "t1": "2026-12-16T07:18:24.207Z",
+   "extra": {
+    "key": "ot:object-type~1licence-0-0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1licence-0-0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 4",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:24.927Z",
+   "t1": "2026-12-16T07:18:27.590Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|t1",
+     "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|t2",
+     "known:ot:object-type~1licence-0-0",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t1",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1licence-0-0",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      3,
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1licence-0~1serial-number-9",
+      "at:object-type-attribute~1licence-0~1status-11"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "known 5",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:28.379Z",
+   "t1": "2026-12-16T07:18:28.880Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|t1",
+     "47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|t2",
+     "known:ot:object-type~1licence-0-0",
+     "split:47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|ot:object-type~1licence-0-0|",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t1",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true,
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 7",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:34.468Z",
+   "t1": "2026-12-16T07:18:35.036Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+    "rp": "1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 8",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:35.875Z",
+   "t1": "2026-12-16T07:18:38.826Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "split:47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|ot:object-type~1licence-0-0|",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t1",
+     "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t2",
+     "1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2|t1",
+     "1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2|t2",
+     "known:ot:object-type~1licence-0-0",
+     "split:1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2|ot:object-type~1licence-0-0|",
+     "known:th:at:object-type-attribute~1licence-0~1notes-2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:object-type~1licence-0-0",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:object-type-attribute~1licence-0~1a-b-c-2-5"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 9",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:40.679Z",
+   "t1": "2026-12-16T07:18:41.337Z",
+   "extra": {
+    "ref": "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t2",
+    "items": [
+     "at:object-type-attribute~1rack-1~1purchase-date-12"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 11",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:45.435Z",
+   "t1": "2026-12-16T07:18:45.983Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+    "rp": "1ca50ffd46c88fedd95d0bf84617062136673a01ff944f994001e11992628ef2"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": "known 13",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T07:18:51.721Z",
+   "t1": "2026-12-16T07:18:52.325Z",
+   "extra": {
+    "conf": [
+     "split:47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|ot:object-type~1licence-0-0|"
+    ],
+    "ref": "split:47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|ot:object-type~1licence-0-0|"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "split:47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd|ot:object-type~1licence-0-0|",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  }
+ ]
+}

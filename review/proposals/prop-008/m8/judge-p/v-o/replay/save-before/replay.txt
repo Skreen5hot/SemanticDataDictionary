@@ -1,0 +1,417 @@
+event 4: paste (1575 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 6: paste (600 characters): Rejected: 1 problem(s). Nothing from this reply can be used.
+event 8: paste (3241 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 13: paste (1694 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 21: Merge dialog, choosing "t2" (recorded "t2")
+event 32: Split dialog lists ["at:object-type-attribute~1licence-0~1active-1","at:object-type-attribute~1licence-0~1a-b-c-4","at:object-type-attribute~1licence-0~1code-8"]; checking ["at:object-type-attribute~1licence-0~1code-8","at:object-type-attribute~1licence-0~1a-b-c-4"]
+event 33: Split enabled: true
+event 33: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"d64eb29e","items":["at:object-type-attribute~1licence-0~1a-b-c-4","at:object-type-attribute~1licence-0~1code-8"]}]}
+event 39: no download; message "Nothing was saved."
+event 48: Split dialog lists ["at:object-type-attribute~1licence-0~1a-b-c-2-5","at:object-type-attribute~1licence-0~1owner-7","at:object-type-attribute~1licence-0~1status-11","at:object-type-attribute~1licence-0~1notes-2","at:object-type-attribute~1licence-0~1a-b-c-3-6","at:object-type-attribute~1licence-0~1purchase-date-3","at:object-type-attribute~1licence-0~1version-0","at:object-type-attribute~1licence-0~1serial-number-9"]; checking ["at:object-type-attribute~1licence-0~1purchase-date-3"]
+event 49: Split enabled: true
+event 49: after Split: {"message":"","blocks":[{"thing":null,"known":false,"splitFrom":"t1","section":"d64eb29e","items":["at:object-type-attribute~1licence-0~1a-b-c-4","at:object-type-attribute~1licence-0~1code-8"]},{"thing":null,"known":false,"splitFrom":"t3","section":"d64eb29e","items":["at:object-type-attribute~1licence-0~1purchase-date-3"]}]}
+event 55: no download; message "Nothing was saved."
+event 63: saved save-before\save-event-63.jsonld
+event 87: paste (4626 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 88: paste (1688 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 94: Merge dialog, choosing "th:at:object-type-attribute~1licence-0~1notes-2" (recorded "th:at:object-type-attribute~1licence-0~1notes-2")
+event 102: Split dialog lists ["at:object-type-attribute~1licence-0~1a-b-c-2-5","at:object-type-attribute~1licence-0~1status-11","at:object-type-attribute~1licence-0~1version-0","at:object-type-attribute~1licence-0~1serial-number-9"]; checking ["at:object-type-attribute~1licence-0~1serial-number-9","at:object-type-attribute~1licence-0~1status-11"]
+event 103: Split enabled: true
+event 103: after Split: {"message":"","blocks":[{"thing":"ot:object-type~1licence-0-0","known":true,"splitFrom":null,"section":"47ccd583","items":["ot:object-type~1licence-0-0","at:object-type-attribute~1licence-0~1a-b-c-2-5","at:object-type-attribute~1licence-0~1version-0"]},{"thing":null,"known":false,"splitFrom":"ot:object-type~1licence-0-0","section":"47ccd583","items":["at:object-type-attribute~1licence-0~1status-11","at:object-type-attribute~1licence-0~1serial-number-9"]}]}
+before event 104 (save  ): {
+ "message": "",
+ "sections": [
+  "47ccd583",
+  "392ecad9"
+ ],
+ "items": [
+  {
+   "key": "at:object-type-attribute~1licence-0~1owner-7",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1notes-2",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1code-8",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1active-1",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1purchase-date-3",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1licence-0-0",
+   "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+   "section": "47ccd583",
+   "block": "known:ot:object-type~1licence-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-2-5",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "known:ot:object-type~1licence-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1version-0",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "known:ot:object-type~1licence-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1status-11",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "split:ot:object-type~1licence-0-0",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+   "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+   "section": "47ccd583",
+   "block": "split:ot:object-type~1licence-0-0",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-3-6",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:object-type~1rack-1-1",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1rack-1~1purchase-date-12",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1rack-1~1status-13",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1rack-1~1capacity-gb-14",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:object-type~1rack-1-1",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "ot:object-type~1licence-0-0 and th:at:object-type-attribute~1licence-0~1notes-2 will be saved as ot:object-type~1licence-0-0. Clear decision",
+   "section": "47ccd583",
+   "block": "ot:object-type~1licence-0-0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-thing=t1 data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "47ccd583",
+   "own": "t1 cco:ont00001326 (Land Transportation Artifact) From the LLM's replyPhysical IT equipment tracked by the asset teamat:object-type-attribute~1licence-0~1notes-2 at:object-type-attribute~1licence-0~1purchase-date-3Evidence 1 for ot:object-type~1licence-0-0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-thing=t2 data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "47ccd583",
+   "own": "t2 cco:ont00000173 (Civilian Role) From the LLM's replya teamat:object-type-attribute~1licence-0~1a-b-c-3-6 at:object-type-attribute~1licence-0~1owner-7Evidence 2 for ot:object-type~1licence-0-0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1licence-0-0",
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-thing=ot:object-type~1licence-0-0 data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-known= data-token=k:ot:object-type~1licence-0-0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "47ccd583",
+   "own": "ot:object-type~1licence-0-0 Known from the previous SDD cco:ont00000561 (Dam) ot:object-type~1licence-0-0 and th:at:object-type-attribute~1licence-0~1notes-2 will be saved as ot:object-type~1licence-0-0. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-split-from=ot:object-type~1licence-0-0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:object-type~1licence-0-0",
+   "section": "47ccd583",
+   "own": "Split from ot:object-type~1licence-0-0 cco:ont00000561 (Dam) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "report": "392ecad9",
+   "attrs": "data-testid=thing data-thing=t1 data-report=392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "392ecad9",
+   "own": "t1 cco:ont00000944 (Thermal Imaging Artifact Function) From the LLM's replyEmoji 😀 rack 🖥️, math 𝔘𝔫, CJK ext 𠜎ot:object-type~1rack-1-1The records of ot:object-type~1rack-1-1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "392ecad9",
+   "attrs": "data-testid=thing data-thing=t2 data-report=392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "392ecad9",
+   "own": "t2 cco:ont00001090 (Measurement Unit of Pressure) From the LLM's replya supplierat:object-type-attribute~1rack-1~1purchase-date-12Evidence 1 for ot:object-type~1rack-1-1. W-CHK-THING-ICE · t2 · class · cco:ont00001090 · R-S38 — class cco:ont00001090 (Measurement Unit of Pressure) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  }
+ ]
+}
+event 104: no download; message "Nothing was saved."
+after event 104: {
+ "message": "Nothing was saved.",
+ "sections": [
+  "47ccd583",
+  "392ecad9"
+ ],
+ "items": [
+  {
+   "key": "at:object-type-attribute~1licence-0~1owner-7",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1notes-2",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1code-8",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "t1",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1notes-2-10",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1active-1",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1purchase-date-3",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "ot:object-type~1licence-0-0",
+   "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+   "section": "47ccd583",
+   "block": "known:ot:object-type~1licence-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-2-5",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "known:ot:object-type~1licence-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1version-0",
+   "dec": "Rejected by Name \"quoted\" \\ back",
+   "section": "47ccd583",
+   "block": "known:ot:object-type~1licence-0-0",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1status-11",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": "split:ot:object-type~1licence-0-0",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1serial-number-9",
+   "dec": "Carried. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved.",
+   "section": "47ccd583",
+   "block": "split:ot:object-type~1licence-0-0",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-3-6",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "47ccd583",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ot:object-type~1rack-1-1",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1rack-1~1purchase-date-12",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:object-type-attribute~1rack-1~1status-13",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:object-type-attribute~1rack-1~1capacity-gb-14",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "ct:ot:object-type~1rack-1-1",
+   "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+   "section": "392ecad9",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "ot:object-type~1licence-0-0 and th:at:object-type-attribute~1licence-0~1notes-2 will be saved as ot:object-type~1licence-0-0. Clear decision",
+   "section": "47ccd583",
+   "block": "ot:object-type~1licence-0-0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-thing=t1 data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "47ccd583",
+   "own": "t1 cco:ont00001326 (Land Transportation Artifact) From the LLM's replyPhysical IT equipment tracked by the asset teamat:object-type-attribute~1licence-0~1notes-2 at:object-type-attribute~1licence-0~1purchase-date-3Evidence 1 for ot:object-type~1licence-0-0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-thing=t2 data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "47ccd583",
+   "own": "t2 cco:ont00000173 (Civilian Role) From the LLM's replya teamat:object-type-attribute~1licence-0~1a-b-c-3-6 at:object-type-attribute~1licence-0~1owner-7Evidence 2 for ot:object-type~1licence-0-0. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "ot:object-type~1licence-0-0",
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-thing=ot:object-type~1licence-0-0 data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-known= data-token=k:ot:object-type~1licence-0-0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "47ccd583",
+   "own": "ot:object-type~1licence-0-0 Known from the previous SDD cco:ont00000561 (Dam) E-ACC-THING-ACT · ot:object-type~1licence-0-0 · — · — · R-S39 — A merge, split or confirmation of these decisions names ot:object-type~1licence-0-0 in a way R-S39 does not admit. ot:object-type~1licence-0-0 and th:at:object-type-attribute~1licence-0~1notes-2 will be saved as ot:object-type~1licence-0-0. Clear decision Reject thingMerge with…Split…"
+  },
+  {
+   "thing": null,
+   "report": "47ccd583",
+   "attrs": "data-testid=thing data-report=47ccd583d7ff449343e4c41dba10a361c3b03b6e68d091bc414537adcbc44bcd data-split-from=ot:object-type~1licence-0-0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:object-type~1licence-0-0",
+   "section": "47ccd583",
+   "own": "Split from ot:object-type~1licence-0-0 cco:ont00000561 (Dam) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "report": "392ecad9",
+   "attrs": "data-testid=thing data-thing=t1 data-report=392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "392ecad9",
+   "own": "t1 cco:ont00000944 (Thermal Imaging Artifact Function) From the LLM's replyEmoji 😀 rack 🖥️, math 𝔘𝔫, CJK ext 𠜎ot:object-type~1rack-1-1The records of ot:object-type~1rack-1-1 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "392ecad9",
+   "attrs": "data-testid=thing data-thing=t2 data-report=392ecad9d663e513911a23b578709b78d6a4953d23b24240c94a3b9f65fd401b data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "392ecad9",
+   "own": "t2 cco:ont00001090 (Measurement Unit of Pressure) From the LLM's replya supplierat:object-type-attribute~1rack-1~1purchase-date-12Evidence 1 for ot:object-type~1rack-1-1. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  }
+ ]
+}

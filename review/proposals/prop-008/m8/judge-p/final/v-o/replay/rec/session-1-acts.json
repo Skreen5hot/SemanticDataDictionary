@@ -1,0 +1,355 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "ot:object-type~1cost-center-0-0",
+   "decision": "reject",
+   "report": "e295b6ad6d3a48ba2ca8b946bb2ba942d58af5d8002a21e8a7d698ed1be7e7c2",
+   "by": "Alice",
+   "at": "2026-12-16T08:44:51Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1site-1~1version-1",
+   "decision": "accept",
+   "report": "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c",
+   "by": "Alice",
+   "at": "2026-12-16T08:44:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1site-1~1cost-center-2-6",
+   "decision": "accept",
+   "report": "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:44:59Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+     "id": "t2"
+    },
+    {
+     "report": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+     "id": "t3"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T08:45:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1cost-center-0~1url-0",
+   "decision": "accept",
+   "report": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+   "by": "Bob",
+   "at": "2026-12-16T08:45:14Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:object-type~1site-1-1",
+    "at:object-type-attribute~1site-1~1version-2-2",
+    "at:object-type-attribute~1site-1~1serial-number-3",
+    "at:object-type-attribute~1site-1~1status-4",
+    "at:object-type-attribute~1site-1~1cost-center-5"
+   ],
+   "reports": [
+    "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+    "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+    "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+    "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+    "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T08:45:18Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "report": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+     "id": "t2"
+    },
+    {
+     "report": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a",
+     "id": "t3"
+    }
+   ],
+   "clears": 3,
+   "by": "Bob",
+   "at": "2026-12-16T08:45:26Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:object-type~1cost-center-0-0",
+   "decision": "reject",
+   "clears": 0,
+   "by": "Bob",
+   "at": "2026-12-16T08:45:26Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:object-type~1cost-center-0-0"
+   ],
+   "reports": [
+    "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a"
+   ],
+   "by": "Bob",
+   "at": "2026-12-16T08:45:26Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "rejectThing",
+   "step": 3,
+   "by": "Alice",
+   "t0": "2026-12-16T08:44:51.549Z",
+   "t1": "2026-12-16T08:44:51.718Z",
+   "extra": {
+    "ref": "e295b6ad6d3a48ba2ca8b946bb2ba942d58af5d8002a21e8a7d698ed1be7e7c2|t1",
+    "items": [
+     "ot:object-type~1cost-center-0-0"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "e295b6ad6d3a48ba2ca8b946bb2ba942d58af5d8002a21e8a7d698ed1be7e7c2|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 8,
+   "by": "Alice",
+   "t0": "2026-12-16T08:44:57.038Z",
+   "t1": "2026-12-16T08:44:57.224Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-1~1version-1",
+    "rp": "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1site-1~1version-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 11,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:44:59.792Z",
+   "t1": "2026-12-16T08:44:59.950Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-1~1cost-center-2-6",
+    "rp": "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1site-1~1cost-center-2-6",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": 22,
+   "by": "Bob",
+   "t0": "2026-12-16T08:45:14.187Z",
+   "t1": "2026-12-16T08:45:14.528Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c|t1",
+     "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c|t2",
+     "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a|t1",
+     "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a|t2",
+     "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a|t3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "t3"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 23,
+   "by": "Bob",
+   "t0": "2026-12-16T08:45:14.750Z",
+   "t1": "2026-12-16T08:45:14.834Z",
+   "extra": {
+    "key": "at:object-type-attribute~1cost-center-0~1url-0",
+    "rp": "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Bob",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1cost-center-0~1url-0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": 25,
+   "by": "Bob",
+   "t0": "2026-12-16T08:45:18.562Z",
+   "t1": "2026-12-16T08:45:18.768Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-16T08:45:26.237Z",
+   "t1": "2026-12-16T08:45:26.445Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c|t1",
+     "34870ad436b75951b1440bfc3a921737a5cd868ba0a4f0ac2f6ec7f29ca92d7c|t2",
+     "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a|t1",
+     "86c42e0628d12065e4b0ad6807ef01f545c86fa36f62863efdde6d0a9090460a|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": true
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-16T08:45:26.666Z",
+   "t1": "2026-12-16T08:45:26.750Z",
+   "extra": {
+    "key": "ot:object-type~1cost-center-0-0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1cost-center-0-0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Bob",
+   "t0": "2026-12-16T08:45:26.841Z",
+   "t1": "2026-12-16T08:45:26.980Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

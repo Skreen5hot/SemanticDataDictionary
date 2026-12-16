@@ -106,6 +106,12 @@ const RECORDED = {
   // Task O: the judge's fresh seed m8-o-a, n = 300 (m8/judge.md O4): session 152, a harness defect in the Reject thing
   // grouping when the next Reject falls in the same second (shown at the run's timing by m8/judge-o/v-o/replay/o152-same-second.mjs)
   'm8-o-a': { seed: 'm8-o-a', sessions: [152] },
+  // Task P: CI 05d260d's V-O failures, both harness defects (a split's moved attribute now about the record; Clear decision
+  // on a known thing's split relabelled by a merge)
+  '05d260d': { seed: 'rc-vo-05d260d2842989d07cc6009e5bd2ef088c45000b', sessions: [148, 247] },
+  // Task P: the judge's fresh seed m8-p-b, session 97 (a known thing's split kept through a later merge)
+  'm8-p-a': { seed: 'm8-p-a', sessions: [25] }, // Task P: a split's attribute brought by a merge, the merge then cleared (P-Q1)
+  'm8-p-b': { seed: 'm8-p-b', sessions: [97, 222] }, // 222: Clear decision on a split relabelled through a chain of merges via a known thing
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -380,7 +386,10 @@ async function runSession(i, browser, opts = {}) {
   const { P1, P2, P3 } = opts.props || MAIN; const SCRIPT = opts.script || null;
   const seed = `${opts.tag || TAG}/V-O/${i}${SCRIPT ? `/script-${SCRIPT}` : ''}`; const r = new Rng(seed); const carriedSession = !SCRIPT && i % 10 === 0; const PROJECT = !SCRIPT && PROJ_EVERY > 0 && !carriedSession && i % PROJ_EVERY === PROJ_EVERY - 1;
   const c1 = P1.begin(seed), c2 = P2.begin(seed), c3 = P3.begin(seed);
-  const dir = join(WORK, String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
+  // Task P (m8-p-b session 1, m8-p-d session 3; V-O3): a pin and a run's session of the same index shared one work
+  // directory, so the run's `sdd prompt --out-dir` met the pin's (E-OUT-EXISTS) and the reliance set took the pin's
+  // PromptSet. A pin's directory is now its own
+  const dir = join(WORK, opts.props ? `pin-${i}${SCRIPT ? `-${SCRIPT}` : ''}` : String(i)); mkdirSync(dir, { recursive: true }); let fileN = 0; const f = (n) => join(dir, `${fileN++}-${n}`);
   const trace = []; const rec = []; const ex = { acts: {}, pastes: {}, saves: { downloaded: 0, refused: 0, pr3: 0, mismatchRefused: 0 }, unknown: {}, unknownHtml: {}, adopted: {}, actSideEffects: {}, quotedMissing: {}, refusalCodes: {}, carriedVerified: 0, mappingsChecked: 0, thingsChecked: 0, notes: [] };
   const context = await browser.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   await context.addInitScript(({ on }) => { Object.defineProperty(window, 'showDirectoryPicker', on ? { configurable: true, value: async () => (await navigator.storage.getDirectory()).getDirectoryHandle('V-O project', { create: true }) } : { value: undefined, configurable: true }); }, { on: PROJECT });
@@ -485,7 +494,11 @@ async function runSession(i, browser, opts = {}) {
       const F = e ? (e.known ? { known: e.from } : { report: e.sec, id: e.from }) : null;
       // (a split of the survivor of a merge moves attributes about the thing merged into it as well: V-O session 223)
       const FM = F ? membersOf(F).mem : [];
-      for (const k of e ? e.moved : b.items) { if (F && aboutNow(k) && !FM.some((U) => isAboutT(k, U))) { ex.rtSplitMovedElsewhere = (ex.rtSplitMovedElsewhere || 0) + 1; continue; } ab.add(k); }
+      // Task P (CI 05d260d, V-O session 148): a moved attribute whose proposal currently shown says `about: record` is about
+      // its type's effective referent (CV-O2 (b): currently about); until Task P `record` resolved to no thing, so such an
+      // attribute was still taken as about the split's new thing (counted, rtSplitMovedToRecord)
+      const aboutNowR = (k) => { const p = proposalOf(k); if (p && p.m && p.m.about === 'record' && OWNER.has(k)) return effRef(OWNER.get(k)); return aboutNow(k); };
+      for (const k of e ? e.moved : b.items) { const u = F ? aboutNowR(k) : null; if (u && !FM.some((U) => sameThing(u, U) || isAboutT(k, U))) { ex.rtSplitMovedElsewhere = (ex.rtSplitMovedElsewhere || 0) + 1; if (!aboutNow(k)) ex.rtSplitMovedToRecord = (ex.rtSplitMovedToRecord || 0) + 1; continue; } ab.add(k); }
     } else if (b.id) {
       const T = b.known ? { known: b.id } : { report: b.report, id: b.id };
       const mb = membersOf(T); const members = mb.mem; unknownMembers = mb.unknown;
@@ -780,6 +793,9 @@ async function runSession(i, browser, opts = {}) {
           ex.earlierStaysJudged = (ex.earlierStaysJudged || 0) + 1;
           const here = obs.blocks.some((z) => z.sec === e.sec && z.known && z.id === e.id && z.confirmation); ex.q812Conf ||= {}; const kk = here ? 'A1 (on its block where made)' : 'elsewhere (A2: on the merge\'s block)'; ex.q812Conf[kk] = (ex.q812Conf[kk] || 0) + 1;
           failOnce(e, 'earlierStays', RC.earlierStays, !bad.length, `${what}: the Confirm assessed of ${e.id} made in reply ${e.sec.slice(0, 8)} at step ${e.step}, ${e.id} merged in reply ${later[0].sec.slice(0, 8)} at step ${later[0].step}: ${bad.join('; ')}; the sections shown ${shown}`); } }
+      // Task P (P-Q2, open): a known thing's split whose thing a merge took away: where another section shows its moved
+      // attributes, in a block Split from (CV-O2 (ii)) or on the merged-away thing's block (Q-M8-12 (i) A), counted only
+      if (e.kind === 'split' && e.known && inMerge(e)) { const mv = new Set(e.moved); for (const it of obs.items || []) { if (it.sec === e.sec || !mv.has(it.key)) continue; const inSplit = obs.blocks.some((z) => z.sec === it.sec && z.splitFrom && z.items.includes(it.key)); ex.pq2SplitMergedAway ||= {}; const kk = inSplit ? 'in a block Split from' : 'not in a split block'; ex.pq2SplitMergedAway[kk] = (ex.pq2SplitMergedAway[kk] || 0) + 1; } }
       if (e.kind !== 'merge' && inMerge(e)) { ex.madeInNotJudged = (ex.madeInNotJudged || 0) + 1; continue; } // a split or confirmation of a thing merged: where it shows is the merge's
       const s = secs.get(e.sec); const bad = [];
       if (!s) bad.push('the section is not shown');
@@ -857,6 +873,15 @@ async function runSession(i, browser, opts = {}) {
       if (!there && e.kind === 'split' && !e.known) { const paired = (y) => o.mergeNotes.some((n) => n.sec === e.sec && (n.quoted || []).slice(0, 2).includes(e.from) && (n.quoted || []).slice(0, 2).includes(y.splitFrom));
         const z = o.blocks.find((y) => y.splitFrom && y.splitFrom !== e.from && !y.splitElsewhere && y.sec === e.sec && (y.items.length ? y.items.every((k) => e.moved.includes(k)) : paired(y) && !M.made.some((x) => x !== e && x.kind === 'split' && x.sec === e.sec && x.from === y.splitFrom))); // Task M (CI 135afc1, V-O session 198): also when another split of the session already has that label (the moved attributes tell them apart)
         if (z) { if (isTid(e.from) && !isTid(z.splitFrom)) (M.relabelledKnown ||= new Map()).set(`${e.sec}|${z.splitFrom}`, [...e.moved]); e.from = z.splitFrom; e.desc = madeDesc(e); there = true; ex.splitRelabelled = (ex.splitRelabelled || 0) + 1; } }
+      // Task P (m8-p-b V-O session 97): a split of a known thing K that a later merge takes into another thing is shown as
+      // `Split from {survivor}`, its block in the section where it was made (Q-M8-11, A). It is the same split, standing
+      // until its Clear decision; until Task P the model dropped it (no block `Split from K` was left), and Reject thing on
+      // the survivor then reached the attributes it moved. It is kept, under its own key, while a merge note pairs K with
+      // the label's thing, or a standing merge of the model joins them (counted, knownSplitKeptThroughMerge); where its
+      // moved attributes are shown in other sections is then not judged (a split of a thing merged: P-Q2, open)
+      if (!there && e.kind === 'split' && e.known) { const mem = membersOf({ known: e.from }).mem;
+        const joined = (y) => o.mergeNotes.some((n) => (n.quoted || []).slice(0, 2).includes(e.from) && (n.quoted || []).slice(0, 2).includes(y.splitFrom)) || mem.some((U) => U.known && U.known === y.splitFrom);
+        if (o.blocks.some((y) => y.splitFrom && y.splitFrom !== e.from && !y.splitElsewhere && y.sec === e.sec && joined(y))) { there = true; ex.knownSplitKeptThroughMerge = (ex.knownSplitKeptThroughMerge || 0) + 1; } }
       // Task N (Q-M8-12 (ii), open: either placement admitted): a Confirm assessed of a known thing K that a standing merge
       // made in another section takes away may be shown on that merge's authoritative block (A2, the page on 8bad6d02 and fbd2929e) instead
       // of K's block where it was made (A1). The act stands either way (M-Q1 decided (3)); until Task N the model dropped it
@@ -1084,7 +1109,12 @@ async function runSession(i, browser, opts = {}) {
     }
     { // reliance: the CLI's C-S3 PromptSet for the same inputs (its warnings, e.g. W-PROMPT-LINES, are shown by the page)
       const od = f('promptset'); const args = ['prompt', K, I, ...(lines ? ['--max-lines', String(lines)] : []), ...(M.prevPath ? ['--previous', M.prevPath] : []), '--out-dir', od];
-      const pr = await sdd(args, { netlog: NETLOG }); corpus.addText(pr.stdout.toString('utf8')); corpus.addText(pr.stderr || '');
+      // Task P (m8-p-b V-O session 1, m8-p-d session 3): V-O3 found the page's quoted W-PROMPT-LINES missing from the reliance
+      // set from step 0. The call is retried once when it exits non-zero or writes no PromptSet, and the failure is recorded
+      // (notes; counted, reliancePromptRetried); the note showed the cause, E-OUT-EXISTS (a pin's work directory, fixed above)
+      let pr = await sdd(args, { netlog: NETLOG });
+      if (pr.code !== 0 || !existsSync(join(od, 'prompt-set.jsonld'))) { ex.reliancePromptRetried = (ex.reliancePromptRetried || 0) + 1; ex.notes.push(`reliance sdd prompt: exit ${pr.code}, PromptSet ${existsSync(join(od, 'prompt-set.jsonld')) ? 'written' : 'absent'}, stderr ${JSON.stringify((pr.stderr || '').slice(0, 300))}; retried`); pr = await sdd(args, { netlog: NETLOG }); }
+      corpus.addText(pr.stdout.toString('utf8')); corpus.addText(pr.stderr || '');
       for (const fn of ['prompt-set.jsonld']) { const fp = join(od, fn); if (existsSync(fp)) corpus.addJson(readFileSync(fp, 'utf8')); }
     }
     o = await observe(page); sameState(before, stateOf(o), 'build/copy'); return nb;
@@ -1453,6 +1483,11 @@ async function runSession(i, browser, opts = {}) {
     // the survivor covers it), so the Clear decision pressed on t1's block may clear the Confirm assessed act that named
     // t2, merged into t1 (Task D, session 37): the act cleared is judged by `clears`, and its thing up to the merges
     if (k === 'clearConfirm' && ref.startsWith('known:') && !splitUndone(p, ref)) return one(/^clear ?confirm(ation)?$/i, [], { clearing: true, viaMergeK: `k:${refParts(ref)[0]}`, clearsKind: /^confirm$/ });
+    // Task P (CI 05d260d, V-O session 247): a split of a known thing that a later merge into another known thing took away
+    // shows its block as `Split from {survivor}`; its Clear decision's act names the thing split, as the split was made
+    // (SDD R-S39), or the survivor: judged up to the merges exported before it, as for a confirmation (counted,
+    // clearSplitKnownViaMerge). Until Task P the act had to name the survivor's key
+    if (k === 'clearConfirm' && knownSplit(ref) && splitUndone(p, ref)) return one(/^clear ?split$/i, [], { clearing: true, viaMergeK: `k:${splitParts(ref).from}`, viaMergeKCount: 'clearSplitKnownViaMerge' });
     if (k === 'clearConfirm') return splitUndone(p, ref) ? one(/^clear ?split$/i, mustOf(ref), { clearing: true, ...sp }) : one(/^clear ?confirm(ation)?$/i, ref.startsWith('split:') ? mustOf(ref) : [refParts(ref)[0]], { clearing: true, ...(ref.startsWith('split:') ? sp : { viaMerge: refParts(ref)[1] }), clearsKind: /^confirm$/ });
     if (k === 'relation') return one(/^relation$/, [x.key, ...(x.v ? [x.v] : [])], { relationIs: x.v || null, clearing: !x.v, opt: (B[x.key]?.rel ?? '') === (x.v || '') }); // choosing the value already chosen changes nothing
     // an entry that leaves the field's text as it was (the same text typed again) commits no change. Before (Task E): "W-PRO1-Δ24
@@ -1527,8 +1562,11 @@ async function runSession(i, browser, opts = {}) {
           fail(P1, c1, e.clearing ? AC.clear : AC.order, `${what}: ${p.kind} at step ${p.step} (${JSON.stringify(e.must).slice(0, 200)}) by ${JSON.stringify(p.by)}: ${a ? `the act exported in its place is ${JSON.stringify(a).slice(0, 300)}` : 'no act exported for it (the export ends)'}; context ${ctx(i)}`); return;
         }
         const S = strsOf(a); const miss = e.must.filter((z) => !S.includes(z));
-        if (e.viaMerge && !(a.thing && [...mergeClass(acts.slice(0, i), e.viaMerge, idsOfExport)].includes(a.thing.id))) miss.push(`${e.viaMerge} (or a thing merged with it)`);
-        if (e.viaMergeK && !(a.thing && mergeClass(acts.slice(0, i), e.viaMergeK, idsOfExportK).has(a.thing.id ? a.thing.id : `k:${a.thing.key}`))) miss.push(`${e.viaMergeK.slice(2)} (or a thing merged with it)`); if (e.viaMergeK && a.thing && a.thing.key !== e.viaMergeK.slice(2)) ex.clearConfirmViaKnownMerge = (ex.clearConfirmViaKnownMerge || 0) + 1;
+        // Task P (m8-p-b V-O session 222): the merges are followed through known things too (t2 merged with a known thing
+        // that is merged with t1: a chain); until Task P a known thing (`{key}`) broke the chain (counted, viaMergeThroughKnown)
+        if (e.viaMerge && !(a.thing && [...mergeClass(acts.slice(0, i), e.viaMerge, idsOfExportK)].includes(a.thing.id))) miss.push(`${e.viaMerge} (or a thing merged with it)`);
+        else if (e.viaMerge && a.thing && a.thing.id !== e.viaMerge && ![...mergeClass(acts.slice(0, i), e.viaMerge, idsOfExport)].includes(a.thing.id)) ex.viaMergeThroughKnown = (ex.viaMergeThroughKnown || 0) + 1;
+        if (e.viaMergeK && !(a.thing && mergeClass(acts.slice(0, i), e.viaMergeK, idsOfExportK).has(a.thing.id ? a.thing.id : `k:${a.thing.key}`))) miss.push(`${e.viaMergeK.slice(2)} (or a thing merged with it)`); if (e.viaMergeK && a.thing && a.thing.key !== e.viaMergeK.slice(2)) { const cn = e.viaMergeKCount || 'clearConfirmViaKnownMerge'; ex[cn] = (ex[cn] || 0) + 1; }
         const extraKeys = e.exactKeys ? S.filter((z) => slotKeys.includes(z) && !e.exactKeys.includes(z)) : [];
         const relBad = 'relationIs' in e && 'relation' in a && (a.relation ?? null) !== e.relationIs;
         if (e.clearsKind) { const c = Number.isInteger(a.clears) ? acts[a.clears] : null; if (!(c && e.clearsKind.test(kindOf(c)) && JSON.stringify(c.thing) === JSON.stringify(a.thing))) miss.push(`the act it clears (clears ${JSON.stringify(a.clears)}: ${JSON.stringify(c).slice(0, 160)}) is a confirm act on its thing`); }
@@ -1805,7 +1843,16 @@ async function runSession(i, browser, opts = {}) {
         if (c.length) { const [kind, z] = rj.pick(c);
           if (kind !== 'merge') await doClearConfirm(z);
           else { let cleared_ = null; const idx = o.mergeNotes.indexOf(z); const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: 'Clear decision', exact: true }); rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
-            if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `known step ${s}`); } } } } }
+            if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `known step ${s}`);
+              // Task P (m8-p-a V-O session 25): "Clear decision on the act removes it … and the other sections show the thing's
+              // blocks as they would without the act" (CV-O2). A standing split of one of the merge's things that moved an
+              // attribute only the merge brought no longer moves it: the page shows it on its own thing's block again, in no
+              // block Split from. The model's split keeps only the attributes some block Split from its thing still holds, or
+              // that no block shows (counted, clearMergeSplitShrunk; what the act record then says is P-Q1)
+              }
+              { const pr = cleared_.pair.split('|'); for (const z of M.made) { if (z.kind !== 'split' || !pr.includes(z.from)) continue;
+                const gone = z.moved.filter((k) => !o.blocks.some((y) => y.splitFrom && y.items.includes(k)) && o.blocks.some((y) => !y.splitFrom && y.items.includes(k)));
+                if (gone.length) { z.moved = z.moved.filter((k) => !gone.includes(k)); z.desc = madeDesc(z); ex.clearMergeSplitShrunk = (ex.clearMergeSplitShrunk || 0) + 1; } } } } } } }
       else await save(`known step ${s}`); // "sessions save to check it" (V-O1): a determined note's key against the SDD written
       decTextsOk(o, `known step ${s}`); if (rj.bool(0.3)) await goToMerge(`known step ${s}`); if (rj.bool(0.4)) await goToElse(`known step ${s}`); v3(o);
     }
@@ -2038,7 +2085,7 @@ function write(final) {
     properties: [P1.json(), P2.json(), P3.json()],
     acts: sum((s) => s.ex?.acts), pastes: sum((s) => s.ex?.pastes), saves: sum((s) => s.ex?.saves), refusalCodes: sum((s) => s.ex?.refusalCodes), observations: sum((s) => Object.fromEntries(Object.entries(s.ex || {}).filter(([, v]) => typeof v === 'number'))), unknownTexts: sum((s) => s.ex?.unknown), unknownHtml: Object.assign({}, ...sessions.map((s) => s.ex?.unknownHtml || {})), quotedMissing: sum((s) => s.ex?.quotedMissing),
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
-    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain', 'splitTwoInOneSection', 'batchNoCurrent', 'pointerNotJudged', 'q812TwoRefs', 'earlierKnownJudged', 'earlierKnownNoItem', 'earlierStaysJudged', 'q812ConfOnMergeBlock', 'noteKeyWrittenJudged', 'earlierOwnMergeNotJudged', 'earlierOwnMergeJudged', 'noteNeutralDetermined', 'chainNeutralAllDetermined', 'noteNeutralSaveJudged', 'noteNeutralSaveNotJudged', 'noteNeutralSurvivorRetired', 'g2EvidenceDisagrees', 'q813Open', 'q813Written', 'q813SplitOpen', 'q813SplitWritten', 'clearConfirmViaKnownMerge', 'pointerOfJudgedInChain', 'chainNoteNotPlaced', 'splitOfTwoUndone'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1), q812Form: sum((s) => s.ex?.q812Form), q812Conf: sum((s) => s.ex?.q812Conf),
+    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain', 'splitTwoInOneSection', 'batchNoCurrent', 'pointerNotJudged', 'q812TwoRefs', 'earlierKnownJudged', 'earlierKnownNoItem', 'earlierStaysJudged', 'q812ConfOnMergeBlock', 'noteKeyWrittenJudged', 'earlierOwnMergeNotJudged', 'earlierOwnMergeJudged', 'noteNeutralDetermined', 'chainNeutralAllDetermined', 'noteNeutralSaveJudged', 'noteNeutralSaveNotJudged', 'noteNeutralSurvivorRetired', 'g2EvidenceDisagrees', 'q813Open', 'q813Written', 'q813SplitOpen', 'q813SplitWritten', 'clearConfirmViaKnownMerge', 'pointerOfJudgedInChain', 'chainNoteNotPlaced', 'splitOfTwoUndone', 'rtSplitMovedToRecord', 'clearSplitKnownViaMerge', 'knownSplitKeptThroughMerge', 'viaMergeThroughKnown', 'reliancePromptRetried', 'clearMergeSplitShrunk'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1), q812Form: sum((s) => s.ex?.q812Form), q812Conf: sum((s) => s.ex?.q812Conf), pq2SplitMergedAway: sum((s) => s.ex?.pq2SplitMergedAway), pq2Sessions: sessions.filter((s) => s.ex?.pq2SplitMergedAway).map((s) => Number(s.seed.split('/').pop())),
       // Task K: the open states, counted apart (Q-M8-6, Q-M8-8 by outcome; Q-M8-7 by what the block offers), with their sessions
       openScope: sum((s) => s.ex?.openScope), openScopeSessions: sessions.filter((s) => s.ex?.openScope).map((s) => Number(s.seed.split('/').pop())), q87: sum((s) => s.ex?.q87), q87Sessions: sessions.filter((s) => s.ex?.q87).map((s) => Number(s.seed.split('/').pop())), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
     regressions: Object.fromEntries(Object.entries(REGRESSIONS).map(([k, ids]) => { const ran = sessions.filter((s) => ids.includes(Number(s.seed.split('/').pop()))); return [k, { sessions: ids.length, ran: ran.length, failing: ran.filter((s) => !s.ok).map((s) => Number(s.seed.split('/').pop())).sort((a, b) => a - b) }]; })),

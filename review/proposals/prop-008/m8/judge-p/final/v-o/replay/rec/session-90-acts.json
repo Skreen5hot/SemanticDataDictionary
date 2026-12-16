@@ -1,0 +1,609 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1purchase-date-2",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1purchase-date-2"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:57:52Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1ip-address-3"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:57:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1owner-5",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1owner-5"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:57:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "keys": [
+    "at:object-type-attribute~1licence-0~1url-2-7"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:57:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1scan-event-1-1",
+   "keys": [
+    "ot:object-type~1scan-event-1-1",
+    "at:object-type-attribute~1site-2~1code-9",
+    "at:object-type-attribute~1site-2~1notes-11",
+    "ct:ot:object-type~1site-2-2"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:57:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1site-2-2",
+   "keys": [
+    "ot:object-type~1site-2-2",
+    "at:object-type-attribute~1site-2~1gro-e-10"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:57:53Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "relation": "cco:ont00001828",
+   "by": "",
+   "at": "2026-12-16T08:57:57Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "text": "NULL,null, n/a",
+   "by": "",
+   "at": "2026-12-16T08:58:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+   "decision": "accept",
+   "report": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T08:58:02Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "relation": "cco:ont00001993",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T08:58:03Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1site-2-2",
+   "decision": "reject",
+   "report": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58",
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T08:58:03Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+   "decision": "accept",
+   "clears": 8,
+   "by": "Aaron Damiano",
+   "at": "2026-12-16T08:58:04Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "decision": "accept",
+   "report": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:58:05Z"
+  },
+  {
+   "act": "keepCarried",
+   "key": "at:object-type-attribute~1site-2~1code-9",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:58:09Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "relation": "cco:ont00001858",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-16T08:58:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1url-2-7",
+   "decision": "reject",
+   "report": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:12Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:57:52.714Z",
+   "t1": "2026-12-16T08:57:52.783Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1purchase-date-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:57:52.825Z",
+   "t1": "2026-12-16T08:57:53.036Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:57:53.101Z",
+   "t1": "2026-12-16T08:57:53.176Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1owner-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:57:53.230Z",
+   "t1": "2026-12-16T08:57:53.303Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:57:53.362Z",
+   "t1": "2026-12-16T08:57:53.440Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1scan-event-1-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:57:53.528Z",
+   "t1": "2026-12-16T08:57:53.776Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1site-2-2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 1,
+   "by": "",
+   "t0": "2026-12-16T08:57:57.659Z",
+   "t1": "2026-12-16T08:57:57.713Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1url-2-7",
+    "v": "cco:ont00001828"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001828",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "v": "cco:ont00001828"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 5,
+   "by": "",
+   "t0": "2026-12-16T08:58:02.111Z",
+   "t1": "2026-12-16T08:58:02.123Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1url-2-7"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001828",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001828",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "v": "NULL,null, n/a",
+     "mode": "enter"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 6,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T08:58:02.733Z",
+   "t1": "2026-12-16T08:58:02.853Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+    "rp": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 7,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T08:58:03.201Z",
+   "t1": "2026-12-16T08:58:03.281Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1url-2-7",
+    "v": "cco:ont00001993"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001828",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001993",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "v": "cco:ont00001993"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 8,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T08:58:03.741Z",
+   "t1": "2026-12-16T08:58:03.864Z",
+   "extra": {
+    "key": "ot:object-type~1site-2-2",
+    "rp": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1site-2-2",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 9,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T08:58:04.129Z",
+   "t1": "2026-12-16T08:58:04.245Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1ip-address-3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1ip-address-3",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 10,
+   "by": "Aaron Damiano",
+   "t0": "2026-12-16T08:58:04.522Z",
+   "t1": "2026-12-16T08:58:04.650Z",
+   "extra": {
+    "ref": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58|t3",
+    "items": [],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58|t3",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 12,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:58:05.392Z",
+   "t1": "2026-12-16T08:58:05.528Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1url-2-7",
+    "rp": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001993",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "cco:ont00001993",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 16,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:58:09.052Z",
+   "t1": "2026-12-16T08:58:09.117Z",
+   "extra": {
+    "ref": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58|t2",
+    "items": [],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58|t2",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "keep",
+   "step": 17,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:58:09.457Z",
+   "t1": "2026-12-16T08:58:09.533Z",
+   "extra": {
+    "key": "at:object-type-attribute~1site-2~1code-9"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1site-2~1code-9",
+     "nth": 0,
+     "name": "Keep as carried"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 20,
+   "by": "Ж. Тестер 😀",
+   "t0": "2026-12-16T08:58:11.928Z",
+   "t1": "2026-12-16T08:58:11.988Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1url-2-7",
+    "v": "cco:ont00001858"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "cco:ont00001993",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "cco:ont00001858",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "v": "cco:ont00001858"
+    }
+   ]
+  },
+  {
+   "kind": "reject",
+   "step": 22,
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:12.719Z",
+   "t1": "2026-12-16T08:58:12.821Z",
+   "extra": {
+    "key": "at:object-type-attribute~1licence-0~1url-2-7",
+    "rp": "299dc59dc99a4f60ccaf7bea16629e41586cf6cea321a406891b5bd7e58edb58"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": "cco:ont00001858",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    },
+    {
+     "dec": "Rejected by Eve <b>x</b>",
+     "rel": "cco:ont00001858",
+     "ne": "NULL,null, n/a",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1licence-0~1url-2-7",
+     "nth": 0,
+     "name": "Reject"
+    }
+   ]
+  }
+ ]
+}

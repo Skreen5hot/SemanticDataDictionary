@@ -1,0 +1,1 @@
+87d55e0 Task P: V-O harness defect behind m8-p-b session 1 and m8-p-d session 3 (V-O3): a pin and a session of the same index shared a work directory clean
