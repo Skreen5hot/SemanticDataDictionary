@@ -14,6 +14,7 @@ defined in `make-v3.py`. Its anchors must each occur exactly once at the commit 
 | First (inconclusive) | `86fc9d6`, `71d4f8cf` | Task J | s1–s13, p1–p12 | `run-v3.out.txt` only. The clean page failed V-O under that harness, so the page mutants' V-O lines say nothing. The logs were not kept. |
 | Second | `0247356`, `8bad6d02` | Task K phase 2a | s1–s13, p1–p12; s14 planted by hand | `run-v3b.sh`, `run-v3b.out.txt`, `logs-final/` |
 | **Final, page mutants** | **`4ab8a6e`, `3737e3df`** | **Task N (`e596678`)** | **p1–p14** | `run-v3c.sh`, `run-v3c.out.txt`, `run-v3c-repros.sh`, `run-v3c-repros.out.txt`, `logs-n/` |
+| **p15** | **`05d260d`, `7872cf8a`** | orchestrator, after the J-M8-5 fix | p15 | `run-v3d.sh`, `run-v3d.out.txt`, `logs-p15/` |
 
 The service mutants are not rerun in the final run. Between `0247356` and `4ab8a6e` only `site/session.mjs` changed
 among `src/core`, `site` and the runner (`git diff --stat 0247356 4ab8a6e -- src/core site tools/run-witnesses.mjs`).
@@ -82,11 +83,12 @@ They are listed in `logs-n/<mutant>.h-o3.log`.
 | p12 | a relation no longer offered is kept | **1 fail (W-PRO8-Δ23) only** | — | — | — | — | yes |
 | p13 | a merge or confirmation keeps its section by another reply's survivor (undoes J-M8-2, N-Q2) | — | — | — | **m8-m-a (237) only** | **J-M8-2, J-M8-4** | yes |
 | p14 | the note names a survivor the save does not write (undoes J-M8-3) | — | — | — | **m8-m-b (243) only**, both runs | — | yes |
+| p15 | Go to the confirmation focuses a copy in any section, not the one its text names (undoes J-M8-5) | — (102/102) | — (19/19) | — | **4ab8a6e only** | **J-M8-5** | yes |
 
-**All 14 page mutants and all 14 service mutants are caught: 28 of 28.** The earlier 17/17 on `25c0fc1` is historical.
+**All 15 page mutants and all 14 service mutants are caught: 29 of 29.** The earlier 17/17 on `25c0fc1` is historical.
 
 **Thin coverage, for the record:**
-- p9, p13 and p14 are each caught by one recorded seed, and not by the issued scenes or a fresh V-O at n = 30.
+- p9, p13, p14 and p15 are each caught by one recorded seed (p15 also by the J-M8-5 repro), and not by the issued scenes or a fresh V-O at n = 30.
 - p13 is also caught by the judge's repros.
 - p12 is caught only by the scene W-PRO8-Δ23.
 - The builder's own site and browser tests (not independent) also pin J-M8-2, J-M8-3 and N-Q2.
