@@ -32,10 +32,10 @@ Types:
 | Issue | User impact | Type | Next action | UAT impact | Release blocker |
 |---|---|---|---|---|---|
 | Q-M8-3. A rejected type and several replies: the save takes every supplied reply's proposal of it into account (refusal E-ACC-ABOUT) | Changes whether a save is refused | Spec: **for Aaron** (§3) | Decide | None | Text only |
-| Q-M8-4. A type's current `referentClass` and its effective referent | Could change the class written | Spec: **for Aaron** | Decide | None | Text only, unless decided against the page |
-| Q-M8-6. Which carried attributes Reject thing reaches when a reply moves one to another thing | Changes which decisions Reject thing makes | Spec: **for Aaron** | Decide | None | Yes, if decided against the page |
-| Q-M8-7. A known thing merged in two sections: where its confirmation and acts are shown | Where a confirmation appears; whether Reject thing reaches the same items | Spec: **for Aaron** | Decide | None | Yes, if decided against the page |
-| Q-M8-8. Whether Reject thing's (a) and (c) reach through a merge | Changes which decisions Reject thing makes | Spec: **for Aaron** | Decide | None | Yes, if decided against the page |
+| Q-M8-4. A type's current `referentClass` and its effective referent | Which relations the chooser offers while a reconsidered type waits | Spec: **for Aaron** | Decide (recommend A: a small page change) | None | No |
+| Q-M8-6. Which carried attributes Reject thing reaches when a reply moves one to another thing | Today Reject thing can overturn an accept the person made on another reply | Spec: **for Aaron** | Decide (recommend C: a small page change) | None | **Yes**, until decided and built |
+| Q-M8-7. A known thing merged in two sections: where its confirmation and acts are shown | Today one confirmation shows in two sections, each with its own Clear decision | Spec: **for Aaron** | Decide (recommend A: a small-to-medium page change) | None | No: placement only, and the save is the same |
+| Q-M8-8. Whether Reject thing's (a) and (c) reach through a merge | Changes which decisions Reject thing makes | Spec: **for Aaron** | Decide (recommend A: as built) | None | No |
 | Q-M8-13. A carried item that a merge reopens: the save writes it open, while the page still says the carried acceptance will be saved | The page's text disagrees with the saved result | Spec: **for Aaron** | Decide | Rare, outside the walkthrough | **Yes**, as it bears on a user's decision. Option A is a text change |
 | Q-M8-1. Which key a refusal names when both merge references are unresolved | The wording of a refusal | Spec, routine | Take A | None | No |
 | Q-M8-2. Which block shows a merge whose survivor is another thing; chain pointers | Layout | Spec, routine | Take A, A2 (as the page does) | None | No |
@@ -71,13 +71,26 @@ These six questions change what a save does, or what the page says will be saved
 | Q-M8-8 | A: (a) and (c) reach through a merge | The merged thing is one thing in the save |
 | Q-M8-13 | A: keep the save as it is. While the merge stands, the item says it will be saved open | The page then says what the save does. Re-pointing (C) would record an acceptance nobody made |
 
-How far the product already matches each recommendation:
-- **Q-M8-3:** matches (the CLI as built).
-- **Q-M8-13:** the save matches. The item's text is a small page change.
-- **Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-8:** not yet confirmed against the current page. The record suggests that for
-  Q-M8-6 the page follows another option: the judge's V-O "agrees 110 of 110" with the current behaviour. Before you
-  decide, I will have the builder report, in one short check, what the page does for each of the four. That way you
-  can see which choices would mean a page change.
+What the current page does, from the builder's read-only check of `7090d96` (reading only, no run):
+
+| Question | Page today | Change to follow the recommendation |
+|---|---|---|
+| Q-M8-3 | A (the CLI as built) | none |
+| Q-M8-4 | B: the domain is not judged while a reconsidered type waits for a reply | small (one condition) |
+| Q-M8-6 | A: Reject thing on T also replaces an accept made on a reply that puts the attribute about another thing | small (about 10 lines), plus one new test for each of the two states |
+| Q-M8-7 | neither: the acts follow A, but the confirmation shows on every such block (J-M8-5's state: in both sections) | small to medium |
+| Q-M8-8 | A | none |
+| Q-M8-13 | A for the save; the item's text is missing | small (text) |
+
+**Effect on the UAT candidate:**
+- Taking all six recommendations means one builder round: Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-13, plus the link text in §1.
+- None of these cases is reached by the UAT walkthrough. UAT can start on `7872cf8a` and does not wait for these
+  decisions.
+- The replacement candidate repeats no walkthrough check.
+
+**Q-M8-6 matters most for the result of a user's decisions.** On today's page, **Reject thing** can overturn an
+accept the person made on another reply. Under C it cannot. I recommend C, and I recommend treating today's
+behaviour as a release blocker.
 
 ## 4. Remaining-work baseline and route to the UAT candidate
 
@@ -125,8 +138,8 @@ Estimate: 1–1.5 days after Aaron's decisions.
 
   Further random testing may find more of that kind.
 - The judge's usage limit stopped it once (2026-12-16, overnight).
-- Any decision in §3 that the page does not already follow adds a builder round and repeats the affected gates.
-  Q-M8-6 is the likeliest.
+- §3's recommendations mean one builder round (Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-13, and the link text). That round
+  repeats the affected checks, then the full gates and both workflows. Estimate: 1–1.5 days after the decisions.
 
 ## 5. Gates for the release recommendation
 
