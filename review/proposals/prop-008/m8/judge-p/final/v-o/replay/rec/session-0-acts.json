@@ -1,0 +1,315 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1server-0-0",
+   "keys": [
+    "ot:object-type~1server-0-0",
+    "at:object-type-attribute~1organization-1~1cost-center-2-9"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:44:53Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+   "keys": [
+    "at:object-type-attribute~1server-0~1ports-protocols-0"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:44:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1organization-1~1ports-protocols-2-5",
+   "keys": [
+    "at:object-type-attribute~1organization-1~1ports-protocols-2-5"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:44:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1organization-1~1ip-address-7",
+   "keys": [
+    "at:object-type-attribute~1organization-1~1ip-address-7"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:44:54Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1organization-1~1name-1",
+   "keys": [
+    "at:object-type-attribute~1organization-1~1name-1"
+   ],
+   "by": "",
+   "at": "2026-12-16T08:44:55Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1organization-1~1ip-address-7",
+   "relation": "cco:ont00001925",
+   "by": "",
+   "at": "2026-12-16T08:44:59Z"
+  },
+  {
+   "act": "keepCarried",
+   "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+   "by": "",
+   "at": "2026-12-16T08:44:59Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b",
+    "id": "t3"
+   },
+   "by": "Alice",
+   "at": "2026-12-16T08:45:06Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1organization-1~1ip-address-7",
+   "decision": "reject",
+   "report": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b",
+   "by": "Alice",
+   "at": "2026-12-16T08:45:06Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1organization-1~1cost-center-2-9",
+   "decision": "accept",
+   "report": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b",
+   "by": "Alice",
+   "at": "2026-12-16T08:45:07Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:44:53.692Z",
+   "t1": "2026-12-16T08:44:53.848Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1server-0-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:44:53.936Z",
+   "t1": "2026-12-16T08:44:54.168Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:44:54.236Z",
+   "t1": "2026-12-16T08:44:54.451Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1organization-1~1ports-protocols-2-5",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:44:54.527Z",
+   "t1": "2026-12-16T08:44:54.741Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1organization-1~1ip-address-7",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:44:54.819Z",
+   "t1": "2026-12-16T08:44:55.090Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1organization-1~1name-1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 0,
+   "by": "",
+   "t0": "2026-12-16T08:44:59.104Z",
+   "t1": "2026-12-16T08:44:59.258Z",
+   "extra": {
+    "key": "at:object-type-attribute~1organization-1~1ip-address-7",
+    "v": "cco:ont00001925"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "cco:ont00001925",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1organization-1~1ip-address-7",
+     "nth": 0,
+     "v": "cco:ont00001925"
+    }
+   ]
+  },
+  {
+   "kind": "keep",
+   "step": 1,
+   "by": "",
+   "t0": "2026-12-16T08:44:59.744Z",
+   "t1": "2026-12-16T08:44:59.969Z",
+   "extra": {
+    "key": "at:object-type-attribute~1server-0~1ports-protocols-0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+     "nth": 0,
+     "name": "Keep as carried"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 7,
+   "by": "Alice",
+   "t0": "2026-12-16T08:45:06.163Z",
+   "t1": "2026-12-16T08:45:06.330Z",
+   "extra": {
+    "conf": [
+     "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b|t3"
+    ],
+    "ref": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b|t3"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b|t3",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 8,
+   "by": "Alice",
+   "t0": "2026-12-16T08:45:06.727Z",
+   "t1": "2026-12-16T08:45:06.917Z",
+   "extra": {
+    "ref": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b|t3",
+    "items": [
+     "at:object-type-attribute~1organization-1~1ip-address-7"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b|t3",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 10,
+   "by": "Alice",
+   "t0": "2026-12-16T08:45:07.486Z",
+   "t1": "2026-12-16T08:45:07.901Z",
+   "extra": {
+    "key": "at:object-type-attribute~1organization-1~1cost-center-2-9",
+    "rp": "3f202810da7c87aeac4635eb17c6238382e8579fd162202861b2256c08be922b"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1organization-1~1cost-center-2-9",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  }
+ ]
+}

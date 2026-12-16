@@ -1,0 +1,59 @@
+order other: th:at:object-type-attribute~1ports-protocols-0~1version-8 acceptance.at 2026-12-15T18:05:39Z -> 2026-12-15T18:05:38Z
+page sha256 7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e
+previous SDD sha256 22ff554d873df7cd9def413545b1207510cf5dc5e52305f259906551cc0e1740
+paste 1: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+paste 2: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+Merge dialog lists: ["t1","t2","th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2"]
+before the save: {
+ "notes": [
+  {
+   "section": "602aea1d",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+   "text": "th:at:object-type-attribute~1ports-protocols-0~1version-8 and th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 will be saved as th:at:object-type-attribute~1ports-protocols-0~1version-8. Clear decision"
+  }
+ ],
+ "pointers": [
+  {
+   "section": "23303811",
+   "block": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+   "text": "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2 of Reply 602aea1d is merged into th:at:object-type-attribute~1ports-protocols-0~1version-8; the merge is on its block in Reply 602aea1d. Go to the merge"
+  }
+ ],
+ "version": [
+  {
+   "section": "602aea1d",
+   "decision": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+  }
+ ]
+}
+saved: {
+ "version": {
+  "about": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+  "acceptance": {
+   "decision": "accepted",
+   "by": "Dana Reviewer",
+   "at": "2026-12-15T18:05:39Z"
+  }
+ },
+ "things": [
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2#2",
+   3
+  ],
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+   3
+  ],
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+   1
+  ]
+ ],
+ "retiredThings": [
+  [
+   "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+   "th:at:object-type-attribute~1ports-protocols-0~1version-8"
+  ]
+ ]
+}
+VERDICT note names th:at:object-type-attribute~1ports-protocols-0~1version-8: written by the save

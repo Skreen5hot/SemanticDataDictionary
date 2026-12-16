@@ -1,0 +1,340 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1rack-0~1purchase-date-2-4",
+   "relation": "cco:ont00001793",
+   "by": "",
+   "at": "2026-12-16T08:58:30Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1rack-0~1label-0",
+   "relation": "cco:ont00001783",
+   "by": "",
+   "at": "2026-12-16T08:58:30Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1rack-0~1a-b-c-5",
+   "relation": "cco:ont00001953",
+   "by": "",
+   "at": "2026-12-16T08:58:34Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb",
+    "id": "t2"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:58:35Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "report": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb",
+    "id": "t2"
+   },
+   "clears": 3,
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:58:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-0~1url-1",
+   "decision": "accept",
+   "report": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:58:36Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1rack-0~1label-0",
+   "relation": "cco:ont00001958",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:58:36Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb",
+    "id": "t2"
+   },
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:58:37Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-0~1version-9",
+   "decision": "accept",
+   "report": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb",
+   "by": "Dana Reviewer",
+   "at": "2026-12-16T08:58:37Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "relation",
+   "step": 3,
+   "by": "",
+   "t0": "2026-12-16T08:58:30.663Z",
+   "t1": "2026-12-16T08:58:30.719Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-0~1purchase-date-2-4",
+    "v": "cco:ont00001793"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001793",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1rack-0~1purchase-date-2-4",
+     "nth": 0,
+     "v": "cco:ont00001793"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 4,
+   "by": "",
+   "t0": "2026-12-16T08:58:30.904Z",
+   "t1": "2026-12-16T08:58:30.980Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-0~1label-0",
+    "v": "cco:ont00001783"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001783",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1rack-0~1label-0",
+     "nth": 0,
+     "v": "cco:ont00001783"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 9,
+   "by": "",
+   "t0": "2026-12-16T08:58:34.262Z",
+   "t1": "2026-12-16T08:58:34.328Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-0~1a-b-c-5",
+    "v": "cco:ont00001953"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001953",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1rack-0~1a-b-c-5",
+     "nth": 0,
+     "v": "cco:ont00001953"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 10,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:58:34.822Z",
+   "t1": "2026-12-16T08:58:35.384Z",
+   "extra": {
+    "conf": [
+     "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2"
+    ],
+    "ref": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "clearConfirm",
+   "step": 11,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:58:35.709Z",
+   "t1": "2026-12-16T08:58:35.844Z",
+   "extra": {
+    "conf": [
+     "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2"
+    ],
+    "ref": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2",
+     "name": "Clear decision",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 12,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:58:36.092Z",
+   "t1": "2026-12-16T08:58:36.215Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-0~1url-1",
+    "rp": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-0~1url-1",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "relation",
+   "step": 13,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:58:36.575Z",
+   "t1": "2026-12-16T08:58:36.982Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-0~1label-0",
+    "v": "cco:ont00001958"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": "cco:ont00001783",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": "cco:ont00001958",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1rack-0~1label-0",
+     "nth": 0,
+     "v": "cco:ont00001958"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": 14,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:58:37.249Z",
+   "t1": "2026-12-16T08:58:37.372Z",
+   "extra": {
+    "conf": [
+     "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2"
+    ],
+    "ref": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 15,
+   "by": "Dana Reviewer",
+   "t0": "2026-12-16T08:58:37.738Z",
+   "t1": "2026-12-16T08:58:38.322Z",
+   "extra": {
+    "key": "at:object-type-attribute~1rack-0~1version-9",
+    "rp": "058f496c5d852fea3132a420bfb1383d9334b1f64e0c0c06fac865ef66a3b5eb"
+   },
+   "item": [
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1rack-0~1version-9",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  }
+ ]
+}

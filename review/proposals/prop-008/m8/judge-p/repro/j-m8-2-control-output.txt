@@ -1,0 +1,105 @@
+paste A: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+paste B: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+{
+ "what": "after reply B",
+ "sections": [
+  {
+   "report": "4deea2dc",
+   "heading": "Reply 4deea2dc · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "4deea2dc",
+     "data-known": false,
+     "data-split-from": null,
+     "items": [],
+     "notes": []
+    },
+    {
+     "data-thing": "th:at:Organization/Cost Center",
+     "data-report": "4deea2dc",
+     "data-known": true,
+     "data-split-from": null,
+     "items": [
+      "at:Organization/Cost Center: Accepted by Aaron Damiano"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "report": "3cc841b5",
+   "heading": "Reply 3cc841b5 · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "3cc841b5",
+     "data-known": false,
+     "data-split-from": null,
+     "items": [
+      "ot:Organization: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+     ],
+     "notes": []
+    },
+    {
+     "data-thing": "th:at:Organization/Cost Center",
+     "data-report": "3cc841b5",
+     "data-known": true,
+     "data-split-from": null,
+     "items": [],
+     "notes": []
+    }
+   ]
+  }
+ ]
+}
+Merge dialog lists: ["ot:Organization","th:at:Organization/Cost Center"]
+{
+ "what": "after the merge in B",
+ "sections": [
+  {
+   "report": "4deea2dc",
+   "heading": "Reply 4deea2dc · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "4deea2dc",
+     "data-known": false,
+     "data-split-from": null,
+     "items": [],
+     "notes": []
+    },
+    {
+     "data-thing": "th:at:Organization/Cost Center",
+     "data-report": "4deea2dc",
+     "data-known": true,
+     "data-split-from": null,
+     "items": [
+      "at:Organization/Cost Center: Accepted by Aaron Damiano"
+     ],
+     "notes": [
+      "merged-into-note: th:at:Organization/Cost Center is merged into t1 of Reply 3cc841b5 and will be saved with it. Go to the merge"
+     ]
+    }
+   ]
+  },
+  {
+   "report": "3cc841b5",
+   "heading": "Reply 3cc841b5 · batch 1/1 · round 1",
+   "blocks": [
+    {
+     "data-thing": "t1",
+     "data-report": "3cc841b5",
+     "data-known": false,
+     "data-split-from": null,
+     "items": [
+      "ot:Organization: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again."
+     ],
+     "notes": [
+      "merge-note: t1 and th:at:Organization/Cost Center are to be merged; the key they will be saved as is not yet determined. Clear decision"
+     ]
+    }
+   ]
+  }
+ ]
+}

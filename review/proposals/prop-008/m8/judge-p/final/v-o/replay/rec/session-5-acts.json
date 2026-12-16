@@ -1,0 +1,1659 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Rack 0",
+   "keys": [
+    "ot:Rack 0",
+    "at:Rack 0/Cost~0Center",
+    "at:Rack 0/IP Address 2",
+    "at:Rack 0/a~1b~0c",
+    "at:Cost~0Center 1/Serial Number"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:06Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Code",
+   "keys": [
+    "at:Rack 0/Code"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/IP Address",
+   "keys": [
+    "at:Rack 0/IP Address"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Status",
+   "keys": [
+    "at:Rack 0/Status"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:07Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Rack 0/Email",
+   "keys": [
+    "at:Rack 0/Email"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/a~1b~0c",
+   "keys": [
+    "at:Cost~0Center 1/a~1b~0c"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:08Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Name",
+   "keys": [
+    "at:Cost~0Center 1/Name"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Notes",
+   "keys": [
+    "at:Cost~0Center 1/Notes"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Notes 2",
+   "keys": [
+    "at:Cost~0Center 1/Notes 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/a~1b~0c 2",
+   "keys": [
+    "at:Cost~0Center 1/a~1b~0c 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:09Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Active",
+   "keys": [
+    "at:Cost~0Center 1/Active"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:10Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Start",
+   "keys": [
+    "at:Cost~0Center 1/Start"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Label 🏷",
+   "keys": [
+    "at:Cost~0Center 1/Label 🏷"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:11Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Code 2",
+   "keys": [
+    "at:Cost~0Center 1/Code 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Capacity GB",
+   "keys": [
+    "at:Cost~0Center 1/Capacity GB"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Name 2",
+   "keys": [
+    "at:Cost~0Center 1/Name 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:12Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/a~1b~0c 3",
+   "keys": [
+    "at:Cost~0Center 1/a~1b~0c 3"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Cost~0Center 1/Capacity GB 2",
+   "keys": [
+    "at:Cost~0Center 1/Capacity GB 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Approved",
+   "keys": [
+    "ot:Approved",
+    "at:Approved/URL",
+    "at:Approved/Größe 3",
+    "at:Approved/Name"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Approved/Ports~1Protocols",
+   "keys": [
+    "at:Approved/Ports~1Protocols"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:13Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Approved/Größe",
+   "keys": [
+    "at:Approved/Größe"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:14Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Approved/Label 🏷",
+   "keys": [
+    "at:Approved/Label 🏷"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:14Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Approved/Start",
+   "keys": [
+    "at:Approved/Start"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Software 3",
+   "keys": [
+    "ot:Software 3",
+    "at:Software 3/Ports~1Protocols 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Cost~0Center 1",
+   "keys": [
+    "ot:Cost~0Center 1"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:15Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Approved/Größe 2",
+   "keys": [
+    "at:Approved/Größe 2"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:16Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Start",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Name 2",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/a~1b~0c 3",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Status",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Notes",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:23Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Approved/Label 🏷",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/IP Address",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:25Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Cost~0Center 1/Code 2",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:25Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Approved/Start",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:26Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Rack 0/Cost~0Center",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:27Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Approved/Name",
+   "decision": "accept",
+   "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+   "by": "Alice",
+   "at": "2026-12-16T08:48:29Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Approved/Name",
+   "decision": "accept",
+   "clears": 36,
+   "by": "Alice",
+   "at": "2026-12-16T08:48:30Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Rack 0/Code"
+   ],
+   "by": "Alice",
+   "at": "2026-12-16T08:48:33Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:06.835Z",
+   "t1": "2026-12-16T08:48:06.942Z",
+   "extra": {
+    "key": "ot:Rack 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Rack 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:07.121Z",
+   "t1": "2026-12-16T08:48:07.441Z",
+   "extra": {
+    "key": "at:Rack 0/Code"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Code",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:07.592Z",
+   "t1": "2026-12-16T08:48:07.724Z",
+   "extra": {
+    "key": "at:Rack 0/IP Address"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/IP Address",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:07.864Z",
+   "t1": "2026-12-16T08:48:08.116Z",
+   "extra": {
+    "key": "at:Rack 0/Status"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Status",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:08.247Z",
+   "t1": "2026-12-16T08:48:08.347Z",
+   "extra": {
+    "key": "at:Rack 0/Email"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Email",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:08.729Z",
+   "t1": "2026-12-16T08:48:08.866Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/a~1b~0c"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/a~1b~0c",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:09.039Z",
+   "t1": "2026-12-16T08:48:09.176Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Name",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:09.338Z",
+   "t1": "2026-12-16T08:48:09.462Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:09.602Z",
+   "t1": "2026-12-16T08:48:09.757Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Notes 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Notes 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:09.927Z",
+   "t1": "2026-12-16T08:48:10.074Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/a~1b~0c 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/a~1b~0c 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:10.296Z",
+   "t1": "2026-12-16T08:48:10.804Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:11.008Z",
+   "t1": "2026-12-16T08:48:11.493Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:11.660Z",
+   "t1": "2026-12-16T08:48:11.876Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:12.118Z",
+   "t1": "2026-12-16T08:48:12.240Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Code 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Code 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:12.609Z",
+   "t1": "2026-12-16T08:48:12.707Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Capacity GB"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Capacity GB",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:12.853Z",
+   "t1": "2026-12-16T08:48:12.954Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Name 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Aaron Damiano",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Name 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:13.099Z",
+   "t1": "2026-12-16T08:48:13.188Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/a~1b~0c 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/a~1b~0c 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:13.330Z",
+   "t1": "2026-12-16T08:48:13.426Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Capacity GB 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Capacity GB 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:13.604Z",
+   "t1": "2026-12-16T08:48:13.740Z",
+   "extra": {
+    "key": "ot:Approved"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Approved",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:13.881Z",
+   "t1": "2026-12-16T08:48:13.991Z",
+   "extra": {
+    "key": "at:Approved/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:14.149Z",
+   "t1": "2026-12-16T08:48:14.269Z",
+   "extra": {
+    "key": "at:Approved/Größe"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Größe",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:14.625Z",
+   "t1": "2026-12-16T08:48:14.723Z",
+   "extra": {
+    "key": "at:Approved/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:14.866Z",
+   "t1": "2026-12-16T08:48:15.257Z",
+   "extra": {
+    "key": "at:Approved/Start"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Start",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:15.401Z",
+   "t1": "2026-12-16T08:48:15.741Z",
+   "extra": {
+    "key": "ot:Software 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Software 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:15.867Z",
+   "t1": "2026-12-16T08:48:15.970Z",
+   "extra": {
+    "key": "ot:Cost~0Center 1"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Dana Reviewer",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Cost~0Center 1",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:16.291Z",
+   "t1": "2026-12-16T08:48:16.429Z",
+   "extra": {
+    "key": "at:Approved/Größe 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Größe 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:21.040Z",
+   "t1": "2026-12-16T08:48:21.463Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Start",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:21.823Z",
+   "t1": "2026-12-16T08:48:22.063Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Name 2",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Name 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:22.331Z",
+   "t1": "2026-12-16T08:48:22.557Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/a~1b~0c 3",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/a~1b~0c 3",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:22.820Z",
+   "t1": "2026-12-16T08:48:23.006Z",
+   "extra": {
+    "key": "at:Rack 0/Status",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Status",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:23.264Z",
+   "t1": "2026-12-16T08:48:23.461Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Notes",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Notes",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:23.914Z",
+   "t1": "2026-12-16T08:48:24.280Z",
+   "extra": {
+    "key": "at:Approved/Label 🏷",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Label 🏷",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:24.847Z",
+   "t1": "2026-12-16T08:48:25.399Z",
+   "extra": {
+    "key": "at:Rack 0/IP Address",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/IP Address",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:25.730Z",
+   "t1": "2026-12-16T08:48:26.003Z",
+   "extra": {
+    "key": "at:Cost~0Center 1/Code 2",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Cost~0Center 1/Code 2",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:26.429Z",
+   "t1": "2026-12-16T08:48:26.704Z",
+   "extra": {
+    "key": "at:Approved/Start",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Start",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 1",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:27.744Z",
+   "t1": "2026-12-16T08:48:28.007Z",
+   "extra": {
+    "key": "at:Rack 0/Cost~0Center",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Rack 0/Cost~0Center",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 2",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:29.080Z",
+   "t1": "2026-12-16T08:48:29.409Z",
+   "extra": {
+    "key": "at:Approved/Name",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Name",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 3",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:30.659Z",
+   "t1": "2026-12-16T08:48:31.051Z",
+   "extra": {
+    "key": "at:Approved/Name"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Alice from the previous SDD is what will be saved.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Name",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 4",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:32.282Z",
+   "t1": "2026-12-16T08:48:32.651Z",
+   "extra": {
+    "key": "at:Approved/Label 🏷",
+    "rp": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Approved/Label 🏷",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 5",
+   "by": "Alice",
+   "t0": "2026-12-16T08:48:33.536Z",
+   "t1": "2026-12-16T08:48:34.412Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t1",
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t2",
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t3",
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t4",
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t5",
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t6",
+     "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t7",
+     "known:th:at:Cost~0Center 1/Name",
+     "known:ot:Software 3"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "cf2d7e3c6928c9dd1c4426870d2132993dc3a1d5c4629f5f292c9ba6b0a6e3b0|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Rack 0/Code"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  }
+ ]
+}

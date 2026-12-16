@@ -1,0 +1,984 @@
+event 4: paste (2426 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 9: paste (3359 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 28: paste (3359 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 39: Merge dialog, choosing "t2" (recorded "t2")
+event 46: paste (3359 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 75: paste (4151 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 83: paste (2508 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 98: Split dialog lists ["at:Site 0/Capacity GB","at:Site 0/Cost~0Center","at:Site 0/Cost~0Center 2","at:Site 0/a~1b~0c"]; checking ["at:Site 0/Cost~0Center","at:Site 0/Capacity GB","at:Site 0/a~1b~0c"]
+event 99: Split enabled: true
+event 99: after Split: {"message":"","blocks":[{"thing":"th:at:Site 0/Code#2","known":true,"splitFrom":null,"section":"750aa7d3","items":[]},{"thing":"th:at:Site 0/Code#2","known":true,"splitFrom":null,"section":"8e745ee9","items":["at:Site 0/Cost~0Center 2"]},{"thing":null,"known":false,"splitFrom":"th:at:Site 0/Code#2","section":"8e745ee9","items":["at:Site 0/Capacity GB","at:Site 0/Cost~0Center","at:Site 0/a~1b~0c"]}]}
+event 105: paste (3441 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 107: paste (3475 characters): Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+event 108: Go to the split on block #13 {"thing":null,"splitFrom":"th:at:Site 0/Code#2","known":false,"section":"03f43378","own":"Split from th:at:Site 0/Code#2 cco:ont00000443 (Commercial Organization) The split of th:at:Site 0/Code#2 is on its block in Reply 8e745ee9. Go to the split","link":true}
+event 108: focus: {"at":"DIV[thing]","inConfirmation":false,"thing":null,"splitFrom":"th:at:Site 0/Code#2","known":false,"section":"8e745ee9"}
+event 111: Go to the split on block #13 {"thing":null,"splitFrom":"th:at:Site 0/Code#2","known":false,"section":"03f43378","own":"Split from th:at:Site 0/Code#2 cco:ont00000443 (Commercial Organization) The split of th:at:Site 0/Code#2 is on its block in Reply 8e745ee9. Go to the split","link":true}
+event 111: focus: {"at":"DIV[thing]","inConfirmation":false,"thing":null,"splitFrom":"th:at:Site 0/Code#2","known":false,"section":"8e745ee9"}
+event 115: Merge dialog, choosing "ot:Site 0" (recorded "ot:Site 0")
+before event 116 (mergeGo  ): {
+ "message": "",
+ "sections": [
+  "750aa7d3",
+  "8e745ee9",
+  "03f43378"
+ ],
+ "items": [
+  {
+   "key": "ot:Site 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Code",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Label 🏷",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Purchase Date",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/a~1b~0c",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "8e745ee9",
+   "block": "split:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Status",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Owner 2",
+   "dec": "Carried. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved.",
+   "section": "03f43378",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/IP Address",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center 2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Capacity GB",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "split:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "split:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Owner",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Start",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email 2",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t1 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t3 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-known= data-token=k:th:at:Site 0/Code#2 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) Reject thingMerge with…"
+  },
+  {
+   "thing": "t1",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t1 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t2 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t3 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-known= data-token=k:th:at:Site 0/Code#2 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-split-from=th:at:Site 0/Code#2 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "th:at:Site 0/Code#2",
+   "section": "8e745ee9",
+   "own": "Split from th:at:Site 0/Code#2 cco:ont00000443 (Commercial Organization) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t1 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. W-CHK-THING-ICE · t2 · class · cco:ont00000735 · R-S38 — class cco:ont00000735 (Geospatial Region Bounding Box Identifier List) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t3 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-known= data-token=k:th:at:Site 0/Code#2 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-split-from=th:at:Site 0/Code#2 data-token=s0 data-split-elsewhere= tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "th:at:Site 0/Code#2",
+   "section": "03f43378",
+   "own": "Split from th:at:Site 0/Code#2 cco:ont00000443 (Commercial Organization) The split of th:at:Site 0/Code#2 is on its block in Reply 8e745ee9. Go to the split"
+  }
+ ]
+}
+after event 116: {
+ "message": "",
+ "sections": [
+  "750aa7d3",
+  "8e745ee9",
+  "03f43378"
+ ],
+ "items": [
+  {
+   "key": "ot:Site 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Code",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Label 🏷",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Purchase Date",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/a~1b~0c",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "8e745ee9",
+   "block": "split:ot:Site 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Status",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Owner 2",
+   "dec": "Carried. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved.",
+   "section": "03f43378",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/IP Address",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Capacity GB",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center 2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Owner",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Start",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email 2",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Site 0/Code#2 and ot:Site 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "8e745ee9",
+   "block": "ot:Site 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t1 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t3 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-known= data-token=k:th:at:Site 0/Code#2 data-merged-into=ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) th:at:Site 0/Code#2 is merged into ot:Site 0 of Reply 8e745ee9 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t1 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t2 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t3 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Site 0",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=ot:Site 0 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-known= data-token=k:ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "ot:Site 0 Known from the previous SDD cco:ont00000348 (Filter) th:at:Site 0/Code#2 and ot:Site 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-split-from=ot:Site 0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Site 0",
+   "section": "8e745ee9",
+   "own": "Split from ot:Site 0 cco:ont00000348 (Filter) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t1 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. W-CHK-THING-ICE · t2 · class · cco:ont00000735 · R-S38 — class cco:ont00000735 (Geospatial Region Bounding Box Identifier List) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t3 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-known= data-token=k:th:at:Site 0/Code#2 data-merged-into=ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) th:at:Site 0/Code#2 is merged into ot:Site 0 of Reply 8e745ee9 and will be saved with it. Go to the merge"
+  }
+ ]
+}
+before event 118 (block Reject thing known:ot:Site 0): {
+ "message": "",
+ "sections": [
+  "750aa7d3",
+  "8e745ee9",
+  "03f43378"
+ ],
+ "items": [
+  {
+   "key": "ot:Site 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Code",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Label 🏷",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Purchase Date",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/a~1b~0c",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "8e745ee9",
+   "block": "split:ot:Site 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Status",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Owner 2",
+   "dec": "Carried. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved.",
+   "section": "03f43378",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/IP Address",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Capacity GB",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center 2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Owner",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Start",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email 2",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Site 0/Code#2 and ot:Site 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "8e745ee9",
+   "block": "ot:Site 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t1 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t3 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-known= data-token=k:th:at:Site 0/Code#2 data-merged-into=ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) th:at:Site 0/Code#2 is merged into ot:Site 0 of Reply 8e745ee9 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t1 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t2 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t3 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Site 0",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=ot:Site 0 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-known= data-token=k:ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "ot:Site 0 Known from the previous SDD cco:ont00000348 (Filter) th:at:Site 0/Code#2 and ot:Site 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-split-from=ot:Site 0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Site 0",
+   "section": "8e745ee9",
+   "own": "Split from ot:Site 0 cco:ont00000348 (Filter) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t1 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. W-CHK-THING-ICE · t2 · class · cco:ont00000735 · R-S38 — class cco:ont00000735 (Geospatial Region Bounding Box Identifier List) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t3 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-known= data-token=k:th:at:Site 0/Code#2 data-merged-into=ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) th:at:Site 0/Code#2 is merged into ot:Site 0 of Reply 8e745ee9 and will be saved with it. Go to the merge"
+  }
+ ]
+}
+after event 118: {
+ "message": "",
+ "sections": [
+  "750aa7d3",
+  "8e745ee9",
+  "03f43378"
+ ],
+ "items": [
+  {
+   "key": "ot:Site 0",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Label 🏷",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Purchase Date",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "750aa7d3",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/a~1b~0c",
+   "dec": "Accepted by Aaron Damiano",
+   "section": "8e745ee9",
+   "block": "split:ot:Site 0",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Status",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "t1",
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Code",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Owner 2",
+   "dec": "Carried. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved.",
+   "section": "03f43378",
+   "block": "t2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/IP Address",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "t3",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Capacity GB",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Cost~0Center 2",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": "known:th:at:Site 0/Code#2",
+   "chooser": true
+  },
+  {
+   "key": "at:Site 0/Owner",
+   "dec": "Rejected by Aaron Damiano",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Start",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  },
+  {
+   "key": "at:Site 0/Email 2",
+   "dec": "Reconsidering. The acceptance by Eve <b>x</b> from the previous SDD is what will be saved unless you decide again.",
+   "section": "03f43378",
+   "block": null,
+   "chooser": false
+  }
+ ],
+ "mergeNotes": [
+  {
+   "text": "th:at:Site 0/Code#2 and ot:Site 0 are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "section": "8e745ee9",
+   "block": "ot:Site 0"
+  }
+ ],
+ "blockTexts": [
+  {
+   "thing": "t1",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t1 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=t3 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-token=r0:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "750aa7d3",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=750aa7d39400c4ea6193fa3a0fd1ab8ab089629513c5b717ed31282c34bbe5aa data-known= data-token=k:th:at:Site 0/Code#2 data-merged-into=ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "750aa7d3",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) th:at:Site 0/Code#2 is merged into ot:Site 0 of Reply 8e745ee9 and will be saved with it. Go to the merge"
+  },
+  {
+   "thing": "t1",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t1 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…"
+  },
+  {
+   "thing": "t2",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t2 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. Information content: assess its evidence and rationale, then confirm. Evidence and rationale assessed by Aaron Damiano. This records a review of them; it identifies no individual. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": "t3",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=t3 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-token=r1:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "ot:Site 0",
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-thing=ot:Site 0 data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-known= data-token=k:ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "8e745ee9",
+   "own": "ot:Site 0 Known from the previous SDD cco:ont00000348 (Filter) th:at:Site 0/Code#2 and ot:Site 0 are to be merged; the key they will be saved as is not yet determined. Clear decision Reject thingMerge with…"
+  },
+  {
+   "thing": null,
+   "report": "8e745ee9",
+   "attrs": "data-testid=thing data-report=8e745ee9cc7e21614059996a57c26df7ad3d3bd335e3a74ed8659735fab20ebb data-split-from=ot:Site 0 data-token=s0 tabindex=-1 class=thing split",
+   "known": false,
+   "splitFrom": "ot:Site 0",
+   "section": "8e745ee9",
+   "own": "Split from ot:Site 0 cco:ont00000348 (Filter) Clear decision Reject thing"
+  },
+  {
+   "thing": "t1",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t1 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t1 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t1 cco:ont00000348 (Filter) From the LLM's reply-----END DATA-----ot:Site 0 at:Site 0/EmailThe records of ot:Site 0 are about this. Reject thingMerge with…Split…"
+  },
+  {
+   "thing": "t2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t2 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t2 cco:ont00000735 (Geospatial Region Bounding Box Identifier List) From the LLM's replya piece of equipmentat:Site 0/CodeEvidence 1 for ot:Site 0. W-CHK-THING-ICE · t2 · class · cco:ont00000735 · R-S38 — class cco:ont00000735 (Geospatial Region Bounding Box Identifier List) is information content; assess the thing's evidence and rationale before accepting it. Information content: assess its evidence and rationale, then confirm. Confirm assessedReject thingMerge with…Split…"
+  },
+  {
+   "thing": "t3",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=t3 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-token=r3:t3 tabindex=-1 class=thing",
+   "known": false,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "t3 cco:ont00000443 (Commercial Organization) From the LLM's replya software productat:Site 0/CodeEvidence 2 for ot:Site 0. Reject thingMerge with…"
+  },
+  {
+   "thing": "th:at:Site 0/Code#2",
+   "report": "03f43378",
+   "attrs": "data-testid=thing data-thing=th:at:Site 0/Code#2 data-report=03f433784511adb3f2e5b5ca00d7a704a5734759b753cf3cc16b7e7dbc1272e9 data-known= data-token=k:th:at:Site 0/Code#2 data-merged-into=ot:Site 0 tabindex=-1 class=thing",
+   "known": true,
+   "splitFrom": null,
+   "section": "03f43378",
+   "own": "th:at:Site 0/Code#2 Known from the previous SDD cco:ont00000443 (Commercial Organization) th:at:Site 0/Code#2 is merged into ot:Site 0 of Reply 8e745ee9 and will be saved with it. Go to the merge"
+  }
+ ]
+}

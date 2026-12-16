@@ -1686,3 +1686,265 @@ is made* (ii); **Split…**).**
     `holds the blocks the acts made in it name`. It left out `src/`, `site/`, `aids/` and `node_modules/` but not
     `m8/builder*`. It listed file names only, and it listed one file, `harness/props/v-o10.mjs`.
   - No other breach.
+
+# Task P: the full set on the page with J-M8-5 fixed (`05d260d`, page `7872cf8a`), and CI's two V-O failures on it
+
+The independent judge wrote this: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for Aaron
+Damiano, registrar and product owner. The worktree is `C:/Users/aaron/sdd-wt/m8judgeN`, branch `p8-m8judgeN`. The
+coordinator directed two merges: prop-008 `05d260d`, then `31402a3`.
+- `node tools/build-site.mjs` built `dist/index.html`:
+  `7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e`, 2,493,382 bytes, as the coordinator gave it.
+- `31402a3` adds only `m8/ci-05d260d/` and `m8/mutants/`, so the page did not change.
+- The page was checked before and after every run (`page-hash.txt` in each folder of `m8/judge-p/`).
+
+**In short.**
+- **No page defect was found.**
+- **J-M8-5 is fixed.** Its repro gives `VERDICT defect: false`. **Go to the confirmation** now focuses the
+  confirmation in Reply `b8737c5d`, the one its text names. The control is unchanged.
+- **101 passes.** `--recorded 4ab8a6e` gives 2/2.
+- **Every V-O failure in Task P was a harness defect**, and each is fixed. There were seven:
+  - CI `05d260d` sessions 148 and 247;
+  - the judge's fresh seeds: `m8-p-a` 25, `m8-p-b` 97, 222 and 1, and `m8-p-d` 3.
+- **The harness changed six times**, ending at **`58eb124`** (P3). CI ran on `571a21b`, so it needs a rerun.
+- **On the final harness**:
+  - every `--recorded` set passes, the three new ones (`05d260d`, `m8-p-a`, `m8-p-b`) among them;
+  - the drop-confirm control fails, as it must.
+  - `m8-p-e` at n = 300 with the pins passes **300/300** on `87d55e0`. That is the harness before the last change,
+    which touches only the model after a merge's **Clear decision** (P3).
+- **Run once, on `571a21b`, all passing:** the runner, H-O1, H-O3, H-S1 on the host (with V-S9's three sets), the V-S1
+  browser half and the repros.
+- **Two questions on the text, P-Q1 and P-Q2 (P4).** Neither is judged.
+- **The acceptance seed set, version 1** is in P5.
+
+## P1. Results
+
+**Run once, harness `571a21b`** (these runs do not use the V-O harness; folders under `m8/judge-p/`):
+
+| Run | Result | Evidence |
+|---|---|---|
+| Runner (`tools/run-witnesses.mjs`), `witness-check`, `registry-check` | **641 pass, 0 fail**, 0 pending; both checks ok (261 witness files, 5409 digests; 557 registry rows) | `runner/` |
+| H-O1 | **102/102** | `scenes/h-o1.*` |
+| H-O3 | **19/19** | `scenes/h-o3.*` |
+| H-S1 on the host, `sh harness/h-s1.sh <out> 1 m8-p-h-s1` | **pass** (exit 0): 0 failed, 0 incomplete. Guard controls 2/2 and 1/1; guard log empty; runner 641/0. V-S1 441, V-S2 400, V-S3 200, V-S4 400, V-S5 382, V-S6 700, V-S7 200, V-S8 200, V-S9 132, V-S9 default time 26, V-S10 18, all pass | `h-s1/` |
+| V-S9: the fixed-seed set, the default-time set, the `g3/17` replay | inside H-S1: **132/132**, **26/26**, **1/1** (E-USAGE, exit 2) | `h-s1/properties.log` |
+| V-S1 browser half (`v-s.mjs --only V-S1 --scale 1 --g3 1`, seed `m8-p-v-s1`) | **441/441** (431 cases for browser parity, each byte-equal to the CLI; 10 finished early); network guard log empty | `v-s1-browser/` |
+| J-M8-5 (`m8/j-m8-5/repro.mjs`) | **`VERDICT defect: false`**. X (`c3c99168`) and Y (`b8737c5d`) both show the confirmation of `ot:Server 1`, on `ot:Data "Center" 0`. X's split block says `… is on its block in Reply b8737c5d.`, and **Go to the confirmation** focuses the confirmation in `b8737c5d` | `repro/j-m8-5-output.txt` |
+| J-M8-5 control (`--no-merge-x`) | unchanged: the confirmation is in Y only; no link; `defect: false` | `repro/j-m8-5-control-output.txt` |
+| J-M8-2 with the confirmation, and its control | **conform**; byte-identical to Task N's outputs | `repro/j-m8-2-*` |
+| J-M8-4 and its control | **conform**: every `VERDICT` line is as N-Q2 wants | `repro/j-m8-4-*` |
+| J-M8-3 in both orders, with controls | **conform**: failing order, neutral note and Version `open` (Q-M8-13, admitted); other order, the note names `…/version-8`, which the save writes | `repro/j-m8-3-*` |
+
+**V-O, by harness.** Each run's folder holds its `page-hash.txt`, and `harness-commit.txt` where one was written.
+
+| Harness | Run | Result | Evidence |
+|---|---|---|---|
+| `571a21b` | every `--recorded` set; the control | all pass, **101 among them**; m4's pins pass; the control fails as it must (V-O1 4/12; "one act per act-performing action" 33 times, in exactly the 8 Confirm sessions 0 to 4, 6, 7, 10) | `recorded/`, `v-o/control-drop-confirm.*` |
+| `571a21b` | `m8-p-a`, n = 300, with the pins | stopped at 130/300 when the harness changed: V-O1 129/130 (session 25) | `v-o/vo-m8-p-a.log`, `v-o/replay/` |
+| `571a21b` | CI `05d260d` 148 and 247, replayed | V-O1 **0/2**: CI's clauses and counts (4, 3 and 1) | `ci-05d260d/vo-ci-148-247.*`, `ci-05d260d/rec/` |
+| `38d0548` | 148 and 247; every `--recorded` set; the control | **2/2**; all pass; the control as before | `ci-05d260d/vo-ci-148-247-fixed.*`, `final/` |
+| `38d0548` | `m8-p-b`, n = 300, with the pins | pins 5/5; V-O1 **298/300** (97, 222); V-O2 300/300; V-O3 **299/300** (1); crashed 0 | `final/v-o/vo-m8-p-b.*`, `final/v-o/replay/` |
+| `8b80982` | every `--recorded` set; the control | all pass; the control as before. `m8-p-c` was stopped at 20/300, none failed | `final2/` |
+| `8feae62` | every `--recorded` set; the control | all pass; the control as before. On the first run, `05d260d` gave 0/2 on "the time of the click": a clock step (below). Run again, 2/2 | `final3/recorded/` |
+| `8feae62` | `m8-p-d`, n = 300, with the pins | pins 5/5; V-O1 **300/300**; V-O2 300/300; V-O3 **299/300** (3); crashed 0 | `final3/v-o/vo-m8-p-d.*` |
+| `87d55e0` | every `--recorded` set; the control | all pass; the control as before | `final4/` |
+| `87d55e0` | **`m8-p-e`, n = 300, with the pins** | pins **5/5**; V-O1, V-O2, V-O3 **300/300**; crashed 0; 1405 exports checked | `final4/v-o/vo-m8-p-e.*` |
+| **`58eb124`** (final) | **every `--recorded` set**, `m8-p-a` (25) new | **all pass**: m4 7/7 (its four pins pass), b6cd6c4 7/7, 704f416 2/2, 5274a24 1/1, 620b72b 7/7, 135afc1 3/3, m8-m-a 5/5, m8-m-b 2/2, **4ab8a6e 2/2**, m8-o-a 1/1, **05d260d 2/2, m8-p-a 1/1, m8-p-b 2/2**; `clearMergeSplitShrunk` 1 | `final5/recorded/` |
+
+**The clock step.** On the first `--recorded 05d260d` run on `8feae62`, every failing act carried a time about 1.5 s
+before the harness's click window. The failures were in both sessions, between 09:53:48Z and 09:53:52Z. Windows logged
+a step of the system time at that moment, from 09:53:01.60Z to 09:53:03.01Z, by the time service
+(`final3/recorded/clock-changes.txt`; Kernel-General event 1). No other time change was logged in Task P.
+
+## P2. Every failure, classified
+
+All seven are **harness defects**, and the page conforms in each. P3 lists the fixes.
+
+| Run, session | Clause (count) | Fixed in |
+|---|---|---|
+| CI `05d260d` 148 | "Reject thing rejects the items about the thing" (1); "the decisions shown are exactly those held" (4) | `38d0548` |
+| CI `05d260d` 247 | "every Clear decision with the act it clears" (3) | `38d0548` |
+| `m8-p-b` 97 | "Reject thing rejects the items about the thing" (2); "the decisions shown …" (2) | `8b80982` |
+| `m8-p-b` 222 | "every Clear decision with the act it clears" (2) | `8feae62` |
+| `m8-p-b` 1, `m8-p-d` 3 | V-O3 "a quoted text is a substring of the reliance set" (17, 18: `W-PROMPT-LINES`, from step 0) | `87d55e0` |
+| `m8-p-a` 25 | "a split of a known thing: a section other than the one where it was made shows the moved attributes … in a block Split from {thing}" (1) | `58eb124` |
+| The control | "one act per act-performing action" (33) | (it must fail) |
+
+**CI 148.**
+- In reply `eb27cf8f`, **Split…** on `t4` moved `at:Licence 1/Label 🏷`.
+- A later reply covers Label as `about: record`. Its type `ot:Licence 1` has the effective referent `t3`.
+- **Reject thing** on the block `Split from t4` leaves Label undecided. That is right by CV-O2 (b): Label is now
+  about another thing.
+- The harness resolved `about: record` to no thing, so it still took Label as about the split's new thing.
+
+**CI 247.**
+- **Split…** on the known `ot:object-type~1laptop-0-0`, then a merge with the known `ot:Server 2`. The block then
+  reads `Split from ot:Server 2` (Q-M8-11, A).
+- Its **Clear decision** records `clearSplit` of `ot:object-type~1laptop-0-0`, `clears 24`. That is right: R-S39
+  saves a split as made.
+- The harness wanted the act to name the label's key.
+
+**`m8-p-b` 97.**
+- **Split…** on the known `th:at:Site 0/Code#2`, then a merge of that thing with the known `ot:Site 0`. The split's
+  block becomes `Split from ot:Site 0`.
+- **Reject thing** on `ot:Site 0` leaves the split's moved attributes alone. That is right by Task K's answer.
+- The harness dropped the split from its model once no block bore the original key. It relabelled splits of reply
+  things (Task L), but not of known things.
+- The dump is in `final/v-o/replay/rec/dump-97.txt`. P-Q2 was seen here.
+
+**`m8-p-b` 222.**
+- Splits of `t1` and `t2`. Then `t2` is merged with a known thing, and that known thing with `t1`.
+- **Clear decision** on the second `Split from t1` block records `clearSplit` of `t2`. That is right.
+- The harness followed merge chains over reply ids only, so the known thing in the middle broke the chain.
+
+**`m8-p-b` 1 and `m8-p-d` 3 (V-O3).**
+- The pins J-M7-3 (a), (b) and (c) run as indices 1, 2 and 3, before the run's sessions, in the same work directory
+  `WORK/<i>`. A run's session of the same index then met the pin's files.
+- Its reliance `sdd prompt --out-dir` was refused with E-OUT-EXISTS, and the reliance set took the pin's PromptSet.
+  So the page's quoted `W-PROMPT-LINES` was not found.
+- `8feae62` added a retry and a note on that call. The note showed the code. `87d55e0` gives each pin its own
+  directory.
+- Shown on `m8-p-d` sessions 1 to 3 with the pins: V-O3 2/3 on `8feae62`, 3/3 on `87d55e0`
+  (`final3/v-o/replay/vo-m8-p-d-1-3-pins-*`).
+- This defect dates from the pins (Task J), so CI's V-O runs could also have met it.
+
+**`m8-p-a` 25.**
+- In reply `47ccd583`'s section, the known `ot:object-type~1licence-0-0` (K) is merged with the known
+  `th:at:object-type-attribute~1licence-0~1notes-2` (L).
+- **Split…** on K moves `…/serial-number-9` (K's) and `…/status-11`, which came with the merge (L's).
+- The merge's **Clear decision** records `clearMerge … clears 22`. The split stands.
+- The page then shows `status-11` on L's block again, and the split's blocks hold only `serial-number-9`, in every
+  section.
+- That follows CV-O2: "**Clear decision** on the act removes it … and the other sections show the thing's blocks as
+  they would without the act."
+- The harness's model kept `status-11` in the split, so it wanted it in a later reply's `Split from` pointer block.
+- **It is not the Q-M8-12 (ii) case**: no confirmation is involved.
+- Beside it, and not judged: the acts still record the split as moving both (P-Q1). From the split on, **Save SDD** is
+  refused, with `ot:object-type~1licence-0-0: A merge, split or confirmation of these decisions names ot:object-type~1licence-0-0 in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the thing.)`.
+  - It is refused the same way before and after the merge is cleared.
+  - A save just before the split is written.
+  - Evidence: `v-o/replay/save-*`, made by `v-o/replay/replay-p.mjs`, a copy of the judge's replay script that
+    prints the refusal; and the dump `v-o/replay/rec/dump-107.txt`.
+
+## P3. The harness changes (`harness/props/v-o10.mjs`)
+
+| Commit | Change | Count | For |
+|---|---|---|---|
+| `38d0548` | Reject thing on a split block: a moved attribute shown `about: record` is about its type's effective referent | `rtSplitMovedToRecord` | CI 148 |
+| `38d0548` | Clear decision on a known thing's split block relabelled by a merge: the act names the thing split or a thing merged with it | `clearSplitKnownViaMerge` | CI 247 |
+| `8b80982` | A known thing's split whose block a later merge relabelled stays in the model, under its own key. Where other sections show its moved attributes is counted (P-Q2) | `knownSplitKeptThroughMerge`, `pq2SplitMergedAway` | `m8-p-b` 97 |
+| `8feae62` | The export check follows merge chains through known things. The reliance `sdd prompt` call is retried once on failure, and the failure is noted | `viaMergeThroughKnown`, `reliancePromptRetried` | `m8-p-b` 222, 1 |
+| `87d55e0` | A pin's work directory is its own (`pin-<i>[-<script>]`) | (none) | `m8-p-b` 1, `m8-p-d` 3 |
+| `58eb124` | After a merge's Clear decision, a standing split of one of its things keeps only the attributes some `Split from` block still holds, or that no block shows | `clearMergeSplitShrunk` | `m8-p-a` 25 |
+
+The recorded sets `05d260d`, `m8-p-a` and `m8-p-b` were added.
+
+`58eb124` changes the model only after a merge's **Clear decision**, and only for a standing split of one of its
+things. As the registrar asked for proportionate verification, no n = 300 was run on it. Its effect is shown by
+`--recorded m8-p-a` (`clearMergeSplitShrunk` 1) and by the other recorded sets.
+
+## P4. Questions on the text (not fixes; not judged)
+
+**P-Q1. What the act record says of a split after the merge it used is cleared** (SDD-operator CV-O2, *Where an act on
+a thing is made*, **Clear decision**; SDD R-S39).
+- **The case.** `m8-p-a` session 25 (P2). The page shows the attribute L brought back on L's block, as CV-O2 says. The
+  split's act still names it, and the save is refused (E-ACC-THING-ACT).
+- **The text.** Nothing says what clearing one act does to a later act that used it.
+- **Options.**
+  - **A.** As now: the display follows "as they would without the act", and the act keeps naming the attribute.
+  - **B.** The merge's **Clear decision** also undoes such a split, or is not offered while one stands. The page says
+    so.
+- **Recommendation.** B. Under A, what is shown and what is recorded disagree, and the person meets a refusal at
+  **Save SDD** that names K, not the split.
+- **Assumed meanwhile.** A's display, which the harness now models (`58eb124`).
+
+**P-Q2. Where another section shows a known thing's split attributes once that thing is merged away** (CV-O2 (ii);
+Q-M8-12 (i)).
+- **The case.** `m8-p-b` session 97 (P2). After the merge, a later section shows the split's moved attributes on the
+  merged-away block, which says it is merged into `ot:Site 0`. There is no `Split from` pointer block. **Reject
+  thing** on `ot:Site 0` leaves them alone, which is right by Task K's answer.
+- **Counts.** The page does both, depending on the case. On `m8-p-e`: "in a block Split from" 31, "not in a split
+  block" 19, in sessions 5, 57, 85, 112, 162, 166, 193, 230 and 258. On `m8-p-d`: 14 and 9. The cases were not told
+  apart further.
+- **The text.**
+  - (ii) puts moved attributes shown in another section in a `Split from {thing}` pointer block.
+  - Q-M8-12 (i) A, which is recommended and still open, has a merged-away block "hold that section's items".
+- **Options.**
+  - **A.** (ii) governs: a `Split from` pointer block holds them.
+  - **B.** The merged-away block holds them, with the merged-into text.
+- **Recommendation.** A. The attributes are the split's new thing's, and a person who sees them on a block saved with
+  `ot:Site 0` would expect **Reject thing** there to reach them.
+- **Assumed meanwhile.** Either; counted.
+
+## P5. The acceptance seed set, version 1
+
+This is the set of V-O seeds and sessions that each release candidate should pass: the recorded failures and the
+pins, with the fresh seeds used so far. Every set below runs as
+`node harness/props/v-o10.mjs --recorded <name> [--no-pins] --out <file>.json`.
+
+**Version:** 1, at harness **`58eb124`** (`harness/props/v-o10.mjs`, `RECORDED` and `PINS`), page `7872cf8a`.
+
+**Recorded sets.**
+
+| Name | Seed | Sessions | Why |
+|---|---|---|---|
+| `m4` | `m4-v1.0-vo` | 60, 68, 101, 105, 110, 179, 271 | The M4 judge's V-O failures. Session 60 is the Q-M7-1 A pin. Run with the pins |
+| `b6cd6c4` | `rc-vo-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153` | 22, 83, 144, 169, 175, 265, 280 | CI's V-O failures, Tasks H to K (K10) |
+| `704f416` | `rc-vo-704f416aa853be23fdb6254b9bb6dac208e00c7b` | 90, 120 | CI's V-O failures, Tasks H to K (non-project sessions; K10) |
+| `5274a24` | `rc-vo-5274a241ae7cfb24dfc5db15b3d1c3500de021a6` | 100 | CI session 100, Q-M7-2 A (also a pin) |
+| `620b72b` | `rc-vo-620b72b1f35b99cd169cb41f753006936689e5ed` | 53, 61, 80, 172, 183, 206, 266 | CI's seven V-O1 failures (L2): split relabelled by a merge, and others |
+| `135afc1` | `rc-vo-135afc11cbd14bdd8c750e52570eebd3bc4c957b` | 58, 148, 198 | CI's three V-O1 failures (M2) |
+| `m8-m-a` | `m8-m-a` | 41, 162, 197, 237, 246 | Fresh-seed failures (M4); 237 is the page defect J-M8-2 |
+| `m8-m-b` | `m8-m-b` | 28, 243 | 243 is the page defect J-M8-3, in either order |
+| `4ab8a6e` | `rc-vo-4ab8a6e7283a0a4caa69880c0f35ad7b99dc0891` | 61, 101 | 61: two splits of one thing in one section; 101: the page defect J-M8-5 |
+| `m8-o-a` | `m8-o-a` | 152 | The Reject-thing grouping within one second |
+| `05d260d` | `rc-vo-05d260d2842989d07cc6009e5bd2ef088c45000b` | 148, 247 | `about: record` after a split; a known thing's split relabelled by a merge |
+| `m8-p-a` | `m8-p-a` | 25 | A merge cleared under a standing split (P-Q1) |
+| `m8-p-b` | `m8-p-b` | 97, 222 | A known thing's split kept through a merge (P-Q2); a merge chain through a known thing |
+
+**Pins** (run first unless `--no-pins`; each must pass):
+- Q-M7-1 A: `m4-v1.0-vo` session 60 (W-PRO8-Δ18).
+- Q-M7-2 A: `rc-vo-5274a24…` session 100 (W-PRO8-Δ21 (a)).
+- J-M7-3 (a), (b) and (c): scripted sessions (W-PRO8-Δ22).
+
+**Fresh seeds used** (n = 300, with the pins unless noted):
+
+| Seed | Task | Harness | Result |
+|---|---|---|---|
+| `m8-m-a`, `m8-m-b` | M | (M7) | see M4 and M7 |
+| `m8-n-b` | N | `e596678` | 300/300 |
+| `m8-o-a` | O | `571a21b` | 300/300 |
+| `m8-p-a` | P | `571a21b` | stopped at 130 (25 → `m8-p-a`) |
+| `m8-p-b` | P | `38d0548` | 97, 222, 1 → fixed |
+| `m8-p-c` | P | `8b80982` | stopped at 20, none failed |
+| `m8-p-d` | P | `8feae62` | 3 → fixed |
+| `m8-p-e` | P | `87d55e0` | **300/300** |
+
+**The controls.**
+- Drop-confirm: `--n 12 --seed m4-v1.0-vo --control-drop-act confirm --no-pins` must fail V-O1 4/12, on "one act per
+  act-performing action" (33), in sessions 0 to 4, 6, 7 and 10.
+- The repros under `m8/j-m8-2/`, `m8/j-m8-4/`, `m8/j-m8-5/` and `judge-p/repro/j-m8-3-orders.mjs`, each with its
+  control.
+
+**To compare candidates.**
+1. Run every recorded set, the pins, the control and the repros on the candidate's page.
+2. Run one fresh seed at n = 300.
+3. Record the harness commit and the page's sha256.
+
+A change to `RECORDED`, `PINS` or the harness's judgements makes a new version of this set.
+
+## P6. Not verified
+
+- **CI was not rerun.** CI ran on `571a21b`; the harness is now `58eb124`.
+- **No n = 300 was run on `58eb124`** (P3); the last is `m8-p-e` on `87d55e0`.
+- **H-O1, H-O3, H-S1, V-S1 and the repros were run once**, on `571a21b`. They do not use the V-O harness.
+- **No mutants were run** against the harness changes. The replays show the changes in effect, by their counts.
+- **P-Q1 and P-Q2 have no standalone repro.** Their recordings and dumps show them.
+- **Why the split in session 25 makes the save refused was not traced.**
+- **The rules.**
+  - The merges brought changes under `site/` and an `m8/builder*` file. Neither was opened.
+  - Task P made content searches over `review/proposals/prop-008`. One was a `grep -r` for `*.md`, which left out
+    `m8/builder` with a `grep -v` on its output. So `m8/builder*` files were searched, and their matching lines were
+    dropped before display; no line from one was shown. The others left `m8/builder*` out by glob.
+  - `spec/sdd-operator.md`, `spec/sdd-service.md` and `m7/spec-open-questions.md` were read. They are not under the
+    rules.
+  - No other breach.

@@ -1,0 +1,165 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Label 🏷",
+   "keys": [
+    "at:Ticket 0/Label 🏷"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:46:50Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Ticket 0/Active",
+   "keys": [
+    "at:Ticket 0/Active"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:46:50Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933",
+    "id": "t2"
+   },
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:46:57Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933",
+     "id": "t2"
+    },
+    {
+     "key": "th:at:Ticket 0/Label 🏷"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:03Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:46:50.429Z",
+   "t1": "2026-12-16T08:46:50.532Z",
+   "extra": {
+    "key": "at:Ticket 0/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:46:50.564Z",
+   "t1": "2026-12-16T08:46:50.647Z",
+   "extra": {
+    "key": "at:Ticket 0/Active"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Alice",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Ticket 0/Active",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "confirm",
+   "step": "known 1",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:46:57.830Z",
+   "t1": "2026-12-16T08:46:57.977Z",
+   "extra": {
+    "conf": [
+     "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933|t2"
+    ],
+    "ref": "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933|t2"
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933|t2",
+     "name": "Confirm assessed",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 4",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:02.326Z",
+   "t1": "2026-12-16T08:47:03.969Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933|t2",
+     "16cf2e61c5946e2f0d2da6aba3c2611d0025f48ebf5df6709ba75520c1d765a3|t1",
+     "16cf2e61c5946e2f0d2da6aba3c2611d0025f48ebf5df6709ba75520c1d765a3|t2"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "834b9e17fe7846faaff3d226639cc5a6d1f2d4d72e3b5ad789af2334e3253933|t2",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 0,
+     "label": "th:at:Ticket 0/Label 🏷"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  }
+ ]
+}

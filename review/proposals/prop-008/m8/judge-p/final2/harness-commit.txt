@@ -1,0 +1,1 @@
+8b80982 Task P: V-O harness defect found on m8-p-b session 97: a known thing's split dropped from the model after a later merge relabelled its block; recorded set m8-p-b clean

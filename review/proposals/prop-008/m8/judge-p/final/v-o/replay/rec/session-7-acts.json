@@ -1,0 +1,576 @@
+{
+ "what": "export at the end",
+ "acts": [
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:object-type~1vendor-0-0",
+    "at:object-type-attribute~1vendor-0~1start-0",
+    "at:object-type-attribute~1vendor-0~1purchase-date-1",
+    "at:object-type-attribute~1vendor-0~1a-b-c-2",
+    "at:object-type-attribute~1vendor-0~1capacity-gb-3",
+    "at:object-type-attribute~1vendor-0~1url-4",
+    "at:object-type-attribute~1vendor-0~1url-2-5",
+    "at:object-type-attribute~1vendor-0~1status-6",
+    "at:object-type-attribute~1vendor-0~1ip-address-7",
+    "at:object-type-attribute~1vendor-0~1owner-8",
+    "at:object-type-attribute~1vendor-0~1serial-number-9",
+    "at:object-type-attribute~1vendor-0~1ip-address-2-10",
+    "at:object-type-attribute~1vendor-0~1active-11"
+   ],
+   "reports": [
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:16Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1vendor-0~1a-b-c-2",
+    "at:object-type-attribute~1vendor-0~1active-11",
+    "at:object-type-attribute~1vendor-0~1capacity-gb-3",
+    "at:object-type-attribute~1vendor-0~1ip-address-2-10",
+    "at:object-type-attribute~1vendor-0~1owner-8",
+    "at:object-type-attribute~1vendor-0~1purchase-date-1",
+    "at:object-type-attribute~1vendor-0~1status-6",
+    "at:object-type-attribute~1vendor-0~1url-2-5",
+    "at:object-type-attribute~1vendor-0~1url-4"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-0~1serial-number-9",
+   "decision": "reject",
+   "report": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-0~1start-0",
+   "decision": "reject",
+   "report": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1vendor-0-0",
+   "decision": "reject",
+   "report": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1vendor-0~1start-0",
+   "decision": "accept",
+   "report": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:24Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1vendor-0~1url-4",
+   "decision": "accept",
+   "clears": 0,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:28Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:object-type-attribute~1vendor-0~1status-6",
+   "text": " N/A , -, ",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:30Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1vendor-0~1serial-number-9"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:40Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1vendor-0~1a-b-c-2",
+    "at:object-type-attribute~1vendor-0~1active-11",
+    "at:object-type-attribute~1vendor-0~1capacity-gb-3",
+    "at:object-type-attribute~1vendor-0~1ip-address-2-10",
+    "at:object-type-attribute~1vendor-0~1owner-8",
+    "at:object-type-attribute~1vendor-0~1purchase-date-1",
+    "at:object-type-attribute~1vendor-0~1status-6",
+    "at:object-type-attribute~1vendor-0~1url-2-5",
+    "at:object-type-attribute~1vendor-0~1url-4"
+   ],
+   "clears": 1,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:52Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1vendor-0~1serial-number-9"
+   ],
+   "clears": 8,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:52Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "ot:object-type~1vendor-0-0",
+   "decision": "reject",
+   "clears": 4,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:53Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:object-type-attribute~1vendor-0~1serial-number-9",
+   "decision": "reject",
+   "clears": 2,
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:53Z"
+  },
+  {
+   "act": "acceptAll",
+   "keys": [
+    "ot:object-type~1vendor-0-0",
+    "at:object-type-attribute~1vendor-0~1url-4",
+    "at:object-type-attribute~1vendor-0~1serial-number-9"
+   ],
+   "reports": [
+    "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3",
+    "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3",
+    "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-16T08:47:54Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "acceptAll",
+   "step": 2,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:16.313Z",
+   "t1": "2026-12-16T08:47:16.670Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 3,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:17.052Z",
+   "t1": "2026-12-16T08:47:19.864Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      7,
+      6,
+      9,
+      3,
+      10,
+      5,
+      2,
+      1,
+      4
+     ],
+     "labels": [
+      "at:object-type-attribute~1vendor-0~1owner-8",
+      "at:object-type-attribute~1vendor-0~1status-6",
+      "at:object-type-attribute~1vendor-0~1ip-address-2-10",
+      "at:object-type-attribute~1vendor-0~1capacity-gb-3",
+      "at:object-type-attribute~1vendor-0~1active-11",
+      "at:object-type-attribute~1vendor-0~1url-2-5",
+      "at:object-type-attribute~1vendor-0~1a-b-c-2",
+      "at:object-type-attribute~1vendor-0~1purchase-date-1",
+      "at:object-type-attribute~1vendor-0~1url-4"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": 5,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:22.449Z",
+   "t1": "2026-12-16T08:47:22.759Z",
+   "extra": {
+    "ref": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1",
+    "items": [
+     "at:object-type-attribute~1vendor-0~1start-0",
+     "at:object-type-attribute~1vendor-0~1serial-number-9",
+     "ot:object-type~1vendor-0-0"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 6,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:23.378Z",
+   "t1": "2026-12-16T08:47:24.547Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-0~1start-0",
+    "rp": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-0~1start-0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": 9,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:25.307Z",
+   "t1": "2026-12-16T08:47:26.348Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-0~1url-2-5",
+    "rp": "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-0~1url-2-5",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": 11,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:28.932Z",
+   "t1": "2026-12-16T08:47:29.141Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-0~1url-4"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-0~1url-4",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "nullEq",
+   "step": 12,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:29.976Z",
+   "t1": "2026-12-16T08:47:32.876Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-0~1status-6"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Name \"quoted\" \\ back",
+     "rel": "",
+     "ne": " N/A , -, ",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "nullEq",
+     "key": "at:object-type-attribute~1vendor-0~1status-6",
+     "nth": 0,
+     "v": " N/A , -, ",
+     "mode": "save"
+    },
+    {
+     "t": "save"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": 15,
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:40.437Z",
+   "t1": "2026-12-16T08:47:41.187Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1",
+     "split:d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1|",
+     "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3|t1"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      1
+     ],
+     "labels": [
+      "at:object-type-attribute~1vendor-0~1serial-number-9"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:52.195Z",
+   "t1": "2026-12-16T08:47:52.407Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1",
+     "split:d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1|",
+     "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3|t1",
+     "split:65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3|t1|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clearThingAct",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:52.623Z",
+   "t1": "2026-12-16T08:47:52.829Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "d1c3263f2b60088c9ec9e125b6ef0a6bb53da1b6a3daaee5094f8fbdb2d9c079|t1",
+     "65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3|t1",
+     "split:65f0fcd4299b774064583ab46900df119640c69081e72a980e62b6cdb91808e3|t1|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "clearThingAct",
+     "merge": false
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:53.054Z",
+   "t1": "2026-12-16T08:47:53.253Z",
+   "extra": {
+    "key": "ot:object-type~1vendor-0-0"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:object-type~1vendor-0-0",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:53.501Z",
+   "t1": "2026-12-16T08:47:53.749Z",
+   "extra": {
+    "key": "at:object-type-attribute~1vendor-0~1serial-number-9"
+   },
+   "item": [
+    {
+     "dec": "Rejected by Name \"quoted\" \\ back",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "",
+     "rel": null,
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:object-type-attribute~1vendor-0~1serial-number-9",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "acceptAll",
+   "step": "recovery",
+   "by": "Name \"quoted\" \\ back",
+   "t0": "2026-12-16T08:47:54.181Z",
+   "t1": "2026-12-16T08:47:54.793Z",
+   "extra": {},
+   "rec": [
+    {
+     "t": "bulk"
+    },
+    {
+     "t": "dialog",
+     "name": "Confirm"
+    }
+   ]
+  }
+ ]
+}

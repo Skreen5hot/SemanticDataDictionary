@@ -1,0 +1,777 @@
+{
+ "what": "export after save known phase final",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:Licence 0",
+   "keys": [
+    "ot:Licence 0",
+    "at:Licence 0/Label 🏷 4",
+    "at:Licence 0/Größe"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:03Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Label 🏷 2",
+   "keys": [
+    "at:Licence 0/Label 🏷 2"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Purchase Date",
+   "keys": [
+    "at:Licence 0/Purchase Date"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Label 🏷",
+   "keys": [
+    "at:Licence 0/Label 🏷"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Notes",
+   "keys": [
+    "at:Licence 0/Notes"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:04Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Label 🏷 3",
+   "keys": [
+    "at:Licence 0/Label 🏷 3"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Owner",
+   "keys": [
+    "at:Licence 0/Owner"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Ports~1Protocols",
+   "keys": [
+    "at:Licence 0/Ports~1Protocols"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:05Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Licence 0/Cost~0Center",
+   "keys": [
+    "at:Licence 0/Cost~0Center"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:05Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Ports~1Protocols",
+   "decision": "accept",
+   "report": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Licence 0",
+   "decision": "accept",
+   "report": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:08Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Licence 0/Cost~0Center"
+    },
+    {
+     "key": "th:at:Licence 0/Label 🏷"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:09Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Licence 0/Ports~1Protocols",
+   "decision": "accept",
+   "clears": 9,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:10Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:Licence 0/Cost~0Center"
+   },
+   "attributes": [
+    "at:Licence 0/Purchase Date"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:11Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Licence 0/Cost~0Center"
+    },
+    {
+     "key": "ot:Licence 0"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Purchase Date",
+   "decision": "reject",
+   "report": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:13Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Licence 0/Owner"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:14Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "ot:Licence 0"
+    },
+    {
+     "report": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8",
+     "id": "t2"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-16T08:58:21Z"
+  }
+ ],
+ "performed": [
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:03.856Z",
+   "t1": "2026-12-16T08:58:03.921Z",
+   "extra": {
+    "key": "ot:Licence 0"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Licence 0",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:04.142Z",
+   "t1": "2026-12-16T08:58:04.202Z",
+   "extra": {
+    "key": "at:Licence 0/Label 🏷 2"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Label 🏷 2",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:04.240Z",
+   "t1": "2026-12-16T08:58:04.301Z",
+   "extra": {
+    "key": "at:Licence 0/Purchase Date"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Purchase Date",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:04.547Z",
+   "t1": "2026-12-16T08:58:04.628Z",
+   "extra": {
+    "key": "at:Licence 0/Label 🏷"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Label 🏷",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:04.689Z",
+   "t1": "2026-12-16T08:58:05.000Z",
+   "extra": {
+    "key": "at:Licence 0/Notes"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Notes",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:05.059Z",
+   "t1": "2026-12-16T08:58:05.134Z",
+   "extra": {
+    "key": "at:Licence 0/Label 🏷 3"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Label 🏷 3",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:05.418Z",
+   "t1": "2026-12-16T08:58:05.500Z",
+   "extra": {
+    "key": "at:Licence 0/Owner"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Owner",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:05.562Z",
+   "t1": "2026-12-16T08:58:05.865Z",
+   "extra": {
+    "key": "at:Licence 0/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "reconsider",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:05.913Z",
+   "t1": "2026-12-16T08:58:05.986Z",
+   "extra": {
+    "key": "at:Licence 0/Cost~0Center"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Ж. Тестер 😀",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Cost~0Center",
+     "nth": 0,
+     "name": "Reconsider"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:08.546Z",
+   "t1": "2026-12-16T08:58:08.656Z",
+   "extra": {
+    "key": "at:Licence 0/Ports~1Protocols",
+    "rp": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "accept",
+   "step": "known 0",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:08.784Z",
+   "t1": "2026-12-16T08:58:09.060Z",
+   "extra": {
+    "key": "ot:Licence 0",
+    "rp": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8"
+   },
+   "item": [
+    {
+     "dec": "Reconsidering. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved unless you decide again.",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    },
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": null,
+     "ne": null,
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "ot:Licence 0",
+     "nth": 0,
+     "name": "Accept"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 1",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:09.279Z",
+   "t1": "2026-12-16T08:58:09.899Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t2",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t3",
+     "known:th:at:Licence 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Licence 0/Cost~0Center",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 4,
+     "label": "th:at:Licence 0/Label 🏷"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "clear",
+   "step": "known 3",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:10.261Z",
+   "t1": "2026-12-16T08:58:10.409Z",
+   "extra": {
+    "key": "at:Licence 0/Ports~1Protocols"
+   },
+   "item": [
+    {
+     "dec": "Accepted by Eve <b>x</b>",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    },
+    {
+     "dec": "Carried. The acceptance by Ж. Тестер 😀 from the previous SDD is what will be saved.",
+     "rel": "",
+     "ne": "",
+     "cl": false
+    }
+   ],
+   "rec": [
+    {
+     "t": "item",
+     "key": "at:Licence 0/Ports~1Protocols",
+     "nth": 0,
+     "name": "Clear decision"
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 4",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:11.079Z",
+   "t1": "2026-12-16T08:58:11.400Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t2",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t3",
+     "known:th:at:Licence 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Licence 0/Cost~0Center",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Licence 0/Purchase Date"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 5",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:11.699Z",
+   "t1": "2026-12-16T08:58:12.729Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t2",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t3",
+     "known:th:at:Licence 0/Cost~0Center",
+     "split:7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|th:at:Licence 0/Cost~0Center|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:th:at:Licence 0/Cost~0Center",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 3,
+     "label": "ot:Licence 0"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  },
+  {
+   "kind": "rejectThing",
+   "step": "known 7",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:13.450Z",
+   "t1": "2026-12-16T08:58:14.067Z",
+   "extra": {
+    "ref": "split:7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|ot:Licence 0|",
+    "items": [
+     "at:Licence 0/Purchase Date"
+    ],
+    "carried": [],
+    "scopeC": [],
+    "throughMerge": false,
+    "thingAct": true
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "split:7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|ot:Licence 0|",
+     "name": "Reject thing",
+     "nth": 0
+    }
+   ]
+  },
+  {
+   "kind": "split",
+   "step": "known 8",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:14.384Z",
+   "t1": "2026-12-16T08:58:14.870Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t2",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t3",
+     "known:ot:Licence 0",
+     "split:7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|ot:Licence 0|"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1",
+     "name": "Split…",
+     "nth": 0
+    },
+    {
+     "t": "splitPick",
+     "js": [
+      0
+     ],
+     "labels": [
+      "at:Licence 0/Owner"
+     ]
+    },
+    {
+     "t": "splitGo"
+    }
+   ]
+  },
+  {
+   "kind": "merge",
+   "step": "known 12",
+   "by": "Eve <b>x</b>",
+   "t0": "2026-12-16T08:58:20.797Z",
+   "t1": "2026-12-16T08:58:21.286Z",
+   "extra": {
+    "relMayClear": true,
+    "thingAct": true,
+    "conf": [
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1",
+     "split:7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t1|",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t2",
+     "7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|t3",
+     "known:ot:Licence 0",
+     "split:7342a1c330720e4b1cd1fc9a5bb96e809dfdd3476bc31274b8e996f55cfc81d8|ot:Licence 0|",
+     "4a05521ca65c35edde8b101052d76a8547d9aa2d2078f24a785c0539b0a64ede|t1",
+     "4a05521ca65c35edde8b101052d76a8547d9aa2d2078f24a785c0539b0a64ede|t2",
+     "4a05521ca65c35edde8b101052d76a8547d9aa2d2078f24a785c0539b0a64ede|t3",
+     "known:th:at:Licence 0/Cost~0Center"
+    ]
+   },
+   "rec": [
+    {
+     "t": "block",
+     "ref": "known:ot:Licence 0",
+     "name": "Merge with…",
+     "nth": 0
+    },
+    {
+     "t": "mergePick",
+     "j": 1,
+     "label": "t2"
+    },
+    {
+     "t": "mergeGo"
+    }
+   ]
+  }
+ ]
+}

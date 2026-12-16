@@ -1,0 +1,315 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld",
+  "@type": "SemanticDataDictionary",
+  "sddVersion": 4,
+  "source": {
+    "format": "jira-assets-import/2021_09_15",
+    "sha256": "1d509b8a7bfb62dcfef672009fc0fdf3e5dff1f84ab1653a66117c065c1942f1",
+    "schemaName": "G1 schema m8-m-b/V-O/243/g1",
+    "identification": "externalId",
+    "inventorySha256": "8403742bfc771f0145ff69e21deca9dc286ffc276faa7b06e8921c24f246f83a"
+  },
+  "environment": {
+    "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+    "ontologyTemplateCommit": "7cfdfbfe5dde13be7a0fd99b52711bdb0cdee3fb",
+    "contextIri": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v3.jsonld"
+  },
+  "absenceKinds": [
+    "missing",
+    "explicit_null",
+    "empty_string",
+    "empty_array",
+    "indistinguishable"
+  ],
+  "things": [
+    {
+      "key": "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2#2",
+      "class": "cco:ont00000253",
+      "label": "a software product",
+      "evidence": [
+        "at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+        "at:object-type-attribute~1ports-protocols-0~1version-8",
+        "ot:object-type~1ports-protocols-0-0"
+      ],
+      "rationale": "The records of ot:object-type~1ports-protocols-0-0 are about this.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:56Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+      "class": "cco:ont00000013",
+      "label": "a team",
+      "evidence": [
+        "at:object-type-attribute~1ports-protocols-0~1version-8"
+      ],
+      "rationale": "Evidence 1 for ot:object-type~1ports-protocols-0-0.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "fa0ede5f3c35523b7d6104bfd8414fa90cfaf6b93a0999f276df5491607f96ff",
+        "proposalSha256": "2c10fbf617f738986cacd48d7039769a3939046e036cbc1e9c76b47d16808367",
+        "checkReportSha256": "9fa0f651e1e182e017bcdde59c4ae567cf12931acefef4235baf4d823e964aa9"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-15T18:05:39Z"
+      },
+      "confirmation": null
+    },
+    {
+      "key": "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+      "class": "cco:ont00000013",
+      "label": "a team",
+      "evidence": [
+        "at:object-type-attribute~1ports-protocols-0~1version-8"
+      ],
+      "rationale": "Evidence 1 for ot:object-type~1ports-protocols-0-0.",
+      "splitFrom": null,
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:57Z"
+      },
+      "confirmation": null
+    }
+  ],
+  "mappings": [
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1ip-address-1",
+      "kind": "attribute",
+      "source": {
+        "name": "IP Address",
+        "externalId": "object-type-attribute/ports-protocols-0/ip-address-1",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "boolean",
+        "itemSha256": "25ffed6743b659a3617126547ddea4f96b14d320b04719249a4c4cc0018ed474"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00000919",
+      "datatype": "xsd:boolean",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1ip-address-1.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:57Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1version-8",
+      "kind": "attribute",
+      "source": {
+        "name": "Version",
+        "externalId": "object-type-attribute/ports-protocols-0/version-8",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "text",
+        "itemSha256": "addc7efedd7e1f878a6017e9e7cf33c55ef84c5ab02f2ddd9dcfab337597739d"
+      },
+      "about": "th:at:object-type-attribute~1ports-protocols-0~1version-8",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000073",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1version-8.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "fa0ede5f3c35523b7d6104bfd8414fa90cfaf6b93a0999f276df5491607f96ff",
+        "proposalSha256": "2c10fbf617f738986cacd48d7039769a3939046e036cbc1e9c76b47d16808367",
+        "checkReportSha256": "9fa0f651e1e182e017bcdde59c4ae567cf12931acefef4235baf4d823e964aa9"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-15T18:05:39Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1email-5",
+      "kind": "attribute",
+      "source": {
+        "name": "Email",
+        "externalId": "object-type-attribute/ports-protocols-0/email-5",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "select",
+        "itemSha256": "777a3758282b22950bc03c3649c000ee08f75bcb1b42b25ed1148486d6a82667"
+      },
+      "about": "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+      "role": "prescribes",
+      "relation": null,
+      "iceClass": "cco:ont00000844",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1email-5.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:56Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1code-7",
+      "kind": "attribute",
+      "source": {
+        "name": "Code",
+        "externalId": "object-type-attribute/ports-protocols-0/code-7",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "time",
+        "itemSha256": "18aa44fb95c799b1aafb6f6e63a02da3cbdffa96e5dcb9b6f2d3bac70feb5dbc"
+      },
+      "about": "th:at:object-type-attribute~1ports-protocols-0~1capacity-gb-2#2",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00001328",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1code-7.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:56Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1name-11",
+      "kind": "reference",
+      "source": {
+        "name": "Name",
+        "externalId": "object-type-attribute/ports-protocols-0/name-11",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "referenced_object",
+        "target": "ot:object-type~1ports-protocols-0-0",
+        "itemSha256": "69f9ade0f1aa77c272d90cd76e5d61d068aaaad88e32b9f2111c170407d13cbd"
+      },
+      "relation": "cco:ont00001861",
+      "rationale": "Reference at:object-type-attribute~1ports-protocols-0~1name-11.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "fa0ede5f3c35523b7d6104bfd8414fa90cfaf6b93a0999f276df5491607f96ff",
+        "proposalSha256": "2c10fbf617f738986cacd48d7039769a3939046e036cbc1e9c76b47d16808367",
+        "checkReportSha256": "9fa0f651e1e182e017bcdde59c4ae567cf12931acefef4235baf4d823e964aa9"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Dana Reviewer",
+        "at": "2026-12-15T18:05:38Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1start-4",
+      "kind": "attribute",
+      "source": {
+        "name": "Start",
+        "externalId": "object-type-attribute/ports-protocols-0/start-4",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "select",
+        "itemSha256": "ddfd17573d56f3183bade321408002f03a529c10d9b029346610100d055e7905"
+      },
+      "about": "th:at:object-type-attribute~1ports-protocols-0~1version-8#2",
+      "role": "describes",
+      "relation": null,
+      "iceClass": "cco:ont00000958",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1start-4.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:57Z"
+      }
+    },
+    {
+      "key": "at:object-type-attribute~1ports-protocols-0~1a-b-c-3",
+      "kind": "attribute",
+      "source": {
+        "name": "a/b~c",
+        "externalId": "object-type-attribute/ports-protocols-0/a-b-c-3",
+        "owner": "ot:object-type~1ports-protocols-0-0",
+        "jiraType": "text",
+        "itemSha256": "203c7a7c681976bedef9657557583f9c8ae0d189b2cd4d3c9decd9cddc265ad8"
+      },
+      "about": null,
+      "role": null,
+      "relation": null,
+      "iceClass": "cco:ont00001149",
+      "datatype": "xsd:string",
+      "nullEquivalents": [],
+      "rationale": "Column at:object-type-attribute~1ports-protocols-0~1a-b-c-3.",
+      "provenance": {
+        "round": 1,
+        "batch": "1/1",
+        "promptSha256": "2b9c4a0f687ff74b1c8a55149890b38fee663637af8f79446573702ae6d23ae3",
+        "proposalSha256": "89cd84cc55151dbc727935676f89c5d0ab7b5de96091e725e91b1207d46ec734",
+        "checkReportSha256": "eb6677fcca15d3dcf7ab29ca52148224d1c42817c30cb69ece35216d0334072d"
+      },
+      "acceptance": {
+        "decision": "accepted",
+        "by": "Aaron Damiano",
+        "at": "2026-12-16T06:44:57Z"
+      }
+    }
+  ],
+  "open": [
+    "at:object-type-attribute~1ports-protocols-0~1capacity-gb-2",
+    "at:object-type-attribute~1ports-protocols-0~1label-9",
+    "at:object-type-attribute~1ports-protocols-0~1owner-10",
+    "at:object-type-attribute~1ports-protocols-0~1purchase-date-6",
+    "at:object-type-attribute~1ports-protocols-0~1url-0",
+    "ot:object-type~1ports-protocols-0-0"
+  ],
+  "retired": [],
+  "retiredThings": []
+}

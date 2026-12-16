@@ -1,0 +1,1 @@
+38d0548 Task P: two V-O harness defects found on CI 05d260d sessions 148 and 247; recorded set 05d260d clean
