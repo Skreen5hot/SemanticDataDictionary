@@ -1815,6 +1815,58 @@ try {
     } catch (e) { check(`${name} (driver)`, false, e.stack || String(e)); }
   }
 
+  // ---------- The judge's bug report J-M8-6 (2026-12-17): a merge takes a known thing's confirmation onto its block ----------
+  // Q-M8-12 (ii), placement A2 (kept): the confirmation made in A is shown on the merge's block in B, so the Split from
+  // block in B names B, and its Go to the confirmation focuses it there (CV-O2 (iii)). The control (no merge) names A.
+  for (const order of ['split-merge', 'merge-split', 'no-merge']) {
+    const name = { 'split-merge': 'J-M8-6', 'merge-split': 'J-M8-6 merge first', 'no-merge': 'J-M8-6 control' }[order];
+    await fresh(name);
+    try {
+      const J6 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-6');
+      const L4 = 'th:at:object-type-attribute~1contract-1~1label-4', C1 = 'at:object-type-attribute~1contract-1~1';
+      await setFile('input[aria-label="Open previous SDD"]', path.join(J6, 'previous.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+      await setFile('input[aria-label="Open schema"]', path.join(J6, 'schema.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+      await typeName('Name "quoted" \\ back');
+      for (const k of ['ot:object-type~1contract-1-1', ...['name-3', 'label-4', 'purchase-date-5', 'ip-address-6', 'email-7', 'serial-number-2'].map((x) => C1 + x)]) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+      await ev(`${HELPERS} setVal(document.querySelector('input[aria-label="Lines per batch"]'), '2'); click('Build prompt');`);
+      await waitFor("return $$('[data-testid=\"batch\"]').length === 4;", 'four batches');
+      const reply = (n) => pasteText(fs.readFileSync(path.join(J6, `reply-${n}.txt`), 'utf8'));
+      const sections = () => ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => g.dataset.report.slice(0, 8));`);
+      const st = [];
+      for (const n of [1, 2, 3, 4]) st.push(await reply(n));
+      for (const k of ['contract-1~1name-3', 'contract-1~1label-4', 'contract-1~1purchase-date-5', 'contract-1~1notes-2-22', 'rack-2~1url-12', 'rack-2~1a-b-c-9', 'rack-2~1cost-center-2-11', 'rack-2~1notes-2-15',
+        'rack-2~1a-b-c-2-25', 'hardware-3-3', 'hardware-3~1name-2-17', 'hardware-3~1serial-number-3-20', 'hardware-3~1notes-3-16', 'hardware-3~1email-2-18', 'hardware-3~1email-3-26', 'hardware-3~1label-2-27']) {
+        await acceptIn(k === 'hardware-3-3' ? 'ot:object-type~1hardware-3-3' : `at:object-type-attribute~1${k}`);
+      }
+      const h0 = await sections();
+      st.push(await reply(5));
+      const hA = (await sections()).find((h) => !h0.includes(h));
+      const L4in = (h) => `$$('[data-testid="thing"][data-known]', $$('[data-testid="reply"]').find((g) => g.dataset.report.startsWith(${JSON.stringify(h)}))).find((b) => b.dataset.thing === ${JSON.stringify(L4)})`;
+      await nextSecond();
+      await ev(`${HELPERS} click('Confirm assessed', ${L4in(hA)});`);
+      const h1 = await sections();
+      st.push(await reply(6));
+      const hB = (await sections()).find((h) => !h1.includes(h));
+      st.push(await reply(7), await reply(8));
+      const split = async () => { await nextSecond(); await ev(`${HELPERS} click('Split…', ${L4in(hB)}); const d = document.querySelector('[data-testid="dialog-split"]');
+        $$('input[type="checkbox"]', d).find((x) => txt(x.closest('label')).startsWith(${JSON.stringify(C1 + 'serial-number-2')})).click(); click('Split', d);`); };
+      const merge = async () => { await nextSecond(); await ev(`${HELPERS} click('Merge with…', ${L4in(hB)}); const d = document.querySelector('[data-testid="dialog-merge"]');
+        $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`); };
+      if (order === 'merge-split') { await merge(); await split(); } else { await split(); if (order !== 'no-merge') await merge(); }
+      const confs = await ev(`${HELPERS} return $$('[data-testid="confirmation"]').map((c) => c.closest('[data-testid="reply"]').dataset.report.slice(0, 8));`);
+      const ps = await followPointers();
+      const fromSplit = ps.filter((p) => p.kind === 'go-to-confirmation' && p.from === hB);
+      const where = order === 'no-merge' ? hA : hB;
+      check(order === 'no-merge'
+        ? 'J-M8-6 control (CV-O2 (iii); no merge): Confirm assessed on the known L4 in A; in B Split… of L4 -> the one confirmation stays in A; every Go to the confirmation, the split block\'s included, names A and focuses it there'
+        : `J-M8-6 (CV-O2 (iii); Q-M8-12 (ii) A2): Confirm assessed on the known L4 in A; in B ${order === 'split-merge' ? 'Split… of L4, then Merge with… t2' : 'Merge with… t2, then Split… of L4'} -> the one confirmation is on B's merge block; B's Split from block's Go to the confirmation names B and focuses it there; every Go to on the page focuses its target in the section its text names, and none names A for the confirmation`,
+        st.length === 8 && st.every((x) => x.startsWith('Validated:')) && hA && hB && JSON.stringify(confs) === JSON.stringify([where]) &&
+        ps.length > 0 && ps.every((p) => p.ok) && fromSplit.length >= 1 && fromSplit.every((p) => p.names === where) &&
+        (order === 'no-merge' || !ps.some((p) => p.kind === 'go-to-confirmation' && p.names === hA)),
+        JSON.stringify({ st, hA, hB, confs, ps }));
+    } catch (e) { check(`${name} (driver)`, false, e.stack || String(e)); }
+  }
+
   // W-PRO8-Δ23: the merge note before and after its survivor is determined, and a relation cleared (V-O1's exception).
   await fresh('W-PRO8-Δ23');
   try {
