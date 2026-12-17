@@ -1316,6 +1316,22 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         others,
       });
     }
+    // J-M8-6 (2026-12-17; Q-M8-12 (ii), placement A2, kept): a merge's authoritative block holds any confirmation of either
+    // thing, so a confirmation made in one section may be shown only on that block, in another. A pointer's `{h}` names a
+    // section whose block shows the confirmation, and its Go to focuses it there (CV-O2 (iii)): the section where it was
+    // made while that shows it; else the pointer's own section if that shows it, else the first that does. Until this
+    // revision a pointer always named the section where the act was made, which then showed no confirmation.
+    const showing = new Map(); // confirmation token -> the report ids whose sections show it
+    for (const g of groups) for (const b of g.blocks) if (b.confirmation) showing.set(b.confirmation.token, [...(showing.get(b.confirmation.token) || []), g.reportId]);
+    for (const g of groups) {
+      for (const b of g.blocks) {
+        const p = b.confirmedElsewhere;
+        const at = p ? showing.get(p.token) || [] : [];
+        if (!p || at.length === 0 || at.some((R) => s.reports[R].sha256 === p.report)) continue;
+        const R = at.includes(g.reportId) ? g.reportId : at[0];
+        b.confirmedElsewhere = { ...p, h: h8(R), report: s.reports[R].sha256 };
+      }
+    }
     for (const it of [...loose, ...groups.flatMap((g) => [...g.blocks.flatMap((b) => b.items), ...g.record.items, ...g.notSaid.items, ...g.others])]) {
       it.notCarried = relationNotCarried(it);
     }

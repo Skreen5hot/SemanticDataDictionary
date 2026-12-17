@@ -748,3 +748,106 @@ never searched the section its text names.
 | Site | 120/120 |
 | Project mode | 45/45 |
 | Browser scenes, three runs | 90/90, 90/90, 90/90 |
+
+## 19. The judge's bug report J-M8-6: after a merge takes a known thing's confirmation onto its block, a split block's pointer names the reply where it was made (branch `p8-m8build8`)
+
+*Added 2026-12-17 by the SDD builder: Claude, an agent, at the direction of the orchestrator (Claude, an agent), for
+Aaron Damiano.*
+
+**Base and reading.**
+- Worktree `C:/Users/aaron/sdd-wt/m8build8`, branch `p8-m8build8`, from `prop-008` at `043bc3b`.
+- The builder read `m8/j-m8-6/` (the README, `repro.mjs` and `repro-output.txt`) and ran `repro.mjs` as a black box.
+- It read CV-O2, *Where an act on a thing is made*, and the passage of CV-O2 on an earlier reply's section and a known
+  thing merged in a later one (the M-Q1 clarification, which quotes the merge's authoritative block as holding "any
+  confirmation of either thing"), **Confirm assessed**, W-PRO8-Δ19 and W-PRO8-Δ20, and UI-CONTRACT's rows for a split
+  and a confirmation shown in another reply.
+- It did not read Q-M8-12's own text (`m7/spec-open-questions.md`) or `m8/ISSUES.md`: neither is in its permitted set.
+  It took A2's wording from the J-M8-6 README's quotation, and the ruling that A2 stays from the orchestrator.
+- It read no `judge*` file, nothing in `m8/judge-*/` or `m8/ci-*`, nothing in `harness/` but `UI-CONTRACT.md`, and
+  none of `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/` or `aids/`.
+
+**The case** (the report's steps; `L4` is the known `th:at:object-type-attribute~1contract-1~1label-4`).
+1. In reply A's section (`f225f73e`), **Confirm assessed** on L4.
+2. In reply B's section (`40f6311a`), **Split…** of L4 and **Merge with…** `t2`, in either order.
+
+The page shows the one confirmation on B's L4 block, the merge's authoritative block (A2). A and the other sections
+show L4 with the merged-from note only. B's `Split from L4` block said `… is on its block in Reply f225f73e.`, which
+shows no confirmation, and its link focused B's. This is the case §18 left for Q-M8-12 (ii).
+
+**The cause.** `confirmedElsewhere` (`site/session.mjs`, `review()`) always named the section where the act was made
+(`b.confirmation.section`). The merge's authoritative block takes the confirmation to another section. Nothing then
+checked that the named section still shows it.
+
+**The decision: the pointer names B.** The other form was no confirmation pointer on that block. The reasons:
+- CV-O2 (iii): the pointer says `The confirmation of {thing} is on its block in Reply {h}.`, and `Go to the confirmation`
+  "brings the authoritative confirmation into view and focuses it". The text and the link have one target: the
+  authoritative confirmation. Under A2 that is on the merge's block in B (the merge's authoritative block "alone holds …
+  any confirmation of either thing"; A2: "the known block in A says the confirmation pointer, naming B"). So any
+  pointer to it names B.
+- The split block must still say something. **Confirm assessed** says "a confirmation of the thing split covers the
+  thing the split makes", so the block may neither re-offer **Confirm assessed** nor show the ICE note as if
+  unconfirmed. It also may not show a second confirmation (UI-CONTRACT: "Exactly one `confirmation` per thing on the
+  page"; the README: one confirmation). With no pointer, the block would either re-offer the act or say nothing about a
+  confirmation that covers it. Neither is in the text.
+- (iii) speaks of "another section's block for that thing", and here the split block is in the confirmation's own
+  section. That clause was written for the one block a section shows for a thing (the removal clause). A `Split from`
+  block is a second block in the same section, for another thing that the confirmation covers, and the text does not
+  name it. The page already gives a `Split from` block a pointer in a section that shows the confirmation: J-M8-5's
+  split block in X, where X shows a copy under Q-M8-7. The §18 site test and browser scene pin that pointer. Naming B
+  keeps that form, and its text and target agree.
+- The fix also leaves the repro able to follow the link (step 9). Without a pointer, its click would have no element.
+- This is a reading of text the spec does not settle in so many words. If the registrar prefers no pointer on a block
+  in the confirmation's own section, the change is in the same pass, and only the split block's presentation is left to
+  decide.
+
+**The change** (`site/session.mjs`, `review()`, one pass after the sections are built; nothing else).
+- It collects the sections whose blocks show each confirmation.
+- If a pointer's named section (where the act was made) shows it, the pointer is left as it was.
+- Otherwise the pointer names the pointer's own section if that shows it, else the first section that does. Its `{h}`
+  and `report` are that section's, so `goTo` (J-M8-5) searches the right section.
+- Placement (A2), the confirmation, the merged-from notes and every other pointer are unchanged.
+- No case without a merge reaches the new branch. There the section where the act was made always shows the
+  confirmation.
+
+**Tests.**
+- **Site:** *J-M8-6* (split then merge), *J-M8-6* (merge then split) and *J-M8-6 control* (no merge). The test drives
+  the session with the report's inputs and steps and checks:
+  - which sections show the confirmation (B; A in the control);
+  - the split block's pointer `h` and `report` (B; A in the control);
+  - with §18's `pointersOf`, that every pointer's named section holds its target, and that none names A for the
+    confirmation.
+- **Browser:** *J-M8-6*, *J-M8-6 merge first* and *J-M8-6 control*. The scene runs the same steps through the controls
+  and checks:
+  - exactly one `confirmation` on the page, in B (A in the control);
+  - with §18's `followPointers`, every Go to link focuses its target, in view, in the section its text names;
+  - the split block's Go to the confirmation names B (A in the control).
+- **Before the fix**, on page `7872cf8a…da4e`:
+  - site 121/123: the two merge cases fail (the pointer `h` is `f225f73e`), and the control passes;
+  - browser 91/93: the same two fail (`go-to-confirmation` from `40f6311a` names `f225f73e` and focuses in
+    `40f6311a`), and the control passes;
+  - repro `defect: true` and `--merge-first` `defect: true`; `--no-merge` `defect: false`.
+- **After the fix**, all pass.
+
+**Page and suites.** `dist/index.html` (ignored, not committed): 2,494,659 bytes, sha256
+`3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34`.
+
+| Suite | This branch |
+|---|---|
+| Witnesses (`src/test/witnesses.mjs`) | 280/280 |
+| Schemas | PASS |
+| Site | 123/123 |
+| Project mode | 45/45 |
+| Browser scenes, three runs | 93/93, 93/93, 93/93 |
+| `m8/j-m8-6/repro.mjs` | `defect: false`; `--merge-first` `defect: false`; `--no-merge` `defect: false` (names `f225f73e`, unchanged) |
+
+**Not verified.**
+- `harness/` was not run: it is outside the builder's set, so `v-o10.mjs --recorded 116cde0` was not run.
+- No `npm` script was run: the only `package.json` is under `harness/`, which the builder did not read.
+- No case was built where a split is made in the same section as the confirmation with no merge. The page shows a
+  confirmation on such a split block, and this change does not reach that branch.
+- A2's own wording says A's known block "says the confirmation pointer, naming B". The page shows A's L4 block with the
+  merged-from note only (`Go to the merge`). The builder left that as it is, as directed (keep A2 as the page shows
+  it), and notes it for the orchestrator.
+- **Disclosure:** nothing outside the permitted set was read. During a test run, one edit dropped a space in an
+  unchanged line of `site/session.mjs`. The builder restored the space, rebuilt the page and ran every suite and the
+  repro again on the final page.

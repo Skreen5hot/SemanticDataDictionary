@@ -2757,6 +2757,60 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(c.pointers.length === 2 && c.pointers.every((p) => p.ok && p.kind === 'merge'), `the control's pointers: ${JSON.stringify(c.pointers)}`));
     });
 
+    // ---------- The judge's bug report J-M8-6 (2026-12-17): a merge takes a known thing's confirmation onto its block ----------
+    // Q-M8-12 (ii), placement A2 (kept, as the orchestrator settled, m8/ISSUES.md §2): a Confirm assessed made in A on the
+    // known L4, then a split and a merge of L4 made in B (either order), shows the confirmation on the merge's block in B
+    // and none in A. CV-O2 (iii): a pointer names the section whose block holds the confirmation, and its link focuses it
+    // there; so the split block in B names B, never A, which shows none. Without the merge the pointer names A, as before.
+    const J86 = path.join(ROOT, 'review', 'proposals', 'prop-008', 'm8', 'j-m8-6');
+    const L4K = 'th:at:object-type-attribute~1contract-1~1label-4';
+    const RECONSIDER86 = ['ot:object-type~1contract-1-1', 'name-3', 'label-4', 'purchase-date-5', 'ip-address-6', 'email-7', 'serial-number-2'].map((x) => (x.startsWith('ot:') ? x : `at:object-type-attribute~1contract-1~1${x}`));
+    const ACCEPT86 = ['contract-1~1name-3', 'contract-1~1label-4', 'contract-1~1purchase-date-5', 'contract-1~1notes-2-22', 'rack-2~1url-12', 'rack-2~1a-b-c-9', 'rack-2~1cost-center-2-11', 'rack-2~1notes-2-15',
+      'rack-2~1a-b-c-2-25', 'hardware-3-3', 'hardware-3~1name-2-17', 'hardware-3~1serial-number-3-20', 'hardware-3~1notes-3-16', 'hardware-3~1email-2-18', 'hardware-3~1email-3-26', 'hardware-3~1label-2-27']
+      .map((x) => (x === 'hardware-3-3' ? 'ot:object-type~1hardware-3-3' : `at:object-type-attribute~1${x}`));
+    /** The report's steps 1 to 8; `order`: 'split-merge' (the report's), 'merge-split' (--merge-first) or 'no-merge' (the control). */
+    const j86 = (order) => {
+      const s = fresh();
+      s.openPrevious(new Uint8Array(fs.readFileSync(path.join(J86, 'previous.jsonld'))));
+      s.openSchema(new Uint8Array(fs.readFileSync(path.join(J86, 'schema.json'))));
+      s.setName('Name "quoted" \\ back');
+      RECONSIDER86.forEach((k) => s.reconsider(k, T(0)));
+      const { prompts } = s.buildPromptSet('', '2');
+      const paste = (n) => s.checkPaste(fs.readFileSync(path.join(J86, `reply-${n}.txt`), 'utf8'));
+      const early = [1, 2, 3, 4].map(paste);
+      const acts = ACCEPT86.map((k) => s.decide(k, 'accept', T(1)));
+      const A = paste(5);
+      const L4 = M.knownToken(L4K);
+      acts.push(s.confirmThing(L4, T(2), A.reportId));
+      const B = paste(6);
+      const later = [paste(7), paste(8)];
+      const split = () => s.splitThing(L4, ['at:object-type-attribute~1contract-1~1serial-number-2'], T(4), B.reportId);
+      const merge = () => s.mergeThings(L4, M.replyToken(B.reportId, 't2'), T(3), B.reportId);
+      if (order === 'merge-split') acts.push(merge(), split());
+      else acts.push(split(), ...(order === 'no-merge' ? [] : [merge()]));
+      const groups = s.review().groups;
+      const shown = groups.filter((g) => g.blocks.some((b) => b.confirmation && b.confirmation.token === L4)).map((g) => g.reportSha.slice(0, 8));
+      const splitBlock = groups.find((g) => g.reportId === B.reportId)?.blocks.find((b) => b.split && b.split.from === L4K) ?? null;
+      return { ok: prompts.length === 4 && [...early, A, B, ...later].every((r) => r.report && r.report.status === 'validated') && acts.every((a) => a.ok === true),
+        hA: H(s, A.reportId).slice(0, 8), hB: H(s, B.reportId).slice(0, 8), shown, splitPointer: splitBlock ? splitBlock.confirmedElsewhere : undefined, pointers: pointersOf(s) };
+    };
+    for (const order of ['split-merge', 'merge-split']) {
+      test(`J-M8-6 (CV-O2, Where an act on a thing is made (iii); Q-M8-12 (ii) A2): Confirm assessed on the known L4 in A; in B ${order === 'split-merge' ? 'Split… of L4, then L4 merged with t2' : 'L4 merged with t2, then Split… of L4'} -> the one confirmation is on B's merge block; B's Split from block's confirmation pointer names B and carries B's report; every Go to pointer's section holds its target, and none names A for the confirmation`, () => {
+        const x = j86(order);
+        return all(expect(x.ok, 'a step failed'),
+          expect(eq(x.shown, [x.hB]), `the sections that show the confirmation: ${JSON.stringify(x.shown)}`),
+          expect(x.splitPointer && x.splitPointer.h === x.hB && x.splitPointer.report.slice(0, 8) === x.hB, `the split block's confirmation pointer: ${JSON.stringify(x.splitPointer)}`),
+          expect(x.pointers.length > 0 && x.pointers.every((p) => p.ok) && !x.pointers.some((p) => p.kind === 'confirmation' && p.h === x.hA), `the pointers: ${JSON.stringify(x.pointers)}`));
+      });
+    }
+    test('J-M8-6 control (no merge): Confirm assessed on the known L4 in A, Split… of L4 in B -> the confirmation stays in A; the split block and every other section\'s L4 block name A, and A holds it', () => {
+      const x = j86('no-merge');
+      return all(expect(x.ok, 'a step failed'),
+        expect(eq(x.shown, [x.hA]), `the sections that show the confirmation: ${JSON.stringify(x.shown)}`),
+        expect(x.splitPointer && x.splitPointer.h === x.hA, `the split block's confirmation pointer: ${JSON.stringify(x.splitPointer)}`),
+        expect(x.pointers.length > 0 && x.pointers.every((p) => p.ok && p.kind === 'confirmation' && p.h === x.hA), `the pointers: ${JSON.stringify(x.pointers)}`));
+    });
+
   }
 }
 
