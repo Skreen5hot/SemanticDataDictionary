@@ -1,0 +1,8 @@
+recorded 116cde0 exit=0
+recorded 4ab8a6e exit=0
+j-m8-6 : page C:\Users\aaron\sdd-wt\m8build8\dist\index.html sha256 3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34 VERDICT defect: false 
+j-m8-6 --merge-first: page C:\Users\aaron\sdd-wt\m8build8\dist\index.html sha256 3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34 VERDICT defect: false 
+j-m8-6 --no-merge: page C:\Users\aaron\sdd-wt\m8build8\dist\index.html sha256 3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34 (control: --no-merge) VERDICT defect: false 
+j-m8-5: page sha256 3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34 VERDICT defect: false 
+
+[exited with code 0]
