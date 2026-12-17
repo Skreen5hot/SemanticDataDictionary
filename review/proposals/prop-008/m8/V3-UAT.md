@@ -18,9 +18,9 @@ This walkthrough does not repeat the automated suite; the independent judge runs
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-7872cf8a.html` in this folder |
-| SHA-256 | `7872cf8ae2981c998805c1c95d11595e16f33418dff1888d2b6c8e1c9ae1da4e` |
-| Built from | prop-008 `7090d96` (`node tools/build-site.mjs`); unchanged at `116cde0` and later |
+| Page | `sdd-v3.0.0-candidate-3f83be46.html` in this folder |
+| SHA-256 | `3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34` |
+| Built from | prop-008 `9c48972` (`node tools/build-site.mjs`): the 2026-12-16 candidate `7872cf8a` with the J-M8-6 fix only |
 | Test projects | `projects/` in this folder: `uat-project-1-minimal` and `uat-project-2-it-assets` (public test data only) |
 | Replies and schema | `fixtures/` in this folder: public test files only |
 | Hashes | `SHA256SUMS.txt`; in PowerShell, `Get-FileHash <file>` |
@@ -46,7 +46,7 @@ write a project unless its SDD is byte-identical to the witness.
    in PowerShell:
    ```
    Remove-Item -Recurse -Force "$env:USERPROFILE\SDD-v3-UAT"
-   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-7872cf8a\projects" "$env:USERPROFILE\SDD-v3-UAT"
+   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-3f83be46\projects" "$env:USERPROFILE\SDD-v3-UAT"
    ```
    Keep project folders out of `AppData`: Edge refuses them there ("can't open this folder because it contains system
    files"). They are also kept out of OneDrive, so no file is ever waiting to download.
@@ -54,7 +54,7 @@ write a project unless its SDD is byte-identical to the witness.
    the page offers **Reopen …** for any folder whose name does not start with `uat-project-`, do not press it; use
    **Open project folder**. After the sitting, the rc.3 page may offer **Reopen uat-project-…**: do not press that
    either; open your rc.3 project with **Open project folder** as usual.
-3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-7872cf8a.html` from this folder (drag it onto Edge, or
+3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-3f83be46.html` from this folder (drag it onto Edge, or
    right-click it, **Open with**, **Microsoft Edge**).
    - Expected: the heading **Semantic Data Dictionary** and, under **Project**, the button **Open project folder**.
 4. **Open project 1.** Press **Open project folder**. In the Windows dialog **Select where this site can save
@@ -160,10 +160,6 @@ These are disclosed and are not reached by the steps above. The full list is `m8
 - Seven open questions await your decision (`m8/ISSUES.md` §3). They concern multi-reply chains of merges, splits and
   confirmations, and a carried item that a merge reopens (Q-M8-13: the page says the carried acceptance will be saved;
   the save writes it open).
-- A "Go to the confirmation" link's text can name the wrong reply after a confirmation, a merge into another reply's
-  thing, and a split there. The link goes to the right place; nothing saved is affected.
-- One automated release run (CI on `116cde0`, browser session 152) failed on **Go to the confirmation** in a
-  multi-reply case. Its classification is in `m8/ISSUES.md`; U1–U4 do not use that link.
 - Two splits of one thing in one section leave two identical empty `Split from` blocks (O-Q1).
 - Clearing a merge while a split of one of its things stands can leave the save refused until the split is cleared
   (P-Q1).
@@ -179,7 +175,7 @@ These are disclosed and are not reached by the steps above. The full list is `m8
 Each replacement names which of U1–U4 its changes can reach. Only those need repeating. A change to text the
 walkthrough does not show needs none. Use clean copies of the projects for any repeat (step 1 of "Before you start").
 
-## How this guide was checked (2026-12-16, by the orchestrator)
+## How this guide was checked (2026-12-16 on `7872cf8a`; again 2026-12-17 on `3f83be46`, by the orchestrator)
 
 In Microsoft Edge 159.0.4402.55 on this PC, with a fresh profile (yours was not touched), on this page opened from this
 folder:
@@ -192,11 +188,11 @@ DevTools port. All expected texts above are what the page showed, or the judge's
 showed that Edge refuses project folders under `AppData`, and the two observations listed under the known issues.
 Your working copies in `C:\Users\aaron\SDD-v3-UAT\` are fresh copies, not the ones used for the check.
 
-## Results form (v3 UAT, page `7872cf8a…da4e`)
+## Results form (v3 UAT, page `3f83be46…9b34`)
 
 | | |
 |---|---|
-| Date; page hash matched `7872cf8a…da4e` (yes / no) | |
+| Date; page hash matched `3f83be46…9b34` (yes / no) | |
 | Setup: page opened in project mode; both projects opened with Open project folder and Allow (yes / no); notes | |
 | U1: proposals, carried decisions and your own decisions told apart (yes / no / partly); notes | |
 | U2: saved file attributes each decision to the right person and time (yes / no); clear on the page? | |

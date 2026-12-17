@@ -8,7 +8,9 @@
 
 Updated the same day after CI on `116cde0`, the judge's Task Q and the project-mode UAT guide.
 
-The current page is `7872cf8a…da4e` (prop-008 `7090d96`, unchanged through `79643f4`; UAT guide `2b7d4c4`). Evidence for each row is in the record named
+Updated again 2026-12-17: J-M8-6 fixed; both GitHub workflows green on `9c48972`.
+
+The current page is `3f83be46…9b34` (prop-008 `9c48972`: page `7872cf8a` with the J-M8-6 fix only). Evidence for each row is in the record named
 in its last column.
 
 ## 1. Issue list
@@ -26,7 +28,7 @@ Types:
 | CI `05d260d` V-O session 247 | None: the page was right. The harness wanted Clear decision on a relabelled split block to name the survivor | Test | Fixed (`38d0548`); recorded; passes | None | No |
 | Fresh seed `m8-p-a`, session 25 (a merge cleared while a split of one of its things stands) | None: the page was right | Test | Fixed (`58eb124`); recorded set `m8-p-a`; passes. Raised P-Q1 below | None | No |
 | Fresh seeds `m8-p-b` 1, 97, 222 and `m8-p-d` 3 | None | Test | Fixed (`8b80982`, `8feae62`, `87d55e0`); recorded | None | No |
-| **J-M8-6** (CI `116cde0` V-O session 152; the same case the builder reported in `m8/builder.md` §18). A Confirm assessed on a known thing in reply A; then, in a later reply B, a split of it and a merge of it (either order). The page shows the one confirmation in B, as Q-M8-12 (ii) A2 admits. But the split block's pointer says `The confirmation of {thing} is on its block in Reply {A}.` Its Go to the confirmation goes to B | Wording and navigation only: the text names a reply that shows no confirmation; the link reaches the only one. No decision changes; the act keeps its name and time; export and save are right | Product, minor (judge §Q; `m8/j-m8-6/`, repro checked by the orchestrator: defect in both orders, none without the merge) | The link-text fix in the one builder round (§4), with J-M8-6 as its regression. It must pass the recorded set `116cde0` (seed set v2) and a green release workflow | Outside the walkthrough: needs a previous SDD, a confirmation in one reply, and a split and a merge in a later one. Listed in the guide's known issues | No (loses nothing, misattributes nothing, writes nothing wrong). Must be fixed for the release workflow to pass |
+| **J-M8-6** (CI `116cde0` V-O session 152; the same case the builder reported in `m8/builder.md` §18). A Confirm assessed on a known thing in reply A; then, in a later reply B, a split of it and a merge of it (either order). The page shows the one confirmation in B, as Q-M8-12 (ii) A2 admits. But the split block's pointer says `The confirmation of {thing} is on its block in Reply {A}.` Its Go to the confirmation goes to B | Wording and navigation only: the text names a reply that shows no confirmation; the link reaches the only one. No decision changes; the act keeps its name and time; export and save are right | Product, minor (judge §Q; `m8/j-m8-6/`, repro checked by the orchestrator: defect in both orders, none without the merge) **Fixed** (`f4247ac`, merged `9c48972`; builder §19): the pointer names the reply that shows the confirmation. Site and browser tests, the repro (three forms), recorded sets `116cde0` and `4ab8a6e`, then all 14 recorded sets, H-O3 and both GitHub workflows pass | Outside the walkthrough: needs a previous SDD, a confirmation in one reply, and a split and a merge in a later one. Listed in the guide's known issues | No (fixed) |
 | CI `116cde0` V-O session 152: the harness clause | None: it required Go to the confirmation to land in a section other than the link's own, which Q-M8-12 (ii) A2 allows, and it did not check the text | Test | Fixed (`5f68f97`): the clause admits A2, and the new clause `goToNamed` checks that the reply a pointer names is the one its link reaches. All 13 v1 sets pass; drop-confirm control fails as it must | None | No |
 | The UAT guide assumed the single-file page. In Edge the page shows only project mode, and a project cannot take a previous SDD from outside | Aaron could not follow U1 and U3 in his own browser | Test (the pack) | Fixed (`2b7d4c4`): the guide is now for project mode, with two prepared projects whose current SDDs are byte-identical to the witnesses. The launch and U1–U4 were run in Edge 159 | Setup now about 3 minutes | No |
 | Observation A (found while checking the guide). A split of t11, then Reject thing on t11, then Save: refused with `E-ACC-THING-ACT` and Go to the split | The refusal is what R-S39 requires (the split names a thing nothing saves). The message names neither the thing nor the remedy (Clear decision on the `Split from` block) | Spec, routine wording | After UAT: add the remedy to the message (for example "Clear that act, or accept an item about its thing."). It changes an SDD message and the witnesses that quote it | Not reached: U4 does not save, and the guide says not to | No |
@@ -146,8 +148,9 @@ Estimate: 1–1.5 days after Aaron's decisions.
 
   Further random testing may find more of that kind.
 - The judge's usage limit stopped it once (2026-12-16, overnight).
-- The release workflow cannot pass until J-M8-6 is fixed: the corrected harness now checks the pointer's text.
-- §3's recommendations mean one builder round (Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-13, J-M8-6's link text, observation B). That round
+- Release verification passed for the first time on v3 (`9c48972`, 2026-12-17). Each new fresh seed may still find a multi-reply case.
+- Q-M8-12 (ii) A2's wording mentions a confirmation pointer on the earlier reply's block; the page shows the merged-from note and Go to the merge there. Routine: the spec text states the page's behaviour (builder §19).
+- §3's recommendations mean one builder round (Q-M8-4, Q-M8-6, Q-M8-7 and Q-M8-13, observation B). That round
   repeats the affected checks, then the full gates and both workflows. Estimate: 1–1.5 days after the decisions.
 
 ## 5. Gates for the release recommendation
