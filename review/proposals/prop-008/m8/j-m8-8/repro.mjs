@@ -4,7 +4,7 @@
 // Reconsider ot:Organization, Build prompt, reply A); then Accept Cost Center on A with no Confirm assessed (so that the
 // preview refuses with E-ACC-UNCONFIRMED on the known thing, and A's section stays with its accepted item); then reply B,
 // which shows the same known thing. Prints, after each step, every problem-row[data-save-check] with the section and
-// block that hold it, then VERDICT lines.
+// block that hold it, then VERDICT lines (S-Q2 verdicts added after prop-008 546bab6).
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -43,4 +43,11 @@ await acceptOn('ot:Organization', hB); await say('4. on B: Accept ot:Organizatio
 const n = log.map((r) => r.saveCheckRows.length);
 console.log(`VERDICT rows of the save check after each step: ${JSON.stringify(n)}`);
 console.log(`VERDICT more than one row of the save check at some step (UI-CONTRACT "One row of the save check"; V-O1): ${n.some((x) => x > 1)}`);
+// RV-O4 as answered in S-Q2 (prop-008 546bab6): no act names th:at:Organization/Cost Center (no merge, split or
+// confirmation was made), so the one row is on its block in the last section, in page order, that shows one: B's.
+const K = 'th:at:Organization/Cost Center';
+const sq2 = (r) => { const secs = r.knownBlocks.filter((s) => s.startsWith(`${K} in `)).map((s) => s.slice(K.length + 4)); const last = r.sections.filter((h) => secs.includes(h)).pop();
+  return { want: `section ${last}, block ${K} (known)`, ok: last === hB && r.saveCheckRows.length === 1 && r.saveCheckRows[0].in === `section ${last}, block ${K} (known)` && r.saveCheckRows[0].text.startsWith(`E-ACC-UNCONFIRMED · ${K} · `) }; };
+for (const i of [2, 3]) console.log(`VERDICT S-Q2 after step ${i + 1}: exactly one row, on ${sq2(log[i]).want}, none on A's block: ${sq2(log[i]).ok}`);
+console.log(`VERDICT J-M8-8 present: ${!(sq2(log[2]).ok && sq2(log[3]).ok && log[1].saveCheckRows.length === 1)}`);
 await b.close();

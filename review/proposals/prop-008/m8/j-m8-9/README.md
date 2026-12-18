@@ -19,6 +19,13 @@ inputs, the actions and what the page shows.
   - CV-O3, *Where the outcome is shown*: "When the preview refuses, its row (RV-O4) is where a refused save's row is".
   - V-O1: "At most one row of the save check is shown, the current preview's, and it is where a save's row would be".
   - RV-O4: the row "is on the block of the thing whose key it names".
+  - The spec's answers of 2026-12-18 (prop-008 `546bab6`):
+    - J-M8-9: "a refusal with a thing key must show its row before and after the press, and a page that shows none is
+      at fault". In session 265 the thing is named by a split, "so by S-Q2 the row goes on the split's authoritative
+      `Split from` block".
+    - S-Q3: a refusal that names a thing key "names no item, even when the key equals a mapping's key". "No item
+      shows an outcome for such a refusal", and "every card's answer 5 takes form (iv), `Save is blocked elsewhere;
+      nothing is saved until that is decided.`, with `Go to {key}` to the thing's block".
 - **Severity:** moderate. Nothing wrong is saved. But the refusal's row, which the notice points to, is on no block,
   and Go to `ot:Laptop 0` cannot bring it into view.
 
@@ -47,21 +54,37 @@ The same holds at step 29 and at the final press.
 a folder holding Playwright) replays the session. It reports the case as three `previewEqSave` failures, whose detail
 begins `after the press, rows of the save check []`.
 
-A shorter case was tried and does **not** show the defect (`control.mjs`, `control-output.txt`, and on `4628b58e`
-`control-output-4628b58e.txt`). In that case:
-- W-PRO8-N's paste;
-- Accept on the three items;
-- Merge t2 with t1;
-- Reject `ot:Organization`.
+## The short repro (S-Q3 part)
 
-There the preview's row is on t1's block, and the save's row is the same. The defect seems to need the split's thing
-in an earlier reply's section, as in session 265. The judge did not narrow it further.
+`node repro-short.mjs <dist dir>`, run from a folder under one whose `node_modules` holds Playwright, does the
+following:
+- W-PRO8-N's paste (`minimal-organization.json`, **Build prompt**, `minimal/proposal-things.txt`);
+- types a name, and presses Accept on the three items;
+- merges t2 with t1;
+- rejects `ot:Organization`, the type whose referent t1 is;
+- presses **Save SDD**.
+
+It prints the rows of the save check, each card's answer 5, every `item-outcome` and the notice, before and after the
+press, and then VERDICT lines. On `29cc96c1` (`repro-short-output-29cc96c1.txt`) and on `4628b58e`
+(`repro-short-output-4628b58e.txt`, `repro-short-page-hash-4628b58e.txt`), the following holds:
+- **The row is right.** It is on t1's block, before and after the press, as S-Q2 requires: the merge is the standing
+  act that names the thing. So this case does not show the missing row.
+- **Answer 5 is wrong under S-Q3.** It is form (i), `Save blocked by this card's type mapping. A merge or split names
+  ot:Organization, …`, with no link. Under S-Q3 it must be form (iv), `Save is blocked elsewhere; nothing is saved
+  until that is decided.`, with `Go to ot:Organization`.
+- **No item shows an outcome** on `4628b58e`, as S-Q3 requires. The run on `29cc96c1` was made with the earlier
+  script, which did not record item outcomes.
+
+The script ends with `VERDICT J-M8-9 (short, S-Q3 part) present: true`. The missing row needs the split's thing in an
+earlier reply's section, as in session 265; the judge did not narrow it further.
 
 ## Expected
 
-The preview shows the row on the block the notice names, before the press. After the press, the same row is there.
-Go to `ot:Laptop 0` brings that block into view.
+- **Session 265.** Before the press, the preview shows the row on the split's authoritative `Split from` block of
+  `ot:Laptop 0` (S-Q2). After the press, the same row is there. Go to `ot:Laptop 0` brings that block into view. No
+  item shows an outcome. Every card's answer 5 is form (iv) with `Go to ot:Laptop 0` (S-Q3).
+- **The short repro.** Every card's answer 5 is form (iv) with `Go to ot:Organization`, before and after the press.
+  The row stays on t1's block.
 
-Whether answer 5 of `ot:Laptop 0`'s card should read form (i), as here, or form (iv) is a separate matter. Form (i)
-says that the refusal names "one of the card's mappings". Form (iv) is `Save is blocked elsewhere; …` with the link.
-Here the refusal names the thing key `ot:Laptop 0`, which is also the card's type key. That is put to the spec as S-Q3.
+V-O1 checks these rules on every recorded set (`previewEqSave`, `rowThing` and `thingKeyNoItem` in
+`harness/props/v-o10.mjs`, after `546bab6`).

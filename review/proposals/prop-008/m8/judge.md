@@ -2522,3 +2522,63 @@ With `NODE_PATH=C:/Users/aaron/sdd-wt/node_modules`:
 - **D4's "exactly those CV-O3 defines … by C-S6"** in V-O, as in Task R.
 - **Independence.** The rules held. The judge read no `src/`, `site/`, `aids/`, builder record or builder worktree.
   The pages ran only as black boxes.
+
+## S7. After prop-008 `546bab6` (S-Q1 to S-Q3 answered)
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the orchestrator, also Claude,
+an agent) merged prop-008 `546bab6` into `p8-m8judge-r` (merge `07ba36e`, no rebase). The rules held: no `src/`,
+`site/`, `aids/` or builder record was read, and the page ran as a black box, with its sha256 checked before and after
+each run.
+
+**The harness** (`harness/props/v-o10.mjs`):
+- **V-O3, S-Q1.** The details lines are now exactly the nine fixed texts: `Key: {q}`, `Owner: {q}`, `Target: {q}`,
+  `Child: {q}`, `Container: {q}`, `Selector: {q}`; `{row}: LLM recommends {v} · Previous SDD {v} · Selected for saving
+  {v}`, where `{v}` is one quoted element or `—`; `Previous SDD {object}.{member}: {q}`; and `—`. `Reply … · batch … ·
+  round …` is unchanged. A class or relation is one quoted element, `{curie} ({label})`. It is grounded when the CURIE
+  is in the reliance set and the label is its label there, or when it is `sdd:NoRelation (No relation)`. Until
+  `546bab6`, V-O3 admitted `{q} ({q})` values and the old key and previous-SDD lines.
+- **V-O1, S-Q2 (new clause `rowThing`).** The one row with a thing key is judged against the thing's blocks on the page:
+  - its own blocks, its `Split from` blocks, and a block whose merge note quotes the key;
+  - for a type's referent (R-S39), the block holding item K and the split blocks of that block's thing in the same
+    section.
+
+  The row must be on the authoritative block of the standing merge, else split, else confirmation. Failing those, it
+  must be on the last non-pointer block. Two cases are counted as `rowThingUnjudged` and not judged: several acts of
+  one kind, and the last-section rule for a referent that is found only through its item (its blocks in later sections
+  show no item).
+- **V-O1, S-Q3 (new clause `thingKeyNoItem`).** A row with a thing key is on no item, and no `item-outcome` is shown.
+  Every card's answer 5 reads `Save is blocked elsewhere; nothing is saved until that is decided.`, with
+  `Go to {key}`.
+- **Unchanged.** `oneRow` and `rowPlace` are unchanged. S-Q2 and S-Q3 refine where the one row goes; they do not change
+  the count.
+
+**The repros on `4628b58e`** (the page was unchanged before and after):
+
+| Report | Repro | Now tests | Result |
+|---|---|---|---|
+| J-M8-7 | `j-m8-7/repro.mjs` | the exact `detail-line` texts of S-Q1, for a carried type, a carried attribute and a reply's null | present: no `detail-line`; the old lines |
+| J-M8-8 | `j-m8-8/repro.mjs` | S-Q2: after reply B, one row, on B's known block (the last section; no act names the thing) | present: rows `[0,1,2,2]` |
+| J-M8-9 | b6cd6c4 session 265; `j-m8-9/repro-short.mjs` (was `control.mjs`) | the row before and after the press; S-Q3: answer 5 form (iv) with `Go to ot:Organization`, no item outcome | present: no row in session 265; in the short repro, answer 5 is still form (i) with no link |
+
+**A short V-O sample on `4628b58e`** (`judge-s/after-546bab6/`): b6cd6c4 session 265, m4 session 271 and the whole of
+m8-o-a, all with `--no-pins`. Every failure is a filed defect:
+
+| Clause | Pass / fail | Defect |
+|---|---|---|
+| `oneRow` | 568 / 7 | J-M8-8 |
+| `previewEqSave` | 67 / 3 | J-M8-9 (session 265) |
+| `thingKeyNoItem` (S-Q3) | 52 / 33 | J-M8-9: answer 5 form (i), no link |
+| `rowThing` (S-Q2) | 17 / 25 (unjudged 43) | J-M8-8 and J-M8-9 |
+| V-O3 unquoted | 426,424 / 113,851 | J-M8-7 |
+
+The details behind the table:
+- **`rowThing`.** Every failure is a row on the thing's own block, or on a block in another section, while a split
+  that names the thing stands. By S-Q2 the row belongs on the split's `Split from` block.
+- **V-O3.** Every one of the 100 distinct failing texts is inside `item-details`.
+
+The last two harness changes were made after the b6cd6c4 and m4 runs:
+- the referent guard on the last-section rule;
+- the row's place in `rowThing`'s detail.
+
+m8-o-a was rerun with the final harness, and m4 with the second change. Every `rowThing` failure recorded comes from
+the split rule, which the guard does not touch.

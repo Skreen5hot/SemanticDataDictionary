@@ -9,10 +9,10 @@ inputs, the actions and what the page shows.
   `page-hash-4628b58e.txt`).
 - **Found by:** V-O3 ("an unquoted text is fixed UI text or RV-O1 vocabulary") on all 14 recorded V-O sets, Task S
   (`m8/judge-s/`).
-- **Governed by:** SDD-operator CV-O2, *The mapping card*, **Details** (2026-12-18); RV-O1; RV-O3; V-O3.
+- **Governed by:** SDD-operator CV-O2, *The mapping card*, **Details** (2026-12-18), as answered in S-Q1 (prop-008 `546bab6`); RV-O1; RV-O3; V-O3; UI contract, `detail-line`.
 - **Severity:** minor. The details are closed by default and record nothing. No decision or save is affected.
 
-## What the text says
+## What the text said when this was filed
 
 CV-O2, **Details**: the details hold the key; each value of the comparison as `{curie} ({label})` in each column; for a
 reference, its owner and target; for a containment, its child, container and selector; the provenance of the reply
@@ -44,22 +44,59 @@ members, **as the SDD holds them**)".
    'exactly' is an RV-O1, CV-O2 or CV-O3 template with its slots filled". RV-O1 (same date) adds: "A text that matches
    none is a defect of the page, not a variant to allow." The key itself, quoted, would meet V-O3.
 
+## The answer to S-Q1 (prop-008 `546bab6`, 2026-12-18)
+
+CV-O2 *Details* now gives one fixed line for each thing it lists, each a `data-testid="detail-line"` (RV-O1;
+UI contract). The lines are:
+- `Key: {key}`;
+- `Owner: {key}` and `Target: {key}` (a reference), or `Child: {key}`, `Container: {key}` and `Selector: {selector}`
+  (a containment);
+- `{row}: LLM recommends {value} · Previous SDD {value} · Selected for saving {value}`, one per row, in the row order;
+- `Reply {h} · batch {b} · round {r}`, unchanged;
+- `Previous SDD {object}.{member}: {value}`, one per member of the previous SDD's `provenance` and then `acceptance`,
+  in the SDD's order;
+- `—`.
+
+`{value}` is one quoted element: a class or relation as `{curie} ({label})` in one quote, `sdd:NoRelation (No
+relation)` included; a thing by its id or key; anything else exactly as held, hashes in full, and a null as the
+quoted value `null`. An empty cell is the unquoted `—`.
+
 ## Steps
 
-`NODE_PATH=<a folder holding playwright> node repro.mjs <dist dir>` does the following:
-- opens the page;
-- opens `minimal/sdd-things.jsonld` as the previous SDD, then `minimal-organization-v2.json`;
-- prints the `p.detail` lines of `ot:Organization`'s and `at:Organization/Name`'s details;
-- prints the line `VERDICT previous-SDD line omits provenance members … : true`, which is the defect.
+`node repro.mjs <dist dir>`, run from a folder under one whose `node_modules` holds Playwright, does the following:
+1. Opens `minimal/sdd-things.jsonld` as the previous SDD, then `minimal-organization-v2.json`. It prints every
+   `detail-line` of `ot:Organization`'s and `at:Organization/Name`'s details, each quoted element shown as ⟨…⟩, and
+   then the lines the text requires.
+2. Opens `minimal-organization.json` in a new page, presses **Build prompt** and pastes `minimal/proposal-null.txt`.
+   It prints `at:Organization/Cost Center`'s key line and its Information classification line, which holds the
+   reply's null.
+3. Ends with `VERDICT J-M8-7 present: true|false`.
 
-The null value needs a reply that holds `null` in a field. The V-O sessions cited reach it.
+If the page has no `detail-line`, the script prints the details' paragraphs, marked `(not a detail-line)`, so that the
+difference can be seen.
+
+On `4628b58e` (`repro-output-4628b58e.txt`) the page has no `detail-line`. It shows `Key ⟨ot:Organization⟩ ·
+⟨type⟩`, the class as two quotes `⟨cco:ont00000853⟩ (⟨Descriptive Information Content Entity⟩)`, the previous SDD
+as one sentence, and the null as the bare word `null`. Each of the four checks differs from the text.
 
 ## Expected
 
-- **The previous SDD's mapping.** Its `provenance` and `acceptance` members, as the SDD holds them. Every value is
-  quoted.
-- **A null value.** RV-O1's words for it, or a quoted value. Never the bare word `null`.
-- **The key.** The key, quoted, with no unlisted label.
+For the carried type `ot:Organization`, exactly these lines, in this order (⟨…⟩ is one quoted element):
 
-The judge does not judge how the members are laid out; the text says only "as the SDD holds them". If a set wording is
-wanted, that is for the spec (judge.md Task S, S-Q1).
+    Key: ⟨ot:Organization⟩
+    Information classification: LLM recommends — · Previous SDD ⟨cco:ont00000853 (Descriptive Information Content Entity)⟩ · Selected for saving ⟨cco:ont00000853 (Descriptive Information Content Entity)⟩
+    Describes: LLM recommends — · Previous SDD ⟨cco:ont00001180 (Organization)⟩ · Selected for saving ⟨cco:ont00001180 (Organization)⟩
+    Previous SDD provenance.round: ⟨1⟩
+    Previous SDD provenance.batch: ⟨1/1⟩
+    Previous SDD provenance.promptSha256: ⟨e6a50e31…fcd6⟩ (in full)
+    Previous SDD provenance.proposalSha256: ⟨0fe2c7d4…149f⟩ (in full)
+    Previous SDD provenance.checkReportSha256: ⟨8b2e8bcb…b25e⟩ (in full)
+    Previous SDD acceptance.decision: ⟨accepted⟩
+    Previous SDD acceptance.by: ⟨Aaron Damiano⟩
+    Previous SDD acceptance.at: ⟨2026-10-27T18:00:00Z⟩
+
+For `at:Organization/Name`, the same form, with About `⟨ot:Organization⟩` and Role `⟨designates⟩`. A Relation line,
+if the page shows one, is not judged here. For the reply's null, `Information classification: LLM recommends ⟨null⟩ ·
+Previous SDD — · Selected for saving —`, with `Key: ⟨at:Organization/Cost Center⟩` as the first line.
+
+V-O3 checks the same templates on every recorded set (`harness/props/v-o10.mjs`, after `546bab6`).

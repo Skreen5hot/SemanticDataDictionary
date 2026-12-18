@@ -83,3 +83,6 @@
 }
 VERDICT rows of the save check after each step: [0,1,2,2]
 VERDICT more than one row of the save check at some step (UI-CONTRACT "One row of the save check"; V-O1): true
+VERDICT S-Q2 after step 3: exactly one row, on section 3cc841b5, block th:at:Organization/Cost Center (known), none on A's block: false
+VERDICT S-Q2 after step 4: exactly one row, on section 3cc841b5, block th:at:Organization/Cost Center (known), none on A's block: false
+VERDICT J-M8-8 present: true
