@@ -27,6 +27,9 @@ inputs, the actions and what the page shows.
       shows an outcome for such a refusal", and "every card's answer 5 takes form (iv), `Save is blocked elsewhere;
       nothing is saved until that is decided.`, with `Go to {key}` to the thing's block".
 - **Severity:** moderate. Nothing wrong is saved. But the refusal's row, which the notice points to, is on no block,
+- **On `cb26b44a…a551`** (the builder's page for J-M8-7 to -9; hash checked before and after, `page-hash-cb26b44a.txt`): the short repro's S-Q3 part is resolved: answer 5 is form (iv) with
+  `Go to ot:Organization`, before and after the press, and the row stays on t1's block
+  (`repro-short-output-cb26b44a.txt`). Session 265 is left to the final V-O run.
   and Go to `ot:Laptop 0` cannot bring it into view.
 
 ## What the page shows (session 265, before the press of step 27)

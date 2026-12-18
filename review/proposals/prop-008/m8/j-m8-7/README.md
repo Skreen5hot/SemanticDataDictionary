@@ -11,6 +11,9 @@ inputs, the actions and what the page shows.
   (`m8/judge-s/`).
 - **Governed by:** SDD-operator CV-O2, *The mapping card*, **Details** (2026-12-18), as answered in S-Q1 (prop-008 `546bab6`); RV-O1; RV-O3; V-O3; UI contract, `detail-line`.
 - **Severity:** minor. The details are closed by default and record nothing. No decision or save is affected.
+- **On `cb26b44a…a551`** (the builder's page for J-M8-7 to -9; hash checked before and after, `page-hash-cb26b44a.txt`): the key, comparison and null lines are as the text requires, the class as two quoted
+  elements (prop-008 `f1168fb`). One difference remains: `Previous SDD ⟨provenance⟩.⟨round⟩: ⟨1⟩` quotes `{object}` and
+  `{member}`, which are template text (`repro-output-cb26b44a.txt`). The builder is changing that line.
 
 ## What the text said when this was filed
 
@@ -57,9 +60,11 @@ UI contract). The lines are:
   in the SDD's order;
 - `—`.
 
-`{value}` is one quoted element: a class or relation as `{curie} ({label})` in one quote, `sdd:NoRelation (No
-relation)` included; a thing by its id or key; anything else exactly as held, hashes in full, and a null as the
-quoted value `null`. An empty cell is the unquoted `—`.
+`{value}` is the value as held, quoted. A class or relation `{curie} ({label})` is two quoted elements, the CURIE
+and the term list's label, with ` (` and `)` unquoted; `sdd:NoRelation (No relation)` quotes only the CURIE
+(follow-up ruling, prop-008 `f1168fb`). A thing is quoted by its id or key; anything else exactly as held, hashes in
+full, and a null as the quoted value `null`. An empty cell is the unquoted `—`. In `Previous SDD {object}.{member}:
+{value}` only the value is quoted.
 
 ## Steps
 
@@ -81,11 +86,11 @@ as one sentence, and the null as the bare word `null`. Each of the four checks d
 
 ## Expected
 
-For the carried type `ot:Organization`, exactly these lines, in this order (⟨…⟩ is one quoted element):
+For the carried type `ot:Organization`, exactly these lines, in this order (each ⟨…⟩ is one quoted element):
 
     Key: ⟨ot:Organization⟩
-    Information classification: LLM recommends — · Previous SDD ⟨cco:ont00000853 (Descriptive Information Content Entity)⟩ · Selected for saving ⟨cco:ont00000853 (Descriptive Information Content Entity)⟩
-    Describes: LLM recommends — · Previous SDD ⟨cco:ont00001180 (Organization)⟩ · Selected for saving ⟨cco:ont00001180 (Organization)⟩
+    Information classification: LLM recommends — · Previous SDD ⟨cco:ont00000853⟩ (⟨Descriptive Information Content Entity⟩) · Selected for saving ⟨cco:ont00000853⟩ (⟨Descriptive Information Content Entity⟩)
+    Describes: LLM recommends — · Previous SDD ⟨cco:ont00001180⟩ (⟨Organization⟩) · Selected for saving ⟨cco:ont00001180⟩ (⟨Organization⟩)
     Previous SDD provenance.round: ⟨1⟩
     Previous SDD provenance.batch: ⟨1/1⟩
     Previous SDD provenance.promptSha256: ⟨e6a50e31…fcd6⟩ (in full)

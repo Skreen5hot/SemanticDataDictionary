@@ -21,6 +21,8 @@ inputs, the actions and what the page shows.
     confirmations); otherwise on the thing's block in the last section, in page order, that shows one; never on a
     pointer block.
 - **Severity:** moderate. Nothing wrong is saved, since the save is refused either way. But the page shows one
+- **On `cb26b44a…a551`** (the builder's page for J-M8-7 to -9; hash checked before and after, `page-hash-cb26b44a.txt`): resolved. Rows per step `[0,1,1,1]`; after reply B the one row is on B's known
+  block (`repro-output-cb26b44a.txt`).
   refusal as two, in two places, which the ruling forbids.
 
 ## Steps

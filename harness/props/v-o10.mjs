@@ -391,11 +391,21 @@ FIXED_RE.push(UAT1_RE);
 // shown is a quoted element"). `{object}` is `provenance` or `acceptance` (the members "of its `provenance` and then of its
 // `acceptance`"). Direction 5: nothing else is admitted. Until 546bab6 the judge admitted the comparison lines with a value
 // `{q} ({q})` and the owner/target lines as quoted pairs (Task S, before S-Q1), and the `Key` line was J-M8-7.
+// S-Q1 follow-up (prop-008 f1168fb, CV-O2 Details, UI-CONTRACT Details): "a class or a relation as `{curie} ({label})`,
+// where the CURIE and the label are two quoted elements … and ` (` and `)` are not quoted; `sdd:NoRelation` as
+// `sdd:NoRelation (No relation)`, the CURIE quoted and `No relation` RV-O1's text, not quoted". So the rows that hold a
+// class or relation (Information classification, Describes, Relation; CV-O2's row names) admit `{q} ({q})` besides `{q}`
+// (a null, quoted) and `—`; Relation alone admits `{q} (No relation)`; About and Role, a thing, `record`, a role or a
+// null, admit `{q}` and `—` only. That the pair is the CURIE and its term-list label, and that `(No relation)` follows
+// `sdd:NoRelation` only, is checked on the detail lines themselves (detailPairs, in v3). From e07c93b until f1168fb the
+// judge required the pair as one quoted element.
 {
-  const V = '(?:—|\\{q\\})';
+  const V = '(?:—|\\{q\\})', VC = '(?:—|\\{q\\}|\\{q\\} \\(\\{q\\}\\))', VR = '(?:—|\\{q\\}|\\{q\\} \\(\\{q\\}\\)|\\{q\\} \\(No relation\\))';
   FIXED_RE.push(
     /^(?:Key|Owner|Target|Child|Container|Selector): \{q\}$/,
-    new RegExp(`^(?:Information classification|Describes|About|Role|Relation): LLM recommends ${V} · Previous SDD ${V} · Selected for saving ${V}$`),
+    new RegExp(`^(?:Information classification|Describes): LLM recommends ${VC} · Previous SDD ${VC} · Selected for saving ${VC}$`),
+    new RegExp(`^Relation: LLM recommends ${VR} · Previous SDD ${VR} · Selected for saving ${VR}$`),
+    new RegExp(`^(?:About|Role): LLM recommends ${V} · Previous SDD ${V} · Selected for saving ${V}$`),
     new RegExp(`^Previous SDD (?:provenance|acceptance)\\.[A-Za-z][A-Za-z0-9]*: \\{q\\}$`),
     /^—$/,
     /^Reply (?:\{q\}|[0-9a-f]{8}) · batch \{q\} · round \{q\}$/, // RV-O1's provenance template, its values quoted
@@ -497,9 +507,20 @@ async function observe(page) {
       const q = el.closest('[data-quoted]');
       texts.push(q ? { q: true, t: norm(q.textContent), raw: n.nodeValue, row: !!el.closest('[data-testid="problem-row"], [data-testid="save-refusal"], [data-testid="outcome-message"], [data-testid="item-outcome"], [data-testid="answer"][data-answer="outcome"]') } : { q: false, t: tpl(el), dec: !!el.closest('[data-testid="decision"]'), raw: n.nodeValue, html: (el.closest('[data-testid]') || el).outerHTML.slice(0, 400) });
     }
+    // S-Q1 follow-up (prop-008 f1168fb; CV-O2 Details, UI-CONTRACT Details): in a detail line, a class or relation
+    // `{curie} ({label})` is two quoted elements with ` (` and `)` unquoted; `sdd:NoRelation (No relation)` quotes the CURIE
+    // alone. Each line as a run of quoted elements and the unquoted text between them; the pairs and the NoRelation values.
+    const detailPairs = [];
+    for (const line of document.querySelectorAll('[data-testid="detail-line"]')) {
+      const out = []; const tok = (node) => { for (const c of node.childNodes) { if (c.nodeType === 1 && c.hasAttribute('data-quoted')) out.push({ q: norm(c.textContent) }); else if (c.nodeType === 1) tok(c); else if (c.nodeType === 3) { const l = out[out.length - 1]; if (l && 't' in l) l.t += c.nodeValue; else out.push({ t: c.nodeValue }); } } };
+      tok(line);
+      for (let i = 0; i < out.length; i++) { if (out[i].q == null) continue; const n1 = out[i + 1];
+        if (n1 && 't' in n1 && n1.t.replace(/\s+/g, ' ') === ' (' && out[i + 2]?.q != null && (out[i + 3] == null || ('t' in out[i + 3] && out[i + 3].t.startsWith(')')))) detailPairs.push({ curie: out[i].q, label: out[i + 2].q, line: norm(line.textContent).slice(0, 160) });
+        else if (n1 && 't' in n1 && /^ \(No relation\)/.test(n1.t.replace(/\s+/g, ' '))) detailPairs.push({ noRel: out[i].q, line: norm(line.textContent).slice(0, 160) }); }
+    }
     const st = document.querySelector('[data-testid="status"]'); const nameEl = document.querySelector('input[aria-label="Your name"]');
     const refusal = [...document.querySelectorAll('[data-testid="save-refusal"]')].filter(vis).map((e) => norm(e.textContent));
-    return { uat, items, blocks, mergeNotes, sections, gate, texts, name: nameEl ? nameEl.value : null, status: st && vis(st) ? norm(st.textContent) : null, batches: document.querySelectorAll('[data-testid="batch"]').length,
+    return { uat, items, blocks, mergeNotes, sections, gate, texts, detailPairs, name: nameEl ? nameEl.value : null, status: st && vis(st) ? norm(st.textContent) : null, batches: document.querySelectorAll('[data-testid="batch"]').length,
       rows: [...document.querySelectorAll('[data-testid="problem-row"]')].filter(vis).map((r) => norm(r.textContent)), refusal,
       bulk: [...document.querySelectorAll('button')].filter((b) => vis(b) && /^Accept all \d+ validated$/.test(norm(b.textContent)) && !b.disabled).map((b) => norm(b.textContent)),
       marks: document.querySelectorAll('[data-k2mark]').length, srcMarks: document.querySelectorAll('[data-k2src]').length, pwned: !!window.__k2pwned || !!window.__k2srcpwned,
@@ -784,15 +805,20 @@ async function runSession(i, browser, opts = {}) {
   // a quoted text that names R-S39 keys inside a CLI message: each th: key grounded by its evidence key
   const thingKeysIn = (q) => { const ks = q.match(/th:\S+/g); if (!ks) return false; let r = q; for (const k of ks) { const kk = k.replace(/[.,;:)]+$/, ''); if (!corpus.has(kk)) return false; r = r.split(kk).join('\u0000'); } return r.split('\u0000').every((part) => !part.trim() || corpus.has(part) || CS6_MESSAGES.some((m) => m.message.includes(part.trim()))); };
   const cs6Grounded = (q) => CS6_MESSAGES.some((m) => { const g = m.re.exec(q); return g && g.slice(1).every((x) => corpus.has(x)); });
-  // S-Q1 (546bab6, CV-O2 Details): "a class or a relation as `{curie} ({label})`" is one quoted element; grounded when the
-  // CURIE is in the reliance set and the label is the term list's label for it (`sdd:NoRelation (No relation)` as the text gives it)
-  const curieLabel = (q) => { if (q === 'sdd:NoRelation (No relation)') return true; const g = /^(\S+:\S+) \((.+)\)$/.exec(q); return !!g && corpus.has(g[1]) && termLabel(g[1]) === g[2]; };
+  // S-Q1 follow-up (f1168fb, CV-O2 Details): a class or relation in the details is two quoted elements, "the CURIE as the SDD
+  // or reply holds it and the label as the term list gives it"; never one quoted element for the pair, "which no artifact
+  // holds" (so the one-element form admitted from e07c93b is gone: such a quote is not reliance-set text and fails below).
+  const RC_PAIR = 'V-O3 (CV-O2 Details, S-Q1 follow-up 2026-12-18): in a detail line, a class or relation is its CURIE and the term list\'s label for it, two quoted elements; `(No relation)` follows `sdd:NoRelation` only';
   const v3 = (obs) => {
     if (PROJECT) return; // V-O3 is judged on the file-mode sessions; a project session's tree and status texts are not in its fixed list
     for (const t of obs.texts) {
-      if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !curieLabel(t.t) && !(t.row && (cs6Grounded(t.t) || PAGE_MESSAGES.includes(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
+      if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !(t.row && (cs6Grounded(t.t) || PAGE_MESSAGES.includes(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
       if (!fixedOk(t.t, staticTexts) && !grounded(t)) { ex.unknown[t.t.slice(0, 200)] = (ex.unknown[t.t.slice(0, 200)] || 0) + 1; ex.unknownHtml[t.t.slice(0, 200)] ||= t.html; fail(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary', t.t.slice(0, 200)); } else pass(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary');
       if (FORBIDDEN.test(t.raw)) ok(P3, c3, 'PR-O4(b) words outside quoted elements only in decision texts', t.dec, t.t);
+    }
+    for (const d of obs.detailPairs || []) {
+      if ('noRel' in d) ok(P3, c3, RC_PAIR, d.noRel === 'sdd:NoRelation', `(No relation) after ${d.noRel}: ${d.line}`);
+      else ok(P3, c3, RC_PAIR, corpus.has(d.curie) && termLabel(d.curie) === d.label, `${d.curie} (${d.label}): the term list's label is ${JSON.stringify(termLabel(d.curie) ?? null)}: ${d.line}`);
     }
     ok(P3, c3, 'no element created from a paste (markup)', obs.marks === 0 && obs.srcMarks === 0 && !obs.pwned && obs.handlers === 0, { marks: obs.marks, srcMarks: obs.srcMarks, pwned: obs.pwned, handlers: obs.handlers });
   };

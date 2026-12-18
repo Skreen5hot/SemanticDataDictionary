@@ -2582,3 +2582,32 @@ The last two harness changes were made after the b6cd6c4 and m4 runs:
 
 m8-o-a was rerun with the final harness, and m4 with the second change. Every `rowThing` failure recorded comes from
 the split rule, which the guard does not touch.
+
+## S8. After prop-008 `f1168fb` (the details' class quoting ruled)
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the orchestrator, also Claude,
+an agent) merged prop-008 `f1168fb` (fast-forward). The ruling (CV-O2 *Details*, UI contract *Details*): in a detail
+line a class or relation `{curie} ({label})` is two quoted elements, the CURIE as held and the term list's label, with
+` (` and `)` unquoted; `sdd:NoRelation (No relation)` quotes the CURIE only. In `Previous SDD {object}.{member}:
+{value}` only `{value}` is quoted (the orchestrator, 2026-12-18; V-O3 and the J-M8-7 repro already read it so).
+
+**V-O3, corrected to the ruling.**
+- The one-element pair admitted at `e07c93b` is gone: such a quote is not reliance-set text and fails the quoted check.
+- The comparison lines are now split by row:
+  - Information classification and Describes admit `{q} ({q})`, `{q}` or `—`;
+  - Relation also admits `{q} (No relation)`;
+  - About and Role admit `{q}` or `—` only, which is narrower than at `e07c93b`.
+- New clause: in each `detail-line`, a pair is a CURIE in the reliance set with the term list's label for it, and
+  `(No relation)` follows `sdd:NoRelation` only.
+
+**The J-M8-7 repro** expects the class as `⟨curie⟩ (⟨label⟩)`.
+
+**On `cb26b44a…a551`** (the builder's page; hash checked before and after each run):
+- **J-M8-7:** one difference is left. `Previous SDD ⟨provenance⟩.⟨round⟩: ⟨1⟩` quotes `{object}` and `{member}`; the
+  builder is changing it. The key, comparison and null lines are as the text requires.
+- **J-M8-8:** resolved (`[0,1,1,1]`; the row is on B's block).
+- **J-M8-9:** the short repro's S-Q3 part is resolved. Session 265 is left to the final run.
+- **A check of the harness** on m8-o-a, not kept as evidence: every clause passes. `rowThing` 7/0 and
+  `thingKeyNoItem` 7/0; the new pair clause 446/0.
+
+The final 14 sets and the control wait for the coordinator's go with the new page.
