@@ -1,0 +1,64 @@
+{
+ "step": "1. Accept ×3, then Merge t2 with t1",
+ "saveCheckRows": [],
+ "blocks": [
+  "t1"
+ ],
+ "answer5": [
+  {
+   "card": "ot:Organization",
+   "text": "If saved now, the type mapping is recorded as you selected it.",
+   "message": null,
+   "link": null
+  }
+ ],
+ "notice": null,
+ "downloads": 0
+}
+{
+ "step": "2. Reject ot:Organization: the preview, before any press of Save SDD",
+ "saveCheckRows": [
+  {
+   "in": "block t1",
+   "text": "E-ACC-THING-ACT · ot:Organization · — · — · R-S39 — A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+  }
+ ],
+ "blocks": [
+  "t1"
+ ],
+ "answer5": [
+  {
+   "card": "ot:Organization",
+   "text": "Save blocked by this card's type mapping. A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.",
+   "message": null,
+   "link": null
+  }
+ ],
+ "notice": null,
+ "downloads": 0
+}
+{
+ "step": "3. after Save SDD",
+ "saveCheckRows": [
+  {
+   "in": "block t1",
+   "text": "E-ACC-THING-ACT · ot:Organization · — · — · R-S39 — A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+  }
+ ],
+ "blocks": [
+  "t1"
+ ],
+ "answer5": [
+  {
+   "card": "ot:Organization",
+   "text": "Save blocked by this card's type mapping. A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.",
+   "message": null,
+   "link": null
+  }
+ ],
+ "notice": "Nothing was saved. ot:Organization: A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again. (E-ACC-THING-ACT; its row is on the thing.) Go to ot:Organization",
+ "downloads": 0
+}
+VERDICT the save was refused: true
+VERDICT the preview showed no row of the save check, though the save's notice says the row is on the thing: false
+VERDICT after the press, rows of the save check: 1

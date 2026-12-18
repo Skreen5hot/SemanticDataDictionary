@@ -1,0 +1,81 @@
+
+V-O1 | V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's: 1844 pass, 23 fail; sets 116cde0:1 4ab8a6e:4 620b72b:3 704f416:3 b6cd6c4:2 control-drop-confirm-116cde0:1 m4:5 m8-p-b:4
+   2× act split: 5 rows of the save check: [{"text":"E-ACC-THING-ACT · th:at:object-type-attribute~1contract-1~1label-4 · — · — · R-S39 — A merge, split or confirmation of these decisions names th:at:object
+   1× act rejectThing: 3 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:Person 0 · — · — · R-S39 — A merge or split names ot:Person 0, the referent of a type this act rejects; this act does not writ
+   1× save known  3 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:Person 0 · — · — · R-S39 — A merge or split names ot:Person 0, the referent of a type this act rejects; this act does not write it.
+   1× save known phase final: 3 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:Person 0 · — · — · R-S39 — A merge or split names ot:Person 0, the referent of a type this act rejects; this act does n
+   1× save known phase final: 2 rows of the save check: [{"text":"E-ACC-THING-ACT · th:at:Server 1/Notes 2 · — · — · R-S39 — A merge, split or confirmation of these decisions names th:at:Server 1/Notes 2 in
+   1× act merge: 2 rows of the save check: [{"text":"E-ACC-THING-ACT · ot:object-type~1scan-event-0-0 · — · — · R-S39 — A merge, split or confirmation of these decisions names ot:object-type~1scan-event-0-0
+
+V-O1 | V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcom: 1863 pass, 4 fail; sets m8-m-b:3 m8-p-b:1
+   4× act reconsider: 0 type cards; answer 5 missing on []
+
+V-O1 | V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's: 167 pass, 55 fail; sets 05d260d:5 116cde0:1 135afc1:2 4ab8a6e:2 5274a24:5 620b72b:10 704f416:2 b6cd6c4:9 control-drop-confirm-116cde0:1 m4:9 m8-m-a:4 m8-m-b:2 m8-p-a:2 m8-p-b:1
+   25× save  Save SDD saved nothing; the preview before it: refuse, row {"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a way R-
+   14× save final: Save SDD saved nothing; the preview before it: refuse, row {"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a 
+   11× save known phase final: Save SDD saved nothing; the preview before it: refuse, row {"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of th
+   2× save known  Save SDD saved nothing; the preview before it: refuse, row {"text":"E-ACC-THING-ACT · — · — · — · R-S39 — A merge, split or confirmation of these decisions names no thing of this act in a 
+   2× save  Save SDD saved nothing; the preview before it showed no row: outcomes ["Save blocked by this card's type mapping. A merge or split names ot:Laptop 0, the referent of a type this act rejects; thi
+   1× save final: Save SDD saved nothing; the preview before it showed no row: outcomes ["Save blocked by this card's type mapping. A merge or split names ot:Laptop 0, the referent of a type this act reject
+
+V-O1 | V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r: 631 pass, 5 fail; sets control-drop-confirm-116cde0:5
+   1× export after save final: confirm at  (["4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48","t2"]) by "Eve <b>x</b>": the act exported in its place is {"act":"clearConfirmation","thing":
+   1× export after save final (recovered): confirm at  (["4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48","t2"]) by "Eve <b>x</b>": the act exported in its place is {"act":"clearConfirmati
+   1× export at the end: confirm at  (["4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48","t2"]) by "Eve <b>x</b>": the act exported in its place is {"act":"clearConfirmation","thing":{"repo
+   1× export at the end of the known phase: confirm at  1 (["th:at:object-type-attribute~1contract-1~1label-4"]) by "Name \"quoted\" \\ back": the act exported in its place is {"act":"clearDecision","key":"
+   1× export after save known phase final: confirm at  1 (["th:at:object-type-attribute~1contract-1~1label-4"]) by "Name \"quoted\" \\ back": the act exported in its place is {"act":"clearDecision","key":"a
+
+V-O3 | an unquoted text is fixed UI text or RV-O1 vocabulary: 1286770 pass, 678079 fail; sets 05d260d:62691 116cde0:16810 135afc1:32649 4ab8a6e:34118 5274a24:2310 620b72b:115375 704f416:38506 b6cd6c4:95711 control-drop-confirm-116cde0:16810 m4:84199 m8-m-a:95361 m8-m-b:33801 m8-o-a:7850 m8-p-a:16570 m8-p-b:25318
+   6040× Key {q} · {q}
+   11643× Information classification: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+   1682× Describes: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+   8552× Reply {q} · batch {q} · round {q}
+   7812× About: LLM recommends {q} · Previous SDD — · Selected for saving —
+   6505× Role: LLM recommends {q} · Previous SDD — · Selected for saving —
+
+V-O3 | a quoted text is a substring of the reliance set: 1057724 pass, 297 fail; sets 05d260d:29 116cde0:1 135afc1:21 4ab8a6e:20 620b72b:31 704f416:14 b6cd6c4:55 control-drop-confirm-116cde0:1 m4:42 m8-m-a:38 m8-m-b:9 m8-o-a:8 m8-p-a:14 m8-p-b:14
+   10× Check a reply that validates before saving.
+   1× at:Organization/Name is about ot:Organization, which is not a thing of the SDD this act would write. Decide it again.
+   2× A merge or split names ot:object-type~1laptop-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.
+
+UNKNOWN / QUOTED-MISSING:
+  72606  Reply {q} · batch {q} · round {q}
+  57152  Information classification: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+  51866  Key {q} · {q}
+  45080  Information classification: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  41589  Information classification: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving {q} ({q})
+  38094  About: LLM recommends {q} · Previous SDD — · Selected for saving —
+  30312  Role: LLM recommends {q} · Previous SDD — · Selected for saving —
+  28740  Previous SDD: the acceptance by {q} at {q}, check report {q}
+  27566  Relation: LLM recommends — · Previous SDD — · Selected for saving —
+  20690  About: LLM recommends {q} · Previous SDD — · Selected for saving {q}
+  15855  Role: LLM recommends {q} · Previous SDD — · Selected for saving {q}
+  15040  Relation: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  14808  About: LLM recommends {q} · Previous SDD {q} · Selected for saving {q}
+  14147  Role: LLM recommends null · Previous SDD — · Selected for saving —
+  12800  Relation: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+  11943  Relation: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving {q} ({q})
+  11718  Information classification: LLM recommends — · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  10532  Role: LLM recommends {q} · Previous SDD {q} · Selected for saving {q}
+  10444  Role: LLM recommends null · Previous SDD — · Selected for saving null
+  9900  Information classification: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving —
+  9824  {q} ({q}, recommended) — {q} (recommended, not selected) → {q} ({q}, recommended)
+  9569  Relation: LLM recommends — · Previous SDD null · Selected for saving null
+  7763  Relation: LLM recommends — · Previous SDD null · Selected for saving —
+  7760  Describes: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving —
+  6610  Describes: LLM recommends {q} ({q}) · Previous SDD {q} ({q}) · Selected for saving {q} ({q})
+  6293  Information classification: LLM recommends null · Previous SDD — · Selected for saving —
+  5940  Describes: LLM recommends {q} ({q}) · Previous SDD — · Selected for saving {q} ({q})
+  5900  About: LLM recommends — · Previous SDD {q} · Selected for saving {q}
+  5390  Role: LLM recommends — · Previous SDD {q} · Selected for saving {q}
+  5375  About: LLM recommends {q} · Previous SDD {q} · Selected for saving —
+  5068  About: LLM recommends null · Previous SDD — · Selected for saving —
+  4914  Information classification: LLM recommends null · Previous SDD — · Selected for saving null
+  4880  Role: LLM recommends {q} · Previous SDD {q} · Selected for saving —
+  4276  {q} {q} · {q} {q}
+  4200  Role: LLM recommends {q} · Previous SDD null · Selected for saving null
+  3675  About: LLM recommends null · Previous SDD — · Selected for saving null
+  3661  Role: LLM recommends null · Previous SDD null · Selected for saving null
+  3633  Information classification: LLM recommends null · Previous SDD null · Selected for saving null
+  3122  {q} ({q}, recommended) — {q} → {q} ({q}, recommended)
+  2097  Relation: LLM recommends — · Previous SDD {q} ({q}) · Selected for saving {q} ({q})

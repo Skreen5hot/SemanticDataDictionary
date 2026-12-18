@@ -2359,3 +2359,166 @@ card:
   failure.
 
 The scene and V-O commands in R4 are unchanged.
+
+# Task S: every failure of the Task R coverage on the builder's page, classified
+
+The independent judge wrote this: Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the
+orchestrator (Claude, an agent). The worktree is `C:/Users/aaron/sdd-wt/m8judge-r`, branch `p8-m8judge-r`.
+
+The work followed the registrar's direction for Task S (`m8/registrar-direction-2026-12-18c.md`). prop-008 `e855ff7`
+(the spec delegate's text for that direction) was merged in with no rebase (`cda16af`). The harness was brought to it.
+
+The pages ran as black boxes. Their sha256 was checked before and after every run (`page-hash*.txt` in each folder).
+- **The builder's page, `29cc96c1…af73e`.** Its failures were classified and minimally reproduced.
+- **The corrected page, `4628b58e…0cea`.** Every repeated failure was checked on it. The final runs were made on it.
+
+**In short.**
+- **Harness defects, corrected.** Eight, with no assertion weakened:
+  - W-PRO1-Δ16's reading of a row inside closed details;
+  - three more scenes that read the LLM's-reply region the same way;
+  - V-O1's preview comparison for rows with no key;
+  - V-O1's card clause on pages with no type item;
+  - V-O3's vocabulary, three ways;
+  - V-O3's grounding of quoted messages.
+- **Page defects, three, filed with reproductions:**
+  - **J-M8-7:** the item details' key line, previous-SDD line and `null` values.
+  - **J-M8-8:** a second row of the save check when a known thing is shown in two sections.
+  - **J-M8-9:** a refusal on a thing key with no row anywhere.
+
+  J-M8-7 and J-M8-8 are still present on `4628b58e`. J-M8-9: still present (b6cd6c4 session 265, the same three presses).
+- **Brought to `e855ff7`.**
+  - W-PRO1-Δ16 (a) and (b1)/(b2) as restated.
+  - V-O1's preview equivalence, on committed inputs and the place.
+  - The reserved words.
+  - The two preview refusal forms.
+- **Final runs on `4628b58e`:**
+  - H-O1: all 110 checks pass. H-O3: all 20 pass.
+  - V-O: every failure left is a filed page defect: `oneRow` 23 (J-M8-8), `previewEqSave` 3 (J-M8-9), V-O3 unquoted 168,239, every unknown text a J-M8-7 form; the control is still caught. No crash
+- **Questions:** S-Q1 to S-Q3 (S5).
+
+## S1. The consolidated table
+
+This is the table the registrar asked for: failure | classification | evidence | correction | confirming result.
+
+How to read it:
+- Counts on `29cc96c1` are from the diagnostic batch with the Task R harness `eea96c4`: all 14 sets and the control
+  (`judge-s/v-o-eea96c4/`, `summary.txt`). That batch started before the 18c message, so it counts as diagnostic
+  evidence.
+- The final runs on `4628b58e` used harness `607ea28`. They are in `judge-s/h-o-4628b58e/` and
+  `judge-s/v-o-4628b58e/` (`summary.txt`).
+
+| Failure | Classification | Evidence | Correction | Confirming result (on `4628b58e`) |
+|---|---|---|---|---|
+| **W-PRO1-Δ16** "problem row does not carry the same message: `""`" (H-O1) | **Harness defect.** It read the row with `innerText`, inside the item's details, which are closed when first shown. §13 preamble: texts inside details are read "whether the details are open or not". | `judge-s/h-o1-d16.*` on `29cc96c1` | `textContent` (`5e235b7`). The scene was then brought to `e855ff7` (S2). | H-O1: Δ16 passes, as restated. It also passed on `29cc96c1` (`judge-s/h-o1-d16-e855ff7.*`). |
+| **W-PRO1-Δ2, Δ7, W-PRO4-Δ2** (H-O1, on `29cc96c1` with `5e235b7`): rationale or field line read as `""` | **Harness defect**, the same cause. The `From the LLM's reply` region and the `iceClass — none asserted` line are inside the details (CV-O2, 2026-12-18). | `judge-s/h-o-5e235b7/h-o1.txt` | `textContent` (`607ea28`) | H-O1: all three pass |
+| **previewEqSave**, 52 of its 55 fails (all 14 sets and the control): a row keyed `—` (E-ACC-THING-ACT on a merge or split), "the notice lacks the key" | **Harness defect.** CV-O3's notices for a refusal with no key name none: `Nothing was saved. {message} ({code}; its row is on the merge.)`. | `v-o-eea96c4/summary.txt` | The key is required only when the row has one (`5e235b7`). | V-O: `previewEqSave` 220 pass, 3 fail in the 14 sets, all three J-M8-9 |
+| **previewEqSave**, the other 3 fails, b6cd6c4 session 265: answer 5 reads `Save blocked by this card's type mapping. {message}`; no row before the press; the save refused with `… (E-ACC-THING-ACT; its row is on the thing.)`; no row after the press either | **Page defect J-M8-9.** CV-O3: the row is on "the block of the reply thing the key was assigned to, … a split's, …". V-O1: the preview's row "is where a save's row would be". | `j-m8-9/`. It is reproduced by replaying the session; a shorter case does not show it. | None in the harness (the clause stands) | **Still present:** the same three fails, b6cd6c4 session 265 (`v-o-4628b58e/b6cd6c4.json.gz`) |
+| **oneRow**, 23 fails in 8 sets: two identical rows of the save check, on two blocks of one known thing in two sections | **Page defect J-M8-8.** CV-O3 (`e855ff7`): "A second row of the save check … is a defect of the page". UI-CONTRACT, *One row of the save check*. | `j-m8-8/repro.mjs`: steps 3 and 4 show 2 rows; m4 session 271 | None in the harness. A `place` field was added to the detail, for the record. | **Still present:** the repro gives `[0,1,2,2]` (`j-m8-8/repro-output-4628b58e.txt`). V-O: 23 fails in the same 8 sets (two rows each, five in 116cde0 and its control), each the same text on the known blocks of one thing in several sections |
+| **previewShown**, 4 fails (m8-m-b session 243, m8-p-b session 222): "0 type cards" after Reconsider in a known phase | **Harness defect.** The page showed only three carried attribute items, with no type item. CV-O3 shows the outcome "On every type card, as answer 5", and a card holds a type mapping and its containment (D1). The harness required a card whenever any item was shown, which the text does not say. | the session 243 replay, detail `items [at:…@carried ×3]` | The clause applies when a type item or card is shown (`607ea28`). Type items outside a card are still a failure. | V-O: `previewShown` passes in all 14 sets (1,813 checks); the pages with no type item are counted, not judged |
+| **V-O3 unquoted**: `Reply {h} · batch {b} · round {r}` and `{Row}: LLM recommends {v} · Previous SDD {v} · Selected for saving {v}` in the details | **Harness defect.** CV-O2 *Details* specifies them: the first is RV-O1's template, and the second is the comparison's RV-O1 row names and column headings with `{curie} ({label})` values, quoted, `—` for none. | `v-o-eea96c4/summary.txt` | Admitted as exactly those patterns, with every value quoted (`5e235b7`) | V-O: no such text is unknown |
+| **V-O3 unquoted**: the relation line's `{class}, recommended`, ` (recommended, not selected)` and `no class selected` | **Harness defect.** These are RV-O1 templates (2026-12-18; W-PRO1-Δ32 (4)). | as above | Admitted, with the class quoted. Per direction 5, the Task R allowance of an unquoted class label is withdrawn. | V-O: none unknown |
+| **V-O3 unquoted**: `Save blocked by this card's {kind}. {message}` in one text node | **Harness defect.** CV-O3 (i) gives the template, "then … the refusal's message (quoted)". UI-CONTRACT puts both in `outcome-text`. | as above | Admitted as one template (`607ea28`) | V-O: none unknown |
+| **V-O3 unquoted**: `Key {key} · {kind}`, `Previous SDD: the acceptance by {q} at {q}, check report {q}`, and a value shown as the bare word `null` | **Page defect J-M8-7.** CV-O2 *Details*: "its `provenance` and `acceptance` members, as the SDD holds them". RV-O1 (`e855ff7`): "A text that matches none is a defect of the page, not a variant to allow". | `j-m8-7/` | None (not admitted) | **Still present:** `j-m8-7/repro-output-4628b58e.txt`. V-O3: 168,239 unquoted fails in all 14 sets and the m4 pins; all 167,602 unknown texts of the sets are J-M8-7 forms (`Key {q} · {q}`, the previous-SDD line, `null` values) |
+| **V-O3 quoted**, 297 fails: C-S6 messages quoted in item outcomes and answer 5, and the page's own refusal text, not found in the reliance set | **Harness defect.** CV-O3 quotes the refusal's message in `outcome-message` and answer 5. The harness grounded quotes only in rows and the notice. | `v-o-eea96c4/summary.txt` | Grounding extended to those places and to the page's own messages (`5e235b7`) | V-O: the quoted clause passes in all 14 sets (no quoted text missing) |
+| **acts as performed**, 5 fails, control only | **Expected.** The control drops the confirm acts. | `v-o-eea96c4/control-drop-confirm-116cde0.*` | None | Still caught: 5 fails in the control only |
+
+On both pages, no V-O1 or V-O2 clause from before Task R failed except in the control; of V-O3's two clauses, the unquoted one fails only on J-M8-7 on `4628b58e`, and the quoted one passes.
+
+## S2. The harness, brought to `e855ff7`
+
+**W-PRO1-Δ16** (`harness/h-o1.mjs`):
+- **(a)** With the item's details closed, the scene reads the outcome as rendered (`innerText`):
+  - `Save blocked by this containment.`;
+  - W-PRO1-Δ33 (3)'s cause sentence;
+  - the preview note, last.
+
+  If the page has opened the details, they are closed first, since that is no act.
+
+  Once the details are opened (by the link, or else by the summary), they must hold:
+  - the save check's row as rendered, E-ACC-RANGE, with the notice's message;
+  - and it must be the only `data-save-check` row on the page.
+
+  Reply 8d7ad880's W-CHK-GENERIC row must be on t1's block (`data-thing="t1"` in that section), outside any details,
+  exactly as before the save.
+- **(b)** is split into two expectations:
+  - **(b1)** The notice is gone after the check.
+  - **(b2)** With details closed, the same reason is shown. Once they are opened, the same row is shown, still the
+    only one, and t1's row is where it was.
+- **(c)** is unchanged.
+
+**V-O1** (`harness/props/v-o10.mjs`):
+- **The preview comparison.**
+  - It also compares the row's place: section, and item, merge note or block.
+  - Code, key and message were already compared, through the row's text, the item and the notice.
+- **A save pressed with an uncommitted Null-equivalents entry.** Until now this was not compared. It is now compared
+  with the preview shown after that press, which is the preview of the state after the commit. The press changes no
+  other state.
+- **Save-only checks.** They are outside the equivalence as `e855ff7` says. A project session never presses Save SDD in
+  V-O (it would end the draft), so the project-storage checks do not arise.
+- **New clause `reserved`.** No `item-outcome`, card answer 5, `preview-note` or `data-save-check` row holds
+  "Nothing was saved" (UI-CONTRACT *Reserved for a refused save*). On `4628b58e`: 1,817 pass, 0 fail in the 14 sets.
+- **V-O3** admits the two preview refusal forms (`A {act} act was made with no name ({target}), …` and `This save would
+  not record your decisions as made, on {key}.`). Their slots are the act names and quoted values only.
+
+**Distinction 3** was already how `oneRow` counts: only `problem-row[data-save-check]`.
+
+## S3. Reproductions (J-M8-n)
+
+| Report | What | Repro | On `29cc96c1` | On `4628b58e` |
+|---|---|---|---|---|
+| J-M8-7 | details: `Key … · …`, the previous-SDD paraphrase (drops `decision`, `round`, `batch`, `promptSha256`, `proposalSha256`), bare `null` | `j-m8-7/repro.mjs` (minimal fixtures) | present | present |
+| J-M8-8 | a known thing in two sections: the save check's row on both blocks | `j-m8-8/repro.mjs`: W-PRO8-Δ20's fixtures, Accept on A without Confirm assessed, then reply B | present (`[0,1,2,2]`) | present (`[0,1,2,2]`) |
+| J-M8-9 | E-ACC-THING-ACT on a thing key: no row before or after the press | b6cd6c4 session 265 (`--recorded b6cd6c4 --no-pins --sessions 265`) | present (3 presses) | still present (b6cd6c4 session 265, the same three presses) |
+
+## S4. Commands, for any `dist/index.html`
+
+With `NODE_PATH=C:/Users/aaron/sdd-wt/node_modules`:
+- **H-O1 and H-O3.** `node harness/h-o1.mjs --dist <dir> --out <json>`, and the same with `harness/h-o3.mjs`.
+- **V-O.**
+  - m4: `node harness/props/v-o10.mjs --dist <dir> --recorded m4 --out <json>`.
+  - The other 13 sets: `… --recorded <set> --no-pins --out <json>`.
+  - The control: `… --recorded 116cde0 --no-pins --control-drop-act confirm --out <json>`.
+- **Summary.** `node m8/judge-s/vosum.mjs <folder>`. The V-O result files in `m8/judge-s/v-o-*/` are stored gzipped (`*.json.gz`, about 80 times smaller); gunzip them first. Each folder's `summary.txt` is that output.
+- **Repros.** `node m8/j-m8-7/repro.mjs <dir>` and `node m8/j-m8-8/repro.mjs <dir>`.
+
+## S5. Questions on the text (not judged)
+
+- **S-Q1. The details' wording.** CV-O2 *Details* lists what the details hold but gives wording only for
+  `Reply {h} · batch {b} · round {r}`. The judge has admitted two things:
+  - the comparison lines built from RV-O1's row names and column headings with quoted values;
+  - `—` for an empty column.
+
+  It has not admitted a `Key` label or a paraphrase of the previous SDD's members. That follows `e855ff7`'s "no other
+  variation", but the builder has no template to write to.
+
+  Options:
+  - **(A)** The spec adds templates for the key line, the comparison lines and the previous-SDD line, including what an
+    empty or null value reads.
+  - **(B)** The details show only quoted values and existing RV-O1 labels, with no joining text.
+  - **(C)** Keep the text as it is. The judge's reading stands, and J-M8-7 is the page's to fix.
+- **S-Q2. Which block holds the row when a thing has two.** RV-O4 puts a thing's row "on the block of the thing whose
+  key it names". CV-O3's notice link focuses "the block that holds the row". When a known thing is shown in two
+  reply sections (J-M8-8), it has two blocks. J-M8-8 stands whatever the answer.
+
+  Options:
+  - **(A)** The block in the latest section.
+  - **(B)** The block in the section where the decision that triggers the refusal was made.
+  - **(C)** The authoritative block of an act, if any, else (A).
+- **S-Q3. A thing key equal to the card's type key.** E-ACC-THING-ACT can name `ot:Laptop 0`, which is the thing key
+  that R-S39 assigns and also the card's type key. The page then gives answer 5 form (i), `Save blocked by this card's
+  type mapping.`, while the notice says the row is on the thing.
+
+  Options:
+  - **(A)** A thing key never "names one of the card's mappings". Use form (iv), with the link `Go to {key}`.
+  - **(B)** Form (i) is right when the keys are equal.
+
+  V-O accepts either today.
+
+## S6. Not verified
+
+- **Visibility.** Whether every V-O3 text is visible. V-O3 reads text nodes, closed details included.
+- **The save-only checks of a project** (CV-O4) against a preview. V-O's project sessions do not press Save SDD.
+- **A smaller case for J-M8-9.** The judge found none.
+- **D4's "exactly those CV-O3 defines … by C-S6"** in V-O, as in Task R.
+- **Independence.** The rules held. The judge read no `src/`, `site/`, `aids/`, builder record or builder worktree.
+  The pages ran only as black boxes.

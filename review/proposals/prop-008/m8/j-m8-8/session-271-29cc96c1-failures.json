@@ -1,0 +1,269 @@
+{
+ "page": "29cc96c1",
+ "harness": "the working copy that became 5e235b7, before two later edits that do not touch this clause",
+ "command": "node harness/props/v-o10.mjs --dist <dist> --recorded m4 --sessions 271",
+ "failures": [
+  {
+   "clause": "V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's",
+   "step": "known 2",
+   "detail": "act reject: 2 rows of the save check: [{\"text\":\"E-ACC-UNCONFIRMED · ot:object-type~1cost-center-0-0 · — · cco:ont00000140 · R-S38 — The thing ot:object-type~1cost-center-0-0 is classed as information content; confirm that its evidence and rationale were assessed before accepting it.\",\"item\":null,\"inDetails\":false,\"place\":\"711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88|thing:ot:object-type~1cost-center-0-0:known\"},{\"text\":\"E-ACC-UNCONFIRMED · ot:object-type~1cost-center-0-0 · — · cco:ont00000140 · R-S38 — The thing ot:object-type~1cost-center-0-0 is classed as information content; confirm that its evidence and rationale were assessed before accepting it.\",\"item\":null,\"inDetails\":false,\"place\":\"e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc|thing:ot:object",
+   "trace": [
+    {
+     "t": "accept",
+     "key": "ot:object-type~1cost-center-0-0",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1cost-center-0-0",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-2-8",
+     "rp": "e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc"
+    }
+   ]
+  },
+  {
+   "clause": "V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's",
+   "step": "known 3",
+   "detail": "save known step 3: 2 rows of the save check: [{\"text\":\"E-ACC-UNCONFIRMED · ot:object-type~1cost-center-0-0 · — · cco:ont00000140 · R-S38 — The thing ot:object-type~1cost-center-0-0 is classed as information content; confirm that its evidence and rationale were assessed before accepting it.\",\"item\":null,\"inDetails\":false,\"place\":\"711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88|thing:ot:object-type~1cost-center-0-0:known\"},{\"text\":\"E-ACC-UNCONFIRMED · ot:object-type~1cost-center-0-0 · — · cco:ont00000140 · R-S38 — The thing ot:object-type~1cost-center-0-0 is classed as information content; confirm that its evidence and rationale were assessed before accepting it.\",\"item\":null,\"inDetails\":false,\"place\":\"e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc|thing:ot",
+   "trace": [
+    {
+     "t": "accept",
+     "key": "ot:object-type~1cost-center-0-0",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1email-2",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1cost-center-0-0",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-2-8",
+     "rp": "e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc"
+    }
+   ]
+  },
+  {
+   "clause": "V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's",
+   "step": "known 6",
+   "detail": "act split: 2 rows of the save check: [{\"text\":\"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\",\"item\":null,\"inDetails\":false,\"place\":\"711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88|thing:ot:object-type~1cost-center-0-0:known\"},{\"text\":\"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\",\"item\":null,\"inDetails\":false,\"place\":\"e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc|thing:ot:object-type",
+   "trace": [
+    {
+     "t": "accept",
+     "key": "ot:object-type~1cost-center-0-0",
+     "rp": "711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-2-8",
+     "rp": "e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc"
+    },
+    {
+     "t": "save",
+     "what": "known step 3",
+     "downloaded": false
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:ot:object-type~1cost-center-0-0",
+     "items": [
+      "at:object-type-attribute~1cost-center-0~1email-2",
+      "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+      "ot:object-type~1cost-center-0-0",
+      "at:object-type-attribute~1cost-center-0~1active-3",
+      "at:object-type-attribute~1cost-center-0~1email-2-7"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1cost-center-0~1ip-address-11",
+      "at:object-type-attribute~1cost-center-0~1version-2-12",
+      "at:object-type-attribute~1cost-center-0~1cost-center-2-13"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    }
+   ]
+  },
+  {
+   "clause": "V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's",
+   "step": "known 7",
+   "detail": "act rejectThing: 2 rows of the save check: [{\"text\":\"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\",\"item\":null,\"inDetails\":false,\"place\":\"711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88|thing:ot:object-type~1cost-center-0-0:known\"},{\"text\":\"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\",\"item\":null,\"inDetails\":false,\"place\":\"e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc|thing:ot:objec",
+   "trace": [
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "reject",
+     "key": "at:object-type-attribute~1cost-center-0~1ports-protocols-2-8",
+     "rp": "e825515d8a9d77274533b7fda6563c9a2305b087598c2c68ec84a59bb48a79dc"
+    },
+    {
+     "t": "save",
+     "what": "known step 3",
+     "downloaded": false
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:ot:object-type~1cost-center-0-0",
+     "items": [
+      "at:object-type-attribute~1cost-center-0~1email-2",
+      "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+      "ot:object-type~1cost-center-0-0",
+      "at:object-type-attribute~1cost-center-0~1active-3",
+      "at:object-type-attribute~1cost-center-0~1email-2-7"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1cost-center-0~1ip-address-11",
+      "at:object-type-attribute~1cost-center-0~1version-2-12",
+      "at:object-type-attribute~1cost-center-0~1cost-center-2-13"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:ot:object-type~1cost-center-0-0",
+     "items": [
+      "at:object-type-attribute~1cost-center-0~1email-2",
+      "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+      "at:object-type-attribute~1cost-center-0~1active-3",
+      "ot:object-type~1cost-center-0-0"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1cost-center-0~1ip-address-11",
+      "at:object-type-attribute~1cost-center-0~1version-2-12",
+      "at:object-type-attribute~1cost-center-0~1cost-center-2-13"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    }
+   ]
+  },
+  {
+   "clause": "V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's",
+   "step": "known 9",
+   "detail": "save known phase final: 2 rows of the save check: [{\"text\":\"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\",\"item\":null,\"inDetails\":false,\"place\":\"711274fab62f2c19d0060f4fe9eae59814e9f03786fc2781dcb88bf41bc64e88|thing:ot:object-type~1cost-center-0-0:known\"},{\"text\":\"E-ACC-THING-ACT · ot:object-type~1cost-center-0-0 · — · — · R-S39 — A merge or split names ot:object-type~1cost-center-0-0, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.\",\"item\":null,\"inDetails\":false,\"place\":\"5be51695e28fd53d00ca72a30527187d39df09b5ca54f4cc2a130f9a564ea141|thing:o",
+   "trace": [
+    {
+     "t": "rejectThing",
+     "ref": "known:ot:object-type~1cost-center-0-0",
+     "items": [
+      "at:object-type-attribute~1cost-center-0~1email-2",
+      "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+      "ot:object-type~1cost-center-0-0",
+      "at:object-type-attribute~1cost-center-0~1active-3",
+      "at:object-type-attribute~1cost-center-0~1email-2-7"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1cost-center-0~1ip-address-11",
+      "at:object-type-attribute~1cost-center-0~1version-2-12",
+      "at:object-type-attribute~1cost-center-0~1cost-center-2-13"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "split",
+     "relMayClear": true,
+     "thingAct": true,
+     "conf": {}
+    },
+    {
+     "t": "rejectThing",
+     "ref": "known:ot:object-type~1cost-center-0-0",
+     "items": [
+      "at:object-type-attribute~1cost-center-0~1email-2",
+      "at:object-type-attribute~1cost-center-0~1ports-protocols-6",
+      "at:object-type-attribute~1cost-center-0~1active-3",
+      "ot:object-type~1cost-center-0-0"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1cost-center-0~1ip-address-11",
+      "at:object-type-attribute~1cost-center-0~1version-2-12",
+      "at:object-type-attribute~1cost-center-0~1cost-center-2-13"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "goToElse",
+     "id": "ot:object-type~1cost-center-0-0",
+     "kind": "split"
+    }
+   ]
+  }
+ ]
+}
