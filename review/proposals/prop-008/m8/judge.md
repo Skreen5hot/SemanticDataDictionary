@@ -2611,3 +2611,50 @@ line a class or relation `{curie} ({label})` is two quoted elements, the CURIE a
   `thingKeyNoItem` 7/0; the new pair clause 446/0.
 
 The final 14 sets and the control wait for the coordinator's go with the new page.
+
+## S9. The final run, on `c00482d7`
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the orchestrator, also Claude,
+an agent) ran the final run with harness `52a23ff`.
+- **Page.** `C:/Users/aaron/sdd-wt/pages/c00482d7/dist/index.html`, sha256 `c00482d7…7b17`, from the builder's `ad81eae`.
+- **Hash.** The page's sha256 was taken before and after each of the 21 runs, and it was the same every time
+  (`judge-s/final-c00482d7/hashes.txt`).
+- **Evidence.** All in `judge-s/final-c00482d7/`. The V-O and H-O result files are gzipped.
+- **Independence.** The rules held. No `src/`, `site/`, `aids/`, builder record or builder worktree was read. The page
+  ran only as a black box.
+
+**Results.**
+- **H-O1:** all 110 checks pass (the whole of H-O1, no filter).
+- **H-O3:** all 20 pass.
+- **Repros:**
+  - J-M8-7: all four checks are as the text requires.
+  - J-M8-8: `[0,1,1,1]`, the one row on B's known block.
+  - J-M8-9, the short repro: the row is on t1's block, answer 5 is form (iv) with `Go to ot:Organization` before and
+    after the press, and no item shows an outcome.
+  - J-M8-9, session 265 (`--recorded b6cd6c4 --no-pins --sessions 265`): `previewEqSave` 31/0, `rowThing` 32/0,
+    `thingKeyNoItem` 48/0.
+- **V-O, all 14 recorded sets** (m4 with its pins, the other 13 with `--no-pins`; `totals-14-sets.txt`):
+  - 143 clauses, 3,163,430 checks, **0 failures**. No session crashed. All four m4 pins pass.
+  - `rowThing` judged every row with a thing key (none unjudged).
+- **The drop-confirm control** (116cde0): caught. Only "acts as performed: one act per act-performing action" fails,
+  7 pass / 5 fail, as before.
+
+**The consolidated table, closed on `c00482d7`** (failure | classification | evidence | correction | confirming
+result). The rows from S1, and those added after it, close as follows:
+
+| Failure | Classification | Evidence | Correction | Confirming result on `c00482d7` |
+|---|---|---|---|---|
+| W-PRO1-Δ16 row read as `""` (H-O1) | Harness defect (closed details read by `innerText`) | `judge-s/h-o1-d16.*` | `textContent` (`5e235b7`); scene to `e855ff7` | H-O1 110/110 |
+| W-PRO1-Δ2, Δ7, W-PRO4-Δ2 read as `""` (H-O1) | Harness defect, the same cause | `judge-s/h-o-5e235b7/` | `textContent` (`607ea28`) | H-O1 110/110 |
+| `previewEqSave`, 52 fails: a row keyed `—`, "the notice lacks the key" | Harness defect (CV-O3's keyless notice) | `v-o-eea96c4/summary.txt` | key required only when the row has one (`5e235b7`) | 215/0 in the 14 sets |
+| `previewEqSave`, 3 fails, b6cd6c4 session 265: no row before or after the press | **Page defect J-M8-9**; the row's block made exact by S-Q2 (`546bab6`) | `j-m8-9/` | builder | **Resolved:** session 265 31/0; `rowThing` 32/0 |
+| answer 5 form (i) for a thing-key refusal | **Page defect J-M8-9** under S-Q3 (`546bab6`) | `j-m8-9/repro-short.mjs`; `after-546bab6/` | harness clause `thingKeyNoItem` (`e07c93b`); builder | **Resolved:** short repro as S-Q3 requires; `thingKeyNoItem` 306/0 |
+| `oneRow`, 23 fails: one row per block of a known thing in several sections | **Page defect J-M8-8**; the one block fixed by S-Q2 | `j-m8-8/` | harness clause `rowThing` (`e07c93b`; referent and guard as S7); builder | **Resolved:** repro `[0,1,1,1]`; `oneRow` 1,786/0; `rowThing` 159/0 |
+| `previewShown`, 4 fails: "0 type cards" with only attribute items | Harness defect (no card without a type item) | session 243 replay | clause applies when a type item or card is shown (`607ea28`) | 1,782/0 |
+| V-O3: `Reply … · batch … · round …`, the comparison lines, the relation-line and `Save blocked by this card's {kind}. {message}` templates | Harness defect (RV-O1 and CV-O2/CV-O3 templates) | `v-o-eea96c4/summary.txt` | admitted exactly (`5e235b7`, `607ea28`), then the nine detail lines of S-Q1 (`e07c93b`) | V-O3 unquoted 1,917,822/0 |
+| V-O3: `Key {q} · {q}`, the previous-SDD sentence, bare `null` | **Page defect J-M8-7**; the wording settled by S-Q1 (`546bab6`) and its follow-ups (`f1168fb`: a class as two quoted elements; only `{value}` quoted in `Previous SDD {object}.{member}: {value}`) | `j-m8-7/` | V-O3 to the nine lines and the two-element pair, with the pair checked against the term list (`52a23ff`); builder | **Resolved:** repro all four as required; V-O3 unquoted 0 fails; pair clause 47,994/0 |
+| A class as one quoted element, required by the harness at `e07c93b` | Harness defect, against the `f1168fb` ruling | `f1168fb` | `52a23ff` | the page's two-element pairs pass (47,994/0) |
+| V-O3 quoted, 297 fails: C-S6 messages quoted in outcomes | Harness defect (grounding only in rows and the notice) | `v-o-eea96c4/summary.txt` | grounding extended (`5e235b7`) | quoted 1,054,645/0 |
+| acts as performed, 5 fails, control only | Expected (the control drops confirm acts) | `control-drop-confirm-116cde0.*` | none | still caught: 7/5 |
+
+Every failure is closed. No new J-M8-n is filed: no clause, scene or repro failed on `c00482d7`.

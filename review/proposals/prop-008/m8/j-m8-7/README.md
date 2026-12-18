@@ -11,6 +11,8 @@ inputs, the actions and what the page shows.
   (`m8/judge-s/`).
 - **Governed by:** SDD-operator CV-O2, *The mapping card*, **Details** (2026-12-18), as answered in S-Q1 (prop-008 `546bab6`); RV-O1; RV-O3; V-O3; UI contract, `detail-line`.
 - **Severity:** minor. The details are closed by default and record nothing. No decision or save is affected.
+- **Resolved on `c00482d7…7b17`** (the builder's `ad81eae`; final run, hash checked before and after, `judge-s/final-c00482d7/`): every check of the repro is as the text requires
+  (`j-m8-7-repro.txt`). V-O3 has no unknown text in the 14 sets, and the detail-line pair clause passes.
 - **On `cb26b44a…a551`** (the builder's page for J-M8-7 to -9; hash checked before and after, `page-hash-cb26b44a.txt`): the key, comparison and null lines are as the text requires, the class as two quoted
   elements (prop-008 `f1168fb`). One difference remains: `Previous SDD ⟨provenance⟩.⟨round⟩: ⟨1⟩` quotes `{object}` and
   `{member}`, which are template text (`repro-output-cb26b44a.txt`). The builder is changing that line.
