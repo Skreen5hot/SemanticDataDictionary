@@ -872,6 +872,55 @@ const itemRows = (s, key) => s.item(key).first().evaluate((it) => {
   return { details: !!d, open: d ? d.hasAttribute('open') : null, rows: [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), check: r.hasAttribute('data-save-check'), inDetails: !!(d && d.contains(r)) })),
     outcome: o ? { text: norm(o.textContent), hint: norm(o.querySelector('[data-testid="refusal-hint"]')?.textContent) || null, message: norm(o.querySelector('[data-testid="outcome-message"]')?.textContent) || null } : null };
 });
+/** W-PRO1-Δ16 restated on the registrar's direction for Task S (distinctions 1 and 3, 2026-12-18c; spec e855ff7): with the
+ *  item's details closed, the readable reason outside them, read as rendered (innerText), so that it is seen to be
+ *  shown: the outcome's head, its cause sentence and, last, the preview note. */
+const whyOutside = (s, key) => s.item(key).first().evaluate((it) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const d = it.querySelector('[data-testid="item-details"]');
+  const o = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !(d && d.contains(x)));
+  const OUT = ['outcome-head', 'blocked-cause', 'recovery', 'related-blocks', 'outcome-message', 'refusal-hint', 'preview-note'];
+  const shown = (e) => (e && e.getClientRects().length ? norm(e.innerText) : null);
+  if (!o) return { open: d ? d.hasAttribute('open') : null, outcome: false };
+  const seq = [...o.querySelectorAll('[data-testid]')].map((e) => e.dataset.testid).filter((t) => OUT.includes(t));
+  return { open: d ? d.hasAttribute('open') : null, outcome: true, head: shown(o.querySelector('[data-testid="outcome-head"]')), cause: shown(o.querySelector('[data-testid="blocked-cause"]')),
+    last: seq[seq.length - 1] ?? null, note: shown(o.querySelector('[data-testid="preview-note"]')) };
+});
+/** The same scene: the item's details opened (its summary clicked if closed), then its rows as rendered, and every row of
+ *  the save check on the page (UI-CONTRACT "One row of the save check": "at most one problem-row with data-save-check on
+ *  the page"), and where each check-report row (a problem-row without data-save-check) with `code` stands. */
+const rowsOpened = async (s, key, code) => {
+  const it = s.item(key).first(); const d = it.locator('[data-testid="item-details"]').first();
+  if ((await d.count()) && !(await d.evaluate((e) => e.hasAttribute('open')))) { await d.locator('summary').first().click(); await s.settle(); }
+  return it.evaluate((el, code) => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const dd = el.querySelector('[data-testid="item-details"]');
+    return { open: dd ? dd.hasAttribute('open') : null,
+      rows: dd ? [...dd.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.innerText), check: r.hasAttribute('data-save-check') })) : [],
+      pageChecks: [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: norm(r.textContent), item: r.closest('[data-testid="item"]')?.dataset.key ?? null })),
+      reportRows: [...document.querySelectorAll('[data-testid="problem-row"]:not([data-save-check])')].filter((r) => norm(r.textContent).startsWith(`${code} `))
+        .map((r) => ({ thing: r.closest('[data-testid="thing"]')?.dataset.thing ?? null, sec: (r.closest('[data-testid="reply"]')?.dataset.report || '').slice(0, 8) || null,
+          inDetails: !!r.closest('details'), inItem: !!r.closest('[data-testid="item"]'), text: norm(r.textContent) })) };
+  }, code);
+};
+/** Where each check-report row with `code` stands, with no details opened. */
+const reportRowsOf = (s, code) => s.page.evaluate((code) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  return [...document.querySelectorAll('[data-testid="problem-row"]:not([data-save-check])')].filter((r) => norm(r.textContent).startsWith(`${code} `))
+    .map((r) => ({ thing: r.closest('[data-testid="thing"]')?.dataset.thing ?? null, sec: (r.closest('[data-testid="reply"]')?.dataset.report || '').slice(0, 8) || null,
+      inDetails: !!r.closest('details'), inItem: !!r.closest('[data-testid="item"]'), text: norm(r.textContent) }));
+}, code);
+/** Δ16 (a) and (b2): the reason outside the closed details, then the row once they are opened, the only one on the page;
+ *  the W-CHK-GENERIC row of Reply 8d7ad880 on t1's block, outside any details, as before the save (`before`). */
+const why16 = (w, o, before, key, what) => allF(
+  eq(w.open, false, `${what}: ${key}'s details are closed when the reason is read`),
+  w.outcome ? true : `${what}: ${key} shows no outcome (item-outcome) outside its details`,
+  eq(w.head, 'Save blocked by this containment.', `${what}: the outcome's head, shown with the details closed`),
+  eq(w.cause, CAUSE_CT('Blade Server'), `${what}: the cause sentence (W-PRO1-Δ33 (3)), shown with the details closed`),
+  eq([w.last, w.note], ['preview-note', PREVIEW_NOTE()], `${what}: the outcome ends with the preview note, shown with the details closed`),
+  eq(o.open, true, `${what}: ${key}'s details, once opened`),
+  o.rows.some((r) => r.check && BLADE_ROW(key)(r.text)) ? true : `${what}: once opened, ${key}'s details hold no row of the save check, E-ACC-RANGE with the notice's message, as rendered: ${JSON.stringify(o.rows).slice(0, 400)}`,
+  eq(o.pageChecks.length, 1, `${what}: the rows of the save check on the page (the only one): ${JSON.stringify(o.pageChecks).slice(0, 400)}`),
+  eq(o.reportRows.map(({ thing, sec, inDetails, inItem }) => ({ thing, sec, inDetails, inItem })), [{ thing: 't1', sec: H8, inDetails: false, inItem: false }], `${what}: Reply 8d7ad880's check-report row W-CHK-GENERIC, on t1's block, outside any details`),
+  eq(o.reportRows, before, `${what}: the W-CHK-GENERIC row as before the save`));
 /** A save-check row with `prefix` inside the item's details (restated scenes, 2026-12-18: "holds, inside its details, a problem row"). */
 const rowInDetails = (x, pred, what) => (x.rows.some((r) => pred(r.text) && r.inDetails && r.check) ? true
   : `${what}: no row of the save check (data-save-check) inside the item's details (data-testid="item-details"); its rows ${JSON.stringify(x.rows).slice(0, 400)}${x.details ? '' : '; the item has no details'}`);
@@ -1283,14 +1332,22 @@ async function scenes() {
       const before = await refusalState(x);
       await x.reconsider('ot:Server'); await x.build(); await x.copy(0);
       await x.paste(rd(W('full/proposal-server-ct.txt'))); const st = await x.status();
+      const chk = await reportRowsOf(x, 'W-CHK-GENERIC'); // "as before the save" (restated 2026-12-18, Task S)
       await x.name(BY); await x.accept('ot:Server');
-      return { before, st, none: await x.saveNone() };
+      return { before, st, chk, none: await x.saveNone() };
     };
-    const { before, st, none } = await toRefusal(s);
+    const { before, st, chk, none } = await toRefusal(s);
     const shown = await refusalState(s); const q16 = await refusalQuoted(s);
+    // Restated 2026-12-18 (Task S, distinction 1; spec e855ff7): "with the item's details closed, the item still shows why
+    // outside them" — closed as first shown (CV-O2); closing them is no act, so they are closed here if the page opened them.
+    const close16 = async (x) => { const d = x.item(KEY).first().locator('[data-testid="item-details"]').first(); if ((await d.count()) && await d.evaluate((e) => e.hasAttribute('open'))) { await d.locator('summary').first().click(); await x.settle(); } };
+    await close16(s); const w16 = await whyOutside(s, KEY);
     // the item keeps its problem row with the same message; the decisions are unchanged
-    const bladeRows = (await s.item(KEY).first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    // Task S: read with textContent, since the row is inside the item's details, closed at first (§13 preamble, 2026-12-18:
+    // "a scene that reads a text inside an item's details … reads it whether the details are open or not"); innerText
+    // gave "" for it on page 29cc96c1, a harness defect.
     const bladeIn = await itemRows(s, KEY); // restated 2026-12-18: the row is the save check's, inside the item's details
+    const bladeRows = bladeIn.rows.map((r) => r.text);
     const decs = { server: await s.decision('ot:Server'), ct: [await s.decision(KEY), await s.decision('ct:ot:Hard Drive')] };
     // 1280 × 720, "scrolled down until the top of Save SDD is at the top of the viewport or the page ends" (spec, as
     // restated on the judge's reading); the notice must also lie within one viewport height below the top of Save SDD.
@@ -1307,6 +1364,7 @@ async function scenes() {
     await s.page.waitForFunction((k) => { const a = document.activeElement; if (!a || !a.matches(`[data-testid="item"][data-key="${CSS.escape(k)}"]`)) return false; const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }, KEY, { timeout: 3000 }).catch(() => {});
     const place = await itemPlace(s, KEY);
     const openAfterLink = (await itemRows(s, KEY)).open; // restated 2026-12-18: "and its details are open"
+    const o16 = await rowsOpened(s, KEY, 'W-CHK-GENERIC'); // "once its details are opened, they hold the save check's row …"
     const still = await refusalState(s);
     await s.reject(KEY);
     const afterAct = await refusalState(s);
@@ -1320,19 +1378,23 @@ async function scenes() {
     const afterRefusal = async (what, fn) => {
       const u = await session();
       try {
-        const r0 = await toRefusal(u); const o1 = await refusalState(u); const extra = await fn(u);
+        const r0 = await toRefusal(u); const o1 = await refusalState(u); const extra = await fn(u, r0);
         return all(r0.none === null ? true : `${what}: a download at the first save`, o1 ? true : `${what}: no notice after the refused save`,
           eq(await refusalState(u), null, `${what}: the notice`), extra, eq(u.requests, [], `${what}: request log`));
       } finally { await u.close(); }
     };
     // (b) a checked reply: paste full/proposal-server-ct.txt and Check reply → no notice, no problem row on the item
-    const rb = await afterRefusal('(b) after a checked reply', async (u) => {
+    // Restated 2026-12-18 (Task S, distinction 2; spec e855ff7): "two separate expectations: (b1) the refused-save notice is
+    // gone (no save-refusal)" — afterRefusal's own check of the notice — "; (b2) … the live preview still shows the problem".
+    const rb = await afterRefusal('(b1) after a checked reply', async (u, r0) => {
       await u.paste(rd(W('full/proposal-server-ct.txt')));
+      await close16(u); const wb = await whyOutside(u, KEY); const ob = await rowsOpened(u, KEY, 'W-CHK-GENERIC');
       // Restated 2026-12-18 (UAT-1, UAT1-Q2): "ct:ot:Blade Server still holds, inside its details, the save check's row with
       // the same message: the same reply checked again changes nothing (CV-O2), so the preview still refuses there". Until
       // then (b) expected no problem row after the check.
       const x = await itemRows(u, KEY);
-      return all(eq(await u.status(), VALIDATED, '(b) status'), rowInDetails(x, (r) => BLADE_ROW(KEY)(r), `(b) after the check, the save check's row with W-PRO1-Δ16's message on ${KEY}`));
+      return all(eq(await u.status(), VALIDATED, '(b) status'), rowInDetails(x, (r) => BLADE_ROW(KEY)(r), `(b2) after the check, the save check's row with W-PRO1-Δ16's message on ${KEY}`),
+        why16(wb, ob, r0.chk, KEY, '(b2) the live preview after the check'));
     });
     // (c) an opened file: minimal-organization.json under Schema → no notice
     const rc = await afterRefusal('(c) after opening minimal-organization.json', async (u) => { await u.openSchema(F('minimal-organization.json')); return true; });
@@ -1351,11 +1413,11 @@ async function scenes() {
       atSave && saveTop && atSave.rect.top >= saveTop.top && atSave.rect.bottom - saveTop.top <= atSave.vh ? true : `the notice does not lie within one viewport height below the top of Save SDD: ${JSON.stringify({ notice: atSave?.rect, save: saveTop })}`,
       atSave && atSave.rect.top >= 0 && atSave.rect.bottom <= atSave.vh && atSave.rect.left >= 0 && atSave.rect.right <= atSave.vw ? true : `the whole notice is not in the viewport with Save SDD at its top: ${JSON.stringify(atSave && { rect: atSave.rect, vw: atSave.vw, vh: atSave.vh })}`,
       eq(itemAtSave.inView, false, `the item ${KEY} is not in the viewport with Save SDD at its top (rect ${JSON.stringify(itemAtSave.rect)})`),
-      eq(bladeRows.length, 1, `one problem row on ${KEY}: ${JSON.stringify(bladeRows)}`),
+      why16(w16, o16, chk, KEY, '(a) after the refused save'),
       rowInDetails(bladeIn, BLADE_ROW(KEY), `after the refused save, the row on ${KEY} (restated 2026-12-18: the save check's, inside its details)`),
       eq(openAfterLink, true, `after the link, ${KEY}'s details (item-details) are open (restated 2026-12-18)`),
       eq(bladeAfterReject.rows.filter((r) => r.check), [], `after Reject on ${KEY}, the item holds no row of the save check`),
-      bladeRows[0]?.startsWith(`E-ACC-RANGE · ${KEY} · `) && bladeRows[0]?.endsWith(` — ${BLADE_MSG}`) ? true : `${KEY}'s problem row does not carry the same message: ${JSON.stringify(bladeRows[0])}`,
+      eq(bladeRows.filter((r) => r.startsWith('E-ACC-RANGE ')).length, 1, `(a) one E-ACC-RANGE row on ${KEY}, read with the details closed: ${JSON.stringify(bladeRows)}`),
       eq(decs, { server: `Accepted by ${BY}`, ct: [RECONSIDERING(BY), RECONSIDERING(BY)] }, 'the decisions after the refused save'),
       eq(shown?.link, `Go to ${KEY}`, 'the link\'s text'), eq(asLink, 1, `a link (role link) named "Go to ${KEY}" in the notice`),
       eq(shown?.linkLast, true, 'the link follows the text'),

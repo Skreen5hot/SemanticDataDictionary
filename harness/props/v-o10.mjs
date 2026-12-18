@@ -161,6 +161,7 @@ P3.notChecked.push({ clause: 'input values, attributes (title, aria-label), hidd
 // as revised that day; harness/UI-CONTRACT.md's rows of that date)
 const RC = {
   // Task R (V-O1 as revised 2026-12-18, UAT-1; CV-O2, CV-O3)
+  reserved: `V-O1 (CV-O3, RV-O1; UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18): no item outcome, card answer 5, preview note or row of the save check holds "Nothing was saved"`,
   previewEqSave: `V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state`,
   previewShown: `V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcome as answer 5`,
   oneRow: `V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's`,
@@ -352,21 +353,48 @@ const UAT1_TEMPLATES = ['Contained types', 'References', 'Its records are listed
   "{child}'s relationship to {container}", "{owner}'s {name}", 'Deciding only this {kind} does not unblock them.', "Save blocked by this card's {kind}.",
   "Save blocked: {key} cannot be saved with this type's selected class, {class}.", "Save blocked: this card's {kind} is blocked by the same cause as {key}.",
   'Save is blocked elsewhere; nothing is saved until that is decided.', 'If saved now, the {kind} is recorded as you selected it.', 'If saved now, the {kind} is recorded as carried from the previous SDD.',
-  'If saved now, the {kind} is listed as open.', 'No preview yet: {save} is not available.', 'Go to {key}', 'Go to the merge', 'Go to the split', 'Go to the previous SDD'];
+  'If saved now, the {kind} is listed as open.', 'No preview yet: {save} is not available.', 'Go to {key}', 'Go to the merge', 'Go to the split', 'Go to the previous SDD',
+  // Task S: CV-O3 "The save outcome on a card" (i): "`Save blocked by this card's {kind}.`, then, for E-ACC-RANGE on its
+  // containment, the cause sentence above, and otherwise the refusal's message (quoted)"; UI-CONTRACT puts both in
+  // `outcome-text` ("CV-O3's text"), so they may share one text node.
+  "Save blocked by this card's {kind}. {message}",
+  // RV-O1 as of e855ff7 (UAT1-Q5 option A): a preview's forms of the page's two refusals whose save texts hold "Nothing was saved"
+  'A {act} act was made with no name ({target}), and an SDD records who made each decision. Clear it and make it again with your name.',
+  'This save would not record your decisions as made, on {key}.'];
 const UAT1_RE = (() => {
   const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const Q = '\\{q\\}', H = '(?:\\{q\\}|[0-9a-f]{8})', CL = "(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)", V = `(?:${CL}(?: — ${CL}| → ${CL}| \\(${CL}\\))*)`;
+  // Task S: a class or relation in a relation line may carry RV-O1's `{class}, recommended` and ` (recommended, not
+  // selected)`, or be `no class selected` (RV-O1, 2026-12-18; W-PRO1-Δ32 (4)'s line), with the class itself quoted.
+  // On the registrar's direction of 2026-12-18 (5: "Do not broadly permit arbitrary page text"): a class or
+  // relation label is quoted (CV-O2: "Every name, label, key, CURIE and time shown is a quoted element (RV-O3)"); the
+  // unquoted forms are RV-O1's own `No relation` and `anything` only.
+  const Q = '\\{q\\}', H = '(?:\\{q\\}|[0-9a-f]{8})', CL = "(?:(?:\\{q\\}|No relation|anything)(?:, recommended)?(?: \\(recommended, not selected\\))?|no class selected)", V = `(?:${CL}(?: — ${CL}| → ${CL}| \\(${CL}\\))*)`;
   const SAVE = '(?:Save SDD to project|Save SDD|\\{q\\})', KIND = '(?:type mapping|containment|reference|attribute mapping|attribute|mapping)';
   const STATE = `(?:undecided|selected in this session from Reply ${H} by ${Q}|rejected in this session by ${Q}|carried from the previous SDD, reconsidered|carried from the previous SDD)`;
   const WHERE = `(?:in Reply ${H}|under Carried from the previous SDD|among the items no checked reply covers)`, SOURCE = `(?:selected in this session from Reply ${H}|carried from the previous SDD)`;
-  const PH = { h: H, save: SAVE, kind: KIND, state: STATE, where: WHERE, source: SOURCE, value: V, n: '\\d+' };
-  for (const k of ['name', 'container', 'thing', 'target', 'type', 'from', 'to', 'child', 'owner', 'key', 'at', 'label']) PH[k] = Q;
+  const PH = { h: H, save: SAVE, kind: KIND, state: STATE, where: WHERE, source: SOURCE, act: '(?:Accept all|Accept|Reject thing|Reject|Confirm assessed|Merge|Split)', target: Q, value: V, n: '\\d+' };
+  for (const k of ['name', 'container', 'thing', 'target', 'type', 'from', 'to', 'child', 'owner', 'key', 'at', 'label', 'message']) PH[k] = Q;
   for (const k of ['class', 'fromClass', 'toClass', 'previous', 'domain', 'range', 'required', 'relation', 'recommended']) PH[k] = CL;
   const one = (t) => esc(t).replace(/\\\{(\w+)\\\}/g, (m, k) => PH[k] || m);
   const alt = UAT1_TEMPLATES.map(one).join('|');
   return new RegExp(`^(?:${alt})(?: ?(?:${alt}))*$`);
 })();
 FIXED_RE.push(UAT1_RE);
+// Task S (the judge, Claude, an agent): the item details' lines that CV-O2 "Details" specifies (2026-12-18): "It holds the
+// key; each value of the comparison as `{curie} ({label})` in each column; for a reference, its owner and target; for a
+// containment, its child, container and selector; the provenance of the reply shown (`Reply {h} · batch {b} · round
+// {r}`)". The unquoted words are RV-O1's row names and column headings; every value is quoted (RV-O3), `—` where a
+// column holds none. The line for "the previous SDD's mapping (its `provenance` and `acceptance` members, as the SDD
+// holds them)" is not admitted here: see J-M8-7 (judge.md, Task S).
+{
+  const V = '(?:—|\\{q\\}(?: \\(\\{q\\}\\))?)';
+  FIXED_RE.push(
+    // not admitted: `Key {q} · {q}`: CV-O2 says the details hold the key, with no wording for it, and `Key` is no RV-O1 template (J-M8-7)
+    new RegExp(`^(?:Information classification|Describes|About|Role|Relation): LLM recommends ${V} · Previous SDD ${V} · Selected for saving ${V}$`),
+    /^Reply \{q\} · batch \{q\} · round \{q\}$/, // CV-O2's provenance template, its values quoted
+    /^\{q\} \{q\}(?: · \{q\} \{q\})*$/, // owner and target, or child, container and selector: each field name and value quoted
+  );
+}
 const fixedOk = (tpl, staticTexts) => FIXED.has(tpl) || staticTexts.has(tpl) || FIXED_RE.some((re) => re.test(tpl));
 
 // ---------- the page, observed ----------
@@ -424,7 +452,8 @@ async function observe(page) {
       const itemEls = [...document.querySelectorAll('[data-testid="item"]')].filter(vis);
       const itemCount = {}, itemSec = {}, itemValues = {};
       for (const it of itemEls) { const k = it.dataset.key; itemCount[k] = (itemCount[k] || 0) + 1; itemSec[k] = secOf(it); itemValues[k] = valuesOf(it); }
-      const saveRows = [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: T(r), item: r.closest('[data-testid="item"]')?.dataset.key ?? null, inDetails: !!r.closest('[data-testid="item-details"]') }));
+      const saveRows = [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: T(r), item: r.closest('[data-testid="item"]')?.dataset.key ?? null, inDetails: !!r.closest('[data-testid="item-details"]'),
+        /* Task S: its place, for the record (diagnostic only) */ place: (() => { const m = r.closest('[data-testid="merge-note"]'), b = r.closest('[data-testid="thing"]'); return `${secOf(r)}|${m ? 'merge-note|' : ''}${b ? `thing:${b.dataset.thing ?? ''}${b.hasAttribute('data-known') ? ':known' : ''}${b.hasAttribute('data-split-from') ? ':split' : ''}` : r.closest('[data-testid="item"]') ? 'item' : (r.parentElement?.dataset.testid || r.parentElement?.tagName || '')}`; })() }));
       const cards = [...document.querySelectorAll('[data-testid="type-card"]')].filter(vis).map((c) => { const a = [...c.querySelectorAll('[data-testid="answer"][data-answer="outcome"]')].find((x) => x.closest('[data-testid="type-card"]') === c);
         return { key: c.dataset.key, sec: secOf(c), outcome: a ? norm([...a.querySelectorAll('[data-testid="outcome-text"]')].map((x) => { const y = x.cloneNode(true); y.querySelectorAll('[data-testid="outcome-link"]').forEach((z) => z.remove()); return y.textContent; }).join(' ')) : null, message: a ? norm(a.querySelector('[data-testid="outcome-message"]')?.textContent) || null : null, link: a ? norm(a.querySelector('[data-testid="outcome-link"]')?.textContent) || null : null }; });
       const views = [...document.querySelectorAll('[data-testid="mapping-view"]')].filter(vis).map((v) => ({ key: v.dataset.key, sec: secOf(v), go: T(v.querySelector('[data-testid="go-to-controls"]')),
@@ -433,14 +462,18 @@ async function observe(page) {
       const recovery = itemEls.filter((it) => it.querySelector('[data-testid="item-outcome"] [data-testid="recovery-option"]')).map((it) => { const has = (n) => [...it.querySelectorAll('[data-testid="controls"] button')].some((b) => norm(b.textContent) === n);
         return { key: it.dataset.key, options: [...it.querySelectorAll('[data-testid="item-outcome"] [data-testid="recovery-option"]')].map((e) => e.dataset.option ?? null), has: { reject: has('Reject'), accept: has('Accept'), reconsider: has('Reconsider') },
           reconsidered: /^Reconsidering\./.test(norm(it.querySelector('[data-testid="decision"]')?.textContent)) }; });
-      return { saveRows, cards, views, itemCount, itemSec, itemValues, recovery };
+      const typeItemsOut = itemEls.filter((it) => /^ot:/.test(it.dataset.key || '') && !it.closest('[data-testid="type-card"]')).map((it) => `${it.dataset.key}@${secOf(it)}`); // Task S, diagnostic
+      // Task S (UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18, UAT1-Q5 option A): "no item-outcome, card answer,
+      // preview-note or data-save-check row holds them"
+      const reserved = [...document.querySelectorAll('[data-testid="item-outcome"], [data-testid="answer"][data-answer="outcome"], [data-testid="preview-note"], [data-testid="problem-row"][data-save-check]')].map(T).filter((x) => x.includes('Nothing was saved'));
+      return { saveRows, cards, views, itemCount, itemSec, itemValues, recovery, typeItemsOut, reserved, typeItems: itemEls.filter((it) => /^(ot|ct):/.test(it.dataset.key || '')).length, itemKeys: itemEls.slice(0, 6).map((it) => `${it.dataset.key}@${secOf(it)}`) };
     })();
     const texts = [];
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       const el = n.parentElement; if (!el || el.closest('script, style, textarea, select, option')) continue; if (!n.nodeValue.trim() || !vis(el)) continue;
       const q = el.closest('[data-quoted]');
-      texts.push(q ? { q: true, t: norm(q.textContent), raw: n.nodeValue, row: !!el.closest('[data-testid="problem-row"], [data-testid="save-refusal"]') } : { q: false, t: tpl(el), dec: !!el.closest('[data-testid="decision"]'), raw: n.nodeValue, html: (el.closest('[data-testid]') || el).outerHTML.slice(0, 400) });
+      texts.push(q ? { q: true, t: norm(q.textContent), raw: n.nodeValue, row: !!el.closest('[data-testid="problem-row"], [data-testid="save-refusal"], [data-testid="outcome-message"], [data-testid="item-outcome"], [data-testid="answer"][data-answer="outcome"]') } : { q: false, t: tpl(el), dec: !!el.closest('[data-testid="decision"]'), raw: n.nodeValue, html: (el.closest('[data-testid]') || el).outerHTML.slice(0, 400) });
     }
     const st = document.querySelector('[data-testid="status"]'); const nameEl = document.querySelector('input[aria-label="Your name"]');
     const refusal = [...document.querySelectorAll('[data-testid="save-refusal"]')].filter(vis).map((e) => norm(e.textContent));
@@ -521,9 +554,14 @@ async function runSession(i, browser, opts = {}) {
   /** D1 and the card (V-O1 "The card"), and at most one row of the save check (V-O1 "The preview"), on an observation. */
   const cardChecks = (ob, what) => {
     const U = ob.uat; if (!U) return;
-    ok(P1, c1, RC.oneRow, U.saveRows.length <= 1, `${what}: ${U.saveRows.length} rows of the save check: ${JSON.stringify(U.saveRows).slice(0, 400)}`);
+    ok(P1, c1, RC.reserved, !(U.reserved || []).length, `${what}: ${JSON.stringify(U.reserved).slice(0, 300)}`);
+    ok(P1, c1, RC.oneRow, U.saveRows.length <= 1, `${what}: ${U.saveRows.length} rows of the save check: ${JSON.stringify(U.saveRows).slice(0, 1500)}`);
     if (U.saveRows.length === 1) { const r0 = U.saveRows[0]; ok(P1, c1, RC.rowPlace, !r0.item || r0.inDetails, `${what}: the row of the save check on ${r0.item} is not inside its details`); }
-    if (ob.items.length) ok(P1, c1, RC.previewShown, U.cards.length > 0 && U.cards.every((c) => c.outcome !== null), `${what}: ${U.cards.length} type cards; answer 5 missing on ${JSON.stringify(U.cards.filter((c) => c.outcome === null).map((c) => c.key))}`);
+    // Task S: CV-O3 shows the outcome "On every type card, as answer 5", and a card holds a type mapping and its containment
+    // (CV-O2, D1); a page that shows only attribute items (a known phase with only attributes reconsidered) has no card to
+    // show it on. Until Task S this clause required a card whenever any item was shown (a harness defect).
+    if (!U.typeItems && !U.cards.length) ex.previewNoTypeItem = (ex.previewNoTypeItem || 0) + 1;
+    else if (ob.items.length) ok(P1, c1, RC.previewShown, U.cards.length > 0 && U.cards.every((c) => c.outcome !== null), `${what}: ${U.cards.length} type cards; answer 5 missing on ${JSON.stringify(U.cards.filter((c) => c.outcome === null).map((c) => c.key))}; type items outside a card ${JSON.stringify(U.typeItemsOut).slice(0, 200)}; items ${JSON.stringify(U.itemKeys).slice(0, 200)}`);
     const dup = Object.entries(U.itemCount).filter(([, n]) => n !== 1);
     ok(P1, c1, RC.oneItem, dup.length === 0, `${what}: keys with other than one item: ${JSON.stringify(dup)}`);
     for (const v of U.views) {
@@ -551,9 +589,10 @@ async function runSession(i, browser, opts = {}) {
     if (pv.kind === 'refuse-no-row') { // CV-O3 (clarified 2026-12-18): a refusal with no place has no row; each card's answer 5 holds its message, quoted, and no link; the notice gives it with no link
       const m0 = pv.msgs[0]; const notice_ = after.refusal[0] || '';
       ok(P1, c1, RC.previewEqSave, !!m0 && pv.outs.every((t) => t === 'Save is blocked elsewhere; nothing is saved until that is decided.') && pv.msgs.every((m) => m === m0) && pv.links.every((l) => !l) && notice_.includes(m0) && !after.uat.saveRows.length,
-        `${what}: Save SDD saved nothing; the preview before it showed no row: outcomes ${JSON.stringify(pv.outs).slice(0, 200)}, messages ${JSON.stringify(pv.msgs).slice(0, 200)}, links ${JSON.stringify(pv.links).slice(0, 100)}; the notice ${JSON.stringify(notice_).slice(0, 200)}`); return; }
+        `${what}: Save SDD saved nothing; after the press, rows of the save check ${JSON.stringify(after.uat.saveRows.map((r) => [r.text.slice(0, 40), r.place])).slice(0, 200)}; the preview before it showed no row: outcomes ${JSON.stringify(pv.outs).slice(0, 200)}, messages ${JSON.stringify(pv.msgs).slice(0, 200)}, links ${JSON.stringify(pv.links).slice(0, 100)}; the notice ${JSON.stringify(notice_).slice(0, 200)}`); return; }
+    // Task S: a row with no key (`—`, e.g. E-ACC-THING-ACT on a merge) has a notice that names none (CV-O3 "Nothing was saved. {message} ({code}; its row is on the merge.)")
     const want = pv.rows[0]; const got = after.uat.saveRows[0]; const rp = rowParts(want?.text); const notice = after.refusal[0] || '';
-    ok(P1, c1, RC.previewEqSave, pv.kind === 'refuse' && !!got && got.text === want.text && got.item === want.item && got.inDetails === want.inDetails && (!rp || (notice.includes(rp.code) && notice.includes(rp.key))),
+    ok(P1, c1, RC.previewEqSave, pv.kind === 'refuse' && !!got && got.text === want.text && got.item === want.item && got.inDetails === want.inDetails && got.place === want.place /* V-O1 (e855ff7): "and its place" */ && (!rp || (notice.includes(rp.code) && (rp.key === '—' || notice.includes(rp.key)))),
       `${what}: Save SDD saved nothing; the preview before it: ${pv.kind}, row ${JSON.stringify(want)}; after the press: row ${JSON.stringify(got)}, notice ${JSON.stringify(notice).slice(0, 300)}`);
   };
 
@@ -715,7 +754,7 @@ async function runSession(i, browser, opts = {}) {
   const v3 = (obs) => {
     if (PROJECT) return; // V-O3 is judged on the file-mode sessions; a project session's tree and status texts are not in its fixed list
     for (const t of obs.texts) {
-      if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !(t.row && (cs6Grounded(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
+      if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !(t.row && (cs6Grounded(t.t) || PAGE_MESSAGES.includes(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
       if (!fixedOk(t.t, staticTexts) && !grounded(t)) { ex.unknown[t.t.slice(0, 200)] = (ex.unknown[t.t.slice(0, 200)] || 0) + 1; ex.unknownHtml[t.t.slice(0, 200)] ||= t.html; fail(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary', t.t.slice(0, 200)); } else pass(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary');
       if (FORBIDDEN.test(t.raw)) ok(P3, c3, 'PR-O4(b) words outside quoted elements only in decision texts', t.dec, t.t);
     }
@@ -1817,9 +1856,13 @@ async function runSession(i, browser, opts = {}) {
   }
   async function save(what, pre) { // pre: the bytes of a save already made (Task F: a save made inside a null-equivalents act)
     if (PROJECT) { await workCheck(`work file at save ${what}`); return null; } // a project session is not saved: saving ends its draft
-    const pv = pre === undefined ? previewOf(o) : null; // Task R: the preview shown before the press (a save inside a null-equivalents act commits first: not compared)
+    const pv = pre === undefined ? previewOf(o) : null; // Task R: the preview shown before the press (a save inside a null-equivalents act commits first: compared below with the preview after the commit, V-O1 as of e855ff7)
     const before = stateOf(o); const bytes = pre !== undefined ? pre : await saveNow(); o = await observe(page);
-    if (pv) previewVsSave(pv, bytes, o, `save ${what}`); else ex.previewNotCompared = (ex.previewNotCompared || 0) + 1;
+    // V-O1 (e855ff7): "A {save} pressed while a null-equivalents entry is uncommitted commits it first, as an act (CV-O2), and its
+    // outcome is compared with the preview of the state after that commit, never with the preview shown while the entry was
+    // uncommitted; sessions that leave an entry uncommitted and save are compared so." The press changes no state but the
+    // commit, so the preview shown after it is that state's.
+    if (pv) previewVsSave(pv, bytes, o, `save ${what}`); else { previewVsSave(previewOf(o), bytes, o, `save ${what} (the preview after the commit)`); ex.previewAfterCommit = (ex.previewAfterCommit || 0) + 1; }
     cardChecks(o, `save ${what}`);
     sameState(before, stateOf(o), `save ${what}`);
     await exportCheck(`export after save ${what}`);
