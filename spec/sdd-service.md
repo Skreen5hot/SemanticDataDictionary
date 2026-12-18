@@ -1187,7 +1187,7 @@ enumerated from both documents:
 |---|---|
 | C-S2 | SDD-operator §4, W-JO3 |
 | C-S3 | CV-O2, CV-O3, SDD-operator §4, W-JO3, W-PRO1-Δ27 |
-| C-S4 | CV-O1, CV-O2, CV-O3, NP-O5, PR-O5, RV-O4, SDD-operator §4, W-JO3, W-PRO1-Δ27 |
+| C-S4 | CV-O1, CV-O2, CV-O3, NP-O5, PR-O5, RV-O4, SDD-operator §4, W-JO3, W-PRO1-Δ16, W-PRO1-Δ27 |
 | C-S5 | PR-O5 |
 | C-S6 | CV-O2, CV-O3, OO-3, PR-O8, RV-O4, SDD-operator §4, SDD-operator §5, SDD-operator §15, V-O1, W-JO3, W-PRJ-Δ6, W-PRO1-Δ14, W-PRO8-Δ8, W-PRO8-Δ11 |
 | C-S7 | RV-O2, SDD-operator §4, W-JO3 |
