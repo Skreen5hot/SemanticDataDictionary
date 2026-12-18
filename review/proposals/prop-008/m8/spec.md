@@ -901,3 +901,47 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `citations.mjs` | `ok: 308 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`. New pairs, among them W-CS6-Δ17 and W-CS6-Δ18 with W-PRO1-Δ33/Δ34/Δ36, R-S8 with CV-O2 and CV-O3, and C-S4 with PR-O5 and RV-O4 |
 | `registry-check.mjs` | `ok: 557 registry rows recompute …, every "Cited by" cell matches the rule`. The *Cited by* cells of `full/prompt.txt`, `full/proposal-valid.txt`, `full/proposal-server-ct.txt`, `full/sdd.jsonld`, `full/sdd-server-reconsidered.jsonld` and `minimal/sdd.jsonld` gained the new scenes |
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+## Addendum: UAT-1: the builder's three questions (2026-12-18)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar. Same worktree and branch as the addendum above, from `ddc4624`; same independence
+rules. I read only the builder's questions as the orchestrator relayed them, not the builder's code or tests.
+
+**(1) Tests restated for scenes the spec did not list. Yes, they are restatements; the text now says so.**
+- *The merge-note scenes.* While the preview refuses on a merge (E-ACC-THING-ACT, key null), CV-O3 puts the save
+  check's row and the preview note inside the `merge-note`. So a merge note's text, read exactly, must be read
+  without them. §13's preamble now says this for every note or block read exactly. It names W-PRO8-Δ23, W-PRO1-Δ21,
+  Δ22, W-PRO8-Δ2, Δ14, Δ16 and Δ17 as restated with no outcome changed, and W-PRO8-Δ23 carries its own dated
+  note. Task J q3, J-M8-1 and N-Q2 are not scenes of the spec; the same reading governs the tests built on them.
+- *W-PRO7-Δ2 (b).* From the opening of `nsc/sdd-jira-users.jsonld`, the preview refuses with E-ACC-MISMATCH, and its
+  row is beside the previous-SDD line. "One E-USAGE row" counts rows without it. The preamble's counting rule now reads
+  "counts no row of the save check unless it names one", replacing "the check report's rows", which missed refusals
+  outside a report such as E-USAGE. The scene carries a dated note.
+- *The carried order.* CV-O2 already placed a card "at the place of the first of its items" and holding the type
+  before its containment. The UI contract's row, which still said "in skeleton order", is now widened: a containment
+  follows its type's item in `carried`.
+
+**(2) A refusal shown before any save. It is intended, and CV-O3 now says so, with one point for the registrar.**
+- *Intended (D3).* The approved live check makes the page "always current", and "nothing stale" requires the save
+  check's row to be the current preview's wherever a save's row would be. E-ACC-MISMATCH's place is beside the
+  previous-SDD line, so it shows there from the moment the state would be refused, with the preview note. The notice
+  beside **Save SDD** still appears only after a refused press.
+- *A refusal with no place* (CV-O3's "any other refusal with no key") has no row. It was shown only as "blocked
+  elsewhere" with no link, so its reason could not be read before a save. Answer 5 (iv) now adds its message, quoted:
+  the same message the notice would give.
+- *For the registrar (UAT1-Q5).* The approval names "the card" and "the item a blocking row names". Showing preview
+  rows on a thing, a merge note, a split block or beside the previous-SDD line before any save is my reading of D3,
+  not words of the approval. It changes when, not what, a person is told: the same row and message the save would
+  show.
+  - A (as written): rows wherever a save puts them.
+  - B: outside items, only answer 5 until a save is pressed. Rows outside items would then stay hidden while the
+    state is refused, or show a stale result after an act.
+  - *Recommended: A.*
+
+**(3) Views show no end-type lines. Confirmed, and now stated.** A view shows the item's title, its comparison and, for
+a containment, its relation line. The lines under the relation line, `{name}'s class: …` with their `Go to {key}`
+links, are on the item only. CV-O2 and the contract's view row now say "no end-type line". This keeps a view to
+values and one link to the authoritative controls (D1).
+
+No point here touches meaning, decision scope, attribution or format.
