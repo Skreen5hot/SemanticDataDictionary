@@ -113,7 +113,10 @@ async function session({ url = BASE, offlineFromStart = false } = {}) {
     async copy(i = 0, name = 'Copy prompt') { await page.evaluate(() => navigator.clipboard.writeText('')); await s.batches().nth(i).getByRole('button', { name, exact: true }).click(); await page.waitForFunction(() => navigator.clipboard.readText().then((t) => t.length > 0)); return Buffer.from(await page.evaluate(() => navigator.clipboard.readText()), 'utf8'); },
     async paste(text) { await page.getByLabel('Paste reply').fill(text); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle(); await page.locator('[data-testid="status"]').waitFor(); },
     status: async () => (await page.locator('[data-testid="status"]').innerText()).trim(),
-    rows: async () => (await page.locator('[data-testid="problem-row"]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim()),
+    // Task R (SDD-operator §13 preamble and PR-O5(b) as clarified 2026-12-18, UAT-1): "A count of rows in a scene counts the
+    // check report's rows (PR-O5(b)), not the save check's, unless it says so"; a save-check row carries `data-save-check`
+    // (UI-CONTRACT "A row of the save check"). The scenes that read every row compare them with a check report's rows.
+    rows: async () => (await page.locator('[data-testid="problem-row"]:not([data-save-check])').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim()),
     async name(n) { await page.getByLabel('Your name').fill(n); },
     nameValue: () => page.getByLabel('Your name').inputValue(),
     item: (key) => page.locator(`[data-testid="item"][data-key="${key}"]`),
@@ -349,7 +352,7 @@ async function timedAccept(s, key) { const t0 = Date.now(); await s.accept(key);
 /** W-PRO1-Δ14's session (Δ15 with pasteBBeforeManager): previous full/sdd.jsonld, the full schema, Reconsider ot:Person,
  *  Build prompt, paste reply a, [paste reply b], "Dana" Accept Manager, [paste reply b], "Aaron Damiano" Accept Person,
  *  Save SDD. A pause > 1 s between the two Accepts makes "Manager's `at` the earlier" observable at second precision. */
-async function personSession(s, { pasteBBeforeManager }) {
+async function personSession(s, { pasteBBeforeManager, afterManager, afterPerson }) {
   const prev = JSON.parse(rd(W('full/sdd.jsonld')));
   const a = replyOf('full/proposal-person-a.txt'), b = replyOf('full/proposal-person-b.txt');
   const provA = provOf('full/check-report-person-a.jsonld'), provB = provOf('full/check-report-person-b.jsonld');
@@ -365,9 +368,11 @@ async function personSession(s, { pasteBBeforeManager }) {
   const pasteB = async () => { await s.paste(rd(W('full/proposal-person-b.txt'))); stB = await s.status(); rowsB = await s.rows(); };
   if (pasteBBeforeManager) await pasteB();
   await s.name('Dana'); const tm = await timedAccept(s, PERSON.manager);
+  const hooks = {}; if (afterManager) hooks.manager = await afterManager(); // Task R, W-PRO1-Δ37 (b): "W-PRO1-Δ14 to its first Accept"
   if (!pasteBBeforeManager) await pasteB();
   await s.page.waitForTimeout(Math.max(0, 1100 - (Date.now() - tm.t1)));
   await s.name(BY); const tp = await timedAccept(s, PERSON.type);
+  if (afterPerson) hooks.person = await afterPerson(); // Task R, W-PRO1-Δ37 (b): "after the Accept of ot:Person"
   const dec = { manager: await s.decision(PERSON.manager), person: await s.decision(PERSON.type) };
   const saved = await s.save();
   const common = all(eq(keys.length, prev.mappings.length, 'items'),
@@ -380,7 +385,7 @@ async function personSession(s, { pasteBBeforeManager }) {
     // harness consistency: the reports are those of these replies to this prompt
     eq([sha(rdb(W('full/prompt-person.txt'))), sha(rdb(W('full/proposal-person-a.txt'))), sha(rdb(W('full/proposal-person-b.txt')))], [provA.promptSha256, provA.proposalSha256, provB.proposalSha256], 'harness: report promptSha256 / proposalSha256 vs the fixture bytes'),
     eq(provB.promptSha256, provA.promptSha256, 'harness: both reports answer the same prompt'));
-  return { prev, a, b, provA, provB, tm, tp, dec, saved, common };
+  return { prev, a, b, provA, provB, tm, tp, dec, saved, common, hooks };
 }
 /** The saved SDD records exactly the decisions held (CV-O3): each acceptance with its own reply's classes, rationale and
  *  provenance and its own Accept's name and time; Manager's `at` earlier than Person's; the other carried mappings
@@ -747,6 +752,167 @@ const actIs = (a, kind, strs, by, win, what) => all(kind.test(String(a?.act ?? '
   ...strs.map((x) => (strsIn(a).includes(x) ? true : `${what}: does not name ${x.length === 64 ? x.slice(0, 8) + '…' : x}: ${JSON.stringify(a)?.slice(0, 300)}`)),
   by === undefined ? true : eq(a?.by, by, `${what}: its name`), !win ? true : inWin(a?.at, win) ? true : `${what}: its time ${a?.at} is not within its click (${new Date(win.t0).toISOString()} – ${new Date(win.t1).toISOString()})`);
 
+// ----- Task R: UAT-1, the mapping card (SDD-operator CV-O2 "The mapping card", CV-O3 "The save preview" to "The save
+// outcome on a card", RV-O1, RV-O4 and V-O1 as revised 2026-12-18; scenes W-PRO1-Δ32 to Δ37 and the restated W-PRO1-Δ13,
+// Δ16, Δ31, W-PRO8-Δ7, Δ12, Δ13 and the References heading; UI-CONTRACT "UAT-1, the mapping card"). Texts exact from §13,
+// CV-O2, CV-O3 and RV-O1; locators from the contract's rows. Written by the judge (Claude, an agent) for Task R, at the
+// direction of Aaron Damiano, registrar, relayed by the orchestrator, from the spec and the UI contract at prop-008
+// ddc4624 only. Texts inside an item's details are read whether the details are open or not (§13 preamble: "reads it
+// whether the details are open or not"), so every reader below uses textContent. -----
+const PREVIEW_NOTE = (save = 'Save SDD') => `Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. ${save} validates again.`;
+const CARRIED_SRC = "The previous SDD's value, carried. This is not a new acceptance.";
+const SEL_SRC = (h, n) => `Selected in this session from Reply ${h} by ${n}.`;
+const PREV_SRC = (n, at) => `The acceptance by ${n}, ${at}.`;
+const CARRIED_ANS = (n, at) => `Carried from the previous SDD: the acceptance by ${n}, ${at}. This is not a new acceptance.`;
+const OPEN_SRC = (save = 'Save SDD') => `${save} lists it as open.`;
+const NOTHING = 'Nothing selected.';
+const NO_PREV = 'No previous SDD is open.';
+const NO_REPLY = 'No checked reply covers it.';
+const DETAILS_SUMMARY = 'Details: keys, terms and provenance';
+const AT27 = '2026-10-27T18:00:00Z'; // full/sdd.jsonld's acceptance.at, shown verbatim (CV-O2: "exactly as the SDD holds them")
+const VALUE_HEAD = [['llm', 'LLM recommends'], ['previous', 'Previous SDD'], ['selected', 'Selected for saving']];
+const H6 = '6060198e', H8 = '8d7ad880', HPA = '6e0b7016'; // full/check-report-valid, -server-ct, -person-a (sha256 prefixes)
+const R6 = repSha('full/check-report-valid.jsonld'), R8 = repSha('full/check-report-server-ct.jsonld'), RPA = repSha('full/check-report-person-a.jsonld');
+const BLADE_ROW = (key) => (r) => r.startsWith(`E-ACC-RANGE · ${key} · `) && r.endsWith(` — ${BLADE_MSG}`);
+const CAUSE_CT = (child) => `"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "${child} — continuant part of → Server" cannot be saved.`;
+const REVIEW_SERVER = "1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that.";
+const DECIDE_CT = '2. If Server\'s class stays process, this containment must be decided again, because "continuant part of" cannot hold:';
+const OPT_REJECT = (save = 'Save SDD') => `Reject it: nothing is recorded for it, and ${save} lists it as open for a later decision.`;
+const OPT_NOREL = (h, from, to) => `Or Accept Reply ${h}'s No relation, but only if you judge that no relation holds between ${from} and the ${to} that lists it. That is a statement of meaning, not a way to pass the check.`;
+/** Everything the mapping card shows, page-wide, read from the UI contract's locators (UAT-1 rows). */
+const cardPage = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const T = (e) => (e ? norm(e.textContent) : null);
+  const nz = (t) => (t === '' ? null : t);
+  const LINK = 'a, button, [role="link"], [data-testid^="go-to-"], [data-testid$="-link"]';
+  /** the text of `e` without its descendants matching `drop` */
+  const without = (e, drop) => { if (!e) return null; const c = e.cloneNode(true); c.querySelectorAll(drop).forEach((x) => x.remove()); return norm(c.textContent); };
+  /** a Go to link inside `e`: its text, and `e`'s text without it */
+  const split = (e) => { if (!e) return { text: null, link: null }; const l = [...e.querySelectorAll(LINK)].find((x) => /^Go to /.test(T(x))); if (!l) return { text: T(e), link: null };
+    const c = e.cloneNode(true); const lc = [...c.querySelectorAll(LINK)].find((x) => /^Go to /.test(T(x))); lc.remove(); return { text: norm(c.textContent), link: T(l) }; };
+  const secOf = (e) => { const r = e.closest('[data-testid="reply"]'); if (r) return `reply:${(r.dataset.report || '').slice(0, 8)}`; if (e.closest('[data-testid="carried"]')) return 'carried'; return 'other'; };
+  const headOf = (e) => T(e.querySelector('h1, h2, h3, h4, h5, h6, [role="heading"]'));
+  const values = (root) => { const t = root.querySelector('table[data-testid="values"]'); if (!t) return null;
+    return { head: [...t.querySelectorAll('th[data-column]')].filter((th) => !th.closest('[data-testid="value-row"]')).map((th) => [th.dataset.column, T(th)]),
+      rows: [...t.querySelectorAll('[data-testid="value-row"]')].map((tr) => ({ row: tr.dataset.row ?? null, name: T(tr.querySelector('th')),
+        cells: Object.fromEntries([...tr.querySelectorAll('td[data-column]')].map((td) => [td.dataset.column, [T(td.querySelector('[data-testid="value"]')), nz(T(td.querySelector('[data-testid="value-source"]')))]])) })) }; };
+  const relLine = (root) => { const l = root.querySelector('[data-testid="relation-line"]'); if (!l) return null;
+    return { text: without(l, '[data-testid="end-type"]'), from: l.dataset.from ?? null, to: l.dataset.to ?? null,
+      ends: [...root.querySelectorAll('[data-testid="end-type"]')].map((e) => ({ key: e.dataset.key ?? null, text: without(e, '[data-testid="go-to-type"]'), link: T(e.querySelector('[data-testid="go-to-type"]')) })) }; };
+  const controls = (root) => { const c = root.querySelector('[data-testid="controls"]'); if (!c) return null;
+    return { heading: T(c.querySelector('[data-testid="controls-heading"]')), buttons: [...c.querySelectorAll('button')].map((b) => ({ name: T(b), disabled: b.disabled })),
+      effects: [...c.querySelectorAll('[data-testid="effect"]')].map((e) => ({ for: e.dataset.for ?? null, text: T(e) })) }; };
+  const OUT = ['outcome-head', 'blocked-cause', 'recovery', 'related-blocks', 'outcome-message', 'refusal-hint', 'preview-note'];
+  const outcome = (it, d) => { const o = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !(d && d.contains(x))); if (!o) return null;
+    const q = (t) => o.querySelector(`[data-testid="${t}"]`); const rd = q('recovery-decide'), rb = q('related-blocks'), rec = q('recovery');
+    const head = split(q('outcome-head'));
+    return { seq: [...o.querySelectorAll('[data-testid]')].map((e) => e.dataset.testid).filter((t) => OUT.includes(t)), head: head.text, headLink: head.link,
+      cause: T(q('blocked-cause')), recoveryHeading: rec ? without(rec, '[data-testid="recovery-review"], [data-testid="recovery-decide"]') : null,
+      review: split(q('recovery-review')).text, reviewLink: T(q('recovery-link')) ?? split(q('recovery-review')).link,
+      decide: rd ? without(rd, '[data-testid="recovery-option"]') : null, options: rd ? [...rd.querySelectorAll('[data-testid="recovery-option"]')].map((e) => ({ option: e.dataset.option ?? null, text: T(e) })) : [],
+      relatedHead: rb ? without(rb, '[data-testid="related-block"], [data-testid="related-note"]') : null,
+      related: rb ? [...rb.querySelectorAll('[data-testid="related-block"]')].map((e) => ({ key: e.dataset.key ?? null, ...split(e) })) : [], relatedNote: T(q('related-note')),
+      message: T(q('outcome-message')), hint: T(q('refusal-hint')), note: T(q('preview-note')), text: T(o) }; };
+  const details = (d) => (d ? { open: d.hasAttribute('open'), tag: d.tagName.toLowerCase(), summary: T(d.querySelector('summary')), text: T(d), llm: T(d.querySelector('[aria-label="From the LLM\'s reply"]')),
+    rows: [...d.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: T(r), check: r.hasAttribute('data-save-check') })) } : null);
+  const items = [...document.querySelectorAll('[data-testid="item"]')].map((it) => { const d = it.querySelector('[data-testid="item-details"]');
+    return { key: it.dataset.key, sec: secOf(it), card: it.closest('[data-testid="type-card"]')?.dataset.key ?? null, thing: it.closest('[data-testid="thing"]')?.dataset.thing ?? null,
+      inRefs: !!it.closest('[data-testid="references"]'), inContained: !!it.closest('[data-testid="contained"]'),
+      title: T(it.querySelector('[data-testid="item-title"]')), decision: T(it.querySelector('[data-testid="decision"]')), values: values(it), rel: relLine(it), controls: controls(it), outcome: outcome(it, d), details: details(d),
+      rowsOutside: [...it.querySelectorAll('[data-testid="problem-row"]')].filter((r) => !(d && d.contains(r))).map((r) => ({ text: T(r), check: r.hasAttribute('data-save-check') })),
+      buttons: [...it.querySelectorAll('button')].map((b) => ({ name: T(b), disabled: b.disabled })) }; });
+  const views = [...document.querySelectorAll('[data-testid="mapping-view"]')].map((v) => ({ key: v.dataset.key, sec: secOf(v), card: v.closest('[data-testid="type-card"]')?.dataset.key ?? null,
+    title: T(v.querySelector('[data-testid="item-title"]')), values: values(v), rel: relLine(v), pointer: without(v.querySelector('[data-testid="view-pointer"]'), '[data-testid="go-to-controls"]'),
+    go: T(v.querySelector('[data-testid="go-to-controls"]')), buttons: [...v.querySelectorAll('button')].map((b) => T(b)), decision: !!v.querySelector('[data-testid="decision"]'),
+    details: !!v.querySelector('[data-testid="item-details"], details'), rows: v.querySelectorAll('[data-testid="problem-row"]').length, isItem: v.matches('[data-testid="item"]') || !!v.closest('[data-testid="item"]') }));
+  const cards = [...document.querySelectorAll('[data-testid="type-card"]')].map((c) => {
+    const own = (sel) => [...c.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="type-card"]') === c);
+    const answers = own('[data-testid="answer"]').map((a) => { const sel = a.querySelector('[data-testid="answer-selected"]'); const ot = a.querySelector('[data-testid="outcome-text"]');
+      return { answer: a.dataset.answer ?? null, label: T(a.querySelector('[data-testid="answer-label"]')), recommended: T(a.querySelector('[data-testid="answer-recommended"]')),
+        selected: sel ? without(sel, '[data-testid="value-source"]') : null, source: T(a.querySelector('[data-testid="value-source"]')), nothing: T(a.querySelector('[data-testid="answer-nothing"]')),
+        body: without(a, '[data-testid="answer-label"]'), outcome: ot ? [...a.querySelectorAll('[data-testid="outcome-text"]')].map((x) => without(x, '[data-testid="outcome-link"]')).join(' ') : null,
+        link: T(a.querySelector('[data-testid="outcome-link"]')), note: T(a.querySelector('[data-testid="preview-note"]')) }; });
+    return { key: c.dataset.key, sec: secOf(c), thing: c.closest('[data-testid="thing"]')?.dataset.thing ?? null, inContained: !!c.closest('[data-testid="contained"]'),
+      title: T(own('[data-testid="card-title"]')[0]), contained: T(own('[data-testid="card-contained"]')[0]), thingActs: T(own('[data-testid="thing-acts-note"]')[0]), glance: own('[data-testid="glance"]').length,
+      answers, kids: own('[data-testid="item"], [data-testid="mapping-view"]').map((e) => [e.dataset.testid, e.dataset.key]),
+      order: own('[data-testid="card-title"], [data-testid="card-contained"], [data-testid="thing-acts-note"], [data-testid="glance"], [data-testid="item"], [data-testid="mapping-view"]').map((e) => e.dataset.testid),
+      buttons: [...c.querySelectorAll('button')].map((b) => T(b)), text: T(c) }; });
+  return { items, views, cards,
+    saveRows: [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: T(r), item: r.closest('[data-testid="item"]')?.dataset.key ?? null, inDetails: !!r.closest('[data-testid="item-details"]') })),
+    contained: [...document.querySelectorAll('[data-testid="contained"]')].map((e) => ({ sec: secOf(e), heading: headOf(e), cards: [...e.querySelectorAll('[data-testid="type-card"]')].filter((c) => c.parentElement.closest('[data-testid="contained"]') === e).map((c) => c.dataset.key) })),
+    refs: [...document.querySelectorAll('[data-testid="references"]')].map((e) => ({ sec: secOf(e), heading: headOf(e), items: [...e.querySelectorAll('[data-testid="item"]')].map((i) => i.dataset.key) })),
+    previewNotes: [...document.querySelectorAll('[data-testid="preview-note"]')].map(T), body: norm(document.body.textContent) };
+});
+/** Whitespace-insensitive equality: a text the spec gives as several sentences may span several elements, whose
+ *  textContent need not carry the space between them; every other character is compared. */
+const sq = (t) => (t == null ? t : String(t).replace(/\s+/g, ''));
+const eqW = (a, b, what) => (sq(a) === sq(b) ? true : `${what}: got ${JSON.stringify(a)?.slice(0, 400)}, want ${JSON.stringify(b)?.slice(0, 400)}`);
+/** An answer of a card: each field of `want` (label, recommended, selected, source, nothing exact; body and outcome
+ *  whitespace-insensitive; link, note exact). */
+const ansIs = (c, a, want, what) => { const x = ansOf(c, a); if (!x) return `${what}: no answer data-answer="${a}" (card ${c ? 'present' : 'absent'})`;
+  return allF(...Object.entries(want).map(([k, v]) => (k === 'body' || k === 'outcome' ? eqW(x[k], v, `${what}: answer ${a}'s ${k}`) : eq(x[k], v, `${what}: answer ${a}'s ${k}`)))); };
+const ANSWERS = (rel) => ['classification', 'describes', ...(rel ? ['relationship'] : []), 'decision', 'outcome'];
+const itemsOf = (P, key) => P.items.filter((i) => i.key === key);
+const viewsOf = (P, key) => P.views.filter((v) => v.key === key);
+const cardsOf = (P, key, sec) => P.cards.filter((c) => c.key === key && (sec === undefined || c.sec === sec));
+const ansOf = (c, a) => (c?.answers || []).find((x) => x.answer === a) || null;
+const rowOf = (x, row) => (x?.values?.rows || []).find((r) => r.row === row) || null;
+/** One comparison row: its name and its three cells, [value, source] each (source null when CV-O2 gives none). */
+const rowIs = (x, row, name, llm, prev, sel, what) => { const r = rowOf(x, row); if (!r) return `${what}: no value-row data-row="${row}" (rows ${JSON.stringify((x?.values?.rows || []).map((z) => z.row))})`;
+  return allF(eq(r.name, name, `${what}: the row's name`), eq(r.cells.llm, llm, `${what}: LLM recommends`), eq(r.cells.previous, prev, `${what}: Previous SDD`), eq(r.cells.selected, sel, `${what}: Selected for saving`)); };
+const headIs = (x, what) => eq(x?.values?.head, VALUE_HEAD, `${what}: the comparison's headings`);
+/** A control in an item's controls: absent, or present and enabled or disabled. */
+const ctlIn = (x, name) => { const b = (x?.controls?.buttons || []).filter((z) => z.name === name); return !b.length ? 'absent' : b.every((z) => z.disabled) ? 'disabled' : b.every((z) => !z.disabled) ? 'enabled' : 'mixed'; };
+const effectOf = (x, f) => (x?.controls?.effects || []).filter((e) => e.for === f).map((e) => e.text);
+const saveCheckOn = (x, pred) => (x?.details?.rows || []).some((r) => r.check && pred(r.text));
+/** The rows of the save check on `key`: inside its details (data-save-check), and the item's outcome. */
+const itemRows = (s, key) => s.item(key).first().evaluate((it) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const d = it.querySelector('[data-testid="item-details"]');
+  const o = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !(d && d.contains(x)));
+  return { details: !!d, open: d ? d.hasAttribute('open') : null, rows: [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), check: r.hasAttribute('data-save-check'), inDetails: !!(d && d.contains(r)) })),
+    outcome: o ? { text: norm(o.textContent), hint: norm(o.querySelector('[data-testid="refusal-hint"]')?.textContent) || null, message: norm(o.querySelector('[data-testid="outcome-message"]')?.textContent) || null } : null };
+});
+/** A save-check row with `prefix` inside the item's details (restated scenes, 2026-12-18: "holds, inside its details, a problem row"). */
+const rowInDetails = (x, pred, what) => (x.rows.some((r) => pred(r.text) && r.inDetails && r.check) ? true
+  : `${what}: no row of the save check (data-save-check) inside the item's details (data-testid="item-details"); its rows ${JSON.stringify(x.rows).slice(0, 400)}${x.details ? '' : '; the item has no details'}`);
+/** Restated 2026-12-18 (W-PRO1-Δ31, W-PRO8-Δ7, Δ12): the E-ACC-ABOUT row of the save check inside the item's details, and
+ *  the hint in its outcome, outside the details ("its outcome, outside the details, holds …"). Until then the text followed the row. */
+const aboutOn = (x, key, what) => allF(rowInDetails(x, (r) => r.startsWith(`E-ACC-ABOUT · ${key} · `), `${what}: E-ACC-ABOUT keyed ${key}`),
+  x.outcome ? true : `${what}: ${key} has no outcome (data-testid="item-outcome") outside its details`, !x.outcome ? true : eq(x.outcome.hint, ABOUT_HINT, `${what}: the hint (refusal-hint) in ${key}'s outcome`));
+/** Every download of the page, logged (Δ32, Δ34: "Until here no download has been made"; "with H-O1 logging downloads"). */
+const downloadLog = (s) => { const log = []; s.page.on('download', (d) => log.push({ name: d.suggestedFilename(), at: Date.now() })); return log; };
+/** W-PRO1-Δ33's steps to state 2 (the approved mockup's state 2; U3 steps 3–7), with the windows of the clicks. */
+async function state2(s) {
+  await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+  await s.name(BY);
+  const wRecon = await timed(() => s.reconsider('ot:Server'));
+  await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+  await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status(); const heading = (await replySections(s)).map((x) => x.heading);
+  const wAcc = await timed(() => s.accept('ot:Server'));
+  const P1 = await cardPage(s);
+  const none = await s.saveNone(); const notice = await refusalState(s);
+  const wRej = await timed(() => s.reject('ct:ot:Blade Server'));
+  const wClr = await timed(() => s.clear('ct:ot:Blade Server'));
+  const P = await cardPage(s);
+  const opening = allF(eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('full/prompt-server-ct.txt')), 'clipboard vs full/prompt-server-ct.txt'), eq(st, VALIDATED, 'status'),
+    eq(heading, [`Reply ${H8} · batch 1/1 · round 1`], 'the reply section\'s heading'),
+    saveCheckOn(itemsOf(P1, 'ct:ot:Blade Server')[0], BLADE_ROW('ct:ot:Blade Server')) ? true : `after Accept ot:Server, before any save: ct:ot:Blade Server holds no row of the save check inside its details with E-ACC-RANGE and W-PRO1-Δ16's message: ${JSON.stringify(itemsOf(P1, 'ct:ot:Blade Server')[0]?.details?.rows ?? 'no details')}`,
+    none === null ? true : `a download (${none?.suggestedFilename()}) at the refused Save SDD`,
+    eq(notice?.text, `Nothing was saved. ct:ot:Blade Server: ${BLADE_MSG} (E-ACC-RANGE; its row is on the item.)`, 'the notice beside Save SDD (W-PRO1-Δ16\'s, kept)'), eq(notice?.link, 'Go to ct:ot:Blade Server', 'the notice\'s link'),
+    eq(itemsOf(P, 'ct:ot:Blade Server')[0]?.decision, CARRIED(BY), 'ct:ot:Blade Server after Reject, then Clear decision'),
+    eq(P.saveRows.map((r) => [r.item, r.inDetails, BLADE_ROW('ct:ot:Blade Server')(r.text)]), [['ct:ot:Blade Server', true, true]], 'state 2: the rows of the save check (on ct:ot:Blade Server again, inside its details, and on no other item)'));
+  return { opening, P, P1, wRecon, wAcc, wRej, wClr };
+}
+/** Δ34 (a)'s acts of state 2, in order, each by "Aaron Damiano" at its click. */
+const state2Acts = (acts, w, what) => { if (!Array.isArray(acts)) return `${what}: the export has no acts`;
+  return allF(eq(acts.length, 4, `${what}: the number of acts (${JSON.stringify(acts.map((a) => [a.act, a.key, a.decision])).slice(0, 400)})`),
+    actIs(acts[0], /^reconsider$/i, ['ot:Server'], BY, w.wRecon, `${what}: act 1 (Reconsider ot:Server)`),
+    actIs(acts[1], /^decide$/, ['ot:Server', 'accept', R8], BY, w.wAcc, `${what}: act 2 (Accept ot:Server on Reply 8d7ad880)`),
+    actIs(acts[2], /^decide$/, ['ct:ot:Blade Server', 'reject'], BY, w.wRej, `${what}: act 3 (Reject ct:ot:Blade Server)`),
+    actIs(acts[3], /^clear ?decision$/i, ['ct:ot:Blade Server'], BY, w.wClr, `${what}: act 4 (Clear decision of that Reject)`)); };
+/** Click a link (scrolled to the top first) and judge the focused element: the item `key`, in view. */
+const goItem = (s, linkSel, key) => goVia(s, linkSel, `[data-testid="item"][data-key="${key}"]`);
+
 // ---------- scenes ----------
 async function scenes() {
   await scene('W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary', async (s) => {
@@ -1053,8 +1219,11 @@ async function scenes() {
     await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
     await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status();
     await s.name(BY); await s.accept('ot:Server'); // amended at 19f2ec5: "Aaron Damiano", the acceptor SDD W-CS6-Δ18 records
+    // Restated 2026-12-18 (UAT-1): "the preview shows it from the Accept of ot:Server on, before the save"; the row is the
+    // save check's, inside the item's details (§13 preamble).
+    const preRows = await itemRows(s, 'ct:ot:Blade Server');
     const none = await s.saveNone();
-    const rows = await s.item('ct:ot:Blade Server').locator('[data-testid="problem-row"]').allInnerTexts();
+    const postRows = await itemRows(s, 'ct:ot:Blade Server');
     for (const k of CT) await s.reject(k);
     const saved = await s.save();
     return all(eq(keys.length, prev.mappings.length, 'items'), eq(opened.filter((d) => d !== `Accepted by ${BY}`), [], 'items not reading Accepted by Aaron Damiano on opening'),
@@ -1063,7 +1232,8 @@ async function scenes() {
       eq(othersDec.filter((d) => d !== `Accepted by ${BY}`), [], 'no other item is reconsidered'),
       eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('full/prompt-server-ct.txt')), 'clipboard vs full/prompt-server-ct.txt (SDD W-CS6-Δ18)'), eq(st, VALIDATED, 'status'),
       none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35`,
-      rows.some((r) => norm(r).startsWith('E-ACC-RANGE · ct:ot:Blade Server')) ? true : `no E-ACC-RANGE problem row on ct:ot:Blade Server (SDD W-CS6-Δ17): ${JSON.stringify(rows.map(norm))}`,
+      rowInDetails(preRows, (r) => r.startsWith('E-ACC-RANGE · ct:ot:Blade Server'), 'after the Accept of ot:Server, before any save: E-ACC-RANGE on ct:ot:Blade Server (SDD W-CS6-Δ17; restated 2026-12-18)'),
+      rowInDetails(postRows, (r) => r.startsWith('E-ACC-RANGE · ct:ot:Blade Server'), 'after the refused save: E-ACC-RANGE on ct:ot:Blade Server (SDD W-CS6-Δ17)'),
       sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s), eq(s.requests, [], 'request log'));
   });
   // v0.10 revised on the registrar's rc.3 review (CV-O3, "The SDD records the decisions held"): decisions made on two
@@ -1120,6 +1290,7 @@ async function scenes() {
     const shown = await refusalState(s); const q16 = await refusalQuoted(s);
     // the item keeps its problem row with the same message; the decisions are unchanged
     const bladeRows = (await s.item(KEY).first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    const bladeIn = await itemRows(s, KEY); // restated 2026-12-18: the row is the save check's, inside the item's details
     const decs = { server: await s.decision('ot:Server'), ct: [await s.decision(KEY), await s.decision('ct:ot:Hard Drive')] };
     // 1280 × 720, "scrolled down until the top of Save SDD is at the top of the viewport or the page ends" (spec, as
     // restated on the judge's reading); the notice must also lie within one viewport height below the top of Save SDD.
@@ -1135,9 +1306,11 @@ async function scenes() {
     if (await link.count()) await link.first().click(); // with no link the scene fails below, on the notice
     await s.page.waitForFunction((k) => { const a = document.activeElement; if (!a || !a.matches(`[data-testid="item"][data-key="${CSS.escape(k)}"]`)) return false; const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }, KEY, { timeout: 3000 }).catch(() => {});
     const place = await itemPlace(s, KEY);
+    const openAfterLink = (await itemRows(s, KEY)).open; // restated 2026-12-18: "and its details are open"
     const still = await refusalState(s);
     await s.reject(KEY);
     const afterAct = await refusalState(s);
+    const bladeAfterReject = await itemRows(s, KEY); // "the item holds no row of the save check (the preview's row is now on ct:ot:Hard Drive, W-PRO1-Δ36)"
     // "It stays until the next act": another act (Clear decision on ot:Server) removes it too.
     const t = await session(); let other;
     try { await toRefusal(t); const o1 = await refusalState(t); await t.clear('ot:Server'); other = all(o1 ? true : '(Clear decision) no notice after the refused save', eq(await refusalState(t), null, '(Clear decision) the notice after Clear decision on ot:Server'), eq(t.requests, [], '(Clear decision) request log')); }
@@ -1155,7 +1328,11 @@ async function scenes() {
     // (b) a checked reply: paste full/proposal-server-ct.txt and Check reply → no notice, no problem row on the item
     const rb = await afterRefusal('(b) after a checked reply', async (u) => {
       await u.paste(rd(W('full/proposal-server-ct.txt')));
-      return all(eq(await u.status(), VALIDATED, '(b) status'), eq((await u.item(KEY).locator('[data-testid="problem-row"]').allInnerTexts()).map(norm), [], `(b) problem rows on ${KEY}`));
+      // Restated 2026-12-18 (UAT-1, UAT1-Q2): "ct:ot:Blade Server still holds, inside its details, the save check's row with
+      // the same message: the same reply checked again changes nothing (CV-O2), so the preview still refuses there". Until
+      // then (b) expected no problem row after the check.
+      const x = await itemRows(u, KEY);
+      return all(eq(await u.status(), VALIDATED, '(b) status'), rowInDetails(x, (r) => BLADE_ROW(KEY)(r), `(b) after the check, the save check's row with W-PRO1-Δ16's message on ${KEY}`));
     });
     // (c) an opened file: minimal-organization.json under Schema → no notice
     const rc = await afterRefusal('(c) after opening minimal-organization.json', async (u) => { await u.openSchema(F('minimal-organization.json')); return true; });
@@ -1175,6 +1352,9 @@ async function scenes() {
       atSave && atSave.rect.top >= 0 && atSave.rect.bottom <= atSave.vh && atSave.rect.left >= 0 && atSave.rect.right <= atSave.vw ? true : `the whole notice is not in the viewport with Save SDD at its top: ${JSON.stringify(atSave && { rect: atSave.rect, vw: atSave.vw, vh: atSave.vh })}`,
       eq(itemAtSave.inView, false, `the item ${KEY} is not in the viewport with Save SDD at its top (rect ${JSON.stringify(itemAtSave.rect)})`),
       eq(bladeRows.length, 1, `one problem row on ${KEY}: ${JSON.stringify(bladeRows)}`),
+      rowInDetails(bladeIn, BLADE_ROW(KEY), `after the refused save, the row on ${KEY} (restated 2026-12-18: the save check's, inside its details)`),
+      eq(openAfterLink, true, `after the link, ${KEY}'s details (item-details) are open (restated 2026-12-18)`),
+      eq(bladeAfterReject.rows.filter((r) => r.check), [], `after Reject on ${KEY}, the item holds no row of the save check`),
       bladeRows[0]?.startsWith(`E-ACC-RANGE · ${KEY} · `) && bladeRows[0]?.endsWith(` — ${BLADE_MSG}`) ? true : `${KEY}'s problem row does not carry the same message: ${JSON.stringify(bladeRows[0])}`,
       eq(decs, { server: `Accepted by ${BY}`, ct: [RECONSIDERING(BY), RECONSIDERING(BY)] }, 'the decisions after the refused save'),
       eq(shown?.link, `Go to ${KEY}`, 'the link\'s text'), eq(asLink, 1, `a link (role link) named "Go to ${KEY}" in the notice`),
@@ -1496,17 +1676,13 @@ async function scenes() {
     const opened = await s.decisions();
     await s.reconsider(KEYS[0]); await s.name(BY); await s.reject(KEYS[0]);
     const none = await s.saveNone();
-    const ccRows = await s.item(KEYS[2]).first().evaluate((it) => {
-      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
-      return [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), next: r.nextElementSibling?.dataset?.testid ?? null, nextText: norm(r.nextElementSibling?.textContent) }));
-    });
-    const about = ccRows.find((r) => r.text.startsWith(`E-ACC-ABOUT · ${KEYS[2]} · `));
+    const ccRows = await itemRows(s, KEYS[2]); // restated 2026-12-18 (UAT-1): the row inside Cost Center's details, the text in its outcome
     await s.clear(KEYS[0]); await s.rejectThing('t1');
     const decs = await s.decisions(); const v = await thingsView(s);
     const saved = await s.save(); const note = (await s.page.locator('[data-testid="withdrawal-note"]').allInnerTexts()).map(norm);
     return all(eq(st, VALIDATED, 'status'), eq(opened, KEYS.map(() => `Accepted by ${BY}`), 'the 3 items carried'),
       none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35 (E-ACC-ABOUT)`,
-      about ? true : `no E-ACC-ABOUT row keyed ${KEYS[2]} in its item: ${JSON.stringify(ccRows)}`, eq(about && [about.next, about.nextText], ['refusal-hint', ABOUT_HINT], 'the hint directly after the E-ACC-ABOUT row'),
+      aboutOn(ccRows, KEYS[2], 'after the refused save'),
       eq(decs, KEYS.map(() => `Rejected by ${BY}`), 'decisions after Reject thing on t1'), eq(v.stale, [], 'the stale-prompts text'),
       savedName(saved), bytesEq(saved.bytes, rdb(W('minimal/sdd-thing-rejected.jsonld')), 'saved SDD vs minimal/sdd-thing-rejected.jsonld (byte for byte)'), eq(note, [WITHDRAWN], 'the withdrawal notice'), eq(s.requests, [], 'request log'));
   });
@@ -1961,12 +2137,8 @@ async function scenes() {
     await things8(s); await s.name(BY); await s.reject(KEYS[0]); await s.accept(KEYS[1]); await s.accept(KEYS[2]);
     const none = await s.saveNone();
     if (none) return `a download (${none.suggestedFilename()}) though Name is about t1, the referent of the rejected ot:Organization (E-ACC-ABOUT, R-S39 Construction as revised 2026-12-14)`;
-    const nameRows = await s.item(KEYS[1]).first().evaluate((it) => {
-      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
-      return [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), next: r.nextElementSibling?.dataset?.testid ?? null, nextText: norm(r.nextElementSibling?.textContent) }));
-    });
-    const about = nameRows.find((r) => r.text.startsWith(`E-ACC-ABOUT · ${KEYS[1]} · `)); const shown = await refusalState(s);
-    const refused = allF(about ? true : `no E-ACC-ABOUT row keyed ${KEYS[1]} in Name's item: ${JSON.stringify(nameRows)}`, eq(about && [about.next, about.nextText], ['refusal-hint', ABOUT_HINT], 'the hint directly after the E-ACC-ABOUT row'),
+    const nameRows = await itemRows(s, KEYS[1]); const shown = await refusalState(s); // restated 2026-12-18 (UAT-1)
+    const refused = allF(aboutOn(nameRows, KEYS[1], 'after the refused save'),
       shown ? true : 'no notice beside Save SDD', shown && shown.text.includes(KEYS[1]) && shown.text.includes('E-ACC-ABOUT') ? true : `the notice does not name ${KEYS[1]} and E-ACC-ABOUT: ${JSON.stringify(shown?.text)}`,
       eq(shown?.besideSave, true, 'the notice is beside Save SDD'), eq(shown?.link, `Go to ${KEYS[1]}`, 'the notice\'s link'));
     await s.rejectThing('t1'); const nm = await s.decision(KEYS[1]);
@@ -2096,8 +2268,7 @@ async function scenes() {
     const { acts } = await exportedActs(s); const after = (acts || []).slice(n0);
     const wantActs = [...PA.slice(0, 4).map((k) => ['reconsider', k]), ['clearDecision', PERSON.manager], ['reconsider', PA[4]], ['decide', PERSON.type]];
     const none = await s.saveNone(); const shown = await refusalState(s);
-    const activeRows = await s.item('at:Person/Active').first().evaluate((it) => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); return [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: norm(r.textContent), next: r.nextElementSibling?.dataset?.testid ?? null, nextText: norm(r.nextElementSibling?.textContent) })); });
-    const about = activeRows.find((r) => r.text.startsWith('E-ACC-ABOUT · at:Person/Active · '));
+    const activeRows = await itemRows(s, 'at:Person/Active'); // restated 2026-12-18 (UAT-1)
     const stale2 = (await s.page.locator('[data-testid="prompts-stale"]').allInnerTexts()).map(norm);
     return all(...recon.map((x, i) => reconsidering(x, BY, PERSON_RECON[i])), bytesEq(clip, rdb(W('full/prompt-person.txt')), 'clipboard vs full/prompt-person.txt'), eq(st, VALIDATED, 'status'),
       eq(person, `Rejected by ${BY}`, 'ot:Person after Reject thing'), ...attrs.map((x, i) => reconsidering(x, BY, PA[i])), eq(stale, [STALE], 'the stale-prompts text'),
@@ -2106,8 +2277,7 @@ async function scenes() {
       acts ? true : 'the export has no acts', eq(after.map((a) => [a.act, a.key]), wantActs, 'the acts after Dana\'s Accept, in order'),
       after.every((a) => a.by === BY && inWin(a.at, wr)) ? true : `an act after Dana's Accept not by ${BY} at the Reject thing click: ${JSON.stringify(after.map((a) => [a.act, a.by, a.at]))}`,
       eq(after.at(-1)?.decision, 'reject', 'the last act rejects ot:Person'),
-      none === null ? true : 'a download though at:Person/Active is about a thing not written', about ? true : `no E-ACC-ABOUT row on at:Person/Active: ${JSON.stringify(activeRows)}`,
-      eq(about && [about.next, about.nextText], ['refusal-hint', ABOUT_HINT], 'the hint under the E-ACC-ABOUT row'),
+      none === null ? true : 'a download though at:Person/Active is about a thing not written', aboutOn(activeRows, 'at:Person/Active', 'after the refused save'),
       eq(shown?.text, 'Nothing was saved. at:Person/Active: at:Person/Active is about ot:Person, which is not a thing of the SDD this act would write. Decide it again. (E-ACC-ABOUT; its row is on the item.)', 'the notice'),
       eq(stale2, [STALE], 'the way on: the stale-prompts text'), eq(s.requests, [], 'request log'));
   });
@@ -2124,11 +2294,11 @@ async function scenes() {
     const blade = await s.decision('ct:ot:Blade Server'); const hd = await itemState(s, 'ct:ot:Hard Drive');
     const ctRejected = []; for (const k of ['ct:ot:Blade Server', 'ct:ot:Hard Drive']) { const d = await decOf(s, k); if (d.startsWith('Rejected by')) ctRejected.push(k); }
     const none = await s.saveNone();
-    const hostRows = (await s.item('at:Server/Hostname').first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    const hostRows = await itemRows(s, 'at:Server/Hostname'); // restated 2026-12-18 (UAT-1): inside its details
     return all(...recon.map((x, i) => reconsidering(x, BY, CTS[i])), bytesEq(clip, rdb(W('full/prompt-server-ct.txt')), 'clipboard vs full/prompt-server-ct.txt'), eq(st, VALIDATED, 'status'),
       eq(hd1, `Rejected by ${BY}`, 'Hard Drive after Reject'), eq(server, `Rejected by ${BY}`, 'ot:Server after Reject thing'), ...attrs.map((x, i) => reconsidering(x, BY, SA[i])),
       eq(blade, RECONSIDERING(BY), 'Blade Server still reconsidered'), eq(hd.dec, CARRIED(BY), 'Hard Drive: its Reject cleared, carried'), eq(ctRejected, [], 'containments reading Rejected by …'),
-      none === null ? true : 'a download though at:Server/Hostname is about a thing not written', hostRows.some((r) => r.startsWith('E-ACC-ABOUT · at:Server/Hostname · ')) ? true : `no E-ACC-ABOUT row on at:Server/Hostname: ${JSON.stringify(hostRows)}`,
+      none === null ? true : 'a download though at:Server/Hostname is about a thing not written', rowInDetails(hostRows, (r) => r.startsWith('E-ACC-ABOUT · at:Server/Hostname · '), 'after the refused save: E-ACC-ABOUT on at:Server/Hostname'),
       eq(s.requests, [], 'request log'));
   });
   await scene('W-PRO8-Δ14: Reject thing after a merge reaches the survivor\'s members; Cancel and Escape record nothing; the merge note on the survivor (CV-O2, CV-O3)', async (s) => {
@@ -2367,11 +2537,14 @@ async function scenes() {
     await s.name('Dana'); await s.accept(PERSON.manager);
     await s.paste(rd(W('full/proposal-person-known.txt'))); const stK = await s.status();
     const secs = await replySections(s); const sA = secOf(secs, PRA), sK = secOf(secs, PK); const kP = await blockView(s, PK, PERSON.type);
+    const refsK = (await cardPage(s)).refs.filter((r) => r.sec === `reply:${PK.slice(0, 8)}` && (r.items.includes(PERSON.department) || r.items.includes(PERSON.owner)));
     const mgr0 = await s.decision(PERSON.manager); const pa0 = []; for (const k of PA5) pa0.push(await decOf(s, k));
     const x0 = await exportedActs(s); const n0 = x0.acts?.length ?? 0; const last0 = x0.acts?.at(-1);
     const shown = allF(eq(stK, VALIDATED, 'status after K'), eq(secs.map((x) => x.report), [PRA, PK], 'the sections are A\'s, then K\'s'),
       eq([kP.count, kP.known, kP.knownText, kP.items], [1, true, KNOWN_TEXT, [PERSON.type]], 'K\'s known block ot:Person'), eq(await decOf(s, PERSON.type), RECONSIDERING(BY), 'ot:Person undecided (reconsidered)'),
       [PERSON.department, PERSON.owner].every((k) => sK.refs.includes(k)) ? true : `Department and Hardware/Owner are not under K's References and containments: ${JSON.stringify(sK.refs)}`,
+      // 2026-12-18, UAT-1 (W-PRO8-Δ21 (a) as restated; the §15 log names it W-PRO8-Δ22): the heading is `References`
+      refsK.length && refsK.every((r) => r.heading === 'References') ? true : `the heading of K's references (data-testid="references") holding Department and Hardware/Owner is not "References": ${JSON.stringify(refsK.map((r) => r.heading))}`,
       sA.items.includes(PERSON.manager) ? true : `at:Person/Manager is not in A's section: ${JSON.stringify(sA.items)}`, eq(mgr0, 'Accepted by Dana', 'at:Person/Manager'),
       eq(pa0, PA5.map(() => `Accepted by ${BY}`), 'Person\'s five carried attributes'), x0.acts ? true : 'the export has no acts',
       eq([last0?.act, last0?.key, last0?.by], ['decide', PERSON.manager, 'Dana'], 'the last act before the Reject thing: Dana\'s Accept'));
@@ -2625,6 +2798,291 @@ async function scenes() {
       eq(end, { dialog: null, previous: 0, dec: '', replies: 0 }, 'after Start without previous SDD: no dialog, no previous-SDD line, Maintainer undecided, no reply section'),
       eq(nb2 >= 1, true, 'a batch after Build prompt'), clip.split('\n').includes('previous: none') ? true : `the batch's previous: line: ${JSON.stringify(clip.split('\n').find((l) => l.startsWith('previous:')))}`,
       eq(s.requests, [], 'request log'));
+  });
+  // ----- Task R: UAT-1, the mapping card. W-PRO1-Δ32 to Δ37 (SDD-operator §13 as revised 2026-12-18), texts exact from
+  // the scenes, CV-O2 and CV-O3; locators from UI-CONTRACT "UAT-1, the mapping card". Written by the judge (Claude, an
+  // agent) at the direction of Aaron Damiano, registrar, relayed by the orchestrator. -----
+  const FX33 = ['full/prompt-server-ct.txt', 'full/proposal-server-ct.txt', 'full/check-report-server-ct.jsonld', 'full/sdd-server-reconsidered.jsonld'];
+  const SEC6 = `reply:${H6}`, SEC8 = `reply:${H8}`;
+  const NOTE = PREVIEW_NOTE();
+  // Δ37 (a) "no text on the page says that an option passes the check or lets the save through": judged on the texts that
+  // present options (cards, items' outcomes and effect lines, views, the notice). The page's opening line "A check that
+  // passes covers structure, …" speaks of a reply's check, not of an option, and is not judged here.
+  const PASSES = /\b(passes|will pass|would pass|lets? the save through|unblocks? the save|gets? the save through)\b/i;
+  const optionTexts = async (s, P) => [...P.cards.map((c) => c.text), ...P.items.flatMap((i) => [i.outcome?.text, ...(i.controls?.effects || []).map((e) => e.text)]), ...P.views.map((v) => v.pointer), (await refusalState(s))?.text].filter(Boolean).join(' ¶ ');
+  const sorted = (xs) => [...xs].map((x) => JSON.stringify(x)).sort();
+  await v010('W-PRO1-Δ32: the mapping card, state 1: a fresh proposal; placement, the five answers, the items, Accept, and nothing written until the save (CV-O2, CV-O3; UAT-1)', ['full/prompt.txt', 'full/proposal-valid.txt', 'full/check-report-valid.jsonld'], async (s) => {
+    const dl = downloadLog(s);
+    await s.openSchema(F('synthetic-it-assets.json'));
+    await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('full/proposal-valid.txt'))); const st = await s.status(); const heading = (await replySections(s)).map((x) => x.heading);
+    const name0 = await s.nameValue();
+    const P = await cardPage(s);
+    const c = cardsOf(P, 'ot:Blade Server')[0]; const ti = itemsOf(P, 'ot:Blade Server')[0]; const ci = itemsOf(P, 'ct:ot:Blade Server')[0];
+    const t7 = s.thing('t7').first(); const t7n = await s.thing('t7').count();
+    const t7text = t7n ? norm(await t7.evaluate((b) => b.textContent)) : '';
+    const rt = t7n ? t7.getByRole('button', { name: 'Reject thing', exact: true }) : null;
+    const rtState = rt && (await rt.count()) ? ((await rt.first().isDisabled()) ? 'disabled' : 'enabled') : 'absent';
+    const opening = allF(eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('full/prompt.txt')), 'clipboard vs full/prompt.txt'), eq(st, VALIDATED, 'status'),
+      eq(heading, [`Reply ${H6} · batch 1/1 · round 1`], 'the reply section\'s heading'), eq(name0, '', 'Your name'));
+    const place = allF(eq(cardsOf(P, 'ot:Blade Server').length, 1, '(1) cards of ot:Blade Server'),
+      eq([c?.sec, c?.thing], [SEC6, 't7'], '(1) the card of ot:Blade Server: its section and thing block'),
+      t7n && t7text.includes('t7') && t7text.includes('cco:ont00000420 (Computer)') ? true : `(1) t7's block does not show t7 and cco:ont00000420 (Computer): ${t7text.slice(0, 200)}`,
+      eq(c?.title, 'Blade Server', '(1) card-title'), eq(c?.contained, 'Its records are listed inside Server records.', '(1) card-contained'),
+      eq(c?.thingActs, 'The acts on the thing t7 are on its block, above this card; they are not acts on this card\'s mappings.', '(1) thing-acts-note'),
+      eq(c?.kids, [['item', 'ot:Blade Server'], ['item', 'ct:ot:Blade Server']], '(1) the card\'s items and views, in order'),
+      eq(itemsOf(P, 'ct:ot:Blade Server').filter((i) => i.inRefs || i.inContained).length, 0, '(1) items ct:ot:Blade Server under References or Contained types'),
+      eq((c?.buttons || []).filter((b) => ['Merge with…', 'Split…', 'Reject thing', 'Confirm assessed'].includes(b)), [], '(1) acts on things in the card'),
+      eq(rtState, 'disabled', '(1) t7\'s Reject thing'));
+    const answers = allF(eq(c?.answers.map((a) => a.answer), ANSWERS(true), '(2) the answers, in order'),
+      ansIs(c, 'classification', { label: 'Information classification', recommended: `Recommended in Reply ${H6}: Descriptive Information Content Entity`, selected: null, nothing: NOTHING }, '(2)'),
+      ansIs(c, 'describes', { label: 'Describes', recommended: `Recommended in Reply ${H6}: Blade Server (Computer)`, selected: null, nothing: NOTHING }, '(2)'),
+      ansIs(c, 'relationship', { label: 'Relationship to Server', recommended: `Recommended in Reply ${H6}: Blade Server — continuant part of → Server`, selected: null, nothing: NOTHING }, '(2)'),
+      ansIs(c, 'decision', { label: 'Current decision', body: 'Type mapping: undecided. Containment: undecided.' }, '(2)'),
+      ansIs(c, 'outcome', { label: 'Save outcome', outcome: 'If saved now, the type mapping is listed as open. If saved now, the containment is listed as open.', note: NOTE }, '(2)'));
+    const typeItem = allF(eq(ti?.title, 'What a Blade Server record is', '(3) the type item\'s title'), headIs(ti, '(3)'),
+      eq((ti?.values?.rows || []).map((r) => r.row), ['recordClass', 'referent'], '(3) its rows'),
+      rowIs(ti, 'recordClass', 'Information classification', ['Descriptive Information Content Entity', `Reply ${H6}`], [NO_PREV, null], [NOTHING, OPEN_SRC()], '(3)'),
+      rowIs(ti, 'referent', 'Describes', ['Blade Server (Computer)', `Reply ${H6}`], [NO_PREV, null], [NOTHING, OPEN_SRC()], '(3)'),
+      eq(ti?.controls?.heading, 'Decide this type mapping only', '(3) controls-heading'),
+      eq(['Accept', 'Reject', 'Clear decision', 'Keep as carried', 'Reconsider'].map((b) => ctlIn(ti, b)), ['disabled', 'disabled', 'absent', 'absent', 'absent'], '(3) Accept, Reject, Clear decision, Keep as carried, Reconsider'),
+      eq(effectOf(ti, 'accept'), [`Selects for saving the classification and referent recommended in Reply ${H6}, as your acceptance. Nothing is written until Save SDD, which then also records the thing it describes.`], '(3) Accept\'s effect'),
+      eq(effectOf(ti, 'reject'), ['Selects nothing for this type mapping: Save SDD lists it as open. Attributes about the thing it describes must then be decided as well.'], '(3) Reject\'s effect'),
+      eq([ti?.details?.tag, ti?.details?.open, ti?.details?.summary], ['details', false, DETAILS_SUMMARY], '(3) its details: element, open, summary'),
+      ['ot:Blade Server', 'cco:ont00000853 (Descriptive Information Content Entity)', 'cco:ont00000420 (Computer)'].every((x) => (ti?.details?.text || '').includes(x)) ? true : `(3) its details do not hold the key and the two CURIEs: ${(ti?.details?.text || '').slice(0, 300)}`,
+      (ti?.details?.llm || '').includes('Witness mapping.') ? true : `(3) its details hold no region "From the LLM's reply" with the rationale: ${JSON.stringify(ti?.details?.llm)}`);
+    const ctItem = allF(eq(ci?.title, 'Relationship to Server', '(4) the containment item\'s title'), headIs(ci, '(4)'),
+      eq(ci?.rel?.text, 'Blade Server (Computer, recommended) — continuant part of (recommended, not selected) → Server (Computer, recommended)', '(4) the relation line'),
+      eq(ci?.rel?.ends, [{ key: 'ot:Server', text: `Server's class: Computer, recommended in Reply ${H6}, not selected.`, link: 'Go to ot:Server' }], '(4) the end type under it'),
+      rowIs(ci, 'relation', 'Relation', ['continuant part of', `Reply ${H6}`], [NO_PREV, null], [NOTHING, OPEN_SRC()], '(4)'),
+      eq(ci?.controls?.heading, 'Decide this containment only', '(4) controls-heading'),
+      eq(['Accept', 'Reject'].map((b) => ctlIn(ci, b)), ['disabled', 'disabled'], '(4) Accept, Reject'),
+      eq(effectOf(ci, 'accept'), [`Selects for saving the relation recommended in Reply ${H6}, continuant part of, as your acceptance. Nothing is written until Save SDD.`], '(4) Accept\'s effect'),
+      eq(effectOf(ci, 'reject'), ['Selects nothing for this containment: Save SDD lists it as open.'], '(4) Reject\'s effect'),
+      ['ct:ot:Blade Server', 'bfo:BFO_0000176 (continuant part of)', 'ot:Blade Server', 'ot:Server', 'servers.blades'].every((x) => (ci?.details?.text || '').includes(x)) ? true : `(4) its details do not hold the keys, CURIE and selector: ${(ci?.details?.text || '').slice(0, 300)}`,
+      eq(P.saveRows, [], '(4) rows of the save check on the page'));
+    // (5) Accept both
+    await s.name(BY);
+    const wT = await timed(() => s.accept('ot:Blade Server')); const wC = await timed(() => s.accept('ct:ot:Blade Server'));
+    const Q = await cardPage(s); const c5 = cardsOf(Q, 'ot:Blade Server')[0]; const t5 = itemsOf(Q, 'ot:Blade Server')[0]; const k5 = itemsOf(Q, 'ct:ot:Blade Server')[0];
+    const SEL = SEL_SRC(H6, BY);
+    const accepted = allF(eq([t5?.decision, k5?.decision], [`Accepted by ${BY}`, `Accepted by ${BY}`], '(5) decisions'),
+      ansIs(c5, 'classification', { recommended: null, selected: 'Selected: Descriptive Information Content Entity', source: SEL }, '(5)'),
+      ansIs(c5, 'relationship', { recommended: null, selected: 'Selected: Blade Server — continuant part of → Server', source: SEL }, '(5)'),
+      ansIs(c5, 'decision', { body: `Type mapping: selected in this session from Reply ${H6} by ${BY}. Containment: selected in this session from Reply ${H6} by ${BY}.` }, '(5)'),
+      ansIs(c5, 'outcome', { outcome: 'If saved now, the type mapping is recorded as you selected it. If saved now, the containment is recorded as you selected it.', note: NOTE }, '(5)'),
+      eq(k5?.rel?.text, 'Blade Server (Computer) — continuant part of → Server (Computer, recommended)', '(5) the relation line'),
+      eq(rowOf(t5, 'recordClass')?.cells.selected, ['Descriptive Information Content Entity', SEL], '(5) the type item\'s Selected for saving, Information classification'),
+      eq(rowOf(t5, 'referent')?.cells.selected, ['Blade Server (Computer)', SEL], '(5) the type item\'s Selected for saving, Describes'),
+      eq(rowOf(k5, 'relation')?.cells.selected, ['continuant part of', SEL], '(5) the containment\'s Selected for saving'),
+      eq([ctlIn(t5, 'Clear decision'), ctlIn(k5, 'Clear decision')], ['enabled', 'enabled'], '(5) Clear decision'),
+      eq(effectOf(t5, 'clear'), ['Undoes your decision in this session: the type mapping is undecided again.'], '(5) the type item\'s Clear decision effect'),
+      eq(effectOf(k5, 'clear'), ['Undoes your decision in this session: the containment is undecided again.'], '(5) the containment\'s Clear decision effect'),
+      eq(dl.length, 0, '(5) downloads until here'));
+    const saved = await s.save().catch((e) => ({ error: String(e.message || e).slice(0, 160) }));
+    const prev = JSON.parse(rd(W('full/sdd.jsonld'))); const prov = provOf('full/check-report-valid.jsonld');
+    let sv = true;
+    if (saved.error) sv = `(5) Save SDD: no download (${saved.error})`;
+    else {
+      const ms = saved.json.mappings || []; const m = (k) => ms.find((x) => x.key === k) || null;
+      const keys = await s.itemKeys();
+      sv = allF(savedName(saved), eq(ms.map((x) => x.key).sort(), ['ct:ot:Blade Server', 'ot:Blade Server'], '(5) the saved mappings'),
+        eq([m('ot:Blade Server')?.recordClass, m('ot:Blade Server')?.referentClass, m('ct:ot:Blade Server')?.relation], ['cco:ont00000853', 'cco:ont00000420', 'bfo:BFO_0000176'], '(5) the reply\'s classes and relation'),
+        eq([m('ot:Blade Server')?.provenance, m('ct:ot:Blade Server')?.provenance], [prov, prov], '(5) the provenance of Reply 6060198e\'s report'),
+        eq([m('ot:Blade Server')?.acceptance?.by, m('ct:ot:Blade Server')?.acceptance?.by], [BY, BY], '(5) acceptance.by'),
+        inWin(m('ot:Blade Server')?.acceptance?.at, wT) ? true : `(5) ot:Blade Server's acceptance.at ${m('ot:Blade Server')?.acceptance?.at} not within its click`,
+        inWin(m('ct:ot:Blade Server')?.acceptance?.at, wC) ? true : `(5) ct:ot:Blade Server's acceptance.at ${m('ct:ot:Blade Server')?.acceptance?.at} not within its click`,
+        eq([...(saved.json.open || [])].sort(), keys.filter((k) => !['ot:Blade Server', 'ct:ot:Blade Server'].includes(k)).sort(), '(5) open: every other key'),
+        eq(prev.mappings.length, keys.length, 'harness: the schema\'s items'));
+    }
+    return allF(opening, place, answers, typeItem, ctItem, accepted, sv, eq(dl.length, 1, 'downloads in all (the save\'s)'), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ33: the mapping card, state 2: a carried acceptance reconsidered and the save blocked; placement (D1), the answers, the containment item, the view and the other cards (CV-O2, CV-O3; UAT-1)', FX33, async (s) => {
+    const r = await state2(s); const P = r.P;
+    const crd = (k, sec) => cardsOf(P, k, sec)[0];
+    const cs8 = crd('ot:Server', SEC8); const bR = crd('ot:Blade Server', SEC8), bC = crd('ot:Blade Server', 'carried'), hR = crd('ot:Hard Drive', SEC8), hC = crd('ot:Hard Drive', 'carried');
+    const place = allF(eq([cs8?.thing, (cs8?.kids || []).some((k) => k[0] === 'item' && k[1] === 'ot:Server')], ['t1', true], '(1) ot:Server\'s card in t1\'s block, with its item'),
+      eq(P.contained.filter((x) => x.sec === SEC8).map((x) => [x.heading, x.cards]), [['Contained types', ['ot:Blade Server', 'ot:Hard Drive']]], '(1) Contained types in Reply 8d7ad880\'s section'),
+      eq(sorted(bR?.kids || []), sorted([['item', 'ct:ot:Blade Server'], ['mapping-view', 'ot:Blade Server']]), '(1) Reply 8d7ad880\'s card of ot:Blade Server'),
+      eq(sorted(hR?.kids || []), sorted([['item', 'ct:ot:Hard Drive'], ['mapping-view', 'ot:Hard Drive']]), '(1) Reply 8d7ad880\'s card of ot:Hard Drive'),
+      eq(sorted(bC?.kids || []), sorted([['item', 'ot:Blade Server'], ['mapping-view', 'ct:ot:Blade Server']]), '(1) the carried card of ot:Blade Server'),
+      eq(sorted(hC?.kids || []), sorted([['item', 'ot:Hard Drive'], ['mapping-view', 'ct:ot:Hard Drive']]), '(1) the carried card of ot:Hard Drive'));
+    const CAR = CARRIED_ANS(BY, AT27);
+    const five = (c, w) => allF(eq(c?.answers.map((a) => a.answer), ANSWERS(true), `${w}: the answers, in order`),
+      ansIs(c, 'classification', { label: 'Information classification', recommended: null, selected: 'Selected: Descriptive Information Content Entity', source: CAR }, w),
+      ansIs(c, 'describes', { recommended: null, selected: 'Selected: Blade Server (Computer)', source: CAR }, w),
+      ansIs(c, 'relationship', { label: 'Relationship to Server', recommended: `Recommended in Reply ${H8}: No relation`, selected: 'Selected: Blade Server — continuant part of → Server', source: CAR }, w),
+      ansIs(c, 'decision', { body: 'Type mapping: carried from the previous SDD. Containment: carried from the previous SDD, reconsidered.' }, w),
+      ansIs(c, 'outcome', { outcome: `Save blocked by this card's containment. ${CAUSE_CT('Blade Server')}`, note: NOTE }, w),
+      (c?.text || '').includes('Selected in this session') ? `${w}: a text reads "Selected in this session …"` : true);
+    const answers = allF(five(bR, '(2) Reply 8d7ad880\'s card'), five(bC, '(2) the carried card'));
+    const ci = itemsOf(P, 'ct:ot:Blade Server')[0]; const o = ci?.outcome;
+    const ctItem = allF(eq(ci?.sec, SEC8, '(3) the item\'s section'),
+      eq(ci?.rel?.text, 'Blade Server (Computer) — continuant part of → Server (process)', '(3) the relation line'),
+      eq(ci?.rel?.ends, [{ key: 'ot:Server', text: `Server's class: process, selected in this session from Reply ${H8}. The previous SDD has Computer.`, link: 'Go to ot:Server' }], '(3) the end type'),
+      rowIs(ci, 'relation', 'Relation', ['No relation', `Reply ${H8}`], ['continuant part of', PREV_SRC(BY, AT27)], ['continuant part of', CARRIED_SRC], '(3)'),
+      eq(ci?.controls?.heading, 'Decide this containment only', '(3) controls-heading'),
+      eq(['Accept', 'Reject', 'Keep as carried', 'Clear decision', 'Reconsider'].map((b) => ctlIn(ci, b)), ['enabled', 'enabled', 'enabled', 'absent', 'absent'], '(3) the controls'),
+      eq(effectOf(ci, 'accept'), [`Selects for saving the relation recommended in Reply ${H8}, No relation, as your acceptance. It takes the place of the carried value. Choose it only if no relation holds. Nothing is written until Save SDD.`], '(3) Accept\'s effect'),
+      eq(effectOf(ci, 'reject'), ['Selects nothing for this containment: Save SDD lists it as open. It does not record the carried value.'], '(3) Reject\'s effect'),
+      eq(effectOf(ci, 'keep'), ['Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD records does not change.'], '(3) Keep as carried\'s effect'),
+      o ? true : '(3) no item-outcome on ct:ot:Blade Server',
+      !o ? true : allF(eq(o.seq, ['outcome-head', 'blocked-cause', 'recovery', 'related-blocks', 'preview-note'], '(3) the outcome\'s parts, in order'),
+        eq(o.head, 'Save blocked by this containment.', '(3) outcome-head'), eqW(o.cause, CAUSE_CT('Blade Server'), '(3) blocked-cause'),
+        eq(o.recoveryHeading, 'What to review, in this order:', '(3) the recovery heading'), eqW(o.review, REVIEW_SERVER, '(3) step 1'), eq(o.reviewLink, 'Go to ot:Server', '(3) step 1\'s link'),
+        eqW(o.decide, DECIDE_CT, '(3) step 2'), eq(o.options.map((x) => x.option), ['reject', 'accept'], '(3) step 2\'s options'),
+        eqW(o.options[0]?.text, OPT_REJECT(), '(3) the Reject option'), eqW(o.options[1]?.text, OPT_NOREL(H8, 'Blade Server', 'Server'), '(3) the No relation option'),
+        eq(o.relatedHead, 'Also blocked by the same cause:', '(3) related-blocks'), eq(o.related, [{ key: 'ct:ot:Hard Drive', text: 'Hard Drive\'s relationship to Server', link: 'Go to ct:ot:Hard Drive' }], '(3) related-block'),
+        eq(o.relatedNote, 'Deciding only this containment does not unblock them.', '(3) related-note'), eq(o.note, NOTE, '(3) preview-note')),
+      eq(ci?.details?.open, false, '(3) its details closed'), saveCheckOn(ci, BLADE_ROW('ct:ot:Blade Server')) ? true : '(3) its details do not hold the row');
+    const v = viewsOf(P, 'ot:Blade Server').find((x) => x.sec === SEC8);
+    const view = allF(v ? true : '(4) no view of ot:Blade Server in Reply 8d7ad880\'s section', eq(v?.title, 'What a Blade Server record is', '(4) the view\'s title'),
+      rowIs(v, 'recordClass', 'Information classification', [NO_REPLY, null], ['Descriptive Information Content Entity', PREV_SRC(BY, AT27)], ['Descriptive Information Content Entity', CARRIED_SRC], '(4)'),
+      eq(v?.pointer, 'This type mapping\'s controls are under Carried from the previous SDD.', '(4) view-pointer'), eq(v?.go, 'Go to ot:Blade Server', '(4) go-to-controls'),
+      eq([v?.buttons, v?.decision, v?.details], [[], false, false], '(4) the view\'s buttons, decision, details'));
+    const hdI = itemsOf(P, 'ct:ot:Hard Drive')[0]; const bI = itemsOf(P, 'ot:Blade Server')[0]; const vC = viewsOf(P, 'ct:ot:Blade Server').find((x) => x.sec === 'carried');
+    const HDBLK = 'Save blocked: this card\'s containment is blocked by the same cause as ct:ot:Blade Server.';
+    const others = allF(ansIs(cs8, 'outcome', { outcome: 'Save blocked: ct:ot:Blade Server cannot be saved with this type\'s selected class, process.', link: 'Go to ct:ot:Blade Server', note: NOTE }, '(5) ot:Server\'s card'),
+      ansIs(hR, 'outcome', { outcome: HDBLK, link: 'Go to ct:ot:Blade Server' }, '(5) Reply 8d7ad880\'s card of ot:Hard Drive'),
+      ansIs(hC, 'outcome', { outcome: HDBLK, link: 'Go to ct:ot:Blade Server' }, '(5) the carried card of ot:Hard Drive'),
+      eq([hdI?.outcome?.head, hdI?.outcome?.headLink, hdI?.outcome?.note], ['Save is also blocked by this containment, by the same cause as ct:ot:Blade Server.', 'Go to ct:ot:Blade Server', NOTE], '(5) ct:ot:Hard Drive\'s outcome'),
+      eq([...(hdI?.details?.rows || []), ...(hdI?.rowsOutside || [])], [], '(5) rows on ct:ot:Hard Drive'),
+      eq([bI?.sec, bI?.decision, ctlIn(bI, 'Reconsider')], ['carried', `Accepted by ${BY}`, 'enabled'], '(5) the carried item ot:Blade Server'),
+      eq(effectOf(bI, 'reconsider'), ['Opens this type mapping for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected. The carried references and containments that connect it are reconsidered with it.'], '(5) Reconsider\'s effect'),
+      eq([vC?.pointer, vC?.go], [`This containment's controls are in Reply ${H8}.`, 'Go to ct:ot:Blade Server'], '(5) the view of ct:ot:Blade Server in the carried card'));
+    return allF(r.opening, place, answers, ctItem, view, others, eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ34 (a): the save preview is pure: no download, no act, no name or time; checked again, renamed and back, nothing changes; the save validates again (CV-O3, V-O1; UAT-1 D3)', FX33, async (s) => {
+    const dl = downloadLog(s);
+    const r = await state2(s); const n0 = dl.length;
+    const x1 = await exportedActs(s); const n1 = dl.length;
+    const pick = (P) => ({ rows: P.saveRows, cards: P.cards.map((c) => [c.key, c.sec, c.answers]) });
+    const before = pick(await cardPage(s));
+    await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status();
+    const again = pick(await cardPage(s)); const x2 = await exportedActs(s);
+    await s.page.waitForTimeout(1100); const shown0 = await cardPage(s);
+    await s.name('Erin'); await s.settle(); await s.name(BY); await s.settle(); const shown1 = await cardPage(s);
+    await s.page.waitForTimeout(1100);
+    const wR1 = await timed(() => s.reject('ct:ot:Blade Server')); const wR2 = await timed(() => s.reject('ct:ot:Hard Drive'));
+    const R = await cardPage(s);
+    await s.page.waitForTimeout(1100);
+    const saved = await s.save().catch((e) => ({ error: String(e.message || e).slice(0, 160) }));
+    const srv = saved.json?.mappings?.find((m) => m.key === 'ot:Server');
+    return allF(r.opening, eq(n0, 0, 'downloads to state 2 (the preview\'s and the refused Save SDD\'s)'), state2Acts(x1.acts, r, 'the first export'), eq(n1, 1, 'harness: the export is the only download'),
+      eq(st, VALIDATED, 'status after the same reply checked again'), eq(again, before, 'the row and every card answer after the same reply checked again'),
+      eq(x2.acts, x1.acts, 'the second export\'s acts (same names and times)'),
+      eq({ items: shown1.items, views: shown1.views, cards: shown1.cards, rows: shown1.saveRows, body: shown1.body }, { items: shown0.items, views: shown0.views, cards: shown0.cards, rows: shown0.saveRows, body: shown0.body }, 'what is shown after Your name "Erin", then "Aaron Damiano"'),
+      eq(R.saveRows, [], 'rows of the save check after the two Rejects'),
+      R.cards.length && R.cards.every((c) => (ansOf(c, 'outcome')?.outcome || '').startsWith('If saved now')) ? true : `a card's Save outcome does not begin "If saved now": ${JSON.stringify(R.cards.map((c) => [c.key, c.sec, ansOf(c, 'outcome')?.outcome]))}`,
+      saved.error ? `Save SDD: no download (${saved.error})` : sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s),
+      eq(srv?.acceptance?.by, BY, 'ot:Server\'s acceptance.by'), inWin(srv?.acceptance?.at, r.wAcc) ? true : `ot:Server's acceptance.at ${srv?.acceptance?.at} not within its Accept click`,
+      Date.parse(srv?.acceptance?.at || '') < Math.floor(wR1.t0 / 1000) * 1000 ? true : `ot:Server's acceptance.at ${srv?.acceptance?.at} is not earlier than both Rejects (${new Date(wR1.t0).toISOString()})`,
+      eq(wR2.t0 >= wR1.t1, true, 'harness: the Rejects in order'), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ35: one authoritative set of controls per mapping: one item, one view elsewhere, no controls on a view; the Go to links focus the item; no act (CV-O2; UAT-1 D1)', [...FX33, 'full/proposal-valid.txt'], async (s) => {
+    const r = await state2(s); const P = r.P;
+    const K5 = ['ot:Blade Server', 'ct:ot:Blade Server', 'ot:Hard Drive', 'ct:ot:Hard Drive', 'ot:Server'];
+    const CTL = ['Accept', 'Reject', 'Clear decision', 'Keep as carried', 'Reconsider'];
+    const one = allF(eq(K5.map((k) => itemsOf(P, k).length), [1, 1, 1, 1, 1], 'items per key'),
+      eq(K5.slice(0, 4).map((k) => viewsOf(P, k).length), [1, 1, 1, 1], 'views per key'),
+      ...K5.slice(0, 4).map((k) => { const v = viewsOf(P, k)[0], i = itemsOf(P, k)[0]; return v && i && v.sec !== i.sec && v.card ? true : `the view of ${k} is not in a card in the other section: ${JSON.stringify([v?.sec, v?.card, i?.sec])}`; }),
+      eq(P.views.flatMap((v) => v.buttons.filter((b) => CTL.includes(b)).map((b) => [v.key, b])), [], 'controls on views'));
+    const g1 = await goItem(s, `[data-testid="reply"] [data-testid="type-card"][data-key="ot:Blade Server"] [data-testid="mapping-view"][data-key="ot:Blade Server"] [data-testid="go-to-controls"]`, 'ot:Blade Server');
+    const g2 = await goItem(s, `[data-testid="carried"] [data-testid="type-card"][data-key="ot:Blade Server"] [data-testid="mapping-view"][data-key="ct:ot:Blade Server"] [data-testid="go-to-controls"]`, 'ct:ot:Blade Server');
+    const g3 = await goItem(s, `[data-testid="item"][data-key="ct:ot:Blade Server"] [data-testid="end-type"][data-key="ot:Server"] [data-testid="go-to-type"]`, 'ot:Server');
+    const x = await exportedActs(s);
+    const goes = allF(eq([g1.clicked, g1.focused, g1.inView], [true, true, true], `Go to ot:Blade Server under Contained types: clicked, focused, in view (${g1.active})`),
+      eq(itemsOf(P, 'ot:Blade Server')[0]?.sec, 'carried', 'the item ot:Blade Server is under Carried from the previous SDD'),
+      eq([g2.clicked, g2.focused, g2.inView], [true, true, true], `Go to ct:ot:Blade Server in the carried card: clicked, focused, in view (${g2.active})`),
+      eq(itemsOf(P, 'ct:ot:Blade Server')[0]?.sec, SEC8, 'the item ct:ot:Blade Server is in Reply 8d7ad880\'s section'),
+      eq([g3.clicked, g3.focused, g3.inView], [true, true, true], `Go to ot:Server in ct:ot:Blade Server: clicked, focused, in view (${g3.active})`),
+      eq([itemsOf(P, 'ot:Server')[0]?.sec, itemsOf(P, 'ot:Server')[0]?.thing], [SEC8, 't1'], 'the item ot:Server in t1\'s block of that section'),
+      state2Acts(x.acts, r, 'the export after the clicks (W-PRO1-Δ34 (a)\'s acts)'));
+    // (b) in W-PRO1-Δ32's review, no card holds a view
+    const t = await session(); let b;
+    try { await t.openSchema(F('synthetic-it-assets.json')); await t.build(); await t.copy(0); await t.paste(rd(W('full/proposal-valid.txt')));
+      const Q = await cardPage(t); b = allF(Q.cards.length ? true : '(b) no type card', eq(Q.views.map((v) => v.key), [], '(b) views in W-PRO1-Δ32\'s review'), eq(t.requests, [], '(b) request log')); }
+    finally { await t.close(); }
+    return allF(r.opening, one, goes, b, eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ36 (a): other mappings blocked by the same cause: named under Also blocked; after Reject the preview moves to ct:ot:Hard Drive, with its recovery; Save refused there, then saved (CV-O3; UAT-1 D4)', FX33, async (s) => {
+    const r = await state2(s); const o0 = itemsOf(r.P, 'ct:ot:Blade Server')[0]?.outcome;
+    await s.reject('ct:ot:Blade Server'); const P = await cardPage(s);
+    const b = itemsOf(P, 'ct:ot:Blade Server')[0]; const h = itemsOf(P, 'ct:ot:Hard Drive')[0]; const o = h?.outcome;
+    const hdRow = (t) => t.startsWith('E-ACC-RANGE · ct:ot:Hard Drive · ') && t.endsWith(` — ${BLADE_MSG}`);
+    const moved = allF(eq([o0?.relatedHead, o0?.related?.map((x) => x.text)], ['Also blocked by the same cause:', ['Hard Drive\'s relationship to Server']], 'state 2: Also blocked by the same cause'),
+      eq([b?.outcome, (b?.details?.rows || []).filter((x) => x.check)], [null, []], 'after Reject: ct:ot:Blade Server\'s outcome and save-check rows'),
+      saveCheckOn(h, hdRow) ? true : `ct:ot:Hard Drive holds no save-check row with E-ACC-RANGE and the message inside its details: ${JSON.stringify(h?.details?.rows)}`,
+      o ? true : 'ct:ot:Hard Drive has no outcome',
+      !o ? true : allF(eq(o.head, 'Save blocked by this containment.', 'ct:ot:Hard Drive\'s outcome-head'), eqW(o.cause, CAUSE_CT('Hard Drive'), 'its blocked-cause'),
+        eq(o.recoveryHeading, 'What to review, in this order:', 'its recovery heading'), eqW(o.review, REVIEW_SERVER, 'its step 1'), eqW(o.decide, DECIDE_CT, 'its step 2'),
+        eq(o.options.map((x) => x.option), ['reject', 'accept'], 'its options'), eqW(o.options[1]?.text, OPT_NOREL(H8, 'Hard Drive', 'Server'), 'its No relation option'), eq(o.relatedHead, null, 'its Also blocked by the same cause:')),
+      ...cardsOf(P, 'ot:Blade Server').map((c) => ansIs(c, 'outcome', { outcome: 'Save is blocked elsewhere; nothing is saved until that is decided.', link: 'Go to ct:ot:Hard Drive' }, `ot:Blade Server's card (${c.sec})`)),
+      eq(cardsOf(P, 'ot:Blade Server').length, 2, 'cards of ot:Blade Server'));
+    const none = await s.saveNone(); const notice = await refusalState(s);
+    await s.reject('ct:ot:Hard Drive'); const P2 = await cardPage(s);
+    const saved = await s.save().catch((e) => ({ error: String(e.message || e).slice(0, 160) }));
+    return allF(r.opening, moved, none === null ? true : 'a download at the refused save',
+      eq([notice?.text, notice?.link], [`Nothing was saved. ct:ot:Hard Drive: ${BLADE_MSG} (E-ACC-RANGE; its row is on the item.)`, 'Go to ct:ot:Hard Drive'], 'the notice'),
+      eq(P2.saveRows, [], 'rows of the save check after Reject on ct:ot:Hard Drive'),
+      saved.error ? `Save SDD: no download (${saved.error})` : sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ36 (b): Accept Reply 8d7ad880\'s No relation on ct:ot:Blade Server: the preview moves to ct:ot:Hard Drive and Save is refused there; Accept it too, and the save records No relation (CV-O3; UAT-1 D4)', FX33, async (s) => {
+    const r = await state2(s);
+    const w1 = await timed(() => s.accept('ct:ot:Blade Server')); const P = await cardPage(s);
+    const none = await s.saveNone(); const notice = await refusalState(s);
+    const w2 = await timed(() => s.accept('ct:ot:Hard Drive')); const P2 = await cardPage(s);
+    const saved = await s.save().catch((e) => ({ error: String(e.message || e).slice(0, 160) }));
+    const m = (k) => saved.json?.mappings?.find((x) => x.key === k); const prov = provOf('full/check-report-server-ct.jsonld');
+    return allF(r.opening, eq(P.saveRows.map((x) => [x.item, x.inDetails, x.text.startsWith('E-ACC-RANGE · ct:ot:Hard Drive · ')]), [['ct:ot:Hard Drive', true, true]], 'after Accept on ct:ot:Blade Server: the rows of the save check'),
+      none === null ? true : 'a download at the refused save', (notice?.text || '').startsWith('Nothing was saved. ct:ot:Hard Drive: ') ? true : `the notice does not name ct:ot:Hard Drive: ${JSON.stringify(notice?.text)}`,
+      eq(P2.saveRows, [], 'rows of the save check after Accept on ct:ot:Hard Drive'),
+      saved.error ? `Save SDD: no download (${saved.error})` : allF(savedName(saved),
+        eq(['ct:ot:Blade Server', 'ct:ot:Hard Drive'].map((k) => [m(k)?.relation, m(k)?.provenance, m(k)?.acceptance?.by]), [['sdd:NoRelation', prov, BY], ['sdd:NoRelation', prov, BY]], 'the two containments: relation, provenance, acceptance.by'),
+        inWin(m('ct:ot:Blade Server')?.acceptance?.at, w1) && inWin(m('ct:ot:Hard Drive')?.acceptance?.at, w2) ? true : 'a containment\'s acceptance.at not within its Accept click',
+        eq(m('ot:Server')?.referentClass, 'bfo:BFO_0000015', 'ot:Server\'s referentClass')), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ37 (a): recovery preserves meaning, the type first: step 1 before step 2, Reject before No relation, nothing says an option passes; Clear decision on ot:Server recovers and saves the previous SDD\'s mappings (CV-O3; UAT-1 clarification 4)', FX33, async (s) => {
+    const r = await state2(s); const o = itemsOf(r.P, 'ct:ot:Blade Server')[0]?.outcome; const ot = sq(o?.text || ''); const opt = await optionTexts(s, r.P);
+    const i1 = ot.indexOf(sq('1. First, review Server\'s classification')), i2 = ot.indexOf(sq('2. If Server\'s class stays process'));
+    const j1 = ot.indexOf(sq('Reject it: ')), j2 = ot.indexOf(sq(`Or Accept Reply ${H8}'s No relation, `));
+    const order = allF(o ? true : 'no outcome on ct:ot:Blade Server', i1 >= 0 && i2 > i1 ? true : `step 1 does not precede step 2 (${i1}, ${i2})`, j1 >= 0 && j2 > j1 && j1 > i2 ? true : `in step 2, Reject it does not precede Or Accept (${j1}, ${j2})`,
+      PASSES.test(opt) ? `a text says an option passes the check or lets the save through: …${(() => { const i = opt.search(PASSES); return opt.slice(Math.max(0, i - 160), i + 80); })()}…` : opt ? true : 'no card, outcome or effect text to judge');
+    const g = await goItem(s, `[data-testid="item"][data-key="ct:ot:Blade Server"] [data-testid="item-outcome"] [data-testid="recovery-link"]`, 'ot:Server');
+    await s.clear('ot:Server'); const P = await cardPage(s);
+    const saved = await s.save().catch((e) => ({ error: String(e.message || e).slice(0, 160) }));
+    const prev = JSON.parse(rd(W('full/sdd.jsonld')));
+    const same = (k) => eq(JSON.stringify(saved.json?.mappings?.find((m) => m.key === k)), JSON.stringify(prev.mappings.find((m) => m.key === k)), `the saved ${k} vs full/sdd.jsonld's`);
+    return allF(r.opening, order, eq([g.clicked, g.focused], [true, true], `Go to ot:Server in step 1: clicked, focused (${g.active})`),
+      eq(itemsOf(P, 'ot:Server')[0]?.decision, CARRIED(BY), 'ot:Server after Clear decision'), eq(P.saveRows, [], 'rows of the save check'),
+      eq(itemsOf(P, 'ct:ot:Blade Server')[0]?.rel?.text, 'Blade Server (Computer) — continuant part of → Server (Computer)', 'ct:ot:Blade Server\'s relation line'),
+      eq(cardsOf(P, 'ot:Blade Server').length, 2, 'cards of ot:Blade Server'),
+      ...cardsOf(P, 'ot:Blade Server').map((c) => ansIs(c, 'outcome', { outcome: 'If saved now, the type mapping is recorded as carried from the previous SDD. If saved now, the containment is recorded as carried from the previous SDD.', note: NOTE }, `ot:Blade Server's card (${c.sec})`)),
+      saved.error ? `Save SDD: no download (${saved.error})` : allF(same('ot:Server'), same('ct:ot:Blade Server'), same('ct:ot:Hard Drive')), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ37 (b): a reference with a carried type: the recovery names Person\'s classification first and offers only Reject; ot:Person\'s card says why; after the Accept of ot:Person no row and W-PRO1-Δ14\'s save (CV-O3; UAT-1 clarification 4)', PERSON_FX, async (s) => {
+    const MGR = PERSON.manager;
+    const r = await personSession(s, { pasteBBeforeManager: false,
+      afterManager: async () => ({ rows: await itemRows(s, MGR), P: await cardPage(s) }),
+      afterPerson: async () => ({ P: await cardPage(s) }) });
+    const P = r.hooks.manager.P; const i = itemsOf(P, MGR)[0]; const o = i?.outcome;
+    const mgr = allF(rowInDetails(r.hooks.manager.rows, (t) => t.startsWith(`E-ACC-RANGE · ${MGR} · `), 'after Dana\'s Accept: E-ACC-RANGE on at:Person/Manager'),
+      eq(i?.title, 'Manager, a reference to Person', 'the item\'s title'), o ? true : 'no outcome on at:Person/Manager',
+      !o ? true : allF(eq(o.head, 'Save blocked by this reference.', 'outcome-head'),
+        eqW(o.cause, '"precedes" relates occurrent to occurrent. Person\'s selected class, Person, is not occurrent, so "Person — precedes → Person" cannot be saved.', 'blocked-cause'),
+        eq(o.recoveryHeading, 'What to review, in this order:', 'the recovery heading'),
+        eqW(o.review, '1. First, review Person\'s classification: it is Person, carried from the previous SDD. If Person is not what you meant, decide Person\'s type mapping again.', 'step 1'), eq(o.reviewLink, 'Go to ot:Person', 'step 1\'s link'),
+        eqW(o.decide, '2. If Person\'s class stays Person, this reference must be decided again, because "precedes" cannot hold:', 'step 2'),
+        eq(o.options.map((x) => x.option), ['reject'], 'step 2\'s options (no Or Accept, no Reconsider line)'), eqW(o.options[0]?.text, OPT_REJECT(), 'the Reject option'),
+        eq(o.relatedHead, null, 'Also blocked by the same cause:'), eq(o.note, NOTE, 'preview-note'),
+        /Or Accept/.test(o.text) ? 'the outcome has an "Or Accept …" line' : true),
+      cardsOf(P, PERSON.type).length ? true : 'no card of ot:Person',
+      ...cardsOf(P, PERSON.type).map((c) => ansIs(c, 'outcome', { outcome: 'Save blocked: at:Person/Manager cannot be saved with this type\'s selected class, Person.' }, `ot:Person's card (${c.sec})`)));
+    const want = JSON.parse(rd(W('full/sdd-person-two-replies.jsonld')));
+    return allF(r.common, mgr, eq(r.hooks.person.P.saveRows, [], 'after the Accept of ot:Person: rows of the save check'),
+      eq(r.dec, { manager: 'Accepted by Dana', person: `Accepted by ${BY}` }, 'decision texts after the two Accepts'), sddEquals(r.saved, W('full/sdd-person-two-replies.jsonld'), s),
+      eq(want.mappings.find((m) => m.key === MGR).provenance, r.provA, 'harness: the witness records Manager with reply a\'s provenance'),
+      personSaved(r, { manager: { by: 'Dana', reply: r.a, prov: r.provA }, person: { by: BY, reply: r.b, prov: r.provB } }), eq(s.requests, [], 'request log'));
   });
   await scene('Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)', async (s) => {
     await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
