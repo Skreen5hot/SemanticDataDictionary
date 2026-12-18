@@ -904,8 +904,9 @@ Aaron Damiano, registrar and product owner.*
   project not live.
 - An item outcome for a refusal other than E-ACC-RANGE on a reference or containment shows its head and the refusal's
   own message, quoted (UAT1-Q4 A). E-ACC-ABOUT adds the hint.
-- A refusal with no place (for example W-PRO7-Δ2 (b)'s E-ACC-MISMATCH) shows its row in the outcome area, with the
-  preview note.
+- A refusal with no place of its own showed its row in the outcome area, with the preview note. Superseded by
+  `d707024` (below). *Corrected 2026-12-18:* W-PRO7-Δ2 (b)'s E-ACC-MISMATCH is not such a refusal. It is the binding's,
+  and its row is beside the previous-SDD line.
 
 **Tests.**
 - New: site 6 (purity; preview equals save along the U3 path and its ways out, and a save after an act judges anew; D4;
@@ -964,3 +965,43 @@ Reject `ct:ot:Blade Server`, Clear decision. In state 2:
 - D4 and the recovery are judged only for E-ACC-RANGE on references and containments (UAT1-Q4 A).
 - The spec restates W-PRO1-Δ13, Δ16 and Δ31 but not the merge-note scenes above, W-PRO7-Δ2 (b) or the UI-CONTRACT
   carried order. Their texts still hold as read. The builder names them for the spec delegate.
+
+**Addendum 2026-12-18: the styling pass, and the spec delegate's answers (`d707024`).** At the orchestrator's direction.
+- *Styling* (`site/style.css` only; no text, DOM order or behaviour), to match the approved mockup:
+  - Readable names in cards, views, value tables, effect lines, outcomes and recovery are in the body font, with no
+    chip. Keys and CURIEs in the details, and RV-O4 rows, keep the code look.
+  - The three value states, in light and dark: LLM a dashed outline in its own hue; previous a grey fill with muted
+    text; selected a solid accent border with a thicker left edge, bold. A cell with no value is muted and italic.
+  - Each control is on its own row: the button at its natural width, its effect line beside it. Keep as carried and
+    Reconsider are outlined, as Reject is.
+  - The builder checked this on a headless screenshot of U3 state 2.
+- *Merge.* `prop-008` at `d707024` was merged into this branch (no rebase). The builder read the answers in
+  `m8/spec.md`, the dated CV-O2, CV-O3 and §13 preamble changes, and UI-CONTRACT's view, carried-order,
+  texts-without-the-save-check and refusal-with-no-place rows.
+  - (1) The restated tests stand as restatements; no outcome changed.
+  - (3) Views show no end-type line, as already built.
+  - (2) Preview rows before any save are intended (UAT1-Q5, for the registrar).
+- *New for (2)*, CV-O3 answer 5 (iv) as clarified:
+  - A refusal the notice gives with no link has no save-check row (the outcome-area row is dropped).
+  - Each card's answer 5 then holds `outcome-text`, then `outcome-message` (the message, quoted), and no link.
+  - `site/card.mjs` gives the message and `outsideRows`; `site/app.mjs` renders them.
+- *Tests for (2)*:
+  - *Site:* `UAT-1 CV-O3 answer 5 (iv)`. The page reaches no such refusal, so the test alters the stored paste after
+    its check, which makes C-S6 refuse with E-ACC-MISMATCH (R-S18, key null) on no act and no binding. It checks that
+    the preview equals the save, that no save-check row is placed, that every card reads blocked elsewhere with the
+    quoted message, the preview note and no link, and that no item has an outcome.
+  - *Browser:* in W-PRO7-Δ2 (b), before any Save SDD:
+    - the E-ACC-MISMATCH row is directly after the previous-SDD line, then the preview note;
+    - no notice is shown beside Save SDD;
+    - any card's Save outcome has Go to the previous SDD and no message. That contract's review shows no type card, so
+      this part is vacuous there.
+
+| Suite | After the addendum |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 130/130 |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 117/117, 117/117, 117/117 |
+
+Page: `dist/index.html` 2,556,296 bytes, sha256 `3b94568e8470420245fbebc2141d2964841e8a33f88b3f70ad3d7d8ace3bad74`.

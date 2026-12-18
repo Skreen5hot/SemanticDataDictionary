@@ -2996,6 +2996,34 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect(!JSON.stringify([...cm.items.values()].filter((it) => [BSK, CBS].includes(it.key)).map((it) => it.rows.map((r) => tx(r.selected.source)))).includes('Selected in this session'), 'a carried value reads as selected in this session'));
   });
 
+  test('UAT-1 CV-O3 answer 5 (iv), clarified 2026-12-18 (UI-CONTRACT *A refusal with no place*): a refusal the notice gives with no link has no row of the save check; each card\'s Save outcome reads blocked elsewhere, then its message, quoted, and no link; no item has an outcome', () => {
+    const e = ensure(); if (e !== true) return e;
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    s.checkPaste(text(W('full/proposal-valid.txt')));
+    s.setName(NAME);
+    s.decide(BSK, 'accept', T18(1));
+    // No step of the page reaches a refusal with no place (each C-S6 refusal with no key that the page can reach is the
+    // binding's, or an act's on a merge or split). The test makes one: the stored paste is altered after its check, so
+    // C-S6 refuses with E-ACC-MISMATCH (R-S18, key null: the paste is not the reply its report checked) on no act and
+    // no binding.
+    const pi = s.state.reports[0].pasteIdx;
+    s.state.pastes[pi] = new TextEncoder().encode(new TextDecoder().decode(s.state.pastes[pi]) + ' ');
+    const saved = s.buildSdd();
+    const p = s.preview();
+    const cm = C.cardModel(s, { save: SAVE });
+    const outs = [...cm.cards.values()].map((c) => c.answers.find((a) => a.answer === 'outcome'));
+    const msg = saved.rows && saved.rows[0].message;
+    return all(
+      expect(saved.rows && saved.rows[0].code === 'E-ACC-MISMATCH' && saved.rows[0].key === null && saved.place && saved.place.kind === null, JSON.stringify([saved.rows, saved.place])),
+      expect(eq(previewOutcome(p), ['E-ACC-MISMATCH', null, msg]) && cm.noticeLink === null && cm.outsideRows.length === 0 && cm.placement.itemRows.size === 0, JSON.stringify([p && p.code, cm.noticeLink, cm.outsideRows])),
+      expect(outs.length > 0 && outs.every((a) => tx(a.text) === 'Save is blocked elsewhere; nothing is saved until that is decided.' && a.link === null && eq(a.message, [{ q: msg }]) && tx(a.note) === NOTE),
+        JSON.stringify(outs.slice(0, 2))),
+      expect([...cm.items.values()].every((it) => it.outcome === null), 'an item has an outcome'));
+  });
+
   test('UAT-1 W-PRO1-Δ35 (D1, in the model): one item per key across the sections; each view is in a card of another section than its item, and its comparison is its item\'s', () => {
     const e = ensure(); if (e !== true) return e;
     const { s } = state2();

@@ -364,7 +364,9 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
       const k = mine.find((x) => related.has(x));
       out = { text: [`Save blocked: this card's ${kindText(k)} is blocked by the same cause as `, Q(refusal.key), '.'], link: { label: ['Go to ', Q(refusal.key)], key: refusal.key, target: { place: 'item', key: refusal.key } }, note };
     } else {
-      out = { text: BLOCKED_ELSEWHERE_TEXT, link: noticeLink, note };
+      // CV-O3 (iv), clarified 2026-12-18: a refusal the notice gives with no link has no row on the page; its message,
+      // quoted, follows the text.
+      out = { text: BLOCKED_ELSEWHERE_TEXT, link: noticeLink, message: noticeLink ? null : [Q(refusal.message ?? refusal.text ?? refusal.code ?? '—')], note };
     }
     answers.push({ answer: 'outcome', label: ANSWER_LABEL.outcome, ...out });
     cards.set(t, { key: t, containment: c, title: [Q(typeName(t))], contained: c ? ['Its records are listed inside ', Q(typeName(container)), ' records.'] : null, answers });
@@ -417,7 +419,10 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
   };
   for (const m of model.values()) m.pointer = [`This ${m.kindText}'s controls are `, whereOf(m.key), '.'];
 
-  return { items: model, cards, sections, placement: B.placement, preview: p, note, placeOf };
+  // CV-O3 (clarified 2026-12-18; UI-CONTRACT *A refusal with no place*): a refusal the notice gives with no link has no
+  // row of the save check; a row with no place of its own is shown in the outcome area only when the notice links to it.
+  const outsideRows = refusal && noticeLink ? B.placement.rows : [];
+  return { items: model, cards, sections, placement: B.placement, outsideRows, noticeLink, preview: p, note, placeOf };
 }
 
 /** CV-O2 (D1): the note on a type card inside a thing's block. */

@@ -458,7 +458,8 @@ function viewEl(cm, key) {
 function glanceEl(card) {
   return h('div', { 'data-testid': 'glance', class: 'glance' }, card.answers.map((a) => h('div', { 'data-testid': 'answer', 'data-answer': a.answer, class: 'answer' },
     h('span', { 'data-testid': 'answer-label', class: 'answer-label' }, P(a.label)), ' ',
-    a.answer === 'outcome' ? [h('span', { 'data-testid': 'outcome-text' }, P(a.text)), a.link ? [' ', goLink(a.link.label, a.link.target, 'outcome-link')] : null, previewNoteEl(a.note)]
+    a.answer === 'outcome' ? [h('span', { 'data-testid': 'outcome-text' }, P(a.text)), a.message ? [' ', h('span', { 'data-testid': 'outcome-message' }, P(a.message))] : null,
+      a.link ? [' ', goLink(a.link.label, a.link.target, 'outcome-link')] : null, previewNoteEl(a.note)]
       : a.answer === 'decision' ? h('span', {}, P(a.text))
         : [a.recommended ? h('span', { 'data-testid': 'answer-recommended', class: 'answer-recommended' }, P(a.recommended)) : null,
           a.selected ? [a.recommended ? ' ' : null, h('span', { 'data-testid': 'answer-selected', class: 'answer-selected' }, P(a.selected)), ' ',
@@ -673,10 +674,11 @@ function makeView(o) {
   const pl = session.previewPlacement(p);
   const base = o || { status: null, rows: [], itemRows: new Map(), thingRows: new Map(), mergeRows: new Map(), previousRows: [], report: null };
   const merged = { ...base, itemRows: joinRows(base.itemRows, pl.itemRows), thingRows: joinRows(base.thingRows, pl.thingRows), mergeRows: joinRows(base.mergeRows, pl.mergeRows),
-    previousRows: [...(base.previousRows || []), ...saveCheckRows(pl.previousRows)], saveRows: saveCheckRows(pl.rows) };
+    previousRows: [...(base.previousRows || []), ...saveCheckRows(pl.previousRows)] };
   const rv = session.review(merged);
   const basis = session.cardBasis(rv, p);
   const cm = cardModel(session, { save: project.mode === 'project' ? 'Save SDD to project' : 'Save SDD', basis });
+  merged.saveRows = saveCheckRows(cm.outsideRows);
   return { o: merged, rv, cm, byKey: basis.items };
 }
 

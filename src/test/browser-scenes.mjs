@@ -851,6 +851,18 @@ try {
     const KEY = 'att:#/Maintainer';
     await acceptIn(KEY);
     await reopenPrevious('nsc/sdd-jira-users.jsonld');
+    // 2026-12-18 (UAT-1; CV-O3 *Where the outcome is shown*, clarified 2026-12-18; W-PRO7-Δ2's dated note): before any
+    // Save SDD the preview refuses with E-ACC-MISMATCH; its row is beside the previous-SDD line, followed by the preview
+    // note; the notice beside Save SDD is not shown; each card's Save outcome links to the previous SDD.
+    const pre = await ev(`${HELPERS} const prev = document.querySelector('[data-testid="previous"]'); const rows = $$('[data-save-check]');
+      const after = prev ? [prev.nextElementSibling, prev.nextElementSibling && prev.nextElementSibling.nextElementSibling] : [];
+      return { rows: rows.map(txt), next: after.map((x) => x ? (x.hasAttribute('data-save-check') ? 'row' : x.dataset.testid) : null),
+        notice: Boolean(document.querySelector('[data-testid="save-refusal"]')),
+        outs: $$('[data-testid="answer"][data-answer="outcome"]').map((a) => [txt(a.querySelector('[data-testid="outcome-text"]')), txt(a.querySelector('[data-testid="outcome-link"]')), Boolean(a.querySelector('[data-testid="outcome-message"]'))]) };`);
+    check('W-PRO7-Δ2 (b) (CV-O3, clarified 2026-12-18) before any Save SDD: the preview\'s E-ACC-MISMATCH row directly after the previous-SDD line, then the preview note; no notice beside Save SDD; any card\'s Save outcome reads blocked elsewhere with Go to the previous SDD and no message (this contract\'s review shows no type card)',
+      pre.rows.length === 1 && pre.rows[0].startsWith('E-ACC-MISMATCH · — · — · ') && JSON.stringify(pre.next) === JSON.stringify(['row', 'preview-note']) && !pre.notice &&
+      pre.outs.every(([t, l, m]) => t === 'Save is blocked elsewhere; nothing is saved until that is decided.' && l === 'Go to the previous SDD' && !m),
+      JSON.stringify(pre));
     const held = await ev(`${HELPERS} return txt(item(${JSON.stringify(KEY)}).querySelector('[data-testid="decision"]'));`);
     await ev(`${HELPERS} click('Build prompt');`);
     // Restated 2026-12-18 (UAT-1; CV-O3 *The save preview*): the page also shows the save preview's row (marked
