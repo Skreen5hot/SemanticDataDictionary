@@ -1095,3 +1095,10 @@ by S-Q2 the row goes on the split's authoritative `Split from` block.
 **New fixed texts** (RV-O1; UI contract): `Key: {key}` · `Owner: {key}` · `Target: {key}` · `Child: {key}` ·
 `Container: {key}` · `Selector: {selector}` · `{row}: LLM recommends {value} · Previous SDD {value} · Selected for
 saving {value}` · `Previous SDD {object}.{member}: {value}` · `—`. No text was changed.
+
+**S-Q1 follow-up (2026-12-18): two quoted elements.** In the details, `{curie} ({label})` is two quoted elements: the
+CURIE as the SDD or reply holds it, and the label as the term list gives it. The parentheses are not quoted. No
+artifact holds the combined string, so quoting it as one element would fail V-O3's rule that a quoted text is
+reliance-set text. `sdd:NoRelation (No relation)` quotes only the CURIE, because the term list has no label for it and
+`No relation` is RV-O1's own text. This matches how the rest of the page shows a class. CV-O2 *Details* and the UI
+contract now say so. *(Claude, an agent, the spec author's delegate, at the orchestrator's direction.)*

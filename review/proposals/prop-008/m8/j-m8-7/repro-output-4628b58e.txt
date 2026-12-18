@@ -1,15 +1,55 @@
-== ot:Organization
-  Key ot:Organization · type
-  Information classification: LLM recommends — · Previous SDD cco:ont00000853 (Descriptive Information Content Entity) · Selected for saving cco:ont00000853 (Descriptive Information Content Entity)
-  Describes: LLM recommends — · Previous SDD cco:ont00001180 (Organization) · Selected for saving cco:ont00001180 (Organization)
-  Previous SDD: the acceptance by Aaron Damiano at 2026-10-27T18:00:00Z, check report 8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e
-  The Assets object is a descriptive record about an organization.
-== at:Organization/Name
-  Key at:Organization/Name · attribute
-  Information classification: LLM recommends — · Previous SDD cco:ont00001014 (Proper Name) · Selected for saving cco:ont00001014 (Proper Name)
-  About: LLM recommends — · Previous SDD ot:Organization · Selected for saving ot:Organization
-  Role: LLM recommends — · Previous SDD designates · Selected for saving designates
-  Previous SDD: the acceptance by Aaron Damiano at 2026-10-27T18:00:00Z, check report 8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e
-  The label is the organization's proper name.
-VERDICT previous-SDD line omits provenance members (round, batch, promptSha256, proposalSha256) or acceptance.decision: true
-VERDICT a value shown as the unquoted word null: false
+== ot:Organization (carried type)
+  shown:
+    (not a detail-line) Key ⟨ot:Organization⟩ · ⟨type⟩
+    (not a detail-line) Information classification: LLM recommends — · Previous SDD ⟨cco:ont00000853⟩ (⟨Descriptive Information Content Entity⟩) · Selected for saving ⟨cco:ont00000853⟩ (⟨Descriptive Information Content Entity⟩)
+    (not a detail-line) Describes: LLM recommends — · Previous SDD ⟨cco:ont00001180⟩ (⟨Organization⟩) · Selected for saving ⟨cco:ont00001180⟩ (⟨Organization⟩)
+    (not a detail-line) Previous SDD: the acceptance by ⟨Aaron Damiano⟩ at ⟨2026-10-27T18:00:00Z⟩, check report ⟨8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e⟩
+    (not a detail-line) The Assets object is a descriptive record about an organization.
+  the text requires:
+    Key: ⟨ot:Organization⟩
+    Information classification: LLM recommends — · Previous SDD ⟨cco:ont00000853 (Descriptive Information Content Entity)⟩ · Selected for saving ⟨cco:ont00000853 (Descriptive Information Content Entity)⟩
+    Describes: LLM recommends — · Previous SDD ⟨cco:ont00001180 (Organization)⟩ · Selected for saving ⟨cco:ont00001180 (Organization)⟩
+    Previous SDD provenance.round: ⟨1⟩
+    Previous SDD provenance.batch: ⟨1/1⟩
+    Previous SDD provenance.promptSha256: ⟨e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6⟩
+    Previous SDD provenance.proposalSha256: ⟨0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f⟩
+    Previous SDD provenance.checkReportSha256: ⟨8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e⟩
+    Previous SDD acceptance.decision: ⟨accepted⟩
+    Previous SDD acceptance.by: ⟨Aaron Damiano⟩
+    Previous SDD acceptance.at: ⟨2026-10-27T18:00:00Z⟩
+== at:Organization/Name (carried attribute; a Relation line, if any, not judged)
+  shown:
+    (not a detail-line) Key ⟨at:Organization/Name⟩ · ⟨attribute⟩
+    (not a detail-line) Information classification: LLM recommends — · Previous SDD ⟨cco:ont00001014⟩ (⟨Proper Name⟩) · Selected for saving ⟨cco:ont00001014⟩ (⟨Proper Name⟩)
+    (not a detail-line) About: LLM recommends — · Previous SDD ⟨ot:Organization⟩ · Selected for saving ⟨ot:Organization⟩
+    (not a detail-line) Role: LLM recommends — · Previous SDD ⟨designates⟩ · Selected for saving ⟨designates⟩
+    (not a detail-line) Previous SDD: the acceptance by ⟨Aaron Damiano⟩ at ⟨2026-10-27T18:00:00Z⟩, check report ⟨8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e⟩
+    (not a detail-line) The label is the organization's proper name.
+  the text requires:
+    Key: ⟨at:Organization/Name⟩
+    Information classification: LLM recommends — · Previous SDD ⟨cco:ont00001014 (Proper Name)⟩ · Selected for saving ⟨cco:ont00001014 (Proper Name)⟩
+    About: LLM recommends — · Previous SDD ⟨ot:Organization⟩ · Selected for saving ⟨ot:Organization⟩
+    Role: LLM recommends — · Previous SDD ⟨designates⟩ · Selected for saving ⟨designates⟩
+    Previous SDD provenance.round: ⟨1⟩
+    Previous SDD provenance.batch: ⟨1/1⟩
+    Previous SDD provenance.promptSha256: ⟨e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6⟩
+    Previous SDD provenance.proposalSha256: ⟨0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f⟩
+    Previous SDD provenance.checkReportSha256: ⟨8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e⟩
+    Previous SDD acceptance.decision: ⟨accepted⟩
+    Previous SDD acceptance.by: ⟨Aaron Damiano⟩
+    Previous SDD acceptance.at: ⟨2026-10-27T18:00:00Z⟩
+== at:Organization/Cost Center: its Information classification line (a null in the reply)
+  shown:
+    (not a detail-line) Information classification: LLM recommends null · Previous SDD — · Selected for saving —
+  the text requires:
+    Information classification: LLM recommends ⟨null⟩ · Previous SDD — · Selected for saving —
+== at:Organization/Cost Center: its key line, first
+  shown:
+    (not a detail-line) Key ⟨at:Organization/Cost Center⟩ · ⟨attribute⟩
+  the text requires:
+    Key: ⟨at:Organization/Cost Center⟩
+VERDICT ot:Organization (carried type): DIFFERS from the text
+VERDICT at:Organization/Name (carried attribute; a Relation line, if any, not judged): DIFFERS from the text
+VERDICT at:Organization/Cost Center: its Information classification line (a null in the reply): DIFFERS from the text
+VERDICT at:Organization/Cost Center: its key line, first: DIFFERS from the text
+VERDICT J-M8-7 present: true

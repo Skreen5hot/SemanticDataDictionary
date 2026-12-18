@@ -457,9 +457,13 @@ step is homed.
       {value} · Selected for saving {value}`, `{row}` the row's name; when a validated reply is shown with the item, its
       provenance, `Reply {h} · batch {b} · round {r}`; and when the previous SDD has a mapping for the key, one line per
       member of that mapping's `provenance` and then of its `acceptance`, in the order the SDD holds them, `Previous SDD
-      {object}.{member}: {value}` (so `Previous SDD acceptance.by: Aaron Damiano`). In these lines `{value}` is a quoted
-      element, the value as the artifact holds it: a class or a relation as `{curie} ({label})` (`sdd:NoRelation` as
-      `sdd:NoRelation (No relation)`); a thing by its id or key; any other value (a role, `record`, a number, a hash, a
+      {object}.{member}: {value}` (so `Previous SDD acceptance.by: Aaron Damiano`). In these lines `{value}` is the value as
+      the artifact holds it, each artifact value a quoted element (RV-O3): a class or a relation as `{curie} ({label})`,
+      where the CURIE and the label are two quoted elements, the CURIE as the SDD or reply holds it and the label as the
+      term list gives it, and ` (` and `)` are not quoted; `sdd:NoRelation` as `sdd:NoRelation (No relation)`, the CURIE
+      quoted and `No relation` RV-O1's text, not quoted (the term list holds no label for it) *(clarified 2026-12-18 on
+      the orchestrator's S-Q1 follow-up: never one quoted element for the pair, which no artifact holds)*; a thing by its
+      id or key, quoted; any other value (a role, `record`, a number, a hash, a
       name, a time, `null`) exactly as held, a hash in full; and `—`, not quoted, for a cell that holds no value (one
       that reads `No checked reply covers it.`, `The LLM does not recommend it: you choose it.`, `No previous SDD is
       open.`, `Not in the previous SDD.` or `Nothing selected.`). *(2026-12-18, on the judge's Task S question S-Q1, `review/proposals/prop-008/m8/spec.md`, *UAT-1: the judge's Task S questions*; by Claude, an agent, the spec author's delegate, at the orchestrator's direction for Aaron Damiano, registrar: the templates make CV-O2's list of what the details hold testable; until then the text gave only the reply's provenance line.)* Then the item's `From the LLM's reply` region, as RV-O1 and RV-O3 define

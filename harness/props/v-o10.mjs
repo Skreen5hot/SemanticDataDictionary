@@ -165,6 +165,8 @@ const RC = {
   previewEqSave: `V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state`,
   previewShown: `V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcome as answer 5`,
   oneRow: `V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's`,
+  rowThing: `V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the authoritative block of the first standing act naming the thing (merges, then splits, then confirmations), else its block in the last section; never a pointer block`,
+  thingKeyNoItem: `V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outcome; every card gives answer 5 form (iv), with Go to {key}`,
   rowPlace: `V-O1 (UAT-1; CV-O3): on a mapping item the row of the save check is inside the item's details, where a save's row would be`,
   pureNoDownload: `V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): no download is made but by a save or an export`,
   pureNoProjectFile: `V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): in a project, no file but the work file is written while no save is made`,
@@ -380,19 +382,23 @@ const UAT1_RE = (() => {
   return new RegExp(`^(?:${alt})(?: ?(?:${alt}))*$`);
 })();
 FIXED_RE.push(UAT1_RE);
-// Task S (the judge, Claude, an agent): the item details' lines that CV-O2 "Details" specifies (2026-12-18): "It holds the
-// key; each value of the comparison as `{curie} ({label})` in each column; for a reference, its owner and target; for a
-// containment, its child, container and selector; the provenance of the reply shown (`Reply {h} · batch {b} · round
-// {r}`)". The unquoted words are RV-O1's row names and column headings; every value is quoted (RV-O3), `—` where a
-// column holds none. The line for "the previous SDD's mapping (its `provenance` and `acceptance` members, as the SDD
-// holds them)" is not admitted here: see J-M8-7 (judge.md, Task S).
+// Task S, brought to S-Q1 (prop-008 546bab6; CV-O2 "Details", RV-O1, UI-CONTRACT "Details"): the item details' lines are
+// exactly RV-O1's nine templates: `Key: {key}` · `Owner: {key}` · `Target: {key}` · `Child: {key}` · `Container: {key}` ·
+// `Selector: {selector}` · `{row}: LLM recommends {value} · Previous SDD {value} · Selected for saving {value}` ·
+// `Previous SDD {object}.{member}: {value}` · `—`, with `Reply {h} · batch {b} · round {r}`. "In these lines `{value}` is a
+// quoted element, the value as the artifact holds it … and `—`, not quoted, for a cell that holds no value": so a value is
+// one quoted element ({q}) or `—`; a key or selector is a quoted element (CV-O2: "Every name, label, key, CURIE and time
+// shown is a quoted element"). `{object}` is `provenance` or `acceptance` (the members "of its `provenance` and then of its
+// `acceptance`"). Direction 5: nothing else is admitted. Until 546bab6 the judge admitted the comparison lines with a value
+// `{q} ({q})` and the owner/target lines as quoted pairs (Task S, before S-Q1), and the `Key` line was J-M8-7.
 {
-  const V = '(?:—|\\{q\\}(?: \\(\\{q\\}\\))?)';
+  const V = '(?:—|\\{q\\})';
   FIXED_RE.push(
-    // not admitted: `Key {q} · {q}`: CV-O2 says the details hold the key, with no wording for it, and `Key` is no RV-O1 template (J-M8-7)
+    /^(?:Key|Owner|Target|Child|Container|Selector): \{q\}$/,
     new RegExp(`^(?:Information classification|Describes|About|Role|Relation): LLM recommends ${V} · Previous SDD ${V} · Selected for saving ${V}$`),
-    /^Reply \{q\} · batch \{q\} · round \{q\}$/, // CV-O2's provenance template, its values quoted
-    /^\{q\} \{q\}(?: · \{q\} \{q\})*$/, // owner and target, or child, container and selector: each field name and value quoted
+    new RegExp(`^Previous SDD (?:provenance|acceptance)\\.[A-Za-z][A-Za-z0-9]*: \\{q\\}$`),
+    /^—$/,
+    /^Reply (?:\{q\}|[0-9a-f]{8}) · batch \{q\} · round \{q\}$/, // RV-O1's provenance template, its values quoted
   );
 }
 const fixedOk = (tpl, staticTexts) => FIXED.has(tpl) || staticTexts.has(tpl) || FIXED_RE.some((re) => re.test(tpl));
@@ -453,6 +459,22 @@ async function observe(page) {
       const itemCount = {}, itemSec = {}, itemValues = {};
       for (const it of itemEls) { const k = it.dataset.key; itemCount[k] = (itemCount[k] || 0) + 1; itemSec[k] = secOf(it); itemValues[k] = valuesOf(it); }
       const saveRows = [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: T(r), item: r.closest('[data-testid="item"]')?.dataset.key ?? null, inDetails: !!r.closest('[data-testid="item-details"]'),
+        /* Task S, S-Q2 and S-Q3 (546bab6; RV-O4, CV-O3, UI-CONTRACT "A row of the save check"): for a row with a thing key, every
+           block that stands for the thing (its own blocks, its split blocks, a block whose merge note names it), in page order,
+           with the acts held there (a merge note, a split block or a confirmation with its Clear decision) and whether it is a
+           pointer block (data-split-elsewhere, data-merged-into); and the item outcomes on the page */
+        thingRow: (() => { const m = /^(E-ACC-UNCONFIRMED|E-ACC-THING-ACT) · (.+?) · /.exec(T(r) || ''); if (!m || m[2] === '—') return null; const K = m[2];
+          const all = [...document.querySelectorAll('[data-testid="thing"]')]; const clear = (e) => !!e && [...e.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision');
+          const own = (b, sel) => [...b.querySelectorAll(sel)].filter((x) => x.closest('[data-testid="thing"]') === b);
+          const at = r.closest('[data-testid="thing"]');
+          /* a type's referent (SDD R-S39 keys it by the type's key): the block that holds the item K, and the split blocks
+             of that block's thing in the same section (a reply's thing ids are its own) */
+          const ref = all.filter((b) => own(b, '[data-testid="item"]').some((it) => it.dataset.key === K));
+          const refSplit = (b) => ref.some((x) => b !== x && secOf(b) === secOf(x) && x.dataset.thing != null && b.getAttribute('data-split-from') === x.dataset.thing);
+          const cand = all.filter((b) => b.dataset.thing === K || b.getAttribute('data-split-from') === K || ref.includes(b) || refSplit(b) || own(b, '[data-testid="merge-note"]').some((n) => [...n.querySelectorAll('[data-quoted]')].some((q) => norm(q.textContent) === K)));
+          return { code: m[1], key: K, onItem: !!r.closest('[data-testid="item"]'), at: at ? cand.indexOf(at) : -2, byItem: ref.length > 0 && !all.some((b) => b.dataset.thing === K), itemOutcomes: document.querySelectorAll('[data-testid="item-outcome"]').length,
+            blocks: cand.map((b) => ({ id: b.dataset.thing ?? null, sec: secOf(b), merge: own(b, '[data-testid="merge-note"]').some(clear), split: (b.getAttribute('data-split-from') === K || refSplit(b)) && !b.hasAttribute('data-split-elsewhere') && clear(b),
+              conf: (b.dataset.thing === K || ref.includes(b)) && own(b, '[data-testid="confirmation"]').some(clear), pointer: b.hasAttribute('data-split-elsewhere') || b.hasAttribute('data-merged-into') })) }; })(),
         /* Task S: its place, for the record (diagnostic only) */ place: (() => { const m = r.closest('[data-testid="merge-note"]'), b = r.closest('[data-testid="thing"]'); return `${secOf(r)}|${m ? 'merge-note|' : ''}${b ? `thing:${b.dataset.thing ?? ''}${b.hasAttribute('data-known') ? ':known' : ''}${b.hasAttribute('data-split-from') ? ':split' : ''}` : r.closest('[data-testid="item"]') ? 'item' : (r.parentElement?.dataset.testid || r.parentElement?.tagName || '')}`; })() }));
       const cards = [...document.querySelectorAll('[data-testid="type-card"]')].filter(vis).map((c) => { const a = [...c.querySelectorAll('[data-testid="answer"][data-answer="outcome"]')].find((x) => x.closest('[data-testid="type-card"]') === c);
         return { key: c.dataset.key, sec: secOf(c), outcome: a ? norm([...a.querySelectorAll('[data-testid="outcome-text"]')].map((x) => { const y = x.cloneNode(true); y.querySelectorAll('[data-testid="outcome-link"]').forEach((z) => z.remove()); return y.textContent; }).join(' ')) : null, message: a ? norm(a.querySelector('[data-testid="outcome-message"]')?.textContent) || null : null, link: a ? norm(a.querySelector('[data-testid="outcome-link"]')?.textContent) || null : null }; });
@@ -557,6 +579,17 @@ async function runSession(i, browser, opts = {}) {
     ok(P1, c1, RC.reserved, !(U.reserved || []).length, `${what}: ${JSON.stringify(U.reserved).slice(0, 300)}`);
     ok(P1, c1, RC.oneRow, U.saveRows.length <= 1, `${what}: ${U.saveRows.length} rows of the save check: ${JSON.stringify(U.saveRows).slice(0, 1500)}`);
     if (U.saveRows.length === 1) { const r0 = U.saveRows[0]; ok(P1, c1, RC.rowPlace, !r0.item || r0.inDetails, `${what}: the row of the save check on ${r0.item} is not inside its details`); }
+    // Task S, S-Q2 and S-Q3 (546bab6): judged on the one row, when it has a thing key
+    if (U.saveRows.length === 1 && U.saveRows[0].thingRow) { const x = U.saveRows[0].thingRow; const B = x.blocks;
+      const only = (f) => { const i = B.map((b, j) => (f(b) ? j : -1)).filter((j) => j >= 0); return i.length === 1 ? i[0] : i.length > 1 ? 'many' : null; };
+      let want = only((b) => b.merge); if (want === null) want = only((b) => b.split); if (want === null) want = only((b) => b.conf);
+      // a type's referent found only through its item: its blocks in later sections (which show no item) are not known to
+      // the harness, so the last-section rule is not judged for it; the act rules above are
+      if (want === null && !x.byItem) { const np = B.map((b, j) => (b.pointer ? -1 : j)).filter((j) => j >= 0); want = np.length ? np[np.length - 1] : null; }
+      if (want === 'many' || want === null) ex.rowThingUnjudged = (ex.rowThingUnjudged || 0) + 1;
+      else ok(P1, c1, RC.rowThing, x.at === want && !B[x.at]?.pointer, `${what}: ${x.code} on ${x.key}: the row is on block ${x.at} (${U.saveRows[0].place}) of ${JSON.stringify(B).slice(0, 500)}; want block ${want}`);
+      const bad = U.cards.filter((c) => c.outcome !== 'Save is blocked elsewhere; nothing is saved until that is decided.' || c.link !== `Go to ${x.key}`);
+      ok(P1, c1, RC.thingKeyNoItem, !x.onItem && !x.itemOutcomes && !bad.length, `${what}: ${x.code} on ${x.key}: on an item ${x.onItem}; item outcomes ${x.itemOutcomes}; cards not (iv) with Go to ${x.key}: ${JSON.stringify(bad.map((c) => [c.key, c.outcome, c.link])).slice(0, 400)}`); }
     // Task S: CV-O3 shows the outcome "On every type card, as answer 5", and a card holds a type mapping and its containment
     // (CV-O2, D1); a page that shows only attribute items (a known phase with only attributes reconsidered) has no card to
     // show it on. Until Task S this clause required a card whenever any item was shown (a harness defect).
@@ -751,10 +784,13 @@ async function runSession(i, browser, opts = {}) {
   // a quoted text that names R-S39 keys inside a CLI message: each th: key grounded by its evidence key
   const thingKeysIn = (q) => { const ks = q.match(/th:\S+/g); if (!ks) return false; let r = q; for (const k of ks) { const kk = k.replace(/[.,;:)]+$/, ''); if (!corpus.has(kk)) return false; r = r.split(kk).join('\u0000'); } return r.split('\u0000').every((part) => !part.trim() || corpus.has(part) || CS6_MESSAGES.some((m) => m.message.includes(part.trim()))); };
   const cs6Grounded = (q) => CS6_MESSAGES.some((m) => { const g = m.re.exec(q); return g && g.slice(1).every((x) => corpus.has(x)); });
+  // S-Q1 (546bab6, CV-O2 Details): "a class or a relation as `{curie} ({label})`" is one quoted element; grounded when the
+  // CURIE is in the reliance set and the label is the term list's label for it (`sdd:NoRelation (No relation)` as the text gives it)
+  const curieLabel = (q) => { if (q === 'sdd:NoRelation (No relation)') return true; const g = /^(\S+:\S+) \((.+)\)$/.exec(q); return !!g && corpus.has(g[1]) && termLabel(g[1]) === g[2]; };
   const v3 = (obs) => {
     if (PROJECT) return; // V-O3 is judged on the file-mode sessions; a project session's tree and status texts are not in its fixed list
     for (const t of obs.texts) {
-      if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !(t.row && (cs6Grounded(t.t) || PAGE_MESSAGES.includes(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
+      if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !curieLabel(t.t) && !(t.row && (cs6Grounded(t.t) || PAGE_MESSAGES.includes(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
       if (!fixedOk(t.t, staticTexts) && !grounded(t)) { ex.unknown[t.t.slice(0, 200)] = (ex.unknown[t.t.slice(0, 200)] || 0) + 1; ex.unknownHtml[t.t.slice(0, 200)] ||= t.html; fail(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary', t.t.slice(0, 200)); } else pass(P3, c3, 'an unquoted text is fixed UI text or RV-O1 vocabulary');
       if (FORBIDDEN.test(t.raw)) ok(P3, c3, 'PR-O4(b) words outside quoted elements only in decision texts', t.dec, t.t);
     }

@@ -12,6 +12,7 @@
    "link": null
   }
  ],
+ "itemOutcomes": [],
  "notice": null,
  "downloads": 0
 }
@@ -34,6 +35,7 @@
    "link": null
   }
  ],
+ "itemOutcomes": [],
  "notice": null,
  "downloads": 0
 }
@@ -56,9 +58,16 @@
    "link": null
   }
  ],
+ "itemOutcomes": [],
  "notice": "Nothing was saved. ot:Organization: A merge or split names ot:Organization, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again. (E-ACC-THING-ACT; its row is on the thing.) Go to ot:Organization",
  "downloads": 0
 }
 VERDICT the save was refused: true
 VERDICT the preview showed no row of the save check, though the save's notice says the row is on the thing: false
 VERDICT after the press, rows of the save check: 1
+VERDICT S-Q2: one row, E-ACC-THING-ACT on ot:Organization, on t1's block, before and after the press: true
+VERDICT S-Q3 before the press: no item outcome: true
+VERDICT S-Q3 before the press: every card's answer 5 reads "Save is blocked elsewhere; nothing is saved until that is decided." with Go to ot:Organization: false
+VERDICT S-Q3 after the press: no item outcome: true
+VERDICT S-Q3 after the press: every card's answer 5 reads "Save is blocked elsewhere; nothing is saved until that is decided." with Go to ot:Organization: false
+VERDICT J-M8-9 (short, S-Q3 part) present: true

@@ -15,13 +15,17 @@ inputs, the actions and what the page shows.
     `e855ff7`): "A second row of the save check, or a row that is not the current preview's, is a defect of the page."
   - V-O1: "At most one row of the save check is shown, the current preview's, and it is where a save's row would be."
   - UI-CONTRACT, *One row of the save check*: "at most one `problem-row` with `data-save-check` on the page".
-  - RV-O4: a C-S6 refusal about a thing "is on the block of the thing whose key it names".
+  - RV-O4: a C-S6 refusal about a thing "is on the block of the thing whose key it names". As answered in S-Q2
+    (prop-008 `546bab6`): when more than one block stands for the thing, the row is on exactly one. It is on the
+    authoritative block of the first standing act that names the thing (merges as made, then splits, then
+    confirmations); otherwise on the thing's block in the last section, in page order, that shows one; never on a
+    pointer block.
 - **Severity:** moderate. Nothing wrong is saved, since the save is refused either way. But the page shows one
   refusal as two, in two places, which the ruling forbids.
 
 ## Steps
 
-`NODE_PATH=<a folder holding playwright> node repro.mjs <dist dir>` does the following (`repro-output.txt`):
+`node repro.mjs <dist dir>`, run from a folder under one whose `node_modules` holds Playwright, does the following (`repro-output.txt`):
 
 1. **W-PRO8-Δ20 (a)'s opening.**
    - Open `minimal/sdd-thing-ice.jsonld` as the previous SDD, then `minimal-organization-v2.json`.
@@ -44,7 +48,9 @@ inputs, the actions and what the page shows.
 
 4. **Accept `ot:Organization` on B.** There are still two rows.
 
-The script ends with `VERDICT more than one row of the save check at some step …: true`.
+The script ends with `VERDICT more than one row of the save check at some step …: true`, then the S-Q2 verdicts for
+steps 3 and 4 and `VERDICT J-M8-8 present: true|false`. On `4628b58e` (`repro-output-4628b58e.txt`), the rows per
+step are still `[0,1,2,2]`, and J-M8-8 is present.
 
 The recorded V-O sessions show the same thing for E-ACC-THING-ACT (`session-271-29cc96c1.txt` and `…-failures.json`, from
 `node harness/props/v-o10.mjs --dist <dist dir> --recorded m4 --sessions 271`). In m4 session 271, the known thing
@@ -53,7 +59,9 @@ through a split, a Reject thing and the save.
 
 ## Expected
 
-One row of the save check on the page, on one block of the thing. The other block shows none.
+One row of the save check on the page. No act names `th:at:Organization/Cost Center`: no merge, split or confirmation
+was made. So by S-Q2, after steps 3 and 4 the one row is on B's known block `th:at:Organization/Cost Center`
+(section `3cc841b5`, the last in page order that shows the thing), and A's block shows none. After step 2, the one
+row is on A's block, as now.
 
-The text does not say which of the thing's blocks the row belongs on when there are two. The defect stands whichever
-the answer is. The choice is put to the spec as S-Q2 (`judge.md`, Task S).
+V-O1 checks the same rule on every recorded set (`rowThing` in `harness/props/v-o10.mjs`, after `546bab6`).
