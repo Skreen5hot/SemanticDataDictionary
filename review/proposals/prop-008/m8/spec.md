@@ -718,3 +718,186 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 
 SDD-operator's Status line and §15 carry a short note. In `spec/sdd-service.md`, only the generated citation tables
 changed.
+
+## Addendum: UAT-1, the mapping card (2026-12-18)
+
+Written by Claude, an agent, the spec author's delegate, at the direction of the orchestrator (Claude, an agent), who
+acts for Aaron Damiano, registrar and product owner. Worktree `C:/Users/aaron/sdd-wt/p8`, branch `prop-008`, from
+`ea113b6`. Not pushed or merged.
+
+**Read.**
+- `m8/registrar-direction-2026-12-18.md` (the finding), `m8/mockup-blade-server/README.md` (D1–D4, the replay table,
+  *Approved*), `m8/registrar-direction-2026-12-18b.md` (the approval and its four clarifications, binding), the
+  approved mockup `m8/mockup-blade-server/index.html`, `m8/ISSUES.md` row UAT-1 and `m8/V3-UAT.md` U3.
+- `spec/sdd-operator.md` (CV-O2, CV-O3, RV-O1, RV-O4, V-O1, §13, §15), `harness/UI-CONTRACT.md`, and R-S5, R-S8,
+  R-S35, R-S37, R-S42, W-CS4-Δ15, W-CS6-Δ17 and W-CS6-Δ18 in `spec/sdd-service.md`.
+- Values: `fixtures/witnesses/full/sdd.jsonld`, `full/proposal-valid.txt` (Reply `6060198e`),
+  `full/proposal-server-ct.txt` (Reply `8d7ad880`), `full/proposal-person-a.txt` (Reply `6e0b7016`) and
+  `ontology/term-list.json` (labels, domains and ranges).
+
+I read nothing under `src/`, `site/`, `harness/` (but `UI-CONTRACT.md`), `tools/lib/`, `tools/oracle/` or `aids/`, no
+builder record and nothing named `judge*`. I created no fixture.
+
+### What the text now says
+
+All in `spec/sdd-operator.md`, dated 2026-12-18, with the locators in `harness/UI-CONTRACT.md`, *UAT-1, the mapping
+card*.
+
+**(a) The comparison (CV-O2, *The mapping card*).** Every mapping item has a table headed `LLM recommends`, `Previous
+SDD` and `Selected for saving`:
+- the LLM column is the proposal of the reply an **Accept** on the item takes, with `Reply {h}`;
+- the previous column has the acceptance's name and `at` exactly as the SDD holds them;
+- the selected column is what a save made now records, with `Selected in this session from Reply {h} by {name}.` or
+  `The previous SDD's value, carried. This is not a new acceptance.`
+
+Rows, from the SDD fields a decision sets:
+
+| Kind | Rows |
+|---|---|
+| type | `Information classification` (recordClass), `Describes` (referent: `{label} ({class})`) |
+| attribute | `Information classification` (iceClass), `About`, `Role`, and `Relation` only while it has the chooser or a previous relation |
+| reference | `Relation` |
+| containment | `Relation` |
+
+Keys, CURIEs, provenance, `From the LLM's reply` and the save check's row are in a `<details>` element, closed at
+first, which **Go to** opens.
+
+**(b) The type card.** Five answers, then the type mapping and its containment. Inside a thing block the card stands
+where the type item stood; the block keeps **Merge with…**, **Split…**, **Reject thing** and **Confirm assessed**, and
+the card says the thing's acts are on the block.
+
+**(c) D1.**
+- A containment is always in its contained type's card.
+- A card is shown in each section that shows one of its items: in the thing block that holds the type item, or
+  under a new heading `Contained types` when the section shows only the containment.
+- References stay where they were, under a heading now reading `References`. I found no reason to move them.
+- Each key keeps exactly one item. Elsewhere a card shows a **view**: values, `This {kind}'s controls are {where}.` and
+  `Go to {key}`.
+
+**(d) Effect lines.** One fixed line beside each control, the names unchanged.
+- **Accept** "selects … as your acceptance" and ends "Nothing is written until {save}".
+- **Reconsider** says `Next: build a replacement prompt, then check the reply.`
+- No act, scope or attribution changes.
+
+**(e) D3, the preview (CV-O3).**
+- It is the save's own checks on the same inputs, worked out again after every change of the state a save reads.
+- **Pure:** no file, no autosave, no act, no session change, no name or time. The save validates again.
+- **Not stale:** the save check's rows are only the current preview's (at most one, marked `data-save-check`). The
+  refused-save notice and all its texts are kept.
+- **Testable:** V-O1 compares each preview with the save in the same state; W-PRO1-Δ34 checks that no download, no
+  project file and no act comes from a preview, that the work file is unchanged while idle, and that every saved
+  name and time is its act's.
+
+**(f) D4.** The cause type is the type that R-S35's message names. The page judges every other reference and
+containment of the SDD the preview would write, each alone, by R-S8 as R-S35 applies it and by the save's own code.
+One is listed when its check fails and its message would name the same type.
+- The oracle is C-S6 itself: with every other failing reference and containment rejected, C-S6 refuses on that key,
+  naming the cause type.
+- Nothing in SDD changes.
+
+**(g) Recovery.**
+- The cause in readable words; then `1. First, review {type}'s classification…`, with the **Clear decision** sentence
+  only when that type has a decision in this session and the previous SDD has another class for it; then `2. If
+  {type}'s class stays {class}, this {kind} must be decided again…`.
+- The options are listed by the item's controls and the reply's recommendation alone, never by whether they pass:
+  **Reject**, then the reply's relation as "a statement of meaning, not a way to pass the check", then
+  **Reconsider**.
+- This holds for any E-ACC-RANGE on a reference or containment. W-PRO1-Δ37 (b) is a reference with a carried type.
+
+**(h) Scenes.**
+- New: W-PRO1-Δ32 (state 1), Δ33 (state 2), Δ34 (purity), Δ35 (D1 links), Δ36 (D4), Δ37 (recovery order, a
+  containment and a reference).
+- Restated: W-PRO1-Δ13, Δ16, Δ31, W-PRO8-Δ7, Δ12 and Δ13 (the row is inside the details; the E-ACC-ABOUT hint is in
+  the item's outcome), and W-PRO8-Δ22 (the heading `References`).
+- PR-O5(b) is clarified: it counts the check report's rows only. RV-O1 lists every new text, and RV-O4 and V-O1 are
+  extended.
+
+**Fixed texts kept:** the `decision` texts (`Accepted by {name}`, `Rejected by {name}`, `Reconsidering. …`, `Carried.
+…`), `reconsider-next`, `The prompts no longer cover every open item. Build them again.`, the refused-save notice and
+its links, `A rejected type takes the thing it is about with it. …` (moved into the item's outcome), the control names,
+`Reply {h} · batch {b} · round {r}`, `Carried from the previous SDD`, and `No relation`.
+
+### Routine choices (mine, consistent with the approval)
+
+1. **Times:** the previous acceptance's `at` is shown verbatim (`2026-10-27T18:00:00Z`), not as "27 Oct 2026". A
+   reformatted date is not a substring of an artifact, and V-O3 requires one; verbatim is also exact for scenes.
+2. **Relations:** `{from} — {relation} → {to}` replaces the mockup's "Blade Server is continuant part of Server". A
+   fixed "is" fails for labels such as "has continuant part" or "is affiliated with". `sdd:NoRelation` reads `No
+   relation`.
+3. **Things:** `{label} ({class})`, as the mockup's thing line, rather than "Blade Server, a Computer", which needs
+   "a" or "an".
+4. **State-1 hypothetical dropped:** the mockup's "If you accept … this relation passes the save check" is left out.
+   The preview judges the state as it is, as Save does; a hypothetical is not what Save would do, and it praises an
+   option for passing, which clarification 4 warns against.
+5. **History replaced by states:** answer 4 uses fixed states instead of the mockup's history sentence ("You rejected
+   the containment, then cleared that rejection").
+6. **Smaller mockup items dropped:** the header pill and the "Jira object type" sub-line. The view does not repeat
+   "There, Reconsider opens it…", which the item's own effect line says.
+7. **No times on session selections:** `Selected in this session from Reply {h} by {name}.` carries no time. Session
+   times are in the review details and the SDD, and a time here would need masking in every scene.
+8. **Previewed rows:** rows on things, merge notes, split blocks and the previous-SDD line are previewed too, where a
+   save puts them. Otherwise a save's old row there would be stale.
+9. **Related blocks named twice:** they are named on the blocked item, and also on their own item and card ("blocked
+   by the same cause as {key}").
+10. **Answer 5 order:** this card's mapping, then the cause type, then the same cause, then elsewhere. This keeps one
+    text per card.
+11. **Attribute titles:** an attribute's `Role` is shown in R-S37's own words ("names or identifies it" and so on).
+
+### Questions for the registrar (no answer assumed beyond what the text states; I carried on with the recommendation)
+
+**UAT1-Q1. Check-report rows and the details element.** The direction says the problem row goes in details. I put
+the **save check's** row (E-ACC-\*, from a save or the preview) in details, with a readable outcome outside. A
+**check report's** rows (C-S4 warnings and errors on an item) stay visible, because PR-O4(c) promises that every
+warning "is shown in its item's row" and PR-O5 counts them.
+- A (as written): the save check's row in details, C-S4 rows visible.
+- B: C-S4 rows in details too, with a readable line outside. This changes what PR-O4(c) promises.
+- *Recommended: A.*
+
+**UAT1-Q2. W-PRO1-Δ16 (b)'s expected outcome.** The issued scene expects no problem row after the same reply is
+checked again. Under D3 the preview of that unchanged state still refuses, so the row stays (marked as the save
+check's); the notice still goes, as CV-O3 says. This changes an issued scene's outcome, so I name it.
+- A (as written): the row stays. It is current, not stale.
+- B: rows go at a checked reply and come back only at the next act. The page would then show no problem while Save
+  would refuse, which D3 was approved to prevent.
+- *Recommended: A.*
+
+**UAT1-Q3. The read-only review of a saved SDD (CV-O4).** It is left unchanged: no cards, no comparison. The README
+says the builder implements the pattern "on every mapping card", meaning the draft's review.
+- A (as written): unchanged.
+- B: show the comparison there too, with `Selected for saving` reading the SDD's own value.
+- *Recommended: A for this focused correction.*
+
+**UAT1-Q4. Scope of D4 and of the recovery.** Both cover E-ACC-RANGE on references and containments, as the task
+says. An E-ACC-RANGE on an **attribute's** relation (SDD R-S42) shows its message in the item's outcome, with no
+structured recovery, and attribute relations are not judged for related blocks. Mappings blocked by a different cause
+are not named, as D4 says "the same cause".
+- A (as written).
+- B: extend both to attribute relations: the thing's or the owning type's class first, then the relation.
+- *Recommended: A now; B if UAT shows the need.*
+
+### What a builder or judge is most likely to misread
+
+1. **`Selected for saving` is what the save records,** not the reply's proposal and not the decision text. For a
+   reconsidered carried item with no decision, it is the carried value, with the carried text, even while a reply
+   recommends something else.
+2. **The LLM column is the reply an Accept takes.** For an item accepted in this session, that is the reply it was
+   accepted on, not the latest reply.
+3. **A view is not an item.** `data-testid="item"` stays one per key; views have no buttons, no decision text and no
+   details. Two cards for one type in two sections is right (W-PRO1-Δ33).
+4. **Save-check rows now appear before any Save** (from the act that makes the preview refuse) and carry
+   `data-save-check`. Row counts in older scenes count C-S4 rows only.
+5. **The preview is pure.** It must not commit an uncommitted null-equivalents entry, start an autosave, set an
+   `acceptance.at`, or be reused by the save in place of its own check.
+6. **Recovery options come from controls and the reply alone.** The page must never test an option for passing
+   before listing it; the oracle checks that the options are exactly CV-O3's.
+7. **D4's "same cause"** is the type R-S35's message would name for that mapping, not merely a failing side.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 308 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical`. New pairs, among them W-CS6-Δ17 and W-CS6-Δ18 with W-PRO1-Δ33/Δ34/Δ36, R-S8 with CV-O2 and CV-O3, and C-S4 with PR-O5 and RV-O4 |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, every "Cited by" cell matches the rule`. The *Cited by* cells of `full/prompt.txt`, `full/proposal-valid.txt`, `full/proposal-server-ct.txt`, `full/sdd.jsonld`, `full/sdd-server-reconsidered.jsonld` and `minimal/sdd.jsonld` gained the new scenes |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
