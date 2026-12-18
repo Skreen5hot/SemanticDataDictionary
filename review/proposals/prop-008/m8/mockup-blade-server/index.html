@@ -109,7 +109,7 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 <main>
 <h1>Blade Server card: mockup for review</h1>
 <p class="lede">The values below are the real ones from the UAT project <span class="q">uat-project-2-it-assets</span> and its fixtures, with the term list's labels. The two states come from replaying the candidate's own session code in Node.</p>
-<div class="banner"><b>Mockup only.</b> Nothing here is clickable, and this is not the page. Times marked "today" are examples. Nothing in this mockup changes what a mapping means, what a decision covers, attribution, or the saved file.</div>
+<div class="banner"><b>Mockup only.</b> Nothing here is clickable, and this is not the page. Times marked "today" are examples. Nothing in this mockup changes what a mapping means, what a decision covers, attribution, or the saved file. <b>Accept</b> and <b>Reject</b> select what Save will record; only <b>Save SDD to project</b> writes. Approved 2026-12-18 (D1–D4, with the registrar's four clarifications).</div>
 
 <div class="legend" aria-label="How values are marked">
   <span><span class="v llm">dashed</span> recommended by the LLM in a reply</span>
@@ -154,8 +154,8 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
     <p class="thing-acts">The thing <b>Blade Server</b> (Computer): <a href="#">Merge with…</a> · <a href="#">Split…</a>. These are acts on the thing, not on this mapping. They are unchanged.</p>
     <div class="controls">
       <div class="for">Decide this type mapping only</div>
-      <div class="ctl"><button>Accept</button><span class="eff">Selects the recommended classification and referent and saves them, accepted by you. The thing <i>Blade Server</i> is saved with them.</span></div>
-      <div class="ctl"><button class="reject">Reject</button><span class="eff">Saves nothing for this mapping, and lists it as open. Attributes about Blade Server can then not be accepted.</span></div>
+      <div class="ctl"><button>Accept</button><span class="eff">Selects for saving the classification and referent recommended in Reply 6060198e, as your acceptance. Nothing is written until <b>Save SDD to project</b>, which also saves the thing <i>Blade Server</i>.</span></div>
+      <div class="ctl"><button class="reject">Reject</button><span class="eff">Selects nothing for this mapping: Save will list it as open. Attributes about Blade Server can then not be accepted.</span></div>
     </div>
   </div>
 
@@ -174,17 +174,18 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
         <tr><th>Relation</th><td><span class="v llm">continuant part of</span></td><td><span class="v none">no previous SDD</span></td><td><span class="v none">nothing selected</span></td></tr>
       </tbody>
     </table>
-    <p class="context">Server is classified, as recommended, as <span class="v llm">Computer</span>, which is not selected yet. <a class="go" href="#">Go to Server</a></p>
+    <p class="context">Server is classified, as recommended, as <span class="v llm">Computer</span>, which is not selected yet. <a class="go" href="#">Go to Server's type mapping</a></p>
     <div class="controls">
       <div class="for">Decide this containment only</div>
-      <div class="ctl"><button>Accept</button><span class="eff">Selects and saves "Blade Server is continuant part of Server", accepted by you.</span></div>
-      <div class="ctl"><button class="reject">Reject</button><span class="eff">Saves no relation for this containment, and lists it as open.</span></div>
+      <div class="ctl"><button>Accept</button><span class="eff">Selects for saving the relation recommended in Reply 6060198e, "Blade Server is continuant part of Server", as your acceptance. Nothing is written until Save.</span></div>
+      <div class="ctl"><button class="reject">Reject</button><span class="eff">Selects nothing for this containment: Save will list it as open.</span></div>
     </div>
   </div>
 
   <div class="outcome">
     <b class="h">Save outcome</b>
     Nothing about Blade Server would be recorded: both mappings are undecided, and would be listed as open. If you accept the containment and both types as recommended, this relation passes the save check, because a Computer is a continuant.
+    <div class="src">Preview: worked out with Save's own validation after your last decision. Nothing is written, no decision is recorded, and no name or time changes. <b>Save SDD to project</b> validates again.</div>
   </div>
 
   <details>
@@ -199,7 +200,7 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 
 <!-- ============================ STATE 2 ============================ -->
 <h2>State 2: a carried acceptance reconsidered, and the save blocked</h2>
-<p class="note">This is the UAT case. Rerun from the current SDD (27 Oct). <b>Reconsider</b> Server, which reconsiders both its containments too. Reply <span class="q">8d7ad880</span> (batch 1/1, round 1) is checked. <b>Accept</b> on Server. <b>Save</b> is refused. Then <b>Reject</b>, then <b>Clear decision</b>, on Blade Server's containment.</p>
+<p class="note">This is the UAT case. Rerun from the current SDD (27 Oct). <b>Reconsider</b> Server, which reconsiders both its containments too. Reply <span class="q">8d7ad880</span> (batch 1/1, round 1) is checked. <b>Accept</b> on Server. <b>Save</b> is refused. Then <b>Reject</b>, then <b>Clear decision</b>, on Blade Server's containment. The card is in Reply 8d7ad880's section, where the containment is decided; the type mapping is decided under <i>Carried from the previous SDD</i>, and the card links to it.</p>
 
 <section class="card" aria-label="Blade Server, state 2">
   <div class="card-head">
@@ -219,7 +220,7 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
     <span class="n">4</span><span class="k">Current decision</span>
     <span class="val">Nothing new is accepted for Blade Server. Both mappings are carried. You rejected the containment, then cleared that rejection.</span>
     <span class="n">5</span><span class="k">Save outcome</span>
-    <span class="val blocked">Save blocked: Server's selected classification, <i>process</i>, is incompatible with "continuant part of", which only relates continuants.</span>
+    <span class="val blocked">Save blocked: Server's selected classification, <i>process</i>, is incompatible with "continuant part of", which only relates continuants.<span class="src">Preview; Save validates again.</span></span>
   </div>
 
   <!-- type mapping -->
@@ -234,8 +235,8 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
     </table>
     <p class="src">Previous acceptance: Aaron Damiano, 27 Oct 2026 18:00 UTC.</p>
     <div class="controls">
-      <div class="for">Decide this type mapping only</div>
-      <div class="ctl"><button class="plain">Reconsider</button><span class="eff">Asks for a new reply on this type mapping. Until you decide, the carried mapping above is what is saved.</span></div>
+      <div class="for">This type mapping's controls</div>
+      <p class="eff">They are under <i>Carried from the previous SDD</i>: <a class="go" href="#">Go to the type mapping</a>. There, <b>Reconsider</b> opens it for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried mapping stays selected.</p>
     </div>
   </div>
 
@@ -254,25 +255,29 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
         <tr><th>Relation</th><td><span class="v llm">No relation</span><span class="src">Reply 8d7ad880</span></td><td><span class="v prev">continuant part of</span><span class="src">accepted 27 Oct 2026 by Aaron Damiano</span></td><td><span class="v sel">continuant part of</span><span class="src">= previous SDD, carried. This is not a new acceptance.</span></td></tr>
       </tbody>
     </table>
-    <p class="context">Server's selected classification is <span class="v sel">process</span>, from <b>your acceptance today, 14:02</b>, of Reply 8d7ad880. The previous SDD had <span class="v prev">Computer</span>. <a class="go" href="#">Go to Server</a></p>
+    <p class="context">Server's selected classification is <span class="v sel">process</span>, from <b>your acceptance today, 14:02</b>, of Reply 8d7ad880. The previous SDD had <span class="v prev">Computer</span>. <a class="go" href="#">Go to Server's type mapping</a></p>
 
     <div class="outcome blocked" role="status">
       <b class="h">Save blocked by this mapping</b>
       "Continuant part of" relates a continuant to a continuant. Server is now selected as a <i>process</i>, which is not a continuant, so "Blade Server is continuant part of Server" cannot be saved.
-      <div>To save, do one of these:</div>
+      <div>What to review, in this order:</div>
       <ol>
-        <li><b>Accept</b> "No relation" here and on Hard Drive's containment. Each is then a new acceptance by you.</li>
-        <li><b>Reject</b> both containments. Each is then listed as open.</li>
-        <li><b>Clear decision</b> on Server. Server keeps <i>Computer</i>, and this carried relation is valid again.</li>
+        <li><b>Server's classification first.</b> Is a Server a <i>process</i>, as the new reply says, or a <i>Computer</i>, as the previous SDD says? If <i>process</i> was not what you meant, <b>Clear decision</b> on Server's type mapping: Server stays <i>Computer</i>, and this carried relation is valid again.</li>
+        <li><b>If Server is a process,</b> this relationship must be decided again, because "continuant part of" cannot hold:
+          <ul>
+            <li><b>Reject</b> it: no relation is recorded, and Save lists it as open for a later decision.</li>
+            <li>Or <b>Accept</b> the reply's <b>No relation</b>, but only if you judge that a blade server and the server that lists it are not related at all. That is a statement of meaning, not a way to pass the check.</li>
+          </ul></li>
       </ol>
       <div class="src">Also affected: Hard Drive's containment in Server has the same conflict. If you change only this one, the save stops at Hard Drive next.</div>
+      <div class="src">Preview: worked out with Save's own validation after your last decision. Nothing is written, no decision is recorded, and no name or time changes. <b>Save SDD to project</b> validates again.</div>
     </div>
 
     <div class="controls">
       <div class="for">Decide this containment only</div>
-      <div class="ctl"><button>Accept</button><span class="eff">Selects the new recommendation, <b>No relation</b>, accepted by you now. It replaces the carried relation.</span></div>
-      <div class="ctl"><button class="reject">Reject</button><span class="eff">Saves no relation for this containment, and lists it as open. The carried relation is not saved.</span></div>
-      <div class="ctl"><button class="plain">Keep as carried</button><span class="eff">Stops reconsidering and keeps "continuant part of" from 27 Oct. The save stays blocked while Server is a process.</span></div>
+      <div class="ctl"><button>Accept</button><span class="eff">Selects for saving the relation recommended in Reply 8d7ad880, <b>No relation</b>, as your acceptance, in place of the carried one. Choose it only if no relation holds. Nothing is written until Save.</span></div>
+      <div class="ctl"><button class="reject">Reject</button><span class="eff">Selects nothing for this containment: Save will list it as open, and will not record the carried relation.</span></div>
+      <div class="ctl"><button class="plain">Keep as carried</button><span class="eff">Stops reconsidering and keeps the carried "continuant part of", with its 27 Oct attribution, selected. The save stays blocked while Server is a process.</span></div>
     </div>
   </div>
 
@@ -291,17 +296,18 @@ details th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 <section class="why">
   <h2>What each control affects</h2>
   <table>
-    <thead><tr><th>Control</th><th>Mapping it decides</th><th>What is saved</th></tr></thead>
+    <thead><tr><th>Control</th><th>Mapping it decides</th><th>What Save will record</th></tr></thead>
     <tbody>
-      <tr><td><b>Accept</b> in "What a Blade Server record is"</td><td><span class="q">ot:Blade Server</span> only</td><td>The recommended classification and referent, accepted by you now. The thing is saved with them.</td></tr>
-      <tr><td><b>Accept</b> in "Relationship to Server"</td><td><span class="q">ct:ot:Blade Server</span> only</td><td>The relation recommended in the latest reply, accepted by you now. It replaces any carried relation.</td></tr>
-      <tr><td><b>Reject</b> (either panel)</td><td>That panel's mapping only</td><td>Nothing for that mapping. It is listed as open, and a carried value is not saved.</td></tr>
-      <tr><td><b>Clear decision</b> (either panel)</td><td>That panel's mapping only</td><td>Undoes your decision in this session. A carried mapping goes back to its previous-SDD value and attribution. Otherwise the mapping is undecided again.</td></tr>
-      <tr><td><b>Keep as carried</b></td><td>That panel's mapping only</td><td>The previous SDD's value, with its original attribution. Reconsidering stops.</td></tr>
-      <tr><td><b>Reconsider</b></td><td>That panel's mapping. On a type, also the containments that connect to it, as today.</td><td>Nothing changes until you decide. The carried value is saved meanwhile.</td></tr>
+      <tr><td><b>Accept</b> in "What a Blade Server record is"</td><td><span class="q">ot:Blade Server</span> only</td><td>Selects for saving the classification and referent recommended in the reply shown on the panel, as your acceptance. Save records them, with the thing.</td></tr>
+      <tr><td><b>Accept</b> in "Relationship to Server"</td><td><span class="q">ct:ot:Blade Server</span> only</td><td>Selects for saving the relation recommended in the reply shown on the panel, as your acceptance, in place of any carried relation. Save records it.</td></tr>
+      <tr><td><b>Reject</b> (either panel)</td><td>That panel's mapping only</td><td>Selects nothing: Save lists the mapping as open and does not record a carried value.</td></tr>
+      <tr><td><b>Clear decision</b> (either panel)</td><td>That panel's mapping only</td><td>Undoes your decision in this session. A carried mapping has its previous-SDD value, with its attribution, selected again. Otherwise the mapping is undecided again.</td></tr>
+      <tr><td><b>Keep as carried</b></td><td>That panel's mapping only</td><td>Keeps the previous SDD's value, with its original attribution, selected. Reconsidering stops.</td></tr>
+      <tr><td><b>Reconsider</b></td><td>That panel's mapping. On a type, also the containments that connect to it, as today.</td><td>Opens the mapping for a new decision. Next: build a replacement prompt, then check the reply. No reply is fetched for you. Until you decide, the carried value stays selected.</td></tr>
       <tr><td><b>Merge with…</b>, <b>Split…</b></td><td>The thing Blade Server, not a mapping</td><td>Unchanged from today.</td></tr>
     </tbody>
   </table>
+  <p class="note">Each mapping has one place with its controls. Where a card shows a mapping that is decided elsewhere, it shows the values and links to that place.</p>
 </section>
 </main>
 </body>

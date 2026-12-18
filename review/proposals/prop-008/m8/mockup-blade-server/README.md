@@ -93,3 +93,22 @@ artifact format.
    - **U4:** only if the thing block's acts move.
 
 The recorded passes stand.
+
+## Approved, 2026-12-18
+
+The registrar approved D1–D4 with four clarifications (`m8/registrar-direction-2026-12-18b.md`). `index.html` now
+reflects them:
+
+1. **Accept selects; it does not save.** Accept selects the recommendation shown for that mapping, bound to the reply
+   that recommended it, as the reviewer's acceptance. Only **Save SDD to project** writes. The wording throughout
+   says so.
+2. **Reconsider names its next step:** build a replacement prompt, then check the reply. No reply is fetched for the
+   reviewer.
+3. **The save outcome is a pure preview.** It runs Save's own validation after each decision. It writes no file,
+   records no decision and changes no name or time. Save validates again.
+4. **Recovery preserves meaning.** Review Server's classification first. If Server is a process, the relationship must
+   be decided again: Reject leaves it open, and "No relation" is offered only as a deliberate statement of meaning,
+   never as a way to pass the check.
+
+**D1.** One authoritative set of controls per mapping. Where a card shows a mapping that is decided elsewhere, it
+shows the values and links to the mapping's controls.
