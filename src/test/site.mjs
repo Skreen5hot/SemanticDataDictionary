@@ -3024,6 +3024,61 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       expect([...cm.items.values()].every((it) => it.outcome === null), 'an item has an outcome'));
   });
 
+  /** Every text a card model shows: item outcomes, card answers and the preview note (CV-O3). */
+  const modelTexts = (cm) => [cm.note, ...[...cm.items.values()].flatMap((it) => (it.outcome ? [it.outcome.head, it.outcome.cause, it.outcome.message, it.outcome.note,
+    it.outcome.recovery && [it.outcome.recovery.review, it.outcome.recovery.decide, ...it.outcome.recovery.options.map((x) => x.text)],
+    it.outcome.related && [...it.outcome.related.blocks.map((b) => b.text), it.outcome.related.note]] : [])),
+  ...[...cm.cards.values()].flatMap((c) => c.answers.flatMap((a) => [a.label, a.recommended, a.selected, a.source, a.nothing, a.text, a.message, a.note]))].map((x) => tx(x)).filter(Boolean);
+
+  test('UAT-1 CV-O3, RV-O1 (ruled 2026-12-18, UAT1-Q5 option A): a preview of an act held with no name gives the preview form, on the item\'s outcome and its card\'s Save outcome; no preview text holds "Nothing was saved"; the save\'s own text is unchanged', () => {
+    const e = ensure(); if (e !== true) return e;
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    s.checkPaste(text(W('full/proposal-valid.txt')));
+    // An earlier page's Accept made with Your name empty, replayed (as W-PRJ-Δ16 makes its merge).
+    s.state.replaying = true;
+    s.decide(BSK, 'accept', T18(1));
+    s.state.replaying = false;
+    const saved = s.buildSdd();
+    const cm = C.cardModel(s, { save: SAVE });
+    const it = cm.items.get(BSK);
+    const out = cm.cards.get(BSK).answers.find((a) => a.answer === 'outcome');
+    const FORM = 'A Accept act was made with no name (ot:Blade Server), and an SDD records who made each decision. Clear it and make it again with your name.';
+    const texts = modelTexts(cm);
+    return all(
+      expect(!saved.bytes && saved.unnamed && saved.message === `Nothing was saved. ${FORM}`, JSON.stringify(saved.message)),
+      expect(it.outcome && tx(it.outcome.head) === 'Save blocked by this type mapping.' && tx(it.outcome.message) === FORM && tx(it.outcome.note) === NOTE, JSON.stringify(it.outcome && [tx(it.outcome.head), tx(it.outcome.message)])),
+      expect(tx(out.text) === `Save blocked by this card's type mapping. ${FORM}`, tx(out.text)),
+      expect(texts.length > 0 && !texts.some((t) => t.includes('Nothing was saved')), JSON.stringify(texts.filter((t) => t.includes('Nothing was saved')))));
+  });
+
+  test('UAT-1 CV-O3, RV-O1 (ruled 2026-12-18): a preview of decisions that would not be recorded as made gives `This save would not record your decisions as made, on {key}.` (on the item and its card), or with no key `… on the things.` in each card\'s Save outcome; never "Nothing was saved"', () => {
+    const e = ensure(); if (e !== true) return e;
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    s.checkPaste(text(W('full/proposal-valid.txt')));
+    // The not-recorded check guards against a page defect, so no step reaches it: the test gives the card the preview
+    // such a save would give (session.preview's shape for it), on the session's own basis.
+    const B = s.cardBasis();
+    const pv = (key) => ({ saves: false, code: null, key, message: null, row: null, rows: null, things: null, place: null, unnamed: null, unrecorded: key, notRecorded: true,
+      text: `This save would not record your decisions as made, on ${key ?? 'the things'}. Nothing was saved, and your decisions are kept.` });
+    const cm1 = C.cardModel(s, { save: SAVE, basis: { ...B, preview: pv(BSK) } });
+    const cm2 = C.cardModel(s, { save: SAVE, basis: { ...B, preview: pv(null) } });
+    const it = cm1.items.get(BSK);
+    const out1 = cm1.cards.get(BSK).answers.find((a) => a.answer === 'outcome');
+    const outs2 = [...cm2.cards.values()].map((c) => c.answers.find((a) => a.answer === 'outcome'));
+    return all(
+      expect(it.outcome && tx(it.outcome.message) === 'This save would not record your decisions as made, on ot:Blade Server.' &&
+        tx(out1.text) === "Save blocked by this card's type mapping. This save would not record your decisions as made, on ot:Blade Server.", JSON.stringify([it.outcome && tx(it.outcome.message), tx(out1.text)])),
+      expect(outs2.length > 0 && outs2.every((a) => tx(a.text) === 'Save is blocked elsewhere; nothing is saved until that is decided.' && tx(a.message) === 'This save would not record your decisions as made, on the things.' && a.link === null),
+        JSON.stringify(outs2.slice(0, 1).map((a) => [tx(a.text), tx(a.message)]))),
+      expect(![...modelTexts(cm1), ...modelTexts(cm2)].some((t) => t.includes('Nothing was saved')), 'a preview text holds Nothing was saved'));
+  });
+
   test('UAT-1 W-PRO1-Δ35 (D1, in the model): one item per key across the sections; each view is in a card of another section than its item, and its comparison is its item\'s', () => {
     const e = ensure(); if (e !== true) return e;
     const { s } = state2();

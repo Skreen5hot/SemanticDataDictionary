@@ -1040,3 +1040,53 @@ direction. No visible wording changed.
 | Browser scenes, three runs | 117/117, 117/117, 117/117 |
 
 Page: `dist/index.html` 2,556,481 bytes, sha256 `29cc96c1f14a3ef98f9abf9f11f6a3f99121c6dba7bd4159aad94a52e60af73e`.
+
+**Addendum 2026-12-18: the ruling on UAT1-Q5 (option A) and Task S (`e855ff7`).** At the orchestrator's direction.
+`e855ff7` merged (no rebase). The builder read the addendum *UAT-1, the registrar's ruling on UAT1-Q5 and Task S* in
+`m8/spec.md`, the changes to CV-O3, RV-O1 and V-O1, W-PRO1-Δ16 as restated, and the new UI-CONTRACT rows.
+- *`Nothing was saved` is reserved* (CV-O3, RV-O1; UI-CONTRACT *Reserved for a refused save*). The page's own two
+  refusals now have their preview forms (`site/card.mjs`, `unnamedPreview` and `notRecordedPreview`). An item's outcome
+  and a card's answer 5 use them where a save's text was quoted before:
+  - `A {act} act was made with no name ({target}), and an SDD records who made each decision. Clear it and make it
+    again with your name.`
+  - `This save would not record your decisions as made, on {key}.` With no key, the slot holds `the things`, as the
+    save's own text fills it (`session.mjs`, `notRecordedRefusal`).
+  - Answer 5 (iv), a refusal with no link, now gives the same message parts. Until now it quoted the save's text.
+  - A C-S6 message is quoted as SDD gives it. The last fallback is `—`, no longer `Nothing was saved.`
+  - `session.preview()` now says whether the refusal is the not-recorded one (`notRecorded`), because its key may be
+    null. The save's texts are unchanged. So is the notice beside Save SDD.
+- *W-PRO1-Δ16 restated* (browser, two scenes from W-PRO1-Δ13 to its first Save SDD):
+  - (a) The notice exactly. With the details closed, the outcome head `Save blocked by this containment.`, the cause
+    and the preview note last, outside the details. Opened, the details hold the one save-check row (E-ACC-RANGE, the
+    notice's message). W-CHK-GENERIC stays on t1, outside any details. The decisions are unchanged.
+  - (a) also checks that no `item-outcome`, `answer`, `preview-note` or `data-save-check` element holds `Nothing was
+    saved`, and that the link focuses the item with its details open. Reject then moves the one row to Hard Drive.
+  - (b1) Checking the same reply again leaves no notice. (b2) The outcome on Blade Server and its one save-check row,
+    in its details, remain, and no preview text holds the reserved words.
+- *Site tests* (two new):
+  - A replayed Accept held with no name: the item's outcome and its card's Save outcome give the preview form, and the
+    save's own text still holds `Nothing was saved`.
+  - A not-recorded refusal, with a key and with none: the preview form on the item and in every card, never the
+    reserved words.
+- *One save-check row* (CV-O3 distinction 3). No change was needed:
+  - The page draws save-check rows only from the current preview, which is built at each render and never kept.
+  - `placeRefusal` places its single row once, where a save's row would be.
+  - Rows outside an item appear only when the notice links to them.
+  - Card answers, outcomes, D4 lines and the notice are not marked `data-save-check`.
+  - W-PRO1-Δ16 (a) and (b), and the W-PRO1-Δ32 to Δ37 scenes that read save-check rows, compare them with an exact list.
+- *V-O1 distinction 4* is confirmed, with no change:
+  - Save SDD first commits a typed Null-equivalents entry through the act path (`doAct`), then calls `buildSdd`.
+  - The preview of the state after that commit is made at the next render, not reused from before.
+  - The project storage checks (CV-O4) are in `project.save` alone. The preview never reads or writes project storage
+    and never downloads.
+- *Distinction 5* (no unlisted text) touched nothing else here. The two preview forms are the only new texts.
+
+| Suite | After this addendum |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 132/132 |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 120/120, 120/120, 120/120 |
+
+Page: `dist/index.html` 2,557,081 bytes, sha256 `4628b58ee2df454d187c04cb3cef1d1dbea59b4c5a3d60846720d43345dc0cea`.

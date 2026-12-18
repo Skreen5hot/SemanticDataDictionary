@@ -2038,7 +2038,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return {
       saves: false, code: row ? row.code : null, key: row ? row.key : r.unrecorded ?? (r.unnamed && r.unnamed.place.kind === 'item' ? r.unnamed.place.key : null),
       message: row ? row.message ?? null : null, row, rows: r.rows ?? null, things: r.things ?? null, place: r.place ?? (r.unnamed ? r.unnamed.place : null),
-      unnamed: r.unnamed ?? null, unrecorded: r.unrecorded ?? null, text: r.message ?? null,
+      unnamed: r.unnamed ?? null, unrecorded: r.unrecorded ?? null, notRecorded: 'unrecorded' in r, text: r.message ?? null,
     };
   }
 

@@ -2067,6 +2067,63 @@ try {
     return { tRec, tAcc, tRej, tClr, batch, status, heading, afterAccept, saved, notice };
   }
 
+  // W-PRO1-Δ16 (restated 2026-12-18 on the registrar's direction for Task S, distinctions 1 and 2; CV-O3): W-PRO1-Δ13 to
+  // its first Save SDD. (a) The notice; with the details closed, the readable reason outside them; opened, the one row
+  // of the save check; the check report's row on t1's block, outside any details; the link. (b1) The same reply checked
+  // again clears the notice; (b2) the state is still refused, so the preview still shows the reason and the row.
+  const RECON = 'Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.';
+  async function d13ToSave() {
+    await setFile('input[aria-label="Open previous SDD"]', W('full/sdd.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await typeName(ND);
+    await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(SRV)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    await pasteText(fs.readFileSync(W('full/proposal-server-ct.txt'), 'utf8'));
+    await acceptIn(SRV);
+    return save();
+  }
+  const D16 = `const it = item(${JSON.stringify(CBS)}); const det = it.querySelector('[data-testid="item-details"]');
+    const t1 = thing('t1');
+    return { notice: txt(document.querySelector('[data-testid="save-refusal"]')), open: det ? det.hasAttribute('open') : null, outcome: outcomeOf(it),
+      saveRows: $$('[data-save-check]').map((r) => [r.closest('[data-testid="item"]')?.dataset.key ?? null, Boolean(r.closest('[data-testid="item-details"]')), txt(r)]),
+      t1rows: t1 ? $$('[data-testid="problem-row"]:not([data-save-check])', t1).map((r) => [txt(r).split(' · ')[0], Boolean(r.closest('[data-testid="item-details"]'))]) : null,
+      decisions: [${JSON.stringify([SRV, CBS, CHD])}].flat().map((k) => txt(item(k).querySelector('[data-testid="decision"]'))),
+      // CV-O3, RV-O1 (ruled 2026-12-18, UAT1-Q5 option A; UI-CONTRACT *Reserved for a refused save*).
+      reserved: $$('[data-testid="item-outcome"], [data-testid="answer"], [data-testid="preview-note"], [data-save-check]').filter((x) => txt(x).includes('Nothing was saved')).length };`;
+  await fresh('W-PRO1-Δ16');
+  try {
+    const sv = await d13ToSave();
+    const a = await cardState(D16);
+    await ev(`${HELPERS} item(${JSON.stringify(CBS)}).querySelector('[data-testid="item-details"] > summary').click();`);
+    const opened = await cardState(`const d = item(${JSON.stringify(CBS)}).querySelector('[data-testid="item-details"]'); return { open: d.hasAttribute('open'), rows: $$('[data-save-check]', d).map(txt) };`);
+    await ev(`${HELPERS} item(${JSON.stringify(CBS)}).querySelector('[data-testid="item-details"] > summary').click();`);
+    const go = await cardState(`window.scrollTo(0, 0); document.querySelector('[data-testid="save-refusal-link"]').click(); const f = document.activeElement; const r = f.getBoundingClientRect();
+      return { key: f.dataset.key || null, inView: r.bottom > 0 && r.top < innerHeight, open: Boolean(f.querySelector(':scope > [data-testid="item-details"][open]')) };`);
+    const ROW = `E-ACC-RANGE · ${CBS} · relation · bfo:BFO_0000176 · R-S35 — ${RANGE_MSG()}`;
+    check('W-PRO1-Δ16 (a) (restated 2026-12-18, Task S distinction 1) refused: the notice; details closed, the outcome outside them reads Save blocked by this containment., the cause and the preview note last; opened, they hold the one save-check row with the notice\'s message; W-CHK-GENERIC on t1, outside any details; decisions unchanged; no outcome, answer, preview note or save-check row holds Nothing was saved (UAT1-Q5 A); the link focuses the item, details open',
+      sv.refused && sv.count === 0 && a.notice === `Nothing was saved. ${CBS}: ${RANGE_MSG()} (E-ACC-RANGE; its row is on the item.) Go to ${CBS}` &&
+      a.open === false && a.outcome && a.outcome.head === 'Save blocked by this containment.' && a.outcome.cause === CAUSE('Blade Server') && a.outcome.note === PREVIEW_NOTE && a.outcome.last === 'preview-note' &&
+      JSON.stringify(a.saveRows) === JSON.stringify([[CBS, true, ROW]]) && opened.open && JSON.stringify(opened.rows) === JSON.stringify([ROW]) &&
+      a.t1rows && JSON.stringify(a.t1rows) === JSON.stringify([['W-CHK-GENERIC', false]]) &&
+      JSON.stringify(a.decisions) === JSON.stringify(['Accepted by Aaron Damiano', RECON, RECON]) && a.reserved === 0 && go.key === CBS && go.inView && go.open,
+      JSON.stringify({ sv, a, opened, go }));
+    await ev(`${HELPERS} click('Reject', item(${JSON.stringify(CBS)}));`);
+    const rj = await cardState(`return { notice: Boolean(document.querySelector('[data-testid="save-refusal"]')), rows: saveRows().map((r) => r[0]) };`);
+    check('W-PRO1-Δ16 (a) Reject ct:ot:Blade Server -> the notice is gone; the one save-check row is now on ct:ot:Hard Drive',
+      !rj.notice && JSON.stringify(rj.rows) === JSON.stringify([CHD]), JSON.stringify(rj));
+  } catch (e) { check('W-PRO1-Δ16 (a) (driver)', false, e.stack || String(e)); }
+  await fresh('W-PRO1-Δ16 (b)');
+  try {
+    const sv = await d13ToSave();
+    await pasteText(fs.readFileSync(W('full/proposal-server-ct.txt'), 'utf8'));
+    const b = await cardState(D16);
+    check('W-PRO1-Δ16 (b) (restated 2026-12-18, Task S distinction 2) the same reply checked again: (b1) the refused-save notice is gone; (b2) the state is still refused: the outcome on ct:ot:Blade Server and its one save-check row, in its details, remain',
+      sv.refused && b.notice === null && b.outcome && b.outcome.head === 'Save blocked by this containment.' && b.outcome.note === PREVIEW_NOTE &&
+      b.saveRows.length === 1 && b.saveRows[0][0] === CBS && b.saveRows[0][1] && b.reserved === 0,
+      JSON.stringify(b));
+  } catch (e) { check('W-PRO1-Δ16 (b) (driver)', false, e.stack || String(e)); }
+
   // W-PRO1-Δ32 (state 1: a fresh proposal).
   await fresh('W-PRO1-Δ32');
   try {

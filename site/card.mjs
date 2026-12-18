@@ -26,6 +26,9 @@ export const NOTHING_SELECTED_TEXT = 'Nothing selected.';
 export const CARRIED_VALUE_TEXT = "The previous SDD's value, carried. This is not a new acceptance.";
 export const RECOVERY_HEADING = 'What to review, in this order:';
 export const RELATED_HEADING = 'Also blocked by the same cause:';
+/** RV-O1 (ruled 2026-12-18): the preview forms of the page's own two refusals, without `Nothing was saved`. */
+export const unnamedPreview = (act, target) => [`A ${act} act was made with no name (`, Q(target), '), and an SDD records who made each decision. Clear it and make it again with your name.'];
+export const notRecordedPreview = (key) => ['This save would not record your decisions as made, on ', key === null || key === undefined ? 'the things' : Q(key), '.'];
 export const BLOCKED_ELSEWHERE_TEXT = 'Save is blocked elsewhere; nothing is saved until that is decided.';
 export const previewNote = (save) => `Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. ${save} validates again.`;
 const KIND = { type: 'type mapping', attribute: 'attribute mapping', reference: 'reference', containment: 'containment' };
@@ -226,12 +229,14 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     return null;
   })();
   /** The refusal's own message, quoted; for a refusal of the page with no message, its own text (a key quoted). */
+  // CV-O3, RV-O1 (ruled 2026-12-18, UAT1-Q5 option A): `Nothing was saved` is reserved for the notice after a refused
+  // press; a preview gives the page's own two refusals in their preview forms. A C-S6 message is quoted as SDD gives it.
   const messageParts = () => {
     if (refusal.message) return [Q(refusal.message)];
-    if (refusal.unnamed) { const t = refusal.text, g = refusal.unnamed.target, i = t.indexOf(g); return i < 0 ? [t] : [t.slice(0, i), Q(g), t.slice(i + g.length)]; }
-    if (refusal.unrecorded) { const t = refusal.text, g = refusal.unrecorded, i = t.indexOf(g); return i < 0 ? [t] : [t.slice(0, i), Q(g), t.slice(i + g.length)]; }
+    if (refusal.unnamed) return unnamedPreview(refusal.unnamed.act, refusal.unnamed.target);
+    if (refusal.notRecorded) return notRecordedPreview(refusal.unrecorded);
     if (refusal.code) return [refusal.code, ' ', Q(refusal.key ?? '—')];
-    return [refusal.text ?? 'Nothing was saved.'];
+    return [refusal.text ?? '—'];
   };
   const termLabels = (iris) => (iris && iris.length ? iris.map((i) => label(terms.curieOfIri(i) ?? i)) : null);
   const joined = (list) => (list ? list.flatMap((x, i) => (i ? [' and ', Q(x)] : [Q(x)])) : 'anything');
@@ -366,7 +371,7 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     } else {
       // CV-O3 (iv), clarified 2026-12-18: a refusal the notice gives with no link has no row on the page; its message,
       // quoted, follows the text.
-      out = { text: BLOCKED_ELSEWHERE_TEXT, link: noticeLink, message: noticeLink ? null : [Q(refusal.message ?? refusal.text ?? refusal.code ?? '—')], note };
+      out = { text: BLOCKED_ELSEWHERE_TEXT, link: noticeLink, message: noticeLink ? null : messageParts(), note };
     }
     answers.push({ answer: 'outcome', label: ANSWER_LABEL.outcome, ...out });
     cards.set(t, { key: t, containment: c, title: [Q(typeName(t))], contained: c ? ['Its records are listed inside ', Q(typeName(container)), ' records.'] : null, answers });
