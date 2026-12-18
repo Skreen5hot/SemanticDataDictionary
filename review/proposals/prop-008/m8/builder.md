@@ -1191,3 +1191,27 @@ read the bug reports `m8/j-m8-7/`, `m8/j-m8-8/` and `m8/j-m8-9/`, and ran their 
 | Browser scenes, three runs | 126/126, 126/126, 126/126 |
 
 Page: `dist/index.html` 2,563,515 bytes, sha256 `cb26b44a8e012692836312a2e1744ea6d93d436fae390a718ec6d11a0552a551`.
+
+**Addendum 2026-12-18: the S-Q1 follow-up (`f1168fb`), and `{object}.{member}` as template text.** At the
+orchestrator's direction.
+- `f1168fb` merged (no rebase; merge `892ce09`). Its ruling is two quoted elements for `{curie} ({label})`, with
+  `sdd:NoRelation` quoting only its CURIE. The page already did both (`heldParts`), so nothing changed for it.
+- `{object}` and `{member}` are now template text, not quoted (`site/app.mjs`, `detailsEl`). CV-O2's template
+  `Previous SDD {object}.{member}: {value}` marks only `{value}` as a quoted element. Until now the page quoted them as
+  field names. The visible text is unchanged. The J-M8-7 browser scene now checks that each member line has one quoted
+  element, its value.
+- The judge's updated `j-m8-7/repro.mjs` (`e07c93b`), on `c00482d7`:
+  - the member lines of `ot:Organization` and `at:Organization/Name` (8 each) are as the text requires;
+  - so are the null line and the key line;
+  - it still prints `J-M8-7 present: true`. The only lines that differ are the three class lines, which it expects as
+    one quoted element. Under the `f1168fb` ruling that correction is the judge's.
+- The updated `j-m8-8/repro.mjs` and `j-m8-9/repro-short.mjs`, run on `cb26b44a` before this change, print `J-M8-8
+  present: false` and `J-M8-9 (short, S-Q3 part) present: false`. All their S-Q2 and S-Q3 checks are true.
+
+| Suite | After this addendum |
+|---|---|
+| Site | 136/136 |
+| Browser scenes, three runs | 126/126, 126/126, 126/126 |
+| Witnesses, schemas, project mode | not rerun (only `detailsEl` changed): 280/280, PASS, 46/46 at `f0b30f1` |
+
+Page: `dist/index.html` 2,563,617 bytes, sha256 `c00482d71319725b62f9114be4048584f62838e87ae8ee752a607bb1e4e67b17`.

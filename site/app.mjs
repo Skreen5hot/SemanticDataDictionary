@@ -374,7 +374,9 @@ function detailsEl(op, it, m, saveRows) {
   d.ends.map(([name, v]) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, name, ': ', raw(v))),
   d.raw.map((x) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, x.name, ': LLM recommends ', raw(x.llm), ' · Previous SDD ', raw(x.previous), ' · Selected for saving ', raw(x.selected))),
   d.reply ? h('p', { class: 'detail', 'data-testid': 'detail-line' }, 'Reply ', q(d.reply.sha, 'hash'), ' · batch ', q(d.reply.batch), ' · round ', q(d.reply.round)) : null,
-  d.previous.map(([o, k, v]) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, 'Previous SDD ', q(o, 'field-name'), '.', q(k, 'field-name'), ': ', P(v))),
+  // CV-O2 Details (the orchestrator's direction, 2026-12-18): only `{value}` is a quoted element; `{object}.{member}` is
+  // template text.
+  d.previous.map(([o, k, v]) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, `Previous SDD ${o}.${k}: `, P(v))),
   replyRegionEl(op, it),
   saveRows.map(problemRow));
   return el;

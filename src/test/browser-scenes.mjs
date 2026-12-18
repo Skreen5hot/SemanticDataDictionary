@@ -2142,7 +2142,7 @@ try {
     await setFile('input[aria-label="Open schema"]', SCHEMA('minimal-organization-v2.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
     const org = await ev(`${HELPERS} ${DETAIL_LINES(ORGK)}`);
     const prev = JSON.parse(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8')).mappings.find((m) => m.key === ORGK);
-    const members = ['provenance', 'acceptance'].flatMap((o) => Object.entries(prev[o]).map(([k, v]) => [`Previous SDD ${o}.${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`, 'Previous SDD .:', [o, k, typeof v === 'string' ? v : JSON.stringify(v)]]));
+    const members = ['provenance', 'acceptance'].flatMap((o) => Object.entries(prev[o]).map(([k, v]) => [`Previous SDD ${o}.${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`, `Previous SDD ${o}.${k}:`, [typeof v === 'string' ? v : JSON.stringify(v)]]));
     // A class as `{curie} ({label})`, its CURIE and its label each a quoted element (as everywhere on the page).
     const DICE = ['cco:ont00000853', 'Descriptive Information Content Entity'], ORGC = ['cco:ont00001180', 'Organization'];
     const T2 = ([c, l]) => `${c} (${l})`;
