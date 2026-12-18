@@ -1028,3 +1028,70 @@ that matches none is a defect, not a variant to allow. The UI contract has a mat
 
 The only change in wording is the shortened preview form of the page's two refusals, which the ruling requires. No
 point here touches meaning, decision scope, attribution or format.
+
+## Addendum: UAT-1, the judge's Task S questions (2026-12-18)
+
+*Written by Claude, an agent: the SDD spec author's delegate, at the SDD orchestrator's direction for Aaron Damiano,
+registrar.* The orchestrator passed on the judge's S-Q1 to S-Q3 as routine alignment, to be decided under the
+registrar's direction ("Routine harness alignment needs no further product ruling"). I read the bug reports
+`j-m8-7`, `j-m8-8` and `j-m8-9`, not `judge.md`. None of these answers changes a save's outcome, an SDD rule, message
+or format, or attribution.
+
+**S-Q1. The details' wording: option A.** CV-O2 *Details* now gives one fixed line for each thing it lists, and RV-O1
+lists the lines.
+- `Key: {key}`.
+- For a reference, `Owner: {key}` and `Target: {key}`. For a containment, `Child: {key}`, `Container: {key}` and
+  `Selector: {selector}`. These are the mapping's `source` members.
+- One comparison line per row, in the row order:
+  `{row}: LLM recommends {value} · Previous SDD {value} · Selected for saving {value}`.
+- `Reply {h} · batch {b} · round {r}` (unchanged), when a validated reply is shown with the item.
+- The previous SDD's mapping, one line per member of its `provenance` and then of its `acceptance`, in the SDD's
+  order: `Previous SDD {object}.{member}: {value}`. For example, `Previous SDD provenance.round: 1` or
+  `Previous SDD acceptance.by: Aaron Damiano`. This shows every member "as the SDD holds them", with nothing
+  paraphrased or dropped.
+- How `{value}` reads:
+  - `{value}` is a quoted element: a class or relation as `{curie} ({label})`, with `sdd:NoRelation (No relation)`;
+    a thing by its id or key; anything else exactly as held, `null` included and hashes in full.
+  - An empty cell reads `—`, not quoted.
+  - Details are the technical view, so a null is shown as the quoted value `null`, not as the card's readable
+    words. That meets J-M8-7's expectation ("or a quoted value") and needs no mapping from fields to words.
+
+Why A: B (values alone) would leave the lines unreadable without a label, and C leaves the builder no target. The UI
+contract adds `data-testid="detail-line"` for each line.
+
+**S-Q2. Which block holds a thing's row: option C, refined.** When more than one block stands for the thing, the row
+is on exactly one.
+- If an act that names the thing stands, the row goes on that act's authoritative block. If several stand, it is the
+  first in the save's order: merges in the order made, then splits, then confirmations.
+- Otherwise, the row goes on the thing's block in the last section, in page order, that shows one.
+- A pointer block (`Split from` elsewhere, or a merge pointer) never holds it.
+
+Why this is consistent with the existing rules:
+- It matches *Where an act on a thing is made*: the authoritative block holds the act's note, its undo and any
+  confirmation, so the fix the row asks for is made there.
+- It matches the order the save already uses for a refusal with no key.
+- It matches the notice's link, which goes "to the block that holds the row". CV-O3's list of link targets now points
+  to RV-O4 for the several-blocks case.
+- In J-M8-8 no act names Cost Center, so after reply B the one row is on B's known block.
+
+**S-Q3. A thing key equal to the card's type key: option A.** A refusal that names a thing key (E-ACC-UNCONFIRMED,
+E-ACC-THING-ACT) names no item, even when the key equals a mapping's key. R-S39 keys a type's referent by the type's
+key.
+- No item shows an outcome for such a refusal.
+- Every card's answer 5 takes form (iv), `Save is blocked elsewhere; nothing is saved until that is decided.`, with
+  `Go to {key}` to the thing's block.
+
+This agrees with the notice ("its row is on the thing") and with RV-O4.
+
+**J-M8-9. The text already decided this; S-Q2 makes it exact.**
+- RV-O4 put the row "on the block of the thing whose key it names".
+- CV-O3 shows a preview's row where a refused save's row is, and lists the link's targets ("… a split's …").
+- V-O1 requires the row "where a save's row would be".
+
+So a refusal with a thing key must show its row before and after the press, and a page that shows none is at fault.
+What the text did not fix was which block, when there are several. In session 265 the thing is named by a split, so
+by S-Q2 the row goes on the split's authoritative `Split from` block.
+
+**New fixed texts** (RV-O1; UI contract): `Key: {key}` · `Owner: {key}` · `Target: {key}` · `Child: {key}` ·
+`Container: {key}` · `Selector: {selector}` · `{row}: LLM recommends {value} · Previous SDD {value} · Selected for
+saving {value}` · `Previous SDD {object}.{member}: {value}` · `—`. No text was changed.
