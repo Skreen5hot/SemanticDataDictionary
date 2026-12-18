@@ -1005,3 +1005,38 @@ Reject `ct:ot:Blade Server`, Clear decision. In state 2:
 | Browser scenes, three runs | 117/117, 117/117, 117/117 |
 
 Page: `dist/index.html` 2,556,296 bytes, sha256 `3b94568e8470420245fbebc2141d2964841e8a33f88b3f70ad3d7d8ace3bad74`.
+
+**Addendum 2026-12-18: two departures from UI-CONTRACT's *The item's outcome*, and `18112eb`.** At the orchestrator's
+direction. No visible wording changed.
+- *The fixes* (`site/app.mjs`, `itemOutcomeEl`; the card model is unchanged):
+  - `recovery` holds its heading `What to review, in this order:` as its own text, with step 1 (`recovery-review`) and
+    step 2 (`recovery-decide`) as children. Step 2 holds its first sentence, then the `recovery-option` elements.
+    Until now the options were siblings of step 2, and the heading was a child paragraph.
+  - On an item D4 names, `outcome-head` carries the link `Go to {key}` (`outcome-link`). Until now the link was in a
+    paragraph after the head.
+- *Tests* (browser; the site tests read the card model, which holds no DOM structure):
+  - The scenes' outcome reader follows the contract: the heading as `recovery`'s own text, step 2's sentence without
+    its options, the options counted inside step 2, and the head's link inside the head.
+  - W-PRO1-Δ33 (3) checks that both options are inside step 2. W-PRO1-Δ33 (5) checks that Hard Drive's head reads
+    `… by the same cause as ct:ot:Blade Server. Go to ct:ot:Blade Server`, with the link in the head. W-PRO1-Δ36 (a)
+    checks Hard Drive's heading and its options inside step 2. W-PRO1-Δ37 (b) checks that Reject alone is inside
+    step 2, and step 2's sentence exactly.
+- *`18112eb` merged* (no rebase). The builder read the addendum *the judge's Task R questions* in `m8/spec.md` and the
+  clarified W-PRO1-Δ34 (a) and Δ37 (a). Two scenes were adjusted to them:
+  - W-PRO1-Δ34 (a) compares, before the first change of Your name and after it is set back, the text of every `reply`
+    and `carried` section, the text of `save-refusal`, and every button with its disabled state. Until now it compared
+    save-check rows and card answers, including the Erin state.
+  - W-PRO1-Δ37 (a)'s "no text says an option passes" covers the item outcomes, the cards' Save outcome answers and the
+    effect lines. Until now it searched the whole page's text.
+  - The correction of W-PRO8-Δ22 to W-PRO8-Δ21 (a) touches no test here. The References check is in the UI-CONTRACT
+    reply-sections scene.
+
+| Suite | After this addendum |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 130/130 |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 117/117, 117/117, 117/117 |
+
+Page: `dist/index.html` 2,556,481 bytes, sha256 `29cc96c1f14a3ef98f9abf9f11f6a3f99121c6dba7bd4159aad94a52e60af73e`.

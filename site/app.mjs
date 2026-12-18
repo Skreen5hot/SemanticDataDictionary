@@ -342,14 +342,15 @@ function itemOutcomeEl(o) {
   if (!o) return null;
   const r = o.recovery, rel = o.related;
   return h('div', { 'data-testid': 'item-outcome', class: 'item-outcome' },
-    h('p', { 'data-testid': 'outcome-head', class: 'outcome-head' }, P(o.head)),
-    o.link ? h('p', {}, goToKey(o.link, 'outcome-link')) : null,
+    // UI-CONTRACT *The item's outcome*: the head carries its link (D4's `Go to {key}`); `recovery` holds its heading as
+    // its own text, then step 1 and step 2 as children; step 2 holds its first sentence, then its options.
+    h('p', { 'data-testid': 'outcome-head', class: 'outcome-head' }, P(o.head), o.link ? [' ', goToKey(o.link, 'outcome-link')] : null),
     o.cause ? h('p', { 'data-testid': 'blocked-cause' }, P(o.cause)) : null,
     r ? h('div', { 'data-testid': 'recovery', class: 'recovery' },
-      h('p', { class: 'recovery-heading' }, r.heading),
+      r.heading,
       h('p', { 'data-testid': 'recovery-review' }, P(r.review), ' ', goToKey(r.link, 'recovery-link')),
-      h('p', { 'data-testid': 'recovery-decide' }, P(r.decide)),
-      r.options.length ? h('ul', {}, r.options.map((x) => h('li', { 'data-testid': 'recovery-option', 'data-option': x.option }, P(x.text)))) : null) : null,
+      h('div', { 'data-testid': 'recovery-decide' }, P(r.decide),
+        r.options.length ? h('ul', {}, r.options.map((x) => h('li', { 'data-testid': 'recovery-option', 'data-option': x.option }, P(x.text)))) : null)) : null,
     rel ? h('div', { 'data-testid': 'related-blocks', class: 'related-blocks' },
       h('p', {}, rel.heading),
       h('ul', {}, rel.blocks.map((b) => h('li', { 'data-testid': 'related-block', 'data-key': b.key }, P(b.text), ' ', goToKey(b.key, 'related-link')))),

@@ -2022,9 +2022,16 @@ try {
       source: txt(a.querySelector('[data-testid="value-source"]')), nothing: txt(a.querySelector('[data-testid="answer-nothing"]')), text: txt(a),
       outcome: txt(a.querySelector('[data-testid="outcome-text"]')), link: txt(a.querySelector('[data-testid="outcome-link"]')), note: txt(a.querySelector('[data-testid="preview-note"]')) })) : null;
     const outcomeOf = (el) => { const o = el.querySelector('[data-testid="item-outcome"]'); if (!o) return null; const rec = o.querySelector('[data-testid="recovery"]'); const rel = o.querySelector('[data-testid="related-blocks"]');
-      return { head: txt(o.querySelector('[data-testid="outcome-head"]')), link: txt(o.querySelector('[data-testid="outcome-link"]')), cause: txt(o.querySelector('[data-testid="blocked-cause"]')),
-        recovery: rec ? { heading: txt(rec.firstElementChild), review: txt(rec.querySelector('[data-testid="recovery-review"]')), link: txt(rec.querySelector('[data-testid="recovery-link"]')),
-          decide: txt(rec.querySelector('[data-testid="recovery-decide"]')), options: $$('[data-testid="recovery-option"]', rec).map((x) => [x.dataset.option, txt(x)]) } : null,
+      // UI-CONTRACT *The item's outcome* (2026-12-18): the head carries D4's link; recovery's heading is its own text, with
+      // step 1 and step 2 as its children; step 2 holds its first sentence, then its options.
+      const own = (el) => (el ? [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').replace(/\\s+/g, ' ').trim() : null);
+      const without = (el, sel) => { if (!el) return null; const c = el.cloneNode(true); for (const x of c.querySelectorAll(sel)) x.replaceWith(); return txt(c); };
+      const dec = rec && rec.querySelector(':scope > [data-testid="recovery-decide"]');
+      return { head: txt(o.querySelector('[data-testid="outcome-head"]')), link: txt(o.querySelector('[data-testid="outcome-link"]')), headLink: Boolean(o.querySelector('[data-testid="outcome-head"] > [data-testid="outcome-link"]')),
+        cause: txt(o.querySelector('[data-testid="blocked-cause"]')),
+        recovery: rec ? { heading: own(rec), review: txt(rec.querySelector(':scope > [data-testid="recovery-review"]')), link: txt(rec.querySelector('[data-testid="recovery-link"]')),
+          decide: without(dec, '[data-testid="recovery-option"]'), options: $$('[data-testid="recovery-option"]', rec).map((x) => [x.dataset.option, txt(x)]),
+          inDecide: dec ? $$('[data-testid="recovery-option"]', dec).length : 0 } : null,
         related: rel ? { text: txt(rel), blocks: $$('[data-testid="related-block"]', rel).map((x) => [x.dataset.key, txt(x)]), note: txt(rel.querySelector('[data-testid="related-note"]')) } : null,
         message: txt(o.querySelector('[data-testid="outcome-message"]')), hint: txt(o.querySelector('[data-testid="refusal-hint"]')), note: txt(o.querySelector('[data-testid="preview-note"]')), last: o.lastElementChild ? o.lastElementChild.dataset.testid : null }; };
     const snap = (el) => el && ({ title: txt(el.querySelector('[data-testid="item-title"]')), heads: headsOf(el), cells: cellsOf(el),
@@ -2171,7 +2178,8 @@ try {
         ansBR: answersOf(cBR), ansBC: answersOf(cBC), ansS: answersOf(cS), ansHR: answersOf(cHR), ansHC: answersOf(cHC),
         cbs: snap(item(${JSON.stringify(CBS)})), viewB: snap(viewIn(cBR, ${JSON.stringify(BSK)})), viewCbs: snap(viewIn(cBC, ${JSON.stringify(CBS)})),
         chd: snap(item(${JSON.stringify(CHD)})), bs: snap(item(${JSON.stringify(BSK)})),
-        allText: document.body.innerText };`);
+        // W-PRO1-Δ37 (a), clarified 2026-12-18 (R-Q2): the texts that present a recovery option.
+        optionTexts: $$('[data-testid="item-outcome"], [data-testid="answer"][data-answer="outcome"], [data-testid="effect"]').map(txt) };`);
     check('W-PRO1-Δ33 Clear decision restores the carried text; the row is on ct:ot:Blade Server again, and on no other item',
       s2.decision === 'Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.' && JSON.stringify(s2.rows) === JSON.stringify([[CBS, `E-ACC-RANGE · ${CBS} · relation · bfo:BFO_0000176 · R-S35 — ${RANGE_MSG()}`]]),
       JSON.stringify([s2.decision, s2.rows]));
@@ -2207,7 +2215,8 @@ try {
     check('W-PRO1-Δ33 (3) its outcome, in order: blocked by this containment; the cause; What to review; step 1 (Server first, with Clear decision and Go to ot:Server); step 2 with Reject, then Accept No relation as a statement of meaning; Also blocked: Hard Drive\'s relationship to Server; the preview note last; the row in the closed details, none outside',
       o.head === 'Save blocked by this containment.' && o.cause === CAUSE('Blade Server') && o.recovery && o.recovery.heading === 'What to review, in this order:' &&
       o.recovery.review === "1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that. Go to ot:Server" &&
-      o.recovery.link === 'Go to ot:Server' &&
+      o.recovery.link === 'Go to ot:Server' && o.recovery.inDecide === o.recovery.options.length &&
+      o.recovery.decide === "2. If Server's class stays process, this containment must be decided again, because \"continuant part of\" cannot hold:" &&
       o.recovery.decide.startsWith("2. If Server's class stays process, this containment must be decided again, because \"continuant part of\" cannot hold:") &&
       JSON.stringify(o.recovery.options) === JSON.stringify([['reject', 'Reject it: nothing is recorded for it, and Save SDD lists it as open for a later decision.'],
         ['accept', "Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check."]]) &&
@@ -2228,15 +2237,15 @@ try {
     const bs = s2.bs || {};
     check('W-PRO1-Δ33 (5) the other cards and items: Server\'s outcome names the containment it blocks; Hard Drive\'s cards and item are blocked by the same cause (no row); the carried ot:Blade Server reads Accepted by Aaron Damiano with Reconsider and its effect line; the view of the containment says where its controls are',
       aS.outcome === `Save blocked: ${CBS} cannot be saved with this type's selected class, process.` && aS.link === `Go to ${CBS}` && aS.note === PREVIEW_NOTE &&
-      hOk(s2.ansHR) && hOk(s2.ansHC) && hd.outcome && hd.outcome.head === `Save is also blocked by this containment, by the same cause as ${CBS}.` && hd.outcome.link === `Go to ${CBS}` && hd.outcome.note === PREVIEW_NOTE &&
+      hOk(s2.ansHR) && hOk(s2.ansHC) && hd.outcome && hd.outcome.head === `Save is also blocked by this containment, by the same cause as ${CBS}. Go to ${CBS}` && hd.outcome.headLink && hd.outcome.link === `Go to ${CBS}` && hd.outcome.note === PREVIEW_NOTE &&
       hd.details && hd.details.rows.length === 0 && bs.decision === 'Accepted by Aaron Damiano' &&
       JSON.stringify(bs.buttons) === JSON.stringify([['Reconsider', 'enabled']]) &&
       bs.effects.reconsider === 'Opens this type mapping for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected. The carried references and containments that connect it are reconsidered with it.' &&
       s2.viewCbs && s2.viewCbs.pointer === "This containment's controls are in Reply 8d7ad880." && s2.viewCbs.goControls === `Go to ${CBS}` &&
       JSON.stringify(s2.viewCbs.cells) === JSON.stringify(c.cells) && s2.viewCbs.line === c.line,
       JSON.stringify({ aS, hR: s2.ansHR, hd: hd.outcome, bs: [bs.decision, bs.buttons, bs.effects], viewCbs: s2.viewCbs }));
-    check('W-PRO1-Δ37 (a) the step on Server precedes the step on the relation, and Reject precedes Accept No relation; no text says an option passes the check or lets the save through',
-      o.recovery && o.recovery.options[0][0] === 'reject' && !/passes the check|lets the save through|will pass|would pass/.test(s2.allText),
+    check('W-PRO1-Δ37 (a) the step on Server precedes the step on the relation, and Reject precedes Accept No relation; no item outcome, Save outcome answer or effect line says an option passes the check or lets the save through (clarified 2026-12-18, R-Q2)',
+      o.recovery && o.recovery.options[0][0] === 'reject' && s2.optionTexts.length > 0 && !s2.optionTexts.some((t) => /passes the check|lets the save through|will pass|would pass/.test(t)),
       JSON.stringify(o.recovery));
 
     // W-PRO1-Δ35: one item per key; one view each, in the other section; Go to.
@@ -2267,15 +2276,19 @@ try {
     await pasteText(fs.readFileSync(W('full/proposal-server-ct.txt'), 'utf8'));
     const again = await cardState(`return { rows: saveRows(), answers: $$('[data-testid="type-card"]').map((c) => [c.dataset.key, JSON.stringify(answersOf(c))]), notice: Boolean(document.querySelector('[data-testid="save-refusal"]')) };`);
     const acts34b = (await exportOf(`click('Export review details');`)).acts || [];
+    // Clarified 2026-12-18 (R-Q4): the text of every reply and carried section and of save-refusal, and which buttons are
+    // present and which disabled, before the first change of Your name and after it is set back.
+    const SHOWN = `return { sections: $$('[data-testid="reply"], [data-testid="carried"]').map(txt), refusal: txt(document.querySelector('[data-testid="save-refusal"]')),
+      buttons: $$('button').map((b) => [b.textContent.trim(), b.disabled]) };`;
     await nextSecond();
+    const shown0 = await cardState(SHOWN);
     await typeName('Erin');
-    const erin = await cardState(`return { rows: saveRows(), answers: $$('[data-testid="type-card"]').map((c) => [c.dataset.key, JSON.stringify(answersOf(c))]) };`);
     await typeName(ND);
-    const back = await cardState(`return { rows: saveRows(), answers: $$('[data-testid="type-card"]').map((c) => [c.dataset.key, JSON.stringify(answersOf(c))]) };`);
-    check('W-PRO1-Δ34 (a) the acts are exactly Reconsider, Accept (Reply 8d7ad880), Reject and its Clear decision, each by Aaron Damiano at its click: none for a preview or the refused save; the same reply checked again changes no row or answer, and the acts with it; Your name changed and back changes nothing shown; no download so far but the exports',
+    const shown1 = await cardState(SHOWN);
+    check('W-PRO1-Δ34 (a) the acts are exactly Reconsider, Accept (Reply 8d7ad880), Reject and its Clear decision, each by Aaron Damiano at its click: none for a preview or the refused save; the same reply checked again changes no row or answer, and the acts with it; Your name changed to Erin and back changes no text of a reply or carried section or of save-refusal, and no button present or disabled (clarified 2026-12-18, R-Q4); no download so far but the exports',
       JSON.stringify(acts34) === JSON.stringify([['reconsider', SRV, null, ND, null], ['decide', SRV, 'accept', ND, '8d7ad880'], ['decide', CBS, 'reject', ND, '8d7ad880'], ['clearDecision', CBS, 'reject', ND, null]]) && within34 &&
       JSON.stringify(before.rows) === JSON.stringify(again.rows) && JSON.stringify(before.answers) === JSON.stringify(again.answers) && !again.notice &&
-      JSON.stringify(acts34b) === JSON.stringify(acts35) && JSON.stringify(erin) === JSON.stringify(back) && JSON.stringify(back) === JSON.stringify({ rows: before.rows, answers: before.answers }) &&
+      JSON.stringify(acts34b) === JSON.stringify(acts35) && shown0.sections.length > 1 && JSON.stringify(shown1) === JSON.stringify(shown0) &&
       downloads.filter((d) => d.step === 'W-PRO1-Δ33' && !saves.includes(d.guid)).length === 0,
       JSON.stringify({ acts34, within34, before: before.rows, again: again.rows, n: acts34b.length }));
 
@@ -2291,6 +2304,7 @@ try {
       s36.chd.details.rows.length === 1 && hdo.head === 'Save blocked by this containment.' && hdo.cause === CAUSE('Hard Drive') &&
       hdo.recovery && hdo.recovery.review.startsWith("1. First, review Server's classification") && hdo.recovery.decide.startsWith("2. If Server's class stays process, this containment must be decided again") &&
       hdo.recovery.options.some((x) => x[0] === 'accept' && x[1] === "Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Hard Drive and the Server that lists it. That is a statement of meaning, not a way to pass the check.") &&
+      hdo.recovery.heading === 'What to review, in this order:' && hdo.recovery.inDecide === hdo.recovery.options.length && hdo.recovery.options.length > 0 &&
       hdo.related === null && bOut(s36.bR) && bOut(s36.bC),
       JSON.stringify(s36));
     const sv36 = await save();
@@ -2363,7 +2377,8 @@ try {
       o.recovery && o.recovery.heading === 'What to review, in this order:' &&
       o.recovery.review === "1. First, review Person's classification: it is Person, carried from the previous SDD. If Person is not what you meant, decide Person's type mapping again. Go to ot:Person" &&
       o.recovery.decide.startsWith("2. If Person's class stays Person, this reference must be decided again, because \"precedes\" cannot hold:") &&
-      JSON.stringify(o.recovery.options) === JSON.stringify([['reject', 'Reject it: nothing is recorded for it, and Save SDD lists it as open for a later decision.']]) &&
+      JSON.stringify(o.recovery.options) === JSON.stringify([['reject', 'Reject it: nothing is recorded for it, and Save SDD lists it as open for a later decision.']]) && o.recovery.inDecide === 1 &&
+      o.recovery.decide === "2. If Person's class stays Person, this reference must be decided again, because \"precedes\" cannot hold:" &&
       o.related === null && o.note === PREVIEW_NOTE &&
       pOut.outcome === `Save blocked: ${MGR} cannot be saved with this type's selected class, Person.` && pOut.link === `Go to ${MGR}`,
       JSON.stringify(s));
