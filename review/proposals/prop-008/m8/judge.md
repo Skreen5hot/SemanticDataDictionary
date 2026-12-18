@@ -2658,3 +2658,111 @@ result). The rows from S1, and those added after it, close as follows:
 | acts as performed, 5 fails, control only | Expected (the control drops confirm acts) | `control-drop-confirm-116cde0.*` | none | still caught: 7/5 |
 
 Every failure is closed. No new J-M8-n is filed: no clause, scene or repro failed on `c00482d7`.
+
+# Task T: the V-O failures of GitHub release verification on prop-008 `3104635`
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the SDD orchestrator, also
+Claude, an agent) classified the failures of release verification run 50374616530 (`m8/ci-3104635/`). The run used seed
+`rc-vo-3104635902549a15f95dcb5e94bcdb9f39838a2e`, n = 300, harness at prop-008 `3104635`, on page `c00482d7…7b17`.
+It found V-O1 295/300, one crash, and three kinds of failure.
+
+The work was done on branch `p8-m8judge-t`. Evidence is in `m8/judge-t/`. The page's sha256 was checked before and after
+every run (`judge-t/hashes.txt`, `judge-t/regression-c00482d7/hashes.txt`). No `src/`, `site/`, `aids/`, builder record
+or builder worktree was read, and the pages ran only as black boxes.
+
+## T1. Reproduction
+
+- **Recorded set.** The seed is now recorded set `3104635` (sessions 38, 116, 162, 230 and 231) in
+  `harness/props/v-o10.mjs`.
+- **On `c00482d7`, with the CI harness** (`judge-t/c00482d7/recorded-3104635.*`), all three kinds of failure reproduce:
+  - `rowThing` in 38, 116 and 162;
+  - Q-M8-12 (i) in 231, 6 fails;
+  - the `TypeError` in 230, a crash.
+- **On `3f83be46`** (the page before the card; copied unchanged to `pages/3f83be46/dist/index.html`, sha256
+  `3f83be46…9b34`):
+  - **38, 116 and 162:** `rowThing` is not judged. That page has no row of the save check (no `data-save-check`) and no
+    card. Its only failures are the card's clauses, which are new with UAT-1. S-Q2 and its clause are new too, so this
+    kind of failure has no earlier counterpart (`judge-t/3f83be46/s38.*`, `s116.*`, `s162.*`).
+  - **230 and 231, with the CI harness:** the same `TypeError` in 230, and the same Q-M8-12 (i) failure in 231, with two
+    and then three pointers (`judge-t/3f83be46/s230-231-harness-3104635.*`). Both were there before the card.
+
+## T2. Classification
+
+**1. `rowThing` in 38, 116 and 162: harness defect.**
+- **What the CI harness assumed.** For a type key K (E-ACC-THING-ACT, "the referent of a type this act rejects"), it
+  looked for K's thing only in the section that shows K's item.
+- **What R-S39 says.** R-S39 (F3) refuses a merge or split naming "the thing H's reply gives as that type's referent",
+  for any reply H. In each session the first act that names such a thing was made in another section.
+- **What happened in each session:**
+  - **38:** a merge in reply `7be32c17`, made before the split in `d8763a9b`.
+  - **116:** a merge in `455d4449`, before the split in `581a16bf`.
+  - **162:** a split in `9b90419a`, before the confirmation in `c0d0beed`. Splits come before confirmations.
+- **What the page did.** It put the row on that act's authoritative block. That is RV-O4 (S-Q2): "the first act that
+  names the thing, in the order the save gives acts (merges in the order made, then splits, then confirmations)".
+
+**2. Q-M8-12 (i) in 231: harness defect.**
+- **What the page shows.** Known thing `ot:Site 0` has a block in an earlier reply. Reply `055ca1bf` merges into it t3
+  (not a referent), t1 (its reply's referent: two referents) and later t2.
+- **What the text requires.** For t3 and t2 the known thing survives, so CV-O2 requires the pointer in every other
+  section that shows its block: "`{id} of Reply {h} is merged into {thing}; …`", one per merge.
+- **What the clause did.** The clause for the two-referent merge with t1 admits its survivor pointer (Q-M8-2). But it
+  failed whenever the block held any second pointer, including the pointers that other merges require.
+
+**3. The exception in 230: harness defect.**
+- **The cause.** The harness's "same reply checked again" looked through every reply of the session, earlier phases
+  included. The known phase reloads the page and resets the model's replies. So the known phase's first check of a
+  reply, whose report matched one checked in the first phase, set no reply in the model.
+- **The effect.** An Accept on that reply was modelled with no reply, and `judgeSdd` read `null.m`.
+- **Confirmation.** The corrected harness counts this case (`sameReplyEarlierPhase`, 1 in session 230) and no longer
+  crashes. No page behaviour is involved.
+
+No page defect was found, so no J-M8-n is filed.
+
+## T3. The harness corrections
+
+All three are in `harness/props/v-o10.mjs`.
+
+**(a) `rowThing`.** For a type key with no block of its own, the thing is K's referent in every reply. For a key
+`th:{evidence key}`, it is the session's one reply thing whose first evidence key that is. A key with `#n`, or several
+such things, is not judged.
+
+The want is taken from the model's standing acts:
+- the first merge naming that thing goes on its merge note's block;
+- else the first split, on its `Split from` block;
+- else the first confirmation, on its block;
+- for a `th:` key with no act, its reply's block.
+
+The observation of a thing act is taken before the model records the act, so it is not judged there; the next
+observation is. Every case that is not judged is counted by reason (`rowThingUnjudgedWhy`).
+
+**(b) `earlierKnownForm`.** A pointer for another merge into K is set aside only when a merge note of the section it
+names holds that thing and K. The pointer must also match CV-O2's pointer text exactly. It is counted (`q812OtherPointers`).
+
+**(c) `sameReply`.** It now looks only at the replies checked since the page was last loaded.
+
+**A correction to S9's record.**
+- **Rows not judged.** S9 said `rowThing` "judged every row with a thing key". The count behind that missed
+  pretty-printed JSON. In fact S9's 14 sets had 147 rows with a thing key that `rowThing` did not judge.
+- **Session 265.** The S9 run "`--sessions 265`" with `--recorded b6cd6c4` ran all seven recorded sessions, 265
+  included, because `--recorded` sets the sessions.
+
+Neither changes a verdict.
+
+## T4. The table
+
+| Failure | Classification | Evidence | Correction | Confirming result (on `c00482d7`) |
+|---|---|---|---|---|
+| `rowThing` (RV-O4, S-Q2), 24 fails in 38, 116 and 162: the row on the first merge's or split's block in another section, where the harness wanted the split or confirmation in the section of K's item | **Harness defect.** R-S39 F3 names every reply's referent of a rejected type; the page follows S-Q2's act order. Not judgeable on `3f83be46` (no save-check row; S-Q2 is new). | `judge-t/c00482d7/recorded-3104635.*`; traces of 38, 116, 162 | T3 (a) | set 3104635: `rowThing` 53/0, V-O1 5/5. 14 sets: 179/0 (S9: 159/0), with 127 not judged by reason (S9: 147) |
+| Q-M8-12 (i), 6 fails in 231: two or three survivor pointers on `ot:Site 0`'s earlier block | **Harness defect.** The other pointers are CV-O2's required per-merge pointers. Present on `3f83be46` too. | as above; `judge-t/3f83be46/s230-231-harness-3104635.*` | T3 (b) | set 3104635: 6/0 |
+| Harness exception in 230 (`null.m` in `judgeSdd`) | **Harness defect** (the same-reply test crossed the known phase's reload). Present on `3f83be46` too. | as above | T3 (c) | set 3104635: crashed 0 |
+
+**The rerun with the corrected harness** (`judge-t/regression-c00482d7/`):
+- The 14 sets (m4 with its pins), set 3104635 and the drop-confirm control were all run on `c00482d7`.
+- **The 14 sets:** 143 clauses, 3,163,450 checks, 0 fails.
+- **Set 3104635:** V-O1, V-O2 and V-O3 each 5/5.
+- **The control:** still caught (one clause, 7 pass / 5 fail).
+
+**Questions for the registrar:** none blocking. One clarification would help, but no verdict depends on it. RV-O4's
+S-Q2 sentence gives "a known thing shown in several sections" as its example of several blocks for one thing. For a
+rejected type's key, F3 makes every reply's referent "the thing". The page and the judge both read S-Q2's act order as
+deciding between them, and the text could say so.
