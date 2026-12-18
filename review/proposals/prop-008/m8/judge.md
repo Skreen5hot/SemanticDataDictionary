@@ -2332,3 +2332,30 @@ node review/proposals/prop-008/m8/judge-r/v-o/vosum.mjs r-vo-m4.json      # pre-
   - No `node_modules` was moved or removed.
   - No Docker, no user Edge profile.
   - No other breach.
+
+## R7. After prop-008 `18112eb` (R-Q1, R-Q2 and R-Q4 answered)
+
+Merged with no rebase (`051d23c`).
+- **R-Q1 (answered A).** The heading is W-PRO8-Δ21 (a), as implemented. No harness change.
+- **R-Q2 (answered A, scope named).** Δ37 (a)'s rule now reads, exactly, the item outcomes (`item-outcome`), the cards'
+  `Save outcome` answers and the effect lines (`effect`). Before this, the harness also read whole cards, the views'
+  pointers and the notice.
+- **R-Q4 (answered).** Δ34 (a) now compares exactly what the amended text names, before the change of Your name to
+  "Erin" and after the change back:
+  - the `textContent` of every `reply` and `carried` section;
+  - the text of `save-refusal`;
+  - every button's name, present and `disabled`.
+
+  The field's own value and the rest of the page are not compared.
+- **R-Q3** waits on the registrar (UAT1-Q5).
+
+Run only Δ34 (a) and Δ37 (a), on page `3f83be46` (`m8/judge-r/after-18112eb/`). Both still fail only for lack of a
+card:
+- **Δ34 (a)** fails on its state-2 opening (no save-check row before any save, none in details) and on the cards'
+  `Save outcome` (no card). Its download log, both exports' acts, the same reply checked again, the R-Q4 comparison
+  and the save pass.
+- **Δ37 (a)** fails on the same opening, and then on the missing outcome, steps, option texts (nothing to judge), Go
+  to link, relation line and cards. Its save, with the three mappings identical to `full/sdd.jsonld`'s, raised no
+  failure.
+
+The scene and V-O commands in R4 are unchanged.

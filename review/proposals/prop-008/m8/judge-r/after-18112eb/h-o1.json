@@ -1,0 +1,34 @@
+{
+  "environment": {
+    "harness": "H-O1",
+    "chromium": "141.0.7390.37",
+    "node": "v25.2.1",
+    "os": "win32 10.0.19045 x64",
+    "cpu": "AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx  ",
+    "cpuCount": 8,
+    "memoryBytes": 10646876160,
+    "runnerImage": null,
+    "mode": "dist/ served on 127.0.0.1",
+    "startedAt": "2026-12-18T15:18:57.542Z"
+  },
+  "measurements": {
+    "E-O3 bytes served": 2507891
+  },
+  "results": [
+    {
+      "id": "E-O3: payload ≤ 3 MB",
+      "ok": true,
+      "detail": "2507891 bytes"
+    },
+    {
+      "id": "W-PRO1-Δ34 (a): the save preview is pure: no download, no act, no name or time; checked again, renamed and back, nothing changes; the save validates again (CV-O3, V-O1; UAT-1 D3)",
+      "ok": false,
+      "detail": "after Accept ot:Server, before any save: ct:ot:Blade Server holds no row of the save check inside its details with E-ACC-RANGE and W-PRO1-Δ16's message: \"no details\" | state 2: the rows of the save check (on ct:ot:Blade Server again, inside its details, and on no other item): got [], want [[\"ct:ot:Blade Server\",true,true]] | a card's Save outcome does not begin \"If saved now\": []"
+    },
+    {
+      "id": "W-PRO1-Δ37 (a): recovery preserves meaning, the type first: step 1 before step 2, Reject before No relation, nothing says an option passes; Clear decision on ot:Server recovers and saves the previous SDD's mappings (CV-O3; UAT-1 clarification 4)",
+      "ok": false,
+      "detail": "after Accept ot:Server, before any save: ct:ot:Blade Server holds no row of the save check inside its details with E-ACC-RANGE and W-PRO1-Δ16's message: \"no details\" | state 2: the rows of the save check (on ct:ot:Blade Server again, inside its details, and on no other item): got [], want [[\"ct:ot:Blade Server\",true,true]] | no outcome on ct:ot:Blade Server | step 1 does not precede step 2 (-1, -1) | in step 2, Reject it does not precede Or Accept (-1, -1) | no card, outcome or effect text to judge | Go to ot:Server in step 1: clicked, focused (null): got [false,false], want [true,true] | ct:ot:Blade Server's relation line: got undefined, want \"Blade Server (Computer) — continuant part of → Server (Computer)\" | cards of ot:Blade Server: got 0, want 2"
+    }
+  ]
+}

@@ -2805,11 +2805,18 @@ async function scenes() {
   const FX33 = ['full/prompt-server-ct.txt', 'full/proposal-server-ct.txt', 'full/check-report-server-ct.jsonld', 'full/sdd-server-reconsidered.jsonld'];
   const SEC6 = `reply:${H6}`, SEC8 = `reply:${H8}`;
   const NOTE = PREVIEW_NOTE();
-  // Δ37 (a) "no text on the page says that an option passes the check or lets the save through": judged on the texts that
-  // present options (cards, items' outcomes and effect lines, views, the notice). The page's opening line "A check that
-  // passes covers structure, …" speaks of a reply's check, not of an option, and is not judged here.
+  // Δ37 (a), clarified 2026-12-18 on the judge's R-Q2: "no text that presents a recovery option says that it passes the
+  // check or lets the save through: the scope is the item outcomes (`item-outcome`), the cards' `Save outcome` answers
+  // and the effect lines (`effect`); texts elsewhere on the page, such as a check's status, are outside it".
   const PASSES = /\b(passes|will pass|would pass|lets? the save through|unblocks? the save|gets? the save through)\b/i;
-  const optionTexts = async (s, P) => [...P.cards.map((c) => c.text), ...P.items.flatMap((i) => [i.outcome?.text, ...(i.controls?.effects || []).map((e) => e.text)]), ...P.views.map((v) => v.pointer), (await refusalState(s))?.text].filter(Boolean).join(' ¶ ');
+  const optionTexts = async (s, P) => [...P.cards.map((c) => ansOf(c, 'outcome')?.body), ...P.items.flatMap((i) => [i.outcome?.text, ...(i.controls?.effects || []).map((e) => e.text)])].filter(Boolean).join(' ¶ ');
+  /** Δ34 (a), clarified 2026-12-18 on the judge's R-Q4: "the text of every `reply` and `carried` section (with its cards,
+   *  items, views, outcomes, save-check rows and preview notes) and of `save-refusal`, and which buttons are present and
+   *  which `disabled`"; "the Your name field's own value and anything else on the page are not compared". */
+  const shownNow = (s) => s.page.evaluate(() => { const n = (t) => (t || '').replace(/\s+/g, ' ').trim();
+    return { sections: [...document.querySelectorAll('[data-testid="reply"], [data-testid="carried"]')].map((e) => [e.dataset.testid, e.dataset.report ?? null, n(e.textContent)]),
+      refusal: [...document.querySelectorAll('[data-testid="save-refusal"]')].map((e) => n(e.textContent)),
+      buttons: [...document.querySelectorAll('button')].map((b) => [n(b.textContent) || b.getAttribute('aria-label'), b.disabled]) }; });
   const sorted = (xs) => [...xs].map((x) => JSON.stringify(x)).sort();
   await v010('W-PRO1-Δ32: the mapping card, state 1: a fresh proposal; placement, the five answers, the items, Accept, and nothing written until the save (CV-O2, CV-O3; UAT-1)', ['full/prompt.txt', 'full/proposal-valid.txt', 'full/check-report-valid.jsonld'], async (s) => {
     const dl = downloadLog(s);
@@ -2960,8 +2967,8 @@ async function scenes() {
     const before = pick(await cardPage(s));
     await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status();
     const again = pick(await cardPage(s)); const x2 = await exportedActs(s);
-    await s.page.waitForTimeout(1100); const shown0 = await cardPage(s);
-    await s.name('Erin'); await s.settle(); await s.name(BY); await s.settle(); const shown1 = await cardPage(s);
+    await s.page.waitForTimeout(1100); const shown0 = await shownNow(s);
+    await s.name('Erin'); await s.settle(); await s.name(BY); await s.settle(); const shown1 = await shownNow(s);
     await s.page.waitForTimeout(1100);
     const wR1 = await timed(() => s.reject('ct:ot:Blade Server')); const wR2 = await timed(() => s.reject('ct:ot:Hard Drive'));
     const R = await cardPage(s);
@@ -2971,7 +2978,7 @@ async function scenes() {
     return allF(r.opening, eq(n0, 0, 'downloads to state 2 (the preview\'s and the refused Save SDD\'s)'), state2Acts(x1.acts, r, 'the first export'), eq(n1, 1, 'harness: the export is the only download'),
       eq(st, VALIDATED, 'status after the same reply checked again'), eq(again, before, 'the row and every card answer after the same reply checked again'),
       eq(x2.acts, x1.acts, 'the second export\'s acts (same names and times)'),
-      eq({ items: shown1.items, views: shown1.views, cards: shown1.cards, rows: shown1.saveRows, body: shown1.body }, { items: shown0.items, views: shown0.views, cards: shown0.cards, rows: shown0.saveRows, body: shown0.body }, 'what is shown after Your name "Erin", then "Aaron Damiano"'),
+      eq(shown1, shown0, 'the text of the reply and carried sections, the save-refusal text and the buttons present and disabled, after Your name "Erin", then "Aaron Damiano" (R-Q4)'),
       eq(R.saveRows, [], 'rows of the save check after the two Rejects'),
       R.cards.length && R.cards.every((c) => (ansOf(c, 'outcome')?.outcome || '').startsWith('If saved now')) ? true : `a card's Save outcome does not begin "If saved now": ${JSON.stringify(R.cards.map((c) => [c.key, c.sec, ansOf(c, 'outcome')?.outcome]))}`,
       saved.error ? `Save SDD: no download (${saved.error})` : sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s),
