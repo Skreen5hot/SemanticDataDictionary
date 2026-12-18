@@ -3097,6 +3097,86 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     return all(expect(multi.length === 0 && eq([...where.keys()].sort(), [...shown].sort()), `keys shown more than once or not at all: ${JSON.stringify(multi)} ${shown.length} ${where.size}`),
       expect(eq(views.map((v) => v[1]).sort(), [BSK, CBS, HDK, CHD].sort()) && views.every(([sec, k]) => where.get(k)[0] !== sec), JSON.stringify(views)));
   });
+
+  // ---------- The judge's bug reports J-M8-8 and J-M8-9, and S-Q3 (2026-12-18; RV-O4, CV-O3, S-Q2, S-Q3) ----------
+  /** As the page's view is made (app.mjs, makeView): the preview's rows placed, then the review; the blocks holding a C-S6 row. */
+  const rowBlocks = (s) => {
+    const p = s.preview();
+    const pl = s.previewPlacement(p);
+    const rv = s.review({ status: null, rows: pl.rows, itemRows: pl.itemRows, thingRows: pl.thingRows, mergeRows: pl.mergeRows, previousRows: pl.previousRows, report: null });
+    const at = rv.groups.flatMap((g) => g.blocks.filter((b) => b.rows.some((r) => /^E-ACC-/.test(r.code))).map((b) => ({ report: g.reportId, token: b.token, split: Boolean(b.split), known: b.known, passive: b.passive, rows: b.rows.map((r) => [r.code, r.key]) })));
+    return { p, pl, rv, at };
+  };
+  const CCK8 = 'at:Organization/Cost Center', CCT8 = 'th:at:Organization/Cost Center', ORG8 = 'ot:Organization';
+  test('J-M8-8 (RV-O4, S-Q2 2026-12-18; CV-O3 Nothing stale; V-O1): a known thing shown in two reply sections, E-ACC-UNCONFIRMED on it -> its row on exactly one block, the known block in the last section (no act names it); after Accept ot:Organization on B, still one', () => {
+    const s = fresh();
+    s.openPrevious(W('minimal/sdd-thing-ice.jsonld'));
+    s.openSchema(F('minimal-organization-v2.json'));
+    s.reconsider(ORG8, T18(1));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const a = s.checkPaste(text(W('minimal/proposal-org-new-cc-ice-a.txt')));
+    s.setName(NAME);
+    s.decide(CCK8, 'accept', T18(2));
+    const one = rowBlocks(s);
+    const b = s.checkPaste(text(W('minimal/proposal-org-new-cc-ice-b.txt')));
+    const two = rowBlocks(s);
+    s.decide(ORG8, 'accept', T18(3));
+    const three = rowBlocks(s);
+    const want = (R) => eq(two.at.map((x) => [x.report, x.token, x.known, x.rows]), [[R, `k:${CCT8}`, true, [['E-ACC-UNCONFIRMED', CCT8]]]]);
+    return all(expect(a.report.status === 'validated' && b.report.status === 'validated' && two.rv.groups.length === 2, 'the replies'),
+      expect(one.p.code === 'E-ACC-UNCONFIRMED' && one.at.length === 1 && one.at[0].report === a.reportId, JSON.stringify(one.at)),
+      expect(two.p.code === 'E-ACC-UNCONFIRMED' && want(b.reportId), JSON.stringify(two.at)),
+      expect(three.p.code === 'E-ACC-UNCONFIRMED' && eq(three.at, two.at), JSON.stringify(three.at)));
+  });
+
+  /** The J-M8-9 case in small (session 265's shape): Reject thing on reply A's referent of ot:Laptop; reply B, a different reply naming the same things; Split… of that referent in B. */
+  function laptopSplit() {
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const A = text(W('full/proposal-things.txt'));
+    const a = s.checkPaste(A);
+    s.setName(NAME);
+    const rj = s.rejectThing(M.replyToken(a.reportId, 't5'), T18(1));
+    const b = s.checkPaste(A.replace('"Witness mapping."', '"Witness mapping, B."'));
+    const sp = s.splitThing(M.replyToken(b.reportId, 't5'), ['at:Laptop/Encrypted'], T18(2), b.reportId);
+    return { s, a, b, rj, sp };
+  }
+  test('J-M8-9 (RV-O4, S-Q2 2026-12-18; CV-O3; V-O1): E-ACC-THING-ACT on the thing key ot:Laptop, the referent a split in a later reply names -> the row on exactly one block, the split\'s authoritative Split from block in B; the save refuses with the same row', () => {
+    const { s, a, b, rj, sp } = laptopSplit();
+    const v = rowBlocks(s);
+    const out = s.buildSdd();
+    return all(expect(rj.ok && sp.ok && b.report.status === 'validated' && a.reportId !== b.reportId, JSON.stringify([rj, sp])),
+      expect(v.p.code === 'E-ACC-THING-ACT' && v.p.key === 'ot:Laptop', JSON.stringify([v.p.code, v.p.key])),
+      expect(v.at.length === 1 && v.at[0].report === b.reportId && v.at[0].split && !v.at[0].passive && eq(v.at[0].rows, [['E-ACC-THING-ACT', 'ot:Laptop']]), JSON.stringify(v.at)),
+      expect(!out.bytes && out.rows[0].code === 'E-ACC-THING-ACT' && out.rows[0].key === 'ot:Laptop', JSON.stringify(out.rows)));
+  });
+  test('S-Q3 (2026-12-18; CV-O3 The outcome on an item, The save outcome on a card (iv)): a refusal naming the thing key ot:Laptop, equal to a type\'s key, names no item: no item has an outcome; the card ot:Laptop\'s Save outcome is form (iv) with Go to ot:Laptop', () => {
+    const { s } = laptopSplit();
+    const cm = C.cardModel(s, { save: SAVE });
+    const withOutcome = [...cm.items.values()].filter((m) => m.outcome).map((m) => m.key);
+    const out = cm.cards.get('ot:Laptop').answers.find((x) => x.answer === 'outcome');
+    return all(expect(withOutcome.length === 0, JSON.stringify(withOutcome)),
+      expect(tx(out.text) === C.BLOCKED_ELSEWHERE_TEXT && out.link && tx(out.link.label) === 'Go to ot:Laptop' && !out.message, JSON.stringify(out)));
+  });
+  test('S-Q3 (2026-12-18), the judge\'s control case (J-M8-9 control.mjs): Accept the three items, Merge t2 with t1, Reject ot:Organization -> E-ACC-THING-ACT on ot:Organization, on t1\'s block alone; no item has an outcome; the card\'s Save outcome is form (iv) with Go to ot:Organization', () => {
+    const s = fresh();
+    jo1(s);
+    const c = s.checkPaste(text(W('minimal/proposal-things.txt')));
+    s.setName(NAME);
+    for (const k of [ORG8, 'at:Organization/Name', CCK8]) s.decide(k, 'accept', T18(1));
+    s.mergeThings(M.replyToken(c.reportId, 't2'), M.replyToken(c.reportId, 't1'), T18(2));
+    s.decide(ORG8, 'reject', T18(3));
+    const v = rowBlocks(s);
+    const cm = C.cardModel(s, { save: SAVE });
+    const withOutcome = [...cm.items.values()].filter((m) => m.outcome).map((m) => m.key);
+    const out = cm.cards.get(ORG8).answers.find((x) => x.answer === 'outcome');
+    return all(expect(v.p.code === 'E-ACC-THING-ACT' && v.p.key === ORG8 && v.at.length === 1 && v.at[0].token === M.replyToken(c.reportId, 't1'), JSON.stringify([v.p.code, v.p.key, v.at])),
+      expect(withOutcome.length === 0, JSON.stringify(withOutcome)),
+      expect(tx(out.text) === C.BLOCKED_ELSEWHERE_TEXT && out.link && tx(out.link.label) === `Go to ${ORG8}` && !out.message, JSON.stringify(out)));
+  });
 }
 
 test('the pinned rc.2 engine is bundled byte-unchanged (vendor/sdd-v2.0.0-rc.2, only import/export rewritten)', () => {

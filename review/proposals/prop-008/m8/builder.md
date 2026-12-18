@@ -1090,3 +1090,104 @@ Page: `dist/index.html` 2,556,481 bytes, sha256 `29cc96c1f14a3ef98f9abf9f11f6a3f
 | Browser scenes, three runs | 120/120, 120/120, 120/120 |
 
 Page: `dist/index.html` 2,557,081 bytes, sha256 `4628b58ee2df454d187c04cb3cef1d1dbea59b4c5a3d60846720d43345dc0cea`.
+
+**Addendum 2026-12-18: the judge's J-M8-7, J-M8-8 and J-M8-9, and S-Q1 to S-Q3 (`546bab6`).** At the orchestrator's
+direction. `546bab6` merged (no rebase). The builder read the addendum *UAT-1, the judge's Task S questions* in
+`m8/spec.md`, the CV-O2 *Details*, CV-O3, RV-O1 and RV-O4 changes it cites, and the UI-CONTRACT *Details* row. It also
+read the bug reports `m8/j-m8-7/`, `m8/j-m8-8/` and `m8/j-m8-9/`, and ran their repros as black boxes.
+- *J-M8-7, S-Q1 (the details' wording; CV-O2 Details, RV-O1).* `site/card.mjs` (`rawOf`, `heldValue`, `details`) and
+  `site/app.mjs` (`detailsEl`). The details now hold CV-O2's lines, in order, each a `data-testid="detail-line"`:
+  - `Key: {key}`;
+  - `Owner:` and `Target:`, or `Child:`, `Container:` and `Selector:`, one line each;
+  - one comparison line per row;
+  - `Reply {h} · batch {b} · round {r}`;
+  - `Previous SDD {object}.{member}: {value}` for every member of the previous SDD mapping's `provenance`, then
+    `acceptance`, in the SDD's order.
+  - Every `{value}` is quoted as held. A class or relation reads `{curie} ({label})`, with its CURIE and its label
+    each a quoted element, as everywhere else on the page; `sdd:NoRelation` reads `sdd:NoRelation (No relation)`. A
+    null is the quoted `null`. A cell with no value is `—`, unquoted.
+  - `{object}` and `{member}` are quoted as field names. The line's text is the template's.
+  - Until now the key read `Key {key} · {kind}`, and the previous SDD's mapping was one sentence that dropped members.
+    A null was the bare word `null`.
+  - *A question for the spec (no change made on it):* S-Q1 says "`{value}` is a quoted element", and the UI contract
+    says "every `{value}` a quoted element as the artifact holds it". The builder first made `{curie} ({label})` one
+    quoted element. The judge's V-O3 clause *a quoted text is a substring of the reliance set*, run as a black box on
+    session 265, then failed on every such value (for example `cco:ont00000965 (Directive Information Content
+    Entity)`), because no artifact holds that string. So the builder kept the CURIE and the label as two quoted
+    elements, which the text's "as the artifact holds it" also reads as. If one element is meant, it is a one-line
+    change in `heldParts`.
+- *J-M8-8 and J-M8-9, S-Q2 (one block holds a thing's row; RV-O4).* `site/session.mjs`, `placeThingRows`, which
+  `review()` calls once its sections are built. A C-S6 row on a thing key (E-ACC-UNCONFIRMED, E-ACC-THING-ACT) is
+  moved onto exactly one block:
+  - the authoritative block of the first standing act that names the thing (merges as made, then splits, then
+    confirmations);
+  - else the thing's block in the last section that shows one;
+  - never a pointer block.
+  - The thing is the token the row was placed under, the things merged with it, and every thing whose saved key is
+    `{key}`.
+  - For E-ACC-THING-ACT on a key, `refusalOf` places the row under the act C-S6 refuses on: the first merge, then the
+    first split, that gives that code on that key when applied with the ones before it (`firstFailingAct(act, key)`,
+    the rule the keyless case already used). That act's authoritative block then holds the row. The thing token a
+    decision names cannot be used for this: in session 265 it is the rejected type's referent in reply a142, which no
+    section shows. The first form of this fix matched the split's thing by the key the page predicts for it, and
+    session 265 still showed no row, so that prediction did not give `{key}` there.
+  - Until now the row went on every block of that token. So a known thing shown in two sections had it twice
+    (J-M8-8). A rejected type's referent in a reply no section shows had it nowhere, while a later reply's split named
+    it (J-M8-9).
+  - `goTo` (`site/app.mjs`): the notice's `Go to {key}` and a card's answer 5 link, for a thing refusal, focus the
+    block that holds the row. Before, they matched the first block by token, which could be A's copy or no block.
+- *S-Q3 (a thing key equal to a type's key).* `refusalOf` now gives a thing refusal the place `thing` always. Until now
+  it gave `item` when no thing token was found. `placeRefusal` never puts such a row on an item; with no thing token,
+  it goes beside the save. In `site/card.mjs` (`onThing`), no item shows an outcome for it. Each card's answer 5 takes
+  form (iv), `Save is blocked elsewhere; …`, with `Go to {key}`. Until now the type's card read (i), `Save blocked by
+  this card's type mapping.`
+- *Tests*, each run first on `4628b58e` (it failed), then on the fixed page (it passed):
+  - Site (4 new):
+    - J-M8-8: the judge's steps in the session; one row, on B's known block.
+    - J-M8-9 in small: Reject thing on reply A's referent of `ot:Laptop` (`full/proposal-things.txt`), then reply B
+      (the same reply with one rationale changed), then Split… of B's `t5`. One row, on the `Split from t5` block in
+      B, and the save refuses with it.
+    - S-Q3 on that case and on the judge's control case: no item outcome, and answer 5 in form (iv) with `Go to {key}`.
+    - On `4628b58e`, the J-M8-8 test failed with two blocks and the J-M8-9 test with none; both S-Q3 tests found
+      form (i).
+  - Browser (6 new):
+    - J-M8-7: `ot:Organization`'s lines exactly, with the members read from the fixture; a reply's null
+      (`minimal/proposal-null.txt`) as the quoted `null`; a containment's `Child`, `Container` and `Selector` lines.
+    - J-M8-8: the judge's steps, with one row at every step, after the press too; the notice's link focuses B's block.
+    - J-M8-9: the small case before and after the press; the notice's link and the card's link focus the `Split from`
+      block.
+    - S-Q3: no item outcome, and the card in form (iv).
+    - On `4628b58e`: J-M8-7 found no detail lines. J-M8-8 found two rows, with the link focusing A's block. J-M8-9
+      failed in its driver, because the card gave no link.
+- *The judge's repros on the new page* (`cb26b44a`):
+  - J-M8-8 `repro.mjs`: rows after each step `[0,1,1,1]`, more than one at some step: false.
+  - J-M8-9 `control.mjs`: refused true; no row before the press: false; rows after the press: 1. Answer 5 is now
+    (iv) with `Go to ot:Organization`.
+  - J-M8-7 `repro.mjs`: the lines are as above, and `a value shown as the unquoted word null: false`. Its first
+    VERDICT, `previous-SDD line omits … : true`, looks for the old one-line form `Previous SDD: …`. That line is gone:
+    every member is now its own line, as the output lists. The builder reads that verdict as keyed to the old wording,
+    not as the defect.
+  - J-M8-9 session 265, `node harness/props/v-o10.mjs --dist <page> --recorded b6cd6c4 --no-pins --sessions 265`,
+    run as a black box with the harness at `546bab6`:
+    - On `cb26b44a`: V-O1 7/7, V-O2 7/7, V-O3 2/7. The three *preview equals save* failures (steps 27 and 29 and the
+      final press) are gone, as are the two *at most one row* failures `session-265-29cc96c1.txt` lists.
+    - The first form of the fix (`2cca7819`) still failed the three, with answer 5 already in form (iv). That is what
+      led to the failing-act placement above.
+    - V-O3 *an unquoted text is fixed UI text or RV-O1 vocabulary* fails 46,341 times (24,687 on `29cc96c1`). The
+      samples it prints are all S-Q1's new lines: `Key: {q}`, `Previous SDD {q}.{q}: {q}`, `Owner: {q}`, `Target:
+      {q}`, `Child: {q}`, `Container: {q}` and `Selector: {q}`. The builder reads this as a harness that predates S-Q1
+      (the judge's harness is now at `e07c93b`, not yet merged here).
+    - V-O3 *a quoted text is a substring of the reliance set* passes on `cb26b44a`. It failed 6,977 times on the
+      one-element form; see S-Q1 above.
+  - The judge's updated repros (`j-m8-7/repro.mjs`, `j-m8-8/repro.mjs`, `j-m8-9/repro-short.mjs`, from harness
+    `e07c93b`) are not yet on prop-008 (still `546bab6`), so the builder has not run them.
+
+| Suite | After this addendum |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 136/136 |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 126/126, 126/126, 126/126 |
+
+Page: `dist/index.html` 2,563,515 bytes, sha256 `cb26b44a8e012692836312a2e1744ea6d93d436fae390a718ec6d11a0552a551`.

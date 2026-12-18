@@ -367,12 +367,14 @@ function detailsEl(op, it, m, saveRows) {
   const el = h('details', { 'data-testid': 'item-details', class: 'item-details', open: detailsOpen.has(it.key) ? true : null,
     ontoggle: (e) => { if (e.target.open) detailsOpen.add(it.key); else detailsOpen.delete(it.key); } },
   h('summary', {}, DETAILS_SUMMARY),
-  h('p', { class: 'detail' }, 'Key ', q(it.key, 'key'), ' · ', q(it.kind, 'kind')),
-  d.raw.map((x) => h('p', { class: 'detail' }, x.name, ': LLM recommends ', raw(x.llm), ' · Previous SDD ', raw(x.previous), ' · Selected for saving ', raw(x.selected))),
-  d.ends.length ? h('p', { class: 'detail' }, sep(d.ends.map(([k, v]) => [q(k, 'field-name'), ' ', qOrDash(v)]), ' · ')) : null,
-  d.reply ? h('p', { class: 'detail' }, 'Reply ', q(d.reply.sha, 'hash'), ' · batch ', q(d.reply.batch), ' · round ', q(d.reply.round)) : null,
-  d.previous && d.previous.acceptance ? h('p', { class: 'detail' }, 'Previous SDD: the acceptance by ', qOrDash(d.previous.acceptance.by), ' at ', qOrDash(d.previous.acceptance.at),
-    d.previous.provenance && d.previous.provenance.checkReportSha256 ? [', check report ', q(d.previous.provenance.checkReportSha256, 'hash')] : null) : null,
+  // CV-O2 Details, RV-O1 (S-Q1, 2026-12-18; UI-CONTRACT Details): one fixed line each, in this order, each a detail-line;
+  // every value one quoted element as the artifact holds it (`null` included), `—` unquoted for a cell with no value.
+  // Until this revision the key had an unlisted label and the previous SDD's mapping was one sentence that dropped members.
+  h('p', { class: 'detail', 'data-testid': 'detail-line' }, 'Key: ', q(it.key, 'key')),
+  d.ends.map(([name, v]) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, name, ': ', raw(v))),
+  d.raw.map((x) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, x.name, ': LLM recommends ', raw(x.llm), ' · Previous SDD ', raw(x.previous), ' · Selected for saving ', raw(x.selected))),
+  d.reply ? h('p', { class: 'detail', 'data-testid': 'detail-line' }, 'Reply ', q(d.reply.sha, 'hash'), ' · batch ', q(d.reply.batch), ' · round ', q(d.reply.round)) : null,
+  d.previous.map(([o, k, v]) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, 'Previous SDD ', q(o, 'field-name'), '.', q(k, 'field-name'), ': ', P(v))),
   replyRegionEl(op, it),
   saveRows.map(problemRow));
   return el;
@@ -692,6 +694,9 @@ function goTo(r) {
   // `Reply {h}`) focuses the authoritative note, block or confirmation in that section, never a copy another section
   // shows. Should that section show none (a case the builder reports for a ruling, Q-M8-12 (ii)), the first on the page,
   // as before.
+  /** The thing block that holds the row of the save check (not inside an item), if any. */
+  const rowBlock = (scope) => [...scope.querySelectorAll('[data-save-check]')].filter((x) => !x.closest('[data-testid="item"]'))
+    .map((x) => x.closest('[data-testid="thing"]')).find(Boolean) ?? null;
   const target = (scope) => {
     const all = (sel) => [...scope.querySelectorAll(sel)];
     return r.place === 'previous' ? document.querySelector('[data-testid="previous"]')
@@ -700,6 +705,9 @@ function goTo(r) {
         : r.place === 'split-made' ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing && !x.hasAttribute('data-split-elsewhere'))
         : r.place === 'confirmation' ? all('[data-testid="confirmation"]').find((x) => x.getAttribute('data-confirmed') === r.thing)
         : r.place === 'split' && r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing && !x.hasAttribute('data-split-elsewhere'))
+        // RV-O4 (S-Q2, 2026-12-18; J-M8-8, J-M8-9): a refusal on a thing key goes to the one block that holds its row,
+        // which may be another section's block of the thing, or an act's authoritative block; else, as before, by token.
+        : r.place === 'thing' ? rowBlock(scope) ?? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
         : r.thing ? all('[data-testid="thing"]').find((x) => x.getAttribute('data-token') === r.thing)
           : all('[data-testid="item"]').find((x) => x.getAttribute('data-key') === r.key);
   };

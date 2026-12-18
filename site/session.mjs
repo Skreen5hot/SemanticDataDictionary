@@ -1336,6 +1336,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         b.confirmedElsewhere = { ...p, h: h8(R), report: s.reports[R].sha256 };
       }
     }
+    placeThingRows(groups, thingRows, model, auth, valid);
     for (const it of [...loose, ...groups.flatMap((g) => [...g.blocks.flatMap((b) => b.items), ...g.record.items, ...g.notSaid.items, ...g.others])]) {
       it.notCarried = relationNotCarried(it);
     }
@@ -1450,6 +1451,51 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
   }
 
   const push = (map, k, row) => { if (!map.has(k)) map.set(k, []); map.get(k).push(row); };
+  /** A C-S6 refusal row that names a thing key (RV-O4; S-Q3, 2026-12-18). */
+  const thingKeyed = (r) => Boolean(r && r.key !== null && r.key !== undefined && (r.code === 'E-ACC-UNCONFIRMED' || r.code === 'E-ACC-THING-ACT'));
+
+  /**
+   * RV-O4 (S-Q2, 2026-12-18; the judge's J-M8-8 and J-M8-9): a C-S6 row on a thing key is on exactly one block of that
+   * thing. When an act that names the thing stands, on that act's authoritative block (CV-O2, *Where an act on a thing is
+   * made*), the first in the order the save gives acts: merges in the order made, then splits, then confirmations; else on
+   * the thing's block in the last section, in page order, that shows one. A pointer block (`Split from` elsewhere, a merge
+   * pointer; `passive`) never holds it. Until this revision the row went on every block of the token it was placed under,
+   * so a known thing shown in two sections had it twice (J-M8-8), and a thing shown by no block of that token, as a
+   * rejected type's referent in a reply no section shows while a later reply's split names it, had it nowhere (J-M8-9).
+   * The thing is the one the save keys `{key}`: the token the row was placed under, the things merged with it, and every
+   * thing whose saved key is `{key}`. Changes `groups`' block rows in place.
+   */
+  function placeThingRows(groups, thingRows, model, auth, valid) {
+    const keyOf = (t) => model.savedKey(model.splitOf(t) ? t : model.find(t));
+    const blocks = groups.flatMap((g) => g.blocks.filter((b) => !b.passive).map((b) => ({ R: g.reportId, b })));
+    for (const [tok, list] of thingRows) {
+      const own = (list || []).filter(thingKeyed);
+      if (own.length === 0) continue;
+      const K = own[0].key;
+      const root = model.splitOf(tok) ? tok : model.find(tok);
+      const isThing = (t) => t === tok || (!model.splitOf(t) && model.find(t) === root) || keyOf(t) === K;
+      const first = (R, pred) => (R !== null && R !== undefined ? blocks.find((x) => x.R === R && pred(x.b)) : null) ?? blocks.find((x) => pred(x.b)) ?? null;
+      let at = null;
+      for (const m of model.merges) {
+        if (at) break;
+        if (isThing(m.a) || isThing(m.b)) at = first(auth.get(m), (b) => b.mergeNotes.some((n) => n.tokens[0] === m.a && n.tokens[1] === m.b));
+      }
+      for (const sp of model.splits) {
+        if (at) break;
+        if (isThing(sp.thing) || isThing(sp.token)) at = first(valid(sp.section) ? sp.section : null, (b) => b.token === sp.token);
+      }
+      for (const [ct, c] of confirmationsHeld()) {
+        if (at) break;
+        if (isThing(ct)) at = first(valid(c.section) ? c.section : null, (b) => Boolean(b.confirmation) && b.confirmation.token === ct);
+      }
+      if (!at) at = [...blocks].reverse().find((x) => isThing(x.b.token)) ?? null;
+      if (!at) continue;
+      const mine = new Set(own);
+      for (const x of blocks) if (x.b.rows.some((r) => mine.has(r))) x.b.rows = x.b.rows.filter((r) => !mine.has(r));
+      at.b.rows = [...at.b.rows, ...own];
+    }
+  }
+
   /**
    * Where the rows of a refusal go (CV-O3, RV-O4): a refusal on save (C-S6, e.g. R-S35's E-ACC-RANGE; CV-O3 v0.10) on the
    * item it names; v1.0 (RV-O4): one about a thing (E-ACC-UNCONFIRMED, E-ACC-THING-ACT) on that thing's block; 2026-12-13
@@ -1470,6 +1516,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (tok) push(thingRows, model.splitOf(tok) ? tok : model.find(tok), r);
       else if (place.kind === 'merge') push(mergeRows, `${place.merge.a} ${place.merge.b}`, r);
       else if (place.kind === 'previous' && s.previous) previousRows.push(r);
+      // S-Q3 (2026-12-18): a row on a thing key names no item, even when the key equals a mapping's key.
+      else if (thingKeyed(r)) rows.push(r);
       else if (r.key !== null && shown.has(r.key)) push(itemRows, r.key, r);
       else rows.push(r);
     });
@@ -2218,8 +2266,14 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const row = refusalRow(error);
     const fresh = new Set(effective.filter((d) => d.decision === 'accept').map(tokenNamedBy).filter((t) => t !== null));
     if (row.code === 'E-ACC-UNCONFIRMED' || (row.code === 'E-ACC-THING-ACT' && row.key !== null)) {
-      const tok = thingTokenFor(row, effective, fresh, model);
-      return { rows: [row], things: [tok], place: { kind: tok ? 'thing' : row.key !== null ? 'item' : null } };
+      // RV-O4 (S-Q2, 2026-12-18; J-M8-9): E-ACC-THING-ACT on a key fails on a merge or split that names the thing; the
+      // row is placed under that act (its survivor, or its split's token), whose authoritative block holds it. The thing
+      // a decision names may be shown by no block (a rejected type's referent in a reply no section shows).
+      const at = row.code === 'E-ACC-THING-ACT' ? firstFailingAct(act, row.key) : null;
+      const tok = at && at.kind === 'split' ? (model.splits.find((x) => x.index === at.index) ?? model.splits[at.index]).token
+        : at && at.kind === 'merge' ? model.find(model.merges[at.index].survivor) : thingTokenFor(row, effective, fresh, model);
+      // S-Q3 (2026-12-18): it names the thing, never an item, even when its key equals a mapping's key.
+      return { rows: [row], things: [tok], place: { kind: 'thing' } };
     }
     if (row.code === 'E-ACC-THING-ACT') {
       const at = firstFailingAct(act);
@@ -2238,9 +2292,10 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * The first act of a save that C-S6 refuses E-ACC-THING-ACT with no key: the merges in the order made, then the
    * splits, each tried with the ones before it ({kind, index}), or null.
    */
-  function firstFailingAct(act) {
+  function firstFailingAct(act, key = null) {
     const d = act.decisions;
-    const thingActNull = (r) => r.error && r.error.code === 'E-ACC-THING-ACT' && (r.error.extra?.key ?? null) === null;
+    // 2026-12-18 (S-Q2, J-M8-9): with `key`, the first act C-S6 refuses with E-ACC-THING-ACT on that key.
+    const thingActNull = (r) => r.error && r.error.code === 'E-ACC-THING-ACT' && (r.error.extra?.key ?? null) === key;
     for (let i = 0; i < d.merges.length; i++) {
       if (thingActNull(applyAct(act, { ...d, merges: d.merges.slice(0, i + 1), splits: [], confirmations: [] }))) return { kind: 'merge', index: i };
     }

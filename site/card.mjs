@@ -87,12 +87,21 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     }
     return null;
   }
-  /** The raw value of `field` for the details: `{curie} ({label})` for a term, else the value itself. */
+  /**
+   * The raw value of `field` for the details (CV-O2 Details; S-Q1, 2026-12-18), as the artifact holds it: a class or a
+   * relation as `{curie} ({label})`, its CURIE and its label each quoted as everywhere on the page (`sdd:NoRelation (No
+   * relation)`); any other value its text, quoted, `null` included. Null for a cell that holds no value (shown `—`, not
+   * quoted).
+   */
   function rawOf(field, m) {
     if (!m) return null;
     const v = field === 'referent' ? m.referentClass : m[field];
     if (v === undefined) return null;
-    if (v === null) return 'null';
+    return heldParts(v);
+  }
+  /** A value as the artifact holds it, for the details (S-Q1). */
+  function heldParts(v) {
+    if (v === NO_RELATION) return [Q(v), ' (No relation)'];
     const t = typeof v === 'string' ? terms.get(v) : null;
     return t ? [Q(v), ' (', Q(t.label), ')'] : Q(typeof v === 'string' ? v : JSON.stringify(v));
   }
@@ -191,12 +200,16 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     if (it.canKeep) effects.keep = `Stops reconsidering: the carried value, with its acceptance, stays selected, and what ${save} records does not change.`;
     if (it.canReconsider) effects.reconsider = [`Opens this ${K} for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected.`,
       kind === 'type' ? ' The carried references and containments that connect it are reconsidered with it.' : null];
-    // Details.
+    // Details (CV-O2; S-Q1, 2026-12-18: one fixed line each, in this order). `ends` are the mapping's `source` members,
+    // `Owner`, `Target` or `Child`, `Container`, `Selector`; `previous` is one line per member of the previous SDD
+    // mapping's `provenance`, then of its `acceptance`, in the SDD's order, each value as held.
+    const members = (o) => (prev && prev[o] && typeof prev[o] === 'object' ? Object.entries(prev[o]).map(([k, v]) => [o, k, heldParts(v)]) : []);
+    const end = (name, v) => [name, v === undefined ? null : heldParts(v)];
     const details = {
       key, raw: cells.map((c) => ({ name: c.name, llm: c.raw.llm, previous: c.raw.previous, selected: c.raw.selected })),
-      ends: kind === 'reference' ? [['owner', s.owner], ['target', s.target]] : kind === 'containment' ? [['child', s.child], ['container', s.container], ['selector', s.selector]] : [],
+      ends: kind === 'reference' ? [end('Owner', s.owner), end('Target', s.target)] : kind === 'containment' ? [end('Child', s.child), end('Container', s.container), end('Selector', s.selector)] : [],
       reply: it.reportId !== null && it.mapping ? B.reply(it.reportId) : null,
-      previous: prev ? { provenance: prev.provenance ?? null, acceptance: prev.acceptance ?? null } : null,
+      previous: prev ? [...members('provenance'), ...members('acceptance')] : [],
     };
     return { key, kind, kindText: K, title, rows: cells, line, effects, details, selection: sel.state, outcome: null };
   }
@@ -206,6 +219,10 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
   const p = B.preview;
   const note = p ? previewNote(save) : null;
   const refusal = p && !p.saves ? p : null;
+  // S-Q3 (2026-12-18; CV-O3, *The outcome on an item* and (i)): a refusal that names a thing key (E-ACC-UNCONFIRMED,
+  // E-ACC-THING-ACT) names no item, even when the key equals a mapping's key (SDD R-S39 keys a type's referent by its
+  // type's key): no item shows an outcome for it, and each card's Save outcome is (iv), with Go to {key}.
+  const onThing = Boolean(refusal && refusal.key !== null && refusal.key !== undefined && (refusal.code === 'E-ACC-UNCONFIRMED' || refusal.code === 'E-ACC-THING-ACT'));
   const range = refusal && refusal.code === 'E-ACC-RANGE' && refusal.key && slotOf(refusal.key) && ['reference', 'containment'].includes(slotOf(refusal.key).kind) ? B.sameCause(refusal.key) : null;
   const related = new Set(range ? range.related : []);
   /** The link the notice beside Save gives for the refusal (CV-O3), as a target for Go to; null when it gives none. */
@@ -249,7 +266,7 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     return ['"', Q(label(c.relation)), '" relates ', joined(termLabels(t.domain)), ' to ', joined(termLabels(t.range)), '. ', Q(typeName(c.type)), "'s selected class, ",
       Q(label(c.referentClass)), ', is not ', joined(termLabels(side)), ', so "', Q(typeName(from)), ' — ', Q(label(c.relation)), ' → ', Q(typeName(to)), '" cannot be saved.'];
   };
-  if (refusal && refusal.key && model.has(refusal.key) && (refusal.place ? ['item', null, undefined].includes(refusal.place.kind) : true) &&
+  if (refusal && !onThing && refusal.key && model.has(refusal.key) && (refusal.place ? ['item', null, undefined].includes(refusal.place.kind) : true) &&
       (refusal.rows === null || (B.placement.itemRows.get(refusal.key) || []).length > 0)) {
     const m = model.get(refusal.key);
     const it = items.get(refusal.key);
@@ -361,7 +378,7 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     if (!p) out = { text: `No preview yet: ${save} is not available.`, link: null, note: null };
     else if (p.saves) {
       out = { text: mine.map((k) => { const s = selectionOf(k).state; return `If saved now, the ${kindText(k)} ${s === 'accepted' ? 'is recorded as you selected it.' : s === 'carried' ? 'is recorded as carried from the previous SDD.' : 'is listed as open.'}`; }).join(' '), link: null, note };
-    } else if (refusal.key && mine.includes(refusal.key)) {
+    } else if (!onThing && refusal.key && mine.includes(refusal.key)) {
       out = { text: [`Save blocked by this card's ${kindText(refusal.key)}.`, ' ', range && refusal.key === c ? causeParts() : messageParts()], link: null, note };
     } else if (range && range.cause.type === t) {
       out = { text: ['Save blocked: ', Q(refusal.key), " cannot be saved with this type's selected class, ", Q(label(range.cause.referentClass)), '.'], link: { label: ['Go to ', Q(refusal.key)], key: refusal.key, target: { place: 'item', key: refusal.key } }, note };

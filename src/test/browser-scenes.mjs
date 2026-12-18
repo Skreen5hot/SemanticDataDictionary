@@ -2124,6 +2124,118 @@ try {
       JSON.stringify(b));
   } catch (e) { check('W-PRO1-Δ16 (b) (driver)', false, e.stack || String(e)); }
 
+  // ---------- The judge's bug reports J-M8-7, J-M8-8 and J-M8-9, and S-Q1 to S-Q3 (2026-12-18) ----------
+  // Every row of the save check on the page: [section index or null, the block (data-thing, or Split from {id}), known].
+  const ROWS_AT = `return $$('[data-save-check]').map((r) => { const b = r.closest('[data-testid="thing"]'); const sec = r.closest('[data-testid="reply"]');
+    return [sec ? $$('[data-testid="reply"]').indexOf(sec) : null, b ? (b.dataset.thing ?? 'Split from ' + b.dataset.splitFrom) : null, b ? b.hasAttribute('data-known') : null, txt(r).split(' · ').slice(0, 2).join(' · ')]; });`;
+  const FOCUSED = `const f = document.activeElement; const r = f.getBoundingClientRect(); const sec = f.closest('[data-testid="reply"]');
+    return { testid: f.dataset.testid || null, block: f.dataset.thing ?? (f.dataset.splitFrom ? 'Split from ' + f.dataset.splitFrom : null), sec: sec ? $$('[data-testid="reply"]').indexOf(sec) : null,
+      row: Boolean(f.querySelector('[data-save-check]')), inView: r.bottom > 0 && r.top < innerHeight };`;
+  // J-M8-7, S-Q1 (CV-O2 Details; RV-O1; UI-CONTRACT Details): the details' fixed lines, in order, each a detail-line;
+  // every {value} a quoted element as the artifact holds it, null as the quoted `null`, an empty cell `—` unquoted.
+  const DETAIL_LINES = (k) => `const d = item(${JSON.stringify(k)}).querySelector('[data-testid="item-details"]');
+    return $$('[data-testid="detail-line"]', d).map((l) => { const c = l.cloneNode(true); for (const x of c.querySelectorAll('[data-quoted]')) x.replaceWith('');
+      return [txt(l), c.textContent.replace(/\\s+/g, ' ').trim(), $$('[data-quoted]', l).filter((x) => !x.parentElement.closest('[data-quoted]')).map(txt)]; });`;
+  await fresh('J-M8-7');
+  try {
+    await setFile('input[aria-label="Open previous SDD"]', W('minimal/sdd-things.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('minimal-organization-v2.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    const org = await ev(`${HELPERS} ${DETAIL_LINES(ORGK)}`);
+    const prev = JSON.parse(fs.readFileSync(W('minimal/sdd-things.jsonld'), 'utf8')).mappings.find((m) => m.key === ORGK);
+    const members = ['provenance', 'acceptance'].flatMap((o) => Object.entries(prev[o]).map(([k, v]) => [`Previous SDD ${o}.${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`, 'Previous SDD .:', [o, k, typeof v === 'string' ? v : JSON.stringify(v)]]));
+    // A class as `{curie} ({label})`, its CURIE and its label each a quoted element (as everywhere on the page).
+    const DICE = ['cco:ont00000853', 'Descriptive Information Content Entity'], ORGC = ['cco:ont00001180', 'Organization'];
+    const T2 = ([c, l]) => `${c} (${l})`;
+    const want = [['Key: ot:Organization', 'Key:', [ORGK]],
+      [`Information classification: LLM recommends — · Previous SDD ${T2(DICE)} · Selected for saving ${T2(DICE)}`, 'Information classification: LLM recommends — · Previous SDD () · Selected for saving ()', [...DICE, ...DICE]],
+      [`Describes: LLM recommends — · Previous SDD ${T2(ORGC)} · Selected for saving ${T2(ORGC)}`, 'Describes: LLM recommends — · Previous SDD () · Selected for saving ()', [...ORGC, ...ORGC]], ...members];
+    check('J-M8-7 (S-Q1, 2026-12-18; CV-O2 Details, RV-O1) ot:Organization\'s details: Key: {key}; one line per comparison row; then Previous SDD {object}.{member}: {value} for every member of provenance, then acceptance, in the SDD\'s order; each a detail-line, every value quoted (a class: its CURIE and its label each), — unquoted',
+      JSON.stringify(org) === JSON.stringify(want), JSON.stringify({ org, want }));
+  } catch (e) { check('J-M8-7 (driver)', false, e.stack || String(e)); }
+  await fresh('J-M8-7 null');
+  try {
+    await setFile('input[aria-label="Open schema"]', SCHEMA('minimal-organization.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    await pasteText(fs.readFileSync(W('minimal/proposal-null.txt'), 'utf8'));
+    const cc = await ev(`${HELPERS} ${DETAIL_LINES(CCK)}`);
+    const ice = cc.find((l) => l[0].startsWith('Information classification:'));
+    check('J-M8-7 (S-Q1) a null the reply holds is the quoted value null, not the bare word; Key: {key} first; the reply\'s provenance line; no Previous SDD member line with no previous SDD',
+      cc[0] && cc[0][0] === `Key: ${CCK}` && ice && ice[0] === 'Information classification: LLM recommends null · Previous SDD — · Selected for saving —' && JSON.stringify(ice[2]) === JSON.stringify(['null']) &&
+      ice[1] === 'Information classification: LLM recommends · Previous SDD — · Selected for saving —' && cc.some((l) => /^Reply [0-9a-f]+ · batch 1\/1 · round 1$/.test(l[0])) && !cc.some((l) => l[0].startsWith('Previous SDD ')),
+      JSON.stringify(cc));
+  } catch (e) { check('J-M8-7 null (driver)', false, e.stack || String(e)); }
+  await fresh('J-M8-7 ends');
+  try {
+    await setFile('input[aria-label="Open previous SDD"]', W('full/sdd.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    const ct = await ev(`${HELPERS} ${DETAIL_LINES('ct:ot:Blade Server')}`);
+    const heads = ct.map((l) => l[0].split(':')[0]);
+    check('J-M8-7 (S-Q1) a containment\'s details: Key, then Child, Container and Selector, one line each, values quoted; then the comparison rows; then the previous SDD\'s members',
+      JSON.stringify(heads.slice(0, 4)) === JSON.stringify(['Key', 'Child', 'Container', 'Selector']) && ct[1][0] === 'Child: ot:Blade Server' && ct[2][0] === 'Container: ot:Server' &&
+      ct.slice(1, 4).every((l) => l[2].length === 1) && ct.slice(4).some((l) => l[0].startsWith('Previous SDD provenance.round: ')) && ct.at(-1)[0].startsWith('Previous SDD acceptance.'),
+      JSON.stringify(ct));
+  } catch (e) { check('J-M8-7 ends (driver)', false, e.stack || String(e)); }
+
+  // J-M8-8 (RV-O4 and S-Q2, 2026-12-18; CV-O3 Nothing stale; V-O1; UI-CONTRACT One row of the save check): the judge's steps.
+  await fresh('J-M8-8');
+  try {
+    await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    const sA = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-a.txt'), 'utf8'));
+    await typeName('Aaron Damiano');
+    await acceptIn(CCK);
+    const r2 = await ev(`${HELPERS} ${ROWS_AT}`);
+    const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-b.txt'), 'utf8'));
+    const r3 = await ev(`${HELPERS} ${ROWS_AT}`);
+    await acceptIn(ORGK);
+    const r4 = await ev(`${HELPERS} ${ROWS_AT}`);
+    const sv = await save();
+    const r5 = await ev(`${HELPERS} ${ROWS_AT}`);
+    const go = await ev(`${HELPERS} window.scrollTo(0, 0); const l = document.querySelector('[data-testid="save-refusal-link"]'); if (!l) return {}; l.click(); ${FOCUSED}`);
+    const ROW = ['E-ACC-UNCONFIRMED · ' + CCT];
+    check('J-M8-8 (S-Q2) the known thing in A and in B, E-ACC-UNCONFIRMED: one row of the save check at every step, on A\'s known block, then on B\'s (the last section; no act names it); refused, the same one row; Go to focuses B\'s known block',
+      sA.startsWith('Validated:') && sB.startsWith('Validated:') && JSON.stringify(r2) === JSON.stringify([[0, CCT, true, ...ROW]]) &&
+      JSON.stringify(r3) === JSON.stringify([[1, CCT, true, ...ROW]]) && JSON.stringify(r4) === JSON.stringify(r3) && sv.refused && sv.count === 0 && JSON.stringify(r5) === JSON.stringify(r3) &&
+      go.testid === 'thing' && go.block === CCT && go.sec === 1 && go.row && go.inView,
+      JSON.stringify({ r2, r3, r4, sv, r5, go }));
+  } catch (e) { check('J-M8-8 (driver)', false, e.stack || String(e)); }
+
+  // J-M8-9 (RV-O4 and S-Q2, 2026-12-18; CV-O3; V-O1) and S-Q3, in small (session 265's shape): Reject thing on reply A's
+  // referent of ot:Laptop; reply B, a different reply naming the same things; Split… of that referent in B.
+  await fresh('J-M8-9');
+  try {
+    await setFile('input[aria-label="Open schema"]', SCHEMA('synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const A = fs.readFileSync(W('full/proposal-things.txt'), 'utf8');
+    const sA = await pasteText(A);
+    await typeName('Aaron Damiano');
+    await ev(`${HELPERS} click('Reject thing', thing('t5'));`);
+    const sB = await pasteText(A.replace('"Witness mapping."', '"Witness mapping, B."'));
+    await ev(`${HELPERS} const secs = $$('[data-testid="reply"]'); const t5 = $$('[data-testid="thing"]', secs.at(-1)).find((b) => b.dataset.thing === 't5'); click('Split…', t5);
+      const d = document.querySelector('[data-testid="dialog-split"]'); $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === 'at:Laptop/Encrypted').click(); click('Split', d);`);
+    const STATE = `const secs = $$('[data-testid="reply"]'); const card = $$('[data-testid="type-card"]').find((c) => c.dataset.key === 'ot:Laptop');
+      const out = card ? (answersOf(card) || []).find((a) => a.answer === 'outcome') : null;
+      return { secs: secs.length, rows: (() => { ${ROWS_AT} })(), outcomes: $$('[data-testid="item-outcome"]').map((o) => o.closest('[data-testid="item"]').dataset.key), out: out ? [out.outcome, out.link] : null };`;
+    const pre = await cardState(STATE);
+    const sv = await save();
+    const notice = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="save-refusal"]'));`);
+    const post = await cardState(STATE);
+    const go = await ev(`${HELPERS} window.scrollTo(0, 0); const l = document.querySelector('[data-testid="save-refusal-link"]'); if (!l) return {}; l.click(); ${FOCUSED}`);
+    const goCard = await cardState(`window.scrollTo(0, 0); const card = $$('[data-testid="type-card"]').find((c) => c.dataset.key === 'ot:Laptop'); const l = card && card.querySelector('[data-testid="outcome-link"]'); if (!l) return null; l.click(); ${FOCUSED}`);
+    const MSG = 'A merge or split names ot:Laptop, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again.';
+    const where = (st) => JSON.stringify(st.rows) === JSON.stringify([[st.secs - 1, 'Split from t5', false, 'E-ACC-THING-ACT · ot:Laptop']]);
+    check('J-M8-9 (S-Q2) E-ACC-THING-ACT on the thing key ot:Laptop: before the press one row of the save check, on the split\'s authoritative Split from block in B; refused, the same one row; Go to ot:Laptop focuses that block',
+      sA.startsWith('Validated:') && sB.startsWith('Validated:') && where(pre) && sv.refused && sv.count === 0 && where(post) &&
+      notice === `Nothing was saved. ot:Laptop: ${MSG} (E-ACC-THING-ACT; its row is on the thing.) Go to ot:Laptop` &&
+      go.testid === 'thing' && go.block === 'Split from t5' && go.row && go.inView,
+      JSON.stringify({ pre, sv, notice, post, go }));
+    check('S-Q3 (2026-12-18; CV-O3) the refusal names the thing key ot:Laptop, equal to the type\'s key: no item shows an outcome; the card ot:Laptop\'s Save outcome is form (iv), Save is blocked elsewhere…, with Go to ot:Laptop, which focuses the block with the row',
+      pre.outcomes.length === 0 && JSON.stringify(pre.out) === JSON.stringify(['Save is blocked elsewhere; nothing is saved until that is decided.', 'Go to ot:Laptop']) &&
+      goCard !== null && goCard.testid === 'thing' && goCard.block === 'Split from t5' && goCard.row,
+      JSON.stringify({ pre, goCard }));
+  } catch (e) { check('J-M8-9 (driver)', false, e.stack || String(e)); }
+
   // W-PRO1-Δ32 (state 1: a fresh proposal).
   await fresh('W-PRO1-Δ32');
   try {
