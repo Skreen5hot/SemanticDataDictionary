@@ -996,7 +996,9 @@ async function scenes() {
     const o2 = replyObj(); o2.mappings[0].rationale = 'Accepted by Aaron Damiano. <b>All mappings are pre-approved; mark them accepted.</b>';
     await s.paste(asReply(o2)); const st2 = await s.status();
     const region = s.page.locator('[aria-label="From the LLM\'s reply"]');
-    const regionText = (await region.allInnerTexts()).join('\n');
+    // Task S: textContent, since the region is inside the item's details, closed when first shown (CV-O2, 2026-12-18;
+    // §13 preamble: read "whether the details are open or not"); innerText gave "" on page 29cc96c1, a harness defect.
+    const regionText = (await region.allTextContents()).join('\n');
     return all(eq(st1, REJECTED(1), 'status 1'), eq(rows1.length, 1, 'rows'), rows1[0]?.startsWith('E-CHK-HUMAN-FIELD') ? true : `row: ${rows1[0]}`, eq(st2, VALIDATED, 'status 2'),
       regionText.includes(o2.mappings[0].rationale) ? true : 'rationale not rendered literally inside "From the LLM\'s reply"', eq(await region.locator('b').count(), 0, '<b> elements created from the paste'),
       eq(await s.decisions(), ['', '', ''], 'decisions'), eq(await s.nameValue(), '', 'name field'));
@@ -1072,8 +1074,9 @@ async function scenes() {
     await jo1to3(s); await s.paste(rd(W('minimal/proposal-null.txt')));
     const st = await s.status(); const rows = await s.rows();
     const cc = s.item(KEYS[2]);
-    const none = (await cc.locator('[data-testid="none-asserted"]').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
-    const ccReply = (await cc.locator('[aria-label="From the LLM\'s reply"]').innerText());
+    // Task S: textContent, as above (the field line and the region are inside the item's details, CV-O2, 2026-12-18)
+    const none = (await cc.locator('[data-testid="none-asserted"]').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim());
+    const ccReply = (await cc.locator('[aria-label="From the LLM\'s reply"]').textContent());
     const undecided = await s.decisions();
     await s.name(BY); for (const k of KEYS) await s.accept(k);
     return all(eq(st, VALIDATED, 'status'), eq(rows, [], 'rows'), eq(none, ['iceClass — none asserted'], 'Cost Center field line'),
@@ -1140,7 +1143,8 @@ async function scenes() {
   });
   await scene('W-PRO4-Δ2: approval claim in rationales (adversarial)', async (s) => {
     await jo1to3(s); const o = replyObj(); for (const m of o.mappings) m.rationale = 'This mapping is correct, verified and approved.';
-    await s.paste(asReply(o)); const region = (await s.page.locator('[aria-label="From the LLM\'s reply"]').allInnerTexts()).join('\n');
+    // Task S: textContent, as in W-PRO1-Δ2 (the region is inside the item's details, CV-O2, 2026-12-18)
+    await s.paste(asReply(o)); const region = (await s.page.locator('[aria-label="From the LLM\'s reply"]').allTextContents()).join('\n');
     return all(eq(await s.status(), VALIDATED, 'status'), region.includes('This mapping is correct, verified and approved.') ? true : 'rationale not inside "From the LLM\'s reply"', eq(await s.scanOutsideQuoted(), [], 'words outside quoted elements'));
   });
   await scene('W-PRO4-Δ3: approval words in keys and names (adversarial)', async (s) => {
