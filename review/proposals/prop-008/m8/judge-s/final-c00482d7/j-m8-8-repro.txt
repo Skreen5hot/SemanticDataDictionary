@@ -1,0 +1,80 @@
+{
+ "step": "1. reply A checked",
+ "status": "Validated: structure, coverage, terms and categories checked",
+ "sections": [
+  "4deea2dc"
+ ],
+ "knownBlocks": [
+  "th:at:Organization/Cost Center in 4deea2dc"
+ ],
+ "saveCheckRows": [],
+ "answer5": [
+  "If saved now, the type mapping is recorded as carried from the previous SDD."
+ ]
+}
+{
+ "step": "2. on A: Accept Cost Center (no Confirm assessed on the known block)",
+ "status": "Validated: structure, coverage, terms and categories checked",
+ "sections": [
+  "4deea2dc"
+ ],
+ "knownBlocks": [
+  "th:at:Organization/Cost Center in 4deea2dc"
+ ],
+ "saveCheckRows": [
+  {
+   "in": "section 4deea2dc, block th:at:Organization/Cost Center (known)",
+   "text": "E-ACC-UNCONFIRMED · th:at:Organization/Cost Center · — · cco:ont00000965 · R-S38 — The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+  }
+ ],
+ "answer5": [
+  "Save is blocked elsewhere; nothing is saved until that is decided."
+ ]
+}
+{
+ "step": "3. reply B checked",
+ "status": "Validated: structure, coverage, terms and categories checked",
+ "sections": [
+  "4deea2dc",
+  "3cc841b5"
+ ],
+ "knownBlocks": [
+  "th:at:Organization/Cost Center in 4deea2dc",
+  "th:at:Organization/Cost Center in 3cc841b5"
+ ],
+ "saveCheckRows": [
+  {
+   "in": "section 3cc841b5, block th:at:Organization/Cost Center (known)",
+   "text": "E-ACC-UNCONFIRMED · th:at:Organization/Cost Center · — · cco:ont00000965 · R-S38 — The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+  }
+ ],
+ "answer5": [
+  "Save is blocked elsewhere; nothing is saved until that is decided."
+ ]
+}
+{
+ "step": "4. on B: Accept ot:Organization",
+ "status": "Validated: structure, coverage, terms and categories checked",
+ "sections": [
+  "4deea2dc",
+  "3cc841b5"
+ ],
+ "knownBlocks": [
+  "th:at:Organization/Cost Center in 4deea2dc",
+  "th:at:Organization/Cost Center in 3cc841b5"
+ ],
+ "saveCheckRows": [
+  {
+   "in": "section 3cc841b5, block th:at:Organization/Cost Center (known)",
+   "text": "E-ACC-UNCONFIRMED · th:at:Organization/Cost Center · — · cco:ont00000965 · R-S38 — The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+  }
+ ],
+ "answer5": [
+  "Save is blocked elsewhere; nothing is saved until that is decided."
+ ]
+}
+VERDICT rows of the save check after each step: [0,1,1,1]
+VERDICT more than one row of the save check at some step (UI-CONTRACT "One row of the save check"; V-O1): false
+VERDICT S-Q2 after step 3: exactly one row, on section 3cc841b5, block th:at:Organization/Cost Center (known), none on A's block: true
+VERDICT S-Q2 after step 4: exactly one row, on section 3cc841b5, block th:at:Organization/Cost Center (known), none on A's block: true
+VERDICT J-M8-8 present: false

@@ -1,5 +1,6 @@
 // J-M8-7 repro (the independent judge, Claude, an agent, Task S): an item's details lines, against CV-O2 *Details* as
-// answered on S-Q1 (prop-008 546bab6; RV-O1, UI-CONTRACT "Details"). Usage:
+// answered on S-Q1 (prop-008 546bab6) and its follow-up (f1168fb: a class as two quoted elements; in `Previous SDD
+// {object}.{member}: {value}` only the value quoted) (RV-O1, UI-CONTRACT "Details"). Usage:
 // NODE_PATH=<a folder holding playwright> node repro.mjs <dist dir>
 // Prints each `data-testid="detail-line"` of three items, with every quoted element (`data-quoted`) shown as ⟨…⟩, the
 // lines the text requires, then VERDICT lines.
@@ -25,7 +26,8 @@ const lines = (p, key) => p.evaluate((key) => {
 const prev = JSON.parse(readFileSync(W('minimal/sdd-things.jsonld'), 'utf8'));
 const prevLines = (key) => { const m = prev.mappings.find((x) => x.key === key); return ['provenance', 'acceptance'].flatMap((o) => Object.entries(m[o]).map(([k, v]) => `Previous SDD ${o}.${k}: ⟨${v === null ? 'null' : v}⟩`)); };
 const L = { 'cco:ont00000853': 'Descriptive Information Content Entity', 'cco:ont00001180': 'Organization', 'cco:ont00001014': 'Proper Name' }; // ontology/term-list.json
-const cl = (c) => `⟨${c} (${L[c]})⟩`;
+// f1168fb (S-Q1 follow-up): a class is two quoted elements, the CURIE and the term list's label, with ` (` and `)` unquoted
+const cl = (c) => `⟨${c}⟩ (⟨${L[c]}⟩)`;
 const results = [];
 const judge = (what, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); results.push([what, ok]);
   console.log(`== ${what}\n  shown:\n${(got && got.length ? got : ['(none)']).map((l) => `    ${l}`).join('\n')}\n  the text requires:\n${want.map((l) => `    ${l}`).join('\n')}`); };
