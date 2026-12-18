@@ -938,6 +938,7 @@ rules. I read only the builder's questions as the orchestrator relayed them, not
   - B: outside items, only answer 5 until a save is pressed. Rows outside items would then stay hidden while the
     state is refused, or show a stale result after an act.
   - *Recommended: A.*
+  - *Ruled 2026-12-18: option A* (`m8/registrar-direction-2026-12-18c.md`). See the addendum *UAT-1: the registrar's ruling on UAT1-Q5 and Task S* below.
 
 **(3) Views show no end-type lines. Confirmed, and now stated.** A view shows the item's title, its comparison and, for
 a containment, its relation line. The lines under the relation line, `{name}'s class: …` with their `Go to {key}`
@@ -976,3 +977,54 @@ The **Your name** field's own value and the rest of the page are not compared. T
 name typed and then set back makes no preview, act or save, and leaves no trace on a card. No outcome changed.
 
 No point here touches meaning, decision scope, attribution or format.
+
+## Addendum: UAT-1, the registrar's ruling on UAT1-Q5 and Task S (2026-12-18)
+
+*Written by Claude, an agent: the SDD spec author's delegate, at the SDD orchestrator's direction for Aaron Damiano,
+registrar.* This writes into the spec the registrar's ruling on UAT1-Q5 and his direction for Task S, recorded
+verbatim in `m8/registrar-direction-2026-12-18c.md`. It adds no design.
+
+**UAT1-Q5: ruled option A.** CV-O3 had marked it as my reading, pending; it now records the ruling.
+- Before **Save SDD** is pressed, the preview's blocking reason shows where the refusal names: at the item, thing
+  block, merge note, split block or previous-SDD line.
+- It is identified as a preview. Its row is marked as the save check's and followed by the preview note. On an item,
+  the outcome begins `Save blocked by this {kind}.` and ends with the note.
+- `Nothing was saved` is reserved for the notice after an actual refused save.
+  - I checked every fixed text. The C-S6 refusals' preview texts never held it. Two of the page's own refusals do:
+    an act held with no name, and decisions that would not be recorded as made.
+  - When a preview shows either of them (in an item's outcome or a card's answer 5), it now gives the reason alone:
+    `A {act} act was made with no name ({target}), and an SDD records who made each decision. Clear it and make it
+    again with your name.` and `This save would not record your decisions as made, on {key}.`
+  - Both are added to RV-O1 and the UI contract. This is the ruling's direct consequence: the reason is kept, and the
+    words are dropped. A save's own texts are unchanged.
+
+**Distinction 1 and 2: W-PRO1-Δ16 restated.**
+- (a), with the item's details closed, checks the readable reason outside them: the outcome's head, the cause
+  sentence and the preview note. It then opens the details and checks the save check's row (E-ACC-RANGE, the
+  notice's message), the only such row.
+- Reply 8d7ad880's one check-report row (W-CHK-GENERIC on t1) stays on t1's block, outside any details.
+- (b) now has two separate expectations:
+  - (b1) checking the same reply again clears the refused-save notice;
+  - (b2) the state is still refused, so the live preview still shows the reason and the row.
+- No outcome changed.
+
+**Distinction 3: one save-check row.** The spec already said "at most one row of the save check … the current
+preview's" (CV-O3, V-O1). It also said a check report's rows are not rows of the save check. It did not say that a
+card's answer 5, an item's outcome, the D4 lines and links, and the notice are not rows either. CV-O3 now says so, and
+says a second or stale row is a defect of the page. The UI contract has a matching row.
+
+**Distinction 4: the preview equivalence (V-O1).**
+- Preview and save are compared on the same committed inputs, and on outcome, code, key and message (and place).
+- A save pressed with a null-equivalents entry uncommitted commits it first, as an act. Its outcome is compared with
+  the preview after that commit, not the one shown before it.
+- The checks only the save makes are outside the equivalence: in a project, the commit's storage checks (an SDD
+  saved since the draft started, a conflicting head or one arriving after the confirmation, CV-O4), and the writing
+  itself.
+
+**Distinction 5: fixed wording.** RV-O1 said status and summary texts are exactly its templates, but did not say how
+quoted values are compared, or that unlisted text is a defect. It now says that an exact text is a template (of RV-O1,
+CV-O2 or CV-O3) with its slots filled, and that a quoted artifact value is compared as the artifact gives it. A text
+that matches none is a defect, not a variant to allow. The UI contract has a matching row.
+
+The only change in wording is the shortened preview form of the page's two refusals, which the ruling requires. No
+point here touches meaning, decision scope, attribution or format.
