@@ -374,7 +374,7 @@ async function observe(page) {
   return page.evaluate(() => {
     const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
     const vis = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
-    const tpl = (el) => { const c = el.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="problem-row"]')) x.remove(); for (const q of c.querySelectorAll('[data-quoted]')) q.replaceWith('{q}'); for (const x of c.querySelectorAll('select, textarea, input, script, style')) x.remove(); return norm(el.hasAttribute('data-quoted') ? '{q}' : c.textContent); };
+    const tpl = (el) => { const c = el.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="problem-row"], [data-testid="preview-note"]')) x.remove(); /* Task R: the preview note is judged as its own element (§13 preamble, clarified 2026-12-18) */ for (const q of c.querySelectorAll('[data-quoted]')) q.replaceWith('{q}'); for (const x of c.querySelectorAll('select, textarea, input, script, style')) x.remove(); return norm(el.hasAttribute('data-quoted') ? '{q}' : c.textContent); };
     const blockRef = (b) => (b ? (b.hasAttribute('data-split-from') ? `split:${b.dataset.report ?? ''}|${b.getAttribute('data-split-from')}|${b.dataset.thing ?? ''}` : b.hasAttribute('data-known') ? `known:${b.dataset.thing}` : `${b.dataset.report}|${b.dataset.thing}`) : null);
     const own = (b, sel) => [...b.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="thing"]') === b);
     const items = [...document.querySelectorAll('[data-testid="item"]')].filter(vis).map((it, idx) => {
@@ -399,7 +399,7 @@ async function observe(page) {
       splitElsewhere: b.hasAttribute('data-split-elsewhere'), splitElsewhereNote: own(b, '[data-testid="split-elsewhere-note"]').filter(vis).map((e) => norm(e.textContent)), goToSplit: own(b, '[data-testid="go-to-split"]').filter(vis).map((e) => norm(e.textContent)),
       confirmedElsewhereNote: own(b, '[data-testid="confirmed-elsewhere-note"]').filter(vis).map((e) => norm(e.textContent)), goToConfirmation: own(b, '[data-testid="go-to-confirmation"]').filter(vis).map((e) => norm(e.textContent)),
       iceNote: own(b, '[data-testid="thing-ice-note"]').filter(vis).length, iceText: own(b, '*').some((e) => vis(e) && [...e.childNodes].some((x) => x.nodeType === 3 && norm(x.nodeValue) === 'Information content: assess its evidence and rationale, then confirm.')), confirmations: own(b, '[data-testid="confirmation"]').filter(vis).length })).filter((b) => b.vis);
-    const mergeNotes = [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => { const c = e.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="problem-row"]')) x.remove(); /* a refusal row placed on the merge (CV-O3) is not the note */ const tb = e.closest('[data-testid="thing"]'); return { text: norm(c.textContent.replace(/Clear decision\s*$/, '')), quoted: [...c.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), sec: e.closest('[data-testid="reply"]')?.dataset.report ?? null,
+    const mergeNotes = [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => { const c = e.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="problem-row"], [data-testid="preview-note"]')) x.remove(); /* Task R: and the preview note (§13 preamble, clarified 2026-12-18) */ /* a refusal row placed on the merge (CV-O3) is not the note */ const tb = e.closest('[data-testid="thing"]'); return { text: norm(c.textContent.replace(/Clear decision\s*$/, '')), quoted: [...c.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), sec: e.closest('[data-testid="reply"]')?.dataset.report ?? null,
       /* Task J: the block that shows the note (CV-O2 "The block that shows the merge"), and its Clear decision */ blk: tb ? { id: tb.dataset.thing ?? null, known: tb.hasAttribute('data-known'), report: tb.dataset.report ?? null, splitFrom: tb.getAttribute('data-split-from') } : null, clear: [...e.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision' && vis(x)) }; });
     // Task J: each reply section shown, whether it says the kept-for-acts text, and how many items are shown with it
     const sections = [...document.querySelectorAll('[data-testid="reply"]')].filter(vis).map((e) => ({ h: e.dataset.report || '', kept: [...e.querySelectorAll('[data-testid="kept-for-acts"]')].some(vis), items: [...e.querySelectorAll('[data-testid="item"]')].filter(vis).length }));
@@ -426,10 +426,10 @@ async function observe(page) {
       for (const it of itemEls) { const k = it.dataset.key; itemCount[k] = (itemCount[k] || 0) + 1; itemSec[k] = secOf(it); itemValues[k] = valuesOf(it); }
       const saveRows = [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: T(r), item: r.closest('[data-testid="item"]')?.dataset.key ?? null, inDetails: !!r.closest('[data-testid="item-details"]') }));
       const cards = [...document.querySelectorAll('[data-testid="type-card"]')].filter(vis).map((c) => { const a = [...c.querySelectorAll('[data-testid="answer"][data-answer="outcome"]')].find((x) => x.closest('[data-testid="type-card"]') === c);
-        return { key: c.dataset.key, sec: secOf(c), outcome: a ? norm([...a.querySelectorAll('[data-testid="outcome-text"]')].map((x) => { const y = x.cloneNode(true); y.querySelectorAll('[data-testid="outcome-link"]').forEach((z) => z.remove()); return y.textContent; }).join(' ')) : null }; });
+        return { key: c.dataset.key, sec: secOf(c), outcome: a ? norm([...a.querySelectorAll('[data-testid="outcome-text"]')].map((x) => { const y = x.cloneNode(true); y.querySelectorAll('[data-testid="outcome-link"]').forEach((z) => z.remove()); return y.textContent; }).join(' ')) : null, message: a ? norm(a.querySelector('[data-testid="outcome-message"]')?.textContent) || null : null, link: a ? norm(a.querySelector('[data-testid="outcome-link"]')?.textContent) || null : null }; });
       const views = [...document.querySelectorAll('[data-testid="mapping-view"]')].filter(vis).map((v) => ({ key: v.dataset.key, sec: secOf(v), go: T(v.querySelector('[data-testid="go-to-controls"]')),
         buttons: v.querySelectorAll('button').length, decision: !!v.querySelector('[data-testid="decision"]'), details: !!v.querySelector('[data-testid="item-details"]'), rows: v.querySelectorAll('[data-testid="problem-row"]').length,
-        isItem: v.matches('[data-testid="item"]') || !!v.closest('[data-testid="item"]'), values: valuesOf(v) }));
+        isItem: v.matches('[data-testid="item"]') || !!v.closest('[data-testid="item"]'), endTypes: v.querySelectorAll('[data-testid="end-type"]').length, values: valuesOf(v) }));
       const recovery = itemEls.filter((it) => it.querySelector('[data-testid="item-outcome"] [data-testid="recovery-option"]')).map((it) => { const has = (n) => [...it.querySelectorAll('[data-testid="controls"] button')].some((b) => norm(b.textContent) === n);
         return { key: it.dataset.key, options: [...it.querySelectorAll('[data-testid="item-outcome"] [data-testid="recovery-option"]')].map((e) => e.dataset.option ?? null), has: { reject: has('Reject'), accept: has('Accept'), reconsider: has('Reconsider') },
           reconsidered: /^Reconsidering\./.test(norm(it.querySelector('[data-testid="decision"]')?.textContent)) }; });
@@ -515,7 +515,7 @@ async function runSession(i, browser, opts = {}) {
     const kind = !ob.uat.cards.length ? 'no-card' : outs.every((t) => /^No preview yet: /.test(t || '')) ? 'none'
       : ob.uat.saveRows.length ? 'refuse' : outs.every((t) => /^If saved now, /.test(t || '')) ? 'save'
         : outs.some((t) => /^Save (blocked|is blocked elsewhere)/.test(t || '')) ? 'refuse-no-row' : 'unclear';
-    return { kind, rows: ob.uat.saveRows, outs };
+    return { kind, rows: ob.uat.saveRows, outs, msgs: ob.uat.cards.map((c) => c.message), links: ob.uat.cards.map((c) => c.link) };
   };
   const rowParts = (t) => { const m = /^(E-[A-Z-]+) · (.*?) · /.exec(t || ''); return m ? { code: m[1], key: m[2] } : null; };
   /** D1 and the card (V-O1 "The card"), and at most one row of the save check (V-O1 "The preview"), on an observation. */
@@ -527,8 +527,8 @@ async function runSession(i, browser, opts = {}) {
     const dup = Object.entries(U.itemCount).filter(([, n]) => n !== 1);
     ok(P1, c1, RC.oneItem, dup.length === 0, `${what}: keys with other than one item: ${JSON.stringify(dup)}`);
     for (const v of U.views) {
-      ok(P1, c1, RC.viewLinks, v.go === `Go to ${v.key}` && v.buttons === 0 && !v.decision && !v.details && !v.rows && !v.isItem && (U.itemCount[v.key] || 0) === 1 && v.sec !== U.itemSec[v.key],
-        `${what}: the view of ${v.key}: ${JSON.stringify({ go: v.go, buttons: v.buttons, decision: v.decision, details: v.details, rows: v.rows, isItem: v.isItem, items: U.itemCount[v.key] || 0, sec: v.sec, itemSec: U.itemSec[v.key] })}`);
+      ok(P1, c1, RC.viewLinks, v.go === `Go to ${v.key}` && v.buttons === 0 && !v.endTypes && !v.decision && !v.details && !v.rows && !v.isItem && (U.itemCount[v.key] || 0) === 1 && v.sec !== U.itemSec[v.key],
+        `${what}: the view of ${v.key}: ${JSON.stringify({ go: v.go, buttons: v.buttons, decision: v.decision, details: v.details, rows: v.rows, endTypes: v.endTypes, isItem: v.isItem, items: U.itemCount[v.key] || 0, sec: v.sec, itemSec: U.itemSec[v.key] })}`);
       ok(P1, c1, RC.viewValues, JSON.stringify(v.values) === JSON.stringify(U.itemValues[v.key] ?? null), `${what}: the view of ${v.key}: values ${JSON.stringify(v.values).slice(0, 300)}; its item's ${JSON.stringify(U.itemValues[v.key]).slice(0, 300)}`);
     }
     for (const x of U.recovery) {
@@ -548,6 +548,10 @@ async function runSession(i, browser, opts = {}) {
     if (pv.kind === 'no-card') { fail(P1, c1, RC.previewEqSave, `${what}: no type card, so no preview is shown before Save SDD`); return; }
     if (pv.kind === 'none') { ok(P1, c1, RC.previewEqSave, !bytes, `${what}: answer 5 read "No preview yet", yet Save SDD downloaded an SDD`); return; }
     if (bytes) { ok(P1, c1, RC.previewEqSave, pv.kind === 'save', `${what}: Save SDD downloaded an SDD; the preview before it: ${pv.kind}, rows ${JSON.stringify(pv.rows).slice(0, 300)}, outcomes ${JSON.stringify(pv.outs).slice(0, 300)}`); return; }
+    if (pv.kind === 'refuse-no-row') { // CV-O3 (clarified 2026-12-18): a refusal with no place has no row; each card's answer 5 holds its message, quoted, and no link; the notice gives it with no link
+      const m0 = pv.msgs[0]; const notice_ = after.refusal[0] || '';
+      ok(P1, c1, RC.previewEqSave, !!m0 && pv.outs.every((t) => t === 'Save is blocked elsewhere; nothing is saved until that is decided.') && pv.msgs.every((m) => m === m0) && pv.links.every((l) => !l) && notice_.includes(m0) && !after.uat.saveRows.length,
+        `${what}: Save SDD saved nothing; the preview before it showed no row: outcomes ${JSON.stringify(pv.outs).slice(0, 200)}, messages ${JSON.stringify(pv.msgs).slice(0, 200)}, links ${JSON.stringify(pv.links).slice(0, 100)}; the notice ${JSON.stringify(notice_).slice(0, 200)}`); return; }
     const want = pv.rows[0]; const got = after.uat.saveRows[0]; const rp = rowParts(want?.text); const notice = after.refusal[0] || '';
     ok(P1, c1, RC.previewEqSave, pv.kind === 'refuse' && !!got && got.text === want.text && got.item === want.item && got.inDetails === want.inDetails && (!rp || (notice.includes(rp.code) && notice.includes(rp.key))),
       `${what}: Save SDD saved nothing; the preview before it: ${pv.kind}, row ${JSON.stringify(want)}; after the press: row ${JSON.stringify(got)}, notice ${JSON.stringify(notice).slice(0, 300)}`);

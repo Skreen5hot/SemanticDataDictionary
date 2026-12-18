@@ -479,7 +479,7 @@ const thingsView = (s) => s.page.evaluate(() => {
   const items = [...document.querySelectorAll('[data-testid="item"]')].filter(vis);
   return { sections: things.length, heading: h.map((e) => norm(e.textContent)), precedes: h.length === 1 && items.every((i) => h[0].compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING),
     blocks: things[0] ? [...things[0].querySelectorAll('[data-testid="thing"]')].filter(vis).map((b) => b.dataset.thing ?? null) : [],
-    mergeNotes: [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => ({ text: norm(e.textContent.replace(/Clear decision\s*$/, '')), quoted: [...e.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), insideThings: !!e.closest('[data-testid="things"]') })),
+    mergeNotes: [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => ({ text: norm((() => { const c = e.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')), quoted: [...e.querySelectorAll('[data-quoted]')].filter((q) => !q.closest('[data-save-check], [data-testid="preview-note"]')).map((q) => norm(q.textContent)), insideThings: !!e.closest('[data-testid="things"]') })),
     splits: [...document.querySelectorAll('[data-testid="thing"][data-split-from]')].filter(vis).map((b) => ({ from: b.dataset.splitFrom, text: norm(b.querySelector('[data-testid="split-from"]')?.textContent), items: [...b.querySelectorAll('[data-testid="item"]')].map((i) => i.dataset.key) })),
     confirmations: [...document.querySelectorAll('[data-testid="confirmation"]')].filter(vis).map((e) => norm(e.textContent)),
     stale: [...document.querySelectorAll('[data-testid="prompts-stale"]')].filter(vis).map((e) => norm(e.textContent)) };
@@ -554,7 +554,7 @@ const replySections = (s) => s.page.evaluate(() => {
     blocks: [...r.querySelectorAll('[data-testid="thing"]')].filter(vis).map((b) => ({ thing: b.dataset.thing ?? null, known: b.hasAttribute('data-known'), splitFrom: b.getAttribute('data-split-from'),
       knownText: norm(b.querySelector('[data-testid="thing-known"]')?.textContent) || null,
       items: [...b.querySelectorAll('[data-testid="item"]')].filter((i) => i.closest('[data-testid="thing"]') === b && vis(i)).map((i) => i.dataset.key),
-      mergeNotes: [...b.querySelectorAll('[data-testid="merge-note"]')].filter((m) => m.closest('[data-testid="thing"]') === b && vis(m)).map((m) => ({ text: norm(m.textContent.replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })) })),
+      mergeNotes: [...b.querySelectorAll('[data-testid="merge-note"]')].filter((m) => m.closest('[data-testid="thing"]') === b && vis(m)).map((m) => ({ text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })) })),
   }));
 });
 /** The refused-save notice's quoted elements: outside its link, and inside the link. */
@@ -717,7 +717,7 @@ const blockView = (s, report, thing) => s.page.evaluate(({ report, thing }) => {
   return { section: true, count: bs.length, known: b.hasAttribute('data-known'), report: b.dataset.report ?? null, mergedInto: b.getAttribute('data-merged-into'),
     knownText: norm(one('[data-testid="thing-known"]')?.textContent) || null, iceNote: norm(one('[data-testid="thing-ice-note"]')?.textContent) || null,
     items: own('[data-testid="item"]').map((i) => i.dataset.key),
-    mergeNotes: own('[data-testid="merge-note"]').map((m) => ({ text: norm(m.textContent.replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })),
+    mergeNotes: own('[data-testid="merge-note"]').map((m) => ({ text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })),
     confirmation: conf ? norm(conf.textContent.replace(/Clear decision\s*$/, '')) : null,
     into: note(one('[data-testid="merged-into-note"]')), from: note(one('[data-testid="merged-from-note"]')), go: go ? norm(go.textContent) : null,
     confElse: note(one('[data-testid="confirmed-elsewhere-note"]')), goConf: norm(one('[data-testid="go-to-confirmation"]')?.textContent) || null,
@@ -824,7 +824,7 @@ const cardPage = (s) => s.page.evaluate(() => {
   const views = [...document.querySelectorAll('[data-testid="mapping-view"]')].map((v) => ({ key: v.dataset.key, sec: secOf(v), card: v.closest('[data-testid="type-card"]')?.dataset.key ?? null,
     title: T(v.querySelector('[data-testid="item-title"]')), values: values(v), rel: relLine(v), pointer: without(v.querySelector('[data-testid="view-pointer"]'), '[data-testid="go-to-controls"]'),
     go: T(v.querySelector('[data-testid="go-to-controls"]')), buttons: [...v.querySelectorAll('button')].map((b) => T(b)), decision: !!v.querySelector('[data-testid="decision"]'),
-    details: !!v.querySelector('[data-testid="item-details"], details'), rows: v.querySelectorAll('[data-testid="problem-row"]').length, isItem: v.matches('[data-testid="item"]') || !!v.closest('[data-testid="item"]') }));
+    details: !!v.querySelector('[data-testid="item-details"], details'), rows: v.querySelectorAll('[data-testid="problem-row"]').length, isItem: v.matches('[data-testid="item"]') || !!v.closest('[data-testid="item"]'), endTypes: v.querySelectorAll('[data-testid="end-type"]').length }));
   const cards = [...document.querySelectorAll('[data-testid="type-card"]')].map((c) => {
     const own = (sel) => [...c.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="type-card"]') === c);
     const answers = own('[data-testid="answer"]').map((a) => { const sel = a.querySelector('[data-testid="answer-selected"]'); const ot = a.querySelector('[data-testid="outcome-text"]');
@@ -2905,8 +2905,8 @@ async function scenes() {
       eq(P.contained.filter((x) => x.sec === SEC8).map((x) => [x.heading, x.cards]), [['Contained types', ['ot:Blade Server', 'ot:Hard Drive']]], '(1) Contained types in Reply 8d7ad880\'s section'),
       eq(sorted(bR?.kids || []), sorted([['item', 'ct:ot:Blade Server'], ['mapping-view', 'ot:Blade Server']]), '(1) Reply 8d7ad880\'s card of ot:Blade Server'),
       eq(sorted(hR?.kids || []), sorted([['item', 'ct:ot:Hard Drive'], ['mapping-view', 'ot:Hard Drive']]), '(1) Reply 8d7ad880\'s card of ot:Hard Drive'),
-      eq(sorted(bC?.kids || []), sorted([['item', 'ot:Blade Server'], ['mapping-view', 'ct:ot:Blade Server']]), '(1) the carried card of ot:Blade Server'),
-      eq(sorted(hC?.kids || []), sorted([['item', 'ot:Hard Drive'], ['mapping-view', 'ct:ot:Hard Drive']]), '(1) the carried card of ot:Hard Drive'));
+      eq(bC?.kids, [['item', 'ot:Blade Server'], ['mapping-view', 'ct:ot:Blade Server']], '(1) the carried card of ot:Blade Server, in order (UI-CONTRACT "Carried order", clarified 2026-12-18: the type before its containment)'),
+      eq(hC?.kids, [['item', 'ot:Hard Drive'], ['mapping-view', 'ct:ot:Hard Drive']], '(1) the carried card of ot:Hard Drive, in order (UI-CONTRACT "Carried order", clarified 2026-12-18: the type before its containment)'));
     const CAR = CARRIED_ANS(BY, AT27);
     const five = (c, w) => allF(eq(c?.answers.map((a) => a.answer), ANSWERS(true), `${w}: the answers, in order`),
       ansIs(c, 'classification', { label: 'Information classification', recommended: null, selected: 'Selected: Descriptive Information Content Entity', source: CAR }, w),
@@ -2986,7 +2986,8 @@ async function scenes() {
     const one = allF(eq(K5.map((k) => itemsOf(P, k).length), [1, 1, 1, 1, 1], 'items per key'),
       eq(K5.slice(0, 4).map((k) => viewsOf(P, k).length), [1, 1, 1, 1], 'views per key'),
       ...K5.slice(0, 4).map((k) => { const v = viewsOf(P, k)[0], i = itemsOf(P, k)[0]; return v && i && v.sec !== i.sec && v.card ? true : `the view of ${k} is not in a card in the other section: ${JSON.stringify([v?.sec, v?.card, i?.sec])}`; }),
-      eq(P.views.flatMap((v) => v.buttons.filter((b) => CTL.includes(b)).map((b) => [v.key, b])), [], 'controls on views'));
+      eq(P.views.flatMap((v) => v.buttons.filter((b) => CTL.includes(b)).map((b) => [v.key, b])), [], 'controls on views'),
+      eq(P.views.filter((v) => v.endTypes).map((v) => v.key), [], 'views with an end-type line (CV-O2, clarified 2026-12-18: "the lines under a relation line, with their links, are on the item only")'));
     const g1 = await goItem(s, `[data-testid="reply"] [data-testid="type-card"][data-key="ot:Blade Server"] [data-testid="mapping-view"][data-key="ot:Blade Server"] [data-testid="go-to-controls"]`, 'ot:Blade Server');
     const g2 = await goItem(s, `[data-testid="carried"] [data-testid="type-card"][data-key="ot:Blade Server"] [data-testid="mapping-view"][data-key="ct:ot:Blade Server"] [data-testid="go-to-controls"]`, 'ct:ot:Blade Server');
     const g3 = await goItem(s, `[data-testid="item"][data-key="ct:ot:Blade Server"] [data-testid="end-type"][data-key="ot:Server"] [data-testid="go-to-type"]`, 'ot:Server');

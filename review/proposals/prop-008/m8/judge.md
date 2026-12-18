@@ -2139,3 +2139,196 @@ Version 1 (P5) with one change, at harness **`5f68f97`**, page `7872cf8a`:
   - Content searches were over named files (`spec/`, `harness/`, `m7/spec-open-questions.md`, `m8/spec.md`,
     `m8/ISSUES.md`, `m8/registrar-direction-2026-12-16.md`) and never over `m8/builder*`.
   - No other breach.
+
+# Task R: independent coverage for UAT-1, the mapping card, and its negative run
+
+The independent judge wrote this: Claude, an agent, at the direction of Aaron Damiano, registrar, dispatched by the
+orchestrator (Claude, an agent). The worktree is `C:/Users/aaron/sdd-wt/m8judge-r`, branch `p8-m8judge-r`, from prop-008
+`ddc4624`. prop-008 `d707024` (the builder's three questions answered) was merged in afterwards, at the orchestrator's
+message, with no rebase (merge `141b78a`).
+- `node tools/build-site.mjs` built `dist/index.html`: **`3f83be46…9b34`**, as the brief expected. It was checked before
+  and after every run (`page-hash.txt` in each folder of `m8/judge-r/`). `d707024` changes no page source; the page
+  built after the merge has the same hash.
+- The coverage was written from `spec/sdd-operator.md` (§13, CV-O2, CV-O3, RV-O1, V-O1 as revised 2026-12-18),
+  `harness/UI-CONTRACT.md` (*UAT-1, the mapping card*), `m8/spec.md` (UAT-1 addendum), the registrar's directions of
+  2026-12-18 and the approved mockup. The page ran as a black box.
+
+**In short.**
+- **Scenes.** H-O1 gains W-PRO1-Δ32, Δ33, Δ34 (a), Δ35, Δ36 (a), Δ36 (b), Δ37 (a) and Δ37 (b); H-O3 gains W-PRO1-Δ34 (b).
+  W-PRO1-Δ13, Δ16, Δ31, W-PRO8-Δ7, Δ12, Δ13 and W-PRO8-Δ21 (a)'s `References` heading are at their 2026-12-18 texts.
+- **V-O.** `harness/props/v-o10.mjs` gains V-O1's *The preview* and *The card* clauses (R2).
+- **Negative run on `3f83be46`.**
+  - The 15 new or restated H-O1 scenes and H-O3's Δ34 (b) **fail**; the other 95 H-O1 checks and 19 H-O3 checks pass.
+  - All 14 recorded V-O sets keep **every pre-existing clause passing**. The new clauses that need the card fail.
+  - The drop-confirm control is still caught.
+- **Questions:** R-Q1 to R-Q4 (R5).
+
+## R1. The scenes
+
+Every expected text is copied from the scene, CV-O2 or CV-O3. Locators are from the contract. Readers use `textContent`,
+so that text inside closed details is read (§13 preamble).
+
+| Scene | Where | What it judges |
+|---|---|---|
+| W-PRO1-Δ32 | H-O1 | State 1: placement in t7's block; the five answers; the type and containment items (headings, rows, controls, effect lines, closed details and their contents); after the two Accepts the selected texts and sources, Clear decision's lines, no download until the save; the save's classes, provenance, names, times and `open` |
+| W-PRO1-Δ33 | H-O1 | State 2 (shared helper `state2`): the opening (row before any save, refused save, W-PRO1-Δ16's notice, Reject then Clear); (1) placement, D1; (2) both Blade Server cards' answers; (3) the containment item, outcome in order, details closed holding the row; (4) the view; (5) the other cards, Hard Drive's outcome, carried item and view |
+| W-PRO1-Δ34 (a) | H-O1 | A download log is empty to state 2. The exported acts are exactly the four, each with name and click time. The same reply checked again leaves the row, the answers and the acts unchanged. Your name changed and back changes nothing shown. Two Rejects, then the save equals `full/sdd-server-reconsidered.jsonld`, `ot:Server`'s `at` in its Accept's window and before the Rejects |
+| W-PRO1-Δ34 (b) | H-O3 | In a project: no SDD file, record or revision besides the work file; the work file holds exactly the three Accepts; the card's answer 5 and note; 3 s idle leave the work bytes and `Draft saved` unchanged; Reject; Clear, then Accept; the committed SDD equals `minimal/sdd.jsonld`, with each `at` in its window |
+| W-PRO1-Δ35 | H-O1 | One item per key and one view for each of four keys, in the other section; no control on a view; the three Go to links focus the right item, in view; no act; (b) no view in Δ32's review |
+| W-PRO1-Δ36 (a), (b) | H-O1 | D4 as the scene states. In (a), the row and recovery move to `ct:ot:Hard Drive`, the notice changes and the save follows. In (b), the save records No relation |
+| W-PRO1-Δ37 (a), (b) | H-O1 | Step and option order; no option text says it passes; Clear decision on `ot:Server` recovers, and the three mappings are byte-identical to `full/sdd.jsonld`'s. (b) runs through W-PRO1-Δ14's session (with two hooks), then its save as Δ14 |
+
+**Restated scenes.** Each change cites the restatement's own words in a code comment.
+
+| Scene | Change |
+|---|---|
+| W-PRO1-Δ13 | The row is required inside the details from the Accept on, before the save, and again after it |
+| W-PRO1-Δ16 | The row is inside the details; the link opens them; after Reject, no save-check row on the item. (b) now requires the row to stay after the check (UAT1-Q2); until then (b) required no row |
+| W-PRO1-Δ31, W-PRO8-Δ7, W-PRO8-Δ12 | The E-ACC-ABOUT row is inside the details; the hint is in the item's outcome (`refusal-hint`), no longer directly after the row |
+| W-PRO8-Δ13 | The row is inside the details |
+| W-PRO8-Δ21 (a) | K's references are under the heading `References` |
+
+**After `d707024`.**
+- **Rows and notes are read without the save check.**
+  - Row counts already excluded save-check rows (`s.rows`).
+  - H-O1's three merge-note readers (and their quoted parts) and H-O3's one now drop the save-check row and the
+    preview note.
+  - V-O's merge-note reader and its V-O3 templates now drop the preview note as well.
+- **A view holds no end-type line.** Checked in W-PRO1-Δ35 and in V-O's view clause.
+- **Carried order.** The carried cards in W-PRO1-Δ33 (1) are now judged in order, type before containment. The
+  reply-section cards stay unordered, since the text orders only the carried ones.
+
+**Judgements the text leaves to the harness, stated here.**
+- **Texts across elements are compared ignoring whitespace**, and only where the text gives several sentences. These
+  are the outcome's parts, answer 4 and answer 5. Every other character is compared. The page may split sentences
+  across elements whose `textContent` carries no space.
+- **"No text … says that an option passes" (Δ37 (a)) is judged on the texts that present options:** cards, item
+  outcomes, effect lines, views and the notice. The page's opening line "A check that passes covers structure, …"
+  matched the first, page-wide reading. See R-Q2.
+
+## R2. V-O (`harness/props/v-o10.mjs`)
+
+**New clauses.**
+
+| Clause | What it checks |
+|---|---|
+| `previewEqSave` | At every press of Save SDD the harness already makes, the preview read just before it (every card's answer 5, the save-check row) must match the press. "If saved now" means a download. A row means a refusal whose row after the press is the same, at the same place, with its code and key in the notice. A refusal with no place (`d707024`) means every card reads "blocked elsewhere" with the same quoted message, no link and no row, and the notice holds that message. "No preview yet" means no download. A save made inside a null-equivalents act is not compared, since it commits an entry first |
+| `previewShown` | Every type card has answer 5 |
+| `oneRow` | At most one save-check row |
+| `rowPlace` | On an item, the save-check row is inside the details |
+| `pureNoDownload` | No download outside a save's or an export's window (3 s grace) |
+| `pureNoProjectFile` | In a project, the files other than the work file are unchanged between work-file checks |
+| `oneItem` | Exactly one item per key (D1) |
+| `viewLinks` | A view's Go to names its key's one item in another section; the view holds no button, decision, details, row or end-type line |
+| `viewValues` | A view's values equal its item's |
+| `recoveryOpts` | Reject it and Reconsider it are listed exactly when the item has those controls; Or Accept only with Accept; a new reply only when the item is reconsidered; CV-O3's order |
+
+**Purity, as already judged.** The existing clauses already cover the rest of "a preview is pure": the acts as
+performed (review details and work file), each act's name and time (`AC`), and "no saved SDD holds a name or time that
+no act was made with".
+
+**V-O3.** All the RV-O1 templates added on 2026-12-18 are a pattern. Names, keys and times must be quoted. Class
+labels may be quoted, or plain term-list text. Fixed lists are as RV-O1 gives them.
+
+**`--compare-saves p`** draws extra presses of Save SDD from a fork of the session RNG. It is off by default, so
+recorded sessions replay unchanged.
+
+**Not done.**
+- No pinned session yet draws E-ACC-RANGE preview states (V-O1: "draw states in which the preview refuses with
+  E-ACC-RANGE"). The scenes cover them.
+- The D4 sentence "exactly those CV-O3 defines … by C-S6" is not judged in V-O.
+
+## R3. Results
+
+**Page `3f83be46`, harness `75eb638` (before `d707024`).** Evidence: `m8/judge-r/`.
+
+**H-O1** (`h-o1.txt`): 15 of 110 fail, exactly the new and restated scenes.
+- **The restated scenes:**
+  - W-PRO1-Δ13 and Δ16: the row has no details or save-check mark;
+  - W-PRO1-Δ31, W-PRO8-Δ7 and W-PRO8-Δ12: no row inside details, and no item outcome;
+  - W-PRO8-Δ13: no row inside details;
+  - W-PRO8-Δ21 (a): the heading is "References and containments".
+- **The new scenes:** W-PRO1-Δ32, Δ33, Δ34 (a), Δ35, Δ36 (a), Δ36 (b), Δ37 (a) and Δ37 (b) fail for want of a card,
+  view, outcome or save-check row.
+- **These parts pass on this page,** which checks the harness itself:
+  - Δ34 (a)'s download log and its exported acts;
+  - Δ36 (a)'s notice and its saves;
+  - Δ35's export.
+- **The other 95 pass.** Before Task R, the unchanged harness passed all 102 (`h-o1-before-task-r.txt`).
+
+**H-O3** (`h-o3.txt`): 1 of 20 fails.
+- W-PRO1-Δ34 (b) fails only on the card's answer 5 and the note.
+- Its purity, acts and save parts pass.
+
+**V-O, all 14 recorded sets of seed set v2** (`v-o/*.json`; m4 with pins `a`, `b`, `c`).
+- **No pre-existing clause fails in any set** (V-O1, V-O2, V-O3; pins included). 116cde0's session 152 passed
+  `goToNamed` on this page.
+- **New clauses that fail everywhere, as expected:** `previewShown` (no card) and `previewEqSave` (no card, so no
+  preview).
+- **New clauses that pass:** `oneRow`, `oneItem` and `pureNoDownload`. `viewLinks`, `viewValues` and `recoveryOpts`
+  had nothing to judge.
+- **The control.** The drop-confirm control on 116cde0 still fails `acts as performed` (9 acts dropped). It was first
+  run on m8-m-b, which draws no Confirm assessed, so it had nothing to drop; that run is superseded.
+
+**After `d707024`, harness `HEAD`.** Evidence: `m8/judge-r/after-d707024/`.
+The same 15 of 110 H-O1 checks and the same 1 of 20 H-O3 checks fail, for the same reasons. Every merge-note scene
+and W-PRO7-Δ2 (b) still pass, so the new readers change no outcome on this page, as `d707024` says. V-O m4 (with
+pins) and 620b72b fail no pre-existing clause; the control on 116cde0 still fails `acts as performed` (9 acts
+dropped).
+
+## R4. Commands, for any `dist/index.html`
+
+Build or copy the page to `dist/index.html`, then run from the worktree root. Use `NODE_PATH=C:/Users/aaron/sdd-wt/node_modules`
+here, or any Playwright 1.56.1.
+
+```sh
+sha256sum dist/index.html
+node harness/h-o1.mjs --only "W-PRO1-Δ(1[36]|3[1-7])|W-PRO8-Δ(7|1[23]|21 \(a\))" --out r-h-o1.json
+node harness/h-o3.mjs --only "W-PRO1-Δ34" --out r-h-o3.json
+node harness/props/v-o10.mjs --recorded m4 --out r-vo-m4.json             # and each other set: --recorded <name> --no-pins
+node harness/props/v-o10.mjs --recorded 116cde0 --no-pins --control-drop-act confirm --out r-vo-control.json
+node review/proposals/prop-008/m8/judge-r/v-o/vosum.mjs r-vo-m4.json      # pre-existing clauses failed, Task R clauses
+```
+
+- **Scenes on another page:** use `--dist <dir>` (H-O1, H-O3) or `--dist <dir>` (V-O) instead of copying.
+- **Recorded set names:** m4, b6cd6c4, 704f416, 5274a24, 620b72b, 135afc1, m8-m-a, m8-m-b, 4ab8a6e, m8-o-a,
+  05d260d, m8-p-a, m8-p-b and 116cde0.
+- **Extra preview comparisons on fresh seeds:** add `--compare-saves 0.2`.
+
+## R5. Questions on the text (not judged)
+
+- **R-Q1. W-PRO8-Δ21 or Δ22?** The §15 log names W-PRO8-Δ22 as restated for UAT-1, but the restated text (the
+  `References` heading) is in W-PRO8-Δ21 (a), and W-PRO8-Δ22 carries no 2026-12-18 note.
+  - (A) The log means Δ21. *(Implemented so.)*
+  - (B) Δ22 was also to be restated: say how.
+- **R-Q2. Δ37 (a), "no text on the page says that an option passes the check".** The page's fixed opening line reads
+  "A check that passes covers structure, coverage, terms and categories; …".
+  - (A) Only texts about options are meant. *(Implemented so.)*
+  - (B) The whole page: that line must be reworded.
+- **R-Q3. UAT1-Q5 (rows outside items).**
+  - `previewEqSave` compares a refusal's row wherever the save puts it: on a thing block, a merge note, a split block
+    or beside the previous-SDD line. This follows option A of `d707024`, which the registrar has not yet confirmed.
+  - If he rules otherwise, the clause applies only to rows on mapping items.
+  - (A) Keep. (B) Restrict.
+- **R-Q4. "Nothing shown changes" (Δ34 (a), after Your name "Erin" and back).**
+  - Is it all visible text, or the cards, items and rows?
+  - The harness compares the items, views, cards, save-check rows and the body's `textContent`. Input values are not
+    part of `textContent`.
+  - (A) Enough. (B) Also each control's enabled state.
+
+## R6. Not verified
+
+- **The new scenes have not run on a page that has the card.**
+  - They were seen to fail on `3f83be46` for want of the card, not checked against a correct card.
+  - A reader defect can therefore only show on the builder's page; report any failure that looks like one.
+- **D4 is not judged in V-O.** No E-ACC-RANGE pin is added (R2).
+- **W-PRO1-Δ34 (b)'s "stage line and the sidebar's SDDs"** are judged through the project's files, not the stage
+  line's text.
+- **Edge, CI and fresh seeds at n = 300** were not run.
+- **The rules.**
+  - `src/`, `site/`, `aids/`, `m7/builder-fix.md`, `m6/builder*.md`, `m8/builder*` and `C:/Users/aaron/sdd-wt/m8build9`
+    were not opened. A directory listing of `m8/` showed the name `builder.md`.
+  - No `git stash`.
+  - No `node_modules` was moved or removed.
+  - No Docker, no user Edge profile.
+  - No other breach.

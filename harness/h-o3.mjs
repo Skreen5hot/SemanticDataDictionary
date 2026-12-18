@@ -1079,7 +1079,7 @@ const draftState = (s) => s.p.evaluate(() => {
   const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
   const main = document.querySelector('main') || document.body;
-  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm(m.textContent.replace(/Clear decision\s*$/, '')) }));
+  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')) }));
   const items = [...main.querySelectorAll('[data-testid="item"]')].filter(vis).map((i) => [i.dataset.key, norm(i.querySelector('[data-testid="decision"]')?.textContent)]);
   const e = [...document.querySelectorAll('[data-testid="save-refusal"]')].find(vis); let refusal = null;
   if (e) { const link = e.querySelector('[data-testid="save-refusal-link"]'); const c = e.cloneNode(true); c.querySelector('[data-testid="save-refusal-link"]')?.remove();
