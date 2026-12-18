@@ -176,7 +176,7 @@ W-PRO1-Δ21, Δ22; V-O1). Every row above still holds, except where a row below 
 an agent, the spec author's delegate, at the orchestrator's direction for Aaron Damiano, registrar; pending the
 registrar's review.)* These rows fix how the harness finds what the revision adds (CV-O2 **The mapping card**; CV-O3
 **The save preview**, **Related blocks**, **Recovery for a blocked relation**, **The save outcome on a card**; RV-O1,
-RV-O4, V-O1; scenes W-PRO1-Δ32 to Δ37 and the restated W-PRO1-Δ13, Δ16, Δ31, W-PRO8-Δ7, Δ12, Δ13, Δ22). They add no
+RV-O4, V-O1; scenes W-PRO1-Δ32 to Δ37 and the restated W-PRO1-Δ13, Δ16, Δ31, W-PRO8-Δ7, Δ12, Δ13, Δ21). They add no
 behaviour; every text is the spec's own. Every row above still holds, except where a row below says it widens or
 replaces one. `{kind}`, `{h}` and `{save}` are as CV-O2 defines them.
 

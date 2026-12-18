@@ -808,7 +808,7 @@ One is listed when its check fails and its message would name the same type.
 - New: W-PRO1-Δ32 (state 1), Δ33 (state 2), Δ34 (purity), Δ35 (D1 links), Δ36 (D4), Δ37 (recovery order, a
   containment and a reference).
 - Restated: W-PRO1-Δ13, Δ16, Δ31, W-PRO8-Δ7, Δ12 and Δ13 (the row is inside the details; the E-ACC-ABOUT hint is in
-  the item's outcome), and W-PRO8-Δ22 (the heading `References`).
+  the item's outcome), and W-PRO8-Δ21 (a) (the heading `References`; corrected on R-Q1, this line first named Δ22).
 - PR-O5(b) is clarified: it counts the check report's rows only. RV-O1 lists every new text, and RV-O4 and V-O1 are
   extended.
 
@@ -943,5 +943,36 @@ rules. I read only the builder's questions as the orchestrator relayed them, not
 a containment, its relation line. The lines under the relation line, `{name}'s class: …` with their `Go to {key}`
 links, are on the item only. CV-O2 and the contract's view row now say "no end-type line". This keeps a view to
 values and one link to the authoritative controls (D1).
+
+No point here touches meaning, decision scope, attribution or format.
+
+## Addendum: UAT-1, the judge's Task R questions (2026-12-18)
+
+*Written by Claude, an agent: the SDD spec author's delegate, at the SDD orchestrator's direction for Aaron Damiano,
+registrar.* These answer R-Q1, R-Q2 and R-Q4 of the judge's Task R. R-Q3 waits on the registrar; nothing here bears on
+it.
+
+**R-Q1. The log was wrong; the scene is right.** The heading `References` is in W-PRO8-Δ21 (a), which carries the dated
+note. W-PRO8-Δ22 (the registrar's reproduction of **Reject thing**) was not changed. The status line, the §15 entry,
+the UI contract's section intro and my addendum above all named Δ22, and each now names W-PRO8-Δ21 (a). The §15 entry
+carries a dated correction. The judge's reading of Δ21 (a) stands.
+
+**R-Q2. The rule is narrower than "the page", and W-PRO1-Δ37 (a) now says so.** Clarification 4 is about how recovery
+is offered. So the rule covers the texts that present a recovery option: the item outcomes (`item-outcome`, with
+`recovery` and its options), the cards' `Save outcome` answers, and the effect lines (`effect`). The check's status
+line ("A check that passes…") and other texts elsewhere on the page are outside it. This is the judge's reading, now
+written into the scene. No outcome changed.
+
+**R-Q3.** Waits on the registrar; no action from me.
+
+**R-Q4. "Nothing shown changes" now names what is compared.** W-PRO1-Δ34 (a) compares, before the first change of
+**Your name** and after it is set back:
+- the text of every `reply` and `carried` section (with its cards, items, views, outcomes, save-check rows and preview
+  notes);
+- the text of `save-refusal`;
+- which buttons are present and which are `disabled`.
+
+The **Your name** field's own value and the rest of the page are not compared. The step's purpose is unchanged: a
+name typed and then set back makes no preview, act or save, and leaves no trace on a card. No outcome changed.
 
 No point here touches meaning, decision scope, attribution or format.
