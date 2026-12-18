@@ -144,26 +144,47 @@ body.project-open #message { margin-left: 312px; max-width: 900px; bottom: 36px;
 .relation select { font: inherit; max-width: 100%; }
 .choices { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
 .thing:focus { outline: 2px solid var(--accent); }
-/* UAT-1 (2026-12-18), the mapping card: CV-O2. The three columns differ by more than color: the LLM's recommendation
-   dashed, the previous SDD's value plain and muted, the value selected for saving solid and bold. */
+/* UAT-1 (2026-12-18), the mapping card: CV-O2. The three value states differ by more than color, as in the approved
+   mockup (m8/mockup-blade-server): the LLM's recommendation a dashed outline in its own hue; the previous SDD's value a
+   grey fill with muted text; the value selected for saving a solid accent border, a thicker left edge and bold text.
+   A cell that holds no value (no reply, no previous SDD, nothing selected) is plain, muted and italic. */
+:root { --llm: #6a4c93; --prev: #5f5e58; --sel: #2d5b8a; }
+@media (prefers-color-scheme: dark) { :root { --llm: #c3a8e6; --prev: #a3a097; --sel: #8bb4dd; } }
 .type-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 12px; background: var(--card); }
 .card-title { font-size: 1rem; color: var(--fg); }
 .card-contained { margin: 0 0 8px; color: var(--muted); }
-.glance { display: grid; gap: 4px; margin: 8px 0 12px; padding: 8px; border-left: 3px solid var(--accent); }
+.glance { display: grid; gap: 6px; margin: 8px 0 12px; padding: 8px; border-left: 3px solid var(--accent); }
 .answer-label { font-weight: 600; }
 .answer-label::after { content: ':'; }
 .item-title { font-size: .95rem; color: var(--fg); }
+/* Readable names in the card are quoted elements in the body font, with no chip (as in the sidebar). Keys and CURIEs
+   in an item's details, and the rows of RV-O4, keep the code look. */
+.type-card .q, .mapping-view .q, .card-item .q { font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0; }
+.card-item .item-details .q, .card-item .problem-row .q, .type-card .item-details .q, .type-card .problem-row .q {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: var(--quote); color: var(--quote-fg); padding: 0 4px; }
+/* The value states. */
+.answer-recommended, .answer-selected, table.values .value { display: inline-block; border-radius: 5px; padding: 1px 7px; }
+.answer-recommended, table.values td.col-llm:has(.value-source) .value { border: 1px dashed var(--llm); color: var(--llm); }
+table.values td.col-previous:has(.value-source) .value { border: 1px solid var(--line); background: var(--quote); color: var(--prev); }
+.answer-selected, .card-item.accept table.values td.col-selected .value, .mapping-view table.values td.col-selected .value {
+  border: 1px solid var(--sel); border-left: 4px solid var(--sel); font-weight: 700; }
+.answer-nothing, table.values td.col-llm:not(:has(.value-source)) .value, table.values td.col-previous:not(:has(.value-source)) .value,
+.card-item:not(.accept) table.values td.col-selected .value { color: var(--muted); font-style: italic; padding-left: 0; }
 table.values { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: .92rem; }
 table.values th, table.values td { text-align: left; vertical-align: top; padding: 4px 6px; }
-table.values td.col-llm { border: 1px dashed var(--line); }
-table.values td.col-previous { color: var(--muted); border: 1px solid transparent; }
-table.values td.col-selected { border: 2px solid var(--fg); font-weight: 700; }
-table.values .value-source { font-weight: 400; font-size: .85em; color: var(--muted); }
+table.values thead th.col-llm { color: var(--llm); }
+table.values thead th.col-selected { color: var(--sel); }
+table.values .value-source, .glance .value-source { display: block; font-weight: 400; font-size: .85em; color: var(--muted); margin-top: 2px; }
+.glance .value-source { display: inline; margin-left: 4px; }
 .relation-line { font-weight: 600; margin: 6px 0 2px; }
 .end-type { margin: 0 0 2px; color: var(--muted); }
 .item-controls { margin-top: 8px; }
 .controls-heading { margin: 0 0 4px; font-size: .9rem; }
-.control { display: flex; flex-direction: column; gap: 2px; max-width: 34ch; }
+/* Each control on its own row: the button at its natural width, its effect line beside it. */
+.item-controls > .acts { display: block; }
+.control { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px 10px; align-items: center; margin: 6px 0 0; }
+.control > button { justify-self: start; }
+.control:has(> [data-for="keep"]) > button, .control:has(> [data-for="reconsider"]) > button { background: transparent; color: var(--accent); }
 .effect { margin: 0; font-size: .85em; color: var(--muted); }
 .item-details { margin-top: 8px; }
 .item-details > summary { cursor: pointer; color: var(--muted); }
