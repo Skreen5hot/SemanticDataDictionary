@@ -10,6 +10,8 @@ Updated the same day after CI on `116cde0`, the judge's Task Q and the project-m
 
 Updated again 2026-12-17: J-M8-6 fixed; both GitHub workflows green on `9c48972`.
 
+Updated 2026-12-18: UAT found a clarity blocker (UAT-1); the mockup is with Aaron before any coding.
+
 The current page is `3f83be46…9b34` (prop-008 `9c48972`: page `7872cf8a` with the J-M8-6 fix only). Evidence for each row is in the record named
 in its last column.
 
@@ -33,6 +35,7 @@ Types:
 | The UAT guide assumed the single-file page. In Edge the page shows only project mode, and a project cannot take a previous SDD from outside | Aaron could not follow U1 and U3 in his own browser | Test (the pack) | Fixed (`2b7d4c4`): the guide is now for project mode, with two prepared projects whose current SDDs are byte-identical to the witnesses. The launch and U1–U4 were run in Edge 159 | Setup now about 3 minutes | No |
 | Observation A (found while checking the guide). A split of t11, then Reject thing on t11, then Save: refused with `E-ACC-THING-ACT` and Go to the split | The refusal is what R-S39 requires (the split names a thing nothing saves). The message names neither the thing nor the remedy (Clear decision on the `Split from` block) | Spec, routine wording | After UAT: add the remedy to the message (for example "Clear that act, or accept an item about its thing."). It changes an SDD message and the witnesses that quote it | Not reached: U4 does not save, and the guide says not to | No |
 | Observation B. In project mode, right after a refused save, the `Nothing was saved.` box and the status bar can cover part of the notice until the pane is scrolled | Recovery is a little slower; nothing is hidden for good and nothing is lost | Product, routine layout (no clause covers project mode's viewport) | In the builder round: bring the whole notice into view above the status bar, as W-PRO1-Δ16 requires on the single-file page | The guide says to scroll to the end | No |
+| **UAT-1, clarity** (UAT 2026-12-18, U3 step 7, `ct:ot:Blade Server`). After Clear decision restored the carried acceptance, the card showed the reply's `sdd:NoRelation`, the carried `bfo:BFO_0000176` that the save uses, and an error about that relation, each in a different place | Aaron could not tell with confidence what the mapping means and which value will be saved. The information is present but has to be pieced together | Product, presentation (registrar's direction of 2026-12-18) | Mockup in two states with decisions D1–D4: `m8/mockup-blade-server/`. After agreement: spec texts, judge scenes, builder, affected checks, then the gates | Expected repeats: U3 steps 3–7, U1 steps 2–3 and U2; U4 only if thing acts move. Recorded passes stand | **Yes** (UAT blocker) |
 | J-M8-1 to J-M8-5 (this round's page defects) | Wrong blocks, a wrong merge key in a note, and a misdirected link. None lost a decision or changed a saved SDD | Product | All fixed, each with a regression | None | No (fixed) |
 
 ### Open questions
