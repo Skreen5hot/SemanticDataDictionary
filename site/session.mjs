@@ -35,7 +35,7 @@ import { buildPrompts, DEFAULT_BUDGET, DEFAULT_MAX_LINES } from '../src/core/pro
 import { checkProposal, extractAnswer } from '../src/core/check.mjs';
 import { buildRepairPrompt } from '../src/core/repair.mjs';
 import { indexTerms, NO_RELATION } from '../src/core/terms.mjs';
-import { acceptMappings, readPrevious } from '../src/core/accept.mjs';
+import { acceptMappings, readPrevious, relationRangeFailure } from '../src/core/accept.mjs';
 import { rerunPlan } from '../src/core/rerun.mjs';
 import { sourceOf, namesThing, carryPrevious } from '../src/core/carry.mjs';
 
@@ -149,7 +149,11 @@ export const THING_UNSAVED_TEXT = 'No item of this reply is about this thing, so
  * section kept only for the acts made on its things.
  */
 export const replyHeading = (sha256, batch, round, quote = (x) => x) => ['Reply ', quote(sha256.slice(0, 8)), ` · batch ${batch} · round ${round}`];
-export const REFERENCES_HEADING = 'References and containments';
+// CV-O2, RV-O1 (2026-12-18, UAT-1, D1): a section's reference items are under `References`, and its containments are in
+// their contained types' cards (`Contained types`, site/card.mjs). The read-only review of a saved SDD (CV-O4) is unchanged
+// by that revision and keeps the earlier heading.
+export const REFERENCES_HEADING = 'References';
+export const LEGACY_REFERENCES_HEADING = 'References and containments';
 export const CARRIED_HEADING = 'Carried from the previous SDD';
 /** CV-O3 (2026-12-13, OO-8): under a Build prompt refused for SDD R-S41, and the confirmation of Start without previous SDD. */
 export const START_WITHOUT_NOTE_TEXT = 'This previous SDD was made from another source, so no prompt can name it. Start without previous SDD starts a fresh review of this source: nothing is carried from it, and every item is open.';
@@ -1445,31 +1449,36 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return { name: name ?? null, m: p.mappings.length, o: p.open.length, r: p.retired.length };
   }
 
+  const push = (map, k, row) => { if (!map.has(k)) map.set(k, []); map.get(k).push(row); };
+  /**
+   * Where the rows of a refusal go (CV-O3, RV-O4): a refusal on save (C-S6, e.g. R-S35's E-ACC-RANGE; CV-O3 v0.10) on the
+   * item it names; v1.0 (RV-O4): one about a thing (E-ACC-UNCONFIRMED, E-ACC-THING-ACT) on that thing's block; 2026-12-13
+   * (CV-O3, RV-O4): a refusal with no key on the merge it fails on, or beside the previous-SDD line. `o` is
+   * {rows, onItems, things, place}. 2026-12-18 (UAT-1): the save preview's rows are placed by the same rule.
+   */
+  function placeRefusal(o) {
+    const itemRows = new Map();
+    const thingRows = new Map();
+    const mergeRows = new Map();
+    const previousRows = [];
+    const rows = [];
+    const shown = o.onItems ? new Set(items().map((it) => it.key)) : new Set();
+    const model = o.things ? thingModel() : null;
+    const place = o.place || {};
+    o.rows.forEach((r, i) => {
+      const tok = o.things ? o.things[i] : null;
+      if (tok) push(thingRows, model.splitOf(tok) ? tok : model.find(tok), r);
+      else if (place.kind === 'merge') push(mergeRows, `${place.merge.a} ${place.merge.b}`, r);
+      else if (place.kind === 'previous' && s.previous) previousRows.push(r);
+      else if (r.key !== null && shown.has(r.key)) push(itemRows, r.key, r);
+      else rows.push(r);
+    });
+    return { rows, itemRows, thingRows, mergeRows, previousRows };
+  }
+
   function outcomeView() {
     if (!s.outcome) return null;
-    const push = (map, k, row) => { if (!map.has(k)) map.set(k, []); map.get(k).push(row); };
-    if (s.outcome.kind === 'refusal') {
-      // A refusal on save (C-S6, e.g. R-S35's E-ACC-RANGE; CV-O3 v0.10) is shown on the item it names; v1.0 (RV-O4): one
-      // about a thing (E-ACC-UNCONFIRMED, E-ACC-THING-ACT) on that thing's block.
-      // 2026-12-13 (CV-O3, RV-O4): a refusal with no key on the merge it fails on, or beside the previous-SDD line.
-      const itemRows = new Map();
-      const thingRows = new Map();
-      const mergeRows = new Map();
-      const previousRows = [];
-      const rows = [];
-      const shown = s.outcome.onItems ? new Set(items().map((it) => it.key)) : new Set();
-      const model = s.outcome.things ? thingModel() : null;
-      const place = s.outcome.place || {};
-      s.outcome.rows.forEach((r, i) => {
-        const tok = s.outcome.things ? s.outcome.things[i] : null;
-        if (tok) push(thingRows, model.splitOf(tok) ? tok : model.find(tok), r);
-        else if (place.kind === 'merge') push(mergeRows, `${place.merge.a} ${place.merge.b}`, r);
-        else if (place.kind === 'previous' && s.previous) previousRows.push(r);
-        else if (r.key !== null && shown.has(r.key)) push(itemRows, r.key, r);
-        else rows.push(r);
-      });
-      return { status: null, rows, itemRows, thingRows, mergeRows, previousRows, report: null };
-    }
+    if (s.outcome.kind === 'refusal') return { status: null, ...placeRefusal(s.outcome), report: null };
     const r = reportOf(s.outcome.reportId);
     const rep = r.report;
     const itemRows = new Map();
@@ -1977,15 +1986,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const effective = [];
     for (const slot of slots()) { const d = effectiveDecision(slot.key); if (d) effective.push({ key: slot.key, ...d }); }
 
-    // What will be saved (CV-O3): each key accepted in this session (its reply's mapping) and each carried key not
-    // decided in it (its carried record), unless a merge or split reopens it.
     const carry = carried();
-    const final = new Map();
-    for (const slot of slots()) {
-      const d = effectiveDecision(slot.key);
-      if (d && d.decision === 'accept') final.set(slot.key, { ...mappingIn(d.reportId, slot.key), kind: slot.kind });
-      else if (!d && carry.has(slot.key) && !(slot.kind === 'attribute' && model.reopensCarried(slot.key, carry.get(slot.key)))) final.set(slot.key, carry.get(slot.key));
-    }
+    const final = finalMappings(model);
     const withdrawn = effective.filter((d) => d.decision === 'reject' && carry.has(d.key)).map((d) => d.key);
 
     // CV-O3 (2026-12-14, the registrar's ruling on Q-D3, option A): attribution is never invented. An act the save would
@@ -2000,6 +2002,124 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const unrecorded = notRecorded(r.value, final, model, relations);
     if (unrecorded !== null) return notRecordedRefusal(unrecorded);
     return { bytes: canonicalBytes(r.value), value: r.value, withdrawn };
+  }
+
+  /**
+   * What will be saved (CV-O3), key -> mapping: each key accepted in this session (its reply's mapping, with its kind) and
+   * each carried key not decided in it (its carried record), unless a merge or split reopens it. buildSdd's own reading,
+   * also read by the mapping card (2026-12-18, `Selected for saving`) and by D4.
+   */
+  function finalMappings(model = thingModel()) {
+    const carry = carried();
+    const final = new Map();
+    for (const slot of slots()) {
+      const d = effectiveDecision(slot.key);
+      if (d && d.decision === 'accept') final.set(slot.key, { ...mappingIn(d.reportId, slot.key), kind: slot.kind });
+      else if (!d && carry.has(slot.key) && !(slot.kind === 'attribute' && model.reopensCarried(slot.key, carry.get(slot.key)))) final.set(slot.key, carry.get(slot.key));
+    }
+    return final;
+  }
+
+  /**
+   * CV-O3 (2026-12-18, UAT-1, D3 with the registrar's clarification 3): the save preview. It is buildSdd itself, the code
+   * a press of Save runs, on the state as it is: an act held with no name, C-S6's one act with every refusal in SDD R-S18's
+   * order (R-S35 included), and the not-recorded check. It writes nothing and changes nothing in the session: buildSdd
+   * reads the session and returns its outcome (its only other input is the clock, for the SDD's own time, which the
+   * preview drops with the bytes). The view never commits a Null-equivalents entry for it (only a save does, CV-O2), and a
+   * save never uses a preview's result: it calls buildSdd again (app.mjs onSave). Returns null with no schema open; else
+   * {saves: true}, or {saves: false, code, key, message, row, rows, things, place, unnamed, unrecorded, text}: the first
+   * refusal, as the save would show it.
+   */
+  function preview() {
+    if (!s.skeleton) return null;
+    const r = buildSdd();
+    if (r.bytes) return { saves: true };
+    const row = r.rows ? r.rows[0] : null;
+    return {
+      saves: false, code: row ? row.code : null, key: row ? row.key : r.unrecorded ?? (r.unnamed && r.unnamed.place.kind === 'item' ? r.unnamed.place.key : null),
+      message: row ? row.message ?? null : null, row, rows: r.rows ?? null, things: r.things ?? null, place: r.place ?? (r.unnamed ? r.unnamed.place : null),
+      unnamed: r.unnamed ?? null, unrecorded: r.unrecorded ?? null, text: r.message ?? null,
+    };
+  }
+
+  /** Where the preview's row goes (CV-O3, *Where the outcome is shown*): as a refused save's row. Empty when none. */
+  function previewPlacement(p = preview()) {
+    if (!p || p.saves || !p.rows) return { rows: [], itemRows: new Map(), thingRows: new Map(), mergeRows: new Map(), previousRows: [] };
+    return placeRefusal({ rows: p.rows, onItems: true, things: p.things, place: p.place });
+  }
+
+  /**
+   * SDD R-S35's check of one reference or containment `key` alone, against the types of the SDD a save made now would
+   * write (`final`), by C-S6's own function (relationRangeFailure): {key, relation, side, type, referentClass, what}, or
+   * null when it passes, is exempt or is not in that SDD.
+   */
+  function rangeFailureOf(key, final) {
+    const m = final.get(key);
+    if (!m) return null;
+    const mappings = new Map([...final].filter(([, x]) => x.kind === 'type'));
+    mappings.set(key, m);
+    const f = relationRangeFailure({ slots: slots(), inventory: s.inventory, mappings, terms });
+    return f && f.key === key ? f : null;
+  }
+
+  /**
+   * CV-O3 (2026-12-18, UAT-1, D4): for E-ACC-RANGE on the reference or containment `key`, its cause (the type R-S35's
+   * message names, with its referentClass in the SDD a save would write) and the other references and containments of
+   * that SDD blocked by the same cause: each judged alone by R-S8 with its Agent rule, as R-S35 applies it and by the
+   * same code; listed when it fails and the type its message would name is the cause type. Key order (code units).
+   * The page's own reading: it writes nothing and is never saved. {cause, related} or null.
+   */
+  function sameCause(key) {
+    const kindOf = slotKind(key);
+    if (kindOf !== 'reference' && kindOf !== 'containment') return null;
+    const final = finalMappings();
+    const cause = rangeFailureOf(key, final);
+    if (!cause) return null;
+    const related = [];
+    for (const slot of slots()) {
+      if ((slot.kind !== 'reference' && slot.kind !== 'containment') || slot.key === key) continue;
+      const m = final.get(slot.key);
+      if (!m || typeof m.relation !== 'string' || m.relation === NO_RELATION) continue;
+      const src = sourceOf(slot, s.inventory).source;
+      const [a, b] = slot.kind === 'containment' ? [src.child, src.container] : [src.owner, src.target];
+      if (!final.has(a) || !final.has(b)) continue;
+      const f = rangeFailureOf(slot.key, final);
+      if (f && f.type === cause.type) related.push(slot.key);
+    }
+    related.sort(cmp);
+    return { cause, related };
+  }
+
+  /**
+   * What the mapping card (CV-O2, 2026-12-18; site/card.mjs) reads from the session, all derived: the review (`rv`), the
+   * SDD a save made now would write (`final`), the relations it would save, the decisions held, the previous SDD's
+   * mappings and things, the replies' things, the source names, and the save preview with its placement. Reading it
+   * changes nothing.
+   */
+  function cardBasis(rv = review(), p = preview()) {
+    const all = [...rv.loose, ...rv.carried, ...rv.groups.flatMap((g) => [...g.blocks.flatMap((b) => b.items), ...g.record.items, ...g.notSaid.items, ...g.others])];
+    const relations = new Map();
+    for (const g of rv.groups) for (const b of g.blocks) for (const it of b.items) if (it.relation && it.relation.effective) relations.set(it.key, it.relation.effective);
+    const prevByKey = new Map(s.previous ? s.previous.mappings.map((m) => [m.key, m]) : []);
+    const prevThings = new Map(s.previous ? [...s.previous.things, ...(s.previous.retiredThings || [])].map((t) => [t.key, t]) : []);
+    return {
+      rv, items: new Map(all.map((it) => [it.key, it])), final: finalMappings(rv.model), relations,
+      previousOpen: Boolean(s.previous), prevByKey, prevThings,
+      decision: (k) => effectiveDecision(k), slots: slots(), slotOf: new Map(slots().map((x) => [x.key, x])),
+      source: (slot) => sourceOf(slot, s.inventory).source,
+      typeName: (k) => (s.inventory && s.inventory.objectTypes.find((t) => t.key === k)?.name) ?? k,
+      reply: (R) => ({ h: s.reports[R].sha256.slice(0, 8), sha: s.reports[R].sha256, batch: s.reports[R].report.batch, round: s.reports[R].report.round }),
+      thingIn: (R, v) => {
+        const a = R === null || R === undefined ? null : validatedAnswer(R);
+        const t = a ? a.things.find((x) => x.id === v) : null;
+        if (t) return { label: t.label, class: t.class };
+        const k = prevThings.get(v);
+        return k ? { label: k.label, class: k.class } : null;
+      },
+      preview: p, placement: previewPlacement(p),
+      sameCause: (k) => sameCause(k),
+      terms,
+    };
   }
 
   /**
@@ -2283,5 +2403,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     review, confirmThing: settling(confirmThing), clearConfirmation: settling(clearConfirmation), mergeThings: settling(mergeThings),
     clearMerge: settling(clearMerge), splitThing: settling(splitThing), clearSplit: settling(clearSplit), setRelation, rejectThing: settling(rejectThing),
     buildSdd, recordSaved, reviewDetails,
+    // 2026-12-18 (UAT-1): the save preview (CV-O3) and what the mapping card reads (CV-O2); none of them changes anything.
+    preview, previewPlacement, sameCause, cardBasis,
   };
 }

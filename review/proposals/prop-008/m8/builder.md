@@ -851,3 +851,116 @@ checked that the named section still shows it.
 - **Disclosure:** nothing outside the permitted set was read. During a test run, one edit dropped a space in an
   unchanged line of `site/session.mjs`. The builder restored the space, rebuilt the page and ran every suite and the
   repro again on the final page.
+
+## 20. UAT-1, the mapping card (branch `p8-m8build9`)
+
+*Added 2026-12-18 by the SDD builder: Claude, an agent, at the direction of the SDD orchestrator (Claude, an agent), for
+Aaron Damiano, registrar and product owner.*
+
+**Base and reading.**
+- Worktree `C:/Users/aaron/sdd-wt/m8build9`, branch `p8-m8build9`, from `prop-008` at `ddc4624` (the UAT-1 spec).
+- The builder read CV-O2 *The mapping card* and CV-O3 *The save preview* (with *A pure preview*, *Where the outcome is
+  shown*, *Nothing stale*, *Related blocks*, *Recovery for a blocked relation*, *The save outcome on a card*), RV-O1,
+  RV-O4, V-O1, W-PRO1-Δ32 to Δ37 and the restated W-PRO1-Δ13, Δ16 and Δ31 in `spec/sdd-operator.md`; the UAT-1 rows
+  of `harness/UI-CONTRACT.md`; the addendum of `m8/spec.md` (UAT1-Q1 to Q4 and the routine choices); and
+  `m8/uat-projects/make-uat-projects.mjs`.
+- It read no `judge*` file, nothing in `m8/judge-*/`, `m7/ci-*` or `m8/ci-*`, nothing in `harness/` but
+  `UI-CONTRACT.md`, none of `tools/run-witnesses.mjs`, `tools/lib/`, `tools/oracle/` or `aids/`, and not the worktree
+  `m8judge-r`.
+
+**What changed, and why.**
+- `site/session.mjs` (no act, rule, message or format changed):
+  - `preview()` is `buildSdd()` itself on the state as it is, returning `{saves: true}` or the first refusal as a save
+    would show it. Save's own code, so a preview and a save of one state cannot differ (D3).
+  - `previewPlacement()` places the preview's rows by the rule a refused save's rows used (`placeRefusal`, factored out
+    of `outcomeView`): item, thing block, merge note, split block, previous-SDD line, or the outcome area.
+  - `finalMappings()` (factored out of `buildSdd`) is what a save made now would record. The card's `Selected for
+    saving` column and D4 read it.
+  - `sameCause(key)` (D4) judges each other reference and containment of that SDD alone, with C-S6's own
+    `relationRangeFailure`. It lists those whose failure names the same type.
+  - `cardBasis()` collects what the card reads. `REFERENCES_HEADING` is now `References`; the read-only review (CV-O4)
+    keeps `References and containments`.
+- `site/card.mjs` (new): the card model and RV-O1's fixed texts. It covers titles, the three-column comparison, the
+  relation line and end-type lines, effect lines, details, the item outcome with recovery and related blocks, the five
+  answers, placement (D1) and views. It reads only; every quoted value is a quoted part.
+- `site/app.mjs`:
+  - Each render makes the preview by calling the session, never through `doAct`. So it records no act, starts no
+    autosave and commits no typed Null-equivalents entry (only Save does).
+  - Save-check rows carry `data-save-check` and are only the current preview's.
+  - `onSave` calls `buildSdd` again and no longer puts a refusal into `S.outcome`. The row is already the preview's,
+    for the same state. The notice beside Save is unchanged.
+  - Live items are mapping items: title, values table, relation line, controls under `Decide this {kind} only`, each
+    with its effect line, `<details>` (closed, open state kept by the view), and the outcome.
+  - Type cards sit in thing blocks, under `Contained types`, in `Carried from the previous SDD` and among the loose
+    items. Views have no control. Go to opens the item's details.
+  - The read-only review (CV-O4) keeps its old rendering.
+- `site/style.css`: the card and the three columns (LLM dashed, previous muted, selected solid and bold).
+
+**Decisions under the text.**
+- A C-S4 row on an item stays outside the details (UAT1-Q1 A). A save-check row is inside them.
+- A view shows the relation line but not the end-type lines: CV-O2 names only "its relation line".
+- Answer 5, when the preview refuses on nothing of the card: `Save is blocked elsewhere; nothing is saved until that is
+  decided.`, with the notice's own Go to link. `No preview yet: {save} is not available.` only with no schema, or a
+  project not live.
+- An item outcome for a refusal other than E-ACC-RANGE on a reference or containment shows its head and the refusal's
+  own message, quoted (UAT1-Q4 A). E-ACC-ABOUT adds the hint.
+- A refusal with no place (for example W-PRO7-Δ2 (b)'s E-ACC-MISMATCH) shows its row in the outcome area, with the
+  preview note.
+
+**Tests.**
+- New: site 6 (purity; preview equals save along the U3 path and its ways out, and a save after an act judges anew; D4;
+  the Δ32, Δ33 and Δ35 models); project mode 1 (W-PRO1-Δ34 (b): no file, no autosave, no act in a project; Save
+  validates again); browser 23 checks covering W-PRO1-Δ32 to Δ37 (Δ34 (a) is the browser purity check).
+- Restated (each with a comment citing the text):
+  - *UI-CONTRACT reply sections*: the heading reads `References` (RV-O1). In Carried, a containment follows its type's
+    item (D1); the others stay in skeleton order.
+  - *W-PRO1-Δ31*: the row is in the details, the hint in the outcome.
+  - *W-PRO7-Δ2 (b)*: its rows are counted without the save-check row.
+  - The merge-note readers of *Task J question 3*, *J-M8-1*, *N-Q2* and *W-PRO8-Δ23* read the note without the save
+    check's row and preview note, which CV-O3 now puts on the note.
+- **Before** (the new tests on the unchanged page `3f83be46…9b34`): site 123/129 (the 6 new), project 45/46, browser
+  93/113 (2 restated, 18 new; two drivers threw, hiding later checks).
+- **After**: all pass (table).
+
+**Page and suites.** `dist/index.html` (ignored, not committed): 2,553,361 bytes, sha256
+`596dff1969e6fe1124571591eda765c51d26daa76d9a337ee2c3887d2319bed3`.
+
+| Suite | Before this change | This branch |
+|---|---|---|
+| Witnesses (`src/test/witnesses.mjs`) | 280/280 | 280/280 |
+| Schemas | PASS | PASS |
+| Site | 123/123 | 129/129 |
+| Project mode | 45/45 | 46/46 |
+| Browser scenes, three runs | 93/93 | 116/116, 116/116, 116/116 |
+
+**Replay (U3 in project mode).** The builder made project 2 with `make-uat-projects.mjs` into a new temp folder, then
+drove the built page headless (Playwright, fresh profile) from http with a stand-in folder picker: Rerun from current
+SDD, Reconsider `ot:Server`, Build prompt, paste `full/proposal-server-ct.txt`, Check reply, Accept `ot:Server`,
+Reject `ct:ot:Blade Server`, Clear decision. In state 2:
+- Blade Server's card, in Reply 8d7ad880 and in Carried alike:
+  - the classification and Describes are carried (Computer), with `Carried from the previous SDD: the acceptance by
+    Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.`;
+  - `Relationship to Server` reads `Recommended in Reply 8d7ad880: No relation` and `Selected: Blade Server — continuant
+    part of → Server`, carried;
+  - the decision reads `Type mapping: carried from the previous SDD. Containment: carried from the previous SDD,
+    reconsidered.`;
+  - the outcome reads `Save blocked by this card's containment. "continuant part of" relates continuant to continuant.
+    Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be
+    saved.`, then the preview note ending `Save SDD to project validates again.`
+- Server's outcome: `Save blocked: ct:ot:Blade Server cannot be saved with this type's selected class, process.`, with Go to.
+- Hard Drive's outcome: `Save blocked: this card's containment is blocked by the same cause as ct:ot:Blade Server.`, with Go to.
+- The containment item:
+  - its line: `Blade Server (Computer) — continuant part of → Server (process)`;
+  - Server's class line: `process, selected in this session from Reply 8d7ad880. The previous SDD has Computer.`;
+  - its outcome: the cause; step 1 on Server, with Clear decision and Go to; step 2, with Reject first, then Accept No
+    relation as a statement of meaning; `Also blocked by the same cause: Hard Drive's relationship to Server`; the
+    preview note last.
+- The one save-check row (E-ACC-RANGE) is in its details. The page raised no error.
+
+**Not verified.**
+- `harness/` was not run: it is outside the builder's set. No `npm` script was run.
+- The replay is headless. No person looked at the layout, and no screen reader was tried on the table, details or
+  links.
+- D4 and the recovery are judged only for E-ACC-RANGE on references and containments (UAT1-Q4 A).
+- The spec restates W-PRO1-Δ13, Δ16 and Δ31 but not the merge-note scenes above, W-PRO7-Δ2 (b) or the UI-CONTRACT
+  carried order. Their texts still hold as read. The builder names them for the spec delegate.

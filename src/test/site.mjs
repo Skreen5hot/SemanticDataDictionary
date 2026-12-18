@@ -145,7 +145,7 @@ for (const file of ['sdd-v3.jsonld', 'sdd-v2.jsonld', 'sdd-v1.jsonld']) test(`co
 // ---------- the bundled session (code from dist/index.html) ----------
 const sandbox = { TextEncoder, TextDecoder, console };
 vm.createContext(sandbox);
-vm.runInContext(script.replace('__require("site/app.mjs");', 'globalThis.__t = { S: __require("site/session.mjs"), R: __require("sdd:resources").RESOURCES, N: { P: __require("src/core/parse.mjs"), K: __require("src/core/skeleton.mjs"), C: __require("src/core/canonical.mjs") } };'), sandbox);
+vm.runInContext(script.replace('__require("site/app.mjs");', 'globalThis.__t = { S: __require("site/session.mjs"), R: __require("sdd:resources").RESOURCES, C: (() => { try { return __require("site/card.mjs"); } catch (e) { return null; } })(), N: { P: __require("src/core/parse.mjs"), K: __require("src/core/skeleton.mjs"), C: __require("src/core/canonical.mjs") } };'), sandbox);
 const { S: M, R: RES } = sandbox.__t;
 const fresh = () => M.createSession(RES);
 const { buildPrompts: corePrompts } = await import('../core/prompt.mjs');
@@ -2812,6 +2812,208 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     });
 
   }
+}
+
+// ---------- UAT-1, the mapping card (2026-12-18; CV-O2 *The mapping card*, CV-O3 *The save preview*, *A pure preview*,
+// *Related blocks*, *Recovery for a blocked relation*, *The save outcome on a card*; V-O1; W-PRO1-Δ32 to Δ37). The bundled
+// session's preview and the bundled card module (site/card.mjs), driven as the page drives them. ----------
+{
+  const C = sandbox.__t.C;
+  const SAVE = 'Save SDD';
+  const T18 = (n) => `2026-12-18T10:00:${String(n).padStart(2, '0')}Z`;
+  const tx = (parts) => (C && parts ? C.text(parts) : null);
+  const BSK = 'ot:Blade Server', CBS = 'ct:ot:Blade Server', HDK = 'ot:Hard Drive', CHD = 'ct:ot:Hard Drive', SRV = 'ot:Server';
+  const RANGE_MSG = 'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.';
+  const NOTE = "Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD validates again.";
+  /** Every member of the session state, Maps, Sets and bytes included, as text: equal texts mean an unchanged state. */
+  const tag = (x) => Object.prototype.toString.call(x);
+  const ser = (v) => JSON.stringify(v, (k, x) => (tag(x) === '[object Map]' ? { map: [...x] } : tag(x) === '[object Set]' ? { set: [...x] }
+    : tag(x) === '[object Uint8Array]' ? { bytes: Buffer.from(x).toString('base64') } : x));
+  const snapshot = (s) => ser({ state: s.state, details: s.reviewDetails({ session: 'x' }) });
+  /** The outcome a save gives: 'save', or [code, key, message] of its refusal, or its text. */
+  const saveOutcome = (r) => (r.bytes ? 'save' : r.rows ? [r.rows[0].code, r.rows[0].key, r.rows[0].message] : [null, r.unrecorded ?? null, r.message]);
+  const previewOutcome = (p) => (!p ? null : p.saves ? 'save' : p.code ? [p.code, p.key, p.message] : [null, p.key ?? null, p.text]);
+  /** W-PRO1-Δ33's steps to state 2 (U3 steps 3-7). */
+  function state2() {
+    const s = fresh();
+    s.openPrevious(W('full/sdd.jsonld'));
+    s.openSchema(F('synthetic-it-assets.json'));
+    s.setName(NAME);
+    s.reconsider(SRV, T18(1));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    const chk = s.checkPaste(text(W('full/proposal-server-ct.txt')));
+    s.decide(SRV, 'accept', T18(2));
+    const atAccept = s.preview ? s.preview() : null;
+    s.decide(CBS, 'reject', T18(3));
+    s.clearDecision(CBS, T18(4));
+    return { s, chk, atAccept, prompts };
+  }
+  const ensure = () => expect(Boolean(C) && typeof C.cardModel === 'function' && typeof fresh().preview === 'function', 'no card module (site/card.mjs) or no session preview in the page');
+
+  test('UAT-1 W-PRO1-Δ34 (purity, in the session): preview and the card model leave the session state, its acts and its review details byte-identical, and record no saved file', () => {
+    const e = ensure(); if (e !== true) return e;
+    const { s } = state2();
+    const before = snapshot(s);
+    const p1 = s.preview();
+    C.cardModel(s, { save: SAVE });
+    const p2 = s.preview();
+    C.cardModel(s, { save: 'Save SDD to project' });
+    const after = snapshot(s);
+    return all(expect(before === after, 'the session state or its review details changed'),
+      expect(s.state.acts.length === 4 && s.state.savedFiles.length === 0, `acts ${s.state.acts.length}, saved files ${s.state.savedFiles.length}`),
+      expect(eq(previewOutcome(p1), ['E-ACC-RANGE', CBS, RANGE_MSG]) && eq(p1, p2), JSON.stringify([p1, p2])));
+  });
+
+  test('UAT-1 CV-O3 (D3; V-O1 *The preview*): along the U3 path and its ways out, the preview equals Save SDD pressed in the same state; a save made after an act, with no preview between, judges the state after the act (Save validates again)', () => {
+    const e = ensure(); if (e !== true) return e;
+    const s = fresh();
+    const pairs = [];
+    const step = (name, fn) => { if (fn) fn(); pairs.push([name, previewOutcome(s.preview()), saveOutcome(s.buildSdd())]); };
+    s.openPrevious(W('full/sdd.jsonld'));
+    s.openSchema(F('synthetic-it-assets.json'));
+    s.setName(NAME);
+    step('reconsider', () => s.reconsider(SRV, T18(1)));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    step('paste', () => s.checkPaste(text(W('full/proposal-server-ct.txt'))));
+    step('accept Server', () => s.decide(SRV, 'accept', T18(2)));
+    step('reject Blade', () => s.decide(CBS, 'reject', T18(3)));
+    step('clear Blade', () => s.clearDecision(CBS, T18(4)));
+    step('paste again', () => s.checkPaste(text(W('full/proposal-server-ct.txt'))));
+    step('accept Blade', () => s.decide(CBS, 'accept', T18(5)));
+    step('accept Hard Drive', () => s.decide(CHD, 'accept', T18(6)));
+    // Save validates again: a refusing preview, then an act, then the save alone.
+    s.clearDecision(CHD, T18(7));
+    const p = s.preview();
+    s.decide(CHD, 'reject', T18(8));
+    const direct = saveOutcome(s.buildSdd());
+    step('clear Server', () => { s.clearDecision(CHD, T18(9)); s.clearDecision(CBS, T18(10)); s.clearDecision(SRV, T18(11)); });
+    const bad = pairs.filter(([, a, b]) => !eq(a, b));
+    return all(expect(bad.length === 0, `preview and save differ: ${JSON.stringify(bad)}`),
+      expect(eq(pairs.map((x) => (x[1] === 'save' ? 'save' : x[1][1])),
+        [null, 'save', CBS, CHD, CBS, CBS, CHD, 'save', 'save']), JSON.stringify(pairs.map((x) => [x[0], x[1]]))),
+      expect(eq(previewOutcome(p), ['E-ACC-RANGE', CHD, RANGE_MSG]) && direct === 'save', `before the act ${JSON.stringify(p)}, the save after it ${JSON.stringify(direct)}`));
+  });
+
+  test('UAT-1 CV-O3 (D4): in state 2 the cause type is ot:Server (range, a process) and exactly ct:ot:Hard Drive is blocked by the same cause; C-S6, with Blade Server\'s containment rejected, refuses on ct:ot:Hard Drive naming ot:Server; after that Reject none is listed', () => {
+    const e = ensure(); if (e !== true) return e;
+    const { s } = state2();
+    const d = s.sameCause(CBS);
+    const o = state2().s;
+    o.decide(CBS, 'reject', T18(5));
+    const r = o.buildSdd();
+    const d2 = o.sameCause(CHD);
+    return all(expect(d && d.cause.type === SRV && d.cause.side === 'range' && d.cause.referentClass === 'bfo:BFO_0000015' && eq(d.related, [CHD]), JSON.stringify(d)),
+      expect(r.rows && r.rows[0].code === 'E-ACC-RANGE' && r.rows[0].key === CHD && r.rows[0].message.includes('does not admit ot:Server,'), JSON.stringify(r.rows)),
+      expect(d2 && d2.cause.type === SRV && eq(d2.related, []), JSON.stringify(d2)));
+  });
+
+  test('UAT-1 W-PRO1-Δ32 (the card model, state 1): placement in t7\'s block; the five answers; the type and containment items\' titles, comparison rows, effect lines and relation line; no save-check row', () => {
+    const e = ensure(); if (e !== true) return e;
+    const s = fresh();
+    s.openSchema(F('synthetic-it-assets.json'));
+    const { prompts } = s.buildPromptSet('');
+    s.activate(prompts[0].id);
+    s.checkPaste(text(W('full/proposal-valid.txt')));
+    const cm = C.cardModel(s, { save: SAVE });
+    const g = cm.sections.groups[0];
+    const t7 = g.blocks.find((b) => b.cards.some((c) => c.type === BSK));
+    const card = cm.cards.get(BSK);
+    const ans = Object.fromEntries(card.answers.map((a) => [a.answer, a]));
+    const ty = cm.items.get(BSK), ct = cm.items.get(CBS);
+    const cells = (it) => it.rows.map((r) => [r.row, r.name, ...['llm', 'previous', 'selected'].map((c) => [tx(r[c].value), tx(r[c].source)])]);
+    return all(
+      expect(prompts.length === 1 && same(prompts[0].bytes, W('full/prompt.txt')), 'the prompt is not full/prompt.txt'),
+      expect(t7 && t7.name === 't7' && eq(t7.cards.find((c) => c.type === BSK).members, [{ key: BSK, view: false }, { key: CBS, view: false }]) && !g.references.includes(CBS) && g.contained.length === 0,
+        JSON.stringify(g, (k, v) => (k === 'items' ? undefined : v))),
+      expect(tx(card.title) === 'Blade Server' && tx(card.contained) === 'Its records are listed inside Server records.', JSON.stringify([tx(card.title), tx(card.contained)])),
+      expect(tx(ans.classification.recommended) === 'Recommended in Reply 6060198e: Descriptive Information Content Entity' && tx(ans.classification.nothing) === 'Nothing selected.' &&
+        tx(ans.describes.recommended) === 'Recommended in Reply 6060198e: Blade Server (Computer)' &&
+        tx(ans.relationship.label) === 'Relationship to Server' && tx(ans.relationship.recommended) === 'Recommended in Reply 6060198e: Blade Server — continuant part of → Server' &&
+        tx(ans.decision.text) === 'Type mapping: undecided. Containment: undecided.' &&
+        tx(ans.outcome.text) === 'If saved now, the type mapping is listed as open. If saved now, the containment is listed as open.' && tx(ans.outcome.note) === NOTE,
+        JSON.stringify(card.answers.map((a) => [a.answer, tx(a.recommended), tx(a.selected), tx(a.nothing), tx(a.text)]))),
+      expect(tx(ty.title) === 'What a Blade Server record is' && eq(cells(ty), [
+        ['recordClass', 'Information classification', ['Descriptive Information Content Entity', 'Reply 6060198e'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']],
+        ['referent', 'Describes', ['Blade Server (Computer)', 'Reply 6060198e'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']]]), JSON.stringify(cells(ty))),
+      expect(tx(ty.effects.accept) === 'Selects for saving the classification and referent recommended in Reply 6060198e, as your acceptance. Nothing is written until Save SDD, which then also records the thing it describes.' &&
+        tx(ty.effects.reject) === 'Selects nothing for this type mapping: Save SDD lists it as open. Attributes about the thing it describes must then be decided as well.' && !ty.effects.clear && !ty.effects.keep && !ty.effects.reconsider, JSON.stringify(ty.effects)),
+      expect(tx(ct.title) === 'Relationship to Server' && tx(ct.line.text) === 'Blade Server (Computer, recommended) — continuant part of (recommended, not selected) → Server (Computer, recommended)' &&
+        eq(ct.line.ends.map((x) => [x.key, tx(x.text)]), [[SRV, "Server's class: Computer, recommended in Reply 6060198e, not selected."]]) &&
+        eq(cells(ct), [['relation', 'Relation', ['continuant part of', 'Reply 6060198e'], ['No previous SDD is open.', null], ['Nothing selected.', 'Save SDD lists it as open.']]]) &&
+        tx(ct.effects.accept) === 'Selects for saving the relation recommended in Reply 6060198e, continuant part of, as your acceptance. Nothing is written until Save SDD.', JSON.stringify([tx(ct.line && ct.line.text), cells(ct), tx(ct.effects.accept)])),
+      expect([...cm.items.values()].every((it) => it.outcome === null) && cm.placement.rows.length === 0 && cm.placement.itemRows.size === 0, 'an outcome or a save-check row in state 1'));
+  });
+
+  test('UAT-1 W-PRO1-Δ33 (the card model, state 2): placement (D1); the answers of both Blade Server cards; the containment\'s comparison, relation line, effect lines and outcome (cause, recovery in order, related blocks, preview note); Server\'s and Hard Drive\'s card outcomes', () => {
+    const e = ensure(); if (e !== true) return e;
+    const { s, atAccept } = state2();
+    const cm = C.cardModel(s, { save: SAVE });
+    const [g] = cm.sections.groups;
+    const cardsIn = (list) => list.filter((x) => x.card).map((x) => [x.card.type, x.card.members.map((m) => [m.key, m.view])]);
+    const tb = g.blocks.find((b) => b.cards.some((c) => c.type === SRV));
+    const card = cm.cards.get(BSK);
+    const ans = Object.fromEntries(card.answers.map((a) => [a.answer, a]));
+    const CARRIED = 'Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.';
+    const ct = cm.items.get(CBS);
+    const o = ct.outcome;
+    const sOut = cm.cards.get(SRV).answers.find((a) => a.answer === 'outcome');
+    const hOut = cm.cards.get(HDK).answers.find((a) => a.answer === 'outcome');
+    const hd = cm.items.get(CHD);
+    return all(
+      expect(eq(previewOutcome(atAccept), ['E-ACC-RANGE', CBS, RANGE_MSG]), `the preview at the Accept of ot:Server: ${JSON.stringify(atAccept)}`),
+      expect(tb && eq(tb.cards.map((c) => [c.type, c.members.map((m) => [m.key, m.view])]), [[SRV, [[SRV, false]]]]) &&
+        eq(g.contained.map((c) => [c.type, c.members.map((m) => [m.key, m.view])]), [[BSK, [[BSK, true], [CBS, false]]], [HDK, [[HDK, true], [CHD, false]]]]) &&
+        !g.references.some((k) => k.startsWith('ct:')), JSON.stringify(g.contained)),
+      expect(eq(cardsIn(cm.sections.carried).filter(([k]) => k === BSK || k === HDK), [[BSK, [[BSK, false], [CBS, true]]], [HDK, [[HDK, false], [CHD, true]]]]), JSON.stringify(cardsIn(cm.sections.carried))),
+      expect(tx(ans.classification.selected) === 'Selected: Descriptive Information Content Entity' && tx(ans.classification.source) === CARRIED && ans.classification.recommended === null &&
+        tx(ans.describes.selected) === 'Selected: Blade Server (Computer)' &&
+        tx(ans.relationship.recommended) === 'Recommended in Reply 8d7ad880: No relation' && tx(ans.relationship.selected) === 'Selected: Blade Server — continuant part of → Server' && tx(ans.relationship.source) === CARRIED &&
+        tx(ans.decision.text) === 'Type mapping: carried from the previous SDD. Containment: carried from the previous SDD, reconsidered.' &&
+        tx(ans.outcome.text) === `Save blocked by this card's containment. "continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.`,
+        JSON.stringify(card.answers.map((a) => [a.answer, tx(a.recommended), tx(a.selected), tx(a.source), tx(a.text)]))),
+      expect(tx(ct.line.text) === 'Blade Server (Computer) — continuant part of → Server (process)' &&
+        eq(ct.line.ends.map((x) => tx(x.text)), ["Server's class: process, selected in this session from Reply 8d7ad880. The previous SDD has Computer."]) &&
+        eq(ct.rows.map((r) => ['llm', 'previous', 'selected'].map((c) => [tx(r[c].value), tx(r[c].source)])), [[['No relation', 'Reply 8d7ad880'], ['continuant part of', 'The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.'], ['continuant part of', "The previous SDD's value, carried. This is not a new acceptance."]]]),
+        JSON.stringify([tx(ct.line.text), ct.line.ends.map((x) => tx(x.text))])),
+      expect(tx(ct.effects.accept) === 'Selects for saving the relation recommended in Reply 8d7ad880, No relation, as your acceptance. It takes the place of the carried value. Choose it only if no relation holds. Nothing is written until Save SDD.' &&
+        tx(ct.effects.reject) === 'Selects nothing for this containment: Save SDD lists it as open. It does not record the carried value.' &&
+        tx(ct.effects.keep) === 'Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD records does not change.' && !ct.effects.clear && !ct.effects.reconsider, JSON.stringify(ct.effects)),
+      expect(o && tx(o.head) === 'Save blocked by this containment.' &&
+        tx(o.cause) === `"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.` &&
+        tx(o.recovery.review) === "1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that." &&
+        o.recovery.link === SRV && tx(o.recovery.decide) === "2. If Server's class stays process, this containment must be decided again, because \"continuant part of\" cannot hold:" &&
+        eq(o.recovery.options.map((x) => [x.option, tx(x.text)]), [['reject', 'Reject it: nothing is recorded for it, and Save SDD lists it as open for a later decision.'],
+          ['accept', "Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check."]]) &&
+        eq(o.related.blocks.map((x) => [x.key, tx(x.text)]), [[CHD, "Hard Drive's relationship to Server"]]) && tx(o.related.note) === 'Deciding only this containment does not unblock them.' && tx(o.note) === NOTE,
+        JSON.stringify(o, (k, v) => (Array.isArray(v) && v.every((x) => typeof x === 'string' || (x && typeof x.q === 'string')) ? tx(v) : v))),
+      expect(tx(sOut.text) === `Save blocked: ${CBS} cannot be saved with this type's selected class, process.` && sOut.link && sOut.link.key === CBS &&
+        tx(hOut.text) === `Save blocked: this card's containment is blocked by the same cause as ${CBS}.` && hOut.link && hOut.link.key === CBS &&
+        hd.outcome && tx(hd.outcome.head) === `Save is also blocked by this containment, by the same cause as ${CBS}.` && hd.outcome.link === CBS,
+        JSON.stringify([tx(sOut.text), tx(hOut.text), hd.outcome && tx(hd.outcome.head)])),
+      expect(eq([...cm.placement.itemRows.keys()], [CBS]) && cm.placement.itemRows.get(CBS)[0].message === RANGE_MSG, JSON.stringify([...cm.placement.itemRows.keys()])),
+      expect(!JSON.stringify([...cm.items.values()].filter((it) => [BSK, CBS].includes(it.key)).map((it) => it.rows.map((r) => tx(r.selected.source)))).includes('Selected in this session'), 'a carried value reads as selected in this session'));
+  });
+
+  test('UAT-1 W-PRO1-Δ35 (D1, in the model): one item per key across the sections; each view is in a card of another section than its item, and its comparison is its item\'s', () => {
+    const e = ensure(); if (e !== true) return e;
+    const { s } = state2();
+    const cm = C.cardModel(s, { save: SAVE });
+    const where = new Map();
+    const note = (sec, keys) => { for (const k of keys) where.set(k, [...(where.get(k) || []), sec]); };
+    const views = [];
+    const cardsOf = (sec, cards) => { for (const c of cards) { note(sec, c.members.filter((m) => !m.view).map((m) => m.key)); views.push(...c.members.filter((m) => m.view).map((m) => [sec, m.key])); } };
+    for (const g of cm.sections.groups) {
+      for (const b of g.blocks) { cardsOf(g.reportId, b.cards); note(g.reportId, b.items); }
+      cardsOf(g.reportId, g.contained); note(g.reportId, [...g.references, ...g.record, ...g.notSaid]);
+    }
+    for (const [sec, list] of [['carried', cm.sections.carried], ['loose', cm.sections.loose]]) for (const x of list) { if (x.card) cardsOf(sec, [x.card]); else note(sec, [x.item]); }
+    const shown = s.items().map((it) => it.key);
+    const multi = [...where].filter(([, v]) => v.length !== 1);
+    return all(expect(multi.length === 0 && eq([...where.keys()].sort(), [...shown].sort()), `keys shown more than once or not at all: ${JSON.stringify(multi)} ${shown.length} ${where.size}`),
+      expect(eq(views.map((v) => v[1]).sort(), [BSK, CBS, HDK, CHD].sort()) && views.every(([sec, k]) => where.get(k)[0] !== sec), JSON.stringify(views)));
+  });
 }
 
 test('the pinned rc.2 engine is bundled byte-unchanged (vendor/sdd-v2.0.0-rc.2, only import/export rewritten)', () => {

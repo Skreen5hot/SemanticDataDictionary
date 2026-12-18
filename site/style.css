@@ -144,3 +144,30 @@ body.project-open #message { margin-left: 312px; max-width: 900px; bottom: 36px;
 .relation select { font: inherit; max-width: 100%; }
 .choices { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
 .thing:focus { outline: 2px solid var(--accent); }
+/* UAT-1 (2026-12-18), the mapping card: CV-O2. The three columns differ by more than color: the LLM's recommendation
+   dashed, the previous SDD's value plain and muted, the value selected for saving solid and bold. */
+.type-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 12px; background: var(--card); }
+.card-title { font-size: 1rem; color: var(--fg); }
+.card-contained { margin: 0 0 8px; color: var(--muted); }
+.glance { display: grid; gap: 4px; margin: 8px 0 12px; padding: 8px; border-left: 3px solid var(--accent); }
+.answer-label { font-weight: 600; }
+.answer-label::after { content: ':'; }
+.item-title { font-size: .95rem; color: var(--fg); }
+table.values { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: .92rem; }
+table.values th, table.values td { text-align: left; vertical-align: top; padding: 4px 6px; }
+table.values td.col-llm { border: 1px dashed var(--line); }
+table.values td.col-previous { color: var(--muted); border: 1px solid transparent; }
+table.values td.col-selected { border: 2px solid var(--fg); font-weight: 700; }
+table.values .value-source { font-weight: 400; font-size: .85em; color: var(--muted); }
+.relation-line { font-weight: 600; margin: 6px 0 2px; }
+.end-type { margin: 0 0 2px; color: var(--muted); }
+.item-controls { margin-top: 8px; }
+.controls-heading { margin: 0 0 4px; font-size: .9rem; }
+.control { display: flex; flex-direction: column; gap: 2px; max-width: 34ch; }
+.effect { margin: 0; font-size: .85em; color: var(--muted); }
+.item-details { margin-top: 8px; }
+.item-details > summary { cursor: pointer; color: var(--muted); }
+.item-outcome { margin-top: 8px; padding: 8px; border-left: 4px solid var(--bad); }
+.outcome-head { font-weight: 700; margin: 0 0 4px; }
+.mapping-view { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; margin: 0 0 12px; }
+.preview-note { font-size: .85em; }

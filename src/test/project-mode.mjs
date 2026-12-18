@@ -1253,6 +1253,53 @@ await test('Q-D3 in a project: an act the session refuses for want of a name is 
     expect(eq(items, [[KEYS[0], null, null], [KEYS[1], 'accept', 'Aaron Damiano'], [KEYS[2], null, null]]), `continued ${JSON.stringify(items)}`));
 });
 
+// ---------- UAT-1 (2026-12-18; CV-O3 *A pure preview*, V-O1 *The preview*; W-PRO1-Δ34 (b)) ----------
+/** Every file of a memory backend's tree, path -> sha256 of its bytes. */
+const filesOf = (backend) => {
+  const out = {};
+  const walk = (node, pre) => { for (const [k, v] of node.entries) { if (v.type === 'dir') walk(v, `${pre}${k}/`); else out[`${pre}${k}`] = createHash('sha256').update(v.bytes).digest('hex'); } };
+  walk(backend.tree, '');
+  return out;
+};
+await test('UAT-1 W-PRO1-Δ34 (b) in a project: the save preview and the card model write no file, start no autosave and record no act (the work file and every project file byte-identical); Save validates again: Reject, Clear decision and Accept, then the commit, equal minimal/sdd.jsonld except at, each acceptance at its own Accept', async () => {
+  let card;
+  try { card = await import('../../site/card.mjs'); } catch (e) { return `no site/card.mjs: ${e.message}`; }
+  const { backend, p, s } = await startMinimal();
+  s.act('checkPaste', PASTE);
+  s.act('setName', 'Aaron Damiano');
+  KEYS.forEach((k, i) => s.act('decide', k, 'accept', T14(i + 1)));
+  await s.save();
+  const before = filesOf(backend);
+  const acts0 = JSON.stringify(s.doc.acts);
+  const work0 = s.lastWritten;
+  const previews = [];
+  for (let i = 0; i < 3; i++) { previews.push(s.op.preview()); card.cardModel(s.op, { save: 'Save SDD to project' }); }
+  await new Promise((r) => setTimeout(r, 50));
+  const after = filesOf(backend);
+  const acts1 = JSON.stringify(s.doc.acts);
+  const workAfter = await backend.read(`sdd/work/${s.name}`);
+  const cm = card.cardModel(s.op, { save: 'Save SDD to project' });
+  const orgOut = cm.cards.get(KEYS[0]).answers.find((a) => a.answer === 'outcome');
+  s.act('decide', KEYS[2], 'reject', T14(4));
+  await s.save();
+  const actsReject = s.doc.acts.filter((a) => a[0] === 'decide').map((a) => [a[1], a[2]]);
+  s.act('clearDecision', KEYS[2], T14(5));
+  s.act('decide', KEYS[2], 'accept', T14(6));
+  await s.save();
+  const built = s.op.buildSdd();
+  const sdd = JSON.parse(Buffer.from(built.bytes).toString('utf8'));
+  return all(
+    expect(eq(before, after), 'a preview changed a file of the project'),
+    expect(acts1 === acts0, 'a preview recorded an act in the work session'),
+    expect(work0 && sameBytes(work0, workAfter), 'the work file is not the bytes last written before the previews'),
+    expect(previews.every((x) => x && x.saves === true), JSON.stringify(previews)),
+    expect(card.text(orgOut.text) === 'If saved now, the type mapping is recorded as you selected it.' &&
+      card.text(orgOut.note) === "Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.", JSON.stringify(orgOut)),
+    expect(eq(actsReject, [[KEYS[0], 'accept'], [KEYS[1], 'accept'], [KEYS[2], 'accept'], [KEYS[2], 'reject']]), JSON.stringify(actsReject)),
+    expect(sameBytes(Buffer.from(maskAt(built.bytes)), Buffer.from(maskAt(SDD_WITNESS))), 'the SDD is not minimal/sdd.jsonld except at'),
+    expect(eq(sdd.mappings.map((m) => [m.key, m.acceptance.at]).sort((a, b) => (a[0] < b[0] ? -1 : 1)), [[KEYS[2], T14(6)], [KEYS[1], T14(2)], [KEYS[0], T14(1)]].sort((a, b) => (a[0] < b[0] ? -1 : 1))), JSON.stringify(sdd.mappings.map((m) => [m.key, m.acceptance.at]))));
+});
+
 let fails = 0;
 for (const { name, ok, why } of results) {
   if (!ok) fails++;

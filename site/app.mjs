@@ -27,7 +27,7 @@ import {
   createSession, actTime, saveFileName, bulkConfirmText, reviewFileName,
   RECONSIDERING_TEXT, CARRIED_TEXT, STALE_PROMPTS_TEXT, WITHDRAWAL_TEXT, SAVE_REFUSED_TEXT, SAVE_REFUSED_NO_MESSAGE_TEXT, RECONSIDER_NEXT_TEXT,
   SAVE_REFUSED_THING_TEXT, SAVE_REFUSED_THING_NO_MESSAGE_TEXT, SAVE_REFUSED_NO_KEY_TEXT, SAVE_REFUSED_LINK_TEXT,
-  replyHeading, REFERENCES_HEADING, CARRIED_HEADING, KEPT_FOR_ACTS_TEXT, START_WITHOUT_NOTE_TEXT, START_WITHOUT_CONFIRM_TEXT,
+  replyHeading, REFERENCES_HEADING, LEGACY_REFERENCES_HEADING, CARRIED_HEADING, KEPT_FOR_ACTS_TEXT, START_WITHOUT_NOTE_TEXT, START_WITHOUT_CONFIRM_TEXT,
   thingsHeading, KNOWN_THING_TEXT, aboutRecordHeading, notSaidHeading, ICE_NOTE_TEXT, mergeTitle, MERGE_NOTE_TEXT, MERGE_PENDING_TEXT, splitTitle,
   SPLIT_ELSEWHERE_TEXT, CONFIRMED_ELSEWHERE_TEXT, GO_TO_SPLIT_TEXT, GO_TO_CONFIRMATION_TEXT,
   splitFromText, NO_RELATION_TEXT, relationGroupHeadings, RELATION_CLEARED_TEXT, CONFIRMATION_TEXT, REFUSAL_HINT_TEXT,
@@ -35,6 +35,7 @@ import {
   NAME_REQUIRED_TEXT, MERGED_INTO_TEXT, MERGED_FROM_TEXT, SAVE_REFUSED_UNNAMED_TEXT,
 } from './session.mjs';
 import { createProjectView } from './project-view.mjs';
+import { cardModel, CONTAINED_HEADING, COLUMNS, DETAILS_SUMMARY, Q, thingActsNote, controlsHeading } from './card.mjs';
 
 let session = createSession(RESOURCES);
 let S = session.state;
@@ -84,7 +85,8 @@ const fill = (id, ...children) => { const el = $(id); el.replaceChildren(...chil
  * has `class` too, and its message part is `{class}: {message}`, each part quoted; the tool adds only separators.
  */
 function problemRow(row) {
-  return h('div', { 'data-testid': 'problem-row', class: 'problem-row' },
+  // CV-O3 (2026-12-18, UAT-1): a row of the save preview carries `data-save-check`.
+  return h('div', { 'data-testid': 'problem-row', class: row.saveCheck ? 'problem-row save-check' : 'problem-row', 'data-save-check': row.saveCheck ? true : null },
     sep([qOrDash(row.code), qOrDash(row.key), qOrDash(row.field), qOrDash(row.value), qOrDash(row.rule)], ' · '),
     ' — ', row.class !== undefined ? [qOrDash(row.class), ': '] : null, qOrDash(row.message));
 }
@@ -134,7 +136,7 @@ function inventoryParts(op) {
   ];
 }
 
-function renderInventory() {
+function renderInventory(view) {
   const inv = S.inventory;
   const out = [];
   const prev = session.previousLine();
@@ -142,8 +144,8 @@ function renderInventory() {
     out.push(h('p', { class: 'note', 'data-testid': 'previous', tabindex: '-1' }, 'Previous SDD open: ', qOrDash(prev.name), ', ',
       `${prev.m} mapping(s), ${prev.o} open, ${prev.r} retired.`));
     // CV-O3, RV-O4 (2026-12-13): the binding refusal's row, directly after the previous-SDD line.
-    const o = session.outcomeView();
-    if (o && o.previousRows) out.push(o.previousRows.map(problemRow));
+    const o = view ? view.o : session.outcomeView();
+    if (o && o.previousRows) out.push(o.previousRows.map(problemRow), view && o.previousRows.some((r) => r.saveCheck) ? previewNoteEl(view.cm.note) : null);
   }
   if (inv) out.push(inventoryParts(session));
   if (S.plan) out.push(renderPlan(S.plan));
@@ -207,16 +209,18 @@ function renderBatches() {
         : [h('span', {}, q(w.bytes), ' bytes'), h('span', {}, 'budget ', q(w.budget))])], ' · '))));
 }
 
-function renderOutcome() {
-  const o = session.outcomeView();
-  if (!o) { fill('outcome'); return o; }
+function renderOutcome(o, view) {
+  const saveRows = view ? view.o.saveRows : [];
+  if (!o && !saveRows.length) { fill('outcome'); return o; }
   fill('outcome',
-    o.status ? h('p', { 'data-testid': 'status', class: o.report.status === 'validated' ? 'status ok' : 'status bad' }, o.status) : null,
-    o.rows.length ? h('div', { class: 'rows' }, o.rows.map(problemRow)) : null,
+    o && o.status ? h('p', { 'data-testid': 'status', class: o.report.status === 'validated' ? 'status ok' : 'status bad' }, o.status) : null,
+    o && o.rows.length ? h('div', { class: 'rows' }, o.rows.map(problemRow)) : null,
+    // CV-O3 (2026-12-18): a row of the save preview with no place of its own, with the preview note.
+    saveRows.length ? h('div', { class: 'rows' }, saveRows.map(problemRow), previewNoteEl(view.cm.note)) : null,
     // CV-O3 (2026-12-13, OO-8): a Build prompt refused for a previous SDD of another source offers a way on.
     session.canStartWithoutPrevious() ? h('div', { 'data-testid': 'start-without-previous-note', class: 'note' }, START_WITHOUT_NOTE_TEXT, ' ',
       h('button', { type: 'button', onclick: onStartWithout }, 'Start without previous SDD')) : null,
-    o.canRepair ? h('button', { type: 'button', onclick: onRepair }, 'Build repair prompt') : null);
+    o && o.canRepair ? h('button', { type: 'button', onclick: onRepair }, 'Build repair prompt') : null);
   return o;
 }
 
@@ -303,6 +307,213 @@ function relationEl(op, it, readOnly) {
   return [h('label', { class: 'relation' }, 'Relation ', select), cleared, note];
 }
 
+// ---------- the mapping card (CV-O2, CV-O3, 2026-12-18, UAT-1; site/card.mjs; UI-CONTRACT *UAT-1, the mapping card*) ----------
+
+/** Parts of site/card.mjs as nodes: fixed text as text, every quoted part a quoted element (RV-O3). */
+const P = (parts) => (parts === null || parts === undefined ? null
+  : (Array.isArray(parts) ? parts.flat(Infinity) : [parts]).filter((x) => x !== null && x !== undefined && x !== false).map((x) => (typeof x === 'string' ? x : q(x.q))));
+/** A Go to link: brings its target into view and focuses it; an item's details open (CV-O2). It records no act. */
+const goLink = (label, target, testid) => h('a', { href: '#', 'data-testid': testid, onclick: (e) => { e.preventDefault(); goTo(target); } }, P(label));
+const goToKey = (key, testid) => goLink(['Go to ', Q(key)], { key }, testid);
+/** View-only: the items whose details are open (CV-O2: closed by default; kept open across re-renders; no session state). */
+const detailsOpen = new Set();
+const previewNoteEl = (note) => (note ? h('p', { 'data-testid': 'preview-note', class: 'note preview-note' }, note) : null);
+
+/** CV-O2: the comparison, one row per decided value, three columns (LLM recommends, Previous SDD, Selected for saving). */
+function valuesEl(m) {
+  return h('table', { 'data-testid': 'values', class: 'values' },
+    h('thead', {}, h('tr', {}, h('td', {}), COLUMNS.map(([c, label]) => h('th', { scope: 'col', 'data-column': c, class: `col-${c}` }, label)))),
+    h('tbody', {}, m.rows.map((r) => h('tr', { 'data-testid': 'value-row', 'data-row': r.row },
+      h('th', { scope: 'row' }, r.name),
+      COLUMNS.map(([c]) => h('td', { 'data-column': c, class: `col-${c}` },
+        h('div', { 'data-testid': 'value', class: 'value' }, P(r[c].value)),
+        r[c].source ? h('div', { 'data-testid': 'value-source', class: 'value-source' }, P(r[c].source)) : null))))));
+}
+
+/** CV-O2: a reference's or containment's relation line, and the class line of each end type, with Go to. */
+function lineEl(m) {
+  if (!m.line) return null;
+  return [h('p', { 'data-testid': 'relation-line', class: 'relation-line' }, P(m.line.text)),
+    m.line.ends.map((e) => h('p', { 'data-testid': 'end-type', 'data-key': e.key, class: 'end-type' }, P(e.text), ' ', goToKey(e.key, 'go-to-type')))];
+}
+
+/** CV-O3: the save outcome on an item, the preview note last. */
+function itemOutcomeEl(o) {
+  if (!o) return null;
+  const r = o.recovery, rel = o.related;
+  return h('div', { 'data-testid': 'item-outcome', class: 'item-outcome' },
+    h('p', { 'data-testid': 'outcome-head', class: 'outcome-head' }, P(o.head)),
+    o.link ? h('p', {}, goToKey(o.link, 'outcome-link')) : null,
+    o.cause ? h('p', { 'data-testid': 'blocked-cause' }, P(o.cause)) : null,
+    r ? h('div', { 'data-testid': 'recovery', class: 'recovery' },
+      h('p', { class: 'recovery-heading' }, r.heading),
+      h('p', { 'data-testid': 'recovery-review' }, P(r.review), ' ', goToKey(r.link, 'recovery-link')),
+      h('p', { 'data-testid': 'recovery-decide' }, P(r.decide)),
+      r.options.length ? h('ul', {}, r.options.map((x) => h('li', { 'data-testid': 'recovery-option', 'data-option': x.option }, P(x.text)))) : null) : null,
+    rel ? h('div', { 'data-testid': 'related-blocks', class: 'related-blocks' },
+      h('p', {}, rel.heading),
+      h('ul', {}, rel.blocks.map((b) => h('li', { 'data-testid': 'related-block', 'data-key': b.key }, P(b.text), ' ', goToKey(b.key, 'related-link')))),
+      h('p', { 'data-testid': 'related-note' }, rel.note)) : null,
+    o.message ? h('p', { 'data-testid': 'outcome-message' }, P(o.message)) : null,
+    o.hint ? h('p', { 'data-testid': 'refusal-hint', class: 'note' }, REFUSAL_HINT_TEXT) : null,
+    previewNoteEl(o.note));
+}
+
+/** CV-O2: the details of an item, closed by default: keys, terms, the reply's own fields, provenance, the save check's row. */
+function detailsEl(op, it, m, saveRows) {
+  const d = m.details;
+  const raw = (v) => (v === null || v === undefined ? '—' : P(v));
+  const el = h('details', { 'data-testid': 'item-details', class: 'item-details', open: detailsOpen.has(it.key) ? true : null,
+    ontoggle: (e) => { if (e.target.open) detailsOpen.add(it.key); else detailsOpen.delete(it.key); } },
+  h('summary', {}, DETAILS_SUMMARY),
+  h('p', { class: 'detail' }, 'Key ', q(it.key, 'key'), ' · ', q(it.kind, 'kind')),
+  d.raw.map((x) => h('p', { class: 'detail' }, x.name, ': LLM recommends ', raw(x.llm), ' · Previous SDD ', raw(x.previous), ' · Selected for saving ', raw(x.selected))),
+  d.ends.length ? h('p', { class: 'detail' }, sep(d.ends.map(([k, v]) => [q(k, 'field-name'), ' ', qOrDash(v)]), ' · ')) : null,
+  d.reply ? h('p', { class: 'detail' }, 'Reply ', q(d.reply.sha, 'hash'), ' · batch ', q(d.reply.batch), ' · round ', q(d.reply.round)) : null,
+  d.previous && d.previous.acceptance ? h('p', { class: 'detail' }, 'Previous SDD: the acceptance by ', qOrDash(d.previous.acceptance.by), ' at ', qOrDash(d.previous.acceptance.at),
+    d.previous.provenance && d.previous.provenance.checkReportSha256 ? [', check report ', q(d.previous.provenance.checkReportSha256, 'hash')] : null) : null,
+  replyRegionEl(op, it),
+  saveRows.map(problemRow));
+  return el;
+}
+
+/** The fields of the LLM's reply for an item, as source text (RV-O1 v0.5), with its rationale. */
+function replyRegionEl(op, it) {
+  const m = it.mapping || (it.decision && it.decision.carried ? it.decision.record : null);
+  if (!m) return null;
+  return h('div', { role: 'region', 'aria-label': "From the LLM's reply", class: 'reply' },
+    h('div', { class: 'reply-label' }, "From the LLM's reply"),
+    FIELDS.filter((f) => typeof m[f] === 'string' || (f === 'iceClass' && m[f] === null)).map((f) => {
+      if (m[f] === null) return h('div', { class: 'field', 'data-testid': 'none-asserted' }, q(f, 'field-name'), ' — none asserted');
+      const label = op.terms.label(m[f]);
+      return h('div', { class: 'field' }, q(f, 'field-name'), ' ', q(m[f]), label ? [' ', q(label, 'label')] : null);
+    }),
+    typeof m.rationale === 'string' ? h('p', { 'data-quoted': true, class: 'q rationale' }, m.rationale) : null);
+}
+
+/**
+ * CV-O2 (2026-12-18): one item, the one authoritative set of controls for its key: its title, the comparison, the
+ * relation line, the controls (each with its effect line), the details (closed) and its save outcome.
+ */
+function cardItemEl(op, it, opts) {
+  const { cm, marks = false, nameFor = null, itemRows = new Map() } = opts;
+  const m = cm.items.get(it.key);
+  const d = it.decision ? it.decision.decision : null;
+  const by = q(it.decision?.by ?? '—');
+  const decisionText = !it.decision ? []
+    : it.decision.carried && it.decision.cleared ? [CARRIED_TEXT[0], by, CARRIED_TEXT[1]]
+      : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
+        : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
+  const rows = itemRows.get(it.key) || [];
+  const saveRows = rows.filter((r) => r.saveCheck);
+  const checkRows = rows.filter((r) => !r.saveCheck);
+  const eff = (k) => (m.effects[k] ? h('p', { 'data-testid': 'effect', 'data-for': k, class: 'effect' }, P(m.effects[k])) : null);
+  const ctl = (button, k) => (button ? h('div', { class: 'control' }, button, eff(k)) : null);
+  const controls = [
+    ctl(it.canDecide ? h('button', { type: 'button', class: 'accept', ...needsName(nameFor), onclick: () => act(it.key, 'accept') }, 'Accept') : null, 'accept'),
+    ctl(it.canDecide ? h('button', { type: 'button', class: 'reject', ...needsName(nameFor), onclick: () => act(it.key, 'reject') }, 'Reject') : null, 'reject'),
+    ctl(it.canReconsider ? h('button', { type: 'button', onclick: () => itemAct('reconsider', it.key) }, 'Reconsider') : null, 'reconsider'),
+    ctl(it.canKeep ? h('button', { type: 'button', onclick: () => itemAct('keepCarried', it.key) }, 'Keep as carried') : null, 'keep'),
+    ctl(it.canClear ? h('button', { type: 'button', onclick: () => itemAct('clearDecision', it.key) }, 'Clear decision') : null, 'clear'),
+    it.canDecide && it.kind === 'attribute' ? h('label', { class: 'ne' }, 'Null-equivalents ',
+      h('input', { type: 'text', 'aria-label': 'Null-equivalents', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. N/A, -',
+        // V-O1 (2026-12-13): one act per committed entry; typing records nothing (see itemEl).
+        value: neTyped.get(it.key) ?? it.nullEquivalentsText,
+        oninput: (e) => { neTyped.set(it.key, e.target.value); },
+        onchange: (e) => { neTyped.delete(it.key); doAct('setNullEquivalents', it.key, e.target.value, actTime(new Date())); } })) : null,
+  ].filter(Boolean);
+  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item card-item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
+    'data-reconsidered': it.reconsidered ? true : null, tabindex: '-1' },
+  h('h4', { 'data-testid': 'item-title', class: 'item-title' }, P(m.title)),
+  valuesEl(m),
+  lineEl(m),
+  h('div', { 'data-testid': 'controls', class: 'item-controls' },
+    h('h5', { 'data-testid': 'controls-heading', class: 'controls-heading' }, controlsHeading(m.kindText)),
+    h('div', { class: 'item-head' },
+      marks ? h('span', { class: `mark ${d ?? 'undecided'}`, 'aria-hidden': 'true' }, d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
+      !d ? h('span', { class: 'undecided-label', 'data-testid': 'undecided' }, 'undecided') : null,
+      marks && it.decision && it.decision.carried ? h('span', { class: 'carried', 'data-testid': 'carried' }, 'carried from the previous SDD') : null,
+      h('span', { 'data-testid': 'decision', class: 'decision' }, decisionText)),
+    it.notCarried ? h('p', { 'data-testid': 'relation-not-carried', class: 'note' }, RELATION_NOT_CARRIED_TEXT[0], q(it.notCarried.key),
+      RELATION_NOT_CARRIED_TEXT[1], q(it.notCarried.curie), RELATION_NOT_CARRIED_TEXT[2], q(it.notCarried.label ?? '—'), RELATION_NOT_CARRIED_TEXT[3]) : null,
+    relationEl(op, it, false),
+    controls.length ? h('div', { class: 'acts' }, controls) : null),
+  checkRows.map(problemRow),
+  detailsEl(op, it, m, saveRows),
+  itemOutcomeEl(m.outcome));
+}
+
+/** CV-O2 (D1): a view of an item whose controls are in another section: its comparison, no control, and where they are. */
+function viewEl(cm, key) {
+  const m = cm.items.get(key);
+  return h('div', { 'data-testid': 'mapping-view', 'data-key': key, class: 'mapping-view' },
+    h('h4', { 'data-testid': 'item-title', class: 'item-title' }, P(m.title)),
+    valuesEl(m),
+    // CV-O2 (D1): for a containment, its relation line, as the item shows it.
+    m.line ? h('p', { 'data-testid': 'relation-line', class: 'relation-line' }, P(m.line.text)) : null,
+    h('p', { class: 'view-where' }, h('span', { 'data-testid': 'view-pointer' }, P(m.pointer)), ' ', goToKey(key, 'go-to-controls')));
+}
+
+/** CV-O2: a type card's five answers (the glance). */
+function glanceEl(card) {
+  return h('div', { 'data-testid': 'glance', class: 'glance' }, card.answers.map((a) => h('div', { 'data-testid': 'answer', 'data-answer': a.answer, class: 'answer' },
+    h('span', { 'data-testid': 'answer-label', class: 'answer-label' }, P(a.label)), ' ',
+    a.answer === 'outcome' ? [h('span', { 'data-testid': 'outcome-text' }, P(a.text)), a.link ? [' ', goLink(a.link.label, a.link.target, 'outcome-link')] : null, previewNoteEl(a.note)]
+      : a.answer === 'decision' ? h('span', {}, P(a.text))
+        : [a.recommended ? h('span', { 'data-testid': 'answer-recommended', class: 'answer-recommended' }, P(a.recommended)) : null,
+          a.selected ? [a.recommended ? ' ' : null, h('span', { 'data-testid': 'answer-selected', class: 'answer-selected' }, P(a.selected)), ' ',
+            h('span', { 'data-testid': 'value-source', class: 'value-source' }, P(a.source))] : null,
+          a.nothing ? [a.recommended ? ' ' : null, h('span', { 'data-testid': 'answer-nothing', class: 'answer-nothing' }, a.nothing)] : null])));
+}
+
+/** CV-O2: a type card: its title, containment line, the five answers, then its type's and containment's items or views. */
+function typeCardEl(op, c, opts, block = null) {
+  const card = opts.cm.cards.get(c.type);
+  return h('div', { 'data-testid': 'type-card', 'data-key': c.type, class: 'type-card' },
+    h('h4', { 'data-testid': 'card-title', class: 'card-title' }, P(card.title)),
+    card.contained ? h('p', { 'data-testid': 'card-contained', class: 'card-contained' }, P(card.contained)) : null,
+    block ? h('p', { 'data-testid': 'thing-acts-note', class: 'note' }, P(thingActsNote(block.split ? block.split.from : block.name))) : null,
+    glanceEl(card),
+    c.members.map((x) => (x.view ? viewEl(opts.cm, x.key) : cardItemEl(op, itemOf(opts, x.key), opts))));
+}
+const itemOf = (opts, key) => opts.byKey.get(key);
+
+/**
+ * The review of the live session with mapping cards (CV-O2, 2026-12-18, D1): under each validated reply its things, each
+ * thing's block holding the type cards of the types whose referent it is, then the attributes about it; `About the
+ * record`, `Not said`; `Contained types` (the cards of the types whose containment this reply covers and whose type it
+ * does not); `References`. Then `Carried from the previous SDD` and the items no checked reply covers, as cards.
+ */
+function cardReviewEl(op, rv, opts) {
+  const cm = opts.cm;
+  const one = (k, o) => cardItemEl(op, itemOf(o, k), o);
+  const listed = (list, o) => list.map((x) => (x.card ? typeCardEl(op, x.card, o) : one(x.item, o)));
+  return [
+    rv.groups.map((g, gi) => {
+      const cg = cm.sections.groups[gi];
+      const go = { ...opts, nameFor: `name-required-${g.reportId}` };
+      return h('section', { 'data-testid': 'reply', class: 'reply-group', 'data-report': g.reportSha },
+        h('h3', { 'data-testid': 'reply-heading', class: 'reply-heading' }, replyHeading(g.reportSha, g.batch, g.round, (x) => q(x))),
+        nameRequiredEl(go.nameFor),
+        g.keptForActs ? h('p', { 'data-testid': 'kept-for-acts', class: 'note' }, KEPT_FOR_ACTS_TEXT) : null,
+        h('div', { 'data-testid': 'things', 'data-report': g.reportSha, class: 'things' },
+          h('h3', { 'data-testid': 'things-heading' }, thingsHeading(g.thingsCount)),
+          g.blocks.map((b, bi) => thingEl(op, b, { ...go, block: cg.blocks[bi] }))),
+        g.record.n || g.record.items.length ? h('div', { 'data-testid': 'about-record', class: 'about-group' },
+          h('h3', {}, aboutRecordHeading(g.record.n)), cg.record.map((k) => one(k, go))) : null,
+        g.notSaid.n || g.notSaid.items.length ? h('div', { 'data-testid': 'not-said', class: 'about-group' },
+          h('h3', {}, notSaidHeading(g.notSaid.n)), cg.notSaid.map((k) => one(k, go))) : null,
+        cg.contained.length ? h('div', { 'data-testid': 'contained', class: 'about-group' },
+          h('h3', {}, CONTAINED_HEADING), cg.contained.map((c) => typeCardEl(op, c, go))) : null,
+        cg.references.length ? h('div', { 'data-testid': 'references', class: 'about-group' },
+          h('h3', {}, REFERENCES_HEADING), cg.references.map((k) => one(k, go))) : null);
+    }),
+    cm.sections.carried.length ? h('section', { 'data-testid': 'carried', class: 'carried-group' },
+      h('h3', {}, CARRIED_HEADING), listed(cm.sections.carried, opts)) : null,
+    listed(cm.sections.loose, opts),
+  ];
+}
+
 /**
  * CV-O2, RV-O1 (2026-12-14, the registrar's ruling on Q-D3, option A): while Your name is empty, Accept, Reject, Accept
  * all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the `name-required` text
@@ -371,6 +582,8 @@ function thingEl(op, b, opts) {
   (b.mergedFrom || []).map((m) => h('p', { 'data-testid': 'merged-from-note', class: 'note' }, MERGED_FROM_TEXT[0], q(m.id), MERGED_FROM_TEXT[1], q(m.h),
     MERGED_FROM_TEXT[2], q(m.thing), MERGED_FROM_TEXT[3], q(m.h), MERGED_FROM_TEXT[4], readOnly ? null : [' ', goToMergeEl(m.tokens, m.report)])),
   b.rows.map(problemRow),
+  // CV-O3 (2026-12-18): a row of the save preview, with the preview note.
+  b.rows.some((r) => r.saveCheck) && opts.cm ? previewNoteEl(opts.cm.note) : null,
   b.ice ? h('p', { 'data-testid': 'thing-ice-note', class: 'note' }, ICE_NOTE_TEXT) : null,
   b.confirmation ? h('p', { 'data-testid': 'confirmation', 'data-confirmed': b.confirmation.token, tabindex: '-1', class: 'note confirmation' }, CONFIRMATION_TEXT[0], q(b.confirmation.by), CONFIRMATION_TEXT[1],
     readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearConfirmation', b.confirmation.token) }, 'Clear decision')]) : null,
@@ -381,14 +594,17 @@ function thingEl(op, b, opts) {
   b.mergeNotes.map((m) => h('div', { 'data-testid': 'merge-note', 'data-merge': mergeId(m.tokens[0], m.tokens[1]), tabindex: '-1', class: 'note' },
     m.determined ? [T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3]] : [MERGE_PENDING_TEXT[0], q(m.a), MERGE_PENDING_TEXT[1], q(m.b), MERGE_PENDING_TEXT[2]],
     readOnly ? null : [' ', h('button', { type: 'button', onclick: () => thingAct('clearMerge', m.tokens[0], m.tokens[1]) }, 'Clear decision')],
-    (m.rows || []).map(problemRow))),
+    (m.rows || []).map(problemRow), (m.rows || []).some((r) => r.saveCheck) && opts.cm ? previewNoteEl(opts.cm.note) : null)),
   readOnly || passive ? null : h('div', { class: 'acts' },
     // CV-O2 (2026-12-14, Q-M7-1, widened): the confirmation is made in this block's section.
     b.ice && !b.confirmation ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { const r = doAct('confirmThing', b.confirmToken, actTime(new Date()), b.reportId); say(r.message || ''); render(); } }, 'Confirm assessed') : null,
     h('button', { type: 'button', class: 'reject', ...needsName(opts.nameFor), onclick: () => thingAct('rejectThing', b.token) }, 'Reject thing'),
     !b.split ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { thingDialog = { kind: 'merge', block: b }; render(); } }, 'Merge with…') : null,
     b.canSplit ? h('button', { type: 'button', ...needsName(opts.nameFor), onclick: () => { thingDialog = { kind: 'split', block: b }; render(); } }, 'Split…') : null),
-  h('div', { class: 'thing-items' }, b.items.map((it) => itemEl(op, it, opts))));
+  // CV-O2 (2026-12-18, D1): the type cards of the types whose referent this thing is, then the attributes about it.
+  h('div', { class: 'thing-items' }, opts.cm && opts.block
+    ? [opts.block.cards.map((c) => typeCardEl(op, c, opts, b)), opts.block.items.map((k) => cardItemEl(op, itemOf(opts, k), opts))]
+    : b.items.map((it) => itemEl(op, it, opts))));
 }
 
 /**
@@ -415,14 +631,15 @@ function reviewEl(op, o, opts) {
         h('h3', {}, notSaidHeading(g.notSaid.n)), g.notSaid.items.map((it) => itemEl(op, it, go))) : null,
       // CV-O2 (2026-12-13, OO-5): the reference and containment items shown with this reply.
       g.others.length ? h('div', { 'data-testid': 'references', class: 'about-group' },
-        h('h3', {}, REFERENCES_HEADING), g.others.map((it) => itemEl(op, it, go))) : null); }),
+        // CV-O4: the review of an opened SDD keeps its rendering (the old engine's too), with its heading.
+        h('h3', {}, LEGACY_REFERENCES_HEADING), g.others.map((it) => itemEl(op, it, go))) : null); }),
     rv.carried && rv.carried.length ? h('section', { 'data-testid': 'carried', class: 'carried-group' },
       h('h3', {}, CARRIED_HEADING), rv.carried.map((it) => itemEl(op, it, opts))) : null,
     rv.loose.map((it) => itemEl(op, it, opts)),
   ];
 }
 
-function renderItems(o) {
+function renderItems(o, view) {
   const itemRows = o ? o.itemRows : new Map();
   const n = session.bulkKeys().length;
   const marks = project.mode === 'project' && project.live;
@@ -432,7 +649,35 @@ function renderItems(o) {
     shown ? nameRequiredEl('name-required') : null);
   fill('items',
     session.reconsiderPending().length ? h('p', { 'data-testid': 'reconsider-next', class: 'note' }, RECONSIDER_NEXT_TEXT) : null,
-    reviewEl(session, o, { itemRows, marks }));
+    view ? cardReviewEl(session, view.rv, { itemRows, marks, cm: view.cm, byKey: view.byKey }) : reviewEl(session, o, { itemRows, marks }));
+}
+
+/** Rows of the save preview, marked as the save check's (CV-O3, 2026-12-18). */
+const saveCheckRows = (rows) => rows.map((r) => ({ ...r, saveCheck: true }));
+const joinRows = (a, b) => {
+  const out = new Map([...(a || new Map())].map(([k, v]) => [k, [...v]]));
+  for (const [k, v] of b) out.set(k, [...(out.get(k) || []), ...saveCheckRows(v)]);
+  return out;
+};
+
+/**
+ * CV-O3 (2026-12-18, UAT-1, D3): the save preview, made at each render from the state as it is, by Save's own code
+ * (session.preview, buildSdd): never through an act, so nothing is recorded, autosaved or written; a Null-equivalents
+ * entry typed and not committed stays uncommitted. Its rows are placed as a refused save's (the item, a thing's block, a
+ * merge note, the previous-SDD line or the outcome area), each marked `data-save-check`, beside the check's own rows.
+ * Null where no SDD can be saved from here (no live project, or a session engine without the card).
+ */
+function makeView(o) {
+  if (typeof session.cardBasis !== 'function' || (project.mode === 'project' && !project.live)) return null;
+  const p = session.preview();
+  const pl = session.previewPlacement(p);
+  const base = o || { status: null, rows: [], itemRows: new Map(), thingRows: new Map(), mergeRows: new Map(), previousRows: [], report: null };
+  const merged = { ...base, itemRows: joinRows(base.itemRows, pl.itemRows), thingRows: joinRows(base.thingRows, pl.thingRows), mergeRows: joinRows(base.mergeRows, pl.mergeRows),
+    previousRows: [...(base.previousRows || []), ...saveCheckRows(pl.previousRows)], saveRows: saveCheckRows(pl.rows) };
+  const rv = session.review(merged);
+  const basis = session.cardBasis(rv, p);
+  const cm = cardModel(session, { save: project.mode === 'project' ? 'Save SDD to project' : 'Save SDD', basis });
+  return { o: merged, rv, cm, byKey: basis.items };
 }
 
 /**
@@ -458,6 +703,9 @@ function goTo(r) {
   const section = r.report ? [...document.querySelectorAll('[data-testid="reply"]')].find((x) => x.getAttribute('data-report') === r.report) : null;
   const el = (section ? target(section) : null) ?? target(document);
   if (!el) return;
+  // CV-O2 (2026-12-18): Go to an item opens its details.
+  const det = el.getAttribute('data-testid') === 'item' ? el.querySelector(':scope > [data-testid="item-details"]') : null;
+  if (det) { det.open = true; detailsOpen.add(el.getAttribute('data-key')); }
   el.setAttribute('tabindex', '-1');
   el.scrollIntoView({ block: 'center' });
   el.focus();
@@ -607,10 +855,12 @@ function render() {
   // PR-O7(a): an input that is not admitted opens nothing, so no prompt can be built from it. Readiness and findings
   // never hide or disable a control (PR-O7(c)).
   $('prompt-controls').hidden = session.notAdmitted();
-  renderInventory();
+  const o = session.outcomeView();
+  const view = makeView(o);
+  renderInventory(view);
   renderBatches();
-  const o = renderOutcome();
-  renderItems(o);
+  renderOutcome(o, view);
+  renderItems(view ? view.o : o, view);
   renderSaved();
   renderDialog();
   $('message').textContent = messageText;
@@ -779,8 +1029,8 @@ function onSave() {
   }
   if (!r.bytes) {
     say(r.message || 'Nothing was saved.');
-    // CV-O3 (v0.10): a C-S6 refusal (R-S35's E-ACC-RANGE) is shown on the item it names; nothing is downloaded.
-    if (r.rows) S.outcome = { kind: 'refusal', rows: r.rows, onItems: true, things: r.things ?? null, place: r.place ?? null };
+    // CV-O3 (2026-12-18, UAT-1): a C-S6 refusal's row is the save preview's, already where it fails (made from this
+    // same state at the render); the refused save adds no second copy and replaces no outcome. Nothing is downloaded.
     // rc.3 UX review: and beside Save SDD, with a link to where its row is (CV-O3, 2026-12-13: an item, a thing's
     // block, a merge note, a split's block or the previous-SDD line).
     const row = r.rows && r.rows[0];
