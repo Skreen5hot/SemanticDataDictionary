@@ -1079,7 +1079,7 @@ const draftState = (s) => s.p.evaluate(() => {
   const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
   const main = document.querySelector('main') || document.body;
-  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm(m.textContent.replace(/Clear decision\s*$/, '')) }));
+  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')) }));
   const items = [...main.querySelectorAll('[data-testid="item"]')].filter(vis).map((i) => [i.dataset.key, norm(i.querySelector('[data-testid="decision"]')?.textContent)]);
   const e = [...document.querySelectorAll('[data-testid="save-refusal"]')].find(vis); let refusal = null;
   if (e) { const link = e.querySelector('[data-testid="save-refusal-link"]'); const c = e.cloneNode(true); c.querySelector('[data-testid="save-refusal-link"]')?.remove();
@@ -1154,6 +1154,58 @@ await scene('W-PRO1-Δ30 (c): in a project, an entry typed and not left records 
     strsOf(ne2[0]?.a).includes(KEYS[2]) ? true : `the act is not on ${KEYS[2]}: ${JSON.stringify(ne2[0]?.a)}`, strsOf(ne2[0]?.a).includes(entry) ? true : `the act does not hold the entry ${JSON.stringify(entry)}: ${JSON.stringify(ne2[0]?.a)}`,
     eq(ne2[0]?.name, BY, 'the name at the act'), winOk(timeIn(ne2[0]?.a), win) ? true : `its time ${timeIn(ne2[0]?.a)} is not within the entry's window`, eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
+});
+
+// ----- Task R: W-PRO1-Δ34 (b) (SDD-operator §13 as revised 2026-12-18; UAT-1 D3 with clarification 3; CV-O3, V-O1): the
+// save preview in a project writes nothing, records nothing and changes no name or time. Written by the judge (Claude, an
+// agent) at the direction of Aaron Damiano, registrar, relayed by the orchestrator, from the spec and the UI contract. -----
+await scene('W-PRO1-Δ34 (b): in a project the save preview is pure: no SDD file, record or revision; the work file holds only the acts; idle, nothing is written; the save validates again (CV-O3, V-O1; UAT-1 D3)', async () => {
+  const c = await computer(); const s = await page(c);
+  try {
+    await s.openFolder(); await s.makeProject('M3 demo'); await s.addSchema(F('minimal-organization.json')); await s.openSchema();
+    // the files of the project other than the work file (directories aside: the draft makes sdd/ for its work file)
+    const notWork = (snap) => Object.fromEntries(Object.entries(snap).filter(([k]) => !k.startsWith('sdd/work/') && !k.endsWith('/')));
+    const snap0 = notWork(await s.snapshot());
+    await s.start(); await s.build(); await s.copy(); await s.paste(rd(W('minimal/proposal-pasted.txt'))); await s.name(BY);
+    const wA = []; for (const k of KEYS) { const t0 = Date.now(); await s.accept(k); wA.push({ t0, t1: Date.now() }); }
+    await s.waitSaved(); await s.p.waitForTimeout(300);
+    const snap1 = notWork(await s.snapshot());
+    const w1 = await workFiles(s); const seq1 = w1.length === 1 ? workActs(JSON.parse(w1[0].text)) : null;
+    const out = await s.p.evaluate(() => { const n = (t) => (t || '').replace(/\s+/g, ' ').trim(); const a = document.querySelector('[data-testid="type-card"][data-key="ot:Organization"] [data-testid="answer"][data-answer="outcome"]');
+      return a ? { text: n([...a.querySelectorAll('[data-testid="outcome-text"]')].map((x) => x.textContent).join(' ')), note: n(a.querySelector('[data-testid="preview-note"]')?.textContent) } : null; });
+    const status = () => s.p.evaluate(() => (document.querySelector('[data-testid="work-status"]')?.textContent ?? '').replace(/\s+/g, ' ').trim());
+    const st1 = await status(); const bytes1 = w1[0]?.text;
+    await s.p.waitForTimeout(3000);
+    const w2 = await workFiles(s); const st2 = await status();
+    await s.p.waitForTimeout(1100);
+    const item = (k) => s.p.getByRole('main').locator(`[data-testid="item"][data-key="${k}"]`).first();
+    const tR = Date.now(); await item(KEYS[2]).getByRole('button', { name: 'Reject', exact: true }).click(); await s.settle(); const wR = { t0: tR, t1: Date.now() };
+    let seq3 = null; for (let i = 0; i < 50; i++) { await s.p.waitForTimeout(200); const w = await workFiles(s); seq3 = w.length === 1 ? workActs(JSON.parse(w[0].text)) : null; if (seq3 && seq3.length >= 4) break; }
+    await s.waitSaved();
+    const snap3 = notWork(await s.snapshot());
+    await item(KEYS[2]).getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+    const tC = Date.now(); await s.accept(KEYS[2]); const wC = { t0: tC, t1: Date.now() };
+    await s.waitSaved(); await s.save(); const path = await s.waitCommitted().catch((e) => null);
+    const text = path ? await s.readFile(path).catch(() => null) : null; const j = text ? JSON.parse(text) : null;
+    const at = (k) => j?.mappings?.find((m) => m.key === k)?.acceptance?.at;
+    const isAccept = (z, k) => String(z.a[0]) === 'decide' && strsOf(z.a).includes(k) && !strsOf(z.a).includes('reject');
+    const r = allF(eq(snap1, snap0, 'after the three Accepts and Draft saved: the project\'s files other than the work file (no SDD file, record or revision more than before New SDD)'),
+      eq(w1.length, 1, 'work files'), seq1 ? true : 'no work file acts',
+      eq((seq1 || []).map((z) => [String(z.a[0]), KEYS.find((k) => strsOf(z.a).includes(k)), z.name]), KEYS.map((k) => ['decide', k, BY]), 'the work file\'s acts: exactly the three Accepts'),
+      eq(out?.text, 'If saved now, the type mapping is recorded as you selected it.', 'the card of ot:Organization: Save outcome'),
+      (out?.note || '').endsWith('Save SDD to project validates again.') ? true : `the preview note does not end "Save SDD to project validates again.": ${JSON.stringify(out?.note)}`,
+      /^Draft saved \d\d:\d\d:\d\d$/.test(st1) ? true : `the status bar's work status: ${JSON.stringify(st1)}`,
+      eq([w2.length, w2[0]?.text === bytes1, st2], [1, true, st1], 'after three seconds idle: the work file\'s bytes and Draft saved hh:mm:ss unchanged'),
+      eq((seq3 || []).map((z) => [String(z.a[0]), KEYS.find((k) => strsOf(z.a).includes(k)), z.name, strsOf(z.a).includes('reject')]), [...KEYS.map((k) => ['decide', k, BY, false]), ['decide', KEYS[2], BY, true]], 'after Reject Cost Center: the work file\'s acts'),
+      winOk(timeIn(seq3?.[3]?.a), wR) ? true : `the Reject's time ${timeIn(seq3?.[3]?.a)} not within its click`,
+      eq(snap3, snap0, 'after the Reject: still no SDD in the project'),
+      path ? true : 'Save SDD to project: no SDD committed', text ? sddBytesMatch(text, 'minimal/sdd.jsonld') : 'the committed SDD could not be read',
+      ...KEYS.map((k, i) => (winOk(at(k), i === 2 ? wC : wA[i]) ? true : `${k}'s acceptance.at ${at(k)} not within the Accept that holds`)),
+      Date.parse(at(KEYS[2]) || '') >= Math.max(Date.parse(at(KEYS[0]) || ''), Date.parse(at(KEYS[1]) || '')) && Date.parse(at(KEYS[2]) || '') > Date.parse(at(KEYS[0]) || '') ? true : `Cost Center's acceptance.at is not the latest: ${JSON.stringify(KEYS.map(at))}`,
+      (seq1 || []).every((z, i) => isAccept(z, KEYS[i])) ? true : 'harness: the first acts are Accepts',
+      eq(s.requests, [], 'requests after load'));
+    return r;
+  } finally { await c.close(); }
 });
 
 await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close(); if (oldBase) oldBase.srv.close();

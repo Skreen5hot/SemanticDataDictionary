@@ -1,0 +1,15 @@
+== ot:Organization
+  Key ot:Organization · type
+  Information classification: LLM recommends — · Previous SDD cco:ont00000853 (Descriptive Information Content Entity) · Selected for saving cco:ont00000853 (Descriptive Information Content Entity)
+  Describes: LLM recommends — · Previous SDD cco:ont00001180 (Organization) · Selected for saving cco:ont00001180 (Organization)
+  Previous SDD: the acceptance by Aaron Damiano at 2026-10-27T18:00:00Z, check report 8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e
+  The Assets object is a descriptive record about an organization.
+== at:Organization/Name
+  Key at:Organization/Name · attribute
+  Information classification: LLM recommends — · Previous SDD cco:ont00001014 (Proper Name) · Selected for saving cco:ont00001014 (Proper Name)
+  About: LLM recommends — · Previous SDD ot:Organization · Selected for saving ot:Organization
+  Role: LLM recommends — · Previous SDD designates · Selected for saving designates
+  Previous SDD: the acceptance by Aaron Damiano at 2026-10-27T18:00:00Z, check report 8b2e8bcbba580ef06baef310f1522c7f058d43f18a32f0db1f18cfb02d60b25e
+  The label is the organization's proper name.
+VERDICT previous-SDD line omits provenance members (round, batch, promptSha256, proposalSha256) or acceptance.decision: true
+VERDICT a value shown as the unquoted word null: false

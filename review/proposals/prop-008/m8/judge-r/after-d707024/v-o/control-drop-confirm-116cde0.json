@@ -1,0 +1,3362 @@
+{
+ "environment": {
+  "node": "v25.2.1",
+  "os": "win32 10.0.19045 x64",
+  "cpuCount": 8,
+  "pageSha256": "3f83be46f515582cf5a1080740a836a75deb1342afa4b191155fa44b8c1b9b34",
+  "startedAt": "2026-12-18T15:10:27.746Z",
+  "chromium": "141.0.7390.37",
+  "finishedAt": "2026-12-18T15:11:15.493Z",
+  "runtimeSeconds": 48
+ },
+ "command": "node harness/props/v-o10.mjs --recorded 116cde0 --no-pins --control-drop-act confirm --out review/proposals/prop-008/m8/judge-r/after-d707024/v-o/control-drop-confirm-116cde0.json",
+ "seedTag": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69",
+ "nRequested": 1,
+ "nCompleted": 1,
+ "final": true,
+ "cli": {
+  "calls": 20,
+  "netguardLogLines": 0,
+  "netguardLog": []
+ },
+ "properties": [
+  {
+   "id": "V-O1",
+   "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+   "n": 1,
+   "pass": 0,
+   "fail": 1,
+   "clauses": {
+    "a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split": {
+     "pass": 781,
+     "fail": 0
+    },
+    "V-O1: a different reply inherits nothing from an earlier one, whatever ids it shares (CV-O2)": {
+     "pass": 8,
+     "fail": 0
+    },
+    "a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only on CV-O2 acts)": {
+     "pass": 11,
+     "fail": 0
+    },
+    "the page validates a reply exactly when the CLI does (reliance)": {
+     "pass": 11,
+     "fail": 0
+    },
+    "the decisions shown are exactly those held": {
+     "pass": 708,
+     "fail": 0
+    },
+    "acceptorName changes only on the name act": {
+     "pass": 34,
+     "fail": 0
+    },
+    "relations change only on the Relation act": {
+     "pass": 142,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2, RV-O1): with Your name empty, Accept, Reject, Accept all, Confirm assessed, Merge with…, Split… and Reject thing are disabled, each described by the name-required text, shown once at the top of 4. Decide and once under each reply heading": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): Reconsider, Keep as carried, Clear decision, Relation and Null-equivalents are never off for want of a name": {
+     "pass": 44,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report)": {
+     "pass": 44,
+     "fail": 0
+    },
+    "V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's": {
+     "pass": 50,
+     "fail": 0
+    },
+    "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5": {
+     "pass": 0,
+     "fail": 50
+    },
+    "V-O1 (UAT-1 D1; CV-O2): each key has exactly one item": {
+     "pass": 50,
+     "fail": 0
+    },
+    "an act changes decisions only for the keys it names": {
+     "pass": 770,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O2): with a name typed, no name-required text and no control off for want of a name": {
+     "pass": 38,
+     "fail": 0
+    },
+    "Accept all N decides exactly N undecided items": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1 (CV-O2, 2026-12-14): leaving the Null-equivalents field with its text unchanged records no act and changes nothing": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A): an attempt at a decide control with Your name empty finds it disabled, records no act and changes nothing": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again keeps every decision and act made on it and records none (CV-O2, the same reply)": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1: checking the same reply again changes nothing: no second section, the sections and the reply each item is shown with as they were (CV-O2)": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1 (Q-D2 A; CV-O1): a paste is checked against the current prompt of its batch, never a replaced one": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state": {
+     "pass": 0,
+     "fail": 4
+    },
+    "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)": {
+     "pass": 7,
+     "fail": 5
+    },
+    "V-O1 acts as performed: each act with its kind, its target and its arguments (a retargeted act fails)": {
+     "pass": 58,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the name in Your name (a misattributed act fails)": {
+     "pass": 28,
+     "fail": 0
+    },
+    "V-O1 acts as performed: each act with the time of the click": {
+     "pass": 28,
+     "fail": 0
+    },
+    "V-O1 acts as performed: every Clear decision with the act it clears": {
+     "pass": 4,
+     "fail": 0
+    },
+    "a refused save shows its refusal": {
+     "pass": 3,
+     "fail": 0
+    },
+    "V-O1 the save: no save gives \"This save would not record your decisions as made, on {key}.\"": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-2 A, J-M7-3; CV-O2 Reject thing's scope): Reject thing changes no item outside its scope, computed from the proposals currently shown for every item of the review, (a) and (c) only on the type's effective referent": {
+     "pass": 2,
+     "fail": 0
+    },
+    "Reject thing's scope (CV-O2): every reference and containment one of whose ends is the type is reconsidered, never rejected": {
+     "pass": 3,
+     "fail": 0
+    },
+    "Reject thing rejects the items about the thing": {
+     "pass": 7,
+     "fail": 0
+    },
+    "confirmations change only on Confirm assessed": {
+     "pass": 7,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 \"Where an act on a thing is made\"): the section where a merge, a split or a Confirm assessed was made is shown while the act stands, says the kept-for-acts text when no item is shown with it, and holds the act's authoritative block: the merge note with its Clear decision, the block Split from {id} with its Clear decision (also when it holds no item), the confirmation": {
+     "pass": 26,
+     "fail": 0
+    },
+    "V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order": {
+     "pass": 1,
+     "fail": 0
+    },
+    "every SDD saved records exactly the decisions held (CV-O3 v1.0)": {
+     "pass": 84,
+     "fail": 0
+    },
+    "no relation outside the chooser's candidates at the act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (Q-D3 A; CV-O3): no saved SDD holds a name or time that no act was made with": {
+     "pass": 13,
+     "fail": 0
+    },
+    "no saved thing classed as information content without a confirmation": {
+     "pass": 2,
+     "fail": 0
+    },
+    "a confirmation is the name and time of its Confirm assessed act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (UAT-1 clarification 3; CV-O3 \"A pure preview\"): no download is made but by a save or an export": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 (iii), RV-O1): a Confirm assessed of a known thing: every other section's block for it shows no confirmation, no information-content text and no Confirm assessed, and says The confirmation of {thing} is on its block in Reply {h}. with Go to the confirmation; the page shows exactly one confirmation of the thing": {
+     "pass": 36,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2, UI-CONTRACT): Go to the split and Go to the confirmation bring the authoritative split block or confirmation into view and focus it, and are no act": {
+     "pass": 7,
+     "fail": 0
+    },
+    "V-O1 (CV-O2 (ii), (iii); UI-CONTRACT): the reply that The split of {thing} is on its block in Reply {h}. or The confirmation of {thing} is on its block in Reply {h}. names is the reply whose block Go to the split or Go to the confirmation focuses": {
+     "pass": 7,
+     "fail": 0
+    },
+    "Reject thing changes an item left open by Q-M8-6 only to a form Reject thing gives, or not at all": {
+     "pass": 1,
+     "fail": 0
+    },
+    "a split is recorded as a split block": {
+     "pass": 3,
+     "fail": 0
+    },
+    "a split shows the moved attributes under a new block Split from {id} (CV-O2)": {
+     "pass": 3,
+     "fail": 0
+    },
+    "a split changes no decision": {
+     "pass": 99,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 (ii), RV-O1): a split of a known thing: a section other than the one where it was made shows the moved attributes shown with its reply in a block Split from {thing} (data-split-elsewhere) saying The split of {thing} is on its block in Reply {h}., with Go to the split and no Clear decision or act; a section that shows none of them shows no Split from block for it": {
+     "pass": 6,
+     "fail": 0
+    },
+    "a merge is recorded as a merge note": {
+     "pass": 2,
+     "fail": 0
+    },
+    "a merge changes no decision": {
+     "pass": 66,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): exactly one merge note per merge, on the survivor's authoritative block in the section where the merge was made": {
+     "pass": 6,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-1 A; CV-O2 Merge with…): a section that shows a block for a merge's survivor shows no block for the thing merged away": {
+     "pass": 22,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own": {
+     "pass": 21,
+     "fail": 0
+    },
+    "V-O1 (M-Q1 decided (3); CV-O2 \"Where an act on a thing is made\"): the earlier section stays while a Confirm assessed made in it on that known thing stands, also after the later merge; where the confirmation is shown is Q-M8-12 (ii), either admitted": {
+     "pass": 5,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2): a merge note reads {a} and {b} are to be merged; the key they will be saved as is not yet determined. exactly while CV-O2 says the survivor is undetermined, and {a} and {b} will be saved as {survivor}. while it is determined": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 (Q-M7-3 B; CV-O2 \"The block that shows the merge\"): while the survivor is undetermined the merge note is on the block of the thing R-S39's survivor rules keep for the replies as proposed (and so while a determined survivor is that thing)": {
+     "pass": 4,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2): Go to the merge brings the authoritative merge note into view and focuses it, and is no act": {
+     "pass": 1,
+     "fail": 0
+    },
+    "V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the merged-into note and Go to the merge, and no act, confirmation or merge note of its own": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1 (K-Q2, CV-O2 2026-12-15): every note of a chain of merges reads the neutral text while any merge of the chain is undetermined (a pair of two referents never is determined), and, once every merge is determined, names the key of the thing that survives the chain, the same in every note of the chain": {
+     "pass": 2,
+     "fail": 0
+    },
+    "V-O1 acts as performed: an act on an item names the reply it was made on": {
+     "pass": 16,
+     "fail": 0
+    }
+   },
+   "failures": [
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act relation: 0 type cards; answer 5 missing on []",
+     "step": 1,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": "bfo:BFO_0000124"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act acceptAll: 0 type cards; answer 5 missing on []",
+     "step": 2,
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": "bfo:BFO_0000124"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "acceptAll"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act relation: 0 type cards; answer 5 missing on []",
+     "step": 7,
+     "trace": [
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1notes-21"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "again",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": ""
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act relation: 0 type cards; answer 5 missing on []",
+     "step": 8,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1notes-21"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "again",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": ""
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": "cco:ont00001935"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save step 9: no type card, so no preview is shown before Save SDD",
+     "step": 9,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1notes-21"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "again",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": ""
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": "cco:ont00001935"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save step 9: 0 type cards; answer 5 missing on []",
+     "step": 9,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1notes-21"
+      },
+      {
+       "t": "name",
+       "n": "Bob"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "again",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": ""
+      },
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": "cco:ont00001935"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act rejectThing: 0 type cards; answer 5 missing on []",
+     "step": 10,
+     "trace": [
+      {
+       "t": "relation",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "v": "cco:ont00001935"
+      },
+      {
+       "t": "save",
+       "what": "step 9",
+       "downloaded": false
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Reject",
+       "where": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t1",
+       "items": [
+        "at:object-type-attribute~1contract-1~1label-4",
+        "at:object-type-attribute~1contract-1~1purchase-date-5",
+        "at:object-type-attribute~1contract-1~1email-7",
+        "ot:object-type~1contract-1-1"
+       ],
+       "carried": [],
+       "scopeC": [
+        "at:object-type-attribute~1contract-1~1notes-21",
+        "at:object-type-attribute~1contract-1~1notes-2-22",
+        "at:object-type-attribute~1contract-1~1ip-address-2-23",
+        "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+        "at:object-type-attribute~1hardware-3~1owner-28"
+       ],
+       "throughMerge": false,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act confirm: 0 type cards; answer 5 missing on []",
+     "step": 11,
+     "trace": [
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t1",
+       "items": [
+        "at:object-type-attribute~1contract-1~1label-4",
+        "at:object-type-attribute~1contract-1~1purchase-date-5",
+        "at:object-type-attribute~1contract-1~1email-7",
+        "ot:object-type~1contract-1-1"
+       ],
+       "carried": [],
+       "scopeC": [
+        "at:object-type-attribute~1contract-1~1notes-21",
+        "at:object-type-attribute~1contract-1~1notes-2-22",
+        "at:object-type-attribute~1contract-1~1ip-address-2-23",
+        "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+        "at:object-type-attribute~1hardware-3~1owner-28"
+       ],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "name",
+       "n": ""
+      },
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1serial-number-2"
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act clearConfirm: 0 type cards; answer 5 missing on []",
+     "step": 14,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1serial-number-2"
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save final: no type card, so no preview is shown before Save SDD",
+     "step": 15,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1serial-number-2"
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save final: 0 type cards; answer 5 missing on []",
+     "step": 15,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1serial-number-2"
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "export after save final: confirm at step 11 ([\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"t2\"]) by \"Eve <b>x</b>\": the act exported in its place is {\"act\":\"clearConfirmation\",\"thing\":{\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"id\":\"t2\"},\"clears\":11,\"by\":\"Dana Reviewer\",\"at\":\"2026-12-18T15:10:38Z\"}; context [{\"act\":\"decide\",\"key\":\"ot:object-type~1contract-1-1\",\"decision\":\"reject\",\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"by\":\"Eve <b>x</b>\",\"at\":\"2026-12-18T15:10:37Z\"},{\"act\":\"clearConfirmation\",\"thing\":{\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"id\":\"t2\"},\"clears\":11,\"by\":\"Dana Reviewer\",\"at\":\"2026-12-18T15:10:38Z\"}]",
+     "step": 15,
+     "trace": [
+      {
+       "t": "unnamedAttempt",
+       "ctl": "Accept",
+       "where": "at:object-type-attribute~1contract-1~1serial-number-2"
+      },
+      {
+       "t": "name",
+       "n": "Eve <b>x</b>"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act clear: 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "save",
+       "what": "final",
+       "downloaded": false
+      },
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act clear: 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "name",
+       "n": "Dana Reviewer"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "save",
+       "what": "final",
+       "downloaded": false
+      },
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act clear: 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "decides:acceptance",
+       "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+      },
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "save",
+       "what": "final",
+       "downloaded": false
+      },
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act clear: 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "clearConfirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "save",
+       "what": "final",
+       "downloaded": false
+      },
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act confirm: 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "save",
+       "what": "final",
+       "downloaded": false
+      },
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act acceptAll: 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save final (recovered): no type card, so no preview is shown before Save SDD",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save final (recovered): 0 type cards; answer 5 missing on []",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "export after save final (recovered): confirm at step 11 ([\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"t2\"]) by \"Eve <b>x</b>\": the act exported in its place is {\"act\":\"clearConfirmation\",\"thing\":{\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"id\":\"t2\"},\"clears\":11,\"by\":\"Dana Reviewer\",\"at\":\"2026-12-18T15:10:38Z\"}; context [{\"act\":\"decide\",\"key\":\"ot:object-type~1contract-1-1\",\"decision\":\"reject\",\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"by\":\"Eve <b>x</b>\",\"at\":\"2026-12-18T15:10:37Z\"},{\"act\":\"clearConfirmation\",\"thing\":{\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"id\":\"t2\"},\"clears\":11,\"by\":\"Dana Reviewer\",\"at\":\"2026-12-18T15:10:38Z\"},{\"act\":\"clearDecision\",\"key\":\"ot:objec",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "clear",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "export at the end: confirm at step 11 ([\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"t2\"]) by \"Eve <b>x</b>\": the act exported in its place is {\"act\":\"clearConfirmation\",\"thing\":{\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"id\":\"t2\"},\"clears\":11,\"by\":\"Dana Reviewer\",\"at\":\"2026-12-18T15:10:38Z\"}; context [{\"act\":\"decide\",\"key\":\"ot:object-type~1contract-1-1\",\"decision\":\"reject\",\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"by\":\"Eve <b>x</b>\",\"at\":\"2026-12-18T15:10:37Z\"},{\"act\":\"clearConfirmation\",\"thing\":{\"report\":\"4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48\",\"id\":\"t2\"},\"clears\":11,\"by\":\"Dana Reviewer\",\"at\":\"2026-12-18T15:10:38Z\"},{\"act\":\"clearDecision\",\"key\":\"ot:object-type~1contract-1",
+     "step": "recovery",
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "save",
+       "what": "final (recovered)",
+       "downloaded": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "save",
+       "what": "final (recovered)",
+       "downloaded": true
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "reconsider",
+       "key": "ot:object-type~1contract-1-1"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+      },
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "save",
+       "what": "final (recovered)",
+       "downloaded": true
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "reconsider",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1name-3"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "acceptAll"
+      },
+      {
+       "t": "save",
+       "what": "final (recovered)",
+       "downloaded": true
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "reconsider",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1name-3"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "save",
+       "what": "final (recovered)",
+       "downloaded": true
+      },
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "reconsider",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1name-3"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "name",
+       "n": "Name \"quoted\" \\ back"
+      },
+      {
+       "t": "reconsider",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1name-3"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1ip-address-6"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "reconsider",
+       "key": "ot:object-type~1contract-1-1"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1name-3"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1ip-address-6"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act reconsider: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1name-3"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1ip-address-6"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1email-7"
+      },
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1serial-number-2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "reconsider",
+       "key": "at:object-type-attribute~1contract-1~1serial-number-2"
+      },
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 0,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1label-4",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1label-4",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 2,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1label-4",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1label-4",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1url-12",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1name-3",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1label-4",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1url-12",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1label-4",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1url-12",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1url-12",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+       "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1url-12",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1url-12",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1hardware-3-3",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1hardware-3-3",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1hardware-3-3",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1hardware-3-3",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+       "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1hardware-3-3",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "ot:object-type~1hardware-3-3",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act confirm: 0 type cards; answer 5 missing on []",
+     "step": "known 1",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act clear: 0 type cards; answer 5 missing on []",
+     "step": "known 3",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+       "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act accept: 0 type cards; answer 5 missing on []",
+     "step": "known 5",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 1,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "clear",
+       "key": "at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1contract-1-1",
+       "rp": "604fcbec2c1e2ab032e9993b0795343afcc9d9277e69f5b9396311df39792b62"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act rejectThing: 0 type cards; answer 5 missing on []",
+     "step": "known 7",
+     "trace": [
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "accept",
+       "key": "ot:object-type~1contract-1-1",
+       "rp": "604fcbec2c1e2ab032e9993b0795343afcc9d9277e69f5b9396311df39792b62"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+       "items": [
+        "at:object-type-attribute~1contract-1~1serial-number-2",
+        "at:object-type-attribute~1contract-1~1ip-address-6",
+        "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+        "at:object-type-attribute~1contract-1~1name-3"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act split: 0 type cards; answer 5 missing on []",
+     "step": "known 8",
+     "trace": [
+      {
+       "t": "accept",
+       "key": "ot:object-type~1contract-1-1",
+       "rp": "604fcbec2c1e2ab032e9993b0795343afcc9d9277e69f5b9396311df39792b62"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+       "items": [
+        "at:object-type-attribute~1contract-1~1serial-number-2",
+        "at:object-type-attribute~1contract-1~1ip-address-6",
+        "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+        "at:object-type-attribute~1contract-1~1name-3"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act merge: 0 type cards; answer 5 missing on []",
+     "step": "known 9",
+     "trace": [
+      {
+       "t": "paste",
+       "b": 3,
+       "cls": "valid",
+       "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+       "items": [
+        "at:object-type-attribute~1contract-1~1serial-number-2",
+        "at:object-type-attribute~1contract-1~1ip-address-6",
+        "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+        "at:object-type-attribute~1contract-1~1name-3"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act split: 0 type cards; answer 5 missing on []",
+     "step": "known 10",
+     "trace": [
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+       "items": [
+        "at:object-type-attribute~1contract-1~1serial-number-2",
+        "at:object-type-attribute~1contract-1~1ip-address-6",
+        "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+        "at:object-type-attribute~1contract-1~1name-3"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act confirm: 0 type cards; answer 5 missing on []",
+     "step": "known 11",
+     "trace": [
+      {
+       "t": "rejectThing",
+       "ref": "known:th:at:object-type-attribute~1contract-1~1label-4",
+       "items": [
+        "at:object-type-attribute~1contract-1~1serial-number-2",
+        "at:object-type-attribute~1contract-1~1ip-address-6",
+        "at:object-type-attribute~1hardware-3~1ip-address-2-19",
+        "at:object-type-attribute~1contract-1~1name-3"
+       ],
+       "carried": [],
+       "scopeC": [],
+       "throughMerge": false,
+       "thingAct": true
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act split: 0 type cards; answer 5 missing on []",
+     "step": "known 12",
+     "trace": [
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      },
+      {
+       "t": "goToMerge",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "act merge: 0 type cards; answer 5 missing on []",
+     "step": "known 13",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      },
+      {
+       "t": "goToMerge",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "export at the end of the known phase: confirm at step known 1 ([\"th:at:object-type-attribute~1contract-1~1label-4\"]) by \"Name \\\"quoted\\\" \\\\ back\": the act exported in its place is {\"act\":\"clearDecision\",\"key\":\"at:object-type-attribute~1contract-1~1label-4\",\"decision\":\"accept\",\"clears\":8,\"by\":\"Name \\\"quoted\\\" \\\\ back\",\"at\":\"2026-12-18T15:10:54Z\"}; context [{\"act\":\"decide\",\"key\":\"at:object-type-attribute~1hardware-3~1label-2-27\",\"decision\":\"accept\",\"report\":\"6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06\",\"by\":\"Name \\\"quoted\\\" \\\\ back\",\"at\":\"2026-12-18T15:10:51Z\"},{\"act\":\"clearDecision\",\"key\":\"at:object-type-attribute~1contract-1~1label-4\",\"decision\":\"accept\",\"clears\":8,\"by\":\"Name \\\"quoted\\\" \\\\ back\",\"at\":\"2026-12-18T15:10:54Z\"},{\"act\":\"decide\",\"key\":\"ot:object-type~1contra",
+     "step": "known 13",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      },
+      {
+       "t": "goToMerge",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save known phase final: no type card, so no preview is shown before Save SDD",
+     "step": "known 13",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      },
+      {
+       "t": "goToMerge",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 (UAT-1 D3; CV-O3 \"Where the outcome is shown\"): every type card shows the save outcome as answer 5",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "save known phase final: 0 type cards; answer 5 missing on []",
+     "step": "known 13",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      },
+      {
+       "t": "goToMerge",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    },
+    {
+     "clause": "V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or reordered act fails)",
+     "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+     "detail": "export after save known phase final: confirm at step known 1 ([\"th:at:object-type-attribute~1contract-1~1label-4\"]) by \"Name \\\"quoted\\\" \\\\ back\": the act exported in its place is {\"act\":\"clearDecision\",\"key\":\"at:object-type-attribute~1contract-1~1label-4\",\"decision\":\"accept\",\"clears\":8,\"by\":\"Name \\\"quoted\\\" \\\\ back\",\"at\":\"2026-12-18T15:10:54Z\"}; context [{\"act\":\"decide\",\"key\":\"at:object-type-attribute~1hardware-3~1label-2-27\",\"decision\":\"accept\",\"report\":\"6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06\",\"by\":\"Name \\\"quoted\\\" \\\\ back\",\"at\":\"2026-12-18T15:10:51Z\"},{\"act\":\"clearDecision\",\"key\":\"at:object-type-attribute~1contract-1~1label-4\",\"decision\":\"accept\",\"clears\":8,\"by\":\"Name \\\"quoted\\\" \\\\ back\",\"at\":\"2026-12-18T15:10:54Z\"},{\"act\":\"decide\",\"key\":\"ot:object-type~1contrac",
+     "step": "known 13",
+     "trace": [
+      {
+       "t": "confirm",
+       "conf": {},
+       "ref": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e|t2"
+      },
+      {
+       "t": "goToMerge",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4"
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "split",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      },
+      {
+       "t": "goToElse",
+       "id": "th:at:object-type-attribute~1contract-1~1label-4",
+       "kind": "confirmation"
+      },
+      {
+       "t": "merge",
+       "relMayClear": true,
+       "thingAct": true,
+       "conf": {}
+      }
+     ]
+    }
+   ],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "which act \"accepted\" a thing named by items accepted under different names",
+     "reason": "the thing's acceptance.by is judged to be one of those names (SDD R-S39 gives the act; the page's chain of C-S6 acts is CV-O3's, not stated per thing)"
+    },
+    {
+     "clause": "the keys a merge or split gives (R-S39)",
+     "reason": "Task J (Q-M7-3 B): a merge note is judged at each step: undetermined (CV-O2's definition) → the neutral text; determined → R-S39 rules (1)-(4) by the decisions held, for a merge not in a chain whose two things the model resolves (a known thing whose every attribute was decided again, and an id two replies give, are counted apart); and at each save against the key of the SDD written (g2Save). A split's key only through splitFrom. R-S39 itself is judged by the SDD properties (V-S5, V-S9)"
+    },
+    {
+     "clause": "a different validated reply for a batch already answered",
+     "reason": "not drawn: each batch has one correct reply per session (the same bytes may be pasted again); two or more validated replies come from two or more batches"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152"
+   ],
+   "ms": 47762
+  },
+  {
+   "id": "V-O2",
+   "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+   "n": 1,
+   "pass": 1,
+   "fail": 0,
+   "clauses": {
+    "the request log after load is empty": {
+     "pass": 1,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152"
+   ],
+   "ms": 47762
+  },
+  {
+   "id": "V-O3",
+   "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+   "n": 1,
+   "pass": 1,
+   "fail": 0,
+   "clauses": {
+    "an unquoted text is fixed UI text or RV-O1 vocabulary": {
+     "pass": 8895,
+     "fail": 0
+    },
+    "a quoted text is a substring of the reliance set": {
+     "pass": 11533,
+     "fail": 0
+    },
+    "no element created from a paste (markup)": {
+     "pass": 33,
+     "fail": 0
+    },
+    "PR-O4(b) words outside quoted elements only in decision texts": {
+     "pass": 330,
+     "fail": 0
+    }
+   },
+   "failures": [],
+   "failuresTruncated": false,
+   "notChecked": [
+    {
+     "clause": "input values, attributes (title, aria-label), hidden nodes",
+     "reason": "not visible text nodes"
+    }
+   ],
+   "incomplete": [],
+   "notes": [],
+   "extra": {},
+   "seeds": [
+    "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152"
+   ],
+   "ms": 47762
+  }
+ ],
+ "acts": {
+  "relation": 3,
+  "acceptAll": 2,
+  "rejectThing": 2,
+  "confirm": 4,
+  "clearConfirm": 1,
+  "clear": 5,
+  "reconsider": 7,
+  "accept": 17,
+  "split": 3,
+  "merge": 2
+ },
+ "pastes": {
+  "valid": 9,
+  "again": 1,
+  "decides:acceptance": 1
+ },
+ "saves": {
+  "downloaded": 1,
+  "refused": 3,
+  "pr3": 0,
+  "mismatchRefused": 0,
+  "recovered": 1
+ },
+ "refusalCodes": {
+  "E-ACC-UNCONFIRMED": 2,
+  "E-ACC-THING-ACT": 1
+ },
+ "observations": {
+  "carriedVerified": 0,
+  "mappingsChecked": 10,
+  "thingsChecked": 2,
+  "nullEqNoop": 1,
+  "unnamedAttempts": 3,
+  "exportsChecked": 6,
+  "rejectThingScopeC": 1,
+  "rejectThingScopeCItems": 5,
+  "madeGone": 1,
+  "controlExportsWithDroppedActs": 5,
+  "controlDroppedActs": 9,
+  "knownPhase": 1,
+  "knownInTwoReplies": 1,
+  "knownBlockInTwoSections": 10,
+  "knownSteps": 14,
+  "knownLaterPastes": 4,
+  "confElsewhereJudged": 28,
+  "madeInKeptJudged": 7,
+  "goToElse": 7,
+  "goToNamedJudged": 7,
+  "rtPrevAbout": 1,
+  "earlierStaysJudged": 5,
+  "madeInNotJudged": 13,
+  "noteUndetermined": 4,
+  "noteBlockJudged": 4,
+  "goToMerge": 1,
+  "q812GoToSameSection": 2,
+  "q812ConfOnMergeBlock": 1,
+  "knownSplitKeptThroughMerge": 1,
+  "pointerNotJudged": 1,
+  "q85Wording": 1,
+  "chainNeutralJudged": 2
+ },
+ "unknownTexts": {},
+ "unknownHtml": {},
+ "quotedMissing": {},
+ "fixedTexts": {
+  "fixed": [
+   "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.",
+   "{q}",
+   "Accept",
+   "Reject",
+   "Clear decision",
+   "Reconsider",
+   "Keep as carried",
+   "Confirm assessed",
+   "Reject thing",
+   "Merge with…",
+   "Split…",
+   "Merge",
+   "Split",
+   "Cancel",
+   "Confirm",
+   "Copy prompt",
+   "Copy repair prompt",
+   "Build repair prompt",
+   "Build prompt",
+   "Check reply",
+   "Save SDD",
+   "Export review details",
+   "No relation",
+   "From the LLM's reply",
+   "From the source schema",
+   "Known from the previous SDD",
+   "Information content: assess its evidence and rationale, then confirm.",
+   "No item of this reply is about this thing, so it will not be saved.",
+   "A rejected type takes the thing it is about with it. Decide the attributes about that thing as well: Reject thing does so in one act.",
+   "The prompts no longer cover every open item. Build them again.",
+   "The SDD does not record withdrawals. Keep the review details: Export review details.",
+   "A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.",
+   "Accepted by {q}",
+   "Rejected by {q}",
+   "Reconsidering. The acceptance by {q} from the previous SDD is what will be saved unless you decide again.",
+   "Carried. The acceptance by {q} from the previous SDD is what will be saved.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual.",
+   "Evidence and rationale assessed by {q}. This records a review of them; it identifies no individual. Clear decision",
+   "{q} and {q} will be saved as {q}.",
+   "{q} and {q} will be saved as {q}. Clear decision",
+   "Split from {q}",
+   "{q} ({q})",
+   "iceClass — none asserted",
+   "{q} — none asserted",
+   "{q} ({q}) names no domain or range, so the tool checked nothing about the things it connects; that it is offered does not mean it has the right meaning.",
+   "The relation for {q} was cleared: it no longer fits.",
+   "Accepting {q} again saves no relation unless you choose one: the previous SDD's relation {q} ({q}) is not carried into a new acceptance.",
+   "Previous SDD open:",
+   "Rerun plan",
+   "undecided",
+   "·",
+   "—",
+   "→",
+   "Null-equivalents",
+   "Relation",
+   "Your name",
+   "Lines per batch",
+   "Budget (bytes)",
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt.",
+   "References and containments",
+   "Carried from the previous SDD",
+   "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.",
+   "Type your name in Your name first: the SDD records who made each decision, so Accept, Reject, Accept all, Confirm assessed, Merge, Split and Reject thing are off until then.",
+   "Go to the merge",
+   "{q} and {q} are to be merged; the key they will be saved as is not yet determined.",
+   "{q} and {q} are to be merged; the key they will be saved as is not yet determined. Clear decision",
+   "Go to the split",
+   "Go to the confirmation"
+  ],
+  "fixedPatterns": [
+   "/^Rejected: \\d+ problem\\(s\\)\\. Nothing from this reply can be used\\.$/",
+   "/^Things \\(\\d+\\)$/",
+   "/^About the record \\(\\d+\\)$/",
+   "/^Not said \\(\\d+\\)$/",
+   "/^Accept all \\d+ validated$/",
+   "/^Accept all \\d+ validated mappings as \\{q\\}\\?$/",
+   "/^(Unchanged|Changed|Added|Removed) \\(\\d+\\)$/",
+   "/^Merge \\{q\\} with$/",
+   "/^Split \\{q\\}$/",
+   "/^Batch \\d+ of \\d+/",
+   "/^(\\{q\\}|—)( · (\\{q\\}|—))* — \\{q\\}$/",
+   "/^\\{q\\}( · \\{q\\}( \\{q\\})*)*$/",
+   "/^\\{q\\}( \\{q\\})* → \\{q\\}( \\{q\\})*$/",
+   "/^\\{q\\} · \\{q\\} · \\{q\\} lines · lines per batch \\{q\\}$/",
+   "/^\\{q\\} lines$/",
+   "/^lines per batch \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the item\\.\\)( Go to \\{q\\})?$/",
+   "/^Go to \\{q\\}$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the item\\.( Go to \\{q\\})?$/",
+   "/^Reply \\{q\\} · batch \\d+\\/\\d+ · round \\d+$/",
+   "/^Nothing was saved\\. \\{q\\}: \\{q\\} \\(\\{q\\}; its row is on the thing\\.\\)( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} has a problem \\(\\{q\\}\\); its row is on the thing\\.( Go to \\{q\\})?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is on the (merge|split)\\.\\)( Go to the (merge|split))?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}; its row is beside the previous SDD\\.\\)( Go to the previous SDD)?$/",
+   "/^Nothing was saved\\. \\{q\\} \\(\\{q\\}\\)\\.$/",
+   "/^Go to the (merge|split|previous SDD)$/",
+   "/^\\d+ object types? · \\d+ attributes? · \\d+ references? · \\d+ flags?$/",
+   "/^\\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^Previous SDD open: \\{q\\}, \\d+ mapping\\(s\\), \\d+ open, \\d+ retired\\.$/",
+   "/^\\{q\\} is merged into \\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) and will be saved with it\\.( Go to the merge)?$/",
+   "/^\\{q\\} of Reply (\\{q\\}|[0-9a-f]{8}) is merged into \\{q\\}; the merge is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the merge)?$/",
+   "/^Nothing was saved\\. A (Accept|Confirm assessed|Merge|Split) act was made with no name \\((\\{q\\}|\\{q\\} and \\{q\\})\\), and an SDD records who made each decision\\. Clear it and make it again with your name\\.( Go to (\\{q\\}|the merge|the split))?$/",
+   "/^The split of \\{q\\} is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the split)?$/",
+   "/^The confirmation of \\{q\\} is on its block in Reply (\\{q\\}|[0-9a-f]{8})\\.( Go to the confirmation)?$/",
+   "/^(?:Contained types|References|Its records are listed inside \\{q\\} records\\.|The acts on the thing \\{q\\} are on its block, above this card; they are not acts on this card's mappings\\.|What a \\{q\\} record is|Relationship to \\{q\\}|\\{q\\}, a reference to \\{q\\}|Information classification|Describes|About|Role|Relation|Current decision|Save outcome|LLM recommends|Previous SDD|Selected for saving|Reply (?:\\{q\\}|[0-9a-f]{8})|No checked reply covers it\\.|The LLM does not recommend it: you choose it\\.|No previous SDD is open\\.|Not in the previous SDD\\.|The acceptance by \\{q\\}, \\{q\\}\\.|Selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8}) by \\{q\\}\\.|The previous SDD's value, carried\\. This is not a new acceptance\\.|Nothing selected\\.|Rejected in this session by \\{q\\}\\. (?:Save SDD to project|Save SDD|\\{q\\}) lists it as open\\.|(?:Save SDD to project|Save SDD|\\{q\\}) lists it as open\\.|None asserted|None|names or identifies it|states a fact about it|says what should be done with it|The record itself|Not said|\\{q\\} \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\)|\\{q\\} \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\) — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) → \\{q\\} \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\)|\\(recommended, not selected\\)|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), recommended|no class selected|\\{q\\}'s class:|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8})\\.|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), carried from the previous SDD\\.|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), not selected\\.|No class is selected\\.|The previous SDD has (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\.|Details: keys, terms and provenance|Decide this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) only|Selects for saving the classification and referent recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), as your acceptance\\.|Selects for saving the classification, the thing and the role recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), as your acceptance\\.|Selects for saving the relation recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), as your acceptance\\.|It takes the place of the carried value\\.|Choose it only if no relation holds\\.|Nothing is written until (?:Save SDD to project|Save SDD|\\{q\\}), which then also records the thing it describes\\.|Nothing is written until (?:Save SDD to project|Save SDD|\\{q\\})\\.|Selects nothing for this (?:type mapping|containment|reference|attribute mapping|attribute|mapping): (?:Save SDD to project|Save SDD|\\{q\\}) lists it as open\\.|It does not record the carried value\\.|Attributes about the thing it describes must then be decided as well\\.|Undoes your decision in this session: the previous SDD's value, with its acceptance, is selected again\\.|Undoes your decision in this session: the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is undecided again\\.|Stops reconsidering: the carried value, with its acceptance, stays selected, and what (?:Save SDD to project|Save SDD|\\{q\\}) records does not change\\.|Opens this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) for a new decision\\. Next: build a replacement prompt, then check the reply\\. Until you decide, the carried value stays selected\\.|The carried references and containments that connect it are reconsidered with it\\.|This (?:type mapping|containment|reference|attribute mapping|attribute|mapping)'s controls are (?:in Reply (?:\\{q\\}|[0-9a-f]{8})|under Carried from the previous SDD|among the items no checked reply covers)\\.|Recommended in Reply (?:\\{q\\}|[0-9a-f]{8}): (?:(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)(?: — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| → (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\))*)|Selected: (?:(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)(?: — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| → (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\))*)|Carried from the previous SDD: the acceptance by \\{q\\}, \\{q\\}\\. This is not a new acceptance\\.|Type mapping: (?:undecided|selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8}) by \\{q\\}|rejected in this session by \\{q\\}|carried from the previous SDD, reconsidered|carried from the previous SDD)\\.|Containment: (?:undecided|selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8}) by \\{q\\}|rejected in this session by \\{q\\}|carried from the previous SDD, reconsidered|carried from the previous SDD)\\.|Preview: worked out with Save's own validation after your last change\\. Nothing is written, no decision is recorded, and no name or time changes\\. (?:Save SDD to project|Save SDD|\\{q\\}) validates again\\.|Save blocked by this (?:type mapping|containment|reference|attribute mapping|attribute|mapping)\\.|Save is also blocked by this (?:type mapping|containment|reference|attribute mapping|attribute|mapping), by the same cause as \\{q\\}\\.|\"(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\" relates (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) to (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\. \\{q\\}'s selected class, (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), is not (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), so \"\\{q\\} — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) → \\{q\\}\" cannot be saved\\.|What to review, in this order:|1\\. First, review \\{q\\}'s classification: it is (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), (?:selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8})|carried from the previous SDD)\\.|If (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) is not what you meant, Clear decision on \\{q\\}'s type mapping: it goes back to the previous SDD's (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), and this relation is checked against that\\.|If (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) is not what you meant, decide \\{q\\}'s type mapping again\\.|2\\. If \\{q\\}'s class stays (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) must be decided again, because \"(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\" cannot hold:|Reject it: nothing is recorded for it, and (?:Save SDD to project|Save SDD|\\{q\\}) lists it as open for a later decision\\.|Or Accept Reply (?:\\{q\\}|[0-9a-f]{8})'s No relation, but only if you judge that no relation holds between \\{q\\} and the \\{q\\} that lists it\\. That is a statement of meaning, not a way to pass the check\\.|Or Accept Reply (?:\\{q\\}|[0-9a-f]{8})'s \"(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\", but only if \"\\{q\\} — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) → \\{q\\}\" is what you mean\\. That is a statement of meaning, not a way to pass the check\\.|Reconsider it to decide it again\\. Next: build a replacement prompt, then check the reply\\.|It needs a new reply first: build a replacement prompt, then check the reply\\.|Also blocked by the same cause:|\\{q\\}'s relationship to \\{q\\}|\\{q\\}'s \\{q\\}|Deciding only this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) does not unblock them\\.|Save blocked by this card's (?:type mapping|containment|reference|attribute mapping|attribute|mapping)\\.|Save blocked: \\{q\\} cannot be saved with this type's selected class, (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\.|Save blocked: this card's (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is blocked by the same cause as \\{q\\}\\.|Save is blocked elsewhere; nothing is saved until that is decided\\.|If saved now, the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is recorded as you selected it\\.|If saved now, the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is recorded as carried from the previous SDD\\.|If saved now, the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is listed as open\\.|No preview yet: (?:Save SDD to project|Save SDD|\\{q\\}) is not available\\.|Go to \\{q\\}|Go to the merge|Go to the split|Go to the previous SDD)(?: ?(?:Contained types|References|Its records are listed inside \\{q\\} records\\.|The acts on the thing \\{q\\} are on its block, above this card; they are not acts on this card's mappings\\.|What a \\{q\\} record is|Relationship to \\{q\\}|\\{q\\}, a reference to \\{q\\}|Information classification|Describes|About|Role|Relation|Current decision|Save outcome|LLM recommends|Previous SDD|Selected for saving|Reply (?:\\{q\\}|[0-9a-f]{8})|No checked reply covers it\\.|The LLM does not recommend it: you choose it\\.|No previous SDD is open\\.|Not in the previous SDD\\.|The acceptance by \\{q\\}, \\{q\\}\\.|Selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8}) by \\{q\\}\\.|The previous SDD's value, carried\\. This is not a new acceptance\\.|Nothing selected\\.|Rejected in this session by \\{q\\}\\. (?:Save SDD to project|Save SDD|\\{q\\}) lists it as open\\.|(?:Save SDD to project|Save SDD|\\{q\\}) lists it as open\\.|None asserted|None|names or identifies it|states a fact about it|says what should be done with it|The record itself|Not said|\\{q\\} \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\)|\\{q\\} \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\) — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) → \\{q\\} \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\)|\\(recommended, not selected\\)|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), recommended|no class selected|\\{q\\}'s class:|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8})\\.|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), carried from the previous SDD\\.|(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), not selected\\.|No class is selected\\.|The previous SDD has (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\.|Details: keys, terms and provenance|Decide this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) only|Selects for saving the classification and referent recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), as your acceptance\\.|Selects for saving the classification, the thing and the role recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), as your acceptance\\.|Selects for saving the relation recommended in Reply (?:\\{q\\}|[0-9a-f]{8}), (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), as your acceptance\\.|It takes the place of the carried value\\.|Choose it only if no relation holds\\.|Nothing is written until (?:Save SDD to project|Save SDD|\\{q\\}), which then also records the thing it describes\\.|Nothing is written until (?:Save SDD to project|Save SDD|\\{q\\})\\.|Selects nothing for this (?:type mapping|containment|reference|attribute mapping|attribute|mapping): (?:Save SDD to project|Save SDD|\\{q\\}) lists it as open\\.|It does not record the carried value\\.|Attributes about the thing it describes must then be decided as well\\.|Undoes your decision in this session: the previous SDD's value, with its acceptance, is selected again\\.|Undoes your decision in this session: the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is undecided again\\.|Stops reconsidering: the carried value, with its acceptance, stays selected, and what (?:Save SDD to project|Save SDD|\\{q\\}) records does not change\\.|Opens this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) for a new decision\\. Next: build a replacement prompt, then check the reply\\. Until you decide, the carried value stays selected\\.|The carried references and containments that connect it are reconsidered with it\\.|This (?:type mapping|containment|reference|attribute mapping|attribute|mapping)'s controls are (?:in Reply (?:\\{q\\}|[0-9a-f]{8})|under Carried from the previous SDD|among the items no checked reply covers)\\.|Recommended in Reply (?:\\{q\\}|[0-9a-f]{8}): (?:(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)(?: — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| → (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\))*)|Selected: (?:(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)(?: — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| → (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)| \\((?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\))*)|Carried from the previous SDD: the acceptance by \\{q\\}, \\{q\\}\\. This is not a new acceptance\\.|Type mapping: (?:undecided|selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8}) by \\{q\\}|rejected in this session by \\{q\\}|carried from the previous SDD, reconsidered|carried from the previous SDD)\\.|Containment: (?:undecided|selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8}) by \\{q\\}|rejected in this session by \\{q\\}|carried from the previous SDD, reconsidered|carried from the previous SDD)\\.|Preview: worked out with Save's own validation after your last change\\. Nothing is written, no decision is recorded, and no name or time changes\\. (?:Save SDD to project|Save SDD|\\{q\\}) validates again\\.|Save blocked by this (?:type mapping|containment|reference|attribute mapping|attribute|mapping)\\.|Save is also blocked by this (?:type mapping|containment|reference|attribute mapping|attribute|mapping), by the same cause as \\{q\\}\\.|\"(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\" relates (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) to (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\. \\{q\\}'s selected class, (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), is not (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), so \"\\{q\\} — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) → \\{q\\}\" cannot be saved\\.|What to review, in this order:|1\\. First, review \\{q\\}'s classification: it is (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), (?:selected in this session from Reply (?:\\{q\\}|[0-9a-f]{8})|carried from the previous SDD)\\.|If (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) is not what you meant, Clear decision on \\{q\\}'s type mapping: it goes back to the previous SDD's (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), and this relation is checked against that\\.|If (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) is not what you meant, decide \\{q\\}'s type mapping again\\.|2\\. If \\{q\\}'s class stays (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?), this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) must be decided again, because \"(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\" cannot hold:|Reject it: nothing is recorded for it, and (?:Save SDD to project|Save SDD|\\{q\\}) lists it as open for a later decision\\.|Or Accept Reply (?:\\{q\\}|[0-9a-f]{8})'s No relation, but only if you judge that no relation holds between \\{q\\} and the \\{q\\} that lists it\\. That is a statement of meaning, not a way to pass the check\\.|Or Accept Reply (?:\\{q\\}|[0-9a-f]{8})'s \"(?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\", but only if \"\\{q\\} — (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?) → \\{q\\}\" is what you mean\\. That is a statement of meaning, not a way to pass the check\\.|Reconsider it to decide it again\\. Next: build a replacement prompt, then check the reply\\.|It needs a new reply first: build a replacement prompt, then check the reply\\.|Also blocked by the same cause:|\\{q\\}'s relationship to \\{q\\}|\\{q\\}'s \\{q\\}|Deciding only this (?:type mapping|containment|reference|attribute mapping|attribute|mapping) does not unblock them\\.|Save blocked by this card's (?:type mapping|containment|reference|attribute mapping|attribute|mapping)\\.|Save blocked: \\{q\\} cannot be saved with this type's selected class, (?:\\{q\\}|[A-Za-z0-9][A-Za-z0-9 ,()'/.-]{0,80}?)\\.|Save blocked: this card's (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is blocked by the same cause as \\{q\\}\\.|Save is blocked elsewhere; nothing is saved until that is decided\\.|If saved now, the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is recorded as you selected it\\.|If saved now, the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is recorded as carried from the previous SDD\\.|If saved now, the (?:type mapping|containment|reference|attribute mapping|attribute|mapping) is listed as open\\.|No preview yet: (?:Save SDD to project|Save SDD|\\{q\\}) is not available\\.|Go to \\{q\\}|Go to the merge|Go to the split|Go to the previous SDD))*$/"
+  ],
+  "pageMessages": [
+   "Nothing was saved.",
+   "Copied to the clipboard.",
+   "Review details downloaded: the prompts, replies, check reports and acts.",
+   "Check a reply that validates before saving.",
+   "Unchanged mappings are carried with their original records. Changed and added slots go into the next prompt."
+  ],
+  "cs6Messages": [
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge or split names {key}, the referent of a type this act rejects; this act does not write it. Clear that act or decide the type again."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names th:at:Organization/Cost Center in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-THING-ACT",
+    "message": "A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit."
+   },
+   {
+    "code": "E-ACC-UNCONFIRMED",
+    "message": "The thing th:at:Organization/Cost Center is classed as information content; confirm that its evidence and rationale were assessed before accepting it."
+   },
+   {
+    "code": "E-ACC-ABOUT",
+    "message": "at:Organization/Cost Center is about ot:Organization, which is not a thing of the SDD this act would write. Decide it again."
+   },
+   {
+    "code": "E-ACC-RELATION",
+    "message": "A relation can be given only for an attribute accepted in this act about a thing other than its owning type's referent, as a permitted object property; at:Organization/Name has bfo:BFO_0000178."
+   }
+  ]
+ },
+ "counts": {
+  "exportsChecked": 6,
+  "workFilesChecked": 0,
+  "dismissals": 0,
+  "rejectThingScopeC": 1,
+  "rejectThingScopeCItems": 5,
+  "rejectThroughMerge": 0,
+  "sameReplyAfterItsSectionWent": 0,
+  "pasteForReplacedPrompt": 0,
+  "pasteForReplacedPromptValidated": 0,
+  "g2NoteJudged": 0,
+  "g2NoteNotJudged": 0,
+  "g2NoteNoWrite": 0,
+  "g2UnacceptedType": 0,
+  "g2TwoReferents": 0,
+  "g2RejectedType": 0,
+  "g2SaveJudged": 0,
+  "g2SaveNotJudged": 0,
+  "nullEqUnchanged": 0,
+  "nullEqNoop": 1,
+  "nullEqBySave": 0,
+  "unnamedAttempts": 3,
+  "goToMerge": 1,
+  "goToElse": 7,
+  "noteDetermined": 0,
+  "noteUndetermined": 4,
+  "noteKeyJudged": 0,
+  "noteBlockJudged": 4,
+  "noteQ82": 0,
+  "noteChain": 0,
+  "noteAmbiguous": 0,
+  "noteUncertain": 0,
+  "noteRejectedType": 0,
+  "noteNoModel": 0,
+  "chooserJudged": 0,
+  "madeInKeptJudged": 7,
+  "madeInNotJudged": 13,
+  "madeRepeatFail": 0,
+  "madeGone": 1,
+  "splitElsewhereJudged": 0,
+  "confElsewhereJudged": 28,
+  "sectionGoesJudged": 0,
+  "sectionGoesNotJudged": 0,
+  "mergeNotModelled": 0,
+  "splitNotModelled": 0,
+  "mergeNoteNotByPair": 0,
+  "rtPrevAbout": 1,
+  "q82TwoRefs": 0,
+  "q85Wording": 1,
+  "sceneBlockAbsent": 0,
+  "knownCoverageChecks": 0,
+  "knownSurvivorTwoSections": 0,
+  "rtTwoSplitsOfOneThing": 0,
+  "rejectThroughMergeC": 0,
+  "rtMembershipJudged": 0,
+  "rtMembershipUnknown": 0,
+  "rtSplitMovedElsewhere": 0,
+  "mergeChainPointer": 0,
+  "chooserSplitMoved": 0,
+  "splitTwoSections": 0,
+  "chainNeutralJudged": 2,
+  "chainDeterminedJudged": 0,
+  "chainKeyNotComputed": 0,
+  "splitRelabelled": 0,
+  "goToChain": 0,
+  "splitTwoInOneSection": 0,
+  "batchNoCurrent": 0,
+  "pointerNotJudged": 1,
+  "q812TwoRefs": 0,
+  "earlierKnownJudged": 0,
+  "earlierKnownNoItem": 0,
+  "earlierStaysJudged": 5,
+  "q812ConfOnMergeBlock": 1,
+  "noteKeyWrittenJudged": 0,
+  "earlierOwnMergeNotJudged": 0,
+  "earlierOwnMergeJudged": 0,
+  "noteNeutralDetermined": 0,
+  "chainNeutralAllDetermined": 0,
+  "noteNeutralSaveJudged": 0,
+  "noteNeutralSaveNotJudged": 0,
+  "noteNeutralSurvivorRetired": 0,
+  "g2EvidenceDisagrees": 0,
+  "q813Open": 0,
+  "q813Written": 0,
+  "q813SplitOpen": 0,
+  "q813SplitWritten": 0,
+  "clearConfirmViaKnownMerge": 0,
+  "pointerOfJudgedInChain": 0,
+  "chainNoteNotPlaced": 0,
+  "splitOfTwoUndone": 0,
+  "rtSplitMovedToRecord": 0,
+  "clearSplitKnownViaMerge": 0,
+  "knownSplitKeptThroughMerge": 1,
+  "viaMergeThroughKnown": 0,
+  "reliancePromptRetried": 0,
+  "clearMergeSplitShrunk": 0,
+  "q812GoToSameSection": 2,
+  "goToNamedJudged": 7,
+  "goToNamedNotJudged": 0,
+  "rtPrevOutcome": {},
+  "chooserQ82": {},
+  "lQ1": {},
+  "q812Form": {},
+  "q812Conf": {
+   "elsewhere (A2: on the merge's block)": 5
+  },
+  "pq2SplitMergedAway": {},
+  "pq2Sessions": [],
+  "openScope": {
+   "Q-M8-6 (state 1, T its carried record's thing): page reaches it": 1
+  },
+  "openScopeSessions": [
+   152
+  ],
+  "q87": {},
+  "q87Sessions": [],
+  "carriedSessions": 0,
+  "carriedMappingsVerified": 0,
+  "mappingsChecked": 10,
+  "thingsChecked": 2,
+  "thingsFromReply": 0,
+  "multiBatchSessions": 1,
+  "crashed": 0
+ },
+ "regressions": {
+  "J-M6-1": {
+   "sessions": 125,
+   "ran": 1,
+   "failing": [
+    152
+   ]
+  },
+  "J-M6-2": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-4": {
+   "sessions": 25,
+   "ran": 0,
+   "failing": []
+  },
+  "Q-D3": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "J-M6-6": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "Task-E-105": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  },
+  "Q-M7-1": {
+   "sessions": 1,
+   "ran": 0,
+   "failing": []
+  }
+ },
+ "known": {
+  "sessionsWithKnownPhase": 1,
+  "sessionsWithAKnownThingInTwoReplies": 1,
+  "knownSteps": 14,
+  "observationsWithAKnownBlockInTwoSections": 10,
+  "actsOnKnownBlocks": {
+   "confirm": 1,
+   "rejectThing": 1,
+   "split": 1,
+   "merge": 2
+  },
+  "actsOnAKnownThingShownInTwoOrMoreSections": {
+   "confirm": 1,
+   "rejectThing": 1,
+   "split": 1,
+   "merge": 2
+  },
+  "sessionsWithAnActOnAKnownThingShownInTwoOrMoreSections": 1,
+  "observationsOfAnActWhoseSectionShowsNoItem": {
+   "confirm": 6
+  },
+  "sessionsWithAnActWhoseSectionShowsNoItem": 1
+ },
+ "pins": {
+  "properties": [
+   {
+    "id": "V-O1 (pins)",
+    "statement": "v1.0 §9 V-O1: decisions, acceptorName, nullEquivalents, confirmations, merges, splits and relations change only on CV-O2 acts and only for what the act names; every SDD saved records exactly the decisions held (CV-O3 v1.0); after a rejected paste the next save is byte-identical (PR-O3(a)); no thing classed as information content without a confirmation; no relation outside the chooser's candidates; a session whose previous SDD is not the one its prompts name saves nothing.",
+    "n": 0,
+    "pass": 0,
+    "fail": 0,
+    "clauses": {},
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [],
+    "ms": 47749
+   },
+   {
+    "id": "V-O2 (pins)",
+    "statement": "the request log after load is empty (netguard.log of the CLI reconstruction reported).",
+    "n": 0,
+    "pass": 0,
+    "fail": 0,
+    "clauses": {},
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [],
+    "ms": 47749
+   },
+   {
+    "id": "V-O3 (pins)",
+    "statement": "every visible text node is fixed UI text or RV-O1 vocabulary, or (quoted) a substring of a reliance-set artifact; no paste content is interpreted as markup; PR-O4(b) words outside quoted elements only in per-item act texts.",
+    "n": 0,
+    "pass": 0,
+    "fail": 0,
+    "clauses": {},
+    "failures": [],
+    "failuresTruncated": false,
+    "notChecked": [],
+    "incomplete": [],
+    "notes": [],
+    "extra": {},
+    "seeds": [],
+    "ms": 47749
+   }
+  ],
+  "sessions": [],
+  "inRun": []
+ },
+ "sessions": [
+  {
+   "seed": "rc-vo-116cde0c4b9e45322b8602a54f85761dd2fd4f69/V-O/152",
+   "ok": false,
+   "slots": 33,
+   "batches": 4,
+   "carried": false,
+   "notes": [],
+   "controlDroppedActs": 9,
+   "actsByKind": {
+    "relation": 3,
+    "acceptAll": 2,
+    "rejectThing": 2,
+    "confirm": 4,
+    "clearConfirm": 1,
+    "clear": 5,
+    "reconsider": 7,
+    "accept": 17,
+    "split": 3,
+    "merge": 2
+   },
+   "trace": [
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1contract-1~1name-3",
+     "v": "bfo:BFO_0000124"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "nullEqNoop",
+     "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1contract-1~1notes-21"
+    },
+    {
+     "t": "name",
+     "n": "Bob"
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "again",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1contract-1~1name-3",
+     "v": ""
+    },
+    {
+     "t": "relation",
+     "key": "at:object-type-attribute~1contract-1~1name-3",
+     "v": "cco:ont00001935"
+    },
+    {
+     "t": "save",
+     "what": "step 9",
+     "downloaded": false
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Reject",
+     "where": "at:object-type-attribute~1contract-1~1label-4"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "rejectThing",
+     "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t1",
+     "items": [
+      "at:object-type-attribute~1contract-1~1label-4",
+      "at:object-type-attribute~1contract-1~1purchase-date-5",
+      "at:object-type-attribute~1contract-1~1email-7",
+      "ot:object-type~1contract-1-1"
+     ],
+     "carried": [],
+     "scopeC": [
+      "at:object-type-attribute~1contract-1~1notes-21",
+      "at:object-type-attribute~1contract-1~1notes-2-22",
+      "at:object-type-attribute~1contract-1~1ip-address-2-23",
+      "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+      "at:object-type-attribute~1hardware-3~1owner-28"
+     ],
+     "throughMerge": false,
+     "thingAct": true
+    },
+    {
+     "t": "name",
+     "n": ""
+    },
+    {
+     "t": "unnamedAttempt",
+     "ctl": "Accept",
+     "where": "at:object-type-attribute~1contract-1~1serial-number-2"
+    },
+    {
+     "t": "name",
+     "n": "Eve <b>x</b>"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+    },
+    {
+     "t": "name",
+     "n": "Dana Reviewer"
+    },
+    {
+     "t": "paste",
+     "b": 3,
+     "cls": "decides:acceptance",
+     "status": "Rejected: 1 problem(s). Nothing from this reply can be used."
+    },
+    {
+     "t": "clearConfirm",
+     "conf": {},
+     "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+    },
+    {
+     "t": "save",
+     "what": "final",
+     "downloaded": false
+    },
+    {
+     "t": "clear",
+     "key": "ot:object-type~1contract-1-1"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1contract-1~1label-4"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+    },
+    {
+     "t": "clear",
+     "key": "at:object-type-attribute~1contract-1~1email-7"
+    },
+    {
+     "t": "confirm",
+     "conf": {},
+     "ref": "4c231c49e22959c1ccb74f79e592753be84ab200d5b0b7c7e681da8542653d48|t2"
+    },
+    {
+     "t": "acceptAll"
+    },
+    {
+     "t": "save",
+     "what": "final (recovered)",
+     "downloaded": true
+    },
+    {
+     "t": "name",
+     "n": "Name \"quoted\" \\ back"
+    },
+    {
+     "t": "reconsider",
+     "key": "ot:object-type~1contract-1-1"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1contract-1~1name-3"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1contract-1~1label-4"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1contract-1~1purchase-date-5"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1contract-1~1ip-address-6"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1contract-1~1email-7"
+    },
+    {
+     "t": "reconsider",
+     "key": "at:object-type-attribute~1contract-1~1serial-number-2"
+    },
+    {
+     "t": "paste",
+     "b": 0,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 1,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 2,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "paste",
+     "b": 3,
+     "cls": "valid",
+     "status": "Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping."
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1contract-1~1name-3",
+     "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1contract-1~1label-4",
+     "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1contract-1~1purchase-date-5",
+     "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1contract-1~1notes-2-22",
+     "rp": "41e4f17827ad1a5b15040738729c5ce12fffd07c0748fc596b3de1599fbd7d7e"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-2~1url-12",
+     "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-2~1a-b-c-9",
+     "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-2~1cost-center-2-11",
+     "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-2~1notes-2-15",
+     "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1rack-2~1a-b-c-2-25",
+     "rp": "632552ec4827999bd2e21cc80987518dd1d130474f102cfb70a5381e794e818f"
+    },
+    {
+     "t": "accept",
+     "key": "ot:object-type~1hardware-3-3",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1hardware-3~1name-2-17",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1hardware-3~1serial-number-3-20",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1hardware-3~1notes-3-16",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1hardware-3~1email-2-18",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1hardware-3~1email-3-26",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    },
+    {
+     "t": "accept",
+     "key": "at:object-type-attribute~1hardware-3~1label-2-27",
+     "rp": "6422b611ee51d29e05de6055cfe5fff86d50008e055874c68f033b5392de7a06"
+    }
+   ]
+  }
+ ]
+}
