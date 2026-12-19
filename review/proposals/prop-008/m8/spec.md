@@ -1102,3 +1102,185 @@ artifact holds the combined string, so quoting it as one element would fail V-O3
 reliance-set text. `sdd:NoRelation (No relation)` quotes only the CURIE, because the term list has no label for it and
 `No relation` is RV-O1's own text. This matches how the rest of the page shows a class. CV-O2 *Details* and the UI
 contract now say so. *(Claude, an agent, the spec author's delegate, at the orchestrator's direction.)*
+
+## Addendum: UAT-2, relationships in the saved SDD view (2026-12-19)
+
+*Written by Claude, an agent: the SDD spec author's delegate, at the SDD orchestrator's direction for Aaron Damiano,
+registrar and product owner.* Worktree `C:/Users/aaron/sdd-wt/p8`, branch `prop-008`, from `a7a24b3`. Not pushed or
+merged.
+
+**Read.**
+- `m8/registrar-direction-2026-12-19.md` (binding, verbatim), `m8/registrar-direction-2026-12-18b.md` and
+  `m8/mockup-blade-server/README.md` (the approved card pattern), this record's UAT-1 addenda.
+- `spec/sdd-operator.md` (PR-O4, CV-O2 *The mapping card*, CV-O3, CV-O4, RV-O1, RV-O3, §13 W-PRJ scenes, §15) and
+  `harness/UI-CONTRACT.md`; in `spec/sdd-service.md`, R-S8, R-S17, R-S24, R-S35, R-S36, R-S39 and R-S42.
+- Values: `fixtures/witnesses/full/sdd.jsonld`, `full/proposal-valid.txt`, the other version-4 SDD witnesses (scanned
+  for unmapped ends and attribute relations), `nsc/sdd-two-entities.jsonld`, `ontology/term-list.json`, and the header
+  of `m8/uat-projects/make-uat-projects.mjs` (how the UAT project's SDD is made; I read none of the code it imports).
+
+I read nothing under `src/`, `site/`, `harness/` (but `UI-CONTRACT.md`), `tools/lib/`, `tools/oracle/` or `aids/`, no
+builder record and nothing named `judge*`. I created no fixture.
+
+### What the text now says
+
+All in `spec/sdd-operator.md` CV-O4, a new passage **What a saved SDD records, in cards**, dated 2026-12-19, with the
+locators in `harness/UI-CONTRACT.md`, *UAT-2, the saved SDD's cards and relationships*.
+
+**Scope.** The direction's "v3 saved-SDD view" is the view in application v3.0.0, which saves `sddVersion` 4 (the
+fixture SDD is version 4). The passage applies to a version-4 SDD, in both of the view's forms. An SDD of an earlier
+version is shown as before (UAT2-Q2).
+
+**(a) The saved card.**
+- One card per type mapping in the SDD's `mappings`, in their order, under `Saved record types ({n})`, placed before the
+  review.
+- Heading: the type's `source.name`.
+- A table with the columns `Saved value` and `Accepted by`, and two rows named as UAT-1's card names them:
+  - `Information classification`: the `recordClass` label.
+  - `Describes`: `{label} ({class})`, the referent thing's label and the `referentClass` label. This is the referent
+    class the direction asks for.
+- Each `Accepted by` cell is `{name}, {at}`, exactly as the SDD's `acceptance` holds them.
+- Under `Relationships between the things described`: `Outgoing ({n})`, `Incoming ({n})`, or `No relationships
+  mapped`.
+- A closed details element holds `Key: {key}`, `Saved recordClass/referentClass/provenance.*/acceptance.*: {value}`,
+  and the referent thing's key, class, label, acceptance and confirmation (`Saved thing …`).
+- **Both forms.** The cards and the index are read from the SDD's bytes and the term list alone, so they are identical
+  with and without review details (W-PRJ-Δ20).
+- **The review is kept.** It follows the index, unchanged except that each reference and containment item gains its
+  row's text, with the links, as its first line.
+- **Carried acceptances are not shown differently.** An SDD does not record whether an acceptance was carried: R-S17
+  carries the mapping byte-identical. The card shows what the SDD holds and never says `carried`. The replayed review
+  still shows carrying where a work file rebuilds it.
+
+**(b) Directed rows.** `{field}: {source} → {relation} → {target}{suffix}`.
+- **Direction.** A reference reads from its owner to its target, and a containment from its child to its container.
+  I checked this against SDD R-S8 ("the owner (contained) type's `referentClass` MUST be or descend from every named
+  domain, and the target (container) type's from every named range") and R-S35. They agree, and nothing needs asking.
+- **`{field}`** is the reference's `source.name`, or `Containment`.
+- **`{relation}`** is the term-list label of the saved relation, with `sdd:NoRelation` read as `No relation`. Nothing is
+  substituted.
+- **Ends are resolved by key alone.** An end is resolved by the key its `source` names (`owner`, `target`, `child` or
+  `container`) against the SDD's type mappings, never by a class, a label or a name. A resolved end is a link that
+  focuses that card, as Go to links do. Server, Blade Server and Laptop are all Computer and stay three nodes.
+- **An unresolved end** reads exactly `{key} (not resolved: this SDD has no type mapping for it)` and is no link. This
+  covers a type in `open` or `retired`, or one not in the SDD.
+- **`{suffix}`** is `, in the {name} role` on a reference from a type to itself (UAT2-Q1).
+- **Each row has its own details:** `Key`, `Owner`/`Target` or `Child`/`Container`/`Selector` (`Attribute` for a
+  contract's containment), `Saved relation`, provenance and acceptance.
+
+**(c) Cards and index.**
+- A row is listed under `Outgoing` on the card of its source end and under `Incoming` on the card of its target end. A
+  reference from a type to itself is in both lists of that card.
+- `Relationship index ({n})` follows the cards.
+- **The testable agreement:** each index row appears exactly once, as an equal row, on each card its resolved ends
+  name. Equal means the same text, link targets, `Accepted by` and details. Every card row is such a row. In the
+  fixture this gives 7 index rows and 14 card rows.
+
+**(d) Preservation, as statements in CV-O4 and scenes.**
+- The cards and the index hold no control.
+- Opening the view, following a link and opening details write nothing: no file's bytes, size or time changes, there is
+  no download, the request log is `[]`, and **Download SDD** gives the file's bytes (W-PRJ-Δ19).
+- The draft shows no card or index, and its review is unchanged. W-PRO1-Δ32–Δ37 and W-PRJ-Δ13 pass as written.
+- The pinned replays are unchanged: W-PRJ-Δ7 and W-PRJ-Δ10 pass, and their views gain nothing.
+- Classification and relationships stay apart. The classification row is in the first table and never in a
+  relationship list or the index.
+
+**(e) Scenes.** W-PRJ-Δ17 to Δ21 (H-O3), all on the Synthetic IT Asset Register:
+- Δ17 covers the cards, the seven rows, the connections, the agreement and the details.
+- Δ18 covers navigation: by key across Computer nodes, the same-type Manager reference from both lists, and the review's
+  lines.
+- Δ19 checks that nothing is written and that the draft and replays are unchanged.
+- Δ20 covers the form without review details.
+- Δ21 covers an unresolved end. It needs no new fixture: **Reject thing** on Organization's t1, then Accept all 49, saves
+  `at:Person/Department` with its target in `open` (R-S35 leaves such a relation unchecked).
+- No scene is restated, because none reads the changed texts exactly.
+- RV-O1 lists the new texts. §15 and the status line carry the dated note.
+
+**New fixed texts:** `Saved record types ({n})` · `Relationship index ({n})` · `Saved value` · `Accepted by` · `{name},
+{at}` · `Relationships between the things described` · `Outgoing ({n})` · `Incoming ({n})` · `No relationships mapped`
+· `{field}: {source} → {relation} → {target}{suffix}` · `Containment` · `, in the {name} role` · `{key} (not resolved:
+this SDD has no type mapping for it)` · `{name} ({key})` · `Saved {member}: {value}` · `Saved thing {member}: {value}` ·
+`Attribute: {key}`. No existing text was changed.
+
+### Routine choices (mine, consistent with the direction)
+
+1. **Saved results first.** Order: cards, then the index directly after them, then the history. The direction keeps
+   the bottom section "as an index if useful" and fixes no place.
+2. **The field prefix is always shown.** The registrar's examples show `Department:` even where the row is unique.
+3. **A node is a type mapping, named by its `source.name`,** as the registrar's examples are. `{name} ({key})` is used
+   only if two type mappings share a name.
+4. **A same-type reference is listed under both `Outgoing` and `Incoming`.** That keeps the agreement rule uniform.
+5. **Lists with no rows are not shown.** `No relationships mapped` appears only when both are empty, with nothing added.
+6. **Times are shown verbatim,** as in UAT-1 (its choice 1).
+7. **`Describes` shows the type mapping's acceptance.** The referent thing's own acceptance and confirmation are in
+   the details.
+8. **Types in `open` or `retired` get no card.** The SDD holds only their keys, so ends that name them are unresolved.
+9. **Full hashes in scene texts are written as `{p}`, `{q}`, `{r}`,** with 8-hex prefixes in prose, per the hash
+   citation convention.
+
+### Questions for the registrar (the text follows each recommendation until ruled)
+
+**UAT2-Q1. `, in the manager role`.** The direction's Manager example ends with this phrase. The `Manager:` prefix
+already names the field. The phrase adds which end holds the role. The direction does not say whether it is a rule.
+- A: the prefix only, with no suffix.
+- B (as written): on a reference from a type to itself, `, in the {name} role`, with the field name as held. It reads
+  `, in the Manager role`.
+- C: as B, but lowercased as in the example. The page would then show a text that no artifact holds, which V-O3's
+  grounding does not allow without a new case rule.
+- The words gloss the field. They name no role class.
+- *Recommended: B.*
+
+**UAT2-Q2. Version-3 and earlier SDDs.** Their views are replayed by pinned engines, and the direction says to
+preserve replay behaviour.
+- A (as written): those views are unchanged.
+- B: add cards and an index from the version-3 SDD's bytes. They have no `things`, so `Describes` would show the class
+  alone.
+- *Recommended: A.*
+
+**UAT2-Q3. Attribute relations (SDD R-S42).** An attribute's `relation` relates its owning type's referent to the thing
+the attribute is about, so it is a relationship between things described. That thing is often no type's referent
+(`th:at:…`), so it has no card to link to.
+- A (as written): not a row in this update; it is shown as the review shows it. The fixture's SDD has none: the seven
+  are its references and containments.
+- B: rows for them, which needs a new card for things that are no type's referent.
+- *Recommended: A now, and B if UAT shows the need.*
+
+**UAT2-Q4. The draft's relation line.** UAT-1's line `{from} ({fromClass}) — {relation} → {to} ({toClass})` already
+names both ends, with their classes. It is not in the saved form.
+- A (as written): the draft is unchanged. The direction names the saved view.
+- B: give the draft the saved row's form, which restates W-PRO1-Δ32–Δ37.
+- *Recommended: A.*
+
+**UAT2-Q5. A line added to the preserved review.** "Preserve the historical prompt/reply review" sits beside "give every
+row the same complete … wording and navigation". The bottom section the registrar saw belongs to the review.
+- A (as written): each reference and containment item in the review gains its row's text as its first line. Nothing is
+  removed or reworded.
+- B: leave the review's items as they are. Only the cards and index read fully.
+- *Recommended: A.*
+
+None of these changes a mapping's meaning, a decision's scope, attribution, a format, an SDD rule or message, or a
+witness outcome. The fixture's `Owner` → `is used by` mapping is quoted as saved, in the scenes and here, and is not
+judged.
+
+### What a builder or judge is most likely to misread
+
+1. **Ends are resolved by `source` key only.** Laptop is a Computer too. A lookup by class or label would make the
+   `Server` link land on the wrong card.
+2. **A saved card is not UAT-1's type card.** It has no `LLM recommends`, `Previous SDD` or `Selected for saving`
+   columns, no controls, and no `item` or `type-card` test ids.
+3. **The cards and index come from the SDD's bytes, not from the replay.** They are identical with and without review
+   details. A review item's line is built from the relation that item shows.
+4. **`{at}` is the SDD's own `acceptance.at`** (masked in scenes), not the time of opening or of the save.
+5. **`No relationships mapped` is exact,** with no period and no further sentence.
+6. **Δ21's save is expected to succeed** (R-S35). If it is refused, that is a finding to report, not a reason to change
+   the scene.
+7. **The `Owner` row must show `is used by`,** with nothing substituted.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 318 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` (new pairs among them R-S8, R-S24 and R-S42 with SDD-operator §5, and R-S35 with W-PRJ-Δ21) |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, every "Cited by" cell matches the rule`. The *Cited by* cells of `synthetic-it-assets.json`, `full/prompt.txt`, `full/proposal-valid.txt` and `full/sdd.jsonld` gained W-PRJ-Δ17 and, where cited, W-PRJ-Δ21 |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |

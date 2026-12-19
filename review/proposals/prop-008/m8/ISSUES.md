@@ -15,6 +15,9 @@ Updated 2026-12-18: UAT found a clarity blocker (UAT-1); the mockup is with Aaro
 Updated again 2026-12-18: UAT-1 built and judged on `c00482d7` (prop-008 `3104635`); J-M8-7, J-M8-8 and J-M8-9 fixed;
 the UAT guide rewritten for the repeat.
 
+Updated 2026-12-19: GitHub on `3104635` and `066f6a8`: harness defects (Task T) and one session in Task U's hands; UAT
+found a second presentation gap in the saved SDD view (UAT-2).
+
 The current page is `c00482d7…7b17` (prop-008 `3104635`: `3f83be46` with the mapping card and save preview, and the
 J-M8-7 to J-M8-9 fixes). Evidence for each row is in the record named
 in its last column.
@@ -42,6 +45,8 @@ Types:
 | **UAT-1, clarity** (UAT 2026-12-18, U3 step 7, `ct:ot:Blade Server`). After Clear decision restored the carried acceptance, the card showed the reply's `sdd:NoRelation`, the carried `bfo:BFO_0000176` that the save uses, and an error about that relation, each in a different place | Aaron could not tell with confidence what the mapping means and which value will be saved. The information is present but has to be pieced together | Product, presentation (registrar's direction of 2026-12-18) | Mockup in two states with decisions D1–D4: `m8/mockup-blade-server/`, approved with four clarifications (`registrar-direction-2026-12-18b.md`) and UAT1-Q5 option A (`-18c.md`). **Built** (builder §20) and **judged** on `c00482d7` (judge §S9: H-O1 110/110, H-O3 20/20, V-O 14 sets 0 failures, control caught) | Repeat U1–U3 from clean copies (`V3-UAT.md`); U4's acts did not change and a replay gave the same texts | **Yes** until the repeat passes |
 | **J-M8-7, J-M8-8, J-M8-9** (Task R). The card's details lines; a second row of the save check for a known thing in two sections; no row for a thing-key refusal (E-ACC-THING-ACT) | Wording and placement of the save check; no decision or saved SDD changed | Product (judge §S1; `j-m8-7/`, `j-m8-8/`, `j-m8-9/`), wording settled by S-Q1 to S-Q3 | **Fixed** on `c00482d7`: each repro as the text requires; V-O 0 failures | None | No (fixed) |
 | Wording: a card's heading reads `What a {type} record is` whatever the type's first letter (`What a Organization record is`) | Grammar only | Product, routine wording | Next builder round: `a` or `an` by the following word. Found by the orchestrator's replay of the guide | Seen in U1 and U2; listed in the guide's known issues | No |
+| **UAT-2, presentation** (UAT 2026-12-19, the saved SDD view). Relationships are listed detached at the bottom (`References and containments`), each with only its key and `relation {curie} {label}`; the saved view's items are in the pre-card form | Aaron could not readily tell which nodes a relationship connects | Product, presentation (registrar's direction of 2026-12-19, `registrar-direction-2026-12-19.md`) | Spec text (UAT-2 addendum), then builder, judge scenes, affected checks and gates; a focused saved-view UAT scenario (Person, Hardware, Blade Server) | A saved-view scenario; U4 still pending | **Yes** (UAT finding) |
+| Semantic-review finding: the IT asset fixture's `at:Hardware/Owner` is saved with relation cco:ont00001925 `is used by` (Hardware → is used by → Person), for a field named Owner | Whether the saved relation means ownership; a reviewer's question about the fixture, not a page defect | Semantic review (registrar, 2026-12-19) | Separate from UAT-2: not corrected in this update; shown as saved | None | No |
 | J-M8-1 to J-M8-5 (this round's page defects) | Wrong blocks, a wrong merge key in a note, and a misdirected link. None lost a decision or changed a saved SDD | Product | All fixed, each with a regression | None | No (fixed) |
 
 ### Open questions
