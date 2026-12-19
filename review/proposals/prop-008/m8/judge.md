@@ -2766,3 +2766,94 @@ Neither changes a verdict.
 S-Q2 sentence gives "a known thing shown in several sections" as its example of several blocks for one thing. For a
 rejected type's key, F3 makes every reply's referent "the thing". The page and the judge both read S-Q2's act order as
 deciding between them, and the text could say so.
+
+# Task U: the V-O failure of GitHub release verification on prop-008 `066f6a8`
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the SDD orchestrator, also
+Claude, an agent) classified the failure of release verification run 50403051761 (`m8/ci-066f6a8/`). The run used seed
+`rc-vo-066f6a85862379bcdfc63396032a073104648102`, n = 300, harness at prop-008 `066f6a8` (the same `v-o10.mjs` as
+`07f80c9`), on page `c00482d7…7b17`. It found V-O1 299/300: session 212 failed two clauses at step `known 4`.
+
+The work was done on branch `p8-m8judge-u`. Evidence is in `m8/judge-u/`. The page's sha256 was checked before and after
+every run (`judge-u/hashes.txt`, `judge-u/regression-c00482d7/hashes.txt`). No `src/`, `site/`, `aids/` or builder
+worktree was read, and the pages ran only as black boxes. One disclosure: during this task a search across `m8/*.md`
+printed about three heading lines of `m8/builder.md` (on Q-M8-6 and Q-M8-8, naming "option A"). They were not used; the
+classification below rests on the spec text and the page's behaviour only.
+
+## U1. Reproduction
+
+- **Recorded set.** The seed is now recorded set `066f6a8` (session 212) in `harness/props/v-o10.mjs`.
+- **On `c00482d7`, with the CI harness** (`judge-u/c00482d7/s212-harness-066f6a8.*`): both failures reproduce.
+  - "an act changes decisions only for the keys it names": `act rejectThing: at:Site 0/Label 🏷 "Accepted by Bob" →
+    "Rejected by Bob"`.
+  - CV-O2 Reject thing's scope: Reject thing on `Split from th:at:Site 0/Label 🏷` rejected `at:Site 0/Label 🏷`, and
+    the harness's scope was empty.
+  - The reply's hash differs from run to run (`577debf6` in CI, `4eda8380` and `2a504091` here); the session is
+    otherwise the same.
+- **On `3f83be46`** (the page before the card; `judge-u/3f83be46/s212-harness-066f6a8.*`): the same two failures, at
+  the same step, beside the card's clauses (new with UAT-1). The behaviour was there before the card.
+
+## U2. Classification: harness defect
+
+**What the session does (known phase).**
+1. A reply `R` puts `at:Site 0/Label 🏷` about `t2`. Its carried record has it about known thing
+   `th:at:Site 0/Label 🏷` (the new thing of the first phase's split, saved). It is accepted on `R`.
+2. `known 1`: **Split** of `t2` of `R`, moving `at:Site 0/Label 🏷`.
+3. `known 2`: **Merge** of `t2` with `th:at:Site 0/Label 🏷` (the known thing survives). The split's block is now
+   labelled `Split from th:at:Site 0/Label 🏷` (Task L: a split of a reply's thing that a later merge takes away shows the
+   survivor's name; the model follows the label).
+4. `known 3`: **Merge** of `th:at:Site 0/Label 🏷` with `th:at:Site 0/Purchase Date`.
+5. `known 4`: **Reject thing** on that split block. The page rejects `at:Site 0/Label 🏷` (accepted → rejected).
+
+**What the text requires.** CV-O2 Reject thing's scope (b): after a split of T, the attributes moved to the split's new
+thing are not T's, and "Reject thing on that thing's block reaches instead" them. `at:Site 0/Label 🏷` is the attribute
+the split moved; the proposal currently shown for it (the accepted reply's) is about `t2`, the thing split. So it is
+about the split's new thing, and Reject thing on that block rejects it. The page is right.
+
+**What the harness did.** When it relabelled the split after the merge (Task L) it replaced the split's `from` with the
+label but kept the split marked as a reply thing's. Its scope then took the split's thing to be the reply's thing with
+id `th:at:Site 0/Label 🏷`, which is no thing. `t2` was not in that thing's membership, so the moved attribute was taken
+as "moved elsewhere" (Task K's rule for an attribute now shown about another thing) and left out of the scope. With an
+empty scope, both clauses failed.
+
+**Q-M8-6 and Q-M8-8 do not decide it.** Neither option of either changes the verdict here.
+- **Q-M8-6** governs Reject thing on T reaching a carried attribute that a reply puts about another thing.
+  `at:Site 0/Label 🏷` is in state 1 with T = `th:at:Site 0/Label 🏷`. But the act here is on the split's new thing,
+  not on T. And the attribute was moved by a split of a thing merged with T, which keeps it out of T's scope under the
+  Task K reading ("an attribute that a split of T (or of a thing merged with T) moved is outside T's scope wherever it
+  is shown"). Under option A (the page's union) or option C (what a save would write about T) the split block's scope is
+  the same: it holds the moved attribute.
+- **Q-M8-8** governs whether (a) and (c) reach through a merge. A split's new thing is no type's effective referent, so
+  its (a) and (c) are empty under either option. The attribute is reached by (b) alone, and (b)'s merge membership is
+  decided text.
+
+No page defect was found, so no J-M8-n is filed.
+
+## U3. The harness correction
+
+In `harness/props/v-o10.mjs`:
+- At the relabel (Task L), the split keeps its own thing (`e.thing`: its report and the reply's id it split), set once.
+- `splitThing(z)` gives the thing a split act split: a known thing by its key, a reply's thing by `e.thing` when
+  relabelled, else by its report and id.
+- Reject thing's scope on a `Split from` block uses `splitThing` and its merge membership (it used the label). Reject
+  thing on T's own block leaves out the attributes moved by a split whose `splitThing` is T or a thing merged with T (it
+  compared the label). A scope taken through a relabelled known label is counted (`rtSplitOfRelabelled`).
+
+No clause was loosened: the scope is computed by the same rule; only the thing it is computed for changed.
+
+## U4. The table
+
+| Failure | Classification | Evidence | Correction | Confirming result (on `c00482d7`) |
+|---|---|---|---|---|
+| Session 212, `known 4`: Reject thing on `Split from th:at:Site 0/Label 🏷` rejected `at:Site 0/Label 🏷`, outside the harness's scope (CV-O2 scope, 1 fail) and outside the act's keys (1 fail) | **Harness defect.** The page follows CV-O2 (b): Reject thing on a split's block reaches the attributes the split moved. The harness took the relabelled split's thing to be none. Not decided by Q-M8-6 or Q-M8-8 (U2). Present on `3f83be46` too. | `judge-u/c00482d7/s212-harness-066f6a8.*`, `judge-u/3f83be46/s212-harness-066f6a8.*` | U3 | set 066f6a8: V-O1, V-O2 and V-O3 each 1/1; the scope clause 3/0; "an act changes decisions only for the keys it names" 81/0; `rtSplitOfRelabelled` 1 |
+
+**The rerun with the corrected harness** (`judge-u/regression-c00482d7/`):
+- The 14 sets (m4 with its pins), set 3104635, set 066f6a8 and the drop-confirm control were all run on `c00482d7`.
+  The page was unchanged before and after every run.
+- **The 14 sets:** 143 clauses, 3,163,450 checks, 0 fails, the same as Task T's rerun. No session of theirs takes a
+  scope through a relabelled known label (`rtSplitOfRelabelled` 0).
+- **Set 3104635:** V-O1, V-O2 and V-O3 each 5/5.
+- **Set 066f6a8:** V-O1, V-O2 and V-O3 each 1/1.
+- **The control:** still caught (one clause, 7 pass / 5 fail).
+
+**Questions for the registrar:** none.
