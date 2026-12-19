@@ -1,5 +1,6 @@
 // A mock of the UAT-2 saved view, written by the judge from harness/UI-CONTRACT.md's UAT-2 rows and CV-O4 only, to
-// self-test the Task V checker (not a page; no page code was read).
+// self-test the Task V checker (not a page; no page code was read). Task W: `read-only` is the pane header's marker, as the UI
+// contract's row "An SDD open" gives it (until Task W the mock made it a container, the misreading Task W found).
 import { readFileSync } from 'node:fs';
 export function mockHtml(j, termLabel, { form = 'review', unresolvedOk = true, mutate = null } = {}) {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -26,7 +27,7 @@ export function mockHtml(j, termLabel, { form = 'review', unresolvedOk = true, m
   const items = j.mappings.map((m) => `<div data-testid="item" data-key="${esc(m.key)}">${rels.includes(m) ? relText(m) : ''}<span>${esc(m.key)}</span><span data-testid="decision">Accepted by ${Q(m.acceptance.by)}</span></div>`).join('');
   const body = form === 'review' ? `${sections}<div data-testid="review"><div data-testid="review-prompts"><details><summary>Prompt</summary></details></div><div data-testid="review-replies"><details><summary>Reply 6060198e · batch 1/1 · round 1</summary></details></div>${items}</div>`
     : `<p data-testid="sdd-only">The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.</p>${sections}<div data-testid="review-items">${items}</div>`;
-  let html = `<!DOCTYPE html><html><body><main><h1 data-testid="pane-title">SDD · mock</h1><div data-testid="read-only">${body}</div><div style="height:3000px"></div></main>
+  let html = `<!DOCTYPE html><html><body><main><div data-testid="pane-head"><h1 data-testid="pane-title">SDD · mock</h1><span data-testid="read-only">read-only</span></div><div>${body}</div><div style="height:3000px"></div></main>
 <script>document.addEventListener('click',(e)=>{const a=e.target.closest('a[data-testid="rel-end"]');if(!a)return;e.preventDefault();const c=document.querySelector('[data-testid="saved-card"][data-key="'+CSS.escape(a.dataset.node)+'"]');c.scrollIntoView();c.focus();});</script></body></html>`;
   return mutate ? mutate(html) : html;
 }

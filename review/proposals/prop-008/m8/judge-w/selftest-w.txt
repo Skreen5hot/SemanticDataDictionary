@@ -1,0 +1,20 @@
+ok   full, review form: cv04Check
+ok   full: scene17Texts
+ok   full: links a-d
+ok   full, no review: cv04Check
+ok   no review: links a-c
+ok   Δ21 SDD: cv04Check
+ok   Δ21: first row text
+ok   Δ21: Person conn
+ok   mutation caught: Blade Server row links Server by class (to Laptop): mock: the card ot:Server: its row ct:ot:Blade Server vs the index's (text, link targets, Accepted by, details): got "[\"Containment: Blade Server → continuant part of → Server\",[[\"source\",\"a\",\"ot:Blade Server\"],[\"target\",\"a\",\"ot:Laptop\"]],\"Aaron Damiano, 2026-10-27T18:00:00Z\",\"Details: keys, terms and provenance\",[\"Key: ct:ot:Blade Server\",\"Child: ot:Blade Server\",\"Container: ot:Server\",\"S, want "[\"Containment: Blade Server → continuant part of → Server\",[[\"source\",\"
+ok   mutation caught: a details open: mock: details elements open when first shown: got 1, want 0
+ok   mutation caught: Manager suffix lowercased: mock: the card ot:Person: its row at:Person/Manager vs the index's (text, link targets, Accepted by, details): got "[\"Manager: Person → is supervised by → Person, in the manager role\",[[\"source\",\"a\",\"ot:Person\"],[\"target\",\"a\",\"ot:Person\"]],\"Aaron Damiano, 2026-10-27T18:00:00Z\",\"Details: keys, terms and provenance\",[\"Key: at:Person/Manager\",\"Owner: ot:Person\",\"Target: ot:Person\",\"Saved re, want "[\"Manager: Person → is supervised by → Person, in the Manager role\",[[\"sou
+ok   mutation caught: an Outgoing heading count wrong: mock: the card ot:Person: Outgoing (heading or absent; rows by key, in the SDD's order): got ["Outgoing (3)",["at:Person/Department","at:Person/Manager"]], want ["Outgoing (2)",["at:Person/Department","at:Person/Manager"]]
+ok   mutation caught: a button in a card: mock: controls (button, input, select, textarea) in the cards and the index: got 1, want 0 | mock: the card ot:Organization: [title, tabindex, holds an item or type-card, controls]: got ["Organization","-1",false,1], want ["Organization","-1",false,0]
+ok   mutation caught: the index after the review: mock: after the header, Saved record types then Relationship index, both before the review: got [true,true,false], want [true,true,true]
+ok   mutation caught: Laptop shows a word beside No relationships mapped: mock: the card ot:Laptop: no list: exactly No relationships mapped and no other text: got ["No relationships mapped","none"], want ["No relationships mapped",""]
+ok   mutation caught: Accepted by of the Owner row in the index changed time: mock: the card ot:Person: its row at:Hardware/Owner vs the index's (text, link targets, Accepted by, details): got "[\"Owner: Hardware → is used by → Person\",[[\"source\",\"a\",\"ot:Hardware\"],[\"target\",\"a\",\"ot:Person\"]],\"Aaron Damiano, 2026-10-27T18:00:00Z\",\"Details: keys, terms and provenance\",[\"Key: at:Hardware/Owner\",\"Owner: ot:Hardware\",\"Target: ot:Person\",\"Saved relation: cco:ont00001925, want "[\"Owner: Hardware → is used by → Person\",[[\"source\",\"a\",\"ot:Hardware\"
+ok   mutation caught: a review item without its first line: mock: the review' item at:Software/Installed On: [first child, rel-text count, its text, its ends]: got [null,0,null,[]], want ["rel-text",1,"Installed On: Software → generically depends on → Hardware",[["source","a","ot:Software"],["target","a","ot:Hardware"]]]
+ok   mutation caught: a link that focuses nothing: W-PRJ-Δ18 (a) Blade Server's card, its containment row's Server (click): the focused element: got ["rel-end",null], want ["saved-card","ot:Server"] | W-PRJ-Δ18 (a) Blade Server's card, its containment row's Server (enter): the focused element: got ["rel-end",null], want ["saved-card","ot:Server"] | W-PRJ-Δ18 (a) the index's Hard Drive containment row's Server (click): the focused element: got ["rel-end",null], want ["saved-card","ot:Server"] | W-PRJ-Δ18 (a) the index's Hard Drive containment row
+ok   mutation caught: a link that changes the address: W-PRJ-Δ18 (b) Person's card, Outgoing, Manager's source (click): the address and the pane title (the link does nothing else): got ["about:blank#","SDD · mock"], want ["about:blank","SDD · mock"]
+SELFTEST OK

@@ -2974,3 +2974,67 @@ Random SDDs would reach cases the fixture does not: two types with one `source.n
 `sdd:NoRelation`, a contract containment with `attribute`, and self-references other than Manager. `cv04Check` is
 already general, so the harness change would be small.
 - *The judge's recommendation:* yes, as a V-O1 extension, once the builder's page passes the scenes.
+
+# Task W: the full run on the UAT-2 page `15a1e422`
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the SDD orchestrator, also
+Claude, an agent) ran the full set on the builder's UAT-2 page:
+- **The page:** `pages/15a1e422/dist/index.html`, sha256 `15a1e422db4880ca5dd583dab1d1df51b97660d559941318b247bddb34ad52eb`,
+  built from the builder's `ab9a038` on spec `14e0b3f`.
+- **The harness:** prop-008 `40948cb` (Tasks U and V), on branch `p8-m8judge-w`.
+- **Hashes:** the page's sha256 was the same before and after every run (`judge-w/hashes.txt`,
+  `judge-w/regression-15a1e422/hashes.txt`).
+- **Independence:** the page ran as a black box. One run of W-PRJ-Δ17 printed where elements sit in the rendered DOM,
+  to locate the failure below; no page code, builder record or builder worktree was read.
+
+An earlier start on `0fe4a80e` was stopped at the orchestrator's request, after three H-O3 scenes, before a style-only
+change. Its output was discarded.
+
+## W1. Results
+
+- **H-O3, the first full run** (`judge-w/h-o/h-o3.*`): 20 of 25 pass. W-PRJ-Δ17 to Δ21 fail, all for one harness
+  defect (W2). The strengthened W-PRJ-Δ7 and Δ10 pass.
+- **H-O3, the full run with the corrected harness** (`judge-w/h-o/h-o3-corrected.*`): all 25 pass. The UAT-2 scenes were
+  first rerun alone (`h-o3-uat2-corrected.*`, `h-o3-d19-corrected.*`) and pass.
+- **H-O1, in full** (`judge-w/h-o/h-o1.*`): 110 of 110 pass, so the draft view, W-PRO1-Δ32 to Δ37 included, is
+  unchanged.
+- **V-O** (`judge-w/regression-15a1e422/`), the 14 recorded sets (m4 with its pins): 143 clauses, 3,163,450 checks,
+  0 fails. This is exactly Task U's rerun on `c00482d7`: the same clause count, the same check count, no fail, so
+  nothing in the draft moved.
+  - Set 3104635: V-O1, V-O2 and V-O3 each 5/5.
+  - Set 066f6a8: each 1/1.
+  - The drop-confirm control: still caught (7 pass / 5 fail).
+- **The self-test** (`judge-v/selftest/`, corrected as W2 says): `SELFTEST OK`, with the 11 mutations caught
+  (`judge-w/selftest-w.txt`).
+
+## W2. The failure and its classification
+
+**What failed.** In the first run, W-PRJ-Δ17, Δ20 and Δ21 failed at "saved-cards and relationship-index inside the
+read-only pane". `cv04Check` stops there, so nothing after it was judged. W-PRJ-Δ18 (d) and Δ19 found no link and no
+details element to act on.
+
+**Why.** The harness scoped the view to the element with `data-testid="read-only"`. On the page that element is the
+pane header's lock badge (`🔒 read-only`). The UI contract gives it as a marker:
+- its row "An SDD open" reads "`data-testid="read-only"`; buttons `Download SDD` and `New SDD from this`";
+- W-PRJ-Δ3 reads it as a marker too.
+
+The UAT-2 row "inside the main pane with `data-testid="read-only"`" names the pane that carries that marker. Task V's
+harness read it as a container, which it is not. Task V's mock repeated the misreading, so the self-test could not
+catch it.
+
+**Classification: harness defect.**
+
+**Correction** (`harness/h-o3.mjs`):
+- `savedView` takes the `main` pane holding the marker;
+- W-PRJ-Δ18 (d)'s and W-PRJ-Δ19's locators look in `main`;
+- the self-test's mock now has the marker in the pane header, as the contract gives it.
+
+No clause was weakened: the same placement is required, inside the pane, after the header, before the review.
+
+| Failure | Classification | Evidence | Correction | Confirming result (on `15a1e422`) |
+|---|---|---|---|---|
+| W-PRJ-Δ17, Δ20, Δ21: the sections "not inside the read-only pane"; W-PRJ-Δ18 (d) and Δ19: no link found | **Harness defect.** `read-only` is the pane's marker (UI contract "An SDD open"), not a container | `judge-w/h-o/h-o3.*`; the DOM path of the badge and the sections from a probe run | W2 | the five scenes pass; full H-O3 25/25; self-test OK |
+| V-O "acts as performed", 5 fails, control only | Expected (the control drops confirm acts) | `regression-15a1e422/control-drop-confirm-116cde0.*` | none | still caught: 7/5 |
+
+No page defect was found, so no J-M8-n is filed. No new question for the registrar: V-Q1 (V-O1 over the saved view)
+stands, and no clause for it was added.
