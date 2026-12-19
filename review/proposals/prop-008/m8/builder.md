@@ -1215,3 +1215,143 @@ orchestrator's direction.
 | Witnesses, schemas, project mode | not rerun (only `detailsEl` changed): 280/280, PASS, 46/46 at `f0b30f1` |
 
 Page: `dist/index.html` 2,563,617 bytes, sha256 `c00482d71319725b62f9114be4048584f62838e87ae8ee752a607bb1e4e67b17`.
+
+## 21. UAT-2, the saved SDD's cards and directed relationships (branch `p8-m8build10`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano,
+registrar and product owner. Sources: `m8/registrar-direction-2026-12-19.md`; SDD-operator CV-O4 **What a saved SDD
+records, in cards**, RV-O1's new texts and scenes W-PRJ-Δ17 to Δ21; UI-CONTRACT *UAT-2, the saved SDD's cards and
+relationships*; `m8/spec.md`, addendum *UAT-2, relationships in the saved SDD view (2026-12-19)*. The open questions
+follow the recommendations until the registrar rules: UAT2-Q1 B, Q2 A, Q3 A, Q4 A, Q5 A.
+
+### What changed
+
+- `site/saved.mjs` (new, pure): the model of the saved view, read from the SDD's own value and the bundled term list
+  alone, never from a work file or a replay, so the two forms of the view (with and without review details) are the
+  same.
+  - Nodes are the type mappings, in the SDD's order. A node's name is its `source.name`; if two type mappings shared
+    a name, each would read `{name} ({key})` (the fixture has none).
+  - A row is each reference and containment mapping, in the SDD's order, read in its recorded direction: owner to
+    target, child to container. Each end is resolved by the key its `source` names, against the type nodes, and by
+    nothing else. An end with no type mapping of that key is unresolved and keeps the key.
+  - `outgoing(key)` and `incoming(key)` are filters of the same rows, so a card's rows and the index's rows are the
+    same objects.
+  - The view applies only to `sddVersion` 4 (UAT2-Q2 A).
+  - The RV-O1 texts are constants here.
+- `site/app.mjs` renders the saved cards, the index and the rows:
+  - One function, `relRowEl`, draws a row on a card and in the index, so the text, links, `Accepted by` and details
+    agree.
+  - An end is an `<a>` whose activation brings its card into view and focuses it (the card has `tabindex="-1"`). It
+    records nothing.
+  - A read-only review item for a reference or containment shows the row's text first (UAT2-Q5 A), built from the
+    relation the item shows. When the item shows none, the saved relation is used.
+  - Details values are written as UAT-1's details write them: a class or relation as two quoted elements, and
+    `sdd:NoRelation` quoting only its CURIE.
+- `site/project-view.mjs`, `sddPane`: the two sections come after the header (and after `sdd-only` when it is shown)
+  and before `review`, or before the mappings' `review-items`. In the form with no review details, each reference and
+  containment mapping also shows its row's text first.
+- `site/style.css`: minimal styles for the cards, the rows and the focused card.
+
+**Where the two pending questions change.**
+- UAT2-Q1 is one switch in `site/saved.mjs`: `SAME_TYPE_SUFFIX` (on or off), with the words in `ROLE_SUFFIX_TEXT`.
+- UAT2-Q5 is one option, `relLine`. `site/project-view.mjs` passes it to the review (`reviewBody`) and to the form
+  with no review (`sddOnlyBody`). Passing `null` there removes the first lines and changes nothing else.
+
+**One test-driven placement.** The site suite's PR-O4(b) word scan reads every string literal in `site/app.mjs`.
+UI-CONTRACT's locators `data-testid="accepted-by"` and `data-column="accepted"` are such literals but not shown text,
+so the scan flagged them. They are now constants in `site/saved.mjs` (`ACCEPTED_BY_TESTID`, `ACCEPTED_COLUMN`). The
+scan is unchanged.
+
+**Not covered by the text (no question raised, the fixture never reaches it).** A type mapping whose thing is absent
+from `things` shows `—` as the `Describes` label and has no `Saved thing …` lines. R-S39 makes every saved type mapping
+have its thing, so this should not occur.
+
+### Tests
+
+- Site (`src/test/site.mjs`), four new tests on the model of `full/sdd.jsonld` as the bundle has it:
+  - the ten nodes and the seven rows, with their ends and directions;
+  - the Outgoing and Incoming lists and the 14 card rows;
+  - the W-PRJ-Δ21 unresolved end, which counts for no card (13 card rows);
+  - the version gate, and a review item's row using the relation the item shows.
+- Browser scenes (`src/test/browser-scenes.mjs`), 15 new checks: W-PRJ-Δ17 to Δ21 as written, through the page, in
+  folders of the origin's private file system (the stand-in picker J-M4-1 uses), served from `http://127.0.0.1`.
+  - Δ17: the project made in an empty folder, the save equal to `full/sdd.jsonld` except `at`, then (1) to (6) as the
+    scene states them. This covers the exact texts, order, `Accepted by` against the file, closed details, no CURIE or
+    key outside details, Person's and Software's card details and the Blade Server row's details, the 14 card rows
+    each equal to their index row, and the review's seven first lines.
+  - Δ18: each named link, by a click and by Enter, focuses the card of its own key, in view. This includes Manager's
+    Person → Person from both lists on Person's card and from the index, and `Server` (not Blade Server or Laptop).
+  - Δ19:
+    - The page is closed and a new one opens the folder and the SDD. Every end link (56) is activated and every
+      details element opened and closed. Every file's sha256, size and `lastModified` is the same, none is added or
+      removed, there is no download, and there is no resource request after load.
+    - **Download SDD** gives the file's bytes. **New SDD from this** gives a draft with every item `Accepted by Aaron
+      Damiano`, **Reconsider** enabled, and no cards or index. **Discard draft**.
+    - The rc.2 project's SDDs (W-PRJ-Δ7) and the v2.0.0 project's version-3 SDDs (W-PRJ-Δ10) open with their reviews
+      and no saved card, index or row line.
+  - Δ20: **Remove review details** shows the SDD-only text, then the same two sections (texts, details and link
+    targets equal) and the mappings' first lines. Δ18 (a) to (c) still focus their cards.
+  - Δ21: **Reject thing** on t1, then **Accept all 49 validated** and save. `open` holds exactly the three keys, and
+    Department's target is `ot:Organization`. There are nine cards. Department's row reads as the scene states, with
+    `ot:Organization` a span and no link. The other six rows are as in Δ17, and cards and index agree.
+- Unchanged and passing: W-PRO1-Δ32–Δ37, W-PRJ-Δ7, Δ10, Δ13 (site, project mode and browser suites as before).
+
+| Suite | After this section |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 140/140 (136 and the 4 new) |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 141/141, 141/141, 141/141 (126 and the 15 new) |
+
+Page: `dist/index.html` 2,581,865 bytes, sha256 `0fe4a80e7dcbf00ff87fa3b9b832ed94aa332bff124267a4fe3dac38273e0096`.
+
+**Addendum 2026-12-19: the saved card's headings (CSS only).** At the orchestrator's direction.
+- `.saved-card-title` now has the approved card's title look: `color: var(--fg)`, weight 600 and 1rem, as
+  `.card-title`. Before, it inherited `h4`'s muted colour.
+- The connections heading and the `Outgoing`/`Incoming` headings use `var(--fg)` at weight 600, as the approved
+  card's `.controls-heading` does. The `Outgoing`/`Incoming` headings were muted before.
+- The two section headings (`h3`) are set to `var(--fg)` explicitly, as the approved card's group headings are.
+- `.saved-card` has `scroll-margin: 12px 0 40px`, so a card a link scrolls to is not left under the fixed status bar
+  (26px).
+- Screenshots of the Person, Hardware and Blade Server cards were taken in a headless browser, about 764×485. The
+  titles and list headings now read as headings.
+  - The status bar and the page's sticky message cover part of an element screenshot. That comes from capturing a
+    whole element beyond the viewport, not from the layout.
+  - In a viewport that small, a card taller than the viewport (Person, Software) is centred, so its title is above
+    the top edge. The `scrollIntoView({ block: 'center' })` call is unchanged, because the change is CSS only.
+
+| Suite | After this addendum |
+|---|---|
+| Site | 140/140 |
+| Browser scenes, one run | 141/141 |
+
+Page: `dist/index.html` 2,582,254 bytes, sha256 `947e6d2e6b423d3c62225dfd162078ba769a37ad60b0d427caf0253eefe625df`.
+
+**Addendum 2026-12-19: the link's scroll and the `Accepted by` cells.** At the orchestrator's direction; within CV-O4's
+"brings that node's saved card into view and focuses it".
+- `focusSavedCard` (`site/app.mjs`):
+  - It now scrolls the card's start into view (`block: 'start'`) and then focuses it with `preventScroll`, so the
+    card's title is in view even when the card is taller than the window.
+  - The card's `scroll-margin` keeps it clear of the top edge and of the status bar.
+- W-PRJ-Δ18's in-view check is tighter.
+  - It now also requires the focused card's title to be whole in the window, above the 26px status bar, after a click
+    and after Enter.
+  - At least one link must have focused a card taller than the window.
+- `Accepted by` cells (`site/style.css`):
+  - The name and the time are each kept unbroken (`white-space: nowrap` on each quoted element), so a narrow pane
+    wraps between them and never inside either.
+  - In the saved view, names break only between words (`overflow-wrap: break-word`). Before, the narrowed column
+    broke `Descriptive` inside the word.
+  - The details' keys and hashes still break anywhere.
+- Screenshots of the Person, Hardware and Blade Server cards and of a link to a tall card (Person, Software) were taken
+  at 1360×900, 764×485 and 600×700.
+  - No card, table, row, index or pane is wider than its box at any of the three.
+  - After each link the card's title is at the top of the window.
+
+| Suite | After this addendum |
+|---|---|
+| Site | 140/140 |
+| Browser scenes, three runs | 141/141, 141/141, 141/141 |
+
+Page: `dist/index.html` 2,582,751 bytes, sha256 `15a1e422db4880ca5dd583dab1d1df51b97660d559941318b247bddb34ad52eb`.

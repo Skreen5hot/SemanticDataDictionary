@@ -145,7 +145,7 @@ for (const file of ['sdd-v3.jsonld', 'sdd-v2.jsonld', 'sdd-v1.jsonld']) test(`co
 // ---------- the bundled session (code from dist/index.html) ----------
 const sandbox = { TextEncoder, TextDecoder, console };
 vm.createContext(sandbox);
-vm.runInContext(script.replace('__require("site/app.mjs");', 'globalThis.__t = { S: __require("site/session.mjs"), R: __require("sdd:resources").RESOURCES, C: (() => { try { return __require("site/card.mjs"); } catch (e) { return null; } })(), N: { P: __require("src/core/parse.mjs"), K: __require("src/core/skeleton.mjs"), C: __require("src/core/canonical.mjs") } };'), sandbox);
+vm.runInContext(script.replace('__require("site/app.mjs");', 'globalThis.__t = { S: __require("site/session.mjs"), R: __require("sdd:resources").RESOURCES, C: (() => { try { return __require("site/card.mjs"); } catch (e) { return null; } })(), V: (() => { try { return __require("site/saved.mjs"); } catch (e) { return null; } })(), N: { P: __require("src/core/parse.mjs"), K: __require("src/core/skeleton.mjs"), C: __require("src/core/canonical.mjs") } };'), sandbox);
 const { S: M, R: RES } = sandbox.__t;
 const fresh = () => M.createSession(RES);
 const { buildPrompts: corePrompts } = await import('../core/prompt.mjs');
@@ -3176,6 +3176,55 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     return all(expect(v.p.code === 'E-ACC-THING-ACT' && v.p.key === ORG8 && v.at.length === 1 && v.at[0].token === M.replyToken(c.reportId, 't1'), JSON.stringify([v.p.code, v.p.key, v.at])),
       expect(withOutcome.length === 0, JSON.stringify(withOutcome)),
       expect(tx(out.text) === C.BLOCKED_ELSEWHERE_TEXT && out.link && tx(out.link.label) === `Go to ${ORG8}` && !out.message, JSON.stringify(out)));
+  });
+}
+
+// UAT-2 (2026-12-19; CV-O4, What a saved SDD records, in cards): the saved model of full/sdd.jsonld, as the bundle has it.
+{
+  const V = sandbox.__t.V;
+  const { indexTerms } = await import('../core/terms.mjs');
+  const terms = indexTerms(RES.termList);
+  const FULL = JSON.parse(text(W('full/sdd.jsonld')));
+  const rowText = (M, r) => `${r.kind === 'containment' ? 'Containment' : r.field}: ${r.from.node ? r.from.node.name : r.from.key + ' (not resolved: this SDD has no type mapping for it)'} → ${M.label(r.relation)} → ${r.to.node ? r.to.node.name : r.to.key + ' (not resolved: this SDD has no type mapping for it)'}${r.suffix !== null ? `, in the ${r.suffix} role` : ''}`;
+  test('UAT-2 W-PRJ-Δ17 (model): full/sdd.jsonld -> ten nodes in the SDD\'s order and seven rows, each in its recorded direction, every end resolved by its key; Manager alone has the role suffix', () => {
+    const M = V.savedModel(FULL, terms);
+    const want = ['Department: Person → is affiliated with → Organization', 'Manager: Person → is supervised by → Person, in the Manager role', 'Owner: Hardware → is used by → Person',
+      'Location: Hardware → located in → Location', 'Containment: Blade Server → continuant part of → Server', 'Containment: Hard Drive → continuant part of → Server',
+      'Installed On: Software → generically depends on → Hardware'];
+    const ends = M.rows.map((r) => [r.from.node && r.from.node.key, r.to.node && r.to.node.key]);
+    return all(expect(V.appliesTo(FULL) && FULL.sddVersion === 4, 'applies'),
+      expect(JSON.stringify(M.nodes.map((n) => n.name)) === JSON.stringify(['Organization', 'Person', 'Location', 'Hardware', 'Laptop', 'Server', 'Blade Server', 'Hard Drive', 'Software', 'Scan Event']) && M.nodes.every((n) => !n.dup && n.thing), JSON.stringify(M.nodes.map((n) => n.name))),
+      expect(JSON.stringify(M.rows.map((r) => rowText(M, r))) === JSON.stringify(want), JSON.stringify(M.rows.map((r) => rowText(M, r)))),
+      expect(JSON.stringify(ends) === JSON.stringify([['ot:Person', 'ot:Organization'], ['ot:Person', 'ot:Person'], ['ot:Hardware', 'ot:Person'], ['ot:Hardware', 'ot:Location'],
+        ['ot:Blade Server', 'ot:Server'], ['ot:Hard Drive', 'ot:Server'], ['ot:Software', 'ot:Hardware']]), JSON.stringify(ends)));
+  });
+  test('UAT-2 W-PRJ-Δ17 (3)/(4) (model): outgoing and incoming per node; each row once under its source\'s Outgoing and once under its target\'s Incoming (14 card rows)', () => {
+    const M = V.savedModel(FULL, terms);
+    const io = Object.fromEntries(M.nodes.map((n) => [n.name, [M.outgoing(n.key).map((r) => r.key), M.incoming(n.key).map((r) => r.key)]]));
+    const cardRows = M.nodes.reduce((k, n) => k + M.outgoing(n.key).length + M.incoming(n.key).length, 0);
+    const want = { Organization: [[], ['at:Person/Department']], Person: [['at:Person/Department', 'at:Person/Manager'], ['at:Person/Manager', 'at:Hardware/Owner']],
+      Location: [[], ['at:Hardware/Location']], Hardware: [['at:Hardware/Owner', 'at:Hardware/Location'], ['at:Software/Installed On']], Laptop: [[], []],
+      Server: [[], ['ct:ot:Blade Server', 'ct:ot:Hard Drive']], 'Blade Server': [['ct:ot:Blade Server'], []], 'Hard Drive': [['ct:ot:Hard Drive'], []],
+      Software: [['at:Software/Installed On'], []], 'Scan Event': [[], []] };
+    return all(expect(JSON.stringify(io) === JSON.stringify(want), JSON.stringify(io)), expect(cardRows === 14, String(cardRows)));
+  });
+  test('UAT-2 W-PRJ-Δ21 (model): with no type mapping for ot:Organization the Department row\'s target is unresolved (its key kept), it counts for no card; nodes are found by key, never by class', () => {
+    const sdd = JSON.parse(JSON.stringify(FULL));
+    sdd.mappings = sdd.mappings.filter((m) => m.key !== 'ot:Organization' && !m.key.startsWith('at:Organization/'));
+    sdd.things = sdd.things.filter((t) => t.key !== 'ot:Organization');
+    const M = V.savedModel(sdd, terms);
+    const d = M.rows[0];
+    const cardRows = M.nodes.reduce((k, n) => k + M.outgoing(n.key).length + M.incoming(n.key).length, 0);
+    return all(expect(M.nodes.length === 9 && M.rows.length === 7, `${M.nodes.length} ${M.rows.length}`),
+      expect(d.key === 'at:Person/Department' && d.to.node === null && d.to.key === 'ot:Organization' && d.from.node.key === 'ot:Person', JSON.stringify(d.to)),
+      expect(rowText(M, d) === 'Department: Person → is affiliated with → ot:Organization (not resolved: this SDD has no type mapping for it)', rowText(M, d)),
+      expect(cardRows === 13 && M.incoming('ot:Organization').length === 0, String(cardRows)));
+  });
+  test('UAT-2 UAT2-Q2: the cards apply to an SDD of version 4 only; a review item\'s row uses the relation it shows, or the saved one when it shows none', () => {
+    const M = V.savedModel(FULL, terms);
+    const shown = M.rowFor('at:Person/Manager', 'reference', 'bfo:BFO_0000063', null), saved = M.rowFor('at:Person/Manager', 'reference', undefined, null);
+    return all(expect(!V.appliesTo({ ...FULL, sddVersion: 3 }) && !V.appliesTo({ ...FULL, sddVersion: 2 }), 'earlier versions'),
+      expect(shown.relation === 'bfo:BFO_0000063' && saved.relation === 'cco:ont00001798' && shown.from.node.key === 'ot:Person' && shown.to.node.key === 'ot:Person', JSON.stringify([shown.relation, saved.relation])));
   });
 }
 

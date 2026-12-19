@@ -602,7 +602,8 @@ export function createProjectView(ui) {
     })];
   }
 
-  function reviewBody(op) {
+  /** `sv`: the saved view of a version-4 SDD (CV-O4, UAT-2), or null; its review items then show their row first. */
+  function reviewBody(op, sv = null) {
     const S = op.state;
     return [
       h('div', { class: 'review-part', 'data-testid': 'review-prompts' }, h('h3', {}, `Prompts (${S.prompts.length})`),
@@ -611,12 +612,14 @@ export function createProjectView(ui) {
         S.reports.map((r, i) => h('details', {}, h('summary', {}, `Reply ${i + 1} · `, r.report.status === 'validated' ? 'validated' : `rejected: ${r.report.errors.length} problem(s)`),
           h('pre', { 'data-quoted': true, class: 'q' }, new TextDecoder().decode(S.pastes[r.pasteIdx])),
           [...r.report.errors, ...r.report.warnings].map(ui.problemRow)))),
-      h('div', { class: 'review-part' }, h('h3', {}, 'Items'), h('div', { 'data-testid': 'review-items' }, ui.itemsView(op))),
+      h('div', { class: 'review-part' }, h('h3', {}, 'Items'), h('div', { 'data-testid': 'review-items' }, ui.itemsView(op, sv ? sv.relLine : null))),
     ];
   }
 
-  function sddOnlyBody(sdd) {
+  function sddOnlyBody(sdd, sv = null) {
     return [h('div', { class: 'review-part', 'data-testid': 'review-items' }, (sdd.mappings ?? []).map((m) => h('div', { class: 'item accept', 'data-testid': 'item', 'data-key': m.key },
+      // CV-O4 (2026-12-19, UAT-2): a reference or containment mapping shows first its relationship row's text.
+      sv && (m.kind === 'reference' || m.kind === 'containment') ? sv.relLine(m.key, m.kind, m.relation, m.source) : null,
       h('div', { class: 'item-head' }, h('span', { class: 'mark accept', 'aria-hidden': 'true' }, '✓'), q(m.key, 'key'), ' ', q(m.kind, 'kind'),
         h('span', { class: 'decision', 'data-testid': 'decision' }, m.acceptance ? ['Accepted by ', q(m.acceptance.by ?? '—'), ' · ', q(m.acceptance.at ?? '—')] : '')),
       h('div', { class: 'reply' }, ['recordClass', 'referentClass', 'iceClass', 'relation'].filter((f) => f in m).map((f) => h('div', { class: 'field' }, q(f, 'field-name'), ' ', m[f] === null ? '— none asserted' : q(m[f]))),
@@ -641,11 +644,14 @@ export function createProjectView(ui) {
     });
     if (st.view?.error) return [head, h('p', { class: 'banner' }, `The SDD could not be read (${st.view.error}).`)];
     if (!o) return [head];
+    // CV-O4 (2026-12-19, UAT-2): a version-4 SDD's saved cards and relationship index, from its own bytes, after the
+    // header (and the text that says the view shows what the SDD records) and before the review; none for an earlier one.
+    const sv = ui.savedView ? ui.savedView(o.sdd) : null;
     if (o.review) {
       return [head, o.copies ? h('p', { class: 'note', 'data-testid': 'review-copies' }, `This review is also kept in ${o.copies} other ${o.copies === 1 ? 'copy' : 'copies'}.`) : null,
-        h('div', { 'data-testid': 'review' }, reviewBody(o.review.op))];
+        sv ? sv.sections : null, h('div', { 'data-testid': 'review' }, reviewBody(o.review.op, sv))];
     }
-    return [head, h('p', { class: 'note', 'data-testid': 'sdd-only' }, o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT), sddOnlyBody(o.sdd)];
+    return [head, h('p', { class: 'note', 'data-testid': 'sdd-only' }, o.mismatch ? MISMATCH_TEXT : NO_REVIEW_TEXT), sv ? sv.sections : null, sddOnlyBody(o.sdd, sv)];
   }
 
   function renderPane() {
