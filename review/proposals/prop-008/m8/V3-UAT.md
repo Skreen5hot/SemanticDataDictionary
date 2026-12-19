@@ -1,10 +1,11 @@
-# SDD v3 user acceptance test: the primary walkthrough in project mode (about 28 minutes; a repeat about 20)
+# SDD v3 user acceptance test: the primary walkthrough in project mode (about 34 minutes; this repeat about 13)
 
 **For:** Aaron Damiano, registrar.
 **From:** the SDD orchestrator (Claude Opus 5.5, an agent, at Aaron Damiano's direction). First written 2026-12-16 under
 the direction of 2026-12-16 (`m8/registrar-direction-2026-12-16.md`). Rewritten 2026-12-18 for the candidate
 `c00482d7`, which fixes the UAT-1 clarity blocker under the directions of 2026-12-18 (`m8/registrar-direction-2026-12-18.md`,
-`-18b.md`, `-18c.md`).
+`-18b.md`, `-18c.md`). Revised 2026-12-19 for the candidate `15a1e422`, which adds the saved SDD's cards and directed
+relationships (UAT-2) under the direction of 2026-12-19 (`m8/registrar-direction-2026-12-19.md`), and the part U5.
 **Record:** this is a **v3** record. The v2 (rc.3) record is `project/RC3-CHECK.md` on branch `prop-009`. A pass
 here does not close rc.3's open Go to and notice-clearing checks.
 
@@ -12,9 +13,26 @@ This walkthrough does not repeat the automated suite; the independent judge runs
 1. tell the proposals from your own decisions;
 2. complete and save a review with clear attribution;
 3. recover from a mistaken decision and from a refused save;
-4. understand what reconsidering, merging, splitting and rerunning do.
+4. understand what reconsidering, merging, splitting and rerunning do;
+5. read a saved SDD: which nodes each relationship connects, in which direction, and who accepted it.
 
-## What changed since `3f83be46`, and what to repeat
+## What changed since `c00482d7`, and what to do now
+
+The read-only view of a saved SDD now begins with **Saved record types**: one card per record type, with **Saved
+value** and **Accepted by**, and its relationships, each reading `{field}: {source} → {relation} → {target}`, with both
+ends as links. Then **Relationship index** lists the same rows. The review (prompts, replies, items) follows,
+unchanged, except that each reference and containment item now begins with its row. Keys, CURIEs and provenance are
+under **Details**. Drafts are unchanged.
+
+**Do U5 (new, about 6 minutes) and U4 (still pending), from clean copies of the projects.** U1–U3 need not be
+repeated: the change does not reach a draft. The judge's checks of the draft pass unchanged on this page, with the same
+totals as on `c00482d7`. The one place U1–U3 show a saved SDD, U2 step 2, now shows the cards first (its expected text
+below says so).
+
+Until you rule on UAT2-Q1 to Q5 (`m8/spec.md`, the UAT-2 addendum), the page follows the recommendations. The one you
+will see is Q1: `Manager: Person → is supervised by → Person, in the Manager role`.
+
+## What changed from `3f83be46` to `c00482d7` (UAT-1)
 
 The page now shows each mapping as a **card**. This is the design you approved on 2026-12-18 (D1–D4 with your four
 clarifications, and UAT1-Q5 option A):
@@ -28,17 +46,15 @@ clarifications, and UAT1-Q5 option A):
 - a refused mapping lists what to review, in order: the type's classification first, then **Reject**, then **No
   relation** only as a statement of meaning. It also names the other mappings blocked by the same cause.
 
-**Repeat U1, U2 and U3, from clean copies of the projects.** U1 step 1 and U3 steps 1–2 only set up the steps that
-changed, but they are short. **U4 need not be repeated:** its acts did not change, and a replay of it on this page gave
-the same texts as before. Your earlier answers for U4 stand.
+On `c00482d7` U1–U3 were to be repeated, and U4's texts were unchanged by UAT-1.
 
 ## The candidate (keep it fixed during the sitting)
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-c00482d7.html` in this folder |
-| SHA-256 | `c00482d71319725b62f9114be4048584f62838e87ae8ee752a607bb1e4e67b17` |
-| Built from | prop-008 `3104635` (`node tools/build-site.mjs`): `3f83be46` with the mapping card and save preview (UAT-1) and the fixes J-M8-7, J-M8-8 and J-M8-9 |
+| Page | `sdd-v3.0.0-candidate-15a1e422.html` in this folder |
+| SHA-256 | `15a1e422db4880ca5dd583dab1d1df51b97660d559941318b247bddb34ad52eb` |
+| Built from | prop-008 `71d05be` (`node tools/build-site.mjs`): `c00482d7` (the mapping card and save preview, UAT-1) with the saved SDD's cards and directed relationships (UAT-2) |
 | Test projects | `projects/` in this folder: `uat-project-1-minimal` and `uat-project-2-it-assets` (public test data only; unchanged since `3f83be46`) |
 | Replies and schema | `fixtures/` in this folder: public test files only |
 | Hashes | `SHA256SUMS.txt`; in PowerShell, `Get-FileHash <file>` |
@@ -63,7 +79,7 @@ write a project unless its SDD is byte-identical to the witness.
    saved SDD. Close any page that has a project open, then run in PowerShell:
    ```
    Remove-Item -Recurse -Force "$env:USERPROFILE\SDD-v3-UAT"
-   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-c00482d7\projects" "$env:USERPROFILE\SDD-v3-UAT"
+   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-15a1e422\projects" "$env:USERPROFILE\SDD-v3-UAT"
    ```
    Use these copies, never this folder's `projects\` (that is the clean copy). Run the same two lines to start again at
    any time. Keep project folders out of `AppData`: Edge refuses them there ("can't open this folder because it
@@ -72,7 +88,7 @@ write a project unless its SDD is byte-identical to the witness.
    the page offers **Reopen …** for any folder whose name does not start with `uat-project-`, do not press it; use
    **Open project folder**. After the sitting, the rc.3 page may offer **Reopen uat-project-…**: do not press that
    either; open your rc.3 project with **Open project folder** as usual.
-3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-c00482d7.html` from this folder (drag it onto Edge, or
+3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-15a1e422.html` from this folder (drag it onto Edge, or
    right-click it, **Open with**, **Microsoft Edge**). If Edge still has the old page open, close that tab first.
    - Expected: the heading **Semantic Data Dictionary** and, under **Project**, the button **Open project folder**
      (or **Reopen uat-project-…**, which is safe to press once the copies are fresh).
@@ -139,8 +155,10 @@ behind the card; you do not need it for this walkthrough.
      it.` Nothing has been written yet.
 2. Scroll to **5. Save** and press **Save SDD to project**.
    - Expected: `Saved to the project: sdd/sdd-<time>-<hash>.jsonld`. The pane shows the saved SDD:
-     `SDD · Minimal Organization v2`, `read-only`, `Saved … by Dana, Aaron Damiano`, `current`, and each item with who
-     decided it. In the sidebar the new SDD is `current` and the prepared one is under `earlier (1)`.
+     `SDD · Minimal Organization v2`, `read-only`, `Saved … by Dana, Aaron Damiano`, `current`; then `Saved record
+     types (1)`: the **Organization** card, whose **Accepted by** reads your name and the time of step 1, and `No
+     relationships mapped`; `Relationship index (0)`; then the review, with each item and who decided it (Cost Center
+     is there, an attribute, not a card). In the sidebar the new SDD is `current` and the prepared one is under `earlier (1)`.
 3. Look in the file: in File Explorer, open `C:\Users\aaron\SDD-v3-UAT\uat-project-1-minimal\sdd\` and open the
    newest `sdd-….jsonld` in Notepad (not the file beside it whose name ends in record.jsonld); or press **Download SDD** in the pane.
    - Expected: `ot:Organization`'s mapping and thing are by you, at the time of step 1. Cost Center's mapping and the
@@ -203,7 +221,7 @@ behind the card; you do not need it for this walkthrough.
    review first? At step 7, could you tell what the mapping means and which value a save would use (the point UAT-1
    raised)? How to undo a decision?
 
-## U4. Merging and splitting (about 7 minutes; still project 2) — not needed in a repeat
+## U4. Merging and splitting (about 7 minutes; project 2) — still pending
 
 1. Click `Minimal Organization` under **SCHEMAS**, then **New SDD**. **Build prompt**, paste
    `minimal/proposal-things.txt`, **Check reply**. Type your name.
@@ -224,12 +242,51 @@ behind the card; you do not need it for this walkthrough.
 
 The drafts made in each part stay in the sidebar (✎); leave them. They are in the test projects only.
 
+## U5. The saved SDD's relationships (about 6 minutes; project 2)
+
+It opens project 2's prepared SDD only, and changes nothing. Note the status bar before step 1.
+
+1. Open project 2 (as in U3 step 1, or with **Open project folder** if it is the first project you open), then click `Synthetic IT Asset Register 27 Oct · Aaron Damiano` under **SDDS**.
+   - Expected: the pane `SDD · Synthetic IT Asset Register`, `read-only`. First `Saved record types (10)`, one card per
+     record type, then `Relationship index (7)`, then the review (**Prompts**, **Replies and checks**, **Items**) as
+     before.
+2. **Person.** Find the card **Person**.
+   - Expected: a table with **Saved value** and **Accepted by**: `Information classification` `Descriptive Information
+     Content Entity` and `Describes` `Person (Person)`, each `Aaron Damiano, 2026-10-27T18:00:00Z`.
+   - Expected, under `Relationships between the things described`:
+     - `Outgoing (2)`: `Department: Person → is affiliated with → Organization` and `Manager: Person → is supervised by →
+       Person, in the Manager role`;
+     - `Incoming (2)`: the same Manager row, and `Owner: Hardware → is used by → Person`.
+   - Press **Organization** in the Department row. Expected: the page moves to the **Organization** card, whose
+     `Incoming (1)` holds the same Department row.
+3. **Hardware.** Find the card **Hardware** (`Describes` `Hardware (Material Artifact)`).
+   - Expected: `Outgoing (2)`: `Owner: Hardware → is used by → Person` and `Location: Hardware → located in →
+     Location`; `Incoming (1)`: `Installed On: Software → generically depends on → Hardware`.
+   - The Owner row shows the relation as saved. Whether "is used by" is right for a field named Owner is a separate
+     review finding (`m8/ISSUES.md`); this step asks only whether the row says clearly what was saved.
+4. **Blade Server.** Find the card **Blade Server** (`Describes` `Blade Server (Computer)`).
+   - Expected: `Outgoing (1)`: `Containment: Blade Server → continuant part of → Server`.
+   - Press **Server** in that row. Expected: the page moves to the **Server** card (`Describes` `Server (Computer)`),
+     not to Blade Server or Laptop, which are Computer too. Its `Incoming (2)` holds the Blade Server and Hard Drive
+     containments.
+   - The cards **Laptop** and **Scan Event** read `No relationships mapped`.
+5. Open one row's **Details: keys, terms and provenance**. Expected: the keys and CURIEs, for example `Key:
+   ct:ot:Blade Server`, are there and nowhere else on the card.
+6. Scroll to `Relationship index (7)`. Expected: the seven rows above, each once, with the same text and links. In the
+   review's **Items**, each reference and containment item now begins with its row.
+7. Expected: the status bar's counts are as they were before step 1 (on clean copies, `uat-project-2-it-assets · 2
+   schemas, 1 SDD, 0 drafts`). Opening and navigating wrote nothing.
+8. **Ask yourself:** can you tell, for Person, Hardware and Blade Server, which nodes each relationship connects, in
+   which direction, and who accepted it? Did each link land on the node you expected?
+
 ## Known issues (outside this walkthrough)
 
 These are disclosed and are not reached by the steps above unless a step says so. The full list is `m8/ISSUES.md`.
 - Seven open questions await your decision (`m8/ISSUES.md` §3). They concern multi-reply chains of merges, splits and
   confirmations, and a carried item that a merge reopens (Q-M8-13: the page says the carried acceptance will be saved;
   the save writes it open).
+- The review under a saved SDD's cards keeps the earlier item form (CURIEs first, as before UAT-1); the cards above it
+  are the readable form. This preserves the historical review, as directed.
 - A card's table heading reads `What a {type} record is` whatever the type's first letter, so U1 and U2 show `What a
   Organization record is` (wording; routine fix in the next builder round).
 - Two splits of one thing in one section leave two identical empty `Split from` blocks (O-Q1).
@@ -247,7 +304,7 @@ These are disclosed and are not reached by the steps above unless a step says so
 
 ## If the candidate is replaced
 
-Each replacement names which of U1–U4 its changes can reach. Only those need repeating. A change to text the
+Each replacement names which of U1–U5 its changes can reach. Only those need repeating. A change to text the
 walkthrough does not show needs none. Use clean copies of the projects for any repeat (step 1 of "Before you start").
 
 ## How this guide was checked
@@ -264,22 +321,31 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   what this page showed in that replay. The U4 texts were the same as on `3f83be46`. The launch code is unchanged
   since `3f83be46` (the changes are in the review pane's rendering, Go to and Save), so the Edge launch check above
   still applies.
-- The judge's final run on this page (`m8/judge.md` §S9): every acceptance check (H-O1 110/110, H-O3 20/20), the
+- The judge's final run on `c00482d7` (`m8/judge.md` §S9): every acceptance check (H-O1 110/110, H-O3 20/20), the
   repros of J-M8-7, J-M8-8 and J-M8-9, and all 14 recorded sets of V-O (3,163,430 checks, 0 failures) pass; the
   control is still caught.
+- **2026-12-19 on `15a1e422`**, by the orchestrator, in the same way: every step of U5, U2 (to its step 2) and U3–U4
+  replayed; every expected text of U5 and U2 step 2 is what this page showed, and U3–U4 showed the same texts as on
+  `c00482d7`. The launch code is again unchanged (UAT-2 changes only the saved SDD's view).
+- The judge's full run on `15a1e422` (`m8/judge.md` §W): H-O3 25/25, with its own scenes for UAT-2 (W-PRJ-Δ17 to Δ21:
+  all seven relationships, both ends by key, cards and index agreeing, 16 links by click and by Enter, nothing written);
+  H-O1 110/110; V-O on all 14 sets with exactly the totals of `c00482d7` (3,163,450 checks, 0 failures), so no draft
+  behaviour moved; the control is still caught.
 
-## Results form (v3 UAT, page `c00482d7…7b17`)
+## Results form (v3 UAT, page `15a1e422…52eb`)
 
 | | |
 |---|---|
-| Date; page hash matched `c00482d7…7b17` (yes / no); working copies reset (yes / no) | |
+| Date; page hash matched `15a1e422…52eb` (yes / no); working copies reset (yes / no) | |
 | Setup: page opened in project mode; both projects opened with Open project folder and Allow (yes / no); notes | |
 | U1: proposals, carried decisions and your own decisions told apart; the value a save would record clear (yes / no / partly); notes | |
 | U2: saved file attributes each decision to the right person and time (yes / no); clear on the page? | |
 | U3: preview before Save, refusal and review order understood; Go to worked; mistake undone; step 7 clear (yes / no); notes | |
-| U4: not repeated (your earlier answer stands), or notes | |
+| U4: merge, split and Reject thing understood and undone (yes / no); notes | |
+| U5: for Person, Hardware and Blade Server, which nodes each relationship connects, its direction and who accepted it are clear; links landed right (yes / no / partly); notes | |
 | Anything that differed from an expected text, any error | |
 | Anything confusing, and how much it matters (blocker / should fix / acceptable) | |
 | UAT-1 resolved (yes / no / partly) | |
+| UAT-2 resolved (yes / no / partly) | |
 | Overall: accept for release, subject to the open questions (yes / no / with conditions) | |
 | Time taken | |
