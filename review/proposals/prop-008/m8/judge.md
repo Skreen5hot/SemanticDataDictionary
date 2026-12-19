@@ -3171,3 +3171,186 @@ confirmations)" read "splits in the order made" as well?
 - B: the order the page sends `splits` to C-S6 (R-S39's "`splits` order"), which CV-O3 does not fix.
 
 No verdict depends on it so far.
+
+# Task Z: UAT-3 scenes and harness
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar and product owner, as relayed by the SDD
+orchestrator, also Claude, an agent) made the harness judge the UAT-3 merge clarity change, from the text alone:
+- `spec/sdd-operator.md` as of prop-008 `6c720c9`: CV-O2 **The planned structure**, CV-O3 **A merge not ready to
+  save**, RV-O1, V-O1 as revised 2026-12-19, the §13 preamble's five readings, and W-PRO8-Δ24 to Δ30 with the
+  restated scenes;
+- the UI contract's rows **UAT-3, merge clarity**;
+- the registrar's direction of 2026-12-19 (`m8/registrar-direction-2026-12-19b.md`) and its eight acceptance checks;
+- the spec addendum's UAT3-Q1 to Q5, read as their recommendations (B, B, B, A, A).
+
+The branch is `p8-m8judge-z`, from prop-008 `6c720c9`. Evidence is in `m8/judge-z/`.
+
+## Z1. The scenes
+
+W-PRO8-Δ24 to Δ30 are in `harness/h-o1.mjs`, after the existing scenes, as the spec places them (Z-Q1). Each starts
+from W-PRO8-Δ24's opening: `minimal-organization.json`, one batch equal to `minimal/prompt.txt`,
+`minimal/proposal-things.txt` validated with no row, and the name typed. Every fixed text is compared exactly, with
+the thing descriptions built from the reply file and the term list (`an organizational unit (Organization)`, `the cost
+center an organization is charged to (Organization)`).
+
+| Scene | What it judges | The direction's checks |
+|---|---|---|
+| Δ24 | Two figures before a merge: each the `<figure>` that is its block's first element, in view; the thing node a button with one line, label and class quoted; one field node each (Name; Cost Center), a button with `data-key`, status `undecided`, accessible name `{name}: {status}. Describes {thing}.`; one `aria-hidden` link per field node; the caption and the legend. Opening a review, the thing details and pressing a node record no act and write nothing (the export) | 1 |
+| Δ25 | The dialog by its accessible name `Merge {thing} with`: the intro, one choice found by `data-thing`/`data-report`, labelled `{label} ({class})` and `Fields: Name`, no `In Reply` and no known line; the effect text only while the choice is selected; the no-accept text; the closed details with `This thing: t2 of Reply {h}` and `Choice 1: t1 of Reply {h}`; no `t1` or `t2` outside the details. Cancel and Escape: no act, figures unchanged | 3, 4 |
+| Δ26 | After Merge: no t2 block; t1's figure reads `One planned thing:` and both lines, Name then Cost Center, both `undecided`; the note's parts in view and in order (status, not-ready text, preview note, Undo merge with its line, closed details); the note's text and the save check's row inside the details; answer 5 of the card holds the not-ready text and `Go to the merge`; focus on the new note; no `t1`, `t2`, `R-S39` or `E-ACC-*` in view; merging accepts nothing; the refused save's notice `Nothing was saved. {text}`, its link and its closed diagnostic details | 2, 3, 4 |
+| Δ27 | Name accepted: its node `selected for saving by {name}`, and the text names only Cost Center. Both accepted: the caption `Structure selected for saving: …`, no not-ready text, no row, answer 5 `If saved now, …`. Cost Center rejected: Save SDD is refused with the notice, its link and its diagnostic details; every decision and act is kept; Go to the merge focuses the note. Cost Center accepted again: the save writes one thing, `th:at:Organization/Cost Center`, both mappings about it, `ot:Organization` open | 5, 6 |
+| Δ28 (a) | Name accepted, Cost Center rejected, then Undo merge: two blocks again with their own statuses, decisions unchanged, focus on t1's thing node; exported as the merge's Clear decision with its name and time | 7 |
+| Δ28 (b) | Undo merge with Your name empty: present, enabled, exported with the name `""` | 7 |
+| Δ29 | Keyboard alone: Tab reaches the four nodes and both Merge with… once each in document order; their accessible names; Enter on a field node opens its review and focuses the item; Enter and Space on the review's summary close and open it; the dialog by Enter, the choice by Space, Escape, again, Merge by Enter; a field node by Shift+Tab, Accept by Tab and Enter, Undo merge by Tab and Enter; the export holds Merge, Accept, Clear | 8 |
+| Δ30 (a) | Control: Reject thing on t1 after the merge (F3). E-ACC-THING-ACT keeps its own row and notice; no not-ready text anywhere | — |
+| Δ30 (b) | Control: the merge made on an earlier reply whose items are then shown with a later one (W-PRO1-Δ21 (b)'s path). The text is absent; the note's status reads `Merge planned: these two proposed things will be one thing.` | — |
+| Δ30 (c) | Control: E-ACC-UNCONFIRMED with no merge has no merge text | — |
+
+## Z2. What moved: the harness adapted
+
+The §13 preamble's five readings, applied to every scene that met them. No expected outcome changed except where the
+spec restates it (W-PRO8-Δ2's dialog name and choice; the two replaced texts).
+- **The note's text** (reading 2) is read from `merge-note-text`, inside `merge-details`: H-O1's `thingsView`,
+  `replySections` and `blockView`; H-O3's `draftState`; V-O's observation, its pair of names and Go to the merge's
+  focus check.
+- **Undo merge is the note's Clear decision** (reading 3): H-O1 W-PRO1-Δ21 (b), W-PRO8-Δ14, Δ17, Δ18 (and the lists of
+  controls Δ17 and Δ18 forbid); H-O3 W-PRJ-Δ16 (on this page; on page `96c1b02e` its old controls); V-O's known phase,
+  its recovery and the controls allowed with Your name empty.
+- **The dialog by description and choice by `data-thing`** (reading 4): H-O1's `mergeT2` and every scene that merges
+  (G2, G2 (b) and (c), W-PRO8-Δ2, Δ14, Δ16 to Δ18, Δ23, W-PRO1-Δ21, Δ22, Δ29); H-O3's W-PRJ-Δ16; V-O's dialog pick,
+  which now takes the chosen thing's reply from `data-report` or `data-known` (no longer guessed from a label).
+- **Closed elements** (reading 1): scenes that read text in view open the review or details first (W-PRO1-Δ35's Go to
+  type; `rowsOpened`); the card's effect lines are read from the whole item.
+- **The two replaced texts** (reading 5): `kept-for-acts` (`Undo merge or Clear decision removes that act.`) and
+  `thing-acts-note` (`The acts on this thing are …`).
+- **V-O3:** UAT-3's fixed texts, each exact, names and classes quoted.
+- **Error detail:** a scene's error now names the locator it waited for, and a merge that meets no contract dialog or
+  choice stops with that reason instead of timing out later.
+
+## Z3. V-O1: the new clauses
+
+In `harness/props/v-o10.mjs`. The clauses are pure functions between markers (`zvCause`, `zvFigure`, `zvExplain`);
+the session hands them its state. They are judged after every step and at every press of Save SDD.
+- **`zStructure`.** Each block's figure: one field node per attribute item in the block, in CV-O2's order (the block's
+  own thing's, then the thing merged away's, by the proposal currently shown, each in skeleton order); names
+  (`{type}'s {name}` where two nodes share one); each status from the model's decision for the item; accessible names;
+  links; `One planned thing:` and two lines exactly on a block that shows one merge; the caption `Structure selected
+  for saving: …` exactly when the preview would save, every field node's item is selected (accepted in this session,
+  or carried with no decision in this session) and there is a field node or the block's type item is selected.
+- **`zExplain`.** The judge's own model of CV-O3's cause, written from its text: (a) the refusal is E-ACC-THING-ACT and
+  the first merge R-S39 refuses, in the order made, is M (refused: a reference unresolved, a rejected type's referent,
+  or two referents, CV-O3's own list); (b) a reference of M unresolved; (c) neither names a rejected type's referent;
+  (d) each unresolved thing is the `about` of a not-accepted attribute item's reply proposal. Its fields: the thing
+  whose block shows M's note first, each in skeleton order. When it holds: the exact text on M's note and on no other,
+  the row inside M's details, every card's answer 5 holding the text with `Go to the merge`, and after a refused press
+  the notice `Nothing was saved. {text}` with its link and closed diagnostic details. When it does not: the sentence is
+  nowhere.
+- **`zNever`.** Model-free: for a refusal that is not E-ACC-THING-ACT, or no refusal, the sentence is nowhere.
+- **`zSelect`.** A new draw (its own fork, so earlier draws are unchanged): a structure node by click, Enter or Space
+  records no act and changes nothing; a field node opens its review and focuses its item; the thing node opens and
+  focuses its details (Z-Q2).
+- **The UAT-3 pins.** V-O1 asks for sessions that merge, decide the merged things' items, Reject thing, Undo merge and
+  save in states with and without the text. Random sessions rarely reach the U4 state. So four pinned scripted
+  sessions (`UAT-3 (1)` to `(4)`) start from it and draw 16 steps among those acts, saving at 60% of steps.
+- **Not judged (counted):** chains of merges, an ambiguous merge, a merge not modelled, a thing R-S39's view does not
+  know, and field names where Z-Q3's two readings differ.
+
+## Z4. Self-test
+
+`judge-z/selftest/`, as Task V's: `mock.mjs` is a page written from the contract's UAT-3 rows and CV-O2/CV-O3's texts
+only. `run.mjs` slices the Task Z helpers out of the committed `h-o1.mjs` and the V-O1 clauses out of `v-o10.mjs`.
+- **The model alone:** the U4 state holds with Name then Cost Center; with Name accepted, Cost Center alone; F3, another
+  code, items shown with a later reply, two referents and a refused split each do not hold; a chain is not judged;
+  the five statuses; `{type}'s {name}`.
+- **The mock passes** every check in the Δ24, Δ26 and Δ28 states, by H-O1's helpers and by the V-O1 clauses, with Tab,
+  Enter and Space on the nodes and Undo merge.
+- **Mutations caught: 10 of 10**, each by every check that applies:
+
+| Mutation | Caught by |
+|---|---|
+| the explanation shown for another cause (F3, as Δ30 (a)) | H-O1 `zNotReadyIs`; V-O1 `zvCause` + `zvExplain` |
+| a wrong field list (Cost Center and Name) | `zNoteIs`, `zNotReadyIs`; `zvExplain` |
+| a field list missing Cost Center | `zNotReadyIs`; `zvExplain` |
+| a status disagreeing with its item's decision | `zFigIs`; `zvFigure` |
+| Undo merge that also clears Name's acceptance | `zFigIs` after Undo merge; `zvFigure` |
+| a field node that is not keyboard-operable (a `div`) | `zFigIs`; the Tab sweep; `zvFigure` |
+| `t1` in the primary text | the in-view identifier scan |
+| the caption `selected for saving` with every field undecided | `zFigIs`; `zvFigure` |
+| the save check's row in view, not in the merge's details | `zNoteIs`; `zvExplain` |
+| Clear decision kept beside Undo merge | `zNoteIs` |
+
+Result: `SELFTEST OK` (`selftest.txt`).
+
+## Z5. The run on `15a1e422`, which has no UAT-3
+
+The page `pages/15a1e422/dist/index.html` (sha256 `15a1e422db48…52eb`, Task W's UAT-2 page) has none of UAT-3. Its
+sha256 was the same before and after every run (`judge-z/hashes.txt`). Logs are in `judge-z/15a1e422/`. On Task W's
+harness this page passed H-O1 110 of 110 and H-O3 25 of 25 (Task W, W1).
+
+**The new scenes** (`h-o1-new.*`): 9 of 10 fail, each at the first UAT-3 element it needs; the control Δ30 (c) passes,
+as it should on a page with no merge text.
+
+| Scene | Fails on |
+|---|---|
+| Δ24, Δ29 | the first field node: no `structure-field` in t1's block (the scene's error names the locator) |
+| Δ25 | 14 clauses: no dialog of that name, no intro, no no-accept text, no choice by `data-thing`, no choice labels, no details, `Merge t2 with` and `t1` in the dialog, no effect text, no `structure` after Cancel or Escape |
+| Δ26, Δ27, Δ28 (a), Δ28 (b), Δ30 (a), Δ30 (b) | the Merge dialog has no choice with `data-thing="t1"` and `data-report` |
+
+**The adapted H-O1** (`h-o1-all.*`, the full set): 26 of 120 fail.
+- The 9 new scenes above.
+- 17 existing scenes, every one only through what UAT-3 moved or restated, at the first such element it meets:
+  - the dialog by description and the choice by `data-thing` (14): W-PRO8-Δ2 (its restated dialog name), G2, G2 (b),
+    G2 (c), W-PRO1-Δ21 (a) and (b), Δ22, Δ29 (a) and (b), W-PRO8-Δ14, Δ16, Δ17, Δ18, Δ23;
+  - the restated `kept-for-acts` text (2): W-PRO8-Δ19 (a), Δ20 (a);
+  - the restated `thing-acts-note` text (1): W-PRO1-Δ32 (1).
+- The other 94 pass, as on Task W's harness: the adaptation broke nothing it did not mean to change.
+- W-PRO8-Δ2 timed out in this run; it now stops at the missing dialog and says so (`h-o1-new.*`).
+
+**The adapted H-O3** (`h-o3-all.*`): 24 of 25 pass. W-PRJ-Δ16 fails only at the moved note text: on the continued
+draft, the merge note on t1's block has no `merge-note-text`. Its first part, on page `96c1b02e`, runs as before.
+
+**V-O** (`v-o-pins.*`, the pinned sessions; `v-o-n6.*`, six random sessions):
+- **Pins.** `zStructure` fails 504 of 504 (no figure on any block). `zExplain` fails 15 of 74: exactly the 15 states,
+  in UAT-3 pins 1, 3 and 4, where the model finds (a)–(d) hold (fields Name and Cost Center, then one of them); the
+  page shows the old text there. The other 59 pass. `zNever` passes 110 of 110. Every
+  other V-O1, V-O2 and V-O3 clause passes on every pin, the four UAT-3 pins included.
+- **Six random sessions** (seed `z-try`). `zStructure` fails 615 of 615, for the same reason; no other V-O1 clause
+  fails (V-O1 0/6 sessions only through `zStructure`; V-O2 6/6; V-O3 6/6, as
+  before). In 173 judged states the cause never held (101 had another refusal or none; 34 a refused split or
+  confirmation; 22 failed (d), 8 (b), 6 (c)); 2 states with a chain of merges were not judged. So random sessions
+  exercise the "not shown" side; the UAT-3 pins exercise the "shown" side.
+
+## Z6. Questions (proceeding on the recommendation)
+
+**Z-Q1. Where the new scenes live.** The brief says H-O3; the spec's scenes W-PRO8-Δ24 to Δ30 are single-file scenes
+(W-PRO8-N's harness, H-O1).
+- A: H-O1, as the spec places them.
+- B: H-O3, in project mode.
+- *Recommendation:* A. Done.
+
+**Z-Q2. Where the thing node puts focus.** CV-O2: it "focuses the block's details". The contract: it focuses
+`thing-details`'s `<summary>`.
+- A: the summary (the contract's).
+- B: the `<details>` element.
+- C: either.
+- *Recommendation:* A, as the element a keyboard user acts on. Until ruled the harness admits either (Δ29, `zSelect`).
+
+**Z-Q3. `{type}'s {name}` in CV-O3's fields.** "Where two share a name": two of the fields to review, or two field
+nodes of M's figure (CV-O2's rule)?
+- A: two of the fields listed.
+- B: two field nodes of the figure.
+- *Recommendation:* A, the sentence's own list. V-O1 judges A, and where A and B differ it accepts either and counts
+  the state (`zFieldNamesUnjudged`).
+
+**Z-Q4. A carried proposal in (d).** (d) counts an item whose currently shown proposal "(the reply an Accept on it
+takes)" names the thing. A carried item whose shown proposal is its carried record has no such reply.
+- A: only reply proposals count.
+- B: carried proposals count too.
+- *Recommendation:* A. V-O1 judges A.
+
+## Z7. Independence
+
+Read: the spec, the UI contract, the direction, the fixtures, `tools/lib/things-spec.mjs` (already imported) and the
+judge's own harness and records. The CLI (`src/cli/sdd.mjs`) ran as a black box, as the harness always has; the page
+`15a1e422` ran only in Playwright's Chromium. No page code, builder record (`m8/builder*`, `m7/builder-fix.md`), `src/`,
+`site/`, `aids/` or builder worktree was read.
