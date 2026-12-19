@@ -1569,10 +1569,13 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const pb = JSON.stringify(v.mappings.map((m) => m.provenance));
       return all(expect(b.report.status === 'validated' && rv.groups.length === 2 && rv.groups[0].keptForActs && !rv.groups[1].keptForActs &&
         rv.groups[0].blocks.every((x) => x.items.length === 0) && rv.groups[0].blocks.some((x) => x.mergeNotes.length === 1) && rv.groups[1].blocks.every((x) => x.mergeNotes.length === 0), JSON.stringify(rv.groups.map((g) => [g.keptForActs, g.blocks.map((x) => [x.name, x.items.length, x.mergeNotes.length])]))),
-        expect(M.KEPT_FOR_ACTS_TEXT === "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.", 'the kept-for-acts text'),
+        // Restated 2026-12-19 (UAT-3, the §13 preamble's reading (5)): the text names Undo merge as well.
+        expect(M.KEPT_FOR_ACTS_TEXT === "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act.", 'the kept-for-acts text'),
         // Restated 2026-12-14 (Q-M7-3, option B): no mapping held names A's t1 or t2, so the note names no key.
         expect(eq(notes0, [['t1', PENDING('t2', 't1')]]) && eq(notes1, notes0), JSON.stringify([notes0, notes1])),
         expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-THING-ACT' && refused.rows[0].key === null && refused.place && refused.place.kind === 'merge', JSON.stringify(refused)),
+        // W-PRO8-Δ30 (b) (UAT-3, CV-O3 (d) fails: every item's Accept takes B): not A merge not ready to save.
+        expect(!refused.notReady, 'notReady: ' + JSON.stringify(refused.notReady)),
         expect(rv2.groups.length === 1 && out.bytes && eq(v.things.map((x) => x.key), [ORG, CCT]) && v.open.length === 0 && v.mappings.find((m) => m.key === CC).relation === null && pb.split(H(s, b.reportId)).length === 4, why(out)));
     });
 
@@ -1654,6 +1657,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(notes0, [['t1', PENDING('t2', 't1')]]) && eq(notes1, notes0), JSON.stringify([notes0, notes1])),
         expect(r.ok && eq(texts, Array(3).fill('Rejected by Aaron Damiano')), JSON.stringify(texts)),
         expect(!refused.bytes && refused.rows.length === 1 && refused.rows[0].code === 'E-ACC-THING-ACT' && refused.rows[0].key === null && refused.place && refused.place.kind === 'merge', JSON.stringify(refused)),
+        // W-PRO8-Δ30 (b) (UAT-3, CV-O3 (d) fails: every item's Accept takes B): not A merge not ready to save.
+        expect(!refused.notReady, 'notReady: ' + JSON.stringify(refused.notReady)),
         expect(t2Back && ccAfter === 'Rejected by Aaron Damiano' && out.bytes && eq(v.mappings, []) && eq(v.things, []) && eq([...v.open].sort(), [CC, NAMEK, ORG].sort()), `${t2Back} ${ccAfter} ${why(out)} ${JSON.stringify(v.open)}`));
     });
 
@@ -2480,6 +2485,59 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
     });
 
     // ---------- The judge's Task J questions (2026-12-14), as the spec delegate answered them in CV-O2 ----------
+    // UAT-3 (2026-12-19; CV-O3 *A merge not ready to save*, V-O1 *The merge explanation*): the page's reading of R-S39 over
+    // the state, on W-PRO8-Δ26 and Δ27's path and on W-PRO8-Δ30 (a)'s control. The refusal, its row and its place are
+    // the save's, unchanged; the reading only adds `notReady` to them.
+    test('UAT-3 W-PRO8-Δ26/Δ27 (model): t2 merged into t1 with nothing accepted -> not ready, fields Name and Cost Center; Accept Name -> Cost Center; Accept Cost Center -> saves; Reject Cost Center -> Cost Center, the save refused as the preview with the same row; Accept -> saves th:at:Organization/Cost Center, open [ot:Organization]', () => {
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      s.setName(NAME);
+      const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+      const nr = () => { const p = s.preview(); return p.saves ? 'saves' : p.notReady ? [p.notReady.id, p.notReady.keyed, p.notReady.fields.map((f) => f.name), p.code, p.key] : ['refused', p.code]; };
+      const before = nr();
+      s.mergeThings(t2, t1, T(1));
+      const id = `${t2} ${t1}`;
+      const st0 = nr();
+      const acts0 = s.state.acts.length;
+      s.decide(NAMEK, 'accept', T(2));
+      const st1 = nr();
+      s.decide(CC, 'accept', T(3));
+      const st2 = nr();
+      s.decide(CC, 'reject', T(4));
+      const st3 = nr();
+      const refused = s.buildSdd();
+      const p3 = s.preview();
+      s.decide(CC, 'accept', T(5));
+      const out = s.buildSdd();
+      const v = saved(out);
+      return all(expect(before === 'saves', `before the merge: ${JSON.stringify(before)}`),
+        expect(eq(st0, [id, false, ['Name', 'Cost Center'], 'E-ACC-THING-ACT', null]) && acts0 === 1, `merged: ${JSON.stringify(st0)}`),
+        expect(eq(st1, [id, false, ['Cost Center'], 'E-ACC-THING-ACT', null]), `Accept Name: ${JSON.stringify(st1)}`),
+        expect(st2 === 'saves', `Accept Cost Center: ${JSON.stringify(st2)}`),
+        expect(eq(st3, [id, false, ['Cost Center'], 'E-ACC-THING-ACT', null]), `Reject Cost Center: ${JSON.stringify(st3)}`),
+        expect(!refused.bytes && refused.notReady && refused.notReady.id === id && eq(refused.notReady.fields.map((f) => f.key), [CC]) && refused.rows.length === 1 &&
+          eq(refused.rows[0], p3.row) && refused.place.kind === 'merge', JSON.stringify(refused)),
+        expect(out.bytes && eq(v.things.map((x) => x.key), [CCT]) && v.things[0].label === 'the cost center an organization is charged to' &&
+          v.mappings.filter((m) => m.kind === 'attribute').every((m) => m.about === CCT) && eq(v.open, [ORG]), why(out)));
+    });
+    test('UAT-3 W-PRO8-Δ30 (a) (model): Reject thing on t1 after the merge -> E-ACC-THING-ACT on the merge, CV-O3 (c) fails: not ready is not given; W-PRO8-Δ1 -> E-ACC-UNCONFIRMED: not given', () => {
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      s.setName(NAME);
+      const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+      accept3(s);
+      s.mergeThings(t2, t1, T(4));
+      s.rejectThing(t1, T(5));
+      const p = s.preview();
+      const r = s.buildSdd();
+      const s2 = fresh();
+      pasteMinimal(s2, 'minimal/proposal-thing-ice.txt');
+      s2.setName(NAME);
+      accept3(s2);
+      const p2 = s2.preview();
+      return all(expect(!p.saves && p.code === 'E-ACC-THING-ACT' && p.notReady === null && !r.bytes && !r.notReady, JSON.stringify([p.code, p.notReady, r.notReady])),
+        expect(!p2.saves && p2.code === 'E-ACC-UNCONFIRMED' && p2.notReady === null, JSON.stringify([p2.code, p2.notReady])));
+    });
     test('Task J question 2 (CV-O2, clarified 2026-12-14): after a split of T, Reject thing on T does not reach the moved attribute, though the previous SDD held it about T\'s type; Reject thing on the Split from block reaches it instead', () => {
       const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG, NAMEK]);
       const T1 = { id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORG], rationale: 'Each record is about one organizational unit.' };
