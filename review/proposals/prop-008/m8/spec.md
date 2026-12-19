@@ -1284,3 +1284,238 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `citations.mjs` | `ok: 318 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` (new pairs among them R-S8, R-S24 and R-S42 with SDD-operator §5, and R-S35 with W-PRJ-Δ21) |
 | `registry-check.mjs` | `ok: 557 registry rows recompute …, every "Cited by" cell matches the rule`. The *Cited by* cells of `synthetic-it-assets.json`, `full/prompt.txt`, `full/proposal-valid.txt` and `full/sdd.jsonld` gained W-PRJ-Δ17 and, where cited, W-PRJ-Δ21 |
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+## Addendum: UAT-3, merge clarity (2026-12-19)
+
+*Written by Claude, an agent: the SDD spec author's delegate, at the SDD orchestrator's direction for Aaron Damiano,
+registrar and product owner.* Worktree `C:/Users/aaron/sdd-wt/m8spec7`, branch `p8-m8spec7`, from `prop-008` at
+`8fe51c8`. Not pushed or merged.
+
+**Read.**
+- `m8/registrar-direction-2026-12-19b.md` (binding, verbatim: the U4 merge clarity specification from Codex,
+  Reviewer, at Aaron Damiano's direction), the UAT-1 approvals (`m8/registrar-direction-2026-12-18.md`, `-18b.md`,
+  `-18c.md`), this record's UAT-1 and UAT-2 addenda, and `m8/V3-UAT.md` U4.
+- `spec/sdd-operator.md`: PR-O4, PR-O8, CV-O2 (**Things first**, **Where an act on a thing is made**, **Merge with…**
+  with the note and Q-M7-3 B, **Split…**, **Reject thing**, **The mapping card**), CV-O3 (the refused-save notice, D3's
+  preview, the card's answer 5), RV-O1, RV-O4, V-O1, and the §13 scenes that touch merges (W-PRO8-N, Δ2, Δ14, Δ16–Δ18,
+  Δ23, W-PRO1-Δ21, Δ22, Δ28, Δ29, W-PRJ-Δ16) and the UAT-1 scenes W-PRO1-Δ32–Δ37; `harness/UI-CONTRACT.md`.
+- `spec/sdd-service.md`: R-S18's order of refusals, R-S38, R-S39 (thing references, F3, the survivor and key rules)
+  and W-CS6-Δ103.
+- Values: `fixtures/witnesses/minimal/proposal-things.txt`, `fixtures/jira-assets/minimal-organization.json`, and the
+  `things`, `mappings` and `open` of `minimal/sdd-merged.jsonld`, `sdd-cc-only.jsonld` and siblings (to check what a
+  merged save writes).
+
+I read nothing under `src/`, `site/`, `aids/`, `tools/lib/`, `tools/oracle/` or `harness/` (but `UI-CONTRACT.md`), no
+builder record and nothing named `judge*`. One repository-wide text search for the E-ACC-THING-ACT message returned
+matching lines from files under `review/proposals/prop-008/judge-m4/` and `m6/judge/`; I opened none of them and used
+nothing from them (the message is quoted from W-PRO8-Δ14). I created no fixture; no scene needs one.
+
+### What the text now says
+
+All in `spec/sdd-operator.md`, dated 2026-12-19, with the locators in `harness/UI-CONTRACT.md`, *UAT-3, merge clarity*.
+
+**(a) The planned structure (CV-O2, a new passage after the mapping card).**
+- Every thing block of a draft review begins with a compact figure, HTML and CSS (or inline SVG), no external library.
+- One thing node, `{label} ({class})`, with `Known from the previous SDD` for a known thing.
+- One field node per attribute item shown in the block, with its status, joined to the thing node by a line.
+- On the block that shows a merge, the node reads `One planned thing:` and both things' lines; the fields of both
+  things hang from it, the block's own thing's first.
+- The record type is not a node (its card follows; a node joined to the thing would read as a relation).
+- The caption says the figure is planned until a preview would save and every field is selected; the legend says the
+  lines add no ontology relation.
+- Selecting a field node opens that item's review and focuses the item; selecting the thing node opens the block's
+  details. Neither records anything.
+
+**(b) The technical record moves into details.** A thing block's id or key, its class's CURIE and its `From the LLM's
+reply` go into the block's details. The merge note's text (Q-M7-3 B, unchanged in rule and wording), the merged-away
+thing's proposal and, for the cause in (e), the save check's row go into the merge's details. Notes, pointer texts,
+check-report rows, acts and cards stay where they were. PR-O8(a) carries a dated pointer.
+
+**(c) The merge note** is now the merge's place beside the figure (same locator, same **Go to the merge** target). It
+shows the merge status, the not-ready text when (e) holds, any other refusal's row as before, **Undo merge** with its
+line, and its details. **Undo merge** is the merge's **Clear decision**, relabelled: the same act, scope, attribution
+(the name may be empty) and export. Focus moves to the merge note after **Merge**, and to the thing node after
+**Undo merge**.
+
+**(d) Merge with…** is titled `Merge {thing} with`. Each choice is labelled by its thing and its fields (and `Known from
+the previous SDD`, or `In Reply {h}` when more than one reply section is shown). The dialog says that a shared class
+does not make two things one, what the merge will mean for the selected choice, and that merging accepts no mapping.
+Ids and keys are in its details. The candidates, **Merge**, **Cancel**, Escape and the act are unchanged.
+
+**(e) A merge not ready to save (CV-O3).** The exact cause: the save check (preview or press) refuses with
+E-ACC-THING-ACT, and
+- (a) the first act R-S39 refuses, in the save's order (merges in the order made, then splits), is a merge M;
+- (b) at least one of M's references is unresolved (R-S39's first key rule): a reply's thing that no mapping accepted
+  in this session on that reply names (as `about`, or as the referent of a type accepted from that report), or a known
+  thing the save neither carries nor names again;
+- (c) neither reference names the referent of a type rejected in this session (F3);
+- (d) each unresolved thing could be named by accepting an attribute item not now accepted, whose proposal currently
+  shown (the reply its **Accept** takes) gives that thing as `about`.
+
+The fields to review are the items of (d), the thing whose block shows M first. The text appears on M's note (the
+save check's row then in M's details), in each card's answer 5 of form (iv) with `Go to the merge`, and in the notice
+after a refused press, which keeps the original diagnostic in closed details. Every other refusal keeps its texts.
+
+**(f) The mapping review (CV-O2).** Every mapping item of a draft review keeps in view:
+- its title, relation line, outcome and decision;
+- the Relation chooser and its notes, and the null-equivalents entry;
+- `Decide this {kind} only` with every control, where it was and as it was.
+
+The comparison, the end-type lines, the effect lines and the item's details are in the item's review, a `<details>`
+element whose summary is the title. The review is opened by its title, its field node, every `Go to {key}` and **Next
+undecided**, and stays open across acts until it is closed. Each control's accessible description names its effect
+line. The type card's five answers stay in view; views are unchanged.
+
+**(g) Two texts changed with the relabelling.** The card's note no longer names the block's id (UAT3-Q3), and the
+kept-for-acts text names **Undo merge**.
+
+**(h) RV-O1, V-O1, PR-O8, §13, §15 and the status lines.**
+- RV-O1 lists every new text.
+- V-O1 adds two things to check after every action: each structure's statuses are the items' decisions, and the merge
+  explanation is shown exactly when (e) holds, with exactly its fields. Sessions draw merges, decisions, **Reject
+  thing**, **Undo merge** and saves around it.
+- §13's preamble gives five readings that restate the touched scenes with no outcome changed.
+- SDD (`sdd-service.md`) gains a dated note in its status line and §11 saying that nothing of it changes.
+
+### Fixed texts (exact)
+
+- Structure: `Planned structure: the decisions below do not yet support saving it.` · `Structure selected for saving:
+  nothing is written until {save}.` · `Each line shows which thing a source field describes. It adds no ontology
+  relation.` · `One planned thing:` · `No field about this thing is shown in this section.` · statuses `undecided` ·
+  `selected for saving by {name}` · `rejected by {name}` · `carried from the previous SDD` · `carried from the previous
+  SDD, reconsidered` · `{type}'s {name}` · field node accessible name `{name}: {status}. Describes {thing}.`
+- Merge: `Merge planned: {fields} will describe the same {class}.` · `Merge planned: {fields} will describe the same
+  thing.` · `Merge planned: these two proposed things will be one thing.` · `Undo merge` · `Undoes the merge: the two
+  things and their fields are shown apart again. Your Accept and Reject decisions on the fields do not change.`
+- Not ready: `This merge is not ready to save. Review the {fields} mappings, or undo the merge.` · `This merge is not
+  ready to save. Review the {field} mapping, or undo the merge.` · in the notice `Nothing was saved. ` + that text ·
+  `Details: the save check's diagnostic`.
+- Dialog: `Merge {thing} with` · `Merge only if both are the same thing. Sharing a class alone does not make two
+  things the same thing.` · `Fields: {fields}` · `No field is shown with it.` · `In Reply {h}` · `Merging says that
+  {this} and {chosen} are the same thing.` · ` {fields} will then describe one thing.` · `Merging accepts no mapping.
+  You still decide each field on its own.` · `This thing: {ref}` · `Choice {n}: {ref}` · `{id} of Reply {h}`.
+- Changed: `The acts on this thing are on its block, above this card; they are not acts on this card's mappings.`
+  (was `The acts on the thing {thing} …`) · `This reply's items are now shown under a later reply. This section stays
+  because an act below was made on its things; Undo merge or Clear decision removes that act.` (was `…; Clear decision
+  removes that act.`) · `Merge {thing} with` replaces `Merge {id} with`.
+- Kept, now in details: `{a} and {b} are to be merged; the key they will be saved as is not yet determined.` · `{a}
+  and {b} will be saved as {survivor}.`
+- Lists of names are joined `{a} and {b}`, `{a}, {b} and {c}`.
+
+In U4's state these give `Merge planned: Name and Cost Center will describe the same Organization.` and `This merge is
+not ready to save. Review the Name and Cost Center mappings, or undo the merge.`
+
+### Scenes
+
+- **New** (W-PRO8, H-O1, `minimal-organization.json` with `minimal/proposal-things.txt`; no fixture):
+  - Δ24: two groups before a merge (check 1); selecting opens a review and records nothing.
+  - Δ25: the dialog's description, explanation and details; Cancel and Escape (checks 3, 4).
+  - Δ26: one planned thing with both fields, the explanation and not-ready text, nothing accepted, no `t1`, `t2`,
+    `R-S39` or `E-ACC-…` in view (checks 2, 3, 4).
+  - Δ27: Accept and Reject change the nodes, the not-ready text (Name and Cost Center → Cost Center → gone → Cost
+    Center), the caption and answer 5 as the preview does; a refused save's notice, its diagnostic and its kept
+    decisions; then a save whose one thing is the note's key (checks 5, 6).
+  - Δ28: **Undo merge** restores the groups, keeps the decisions, is exported as the merge's Clear decision, and works
+    with the name empty (check 7).
+  - Δ29: the same by keyboard (check 8).
+  - Δ30: the control. W-PRO8-Δ14's F3 refusal, W-PRO1-Δ21 (b)'s other-reply refusal and W-PRO8-Δ1's E-ACC-UNCONFIRMED
+    keep their texts, with no not-ready text.
+- **Restated** (each with a dated note, no outcome changed): W-PRO8-N, W-PRO8-Δ2, W-PRO8-Δ14, W-PRO8-Δ16, W-PRO8-Δ17,
+  W-PRO8-Δ18, W-PRO8-Δ23, W-PRO1-Δ21, W-PRO1-Δ22, W-PRO1-Δ32 and W-PRJ-Δ16. Reading (1) of the preamble also covers,
+  with no note, W-PRO1-Δ33–Δ37 and every scene that reads an item's comparison, effect lines or details, or a thing's
+  id, class or `From the LLM's reply`.
+
+### Routine choices (mine, consistent with the direction)
+
+1. **Labels as the term list gives them.** The thing node reads `an organizational unit (Organization)`, not the
+   direction's informal "Organization described by Name". The direction's two descriptions are each thing with its
+   field, which the figure shows as a node and a field node. The reply's labels are grounded (V-O3); invented ones are
+   not.
+2. **No record-type node** (reason in (a)).
+3. **Status words for the nodes.** `selected for saving by {name}`, following UAT-1's "selects", not `Accepted by`.
+   The reply hash is left out, to keep the node short.
+4. **Field order:** the block's own thing first. That gives the direction's "Name and Cost Center".
+5. **The not-ready text in answer 5 as well.** It is "the save preview" on a card, and "blocked elsewhere" reads oddly
+   on the card inside the merged block.
+6. **Go to the merge** does not open the merge's details: the readable reason is outside them.
+7. **The thing node opens the thing's details**, the LLM's own proposal for it. The type card is already in view.
+8. **The merged-away thing's proposal is in the merge's details**, so the LLM's two things stay visible beside the
+   person's plan. Before, it had no place at all.
+9. **The kept-for-acts text and the card's note changed** as the relabelling and the "no id in view" check require.
+10. **Dialog wording** avoids the word "accepted" (PR-O4(b) forbids it before any act): `You still decide each field on
+    its own.`
+11. **Undo merge with an empty name** stays enabled, as **Clear decision** is.
+12. **`In Reply {h}`** only when more than one reply section is shown. Otherwise two `t1` choices from two replies
+    would read alike.
+13. **The keyed row.** When (e) holds for a refusal keyed by a known thing, its row goes into the merge's details. It
+    stays inside the same block, which RV-O4 (S-Q2) already names.
+
+### Questions for the registrar (the text follows each recommendation until ruled)
+
+**UAT3-Q1. Which items get the closed review.** The direction asks that comparison tables not all be shown at once. The
+UAT-1 approved card showed each item's comparison open.
+- A: only items inside thing blocks (the U4 path).
+- B (as written): every mapping item of a draft review, the Blade Server card's included. Its five answers and the
+  blocked item's outcome and recovery stay in view.
+- *Recommended: B.* One rule; the card's summary stays visible; it reduces the U1–U3 views as well. U1–U3's texts are
+  unchanged but now partly behind the title.
+
+**UAT3-Q2. Where the effect lines go.** UAT-1 D2 put "a fixed line beside each control".
+- A: keep them in view beside the controls.
+- B (as written): put them in the review, each named as its control's accessible description, with the controls
+  staying in view.
+- *Recommended: B.* It is the orchestrator's recommendation and the direction's reduction. If UAT finds **Accept**
+  pressed without its line, A is a one-line change.
+
+**UAT3-Q3. The type card's note.** `The acts on the thing {thing} …` put the block's id in view. That was a UAT-1 text.
+- A: keep it.
+- B (as written): `The acts on this thing are on its block, …`.
+- C: name the thing as `{label} ({class})`.
+- *Recommended: B.* The card stands in the block. W-PRO1-Δ32 is restated.
+
+**UAT3-Q4. Other refusals on a merge.** These are F3 after **Reject thing**, two referents, a chain that names one
+thing twice, and an unresolved thing that no **Accept** can name. They keep the visible row with R-S39's message
+(accurate, but technical), under the readable merge status.
+- A (as written): as now.
+- B: give each its own readable text, from R-S39's clauses.
+- *Recommended: A now, and B if UAT shows the need.* The direction asks for this text only where its cause is
+  established.
+
+**UAT3-Q5. `the same Organization`.** The direction's example ends "the same organization". The page fills `{class}`
+with the term-list label, capitalised. A lowercased label is a text no artifact holds (V-O3; compare UAT2-Q1).
+- A (as written): the label as given.
+- B: a case rule.
+- *Recommended: A.*
+
+None of these changes a mapping's meaning, a decision's scope, attribution, a format, an SDD rule or message, or a
+witness outcome.
+
+### What a builder or judge is most likely to misread
+
+1. **(e) is narrower than "a merge with nothing accepted".**
+   - W-PRO8-Δ14 (F3) and W-PRO1-Δ21 (b) (the Accepts take B) are E-ACC-THING-ACT on a merge and do **not** get the
+     text.
+   - With Name accepted, the text names Cost Center only.
+   - The fields to review are attributes only, never the type.
+2. **Undo merge is not a new act.** The export is the Clear decision of the merge, byte for byte as before.
+3. **`merge-note` is still the focus target and the row's container.** The note's text moves to `merge-note-text`, in
+   its details. A scene's "the note reads" reads that element.
+4. **Nothing moves the controls.** Accept, Reject, Clear decision, Keep as carried, Reconsider, the chooser and the
+   null-equivalents entry stay in view where they were; only the comparison, effect lines and details close.
+5. **An open review must survive re-rendering** after an act or a preview.
+6. **The caption's "selected for saving" needs the preview to save *and* every field selected.** A preview that saves
+   with a field undecided is still "Planned".
+7. **The field node's status is derived, not stored.** It must equal the item's decision text and answer 4.
+8. **Δ27's final save** writes one thing, `th:at:Organization/Cost Center` (R-S39 rule (4), as W-PRO8-Δ23 (2)), with
+   `open` `["ot:Organization"]`.
+9. **Saved SDD view unchanged.** CV-O4's cards and review get no figure, review disclosure or merge status.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 330 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` (new pairs among them R-S39 with W-PRO8-Δ26, Δ27, Δ30 and SDD-operator §5, and SDD §11 with V-O1 and W-PRO8-Δ24–Δ30) |
+| `registry-check.mjs` | `ok: 557 registry rows recompute …, every "Cited by" cell matches the rule`. The *Cited by* cells of `minimal-organization.json`, `minimal/prompt.txt` and `minimal/proposal-things.txt` gained W-PRO8-Δ24 (and `proposal-things.txt` CV-O3) |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
