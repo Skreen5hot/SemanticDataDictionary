@@ -2628,6 +2628,364 @@ try {
       left.length === 1 && left[0][1] === CCK && left[0][2] === ' N/A , -, ' && typeof left[0][3] === 'string',
       JSON.stringify({ st0, typed, left }));
   }
+  // ---------- UAT-2 (2026-12-19; CV-O4, What a saved SDD records, in cards; UI-CONTRACT UAT-2): W-PRJ-Δ17 to Δ21 ----------
+  // Each scene's project is its own folder of the origin's private file system. The stand-in picker below (registered
+  // after J-M4-1's, so it is the one that runs) returns the folder sessionStorage names, so a new page opens it again.
+  {
+    const ORIGIN = `http://127.0.0.1:${server.address().port}/index.html`;
+    await cdp('Page.addScriptToEvaluateOnNewDocument', { source: "if (location.protocol === 'http:') window.showDirectoryPicker = async () => (await navigator.storage.getDirectory()).getDirectoryHandle(sessionStorage.getItem('sdd-folder') || 'v200-build-project', { create: true });" });
+    const FULL_SCHEMA = path.join(ROOT, 'fixtures', 'jira-assets', 'synthetic-it-assets.json');
+    const NAME = 'Aaron Damiano';
+    const sha = (b) => createHash('sha256').update(b).digest('hex');
+    /** Every file of a folder: {path: [sha256, size, lastModified]}. */
+    const SNAP = (folder) => `const top = await (await navigator.storage.getDirectory()).getDirectoryHandle(${JSON.stringify(folder)}); const out = {};
+      const walk = async (d, pre) => { for await (const [n, hd] of d.entries()) { if (hd.kind === 'directory') await walk(hd, pre + n + '/'); else { const f = await hd.getFile(); const b = new Uint8Array(await f.arrayBuffer());
+        out[pre + n] = [[...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join(''), f.size, f.lastModified]; } } };
+      await walk(top, ''); return out;`;
+    const READ = (folder, p) => `let d = await (await navigator.storage.getDirectory()).getDirectoryHandle(${JSON.stringify(folder)}); const parts = ${JSON.stringify(p)}.split('/');
+      for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x); return await (await (await d.getFileHandle(parts.at(-1))).getFile()).text();`;
+    /** A folder of the private file system holding `files` ({path: base64}), or empty; the stand-in picker returns it. */
+    const putFolder = async (folder, files = {}) => ev(`sessionStorage.setItem('sdd-folder', ${JSON.stringify(folder)}); const files = ${JSON.stringify(files)};
+      const root = await navigator.storage.getDirectory(); try { await root.removeEntry(${JSON.stringify(folder)}, { recursive: true }); } catch { /* none yet */ }
+      const top = await root.getDirectoryHandle(${JSON.stringify(folder)}, { create: true });
+      for (const [p, b64] of Object.entries(files)) { const parts = p.split('/'); let d = top;
+        for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true });
+        const w = await (await d.getFileHandle(parts.at(-1), { create: true })).createWritable(); await w.write(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))); await w.close(); }`);
+    const openFolder = async () => {
+      await ev(`${HELPERS} click('Open project folder');`);
+      return waitFor("return document.querySelector('[data-testid=\"tree\"]') ? 'project' : btn('Make this folder a project') ? 'empty' : null;", 'the folder to open');
+    };
+    const openSdd = async (key) => {
+      await ev(`${HELPERS} document.querySelector('[data-testid="sdd"][data-key=' + JSON.stringify(${JSON.stringify(key)}) + ']').click();`);
+      return waitFor(`const t = txt(document.querySelector('[data-testid="pane-title"]')); return t && t.startsWith('SDD · ') && (document.querySelector('[data-testid="review"]') || document.querySelector('[data-testid="sdd-only"]')) ? t : null;`, 'the SDD ' + key);
+    };
+    /** In an empty folder: Make this folder a project; Add schema; New SDD; Build prompt; the paste; the acts; Save SDD to project. */
+    const relayFull = async (step, folder, rejectT1) => {
+      await fresh(step, ORIGIN, "Boolean(btn('Open project folder'))");
+      await putFolder(folder);
+      const empty = await openFolder();
+      await ev(`${HELPERS} click('Make this folder a project');`);
+      await waitFor("return document.querySelector('[data-testid=\"tree\"]');", 'the project tree');
+      await setFile('input[aria-label="Add schema to project"]', FULL_SCHEMA, "return document.querySelector('[data-testid=\"schema\"]');", 'the schema row');
+      await ev(`${HELPERS} document.querySelector('[data-testid="schema"]').click();`);
+      await waitFor("const b = btn('New SDD'); return txt(document.querySelector('[data-testid=\"pane-title\"]'))?.startsWith('Schema · ') && b && !b.disabled;", 'the schema pane');
+      await ev(`${HELPERS} click('New SDD');`);
+      await waitFor("return txt(document.querySelector('[data-testid=\"pane-title\"]'))?.startsWith('Draft · ') && Boolean(btn('Build prompt'));", 'the new draft');
+      await ev(`${HELPERS} click('Build prompt');`);
+      const batches = await waitFor("const b = $$('[data-testid=\"batch\"]'); return b.length ? b.map((x) => txt(x.querySelector('.hash'))) : null;", 'a batch');
+      await ev(`${HELPERS} setVal(document.querySelector('textarea[aria-label="Paste reply"]'), ${JSON.stringify(fs.readFileSync(W('full/proposal-valid.txt'), 'utf8'))}); click('Check reply');`);
+      const status = await waitFor("return txt(document.querySelector('[data-testid=\"status\"]'));", 'the check status');
+      await typeName(NAME);
+      await ev(`${HELPERS} click('Confirm assessed', thing('t9'));`);
+      let rejected = null;
+      if (rejectT1) {
+        await ev(`${HELPERS} click('Reject thing', thing('t1'));`);
+        rejected = await ev(`${HELPERS} return ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center', 'at:Person/Department'].map((k) => txt(item(k).querySelector('[data-testid="decision"]')));`);
+      }
+      const bulk = await ev(`${HELPERS} const b = $$('button').find((x) => /^Accept all \\d+ validated$/.test(x.textContent.trim())); if (!b) return null; const t = b.textContent.trim(); b.click();
+        const d = $$('[role="dialog"]').find((x) => btn('Confirm', x)); if (d) click('Confirm', d); return t;`);
+      const m0 = await ev(`${HELPERS} return txt(document.querySelector('[data-testid="message"]'));`);
+      await ev(`${HELPERS} click('Save SDD to project');`);
+      const said = await waitFor(`const m = txt(document.querySelector('[data-testid="message"]')); return m !== ${JSON.stringify(m0)} && m && m.startsWith('Saved to the project: ') ? m : document.querySelector('[data-testid="save-refusal"]') ? '(refused)' : null;`, 'the page to answer Save SDD to project', 30000);
+      const saved = said.startsWith('Saved to the project: ') ? said.slice('Saved to the project: '.length) : null;
+      if (saved) await waitFor(`const t = txt(document.querySelector('[data-testid="pane-title"]')); return t && t.startsWith('SDD · ') && document.querySelector('[data-testid="review"]');`, 'the saved SDD to open');
+      const bytes = saved ? await ev(READ(folder, saved)) : null;
+      return { empty, batches, status, rejected, bulk, saved, bytes };
+    };
+    /** The saved view as the harness reads it (UI-CONTRACT UAT-2). */
+    const VIEW = `${HELPERS}
+      const ends = (r) => (r ? $$('[data-testid="rel-end"]', r).map((e) => [e.dataset.end, e.tagName, e.getAttribute('data-node'), e.hasAttribute('data-unresolved'), txt(e)]) : null);
+      const relRow = (r) => { const d = r.querySelector('[data-testid="rel-details"]');
+        return { key: r.dataset.key, kind: r.dataset.kind, text: txt(r.querySelector('[data-testid="rel-text"]')), ends: ends(r.querySelector('[data-testid="rel-text"]')),
+          acc: txt(r.querySelector('[data-testid="accepted-by"]')), details: $$('[data-testid="detail-line"]', d).map(txt), summary: txt(d && d.querySelector('summary')), open: Boolean(d && d.open),
+          order: [...r.children].map((c) => c.dataset.testid) }; };
+      const list = (c, id) => { const o = c.querySelector('[data-testid="' + id + '"]'); return o ? { h: txt(o.querySelector('h6')), rows: $$('[data-testid="rel-row"]', o).map(relRow) } : null; };
+      const sc = document.querySelector('[data-testid="saved-cards"]'), ix = document.querySelector('[data-testid="relationship-index"]');
+      const rv = document.querySelector('[data-testid="review"]'), only = document.querySelector('[data-testid="sdd-only"]');
+      const firstItems = document.querySelector('#pane [data-testid="review-items"]');
+      const follows = (a, b) => Boolean(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const outside = (el) => { if (!el) return ''; const c = el.cloneNode(true); for (const d of c.querySelectorAll('details')) d.remove(); return c.textContent; };
+      const pane = document.getElementById('pane');
+      return {
+        title: txt(document.querySelector('[data-testid="pane-title"]')),
+        placed: Boolean(sc && ix && pane.contains(sc) && pane.contains(ix) && follows(sc, ix) && follows(ix, rv || firstItems) && (!only || follows(only, sc))),
+        cardsHeading: txt(sc && sc.querySelector('[data-testid="saved-cards-heading"]')),
+        cards: sc ? $$('[data-testid="saved-card"]', sc).map((c) => { const d = c.querySelector('[data-testid="saved-card-details"]'); return {
+          key: c.getAttribute('data-key'), tab: c.getAttribute('tabindex'), title: txt(c.querySelector('[data-testid="saved-card-title"]')), order: [...c.children].map((x) => x.dataset.testid),
+          cols: $$('thead th', c).map((t) => [t.dataset.column, txt(t)]),
+          rows: $$('[data-testid="saved-value-row"]', c).map((r) => [r.dataset.row, txt(r.querySelector('th')), txt(r.querySelector('td[data-column="saved"] [data-testid="saved-value"]')), txt(r.querySelector('td[data-column="accepted"] [data-testid="accepted-by"]'))]),
+          classInLists: $$('[data-testid="outgoing"] [data-testid="saved-value-row"], [data-testid="incoming"] [data-testid="saved-value-row"]', c).length,
+          conn: txt(c.querySelector('[data-testid="connections-heading"]')), out: list(c, 'outgoing'), inc: list(c, 'incoming'),
+          none: txt(c.querySelector('[data-testid="no-relationships"]')), connText: [...c.querySelector('[data-testid="connections"]').children].map(txt),
+          details: $$('[data-testid="detail-line"]', d).map(txt), summary: txt(d && d.querySelector('summary')), open: Boolean(d && d.open),
+          controls: $$('button, input, select, textarea', c).length, isItem: c.matches('[data-testid="item"], [data-testid="type-card"]') }; }) : null,
+        indexHeading: txt(ix && ix.querySelector('[data-testid="relationship-index-heading"]')),
+        index: ix ? $$('[data-testid="rel-row"]', ix).filter((r) => r.parentElement === ix).map(relRow) : null,
+        indexControls: ix ? $$('button, input, select, textarea', ix).length : null,
+        indexClass: ix ? $$('[data-testid="saved-value-row"]', ix).length : null,
+        plain: outside(sc) + ' ' + outside(ix),
+        prompts: rv ? $$('[data-testid="review-prompts"] details', rv).length : null, replies: rv ? $$('[data-testid="review-replies"] details', rv).length : null,
+        only: txt(only), replyHead: rv ? txt(rv).includes('Reply 6060198e · batch 1/1 · round 1') : null,
+        items: $$('[data-testid="item"]', pane).filter((x) => !x.closest('[data-testid="saved-cards"], [data-testid="relationship-index"]')).map((x) => ({ key: x.dataset.key,
+          first: x.firstElementChild ? x.firstElementChild.dataset.testid : null, text: x.firstElementChild && x.firstElementChild.dataset.testid === 'rel-text' ? txt(x.firstElementChild) : null,
+          ends: x.firstElementChild && x.firstElementChild.dataset.testid === 'rel-text' ? ends(x.firstElementChild) : null,
+          decision: txt(x.querySelector('[data-testid="decision"]')), controls: $$('button, input, select, textarea', x).length })),
+      };`;
+    const ROWS17 = ['Department: Person → is affiliated with → Organization', 'Manager: Person → is supervised by → Person, in the Manager role', 'Owner: Hardware → is used by → Person',
+      'Location: Hardware → located in → Location', 'Containment: Blade Server → continuant part of → Server', 'Containment: Hard Drive → continuant part of → Server',
+      'Installed On: Software → generically depends on → Hardware'];
+    const TITLES = ['Organization', 'Person', 'Location', 'Hardware', 'Laptop', 'Server', 'Blade Server', 'Hard Drive', 'Software', 'Scan Event'];
+    const DESCRIBES = ['Organization (Organization)', 'Person (Person)', 'Location (Facility)', 'Hardware (Material Artifact)', 'Laptop (Computer)', 'Server (Computer)',
+      'Blade Server (Computer)', 'Hard Drive (Information Processing Artifact)', 'Software (Descriptive Information Content Entity)', 'Scan Event (Act of Observation)'];
+    const ENDS17 = [['ot:Person', 'ot:Organization'], ['ot:Person', 'ot:Person'], ['ot:Hardware', 'ot:Person'], ['ot:Hardware', 'ot:Location'], ['ot:Blade Server', 'ot:Server'],
+      ['ot:Hard Drive', 'ot:Server'], ['ot:Software', 'ot:Hardware']];
+    const IO17 = { 'ot:Organization': [null, ['at:Person/Department']], 'ot:Person': [['at:Person/Department', 'at:Person/Manager'], ['at:Person/Manager', 'at:Hardware/Owner']],
+      'ot:Location': [null, ['at:Hardware/Location']], 'ot:Hardware': [['at:Hardware/Owner', 'at:Hardware/Location'], ['at:Software/Installed On']], 'ot:Laptop': [null, null],
+      'ot:Server': [null, ['ct:ot:Blade Server', 'ct:ot:Hard Drive']], 'ot:Blade Server': [['ct:ot:Blade Server'], null], 'ot:Hard Drive': [['ct:ot:Hard Drive'], null],
+      'ot:Software': [['at:Software/Installed On'], null], 'ot:Scan Event': [null, null] };
+    const rowSig = (r) => JSON.stringify([r.key, r.kind, r.text, r.ends, r.acc, r.details, r.summary, r.open]);
+    /** W-PRJ-Δ17 (4): every card row equals the index row of its key, and each index row is once under Outgoing on its source's card and once under Incoming on its target's. */
+    const agree = (v) => {
+      const byKey = new Map(v.index.map((r) => [r.key, r]));
+      const cardRows = v.cards.flatMap((c) => [...(c.out ? c.out.rows.map((r) => ['out', c.key, r]) : []), ...(c.inc ? c.inc.rows.map((r) => ['in', c.key, r]) : [])]);
+      const equal = cardRows.every(([, , r]) => byKey.has(r.key) && rowSig(byKey.get(r.key)) === rowSig(r));
+      const once = v.index.every((r) => {
+        const [s, t] = r.ends;
+        const outs = cardRows.filter(([w, k, x]) => w === 'out' && x.key === r.key), ins = cardRows.filter(([w, k, x]) => w === 'in' && x.key === r.key);
+        return (s[3] ? outs.length === 0 : outs.length === 1 && outs[0][1] === s[2]) && (t[3] ? ins.length === 0 : ins.length === 1 && ins[0][1] === t[2]);
+      });
+      return { n: cardRows.length, equal, once };
+    };
+    const MASKED_AT = '{at}';
+    const atMask = (s) => (typeof s === 'string' ? s.replace(/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z/g, MASKED_AT) : s);
+    const fullSdd = JSON.parse(fs.readFileSync(W('full/sdd.jsonld'), 'utf8'));
+    const hashOf = (k) => fullSdd.mappings.find((m) => m.key === k).provenance;
+    /** Activates a link (click, or Enter with the focus on it) and reports the focused element and whether it is in view. */
+    const follow = async (sel, how) => {
+      if (how === 'click') await ev(`${HELPERS} const a = ${sel}; a.click();`);
+      else {
+        await ev(`${HELPERS} const a = ${sel}; a.focus();`);
+        for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, ...(type === 'keyDown' ? { text: '\r' } : {}) });
+      }
+      await wait(50);
+      return ev(`const a = document.activeElement; const r = a.getBoundingClientRect();
+        return { testid: a.dataset ? a.dataset.testid : null, key: a.getAttribute && a.getAttribute('data-key'), inView: r.top < innerHeight && r.bottom > 0 };`);
+    };
+    const CARD = (k) => `document.querySelector('[data-testid="saved-card"][data-key=' + JSON.stringify(${JSON.stringify(k)}) + ']')`;
+    const IXROW = (k) => `[...document.querySelectorAll('[data-testid="relationship-index"] > [data-testid="rel-row"]')].find((r) => r.dataset.key === ${JSON.stringify(k)})`;
+    const END = (row, end) => `${row}.querySelector('[data-testid="rel-text"] [data-testid="rel-end"][data-end="${end}"]')`;
+    const LINKS18 = [
+      ['(a) Blade Server card, its containment row, Server', END(`${CARD('ot:Blade Server')}.querySelector('[data-testid="outgoing"] [data-testid="rel-row"][data-key="ct:ot:Blade Server"]')`, 'target'), 'ot:Server'],
+      ['(a) index, Hard Drive containment, Server', END(IXROW('ct:ot:Hard Drive'), 'target'), 'ot:Server'],
+      ['(a) index, Hard Drive containment, Hard Drive', END(IXROW('ct:ot:Hard Drive'), 'source'), 'ot:Hard Drive'],
+      ['(a) index, Blade Server containment, Blade Server', END(IXROW('ct:ot:Blade Server'), 'source'), 'ot:Blade Server'],
+      ['(b) Person card, Outgoing Manager, source', END(`${CARD('ot:Person')}.querySelector('[data-testid="outgoing"] [data-testid="rel-row"][data-key="at:Person/Manager"]')`, 'source'), 'ot:Person'],
+      ['(b) Person card, Outgoing Manager, target', END(`${CARD('ot:Person')}.querySelector('[data-testid="outgoing"] [data-testid="rel-row"][data-key="at:Person/Manager"]')`, 'target'), 'ot:Person'],
+      ['(b) Person card, Incoming Manager, source', END(`${CARD('ot:Person')}.querySelector('[data-testid="incoming"] [data-testid="rel-row"][data-key="at:Person/Manager"]')`, 'source'), 'ot:Person'],
+      ['(b) Person card, Incoming Manager, target', END(`${CARD('ot:Person')}.querySelector('[data-testid="incoming"] [data-testid="rel-row"][data-key="at:Person/Manager"]')`, 'target'), 'ot:Person'],
+      ['(b) index, Manager, source', END(IXROW('at:Person/Manager'), 'source'), 'ot:Person'],
+      ['(b) index, Manager, target', END(IXROW('at:Person/Manager'), 'target'), 'ot:Person'],
+      ['(c) Hardware card, Incoming Installed On, Software', END(`${CARD('ot:Hardware')}.querySelector('[data-testid="incoming"] [data-testid="rel-row"][data-key="at:Software/Installed On"]')`, 'source'), 'ot:Software'],
+      ['(c) index, Owner, Hardware', END(IXROW('at:Hardware/Owner'), 'source'), 'ot:Hardware'],
+      ['(c) index, Owner, Person', END(IXROW('at:Hardware/Owner'), 'target'), 'ot:Person'],
+      ['(c) index, Location, Location', END(IXROW('at:Hardware/Location'), 'target'), 'ot:Location'],
+      ['(c) index, Department, Organization', END(IXROW('at:Person/Department'), 'target'), 'ot:Organization'],
+    ];
+    const REVIEW_LINK = ['(d) review item at:Software/Installed On, Hardware', `document.querySelector('[data-testid="review-items"] [data-testid="item"][data-key="at:Software/Installed On"] > [data-testid="rel-text"] [data-testid="rel-end"][data-end="target"]')`, 'ot:Hardware'];
+    const followAll = async (links) => {
+      const bad = [];
+      for (const [name, sel, key] of links) {
+        for (const how of ['click', 'Enter']) {
+          await ev(`window.scrollTo(0, 0); document.activeElement && document.activeElement.blur && document.activeElement.blur();`);
+          const f = await follow(sel, how);
+          if (!(f.testid === 'saved-card' && f.key === key && f.inView)) bad.push([name, how, f]);
+        }
+      }
+      return bad;
+    };
+
+    let saved17 = null;
+    try {
+      const r = await relayFull('W-PRJ-Δ17', 'uat2-project', false);
+      saved17 = r.saved;
+      const v = await ev(VIEW);
+      const sdd = JSON.parse(r.bytes);
+      const accOf = (k) => { const a = sdd.mappings.find((m) => m.key === k).acceptance; return `${a.by}, ${a.at}`; };
+      check('W-PRJ-Δ17 in an empty folder: Make this folder a project; Add schema; New SDD; Build prompt -> one batch, full/prompt.txt; the paste validated; Confirm assessed on t9; Accept all 52 validated; Save SDD to project -> full/sdd.jsonld except at; it opens read-only with its review (one prompt, one reply)',
+        r.empty === 'empty' && r.batches.length === 1 && r.batches[0] === sha(fs.readFileSync(W('full/prompt.txt'))).slice(0, 8) && r.status.startsWith('Validated:') && r.bulk === 'Accept all 52 validated' &&
+          r.bytes && mask(r.bytes) === mask(fs.readFileSync(W('full/sdd.jsonld'), 'utf8')) && v.title.startsWith('SDD · ') && v.prompts === 1 && v.replies === 1,
+        JSON.stringify({ ...r, bytes: r.bytes ? (mask(r.bytes) === mask(fs.readFileSync(W('full/sdd.jsonld'), 'utf8')) ? 'equal' : 'differs') : null, title: v.title, prompts: v.prompts, replies: v.replies }));
+      check('W-PRJ-Δ17 (1) after the header and before the review: Saved record types (10), ten saved cards in the SDD\'s order, each a focusable card (no item, no control): its title, the table, the connections, the details; Saved value and Accepted by; Information classification and Describes as the scene reads them, each with its type mapping\'s acceptance',
+        v.placed && v.cardsHeading === 'Saved record types (10)' && v.cards.length === 10 &&
+          JSON.stringify(v.cards.map((c) => c.title)) === JSON.stringify(TITLES) && JSON.stringify(v.cards.map((c) => c.key)) === JSON.stringify(sdd.mappings.filter((m) => m.kind === 'type').map((m) => m.key)) &&
+          v.cards.every((c, i) => c.tab === '-1' && JSON.stringify(c.order) === JSON.stringify(['saved-card-title', 'saved-values', 'connections', 'saved-card-details']) && !c.isItem && c.controls === 0 &&
+            JSON.stringify(c.cols) === JSON.stringify([['saved', 'Saved value'], ['accepted', 'Accepted by']]) &&
+            JSON.stringify(c.rows) === JSON.stringify([['recordClass', 'Information classification', 'Descriptive Information Content Entity', accOf(c.key)], ['referent', 'Describes', DESCRIBES[i], accOf(c.key)]]) &&
+            accOf(c.key).startsWith(`${NAME}, `)),
+        JSON.stringify(v.cards.map((c) => [c.key, c.title, c.tab, c.order, c.cols, c.rows, c.controls])));
+      check('W-PRJ-Δ17 (2) Relationship index (7): seven rows in order, reading exactly as the scene; each with its mapping\'s acceptance; the fourteen ends links to the cards of the keys the mapping\'s source names, none unresolved',
+        v.indexHeading === 'Relationship index (7)' && JSON.stringify(v.index.map((r) => r.text)) === JSON.stringify(ROWS17) &&
+          v.index.every((r, i) => r.acc === accOf(r.key) && JSON.stringify(r.order) === JSON.stringify(['rel-text', 'accepted-by', 'rel-details']) &&
+            r.ends.length === 2 && r.ends[0][0] === 'source' && r.ends[1][0] === 'target' && r.ends.every((e) => e[1] === 'A' && !e[3]) &&
+            JSON.stringify([r.ends[0][2], r.ends[1][2]]) === JSON.stringify(ENDS17[i])) && v.indexControls === 0,
+        JSON.stringify(v.index.map((r) => [r.key, r.text, r.acc, r.ends])));
+      const io = Object.fromEntries(v.cards.map((c) => [c.key, [c.out ? c.out.rows.map((x) => x.key) : null, c.inc ? c.inc.rows.map((x) => x.key) : null]]));
+      check('W-PRJ-Δ17 (3) connections under Relationships between the things described: Outgoing (n) and Incoming (n) as the scene lists them; Laptop and Scan Event exactly No relationships mapped and no list',
+        v.cards.every((c) => c.conn === 'Relationships between the things described' && (!c.out || c.out.h === `Outgoing (${c.out.rows.length})`) && (!c.inc || c.inc.h === `Incoming (${c.inc.rows.length})`)) &&
+          JSON.stringify(io) === JSON.stringify(IO17) &&
+          ['ot:Laptop', 'ot:Scan Event'].every((k) => { const c = v.cards.find((x) => x.key === k); return c.none === 'No relationships mapped' && JSON.stringify(c.connText) === JSON.stringify(['Relationships between the things described', 'No relationships mapped']); }) &&
+          v.cards.filter((c) => c.out || c.inc).every((c) => c.none === null),
+        JSON.stringify(io));
+      const ag = agree(v);
+      check('W-PRJ-Δ17 (4) cards and index agree: fourteen card rows, each equal to its index row (text, link targets, Accepted by, details); each index row once under its source\'s Outgoing and once under its target\'s Incoming',
+        ag.n === 14 && ag.equal && ag.once, JSON.stringify(ag));
+      const person = v.cards.find((c) => c.key === 'ot:Person'), software = v.cards.find((c) => c.key === 'ot:Software');
+      const pv = hashOf('ot:Person');
+      const PERSON_DETAILS = ['Key: ot:Person', 'Saved recordClass: cco:ont00000853 (Descriptive Information Content Entity)', 'Saved referentClass: cco:ont00001262 (Person)',
+        'Saved provenance.round: 1', 'Saved provenance.batch: 1/1', `Saved provenance.promptSha256: ${pv.promptSha256}`, `Saved provenance.proposalSha256: ${pv.proposalSha256}`,
+        `Saved provenance.checkReportSha256: ${pv.checkReportSha256}`, 'Saved acceptance.decision: accepted', `Saved acceptance.by: ${NAME}`, `Saved acceptance.at: ${MASKED_AT}`,
+        'Saved thing key: ot:Person', 'Saved thing class: cco:ont00001262 (Person)', 'Saved thing label: Person', 'Saved thing acceptance.decision: accepted',
+        `Saved thing acceptance.by: ${NAME}`, `Saved thing acceptance.at: ${MASKED_AT}`, 'Saved thing confirmation: null'];
+      const blade = v.index.find((r) => r.key === 'ct:ot:Blade Server'), bv = hashOf('ct:ot:Blade Server');
+      const BLADE_DETAILS = ['Key: ct:ot:Blade Server', 'Child: ot:Blade Server', 'Container: ot:Server', 'Selector: servers.blades', 'Saved relation: bfo:BFO_0000176 (continuant part of)',
+        'Saved provenance.round: 1', 'Saved provenance.batch: 1/1', `Saved provenance.promptSha256: ${bv.promptSha256}`, `Saved provenance.proposalSha256: ${bv.proposalSha256}`,
+        `Saved provenance.checkReportSha256: ${bv.checkReportSha256}`, 'Saved acceptance.decision: accepted', `Saved acceptance.by: ${NAME}`, `Saved acceptance.at: ${MASKED_AT}`];
+      const allDetails = [...v.cards.map((c) => [c.open, c.summary]), ...v.index.map((r) => [r.open, r.summary])];
+      const personAt = sdd.mappings.find((m) => m.key === 'ot:Person').acceptance.at, swConf = sdd.things.find((t) => t.key === 'ot:Software').confirmation;
+      check('W-PRJ-Δ17 (5) every details closed, its summary Details: keys, terms and provenance; outside them no CURIE or key; Person\'s card details and the Blade Server containment row\'s details exactly; Software\'s end with its confirmation; the classification only in the first table, none in the index',
+        allDetails.every(([o, s]) => !o && s === 'Details: keys, terms and provenance') && !/cco:|bfo:|ot:|at:|ct:/.test(v.plain) &&
+          JSON.stringify(person.details.map(atMask)) === JSON.stringify(PERSON_DETAILS) && person.details[10] === `Saved acceptance.at: ${personAt}` &&
+          pv.promptSha256.startsWith('763cad07') && pv.proposalSha256.startsWith('faae1fb5') && pv.checkReportSha256.startsWith('6060198e') &&
+          JSON.stringify(software.details.slice(-2)) === JSON.stringify([`Saved thing confirmation.by: ${swConf.by}`, `Saved thing confirmation.at: ${swConf.at}`]) && swConf.by === NAME &&
+          JSON.stringify(blade.details.map(atMask)) === JSON.stringify(BLADE_DETAILS) &&
+          v.cards.every((c) => c.classInLists === 0 && c.rows[0][0] === 'recordClass') && v.indexClass === 0 && !v.index.some((r) => /Information classification/.test(r.text)),
+        JSON.stringify({ person: person.details, software: software.details.slice(-3), blade: blade.details, plain: (v.plain.match(/\S*(cco:|bfo:|ot:|at:|ct:)\S*/g) || []).slice(0, 5) }));
+      const relItems = v.items.filter((x) => sdd.mappings.some((m) => m.key === x.key && m.kind !== 'type' && m.kind !== 'attribute'));
+      const ixBy = new Map(v.index.map((r) => [r.key, r]));
+      check('W-PRJ-Δ17 (6) after the index, the review: its reply (Reply 6060198e · batch 1/1 · round 1); its seven reference and containment items each show first their index row\'s text with the same links; every item with who decided it; no card, index row or review item holds a button or an input',
+        v.replyHead && relItems.length === 7 && relItems.every((x) => x.first === 'rel-text' && x.text === ixBy.get(x.key).text && JSON.stringify(x.ends) === JSON.stringify(ixBy.get(x.key).ends)) &&
+          v.items.filter((x) => !relItems.includes(x)).every((x) => x.first !== 'rel-text') && v.items.every((x) => x.controls === 0 && /^Accepted by Aaron Damiano/.test(x.decision || '')),
+        JSON.stringify(v.items.map((x) => [x.key, x.first, x.text, x.decision, x.controls])));
+
+      // W-PRJ-Δ18: each link, by a click and by Enter, focuses the card named, in view; nothing else.
+      const bad18 = await followAll([...LINKS18, REVIEW_LINK]);
+      check('W-PRJ-Δ18 (a)-(d) each end link, by a click and again by Enter, brings the card of its own key into view and focuses it (Server not Blade Server or Laptop; Person -> Person both ends, from both lists and the index; the review\'s first line)',
+        bad18.length === 0, JSON.stringify(bad18));
+    } catch (e) { check('W-PRJ-Δ17/Δ18 (driver)', false, e.stack || String(e)); }
+
+    // W-PRJ-Δ19: close the page; record the files; a new page opens the SDD and follows every link and details -> nothing written.
+    try {
+      if (!saved17) throw new Error('no SDD from W-PRJ-Δ17');
+      await fresh('W-PRJ-Δ19', 'about:blank', 'true');
+      await fresh('W-PRJ-Δ19', ORIGIN, "Boolean(btn('Open project folder'))");
+      const before = await ev(SNAP('uat2-project'));
+      const dl0 = downloads.length;
+      await openFolder();
+      const loaded = await ev(`return performance.getEntriesByType('resource').length;`);
+      await openSdd(saved17);
+      const acts = await ev(`${HELPERS}
+        const links = $$('#pane [data-testid="rel-end"]').filter((a) => a.tagName === 'A'); const got = [];
+        for (const a of links) { a.click(); got.push(document.activeElement.getAttribute('data-key') === a.getAttribute('data-node')); }
+        const ds = $$('#pane details'); for (const d of ds) { d.open = true; } await new Promise((r) => setTimeout(r, 50)); for (const d of ds) { d.open = false; }
+        await new Promise((r) => setTimeout(r, 1500));
+        return { links: links.length, focused: got.every(Boolean), details: ds.length, requests: performance.getEntriesByType('resource').length };`);
+      const keyLinks = await followAll([LINKS18[0], LINKS18[5]]);
+      const after = await ev(SNAP('uat2-project'));
+      const bytes = await ev(READ('uat2-project', saved17));
+      const sdd = JSON.parse(bytes);
+      const v = await ev(VIEW);
+      const accOk = v.cards.every((c) => { const a = sdd.mappings.find((m) => m.key === c.key).acceptance; return c.rows.every((r) => r[3] === `${a.by}, ${a.at}`); }) &&
+        v.index.every((r) => { const a = sdd.mappings.find((m) => m.key === r.key).acceptance; return r.acc === `${a.by}, ${a.at}`; });
+      check('W-PRJ-Δ19 a new page opens the folder and the SDD; every end link of every card, of the index and of the review\'s first lines activated, every details opened and closed -> every project file has the same sha256, size and modification time, none added or removed; no download; no request after load; each Accepted by equals its mapping\'s acceptance in the file',
+        JSON.stringify(after) === JSON.stringify(before) && Object.keys(before).length > 0 && downloads.length === dl0 && acts.requests === loaded && acts.focused && acts.links === 14 * 2 + 7 * 2 + 7 * 2 && keyLinks.length === 0 && accOk,
+        JSON.stringify({ files: Object.keys(before).length, same: JSON.stringify(after) === JSON.stringify(before), dl: downloads.length - dl0, loaded, acts, keyLinks, accOk }));
+      // Download SDD -> the SDD's bytes.
+      const d0 = downloads.length;
+      await ev(`${HELPERS} click('Download SDD');`);
+      const t0 = Date.now();
+      while (downloads.length === d0 && Date.now() - t0 < 15000) await wait(25);
+      await downloadsSettled();
+      const mine = downloads.slice(d0);
+      saves.push(...mine.map((d) => d.guid));
+      check('W-PRJ-Δ19 Download SDD -> one download, bytes equal to the SDD\'s file',
+        mine.length === 1 && mine[0].state === 'completed' && fs.readFileSync(path.join(DL, mine[0].guid), 'utf8') === bytes, JSON.stringify(mine));
+      // New SDD from this -> a draft as W-PRJ-Δ13's, with no saved cards and no index; Discard draft.
+      await ev(`${HELPERS} click('New SDD from this');`);
+      const draft = await waitFor(`const t = txt(document.querySelector('[data-testid="pane-title"]')); if (!t || !t.startsWith('Draft · ') || !$$('[data-testid="item"]').length) return null;
+        return { items: $$('[data-testid="item"]').map((x) => [txt(x.querySelector('[data-testid="decision"]')), (() => { const b = btn('Reconsider', x); return Boolean(b && !b.disabled); })()]),
+          cards: $$('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"]').length, text: /Saved record types \\(|Relationship index \\(/.test(document.body.textContent) };`, 'the draft from this SDD');
+      check('W-PRJ-Δ19 New SDD from this -> a draft: every item Accepted by Aaron Damiano with Reconsider present and enabled; no Saved record types and no Relationship index',
+        draft.items.length === sdd.mappings.length && draft.items.every(([d, r]) => /^Accepted by Aaron Damiano/.test(d || '') && r) && draft.cards === 0 && !draft.text,
+        JSON.stringify({ n: draft.items.length, bad: draft.items.filter(([d, r]) => !/^Accepted by Aaron Damiano/.test(d || '') || !r).slice(0, 3), cards: draft.cards, text: draft.text }));
+      await ev(`${HELPERS} document.getElementById('pane-menu').click(); click('Discard draft'); click('Discard', document.querySelector('[data-testid="dialog-discard"]'));`);
+      await waitFor(`return !$$('[data-testid="draft"]').length && !txt(document.querySelector('[data-testid="pane-title"]'))?.startsWith('Draft · ');`, 'the draft discarded');
+      // The views of W-PRJ-Δ7's (rc.2) and W-PRJ-Δ10's (v2.0.0, version 3) SDDs hold no saved card and no index (UAT2-Q2).
+      const views = {};
+      for (const [folder, fixture] of [['uat2-rc2', 'rc2-build-project.json'], ['uat2-v200', 'v200-build-project.json']]) {
+        const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'test', 'fixtures', fixture), 'utf8'));
+        await fresh('W-PRJ-Δ19 ' + folder, ORIGIN, "Boolean(btn('Open project folder'))");
+        await putFolder(folder, P.files);
+        await openFolder();
+        const keys = await ev(`${HELPERS} return $$('[data-testid="sdd"]').map((x) => x.dataset.key);`);
+        const earlier = await ev(`${HELPERS} const e = document.querySelector('[data-testid="earlier"]'); if (e && e.getAttribute('aria-expanded') === 'false') e.click(); return $$('[data-testid="sdd"]').map((x) => x.dataset.key);`);
+        for (const k of [...new Set([...keys, ...earlier])]) {
+          await openSdd(k);
+          views[`${folder} ${k}`] = await ev(`${HELPERS} return [Boolean(document.querySelector('[data-testid="review"]')), $$('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"], [data-testid="rel-text"]').length];`);
+        }
+      }
+      const vs = Object.values(views);
+      check('W-PRJ-Δ19 (UAT2-Q2) the views of W-PRJ-Δ7\'s rc.2 SDDs and W-PRJ-Δ10\'s version-3 SDDs show their reviews and hold no saved card, no index and no relationship line',
+        vs.length >= 2 && Object.keys(views).some((k) => k.startsWith('uat2-rc2')) && Object.keys(views).some((k) => k.startsWith('uat2-v200')) && vs.every(([r, n]) => r && n === 0), JSON.stringify(views));
+    } catch (e) { check('W-PRJ-Δ19 (driver)', false, e.stack || String(e)); }
+
+    // W-PRJ-Δ20: Remove review details -> the SDD-only view: the same two sections, the same links; the mappings' first lines.
+    try {
+      if (!saved17) throw new Error('no SDD from W-PRJ-Δ17');
+      await fresh('W-PRJ-Δ20', ORIGIN, "Boolean(btn('Open project folder'))");
+      await ev(`sessionStorage.setItem('sdd-folder', 'uat2-project');`);
+      await openFolder();
+      await openSdd(saved17);
+      const v0 = await ev(VIEW);
+      await ev(`${HELPERS} document.getElementById('pane-menu').click(); click('Remove review details');`);
+      await waitFor(`return document.querySelector('[data-testid="dialog-remove"]');`, 'the Remove dialog');
+      await ev(`${HELPERS} click('Remove', document.querySelector('[data-testid="dialog-remove"]'));`);
+      await waitFor(`return document.querySelector('[data-testid="sdd-only"]');`, 'the view with no review details');
+      const v1 = await ev(VIEW);
+      const sig = (v) => JSON.stringify([v.cardsHeading, v.indexHeading, v.cards.map((c) => [c.key, c.title, c.rows, c.conn, c.out, c.inc, c.none, c.details]), v.index]);
+      const ixBy = new Map(v1.index.map((r) => [r.key, r]));
+      const relItems = v1.items.filter((x) => ixBy.has(x.key));
+      const bad20 = await followAll(LINKS18);
+      check('W-PRJ-Δ20 Remove review details -> the text The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.; after it the same two sections, the same texts and link targets; then the mappings, each reference and containment showing its index row\'s text first with the same links; W-PRJ-Δ18 (a)-(c) still focus their cards',
+        v1.only === 'The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.' && v1.placed && sig(v1) === sig(v0) &&
+          relItems.length === 7 && relItems.every((x) => x.first === 'rel-text' && x.text === ixBy.get(x.key).text && JSON.stringify(x.ends) === JSON.stringify(ixBy.get(x.key).ends)) &&
+          v1.items.filter((x) => !ixBy.has(x.key)).every((x) => x.first !== 'rel-text') && bad20.length === 0,
+        JSON.stringify({ only: v1.only, placed: v1.placed, same: sig(v1) === sig(v0), rel: relItems.map((x) => [x.key, x.first, x.text]), bad20 }));
+    } catch (e) { check('W-PRJ-Δ20 (driver)', false, e.stack || String(e)); }
+
+    // W-PRJ-Δ21: Reject thing on t1 -> the Department row's target is unresolved.
+    try {
+      const r = await relayFull('W-PRJ-Δ21', 'uat2-unresolved', true);
+      const sdd = r.bytes ? JSON.parse(r.bytes) : null;
+      const dep = sdd && sdd.mappings.find((m) => m.key === 'at:Person/Department');
+      check('W-PRJ-Δ21 Reject thing on t1 -> ot:Organization, its Name and Cost Center Rejected by Aaron Damiano, at:Person/Department undecided; Accept all 49 validated; Save SDD to project -> open exactly the three keys, no ot:Organization thing, at:Person/Department saved with target ot:Organization and cco:ont00001939',
+        JSON.stringify(r.rejected.slice(0, 3)) === JSON.stringify(Array(3).fill('Rejected by Aaron Damiano')) && !/Accepted|Rejected/.test(r.rejected[3] || '') && r.bulk === 'Accept all 49 validated' && sdd &&
+          JSON.stringify([...sdd.open].sort()) === JSON.stringify(['at:Organization/Cost Center', 'at:Organization/Name', 'ot:Organization']) && !sdd.things.some((t) => t.key === 'ot:Organization') &&
+          dep && dep.source.target === 'ot:Organization' && dep.relation === 'cco:ont00001939',
+        JSON.stringify({ rejected: r.rejected, bulk: r.bulk, saved: r.saved, open: sdd && sdd.open, dep: dep && [dep.source.target, dep.relation] }));
+      const v = await ev(VIEW);
+      const first = v.index[0];
+      const person = v.cards.find((c) => c.key === 'ot:Person');
+      const ag = agree(v);
+      check('W-PRJ-Δ21 the SDD opens -> Saved record types (9), no Organization card; Relationship index (7), its first row exactly the unresolved text, Person a link to ot:Person, ot:Organization a quoted element and no link; Person\'s Outgoing (2) holds it with Manager; no Incoming holds it; the other six rows as W-PRJ-Δ17; cards and index agree, the unresolved end counting for no card',
+        v.cardsHeading === 'Saved record types (9)' && !v.cards.some((c) => c.key === 'ot:Organization' || c.title === 'Organization') && v.indexHeading === 'Relationship index (7)' &&
+          first.text === 'Department: Person → is affiliated with → ot:Organization (not resolved: this SDD has no type mapping for it)' &&
+          JSON.stringify(first.ends) === JSON.stringify([['source', 'A', 'ot:Person', false, 'Person'], ['target', 'SPAN', 'ot:Organization', true, 'ot:Organization (not resolved: this SDD has no type mapping for it)']]) &&
+          person.out && person.out.h === 'Outgoing (2)' && JSON.stringify(person.out.rows.map((x) => x.key)) === JSON.stringify(['at:Person/Department', 'at:Person/Manager']) &&
+          !v.cards.some((c) => c.inc && c.inc.rows.some((x) => x.key === 'at:Person/Department')) &&
+          JSON.stringify(v.index.slice(1).map((x) => x.text)) === JSON.stringify(ROWS17.slice(1)) && ag.n === 13 && ag.equal && ag.once,
+        JSON.stringify({ cards: v.cardsHeading, index: v.indexHeading, first, person: person && person.out, ag }));
+    } catch (e) { check('W-PRJ-Δ21 (driver)', false, e.stack || String(e)); }
+  }
   // Every download of the run is one that a successful Save SDD made and waited for: no other, none late.
   await downloadsSettled();
   check('downloads: exactly one per successful Save SDD or Export review details, and no other', downloads.length === saves.length && downloads.every((d) => saves.includes(d.guid) && d.state === 'completed'), JSON.stringify(downloads));

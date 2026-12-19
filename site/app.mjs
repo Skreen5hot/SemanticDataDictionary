@@ -36,6 +36,13 @@ import {
 } from './session.mjs';
 import { createProjectView } from './project-view.mjs';
 import { cardModel, CONTAINED_HEADING, COLUMNS, DETAILS_SUMMARY, Q, thingActsNote, controlsHeading } from './card.mjs';
+import {
+  savedModel, appliesTo as savedCardsApply, savedCardsHeading, relationshipIndexHeading, SAVED_VALUE_TEXT, ACCEPTED_BY_TEXT, CONNECTIONS_HEADING,
+  outgoingHeading, incomingHeading, NO_RELATIONSHIPS_TEXT, CONTAINMENT_FIELD_TEXT, ROLE_SUFFIX_TEXT, UNRESOLVED_TEXT, ARROW_TEXT,
+  RECORD_CLASS_ROW, REFERENT_ROW, NO_RELATION_LABEL, ACCEPTED_COLUMN, ACCEPTED_BY_TESTID,
+} from './saved.mjs';
+import { NO_RELATION } from '../src/core/terms.mjs';
+import { sourceOf } from '../src/core/carry.mjs';
 
 let session = createSession(RESOURCES);
 let S = session.state;
@@ -233,7 +240,7 @@ const neTyped = new Map();
  * word `undecided` on an undecided item, so a border color is never the only sign; the single-file page keeps the
  * v1.1 rendering. `readOnly`: no acts (an opened SDD's review, prop-006 §2).
  */
-function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false, nameFor = null } = {}) {
+function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false, nameFor = null, relLine = null } = {}) {
   const m = it.mapping || (it.decision && it.decision.carried ? it.decision.record : null);
   const d = it.decision ? it.decision.decision : null;
   const by = q(it.decision?.by ?? '—');
@@ -261,6 +268,9 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false,
   ].filter(Boolean);
   return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
     'data-reconsidered': it.reconsidered ? true : null, tabindex: marks ? '-1' : null },
+    // CV-O4 (2026-12-19, UAT-2, UAT2-Q5): in the review of a saved SDD, a reference or containment item shows first its
+    // relationship row's text, built from the relation the item shows, with the same links.
+    relLine && (it.kind === 'reference' || it.kind === 'containment') ? relLine(it.key, it.kind, m ? m.relation : undefined, itemSource(op, it)) : null,
     h('div', { class: 'item-head' },
       marks ? h('span', { class: `mark ${d ?? 'undecided'}`, 'aria-hidden': 'true' }, d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
       q(it.key, 'key'), ' ', q(it.kind, 'kind'),
@@ -283,6 +293,11 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false,
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     (itemRows.get(it.key) || []).map((row) => [problemRow(row),
       row.code === 'E-ACC-ABOUT' ? h('p', { 'data-testid': 'refusal-hint', class: 'note' }, REFUSAL_HINT_TEXT) : null]));
+}
+
+/** The C-S6 `source` of an item's slot in its session's inventory, or null (UAT-2: an item's ends for a key the SDD does not map). */
+function itemSource(op, it) {
+  try { return it.slot && op.state && op.state.inventory ? sourceOf(it.slot, op.state.inventory).source : null; } catch { return null; }
 }
 
 /** CV-O2 (v1.0, SDD R-S42): the Relation chooser, on an attribute about a thing other than its owning type's referent. */
@@ -380,6 +395,122 @@ function detailsEl(op, it, m, saveRows) {
   replyRegionEl(op, it),
   saveRows.map(problemRow));
   return el;
+}
+
+// ---------- UAT-2 (2026-12-19): what a saved SDD records, in cards (CV-O4; UI-CONTRACT UAT-2) ----------
+
+/** The bundled term list's index, for the saved view (read from the SDD's bytes and the term list alone). */
+let savedTermsIndex = null;
+const savedTerms = () => (savedTermsIndex ??= createSession(RESOURCES).terms);
+
+/** A value in a saved details line, as UAT-1's details write it: a class or relation as `{curie} ({label})`, two quoted elements; anything else quoted, as held. */
+function savedHeldEl(v) {
+  if (v === NO_RELATION) return [q(v), ` (${NO_RELATION_LABEL})`];
+  const l = typeof v === 'string' ? savedTerms().label(v) : null;
+  return l ? [q(v), ' (', q(l), ')'] : q(typeof v === 'string' ? v : JSON.stringify(v));
+}
+const savedLine = (...parts) => h('p', { class: 'detail', 'data-testid': 'detail-line' }, ...parts);
+/** `Saved {object}.{member}: {value}` lines, in the order the SDD holds the members; `{object}.{member}` is template text. */
+const savedMembers = (prefix, obj) => (obj && typeof obj === 'object' ? Object.entries(obj).map(([k, v]) => savedLine(`${prefix}.${k}: `, savedHeldEl(v))) : []);
+const savedLabelEl = (c) => { const l = savedTerms().label(c); return q(l ?? c ?? '—'); };
+
+/** CV-O4: a node's name (its `source.name`; `{name} ({key})` when two type mappings share it), quoted. */
+const nodeNameEl = (n) => (n.dup ? [q(n.name), ' (', q(n.key), ')'] : q(n.name));
+
+/** Brings a saved card into view and focuses it, as Go to links do (CV-O3); it records nothing. */
+function focusSavedCard(key) {
+  const el = [...document.querySelectorAll('[data-testid="saved-card"]')].find((x) => x.getAttribute('data-key') === key);
+  if (!el) return;
+  el.scrollIntoView({ block: 'center' });
+  el.focus();
+}
+
+/** An end: a link to its node's card, or, unresolved, `{key} (not resolved: this SDD has no type mapping for it)` and no link. */
+function relEndEl(end, which) {
+  if (end.node) {
+    return h('a', { href: '#', class: 'rel-end', 'data-testid': 'rel-end', 'data-end': which, 'data-node': end.node.key,
+      onclick: (e) => { e.preventDefault(); focusSavedCard(end.node.key); } }, nodeNameEl(end.node));
+  }
+  return h('span', { class: 'rel-end unresolved', 'data-testid': 'rel-end', 'data-end': which, 'data-unresolved': true, 'data-node': end.key ?? '' },
+    q(end.key ?? '—'), UNRESOLVED_TEXT);
+}
+
+/** `{field}: {source} → {relation} → {target}{suffix}` (CV-O4): names, labels and keys quoted; the rest is the page's. */
+function relTextEl(row) {
+  const rel = row.relation === NO_RELATION ? NO_RELATION_LABEL : savedLabelEl(row.relation);
+  return h('p', { class: 'rel-text', 'data-testid': 'rel-text' },
+    row.kind === 'containment' ? CONTAINMENT_FIELD_TEXT : q(row.field ?? '—'), ': ',
+    relEndEl(row.from, 'source'), ARROW_TEXT, rel, ARROW_TEXT, relEndEl(row.to, 'target'),
+    row.suffix !== null ? [ROLE_SUFFIX_TEXT[0], q(row.suffix), ROLE_SUFFIX_TEXT[1]] : null);
+}
+
+/** `Accepted by`: `{name}, {at}`, exactly as the SDD's `acceptance` holds them. */
+const acceptedByEl = (a) => h('span', { class: ACCEPTED_BY_TESTID, 'data-testid': ACCEPTED_BY_TESTID }, a ? [q(a.by ?? '—'), ', ', q(a.at ?? '—')] : '—');
+
+/** A relationship row, the same on a card and in the index: its text, Accepted by and its own details. */
+function relRowEl(row) {
+  const m = row.mapping;
+  const s = m.source ?? {};
+  const ref = row.kind === 'reference';
+  return h('div', { class: 'rel-row', 'data-testid': 'rel-row', 'data-key': row.key, 'data-kind': row.kind },
+    relTextEl(row), acceptedByEl(m.acceptance),
+    h('details', { class: 'item-details', 'data-testid': 'rel-details' }, h('summary', {}, DETAILS_SUMMARY),
+      savedLine('Key: ', q(row.key, 'key')),
+      ref ? [savedLine('Owner: ', savedHeldEl(s.owner)), savedLine('Target: ', savedHeldEl(s.target))]
+        : [savedLine('Child: ', savedHeldEl(s.child)), savedLine('Container: ', savedHeldEl(s.container))],
+      !ref && 'selector' in s ? savedLine('Selector: ', savedHeldEl(s.selector)) : null,
+      !ref && 'attribute' in s ? savedLine('Attribute: ', savedHeldEl(s.attribute)) : null,
+      savedLine('Saved relation: ', savedHeldEl(m.relation)),
+      savedMembers('Saved provenance', m.provenance), savedMembers('Saved acceptance', m.acceptance)));
+}
+
+/** A saved card (CV-O4): no control, only the end links and the details. */
+function savedCardEl(n, M) {
+  const m = n.mapping;
+  const t = n.thing;
+  const out = M.outgoing(n.key), inc = M.incoming(n.key);
+  const valueRow = (row, name, value) => h('tr', { 'data-testid': 'saved-value-row', 'data-row': row },
+    h('th', { scope: 'row' }, name),
+    h('td', { 'data-column': 'saved' }, h('span', { 'data-testid': 'saved-value' }, value)),
+    h('td', { 'data-column': ACCEPTED_COLUMN }, acceptedByEl(m.acceptance)));
+  return h('div', { class: 'saved-card', 'data-testid': 'saved-card', 'data-key': n.key, tabindex: '-1' },
+    h('h4', { class: 'saved-card-title', 'data-testid': 'saved-card-title' }, nodeNameEl(n)),
+    h('table', { class: 'saved-values', 'data-testid': 'saved-values' },
+      h('thead', {}, h('tr', {}, h('td', {}), h('th', { 'data-column': 'saved', scope: 'col' }, SAVED_VALUE_TEXT), h('th', { 'data-column': ACCEPTED_COLUMN, scope: 'col' }, ACCEPTED_BY_TEXT))),
+      h('tbody', {},
+        valueRow('recordClass', RECORD_CLASS_ROW, savedLabelEl(m.recordClass)),
+        valueRow('referent', REFERENT_ROW, [t ? q(t.label) : '—', ' (', savedLabelEl(m.referentClass), ')']))),
+    h('div', { class: 'connections', 'data-testid': 'connections' },
+      h('h5', { 'data-testid': 'connections-heading' }, CONNECTIONS_HEADING),
+      out.length ? h('div', { 'data-testid': 'outgoing' }, h('h6', {}, outgoingHeading(out.length)), out.map(relRowEl)) : null,
+      inc.length ? h('div', { 'data-testid': 'incoming' }, h('h6', {}, incomingHeading(inc.length)), inc.map(relRowEl)) : null,
+      !out.length && !inc.length ? h('p', { 'data-testid': 'no-relationships' }, NO_RELATIONSHIPS_TEXT) : null),
+    h('details', { class: 'item-details', 'data-testid': 'saved-card-details' }, h('summary', {}, DETAILS_SUMMARY),
+      savedLine('Key: ', q(n.key, 'key')),
+      savedLine('Saved recordClass: ', savedHeldEl(m.recordClass)), savedLine('Saved referentClass: ', savedHeldEl(m.referentClass)),
+      savedMembers('Saved provenance', m.provenance), savedMembers('Saved acceptance', m.acceptance),
+      t ? [savedLine('Saved thing key: ', savedHeldEl(t.key)), savedLine('Saved thing class: ', savedHeldEl(t.class)), savedLine('Saved thing label: ', savedHeldEl(t.label)),
+        savedMembers('Saved thing acceptance', t.acceptance),
+        t.confirmation === null || t.confirmation === undefined ? savedLine('Saved thing confirmation: ', q('null')) : savedMembers('Saved thing confirmation', t.confirmation)] : null));
+}
+
+/**
+ * The saved view of an opened SDD (CV-O4, **What a saved SDD records, in cards**), or null for an SDD of an earlier
+ * version (UAT2-Q2): {sections: the saved cards, then the relationship index; relLine(key, kind, relation, source): the
+ * row text a review item shows as its first line (UAT2-Q5)}. Built from the SDD's value and the term list alone.
+ */
+function savedView(sdd) {
+  if (!savedCardsApply(sdd)) return null;
+  const M = savedModel(sdd, savedTerms());
+  return {
+    sections: [
+      h('section', { class: 'saved-cards', 'data-testid': 'saved-cards' },
+        h('h3', { 'data-testid': 'saved-cards-heading' }, savedCardsHeading(M.nodes.length)), M.nodes.map((n) => savedCardEl(n, M))),
+      h('section', { class: 'relationship-index', 'data-testid': 'relationship-index' },
+        h('h3', { 'data-testid': 'relationship-index-heading' }, relationshipIndexHeading(M.rows.length)), M.rows.map(relRowEl)),
+    ],
+    relLine: (key, kind, relation, source) => relTextEl(M.rowFor(key, kind, relation, source)),
+  };
 }
 
 /** The fields of the LLM's reply for an item, as source text (RV-O1 v0.5), with its rationale. */
@@ -1099,7 +1230,9 @@ function init() {
 const project = createProjectView({
   h, q, fill, render, say, download, resources: RESOURCES, problemRow,
   /** An opened SDD's review (prop-006 §2): every item of a replayed session, read-only, with its mark. */
-  itemsView: (op) => reviewEl(op, null, { readOnly: true, marks: true }),
+  itemsView: (op, relLine = null) => reviewEl(op, null, { readOnly: true, marks: true, relLine }),
+  /** CV-O4 (2026-12-19, UAT-2): the saved cards and the relationship index of a version-4 SDD, or null. */
+  savedView,
   /**
    * A schema's or contract's types and attributes, as the Open step shows them (prop-006 §1.2); for a contract its
    * readiness and findings too, and for an input that is not admitted its rows only (PR-O7).
