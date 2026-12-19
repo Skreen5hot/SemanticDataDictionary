@@ -1305,3 +1305,25 @@ have its thing, so this should not occur.
 | Browser scenes, three runs | 141/141, 141/141, 141/141 (126 and the 15 new) |
 
 Page: `dist/index.html` 2,581,865 bytes, sha256 `0fe4a80e7dcbf00ff87fa3b9b832ed94aa332bff124267a4fe3dac38273e0096`.
+
+**Addendum 2026-12-19: the saved card's headings (CSS only).** At the orchestrator's direction.
+- `.saved-card-title` now has the approved card's title look: `color: var(--fg)`, weight 600 and 1rem, as
+  `.card-title`. Before, it inherited `h4`'s muted colour.
+- The connections heading and the `Outgoing`/`Incoming` headings use `var(--fg)` at weight 600, as the approved
+  card's `.controls-heading` does. The `Outgoing`/`Incoming` headings were muted before.
+- The two section headings (`h3`) are set to `var(--fg)` explicitly, as the approved card's group headings are.
+- `.saved-card` has `scroll-margin: 12px 0 40px`, so a card a link scrolls to is not left under the fixed status bar
+  (26px).
+- Screenshots of the Person, Hardware and Blade Server cards were taken in a headless browser, about 764×485. The
+  titles and list headings now read as headings.
+  - The status bar and the page's sticky message cover part of an element screenshot. That comes from capturing a
+    whole element beyond the viewport, not from the layout.
+  - In a viewport that small, a card taller than the viewport (Person, Software) is centred, so its title is above
+    the top edge. The `scrollIntoView({ block: 'center' })` call is unchanged, because the change is CSS only.
+
+| Suite | After this addendum |
+|---|---|
+| Site | 140/140 |
+| Browser scenes, one run | 141/141 |
+
+Page: `dist/index.html` 2,582,254 bytes, sha256 `947e6d2e6b423d3c62225dfd162078ba769a37ad60b0d427caf0253eefe625df`.
