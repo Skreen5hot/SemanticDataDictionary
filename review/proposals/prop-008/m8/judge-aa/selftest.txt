@@ -1,0 +1,66 @@
+ok   model: U4 state, (a)–(d) hold, fields Name then Cost Center
+ok   model: the text for Name and Cost Center
+ok   model: Name accepted, only Cost Center
+ok   model: F3 (t1 the referent of a rejected type), (c) fails
+ok   model: E-ACC-UNCONFIRMED is never this cause
+ok   model: items shown with a later reply (W-PRO1-Δ21 (b)), (d) fails
+ok   model: two referents, both resolved, (b) fails
+ok   model: a chain of merges is not judged
+ok   model: a refused split with no refused merge, (a) fails
+ok   model: statuses
+ok   model (AA): U4 (t2 pressed, t1 chosen): thing order t1, t2
+ok   model (AA): a chain: M3 names a, merged away by M1, and gets M2's order, which holds d
+ok   model (AA): M1 undone: M2 and M3 recomputed without it
+ok   model (AA): a thing named twice is listed once
+ok   model (AA): a known thing by its key, no special place
+ok   model (AA): a block's order: the latest merge holding its thing; else itself
+ok   model (AA): U4's field order Name, Cost Center, whichever item is decided
+ok   model (AA): fields to review follow M's order (t1 resolved: Cost Center only)
+ok   model: {type}'s {name} where two share a name
+ok   Δ24 mock: the two structures (H-O1)
+ok   Δ24 mock: the structures (V-O1)
+ok   Δ24 mock: no explanation (V-O1, a state with no merge)
+ok   Δ26 mock: one planned thing, the note, the text (H-O1)
+ok   Δ26 mock: structure and explanation (V-O1)
+ok   Δ26 mock: the field node is named by its aria-label (H-O1)
+ok   Δ26 mock: Tab to the Cost Center node, Enter: its item focused, review open (H-O1)
+ok   Δ26 mock: Space on the thing node opens and focuses its details (H-O1)
+ok   Δ28 mock: before Undo merge (V-O1: statuses and the Cost Center text)
+ok   Δ28 mock: after Undo merge, two groups, decisions kept, focus on the thing node (H-O1)
+ok   Δ28 mock: after Undo merge (V-O1)
+ok   Δ27 (2) mock, the merge on t2's block: t1's line first, Name then Cost Center (H-O1)
+ok   Δ27 (2) mock, the merge on t2's block (V-O1)
+ok   mutation caught by all 2 checks: the explanation shown for another cause (F3: t1 the referent of a rejected type, as after Reject thing; W-PRO8-Δ30 (a))
+       [1] Δ30 (a): the not-ready text on the merge notes: got ["This merge is not ready to save. Review the Name and Cost Center mappings, or undo the merge."], want [] | Δ30 (a): texts "This merge is not ready to save. …" on the 
+       [2] a merge note reads "This merge is not ready to save. Review the Name and Cost Center mappings, or undo the merge." ((c): a reference names a rejected type's referent); a card's answer 5 reads "This merge is not ready to 
+ok   mutation caught by all 2 checks: a wrong field list (Cost Center and Name)
+       [1] note: the not-ready text (merge-not-ready), in view: got "This merge is not ready to save. Review the Cost Center and Name mappings, or undo the merge.", want "This merge is not ready to save. Review the Name and Cost Ce
+       [2] M's note: "This merge is not ready to save. Review the Cost Center and Name mappings, or undo the merge."; want "This merge is not ready to save. Review the Name and Cost Center mappings, or undo the merge."; a card's an
+ok   mutation caught by all 2 checks: a field list missing Cost Center
+       [1] Δ26: the not-ready text on the merge notes: got ["This merge is not ready to save. Review the Name mapping, or undo the merge."], want ["This merge is not ready to save. Review the Name and Cost Center mappings, or undo 
+       [2] M's note: "This merge is not ready to save. Review the Name mapping, or undo the merge."; want "This merge is not ready to save. Review the Name and Cost Center mappings, or undo the merge."; a card's answer 5: ["This me
+ok   mutation caught by all 2 checks: a field node's status disagreeing with its item's decision (Name accepted, node undecided)
+       [1] t1: the field nodes (name, status), in order: got [["Name","undecided"],["Cost Center","rejected by Aaron Damiano"]], want [["Name","selected for saving by Aaron Damiano"],["Cost Center","rejected by Aaron Damiano"]] | t
+       [2] at:Organization/Name: status "undecided"; its item's decision reads "selected for saving by Aaron Damiano"; at:Organization/Name: accessible name "Name: undecided. Describes an organizational unit (Organization)."
+ok   mutation caught by all 2 checks: Undo merge that also clears the acceptance of Name
+       [1] t1: the field nodes (name, status), in order: got [["Name","undecided"]], want [["Name","selected for saving by Aaron Damiano"]] | t1: the field nodes' accessible names (aria-label): got ["Name: undecided. Describes an o
+       [2] at:Organization/Name: status "undecided"; its item's decision reads "selected for saving by Aaron Damiano"; at:Organization/Name: accessible name "Name: undecided. Describes an organizational unit (Organization)."
+ok   mutation caught by all 3 checks: a field node that is not keyboard-operable (a div)
+       [1] t1: each field node is a button: got ["div","div"], want ["button","button"] | no field node reached by Tab
+       [2] Tab reaches no field node
+       [3] the field node at:Organization/Name is a DIV, not a button; the field node at:Organization/Cost Center is a DIV, not a button
+ok   mutation caught by its check: t1 in the primary text (the thing node)
+       [1] texts in view naming t1, t2, R-S39 or E-ACC-*: got ["t1"], want []
+ok   mutation caught by all 2 checks: the caption says selected for saving while every field is undecided
+       [1] t1: the caption: got [1,"Structure selected for saving: nothing is written until Save SDD."], want [1,"Planned structure: the decisions below do not yet support saving it."]
+       [2] caption "Structure selected for saving: nothing is written until Save SDD."; want "Planned structure: the decisions below do not yet support saving it."
+ok   mutation caught by all 2 checks: the save check's row in view on the note, not in the merge's details
+       [1] note: the note's parts in view, in order: got ["merge-status","merge-not-ready","preview-note","problem-row","button:Undo merge","merge-details"], want ["merge-status","merge-not-ready","preview-note","button:Undo merge"
+       [2] the save check's row is not inside M's details
+ok   mutation caught by its check: the merge note keeps a Clear decision beside Undo merge
+       [1] note: buttons Clear decision in the merge note: got 1, want 0
+ok   mutation caught by all 2 checks: an order that follows the block that shows the merge (t2 survives: t2's line and Cost Center first)
+       [1] merged: the thing node's lines: got ["the cost center an organization is charged to (Organization)","an organizational unit (Organization)"], want ["an organizational unit (Organization)","the cost center an organization
+       [2] field nodes ["at:Organization/Cost Center","at:Organization/Name"]; want ["at:Organization/Name","at:Organization/Cost Center"] (one per attribute item in the block, CV-O2's order); a block that shows a merge: ["One plan
+mutations caught: 11 of 11
+SELFTEST OK

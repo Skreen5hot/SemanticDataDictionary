@@ -3498,7 +3498,12 @@ async function scenes() {
   });
 
   /** W-PRO8-Δ27 (2)'s page: both selected, no not-ready text, no save-check row, the caption selected, the note's survivor. */
-  const z27two = (v, what) => allF(zFigIs(zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_SELECTED() }, `${what}: t1's structure`),
+  // Task AA (W-PRO8-Δ27 restated 2026-12-19 on UAT3-B1, CV-O2 "Order"): in (2) and (4) t2 survives and the scene does not
+  // judge which block shows the merge (Q-M8-2, unruled); whichever it is, its thing node reads t1's line then t2's and its
+  // field nodes Name then Cost Center: the merge's order (t1 chosen, t2 pressed), not the block's
+  const zFigMerged = (v) => { const fs = v.figures.filter((f) => f.hasNote); return fs.length === 1 ? fs[0] : null; };
+  const z27two = (v, what) => allF(eq(v.figures.filter((f) => f.hasNote).map((f) => f.thing), [v.notes[0]?.thing ?? '(none)'], `${what}: one block shows the merge`),
+    zFigIs(zFigMerged(v), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_SELECTED() }, `${what}: the structure of the block that shows the merge (${zFigMerged(v)?.thing ?? 'none'})`),
     zNotReadyIs(v, null, what), eq(v.saveRows, [], `${what}: rows of the save check`), eq(v.notes[0]?.status, Z_ST_BOTH, `${what}: the merge status (unchanged)`),
     eq(v.notes[0]?.details?.noteText, SAVED_AS('t2', 't1', CCT), `${what}: the note's text`),
     eq([v.cards.find((c) => c.key === Z_ORG)?.outcome, v.cards.find((c) => c.key === Z_ORG)?.note], ['If saved now, the type mapping is listed as open.', Z_PREVIEW], `${what}: answer 5`));

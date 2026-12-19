@@ -84,6 +84,8 @@ const PINS = process.argv.includes('--no-pins') ? [] : [
   // Task Z (V-O1 as revised 2026-12-19, UAT-3): the U4 state and r's draws among Accept, Reject, Clear decision, Reject
   // thing, Undo merge and Merge again, saving often (W-PRO8-Δ24–Δ30's acts); four seeds
   ...[1, 2, 3, 4].map((i) => ({ name: `UAT-3 (${i}): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves`, tag: 'UAT-3', i, script: 'z' })),
+  // Task AA (UAT3-B1): chains of merges across two replies (the thing order through the latest earlier merge); two seeds
+  ...[1, 2].map((i) => ({ name: `UAT-3 chain (${i}): t2 into t1, then a later reply's t2 merged with the earlier t2, then drawn acts, merges and saves`, tag: 'UAT-3-chain', i, script: 'y' })),
 ];
 // Task L: the recorded seeds, each a regression run by its seed and its sessions: `--recorded <name>` (with --no-pins as
 // wanted). m4 and the CI seeds of Tasks H to K (m8/judge.md K10), and CI 620b72b's seven V-O1 failures (Task L, m8/judge.md L2)
@@ -173,7 +175,7 @@ P3.notChecked.push({ clause: 'input values, attributes (title, aria-label), hidd
 // as revised that day; harness/UI-CONTRACT.md's rows of that date)
 const RC = {
   // Task Z (V-O1 as revised 2026-12-19, UAT-3; CV-O2 "The planned structure", CV-O3 "A merge not ready to save")
-  zStructure: 'V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block\'s figure holds one field node per attribute item shown in the block, in CV-O2\'s order, each node\'s status the item\'s decision as CV-O2\'s states map it; a block that shows a merge has its two things in its thing node; the caption is `Structure selected for saving: …` exactly when CV-O2 says the decisions support saving it',
+  zStructure: 'V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block\'s figure holds one field node per attribute item shown in the block, in CV-O2\'s order (the field order of the block\'s thing order, UAT3-B1), each node\'s status the item\'s decision as CV-O2\'s states map it; a block that shows a merge has its thing order\'s things in its thing node, in that order, and the merge status names the fields in that order (no decision, survivor, save or block changes it); the caption is `Structure selected for saving: …` exactly when CV-O2 says the decisions support saving it',
   zExplain: 'V-O1 (UAT-3, CV-O3 "A merge not ready to save"): the not-ready text is shown, on M\'s note, in each card\'s answer 5 of form (iv) and after a refused press in the notice, exactly when CV-O3\'s (a)–(d) hold, with exactly its fields to review; while shown, the save check\'s row is inside M\'s details',
   zNever: 'V-O1 (UAT-3, CV-O3 "Not stretched over other refusals"): the not-ready text is never shown for a refusal that is not E-ACC-THING-ACT, nor when no save is refused',
   zSelect: 'V-O1 (UAT-3): selecting a structure node or opening a review or details records no act, changes no decision and writes nothing; a field node opens its item\'s review and focuses the item',
@@ -485,10 +487,25 @@ const zvSelected = ({ d, carried }) => (d ? d.d === 'accept' : !!carried);
 /** Source names of `keys`, `{type}'s {name}` for each name two of `among` share (`names`: key → [name, owner's name]). */
 const zvNames = (keys, among, names) => { const nm = (k) => names.get(k)?.[0] ?? k; const n = (k) => among.filter((x) => nm(x) === nm(k)).length;
   return keys.map((k) => (n(k) > 1 ? `${names.get(k)?.[1] ?? '?'}'s ${nm(k)}` : nm(k))); };
+/** Task AA (CV-O2 "Order", UAT3-B1, settled (clarification), 2026-12-19): each merge's thing order. `merges` are the
+ *  merges made and not undone, in the order made, each { pressed, chosen } (the things the act names). A merge's thing
+ *  order is the chosen thing's group, then the pressed thing's, a thing listed once; a thing's group is the thing order
+ *  of the latest earlier merge whose order holds it, else the thing alone. */
+function zvThingOrders(merges, same) {
+  const orders = [];
+  merges.forEach((m, i) => { const group = (T) => { for (let j = i - 1; j >= 0; j--) if (orders[j].some((u) => same(u, T))) return orders[j]; return [T]; };
+    const out = []; for (const T of [...group(m.chosen), ...group(m.pressed)]) if (!out.some((u) => same(u, T))) out.push(T); orders.push(out); });
+  return orders;
+}
+/** A block's thing order: that of the latest merge whose thing order holds its thing `T`; with none, [T]. */
+const zvBlockOrder = (T, orders, same) => { for (let j = orders.length - 1; j >= 0; j--) if (orders[j].some((u) => same(u, T))) return orders[j]; return [T]; };
+/** A thing order's field order: for each thing in turn, the attribute items about it (`attrs` in skeleton order, each
+ *  { key, about }: the `about` of the proposal currently shown). */
+const zvFieldOrder = (order, attrs, same) => order.flatMap((T) => attrs.filter((a) => a.about && same(a.about, T)).map((a) => a.key));
 /** CV-O3 (a)–(d) over the session's state `st`:
  *  st.code: the code of the current refusal (the preview's, or the save's), or null;
  *  st.merges: the merges in the order made, each { things: [A, B] (a thing or 'ambiguous'), views: [vA, vB] (R-S39's view
- *   of each: { res, ref, rejType }, or null), first: the thing whose block shows its note (A or B) or null };
+ *   of each: { res, ref, rejType }, or null), order: its thing order (zvThingOrders; Task AA, UAT3-B1) };
  *  st.splitsOrConfirms: how many splits and confirmations stand; st.unmodelled: a merge the session could not model;
  *  st.attrs: every attribute item, in skeleton order: { key, accepted (in this session), about: the thing its currently
  *   shown proposal's `about` names, when that proposal is a reply's (an Accept takes it), else null };
@@ -510,8 +527,10 @@ function zvCause(st) {
   if (e.views.some((v) => v.rejType)) return { judged: true, holds: false, m, why: "(c): a reference names a rejected type's referent" };
   const per = un.map((T) => st.attrs.filter((a) => !a.accepted && a.about && st.same(a.about, T)).map((a) => a.key));
   if (per.some((ks) => !ks.length)) return { judged: true, holds: false, m, why: '(d): an unresolved thing no Accept on an attribute item would name' };
-  if (!e.first) return { judged: false, m, why: "the block that shows M's note is neither of its things" };
-  const order = [e.first, ...e.things.filter((t) => !st.same(t, e.first))];
+  // Task AA (UAT3-B1): the fields to review in M's field order (its thing order: the chosen thing's group, then the
+  // pressed thing's), no longer the thing whose block shows M first
+  const order = e.order || [];
+  if (!un.every((T) => order.some((u) => st.same(u, T)))) return { judged: false, m, why: "M's thing order does not hold its unresolved things" };
   const fields = order.flatMap((T) => { const k = un.findIndex((u) => st.same(u, T)); return k < 0 ? [] : per[k]; });
   return { judged: true, holds: true, m, fields, why: '(a)–(d) hold' };
 }
@@ -534,8 +553,11 @@ function zvFigure(f, want) {
   if (f.links !== f.fields.length) bad.push(`${f.links} structure links for ${f.fields.length} field nodes`);
   if (!want.keys.length && f.empty !== ZV.EMPTY) bad.push(`no field node and the empty text reads ${JSON.stringify(f.empty)}`);
   if (want.keys.length && f.empty !== null) bad.push('the empty text with field nodes');
-  if (!want.mergedMany) { if (want.merged && (f.merged !== ZV.ONE || f.lines.length !== 2)) bad.push(`a block that shows a merge: ${JSON.stringify([f.merged, f.lines])}; want "One planned thing:" and two lines`);
-    if (!want.merged && (f.merged !== null || f.lines.length !== 1)) bad.push(`a block that shows no merge: ${JSON.stringify([f.merged, f.lines])}; want one line`); }
+  // Task AA (UAT3-B1): a block that shows a merge reads `One planned thing:` and one line per thing of its thing order, in
+  // that order (`want.lines`: the descriptions, or null when the model cannot word them: then their number, `want.nLines`)
+  const linesOk = (n) => (want.lines ? JSON.stringify(f.lines) === JSON.stringify(want.lines) : f.lines.length === n);
+  if (!want.mergedMany) { if (want.merged && (f.merged !== ZV.ONE || !linesOk(want.nLines ?? 2))) bad.push(`a block that shows a merge: ${JSON.stringify([f.merged, f.lines])}; want "One planned thing:" and ${want.lines ? JSON.stringify(want.lines) : `${want.nLines ?? 2} lines`} (the block's thing order)`);
+    if (!want.merged && (f.merged !== null || !linesOk(1))) bad.push(`a block that shows no merge: ${JSON.stringify([f.merged, f.lines])}; want ${want.lines ? JSON.stringify(want.lines) : 'one line'}`); }
   if (f.caption !== want.caption) bad.push(`caption ${JSON.stringify(f.caption)}; want ${JSON.stringify(want.caption)}`);
   return bad;
 }
@@ -868,12 +890,18 @@ async function runSession(i, browser, opts = {}) {
   const zAttr = (k) => skel.slots.some((x) => x.key === k && x.kind === 'attribute');
   const zItemState = (k) => { const d = M.dec.get(k) || null; const cm = carriedOf(k); return { d, carried: !!(cm && cm.acceptance), recon: isRecon(k) }; };
   const zBlockThing = (b) => (b.splitFrom || b.mergedInto || b.splitElsewhere ? null : b.known ? { known: b.id } : b.report && b.id ? { report: b.report, id: b.id } : null);
+  /** Task AA (UAT3-B1): the thing orders of the merges made and not undone (M.made drops an undone merge), or null when
+   *  a merge's things are not both known to the model. mergeThings gives [the pressed block's thing, the chosen thing]. */
+  const zOrders = () => { const ms = M.made.filter((e) => e.kind === 'merge').map((e) => mergeThings(e)); if (M.mergeUnmodelled || ms.some((th) => th.some((t) => !t || t === 'ambiguous'))) return null;
+    return zvThingOrders(ms.map(([a, b]) => ({ pressed: a, chosen: b })), sameThing); };
+  const zDesc = (T) => { if (T.known) { const t = (M.prev?.things || []).find((x) => x.key === T.known); return t ? `${t.label} (${termLabel(t.class) ?? t.class})` : null; } const t = replyThing(T.report, T.id); return t ? `${t.label} (${termLabel(t.class) ?? t.class})` : null; };
+  const zCls = (T) => { if (T.known) { const t = (M.prev?.things || []).find((x) => x.key === T.known); return t ? termLabel(t.class) ?? t.class : null; } const t = replyThing(T.report, T.id); return t ? termLabel(t.class) ?? t.class : null; };
   const zState = (ob, code) => {
-    const merges = M.made.filter((e) => e.kind === 'merge');
+    const merges = M.made.filter((e) => e.kind === 'merge'); const orders = zOrders();
     return { code, unmodelled: !!M.mergeUnmodelled, splitsOrConfirms: M.made.filter((e) => e.kind !== 'merge').length, same: sameThing,
       merges: merges.map((e) => { const th = mergeThings(e); const ok_ = th.every((t) => t && t !== 'ambiguous'); const ns = ob.mergeNotes.filter((n) => n.sec === e.sec && pairKey(n) === e.P && n.blk);
         const bt = ns.length === 1 ? (ns[0].blk.known ? { known: ns[0].blk.id } : ns[0].blk.splitFrom ? null : { report: ns[0].blk.report ?? ns[0].sec, id: ns[0].blk.id }) : null;
-        return { e, things: th, views: ok_ ? th.map((t) => { const v = heldView(t); return v && v.res !== '?' ? v : null; }) : [null, null], first: bt && ok_ ? th.find((t) => sameThing(t, bt)) || null : null, note: ns.length === 1 ? ob.mergeNotes.indexOf(ns[0]) : -1 }; }),
+        return { e, things: th, views: ok_ ? th.map((t) => { const v = heldView(t); return v && v.res !== '?' ? v : null; }) : [null, null], order: orders ? orders[merges.indexOf(e)] : null, note: ns.length === 1 ? ob.mergeNotes.indexOf(ns[0]) : -1 }; }),
       attrs: slotKeys.filter(zAttr).map((k) => { const p = proposalOf(k); const a = p && p.kind === 'reply' ? thingOfRef(p.m.about, p.rp) : null; return { key: k, accepted: M.dec.get(k)?.d === 'accept', about: a }; }) };
   };
   const zChecks = (ob, what, press) => {
@@ -882,13 +910,23 @@ async function runSession(i, browser, opts = {}) {
     const pv = previewOf(ob); const save = PROJECT ? 'Save SDD to project' : 'Save SDD';
     for (const b of ob.blocks) { const f = Z.figs.find((x) => x.j === b.j); if (!f) continue;
       const keys0 = b.items.filter(zAttr); const T = zBlockThing(b); const nMerge = b.ownMergeNotes;
-      let keys = [...keys0].sort((x, y) => slotKeys.indexOf(x) - slotKeys.indexOf(y));
-      if (nMerge === 1) { if (!T) { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; keys = f.fields.map((x) => x.key).filter((k) => keys0.includes(k)).length === keys0.length ? f.fields.map((x) => x.key) : keys; }
-        else { const own_ = keys.filter((k) => sameThing(aboutNow(k), T)); keys = [...own_, ...keys.filter((k) => !own_.includes(k))]; } }
+      let keys = [...keys0].sort((x, y) => slotKeys.indexOf(x) - slotKeys.indexOf(y)); let lines = null, nLines = nMerge >= 1 ? 2 : 1, mergedMany = nMerge > 1;
+      // Task AA (CV-O2 "Order", UAT3-B1): the block's thing order (that of the latest merge holding its thing) gives its
+      // field order and, on a block that shows a merge, its thing lines; no decision, survivor, save or block changes it
+      const orders = zOrders();
+      if (T && orders) { const bo = zvBlockOrder(T, orders, sameThing); const attrs = slotKeys.filter(zAttr).map((k) => ({ key: k, about: aboutNow(k) }));
+        const fo = zvFieldOrder(bo, attrs, sameThing).filter((k) => keys0.includes(k));
+        if (fo.length === keys0.length) keys = fo; else { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; keys = f.fields.length === keys0.length && f.fields.every((x) => keys0.includes(x.key)) ? f.fields.map((x) => x.key) : keys; }
+        const ds = (nMerge >= 1 ? bo : [T]).map(zDesc); if (ds.every(Boolean)) lines = ds.map((d) => d.replace(/\s+/g, ' ').trim()); nLines = nMerge >= 1 ? bo.length : 1; mergedMany = false;
+        // the merge status's {fields}: the figure's field nodes in this order; {class}: the class label all its things have
+        if (nMerge === 1) { const n_ = ob.mergeNotes.find((m) => m.blk && m.sec === b.sec && m.blk.id === b.id && !!m.blk.known === !!b.known && !m.blk.splitFrom); const cls = [...new Set(bo.map(zCls))];
+          const nm = zvNames(keys, keys, zNames()); const wantS = nm.length < 2 ? 'Merge planned: these two proposed things will be one thing.' : `Merge planned: ${zvJoin(nm)} will describe the same ${cls.length === 1 && cls[0] ? cls[0] : 'thing'}.`;
+          if (n_ && n_.z.status !== null) ok(P1, c1, RC.zStructure, n_.z.status === wantS, `${what}: block ${b.ref}: the merge status ${JSON.stringify(n_.z.status)}; want ${JSON.stringify(wantS)} (the merge's field order)`); } }
+      else if (nMerge >= 1) { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; keys = f.fields.length === keys0.length && f.fields.every((x) => keys0.includes(x.key)) ? f.fields.map((x) => x.key) : keys; }
       const names = new Map(zvNames(keys, keys, zNames()).map((n, i) => [keys[i], n]));
       const typeSel = b.items.filter((k) => typeSlots.has(k)).some((k) => zvSelected(zItemState(k)));
       const sel = pv.kind === 'save' && keys.every((k) => zvSelected(zItemState(k))) && (keys.length > 0 || typeSel);
-      const bad = zvFigure(f, { keys, status: (k) => zvStatus(zItemState(k)), names, merged: nMerge >= 1, mergedMany: nMerge > 1, caption: sel ? ZV.SELECTED(save) : ZV.PLANNED });
+      const bad = zvFigure(f, { keys, status: (k) => zvStatus(zItemState(k)), names, merged: nMerge >= 1, mergedMany, lines, nLines, caption: sel ? ZV.SELECTED(save) : ZV.PLANNED });
       ok(P1, c1, RC.zStructure, !bad.length, `${what}: block ${b.ref} (${b.sec?.slice(0, 8) ?? '—'}): ${bad.join('; ').slice(0, 900)}`); }
     // The merge explanation
     const row = pv.rows.length === 1 ? rowParts(pv.rows[0].text) : null;
@@ -909,7 +947,7 @@ async function runSession(i, browser, opts = {}) {
   };
   // ---- the schema and its CLI reliance (inventory, skeleton)
   // Task J: a scripted session opens the witness fixtures its scene names (W-PRO8-Δ22)
-  const SCR = SCRIPT ? { a: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, b: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, c: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null }, z: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null } }[SCRIPT] : null;
+  const SCR = SCRIPT ? { a: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, b: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, c: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null }, z: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null }, y: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null } }[SCRIPT] : null;
   const g = SCRIPT ? null : g1(`${seed}/g1`, { maxTypes: r.pick([1, 2, 3, 4]) });
   const hostileSchema = !SCRIPT && !carriedSession && r.bool(0.15);
   const schemaBytes = SCRIPT ? Buffer.from(readFileSync(join(ROOT, SCR.schema), 'utf8').split('\r\n').join('\n')) : hostileSchema ? Buffer.from(JSON.stringify(k2Schema(g.schema, r.fork('k2')), null, 2) + '\n') : g.bytes;
@@ -2450,7 +2488,7 @@ async function runSession(i, browser, opts = {}) {
     const clear = async (key) => { const it = o.items.find((z) => z.key === key && z.acts.clear); if (!it) { fail(P1, c1, RC.pinScene, `${key}: no Clear decision offered`); return; } const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([key]), { key }); if (w) { M.dec.delete(key); if (carriedOf(key)) { M.recon.delete(key); M.cleared.add(key); } } decTextsOk(o, `clear ${key}`); };
     const reconsider = async (key) => { const it = o.items.find((z) => z.key === key && z.acts.reconsider); if (!it) { fail(P1, c1, RC.pinScene, `${key}: no Reconsider offered`); return; } const w = await act('reconsider', () => itemButton(it.idx, 'Reconsider'), new Set(slotKeys), { key }); if (w) for (const x of o.items) if (x.dec.startsWith('Reconsidering.')) { M.recon.add(x.key); M.cleared.delete(x.key); } decTextsOk(o, `reconsider ${key}`); };
     const rejectOn = async (pred, label, scene) => { const b = o.blocks.find(pred); if (!b && scene.absentOk) { ex.sceneBlockAbsent = (ex.sceneBlockAbsent || 0) + 1; ex.notes.push(`${label}: the block is not shown (${scene.absentOk})`); return; } if (!b) { fail(P1, c1, RC.pinScene, `${label}: no such block shown; the blocks ${JSON.stringify(o.blocks.map((z) => [z.sec?.slice(0, 8), z.id, z.known ? 'known' : '', z.items]))}`); return; } step = label; await doRejectThing(b, o.items, o.blocks, { ...scene, what: label }); decTextsOk(o, label); v3(o); };
-    if (SCRIPT === 'z') { await zScript(FX, decide, clear); return; }
+    if (SCRIPT === 'z' || SCRIPT === 'y') { await zScript(FX, decide, clear, SCRIPT === 'y'); return; }
     if (SCRIPT !== 'c') {
       await reconsider('ot:Organization'); await reconsider('at:Organization/Name');
       await buildAndCopy('');
@@ -2483,7 +2521,10 @@ async function runSession(i, browser, opts = {}) {
   // decision on the things' items, Reject thing on either thing, and Undo merge, and press {save} in states where the text
   // is and is not shown"): the U4 state (minimal/proposal-things.txt, t2 merged into t1), then r's draws among those acts,
   // saving often; judged by every V-O1 clause, the UAT-3 ones included, at every step and save, and the acts at the export
-  async function zScript(FX, decide, clear) {
+  // Task AA (UAT3-B1, CV-O2 "Order": "chains go through the latest earlier merge holding the thing"): with `chain`, a later
+  // reply (minimal/proposal-things-mappings-first.txt, the same ids) is checked after the first merge, and its t2 is merged
+  // with the earlier reply's t2 (merged away), else t1, else any choice; later merges are drawn on any block and choice
+  async function zScript(FX, decide, clear, chain = false) {
     await buildAndCopy('');
     await paste(0, 'fixed', { text: FX('proposal-things.txt') }); const h = pasteLog.at(-1).sha; decTextsOk(o, 'UAT-3 opening'); v3(o);
     const blk = (id) => o.blocks.find((z) => !z.known && !z.splitFrom && z.report === h && z.id === id);
@@ -2493,6 +2534,16 @@ async function runSession(i, browser, opts = {}) {
       const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: o.undoName, exact: true }); rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
       if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `UAT-3 step ${step}`); } } };
     await setName(r.bool(0.85) ? 'Aaron Damiano' : r.pick(NAMES)); await mergeIn(); decTextsOk(o, 'UAT-3 merge'); v3(o); await save('UAT-3 after the merge');
+    let mergeAny = null;
+    if (chain) {
+      await paste(0, 'fixed', { text: FX('proposal-things-mappings-first.txt') }); const hB = pasteLog.at(-1).sha; decTextsOk(o, 'UAT-3 chain: the later reply'); v3(o);
+      const pickEarlier = async (radios, nR) => { const cs = await radios.evaluateAll((rs) => rs.map((e) => [e.getAttribute('data-thing'), e.getAttribute('data-report')])); for (const id of ['t2', 't1']) { const j = cs.findIndex(([t, rp]) => t === id && rp === h); if (j >= 0) return j; } ex.zChainNoEarlier = (ex.zChainNoEarlier || 0) + 1; return r.int(0, nR - 1); };
+      const bB = o.blocks.find((z) => !z.known && !z.splitFrom && z.report === hB && z.id === 't2' && z.buttons.includes('Merge with…')) || o.blocks.find((z) => z.sec === hB && z.buttons.includes('Merge with…'));
+      if (!M.name) await setName('Aaron Damiano');
+      if (bB) await doMerge(bB, { ...r, bool: () => false, int: r.int.bind(r) }, o.items, o.blocks, pickEarlier); else ex.zChainNoBlock = (ex.zChainNoBlock || 0) + 1;
+      ex.zChainMerges = (ex.zChainMerges || 0) + M.made.filter((e) => e.kind === 'merge').length; decTextsOk(o, 'UAT-3 chain: the second merge'); v3(o); await save('UAT-3 chain: after the second merge');
+      mergeAny = async () => { const c = o.blocks.filter((z) => z.buttons.includes('Merge with…')); if (c.length) await doMerge(r.pick(c), r, o.items, o.blocks); };
+    }
     const KEYS_ = ['at:Organization/Name', 'at:Organization/Cost Center', 'ot:Organization'];
     for (let s_ = 0; s_ < 16; s_++) { step = `UAT-3 ${s_}`; rec.push({ t: 'step', step }); const x = r.next();
       if (x < 0.34) { const k = r.pick(KEYS_); const it = o.items.find((z) => z.key === k); const d = r.bool(0.7) ? 'accept' : 'reject'; const old = M.dec.get(k);
@@ -2501,7 +2552,7 @@ async function runSession(i, browser, opts = {}) {
       else if (x < 0.48) { const c = o.items.filter((z) => z.acts.clear); if (c.length) await clear(r.pick(c).key); }
       else if (x < 0.56) { const c = o.blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { if (!M.name) await setName('Aaron Damiano'); await doRejectThing(r.pick(c), o.items, o.blocks); } }
       else if (x < 0.70) await undo();
-      else if (x < 0.82) { if (!o.mergeNotes.length) await mergeIn(); }
+      else if (x < 0.82) { if (mergeAny) await mergeAny(); else if (!o.mergeNotes.length) await mergeIn(); }
       else if (x < 0.86) await setName(r.bool(0.5) ? '' : 'Aaron Damiano');
       decTextsOk(o, step); if (rz.bool(0.3)) await zSelect(step); v3(o);
       if (r.bool(0.6)) await save(step);
