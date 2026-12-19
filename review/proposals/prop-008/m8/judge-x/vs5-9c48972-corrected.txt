@@ -1,0 +1,27 @@
+13:29:44 OS-3 property run rc-9c48972c55ce36b933d14e388fca52470f295848, work dir C:\Users\aaron\AppData\Local\Temp\sdd-props-ZxzVGN
+13:29:45 V-S5 start
+13:47:52 V-S5: n=225 pass=225 fail=0 (1087 s)
+
+V-S5: n=225 pass=225 fail=0
+  ok   harness: prompt succeeds: 1028 pass, 0 fail
+  ok   R-S14: no message the CLI composes contains correct/approved/accepted/verified: 8902 pass, 0 fail
+  ok   R-S23: existing --out/--out-dir ⇒ exit 2, E-OUT-EXISTS, target unchanged: 153 pass, 0 fail
+  ok   the accepted set changes only at C-S6 steps: 3467 pass, 0 fail
+  ok   harness: correct proposal validates: 1558 pass, 0 fail
+  ok   harness: mutated proposal is rejected: 433 pass, 0 fail
+  ok   (v1.0) every SDD C-S6 writes passes the v1.0 checks of R-S35 (about names a thing; the referent thing of a type has its referentClass; relations pass R-S8 with the Agent rule) and the other static rules of a version-4 SDD: 504 pass, 0 fail
+  ok   (v1.0) no thing classed as information content is written without a confirmation (R-S38): 504 pass, 0 fail
+  ok   accepted set changes only for decided keys or keys moved by R-S17; carried mappings byte-identical: 504 pass, 0 fail
+  ok   C-S3/C-S4/C-S5/C-S7 never change an SDD (files unchanged): 4105 pass, 0 fail
+  ok   harness: repair succeeds on a rejected report: 214 pass, 0 fail
+  ok   R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt: 75 pass, 0 fail
+  ok   (v1.0) C-S6 refuses exactly when the judge model of the act refuses, with its code and exit (R-S18 order; R-S35, R-S38, R-S39, R-S42): 239 pass, 0 fail
+  ok   (v1.0) the refusal names the first failing key in key order (R-S18): 202 pass, 0 fail
+  ok   a refused accept writes nothing (R-S23): 262 pass, 0 fail
+  ok   refused accept: exit 1, its code, no SDD written (state unchanged): 116 pass, 0 fail
+  ok   R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted): 66 pass, 0 fail
+  ok   R-S16 (v1.0): a bundled context not of the input's kind (sdd-v1, sdd-v2 for an SDD, sdd-v3 for another artifact) ⇒ exit 2, E-USAGE with the detail R-S16 gives (an SDD of sddVersion 4: never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt: 81 pass, 0 fail
+  ok   (v1.0) every E-ACC-RANGE refusal message names the side and the type or thing R-S35 gives: 5 pass, 0 fail
+  ok   (v1.0) a malformed confirmations entry: the message is the detail of R-S39 for the first faulty entry: 37 pass, 0 fail
+  ok   R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags; v1.0: R8): the plan equals the judge's: 109 pass, 0 fail
+  ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail

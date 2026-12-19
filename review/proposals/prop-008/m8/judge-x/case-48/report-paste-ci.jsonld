@@ -1,0 +1,14 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "CheckReport",
+  "skeletonSha256": "a17f84f17421642c2d0f07246dee3ebd82141c3a3df334fc6e006021af568a11",
+  "previousSddSha256": null,
+  "batch": "9/9",
+  "round": 1,
+  "promptSha256": "a7121ef56614beadcd0ab75dce23819ff6667f9e6064abcd51a8d59d1099d31a",
+  "proposalSha256": "c4998cae2ac3439eeec16dea816a9ae75ae8285d49c3b098071f91aa2144bc7d",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "status": "validated",
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,459 @@
+{
+  "@context": "https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld",
+  "@type": "Skeleton",
+  "source": {
+    "format": "jira-assets-import/2021_09_15"
+  },
+  "inventorySha256": "9dfbc9904f0e70332268fa2266586ab880f06f56b09f19ac617cd9d00694299d",
+  "termListSha256": "a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39",
+  "slots": [
+    {
+      "key": "ot:object-type~1software-0-0",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1software-0~1ip-address-0",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Software 0/IP Address 2",
+      "kind": "reference",
+      "target": "ot:object-type~1cost-center-7-7",
+      "relation": null
+    },
+    {
+      "key": "at:object-type-attribute~1software-0~1purchase-date-18",
+      "kind": "reference",
+      "target": "ot:Person 2",
+      "relation": null
+    },
+    {
+      "key": "ot:Location 1",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Location 1/Name",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1location-1~1url-1",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location 1/Serial Number",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "at:Location 1/Version",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1location-1~1capacity-gb-19",
+      "kind": "reference",
+      "target": "ot:Location 1",
+      "relation": null
+    },
+    {
+      "key": "ot:object-type~1licence-3-3",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Licence 3/Capacity GB",
+      "kind": "attribute",
+      "jiraType": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1licence-3~1gro-e-5",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Licence 3/Serial Number 2",
+      "kind": "attribute",
+      "jiraType": "url",
+      "datatype": "xsd:anyURI",
+      "iceClass": null
+    },
+    {
+      "key": "at:Licence 3/Ports~1Protocols",
+      "kind": "attribute",
+      "jiraType": "date",
+      "datatype": "xsd:date",
+      "iceClass": null
+    },
+    {
+      "key": "at:Licence 3/Active",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Licence 3/Purchase Date",
+      "kind": "attribute",
+      "jiraType": "textarea",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1licence-3~1name-2-6",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1licence-3~1notes-21",
+      "kind": "reference",
+      "target": "ot:object-type~1software-0-0",
+      "relation": null
+    },
+    {
+      "key": "at:Licence 3/Version 2",
+      "kind": "reference",
+      "target": "ot:object-type~1licence-6-6",
+      "relation": null
+    },
+    {
+      "key": "ot:object-type~1licence-6-6",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Licence 6/Start",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1licence-6~1code-11",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:Licence 6/Größe",
+      "kind": "reference",
+      "target": "ot:object-type~1software-0-0",
+      "relation": null
+    },
+    {
+      "key": "at:Licence 6/Serial Number 2",
+      "kind": "reference",
+      "target": "ot:object-type~1licence-6-6",
+      "relation": null
+    },
+    {
+      "key": "ot:Person 2",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1person-2~1notes-2",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1person-2~1a-b-c-3",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Person 2/Größe",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1person-2~1a-b-c-2-4",
+      "kind": "attribute",
+      "jiraType": "date_time",
+      "datatype": "xsd:dateTime",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1person-2~1name-20",
+      "kind": "reference",
+      "target": "ot:object-type~1licence-6-6",
+      "relation": null
+    },
+    {
+      "key": "at:Person 2/Owner",
+      "kind": "reference",
+      "target": "ot:object-type~1licence-3-3",
+      "relation": null
+    },
+    {
+      "key": "ot:object-type~1cost-center-4-4",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Cost~0Center 4/Serial Number",
+      "kind": "attribute",
+      "jiraType": "date_time",
+      "datatype": "xsd:dateTime",
+      "iceClass": null
+    },
+    {
+      "key": "at:Cost~0Center 4/Start",
+      "kind": "reference",
+      "target": "ot:object-type~1software-0-0",
+      "relation": null
+    },
+    {
+      "key": "ct:ot:object-type~1cost-center-4-4",
+      "kind": "containment",
+      "child": "ot:object-type~1cost-center-4-4",
+      "container": "ot:object-type~1licence-6-6",
+      "relation": null
+    },
+    {
+      "key": "ot:object-type~1cost-center-7-7",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Cost~0Center 7/Purchase Date",
+      "kind": "attribute",
+      "jiraType": "textarea",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1cost-center-7~1active-12",
+      "kind": "attribute",
+      "jiraType": "ipaddress",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1cost-center-7~1cost-center-13",
+      "kind": "attribute",
+      "jiraType": "select",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Cost~0Center 7/Code",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Cost~0Center 7/Cost~0Center 2",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Cost~0Center 7/URL",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1cost-center-7~1notes-22",
+      "kind": "reference",
+      "target": "ot:object-type~1cost-center-7-7",
+      "relation": null
+    },
+    {
+      "key": "ot:object-type~1contract-5-5",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:Contract 5/Label 🏷",
+      "kind": "attribute",
+      "jiraType": "boolean",
+      "datatype": "xsd:boolean",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1contract-5~1name-7",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/Owner",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/Email",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1contract-5~1code-8",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/Version",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/Active",
+      "kind": "attribute",
+      "jiraType": "time",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1contract-5~1code-2-9",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/Name 2",
+      "kind": "attribute",
+      "jiraType": "text",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/Code 3",
+      "kind": "attribute",
+      "jiraType": "integer",
+      "datatype": "xsd:integer",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1contract-5~1start-10",
+      "kind": "attribute",
+      "jiraType": "date_time",
+      "datatype": "xsd:dateTime",
+      "iceClass": null
+    },
+    {
+      "key": "at:Contract 5/a~1b~0c",
+      "kind": "reference",
+      "target": "ot:object-type~1software-0-0",
+      "relation": null
+    },
+    {
+      "key": "ot:object-type~1laptop-9-9",
+      "kind": "type",
+      "recordClass": null,
+      "referentClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1laptop-9~1status-15",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1laptop-9~1owner-16",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop 9/Name",
+      "kind": "attribute",
+      "jiraType": "select",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop 9/Purchase Date",
+      "kind": "attribute",
+      "jiraType": "select",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:object-type-attribute~1laptop-9~1email-17",
+      "kind": "attribute",
+      "jiraType": "select",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop 9/Name 2",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop 9/IP Address",
+      "kind": "attribute",
+      "jiraType": "double",
+      "datatype": "xsd:double",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop 9/Capacity GB",
+      "kind": "attribute",
+      "jiraType": "email",
+      "datatype": "xsd:string",
+      "iceClass": null
+    },
+    {
+      "key": "at:Laptop 9/IP Address 2",
+      "kind": "attribute",
+      "jiraType": "ipaddress",
+      "datatype": "xsd:string",
+      "iceClass": null
+    }
+  ]
+}
