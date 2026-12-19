@@ -20,7 +20,7 @@ const H = new Function('rd', 'W', 'eq', 'allF', 'termLabel', `${slice('harness/h
   return { Z_CAP_PLANNED, Z_CAP_SELECTED, Z_SEL, Z_REJ, Z_ARIA, Z_NOT_READY, Z_UNDO, zDesc, zView, zFig, zFigIs, zNoteIs, zNotReadyIs, zTabTo, zNamed, zUndo };`)(rd, W, eq, allF, termLabel);
 // the Task Z V-O1 clauses of v-o10.mjs, from their marker to their end marker
 const V = new Function(`${slice('harness/props/v-o10.mjs', "// ----- Task Z: V-O1's UAT-3 clauses, pure", '// ----- end of Task Z V-O1 clauses -----')};
-  return { ZV, zvCause, zvFigure, zvExplain, zvNotReady, zvStatus, zvNames };`)();
+  return { ZV, zvCause, zvFigure, zvExplain, zvNotReady, zvStatus, zvNames, zvThingOrders, zvBlockOrder, zvFieldOrder };`)();
 
 const ZD1 = H.zDesc('minimal/proposal-things.txt', 't1'), ZD2 = H.zDesc('minimal/proposal-things.txt', 't2');
 const ST_BOTH = 'Merge planned: Name and Cost Center will describe the same Organization.';
@@ -35,7 +35,7 @@ const nrCount = (s) => s.page.evaluate(() => (document.body.textContent.match(/T
 const A = { report: 'R', id: 't2' }, B = { report: 'R', id: 't1' }; const same = (u, v) => JSON.stringify(u) === JSON.stringify(v);
 const V0 = { res: false, ref: false, rejType: false };
 const stOf = (o = {}) => ({ code: 'E-ACC-THING-ACT', unmodelled: false, splitsOrConfirms: 0, same,
-  merges: [{ things: [A, B], views: [o.vA || V0, o.vB || V0], first: B }],
+  merges: [{ things: [A, B], views: [o.vA || V0, o.vB || V0], order: [B, A] }],
   attrs: [{ key: NAME, accepted: !!o.nameAcc, about: o.aboutN || B }, { key: CC, accepted: !!o.ccAcc, about: o.aboutC || A }], ...o.st });
 const NAMES = new Map([[NAME, ['Name', 'Organization']], [CC, ['Cost Center', 'Organization']]]);
 const nrOf = (c) => V.zvNotReady(V.zvNames(c.fields, c.fields, NAMES));
@@ -55,10 +55,21 @@ const lst = (bad) => (bad.length ? bad.join('; ') : true);
   report('model: E-ACC-UNCONFIRMED is never this cause', eq([V.zvCause(stOf({ st: { code: 'E-ACC-UNCONFIRMED' } })).holds, V.zvCause(stOf({ st: { code: 'E-ACC-UNCONFIRMED' } })).free], [false, true], 'other code'), true);
   report('model: items shown with a later reply (W-PRO1-Δ21 (b)), (d) fails', eq(V.zvCause(stOf({ aboutN: { report: 'R2', id: 't1' }, aboutC: { report: 'R2', id: 't2' } })).holds, false, 'later reply'), true);
   report('model: two referents, both resolved, (b) fails', eq(V.zvCause(stOf({ vA: { res: true, ref: true, rejType: false }, vB: { res: true, ref: true, rejType: false } })).holds, false, 'two referents'), true);
-  report('model: a chain of merges is not judged', eq(V.zvCause(stOf({ st: { merges: [{ things: [A, B], views: [V0, V0], first: B }, { things: [B, { report: 'R', id: 't3' }], views: [V0, V0], first: B }] } })).judged, false, 'chain'), true);
+  report('model: a chain of merges is not judged', eq(V.zvCause(stOf({ st: { merges: [{ things: [A, B], views: [V0, V0], order: [B, A] }, { things: [B, { report: 'R', id: 't3' }], views: [V0, V0], order: [B, A, { report: 'R', id: 't3' }] }] } })).judged, false, 'chain'), true);
   report('model: a refused split with no refused merge, (a) fails', eq(V.zvCause(stOf({ vA: { res: true, ref: false, rejType: false }, vB: { res: true, ref: false, rejType: false }, st: { splitsOrConfirms: 1 } })).holds, false, 'split'), true);
   report('model: statuses', eq([V.zvStatus({ d: null, carried: false }), V.zvStatus({ d: { d: 'accept', by: BY } }), V.zvStatus({ d: { d: 'reject', by: BY } }), V.zvStatus({ d: null, carried: true, recon: false }), V.zvStatus({ d: null, carried: true, recon: true })],
     ['undecided', `selected for saving by ${BY}`, `rejected by ${BY}`, 'carried from the previous SDD', 'carried from the previous SDD, reconsidered'], 'statuses'), true);
+  // Task AA (CV-O2 "Order", UAT3-B1): thing orders, chains, undo, and the field order
+  { const T_ = (id) => ({ report: 'R', id }); const ids = (o_) => o_.map((t) => t.id);
+    report('model (AA): U4 (t2 pressed, t1 chosen): thing order t1, t2', eq(V.zvThingOrders([{ pressed: A, chosen: B }], same).map(ids), [['t1', 't2']], 'U4'), true);
+    const ch = [{ pressed: T_('a'), chosen: T_('s') }, { pressed: T_('s'), chosen: T_('d') }, { pressed: T_('e'), chosen: T_('a') }];
+    report('model (AA): a chain: M3 names a, merged away by M1, and gets M2\'s order, which holds d', eq(V.zvThingOrders(ch, same).map(ids), [['s', 'a'], ['d', 's', 'a'], ['d', 's', 'a', 'e']], 'chain'), true);
+    report('model (AA): M1 undone: M2 and M3 recomputed without it', eq(V.zvThingOrders(ch.slice(1), same).map(ids), [['d', 's'], ['a', 'e']], 'undo'), true);
+    report('model (AA): a thing named twice is listed once', eq(V.zvThingOrders([{ pressed: T_('a'), chosen: T_('b') }, { pressed: T_('a'), chosen: T_('b') }], same).map(ids), [['b', 'a'], ['b', 'a']], 'twice'), true);
+    report('model (AA): a known thing by its key, no special place', eq(V.zvThingOrders([{ pressed: T_('t1'), chosen: { known: 'K' } }], same), [[{ known: 'K' }, T_('t1')]], 'known'), true);
+    report('model (AA): a block\'s order: the latest merge holding its thing; else itself', eq([ids(V.zvBlockOrder(T_('a'), V.zvThingOrders(ch, same), same)), ids(V.zvBlockOrder(T_('z'), V.zvThingOrders(ch, same), same))], [['d', 's', 'a', 'e'], ['z']], 'block'), true);
+    report('model (AA): U4\'s field order Name, Cost Center, whichever item is decided', eq(V.zvFieldOrder([B, A], [{ key: NAME, about: B }, { key: CC, about: A }], same), [NAME, CC], 'fields'), true);
+    report('model (AA): fields to review follow M\'s order (t1 resolved: Cost Center only)', eq(V.zvCause(stOf({ nameAcc: true, vB: { res: true, ref: false, rejType: false } })).fields, [CC], 'review'), true); }
   report("model: {type}'s {name} where two share a name", eq(V.zvNames(['a', 'b', 'c'], ['a', 'b', 'c'], new Map([['a', ['Name', 'Person']], ['b', ['Name', 'Organization']], ['c', ['Cost Center', 'Organization']]])), ["Person's Name", "Organization's Name", 'Cost Center'], 'names'), true); }
 
 // ---- the mock, unmutated: every check passes
@@ -84,6 +95,14 @@ const U4 = V.zvCause(stOf()), U28 = V.zvCause(stOf({ nameAcc: true, vB: { res: t
   report('Δ28 mock: after Undo merge, two groups, decisions kept, focus on the thing node (H-O1)', allF(H.zFigIs(H.zFig(v2, 't2'), { lines: [ZD2], fields: [['Cost Center', H.Z_REJ(BY), CC]], caption: H.Z_CAP_PLANNED }, 't2'), H.zFigIs(H.zFig(v2, 't1'), { lines: [ZD1], fields: [['Name', H.Z_SEL(BY), NAME]], caption: H.Z_CAP_PLANNED }, 't1'), eq([v2.active?.testid, v2.active?.thing], ['structure-thing', 't1'], 'focus'), eq(v2.mergeNotes, 0, 'notes')), true);
   report('Δ28 mock: after Undo merge (V-O1)', lst([...vFig(v2, 't1', [NAME], D28.dec, false), ...vFig(v2, 't2', [CC], D28.dec, false)]), true); await s.page.close(); }
 
+// Task AA (W-PRO8-Δ27 (2) as restated): t2 survives and the merge shows on t2's block; the order is still the merge's
+const D27 = { merged: true, showOn: 't2', dec: { [NAME]: ['accept', BY], [CC]: ['accept', BY] }, notReady: null, caption: H.Z_CAP_SELECTED() };
+const want27 = { lines: [ZD1, ZD2], fields: [['Name', H.Z_SEL(BY), NAME], ['Cost Center', H.Z_SEL(BY), CC]], caption: H.Z_CAP_SELECTED() };
+const vFig27 = (v) => { const f = v.figures.find((x) => x.hasNote); return f ? V.zvFigure(fOf(f), { keys: V.zvFieldOrder([B, A], [{ key: NAME, about: B }, { key: CC, about: A }], same), status: () => `selected for saving by ${BY}`, names: new Map([[NAME, 'Name'], [CC, 'Cost Center']]), merged: true, mergedMany: false, lines: [ZD1, ZD2], nLines: 2, caption: V.ZV.SELECTED('Save SDD') }) : ['no block shows the merge']; };
+{ const { s, v } = await view(D27);
+  report('Δ27 (2) mock, the merge on t2\'s block: t1\'s line first, Name then Cost Center (H-O1)', allF(H.zFigIs(v.figures.find((x) => x.hasNote), want27, 'merged'), eq(v.notes[0]?.status, ST_BOTH, 'status')), true);
+  report('Δ27 (2) mock, the merge on t2\'s block (V-O1)', lst(vFig27(v)), true); await s.page.close(); }
+
 // ---- mutations: each must be caught by every check that applies
 const muts = [];
 const mut = (what, fn) => muts.push([what, fn]);
@@ -106,6 +125,8 @@ mut("the save check's row in view on the note, not in the merge's details", asyn
   const r = [H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note'), lst(await vExplain(s, v, U4))]; await s.page.close(); return r; });
 mut('the merge note keeps a Clear decision beside Undo merge', async () => { const { s, v } = await view({ ...D26, clearButton: true });
   const r = [H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note')]; await s.page.close(); return r; });
+mut('an order that follows the block that shows the merge (t2 survives: t2\'s line and Cost Center first)', async () => { const { s, v } = await view({ ...D27, blockOrder: true });
+  const r = [allF(H.zFigIs(v.figures.find((x) => x.hasNote), want27, 'merged'), eq(v.notes[0]?.status, ST_BOTH, 'the merge status')), lst(vFig27(v))]; await s.page.close(); return r; });
 let caught = 0;
 for (const [what, fn] of muts) { const rs = await fn(); const all = rs.every((x) => x !== true); if (all) caught++; out.push(all); console.log(`${all ? 'ok  ' : 'BAD '} mutation caught by ${rs.length === 1 ? 'its check' : `all ${rs.length} checks`}: ${what}${rs.map((x, i) => `\n       [${i + 1}] ${x === true ? 'NOT CAUGHT' : String(x).slice(0, 220)}`).join('')}`); }
 console.log(`mutations caught: ${caught} of ${muts.length}`);

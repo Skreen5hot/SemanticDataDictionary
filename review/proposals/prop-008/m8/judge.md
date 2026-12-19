@@ -3354,3 +3354,63 @@ Read: the spec, the UI contract, the direction, the fixtures, `tools/lib/things-
 judge's own harness and records. The CLI (`src/cli/sdd.mjs`) ran as a black box, as the harness always has; the page
 `15a1e422` ran only in Playwright's Chromium. No page code, builder record (`m8/builder*`, `m7/builder-fix.md`), `src/`,
 `site/`, `aids/` or builder worktree was read.
+
+# Task AA: UAT3-B1 (the merge's order), and the run on the builder's page
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar and product owner, as relayed by the SDD
+orchestrator, also Claude, an agent) brought the harness to the clarification **UAT3-B1, settled** (prop-008
+`574d89b`, merged at `f26b612`). Branch `p8-m8judge-aa`, from `f26b612`. Evidence is in `m8/judge-aa/`.
+
+## AA (part 1). The harness, brought to UAT3-B1
+
+**What was read:** the addendum's section *UAT3-B1, settled (clarification)* (`m8/spec.md`); CV-O2 *The planned
+structure*, **Order**; the merge status's and the dialog effect's `{fields}`; CV-O3's fields to review; V-O1's added
+words; the UI contract's `structure-thing` and `structure-field` rows; W-PRO8-Δ27 as restated.
+
+**The rule, as the judge models it.** A merge's thing order is the chosen thing's group, then the pressed thing's, each
+thing once. A thing's group is the thing order of the latest earlier merge, not undone, that holds it; with none, the
+thing alone. A block's thing order is that of the latest merge holding its thing. A field order lists, for each thing
+in turn, the attribute items about it (the `about` of the proposal currently shown), in skeleton order. Nothing but the
+merges made and not undone changes these orders.
+
+**V-O (`harness/props/v-o10.mjs`).**
+- New pure functions, inside the sliced block: `zvThingOrders` (each merge's thing order, from the merges in the
+  order made), `zvBlockOrder` and `zvFieldOrder`. The session hands them `mergeThings`'s pair (the pressed block's
+  thing, the chosen thing) for every merge in `M.made`, which drops an undone merge.
+- **`zStructure`** now orders each block's field nodes by its thing order's field order, for every block whose thing
+  the model knows (until now: the block's own thing first). On a block that shows a merge, the thing node's lines must
+  be the thing order's things, in order, each worded `{label} ({class})` from the reply or the previous SDD and the
+  term list; chains are judged (until now, only a block with one merge was, and only by its line count). The merge
+  status is now judged too: `{fields}` the figure's names in that order, `{class}` the class label every thing of the
+  order shares, else `thing`. Not judged (counted, `zOrderUnjudged`): a block whose items are not all about things of
+  its order, a split block, and a merge the model cannot place.
+- **`zExplain`:** CV-O3's fields to review now follow M's field order (until now: the thing whose block shows M first).
+  Chains stay unjudged for the cause, as before: R-S39's handling of a chain is not modelled.
+- **Chain pins:** two new pinned sessions, `UAT-3 chain (1)` and `(2)` (script `y`). After U4's merge, a later reply
+  (`minimal/proposal-things-mappings-first.txt`, the same ids) is checked, and its t2 is merged with the earlier
+  reply's t2, which the first merge took away (else its t1, else any choice). So the second merge's thing order comes
+  through the first merge's group. Then 16 drawn steps, with merges on any block and any choice, Undo merge, decisions,
+  Reject thing and saves.
+
+**H-O1.** W-PRO8-Δ27 (2) and (4), as restated: the scene no longer looks for the merge on t1's block. It takes the one
+block that shows the merge, whichever it is (Q-M8-2 is not judged), and requires its thing node to read t1's line then
+t2's, its field nodes Name then Cost Center, and the status unchanged. (3) still requires t1's block, since its survivor
+is undetermined again. Δ25, Δ26, Δ29 and Δ30 (a) already expected the merge's order (t2 pressed, t1 chosen), as the
+clarification says; they are unchanged.
+
+**Self-test** (`judge-z/selftest`, extended; output `judge-aa/selftest.txt`): `SELFTEST OK`.
+- The order model: U4 gives t1, t2; the clarification's own chain (M1 joins a and s, M2 s and d, M3 names a) gives M3
+  M2's order with d; undoing M1 recomputes M2 and M3 without it; a thing named twice is listed once; a known thing has no
+  special place; a block's order; U4's field order; the fields to review with Name accepted.
+- The mock now can show the merge on t2's block, as when t2 survives. With the merge's order it passes H-O1's
+  `zFigIs` and the status, and V-O1's `zvFigure`.
+- **The new mutation:** the order follows the block that shows the merge (t2's line and Cost Center first). It is
+  caught by H-O1 (lines, fields, status) and by V-O1 (lines and field nodes). **Mutations caught: 11 of 11.**
+
+**A shake-down on `15a1e422`** (no UAT-3; `judge-aa/15a1e422/v-o-pins.*`; the page's sha256 unchanged,
+`hashes.txt`). Every pin, the two chain pins included, runs to its end with no crash and no failure outside the UAT-3
+clauses: `zStructure` fails 613 of 613 (no figure); `zExplain` fails 28 of 120, each a state where the model finds
+(a)–(d) hold and the page shows the old text; `zNever` passes 130 of 130. Each chain pin made both merges. This page's
+dialog has no `data-thing`, so its second choice was drawn at random; on a UAT-3 page it is the earlier reply's t2.
+
+**Part 2** (the run on the builder's page) follows when the orchestrator sends the page.
