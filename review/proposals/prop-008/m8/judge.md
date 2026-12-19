@@ -3082,3 +3082,92 @@ No core defect: the core rejects a batch other than the prompt's, as shown above
 | V-S5 `harness: mutated proposal is rejected`, seed `rc-71d05be…/V-S5/48`: `validated` | **Harness defect.** The `batch` mutation wrote `9/9` to a reply for batch 9 of 9, its own batch, so the reply was the correct one | `judge-x/vs5-71d05be-repro.*`; `judge-x/case-48/` (the CLI: `9/9` validated, `1/9` E-CHK-BATCH) | X2 | V-S5 at full n (G1 and G3) on seed `rc-71d05be…`: n=225, 225 pass; the clause 424/0 (CI: 423/1); on 9c48972's seed `rc-9c48972…`: n=225, 225 pass; the clause 433/0 |
 
 No J-M8-n is filed, and there is no question for the registrar.
+
+
+# Task Y: the V-O1 failure of GitHub release verification on prop-008 `ff6126c`
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the SDD orchestrator, also
+Claude, an agent) classified the one failure of release verification run 50495045361 on page `15a1e422`:
+- **The failure:** V-O1 299/300. Session 199 failed `rowThing` (RV-O4, S-Q2) 7 times.
+- **What the clause saw:** the page put the row of `E-ACC-THING-ACT · ot:Person 0` on the block `Split from t1` in
+  reply `0805f97f`; the harness wanted the `Split from t1` block in reply `2b641b28`.
+- **Branch and evidence:** the work was done on `p8-m8judge-y`. Evidence is in `m8/judge-y/`. The page's sha256 was
+  checked before and after every run (`judge-y/hashes.txt`, `judge-y/regression-15a1e422/hashes.txt`).
+- **Independence:** the pages ran as black boxes. Three diagnostic replays printed the model and the page's blocks at
+  each judged step; that print is removed.
+
+## Y1. Reproduction
+
+- **Recorded set.** Seed `rc-vo-ff6126ca7493341cb05ca1162c132e5ca4800962` is now recorded set `ff6126c` (session 199).
+- **On `15a1e422` and on `c00482d7`** (`judge-y/<page>/s199-harness-ff6126c.*`): the same 7 `rowThing` failures. So the
+  failure predates UAT-2.
+- **On `3f83be46`** (before the card; no row of the save check): `rowThing` is not judged. That page fails only the
+  card's clauses, which are new with UAT-1.
+
+## Y2. What happens, and the classification
+
+**The session.**
+1. Reply `2b641b28` (first) and reply `0805f97f` (second) each name a `t1`, each the referent of `ot:Person 0`.
+2. At step 5, Split… on `2b641b28`'s `t1` moves Code, Notes 2, Ports/Protocols and Purchase Date.
+3. Reject thing on `2b641b28`'s `t1` rejects `ot:Person 0`. While it stands, the row reads F3's message (`… names
+   ot:Person 0, the referent of a type this act rejects …`). The page puts it on the `2b641b28` split block, which the
+   harness wants too.
+4. `ot:Person 0` is then accepted on `0805f97f`.
+5. At step 20, Split… on `0805f97f`'s `t1` moves Code (now shown with that reply).
+
+**From step 20 on.** The row reads R-S39's general text: `A merge, split or confirmation of these decisions names
+ot:Person 0 in a way R-S39 does not admit.` Code is rejected and moved by both splits. The page puts the row on the
+`0805f97f` split's block.
+
+**What the text requires.**
+- R-S39, **Construction**: "for each type mapping accepted in this act, its referent thing is written keyed by the
+  type's key", from the reply it was accepted on.
+- R-S39: a reply's id is one thing only within its report.
+- So, with `ot:Person 0` accepted on `0805f97f`, the key `ot:Person 0` names one thing: `0805f97f`'s `t1`.
+- RV-O4 puts the row "on the block of the thing whose key it names": the authoritative block of the first standing act
+  that names that thing. The only such act is the split in `0805f97f`. The page is right.
+
+**What the harness did.** Task T (T3 (a)) took, for a type key, every reply's referent as "the thing". That is F3's
+wording ("the thing H's reply gives as that type's referent") and is right for a type the act rejects. The harness
+applied it whatever the type's decision. Once the type was accepted, the first act among every reply's referents was
+the step-5 split of the other reply's `t1`.
+
+**Classification: harness defect.** No page defect; no J-M8-n.
+
+**Does S-Q2 decide which split block is meant?** Yes, here. Once the type is accepted, its key names one thing, and only
+one of the two splits names it, so no order between the splits is needed. The order matters only for F3, where every
+reply's referent is the thing. There, RV-O4's "in the order the save gives acts (merges in the order made, then splits,
+then confirmations)" says "in the order made" of merges only. R-S39 applies splits "in `splits` order", which is the
+order the page sends. The harness reads splits as ordered as made, as merges are, and every case so far agrees. See
+Y-Q1.
+
+## Y3. The correction
+
+In `harness/props/v-o10.mjs`, `rowThing`, for a type key:
+- **The type accepted in this session:** the thing is the referent of the reply it was accepted on. A known referent is
+  not judged here.
+- **Otherwise:** Task T's every-reply referent, as F3 states.
+- **Counted:** `rowThingAcceptedType`.
+
+No clause was loosened: every row judged before is judged against the same rule, now naming the thing R-S39 writes.
+
+| Failure | Classification | Evidence | Correction | Confirming result |
+|---|---|---|---|---|
+| `rowThing` 7 fails in session 199: the row on the `0805f97f` `Split from t1` block, where the harness wanted `2b641b28`'s | **Harness defect.** With `ot:Person 0` accepted on `0805f97f`, its key names that reply's `t1` only (R-S39 Construction); the only act naming it is the `0805f97f` split. Present on `c00482d7` too, so it predates UAT-2; not judgeable on `3f83be46` | `judge-y/15a1e422/`, `judge-y/c00482d7/`, `judge-y/3f83be46/` (`s199-harness-ff6126c.*`) | Y3 | Session 199 on `15a1e422`: V-O1 1/1, 7 rows judged by the accepted-type rule (`judge-y/15a1e422/s199-corrected.*`). Regression on `15a1e422` below: no fail but the control. |
+
+**Regression on `15a1e422`** (`judge-y/regression-15a1e422/`; the page's sha256 the same before and after each
+of the 19 runs):
+- **The 14 sets** (m4 with pins): 143 clauses, 3,163,450 checks, 0 fails, 43 sessions, none crashed. These are the
+  same totals as Task W's on this page. `rowThing` passes 179/179 there, and judged 17 rows by the accepted-type rule
+  (135afc1 7, m8-m-a 7, 4ab8a6e 1, m8-p-b 2).
+- **3104635** V-O1 5/5 (1 row by the accepted-type rule). **066f6a8** V-O1 1/1 (2). **ff6126c** V-O1 1/1 (7).
+- **The control** (`--control-drop-act confirm`, 116cde0) still fails V-O1, acts as performed 7 pass, 5 fail.
+
+**Y-Q1 (to the registrar; a clarification, not blocking).** For F3, two standing splits can each name a referent of
+the rejected type. Should RV-O4's "in the order the save gives acts (merges in the order made, then splits, then
+confirmations)" read "splits in the order made" as well?
+- A: yes, splits in the order made, as merges are. This is the harness's reading, and the page has agreed in every
+  case seen.
+- B: the order the page sends `splits` to C-S6 (R-S39's "`splits` order"), which CV-O3 does not fix.
+
+No verdict depends on it so far.
