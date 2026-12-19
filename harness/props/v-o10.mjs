@@ -81,6 +81,9 @@ const PINS = process.argv.includes('--no-pins') ? [] : [
   { name: 'J-M7-3 (a): Reject thing on B\'s known block (W-PRO8-Δ22 (a))', tag: 'J-M7-3', i: 1, script: 'a' },
   { name: 'J-M7-3 (b): Reject thing on A\'s known block (W-PRO8-Δ22 (b))', tag: 'J-M7-3', i: 2, script: 'b' },
   { name: 'J-M7-3 (c): reply-local ids (W-PRO8-Δ22 (c))', tag: 'J-M7-3', i: 3, script: 'c' },
+  // Task Z (V-O1 as revised 2026-12-19, UAT-3): the U4 state and r's draws among Accept, Reject, Clear decision, Reject
+  // thing, Undo merge and Merge again, saving often (W-PRO8-Δ24–Δ30's acts); four seeds
+  ...[1, 2, 3, 4].map((i) => ({ name: `UAT-3 (${i}): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves`, tag: 'UAT-3', i, script: 'z' })),
 ];
 // Task L: the recorded seeds, each a regression run by its seed and its sessions: `--recorded <name>` (with --no-pins as
 // wanted). m4 and the CI seeds of Tasks H to K (m8/judge.md K10), and CI 620b72b's seven V-O1 failures (Task L, m8/judge.md L2)
@@ -169,6 +172,11 @@ P3.notChecked.push({ clause: 'input values, attributes (title, aria-label), hidd
 // Task F: clauses for the registrar's rulings of 2026-12-14, in SDD-operator's words (CV-O1, CV-O2, CV-O3, RV-O1, V-O1
 // as revised that day; harness/UI-CONTRACT.md's rows of that date)
 const RC = {
+  // Task Z (V-O1 as revised 2026-12-19, UAT-3; CV-O2 "The planned structure", CV-O3 "A merge not ready to save")
+  zStructure: 'V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block\'s figure holds one field node per attribute item shown in the block, in CV-O2\'s order, each node\'s status the item\'s decision as CV-O2\'s states map it; a block that shows a merge has its two things in its thing node; the caption is `Structure selected for saving: …` exactly when CV-O2 says the decisions support saving it',
+  zExplain: 'V-O1 (UAT-3, CV-O3 "A merge not ready to save"): the not-ready text is shown, on M\'s note, in each card\'s answer 5 of form (iv) and after a refused press in the notice, exactly when CV-O3\'s (a)–(d) hold, with exactly its fields to review; while shown, the save check\'s row is inside M\'s details',
+  zNever: 'V-O1 (UAT-3, CV-O3 "Not stretched over other refusals"): the not-ready text is never shown for a refusal that is not E-ACC-THING-ACT, nor when no save is refused',
+  zSelect: 'V-O1 (UAT-3): selecting a structure node or opening a review or details records no act, changes no decision and writes nothing; a field node opens its item\'s review and focuses the item',
   // Task R (V-O1 as revised 2026-12-18, UAT-1; CV-O2, CV-O3)
   reserved: `V-O1 (CV-O3, RV-O1; UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18): no item outcome, card answer 5, preview note or row of the save check holds "Nothing was saved"`,
   previewEqSave: `V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's code, key, message and place) equals the outcome of Save SDD pressed next in the same state`,
@@ -420,6 +428,138 @@ FIXED_RE.push(UAT1_RE);
     /^Reply (?:\{q\}|[0-9a-f]{8}) · batch \{q\} · round \{q\}$/, // RV-O1's provenance template, its values quoted
   );
 }
+// Task Z (SDD-operator CV-O2 "The planned structure", CV-O3 "A merge not ready to save", RV-O1 as revised 2026-12-19;
+// UI-CONTRACT "UAT-3, merge clarity"): the texts UAT-3 adds and the two it replaces (kept-for-acts, thing-acts-note), each
+// exactly the spec's; a name, label, class label, key or hash quoted ({q}; `{h}` quoted or its 8 hex digits), a list of
+// field names CV-O2's `{a}, {b} and {c}` of names `{name}` or `{type}'s {name}`. Nothing else is admitted (direction 5 of
+// 2026-12-18). Written by the judge (Claude, an agent) for Task Z, at the direction of Aaron Damiano, registrar and
+// product owner, relayed by the SDD orchestrator.
+for (const m of ['Planned structure: the decisions below do not yet support saving it.', 'Each line shows which thing a source field describes. It adds no ontology relation.',
+  'One planned thing:', 'No field about this thing is shown in this section.', 'carried from the previous SDD', 'carried from the previous SDD, reconsidered',
+  'Merge planned: these two proposed things will be one thing.', 'Undo merge',
+  'Undoes the merge: the two things and their fields are shown apart again. Your Accept and Reject decisions on the fields do not change.',
+  "Details: the save check's diagnostic", 'Merge only if both are the same thing. Sharing a class alone does not make two things the same thing.',
+  'Merging accepts no mapping. You still decide each field on its own.', 'No field is shown with it.',
+  "The acts on this thing are on its block, above this card; they are not acts on this card's mappings.",
+  "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act."]) FIXED.add(m);
+const Z_TPL = (() => {
+  const Q = '\\{q\\}', H = '(?:\\{q\\}|[0-9a-f]{8})', N = `${Q}(?:'s ${Q})?`, F = `${N}(?:(?:, ${N})* and ${N})?`, FS = `${N}(?:, ${N})* and ${N}`, D = `${Q} \\(${Q}\\)`;
+  const SAVE = '(?:Save SDD to project|Save SDD|\\{q\\})';
+  const NR = `This merge is not ready to save\\. Review the (?:${FS} mappings|${N} mapping), or undo the merge\\.`;
+  const DIAG = `(?:${Q} \\(${Q}; its row is on the merge\\.\\)|${Q}: ${Q} \\(${Q}; its row is on the thing\\.\\))`;
+  return [
+    new RegExp(`^Structure selected for saving: nothing is written until ${SAVE}\\.$`),
+    new RegExp(`^(?:selected for saving by|rejected by) ${Q}$`),
+    new RegExp(`^${Q}'s ${Q}$`),
+    new RegExp(`^Merge planned: ${FS} will describe the same (?:${Q}|thing)\\.$`),
+    new RegExp(`^${NR}$`),
+    new RegExp(`^Nothing was saved\\. ${NR}(?: Go to the merge)?(?: Details: the save check's diagnostic(?: ${DIAG})?)?$`),
+    new RegExp(`^${DIAG}$`),
+    new RegExp(`^Merge ${D} with$`), new RegExp(`^Fields: ${F}$`), new RegExp(`^In Reply ${H}$`),
+    new RegExp(`^Merging says that ${D} and ${D} are the same thing\\.(?: ${FS} will then describe one thing\\.)?$`),
+    new RegExp(`^(?:This thing|Choice \\d+): ${Q}(?: of Reply ${H})?$`),
+  ];
+})();
+FIXED_RE.push(...Z_TPL);
+// ----- Task Z: V-O1's UAT-3 clauses, pure (SDD-operator V-O1 as revised 2026-12-19, "The structure" and "The merge
+// explanation"; CV-O2 "The planned structure"; CV-O3 "A merge not ready to save"). The judge's own model of CV-O3's cause,
+// written from CV-O3's text: the session supplies R-S39's view of each merge's two things (resolved, a referent, the
+// referent of a rejected type) and each attribute item's state, and these functions say what the page must show. Written
+// by the judge (Claude, an agent) for Task Z, at the direction of Aaron Damiano, registrar and product owner, relayed by
+// the SDD orchestrator. The self-test (review/proposals/prop-008/m8/judge-z/selftest) slices this block, from this marker
+// to its end marker. -----
+const ZV = {
+  CARRIED: 'carried from the previous SDD', RECON: 'carried from the previous SDD, reconsidered', ONE: 'One planned thing:', EMPTY: 'No field about this thing is shown in this section.',
+  PLANNED: 'Planned structure: the decisions below do not yet support saving it.', SELECTED: (save) => `Structure selected for saving: nothing is written until ${save}.`,
+  LEGEND: 'Each line shows which thing a source field describes. It adds no ontology relation.', NR_PREFIX: 'This merge is not ready to save.', DIAG: "Details: the save check's diagnostic",
+};
+/** CV-O2's lists: `{a} and {b}`, `{a}, {b} and {c}`, no comma before `and`. */
+const zvJoin = (xs) => (xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+/** CV-O3's text for its fields to review. */
+const zvNotReady = (fields) => (fields.length === 1 ? `This merge is not ready to save. Review the ${fields[0]} mapping, or undo the merge.` : `This merge is not ready to save. Review the ${zvJoin(fields)} mappings, or undo the merge.`);
+/** CV-O2's status of a field node from its item's state: `d` the decision made in this session ({d, by}) or null;
+ *  `carried` whether a carried record decides it; `recon` reconsidered (a cleared decision included). */
+const zvStatus = ({ d, carried, recon }) => (d ? (d.d === 'accept' ? `selected for saving by ${d.by}` : `rejected by ${d.by}`) : carried ? (recon ? ZV.RECON : ZV.CARRIED) : 'undecided');
+/** "Selected for saving": accepted in this session, or carried with no decision in this session. */
+const zvSelected = ({ d, carried }) => (d ? d.d === 'accept' : !!carried);
+/** Source names of `keys`, `{type}'s {name}` for each name two of `among` share (`names`: key → [name, owner's name]). */
+const zvNames = (keys, among, names) => { const nm = (k) => names.get(k)?.[0] ?? k; const n = (k) => among.filter((x) => nm(x) === nm(k)).length;
+  return keys.map((k) => (n(k) > 1 ? `${names.get(k)?.[1] ?? '?'}'s ${nm(k)}` : nm(k))); };
+/** CV-O3 (a)–(d) over the session's state `st`:
+ *  st.code: the code of the current refusal (the preview's, or the save's), or null;
+ *  st.merges: the merges in the order made, each { things: [A, B] (a thing or 'ambiguous'), views: [vA, vB] (R-S39's view
+ *   of each: { res, ref, rejType }, or null), first: the thing whose block shows its note (A or B) or null };
+ *  st.splitsOrConfirms: how many splits and confirmations stand; st.unmodelled: a merge the session could not model;
+ *  st.attrs: every attribute item, in skeleton order: { key, accepted (in this session), about: the thing its currently
+ *   shown proposal's `about` names, when that proposal is a reply's (an Accept takes it), else null };
+ *  same(u, v): one thing.
+ *  Returns { judged, holds, why, m (the index of M), fields (keys, CV-O3's order) }. */
+function zvCause(st) {
+  if (st.code !== 'E-ACC-THING-ACT') return { judged: true, holds: false, why: 'model-free: the refusal is not E-ACC-THING-ACT', free: true };
+  if (st.unmodelled) return { judged: false, why: 'a merge the session did not model' };
+  if (st.merges.some((e) => e.things.some((t) => !t || t === 'ambiguous'))) return { judged: false, why: 'a merge whose other thing is ambiguous' };
+  for (let i = 0; i < st.merges.length; i++) for (let j = i + 1; j < st.merges.length; j++) if (st.merges[i].things.some((u) => st.merges[j].things.some((v) => st.same(u, v)))) return { judged: false, why: 'a chain of merges (R-S39 merges in order; not modelled)' };
+  if (st.merges.some((e) => e.views.some((v) => !v))) return { judged: false, why: "a merge's thing R-S39's view does not know" };
+  // R-S39 refuses a merge when a reference is unresolved (first key rule), names a rejected type's referent (F3), or both
+  // are referents (third key rule): CV-O3's own list of the causes
+  const refused = (e) => e.views.some((v) => !v.res) || e.views.some((v) => v.rejType) || e.views.every((v) => v.ref);
+  const m = st.merges.findIndex(refused);
+  if (m < 0) return st.splitsOrConfirms ? { judged: true, holds: false, why: '(a): no merge is refused, so the act refused is a split or confirmation' } : { judged: false, why: 'E-ACC-THING-ACT with no act the model refuses' };
+  const e = st.merges[m]; const un = e.things.filter((t, k) => !e.views[k].res);
+  if (!un.length) return { judged: true, holds: false, m, why: '(b): both references resolve' };
+  if (e.views.some((v) => v.rejType)) return { judged: true, holds: false, m, why: "(c): a reference names a rejected type's referent" };
+  const per = un.map((T) => st.attrs.filter((a) => !a.accepted && a.about && st.same(a.about, T)).map((a) => a.key));
+  if (per.some((ks) => !ks.length)) return { judged: true, holds: false, m, why: '(d): an unresolved thing no Accept on an attribute item would name' };
+  if (!e.first) return { judged: false, m, why: "the block that shows M's note is neither of its things" };
+  const order = [e.first, ...e.things.filter((t) => !st.same(t, e.first))];
+  const fields = order.flatMap((T) => { const k = un.findIndex((u) => st.same(u, T)); return k < 0 ? [] : per[k]; });
+  return { judged: true, holds: true, m, fields, why: '(a)–(d) hold' };
+}
+/** V-O1 "The structure" on one figure. `want`: { keys (CV-O2's order), status(k), selected(k), names (key → shown name),
+ *  merged (the block shows one merge), mergedMany (more than one: not judged), caption (the text it must read) }.
+ *  Returns the problems found ([] when none). */
+function zvFigure(f, want) {
+  const bad = [];
+  if (!f.fig) return ['no structure figure in the block'];
+  if (!f.first) bad.push('the structure is not the <figure> that is the block\'s first element');
+  if (f.legend !== ZV.LEGEND) bad.push(`legend ${JSON.stringify(f.legend)}`);
+  if (f.thingTag !== 'BUTTON') bad.push(`the thing node is ${f.thingTag ? `a ${f.thingTag}` : 'absent'}, not a button`);
+  const keys = f.fields.map((x) => x.key);
+  if (JSON.stringify(keys) !== JSON.stringify(want.keys)) bad.push(`field nodes ${JSON.stringify(keys)}; want ${JSON.stringify(want.keys)} (one per attribute item in the block, CV-O2's order)`);
+  for (const x of f.fields) { if (x.tag !== 'BUTTON') bad.push(`the field node ${x.key} is a ${x.tag}, not a button`);
+    if (!want.keys.includes(x.key)) continue; const st = want.status(x.key), nm = want.names.get(x.key);
+    if (x.status !== st) bad.push(`${x.key}: status ${JSON.stringify(x.status)}; its item's decision reads ${JSON.stringify(st)}`);
+    if (x.name !== nm) bad.push(`${x.key}: name ${JSON.stringify(x.name)}; want ${JSON.stringify(nm)}`);
+    if (f.lines[0] && x.aria !== `${nm}: ${st}. Describes ${f.lines[0]}.`) bad.push(`${x.key}: accessible name ${JSON.stringify(x.aria)}`); }
+  if (f.links !== f.fields.length) bad.push(`${f.links} structure links for ${f.fields.length} field nodes`);
+  if (!want.keys.length && f.empty !== ZV.EMPTY) bad.push(`no field node and the empty text reads ${JSON.stringify(f.empty)}`);
+  if (want.keys.length && f.empty !== null) bad.push('the empty text with field nodes');
+  if (!want.mergedMany) { if (want.merged && (f.merged !== ZV.ONE || f.lines.length !== 2)) bad.push(`a block that shows a merge: ${JSON.stringify([f.merged, f.lines])}; want "One planned thing:" and two lines`);
+    if (!want.merged && (f.merged !== null || f.lines.length !== 1)) bad.push(`a block that shows no merge: ${JSON.stringify([f.merged, f.lines])}; want one line`); }
+  if (f.caption !== want.caption) bad.push(`caption ${JSON.stringify(f.caption)}; want ${JSON.stringify(want.caption)}`);
+  return bad;
+}
+/** V-O1 "The merge explanation" on an observation. `c` zvCause's result; `notes` each merge note { z: { notReady, rowIn } };
+ *  `iM` the index in `notes` of M's note (when c.holds); `nr` the text it must read; `cards` [{ outcome, link }];
+ *  `notice` (after a refused press only, else undefined); `rows` the rows of the save check shown; `nrCount` how many
+ *  times the page holds the not-ready sentence. Returns the problems found. */
+function zvExplain(c, { notes, iM, nr, cards, notice, rows, nrCount }) {
+  const bad = [];
+  if (c.holds) {
+    notes.forEach((n, i) => { if (i === iM) { if (n.z.notReady !== nr) bad.push(`M's note: ${JSON.stringify(n.z.notReady)}; want ${JSON.stringify(nr)}`); if (rows && rows.length === 1 && !n.z.rowIn) bad.push("the save check's row is not inside M's details"); }
+      else if (n.z.notReady !== null) bad.push(`another merge's note reads ${JSON.stringify(n.z.notReady)}`); });
+    for (const k of cards) if (k.outcome !== nr || k.link !== 'Go to the merge') bad.push(`a card's answer 5: ${JSON.stringify([k.outcome, k.link])}; want ${JSON.stringify([nr, 'Go to the merge'])}`);
+    if (notice !== undefined) { const N = notice; if (!N || N.text !== `Nothing was saved. ${nr}` || N.link !== 'Go to the merge' || !N.details || N.details.tag !== 'DETAILS' || N.details.summary !== ZV.DIAG || !N.details.diag) bad.push(`the notice ${JSON.stringify(N)}; want "Nothing was saved. ${nr}", Go to the merge and its diagnostic details`); }
+    const want = 1 + cards.length + (notice ? 1 : 0); if (nrCount < want) bad.push(`the not-ready sentence is on the page ${nrCount} time(s); want at least ${want}`);
+  } else {
+    notes.forEach((n) => { if (n.z.notReady !== null) bad.push(`a merge note reads ${JSON.stringify(n.z.notReady)} (${c.why})`); });
+    for (const k of cards) if ((k.outcome || '').includes(ZV.NR_PREFIX)) bad.push(`a card's answer 5 reads ${JSON.stringify(k.outcome)} (${c.why})`);
+    if (notice && ((notice.text || '').includes(ZV.NR_PREFIX) || notice.details)) bad.push(`the notice ${JSON.stringify(notice)} (${c.why}): another refusal keeps its own text, with no diagnostic details`);
+    if (nrCount) bad.push(`the not-ready sentence is on the page ${nrCount} time(s) (${c.why})`);
+  }
+  return bad;
+}
+// ----- end of Task Z V-O1 clauses -----
 const fixedOk = (tpl, staticTexts) => FIXED.has(tpl) || staticTexts.has(tpl) || FIXED_RE.some((re) => re.test(tpl));
 
 // ---------- the page, observed ----------
@@ -452,15 +592,33 @@ async function observe(page) {
       splitElsewhere: b.hasAttribute('data-split-elsewhere'), splitElsewhereNote: own(b, '[data-testid="split-elsewhere-note"]').filter(vis).map((e) => norm(e.textContent)), goToSplit: own(b, '[data-testid="go-to-split"]').filter(vis).map((e) => norm(e.textContent)),
       confirmedElsewhereNote: own(b, '[data-testid="confirmed-elsewhere-note"]').filter(vis).map((e) => norm(e.textContent)), goToConfirmation: own(b, '[data-testid="go-to-confirmation"]').filter(vis).map((e) => norm(e.textContent)),
       iceNote: own(b, '[data-testid="thing-ice-note"]').filter(vis).length, iceText: own(b, '*').some((e) => vis(e) && [...e.childNodes].some((x) => x.nodeType === 3 && norm(x.nodeValue) === 'Information content: assess its evidence and rationale, then confirm.')), confirmations: own(b, '[data-testid="confirmation"]').filter(vis).length })).filter((b) => b.vis);
-    const mergeNotes = [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => { const c = e.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="problem-row"], [data-testid="preview-note"]')) x.remove(); /* Task R: and the preview note (§13 preamble, clarified 2026-12-18) */ /* a refusal row placed on the merge (CV-O3) is not the note */ const tb = e.closest('[data-testid="thing"]'); return { text: norm(c.textContent.replace(/Clear decision\s*$/, '')), quoted: [...c.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), sec: e.closest('[data-testid="reply"]')?.dataset.report ?? null,
-      /* Task J: the block that shows the note (CV-O2 "The block that shows the merge"), and its Clear decision */ blk: tb ? { id: tb.dataset.thing ?? null, known: tb.hasAttribute('data-known'), report: tb.dataset.report ?? null, splitFrom: tb.getAttribute('data-split-from') } : null, clear: [...e.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision' && vis(x)) }; });
+    const UNDO_ACT = document.querySelector('[data-testid="merge-note"] [data-testid="merge-note-text"]') ? 'Undo merge' : 'Clear decision';
+    const mergeNotes = [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => { /* Task Z (§13 reading (2); UI-CONTRACT UAT-3): the note's text is in merge-note-text, inside merge-details; a page without it is read as before */ const c = (e.querySelector('[data-testid="merge-note-text"]') || e).cloneNode(true); for (const x of c.querySelectorAll('[data-testid="problem-row"], [data-testid="preview-note"]')) x.remove(); /* Task R: and the preview note (§13 preamble, clarified 2026-12-18) */ /* a refusal row placed on the merge (CV-O3) is not the note */ const tb = e.closest('[data-testid="thing"]'); return { text: norm(c.textContent.replace(/Clear decision\s*$/, '')), quoted: [...c.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), sec: e.closest('[data-testid="reply"]')?.dataset.report ?? null,
+      /* Task J: the block that shows the note (CV-O2 "The block that shows the merge"), and its Clear decision */ blk: tb ? { id: tb.dataset.thing ?? null, known: tb.hasAttribute('data-known'), report: tb.dataset.report ?? null, splitFrom: tb.getAttribute('data-split-from') } : null, clear: [...e.querySelectorAll('button')].some((x) => norm(x.textContent) === UNDO_ACT && vis(x)) /* Task Z (§13 reading (3)): Undo merge is the merge's Clear decision */,
+      /* Task Z (UI-CONTRACT UAT-3): the merge status, the not-ready text, whether the save check's row is in the merge's details, and the structure's field keys on its block */
+      z: { status: norm(e.querySelector('[data-testid="merge-status"]')?.textContent) || null, notReady: e.querySelector('[data-testid="merge-not-ready"]') ? norm(e.querySelector('[data-testid="merge-not-ready"]').textContent) : null,
+        rowIn: !!e.querySelector('[data-testid="merge-details"] [data-testid="problem-row"][data-save-check]'), figKeys: tb ? [...tb.querySelectorAll('[data-testid="structure-field"]')].filter((x) => x.closest('[data-testid="thing"]') === tb).map((x) => x.dataset.key) : [] } }; });
+    // Task Z (UI-CONTRACT "UAT-3, merge clarity"): each shown block's structure, the refused-save notice's parts, and how
+    // many times the not-ready text is on the page
+    const zobs = (() => {
+      const T = (e) => (e ? norm(e.textContent) : null); const allB = [...document.querySelectorAll('[data-testid="things"] [data-testid="thing"]')];
+      const figs = allB.filter(vis).map((b) => { const f = [...b.querySelectorAll('[data-testid="structure"]')].find((x) => x.closest('[data-testid="thing"]') === b) || null; const q = (sel) => (f ? f.querySelector(sel) : null); const tn = q('[data-testid="structure-thing"]');
+        return { j: allB.indexOf(b), ref: blockRef(b), fig: !!f, first: !!f && b.firstElementChild === f && f.tagName === 'FIGURE', caption: T(q('[data-testid="structure-caption"]')), legend: T(q('[data-testid="structure-legend"]')),
+          thingTag: tn ? tn.tagName : null, merged: T(q('[data-testid="structure-merged"]')), lines: f ? [...f.querySelectorAll('[data-testid="structure-thing-line"]')].map(T) : [], empty: T(q('[data-testid="structure-empty"]')),
+          fields: f ? [...f.querySelectorAll('[data-testid="structure-field"]')].map((x) => ({ key: x.dataset.key ?? null, tag: x.tagName, name: T(x.querySelector('[data-testid="structure-field-name"]')), status: T(x.querySelector('[data-testid="structure-field-status"]')), aria: x.getAttribute('aria-label') })) : [],
+          links: f ? f.querySelectorAll('[data-testid="structure-link"]').length : 0 }; });
+      const sr = [...document.querySelectorAll('[data-testid="save-refusal"]')].filter(vis)[0] || null;
+      const notice = sr ? (() => { const c = sr.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="save-refusal-link"], [data-testid="save-refusal-details"]')) x.remove(); const d = sr.querySelector('[data-testid="save-refusal-details"]');
+        return { text: T(c), link: T(sr.querySelector('[data-testid="save-refusal-link"]')), details: d ? { tag: d.tagName, summary: T(d.querySelector(':scope > summary')), diag: T(d.querySelector('[data-testid="save-refusal-diagnostic"]')) } : null }; })() : null;
+      return { figs, notice, nrCount: (document.body.textContent.match(/This merge is not ready to save\./g) || []).length };
+    })();
     // Task J: each reply section shown, whether it says the kept-for-acts text, and how many items are shown with it
     const sections = [...document.querySelectorAll('[data-testid="reply"]')].filter(vis).map((e) => ({ h: e.dataset.report || '', kept: [...e.querySelectorAll('[data-testid="kept-for-acts"]')].some(vis), items: [...e.querySelectorAll('[data-testid="item"]')].filter(vis).length }));
     // Task F (Q-D3, option A; CV-O2, RV-O1; UI-CONTRACT 2026-12-14): the name-required texts, and every decide control
     // (disabled ones included) with what describes it; the controls that stay allowed unnamed, likewise
     const described = (x) => (x.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)).filter(Boolean);
     const nrOf = (x) => described(x).filter((d) => d.matches('[data-testid="name-required"]')).map((d) => norm(d.textContent));
-    const GATED = ['Accept', 'Reject', 'Confirm assessed', 'Merge with…', 'Split…', 'Reject thing']; const ALLOWED = ['Reconsider', 'Keep as carried', 'Clear decision'];
+    const GATED = ['Accept', 'Reject', 'Confirm assessed', 'Merge with…', 'Split…', 'Reject thing']; const ALLOWED = ['Reconsider', 'Keep as carried', 'Clear decision', 'Undo merge']; /* Task Z: CV-O2, Undo merge is allowed with Your name empty (W-PRO8-Δ28 (b)) */
     const ctlAll = [...document.querySelectorAll('button')].filter((x) => vis(x) && !x.closest('[role="dialog"]'));
     const gate = { required: [...document.querySelectorAll('[data-testid="name-required"]')].filter(vis).map((e) => { const rp = e.closest('[data-testid="reply"]'); const prev = e.previousElementSibling; return { text: norm(e.textContent), reply: rp ? (rp.dataset.report || '') : null, afterHeading: !!(rp && prev && prev.matches('[data-testid="reply-heading"]')) }; }),
       replies: [...document.querySelectorAll('[data-testid="reply"]')].filter(vis).map((e) => e.dataset.report || ''),
@@ -490,9 +648,9 @@ async function observe(page) {
              of that block's thing in the same section (a reply's thing ids are its own) */
           const ref = all.filter((b) => own(b, '[data-testid="item"]').some((it) => it.dataset.key === K));
           const refSplit = (b) => ref.some((x) => b !== x && secOf(b) === secOf(x) && x.dataset.thing != null && b.getAttribute('data-split-from') === x.dataset.thing);
-          const cand = all.filter((b) => b.dataset.thing === K || b.getAttribute('data-split-from') === K || ref.includes(b) || refSplit(b) || own(b, '[data-testid="merge-note"]').some((n) => [...n.querySelectorAll('[data-quoted]')].some((q) => norm(q.textContent) === K)));
+          const cand = all.filter((b) => b.dataset.thing === K || b.getAttribute('data-split-from') === K || ref.includes(b) || refSplit(b) || own(b, '[data-testid="merge-note"]').some((n) => [...(n.querySelector('[data-testid="merge-note-text"]') || n).querySelectorAll('[data-quoted]')].some((q) => norm(q.textContent) === K)));
           return { code: m[1], key: K, onItem: !!r.closest('[data-testid="item"]'), at: at ? cand.indexOf(at) : -2, rowBlk: at ? { sec: at.closest('[data-testid="reply"]')?.dataset.report ?? null, id: at.dataset.thing ?? null, splitFrom: at.getAttribute('data-split-from'), known: at.hasAttribute('data-known') } : null, byItem: ref.length > 0 && !all.some((b) => b.dataset.thing === K), itemOutcomes: document.querySelectorAll('[data-testid="item-outcome"]').length,
-            blocks: cand.map((b) => ({ id: b.dataset.thing ?? null, sec: secOf(b), merge: own(b, '[data-testid="merge-note"]').some(clear), split: (b.getAttribute('data-split-from') === K || refSplit(b)) && !b.hasAttribute('data-split-elsewhere') && clear(b),
+            blocks: cand.map((b) => ({ id: b.dataset.thing ?? null, sec: secOf(b), merge: own(b, '[data-testid="merge-note"]').some((n) => [...n.querySelectorAll('button')].some((x) => ['Undo merge', 'Clear decision'].includes(norm(x.textContent)))) /* Task Z: Undo merge */, split: (b.getAttribute('data-split-from') === K || refSplit(b)) && !b.hasAttribute('data-split-elsewhere') && clear(b),
               conf: (b.dataset.thing === K || ref.includes(b)) && own(b, '[data-testid="confirmation"]').some(clear), pointer: b.hasAttribute('data-split-elsewhere') || b.hasAttribute('data-merged-into') })) }; })(),
         /* Task S: its place, for the record (diagnostic only) */ place: (() => { const m = r.closest('[data-testid="merge-note"]'), b = r.closest('[data-testid="thing"]'); return `${secOf(r)}|${m ? 'merge-note|' : ''}${b ? `thing:${b.dataset.thing ?? ''}${b.hasAttribute('data-known') ? ':known' : ''}${b.hasAttribute('data-split-from') ? ':split' : ''}` : r.closest('[data-testid="item"]') ? 'item' : (r.parentElement?.dataset.testid || r.parentElement?.tagName || '')}`; })() }));
       const cards = [...document.querySelectorAll('[data-testid="type-card"]')].filter(vis).map((c) => { const a = [...c.querySelectorAll('[data-testid="answer"][data-answer="outcome"]')].find((x) => x.closest('[data-testid="type-card"]') === c);
@@ -529,7 +687,7 @@ async function observe(page) {
     }
     const st = document.querySelector('[data-testid="status"]'); const nameEl = document.querySelector('input[aria-label="Your name"]');
     const refusal = [...document.querySelectorAll('[data-testid="save-refusal"]')].filter(vis).map((e) => norm(e.textContent));
-    return { uat, items, blocks, mergeNotes, sections, gate, texts, detailPairs, name: nameEl ? nameEl.value : null, status: st && vis(st) ? norm(st.textContent) : null, batches: document.querySelectorAll('[data-testid="batch"]').length,
+    return { undoName: UNDO_ACT, zobs, uat, items, blocks, mergeNotes, sections, gate, texts, detailPairs, name: nameEl ? nameEl.value : null, status: st && vis(st) ? norm(st.textContent) : null, batches: document.querySelectorAll('[data-testid="batch"]').length,
       rows: [...document.querySelectorAll('[data-testid="problem-row"]')].filter(vis).map((r) => norm(r.textContent)), refusal,
       bulk: [...document.querySelectorAll('button')].filter((b) => vis(b) && /^Accept all \d+ validated$/.test(norm(b.textContent)) && !b.disabled).map((b) => norm(b.textContent)),
       marks: document.querySelectorAll('[data-k2mark]').length, srcMarks: document.querySelectorAll('[data-k2src]').length, pwned: !!window.__k2pwned || !!window.__k2srcpwned,
@@ -660,7 +818,9 @@ async function runSession(i, browser, opts = {}) {
       if (want === 'many' || want === null) { ex.rowThingUnjudged = (ex.rowThingUnjudged || 0) + 1; const why = want === 'many' ? 'several blocks hold one kind of act' : x.byItem ? 'a referent with no act, found through its item' : B.length ? 'only pointer blocks' : 'no block found for the key'; ex.rowThingUnjudgedWhy ||= {}; ex.rowThingUnjudgedWhy[why] = (ex.rowThingUnjudgedWhy[why] || 0) + 1; }
       else ok(P1, c1, RC.rowThing, x.at === want && !B[x.at]?.pointer, `${what}: ${x.code} on ${x.key}: the row is on block ${x.at} (${U.saveRows[0].place}) of ${JSON.stringify(B).slice(0, 500)}; want block ${want}`);
       }
-      const bad = U.cards.filter((c) => c.outcome !== 'Save is blocked elsewhere; nothing is saved until that is decided.' || c.link !== `Go to ${x.key}`);
+      // Task Z (CV-O3 "A merge not ready to save" (ii), 2026-12-19): while the not-ready text is shown, form (iv) holds it with
+      // Go to the merge; whether it should be shown is V-O1's merge explanation (zChecks)
+      const bad = U.cards.filter((c) => !((c.outcome === 'Save is blocked elsewhere; nothing is saved until that is decided.' && c.link === `Go to ${x.key}`) || ((c.outcome || '').startsWith(ZV.NR_PREFIX) && c.link === 'Go to the merge')));
       ok(P1, c1, RC.thingKeyNoItem, !x.onItem && !x.itemOutcomes && !bad.length, `${what}: ${x.code} on ${x.key}: on an item ${x.onItem}; item outcomes ${x.itemOutcomes}; cards not (iv) with Go to ${x.key}: ${JSON.stringify(bad.map((c) => [c.key, c.outcome, c.link])).slice(0, 400)}`); }
     // Task S: CV-O3 shows the outcome "On every type card, as answer 5", and a card holds a type mapping and its containment
     // (CV-O2, D1); a page that shows only attribute items (a known phase with only attributes reconsidered) has no card to
@@ -701,9 +861,55 @@ async function runSession(i, browser, opts = {}) {
       `${what}: Save SDD saved nothing; the preview before it: ${pv.kind}, row ${JSON.stringify(want)}; after the press: row ${JSON.stringify(got)}, notice ${JSON.stringify(notice).slice(0, 300)}`);
   };
 
+  // ---- Task Z (V-O1 as revised 2026-12-19, "The structure" and "The merge explanation"): the session's state handed to
+  // the pure clauses above (zvCause, zvFigure, zvExplain). Judged after every step (v3's places, when the model holds every
+  // act made) and at every press of Save SDD; an act's own observation is taken before the model records it, so not there.
+  const zNames = () => { if (M.zNames) return M.zNames; const m = new Map(); try { const inv = JSON.parse(invText); const tn = new Map((inv.objectTypes || []).map((t) => [t.key, t.name])); for (const a of inv.attributes || []) m.set(a.key, [a.name, tn.get(a.owner) ?? a.owner]); } catch { } return (M.zNames = m); };
+  const zAttr = (k) => skel.slots.some((x) => x.key === k && x.kind === 'attribute');
+  const zItemState = (k) => { const d = M.dec.get(k) || null; const cm = carriedOf(k); return { d, carried: !!(cm && cm.acceptance), recon: isRecon(k) }; };
+  const zBlockThing = (b) => (b.splitFrom || b.mergedInto || b.splitElsewhere ? null : b.known ? { known: b.id } : b.report && b.id ? { report: b.report, id: b.id } : null);
+  const zState = (ob, code) => {
+    const merges = M.made.filter((e) => e.kind === 'merge');
+    return { code, unmodelled: !!M.mergeUnmodelled, splitsOrConfirms: M.made.filter((e) => e.kind !== 'merge').length, same: sameThing,
+      merges: merges.map((e) => { const th = mergeThings(e); const ok_ = th.every((t) => t && t !== 'ambiguous'); const ns = ob.mergeNotes.filter((n) => n.sec === e.sec && pairKey(n) === e.P && n.blk);
+        const bt = ns.length === 1 ? (ns[0].blk.known ? { known: ns[0].blk.id } : ns[0].blk.splitFrom ? null : { report: ns[0].blk.report ?? ns[0].sec, id: ns[0].blk.id }) : null;
+        return { e, things: th, views: ok_ ? th.map((t) => { const v = heldView(t); return v && v.res !== '?' ? v : null; }) : [null, null], first: bt && ok_ ? th.find((t) => sameThing(t, bt)) || null : null, note: ns.length === 1 ? ob.mergeNotes.indexOf(ns[0]) : -1 }; }),
+      attrs: slotKeys.filter(zAttr).map((k) => { const p = proposalOf(k); const a = p && p.kind === 'reply' ? thingOfRef(p.m.about, p.rp) : null; return { key: k, accepted: M.dec.get(k)?.d === 'accept', about: a }; }) };
+  };
+  const zChecks = (ob, what, press) => {
+    if (!ob.zobs) return; const Z = ob.zobs; ex.zChecked = (ex.zChecked || 0) + 1;
+    // The structure, block by block
+    const pv = previewOf(ob); const save = PROJECT ? 'Save SDD to project' : 'Save SDD';
+    for (const b of ob.blocks) { const f = Z.figs.find((x) => x.j === b.j); if (!f) continue;
+      const keys0 = b.items.filter(zAttr); const T = zBlockThing(b); const nMerge = b.ownMergeNotes;
+      let keys = [...keys0].sort((x, y) => slotKeys.indexOf(x) - slotKeys.indexOf(y));
+      if (nMerge === 1) { if (!T) { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; keys = f.fields.map((x) => x.key).filter((k) => keys0.includes(k)).length === keys0.length ? f.fields.map((x) => x.key) : keys; }
+        else { const own_ = keys.filter((k) => sameThing(aboutNow(k), T)); keys = [...own_, ...keys.filter((k) => !own_.includes(k))]; } }
+      const names = new Map(zvNames(keys, keys, zNames()).map((n, i) => [keys[i], n]));
+      const typeSel = b.items.filter((k) => typeSlots.has(k)).some((k) => zvSelected(zItemState(k)));
+      const sel = pv.kind === 'save' && keys.every((k) => zvSelected(zItemState(k))) && (keys.length > 0 || typeSel);
+      const bad = zvFigure(f, { keys, status: (k) => zvStatus(zItemState(k)), names, merged: nMerge >= 1, mergedMany: nMerge > 1, caption: sel ? ZV.SELECTED(save) : ZV.PLANNED });
+      ok(P1, c1, RC.zStructure, !bad.length, `${what}: block ${b.ref} (${b.sec?.slice(0, 8) ?? '—'}): ${bad.join('; ').slice(0, 900)}`); }
+    // The merge explanation
+    const row = pv.rows.length === 1 ? rowParts(pv.rows[0].text) : null;
+    const st = zState(ob, row ? row.code : null); const c = zvCause(st);
+    if (!c.judged) { ex.zExplainUnjudged = (ex.zExplainUnjudged || 0) + 1; ex.zExplainUnjudgedWhy ||= {}; ex.zExplainUnjudgedWhy[c.why] = (ex.zExplainUnjudgedWhy[c.why] || 0) + 1;
+      // unjudged by the model: still, the text never stands for a refusal that is not E-ACC-THING-ACT (judged above), and shown at most on one note
+      ok(P1, c1, RC.zExplain, ob.mergeNotes.filter((n) => n.z.notReady !== null).length <= 1, `${what}: the not-ready text on ${ob.mergeNotes.filter((n) => n.z.notReady !== null).length} notes`); return; }
+    let nr = null, iM = -1;
+    if (c.holds) { const e = st.merges[c.m]; iM = e.note; nr = zvNotReady(zvNames(c.fields, c.fields, zNames()));
+      // Z-Q3: CV-O3 names a field `{type}'s {name}` "where two share a name"; read as two of the fields to review. Where the
+      // other reading (two field nodes of M's figure) differs, the fields are not judged (counted)
+      const alt = iM >= 0 ? zvNotReady(zvNames(c.fields, ob.mergeNotes[iM].z.figKeys.length ? ob.mergeNotes[iM].z.figKeys : c.fields, zNames())) : nr;
+      if (alt !== nr) { ex.zFieldNamesUnjudged = (ex.zFieldNamesUnjudged || 0) + 1; if (iM >= 0 && [nr, alt].includes(ob.mergeNotes[iM].z.notReady)) nr = ob.mergeNotes[iM].z.notReady; }
+      if (iM < 0) { ex.zExplainUnjudged = (ex.zExplainUnjudged || 0) + 1; ex.zExplainUnjudgedWhy ||= {}; ex.zExplainUnjudgedWhy["M's note not found"] = (ex.zExplainUnjudgedWhy["M's note not found"] || 0) + 1; return; }
+      ex.zHolds = (ex.zHolds || 0) + 1; } else ex.zNotHolds = { ...(ex.zNotHolds || {}), [c.why]: ((ex.zNotHolds || {})[c.why] || 0) + 1 };
+    const bad = zvExplain(c, { notes: ob.mergeNotes, iM, nr, cards: ob.uat.cards, notice: press ? Z.notice : undefined, rows: pv.rows, nrCount: Z.nrCount });
+    ok(P1, c1, c.free ? RC.zNever : RC.zExplain, !bad.length, `${what}: ${c.why}${c.holds ? ` (M: ${st.merges[c.m].e.desc || st.merges[c.m].e.P}, fields ${JSON.stringify(c.fields)})` : ''}: ${bad.join('; ').slice(0, 900)}`);
+  };
   // ---- the schema and its CLI reliance (inventory, skeleton)
   // Task J: a scripted session opens the witness fixtures its scene names (W-PRO8-Δ22)
-  const SCR = SCRIPT ? { a: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, b: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, c: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null } }[SCRIPT] : null;
+  const SCR = SCRIPT ? { a: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, b: { schema: 'fixtures/jira-assets/minimal-organization-v2.json', prev: 'fixtures/witnesses/minimal/sdd-things.jsonld' }, c: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null }, z: { schema: 'fixtures/jira-assets/minimal-organization.json', prev: null } }[SCRIPT] : null;
   const g = SCRIPT ? null : g1(`${seed}/g1`, { maxTypes: r.pick([1, 2, 3, 4]) });
   const hostileSchema = !SCRIPT && !carriedSession && r.bool(0.15);
   const schemaBytes = SCRIPT ? Buffer.from(readFileSync(join(ROOT, SCR.schema), 'utf8').split('\r\n').join('\n')) : hostileSchema ? Buffer.from(JSON.stringify(k2Schema(g.schema, r.fork('k2')), null, 2) + '\n') : g.bytes;
@@ -724,6 +930,7 @@ async function runSession(i, browser, opts = {}) {
   const M = { name: '', dec: new Map(), conf: new Map(), rel: new Map(), relOptions: new Map(), ne: new Map(), prompts: [], replies: new Map(), lastSave: null, actSinceSave: true, rejectedSinceSave: false, prev: null, prevText: null, lostConf: new Map(), confHist: [], recon: new Set(), cleared: new Set(), latest: new Map(), thingActs: 0, mismatch: false, savedShas: [], savedNames: [], mergeSec: new Map(), neAtSave: null, rpBySha: new Map(), made: [], changed: new Set() };
   const rn = r.fork('task-f');
   const rcmp = r.fork('task-r'); // Task R: extra presses of Save SDD to compare with the preview (--compare-saves), a fork so r's draws are unchanged
+  const rz = r.fork('task-z'); // Task Z's own draws (selecting a structure node): a fork, so r's, rj's and rn's draws are unchanged
   const rj = r.fork('task-j'); // Task J's own draws (the known phase, its saves): a fork, so r's draws and the sessions they make are unchanged
  // Task F's own draws (unnamed attempts, Go to the merge, how a null-equivalents entry is committed): a fork, so the draws of r, and the sessions they make, are unchanged
   const batchOf = (key) => M.prompts.findIndex((p) => p.keys.includes(key));
@@ -866,6 +1073,7 @@ async function runSession(i, browser, opts = {}) {
   // holds" (so the one-element form admitted from e07c93b is gone: such a quote is not reliance-set text and fails below).
   const RC_PAIR = 'V-O3 (CV-O2 Details, S-Q1 follow-up 2026-12-18): in a detail line, a class or relation is its CURIE and the term list\'s label for it, two quoted elements; `(No relation)` follows `sdd:NoRelation` only';
   const v3 = (obs) => {
+    zChecks(obs, `step ${step}`); // Task Z: V-O1's UAT-3 clauses, the model holding every act made
     if (PROJECT) return; // V-O3 is judged on the file-mode sessions; a project session's tree and status texts are not in its fixed list
     for (const t of obs.texts) {
       if (t.q) { if (!corpus.has(t.t) && !corpus.has(t.raw) && !thingKeysIn(t.t) && !corpus.has(norm(t.raw)) && !(t.row && (cs6Grounded(t.t) || PAGE_MESSAGES.includes(t.t) || /^(E-ACC-[A-Z-]+|R-S\d+)$/.test(t.t)))) { ex.quotedMissing[t.t.slice(0, 120)] = (ex.quotedMissing[t.t.slice(0, 120)] || 0) + 1; fail(P3, c3, 'a quoted text is a substring of the reliance set', t.t.slice(0, 200)); } else pass(P3, c3, 'a quoted text is a substring of the reliance set'); continue; }
@@ -923,7 +1131,9 @@ async function runSession(i, browser, opts = {}) {
   // a merge act's two things: the block whose Merge with… was pressed, and the thing chosen (the dialog's label: an id or a key)
   // the chosen thing: the dialog's radio value names a reply's thing as `r<k>:<id>`, k the k-th reply checked since the page
   // loaded (as the work file's tokens), else by the label alone (an id two replies give is then ambiguous)
-  const mergeThings = (e) => { const A = e.aKnown ? { known: e.aId } : { report: e.aReport, id: e.aId }; if (!isTid(e.bId)) return [A, { known: e.bId }];
+  const mergeThings = (e) => { const A = e.aKnown ? { known: e.aId } : { report: e.aReport, id: e.aId };
+    if (e.bRef) return [A, e.bRef.known ? { known: e.bId } : e.bRef.report ? { report: e.bRef.report, id: e.bId } : 'ambiguous']; // Task Z: the dialog names the chosen thing's reply (data-report) or the previous SDD (data-known)
+    if (!isTid(e.bId)) return [A, { known: e.bId }];
     { const g = /^r(\d+):(.+)$/.exec(e.bValue || ''); if (g && g[2] === e.bId) { const z = pasteLog[(M.pasteBase || 0) + Number(g[1])]; if (z?.sha) return [A, { report: z.sha, id: e.bId }]; } }
     const cands = [...M.rpBySha.values()].filter((rp) => (rp.obj.things || []).some((t) => t.id === e.bId) && !(rp.sha === A.report && e.bId === A.id)).map((rp) => rp.sha);
     return [A, cands.length === 1 ? { report: cands[0], id: e.bId } : cands.includes(e.sec) && cands.length > 1 ? 'ambiguous' : cands.length ? 'ambiguous' : null]; };
@@ -1584,7 +1794,7 @@ async function runSession(i, browser, opts = {}) {
     if (!done_) return;
     await page.waitForTimeout(300); // a smooth scroll ends
     const f = await page.evaluate(() => { const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const a = document.activeElement; const n = a && a.closest('[data-testid="merge-note"]'); if (!n) return { inNote: false, at: a ? `${a.tagName}${a.getAttribute('data-testid') ? `[${a.getAttribute('data-testid')}]` : ''}` : null };
-      const r = n.getBoundingClientRect(); return { inNote: true, quoted: [...n.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), sec: n.closest('[data-testid="reply"]')?.dataset.report ?? null, inView: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; });
+      const r = n.getBoundingClientRect(); return { inNote: true, quoted: [...(n.querySelector('[data-testid="merge-note-text"]') || n).querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)) /* Task Z: the note's text */, sec: n.closest('[data-testid="reply"]')?.dataset.report ?? null, inView: r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; });
     o = await observe(page);
     // Task L (CI 620b72b, V-O sessions 53, 61): in a chain of merges the pointer names the thing an earlier merge of the
     // chain took away, and its Go to the merge brings that merge's note, which names the pointer's {id} and not the block's
@@ -1595,6 +1805,23 @@ async function runSession(i, browser, opts = {}) {
     if (chainGo) ex.goToChain = (ex.goToChain || 0) + 1;
     ok(P1, c1, RC.goTo, f.inNote && (f.quoted.includes(b.id) || chainGo) && f.sec !== b.sec && f.inView, `${what}: Go to the merge on ${b.id} in reply ${b.sec?.slice(0, 8)}${ptr ? ` (pointer ${JSON.stringify(ptr)})` : ''}: ${f.inNote ? `the focus is in the merge note naming ${JSON.stringify(f.quoted)} in reply ${f.sec?.slice(0, 8)}${f.inView ? '' : ', out of view'}` : `the focus is on ${f.at}, not in a merge note`}`);
     sameState(before, stateOf(o), `${what}: Go to the merge`);
+  }
+  // Task Z (V-O1 as revised 2026-12-19: "selecting a node, opening a details element … record no act, change no decision
+  // and write nothing"; CV-O2 "Selecting a node"): a structure node pressed by click, Enter or Space. A field node opens its
+  // item's review and focuses the item; the thing node opens the block's details and focuses them (their summary, or the
+  // details element: Z-Q2). Any act the page recorded shows at the next export (V-O1 acts as performed).
+  async function zSelect(what) {
+    const L = () => page.locator('[data-testid="structure-field"], [data-testid="structure-thing"]').filter({ visible: true }); const n = await L().count(); if (!n) return;
+    const k = rz.int(0, n - 1); const how = rz.pick(['click', 'Enter', 'Space']); const before = stateOf(o); const p0 = performed.length; rec.push({ t: 'zSelect', k, how });
+    const loc = L().nth(k); const info = await loc.evaluate((e) => ({ field: e.dataset.testid === 'structure-field', key: e.dataset.key ?? null }));
+    if (how === 'click') await loc.click(); else { await loc.focus(); await page.keyboard.press(how); } await settle(); await page.waitForTimeout(150);
+    const f = await page.evaluate(({ key }) => { const a = document.activeElement; const it = key ? [...document.querySelectorAll('[data-testid="item"]')].find((x) => x.dataset.key === key) : null;
+      const td = a && a.closest('[data-testid="thing-details"]'); const r_ = it ? it.getBoundingClientRect() : null;
+      return { itemFocused: !!it && it === a, reviewOpen: !!it && !!it.querySelector('[data-testid="item-review"]')?.hasAttribute('open'), itemInView: !!r_ && r_.bottom > 0 && r_.top < innerHeight,
+        detailsFocused: !!td && (a === td || a === td.querySelector(':scope > summary')), detailsOpen: !!td && td.hasAttribute('open'), at: a ? `${a.tagName}[${a.dataset?.testid ?? ''}]` : null }; }, { key: info.key });
+    o = await observe(page); ex.zSelects = (ex.zSelects || 0) + 1;
+    ok(P1, c1, RC.zSelect, performed.length === p0 && (info.field ? f.itemFocused && f.reviewOpen && f.itemInView : f.detailsFocused && f.detailsOpen), `${what}: ${how} on ${info.field ? `the field node ${info.key}` : 'a thing node'}: ${JSON.stringify(f)}`);
+    sameState(before, stateOf(o), `${what}: selecting a structure node (${how})`);
   }
   // an act on items: returns after observing; `targets` are the keys allowed to change
   async function act(kind, fn, targets, extra = {}) {
@@ -1649,13 +1876,13 @@ async function runSession(i, browser, opts = {}) {
   }
   async function doMerge(b, R, items, blocks, pickJ = null) {
     countKnownAct('merge', b);
-    rec.push({ t: 'mergeOn', sec: b.sec, ref: b.ref, j: b.j }); const notes0 = o.mergeNotes.map(pairKey); let picked = null, pickedValue = null;
+    rec.push({ t: 'mergeOn', sec: b.sec, ref: b.ref, j: b.j }); const notes0 = o.mergeNotes.map(pairKey); let picked = null, pickedValue = null, pickedRef = null;
     const w = await act('merge', async () => { if (!(await blockButton(b.ref, 'Merge with…', b.j))) return false; const d = page.locator('[data-testid="dialog-merge"]'); const radios = d.locator('input[type="radio"]'); const nR = await radios.count(); if (nR && R.bool(0.15)) { await dialogDismiss(d, 'merge', R); return false; } if (!nR) { ex.emptyMergeDialogs = (ex.emptyMergeDialogs || 0) + 1; rec.push({ t: 'dlgCancel' }); await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; }
-      { const j = pickJ ? await pickJ(radios, nR) : R.int(0, nR - 1); picked = await radios.nth(j).evaluate(lbl); pickedValue = await radios.nth(j).getAttribute('value'); rec.push({ t: 'mergePick', j, label: picked }); await radios.nth(j).check(); } rec.push({ t: 'mergeGo' }); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
+      { const j = pickJ ? await pickJ(radios, nR) : R.int(0, nR - 1); picked = await radios.nth(j).evaluate((e) => e.getAttribute('data-thing') ?? (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim()); pickedValue = await radios.nth(j).getAttribute('value'); pickedRef = await radios.nth(j).evaluate((e) => (e.hasAttribute('data-thing') ? { report: e.getAttribute('data-report'), known: e.hasAttribute('data-known') } : null)); /* Task Z (§13 reading (4); UI-CONTRACT dialog-merge): the choice's thing is its data-thing, with data-report or data-known */ rec.push({ t: 'mergePick', j, label: picked }); await radios.nth(j).check(); } rec.push({ t: 'mergeGo' }); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
     if (w) { const notes1 = o.mergeNotes.map(pairKey), cnt = (xs, t) => xs.filter((x) => x === t).length; for (const t of new Set(notes1)) if (cnt(notes1, t) > cnt(notes0, t) || !notes0.includes(t)) M.mergeSec.set(t, new Set([...(M.mergeSec.get(t) || []), b.sec])); } // Task F: a second merge with the same note text (ids repeat across replies: session 101) is counted by the notes it adds, not by a new text // Task F (J-M6-6 C): the section whose Merge with… was pressed // Task J: by its pair
     if (w) { M.thingActs++; const bU = new Set(w.before.merges), aU = new Set(w.after.merges); if (aU.size === bU.size) ex.mergeWithoutNewNote = (ex.mergeWithoutNewNote || 0) + 1; ok(P1, c1, 'a merge is recorded as a merge note', aU.size >= 1, `merge notes ${JSON.stringify(w.before.merges)} → ${JSON.stringify(w.after.merges)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) ok(P1, c1, 'a merge changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); }
       // Task J: the merge stands, made in the section of the block whose Merge with… was pressed (CV-O2)
-      if (b.id && !b.splitFrom && picked && b.sec) { const m = madeOf(b); const e = { kind: 'merge', sec: b.sec, P: `${b.id}|${picked}`, aId: m.id, aKnown: m.known, aReport: m.report, bId: picked, bValue: pickedValue, step }; e.desc = madeDesc(e); M.made.push(e); if (!o.mergeNotes.some((n) => pairKey(n) === e.P)) ex.mergeNoteNotByPair = (ex.mergeNoteNotByPair || 0) + 1; }
+      if (b.id && !b.splitFrom && picked && b.sec) { const m = madeOf(b); const e = { kind: 'merge', sec: b.sec, P: `${b.id}|${picked}`, aId: m.id, aKnown: m.known, aReport: m.report, bId: picked, bValue: pickedValue, bRef: pickedRef, step }; e.desc = madeDesc(e); M.made.push(e); if (!o.mergeNotes.some((n) => pairKey(n) === e.P)) ex.mergeNoteNotByPair = (ex.mergeNoteNotByPair || 0) + 1; }
       else { ex.mergeNotModelled = (ex.mergeNotModelled || 0) + 1; M.mergeUnmodelled = true; } }
     return w;
   }
@@ -1996,6 +2223,7 @@ async function runSession(i, browser, opts = {}) {
     // commit, so the preview shown after it is that state's.
     if (pv) previewVsSave(pv, bytes, o, `save ${what}`); else { previewVsSave(previewOf(o), bytes, o, `save ${what} (the preview after the commit)`); ex.previewAfterCommit = (ex.previewAfterCommit || 0) + 1; }
     cardChecks(o, `save ${what}`);
+    zChecks(o, `save ${what}`, !bytes); // Task Z: and, after a refused press, the notice
     sameState(before, stateOf(o), `save ${what}`);
     await exportCheck(`export after save ${what}`);
     trace.push({ t: 'save', what, downloaded: !!bytes });
@@ -2175,7 +2403,7 @@ async function runSession(i, browser, opts = {}) {
       const x = rj.next(); const items = o.items, blocks = o.blocks;
       const pickBlock = (btn) => { const k = knownOnly(blocks).filter((z) => z.buttons.includes(btn)); const all = blocks.filter((z) => z.buttons.includes(btn)); return k.length && rj.bool(0.85) ? rj.pick(k) : all.length ? rj.pick(all) : null; };
       if (x < 0.2) { const b = rj.int(0, Math.max(0, M.prompts.length - 1)); await paste(b, 'valid', { fmt: rj.pick(FMTS), fresh: true }); ex.knownLaterPastes = (ex.knownLaterPastes || 0) + 1; knownCoverage(); }
-      else if (x < 0.34) { const b = pickBlock('Merge with…'); if (b) await doMerge(b, rj, items, blocks, async (radios, nR) => { const labels = await radios.evaluateAll((rs) => rs.map((e) => (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim())); const kn = labels.map((l, j) => [l, j]).filter(([l]) => !/^t\d+$/.test(l)); return kn.length && rj.bool(0.8) ? rj.pick(kn)[1] : rj.int(0, nR - 1); }); }
+      else if (x < 0.34) { const b = pickBlock('Merge with…'); if (b) await doMerge(b, rj, items, blocks, async (radios, nR) => { const labels = await radios.evaluateAll((rs) => rs.map((e) => (e.hasAttribute('data-thing') ? (e.hasAttribute('data-known') ? `known:${e.getAttribute('data-thing')}` : 't0') : (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim()))); /* Task Z: a known choice by data-known */ const kn = labels.map((l, j) => [l, j]).filter(([l]) => !/^t\d+$/.test(l)); return kn.length && rj.bool(0.8) ? rj.pick(kn)[1] : rj.int(0, nR - 1); }); }
       else if (x < 0.46) { const b = pickBlock('Split…'); if (b) await doSplit(b, rj, items); }
       else if (x < 0.56) { const b = pickBlock('Confirm assessed'); if (b) await doConfirm(b); }
       else if (x < 0.66) { const b = pickBlock('Reject thing'); if (b) await doRejectThing(b, items, blocks); }
@@ -2187,7 +2415,7 @@ async function runSession(i, browser, opts = {}) {
         const c = [...o.blocks.filter((z) => z.confirmation && !z.splitFrom).map((z) => ['conf', z]), ...o.blocks.filter((z) => z.splitFrom && !z.splitElsewhere && z.allButtons.includes('Clear decision') && !z.confirmation).map((z) => ['split', z]), ...o.mergeNotes.filter((n) => n.clear).map((n) => ['merge', n])];
         if (c.length) { const [kind, z] = rj.pick(c);
           if (kind !== 'merge') await doClearConfirm(z);
-          else { let cleared_ = null; const idx = o.mergeNotes.indexOf(z); const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: 'Clear decision', exact: true }); rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
+          else { let cleared_ = null; const idx = o.mergeNotes.indexOf(z); const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: o.undoName, exact: true }); /* Task Z: Undo merge */ rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
             if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `known step ${s}`);
               // Task P (m8-p-a V-O session 25): "Clear decision on the act removes it … and the other sections show the thing's
               // blocks as they would without the act" (CV-O2). A standing split of one of the merge's things that moved an
@@ -2222,6 +2450,7 @@ async function runSession(i, browser, opts = {}) {
     const clear = async (key) => { const it = o.items.find((z) => z.key === key && z.acts.clear); if (!it) { fail(P1, c1, RC.pinScene, `${key}: no Clear decision offered`); return; } const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([key]), { key }); if (w) { M.dec.delete(key); if (carriedOf(key)) { M.recon.delete(key); M.cleared.add(key); } } decTextsOk(o, `clear ${key}`); };
     const reconsider = async (key) => { const it = o.items.find((z) => z.key === key && z.acts.reconsider); if (!it) { fail(P1, c1, RC.pinScene, `${key}: no Reconsider offered`); return; } const w = await act('reconsider', () => itemButton(it.idx, 'Reconsider'), new Set(slotKeys), { key }); if (w) for (const x of o.items) if (x.dec.startsWith('Reconsidering.')) { M.recon.add(x.key); M.cleared.delete(x.key); } decTextsOk(o, `reconsider ${key}`); };
     const rejectOn = async (pred, label, scene) => { const b = o.blocks.find(pred); if (!b && scene.absentOk) { ex.sceneBlockAbsent = (ex.sceneBlockAbsent || 0) + 1; ex.notes.push(`${label}: the block is not shown (${scene.absentOk})`); return; } if (!b) { fail(P1, c1, RC.pinScene, `${label}: no such block shown; the blocks ${JSON.stringify(o.blocks.map((z) => [z.sec?.slice(0, 8), z.id, z.known ? 'known' : '', z.items]))}`); return; } step = label; await doRejectThing(b, o.items, o.blocks, { ...scene, what: label }); decTextsOk(o, label); v3(o); };
+    if (SCRIPT === 'z') { await zScript(FX, decide, clear); return; }
     if (SCRIPT !== 'c') {
       await reconsider('ot:Organization'); await reconsider('at:Organization/Name');
       await buildAndCopy('');
@@ -2249,6 +2478,35 @@ async function runSession(i, browser, opts = {}) {
       // A's t2, and "no act for the last Reject thing", are dropped
       await exportCheck('W-PRO8-Δ22 (c) export');
     }
+  }
+  // ---- Task Z (V-O1 as revised 2026-12-19: "Sessions draw merges among a reply's things …, then Accept, Reject and Clear
+  // decision on the things' items, Reject thing on either thing, and Undo merge, and press {save} in states where the text
+  // is and is not shown"): the U4 state (minimal/proposal-things.txt, t2 merged into t1), then r's draws among those acts,
+  // saving often; judged by every V-O1 clause, the UAT-3 ones included, at every step and save, and the acts at the export
+  async function zScript(FX, decide, clear) {
+    await buildAndCopy('');
+    await paste(0, 'fixed', { text: FX('proposal-things.txt') }); const h = pasteLog.at(-1).sha; decTextsOk(o, 'UAT-3 opening'); v3(o);
+    const blk = (id) => o.blocks.find((z) => !z.known && !z.splitFrom && z.report === h && z.id === id);
+    const pickT1 = async (radios, nR) => { const ids = await radios.evaluateAll((rs) => rs.map((e) => e.getAttribute('data-thing'))); const j = ids.indexOf('t1'); return j >= 0 ? j : r.int(0, nR - 1); };
+    const mergeIn = async () => { const b = r.bool(0.8) ? blk('t2') : blk('t1'); if (b && b.buttons.includes('Merge with…')) await doMerge(b, r, o.items, o.blocks, b.id === 't2' ? pickT1 : null); };
+    const undo = async () => { const z = o.mergeNotes.find((n) => n.clear); if (!z) return; let cleared_ = null; const idx = o.mergeNotes.indexOf(z);
+      const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: o.undoName, exact: true }); rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
+      if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `UAT-3 step ${step}`); } } };
+    await setName(r.bool(0.85) ? 'Aaron Damiano' : r.pick(NAMES)); await mergeIn(); decTextsOk(o, 'UAT-3 merge'); v3(o); await save('UAT-3 after the merge');
+    const KEYS_ = ['at:Organization/Name', 'at:Organization/Cost Center', 'ot:Organization'];
+    for (let s_ = 0; s_ < 16; s_++) { step = `UAT-3 ${s_}`; rec.push({ t: 'step', step }); const x = r.next();
+      if (x < 0.34) { const k = r.pick(KEYS_); const it = o.items.find((z) => z.key === k); const d = r.bool(0.7) ? 'accept' : 'reject'; const old = M.dec.get(k);
+        // the same decision again by the same name is no new decision (its time stays; the main phase's rule): not drawn
+        if (it && it.acts[d] && !(old && old.d === d && old.by === M.name)) await decide(k, d); }
+      else if (x < 0.48) { const c = o.items.filter((z) => z.acts.clear); if (c.length) await clear(r.pick(c).key); }
+      else if (x < 0.56) { const c = o.blocks.filter((b) => b.buttons.includes('Reject thing')); if (c.length) { if (!M.name) await setName('Aaron Damiano'); await doRejectThing(r.pick(c), o.items, o.blocks); } }
+      else if (x < 0.70) await undo();
+      else if (x < 0.82) { if (!o.mergeNotes.length) await mergeIn(); }
+      else if (x < 0.86) await setName(r.bool(0.5) ? '' : 'Aaron Damiano');
+      decTextsOk(o, step); if (rz.bool(0.3)) await zSelect(step); v3(o);
+      if (r.bool(0.6)) await save(step);
+    }
+    await exportCheck('UAT-3 export'); await save('UAT-3 final');
   }
   const label = (b) => { const ps = M.prompts.length; return ps; };
   try {
@@ -2378,6 +2636,7 @@ async function runSession(i, browser, opts = {}) {
       if (CMP > 0 && !M.mismatch && !PROJECT && rcmp.bool(CMP)) await save(`compare at step ${step}`); // Task R: V-O1 "sessions press it after drawn actions to compare"
       if (!M.mismatch && rn.bool(0.3)) await goToMerge(`step ${step}`); // Task F (J-M6-6 C)
       if (!M.mismatch && rj.bool(0.3)) await goToElse(`step ${step}`); // Task J (Q-M7-1 A): rj's draw, so r's and rn's are unchanged
+      if (!M.mismatch && rz.bool(0.15)) await zSelect(`step ${step}`); // Task Z: rz's draw
 
       v3(o);
     }
@@ -2386,7 +2645,7 @@ async function runSession(i, browser, opts = {}) {
       if (!fin) { // recovery: undo merges and splits, clear rejected items, confirm every thing classed as information content, accept all
         step = 'recovery';
         if (!M.name) await setName(r.pick(NAMES));
-        for (let guard = 0; guard < 20; guard++) { let cleared_ = null; const n0 = await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] > button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).count(); if (!n0) break; await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] button').filter({ hasText: 'Clear decision' }).first(); const what_ = await btn.evaluate((b) => { const n = b.closest('[data-testid="merge-note"]'); const th = b.closest('[data-testid="thing"]'); return { merge: !!n, pair: n ? [...n.querySelectorAll('[data-quoted]')].slice(0, 2).map((q) => q.textContent.replace(/\s+/g, ' ').trim()).join('|') : null, sec: b.closest('[data-testid="reply"]')?.dataset.report ?? null, from: th?.getAttribute('data-split-from') ?? null }; }); rec.push({ t: 'clearThingAct', merge: what_.merge }); cleared_ = what_; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) });
+        for (let guard = 0; guard < 20; guard++) { let cleared_ = null; const n0 = await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] > button, [data-testid="thing"][data-split-from] button').filter({ hasText: /^\s*(Clear decision|Undo merge)\s*$/ }).count(); /* Task Z: Undo merge on a merge note */ if (!n0) break; await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] button').filter({ hasText: /^\s*(Clear decision|Undo merge)\s*$/ }).first(); const what_ = await btn.evaluate((b) => { const n = b.closest('[data-testid="merge-note"]'); const th = b.closest('[data-testid="thing"]'); return { merge: !!n, pair: n ? [...(n.querySelector('[data-testid="merge-note-text"]') || n).querySelectorAll('[data-quoted]')].slice(0, 2).map((q) => q.textContent.replace(/\s+/g, ' ').trim()).join('|') : null, sec: b.closest('[data-testid="reply"]')?.dataset.report ?? null, from: th?.getAttribute('data-split-from') ?? null }; }); rec.push({ t: 'clearThingAct', merge: what_.merge }); cleared_ = what_; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) });
           if (cleared_) { const c_ = cleared_; const e = M.made.find((z) => (c_.merge ? z.kind === 'merge' && z.P === c_.pair : z.kind === 'split' && z.from === c_.from) && z.sec === c_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, 'recovery'); } } }
         for (const it of o.items) if (it.acts.clear && it.dec.startsWith('Rejected')) { const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
         for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) await doConfirm(bl);
@@ -2432,7 +2691,7 @@ function write(final) {
     properties: [P1.json(), P2.json(), P3.json()],
     acts: sum((s) => s.ex?.acts), pastes: sum((s) => s.ex?.pastes), saves: sum((s) => s.ex?.saves), refusalCodes: sum((s) => s.ex?.refusalCodes), observations: sum((s) => Object.fromEntries(Object.entries(s.ex || {}).filter(([, v]) => typeof v === 'number'))), unknownTexts: sum((s) => s.ex?.unknown), unknownHtml: Object.assign({}, ...sessions.map((s) => s.ex?.unknownHtml || {})), quotedMissing: sum((s) => s.ex?.quotedMissing),
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
-    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'rtSplitOfRelabelled', 'rowThingAcceptedType', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain', 'splitTwoInOneSection', 'batchNoCurrent', 'pointerNotJudged', 'q812TwoRefs', 'earlierKnownJudged', 'earlierKnownNoItem', 'earlierStaysJudged', 'q812ConfOnMergeBlock', 'noteKeyWrittenJudged', 'earlierOwnMergeNotJudged', 'earlierOwnMergeJudged', 'noteNeutralDetermined', 'chainNeutralAllDetermined', 'noteNeutralSaveJudged', 'noteNeutralSaveNotJudged', 'noteNeutralSurvivorRetired', 'g2EvidenceDisagrees', 'q813Open', 'q813Written', 'q813SplitOpen', 'q813SplitWritten', 'clearConfirmViaKnownMerge', 'pointerOfJudgedInChain', 'chainNoteNotPlaced', 'splitOfTwoUndone', 'rtSplitMovedToRecord', 'clearSplitKnownViaMerge', 'knownSplitKeptThroughMerge', 'viaMergeThroughKnown', 'reliancePromptRetried', 'clearMergeSplitShrunk', 'q812GoToSameSection', 'goToNamedJudged', 'goToNamedNotJudged'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1), q812Form: sum((s) => s.ex?.q812Form), rowThingUnjudgedWhy: sum((s) => s.ex?.rowThingUnjudgedWhy), q812Conf: sum((s) => s.ex?.q812Conf), pq2SplitMergedAway: sum((s) => s.ex?.pq2SplitMergedAway), pq2Sessions: sessions.filter((s) => s.ex?.pq2SplitMergedAway).map((s) => Number(s.seed.split('/').pop())),
+    counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'rtSplitOfRelabelled', 'rowThingAcceptedType', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain', 'splitTwoInOneSection', 'batchNoCurrent', 'pointerNotJudged', 'q812TwoRefs', 'earlierKnownJudged', 'earlierKnownNoItem', 'earlierStaysJudged', 'q812ConfOnMergeBlock', 'noteKeyWrittenJudged', 'earlierOwnMergeNotJudged', 'earlierOwnMergeJudged', 'noteNeutralDetermined', 'chainNeutralAllDetermined', 'noteNeutralSaveJudged', 'noteNeutralSaveNotJudged', 'noteNeutralSurvivorRetired', 'g2EvidenceDisagrees', 'q813Open', 'q813Written', 'q813SplitOpen', 'q813SplitWritten', 'clearConfirmViaKnownMerge', 'pointerOfJudgedInChain', 'chainNoteNotPlaced', 'splitOfTwoUndone', 'rtSplitMovedToRecord', 'clearSplitKnownViaMerge', 'knownSplitKeptThroughMerge', 'viaMergeThroughKnown', 'reliancePromptRetried', 'clearMergeSplitShrunk', 'q812GoToSameSection', 'goToNamedJudged', 'goToNamedNotJudged', 'zChecked', 'zHolds', 'zSelects', 'zExplainUnjudged', 'zFieldNamesUnjudged', 'zOrderUnjudged'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), zNotHolds: sum((s) => s.ex?.zNotHolds), zExplainUnjudgedWhy: sum((s) => s.ex?.zExplainUnjudgedWhy), zHoldsSessions: sessions.filter((s) => s.ex?.zHolds).map((s) => Number(s.seed.split('/').pop())), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1), q812Form: sum((s) => s.ex?.q812Form), rowThingUnjudgedWhy: sum((s) => s.ex?.rowThingUnjudgedWhy), q812Conf: sum((s) => s.ex?.q812Conf), pq2SplitMergedAway: sum((s) => s.ex?.pq2SplitMergedAway), pq2Sessions: sessions.filter((s) => s.ex?.pq2SplitMergedAway).map((s) => Number(s.seed.split('/').pop())),
       // Task K: the open states, counted apart (Q-M8-6, Q-M8-8 by outcome; Q-M8-7 by what the block offers), with their sessions
       openScope: sum((s) => s.ex?.openScope), openScopeSessions: sessions.filter((s) => s.ex?.openScope).map((s) => Number(s.seed.split('/').pop())), q87: sum((s) => s.ex?.q87), q87Sessions: sessions.filter((s) => s.ex?.q87).map((s) => Number(s.seed.split('/').pop())), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
     regressions: Object.fromEntries(Object.entries(REGRESSIONS).map(([k, ids]) => { const ran = sessions.filter((s) => ids.includes(Number(s.seed.split('/').pop()))); return [k, { sessions: ids.length, ran: ran.length, failing: ran.filter((s) => !s.ok).map((s) => Number(s.seed.split('/').pop())).sort((a, b) => a - b) }]; })),

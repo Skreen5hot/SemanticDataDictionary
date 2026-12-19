@@ -1073,17 +1073,21 @@ const winOk = (at, w) => !!at && ISO_AT.test(at) && Date.parse(at) >= Math.floor
 const workActs = (w) => { const seq = []; let name = ''; for (const a of (w?.acts || [])) { if (!Array.isArray(a)) continue; if (a[0] === 'setName') { name = a[1]; continue; } if (/^(decide|setNullEquivalents|acceptAll|clear|reject|merge|split|confirm|reconsider|keep)/i.test(String(a[0]))) seq.push({ a, name }); } return seq; };
 async function workFiles(s) { const out = []; for (const f of await s.list('sdd/work')) out.push({ f, text: await s.readFile(`sdd/work/${f}`) }); return out; }
 const mainThing = (s, id) => s.p.getByRole('main').locator(`[data-testid="thing"][data-thing="${id}"]`);
-async function mergeT2t1(s) {
+// Task Z (W-PRJ-Δ16 restated 2026-12-19; §13 reading (4)): on this page the dialog opened on t2 is titled by t2's
+// description, `Merge the cost center an organization is charged to (Organization) with`, and "choose t1" selects t1's
+// choice by data-thing (UI-CONTRACT UAT-3 "Merge with…"); page 96c1b02e (old) keeps its own dialog, `Merge t2 with`
+async function mergeT2t1(s, old = false) {
   await mainThing(s, 't2').first().getByRole('button', { name: 'Merge with…', exact: true }).click(); await s.settle();
-  const d = s.p.getByRole('dialog', { name: 'Merge t2 with', exact: true }); if (!(await d.count())) return false;
-  await d.first().getByRole('radio', { name: 't1', exact: true }).check(); await d.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); return true;
+  const d = s.p.getByRole('dialog', { name: old ? 'Merge t2 with' : 'Merge the cost center an organization is charged to (Organization) with', exact: true }); if (!(await d.count())) return false;
+  if (old) await d.first().getByRole('radio', { name: 't1', exact: true }).check(); else await d.first().locator('input[type="radio"][data-thing="t1"]').check();
+  await d.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); return true;
 }
 /** The visible merge notes of the main pane and the refused-save notice beside Save SDD to project. */
 const draftState = (s) => s.p.evaluate(() => {
   const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
   const main = document.querySelector('main') || document.body;
-  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')) }));
+  const notes = [...main.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((m) => ({ thing: m.closest('[data-testid="thing"]')?.dataset.thing ?? null, /* Task Z (§13 reading (2)): the note's text in the merge's details */ text: (() => { const x = m.querySelector('[data-testid="merge-note-text"]'); return x ? norm(x.textContent) : null; })() }));
   const items = [...main.querySelectorAll('[data-testid="item"]')].filter(vis).map((i) => [i.dataset.key, norm(i.querySelector('[data-testid="decision"]')?.textContent)]);
   const e = [...document.querySelectorAll('[data-testid="save-refusal"]')].find(vis); let refusal = null;
   if (e) { const link = e.querySelector('[data-testid="save-refusal-link"]'); const c = e.cloneNode(true); c.querySelector('[data-testid="save-refusal-link"]')?.remove();
@@ -1097,7 +1101,7 @@ await scene('W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is 
   const c0 = await computer(); const o = await page(c0, old.url);
   await o.openFolder(); await o.makeProject('P16 unnamed merge'); await o.addSchema(F('minimal-organization.json')); await o.openSchema(); await o.start();
   await o.build(); await o.copy(); await o.paste(rd(W('minimal/proposal-things.txt')));
-  const t0m = Date.now(); const merged = await mergeT2t1(o); const wm1 = { t0: t0m, t1: Date.now() };
+  const t0m = Date.now(); const merged = await mergeT2t1(o, true); const wm1 = { t0: t0m, t1: Date.now() };
   if (!merged) { await c0.close(); return 'harness: page 96c1b02e opened no "Merge t2 with" dialog with Your name empty'; }
   await o.name(BY); const wa = []; for (const k of KEYS) { const t = Date.now(); await o.accept(k); wa.push({ t0: t, t1: Date.now() }); }
   await o.waitSaved(); await o.p.waitForTimeout(300); const files = await projectFiles(o); await c0.close();
@@ -1126,9 +1130,9 @@ await scene('W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is 
   const work1 = await workFiles(s);
   const before = allF(refused, eq(place.focused, true, `Go to the merge: the merge note focused (${place.active})`), eq(work1, work0, 'the draft (its work file) after the refused save'));
   if (before !== true) { await c.close(); return before; }
-  await s.p.getByRole('main').locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+  await s.p.getByRole('main').locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Undo merge', exact: true }).click(); await s.settle(); // Task Z (§13 reading (3)): Clear decision on the note is its Undo merge
   const t2m = Date.now(); const again = await mergeT2t1(s); const wm2 = { t0: t2m, t1: Date.now() };
-  if (!again) { await c.close(); return 'no "Merge t2 with" dialog for the merge made again'; }
+  if (!again) { await c.close(); return 'no Merge dialog named for t2 ("Merge the cost center an organization is charged to (Organization) with") for the merge made again'; }
   const nameNow = (await draftState(s)).name;
   await s.waitSaved(); const tsa = Date.now(); await s.save(); let path; try { path = await s.waitCommitted(); } catch { const v = await draftState(s); await c.close(); return `the save after the merge made again (Your name ${JSON.stringify(nameNow)}) was not made: ${JSON.stringify(v.refusal ?? v.message)}`; }
   const tsb = Date.now(); const text = await s.readFile(path); const j = JSON.parse(text);
