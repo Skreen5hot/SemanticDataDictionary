@@ -158,7 +158,8 @@ export const CARRIED_HEADING = 'Carried from the previous SDD';
 /** CV-O3 (2026-12-13, OO-8): under a Build prompt refused for SDD R-S41, and the confirmation of Start without previous SDD. */
 export const START_WITHOUT_NOTE_TEXT = 'This previous SDD was made from another source, so no prompt can name it. Start without previous SDD starts a fresh review of this source: nothing is carried from it, and every item is open.';
 export const START_WITHOUT_CONFIRM_TEXT = "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them.";
-export const KEPT_FOR_ACTS_TEXT = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.";
+// CV-O2 (2026-12-19, UAT-3): the merge's Clear decision is labelled Undo merge, so the text names both.
+export const KEPT_FOR_ACTS_TEXT = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act.";
 
 /** CV-O2 (2026-12-14, Q-D3): what a session act that needs a name answers when Your name is empty. */
 export const NAME_FIRST_TEXT = 'Type your name first.';
@@ -910,9 +911,23 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (info(sp.thing)) splits.push({ ...sp, index: i, rep: find(sp.thing), token: `s${i}` });
     });
     const splitOf = (tok) => splits.find((x) => x.token === tok);
+    // CV-O2 *The planned structure*, Order (2026-12-19, UAT3-B1 settled): a merge's **thing order** is the group of the
+    // thing chosen in its dialog (`b`), then the group of the thing whose Merge with... was pressed (`a`), a thing
+    // already listed not listed again; a thing's group is the thing order of the latest earlier merge, not undone,
+    // that holds it, else the thing alone. It depends only on the merges held, in the order made: no decision,
+    // survivor, save or block placement changes it.
+    const thingOrders = [];
+    merges.forEach((m, i) => {
+      const group = (t) => { for (let j = i - 1; j >= 0; j--) if (thingOrders[j].includes(t)) return thingOrders[j]; return [t]; };
+      const o = [];
+      for (const t of [...group(m.b), ...group(m.a)]) if (!o.includes(t)) o.push(t);
+      thingOrders.push(o);
+    });
+    /** A block's (or a thing's) thing order: that of the latest merge whose thing order holds `tok`, else `tok` alone. */
+    const thingOrderOf = (tok) => { for (let j = thingOrders.length - 1; j >= 0; j--) if (thingOrders[j].includes(tok)) return thingOrders[j]; return [tok]; };
     const keyCache = new Map();
     const model = {
-      info, find, merges, splits, members, splitOf,
+      info, find, merges, splits, members, splitOf, thingOrders, thingOrderOf,
       /** Whether `tok` survives a merge whose saved survivor is undetermined (CV-O2, Q-M7-3 option B). */
       undetermined: (tok) => pending.has(tok),
       /** Whether `tok` survives any merge (it has members other than itself). */
@@ -1160,6 +1175,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       auth.set(m, R);
     }
     const h8 = (R) => s.reports[R].sha256.slice(0, 8);
+    /**
+     * CV-O2 (2026-12-19, UAT-3): a thing as the page names it to a person: its label and class (the reply's, or the
+     * previous SDD's for a known thing), whether it is known, and its id or key and reply for the details. Read only.
+     */
+    const thingFace = (tok) => {
+      const i = model.info(tok);
+      if (!i) return { token: tok, name: parseToken(tok)?.key ?? tok, label: null, class: null, classLabel: null, known: false, evidence: [], rationale: null, reportSha: null };
+      return { token: tok, name: i.name, label: i.label, class: i.class, classLabel: terms.label(i.class), known: i.known, evidence: i.evidenceOrder, rationale: i.rationale,
+        reportSha: i.known ? null : i.reportSha };
+    };
     const groups = [];
     for (const R of [...byReport.keys()].sort((x, y) => x - y)) {
       const a = validatedAnswer(R);
@@ -1209,6 +1234,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           mergeNotes: notes.filter(here).map((m) => ({
             a: model.info(m.a).name, b: model.info(m.b).name, determined: m.determined, survivor: m.determined ? model.savedKey(model.find(m.survivor)) : null,
             tokens: [m.a, m.b], rows: mergeRows.get(`${m.a} ${m.b}`) || [],
+            // CV-O2 (2026-12-19, UAT-3, The planned structure): the two things of the merge, as their replies (or the
+            // previous SDD) give them, for the figure and the merge's details. Read only.
+            things: [m.a, m.b].map(thingFace),
           })),
           // J-M8-5 (2026-12-16): each pointer carries the report of the section its text names (`report`), so that its Go to
           // focuses the authoritative note, block or confirmation there, not a copy another section shows.
@@ -1267,6 +1295,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           const eff = model.effOfAttr(it.key, base);
           const owner = sourceOf(it.slot, s.inventory).source.owner;
           it.thing = eff;
+          // CV-O2 (2026-12-19, UAT-3): the thing the proposal shown says it is about, before a merge re-points it (the
+          // figure's order).
+          it.aboutToken = base;
           // CV-O2 (2026-12-14, Q-M7-3, option B): an attribute about a merged thing whose saved survivor is undetermined
           // has the chooser unless the thing that shows the merge is its owning type's effective referent; otherwise the
           // chooser is offered when the key the save writes for its thing is not the owning type's key.
@@ -1308,7 +1339,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           ...list.filter((x) => !x.split && x.token !== b.token && !x.known).map((x) => ({ token: x.token, name: x.name })),
           ...(s.previous ? s.previous.things : []).map((t) => knownToken(t.key)).filter((t) => model.find(t) !== b.token && t !== b.token)
             .filter((t) => model.find(t) === t).map((t) => ({ token: t, name: parseToken(t).key })),
-        ];
+        ].map((x) => ({ ...x, ...thingFace(x.token) }));
+        b.face = b.split ? null : thingFace(b.token);
+        // CV-O2, Order (UAT3-B1 settled): the block's thing order, and each choice's (its group if Merge were pressed now).
+        b.order = model.thingOrderOf(b.token).map(thingFace);
+        for (const x of b.mergeOptions) x.order = model.thingOrderOf(x.token);
       }
       const rep = s.reports[R].report;
       groups.push({
@@ -2046,7 +2081,12 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const act = saveAct(effective, model, relations);
     if (act === null) return { message: 'Check a reply that validates before saving.' };
     const r = applyAct(act);
-    if (r.error) return refusalOf(r.error, act, effective, model);
+    if (r.error) {
+      const out = refusalOf(r.error, act, effective, model);
+      // CV-O3 (2026-12-19, UAT-3): whether this refusal is A merge not ready to save. Read only; the refusal is unchanged.
+      const notReady = mergeNotReady(out.rows[0], act, model);
+      return notReady ? { ...out, notReady } : out;
+    }
     const unrecorded = notRecorded(r.value, final, model, relations);
     if (unrecorded !== null) return notRecordedRefusal(unrecorded);
     return { bytes: canonicalBytes(r.value), value: r.value, withdrawn };
@@ -2087,6 +2127,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       saves: false, code: row ? row.code : null, key: row ? row.key : r.unrecorded ?? (r.unnamed && r.unnamed.place.kind === 'item' ? r.unnamed.place.key : null),
       message: row ? row.message ?? null : null, row, rows: r.rows ?? null, things: r.things ?? null, place: r.place ?? (r.unnamed ? r.unnamed.place : null),
       unnamed: r.unnamed ?? null, unrecorded: r.unrecorded ?? null, notRecorded: 'unrecorded' in r, text: r.message ?? null,
+      notReady: r.notReady ?? null,
     };
   }
 
@@ -2286,6 +2327,59 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       return { rows: [row], things: [null], place: { kind: 'previous' } };
     }
     return { rows: [row], things: [null], place: { kind: row.key !== null ? 'item' : null } };
+  }
+
+  /**
+   * CV-O3 (2026-12-19, UAT-3, **A merge not ready to save**): the page's reading of SDD R-S39 over the state, for the
+   * save's refusal `row` of the act `act`. It holds exactly when (a) the refusal is E-ACC-THING-ACT and the first act
+   * R-S39 refuses, in the save's order (merges as made, then splits), is a merge M; (b) at least one of M's references
+   * is unresolved (it names no thing the save writes before its merges and splits); (c) neither names the referent of a
+   * type rejected in this session (F3); and (d) each unresolved thing could be named by accepting an attribute item not
+   * now accepted, whose proposal currently shown gives that thing as its `about`. Returns null, or {id, a, b, keyed,
+   * fields: [{key, name, type}]}: the fields to review, those of the thing whose block shows M first, each thing's in
+   * skeleton order. It records, writes and changes nothing; the refusal and its row are the save's, unchanged.
+   */
+  function mergeNotReady(row, act, model) {
+    if (!row || row.code !== 'E-ACC-THING-ACT') return null;
+    const d = act.decisions;
+    // (a) The first act R-S39 refuses: each merge tried with the ones before it, with no split or confirmation.
+    let i = -1;
+    for (let j = 0; j < d.merges.length && i < 0; j++) {
+      const r = applyAct(act, { ...d, merges: d.merges.slice(0, j + 1), splits: [], confirmations: [] });
+      if (r.error && r.error.code === 'E-ACC-THING-ACT') i = j;
+    }
+    if (i < 0) return null;
+    const M = model.merges[i];
+    if (!M) return null;
+    const at = actThings();
+    const judged = [M.a, M.b].map((t) => ({ token: t, j: at.judge(t) }));
+    if (judged.some((x) => x.j.fail === 'rejected')) return null; // (c)
+    if (!judged.some((x) => x.j.fail === 'unresolved')) return null; // (b): R-S39's third key rule decides it
+    // CV-O3 (UAT3-B1 settled, 2026-12-19): the fields to review in M's field order (M's thing order).
+    const order = (model.thingOrders[i] || [M.b, M.a]).filter((t) => t === M.a || t === M.b);
+    const same = (x, y) => {
+      const p = parseToken(x), q = parseToken(y);
+      if (!p || !q || p.known !== q.known) return false;
+      return p.known ? p.key === q.key : sameReply(p.reportId) === sameReply(q.reportId) && p.id === q.id;
+    };
+    const fields = [];
+    for (const tok of order) {
+      if (judged.find((x) => x.token === tok).j.fail !== 'unresolved') continue;
+      const mine = [];
+      for (const slot of slots()) {
+        if (slot.kind !== 'attribute') continue;
+        const e = effectiveDecision(slot.key);
+        if (e && e.decision === 'accept') continue;
+        const p = shownProposal(slot.key);
+        if (!p || p.carried || !Number.isInteger(p.reportId) || !p.mapping || !namesThing(p.mapping.about)) continue;
+        if (!same(tokenIn(p.reportId, p.mapping.about), tok)) continue;
+        const src = sourceOf(slot, s.inventory).source;
+        mine.push({ key: slot.key, name: src.name ?? slot.key, type: (s.inventory.objectTypes.find((t) => t.key === src.owner)?.name) ?? src.owner });
+      }
+      if (mine.length === 0) return null; // (d)
+      fields.push(...mine);
+    }
+    return { id: `${M.a} ${M.b}`, a: M.a, b: M.b, keyed: row.key !== null && row.key !== undefined, fields };
   }
 
   /**

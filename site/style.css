@@ -215,3 +215,73 @@ table.saved-values tbody th { font-weight: 600; width: 13em; }
 .rel-end.unresolved { font-weight: 400; font-style: italic; color: var(--muted); }
 .relationship-index { margin: 0 0 16px; }
 .saved-cards > h3, .relationship-index > h3 { color: var(--fg); } /* as the approved card's group headings (h3) */
+/* UAT-3 (2026-12-19), merge clarity: CV-O2 *The planned structure*. The figure is drawn by the page in HTML and CSS: the
+   thing node above, each field node below it, joined to it by a line whose arrowhead is at the thing node. The lines
+   are drawing only (aria-hidden); they are not relations and are never saved. */
+.item-controls > .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button.secondary { background: transparent; color: var(--accent); }
+.thing.draft.has-merge { display: grid; grid-template-columns: minmax(0, max-content) minmax(16em, 1fr); column-gap: 16px; align-items: start; }
+.thing.draft.has-merge > * { grid-column: 1 / -1; }
+.thing.draft.has-merge > .structure { grid-column: 1; grid-row: 1; }
+.thing.draft.has-merge > .merge-place { grid-column: 2; grid-row: 1; }
+@media (max-width: 760px) { .thing.draft.has-merge { display: block; } }
+.structure { margin: 0 0 8px; padding: 8px 12px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); width: fit-content; max-width: 100%; }
+.structure-head p { margin: 0; }
+.structure-caption { font-weight: 600; font-size: .9rem; }
+.structure-caption.selected { color: var(--ok); }
+.structure-legend { font-size: .8rem; color: var(--muted); margin-bottom: 8px !important; }
+.structure-graph { margin-top: 6px; }
+.structure-thing { display: block; text-align: left; background: var(--card); color: var(--fg); border: 2px solid var(--accent); border-radius: 6px;
+  padding: 4px 12px; font-weight: 600; max-width: 100%; }
+.structure-thing-line { display: block; }
+.structure-merged { display: block; font-size: .8rem; font-weight: 600; color: var(--accent); }
+.structure-thing .tag { display: block; font-size: .8rem; }
+.structure-thing .q, .structure-field .q, .merge-status .q, .merge-not-ready .q, .refusal-text .q, .dialog-merge .choice-body .q,
+.dialog-merge .dialog-title .q, .dialog-merge-effect .q {
+  font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0; overflow-wrap: break-word; }
+/* The lines: a rail from the arrowhead under the thing node down to the last field, a stub to each field node. */
+.structure-fields { position: relative; margin-left: 20px; padding-top: 12px; }
+.structure-fields::before { content: ''; position: absolute; left: -5px; top: 0; width: 0; height: 0;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid var(--accent); }
+.structure-fields::after { content: ''; position: absolute; left: 0; top: 8px; height: 5px; border-left: 2px solid var(--accent); }
+.structure-branch { position: relative; padding: 4px 0 4px 26px; }
+.structure-link { position: absolute; left: 0; top: 0; width: 22px; height: 50%; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+.structure-branch:not(:last-child)::before { content: ''; position: absolute; left: 0; top: 50%; bottom: 0; border-left: 2px solid var(--accent); }
+.structure-field { display: inline-flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; text-align: left; background: var(--card); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; max-width: 100%; }
+.structure-field-name { font-weight: 600; }
+.structure-field-status { font-size: .85em; color: var(--muted); }
+.structure-field.selected { border-color: var(--ok); }
+.structure-field.selected .structure-field-status { color: var(--ok); }
+.structure-field.rejected { border-color: var(--bad); }
+.structure-field.rejected .structure-field-status { color: var(--bad); }
+.structure-field.undecided { border-style: dashed; }
+.structure-empty { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.structure-thing:focus-visible, .structure-field:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The merge's place, beside the figure. */
+.merge-place { display: grid; gap: 8px; margin: 0 0 8px; }
+.merge-note { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 8px 12px; background: var(--card); }
+.merge-note:focus { outline: 2px solid var(--accent); }
+.merge-status { margin: 0 0 6px; font-weight: 600; color: var(--fg); }
+.merge-not-ready { margin: 0 0 4px; font-weight: 600; color: var(--bad); }
+.merge-note .control { grid-template-columns: max-content 1fr; }
+.merge-details, .thing-details, .refusal-details, .dialog-merge-details { margin-top: 6px; }
+.merge-details > summary, .thing-details > summary, .refusal-details > summary, .dialog-merge-details > summary { cursor: pointer; color: var(--muted); }
+.thing-details .detail, .merge-details .detail { margin: 4px 0; }
+/* The mapping review: the title opens the comparison, the effect lines and the details. */
+.item-review > summary { cursor: pointer; list-style-position: inside; }
+.item-review > summary > h4 { display: inline; margin: 0; font-size: .95rem; color: var(--fg); }
+.item-review[open] > summary { margin-bottom: 4px; }
+.item-review-body { padding: 4px 0 4px 12px; border-left: 2px solid var(--line); margin: 4px 0 6px; }
+.effects { margin: 6px 0; display: grid; gap: 2px; }
+/* A refused save for a merge not ready to save. */
+div.refusal .refusal-text { margin: 0; }
+/* The readable Merge dialog. */
+.dialog-merge { max-width: 40em; }
+.dialog-title { font-weight: 600; }
+.merge-choice .choice { align-items: flex-start; }
+.choice-body > span { display: block; }
+.choice-thing { font-weight: 600; }
+.choice-fields, .choice-reply { font-size: .9em; color: var(--muted); }
+.dialog-merge-effect { font-weight: 600; }
+.dialog-merge-no-accept { color: var(--muted); }

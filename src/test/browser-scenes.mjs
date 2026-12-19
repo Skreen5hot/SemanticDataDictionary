@@ -91,7 +91,14 @@ const HELPERS = `
   const txt = (el) => el ? el.textContent.replace(/\\s+/g, ' ').trim() : null;
   // 2026-12-18 (UAT-1; CV-O3 *Where the outcome is shown*): a merge note holds the save preview's row and the preview
   // note when the preview refuses on it; the note's own text is read without them.
-  const noteTxt = (el) => { if (!el) return null; const c = el.cloneNode(true); for (const x of c.querySelectorAll('[data-save-check], [data-testid="preview-note"]')) x.replaceWith(); return txt(c); };
+  // 2026-12-19 (UAT-3, the §13 preamble's reading (2)): "the note reads" reads the note's text, now in the merge's
+  // details (merge-note-text); the merge note is the merge's place, with its status and Undo merge.
+  const noteTxt = (el) => (el ? txt(el.querySelector('[data-testid="merge-note-text"]')) : null);
+  // Reading (4): a choice of the Merge dialog is found by its thing (data-thing), no longer by its label.
+  const choice = (d, id) => $$('input[type="radio"]', d).find((x) => x.dataset.thing === id);
+  // A block's own buttons: not an item's, a merge note's, a confirmation's or its structure's nodes (UAT-3).
+  const ownButtons = (b, more = []) => $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="confirmation"]') &&
+    !x.closest('[data-testid="structure"]') && !more.some((m) => x.closest(m))).map((x) => x.textContent.trim());
 `;
 const results = [];
 const check = (name, ok, why = '') => { results.push({ name, ok: Boolean(ok), why }); };
@@ -237,17 +244,19 @@ try {
     const d = document.querySelector('[data-testid="dialog-merge"]');
     const radios = $$('input[type="radio"]', d);
     const name = d.getAttribute('aria-label') || txt(document.getElementById(d.getAttribute('aria-labelledby')));
-    const res = { role: d.getAttribute('role'), name, radios: radios.map((r) => r.getAttribute('aria-label') || txt(r.closest('label'))), cancel: Boolean(btn('Cancel', d)) };
+    // Restated 2026-12-19 (UAT-3, the §13 preamble's readings (2)-(4)): the dialog is titled by t2's description, its one
+    // choice is t1's (by data-thing), the note's text is read in its details, and its Clear decision is Undo merge.
+    const res = { role: d.getAttribute('role'), name, radios: radios.map((r) => r.dataset.thing), cancel: Boolean(btn('Cancel', d)) };
     radios[0].click(); click('Merge', d);
     const note = document.querySelector('[data-testid="merge-note"]');
-    res.note = txt(note && note.querySelector('[data-quoted]') ? note : note);
+    res.note = noteTxt(note);
     res.noteInThings = Boolean(note && note.closest('[data-testid="things"]'));
-    res.noteClear = Boolean(note && btn('Clear decision', note));
+    res.noteClear = Boolean(note && btn('Undo merge', note) && !btn('Clear decision', note));
     res.ccUnderT1 = Boolean(thing('t1') && thing('t1').contains(item('at:Organization/Cost Center')));
     res.ccSelect = Boolean(item('at:Organization/Cost Center').querySelector('select[aria-label="Relation"]'));
     res.t2 = Boolean(thing('t2'));
     return res;`);
-  check('W-PRO8-Δ2 dialog Merge t2 with: one radio (t1), Cancel', m0.role === 'dialog' && m0.name === 'Merge t2 with' && JSON.stringify(m0.radios) === JSON.stringify(['t1']) && m0.cancel, JSON.stringify(m0));
+  check('W-PRO8-Δ2 dialog Merge t2 with: one radio (t1), Cancel', m0.role === 'dialog' && m0.name === 'Merge the cost center an organization is charged to (Organization) with' && JSON.stringify(m0.radios) === JSON.stringify(['t1']) && m0.cancel, JSON.stringify(m0));
   check('W-PRO8-Δ2 merge-note in things with Clear decision; Cost Center under t1 with no chooser', m0.note && m0.note.startsWith('t2 and t1 will be saved as ot:Organization.') && m0.noteInThings && m0.noteClear && m0.ccUnderT1 && !m0.ccSelect, JSON.stringify(m0));
   const sddD2 = await save();
   check('W-PRO8-Δ2 Save SDD -> one download, minimal/sdd-merged-new.jsonld except at', sddD2.text && mask(sddD2.text) === mask(fs.readFileSync(W('minimal/sdd-merged-new.jsonld'), 'utf8')), sddD2.text ? 'differs' : sddD2.why);
@@ -341,7 +350,7 @@ try {
 
   // Merge t2 with t1 (proposal-things), then the same reply again: W-PRO8-Δ2's SDD.
   const MERGE_STATE = `const note = document.querySelector('[data-testid="merge-note"]');
-    return { sections: ${SECTIONS}, note: txt(note), inThings: Boolean(note && note.closest('[data-testid="things"]')), clear: Boolean(note && btn('Clear decision', note)),
+    return { sections: ${SECTIONS}, note: noteTxt(note), inThings: Boolean(note && note.closest('[data-testid="things"]')), clear: Boolean(note && btn('Undo merge', note)),
       ccUnderT1: Boolean(thing('t1') && thing('t1').contains(item('at:Organization/Cost Center'))), t2: Boolean(thing('t2')), onePerKey: ${ONE_PER_KEY} };`;
   await fresh('J-M4-2 merge');
   await relayMinimal('minimal/proposal-things.txt');
@@ -499,7 +508,7 @@ try {
   const within = (at, w) => typeof at === 'string' && Date.parse(at) >= Date.parse(w[0]) && Date.parse(at) <= Date.parse(w[1]);
   const acceptIn = (k) => timed(`click('Accept', item(${JSON.stringify(k)}))`);
   const mergeIn = (from, to) => timed(`click('Merge with…', thing(${JSON.stringify(from)})); const d = document.querySelector('[data-testid="dialog-merge"]');
-    $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(to)}).click(); click('Merge', d)`);
+    $$('input[type="radio"]', d).find((x) => x.dataset.thing === ${JSON.stringify(to)}).click(); click('Merge', d)`);
   const refusalState = () => ev(`${HELPERS} const n = document.querySelector('[data-testid="save-refusal"]'); return { notice: txt(n), reason: txt(document.querySelector('[data-testid="save-refusal-reason"]')),
     link: txt(document.querySelector('[data-testid="save-refusal-link"]')), quoted: n ? $$('[data-quoted]', n).map(txt) : [],
     rows: $$('[data-testid="problem-row"]').map((r) => [(r.closest('[data-testid="merge-note"]') ? 'merge' : null) ?? r.closest('[data-testid="item"]')?.dataset.key ?? r.closest('[data-testid="thing"]')?.dataset.thing ?? null, txt(r)]) };`);
@@ -660,7 +669,7 @@ try {
     w[CCK] = await acceptIn(CCK);
     await nextSecond();
     const wm = await mergeIn('t2', 't1');
-    const note = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); return { text: txt(n), onT1: Boolean(n && thing('t1') && thing('t1').contains(n)) };`);
+    const note = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); return { text: noteTxt(n), onT1: Boolean(n && thing('t1') && thing('t1').contains(n)) };`);
     const out = await save();
     const want = cliOne(x, [c], { by: 'Dana', decisions: [E(ORGK, c, 'Aaron Damiano', T(1)), E(NAMEK, c, 'Aaron Damiano', T(1)), E(CCK, c, 'Dana', T(2))],
       merges: [{ pair: [{ report: c.sha, id: 't2' }, { report: c.sha, id: 't1' }], by: 'Dana', at: T(3) }] });
@@ -692,13 +701,13 @@ try {
     const st = await refusalState();
     const go = st.link ? await goToState() : null;
     check('W-PRO1-Δ21 (b) merge on reply A, then reply B (another reply with the same ids): every item under B; A\'s section stays with the kept-for-acts note and the merge note; Accept x3; Save SDD -> nothing downloaded; E-ACC-THING-ACT (key —) on the merge note; the notice exactly; Go to the merge focuses the note',
-      statusB.startsWith('Validated:') && shown.sections === 2 && shown.kept === "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act." && !shown.keptB &&
+      statusB.startsWith('Validated:') && shown.sections === 2 && shown.kept === "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act." && !shown.keptB &&
       shown.noteInA && !shown.noteInB && shown.itemsInB && shown.itemsInB.length === 3 && shown.itemsInA === 0 &&
       out.refused && out.count === 0 && st.rows.some(([w, r]) => w === 'merge' && r.startsWith('E-ACC-THING-ACT · — ·')) &&
       st.notice === 'Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.) Go to the merge' &&
       st.link === 'Go to the merge' && go && go.testid === 'merge-note' && go.inView,
       JSON.stringify({ statusB, shown, out, st, go }));
-    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    await ev(`${HELPERS} click('Undo merge', document.querySelector('[data-testid="merge-note"]'));`);
     const after = await ev(`${HELPERS} return { sections: $$('[data-testid="reply"]').length, notice: Boolean(document.querySelector('[data-testid="save-refusal"]')) };`);
     const again = await save();
     const t = again.text;
@@ -716,7 +725,7 @@ try {
     await mergeIn('t2', 't1');
     const status = await pasteText(PROP_A);
     const st = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]');
-      return { sections: $$('[data-testid="reply"]').length, note: txt(n), onT1: Boolean(n && thing('t1') && thing('t1').contains(n)), kept: Boolean(document.querySelector('[data-testid="kept-for-acts"]')) };`);
+      return { sections: $$('[data-testid="reply"]').length, note: noteTxt(n), onT1: Boolean(n && thing('t1') && thing('t1').contains(n)), kept: Boolean(document.querySelector('[data-testid="kept-for-acts"]')) };`);
     await acceptAll3();
     const out = await save();
     check('W-PRO1-Δ22 merge, then the same reply checked again -> one reply section, the merge note still on t1, no kept-for-acts note; Accept x3; Save SDD -> minimal/sdd-merged-new.jsonld except at',
@@ -774,7 +783,7 @@ try {
     const s2 = await ev(`${HELPERS} ${STATE}`);
     const f2 = await focusedButton();
     await mergeIn('t2', 't1');
-    const s3 = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); return { note: txt(n), onT1: Boolean(n && thing('t1').contains(n)), clear: Boolean(n && btn('Clear decision', n)), t2: Boolean(thing('t2')) };`);
+    const s3 = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); return { note: noteTxt(n), onT1: Boolean(n && thing('t1').contains(n)), clear: Boolean(n && btn('Undo merge', n)), t2: Boolean(thing('t2')) };`);
     const material = await exportOf(`click('Export review details');`);
     await ev(`${HELPERS} click('Reject thing', thing('t1'));`);
     const texts = await ev(`${HELPERS} return ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'].map((k) => txt(item(k).querySelector('[data-testid="decision"]')));`);
@@ -790,7 +799,7 @@ try {
       JSON.stringify(texts) === JSON.stringify(Array(3).fill('Rejected by Aaron Damiano')) && out.refused && out.count === 0 && st.rows.some(([w, r]) => w === 'merge' && r.startsWith('E-ACC-THING-ACT · — ·')) &&
       st.notice === 'Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.) Go to the merge',
       JSON.stringify({ texts, out, st }));
-    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    await ev(`${HELPERS} click('Undo merge', document.querySelector('[data-testid="merge-note"]'));`);
     const back = await ev(`${HELPERS} return { t2: Boolean(thing('t2')), cc: txt(item('at:Organization/Cost Center').querySelector('[data-testid="decision"]')), under: Boolean(thing('t2') && thing('t2').contains(item('at:Organization/Cost Center'))) };`);
     const again = await save();
     const v = again.text ? JSON.parse(again.text) : null;
@@ -1046,10 +1055,12 @@ try {
   // ---------- The registrar's rulings of 2026-12-14 (SDD-operator W-PRO1-Δ28, Δ30, Δ31, W-PRO8-Δ16, Δ17) ----------
   const NAMED_BUTTONS = `$$('button').filter((b) => ['Accept', 'Reject', 'Confirm assessed', 'Merge with…', 'Split…', 'Reject thing'].includes(b.textContent.trim()) || /^Accept all \\d+ validated$/.test(b.textContent.trim()))`;
   const NAME_STATE = `const req = $$('[data-testid="name-required"]');
-    const buttons = ${NAMED_BUTTONS}.map((b) => [b.textContent.trim(), b.disabled, Boolean(b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby'))?.dataset.testid === 'name-required')]);
+    const buttons = ${NAMED_BUTTONS}.map((b) => [b.textContent.trim(), b.disabled, (b.getAttribute('aria-describedby') || '').split(' ').some((id) => id && document.getElementById(id)?.dataset.testid === 'name-required')]);
     return { texts: req.map(txt), top: req.some((r) => r.closest('#bulk')), underHeadings: $$('[data-testid="reply"]').map((r) => { const h = r.querySelector('[data-testid="reply-heading"]'); return Boolean(h && h.nextElementSibling && h.nextElementSibling.dataset.testid === 'name-required'); }),
       buttons, decisions: $$('[data-testid="item"]').map((x) => [x.dataset.key, txt(x.querySelector('[data-testid="decision"]'))]), notes: $$('[data-testid="merge-note"]').length };`;
   // W-PRO1-Δ28 (Q-D3): the decide controls are disabled, with the text, while Your name is empty.
+  // Restated 2026-12-19 (UAT-3, CV-O2; UI-CONTRACT "The mapping review"): aria-describedby is a list naming the
+  // control's effect and, while disabled, name-required; the check reads the list, not one id.
   await fresh('W-PRO1-Δ28');
   {
     await relayMinimal('minimal/proposal-things.txt');
@@ -1157,7 +1168,7 @@ try {
       const blocks = (s) => $$('[data-testid="thing"]', s).map((b) => ({ thing: b.dataset.thing, report: b.dataset.report === s.dataset.report, known: b.hasAttribute('data-known'), into: b.dataset.mergedInto ?? null,
         items: $$('[data-testid="item"]', b).map((i) => i.dataset.key), note: txt(b.querySelector('[data-testid="merged-into-note"]')), link: Boolean(b.querySelector('[data-testid="go-to-merge"]')),
         mergeNotes: $$('[data-testid="merge-note"]', b).length, conf: Boolean(b.querySelector('[data-testid="confirmation"]')),
-        buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="confirmation"]')).map((x) => x.textContent.trim()) }));
+        buttons: ownButtons(b) }));
       return { reports: secs.map((s) => s.dataset.report), a: blocks(secs[0]), b: secs[1] ? blocks(secs[1]) : null, notes: $$('[data-testid="merge-note"]').length };`);
     const go = await ev(`${HELPERS} window.scrollTo(0, document.body.scrollHeight); $$('[data-testid="reply"]')[1].querySelector('[data-testid="go-to-merge"]').click(); const a = document.activeElement; const r = a.getBoundingClientRect();
       return { testid: a.dataset.testid || null, inA: a.closest('[data-testid="reply"]') === $$('[data-testid="reply"]')[0], inView: r.bottom > 0 && r.top < innerHeight };`);
@@ -1188,16 +1199,16 @@ try {
     await pasteText(fs.readFileSync(W('minimal/proposal-org-cc-new.txt'), 'utf8'));
     await typeName('Aaron Damiano');
     await mergeIn('t1', CCT);
-    const n0 = await ev(`${HELPERS} return { t1: Boolean(thing('t1')), note: txt(document.querySelector('[data-testid="merge-note"]')) };`);
+    const n0 = await ev(`${HELPERS} return { t1: Boolean(thing('t1')), note: noteTxt(document.querySelector('[data-testid="merge-note"]')) };`);
     await nextSecond();
     await pasteText(fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8'));
     const st = await ev(`${HELPERS} const secs = $$('[data-testid="reply"]'); const k = secs[1] && $$('[data-testid="thing"]', secs[1]).find((b) => b.dataset.thing === ${JSON.stringify(CCT)});
       const n = $$('[data-testid="thing"]', secs[0]).find((b) => b.dataset.thing === ${JSON.stringify(CCT)});
       return { kept: Boolean(secs[0].querySelector('[data-testid="kept-for-acts"]')), nNote: Boolean(n && n.querySelector('[data-testid="merge-note"]')), from: txt(k && k.querySelector('[data-testid="merged-from-note"]')),
         kItems: k ? $$('[data-testid="item"]', k).map((i) => i.dataset.key) : null, kNotes: k ? $$('[data-testid="merge-note"]', k).length : null, kConf: Boolean(k && k.querySelector('[data-testid="confirmation"]')),
-        kButtons: k ? $$('button', k).filter((x) => !x.closest('[data-testid="item"]')).map((x) => x.textContent.trim()) : null, hN: secs[0].dataset.report.slice(0, 8) };`);
+        kButtons: k ? ownButtons(k).map((x) => x.textContent.trim()) : null, /* restated 2026-12-19 (UAT-3): the planned structure's field buttons are not the block's acts */ hN: secs[0].dataset.report.slice(0, 8) };`);
     const go = await ev(`${HELPERS} $$('[data-testid="reply"]')[1].querySelector('[data-testid="go-to-merge"]').click(); const a = document.activeElement; return [a.dataset.testid || null, a.closest('[data-testid="reply"]') === $$('[data-testid="reply"]')[0]];`);
-    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    await ev(`${HELPERS} click('Undo merge', document.querySelector('[data-testid="merge-note"]'));`);
     const after = await ev(`${HELPERS} return { sections: $$('[data-testid="reply"]').length, from: $$('[data-testid="merged-from-note"]').length, links: $$('[data-testid="go-to-merge"]').length };`);
     check('W-PRO8-Δ17 the merge on N: the known block with the note, t1 gone; K pasted: N kept with the authoritative note; K\'s known block holds Cost Center and says t1 of Reply {hN} is merged into it, with Go to the merge, no note, confirmation or act; Go to the merge focuses N\'s note; Clear decision -> N gone, K\'s text and link gone',
       !n0.t1 && n0.note && n0.note.startsWith(`t1 and ${CCT} are to be merged; the key they will be saved as is not yet determined.`) && st.kept && st.nNote &&
@@ -1230,7 +1241,7 @@ try {
     await typeName(NM);
     const blockIn = (id) => `document.querySelector('[data-testid="thing"][data-thing="${id}"][data-report="${RA}"]')`;
     await ev(`${HELPERS} click('Merge with…', ${blockIn('t1')}); const d = document.querySelector('[data-testid="dialog-merge"]');
-      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`);
+      choice(d, 't2').click(); click('Merge', d);`);
     await ev(`${HELPERS} const el = item(${JSON.stringify(K('Cost~0Center'))}).querySelector('input[aria-label="Null-equivalents"]'); el.focus(); el.select();`);
     for (const ch of 'unknown , ? ,  —') await cdp('Input.insertText', { text: ch });
     for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9 });
@@ -1247,7 +1258,7 @@ try {
     st.push(await pasteText(P(6)));
     const view = await ev(`${HELPERS} const note = $$('[data-testid="merge-note"]');
       return { sections: $$('[data-testid="reply"]').map((g) => [g.dataset.report.slice(0, 8), $$('[data-testid="item"]', g).map((x) => x.dataset.key).sort()]),
-        notes: note.map((n) => [n.closest('[data-testid="reply"]').dataset.report.slice(0, 8), n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n).map(txt)]),
+        notes: note.map((n) => [n.closest('[data-testid="reply"]').dataset.report.slice(0, 8), n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n.querySelector('[data-testid="merge-note-text"]')).map(txt)]), // restated 2026-12-19 (UAT-3, CV-O2): the note's own text, not the status or details
         decisions: [${JSON.stringify(K('Serial Number'))}, ${JSON.stringify(K('Email'))}, ${JSON.stringify(K('IP Address'))}].map((k) => txt(item(k).querySelector('[data-testid="decision"]'))) };`);
     const material = await exportOf(`click('Export review details');`);
     const out = await save();
@@ -1284,13 +1295,13 @@ try {
     const st = await pasteText(JSON.stringify(reply, null, 2));
     await typeName(NM);
     await ev(`${HELPERS} click('Merge with…', thing('t1')); const d = document.querySelector('[data-testid="dialog-merge"]');
-      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`);
+      choice(d, 't2').click(); click('Merge', d);`);
     await ev(`${HELPERS} click('Accept', item(${JSON.stringify(K('Email'))})); click('Accept', item(${JSON.stringify(K('IP Address'))}));`);
     const view = await ev(`${HELPERS} const note = $$('[data-testid="merge-note"]');
       const sel = (k) => item(k).querySelector('select[aria-label="Relation"]');
       const s = sel(${JSON.stringify(K('IP Address'))}); const opt = s ? $$('option', s).find((o) => o.value) : null;
       if (opt) { s.value = opt.value; s.dispatchEvent(new Event('change', { bubbles: true })); }
-      return { notes: note.map((n) => [n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n).map(txt)]),
+      return { notes: note.map((n) => [n.closest('[data-testid="thing"]').dataset.thing, $$('[data-quoted]', n.querySelector('[data-testid="merge-note-text"]')).map(txt)]), // restated 2026-12-19 (UAT-3, CV-O2): the note's own text, not the status or details
         selects: [Boolean(sel(${JSON.stringify(K('Email'))})), Boolean(s)], chosen: opt ? opt.value : null, held: sel(${JSON.stringify(K('IP Address'))})?.value ?? null };`);
     const out = await save();
     const v = out.text ? JSON.parse(out.text) : null;
@@ -1360,7 +1371,8 @@ try {
       notes: $$('[data-testid="merge-note"]', b).map((n) => noteTxt(n).replace(/ Clear decision$/, '')),
       from: txt(b.querySelector('[data-testid="merged-from-note"]')), splitAt: txt(b.querySelector('[data-testid="split-elsewhere-note"]')),
       confAt: txt(b.querySelector('[data-testid="confirmed-elsewhere-note"]')), conf: Boolean(b.querySelector('[data-testid="confirmation"]')), ice: Boolean(b.querySelector('[data-testid="thing-ice-note"]')),
-      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]')).map((x) => x.textContent.trim() + (x.disabled ? ' (disabled)' : '')) })) }))`;
+      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="structure"]')).map((x) => x.textContent.trim() + (x.disabled ? ' (disabled)' : '')) })) }))`;
+  // Restated 2026-12-19 (UAT-3, CV-O2 The planned structure): the structure's buttons are navigation, not the block's acts.
   const sectionsOf = () => ev(`${HELPERS} return ${M8_SECTIONS};`);
   /** Clicks the link `testid` in section `i` and reports the focused element: its testid, section and whether it is in view. */
   const goFrom = (i, testid) => ev(`${HELPERS} window.scrollTo(0, document.body.scrollHeight); $$('[data-testid="reply"]')[${i}].querySelector('[data-testid="${testid}"]').click(); const a = document.activeElement; const r = a.getBoundingClientRect();
@@ -1391,11 +1403,11 @@ try {
     const clr = (await sectionsOf())[0].blocks[0].notes;
     const material = await exportOf(`click('Export review details');`);
     const acts = (material.acts || []).map((a) => [a.act, a.key ?? a.things ?? null, a.by]);
-    await ev(`${HELPERS} click('Clear decision', document.querySelector('[data-testid="merge-note"]'));`);
+    await ev(`${HELPERS} click('Undo merge', document.querySelector('[data-testid="merge-note"]'));`);
     const after = await sectionsOf();
     const hB = two[0] ? two[0].h : '', hC = two[1] ? two[1].h : '';
     const P = PEND(CCT, ORGK);
-    const want2 = [{ h: hB, kept: true, blocks: [{ name: ORGK, items: [], notes: [P], from: null, splitAt: null, confAt: null, conf: false, ice: false, buttons: ['Clear decision', 'Reject thing', 'Merge with…'] }] },
+    const want2 = [{ h: hB, kept: true, blocks: [{ name: ORGK, items: [], notes: [P], from: null, splitAt: null, confAt: null, conf: false, ice: false, buttons: ['Undo merge', 'Reject thing', 'Merge with…'] }] }, // restated 2026-12-19 (UAT-3, reading (5)): the merge note's control is Undo merge
       { h: hC, kept: false, blocks: [{ name: ORGK, items: [ORGK, CCK], notes: [], from: `${CCT} of Reply ${hB} is merged into ${ORGK}; the merge is on its block in Reply ${hB}. Go to the merge`, splitAt: null, confAt: null, conf: false, ice: false, buttons: [] }] }];
     check('W-PRO8-Δ18 merge of the two known things on B: the note on B\'s ot:Organization block, undetermined; C pasted: B kept with the note, C\'s block says where the merge is with Go to the merge and no act; one note; Go to focuses it; Accept Cost Center (on C) determines the note, Clear decision undoes it; the acts; Clear decision on the merge removes B',
       sB.startsWith('Validated:') && sC.startsWith('Validated:') && one.length === 1 && JSON.stringify(one[0].blocks.map((b) => [b.name, b.items, b.notes])) === JSON.stringify([[ORGK, [ORGK, CCK], [P]]]) &&
@@ -1623,7 +1635,7 @@ try {
     const st = await sectionsOf();
     const hN = st[0] ? st[0].h : '', hN2 = st[1] ? st[1].h : '';
     const P = PEND('t1', CCT);
-    const blk = (g) => g && g.blocks.filter((b) => b.name === CCT).map((b) => [b.items, b.notes, b.from, b.buttons.includes('Clear decision')]);
+    const blk = (g) => g && g.blocks.filter((b) => b.name === CCT).map((b) => [b.items, b.notes, b.from, b.buttons.includes('Undo merge')]); // restated 2026-12-19 (UAT-3, reading (5)): Undo merge
     const count = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').length;`);
     const go = await goFrom(1, 'go-to-merge');
     check('Task J question 3 (CV-O2, clarified 2026-12-14): the known survivor of a merge made in N and one made in N2: in each section its block holds that section\'s merge note and Clear decision and the pointer to the other merge; two notes; Go to the merge from N2 focuses N\'s note',
@@ -1647,7 +1659,7 @@ try {
     const one = await ev(`${HELPERS} return ${NOTES};`);
     await mergeIn('t1', 'ot:Hardware');
     const two = await ev(`${HELPERS} return ${NOTES};`);
-    await ev(`${HELPERS} click('Clear decision', $$('[data-testid="merge-note"]')[1]);`);
+    await ev(`${HELPERS} click('Undo merge', $$('[data-testid="merge-note"]')[1]);`);
     const back = await ev(`${HELPERS} return ${NOTES};`);
     const FIRST = `t1 and ${PC} will be saved as ot:Person.`;
     check('Task K question K-Q2 (CV-O2, clarified 2026-12-15): t1 (ot:Person\'s accepted referent) merged with the known th:at:Hardware/Purchase Cost -> saved as ot:Person; then t1 merged with the known ot:Hardware (two referents) -> both notes of the chain read the neutral text, on the block of the thing that survives the chain, ot:Hardware (Q-M8-2, open: the current behaviour); Clear decision on the second -> the first names ot:Person again',
@@ -1691,12 +1703,12 @@ try {
     const sB = await pasteText(fs.readFileSync(W('minimal/proposal-org-new-cc-ice-b.txt'), 'utf8'));
     await nextSecond();
     await ev(`${HELPERS} click('Merge with…', ${blockAt(1, 't1')}); const d = document.querySelector('[data-testid="dialog-merge"]');
-      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(CCT)}).click(); click('Merge', d);`);
+      $$('input[type="radio"]', d).find((x) => x.dataset.thing === ${JSON.stringify(CCT)}).click(); click('Merge', d);`);
     const st = await ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => ({ h: g.dataset.report.slice(0, 8), blocks: $$('[data-testid="thing"]', g).map((b) => ({ thing: b.dataset.thing,
       own: b.dataset.report === g.dataset.report, known: b.hasAttribute('data-known'), into: b.dataset.mergedInto ?? null, items: $$('[data-testid="item"]', b).map((i) => i.dataset.key),
       note: txt(b.querySelector('[data-testid="merged-into-note"]')), from: txt(b.querySelector('[data-testid="merged-from-note"]')), notes: $$('[data-testid="merge-note"]', b).length,
       conf: Boolean(b.querySelector('[data-testid="confirmation"]')),
-      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="confirmation"]')).map((x) => x.textContent.trim()) })) }));`);
+      buttons: ownButtons(b) })) }));`);
     const hB = st[1] ? st[1].h : '';
     const a = st[0] ? st[0].blocks : [];
     const k = a.find((b) => b.thing === CCT);
@@ -1726,7 +1738,7 @@ try {
     await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(K3('label-9'))}));`);
     const s2 = await pasteText(fs.readFileSync(path.join(J3, 'paste-2.txt'), 'utf8'));
     await ev(`${HELPERS} click('Merge with…', ${blockAt(1, V8T)}); const d = document.querySelector('[data-testid="dialog-merge"]');
-      $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(CAPT)}).click(); click('Merge', d);`);
+      $$('input[type="radio"]', d).find((x) => x.dataset.thing === ${JSON.stringify(CAPT)}).click(); click('Merge', d);`);
     const notes = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="thing"]').dataset.thing, noteTxt(n).replace(/ Clear decision$/, '')]);`);
     const out = await save();
     const v = out.text ? JSON.parse(out.text) : null;
@@ -1739,12 +1751,12 @@ try {
   // ---------- The J-M8-2 variant made by merges (N-Q2, decided 2026-12-15) ----------
   /** Merge with… on the block `from` of section `i`, choosing `to`. */
   const mergeAt = (i, from, to) => ev(`${HELPERS} click('Merge with…', ${blockAt(i, from)}); const d = document.querySelector('[data-testid="dialog-merge"]');
-    $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === ${JSON.stringify(to)}).click(); click('Merge', d);`);
+    $$('input[type="radio"]', d).find((x) => x.dataset.thing === ${JSON.stringify(to)}).click(); click('Merge', d);`);
   const NQ2_STATE = `$$('[data-testid="reply"]').map((g) => ({ h: g.dataset.report.slice(0, 8), blocks: $$('[data-testid="thing"]', g).map((b) => ({ thing: b.dataset.thing,
       own: b.dataset.report === g.dataset.report, known: b.hasAttribute('data-known'), into: b.dataset.mergedInto ?? null, items: $$('[data-testid="item"]', b).map((i) => i.dataset.key),
       intoNote: txt(b.querySelector('[data-testid="merged-into-note"]')), from: $$('[data-testid="merged-from-note"]', b).map(txt),
       notes: $$('[data-testid="merge-note"]', b).map((n) => noteTxt(n)),
-      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="merged-into-note"]') && !x.closest('[data-testid="merged-from-note"]')).map((x) => x.textContent.trim()) })) }))`;
+      buttons: $$('button', b).filter((x) => !x.closest('[data-testid="item"]') && !x.closest('[data-testid="merge-note"]') && !x.closest('[data-testid="merged-into-note"]') && !x.closest('[data-testid="merged-from-note"]') && !x.closest('[data-testid="structure"]')).map((x) => x.textContent.trim()) })) }))`; // restated 2026-12-19 (UAT-3): structure buttons excluded
   for (const second of [true, false]) {
     const name = second ? 'N-Q2' : 'N-Q2 control';
     await fresh(name);
@@ -1764,21 +1776,21 @@ try {
       const hB = st[1] ? st[1].h : '';
       const a = st[0] ? st[0].blocks : [];
       if (second) {
-        await ev(`${HELPERS} click('Clear decision', $$('[data-testid="merge-note"]', ${blockAt(0, ORGK)})[0]);`);
+        await ev(`${HELPERS} click('Undo merge', $$('[data-testid="merge-note"]', ${blockAt(0, ORGK)})[0]);`);
         const after = await ev(`${HELPERS} return $$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="reply"]') === $$('[data-testid="reply"]')[1], noteTxt(n)]);`);
         check('N-Q2 (CV-O2, decided 2026-12-15; the J-M8-2 variant made by merges): in A, Merge with… on the known Cost Center thing choosing ot:Organization, Accept Cost Center; in B, Merge with… on t1 choosing ot:Organization -> A shows exactly two blocks, its own t1 (no item) and ot:Organization by its key (data-known, A\'s report) holding Cost Center, the first merge\'s note in the chain\'s neutral text with Clear decision, and the merged-into text with Go to the merge and no other act (Q-M8-12 (i), open: the current behaviour); nothing in A is marked t1 but A\'s own; Clear decision there leaves only B\'s note',
           sA.startsWith('Validated:') && sB.startsWith('Validated:') && st.length === 2 && a.length === 2 && a.filter((b) => b.thing === 't1').length === 1 &&
           a[0].thing === 't1' && a[0].own && !a[0].known && a[0].items.length === 0 && a[0].notes.length === 0 &&
           a[1].thing === ORGK && a[1].known && a[1].own && a[1].into === 't1' && JSON.stringify(a[1].items) === JSON.stringify([CCK]) &&
-          JSON.stringify(a[1].notes) === JSON.stringify([`${PEND(CCT, ORGK)} Clear decision`]) &&
+          JSON.stringify(a[1].notes) === JSON.stringify([PEND(CCT, ORGK)]) /* restated 2026-12-19 (UAT-3): the note's text, Undo merge apart */ &&
           a[1].intoNote === `${ORGK} is merged into t1 of Reply ${hB} and will be saved with it. Go to the merge` && a[1].buttons.length === 0 &&
-          st[1].blocks.length === 1 && st[1].blocks[0].thing === 't1' && JSON.stringify(st[1].blocks[0].notes) === JSON.stringify([`${PEND('t1', ORGK)} Clear decision`]) &&
-          JSON.stringify(after) === JSON.stringify([[true, `${PEND('t1', ORGK)} Clear decision`]]),
+          st[1].blocks.length === 1 && st[1].blocks[0].thing === 't1' && JSON.stringify(st[1].blocks[0].notes) === JSON.stringify([PEND('t1', ORGK)]) &&
+          JSON.stringify(after) === JSON.stringify([[true, PEND('t1', ORGK)]]),
           JSON.stringify({ sA, sB, st, after }));
       } else {
         check('N-Q2 control (no merge in B): A shows its own t1 and ot:Organization by its key holding Cost Center and the first merge\'s note, determined, with its acts',
           sA.startsWith('Validated:') && sB.startsWith('Validated:') && a.length === 2 && a[0].thing === 't1' && a[1].thing === ORGK && a[1].known && a[1].own && a[1].into === null &&
-          JSON.stringify(a[1].items) === JSON.stringify([CCK]) && JSON.stringify(a[1].notes) === JSON.stringify([`${CCT} and ${ORGK} will be saved as ${ORGK}. Clear decision`]) && a[1].buttons.includes('Merge with…'),
+          JSON.stringify(a[1].items) === JSON.stringify([CCK]) && JSON.stringify(a[1].notes) === JSON.stringify([`${CCT} and ${ORGK} will be saved as ${ORGK}.`]) /* restated 2026-12-19 (UAT-3) */ && a[1].buttons.includes('Merge with…'),
           JSON.stringify({ sA, sB, st }));
       }
     } catch (e) { check(`${name} (driver)`, false, e.stack || String(e)); }
@@ -1876,7 +1888,7 @@ try {
       const split = async () => { await nextSecond(); await ev(`${HELPERS} click('Split…', ${L4in(hB)}); const d = document.querySelector('[data-testid="dialog-split"]');
         $$('input[type="checkbox"]', d).find((x) => txt(x.closest('label')).startsWith(${JSON.stringify(C1 + 'serial-number-2')})).click(); click('Split', d);`); };
       const merge = async () => { await nextSecond(); await ev(`${HELPERS} click('Merge with…', ${L4in(hB)}); const d = document.querySelector('[data-testid="dialog-merge"]');
-        $$('input[type="radio"]', d).find((x) => txt(x.closest('label')) === 't2').click(); click('Merge', d);`); };
+        choice(d, 't2').click(); click('Merge', d);`); };
       if (order === 'merge-split') { await merge(); await split(); } else { await split(); if (order !== 'no-merge') await merge(); }
       const confs = await ev(`${HELPERS} return $$('[data-testid="confirmation"]').map((c) => c.closest('[data-testid="reply"]').dataset.report.slice(0, 8));`);
       const ps = await followPointers();
@@ -1967,7 +1979,7 @@ try {
     await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
     const st = await pasteText(fs.readFileSync(W('minimal/proposal-name.txt'), 'utf8'));
     const c1 = await ctlOf([[NAMEK, 'Accept'], [NAMEK, 'Reject'], [NAMEK, 'Keep as carried']]);
-    const described = await ev(`${HELPERS} return $$('button', item(${JSON.stringify(NAMEK)})).filter((b) => ['Accept', 'Reject'].includes(b.textContent.trim())).every((b) => { const d = document.getElementById(b.getAttribute('aria-describedby') || ''); return Boolean(d) && txt(d) === ${JSON.stringify(NAME_REQUIRED)}; });`);
+    const described = await ev(`${HELPERS} return $$('button', item(${JSON.stringify(NAMEK)})).filter((b) => ['Accept', 'Reject'].includes(b.textContent.trim())).every((b) => (b.getAttribute('aria-describedby') || '').split(' ').some((id) => { const d = id && document.getElementById(id); return Boolean(d) && d.dataset.testid === 'name-required' && txt(d) === ${JSON.stringify(NAME_REQUIRED)}; }));`); // restated 2026-12-19 (UAT-3): aria-describedby lists the effect and name-required
     await ev(`${HELPERS} click('Keep as carried', item(${JSON.stringify(NAMEK)}));`);
     const c2 = await ctlOf([[NAMEK, 'Reconsider'], [NAMEK, 'Accept'], [NAMEK, 'Reject']]);
     const t2 = await decisionOf(NAMEK);
@@ -2099,7 +2111,7 @@ try {
     const opened = await cardState(`const d = item(${JSON.stringify(CBS)}).querySelector('[data-testid="item-details"]'); return { open: d.hasAttribute('open'), rows: $$('[data-save-check]', d).map(txt) };`);
     await ev(`${HELPERS} item(${JSON.stringify(CBS)}).querySelector('[data-testid="item-details"] > summary').click();`);
     const go = await cardState(`window.scrollTo(0, 0); document.querySelector('[data-testid="save-refusal-link"]').click(); const f = document.activeElement; const r = f.getBoundingClientRect();
-      return { key: f.dataset.key || null, inView: r.bottom > 0 && r.top < innerHeight, open: Boolean(f.querySelector(':scope > [data-testid="item-details"][open]')) };`);
+      return { key: f.dataset.key || null, inView: r.bottom > 0 && r.top < innerHeight, open: Boolean(f.querySelector(':scope > [data-testid="item-review"][open] > * [data-testid="item-details"][open], :scope > [data-testid="item-review"][open] > [data-testid="item-details"][open]') /* restated 2026-12-19 (UAT-3, UI-CONTRACT "The mapping review"): item-details is nested in the opened item-review */) };`);
     const ROW = `E-ACC-RANGE · ${CBS} · relation · bfo:BFO_0000176 · R-S35 — ${RANGE_MSG()}`;
     check('W-PRO1-Δ16 (a) (restated 2026-12-18, Task S distinction 1) refused: the notice; details closed, the outcome outside them reads Save blocked by this containment., the cause and the preview note last; opened, they hold the one save-check row with the notice\'s message; W-CHK-GENERIC on t1, outside any details; decisions unchanged; no outcome, answer, preview note or save-check row holds Nothing was saved (UAT1-Q5 A); the link focuses the item, details open',
       sv.refused && sv.count === 0 && a.notice === `Nothing was saved. ${CBS}: ${RANGE_MSG()} (E-ACC-RANGE; its row is on the item.) Go to ${CBS}` &&
@@ -2260,7 +2272,7 @@ try {
     check('W-PRO1-Δ32 (1) placement: Reply 6060198e; t7 (Computer) holds the type card of ot:Blade Server, headed Blade Server, contained in Server records, with the thing-acts note; the card holds the items ot:Blade Server and ct:ot:Blade Server, in that order, and no view; the containment is under neither References nor Contained types; the card has no thing button; t7\'s Reject thing present and disabled',
       JSON.stringify(batch) === JSON.stringify([promptSha]) && status.startsWith('Validated:') && s1.heading === 'Reply 6060198e · batch 1/1 · round 1' && s1.t7class === 'cco:ont00000420 (Computer)' &&
       s1.title === 'Blade Server' && s1.contained === 'Its records are listed inside Server records.' &&
-      s1.actsNote === "The acts on the thing t7 are on its block, above this card; they are not acts on this card's mappings." &&
+      s1.actsNote === "The acts on this thing are on its block, above this card; they are not acts on this card's mappings." /* restated 2026-12-19 (UAT-3, UI-CONTRACT: the card's note on thing acts) */ &&
       JSON.stringify(s1.members) === JSON.stringify([['item', BSK], ['item', CBS]]) && !s1.cbsElsewhere && s1.cardThingButtons === 0 && s1.t7reject === 'disabled' && s1.views === 0,
       JSON.stringify({ batch, status, ...s1, answers: undefined, type: undefined, cont: undefined }));
     const A = s1.answers || [];
@@ -2559,6 +2571,350 @@ try {
     check('W-PRO1-Δ37 (b) the rest of W-PRO1-Δ14: after the Accept of ot:Person no row of the save check; Save SDD -> full/sdd-person-two-replies.jsonld except at',
       r.length === 0 && sv.text && mask(sv.text) === mask(fs.readFileSync(W('full/sdd-person-two-replies.jsonld'), 'utf8')), JSON.stringify({ r, refused: sv.refused }));
   } catch (e) { check('W-PRO1-Δ37 (b) (driver)', false, e.stack || String(e)); }
+
+  // ---------- UAT-3, merge clarity (2026-12-19; SDD-operator W-PRO8-Δ24 to Δ30, CV-O2 The planned structure, CV-O3 A merge
+  // not ready to save; UI-CONTRACT "UAT-3, merge clarity"). Written from the scenes' text by Claude, an agent, the builder,
+  // at the orchestrator's direction for Aaron Damiano. ----------
+  const U3T = {
+    PLANNED: 'Planned structure: the decisions below do not yet support saving it.',
+    SELECTED: 'Structure selected for saving: nothing is written until Save SDD.',
+    LEGEND: 'Each line shows which thing a source field describes. It adds no ontology relation.',
+    ORG: 'an organizational unit (Organization)',
+    CC: 'the cost center an organization is charged to (Organization)',
+    STATUS: 'Merge planned: Name and Cost Center will describe the same Organization.',
+    NR2: 'This merge is not ready to save. Review the Name and Cost Center mappings, or undo the merge.',
+    NRCC: 'This merge is not ready to save. Review the Cost Center mapping, or undo the merge.',
+    UNDO: 'Undoes the merge: the two things and their fields are shown apart again. Your Accept and Reject decisions on the fields do not change.',
+    PEND: 't2 and t1 are to be merged; the key they will be saved as is not yet determined.',
+    THINGACT: 'A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit.',
+    SEL: (n) => `selected for saving by ${n}`,
+  };
+  /** Page code for these scenes: "in view" is outside every closed <details> (its own <summary> is in view). */
+  const U3H = `
+    const vis = (el) => { if (!el) return false; let d = el.closest('details:not([open])');
+      while (d) { const s = d.querySelector(':scope > summary'); if (!(s && s.contains(el))) return false; d = d.parentElement ? d.parentElement.closest('details:not([open])') : null; }
+      return true; };
+    const fig = (b) => { const f = b ? b.querySelector(':scope > [data-testid="structure"]') : null; if (!f) return null;
+      return { first: b.firstElementChild === f, caption: txt(f.querySelector('[data-testid="structure-caption"]')), legend: txt(f.querySelector('[data-testid="structure-legend"]')),
+        merged: txt(f.querySelector('[data-testid="structure-merged"]')), lines: $$('[data-testid="structure-thing-line"]', f).map(txt),
+        fields: $$('[data-testid="structure-field"]', f).map((x) => [txt(x.querySelector('[data-testid="structure-field-name"]')), txt(x.querySelector('[data-testid="structure-field-status"]'))]),
+        labels: $$('[data-testid="structure-field"]', f).map((x) => x.getAttribute('aria-label')), links: $$('[data-testid="structure-link"]', f).length }; };
+    const noteOf = (n) => { if (!n) return null; const u = btn('Undo merge', n); const md = n.querySelector('[data-testid="merge-details"]');
+      return { block: n.closest('[data-testid="thing"]')?.dataset.thing ?? null, status: txt(n.querySelector('[data-testid="merge-status"]')), notReady: txt(n.querySelector('[data-testid="merge-not-ready"]')),
+        seq: $$('[data-testid="merge-status"], [data-testid="merge-not-ready"], [data-testid="preview-note"], [data-testid="problem-row"], button, [data-testid="effect"]', n).filter(vis).map((x) => x.dataset.testid || x.textContent.trim()),
+        undo: u ? !u.disabled : null, undoEffect: txt(n.querySelector('[data-testid="effect"][data-for="undo-merge"]')), clear: Boolean(btn('Clear decision', n)),
+        detailsOpen: md ? md.hasAttribute('open') : null, text: noteTxt(n), textInView: vis(n.querySelector('[data-testid="merge-note-text"]')), merged: txt(n.querySelector('[data-testid="merged-thing"]')),
+        rows: $$('[data-save-check]', n).map((r) => [txt(r).split(' · ').slice(0, 2).join(' · '), txt(r).includes('R-S39'), vis(r)]) }; };
+    const dec = (k) => txt(item(k).querySelector('[data-testid="decision"]'));
+    const ctls = (k) => ['Accept', 'Reject'].map((n) => { const b = btn(n, item(k)); return b ? (b.disabled ? 'disabled' : 'enabled') : 'absent'; });
+    const viewText = (root) => { const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let x;
+      while ((x = w.nextNode())) { const el = x.parentElement; if (!el || !vis(el) || el.closest('script, style, [role="dialog"]') || !el.getClientRects().length) continue; out.push(x.textContent); }
+      return out.join(' '); };
+    const idWords = (t) => (t.match(/\\b(t1|t2|R-S39)\\b|\\bE-ACC-[A-Z-]+/g) || []);
+    const focusOf = () => { const a = document.activeElement; return a ? [a.dataset.testid || a.tagName.toLowerCase(), a.closest('[data-testid="thing"]')?.dataset.thing ?? null, a.dataset.key ?? a.closest('[data-testid="item"]')?.dataset.key ?? null, a.textContent.trim().slice(0, 40)] : null; };
+    const inPort = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const typeCard = () => $$('[data-testid="type-card"]').find((c) => c.dataset.key === 'ot:Organization') || null;
+    const answer5 = () => { const c = typeCard(); const a = c ? $$('[data-testid="answer"]', c).find((x) => x.dataset.answer === 'outcome') : null;
+      return a ? [txt(a.querySelector('[data-testid="outcome-text"]')), txt(a.querySelector('[data-testid="outcome-link"]')), txt(a.querySelector('[data-testid="preview-note"]'))] : null; };
+    const U3S = () => ({ things: $$('[data-testid="thing"]').map((b) => b.dataset.thing), t1: fig(thing('t1')), t2: fig(thing('t2')), notes: $$('[data-testid="merge-note"]').map(noteOf),
+      dec: ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'].map(dec), saveRows: $$('[data-save-check]').length, notReadyAll: $$('[data-testid="merge-not-ready"]').length,
+      planned: $$('[data-testid="merge-status"]').length, answer5: answer5(), focus: focusOf() });
+  `;
+  const u3 = (code) => ev(`${HELPERS} ${U3H} ${code}`);
+  const u3State = () => u3('return U3S();');
+  const u3Acts = async () => ((await exportOf(`click('Export review details');`)).acts || []).map((a) => [a.act, a.key ?? null, a.things ? a.things.map((t) => `${(t.report || '').slice(0, 8)}:${t.id ?? t.key}`) : null, a.by, Boolean(a.at)]);
+  const u3Open = async (step) => { await fresh(step); await relayMinimal('minimal/proposal-things.txt'); await typeName(ND); };
+  const KEYS = { Tab: [9, 'Tab'], Enter: [13, 'Enter', '\r'], ' ': [32, 'Space', ' '], Escape: [27, 'Escape'], ArrowDown: [40, 'ArrowDown'], ArrowRight: [39, 'ArrowRight'] };
+  const press = async (key, shift = false) => { const [vk, code, text] = KEYS[key];
+    await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers: shift ? 8 : 0, ...(text ? { text } : {}) });
+    await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers: shift ? 8 : 0 }); };
+  /** Presses Tab (or Shift+Tab) until the focused element satisfies `pred` (page code on `a`); the number of presses, or -1. */
+  const tabTo = async (pred, shift = false, max = 400) => { for (let i = 1; i <= max; i++) { await press('Tab', shift); if (await ev(`${HELPERS} const a = document.activeElement; return Boolean(a && (${pred}));`)) return i; } return -1; };
+  const MERGE_T2 = `click('Merge with…', thing('t2')); const d = document.querySelector('[data-testid="dialog-merge"]'); choice(d, 't1').click(); click('Merge', d);`;
+
+  // W-PRO8-Δ24: two proposed things before a merge.
+  try {
+    await u3Open('W-PRO8-Δ24');
+    const s0 = await u3State();
+    const blk = await u3(`return ['t1', 't2'].map((id) => { const b = thing(id); const d = b.querySelector(':scope > [data-testid="thing-details"]');
+      return { open: d.hasAttribute('open'), summary: txt(d.querySelector(':scope > summary')), id: txt(d.querySelector('[data-testid="thing-id"]')), cls: txt(d.querySelector('[data-testid="thing-class"]')),
+        region: Boolean(d.querySelector('[aria-label="From the LLM\\'s reply"] [data-testid="thing-label"]')), idsInView: $$('[data-testid="thing-id"], [data-testid="thing-class"]', b).filter(vis).length,
+        words: idWords(viewText(b)), curies: (viewText(b).match(/cco:ont\\d+/g) || []).length }; });`);
+    const card = await u3(`const c = typeCard(); return c ? { answers: $$('[data-testid="answer"]', c).filter(vis).map((a) => a.dataset.answer), a4: txt($$('[data-testid="answer"]', c).find((a) => a.dataset.answer === 'decision')), note: txt(c.querySelector('[data-testid="thing-acts-note"]')) } : null;`);
+    const items = await u3(`return $$('[data-testid="item"]').map((it) => { const r = it.querySelector('[data-testid="item-review"]');
+      return [it.dataset.key, r && !r.hasAttribute('open'), vis(it.querySelector('[data-testid="item-title"]')), vis(it.querySelector('[data-testid="decision"]')), dec(it.dataset.key), ctls(it.dataset.key).join(),
+        $$('[data-testid="values"], [data-testid="effect"]', it).filter(vis).length, ['Accept', 'Reject'].every((n) => vis(btn(n, it)))]; });`);
+    await u3(`$$('[data-testid="structure-field"]', thing('t1')).find((x) => x.dataset.key === ${JSON.stringify(NAMEK)}).click();`);
+    const nameOpen = await u3(`const it = item(${JSON.stringify(NAMEK)}); return { open: it.querySelector('[data-testid="item-review"]').hasAttribute('open'), focus: document.activeElement === it, inPort: inPort(it),
+      values: vis(it.querySelector('[data-testid="values"]')), effects: $$('[data-testid="effect"]', it).filter(vis).length };`);
+    await u3(`thing('t2').querySelector('[data-testid="structure-thing"]').click();`);
+    const t2Open = await u3(`const d = thing('t2').querySelector(':scope > [data-testid="thing-details"]'); return { open: d.hasAttribute('open'), focus: d.contains(document.activeElement) };`);
+    const acts = await u3Acts();
+    check('W-PRO8-Δ24 two proposed things before a merge: each block begins with its structure, its thing node and one field node, undecided, the planned caption and the legend; no merge note; the field nodes\' accessible names; the details closed with id, class and the LLM\'s region, no id or CURIE in view; answer 4 and the thing-acts note; every review closed with title, decision, Accept and Reject in view; the field node opens and focuses Name\'s review; the thing node opens and focuses t2\'s details; no act',
+      JSON.stringify(s0.things) === JSON.stringify(['t1', 't2']) && s0.t1 && s0.t2 && s0.t1.first && s0.t2.first &&
+      JSON.stringify(s0.t1.lines) === JSON.stringify([U3T.ORG]) && JSON.stringify(s0.t1.fields) === JSON.stringify([['Name', 'undecided']]) && s0.t1.links === 1 && s0.t1.merged === null &&
+      JSON.stringify(s0.t2.lines) === JSON.stringify([U3T.CC]) && JSON.stringify(s0.t2.fields) === JSON.stringify([['Cost Center', 'undecided']]) && s0.t2.links === 1 &&
+      [s0.t1, s0.t2].every((f) => f.caption === U3T.PLANNED && f.legend === U3T.LEGEND) && s0.notes.length === 0 &&
+      JSON.stringify(s0.t1.labels) === JSON.stringify([`Name: undecided. Describes ${U3T.ORG}.`]) && JSON.stringify(s0.t2.labels) === JSON.stringify([`Cost Center: undecided. Describes ${U3T.CC}.`]) &&
+      blk.every((b) => !b.open && b.summary === 'Details: keys, terms and provenance' && b.cls === 'cco:ont00001180 (Organization)' && b.region && b.idsInView === 0 && b.words.length === 0 && b.curies === 0) &&
+      blk[0].id === 't1' && blk[1].id === 't2' &&
+      /* "its five answers": answers 1, 2, 4 and 5 here (answer 3, the relationship, is shown only with a containment: UAT3-B3) */
+      card && JSON.stringify(card.answers) === JSON.stringify(['classification', 'describes', 'decision', 'outcome']) && card.a4 && card.a4.endsWith('Type mapping: undecided.') && card.note === "The acts on this thing are on its block, above this card; they are not acts on this card's mappings." &&
+      items.length === 3 && items.every(([, closed, title, decision, d, c, inView, buttons]) => closed && title && decision && d === '' && c === 'enabled,enabled' && inView === 0 && buttons) &&
+      nameOpen.open && nameOpen.focus && nameOpen.inPort && nameOpen.values && nameOpen.effects >= 2 && t2Open.open && t2Open.focus && acts.length === 0,
+      JSON.stringify({ s0, blk, card, items, nameOpen, t2Open, acts }));
+  } catch (e) { check('W-PRO8-Δ24 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ25: the Merge dialog says what a merge does; Cancel and Escape record nothing.
+  try {
+    await u3Open('W-PRO8-Δ25');
+    const s0 = await u3State();
+    const h8 = await ev(`return document.querySelector('[data-testid="reply"]').dataset.report.slice(0, 8);`);
+    await u3(`click('Merge with…', thing('t2'));`);
+    const DLG = `const d = document.querySelector('[data-testid="dialog-merge"]'); if (!d) return null;
+      const lb = d.getAttribute('aria-labelledby'); const md = d.querySelector('[data-testid="dialog-merge-details"]');
+      const outside = (() => { const out = []; const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) { if (!x.parentElement.closest('[data-testid="dialog-merge-details"]')) out.push(x.textContent); } return out.join(' '); })();`;
+    const d0 = await u3(`${DLG} return { role: d.getAttribute('role'), name: d.getAttribute('aria-label') || (lb ? txt(document.getElementById(lb)) : null), intro: txt(d.querySelector('[data-testid="dialog-merge-intro"]')),
+      noAccept: txt(d.querySelector('[data-testid="dialog-merge-no-accept"]')), choices: $$('[data-testid="merge-choice"]', d).map((c) => { const r = c.querySelector('input[type="radio"]');
+        return [r && r.dataset.thing, r && r.dataset.report ? r.dataset.report.slice(0, 8) : null, txt(c.querySelector('[data-testid="choice-thing"]')), txt(c.querySelector('[data-testid="choice-fields"]')),
+          Boolean(c.querySelector('[data-testid="choice-reply"]')), Boolean(c.querySelector('[data-testid="thing-known"]'))]; }),
+      effect: txt(d.querySelector('[data-testid="dialog-merge-effect"]')), detailsOpen: md ? md.hasAttribute('open') : null, lines: md ? $$('[data-testid="detail-line"]', md).map(txt) : null, words: idWords(outside) };`);
+    await u3(`choice(document.querySelector('[data-testid="dialog-merge"]'), 't1').click();`);
+    const effect = await u3(`return txt(document.querySelector('[data-testid="dialog-merge-effect"]'));`);
+    await u3(`click('Cancel', document.querySelector('[data-testid="dialog-merge"]'));`);
+    const c1 = await u3(`return { dialog: Boolean(document.querySelector('[data-testid="dialog-merge"]')), focus: focusOf(), s: U3S() };`);
+    await u3(`click('Merge with…', thing('t2'));`);
+    await u3(`choice(document.querySelector('[data-testid="dialog-merge"]'), 't1').click();`);
+    await press('Escape');
+    const c2 = await u3(`return { dialog: Boolean(document.querySelector('[data-testid="dialog-merge"]')), focus: focusOf(), s: U3S() };`);
+    const acts = await u3Acts();
+    const same = (s) => JSON.stringify([s.things, s.t1, s.t2, s.notes]) === JSON.stringify([s0.things, s0.t1, s0.t2, s0.notes]);
+    check('W-PRO8-Δ25 Merge with… on t2: the dialog named Merge … with, the intro and Merging accepts no mapping; one choice, t1 by label and fields, no In Reply and no Known; ids in closed details only; selecting says what the merge means; Cancel and Escape close it with focus on t2\'s Merge with…, nothing changed; no act',
+      d0 && d0.role === 'dialog' && d0.name === `Merge ${U3T.CC} with` && d0.intro === 'Merge only if both are the same thing. Sharing a class alone does not make two things the same thing.' &&
+      d0.noAccept === 'Merging accepts no mapping. You still decide each field on its own.' && JSON.stringify(d0.choices) === JSON.stringify([['t1', h8, U3T.ORG, 'Fields: Name', false, false]]) &&
+      d0.effect === null && d0.detailsOpen === false && JSON.stringify(d0.lines) === JSON.stringify([`This thing: t2 of Reply ${h8}`, `Choice 1: t1 of Reply ${h8}`]) && d0.words.length === 0 &&
+      effect === `Merging says that ${U3T.CC} and ${U3T.ORG} are the same thing. Name and Cost Center will then describe one thing.` &&
+      !c1.dialog && c1.focus[0] === 'BUTTON'.toLowerCase() && c1.focus[1] === 't2' && c1.focus[3] === 'Merge with…' && same(c1.s) &&
+      !c2.dialog && c2.focus[1] === 't2' && c2.focus[3] === 'Merge with…' && same(c2.s) && acts.length === 0,
+      JSON.stringify({ d0, effect, c1, c2, acts }));
+  } catch (e) { check('W-PRO8-Δ25 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ26: one planned thing after the merge; merging accepts nothing; no identifier needed.
+  try {
+    await u3Open('W-PRO8-Δ26');
+    const h8 = await ev(`return document.querySelector('[data-testid="reply"]').dataset.report.slice(0, 8);`);
+    await u3(MERGE_T2);
+    const s = await u3State();
+    const ctl = await u3(`return ['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'].map((k) => ctls(k).join());`);
+    const words = await u3(`return idWords(viewText(document.body));`);
+    const a4 = await u3(`return txt($$('[data-testid="answer"]', typeCard()).find((a) => a.dataset.answer === 'decision'));`);
+    const acts = await u3Acts();
+    await u3(`window.scrollTo(0, 0); $$('[data-testid="answer"]', typeCard()).find((x) => x.dataset.answer === 'outcome').querySelector('[data-testid="outcome-link"]').click();`);
+    const go = await u3(`const n = document.querySelector('[data-testid="merge-note"]'); return [document.activeElement === n, inPort(n)];`);
+    const n = s.notes[0] || {};
+    check('W-PRO8-Δ26 Merge: t2\'s block gone, the note focused; One planned thing with both things and Name then Cost Center, undecided, planned; the note: the status, not ready (Name and Cost Center), the preview note, Undo merge with its effect, no Clear decision; its closed details hold the text, t2 and the row (E-ACC-THING-ACT, —, R-S39), the page\'s only row; answer 5 not ready with Go to the merge; no decision, answer 4 undecided, Accept and Reject enabled; one act, the Merge; no id or code in view; Go to the merge focuses the note',
+      JSON.stringify(s.things) === JSON.stringify(['t1']) && JSON.stringify(s.focus.slice(0, 2)) === JSON.stringify(['merge-note', 't1']) &&
+      s.t1.merged === 'One planned thing:' && JSON.stringify(s.t1.lines) === JSON.stringify([U3T.ORG, U3T.CC]) && JSON.stringify(s.t1.fields) === JSON.stringify([['Name', 'undecided'], ['Cost Center', 'undecided']]) &&
+      s.t1.links === 2 && s.t1.caption === U3T.PLANNED && s.notes.length === 1 && n.block === 't1' &&
+      JSON.stringify(n.seq) === JSON.stringify(['merge-status', 'merge-not-ready', 'preview-note', 'Undo merge', 'effect']) && n.status === U3T.STATUS && n.notReady === U3T.NR2 && n.undo === true && n.undoEffect === U3T.UNDO && !n.clear &&
+      n.detailsOpen === false && n.text === U3T.PEND && !n.textInView && n.merged && n.merged.includes('t2') && n.merged.includes('cco:ont00001180 (Organization)') && n.merged.includes('the cost center an organization is charged to') &&
+      JSON.stringify(n.rows) === JSON.stringify([['E-ACC-THING-ACT · —', true, false]]) && s.saveRows === 1 &&
+      JSON.stringify(s.answer5) === JSON.stringify([U3T.NR2, 'Go to the merge', PREVIEW_NOTE]) &&
+      JSON.stringify(s.dec) === JSON.stringify(['', '', '']) && a4 && a4.endsWith('Type mapping: undecided.') && ctl.every((c) => c === 'enabled,enabled') &&
+      JSON.stringify(acts) === JSON.stringify([['merge', null, [`${h8}:t2`, `${h8}:t1`], ND, true]]) && words.length === 0 && go[0] && go[1],
+      JSON.stringify({ s, ctl, words, a4, acts, go }));
+  } catch (e) { check('W-PRO8-Δ26 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ27: reviewing the fields updates the structure and the save status as the save does.
+  try {
+    await u3Open('W-PRO8-Δ27');
+    await u3(MERGE_T2);
+    await acceptIn(NAMEK);
+    const s1 = await u3State();
+    await acceptIn(CCK);
+    const s2 = await u3State();
+    await ev(`${HELPERS} click('Reject', item(${JSON.stringify(CCK)}));`);
+    const s3 = await u3State();
+    const out = await save();
+    const notice = await u3(`const r = document.querySelector('[data-testid="save-refusal"]'); if (!r) return null; const d = r.querySelector('[data-testid="save-refusal-details"]');
+      const c = r.cloneNode(true); for (const x of c.querySelectorAll('[data-testid="save-refusal-details"]')) x.remove();
+      return { head: txt(c), link: txt(r.querySelector('[data-testid="save-refusal-link"]')), open: d ? d.hasAttribute('open') : null, summary: d ? txt(d.querySelector('summary')) : null,
+        diag: txt(r.querySelector('[data-testid="save-refusal-diagnostic"]')), dec: [${JSON.stringify(NAMEK)}, ${JSON.stringify(CCK)}].map(dec), note: noteOf(document.querySelector('[data-testid="merge-note"]')) };`);
+    const acts3 = await u3Acts();
+    const go = await goToState();
+    await acceptIn(CCK);
+    const s4 = await u3State();
+    const notice4 = await ev(`return Boolean(document.querySelector('[data-testid="save-refusal"]'));`);
+    const out4 = await save();
+    const v = out4.text ? JSON.parse(out4.text) : null;
+    const n1 = s1.notes[0] || {}, n2 = s2.notes[0] || {}, n3 = s3.notes[0] || {};
+    const fig2 = s2.t1 || s2.t2 || {};
+    // Restated 2026-12-19 on UAT3-B1, settled (CV-O2 Order; the restated W-PRO8-Δ27): whichever block shows the merge
+    // in (2) (Q-M8-2, unruled: the page shows it on t2's, the survivor's), the node reads t1's line then t2's, the
+    // field nodes Name then Cost Center, and the status is unchanged.
+    check('W-PRO8-Δ27 (1) Accept Name -> Name selected for saving, Cost Center undecided; planned; not ready names Cost Center only, the row still in the details, the note\'s text unchanged',
+      JSON.stringify(s1.t1.fields) === JSON.stringify([['Name', U3T.SEL(ND)], ['Cost Center', 'undecided']]) && s1.t1.caption === U3T.PLANNED && n1.notReady === U3T.NRCC &&
+      JSON.stringify(n1.rows) === JSON.stringify([['E-ACC-THING-ACT · —', true, false]]) && n1.text === U3T.PEND && n1.status === U3T.STATUS,
+      JSON.stringify(s1));
+    check('W-PRO8-Δ27 (2) Accept Cost Center -> both selected for saving, Name then Cost Center; the node One planned thing: t1\'s line then t2\'s; no not-ready text and no row of the save check; Structure selected for saving; the merge status unchanged; the note\'s text t2 and t1 will be saved as th:at:Organization/Cost Center.; answer 5 the type mapping listed as open, the preview note',
+      JSON.stringify(fig2.fields) === JSON.stringify([['Name', U3T.SEL(ND)], ['Cost Center', U3T.SEL(ND)]]) && fig2.merged === 'One planned thing:' && JSON.stringify(fig2.lines) === JSON.stringify([U3T.ORG, U3T.CC]) &&
+      JSON.stringify(fig2.labels) === JSON.stringify([`Name: ${U3T.SEL(ND)}. Describes ${U3T.ORG}.`, `Cost Center: ${U3T.SEL(ND)}. Describes ${U3T.ORG}.`]) &&
+      s2.notReadyAll === 0 && s2.saveRows === 0 && fig2.caption === U3T.SELECTED &&
+      n2.text === `t2 and t1 will be saved as ${CCT}.` && n2.status === U3T.STATUS && n2.status === n1.status &&
+      JSON.stringify(s2.answer5) === JSON.stringify(['If saved now, the type mapping is listed as open.', null, PREVIEW_NOTE]),
+      JSON.stringify(s2));
+    check('W-PRO8-Δ27 (3) Reject Cost Center -> rejected by; planned; not ready names Cost Center, the row in the details, on t1\'s block; Save SDD -> nothing downloaded; the notice, Go to the merge, the closed diagnostic details; decisions kept; the acts Merge, Accept Name, Accept, Reject Cost Center; Go to the merge focuses the note',
+      JSON.stringify(s3.t1.fields) === JSON.stringify([['Name', U3T.SEL(ND)], ['Cost Center', `rejected by ${ND}`]]) && s3.t1.caption === U3T.PLANNED && n3.notReady === U3T.NRCC && n3.block === 't1' &&
+      JSON.stringify(n3.rows) === JSON.stringify([['E-ACC-THING-ACT · —', true, false]]) && n3.status === U3T.STATUS &&
+      out.refused && out.count === 0 && notice && notice.head === `Nothing was saved. ${U3T.NRCC} Go to the merge` && notice.link === 'Go to the merge' && notice.open === false &&
+      notice.summary === "Details: the save check's diagnostic" && notice.diag === `${U3T.THINGACT} (E-ACC-THING-ACT; its row is on the merge.)` &&
+      JSON.stringify(notice.dec) === JSON.stringify([`Accepted by ${ND}`, `Rejected by ${ND}`]) && notice.note && notice.note.block === 't1' &&
+      JSON.stringify(acts3.map((a) => [a[0], a[1]])) === JSON.stringify([['merge', null], ['decide', NAMEK], ['decide', CCK], ['decide', CCK]]) && go.testid === 'merge-note' && go.inView,
+      JSON.stringify({ s3, out, notice, acts3, go }));
+    check('W-PRO8-Δ27 (4) Accept Cost Center -> the notice gone, the page as in (2); Save SDD -> one thing th:at:Organization/Cost Center with its label, Name and Cost Center about it, open ot:Organization',
+      !notice4 && JSON.stringify([s4.t1, s4.t2, s4.notes, s4.answer5, s4.saveRows]) === JSON.stringify([s2.t1, s2.t2, s2.notes, s2.answer5, s2.saveRows]) && !out4.refused && v &&
+      JSON.stringify(v.things.map((t) => [t.key, t.label])) === JSON.stringify([[CCT, 'the cost center an organization is charged to']]) &&
+      JSON.stringify(v.mappings.map((m) => [m.key, m.about]).sort()) === JSON.stringify([[CCK, CCT], [NAMEK, CCT]]) && JSON.stringify(v.open) === JSON.stringify([ORGK]),
+      JSON.stringify({ s4, refused: out4.refused, things: v && v.things, mappings: v && v.mappings.map((m) => [m.key, m.about]), open: v && v.open }));
+  } catch (e) { check('W-PRO8-Δ27 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ28: Undo merge is the merge's Clear decision.
+  try {
+    await u3Open('W-PRO8-Δ28 (a)');
+    await u3(MERGE_T2);
+    await acceptIn(NAMEK);
+    await ev(`${HELPERS} click('Reject', item(${JSON.stringify(CCK)}));`);
+    await u3(`click('Undo merge', document.querySelector('[data-testid="merge-note"]'));`);
+    const s = await u3State();
+    const texts = await u3(`const t = viewText(document.body); return [t.includes('Merge planned:'), t.includes('This merge is not ready to save.')];`);
+    const acts = await u3Acts();
+    check('W-PRO8-Δ28 (a) Accept Name, Reject Cost Center, Undo merge -> no merge note or its texts; t2\'s block back with Cost Center rejected by; t1\'s Name selected for saving; the decisions kept; t1\'s thing node focused; the acts Merge, Accept, Reject, the Clear decision of the Merge',
+      s.notes.length === 0 && s.planned === 0 && s.notReadyAll === 0 && JSON.stringify(texts) === JSON.stringify([false, false]) && JSON.stringify(s.things) === JSON.stringify(['t1', 't2']) &&
+      JSON.stringify(s.t2.lines) === JSON.stringify([U3T.CC]) && JSON.stringify(s.t2.fields) === JSON.stringify([['Cost Center', `rejected by ${ND}`]]) &&
+      JSON.stringify(s.t1.fields) === JSON.stringify([['Name', U3T.SEL(ND)]]) && JSON.stringify(s.dec.slice(1)) === JSON.stringify([`Accepted by ${ND}`, `Rejected by ${ND}`]) &&
+      JSON.stringify(s.focus.slice(0, 2)) === JSON.stringify(['structure-thing', 't1']) &&
+      JSON.stringify(acts.map((a) => [a[0], a[1], a[3], a[4]])) === JSON.stringify([['merge', null, ND, true], ['decide', NAMEK, ND, true], ['decide', CCK, ND, true], ['clearMerge', null, ND, true]]) && /* the merge's Clear decision is exported as clearMerge, as before (V-O1) */
+      JSON.stringify(acts[3][2]) === JSON.stringify(acts[0][2]),
+      JSON.stringify({ s, texts, acts }));
+    await u3Open('W-PRO8-Δ28 (b)');
+    await u3(MERGE_T2);
+    await typeName('');
+    const u = await u3(`const b = btn('Undo merge', document.querySelector('[data-testid="merge-note"]')); return b ? !b.disabled : null;`);
+    await u3(`click('Undo merge', document.querySelector('[data-testid="merge-note"]'));`);
+    const back = await u3(`return Boolean(thing('t2'));`);
+    const actsB = await u3Acts();
+    check('W-PRO8-Δ28 (b) Your name empty -> Undo merge present and enabled; pressed, t2\'s block is back; the Clear decision of the Merge has the name ""',
+      u === true && back && JSON.stringify(actsB.map((a) => [a[0], a[3]])) === JSON.stringify([['merge', ND], ['clearMerge', '']]), JSON.stringify({ u, back, actsB }));
+  } catch (e) { check('W-PRO8-Δ28 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ29: the structure and the merge by keyboard alone.
+  try {
+    await u3Open('W-PRO8-Δ29');
+    await ev(`document.querySelector('input[aria-label="Your name"]').focus();`);
+    const seen = [];
+    for (let i = 0; i < 300; i++) {
+      await press('Tab');
+      const f = await u3(`const a = document.activeElement; if (!a || a === document.body) return null; const t = a.dataset.testid;
+        if (t === 'structure-thing' || t === 'structure-field') return [t, a.closest('[data-testid="thing"]').dataset.thing, a.dataset.key ?? null, a.tagName, a.getAttribute('aria-label') ?? txt(a)];
+        if (a.tagName === 'BUTTON' && a.textContent.trim() === 'Merge with…') return ['merge-with', a.closest('[data-testid="thing"]').dataset.thing, null, a.tagName, null];
+        return ['other'];`);
+      if (!f) break;
+      if (f[0] !== 'other' && f[0] !== 'out') seen.push(f);
+      if (seen.length >= 6) break;
+    }
+    const order = seen.map((f) => `${f[0]}:${f[1]}${f[2] ? ':' + f[2] : ''}`);
+    // The field node Name: Enter opens its review and focuses its item; the title toggles by Enter and Space.
+    await ev(`document.querySelector('input[aria-label="Your name"]').focus();`);
+    const nName = await tabTo(`a.dataset.testid === 'structure-field' && a.dataset.key === ${JSON.stringify(NAMEK)}`);
+    await press('Enter');
+    const e1 = await u3(`const it = item(${JSON.stringify(NAMEK)}); return [it.querySelector('[data-testid="item-review"]').hasAttribute('open'), document.activeElement === it];`);
+    await press('Tab');
+    const onTitle = await u3(`return document.activeElement.dataset.testid === 'item-title' && document.activeElement.closest('[data-testid="item"]').dataset.key === ${JSON.stringify(NAMEK)};`);
+    await press('Enter');
+    const e2 = await u3(`return item(${JSON.stringify(NAMEK)}).querySelector('[data-testid="item-review"]').hasAttribute('open');`);
+    await press(' ');
+    const e3 = await u3(`return item(${JSON.stringify(NAMEK)}).querySelector('[data-testid="item-review"]').hasAttribute('open');`);
+    // t2's Merge with…: Enter opens the dialog; Space selects; Escape closes it.
+    const nMerge = await tabTo(`a.tagName === 'BUTTON' && a.textContent.trim() === 'Merge with…' && a.closest('[data-testid="thing"]').dataset.thing === 't2'`);
+    await press('Enter');
+    const d1 = await u3(`const d = document.querySelector('[data-testid="dialog-merge"]'); return [Boolean(d), Boolean(d && d.contains(document.activeElement)), document.activeElement.type || null];`);
+    if (await u3(`return document.activeElement.type !== 'radio';`)) await tabTo(`a.type === 'radio'`);
+    await press(' ');
+    const eff = await u3(`return txt(document.querySelector('[data-testid="dialog-merge-effect"]'));`);
+    await press('Escape');
+    const d2 = await u3(`return [Boolean(document.querySelector('[data-testid="dialog-merge"]')), focusOf(), $$('[data-testid="merge-note"]').length];`);
+    await press('Enter');
+    if (await u3(`return document.activeElement.type !== 'radio';`)) await tabTo(`a.type === 'radio'`);
+    await press(' ');
+    const nTabMerge = await tabTo(`a.tagName === 'BUTTON' && a.textContent.trim() === 'Merge'`, false, 10);
+    await press('Enter');
+    const m1 = await u3(`return [focusOf(), $$('[data-testid="merge-note"]').length, Boolean(thing('t2'))];`);
+    // Cost Center's node in t1's structure (before the note: Shift+Tab), its review, its Accept.
+    const nCc = await tabTo(`a.dataset.testid === 'structure-field' && a.dataset.key === ${JSON.stringify(CCK)}`, true);
+    const ccLabel = await u3(`return document.activeElement.getAttribute('aria-label');`);
+    await press('Enter');
+    const e4 = await u3(`const it = item(${JSON.stringify(CCK)}); return [it.querySelector('[data-testid="item-review"]').hasAttribute('open'), document.activeElement === it];`);
+    const nAcc = await tabTo(`a.tagName === 'BUTTON' && a.textContent.trim() === 'Accept' && a.closest('[data-testid="item"]')?.dataset.key === ${JSON.stringify(CCK)}`, false, 60);
+    await press('Enter');
+    const e5 = await u3(`return [dec(${JSON.stringify(CCK)}), fig(thing('t1')).fields.find((f) => f[0] === 'Cost Center')?.[1] ?? null];`);
+    const nUndo = await tabTo(`a.tagName === 'BUTTON' && a.textContent.trim() === 'Undo merge'`, true);
+    await press('Enter');
+    const e6 = await u3(`return [focusOf(), $$('[data-testid="merge-note"]').length, Boolean(thing('t2')), dec(${JSON.stringify(CCK)}), dec(${JSON.stringify(NAMEK)})];`);
+    const acts = await u3Acts();
+    check('W-PRO8-Δ29 by keyboard: Tab reaches t1\'s thing node, Name, t1\'s Merge with…, t2\'s thing node, Cost Center, t2\'s Merge with…, with the accessible names; Enter on Name opens its review and focuses it; its title closes and opens it by Enter and Space; Merge with… by Enter, a choice by Space, Escape closes with focus back; Merge by Tab and Enter, the note focused; Cost Center\'s node named for the merged thing, its review, Accept by Enter; Undo merge by Enter, t1\'s node focused; the acts',
+      JSON.stringify(order) === JSON.stringify(['structure-thing:t1', `structure-field:t1:${NAMEK}`, 'merge-with:t1', 'structure-thing:t2', `structure-field:t2:${CCK}`, 'merge-with:t2']) &&
+      seen.filter((f) => f[0].startsWith('structure')).every((f) => f[3] === 'BUTTON') && seen[1][4] === `Name: undecided. Describes ${U3T.ORG}.` && seen[4][4] === `Cost Center: undecided. Describes ${U3T.CC}.` &&
+      nName > 0 && JSON.stringify(e1) === '[true,true]' && onTitle && e2 === false && e3 === true &&
+      nMerge > 0 && d1[0] && d1[1] && eff === `Merging says that ${U3T.CC} and ${U3T.ORG} are the same thing. Name and Cost Center will then describe one thing.` &&
+      d2[0] === false && d2[1][1] === 't2' && d2[1][3] === 'Merge with…' && d2[2] === 0 &&
+      nTabMerge > 0 && m1[0][0] === 'merge-note' && m1[1] === 1 && m1[2] === false &&
+      nCc > 0 && ccLabel === `Cost Center: undecided. Describes ${U3T.ORG}.` && JSON.stringify(e4) === '[true,true]' && nAcc > 0 &&
+      JSON.stringify(e5) === JSON.stringify([`Accepted by ${ND}`, U3T.SEL(ND)]) && nUndo > 0 &&
+      JSON.stringify(e6[0].slice(0, 2)) === JSON.stringify(['structure-thing', 't1']) && e6[1] === 0 && e6[2] && e6[3] === `Accepted by ${ND}` && e6[4] === '' &&
+      JSON.stringify(acts.map((a) => [a[0], a[1]])) === JSON.stringify([['merge', null], ['decide', CCK], ['clearMerge', null]]),
+      JSON.stringify({ order, seen, nName, e1, onTitle, e2, e3, nMerge, d1, eff, d2, nTabMerge, m1, nCc, ccLabel, e4, nAcc, e5, nUndo, e6, acts }));
+  } catch (e) { check('W-PRO8-Δ29 (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ30: control: a refusal of another cause keeps its own explanation.
+  try {
+    await u3Open('W-PRO8-Δ30 (a)');
+    await u3(MERGE_T2);
+    await ev(`${HELPERS} click('Reject thing', thing('t1'));`);
+    const out = await save();
+    const a = await u3(`const r = document.querySelector('[data-testid="save-refusal"]'); return { s: U3S(), notice: txt(r), link: txt(r && r.querySelector('[data-testid="save-refusal-link"]')),
+      details: Boolean(r && r.querySelector('[data-testid="save-refusal-details"]')), text: viewText(document.body).includes('This merge is not ready to save.') };`);
+    const na = a.s.notes[0] || {};
+    check('W-PRO8-Δ30 (a) Merge, Reject thing on t1, Save SDD -> the merge status, then the row in view and the preview note; no not-ready text; answer 5 blocked elsewhere with Go to the merge; the notice as W-PRO8-Δ14, with no diagnostic details',
+      out.refused && na.status === U3T.STATUS && JSON.stringify(na.seq) === JSON.stringify(['merge-status', 'problem-row', 'preview-note', 'Undo merge', 'effect']) &&
+      JSON.stringify(na.rows) === JSON.stringify([['E-ACC-THING-ACT · —', true, true]]) && na.notReady === null && !a.text && a.s.notReadyAll === 0 &&
+      JSON.stringify(a.s.answer5) === JSON.stringify(['Save is blocked elsewhere; nothing is saved until that is decided.', 'Go to the merge', PREVIEW_NOTE]) &&
+      a.notice === `Nothing was saved. ${U3T.THINGACT} (E-ACC-THING-ACT; its row is on the merge.) Go to the merge` && a.link === 'Go to the merge' && !a.details,
+      JSON.stringify({ out, a }));
+    await u3Open('W-PRO8-Δ30 (b)');
+    await mergeIn('t2', 't1');
+    await pasteText(fs.readFileSync(W('minimal/proposal-things-mappings-first.txt'), 'utf8'));
+    await acceptAll3();
+    const outB = await save();
+    const b = await u3(`const secs = $$('[data-testid="reply"]'); const r = document.querySelector('[data-testid="save-refusal"]');
+      return { notes: $$('[data-testid="merge-note"]').map((n) => [n.closest('[data-testid="reply"]') === secs[0], noteOf(n)]), notice: txt(r), details: Boolean(r && r.querySelector('[data-testid="save-refusal-details"]')),
+        notReadyAll: $$('[data-testid="merge-not-ready"]').length };`);
+    const nb = (b.notes[0] || [])[1] || {};
+    check('W-PRO8-Δ30 (b) W-PRO1-Δ21 (b) to its Save SDD -> A\'s merge note: these two proposed things will be one thing, the row in view, the preview note; no not-ready text; the notice as W-PRO1-Δ21 (b)',
+      outB.refused && b.notes.length === 1 && b.notes[0][0] && nb.status === 'Merge planned: these two proposed things will be one thing.' &&
+      JSON.stringify(nb.seq) === JSON.stringify(['merge-status', 'problem-row', 'preview-note', 'Undo merge', 'effect']) && b.notReadyAll === 0 && !b.details &&
+      b.notice === `Nothing was saved. ${U3T.THINGACT} (E-ACC-THING-ACT; its row is on the merge.) Go to the merge`,
+      JSON.stringify({ outB, b }));
+    await fresh('W-PRO8-Δ30 (c)');
+    await relayMinimal('minimal/proposal-thing-ice.txt');
+    await typeName(ND);
+    await acceptAll3();
+    const outC = await save();
+    const c = await u3(`const r = document.querySelector('[data-testid="save-refusal"]'); const t = viewText(document.body);
+      return { notice: txt(r), nr: t.includes('This merge is not ready to save.'), mp: t.includes('Merge planned:'), details: Boolean(r && r.querySelector('[data-testid="save-refusal-details"]')) };`);
+    check('W-PRO8-Δ30 (c) W-PRO8-Δ1 to its first Save SDD (E-ACC-UNCONFIRMED) -> no not-ready or merge status text; the notice as before',
+      outC.refused && !c.nr && !c.mp && !c.details && c.notice && c.notice.startsWith(`Nothing was saved. ${CCT}: `) && c.notice.includes('(E-ACC-UNCONFIRMED; its row is on the thing.)'),
+      JSON.stringify({ outC, c }));
+  } catch (e) { check('W-PRO8-Δ30 (driver)', false, e.stack || String(e)); }
 
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file

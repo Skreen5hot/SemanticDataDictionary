@@ -278,6 +278,9 @@ export function createProjectView(ui) {
     if (!els.length) return;
     const at = document.activeElement?.closest?.('[data-testid="item"]');
     const el = els.find((x) => at && (at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)) ?? els[0];
+    // CV-O2 (2026-12-19, UAT-3): Next undecided opens the item's review (its toggle keeps it open across renders).
+    const review = el.querySelector(':scope > [data-testid="item-review"]');
+    if (review) review.open = true;
     el.scrollIntoView({ block: 'center' });
     el.focus();
   }

@@ -1355,3 +1355,154 @@ Page: `dist/index.html` 2,582,254 bytes, sha256 `947e6d2e6b423d3c62225dfd162078b
 | Browser scenes, three runs | 141/141, 141/141, 141/141 |
 
 Page: `dist/index.html` 2,582,751 bytes, sha256 `15a1e422db4880ca5dd583dab1d1df51b97660d559941318b247bddb34ad52eb`.
+
+## 22. UAT-3, merge clarity (branch `p8-m8build12`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano,
+registrar and product owner. Sources: `m8/registrar-direction-2026-12-19b.md`; `m8/spec.md`, addendum *UAT-3, merge
+clarity (2026-12-19)*; SDD-operator CV-O2 **The planned structure**, CV-O3 **A merge not ready to save**, RV-O1, V-O1,
+PR-O8(a), the §13 preamble's readings (1)–(5), scenes W-PRO8-Δ24 to Δ30 and the scenes restated; UI-CONTRACT *UAT-3,
+merge clarity*. The open questions follow the recommendations until the registrar rules: UAT3-Q1 B, Q2 B, Q3 B, Q4 A,
+Q5 A. No service rule, code, message, act, attribution, save, replay or file format changed; the view of a saved SDD
+(CV-O4) and split behaviour are unchanged. The witnesses are unchanged and pass.
+
+### What changed
+
+- `site/session.mjs`
+  - `review()` gives each draft block a readable face, `face` (label, class label, known, evidence, rationale), and
+    each merge note the faces of both its things (`things`). Each attribute item carries `aboutToken`, the thing its
+    shown proposal is about before the merge re-points it (CV-O2's order). `mergeOptions` entries carry the same face.
+  - CV-O3 **A merge not ready to save** is one function, `mergeNotReady`, used only when the save is refused with
+    `E-ACC-THING-ACT`. It finds the first merge whose replay alone is refused with that code (the first failing act,
+    as C-S6 places the row). It gives nothing when either thing is the referent of a rejected type mapping (CV-O3 (c))
+    or when neither thing is unresolved. Otherwise it lists, in skeleton order, the attribute items that are not
+    accepted and whose shown proposal names an unresolved thing of the merge (CV-O3 (d)); with no such item it gives
+    nothing. `buildSdd` attaches the result to the refusal as `notReady`, and `preview()` passes it on. The refusal
+    itself (code, row, message, key) is unchanged.
+  - `KEPT_FOR_ACTS_TEXT` ends `Undo merge or Clear decision removes that act.` (reading (5)).
+- `site/card.mjs`: every new fixed text is a constant here (the captions, the legend, `One planned thing:`, the empty
+  figure's text, the field statuses, the merge status in its three forms, `Undo merge` and its effect line, the
+  not-ready text in its two forms, the notice's details summary, the dialog's title, intro, effect and no-accept
+  texts, `Fields: …`, `No field is shown with it.`, `In Reply {h}`, `This thing:`/`Choice {n}:`). Names are joined
+  `{a} and {b}` / `{a}, {b} and {c}`; two fields of one name read `{type}'s {name}`. Answer 5 takes the not-ready
+  text with `Go to the merge` while it holds (form (iv) replaced, as the UI-CONTRACT row says). The card's note is
+  `The acts on this thing are on its block, above this card; they are not acts on this card's mappings.` (UAT3-Q3 B).
+- `site/app.mjs`
+  - A draft thing block (`draftThingEl`) begins with the figure: caption and legend, the thing node (a button), and
+    one field node per attribute item (buttons, with the drawn line `aria-hidden`), or the empty text. The thing node
+    opens the block's details (and the merge's) and focuses the details' summary; a field node opens the item's review,
+    brings the item into view and focuses it. Then the block's details (id or key, class, the LLM's region), then the
+    merge's place (the merge note), then the block's other elements in their places as before. The read-only blocks of
+    a saved or pinned view use the old function, unchanged.
+  - The merge note holds the status, the not-ready text with the preview note (or another refusal's row with the
+    preview note, in view, as before), **Undo merge** (the merge's Clear decision, same act) with its effect line, and
+    closed details holding the note's text, the merged-away thing and, while not ready, the save check's row. Focus
+    goes to the new note after **Merge** and to the thing node of the block that showed it after **Undo merge**.
+  - **Merge with…**: titled `Merge {label} ({class}) with`; each choice labelled by thing and fields (and `Known…`,
+    `In Reply {h}` as CV-O2 gives them), radios carrying `data-thing`, `data-report` or `data-known`; the effect line
+    while a choice is selected; the no-accept line; the ids in closed details. The checked radio (or the first) has
+    focus when the dialog opens.
+  - The mapping item (UAT3-Q1 B, Q2 B): `<details data-testid="item-review">` whose `<summary>` is the title; inside,
+    the values, the end-type lines, the effect lines and the item's details. In view: the relation line, the controls
+    heading, decision, chooser, null-equivalents and buttons, the check rows and the outcome. Each control's
+    `aria-describedby` lists its effect line, and `name-required` while disabled. Reviews, block details and merge
+    details stay open across renders until closed (view-only sets; nothing recorded). Every `Go to {key}` opens the
+    review and the item's details; after an item act, focus returns to the same control.
+  - The notice, while not ready: `Nothing was saved. ` + the not-ready text + `Go to the merge`, then closed details
+    `Details: the save check's diagnostic` holding the old notice's body. Every other refusal's notice is unchanged.
+- `site/project-view.mjs`: **Next undecided** opens the focused item's review.
+- `site/style.css`: the figure (a small CSS tree; the arrowhead at the thing node; field states by colour and, for
+  undecided, a dashed border), the figure and merge note side by side on a block that shows a merge (stacked below
+  760px), the review and dialog styles, and the secondary buttons (**Keep as carried**, **Reconsider**).
+
+### Readings and questions
+
+- **UAT3-B1 (question): W-PRO8-Δ27 (2)'s "the merge status is unchanged" against Q-M8-2.** After **Accept** Name and
+  **Accept** Cost Center the merge is determined and t2 survives (R-S39 rule (4)). The page shows a determined merge
+  on its survivor's block, as it has since M7 (Q-M8-2, unruled; W-PRO8-Δ23 (2) leaves it unjudged). CV-O2 puts the
+  block's own thing first, so on t2's block the figure reads the cost center first and the status reads `Merge
+  planned: Cost Center and Name will describe the same Organization.` The scene expects the status unchanged
+  (Name first). Δ27 (3) and (4) hold: after **Reject** Cost Center, t1 survives and the merge is back on t1's block.
+  I kept Q-M8-2 and CV-O2's order, since the text puts block placement out of this change. Either ruling is small:
+  keep a merge on the block where it was made (a placement change that also moves J-M7-1's follow-up note), or order
+  the figure by the merge rather than the block. My browser check for Δ27 (2) holds the page's reading and is marked.
+- **UAT3-B2 (reading): `save-refusal` while not ready.** The UI-CONTRACT row says `save-refusal` "holds" the details,
+  so they are inside it; the element is now a `div` (it was a `p`) in that case only. Its textContent therefore
+  includes the closed details' summary and diagnostic; the text before them is exactly `Nothing was saved. {not
+  ready} Go to the merge`.
+- **UAT3-B3 (reading): "its five answers".** The type card shows answer 3 (the relationship) only for a type with a
+  containment, as before; Minimal Organization's card shows four, `decision` being the scene's answer 4.
+- **Other placements the text leaves open.** The block's details come before the merge's place (the contract only
+  requires the note after the figure). The dialog's details come after **Merge** and **Cancel**. The effect lines are
+  inside the review (Q2 B). `mergeTitle` in `session.mjs` is no longer used by the page; it is left for its tests.
+- **The field node's status** is read from the item's decision state, the same state as its decision text, never
+  from the save preview.
+
+### Tests
+
+- Site (`src/test/site.mjs`): two new model tests (W-PRO8-Δ26/Δ27: the not-ready fields through Accept, Reject and
+  Accept; Δ30 (a) and W-PRO8-Δ1: not given), and the kept-for-acts text and W-PRO1-Δ21 (b) (no not-ready) restated.
+- Browser scenes (`src/test/browser-scenes.mjs`): 13 new checks, W-PRO8-Δ24 to Δ30 as written (Δ29 by CDP key
+  events alone: Tab, Shift+Tab, Enter, Space, Escape). Restated, each with a dated comment: the merge note read from
+  `merge-note-text` (reading (2)); **Undo merge** for the note's Clear decision (reading (5)); dialog choices by
+  `data-thing` (reading (4)); the kept-for-acts text; block-button lists without the figure's buttons; the card note
+  (W-PRO1-Δ32 (1)); `aria-describedby` read as a list (W-PRO1-Δ28, restated Δ9); `item-details` inside the opened
+  `item-review` (W-PRO1-Δ16 (a)). No restated check needed a page change.
+- Screenshots at 1360px of the U4 path (before, the dialog, after the merge, refused with nothing accepted, after
+  accepting Name and Cost Center, after **Undo merge**) and of the 52-item Synthetic IT Asset Register review with a
+  split, and the Blade Server card with its containment review open: the texts and order as written; the only ids in
+  view there are `Split from t1` and check-report rows, which CV-O2 keeps in view.
+
+| Suite | After this section |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 142/142 (140 and the 2 new) |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 154/154, 154/154, 154/154 (141 and the 13 new) |
+
+Page: `dist/index.html` 2,623,949 bytes, sha256 `35befb7dbab54c64932ef54e7f6f2748067aa1d749ee3b8b965c4c31fa1a806f`.
+
+### 22.1 UAT3-B1 settled: a merge's order is the merge's (prop-008 `f26b612` merged in, `898777e`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Sources: `m8/spec.md`, *UAT3-B1, settled (clarification)*; CV-O2 *The planned structure*, **Order**; UI-CONTRACT rows
+`structure-thing` and `structure-field`; the restated W-PRO8-Δ27. Q-M8-2's block placement is unchanged.
+
+- `site/session.mjs`, `thingModel()`: each merge held (in the order made, undone ones absent) gets its **thing
+  order**: the chosen thing's group (`b`), then the pressed thing's (`a`), a thing listed once. A thing's group is the
+  thing order of the latest earlier merge that holds it, else the thing alone. `thingOrderOf(tok)` gives a block's
+  order: the latest merge whose order holds `tok`, else `tok` alone. Nothing but the merges held enters it.
+  - `review()` gives each block `order` (the faces of its thing order) and each Merge with… choice `order` (its group).
+  - `mergeNotReady` (CV-O3) lists the fields to review in M's thing order, replacing "the block that shows M first".
+- `site/app.mjs`:
+  - The thing node's lines on a block that shows a merge are the block's thing order; other blocks show their own
+    thing. A field node's `Describes {thing}` is the first line, as before.
+  - The field nodes are ordered by the block's thing order (for each thing, the items whose shown proposal is about
+    it, in skeleton order). The merge status's `{fields}` is the field nodes' order, so it follows.
+  - The dialog's effect text lists the chosen thing's group's fields, then this thing's, each in its group's field
+    order. The choice's own `Fields:` line is unchanged (skeleton order).
+- In U4, after **Accept** Name and Cost Center, the merge is still shown on t2's block (Q-M8-2). It now reads `One
+  planned thing:`, t1's line then t2's, `Name` then `Cost Center`, and `Merge planned: Name and Cost Center will
+  describe the same Organization.`, as before the acceptances. Seen in the 1360px screenshots after the merge and after
+  both acceptances.
+- **Reading.** An item in a block whose shown proposal names no thing of the block's order (a moved or carried item)
+  is placed with the block's own thing.
+- **Tests.**
+  - Site: one new test. U4's order stays t1, t2 through Accept and Reject, with the block showing it being t2's once
+    determined, and CV-O3's fields in that order. The chain is the reply's t1 chosen for the known Cost Center thing,
+    then the known Organization thing pressed choosing Cost Center, giving t1, Cost Center, Organization. Undoing the
+    first merge gives Cost Center, Organization.
+  - Browser: W-PRO8-Δ27 (2) restated as the scene is: the node's lines, the field nodes and their accessible names,
+    and the status equal to (1)'s. Its block is not judged. Earlier in this section, under UAT3-B1, this check held
+    the page's old reading; that reading is gone.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 (142 and the 1 new) |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 154/154, 154/154, 154/154 |
+
+Page: `dist/index.html` 2,626,376 bytes, sha256 `1c5481e94c3da93dc5f559f9de03a7a416eb230cbba7ca62e9eaa7ce1e1ba9c0`.
