@@ -1434,7 +1434,8 @@ not ready to save. Review the Name and Cost Center mappings, or undo the merge.`
 2. **No record-type node** (reason in (a)).
 3. **Status words for the nodes.** `selected for saving by {name}`, following UAT-1's "selects", not `Accepted by`.
    The reply hash is left out, to keep the node short.
-4. **Field order:** the block's own thing first. That gives the direction's "Name and Cost Center".
+4. **Field order:** the block's own thing first. That gives the direction's "Name and Cost Center". *Superseded 2026-12-19 by UAT3-B1, settled
+   (clarification), below: the order is the merge's, not the block's.*
 5. **The not-ready text in answer 5 as well.** It is "the save preview" on a card, and "blocked elsewhere" reads oddly
    on the card inside the merged block.
 6. **Go to the merge** does not open the merge's details: the readable reason is outside them.
@@ -1518,4 +1519,115 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 |---|---|
 | `citations.mjs` | `ok: 330 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` (new pairs among them R-S39 with W-PRO8-Δ26, Δ27, Δ30 and SDD-operator §5, and SDD §11 with V-O1 and W-PRO8-Δ24–Δ30) |
 | `registry-check.mjs` | `ok: 557 registry rows recompute …, every "Cited by" cell matches the rule`. The *Cited by* cells of `minimal-organization.json`, `minimal/prompt.txt` and `minimal/proposal-things.txt` gained W-PRO8-Δ24 (and `proposal-things.txt` CV-O3) |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+### UAT3-B1, settled (clarification)
+
+*2026-12-19. Written by Claude, an agent, the spec author's delegate, at the direction of the SDD orchestrator (Claude,
+an agent), who directed this settlement for Aaron Damiano, registrar and product owner. Worktree `p8-m8spec8`, from
+prop-008 `4f4fc2a`.*
+
+**The finding (the builder's UAT3-B1, as the orchestrator stated it).**
+
+- In W-PRO8-Δ27 (2), after **Accept** Name and **Accept** Cost Center, the merge is determined and t2 survives (SDD
+  R-S39 rule (4)).
+- The page shows a determined merge on its survivor's block (Q-M8-2, unruled), so the merge moves from t1's block to
+  t2's.
+- The order clause put "the block's own thing first". On t2's block the status therefore read `Merge planned: Cost
+  Center and Name will describe the same Organization.`
+- Δ27 (2) expects the status unchanged: `Name and Cost Center`.
+
+The text contradicted itself as soon as the block that shows a merge changed.
+
+**The orchestrator's direction.** Order by the merge, not by the block that currently shows it, so the explanation
+does not change order while the reviewer decides fields. Fix one stable order and define it precisely, including
+chains of merges and known things. Keep Q-M8-2 unruled.
+
+**The rule, as CV-O2 *The planned structure*, Order, now reads (exact text, after its dated note):**
+
+> A merge M has a **thing order**: the group of the thing chosen in M's dialog, then the group of the thing whose
+> **Merge with…** was pressed for M, a thing already listed not listed again. Each of the two is the thing M's act
+> names (a reply's thing by its report and id, a known thing by its key). A thing's **group** is the thing order of
+> the latest merge made before M, and not undone, whose thing order holds it; with no such merge, the thing alone. A
+> thing order therefore depends only on the merges made and not undone, in the order made: no Accept, Reject or other
+> decision, no survivor, no save and no block that shows the merge changes it, and no merge made after M changes M's;
+> undoing an earlier merge takes that merge's things out of it. M's **field order** is, for each thing of its thing
+> order in turn, the attribute items about it (by the `about` of the proposal currently shown for each, before a
+> merge re-points it), in skeleton order: CV-O2's within-thing order. A block's **thing order** is that of the latest
+> merge, made and not undone, whose thing order holds the block's thing; with none, the block's thing alone. The
+> block's field nodes are its attribute items in that order's field order. The same orders give the merge status's
+> `{fields}`, CV-O3's fields to review and the dialog's effect text (below). In U4's merge (**Merge with…** pressed on
+> t2, t1 chosen) the thing order is t1, t2 and the field order Name, Cost Center, whatever the survivor and whichever
+> block shows it.
+
+**What it governs.**
+
+- The figure's field nodes on a block that holds a merge's things.
+- The thing node's lines. These had to follow the same order:
+  - a field node's accessible name ends `Describes {thing}`, where `{thing}` is the thing node's *first* line;
+  - under the old clause, both that name and the first line would have changed when the merge moved to t2's block.
+  - The lines now read `One planned thing:` and then one line per thing of the block's thing order. For U4 that is
+    t1, then t2, as W-PRO8-Δ26 states.
+- The merge status: `{fields}` remains "the figure's field nodes in its order", and that order is now the merge's.
+- CV-O3's fields to review: the items of (d), in M's field order. This replaces "those of the thing whose block shows
+  M first".
+- The Merge dialog's effect text: the field order the merge would have if **Merge** were pressed now. That is the
+  chosen thing's group, then this thing's. It replaces "the order of their blocks on the page".
+  - The choice's own `Fields:` line is unchanged: its fields are listed in skeleton order.
+
+**Chains and known things.**
+
+- A thing's group is found through the latest earlier merge, not undone, whose thing order *holds* it. It is not
+  found through the merge that named it. So a later merge that names a thing merged away earlier still gets that
+  thing's whole current group. Example: M1 joins a and s, M2 joins s and d, then M3 names a; M3 gets M2's order,
+  which holds d.
+- A known thing is one more thing, named by its key, and it gets no special place in the order.
+- A thing named twice is listed once, at its first place.
+- Undoing an earlier merge recomputes the orders of later merges without it.
+- A block that holds no merge's things uses its own thing alone. That is the earlier rule for unmerged blocks.
+
+**Scenes.**
+
+- W-PRO8-Δ27 is restated in the dated style.
+  - In (2) and (4), whichever block shows the merge, the thing node reads t1's line and then t2's. The field nodes
+    read `Name` then `Cost Center`.
+  - "The merge status is unchanged" reads exactly `Merge planned: Name and Cost Center will describe the same
+    Organization.`
+  - The scene does not judge which block shows the merge in (2) (Q-M8-2).
+  - In (3), "still on t1's block" judges (3)'s state only: the survivor is undetermined again there.
+  - Δ27 (2) holds as written. The restatement adds the structure's order, which the rule gives. No stated outcome
+    changes.
+- W-PRO8-Δ25, Δ26, Δ29 and Δ30 (a) are unchanged and still hold. In each, t2 is pressed and t1 chosen, so the order is
+  Name, Cost Center and t1's line comes first. Δ29's `Describes an organizational unit (Organization).` keeps t1 as
+  the first line.
+- W-PRO8-Δ28 and Δ30 (b) and (c) are unaffected. After the undo in Δ28 the blocks are apart; Δ30 (b) has no field;
+  Δ30 (c) has no merge.
+- No other scene judges the order of a merged figure or a merge's field list.
+
+**Other edits.**
+
+- CV-O2: the thing-node clause, Order, the merge status's `{fields}` and the dialog's effect `{fields}`.
+- CV-O3: the fields to review.
+- V-O1: a block that shows a merge has its thing order in its node. No Accept, Reject or **Clear decision** on a field,
+  no change of survivor and no save changes the order, whichever block shows the merge.
+- The Status line and the §15 UAT-3 entry each have a dated sentence.
+- `harness/UI-CONTRACT.md`: `structure-thing` has one line per thing of the block's thing order, replacing "the
+  block's thing first"; `structure-field` uses the field order of the block's thing order.
+
+**No escalation.**
+
+- This is presentation order only. No act, act scope, attribution, mapping meaning, format, SDD rule, code or message
+  changes.
+- No witness outcome a scene states changes.
+- Q-M8-2 is untouched.
+- The direction's example order, chosen thing's fields first and then the pressed thing's, is used as given. The only
+  additions are the definitions it asked for: chains through groups, known things by key, duplicates, and undo.
+
+**Tool results (UAT3-B1).** Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`
+(neither changed a table).
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 330 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` |
+| `registry-check.mjs` | `ok: 557 registry rows recompute (current and superseded), the term-list hash matches, all 555 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule` |
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
