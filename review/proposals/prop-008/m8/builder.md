@@ -1327,3 +1327,31 @@ Page: `dist/index.html` 2,581,865 bytes, sha256 `0fe4a80e7dcbf00ff87fa3b9b832ed9
 | Browser scenes, one run | 141/141 |
 
 Page: `dist/index.html` 2,582,254 bytes, sha256 `947e6d2e6b423d3c62225dfd162078ba769a37ad60b0d427caf0253eefe625df`.
+
+**Addendum 2026-12-19: the link's scroll and the `Accepted by` cells.** At the orchestrator's direction; within CV-O4's
+"brings that node's saved card into view and focuses it".
+- `focusSavedCard` (`site/app.mjs`):
+  - It now scrolls the card's start into view (`block: 'start'`) and then focuses it with `preventScroll`, so the
+    card's title is in view even when the card is taller than the window.
+  - The card's `scroll-margin` keeps it clear of the top edge and of the status bar.
+- W-PRJ-Δ18's in-view check is tighter.
+  - It now also requires the focused card's title to be whole in the window, above the 26px status bar, after a click
+    and after Enter.
+  - At least one link must have focused a card taller than the window.
+- `Accepted by` cells (`site/style.css`):
+  - The name and the time are each kept unbroken (`white-space: nowrap` on each quoted element), so a narrow pane
+    wraps between them and never inside either.
+  - In the saved view, names break only between words (`overflow-wrap: break-word`). Before, the narrowed column
+    broke `Descriptive` inside the word.
+  - The details' keys and hashes still break anywhere.
+- Screenshots of the Person, Hardware and Blade Server cards and of a link to a tall card (Person, Software) were taken
+  at 1360×900, 764×485 and 600×700.
+  - No card, table, row, index or pane is wider than its box at any of the three.
+  - After each link the card's title is at the top of the window.
+
+| Suite | After this addendum |
+|---|---|
+| Site | 140/140 |
+| Browser scenes, three runs | 141/141, 141/141, 141/141 |
+
+Page: `dist/index.html` 2,582,751 bytes, sha256 `15a1e422db4880ca5dd583dab1d1df51b97660d559941318b247bddb34ad52eb`.

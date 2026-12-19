@@ -421,8 +421,9 @@ const nodeNameEl = (n) => (n.dup ? [q(n.name), ' (', q(n.key), ')'] : q(n.name))
 function focusSavedCard(key) {
   const el = [...document.querySelectorAll('[data-testid="saved-card"]')].find((x) => x.getAttribute('data-key') === key);
   if (!el) return;
-  el.scrollIntoView({ block: 'center' });
-  el.focus();
+  // Its start, so its title is in view even when the card is taller than the window (its scroll-margin keeps it clear).
+  el.scrollIntoView({ block: 'start' });
+  el.focus({ preventScroll: true });
 }
 
 /** An end: a link to its node's card, or, unresolved, `{key} (not resolved: this SDD has no type mapping for it)` and no link. */

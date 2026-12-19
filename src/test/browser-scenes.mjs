@@ -2768,8 +2768,9 @@ try {
         for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, ...(type === 'keyDown' ? { text: '\r' } : {}) });
       }
       await wait(50);
-      return ev(`const a = document.activeElement; const r = a.getBoundingClientRect();
-        return { testid: a.dataset ? a.dataset.testid : null, key: a.getAttribute && a.getAttribute('data-key'), inView: r.top < innerHeight && r.bottom > 0 };`);
+      // In view: the card, and its title whole, above the fixed status bar (26px), even for a card taller than the window.
+      return ev(`const a = document.activeElement; const r = a.getBoundingClientRect(); const t = a.querySelector && a.querySelector('[data-testid="saved-card-title"]'); const tr = t ? t.getBoundingClientRect() : null;
+        return { testid: a.dataset ? a.dataset.testid : null, key: a.getAttribute && a.getAttribute('data-key'), inView: r.top < innerHeight && r.bottom > 0 && Boolean(tr && tr.top >= 0 && tr.bottom <= innerHeight - 26), tall: r.height > innerHeight };`);
     };
     const CARD = (k) => `document.querySelector('[data-testid="saved-card"][data-key=' + JSON.stringify(${JSON.stringify(k)}) + ']')`;
     const IXROW = (k) => `[...document.querySelectorAll('[data-testid="relationship-index"] > [data-testid="rel-row"]')].find((r) => r.dataset.key === ${JSON.stringify(k)})`;
@@ -2792,12 +2793,14 @@ try {
       ['(c) index, Department, Organization', END(IXROW('at:Person/Department'), 'target'), 'ot:Organization'],
     ];
     const REVIEW_LINK = ['(d) review item at:Software/Installed On, Hardware', `document.querySelector('[data-testid="review-items"] [data-testid="item"][data-key="at:Software/Installed On"] > [data-testid="rel-text"] [data-testid="rel-end"][data-end="target"]')`, 'ot:Hardware'];
+    const tallSeen = new Set(); // the cards a link focused while taller than the window
     const followAll = async (links) => {
       const bad = [];
       for (const [name, sel, key] of links) {
         for (const how of ['click', 'Enter']) {
           await ev(`window.scrollTo(0, 0); document.activeElement && document.activeElement.blur && document.activeElement.blur();`);
           const f = await follow(sel, how);
+          if (f.tall) tallSeen.add(key);
           if (!(f.testid === 'saved-card' && f.key === key && f.inView)) bad.push([name, how, f]);
         }
       }
@@ -2869,8 +2872,8 @@ try {
 
       // W-PRJ-Δ18: each link, by a click and by Enter, focuses the card named, in view; nothing else.
       const bad18 = await followAll([...LINKS18, REVIEW_LINK]);
-      check('W-PRJ-Δ18 (a)-(d) each end link, by a click and again by Enter, brings the card of its own key into view and focuses it (Server not Blade Server or Laptop; Person -> Person both ends, from both lists and the index; the review\'s first line)',
-        bad18.length === 0, JSON.stringify(bad18));
+      check('W-PRJ-Δ18 (a)-(d) each end link, by a click and again by Enter, brings the card of its own key into view, its title whole above the status bar (also for a card taller than the window), and focuses it (Server not Blade Server or Laptop; Person -> Person both ends, from both lists and the index; the review\'s first line)',
+        bad18.length === 0 && tallSeen.size > 0, JSON.stringify({ bad18, tall: [...tallSeen] }));
     } catch (e) { check('W-PRJ-Δ17/Δ18 (driver)', false, e.stack || String(e)); }
 
     // W-PRJ-Δ19: close the page; record the files; a new page opens the SDD and follows every link and details -> nothing written.

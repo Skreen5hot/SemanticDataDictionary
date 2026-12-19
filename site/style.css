@@ -198,9 +198,10 @@ table.values .value-source, .glance .value-source { display: block; font-weight:
   scroll-margin: 12px 0 40px; } /* a focused card is never left under the fixed status bar (26px) */
 .saved-card:focus { box-shadow: 0 0 0 3px var(--accent); }
 .saved-card-title { font-size: 1rem; color: var(--fg); font-weight: 600; margin: 0 0 4px; } /* as the approved card's .card-title */
-.saved-card .q, .relationship-index .q, .item > .rel-text .q { font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0; }
+.saved-card .q, .relationship-index .q, .item > .rel-text .q { font-family: inherit; font-size: inherit; background: none; color: inherit; padding: 0;
+  overflow-wrap: break-word; } /* names break between words, not inside one; the details' keys and hashes still break anywhere */
 .saved-card .item-details .q, .relationship-index .item-details .q {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: var(--quote); color: var(--quote-fg); padding: 0 4px; }
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: var(--quote); color: var(--quote-fg); padding: 0 4px; overflow-wrap: anywhere; }
 table.saved-values { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: .92rem; }
 table.saved-values th, table.saved-values td { text-align: left; vertical-align: top; padding: 4px 6px; }
 table.saved-values tbody th { font-weight: 600; width: 13em; }
@@ -209,6 +210,8 @@ table.saved-values tbody th { font-weight: 600; width: 13em; }
 .rel-row { border-left: 3px solid var(--line); padding: 4px 8px; margin: 4px 0; }
 .rel-text { margin: 0; font-weight: 600; }
 .rel-row .accepted-by { font-size: .85em; color: var(--muted); }
+/* Accepted by: the name and the time each unbroken; a narrow pane wraps between them, never inside either. */
+.saved-card .accepted-by .q, .relationship-index .accepted-by .q { white-space: nowrap; }
 .rel-end.unresolved { font-weight: 400; font-style: italic; color: var(--muted); }
 .relationship-index { margin: 0 0 16px; }
 .saved-cards > h3, .relationship-index > h3 { color: var(--fg); } /* as the approved card's group headings (h3) */
