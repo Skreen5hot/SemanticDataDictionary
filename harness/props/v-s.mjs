@@ -853,7 +853,9 @@ async function VS5(results) {
           else if (how === 'kind') { const f = Object.keys(m).find((k) => k !== 'key' && k !== 'rationale'); m[f] = f === 'relation' ? rng.pick(CLASSES) : rng.pick(OBJECT_PROPERTIES).curie; }
           else if (how === 'human') m[rng.pick(['nullEquivalents', 'acceptance', 'decision', 'datatype', 'valueProperty'])] = rng.pick([['N/A'], { by: 'x' }, 'accepted']);
           else if (how === 'fields') m[('iceClass' in m) ? 'relation' : 'iceClass'] = 'cco:ont00000958';
-          else if (how === 'skeleton') obj.skeletonSha256 = '0'.repeat(64); else obj.batch = '9/9';
+          // Task X (CI 71d05be, V-S5 seed 48): a batch other than the prompt's own. Until Task X it was always 9/9, which is the
+          // prompt's own batch when the prompt is the ninth of nine: the reply was then the correct one, and validated
+          else if (how === 'skeleton') obj.skeletonSha256 = '0'.repeat(64); else obj.batch = prop.batch === '9/9' ? '1/9' : '9/9';
         }
         if (kind === 'hostile') {
           const h = rng.int(0, 3);

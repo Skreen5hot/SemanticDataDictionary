@@ -3038,3 +3038,47 @@ No clause was weakened: the same placement is required, inside the pane, after t
 
 No page defect was found, so no J-M8-n is filed. No new question for the registrar: V-Q1 (V-O1 over the saved view)
 stands, and no clause for it was added.
+
+# Task X: the V-S5 failure of GitHub release verification on prop-008 `71d05be`
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the SDD orchestrator, also
+Claude, an agent) classified the one failure of release verification run 50486780312, job "verify", step "Properties
+V-S1–V-S10":
+- **The failure:** V-S5 n=225, 224 pass, 1 fail; `harness: mutated proposal is rejected`, seed
+  `rc-71d05bec68df236e3e239b4a9f6d3bb32ccba29e/V-S5/48`, detail `validated`.
+- **Branch and evidence:** the work was done on `p8-m8judge-x`. Evidence is in `m8/judge-x/`.
+- **Independence:** the CLI ran only as a black box (`src/cli/sdd.mjs`). No builder record was read.
+
+## X1. Reproduction and cause
+
+**The failure reproduces.** `node harness/props/v-s.mjs --only V-S5 --g3 0 --seed rc-71d05be…` gave V-S5 124/125,
+with the same case failing (`judge-x/vs5-71d05be-repro.*`).
+
+**The case.** In case 48 the run edits the schema and reruns. Its `prompt` with `--budget 69000` then makes nine
+batches, and the check under test answers `prompt-9-of-9.txt`.
+
+**The mutation changed nothing.** V-S5 draws one of ten mutations; the one drawn here was `batch`, which always wrote
+`"batch": "9/9"`. For the ninth of nine batches that is the prompt's own batch. So the "mutated" reply is byte-for-byte
+G4's correct reply. `judge-x` recomputes it from the case's prompt and the case's assignment: `identical to the correct
+reply: true`. The CLI was right to validate it.
+- Of the ten mutations, only `batch` can leave a reply unchanged: each of the others adds, removes or replaces a value
+  with one the correct reply never holds.
+- Earlier seeds never paired `batch` with a ninth-of-nine prompt.
+
+**The evidence** (`judge-x/case-48/`): the skeleton, the prompt and the paste from CI's case.
+- `sdd check` on the paste as CI made it: exit 0, `validated`, no error.
+- The same paste with `"batch": "1/9"`: exit 1, `rejected`, `E-CHK-BATCH`.
+
+## X2. Classification and correction
+
+**Classification: harness defect.** The mutation did not make the proposal invalid, so "must be rejected" was wrong.
+No core defect: the core rejects a batch other than the prompt's, as shown above. No spec question.
+
+**Correction** (`harness/props/v-s.mjs`): the `batch` mutation now writes `9/9`, or `1/9` when the prompt's own batch is
+`9/9`. The draw is unchanged, so every other case of every seed runs as before.
+
+| Failure | Classification | Evidence | Correction | Confirming result |
+|---|---|---|---|---|
+| V-S5 `harness: mutated proposal is rejected`, seed `rc-71d05be…/V-S5/48`: `validated` | **Harness defect.** The `batch` mutation wrote `9/9` to a reply for batch 9 of 9, its own batch, so the reply was the correct one | `judge-x/vs5-71d05be-repro.*`; `judge-x/case-48/` (the CLI: `9/9` validated, `1/9` E-CHK-BATCH) | X2 | V-S5 at full n (G1 and G3) on seed `rc-71d05be…`: n=225, 225 pass; the clause 424/0 (CI: 423/1); on 9c48972's seed `rc-9c48972…`: n=225, 225 pass; the clause 433/0 |
+
+No J-M8-n is filed, and there is no question for the registrar.

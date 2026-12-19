@@ -1,0 +1,91 @@
+Here is the mapping:
+
+```json
+{
+  "skeletonSha256": "a17f84f17421642c2d0f07246dee3ebd82141c3a3df334fc6e006021af568a11",
+  "batch": "9/9",
+  "things": [
+    {
+      "id": "t1",
+      "class": "cco:ont00001212",
+      "label": "a software product",
+      "evidence": [
+        "ot:object-type~1laptop-9-9"
+      ],
+      "rationale": "The records of ot:object-type~1laptop-9-9 are about this."
+    }
+  ],
+  "mappings": [
+    {
+      "key": "ot:object-type~1laptop-9-9",
+      "referent": "t1",
+      "referentClass": "cco:ont00001212",
+      "recordClass": "cco:ont00001345",
+      "rationale": "Records of ot:object-type~1laptop-9-9."
+    },
+    {
+      "key": "at:object-type-attribute~1laptop-9~1status-15",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00000731",
+      "rationale": "Column at:object-type-attribute~1laptop-9~1status-15."
+    },
+    {
+      "key": "at:object-type-attribute~1laptop-9~1owner-16",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00001364",
+      "rationale": "Column at:object-type-attribute~1laptop-9~1owner-16."
+    },
+    {
+      "key": "at:Laptop 9/Name",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00000770",
+      "rationale": "Column at:Laptop 9/Name."
+    },
+    {
+      "key": "at:Laptop 9/Purchase Date",
+      "about": "t1",
+      "role": "prescribes",
+      "iceClass": "cco:ont00001163",
+      "rationale": "Column at:Laptop 9/Purchase Date."
+    },
+    {
+      "key": "at:object-type-attribute~1laptop-9~1email-17",
+      "about": null,
+      "role": null,
+      "iceClass": "cco:ont00001309",
+      "rationale": "Column at:object-type-attribute~1laptop-9~1email-17."
+    },
+    {
+      "key": "at:Laptop 9/Name 2",
+      "about": "t1",
+      "role": "designates",
+      "iceClass": "cco:ont00000659",
+      "rationale": "Column at:Laptop 9/Name 2."
+    },
+    {
+      "key": "at:Laptop 9/IP Address",
+      "about": "record",
+      "role": null,
+      "iceClass": "cco:ont00001163",
+      "rationale": "Column at:Laptop 9/IP Address."
+    },
+    {
+      "key": "at:Laptop 9/Capacity GB",
+      "about": null,
+      "role": null,
+      "iceClass": "cco:ont00000915",
+      "rationale": "Column at:Laptop 9/Capacity GB."
+    },
+    {
+      "key": "at:Laptop 9/IP Address 2",
+      "about": null,
+      "role": null,
+      "iceClass": "cco:ont00001041",
+      "rationale": "Column at:Laptop 9/IP Address 2."
+    }
+  ]
+}
+```
