@@ -331,6 +331,9 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   all seven relationships, both ends by key, cards and index agreeing, 16 links by click and by Enter, nothing written);
   H-O1 110/110; V-O on all 14 sets with exactly the totals of `c00482d7` (3,163,450 checks, 0 failures), so no draft
   behaviour moved; the control is still caught.
+- **GitHub, on prop-008 `3ac1f83`** (this page, rebuilt there byte for byte): acceptance (H-S1, H-O1–H-O3) and release
+  verification (V-S1–V-S10; V-O1–V-O3, 300 random sessions each) all pass. Earlier runs on this candidate found only
+  harness defects (`m8/judge.md` §T, §U, §X, §Y), each fixed.
 
 ## Results form (v3 UAT, page `15a1e422…52eb`)
 

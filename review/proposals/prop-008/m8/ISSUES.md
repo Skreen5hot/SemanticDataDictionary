@@ -17,6 +17,7 @@ the UAT guide rewritten for the repeat.
 
 Updated 2026-12-19: GitHub on `3104635` and `066f6a8`: harness defects (Task T) and one session in Task U's hands; UAT
 found a second presentation gap in the saved SDD view (UAT-2).
+Both GitHub workflows green on `3ac1f83` (page `15a1e422`): acceptance 469/0; V-O1–V-O3 300/300; V-S1–V-S10 pass.
 
 The current page is `15a1e422…52eb` (prop-008 `71d05be`: `c00482d7` with UAT-2). Before it, the page was `c00482d7…7b17` (prop-008 `3104635`: `3f83be46` with the mapping card and save preview, and the
 J-M8-7 to J-M8-9 fixes). Evidence for each row is in the record named
@@ -49,6 +50,8 @@ Types:
 | Semantic-review finding: the IT asset fixture's `at:Hardware/Owner` is saved with relation cco:ont00001925 `is used by` (Hardware → is used by → Person), for a field named Owner | Whether the saved relation means ownership; a reviewer's question about the fixture, not a page defect | Semantic review (registrar, 2026-12-19) | Separate from UAT-2: not corrected in this update; shown as saved | None | No |
 | CI `3104635` V-O (sessions 38, 116, 162, 230, 231): rowThing, Q-M8-12 (i), a harness exception | None: the page was right | Test (judge §T) | Fixed (`f5dc10d`); recorded set `3104635`; passes | None | No |
 | CI `066f6a8` V-O session 212: Reject thing on a relabelled split block | None: the page was right (CV-O2 (b)); also so on `3f83be46`; neither Q-M8-6 nor Q-M8-8 decides it | Test (judge §U) | Fixed (`9995744`); recorded set `066f6a8`; passes | None | No |
+| CI `71d05be` V-S5 seed 48: a mutated proposal validated | None: the mutation wrote the prompt's own batch (9/9), so the reply was correct; the core rejects another batch (E-CHK-BATCH) | Test (judge §X) | Fixed (`2d52c73`); V-S5 225/225 on two seeds | None | No |
+| CI `ff6126c` V-O session 199: rowThing for a type accepted on one of two replies with a t1 | None: the page was right (R-S39 Construction); also so on `c00482d7`. Y-Q1 (split order under F3) is with Aaron, non-blocking | Test (judge §Y) | Fixed (`7c194a3`); recorded set `ff6126c`; passes | None | No |
 | J-M8-1 to J-M8-5 (this round's page defects) | Wrong blocks, a wrong merge key in a note, and a misdirected link. None lost a decision or changed a saved SDD | Product | All fixed, each with a regression | None | No (fixed) |
 
 ### Open questions
