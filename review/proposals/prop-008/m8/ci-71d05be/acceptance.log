@@ -1,0 +1,1282 @@
+local	UNKNOWN STEP	﻿2026-12-19T12:22:01.7923570Z Current runner version: '2.338.2'
+local	UNKNOWN STEP	2026-12-19T12:22:01.7948336Z ##[group]Runner Image Provisioner
+local	UNKNOWN STEP	2026-12-19T12:22:01.7949315Z Hosted Compute Agent
+local	UNKNOWN STEP	2026-12-19T12:22:01.7949965Z Version: 20261111.635
+local	UNKNOWN STEP	2026-12-19T12:22:01.7950596Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+local	UNKNOWN STEP	2026-12-19T12:22:01.7951410Z Build Date: 2026-11-11T01:49:01Z
+local	UNKNOWN STEP	2026-12-19T12:22:01.7952102Z Worker ID: {9ff82421-50ad-4664-a564-4ae0af342295}
+local	UNKNOWN STEP	2026-12-19T12:22:01.7952876Z Region: northcentralus
+local	UNKNOWN STEP	2026-12-19T12:22:01.7953482Z Cloud: Azure
+local	UNKNOWN STEP	2026-12-19T12:22:01.7954433Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:01.7957853Z ##[group]Operating System
+local	UNKNOWN STEP	2026-12-19T12:22:01.7958863Z Ubuntu
+local	UNKNOWN STEP	2026-12-19T12:22:01.7959793Z 24.04.5
+local	UNKNOWN STEP	2026-12-19T12:22:01.7960564Z LTS
+local	UNKNOWN STEP	2026-12-19T12:22:01.7961110Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:01.7961740Z ##[group]Runner Image
+local	UNKNOWN STEP	2026-12-19T12:22:01.7962359Z Image: ubuntu-24.04
+local	UNKNOWN STEP	2026-12-19T12:22:01.7962959Z Version: 20261129.29.1
+local	UNKNOWN STEP	2026-12-19T12:22:01.7964642Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+local	UNKNOWN STEP	2026-12-19T12:22:01.7966343Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+local	UNKNOWN STEP	2026-12-19T12:22:01.7967363Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:01.7968615Z ##[group]GITHUB_TOKEN Permissions
+local	UNKNOWN STEP	2026-12-19T12:22:01.7970776Z Contents: read
+local	UNKNOWN STEP	2026-12-19T12:22:01.7971510Z Metadata: read
+local	UNKNOWN STEP	2026-12-19T12:22:01.7972146Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:01.7974622Z Secret source: Actions
+local	UNKNOWN STEP	2026-12-19T12:22:01.7976061Z Cache mode: write
+local	UNKNOWN STEP	2026-12-19T12:22:01.7977053Z Prepare workflow directory
+local	UNKNOWN STEP	2026-12-19T12:22:01.8322425Z Prepare all required actions
+local	UNKNOWN STEP	2026-12-19T12:22:01.8393274Z Getting action download info
+local	UNKNOWN STEP	2026-12-19T12:22:02.1852849Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+local	UNKNOWN STEP	2026-12-19T12:22:02.3589878Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+local	UNKNOWN STEP	2026-12-19T12:22:02.4936694Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+local	UNKNOWN STEP	2026-12-19T12:22:02.7113484Z Complete job name: local
+local	UNKNOWN STEP	2026-12-19T12:22:02.8055467Z ##[group]Run actions/checkout@v4
+local	UNKNOWN STEP	2026-12-19T12:22:02.8056432Z with:
+local	UNKNOWN STEP	2026-12-19T12:22:02.8056896Z   fetch-depth: 0
+local	UNKNOWN STEP	2026-12-19T12:22:02.8057379Z   fetch-tags: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8057918Z   repository: Skreen5hot/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:22:02.8061938Z   token: ***
+local	UNKNOWN STEP	2026-12-19T12:22:02.8062402Z   ssh-strict: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8062868Z   ssh-user: git
+local	UNKNOWN STEP	2026-12-19T12:22:02.8063344Z   persist-credentials: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8063863Z   clean: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8064497Z   sparse-checkout-cone-mode: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8065070Z   show-progress: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8065551Z   lfs: false
+local	UNKNOWN STEP	2026-12-19T12:22:02.8065995Z   submodules: false
+local	UNKNOWN STEP	2026-12-19T12:22:02.8066472Z   set-safe-directory: true
+local	UNKNOWN STEP	2026-12-19T12:22:02.8067020Z   allow-unsafe-pr-checkout: false
+local	UNKNOWN STEP	2026-12-19T12:22:02.8067847Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:03.1025123Z Syncing repository: Skreen5hot/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:22:03.1027237Z ##[group]Getting Git version info
+local	UNKNOWN STEP	2026-12-19T12:22:03.1028407Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+local	UNKNOWN STEP	2026-12-19T12:22:03.1030133Z [command]/usr/bin/git version
+local	UNKNOWN STEP	2026-12-19T12:22:03.1133416Z git version 2.56.1
+local	UNKNOWN STEP	2026-12-19T12:22:03.1155362Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:03.1169072Z Temporarily overriding HOME='/home/runner/work/_temp/149b0a2a-b3f9-4244-ace2-d3e34a57bb7f' before making global git config changes
+local	UNKNOWN STEP	2026-12-19T12:22:03.1171633Z Adding repository directory to the temporary git global config as a safe directory
+local	UNKNOWN STEP	2026-12-19T12:22:03.1175356Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:22:03.1226217Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+local	UNKNOWN STEP	2026-12-19T12:22:03.1230795Z ##[group]Initializing the repository
+local	UNKNOWN STEP	2026-12-19T12:22:03.1234949Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:22:03.1357903Z hint: Using 'master' as the name for the initial branch. This default branch name
+local	UNKNOWN STEP	2026-12-19T12:22:03.1360702Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+local	UNKNOWN STEP	2026-12-19T12:22:03.1363621Z hint: to use in all of your new repositories, which will suppress this warning,
+local	UNKNOWN STEP	2026-12-19T12:22:03.1366187Z hint: call:
+local	UNKNOWN STEP	2026-12-19T12:22:03.1367395Z hint:
+local	UNKNOWN STEP	2026-12-19T12:22:03.1368617Z hint: 	git config --global init.defaultBranch <name>
+local	UNKNOWN STEP	2026-12-19T12:22:03.1369995Z hint:
+local	UNKNOWN STEP	2026-12-19T12:22:03.1371412Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+local	UNKNOWN STEP	2026-12-19T12:22:03.1374470Z hint: 'development'. The just-created branch can be renamed via this command:
+local	UNKNOWN STEP	2026-12-19T12:22:03.1375970Z hint:
+local	UNKNOWN STEP	2026-12-19T12:22:03.1376571Z hint: 	git branch -m <name>
+local	UNKNOWN STEP	2026-12-19T12:22:03.1377836Z hint:
+local	UNKNOWN STEP	2026-12-19T12:22:03.1379336Z hint: Disable this message with "git config set advice.defaultBranchName false"
+local	UNKNOWN STEP	2026-12-19T12:22:03.1381988Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+local	UNKNOWN STEP	2026-12-19T12:22:03.1386224Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:22:03.1430191Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:03.1431367Z ##[group]Disabling automatic garbage collection
+local	UNKNOWN STEP	2026-12-19T12:22:03.1433270Z [command]/usr/bin/git config --local gc.auto 0
+local	UNKNOWN STEP	2026-12-19T12:22:03.1466261Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:03.1467306Z ##[group]Setting up auth
+local	UNKNOWN STEP	2026-12-19T12:22:03.1472750Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+local	UNKNOWN STEP	2026-12-19T12:22:03.1510222Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+local	UNKNOWN STEP	2026-12-19T12:22:03.1888895Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+local	UNKNOWN STEP	2026-12-19T12:22:03.1925257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+local	UNKNOWN STEP	2026-12-19T12:22:03.2155550Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+local	UNKNOWN STEP	2026-12-19T12:22:03.2189904Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+local	UNKNOWN STEP	2026-12-19T12:22:03.2418999Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+local	UNKNOWN STEP	2026-12-19T12:22:03.2458770Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:03.2470953Z ##[group]Fetching the repository
+local	UNKNOWN STEP	2026-12-19T12:22:03.2473625Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+local	UNKNOWN STEP	2026-12-19T12:22:05.0073245Z From https://github.com/Skreen5hot/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:22:05.0074602Z  * [new branch]      fix-comms-inbox-pyyaml -> origin/fix-comms-inbox-pyyaml
+local	UNKNOWN STEP	2026-12-19T12:22:05.0075679Z  * [new branch]      main                   -> origin/main
+local	UNKNOWN STEP	2026-12-19T12:22:05.0076465Z  * [new branch]      prop-008               -> origin/prop-008
+local	UNKNOWN STEP	2026-12-19T12:22:05.0077249Z  * [new branch]      prop-009               -> origin/prop-009
+local	UNKNOWN STEP	2026-12-19T12:22:05.0078008Z  * [new branch]      rc3-template-wording   -> origin/rc3-template-wording
+local	UNKNOWN STEP	2026-12-19T12:22:05.0078824Z  * [new tag]         v1.0.0                 -> v1.0.0
+local	UNKNOWN STEP	2026-12-19T12:22:05.0079565Z  * [new tag]         v1.0.0-rc.1            -> v1.0.0-rc.1
+local	UNKNOWN STEP	2026-12-19T12:22:05.0080264Z  * [new tag]         v1.0.0-rc.2            -> v1.0.0-rc.2
+local	UNKNOWN STEP	2026-12-19T12:22:05.0081032Z  * [new tag]         v1.0.0-rc.3            -> v1.0.0-rc.3
+local	UNKNOWN STEP	2026-12-19T12:22:05.0081755Z  * [new tag]         v1.1.0                 -> v1.1.0
+local	UNKNOWN STEP	2026-12-19T12:22:05.0082478Z  * [new tag]         v1.2.0                 -> v1.2.0
+local	UNKNOWN STEP	2026-12-19T12:22:05.0083126Z  * [new tag]         v2.0.0-rc.1            -> v2.0.0-rc.1
+local	UNKNOWN STEP	2026-12-19T12:22:05.0084467Z  * [new tag]         v2.0.0-rc.2            -> v2.0.0-rc.2
+local	UNKNOWN STEP	2026-12-19T12:22:05.0089298Z [command]/usr/bin/git branch --list --remote origin/prop-008
+local	UNKNOWN STEP	2026-12-19T12:22:05.0124533Z   origin/prop-008
+local	UNKNOWN STEP	2026-12-19T12:22:05.0134754Z [command]/usr/bin/git rev-parse refs/remotes/origin/prop-008
+local	UNKNOWN STEP	2026-12-19T12:22:05.0157299Z 71d05bec68df236e3e239b4a9f6d3bb32ccba29e
+local	UNKNOWN STEP	2026-12-19T12:22:05.0162167Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:05.0163089Z ##[group]Determining the checkout info
+local	UNKNOWN STEP	2026-12-19T12:22:05.0164318Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:05.0168978Z [command]/usr/bin/git sparse-checkout disable
+local	UNKNOWN STEP	2026-12-19T12:22:05.0231586Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+local	UNKNOWN STEP	2026-12-19T12:22:05.0262452Z ##[group]Checking out the ref
+local	UNKNOWN STEP	2026-12-19T12:22:05.0266850Z [command]/usr/bin/git checkout --progress --force -B prop-008 refs/remotes/origin/prop-008
+local	UNKNOWN STEP	2026-12-19T12:22:05.4806470Z Switched to a new branch 'prop-008'
+local	UNKNOWN STEP	2026-12-19T12:22:05.4810345Z branch 'prop-008' set up to track 'origin/prop-008'.
+local	UNKNOWN STEP	2026-12-19T12:22:05.4882446Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:05.4933513Z [command]/usr/bin/git log -1 --format=%H
+local	UNKNOWN STEP	2026-12-19T12:22:05.4956791Z 71d05bec68df236e3e239b4a9f6d3bb32ccba29e
+local	UNKNOWN STEP	2026-12-19T12:22:05.5324309Z ##[group]Run actions/setup-node@v4
+local	UNKNOWN STEP	2026-12-19T12:22:05.5324635Z with:
+local	UNKNOWN STEP	2026-12-19T12:22:05.5324848Z   node-version: 22
+local	UNKNOWN STEP	2026-12-19T12:22:05.5325074Z   always-auth: false
+local	UNKNOWN STEP	2026-12-19T12:22:05.5325296Z   check-latest: false
+local	UNKNOWN STEP	2026-12-19T12:22:05.5327620Z   token: ***
+local	UNKNOWN STEP	2026-12-19T12:22:05.5327825Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:05.7165052Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+local	UNKNOWN STEP	2026-12-19T12:22:05.7169868Z (node:2280) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+local	UNKNOWN STEP	2026-12-19T12:22:05.7171835Z (Use `node --trace-deprecation ...` to show where the warning was created)
+local	UNKNOWN STEP	2026-12-19T12:22:05.7173295Z ##[group]Environment details
+local	UNKNOWN STEP	2026-12-19T12:22:08.4043030Z node: v22.23.5
+local	UNKNOWN STEP	2026-12-19T12:22:08.4043496Z npm: 10.9.9
+local	UNKNOWN STEP	2026-12-19T12:22:08.4044099Z yarn: 1.22.22
+local	UNKNOWN STEP	2026-12-19T12:22:08.4045251Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:08.4187213Z ##[group]Run node tools/run-witnesses.mjs
+local	UNKNOWN STEP	2026-12-19T12:22:08.4187636Z ^[[36;1mnode tools/run-witnesses.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4187951Z ^[[36;1mnode src/test/witnesses.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4188238Z ^[[36;1mnode src/test/schemas.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4188528Z ^[[36;1mnode tools/registry-check.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4188811Z ^[[36;1mnode tools/witness-check.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4189097Z ^[[36;1mnode tools/oracle-check.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4189370Z ^[[36;1mnode tools/citations.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4189688Z ^[[36;1mnode tools/vendor-check.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4189975Z ^[[36;1mnode src/test/project-mode.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:22:08.4325044Z shell: /usr/bin/bash -e {0}
+local	UNKNOWN STEP	2026-12-19T12:22:08.4325351Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:22:56.4528933Z C-S1: 70/70 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4529527Z C-S2: 14/14 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4529942Z C-S3: 42/42 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4530367Z C-S4: 59/59 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4530769Z C-S5: 15/15 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4531305Z C-S6: 272/272 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4531722Z C-S7: 60/60 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4532179Z journeys (W-JS*): 9/9 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4532696Z other: 6/6 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4533246Z static (witness files judged by the spec text): 94/94 pass
+local	UNKNOWN STEP	2026-12-19T12:22:56.4533579Z 
+local	UNKNOWN STEP	2026-12-19T12:22:56.4534466Z 641 pass, 0 fail, 0 skip (pending) — ok: all 641 witnesses pass
+local	UNKNOWN STEP	2026-12-19T12:23:37.6479738Z PASS  W-CS1-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6482161Z PASS  W-CS1-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6483740Z PASS  W-CS1-Δ2
+local	UNKNOWN STEP	2026-12-19T12:23:37.6484940Z PASS  W-CS1-Δ3
+local	UNKNOWN STEP	2026-12-19T12:23:37.6485561Z PASS  W-CS1-Δ4
+local	UNKNOWN STEP	2026-12-19T12:23:37.6486024Z PASS  W-CS1-Δ5
+local	UNKNOWN STEP	2026-12-19T12:23:37.6486571Z PASS  W-CS1-Δ6
+local	UNKNOWN STEP	2026-12-19T12:23:37.6487118Z PASS  W-CS1-Δ7
+local	UNKNOWN STEP	2026-12-19T12:23:37.6487715Z PASS  W-CS1-Δ8
+local	UNKNOWN STEP	2026-12-19T12:23:37.6488254Z PASS  W-CS1-Δ9
+local	UNKNOWN STEP	2026-12-19T12:23:37.6488768Z PASS  W-CS1-Δ10
+local	UNKNOWN STEP	2026-12-19T12:23:37.6489293Z PASS  W-CS1-Δ11
+local	UNKNOWN STEP	2026-12-19T12:23:37.6490222Z PASS  W-CS1-Δ13
+local	UNKNOWN STEP	2026-12-19T12:23:37.6490771Z PASS  W-CS1-Δ12
+local	UNKNOWN STEP	2026-12-19T12:23:37.6491319Z PASS  W-CS1-Δ25
+local	UNKNOWN STEP	2026-12-19T12:23:37.6491850Z PASS  W-CS2-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6492264Z PASS  W-CS2-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6492672Z PASS  W-CS2-Δ2
+local	UNKNOWN STEP	2026-12-19T12:23:37.6493091Z PASS  W-CS2-Δ3
+local	UNKNOWN STEP	2026-12-19T12:23:37.6493440Z PASS  W-CS3-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6493832Z PASS  W-CS3-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6494483Z PASS  W-CS3-Δ2
+local	UNKNOWN STEP	2026-12-19T12:23:37.6494888Z PASS  W-CS3-Δ3
+local	UNKNOWN STEP	2026-12-19T12:23:37.6495284Z PASS  W-CS3-Δ4
+local	UNKNOWN STEP	2026-12-19T12:23:37.6495683Z PASS  W-CS3-Δ5
+local	UNKNOWN STEP	2026-12-19T12:23:37.6496084Z PASS  W-CS3-Δ6
+local	UNKNOWN STEP	2026-12-19T12:23:37.6496436Z PASS  W-CS4-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6496827Z PASS  W-CS4-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6497220Z PASS  W-CS4-Δ2
+local	UNKNOWN STEP	2026-12-19T12:23:37.6497682Z PASS  W-CS4-Δ3
+local	UNKNOWN STEP	2026-12-19T12:23:37.6498082Z PASS  W-CS4-Δ4
+local	UNKNOWN STEP	2026-12-19T12:23:37.6498509Z PASS  W-CS4-Δ5
+local	UNKNOWN STEP	2026-12-19T12:23:37.6498901Z PASS  W-CS4-Δ6
+local	UNKNOWN STEP	2026-12-19T12:23:37.6499293Z PASS  W-CS4-Δ7
+local	UNKNOWN STEP	2026-12-19T12:23:37.6499687Z PASS  W-CS4-Δ8
+local	UNKNOWN STEP	2026-12-19T12:23:37.6500101Z PASS  W-CS4-Δ9
+local	UNKNOWN STEP	2026-12-19T12:23:37.6500508Z PASS  W-CS4-Δ10
+local	UNKNOWN STEP	2026-12-19T12:23:37.6500931Z PASS  W-CS4-Δ11
+local	UNKNOWN STEP	2026-12-19T12:23:37.6501341Z PASS  W-CS4-Δ12
+local	UNKNOWN STEP	2026-12-19T12:23:37.6501737Z PASS  W-CS4-Δ13
+local	UNKNOWN STEP	2026-12-19T12:23:37.6502127Z PASS  W-CS4-Δ14
+local	UNKNOWN STEP	2026-12-19T12:23:37.6502521Z PASS  W-CS4-Δ15
+local	UNKNOWN STEP	2026-12-19T12:23:37.6502912Z PASS  W-CS4-Δ16
+local	UNKNOWN STEP	2026-12-19T12:23:37.6503315Z PASS  W-CS4-Δ17
+local	UNKNOWN STEP	2026-12-19T12:23:37.6503703Z PASS  W-CS4-Δ18
+local	UNKNOWN STEP	2026-12-19T12:23:37.6504352Z PASS  W-JS1 (steps 1-5)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6504814Z PASS  W-JS2 (steps 1-5, 8)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6505247Z PASS  W-JS3 (steps 3-5)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6505720Z PASS  W-JS4 (prompt/check steps)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6506171Z PASS  W-CS5-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6506581Z PASS  W-CS5-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6507040Z PASS  C-S5 mismatch: report/prompt
+local	UNKNOWN STEP	2026-12-19T12:23:37.6507601Z PASS  C-S5 mismatch: prompt/skeleton
+local	UNKNOWN STEP	2026-12-19T12:23:37.6508181Z PASS  C-S5 mismatch: skeleton/inventory
+local	UNKNOWN STEP	2026-12-19T12:23:37.6508752Z PASS  C-S5 mismatch: tampered report
+local	UNKNOWN STEP	2026-12-19T12:23:37.6509476Z PASS  C-S5 wrong kinds (report as skeleton; prompt as report)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6510488Z PASS  C-S5 E-CTX-EXTERNAL (R-S16)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6511084Z PASS  C-S5 E-IO / E-USAGE / E-OUT-EXISTS
+local	UNKNOWN STEP	2026-12-19T12:23:37.6511722Z PASS  C-S5 round 3 (repair of a repair prompt)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6512580Z PASS  C-S5 placeholder text in an error stays inert (R-S11 single pass)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6513362Z PASS  W-JS2 (full chain through the CLI)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6514068Z PASS  R-S23 E-OUT-EXISTS
+local	UNKNOWN STEP	2026-12-19T12:23:37.6514495Z PASS  W-CS6-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6515052Z PASS  W-CS6-N (by is the input string verbatim)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6515784Z PASS  W-CS6-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6516351Z PASS  W-CS6-Δ2
+local	UNKNOWN STEP	2026-12-19T12:23:37.6517305Z PASS  C-S6 property 1: undecided keys stay open; a validated report accepts nothing by itself
+local	UNKNOWN STEP	2026-12-19T12:23:37.6518225Z PASS  W-CS6-Δ3
+local	UNKNOWN STEP	2026-12-19T12:23:37.6518626Z PASS  W-CS6-Δ4
+local	UNKNOWN STEP	2026-12-19T12:23:37.6519008Z PASS  W-CS6-Δ5
+local	UNKNOWN STEP	2026-12-19T12:23:37.6519391Z PASS  W-CS6-Δ6
+local	UNKNOWN STEP	2026-12-19T12:23:37.6520083Z PASS  W-CS6-Δ6 (an uncovered reject is refused too)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6520695Z PASS  W-CS6-Δ7
+local	UNKNOWN STEP	2026-12-19T12:23:37.6521081Z PASS  W-CS6-Δ8
+local	UNKNOWN STEP	2026-12-19T12:23:37.6521609Z PASS  W-CS6-Δ9 (both argument orders)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6522599Z PASS  C-S6 R-S9/R-S10: datatype from the value table, no valueProperty; nullEquivalents default []
+local	UNKNOWN STEP	2026-12-19T12:23:37.6523656Z PASS  C-S6 full fixture: all 52 accepted → full/sdd.jsonld (masked; reference and containment shapes)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6524719Z PASS  C-S6 refusals: usage, I/O, context, kinds (nothing written)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6525154Z PASS  W-JS1 (step 6)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6525408Z PASS  W-JS2 (step 9)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6525767Z PASS  W-JS3 (step 6, --previous)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6526290Z PASS  W-JS3 (no decision: the changed key is open, never silently re-accepted)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6526788Z PASS  W-JS4 (both C-S6 steps, --previous)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6527442Z PASS  C-S6 merge after W-CS7-Δ1 (removed key → retired with its acceptance record)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6528179Z PASS  W-CS6-Δ10
+local	UNKNOWN STEP	2026-12-19T12:23:37.6528740Z PASS  W-CS6-Δ10 (another term list: removed keys still retire, nothing carried)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6529165Z PASS  W-CS7-N
+local	UNKNOWN STEP	2026-12-19T12:23:37.6529421Z PASS  W-CS7-Δ1
+local	UNKNOWN STEP	2026-12-19T12:23:37.6530126Z PASS  W-CS7-Δ1 (continuation through the CLI: the next C-S6 merge retires Cost Center with its last acceptance record)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6530723Z PASS  W-CS7-Δ2
+local	UNKNOWN STEP	2026-12-19T12:23:37.6530959Z PASS  W-CS7-Δ3
+local	UNKNOWN STEP	2026-12-19T12:23:37.6531287Z PASS  C-S7 determinism (two runs, identical bytes)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6531708Z PASS  C-S7 same schema again: every item unchanged
+local	UNKNOWN STEP	2026-12-19T12:23:37.6532291Z PASS  C-S7 errored new schema: exit 1, the errored inventory (= sdd parse) alone, no plan
+local	UNKNOWN STEP	2026-12-19T12:23:37.6532963Z PASS  C-S7 refusals (exit codes, nothing written, one stderr line, precedence)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6533831Z PASS  W-JS3 (full chain through the CLI: rerun → skeleton → prompt --keys → check → accept --previous)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6536050Z PASS  E2E schema→…→accept ×3 = minimal/sdd.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6537281Z PASS  E2E schema→…→accept, accept, reject = minimal/sdd-partial.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6538755Z PASS  R-S17 R3/R4: a type referenced from elsewhere reopens its attributes and every relation that connects it
+local	UNKNOWN STEP	2026-12-19T12:23:37.6540325Z PASS  R-S17 R6: a carried relation whose domain no longer admits the connected type reopens, alone
+local	UNKNOWN STEP	2026-12-19T12:23:37.6542070Z PASS  R-S17: C-S6 carries exactly the plan's unchanged keys (W-CS7-Δ6 previous, Organization decided again)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6543603Z PASS  W-CS6-Δ13 / W-JS5 step 6 (NSC: every slot accepted → nsc/sdd.jsonld, masked)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6544999Z PASS  W-CS7-Δ10 chain: C-S6 → nsc/sdd-two-entities.jsonld (masked)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6545663Z PASS  W-CS7-Δ7 / W-JS5 step 7 (a new extract: every key unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6546334Z PASS  W-JS5 steps 6-7 through the CLI (the SDD C-S6 writes, masked, is the previous SDD of C-S7)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6547132Z PASS  W-CS7-Δ8 (another contractId: nothing unchanged, FL-SOURCE-CHANGED)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6548259Z PASS  W-CS7-Δ9 (an NSC + an SDD from Jira input: E-USAGE, nothing written; restated 2026-12-12: R-S17's detail exactly)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6549135Z PASS  W-CS7-Δ10 (an attribute moved between entities: it alone changed)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6549711Z PASS  W-CS7-Δ11 (member order: every key unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6550310Z PASS  W-CS7-Δ12 (identity only: every key unchanged, FL-IDENTITY-CHANGED)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6551040Z PASS  W-CS7-Δ13 (a contract that is not admitted: errored inventory, exit 1, no plan)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6551855Z PASS  C-S6 NSC --previous merge: undecided unchanged keys are carried byte-identical; entities written afresh
+local	UNKNOWN STEP	2026-12-19T12:23:37.6552559Z PASS  C-S6 NSC --previous with another contractId carries nothing (R-S32)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6553275Z PASS  R-S30 amended: entries without `attribute` are read as before (first per slot; other entries listed)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6554556Z PASS  R-S30 amended: two entries name one attribute: one FL-MULTILINE, 3 + 2 = 5
+local	UNKNOWN STEP	2026-12-19T12:23:37.6556105Z PASS  R-S30 amended: an `attribute` that names no attribute slot is listed, never a fallback to `node`
+local	UNKNOWN STEP	2026-12-19T12:23:37.6557445Z PASS  R-S30 amended: with `attribute`, a missing or non-string `node` and a bad `count` are listed
+local	UNKNOWN STEP	2026-12-19T12:23:37.6558365Z PASS  R-S30 amended: a repeated (attribute, node) pair is counted once, from its first entry, whatever its count
+local	UNKNOWN STEP	2026-12-19T12:23:37.6559244Z PASS  R-S30 amended: an entry without `attribute` for a slot entries with `attribute` name is listed, before or after
+local	UNKNOWN STEP	2026-12-19T12:23:37.6560025Z PASS  R-S30 amended: an ignored entry with `attribute` does not displace an entry without it
+local	UNKNOWN STEP	2026-12-19T12:23:37.6560646Z PASS  R-S30 amended: listed paths are sorted in JavaScript string order
+local	UNKNOWN STEP	2026-12-19T12:23:37.6561235Z PASS  R-S30 range: 9007199254740991 + 2 is not rounded: the second entry is listed
+local	UNKNOWN STEP	2026-12-19T12:23:37.6561795Z PASS  R-S30 range: a sum that reaches 9007199254740991 exactly is shown
+local	UNKNOWN STEP	2026-12-19T12:23:37.6562624Z PASS  R-S30 range: a later entry that fits is still added; a listed entry still holds its pair
+local	UNKNOWN STEP	2026-12-19T12:23:37.6563141Z PASS  R-S30 range: the range is per slot
+local	UNKNOWN STEP	2026-12-19T12:23:37.6563723Z PASS  R-S30 amended: the flag is advisory: skeleton (but inventorySha256) and DATA lines unchanged
+local	UNKNOWN STEP	2026-12-19T12:23:37.6564653Z PASS  W-CS1-Δ26 (R-S30 amended: inventory-jira-users)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6565191Z PASS  W-CS1-Δ27 (R-S30 amended: inventory-jira-users-multiline)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6565785Z PASS  W-CS1-Δ28 (R-S30 amended: inventory-jira-users-multiline-legacy)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6566393Z PASS  W-CS1-Δ29 (R-S30 amended: inventory-jira-users-multiline-invalid)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6566998Z PASS  W-CS1-Δ30 (R-S30 amended: inventory-jira-users-multiline-mixed)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6567583Z PASS  W-CS1-Δ31 (R-S30 amended: inventory-jira-users-multiline-limit)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6568156Z PASS  W-CS1-Δ32 (R-S30 amended: inventory-v041-jira-users-multiline)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6568772Z PASS  W-CS1-Δ33 (R-S30 amended: inventory-v041-jira-users-shared-user)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6569342Z PASS  W-CS1-Δ34 (R-S30 amended: inventory-v041-jira-search-users)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6570035Z PASS  W-CS1-Δ26 chain: C-S2 → nsc/skeleton-jira-users.jsonld; C-S3 → nsc/prompt-jira-users.txt
+local	UNKNOWN STEP	2026-12-19T12:23:37.6570823Z PASS  W-CS1-Δ27 chain: the skeleton equals W-CS1-Δ26's but for inventorySha256; DATA lines equal
+local	UNKNOWN STEP	2026-12-19T12:23:37.6571557Z PASS  W-CS7-Δ17 (multi-line entries added to the next extract: every key unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6572190Z PASS  W-CS7-Δ18 (multi-line entries SDD ignores: every key unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6572874Z PASS  W-CS7-Δ19 (built v0.4.1, the shared User multi-line at both paths: every key unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6573564Z PASS  W-CS7-Δ20 (built v0.4.1, the producer version alone: every key unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6574845Z PASS  R-S35 / W-CS6-Δ16 (decisions across batches): every slot accepted -> exit 1 E-ACC-RANGE on ct:ot:Hard Drive, nothing written
+local	UNKNOWN STEP	2026-12-19T12:23:37.6576170Z PASS  R-S35 / W-CS6-Δ17 (a type decided again over a previous SDD): accept ot:Server as a process -> exit 1 E-ACC-RANGE on ct:ot:Blade Server
+local	UNKNOWN STEP	2026-12-19T12:23:37.6577162Z PASS  R-S35 / W-CS6-Δ18 (the connected relations decided too) -> full/sdd-server-reconsidered.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6577907Z PASS  W-CS6-Δ19 (rejecting a carried mapping) -> minimal/sdd-withdrawn.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6578628Z PASS  W-CS6-Δ20 (accepting a carried mapping again) -> minimal/sdd-name-reaccepted.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6579425Z PASS  W-CS2-Δ6 (the SDD context on an inventory: E-USAGE with R-S16's detail, never E-CTX-EXTERNAL)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6580112Z PASS  W-CS3-N (v1.0: previous none, no KNOWN line, maxLines 120, lines 3)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6580851Z PASS  W-CS3-Δ11 (--max-lines 39 -> full/prompt-lines-*-of-2.txt, full/prompt-set-lines.jsonld)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6581589Z PASS  W-CS3-Δ12 (--max-lines 8: 9 batches, the Hardware group whole, W-PROMPT-LINES)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6582208Z PASS  W-CS3-Δ13 (a bad line limit: E-USAGE, nothing written)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6582811Z PASS  W-CS3-Δ14 (known things -> minimal/prompt-rerun.txt; previousSddSha256)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6583418Z PASS  W-CS3-Δ15 (a version-3 previous SDD: E-USAGE, R-S24's detail)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6584329Z PASS  W-CS3-Δ16 (a previous SDD of another source: E-USAGE; restated 2026-12-13: R-S17's detail)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6585096Z PASS  W-CS3-Δ19 (a previous SDD of another contract: E-USAGE, the contract detail; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6585729Z PASS  W-CS3-Δ17 (the catalogue's order: 1,291, 130 and 265 lines)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6586348Z PASS  W-CS3-Δ18 (hostile text in a known thing -> hostile/prompt-known.txt)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6587140Z PASS  W-CS3-Δ18 (C-S4 and C-S6 behind it: hostile/check-report-things.jsonld, hostile/sdd-things.jsonld)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6587816Z PASS  E-S3 (v1.0: the default-budget full prompt is 75,832 bytes, one batch)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6588453Z PASS  W-CS4-Δ21 (a thing behind a column) -> minimal/check-report-things.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6589161Z PASS  W-CS4-Δ22 (evidence outside the batch)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6589549Z PASS  W-CS4-Δ23 (about names nothing)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6589969Z PASS  W-CS4-Δ24 (referent and referentClass disagree)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6590378Z PASS  W-CS4-Δ25 (an unknown referent)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6590757Z PASS  W-CS4-Δ26 (one thing, two referents)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6591234Z PASS  W-CS4-Δ27 (the model gives an attribute relation)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6591676Z PASS  W-CS4-Δ28 (a role without a thing)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6592097Z PASS  W-CS4-Δ29 (a repeated thing id)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6592830Z PASS  W-CS4-Δ30 (a thing classed as information content) -> minimal/check-report-thing-ice.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6593442Z PASS  W-CS4-Δ31 (a thing's class of the wrong kind)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6594284Z PASS  W-CS4-Δ32 (Agent, the reverse case) -> full/check-report-agent.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6594998Z PASS  W-CS4-Δ33 (Agent, the forward case)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6595509Z PASS  W-CS4-Δ34 (Agent and another failure: E-CHK-RANGE)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6596246Z PASS  W-CS4-Δ35 (a type's known referent) -> full/prompt-server.txt, full/check-report-server-known.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6596860Z PASS  W-CS4-Δ36 (another type's known thing)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6597276Z PASS  W-CS4-Δ37 (a top-level class on a thing)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6597823Z PASS  W-CS4-Δ38 (an act behind two columns) -> full/check-report-things.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6598374Z PASS  W-CS4-Δ39 (member order does not decide validity)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6598982Z PASS  W-CS4-Δ40 (a thing no mapping names) -> minimal/check-report-unreferenced.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6600243Z PASS  W-CS4-Δ42 (a type wrongly claims another type's known referent, before it) -> full/prompt-org-person.txt, full/proposal-referent-claimed.txt, full/check-report-referent-claimed.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6601984Z PASS  W-CS4-Δ43 (the same claim, after the valid type) -> full/prompt-org-person.txt, full/proposal-referent-claimed-after.txt, full/check-report-referent-claimed-after.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6603071Z PASS  W-CS4-Δ41 (a prompt whose previous: line this release does not write: E-USAGE)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6603772Z PASS  W-CS4-Δ19 (no specific classification) -> minimal/check-report-null.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6604828Z PASS  W-CS4-Δ20 (retired field valueProperty: E-CHK-SHAPE at /mappings/1)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6605453Z PASS  W-CS5-Δ2 (known things kept) -> minimal/repair-prompt-rerun.txt
+local	UNKNOWN STEP	2026-12-19T12:23:37.6606045Z PASS  W-CS6-Δ21 (a thing behind a column) -> minimal/sdd-things.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6606554Z PASS  W-CS6-Δ22 (information content not confirmed)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6607136Z PASS  W-CS6-Δ23 (information content confirmed) -> minimal/sdd-thing-ice.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6607769Z PASS  W-CS6-Δ24 (merging two new things) -> minimal/sdd-merged-new.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6608541Z PASS  W-CS6-Δ25 (merging two accepted things) -> minimal/prompt-cost-center.txt, minimal/sdd-merged.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6609249Z PASS  W-CS6-Δ26 (a relation where none can be: E-ACC-RELATION)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6609879Z PASS  W-CS6-Δ27 (a relation that fails domain and range: E-ACC-RANGE, the thing named)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6610643Z PASS  W-CS6-Δ68 (an attribute relation whose domain side alone fails: E-ACC-RANGE, the type named)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6611302Z PASS  W-CS6-Δ28 (Agent at accept) -> full/sdd-agent.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6611843Z PASS  W-CS6-Δ29 (a type rejected, its attributes kept: E-ACC-ABOUT)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6612410Z PASS  W-CS6-Δ30 (an act behind two columns) -> full/sdd-things.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6612906Z PASS  W-CS6-Δ31 (a split) -> full/sdd-split.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6613456Z PASS  W-CS6-Δ32 (a split whose key is taken) -> full/sdd-split-suffix.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6614357Z PASS  W-CS6-Δ33 (a split that moves every attribute: E-ACC-THING-ACT)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6615076Z PASS  W-CS6-Δ12 / Δ14 / Δ34 (previous SDDs of versions 1, 2 and 3: E-USAGE with R-S24's detail)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6616088Z PASS  W-CS6-Δ35 (a thing retired with its columns) -> full/sdd-purchase-retired.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6616890Z PASS  W-CS6-Δ36 (a thing kept although its first evidence is gone) -> full/sdd-purchase-kept.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6617811Z PASS  W-CS6-Δ37 / W-JS6 steps 1-4 (things from a contract) -> nsc/check-report-things.jsonld, nsc/sdd-things.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6618744Z PASS  W-CS6-Δ38 / W-JS6 steps 5-8 (a contract's next extract, a thing decided again) -> nsc/sdd-things-v2.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6619595Z PASS  W-CS6-Δ39 (a type rejected with its carried attributes) -> minimal/sdd-thing-rejected.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6620365Z PASS  W-CS6-Δ40 (another previous SDD with the same key and another class: E-ACC-MISMATCH)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6621030Z PASS  W-CS6-Δ41 (known things without the previous SDD: E-ACC-MISMATCH)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6621766Z PASS  W-CS6-Δ42 (--known, and a previous SDD whose known thing differs: E-ACC-MISMATCH on Cost Center)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6622390Z PASS  W-CS6-Δ43 (--known, the known thing unchanged)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6622867Z PASS  W-CS6-Δ44 (merge: two referents: E-ACC-THING-ACT)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6623570Z PASS  W-CS6-Δ45 (merge: a previously accepted thing and a new one) -> minimal/sdd-merged-previous.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6624818Z PASS  W-CS6-Δ46 (merge: two new things, the earlier candidate key) -> minimal/sdd-merged-two-new.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6625686Z PASS  W-CS6-Δ47 (merge: two new things with one candidate key) -> minimal/sdd-merged-two-new-tie.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6626505Z PASS  W-CS6-Δ48 (merge: two previously accepted things of one time) -> full/sdd-merged-tie.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6627226Z PASS  W-CS6-Δ49 (merge: two previously accepted things, the earlier acceptance)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6627950Z PASS  W-CS6-Δ50 (split: a thing whose attributes are carried) -> full/sdd-split-carried.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6628721Z PASS  W-CS6-Δ51 (merge: the survivor is information content, not confirmed: E-ACC-UNCONFIRMED)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6629711Z PASS  W-CS6-Δ52 (merge: the survivor is information content, confirmed) -> minimal/sdd-merged-ice.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6630453Z PASS  W-CS6-Δ53 (split: information content) -> full/sdd-split-ice.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6631082Z PASS  W-CS6-Δ54 (a thing no mapping names) -> minimal/sdd-unreferenced.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6631867Z PASS  W-CS6-Δ55 (a confirmation made in an earlier act of a sequence) -> sdd-confirm-alice, sdd-confirm-bob
+local	UNKNOWN STEP	2026-12-19T12:23:37.6632703Z PASS  W-CS6-Δ56 (confirmed by one person, accepted by another) -> minimal/sdd-confirm-other.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6633588Z PASS  W-CS6-Δ57 / Δ58 (a confirmation without a name, or with a time not in the SDD's form: E-USAGE, R-S39's detail)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6634772Z PASS  W-CS6-Δ67 (the other malformed confirmations: E-USAGE, R-S39's detail; controls -> minimal/sdd-thing-ice.jsonld)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6635911Z PASS  W-CS6-Δ59 (a confirmation in an earlier act of a sequence bound by --known) -> prompt-chain, check-report-chain, sdd-chain-alice, sdd-chain-bob
+local	UNKNOWN STEP	2026-12-19T12:23:37.6637125Z PASS  W-CS6-Δ60 (a merge, then a split of the survivor, confirmed by an entry naming the thing merged away) -> minimal/sdd-merged-split-ice.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6638122Z PASS  W-CS6-Δ61 (a split's new thing takes the key a merge freed) -> minimal/sdd-merged-split-reuse.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6638968Z PASS  W-CS6-Δ62 (a key retired in this act stays reserved) -> minimal/sdd-merged-split-reserved.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6639722Z PASS  W-CS6-Δ63 (retired history across a later act) -> full/sdd-retired-kept.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6640415Z PASS  W-CS6-Δ64 (the retired columns restored) -> full/sdd-purchase-restored.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6641297Z PASS  W-CS6-Δ65 (refusal order: the known binding before the source format; restated: the second command's detail exactly)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6642177Z PASS  W-CS6-Δ66 (the source format alone: E-USAGE, R-S17's detail; control -> minimal/sdd.jsonld)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6643429Z PASS  W-CS6-Δ69 (a) (both sides fail by an error: the domain is named): full/check-report-person-sides.jsonld; Department -> E-ACC-RANGE; reject control
+local	UNKNOWN STEP	2026-12-19T12:23:37.6645044Z PASS  W-CS6-Δ69 (b) (a reference from a type to itself): reply b, ot:Person a process -> E-ACC-RANGE on the carried at:Person/Manager, the domain named; control
+local	UNKNOWN STEP	2026-12-19T12:23:37.6646077Z PASS  W-CS6-Δ70 (the range side alone fails: the range is named): W-CS6-Δ17's command; control W-CS6-Δ18
+local	UNKNOWN STEP	2026-12-19T12:23:37.6647151Z PASS  W-CS6-Δ71 (the domain side alone fails: the domain is named): full/check-report-server-sides.jsonld; Hard Drive -> E-ACC-RANGE; reject control
+local	UNKNOWN STEP	2026-12-19T12:23:37.6648299Z PASS  W-CS6-Δ72 (Agent cases on the domain side, an error on the range side: the range is named): Owner -> E-ACC-RANGE; reject control
+local	UNKNOWN STEP	2026-12-19T12:23:37.6649386Z PASS  W-CS6-Δ73 (an error on the domain side, Agent cases on the range side: the domain is named): Blade Server -> E-ACC-RANGE; reject control
+local	UNKNOWN STEP	2026-12-19T12:23:37.6650422Z PASS  W-CS6-Δ74 (Agent cases only: no refusal): Manager accepted with cco:ont00001993; everything else byte-identical
+local	UNKNOWN STEP	2026-12-19T12:23:37.6651453Z PASS  W-CS6-Δ75 (the known SDD's source format alone: E-USAGE, its detail; --previous checked first; control -> minimal/sdd.jsonld)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6652524Z PASS  W-CS6-Δ76 (refusal order: the binding before the known SDD's source format): E-ACC-MISMATCH; control -> minimal/sdd-v2.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6653636Z PASS  W-CS6-Δ77 (refusal order: a malformed input before the binding and the source format): E-USAGE with its detail; control E-ACC-MISMATCH
+local	UNKNOWN STEP	2026-12-19T12:23:37.6654567Z PASS  C-S6 --known without --previous: E-USAGE
+local	UNKNOWN STEP	2026-12-19T12:23:37.6655163Z PASS  C-S6 R-S18 order: E-USAGE (decisions) before E-ACC-UNVALIDATED; UNVALIDATED before THING-ACT
+local	UNKNOWN STEP	2026-12-19T12:23:37.6656232Z PASS  W-CS6-Δ78 (a known thing named again although no column about it remains: accepted again, in things only; control: a mention alone retires it)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6657390Z PASS  W-CS6-Δ79 (a retired thing named again in a later act: E-ACC-MISMATCH, the retired message; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6658369Z PASS  W-CS6-Δ80 (each decision's own name and time, in one act: the registrar's sequence; as a sequence, and the refused order)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6659326Z PASS  W-CS6-Δ81 (two known things decided at different times: one act writes them; no sequence of two acts does)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6660191Z PASS  W-CS6-Δ82 (a decision's own report: one act) -> full/sdd-person-two-replies.jsonld byte for byte
+local	UNKNOWN STEP	2026-12-19T12:23:37.6661110Z PASS  W-CS6-Δ83 (a malformed attribution: E-USAGE, its detail; a report that does not cover its key: E-ACC-UNCOVERED)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6661909Z PASS  W-CS6-Δ84 (a merge's own name and time; the thing takes the latest attribution)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6662722Z PASS  W-CS6-Δ85 (the owner type decided on another reply: judged as the one SDD they make; negative E-ACC-RANGE)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6663618Z PASS  W-CS6-Δ86 (an attribute relation whose owning type has no mapping: the range side judged; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6665192Z PASS  W-CS6-Δ87 (a thing reference to the referent of a type this act rejects: E-ACC-THING-ACT, the type's key; a confirmation has no effect, with or without a previous SDD; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6666313Z PASS  W-CS6-Δ88 (a merge's survivor dropped in the same act: it moves to retiredThings, mergedInto null)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6667085Z PASS  W-CS6-Δ89 (a merge's survivor dropped by a later act, then its type accepted again)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6667900Z PASS  W-CS6-Δ90 (a version-3 --known SDD: E-USAGE naming the known SDD; --previous checked first; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6668882Z PASS  W-CS6-Δ91 (R-S43's tie: of equal times, the last attribution wins: mappings in key order, then the merge, then the split)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6669922Z PASS  W-CS6-Δ92 (F5: the type-slot exception holds only while a merge needs the entry: sdd-merged-dropped, Cost Center alone)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6671234Z PASS  W-CS6-Δ93 (F3: a confirmation naming a rejected type's referent, no previous SDD: no effect, in either form; control: a merge naming it)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6672152Z PASS  J-M6-3 (E-ACC-UNCOVERED names the first uncovered key in key order, not in the order of decisions)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6673076Z PASS  J-M6-5 (a confirmation {key} naming a reopened thing of --previous, whose key a new reply thing took: E-ACC-THING-ACT; controls)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6674531Z PASS  W-CS6-Δ98 (Q-D1 C: a type rejected, an attribute about its reply referent accepted: E-ACC-ABOUT; (b) a merge naming the referent: F3; controls)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6675685Z PASS  W-CS6-Δ99 (Q-D1 C: the referent classed as information content and confirmed: E-ACC-ABOUT, not E-ACC-UNCONFIRMED; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6676800Z PASS  W-CS6-Δ100 (Q-D1 C: a known referent of a rejected type, named again by an accepted attribute: E-ACC-ABOUT, confirmed or not; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6677940Z PASS  W-CS6-Δ101 (the tie between covering reports of one round: the first supplied wins; reversed, the other; an entry's report overrides)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6679076Z PASS  W-CS6-Δ102 (a malformed nullEquivalents: E-USAGE before the binding and coverage, the first faulty member in key order; controls)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6679875Z PASS  R-S15 (2026-12-14): nullEquivalents' member faults, the builder's cases
+local	UNKNOWN STEP	2026-12-19T12:23:37.6680776Z PASS  W-CS6-Δ103 (E-ACC-THING-ACT's key: the reference that names no thing, either order; both resolved: the earlier key; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6681563Z PASS  R-S39 (2026-12-14): an unresolved reference keys a pair before F3, either order
+local	UNKNOWN STEP	2026-12-19T12:23:37.6682682Z PASS  W-CS6-Δ104 (J-M6-6 at the CLI: a known thing merged into reply A's referent, Cost Center accepted on reply B; (b) unconfirmed, the same; (c) neither: E-ACC-UNCONFIRMED)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6684167Z PASS  W-CS6-Δ105 (two unresolved {key} references: the earlier key in key order, either order; (c)(d) one names a reopened known thing; control W-CS6-Δ103)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6685821Z PASS  W-CS6-Δ106 (a known thing confirmed with no reply of its own, accepted on reply B) -> minimal/sdd-org-cc-ice-confirmed.jsonld; (b) without the confirmation: E-ACC-UNCONFIRMED
+local	UNKNOWN STEP	2026-12-19T12:23:37.6686818Z PASS  W-CS7-Δ21 (a version-3 previous SDD: E-USAGE, R-S24's detail)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6687535Z PASS  W-CS7-Δ22 (a column behind a shared thing changes) -> full/rerun-plan-purchase-cost.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6688414Z PASS  W-CS7-Δ23 / W-JS6 step 5 (a contract's column behind a thing changes) -> nsc/rerun-plan-maintainer.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6689399Z PASS  W-CS7-Δ24 (the columns behind a thing removed) -> full/inventory-v4.jsonld, full/rerun-plan-purchase-removed.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6690325Z PASS  W-CS7-Δ25 (one of them removed) -> full/inventory-v5.jsonld, full/rerun-plan-cost-removed.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:37.6691091Z PASS  W-CS7-Δ26 (a version-4 SDD in the context of version 3: E-USAGE, R-S16's detail)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6691949Z PASS  W-CS7-Δ27 (an attribute relation whose owning type has no mapping, at carry: changed; C-S6 alike; control)
+local	UNKNOWN STEP	2026-12-19T12:23:37.6692381Z 
+local	UNKNOWN STEP	2026-12-19T12:23:37.6692480Z 280/280 passed
+local	UNKNOWN STEP	2026-12-19T12:23:38.2256944Z shapes: InformationContentEntityClass = 130 terms, matches ontology/term-list.json
+local	UNKNOWN STEP	2026-12-19T12:23:38.2262272Z shapes: PermittedClass = 1421 terms, matches ontology/term-list.json
+local	UNKNOWN STEP	2026-12-19T12:23:38.2264992Z shapes: PermittedObjectProperty = 265 terms, matches ontology/term-list.json
+local	UNKNOWN STEP	2026-12-19T12:23:38.2265882Z valid: derived CheckReport = 36
+local	UNKNOWN STEP	2026-12-19T12:23:38.2266509Z valid: derived Inventory = 13
+local	UNKNOWN STEP	2026-12-19T12:23:38.2267031Z valid: derived PromptSet = 6
+local	UNKNOWN STEP	2026-12-19T12:23:38.2267592Z valid: derived SemanticDataDictionary = 5
+local	UNKNOWN STEP	2026-12-19T12:23:38.2270894Z valid: witness CheckReport = 52
+local	UNKNOWN STEP	2026-12-19T12:23:38.2271427Z valid: witness Inventory = 32
+local	UNKNOWN STEP	2026-12-19T12:23:38.2271939Z valid: witness PromptSet = 2
+local	UNKNOWN STEP	2026-12-19T12:23:38.2272446Z valid: witness RerunPlan = 19
+local	UNKNOWN STEP	2026-12-19T12:23:38.2273559Z valid: witness SemanticDataDictionary = 60
+local	UNKNOWN STEP	2026-12-19T12:23:38.2274327Z valid: witness Skeleton = 13
+local	UNKNOWN STEP	2026-12-19T12:23:38.2275454Z witness files: 178; v0.7 artifacts rejected: 36; v0.8.1 SDDs, PromptSets and CheckReports rejected: 34; corruptions rejected: 154/154
+local	UNKNOWN STEP	2026-12-19T12:23:38.2277353Z keywords used: $defs $id $ref $schema additionalProperties allOf anyOf const description else enum if items minItems minLength minimum oneOf pattern properties required then title type uniqueItems (supplement-checked: minimum)
+local	UNKNOWN STEP	2026-12-19T12:23:38.2278610Z PASS
+local	UNKNOWN STEP	2026-12-19T12:23:39.2061402Z ok: 557 registry rows recompute (current and superseded), the term-list hash matches, all 555 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule
+local	UNKNOWN STEP	2026-12-19T12:23:39.5827210Z ok: 261 witness files, 5409 embedded digests; all name current governed files (or, for NSC contractSha256, recompute) and agree with each other; 30 prompts obey R-S11
+local	UNKNOWN STEP	2026-12-19T12:23:39.5831636Z    7 RerunPlan inventorySha256 name a rerun inventory no witness file holds (the spec names only the plan): rerun-plan-purchase-cost.jsonld, rerun-plan-identity.jsonld, rerun-plan-moved.jsonld, rerun-plan-reordered.jsonld, rerun-plan-source-identity.jsonld, rerun-plan-source.jsonld, rerun-plan-v041-jira-users.jsonld
+local	UNKNOWN STEP	2026-12-19T12:23:39.6861115Z ok: CheckReport witnesses agree with the independent oracles (errors, warnings, order, status): oracle-b 0, oracle-n 0, oracle-v1 52 (whole entries and previousSddSha256 too); 0 out of their scope
+local	UNKNOWN STEP	2026-12-19T12:23:39.7471193Z ok: 318 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical
+local	UNKNOWN STEP	2026-12-19T12:23:39.7843287Z ok: 10 vendored EPS files match their pins at 346b886
+local	UNKNOWN STEP	2026-12-19T12:23:39.7858987Z ok: 18 vendored NSC validator files match their pins at 44494fb
+local	UNKNOWN STEP	2026-12-19T12:23:39.7872533Z ok: 12 vendored SDD v1.2.0 (sdd-work/1 replay) files match their pins at 7d5d6f6
+local	UNKNOWN STEP	2026-12-19T12:23:39.7907559Z ok: 34 vendored SDD v2.0.0-rc.2 (sdd-work/2 replay, with its resources) files match their pins at 55ac58f
+local	UNKNOWN STEP	2026-12-19T12:23:39.7945500Z ok: 34 vendored SDD v2.0.0 (sdd-work/3 replay, with its resources; prop-008 M3) files match their pins at bcb5013
+local	UNKNOWN STEP	2026-12-19T12:23:39.7965693Z ok: 47 vendored NSC-GEN (test only, G3) files match their pins at 6754158
+local	UNKNOWN STEP	2026-12-19T12:23:41.1203773Z PASS  M3-2: the first SDD from a schema in source/ is committed with the §2 record, and EPS reports it up to date
+local	UNKNOWN STEP	2026-12-19T12:23:41.1205681Z PASS  M3-4: a session closed mid-way resumes from sdd/work/ with nothing lost, and commits the same SDD
+local	UNKNOWN STEP	2026-12-19T12:23:41.1207289Z PASS  M3-4: autosaves never overlap; a failed save keeps every decision and the next save writes it
+local	UNKNOWN STEP	2026-12-19T12:23:41.1208920Z PASS  M3-3: a rerun commits an SDD citing the previous one as history; it is up to date; unchanged acceptances are carried
+local	UNKNOWN STEP	2026-12-19T12:23:41.1210810Z PASS  M3-3 (EX-20 regression): with a superseded input, history keeps a rerun SDD up to date where dependency would not; SDD writes history
+local	UNKNOWN STEP	2026-12-19T12:23:41.1215339Z PASS  M3-3: SDD never records a dependency on an earlier SDD (every sdd/ input it writes is history)
+local	UNKNOWN STEP	2026-12-19T12:23:41.1235197Z PASS  M3-5 D1: a newer schema in source/ is detected for a session started on the older one
+local	UNKNOWN STEP	2026-12-19T12:23:41.1245480Z PASS  M3-5 D2: a newer SDD head blocks the commit until the person confirms it; nothing is written before
+local	UNKNOWN STEP	2026-12-19T12:23:41.1247527Z PASS  M3-5 D2 window: a head that arrives after the check by SDD but before EPS starts writing is refused (expectedHeads); nothing is written and the confirmation names it
+local	UNKNOWN STEP	2026-12-19T12:23:41.1249409Z PASS  M3-6: Keep this SDD is refused (HEADS-CHANGED) when the heads the person chose among have changed
+local	UNKNOWN STEP	2026-12-19T12:23:41.1251013Z PASS  M3-5 D2 window: a head that arrives while EPS is writing is refused (R-W5 STAGE-CHANGED), and theirs stays current
+local	UNKNOWN STEP	2026-12-19T12:23:41.1252757Z PASS  M3-5 D3: another page saving the same session stops autosave; this page never overwrites; it can save as a new session
+local	UNKNOWN STEP	2026-12-19T12:23:41.1255050Z PASS  M3-5 D4: a OneDrive conflict copy of a session is shown as one diverged session; nothing is merged
+local	UNKNOWN STEP	2026-12-19T12:23:41.1256370Z PASS  M3-5 D5: a session started under another term list or tool version is detected
+local	UNKNOWN STEP	2026-12-19T12:23:41.1257657Z PASS  M3-5 D6: a session file that cannot be read (offline) is listed as unreadable, not lost or fatal
+local	UNKNOWN STEP	2026-12-19T12:23:41.1259217Z PASS  M3-6: two PCs committing from the same head make the stage conflicted; a person chooses one and the stage is ok
+local	UNKNOWN STEP	2026-12-19T12:23:41.1261160Z PASS  M3-2/M3-4: a commit interrupted after write 1 of 3 makes nothing current, keeps the session unfinished, and a retry commits the same SDD bytes
+local	UNKNOWN STEP	2026-12-19T12:23:41.1263251Z PASS  M3-2/M3-4: a commit interrupted after write 2 of 3 makes nothing current, keeps the session unfinished, and a retry commits the same SDD bytes
+local	UNKNOWN STEP	2026-12-19T12:23:41.1265821Z PASS  §3.1: a committed session is kept until removed; its relay material can be exported first; removal deletes it and nothing but a session file
+local	UNKNOWN STEP	2026-12-19T12:23:41.1267788Z PASS  prop-006 listings: schemas by name and version, SDDs current and earlier with their schema, drafts with undecided counts
+local	UNKNOWN STEP	2026-12-19T12:23:41.1269675Z PASS  prop-006 added check 1: listing and opening an SDD write nothing (every file's sha256 before = after)
+local	UNKNOWN STEP	2026-12-19T12:23:41.1271676Z PASS  prop-006 §2: an opened SDD shows the review whose replay rebuilds it byte for byte, with every item and its decision
+local	UNKNOWN STEP	2026-12-19T12:23:41.1273871Z PASS  prop-006 added check 2: duplicate work files (two that rebuild: the earliest saved, with the count; one that does not: never shown; none: the SDD-only view)
+local	UNKNOWN STEP	2026-12-19T12:23:41.1276600Z PASS  prop-006 Q3 condition 1: a project written by the M3 build still shows its review (pinned replay, src/test/fixtures/m3-build-project.json)
+local	UNKNOWN STEP	2026-12-19T12:23:41.1278868Z PASS  prop-007 N-2 (v1.0: sdd-work/4): new sessions are sdd-work/4 and commit sddVersion 4; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed
+local	UNKNOWN STEP	2026-12-19T12:23:41.1281449Z PASS  prop-006 Q1, rc.3 UX review: New SDD from an SDD is a rerun on the newest version of its schema; from that same version it starts too, every mapping carried
+local	UNKNOWN STEP	2026-12-19T12:23:41.1284939Z PASS  rc.3 UX review, CV-O4: an SDD whose schema file was removed from the project (outside the page) has no target and New SDD from this is refused; Add schema of the same bytes again -> it starts there, every mapping carried (W-PRJ-Δ14)
+local	UNKNOWN STEP	2026-12-19T12:23:41.1287790Z PASS  prop-006: a conflicted stage lists each head's SDD (EPS gives no current list for a conflict); discard and remove act only on their own files
+local	UNKNOWN STEP	2026-12-19T12:23:41.1290168Z PASS  N-4: Add schema detects the format (R-S25): a contract goes to source/ as kind nsc, a Jira schema as kind schema; bytes that are neither are refused and nothing is written
+local	UNKNOWN STEP	2026-12-19T12:23:41.1292535Z PASS  N-4 / CV-O4: contracts are listed by contractId and versioned among contracts of that contractId; another contractId and a Jira schema are their own
+local	UNKNOWN STEP	2026-12-19T12:23:41.1295714Z PASS  W-PRJ-Δ6 (project side): an SDD from a contract is nsc/sdd.jsonld (at masked) with the contract as its one structure dependency; New SDD from this reruns on the newer version, every mapping carried
+local	UNKNOWN STEP	2026-12-19T12:23:41.1298640Z PASS  N-4 / CV-O4: a draft from an older contract version shows D1-NEWER-INPUT (Its schema has a newer version.); another contractId or a Jira schema is not a newer version of it
+local	UNKNOWN STEP	2026-12-19T12:23:41.1300881Z PASS  N-4 / R-S17: a rerun across source formats carries nothing, and the SDD it commits does not record the refused SDD as its history
+local	UNKNOWN STEP	2026-12-19T12:23:41.1303612Z PASS  W-PRJ-Δ7 (AC5): the frozen rc.2 project: every committed review rebuilds byte for byte by the pinned rc.2 engine, with rc.2's items; every draft is listed with rc.2's counts; nothing is written
+local	UNKNOWN STEP	2026-12-19T12:23:41.1306097Z PASS  prop-009 §4.3: sdd-work/2 replay depends only on rc.2's pinned resources, never on the current ones
+local	UNKNOWN STEP	2026-12-19T12:23:41.1308664Z PASS  W-PRJ-Δ8 (v1.0, CV-O4): each rc.2 draft is listed with rc.2's counts and is not continued (EARLIER-FORMAT, the v1.2 draft text); nothing is written; Discard draft removes only its file
+local	UNKNOWN STEP	2026-12-19T12:23:41.1312022Z PASS  W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> minimal/sdd-withdrawn.jsonld (W-CS6-Δ19); the previous SDD is unchanged; sdd-work/4 (v1.0); the export holds the acts
+local	UNKNOWN STEP	2026-12-19T12:23:41.1315489Z PASS  W-PRJ-Δ7 (amended): the frozen rc.2 SDD that fails R-S35 (ct:ot:Hard Drive) shows its review, rebuilt byte for byte by the pinned rc.2 engine; the current engine refuses it with E-ACC-RANGE; nothing is written
+local	UNKNOWN STEP	2026-12-19T12:23:41.1319029Z PASS  W-PRJ-Δ10: the frozen v2.0.0 project: every committed SDD shows its review, rebuilt byte for byte by the pinned v2.0.0 engine, read-only; Export review details is v2.0.0's (sdd-relay-material/2); opening writes nothing
+local	UNKNOWN STEP	2026-12-19T12:23:41.1322701Z PASS  W-PRJ-Δ10: New SDD from the current version-3 SDD (after Add schema of a newer version) -> a draft on the newer version, every item open, nothing carried, no previous SDD, the earlier-release text; its prompt reads previous: none
+local	UNKNOWN STEP	2026-12-19T12:23:41.1326104Z PASS  W-PRJ-Δ11: the frozen v2.0.0 project's drafts are listed with v2.0.0's counts; opening one is refused with the sdd-work/3 text and writes nothing; Discard draft is available
+local	UNKNOWN STEP	2026-12-19T12:23:41.1329381Z PASS  W-PRJ-Δ12: W-PRO8-Δ1's acts in a project -> minimal/sdd-thing-ice.jsonld except at; sdd-work/4; reopened: Things (2), t2 confirmed by Aaron Damiano, every item with who decided it; the export holds the confirm act
+local	UNKNOWN STEP	2026-12-19T12:23:41.1332456Z PASS  J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row on one item are two acts of the work file, each with its time; the export holds each with its name and time; the resumed session the same
+local	UNKNOWN STEP	2026-12-19T12:23:41.1336974Z PASS  W-PRJ-Δ16: a merge an earlier page made with no name, continued with this page: the note and the three Accepts are shown; the save is refused with the unnamed-act text and the draft is unchanged; Clear decision and the merge by name -> minimal/sdd-merged-new.jsonld, each at its own act's
+local	UNKNOWN STEP	2026-12-19T12:23:41.1340047Z PASS  Q-D3 in a project: an act the session refuses for want of a name is not written to the work file, so the continued draft does not make it
+local	UNKNOWN STEP	2026-12-19T12:23:41.1344264Z PASS  UAT-1 W-PRO1-Δ34 (b) in a project: the save preview and the card model write no file, start no autosave and record no act (the work file and every project file byte-identical); Save validates again: Reject, Clear decision and Accept, then the commit, equal minimal/sdd.jsonld except at, each acceptance at its own Accept
+local	UNKNOWN STEP	2026-12-19T12:23:41.1346471Z 
+local	UNKNOWN STEP	2026-12-19T12:23:41.1346649Z 46/46 passed
+local	UNKNOWN STEP	2026-12-19T12:23:41.1449970Z ##[group]Run node tools/build-site.mjs
+local	UNKNOWN STEP	2026-12-19T12:23:41.1450335Z ^[[36;1mnode tools/build-site.mjs^[[0m
+local	UNKNOWN STEP	2026-12-19T12:23:41.1491237Z shell: /usr/bin/bash -e {0}
+local	UNKNOWN STEP	2026-12-19T12:23:41.1491502Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:23:41.2500441Z dist/index.html: 2582751 bytes, 113 modules (src/core/canonical.mjs, src/core/jsonschema.mjs, vendor/nsc/src/types.mjs, vendor/nsc/src/strict-json.mjs, vendor/nsc/src/admission.mjs, vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/nsc/src/schema-check.mjs, vendor/nsc/src/contract-index.mjs, vendor/nsc/src/rules-reference.mjs, vendor/nsc/src/locator-grammar.mjs, vendor/nsc/src/normalization.mjs, vendor/nsc/src/rules-value.mjs, vendor/nsc/src/jcs.mjs, vendor/nsc/src/pointer.mjs, vendor/nsc/vendor/sha256.mjs, vendor/nsc/src/rules-provenance.mjs, vendor/nsc/src/report.mjs, vendor/nsc/src/nsc-validator.mjs, src/core/nsc.mjs, src/core/skeleton.mjs, src/core/parse.mjs, src/core/terms.mjs, src/core/check.mjs, src/core/carry.mjs, src/core/things.mjs, src/core/accept.mjs, src/core/prompt.mjs, src/core/repair.mjs, src/core/rerun.mjs, site/session.mjs, vendor/edge-project-store/browser/access.mjs, vendor/edge-project-store/browser/handle-store.mjs, vendor/edge-project-store/src/sha256.mjs, vendor/edge-project-store/src/jsonschema.mjs, vendor/edge-project-store/src/schemas.mjs, vendor/edge-project-store/src/contract.mjs, vendor/edge-project-store/src/browser-backend.mjs, vendor/edge-project-store/src/project.mjs, vendor/sdd-v1.2.0/src/core/canonical.mjs, vendor/sdd-v1.2.0/src/core/jsonschema.mjs, vendor/sdd-v1.2.0/src/core/parse.mjs, vendor/sdd-v1.2.0/src/core/skeleton.mjs, vendor/sdd-v1.2.0/src/core/prompt.mjs, vendor/sdd-v1.2.0/src/core/terms.mjs, vendor/sdd-v1.2.0/src/core/check.mjs, vendor/sdd-v1.2.0/src/core/repair.mjs, vendor/sdd-v1.2.0/src/core/carry.mjs, vendor/sdd-v1.2.0/src/core/accept.mjs, vendor/sdd-v1.2.0/src/core/rerun.mjs, vendor/sdd-v1.2.0/site/session.mjs, vendor/sdd-v2.0.0-rc.2/src/core/canonical.mjs, vendor/sdd-v2.0.0-rc.2/src/core/jsonschema.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0-rc.2/src/core/nsc.mjs, vendor/sdd-v2.0.0-rc.2/src/core/skeleton.mjs, vendor/sdd-v2.0.0-rc.2/src/core/parse.mjs, vendor/sdd-v2.0.0-rc.2/src/core/prompt.mjs, vendor/sdd-v2.0.0-rc.2/src/core/terms.mjs, vendor/sdd-v2.0.0-rc.2/src/core/check.mjs, vendor/sdd-v2.0.0-rc.2/src/core/repair.mjs, vendor/sdd-v2.0.0-rc.2/src/core/carry.mjs, vendor/sdd-v2.0.0-rc.2/src/core/accept.mjs, vendor/sdd-v2.0.0-rc.2/src/core/rerun.mjs, vendor/sdd-v2.0.0-rc.2/site/session.mjs, vendor/sdd-v2.0.0/src/core/canonical.mjs, vendor/sdd-v2.0.0/src/core/jsonschema.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0/src/core/nsc.mjs, vendor/sdd-v2.0.0/src/core/skeleton.mjs, vendor/sdd-v2.0.0/src/core/parse.mjs, vendor/sdd-v2.0.0/src/core/prompt.mjs, vendor/sdd-v2.0.0/src/core/terms.mjs, vendor/sdd-v2.0.0/src/core/check.mjs, vendor/sdd-v2.0.0/src/core/repair.mjs, vendor/sdd-v2.0.0/src/core/carry.mjs, vendor/sdd-v2.0.0/src/core/accept.mjs, vendor/sdd-v2.0.0/src/core/rerun.mjs, vendor/sdd-v2.0.0/site/session.mjs, site/project-mode.mjs, site/project-view.mjs, site/card.mjs, site/saved.mjs, site/app.mjs)
+local	UNKNOWN STEP	2026-12-19T12:23:41.2609742Z ##[group]Run npm ci --no-audit --no-fund
+local	UNKNOWN STEP	2026-12-19T12:23:41.2610121Z ^[[36;1mnpm ci --no-audit --no-fund^[[0m
+local	UNKNOWN STEP	2026-12-19T12:23:41.2610453Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+local	UNKNOWN STEP	2026-12-19T12:23:41.2651705Z shell: /usr/bin/bash -e {0}
+local	UNKNOWN STEP	2026-12-19T12:23:41.2651972Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:23:43.2801534Z 
+local	UNKNOWN STEP	2026-12-19T12:23:43.2802066Z added 2 packages in 2s
+local	UNKNOWN STEP	2026-12-19T12:23:44.2090666Z Installing dependencies...
+local	UNKNOWN STEP	2026-12-19T12:23:44.2162659Z Switching to root user to install dependencies...
+local	UNKNOWN STEP	2026-12-19T12:23:44.2905551Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+local	UNKNOWN STEP	2026-12-19T12:23:44.3198062Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+local	UNKNOWN STEP	2026-12-19T12:23:44.3986276Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [996 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.4156066Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+local	UNKNOWN STEP	2026-12-19T12:23:44.4177740Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.4191051Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [918 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.4235647Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.4254917Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.4385191Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5336201Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1554 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5423229Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5448039Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5547082Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5560358Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5669585Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5692116Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5707434Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.5855130Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.6466053Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.6950204Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.6977225Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.7049950Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.7079465Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.7182926Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.7213727Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:44.7236399Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:49.7221058Z Fetched 14.6 MB in 1s (10.3 MB/s)
+local	UNKNOWN STEP	2026-12-19T12:23:51.3419640Z Reading package lists...
+local	UNKNOWN STEP	2026-12-19T12:23:51.3748769Z Reading package lists...
+local	UNKNOWN STEP	2026-12-19T12:23:51.6865993Z Building dependency tree...
+local	UNKNOWN STEP	2026-12-19T12:23:51.6873320Z Reading state information...
+local	UNKNOWN STEP	2026-12-19T12:23:51.8359287Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8360481Z libatk-bridge2.0-0t64 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8362171Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8363169Z libatk1.0-0t64 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8364439Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8365314Z libatspi2.0-0t64 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8366285Z libcairo2 is already the newest version (1.18.0-3build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8367200Z libcairo2 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8368200Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8369104Z libdrm2 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8370170Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8370655Z libgbm1 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8371164Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8371734Z libglib2.0-0t64 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8372526Z libnspr4 is already the newest version (2:4.35-1.1build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8373130Z libnspr4 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8373630Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8374325Z libnss3 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8374985Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8375459Z libx11-6 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8375909Z libxcb1 is already the newest version (1.15-1ubuntu2).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8376347Z libxcb1 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8376853Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8377460Z libxcomposite1 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8377970Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8378456Z libxdamage1 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8378928Z libxext6 is already the newest version (2:1.3.4-1build2).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8379438Z libxext6 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8379869Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8380261Z libxfixes3 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8380660Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8381070Z libxkbcommon0 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8381477Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8381865Z libxrandr2 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8382255Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8382808Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8383384Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8383806Z libfontconfig1 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8384479Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8384916Z libfreetype6 set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8385333Z fonts-liberation is already the newest version (1:2.1.5-3).
+local	UNKNOWN STEP	2026-12-19T12:23:51.8385745Z fonts-liberation set to manually installed.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8386141Z The following additional packages will be installed:
+local	UNKNOWN STEP	2026-12-19T12:23:51.8386712Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+local	UNKNOWN STEP	2026-12-19T12:23:51.8387304Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+local	UNKNOWN STEP	2026-12-19T12:23:51.8387736Z   xfonts-encodings xfonts-utils
+local	UNKNOWN STEP	2026-12-19T12:23:51.8388006Z Suggested packages:
+local	UNKNOWN STEP	2026-12-19T12:23:51.8388277Z   alsa-utils libasound2-plugins cups-common
+local	UNKNOWN STEP	2026-12-19T12:23:51.8388594Z Recommended packages:
+local	UNKNOWN STEP	2026-12-19T12:23:51.8388973Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+local	UNKNOWN STEP	2026-12-19T12:23:51.8704994Z The following NEW packages will be installed:
+local	UNKNOWN STEP	2026-12-19T12:23:51.8705922Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+local	UNKNOWN STEP	2026-12-19T12:23:51.8711185Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+local	UNKNOWN STEP	2026-12-19T12:23:51.8712393Z   xfonts-utils
+local	UNKNOWN STEP	2026-12-19T12:23:51.8714215Z The following packages will be upgraded:
+local	UNKNOWN STEP	2026-12-19T12:23:51.8715169Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+local	UNKNOWN STEP	2026-12-19T12:23:51.8716448Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+local	UNKNOWN STEP	2026-12-19T12:23:51.8720183Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+local	UNKNOWN STEP	2026-12-19T12:23:51.8911870Z 13 upgraded, 9 newly installed, 0 to remove and 196 not upgraded.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8912621Z Need to get 22.7 MB of archives.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8913376Z After this operation, 79.6 MB of additional disk space will be used.
+local	UNKNOWN STEP	2026-12-19T12:23:51.8914782Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9174290Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9452996Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9472484Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9507712Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9521884Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9545071Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9561181Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9577407Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9607857Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9969505Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:51.9991915Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0195323Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0635514Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0674765Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0689967Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0720267Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0736276Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.0751458Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.1239788Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.1287745Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.1308038Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.1344711Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+local	UNKNOWN STEP	2026-12-19T12:23:52.4279678Z Fetched 22.7 MB in 0s (87.9 MB/s)
+local	UNKNOWN STEP	2026-12-19T12:23:52.4536345Z Selecting previously unselected package fonts-ipafont-gothic.
+local	UNKNOWN STEP	2026-12-19T12:23:52.4798942Z (Reading database ... 
+local	UNKNOWN STEP	2026-12-19T12:23:52.4799617Z (Reading database ... 5%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4800292Z (Reading database ... 10%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4800852Z (Reading database ... 15%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4801230Z (Reading database ... 20%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4801554Z (Reading database ... 25%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4801882Z (Reading database ... 30%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4802202Z (Reading database ... 35%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4802522Z (Reading database ... 40%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4802937Z (Reading database ... 45%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4803373Z (Reading database ... 50%
+local	UNKNOWN STEP	2026-12-19T12:23:52.4844674Z (Reading database ... 55%
+local	UNKNOWN STEP	2026-12-19T12:23:52.6521024Z (Reading database ... 60%
+local	UNKNOWN STEP	2026-12-19T12:23:52.7931993Z (Reading database ... 65%
+local	UNKNOWN STEP	2026-12-19T12:23:52.9583630Z (Reading database ... 70%
+local	UNKNOWN STEP	2026-12-19T12:23:53.1430795Z (Reading database ... 75%
+local	UNKNOWN STEP	2026-12-19T12:23:53.3430329Z (Reading database ... 80%
+local	UNKNOWN STEP	2026-12-19T12:23:53.5464802Z (Reading database ... 85%
+local	UNKNOWN STEP	2026-12-19T12:23:53.7378484Z (Reading database ... 90%
+local	UNKNOWN STEP	2026-12-19T12:23:53.9066778Z (Reading database ... 95%
+local	UNKNOWN STEP	2026-12-19T12:23:53.9067267Z (Reading database ... 100%
+local	UNKNOWN STEP	2026-12-19T12:23:53.9067945Z (Reading database ... 217194 files and directories currently installed.)
+local	UNKNOWN STEP	2026-12-19T12:23:53.9112045Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:53.9216196Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.1778196Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.1802185Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.2226503Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.2248591Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.2644734Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.2667521Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.3068600Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.3090341Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.3660926Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.3682185Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.4292153Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.4380361Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.4838247Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.4872561Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.5128838Z Selecting previously unselected package fonts-freefont-ttf.
+local	UNKNOWN STEP	2026-12-19T12:23:54.5268426Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.5275531Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.6161772Z Selecting previously unselected package fonts-tlwg-loma-otf.
+local	UNKNOWN STEP	2026-12-19T12:23:54.6301000Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.6309566Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.6542891Z Selecting previously unselected package fonts-unifont.
+local	UNKNOWN STEP	2026-12-19T12:23:54.6679520Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.6686886Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.7816707Z Selecting previously unselected package fonts-wqy-zenhei.
+local	UNKNOWN STEP	2026-12-19T12:23:54.7956312Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:54.8067515Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.2960242Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.3048226Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.3613199Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.3638327Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.4439866Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.4468763Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.4961092Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.4987286Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.5475563Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.5537799Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.5966292Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.6033462Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.6290907Z Selecting previously unselected package xfonts-encodings.
+local	UNKNOWN STEP	2026-12-19T12:23:55.6428092Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.6436576Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.6737962Z Selecting previously unselected package xfonts-utils.
+local	UNKNOWN STEP	2026-12-19T12:23:55.6874626Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.6882261Z Unpacking xfonts-utils (1:7.7+6build3) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.7269302Z Selecting previously unselected package xfonts-cyrillic.
+local	UNKNOWN STEP	2026-12-19T12:23:55.7407077Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.7416780Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.7770514Z Selecting previously unselected package xfonts-scalable.
+local	UNKNOWN STEP	2026-12-19T12:23:55.7909531Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.7917736Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8427957Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8458303Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8574520Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8628519Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8652125Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8674438Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8699084Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8720919Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8744216Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8816147Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+local	UNKNOWN STEP	2026-12-19T12:23:55.8839849Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8866592Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.8894895Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9510664Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9530300Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9555232Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9583534Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9607491Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9701245Z Setting up xfonts-utils (1:7.7+6build3) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9751254Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9783122Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:55.9903785Z A reboot is required to replace the running dbus-daemon.
+local	UNKNOWN STEP	2026-12-19T12:23:55.9904660Z Please reboot the system when convenient.
+local	UNKNOWN STEP	2026-12-19T12:23:56.2791918Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+local	UNKNOWN STEP	2026-12-19T12:23:56.3176538Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+local	UNKNOWN STEP	2026-12-19T12:23:56.3459313Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+local	UNKNOWN STEP	2026-12-19T12:23:56.3792843Z Processing triggers for man-db (2.12.0-4build2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:56.3818871Z Not building database; man-db/auto-update is not 'true'.
+local	UNKNOWN STEP	2026-12-19T12:23:56.3832808Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+local	UNKNOWN STEP	2026-12-19T12:23:57.1502066Z 
+local	UNKNOWN STEP	2026-12-19T12:23:57.1502752Z Running kernel seems to be up-to-date.
+local	UNKNOWN STEP	2026-12-19T12:23:57.1503223Z 
+local	UNKNOWN STEP	2026-12-19T12:23:57.1503398Z Restarting services...
+local	UNKNOWN STEP	2026-12-19T12:23:57.1655566Z 
+local	UNKNOWN STEP	2026-12-19T12:23:57.1656032Z Service restarts being deferred:
+local	UNKNOWN STEP	2026-12-19T12:23:57.1659580Z  /etc/needrestart/restart.d/dbus.service
+local	UNKNOWN STEP	2026-12-19T12:23:57.1660344Z  systemctl restart networkd-dispatcher.service
+local	UNKNOWN STEP	2026-12-19T12:23:57.1660771Z 
+local	UNKNOWN STEP	2026-12-19T12:23:57.1661038Z No containers need to be restarted.
+local	UNKNOWN STEP	2026-12-19T12:23:57.1661354Z 
+local	UNKNOWN STEP	2026-12-19T12:23:57.1661687Z No user sessions are running outdated binaries.
+local	UNKNOWN STEP	2026-12-19T12:23:57.1662075Z 
+local	UNKNOWN STEP	2026-12-19T12:23:57.1662598Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+local	UNKNOWN STEP	2026-12-19T12:23:58.3404141Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+local	UNKNOWN STEP	2026-12-19T12:23:58.4787446Z |                                                                                |   0% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:58.5906280Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:58.7025763Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:58.7750497Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:58.8445941Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:58.9032543Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:58.9680261Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:59.0243090Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:59.0757585Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:59.1270344Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:23:59.1759377Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.4036420Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+local	UNKNOWN STEP	2026-12-19T12:24:02.4039230Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+local	UNKNOWN STEP	2026-12-19T12:24:02.5350718Z |                                                                                |   0% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5417504Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5449799Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5470319Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5490145Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5503750Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5525299Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5539239Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5556725Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5575272Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.5585340Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.6129435Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+local	UNKNOWN STEP	2026-12-19T12:24:02.6133673Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+local	UNKNOWN STEP	2026-12-19T12:24:02.7369802Z |                                                                                |   0% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.8142109Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.8667736Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.9121164Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.9528721Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:02.9977405Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:03.0338666Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:03.0687881Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:03.1039502Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:03.1368197Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:03.1745748Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+local	UNKNOWN STEP	2026-12-19T12:24:04.8750141Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+local	UNKNOWN STEP	2026-12-19T12:24:05.1845835Z ##[group]Run docker run --rm --network none -v "$PWD":/w -w /w node:22 node harness/h-o2.mjs --out h-o2-results.json
+local	UNKNOWN STEP	2026-12-19T12:24:05.1846818Z ^[[36;1mdocker run --rm --network none -v "$PWD":/w -w /w node:22 node harness/h-o2.mjs --out h-o2-results.json^[[0m
+local	UNKNOWN STEP	2026-12-19T12:24:05.1887542Z shell: /usr/bin/bash -e {0}
+local	UNKNOWN STEP	2026-12-19T12:24:05.1887797Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:24:05.2860393Z Unable to find image 'node:22' locally
+local	UNKNOWN STEP	2026-12-19T12:24:05.7124288Z 22: Pulling from library/node
+local	UNKNOWN STEP	2026-12-19T12:24:05.8357841Z 7a0f09ed50fc: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8358701Z 947a1ddac059: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8359486Z ed3691e25b33: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8360285Z d55abb2a91a4: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8361120Z 149b9d96e22c: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8361760Z 241a103bf556: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8362252Z b6368a1eefe8: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8362805Z a676935e70d5: Pulling fs layer
+local	UNKNOWN STEP	2026-12-19T12:24:05.8363235Z 149b9d96e22c: Waiting
+local	UNKNOWN STEP	2026-12-19T12:24:05.8363541Z 241a103bf556: Waiting
+local	UNKNOWN STEP	2026-12-19T12:24:05.8363839Z b6368a1eefe8: Waiting
+local	UNKNOWN STEP	2026-12-19T12:24:05.8364530Z d55abb2a91a4: Waiting
+local	UNKNOWN STEP	2026-12-19T12:24:05.8364936Z a676935e70d5: Waiting
+local	UNKNOWN STEP	2026-12-19T12:24:06.0201637Z 947a1ddac059: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.0202461Z 947a1ddac059: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.0930206Z 7a0f09ed50fc: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.0930807Z 7a0f09ed50fc: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.1433444Z ed3691e25b33: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.1439851Z ed3691e25b33: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.1677393Z 149b9d96e22c: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.1683127Z 149b9d96e22c: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.2704562Z b6368a1eefe8: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.2705286Z b6368a1eefe8: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.3671475Z a676935e70d5: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.3672700Z a676935e70d5: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.4394192Z 241a103bf556: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.4395254Z 241a103bf556: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:06.8667668Z d55abb2a91a4: Verifying Checksum
+local	UNKNOWN STEP	2026-12-19T12:24:06.8668342Z d55abb2a91a4: Download complete
+local	UNKNOWN STEP	2026-12-19T12:24:08.0002237Z 7a0f09ed50fc: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:11.8005199Z 947a1ddac059: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:14.2003280Z ed3691e25b33: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:20.8077437Z d55abb2a91a4: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:20.8260063Z 149b9d96e22c: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:23.2489636Z 241a103bf556: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:23.2839365Z b6368a1eefe8: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:23.2936653Z a676935e70d5: Pull complete
+local	UNKNOWN STEP	2026-12-19T12:24:23.3000240Z Digest: sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+local	UNKNOWN STEP	2026-12-19T12:24:23.3010524Z Status: Downloaded newer image for node:22
+local	UNKNOWN STEP	2026-12-19T12:24:23.5151499Z PASS  control: guard blocks and logs a deliberate fetch: stdout=ENETGUARD, log lines=1
+local	UNKNOWN STEP	2026-12-19T12:25:16.1373422Z PASS  W-PRO2-Δ1 / W-JO3 / W-PRO3-Δ2: every CLI witness and chain (W-JS1–W-JS4, W-CS6-Δ5) passes under the guard: 641 pass, 0 fail, 0 skip (pending) — ok: all 641 witnesses pass
+local	UNKNOWN STEP	2026-12-19T12:25:16.1381305Z PASS  netguard.log is empty (V-O2, PR-O2(b)): 0 attempts
+local	UNKNOWN STEP	2026-12-19T12:25:16.1385136Z 
+local	UNKNOWN STEP	2026-12-19T12:25:16.1386251Z ok: all 3 H-O2 checks pass
+local	UNKNOWN STEP	2026-12-19T12:25:16.2015362Z ##[group]Run node harness/h-o1.mjs --out h-o1-results.json
+local	UNKNOWN STEP	2026-12-19T12:25:16.2016160Z ^[[36;1mnode harness/h-o1.mjs --out h-o1-results.json^[[0m
+local	UNKNOWN STEP	2026-12-19T12:25:16.2077845Z shell: /usr/bin/bash -e {0}
+local	UNKNOWN STEP	2026-12-19T12:25:16.2078310Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:25:17.4798933Z PASS  E-O3: payload ≤ 3 MB
+local	UNKNOWN STEP	2026-12-19T12:25:17.4819966Z H-O1 against http://127.0.0.1:41287/ (Chromium 141.0.7390.37)
+local	UNKNOWN STEP	2026-12-19T12:25:18.2611827Z PASS  W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary
+local	UNKNOWN STEP	2026-12-19T12:25:19.0197369Z PASS  W-PRO1-Δ1: bulk act (cancel → 0 decisions, confirm → same SDD)
+local	UNKNOWN STEP	2026-12-19T12:25:19.6071880Z PASS  W-PRO1-Δ2: a paste cannot decide or name (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:20.3263696Z PASS  W-PRO1-Δ3: null-equivalents entry
+local	UNKNOWN STEP	2026-12-19T12:25:21.1035812Z PASS  W-PRO1-Δ4: reversible act (accept ×3, reject Cost Center)
+local	UNKNOWN STEP	2026-12-19T12:25:21.3511721Z PASS  W-PRO1-Δ5: an opened SDD names someone (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:22.3592435Z PASS  W-PRO1-Δ6 (a): a decision belongs to its skeleton (adversarial, RV-O2)
+local	UNKNOWN STEP	2026-12-19T12:25:23.4762582Z PASS  W-PRO1-Δ6 (b): carried under R-S17, never leaked across skeletons (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:23.6999071Z PASS  W-PRO2-Δ2: foreign @context refused, never fetched (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:24.4350656Z PASS  W-PRO1-Δ8: bulk act and carried mappings: the bulk control present and disabled until a name is typed; it neither counts nor re-accepts a carried mapping (CV-O2; restated 2026-12-14, §5)
+local	UNKNOWN STEP	2026-12-19T12:25:25.1584798Z PASS  W-PRO1-Δ7: no specific classification is shown, then accepted only by acts
+local	UNKNOWN STEP	2026-12-19T12:25:25.4328088Z PASS  W-PRO2-Δ3: a version-1 previous SDD is refused (R-S24)
+local	UNKNOWN STEP	2026-12-19T12:25:26.2863597Z PASS  W-PRO3-N: a bad paste never costs work
+local	UNKNOWN STEP	2026-12-19T12:25:27.5924644Z PASS  W-PRO3-Δ1 / W-JO4 step 4: garbage pastes (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:28.2679626Z PASS  W-PRO3-Δ2: no control overwrites or deletes (L2 empty)
+local	UNKNOWN STEP	2026-12-19T12:25:29.5102584Z PASS  W-PRO3-Δ3: repair never un-accepts
+local	UNKNOWN STEP	2026-12-19T12:25:30.0187543Z PASS  W-PRO4-N: validated never reads as approved
+local	UNKNOWN STEP	2026-12-19T12:25:30.5051601Z PASS  W-PRO4-Δ1: warning row (v1.0: the thing's, on t1's block)
+local	UNKNOWN STEP	2026-12-19T12:25:31.0044891Z PASS  W-PRO4-Δ2: approval claim in rationales (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:31.5156766Z PASS  W-PRO4-Δ3: approval words in keys and names (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:32.3910563Z PASS  W-JO2 / W-PRO5-N: repair, in the browser
+local	UNKNOWN STEP	2026-12-19T12:25:32.9870041Z PASS  W-PRO5-Δ1: many errors, none dropped (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:33.3887405Z PASS  W-PRO6-Δ1: batches (full fixture, budget 73,805; v1.0)
+local	UNKNOWN STEP	2026-12-19T12:25:33.7349668Z PASS  W-PRO6-Δ2: hostile separators (adversarial)
+local	UNKNOWN STEP	2026-12-19T12:25:34.3757204Z PASS  W-PRO1-Δ9: Reconsider, then no decision → the previous SDD byte for byte (AC1, AC3)
+local	UNKNOWN STEP	2026-12-19T12:25:35.1286558Z PASS  W-PRO1-Δ10: Reconsider, then Reject → minimal/sdd-withdrawn.jsonld; the withdrawal notice; Export review details (AC1, AC2)
+local	UNKNOWN STEP	2026-12-19T12:25:36.0813523Z PASS  W-PRO1-Δ11: Reconsider, then Accept → minimal/sdd-name-reaccepted.jsonld; reopened, it shows the state saved (AC1, AC4)
+local	UNKNOWN STEP	2026-12-19T12:25:37.5581329Z PASS  W-PRO1-Δ12: Clear decision (a) on a fresh item, (b) on a carried one, then (c) Keep as carried (prop-009 P2)
+local	UNKNOWN STEP	2026-12-19T12:25:41.4983069Z PASS  W-PRO1-Δ13: a type reconsidered brings its containments; E-ACC-RANGE refuses the save; deciding them saves (AC6)
+local	UNKNOWN STEP	2026-12-19T12:25:44.2775942Z PASS  W-PRO1-Δ14: a relation accepted on one reply, then the type it connects on another → full/sdd-person-two-replies.jsonld (CV-O3, AC3, AC4)
+local	UNKNOWN STEP	2026-12-19T12:25:47.2796708Z PASS  W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)
+local	UNKNOWN STEP	2026-12-19T12:25:47.7536269Z PASS  CV-O2 (v0.10): prompts built before a Reconsider act are stale; building again covers the reconsidered key
+local	UNKNOWN STEP	2026-12-19T12:26:05.2450808Z PASS  W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)
+local	UNKNOWN STEP	2026-12-19T12:26:06.2485414Z PASS  W-PRO1-Δ17: Reconsider explained in 4. Decide: absent before, shown after Reconsider and Build prompt, gone after the validated reply or Keep as carried (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:26:06.5167085Z PASS  W-PRO2-Δ4: a version-3 previous SDD is refused (v1.0, SDD R-S24, W-CS6-Δ34)
+local	UNKNOWN STEP	2026-12-19T12:26:06.9821929Z PASS  W-PRO6-Δ3: Lines per batch 39 → two batches; 0 → one E-USAGE row and no batch (v1.0, SDD W-CS3-Δ11, Δ13)
+local	UNKNOWN STEP	2026-12-19T12:26:07.7977376Z PASS  W-PRO8-N: things first (v1.0, SDD W-CS4-Δ21, W-CS6-Δ21)
+local	UNKNOWN STEP	2026-12-19T12:26:10.6475365Z PASS  W-PRO8-Δ1: information content: Confirm assessed before the save (v1.0, SDD W-CS4-Δ30, W-CS6-Δ22, Δ23)
+local	UNKNOWN STEP	2026-12-19T12:26:11.5764420Z PASS  W-PRO8-Δ2: Merge with… (v1.0, SDD W-CS6-Δ24)
+local	UNKNOWN STEP	2026-12-19T12:26:12.5582958Z PASS  G2 (judge, Task G): a merge whose referent's type is not accepted: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))
+local	UNKNOWN STEP	2026-12-19T12:26:13.7314692Z PASS  G2 (b) (judge, Task G): a merge in a later reply whose type was accepted on an earlier reply: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)
+local	UNKNOWN STEP	2026-12-19T12:26:16.0717363Z PASS  G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39's survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)
+local	UNKNOWN STEP	2026-12-19T12:26:18.1794914Z PASS  W-PRO8-Δ3: Split… (v1.0, SDD W-CS4-Δ38, W-CS6-Δ31)
+local	UNKNOWN STEP	2026-12-19T12:26:19.0136621Z PASS  W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S10)
+local	UNKNOWN STEP	2026-12-19T12:26:19.6887935Z PASS  W-PRO8-Δ5: a reply that decides (adversarial; v1.0, SDD R-S10, R-S13)
+local	UNKNOWN STEP	2026-12-19T12:26:21.0870853Z PASS  W-PRO8-Δ6: Reject thing (v1.0)
+local	UNKNOWN STEP	2026-12-19T12:26:23.9085668Z PASS  W-PRO8-Δ7: Reject thing on a referent whose attributes are carried (v1.0, SDD W-CS6-Δ29, Δ39)
+local	UNKNOWN STEP	2026-12-19T12:26:24.6173172Z PASS  W-PRO8-Δ8: the save bound to the previous SDD; an earlier relation not carried (v1.0, SDD W-JS6, W-CS6-Δ38)
+local	UNKNOWN STEP	2026-12-19T12:26:25.4302276Z PASS  W-PRO8-Δ9: a thing no item is about (v1.0, SDD W-CS4-Δ40, W-CS6-Δ54)
+local	UNKNOWN STEP	2026-12-19T12:26:29.4215254Z PASS  W-PRO8-Δ10: confirmed by one person, accepted by another (v1.0, SDD W-CS6-Δ55, Δ56)
+local	UNKNOWN STEP	2026-12-19T12:26:31.5830391Z PASS  W-PRO8-Δ11: confirmed by one person, accepted by another, on a prompt that names a previous SDD (v1.0, SDD W-CS6-Δ59)
+local	UNKNOWN STEP	2026-12-19T12:26:33.5307907Z PASS  W-PRO1-Δ18: the registrar's sequence: a known thing decided again by two people at two times saves as made, in one act (CV-O3; SDD W-CS6-Δ80, R-S43)
+local	UNKNOWN STEP	2026-12-19T12:26:35.4316917Z PASS  W-PRO1-Δ18 (b): the registrar's sequence with the Accepts in the other order (Cost Center by Dana first) → the same SDD except at (CV-O3; SDD R-S43)
+local	UNKNOWN STEP	2026-12-19T12:26:37.3170886Z PASS  W-PRO1-Δ19: two known things decided at different times → minimal/sdd-two-known.jsonld except at (CV-O3; SDD W-CS6-Δ81)
+local	UNKNOWN STEP	2026-12-19T12:26:39.2159028Z PASS  W-PRO1-Δ19 (b): two known things decided at different times, Cost Center by Dana first → minimal/sdd-two-known.jsonld except at (CV-O3; SDD W-CS6-Δ81)
+local	UNKNOWN STEP	2026-12-19T12:26:41.2153138Z PASS  W-PRO1-Δ20 (a): an attribute relation whose owning type is decided on another reply (CV-O2, CV-O3; SDD W-CS6-Δ85)
+local	UNKNOWN STEP	2026-12-19T12:26:43.2651034Z PASS  W-PRO1-Δ20 (b): an attribute relation whose owning type is decided on another reply; the relation cleared because it no longer fits, with no act (CV-O2, CV-O3; SDD W-CS6-Δ85)
+local	UNKNOWN STEP	2026-12-19T12:26:46.3224292Z PASS  W-PRO1-Δ21 (a): a merge among decisions made at several times: the thing takes the merge's name and time (CV-O2, CV-O3; SDD W-CS6-Δ84, R-S43)
+local	UNKNOWN STEP	2026-12-19T12:26:49.8019974Z PASS  W-PRO1-Δ21 (b): a different reply with the same ids inherits no act; the section kept for the merge; the merge whose things are not saved is refused beside Save SDD (CV-O2, CV-O3; SDD R-S39)
+local	UNKNOWN STEP	2026-12-19T12:26:50.8236414Z PASS  W-PRO1-Δ22: the same reply checked again keeps its acts and adds none (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:26:52.7243336Z PASS  W-PRO1-Δ24 (a): a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)
+local	UNKNOWN STEP	2026-12-19T12:26:54.6724978Z PASS  W-PRO1-Δ24 (b) Your name changed to "Dana" just before the entry: a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)
+local	UNKNOWN STEP	2026-12-19T12:26:57.7404696Z PASS  W-PRO1-Δ25: two null-equivalents edits in a row on one item give two acts, each with its own window; the SDD holds the latest (CV-O2, CV-O3, V-O1; J-M6-2)
+local	UNKNOWN STEP	2026-12-19T12:26:59.7150776Z PASS  W-PRO1-Δ26: an earlier reply checked again changes nothing: the sections, the reply each item is shown with, the reply an Accept takes (CV-O2, V-O1; J-M6-4)
+local	UNKNOWN STEP	2026-12-19T12:27:02.3804283Z PASS  W-PRO1-Δ27: a paste is checked against the current prompt, never a replaced one; the same reply is still the same reply (CV-O1, CV-O2; Q-D2 option A)
+local	UNKNOWN STEP	2026-12-19T12:27:03.2081836Z PASS  W-PRO1-Δ28 (a): a name before a decision: the decide controls disabled with RV-O1's text while Your name is empty; clicking them records nothing; Clear decision allowed unnamed (CV-O2, RV-O1; Q-D3 option A)
+local	UNKNOWN STEP	2026-12-19T12:27:03.6030750Z PASS  W-PRO1-Δ28 (b): Reconsider and Keep as carried with Your name empty are allowed, each act with the name "" and its time (CV-O2; Q-D3 option A)
+local	UNKNOWN STEP	2026-12-19T12:27:04.1227592Z PASS  W-PRO1-Δ28 (c): Confirm assessed is disabled with Your name empty, with RV-O1's text beside it (CV-O2, RV-O1; Q-D3 option A)
+local	UNKNOWN STEP	2026-12-19T12:27:10.3601605Z PASS  W-PRO1-Δ29 (a): a save under another name keeps every act's own name and time: none is the saver's, none the save's time (CV-O3; Q-D3 option A)
+local	UNKNOWN STEP	2026-12-19T12:27:16.5765339Z PASS  W-PRO1-Δ29 (b): a save with Your name empty keeps every act's own name and time: none is the saver's, none the save's time (CV-O3; Q-D3 option A)
+local	UNKNOWN STEP	2026-12-19T12:27:19.7703769Z PASS  W-PRO1-Δ30 (a), (b): a null-equivalents act is one committed change, not one per keystroke; focusing and leaving records none; a save commits an uncommitted entry first (CV-O2, CV-O3, V-O1)
+local	UNKNOWN STEP	2026-12-19T12:27:22.6394353Z PASS  W-PRO1-Δ31: a rejected type takes its referent with it, on the page: E-ACC-ABOUT on Name with the hint, beside Save SDD; Reject thing recovers (CV-O2, CV-O3; SDD W-CS6-Δ98; Q-D1 option C)
+local	UNKNOWN STEP	2026-12-19T12:27:28.4737542Z PASS  W-PRO8-Δ16: a later reply names a known thing merged into an earlier reply's thing: the known block by its key with the note and Go to the merge; no duplicate t1; the merge and the confirmation on the authoritative block (CV-O2, CV-O3; SDD W-CS6-Δ104; J-M6-6 option C)
+local	UNKNOWN STEP	2026-12-19T12:27:30.8783486Z PASS  W-PRO8-Δ17: a reply's new thing merged into a known thing, and that known thing in a later reply: the authoritative block in the merge's section, the later reply's block links there (CV-O2; J-M6-6)
+local	UNKNOWN STEP	2026-12-19T12:27:34.0434842Z PASS  W-PRO1-Δ23 (a): a refused save's reason for a thing; keys quoted; the link focuses the thing's block (CV-O3, RV-O4)
+local	UNKNOWN STEP	2026-12-19T12:27:38.4231319Z PASS  W-PRO1-Δ23 (b): a refused save's reason for the binding, beside the previous SDD; the right previous SDD saves as made (CV-O3, RV-O4; SDD R-S18)
+local	UNKNOWN STEP	2026-12-19T12:27:42.3102742Z PASS  W-PRO8-Δ12: Reject thing on a type with outgoing, incoming and self references: they are reconsidered, never rejected (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:27:45.8177495Z PASS  W-PRO8-Δ13: Reject thing on a type with containments: they are reconsidered, never rejected (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:27:48.9584808Z PASS  W-PRO8-Δ14: Reject thing after a merge reaches the survivor's members; Cancel and Escape record nothing; the merge note on the survivor (CV-O2, CV-O3)
+local	UNKNOWN STEP	2026-12-19T12:27:52.1258741Z PASS  W-PRO8-Δ15: Reject thing after a split: the split block's attributes are its own; Cancel and Escape record nothing (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:27:56.8117783Z PASS  W-PRO8-Δ18: a merge of two known things, then a later reply that covers every item of its section: the merge stays where it was made, the later reply's survivor block links there (CV-O2, V-O1; Q-M7-1 A)
+local	UNKNOWN STEP	2026-12-19T12:28:00.3957705Z PASS  W-PRO8-Δ19 (a): a split of a known thing, then a later reply: the split stays where it was made, the later reply's split block links there (CV-O2; Q-M7-1 A widened to splits)
+local	UNKNOWN STEP	2026-12-19T12:28:01.3509013Z PASS  W-PRO8-Δ19 (b): a split whose moved attribute is accepted on its reply: no empty duplicate in the later reply (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:28:05.9792187Z PASS  W-PRO8-Δ20 (a): a Confirm assessed of a known thing shown in two replies: the confirmation stays where it was made, the later reply's block links there; the save (CV-O2, CV-O3; SDD W-CS6-Δ106; Q-M7-1 A widened to confirmations)
+local	UNKNOWN STEP	2026-12-19T12:28:10.0569690Z PASS  W-PRO8-Δ20 (b): the confirmation cleared: the later reply's block asks for it again; the save is refused E-ACC-UNCONFIRMED (CV-O2; SDD W-CS6-Δ106 (b))
+local	UNKNOWN STEP	2026-12-19T12:28:12.7578395Z PASS  W-PRO8-Δ21 (a): Reject thing reaches a type only on its effective referent: on A's t1 nothing changes once K names the known thing; on K's known block the type is rejected (CV-O2; Q-M7-2 A; the CI's V-O session 100)
+local	UNKNOWN STEP	2026-12-19T12:28:14.8104664Z PASS  W-PRO8-Δ21 (b): the control: the type accepted on A; A still governs it after K, and Reject thing on A's t1 rejects it (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:28:16.8800485Z PASS  W-PRO8-Δ21 (c): a carried type: Reject thing on A's t1 changes nothing (CV-O2)
+local	UNKNOWN STEP	2026-12-19T12:28:17.8651659Z PASS  W-PRO8-Δ22 (a): Reject thing on B's known block reaches the items about the known thing in every section (CV-O2, "Scope across sections"; J-M7-3, the registrar's reproduction)
+local	UNKNOWN STEP	2026-12-19T12:28:18.8469240Z PASS  W-PRO8-Δ22 (b): Reject thing on A's known block reaches the items about the known thing in every section (CV-O2, "Scope across sections"; J-M7-3)
+local	UNKNOWN STEP	2026-12-19T12:28:19.9417018Z PASS  W-PRO8-Δ22 (c): the control, reply-local ids: Reject thing on one reply's t1 or t2 never reaches the items about the other reply's (CV-O2; SDD W-CS4-Δ39)
+local	UNKNOWN STEP	2026-12-19T12:28:21.0875283Z PASS  W-PRO8-Δ23: the merge note before and after its survivor is determined; the Relation chooser follows it, and a lost choice is cleared with no act (CV-O2, V-O1; Q-M7-3 B; the registrar's review §5)
+local	UNKNOWN STEP	2026-12-19T12:28:22.6600822Z PASS  W-PRO7-N: a contract opens; summary, readiness and every finding shown; no finding or readiness disables a control (PR-O7(b), (c))
+local	UNKNOWN STEP	2026-12-19T12:28:24.3289165Z PASS  W-PRO7-N (not ready): a contract not ready for execution is reviewed like any other (PR-O7(b), (c); SDD W-CS1-Δ18)
+local	UNKNOWN STEP	2026-12-19T12:28:24.5747967Z PASS  W-PRO7-Δ1: a contract SDD does not admit opens nothing; one row per reason (PR-O7(a); SDD W-CS1-Δ15)
+local	UNKNOWN STEP	2026-12-19T12:28:25.0328609Z PASS  W-PRO7-Δ2: a previous SDD from another source: named by contractId, nothing carried (PR-O7(d); SDD W-CS7-Δ8, R-S32)
+local	UNKNOWN STEP	2026-12-19T12:28:26.1607076Z PASS  W-PRO7-Δ2 (b): Start without previous SDD after acts: the confirmation dialog, Cancel, Escape, Export review details, then a fresh start (CV-O3; restated 2026-12-13, OO-8)
+local	UNKNOWN STEP	2026-12-19T12:28:27.7028713Z PASS  W-PRO1-Δ32: the mapping card, state 1: a fresh proposal; placement, the five answers, the items, Accept, and nothing written until the save (CV-O2, CV-O3; UAT-1)
+local	UNKNOWN STEP	2026-12-19T12:28:31.3481967Z PASS  W-PRO1-Δ33: the mapping card, state 2: a carried acceptance reconsidered and the save blocked; placement (D1), the answers, the containment item, the view and the other cards (CV-O2, CV-O3; UAT-1)
+local	UNKNOWN STEP	2026-12-19T12:28:39.4295031Z PASS  W-PRO1-Δ34 (a): the save preview is pure: no download, no act, no name or time; checked again, renamed and back, nothing changes; the save validates again (CV-O3, V-O1; UAT-1 D3)
+local	UNKNOWN STEP	2026-12-19T12:28:45.3066516Z PASS  W-PRO1-Δ35: one authoritative set of controls per mapping: one item, one view elsewhere, no controls on a view; the Go to links focus the item; no act (CV-O2; UAT-1 D1)
+local	UNKNOWN STEP	2026-12-19T12:28:51.5097332Z PASS  W-PRO1-Δ36 (a): other mappings blocked by the same cause: named under Also blocked; after Reject the preview moves to ct:ot:Hard Drive, with its recovery; Save refused there, then saved (CV-O3; UAT-1 D4)
+local	UNKNOWN STEP	2026-12-19T12:28:57.6816816Z PASS  W-PRO1-Δ36 (b): Accept Reply 8d7ad880's No relation on ct:ot:Blade Server: the preview moves to ct:ot:Hard Drive and Save is refused there; Accept it too, and the save records No relation (CV-O3; UAT-1 D4)
+local	UNKNOWN STEP	2026-12-19T12:29:01.9028662Z PASS  W-PRO1-Δ37 (a): recovery preserves meaning, the type first: step 1 before step 2, Reject before No relation, nothing says an option passes; Clear decision on ot:Server recovers and saves the previous SDD's mappings (CV-O3; UAT-1 clarification 4)
+local	UNKNOWN STEP	2026-12-19T12:29:04.7159612Z PASS  W-PRO1-Δ37 (b): a reference with a carried type: the recovery names Person's classification first and offers only Reject; ot:Person's card says why; after the Accept of ot:Person no row and W-PRO1-Δ14's save (CV-O3; UAT-1 clarification 4)
+local	UNKNOWN STEP	2026-12-19T12:29:05.3666534Z PASS  Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)
+local	UNKNOWN STEP	2026-12-19T12:29:05.7123763Z PASS  Parity: browser full-fixture prompt = CLI witness (default budget)
+local	UNKNOWN STEP	2026-12-19T12:29:09.4274432Z PASS  E-O2: paste-to-rows ≤ 1 s (full fixture)
+local	UNKNOWN STEP	2026-12-19T12:29:10.1352871Z PASS  E-O1: W-JO1 from a saved copy (file://, offline throughout)
+local	UNKNOWN STEP	2026-12-19T12:29:10.1701310Z 
+local	UNKNOWN STEP	2026-12-19T12:29:10.1701961Z ok: all 110 H-O1 checks pass
+local	UNKNOWN STEP	2026-12-19T12:29:10.1898348Z ##[group]Run node harness/h-o3.mjs --out h-o3-results.json
+local	UNKNOWN STEP	2026-12-19T12:29:10.1898810Z ^[[36;1mnode harness/h-o3.mjs --out h-o3-results.json^[[0m
+local	UNKNOWN STEP	2026-12-19T12:29:10.1939562Z shell: /usr/bin/bash -e {0}
+local	UNKNOWN STEP	2026-12-19T12:29:10.1939818Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:29:10.6136904Z H-O3 against http://127.0.0.1:39855/ (Chromium 141.0.7390.37)
+local	UNKNOWN STEP	2026-12-19T12:29:12.0716291Z PASS  W-PRJ-N (M3-1/M3-2; tool sdd 3.0.0 from v1.0): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only
+local	UNKNOWN STEP	2026-12-19T12:29:13.7609845Z PASS  W-PRJ-Δ1 (M3-4, prop-006 added check 3): closed mid-draft; the draft row shows ○ 1; opening it shows every item with its decision
+local	UNKNOWN STEP	2026-12-19T12:29:16.5827628Z PASS  W-PRJ-Δ2 (M3-5 D2): a newer SDD saved from another page is never superseded without a confirmation naming it
+local	UNKNOWN STEP	2026-12-19T12:29:18.6101629Z PASS  W-PRJ-Δ3 (prop-006 §2, added check 1): an SDD opens with its full review and writes nothing; Remove review details says what it removes
+local	UNKNOWN STEP	2026-12-19T12:29:20.0650017Z PASS  W-PRJ-Δ5 (prop-006 change 7 and Q1; restated at the rc.3 UX review): the sidebar tree by keyboard (arrows, Enter opens, Shift+F10 shows the actions); New SDD from this and Download SDD both enabled; the pane's New SDD from this enabled with no tooltip
+local	UNKNOWN STEP	2026-12-19T12:29:21.7192520Z PASS  W-PRJ-Δ6 (v0.9, N-4; restated at the rc.3 UX review): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this enabled on the same version and once a newer version is added, and the rerun draft carries every mapping
+local	UNKNOWN STEP	2026-12-19T12:29:21.9136086Z PASS  W-PRJ-Δ4 (M3-7): with no folder access the page says so and the single-file fallback works
+local	UNKNOWN STEP	2026-12-19T12:29:25.2912749Z PASS  W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every committed SDD shows its review as rc.2 showed it; every draft listed with rc.2's counts; opening writes nothing. The rc.2 gap project (a committed SDD that fails R-S35) shows its review as rc.2 did. The M3 project (sdd-work/1) still shows its review
+local	UNKNOWN STEP	2026-12-19T12:29:26.3640712Z PASS  W-PRJ-Δ8 (v0.10, AC5; v1.0 restated): an rc.2 (sdd-work/2) draft is listed with the counts rc.2 listed; opening it shows CV-O4's v1.2 text and Discard draft, no control continues it, and it writes nothing
+local	UNKNOWN STEP	2026-12-19T12:29:28.6441645Z PASS  W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10's acts on a rerun of the minimal schema) → the SDD saved equals minimal/sdd-withdrawn.jsonld; the previous SDD unchanged; work file sdd-work/4 (v1.0); Export review details has the acts, sdd-relay-material/3 (v1.0)
+local	UNKNOWN STEP	2026-12-19T12:29:30.5787698Z PASS  W-PRJ-Δ13 (rc.3 UX review, CV-O4): one route to reopen an SDD: New SDD from this on the SDD's own version is enabled with no title and starts a draft with every mapping carried and the message; after Discard draft, Rerun from current SDD gives the same items, texts and message
+local	UNKNOWN STEP	2026-12-19T12:29:34.0699007Z PASS  W-PRJ-Δ14 (rc.3, CV-O4): the SDD's schema file deleted from source/ outside the page → New SDD from this (pane and row hover action) disabled with its exact title, starting nothing and writing nothing; Add schema again → enabled with no title, and it starts a draft on the re-added schema with every mapping carried and the reopened-draft text
+local	UNKNOWN STEP	2026-12-19T12:29:35.6109098Z PASS  W-PRJ-Δ10 (v1.0, SDD R-S24; restated 2026-12-12): the frozen v2.0.0 project: every committed version-3 SDD shows its review, read-only, as v2.0.0 showed it; opening writes nothing; New SDD from this on its current SDD (after Add schema of a newer version) reopens every item with the earlier-release text and builds prompts with previous: none; Export review details of a version-3 SDD is sdd-relay-material/2, as v2.0.0 wrote it
+local	UNKNOWN STEP	2026-12-19T12:29:36.5462843Z PASS  CV-O4 v1.0 (rerun over a version-3 SDD; restated 2026-12-12): the schema's Rerun from current SDD, its current SDD version 3, carries nothing: every item open, no previous SDD, the earlier-release text, never the reopened text; prompts with previous: none
+local	UNKNOWN STEP	2026-12-19T12:29:37.1531360Z PASS  W-PRJ-Δ11 (v1.0; restated 2026-12-12): each unfinished sdd-work/3 draft is listed with the counts v2.0.0 listed; opening it shows the sdd-work/3 text and Discard draft, no control continues it; opening writes nothing and its work file is byte-identical
+local	UNKNOWN STEP	2026-12-19T12:29:38.9517844Z PASS  W-PRJ-Δ12 (v1.0; restated 2026-12-12): things in a project: W-PRO8-Δ1's acts → the SDD equals minimal/sdd-thing-ice.jsonld except at; the work file is sdd-work/4; reopened, the review shows Things (2), t2's confirmation and every item with who decided it; Export review details has the Confirm assessed act
+local	UNKNOWN STEP	2026-12-19T12:29:42.9827830Z PASS  W-PRJ-Δ15: two null-equivalents entries in a project: two acts in the work file, each with its name and its own window; the SDD saved holds the latest; the saved SDD's review details hold the work file's acts (CV-O3, CV-O4, V-O1; J-M6-1, J-M6-2)
+local	UNKNOWN STEP	2026-12-19T12:29:48.0273101Z PASS  W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is never saved under the saver's name: the save refused with the act named, Go to the merge; made again by name, each acceptance its own act's time (CV-O3, CV-O4; Q-D3 option A)
+local	UNKNOWN STEP	2026-12-19T12:29:53.9374274Z PASS  W-PRO1-Δ30 (c): in a project, an entry typed and not left records no act in the work file; left (Tab), exactly one, with that entry (CV-O2, CV-O3, V-O1; J-M6-2)
+local	UNKNOWN STEP	2026-12-19T12:30:00.0786994Z PASS  W-PRO1-Δ34 (b): in a project the save preview is pure: no SDD file, record or revision; the work file holds only the acts; idle, nothing is written; the save validates again (CV-O3, V-O1; UAT-1 D3)
+local	UNKNOWN STEP	2026-12-19T12:30:03.0578969Z PASS  W-PRJ-Δ17 (UAT-2; CV-O4): a saved SDD's cards and relationship index: ten cards, seven directed rows with linked ends, connections in context, cards and index agree, details closed, the review kept with each reference and containment's row as its first line
+local	UNKNOWN STEP	2026-12-19T12:30:07.1302477Z PASS  W-PRJ-Δ18 (UAT-2; CV-O4): each end leads to its own node, found by key (Server, Blade Server, Laptop all Computer; Manager's two ends Person; the review's first line), by click and by Enter; no other element focused; nothing written
+local	UNKNOWN STEP	2026-12-19T12:30:17.6903664Z PASS  W-PRJ-Δ19 (UAT-2; CV-O4, PR-O3(c)): opening and following the view writes nothing, downloads nothing, requests nothing; Accepted by as the file holds it; Download SDD gives the file; New SDD from this gives W-PRJ-Δ13's draft with no cards and no index
+local	UNKNOWN STEP	2026-12-19T12:30:21.8491712Z PASS  W-PRJ-Δ20 (UAT-2; CV-O4): with no review details the same cards and index, with the same texts and link targets, after the SDD-only text; each reference and containment of the mappings has its row as its first line; the links of W-PRJ-Δ18 (a) to (c) still focus their cards
+local	UNKNOWN STEP	2026-12-19T12:30:24.8340151Z PASS  W-PRJ-Δ21 (UAT-2; CV-O4, SDD R-S35): Reject thing on t1, then the save: Organization open; Department's target is shown unresolved, as its key, no link, on Person's card only; the other six rows as W-PRJ-Δ17; cards and index agree
+local	UNKNOWN STEP	2026-12-19T12:30:24.8602105Z 
+local	UNKNOWN STEP	2026-12-19T12:30:24.8602688Z ok: all 25 H-O3 checks pass
+local	UNKNOWN STEP	2026-12-19T12:30:24.8828973Z ##[group]Run actions/upload-artifact@v4
+local	UNKNOWN STEP	2026-12-19T12:30:24.8829279Z with:
+local	UNKNOWN STEP	2026-12-19T12:30:24.8829495Z   name: acceptance-results-local
+local	UNKNOWN STEP	2026-12-19T12:30:24.8829835Z   path: h-o1-results.json
+local	UNKNOWN STEP	h-o2-results.json
+local	UNKNOWN STEP	h-o3-results.json
+local	UNKNOWN STEP	
+local	UNKNOWN STEP	2026-12-19T12:30:24.8830203Z   if-no-files-found: warn
+local	UNKNOWN STEP	2026-12-19T12:30:24.8830448Z   compression-level: 6
+local	UNKNOWN STEP	2026-12-19T12:30:24.8830666Z   overwrite: false
+local	UNKNOWN STEP	2026-12-19T12:30:24.8830885Z   include-hidden-files: false
+local	UNKNOWN STEP	2026-12-19T12:30:24.8831120Z ##[endgroup]
+local	UNKNOWN STEP	2026-12-19T12:30:25.0563341Z (node:19708) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+local	UNKNOWN STEP	2026-12-19T12:30:25.0565347Z (Use `node --trace-deprecation ...` to show where the warning was created)
+local	UNKNOWN STEP	2026-12-19T12:30:25.0624856Z Multiple search paths detected. Calculating the least common ancestor of all paths
+local	UNKNOWN STEP	2026-12-19T12:30:25.0632589Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+local	UNKNOWN STEP	2026-12-19T12:30:25.0634447Z With the provided path, there will be 3 files uploaded
+local	UNKNOWN STEP	2026-12-19T12:30:25.0635751Z Artifact name is valid!
+local	UNKNOWN STEP	2026-12-19T12:30:25.0636400Z Root directory input is valid!
+local	UNKNOWN STEP	2026-12-19T12:30:25.3004242Z Beginning upload of artifact content to blob storage
+local	UNKNOWN STEP	2026-12-19T12:30:25.3292282Z (node:19708) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+local	UNKNOWN STEP	2026-12-19T12:30:25.4507837Z Uploaded bytes 8214
+local	UNKNOWN STEP	2026-12-19T12:30:25.4868182Z Finished uploading artifact content to blob storage!
+local	UNKNOWN STEP	2026-12-19T12:30:25.4870573Z SHA256 digest of uploaded artifact zip is 12d29a1455cbfb28bfa46fe0c4e9e1886c07a977c708954cbde1595953d805ff
+local	UNKNOWN STEP	2026-12-19T12:30:25.4872148Z Finalizing artifact upload
+local	UNKNOWN STEP	2026-12-19T12:30:25.8234693Z Artifact acceptance-results-local.zip successfully finalized. Artifact ID 17310105131
+local	UNKNOWN STEP	2026-12-19T12:30:25.8237235Z Artifact acceptance-results-local has been successfully uploaded! Final size is 8214 bytes. Artifact ID is 17310105131
+local	UNKNOWN STEP	2026-12-19T12:30:25.8242562Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/50486777499/artifacts/17310105131
+local	UNKNOWN STEP	2026-12-19T12:30:25.8467233Z Post job cleanup.
+local	UNKNOWN STEP	2026-12-19T12:30:25.9748275Z (node:19722) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+local	UNKNOWN STEP	2026-12-19T12:30:25.9749609Z (Use `node --trace-deprecation ...` to show where the warning was created)
+local	UNKNOWN STEP	2026-12-19T12:30:25.9916391Z Post job cleanup.
+local	UNKNOWN STEP	2026-12-19T12:30:26.0881597Z [command]/usr/bin/git version
+local	UNKNOWN STEP	2026-12-19T12:30:26.0962945Z git version 2.56.1
+local	UNKNOWN STEP	2026-12-19T12:30:26.1010435Z Temporarily overriding HOME='/home/runner/work/_temp/ee13e23e-720f-4bc2-9e73-b52ef1675178' before making global git config changes
+local	UNKNOWN STEP	2026-12-19T12:30:26.1012171Z Adding repository directory to the temporary git global config as a safe directory
+local	UNKNOWN STEP	2026-12-19T12:30:26.1015557Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+local	UNKNOWN STEP	2026-12-19T12:30:26.1062733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+local	UNKNOWN STEP	2026-12-19T12:30:26.1104671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+local	UNKNOWN STEP	2026-12-19T12:30:26.1373347Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+local	UNKNOWN STEP	2026-12-19T12:30:26.1404814Z http.https://github.com/.extraheader
+local	UNKNOWN STEP	2026-12-19T12:30:26.1417467Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+local	UNKNOWN STEP	2026-12-19T12:30:26.1453217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+local	UNKNOWN STEP	2026-12-19T12:30:26.1718006Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+local	UNKNOWN STEP	2026-12-19T12:30:26.1762135Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+local	UNKNOWN STEP	2026-12-19T12:30:26.2189084Z Cleaning up orphan processes
+local	UNKNOWN STEP	2026-12-19T12:30:26.2544869Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+h-s1	Set up job	﻿2026-12-19T12:22:01.7525415Z Current runner version: '2.338.2'
+h-s1	Set up job	2026-12-19T12:22:01.7547580Z ##[group]Runner Image Provisioner
+h-s1	Set up job	2026-12-19T12:22:01.7548317Z Hosted Compute Agent
+h-s1	Set up job	2026-12-19T12:22:01.7548798Z Version: 20261111.635
+h-s1	Set up job	2026-12-19T12:22:01.7549256Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+h-s1	Set up job	2026-12-19T12:22:01.7549882Z Build Date: 2026-11-11T01:49:01Z
+h-s1	Set up job	2026-12-19T12:22:01.7550478Z Worker ID: {4f499fb7-bf65-4c6a-a96b-38072a049fc9}
+h-s1	Set up job	2026-12-19T12:22:01.7550990Z Region: centralus
+h-s1	Set up job	2026-12-19T12:22:01.7551403Z Cloud: Azure
+h-s1	Set up job	2026-12-19T12:22:01.7551790Z ##[endgroup]
+h-s1	Set up job	2026-12-19T12:22:01.7553035Z ##[group]Operating System
+h-s1	Set up job	2026-12-19T12:22:01.7553556Z Ubuntu
+h-s1	Set up job	2026-12-19T12:22:01.7553941Z 24.04.5
+h-s1	Set up job	2026-12-19T12:22:01.7554329Z LTS
+h-s1	Set up job	2026-12-19T12:22:01.7554722Z ##[endgroup]
+h-s1	Set up job	2026-12-19T12:22:01.7555146Z ##[group]Runner Image
+h-s1	Set up job	2026-12-19T12:22:01.7555617Z Image: ubuntu-24.04
+h-s1	Set up job	2026-12-19T12:22:01.7556023Z Version: 20261129.29.1
+h-s1	Set up job	2026-12-19T12:22:01.7556795Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+h-s1	Set up job	2026-12-19T12:22:01.7558113Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+h-s1	Set up job	2026-12-19T12:22:01.7558878Z ##[endgroup]
+h-s1	Set up job	2026-12-19T12:22:01.7559678Z ##[group]GITHUB_TOKEN Permissions
+h-s1	Set up job	2026-12-19T12:22:01.7561446Z Contents: read
+h-s1	Set up job	2026-12-19T12:22:01.7561890Z Metadata: read
+h-s1	Set up job	2026-12-19T12:22:01.7562305Z ##[endgroup]
+h-s1	Set up job	2026-12-19T12:22:01.7564732Z Secret source: Actions
+h-s1	Set up job	2026-12-19T12:22:01.7565479Z Cache mode: write
+h-s1	Set up job	2026-12-19T12:22:01.7566021Z Prepare workflow directory
+h-s1	Set up job	2026-12-19T12:22:01.7836619Z Prepare all required actions
+h-s1	Set up job	2026-12-19T12:22:01.7917675Z Getting action download info
+h-s1	Set up job	2026-12-19T12:22:02.1601483Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+h-s1	Set up job	2026-12-19T12:22:02.2922022Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+h-s1	Set up job	2026-12-19T12:22:02.4132281Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+h-s1	Set up job	2026-12-19T12:22:02.6503944Z Complete job name: h-s1
+h-s1	Run actions/checkout@v4	﻿2026-12-19T12:22:02.7276553Z ##[group]Run actions/checkout@v4
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7277930Z with:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7278598Z   repository: Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7285603Z   token: ***
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7286310Z   ssh-strict: true
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7286907Z   ssh-user: git
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7287641Z   persist-credentials: true
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7288220Z   clean: true
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7288713Z   sparse-checkout-cone-mode: true
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7289363Z   fetch-depth: 1
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7289999Z   fetch-tags: false
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7290815Z   show-progress: true
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7291350Z   lfs: false
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7291803Z   submodules: false
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7292326Z   set-safe-directory: true
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7293204Z   allow-unsafe-pr-checkout: false
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.7294621Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9660352Z Syncing repository: Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9662290Z ##[group]Getting Git version info
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9663820Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9665500Z [command]/usr/bin/git version
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9714317Z git version 2.56.1
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9729022Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9740387Z Temporarily overriding HOME='/home/runner/work/_temp/b24f646f-c0a1-4f76-941f-1b3eefd94f1e' before making global git config changes
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9742242Z Adding repository directory to the temporary git global config as a safe directory
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9744353Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9783403Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9787063Z ##[group]Initializing the repository
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9790416Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9884037Z hint: Using 'master' as the name for the initial branch. This default branch name
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9885737Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9886991Z hint: to use in all of your new repositories, which will suppress this warning,
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9887915Z hint: call:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9888381Z hint:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9888987Z hint: 	git config --global init.defaultBranch <name>
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9889707Z hint:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9890693Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9891970Z hint: 'development'. The just-created branch can be renamed via this command:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9893429Z hint:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9894133Z hint: 	git branch -m <name>
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9894801Z hint:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9895622Z hint: Disable this message with "git config set advice.defaultBranchName false"
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9897211Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9900405Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9944009Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9945004Z ##[group]Disabling automatic garbage collection
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9946020Z [command]/usr/bin/git config --local gc.auto 0
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9970391Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9971286Z ##[group]Setting up auth
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:02.9975506Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0000913Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0285940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0310535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0470870Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0495471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0659099Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0691961Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0693133Z ##[group]Fetching the repository
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:03.0701657Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +71d05bec68df236e3e239b4a9f6d3bb32ccba29e:refs/remotes/origin/prop-008
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1326795Z From https://github.com/Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1328907Z  * [new ref]         71d05bec68df236e3e239b4a9f6d3bb32ccba29e -> origin/prop-008
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1331806Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1332463Z ##[group]Determining the checkout info
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1333469Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1336780Z [command]/usr/bin/git sparse-checkout disable
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1390468Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1418226Z ##[group]Checking out the ref
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.1420862Z [command]/usr/bin/git checkout --progress --force -B prop-008 refs/remotes/origin/prop-008
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.4807440Z Switched to a new branch 'prop-008'
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.4808783Z branch 'prop-008' set up to track 'origin/prop-008'.
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.4835757Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.4877313Z [command]/usr/bin/git log -1 --format=%H
+h-s1	Run actions/checkout@v4	2026-12-19T12:22:05.4897936Z 71d05bec68df236e3e239b4a9f6d3bb32ccba29e
+h-s1	Run actions/setup-node@v4	﻿2026-12-19T12:22:05.5153745Z ##[group]Run actions/setup-node@v4
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.5154087Z with:
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.5154548Z   node-version: 22
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.5154827Z   always-auth: false
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.5155101Z   check-latest: false
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.5157204Z   token: ***
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.5157452Z ##[endgroup]
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.6345742Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.6350027Z (node:2101) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.6351677Z ##[group]Environment details
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.6353014Z (Use `node --trace-deprecation ...` to show where the warning was created)
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.9690412Z node: v22.23.5
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.9691004Z npm: 10.9.9
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.9691304Z yarn: 1.22.22
+h-s1	Run actions/setup-node@v4	2026-12-19T12:22:05.9692009Z ##[endgroup]
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	﻿2026-12-19T12:22:05.9800578Z ##[group]Run sh harness/h-s1-controls.sh h-s1-controls
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:05.9801136Z ^[[36;1msh harness/h-s1-controls.sh h-s1-controls^[[0m
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:05.9838128Z shell: /usr/bin/bash -e {0}
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:05.9838491Z ##[endgroup]
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:20.1948302Z ok  clean: exit 3 (want 3); H-S1 incomplete (exit 3): 0 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:20.1949058Z ok  runner-fails: exit 1 (want 1); H-S1 fail (exit 1): 1 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:20.1949527Z ok  suite-fails: exit 1 (want 1); H-S1 fail (exit 1): 1 failed, 0 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:20.1950071Z ok  suite-absent: exit 3 (want 3); H-S1 incomplete (exit 3): 0 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:20.1950543Z ok  network-attempt: exit 1 (want 1); H-S1 fail (exit 1): 1 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-19T12:22:20.1950987Z ok  guard-silent: exit 1 (want 1); H-S1 fail (exit 1): 2 failed, 1 incomplete
+h-s1	H-S1 in a container with networking disabled (full n)	﻿2026-12-19T12:22:20.2004035Z ##[group]Run docker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-71d05bec68df236e3e239b4a9f6d3bb32ccba29e
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:20.2004781Z ^[[36;1mdocker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-71d05bec68df236e3e239b4a9f6d3bb32ccba29e^[[0m
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:20.2029501Z shell: /usr/bin/bash -e {0}
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:20.2029881Z ##[endgroup]
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:20.2800666Z Unable to find image 'node:22' locally
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:20.9162180Z 22: Pulling from library/node
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0870543Z 7a0f09ed50fc: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0871456Z 947a1ddac059: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0871847Z ed3691e25b33: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0872245Z d55abb2a91a4: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0872621Z 149b9d96e22c: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0873267Z 241a103bf556: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0873875Z b6368a1eefe8: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0874486Z a676935e70d5: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0875041Z 241a103bf556: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0875382Z b6368a1eefe8: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0875677Z a676935e70d5: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0875994Z d55abb2a91a4: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.0876333Z 149b9d96e22c: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.3971070Z 947a1ddac059: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.3972115Z 947a1ddac059: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.4766022Z 7a0f09ed50fc: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.4766892Z 7a0f09ed50fc: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.5274955Z ed3691e25b33: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.5284394Z ed3691e25b33: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.6121245Z 149b9d96e22c: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.6127232Z 149b9d96e22c: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.8198096Z b6368a1eefe8: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.8227048Z b6368a1eefe8: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.8891031Z 241a103bf556: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.8891582Z 241a103bf556: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.9468419Z a676935e70d5: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:21.9469479Z a676935e70d5: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:22.1251191Z d55abb2a91a4: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:22.1252391Z d55abb2a91a4: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:22.8336028Z 7a0f09ed50fc: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:27.2465263Z 947a1ddac059: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:29.9013190Z ed3691e25b33: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:37.0346061Z d55abb2a91a4: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:37.0541613Z 149b9d96e22c: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:39.4848431Z 241a103bf556: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:39.5482257Z b6368a1eefe8: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:39.5599374Z a676935e70d5: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:39.5649710Z Digest: sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:22:39.5668893Z Status: Downloaded newer image for node:22
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4594233Z PASS  guard control (process): a guarded fetch and net.connect are logged, 2 of 2 lines
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4604715Z PASS  guard control (child): a fetch in a child node process is logged, 1 of 1 line
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4605308Z PASS  runner: 641 pass, 0 fail, 0 pending, exit 0
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4607873Z PASS  property suites: every suite ran at the stated n and passed
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4608934Z SCOPE  V-S1 browser half: not in H-S1 (no browser in the container); judged by release verification
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4609552Z PASS  guard log: empty: no network attempt
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-19T12:40:33.4609951Z H-S1 pass (exit 0): 0 failed, 0 incomplete
+h-s1	Run actions/upload-artifact@v4	﻿2026-12-19T12:40:33.5150658Z ##[group]Run actions/upload-artifact@v4
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5150988Z with:
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5151265Z   name: h-s1-results
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5151528Z   path: h-s1-controls/
+h-s1	Run actions/upload-artifact@v4	h-s1-results/
+h-s1	Run actions/upload-artifact@v4	
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5151846Z   if-no-files-found: warn
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5152132Z   compression-level: 6
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5152379Z   overwrite: false
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5152622Z   include-hidden-files: false
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.5153130Z ##[endgroup]
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6520708Z (node:281509) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6521477Z (Use `node --trace-deprecation ...` to show where the warning was created)
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6641714Z Multiple search paths detected. Calculating the least common ancestor of all paths
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6643571Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6644426Z With the provided path, there will be 63 files uploaded
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6647167Z Artifact name is valid!
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.6647866Z Root directory input is valid!
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:33.9485383Z Beginning upload of artifact content to blob storage
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.0144285Z (node:281509) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.2037382Z Uploaded bytes 80876
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.2439220Z Finished uploading artifact content to blob storage!
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.2440242Z SHA256 digest of uploaded artifact zip is 71a12c1f30eaec8f39f3096652a1652b94ec26ffeb0386ac55619842cbe24513
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.2445499Z Finalizing artifact upload
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.5869091Z Artifact h-s1-results.zip successfully finalized. Artifact ID 17310361224
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.5870115Z Artifact h-s1-results has been successfully uploaded! Final size is 80876 bytes. Artifact ID is 17310361224
+h-s1	Run actions/upload-artifact@v4	2026-12-19T12:40:34.5876720Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/50486777499/artifacts/17310361224
+h-s1	Post Run actions/setup-node@v4	﻿2026-12-19T12:40:34.6068252Z Post job cleanup.
+h-s1	Post Run actions/setup-node@v4	2026-12-19T12:40:34.7065939Z (node:281522) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+h-s1	Post Run actions/setup-node@v4	2026-12-19T12:40:34.7067676Z (Use `node --trace-deprecation ...` to show where the warning was created)
+h-s1	Post Run actions/checkout@v4	﻿2026-12-19T12:40:34.7203015Z Post job cleanup.
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7873575Z [command]/usr/bin/git version
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7907120Z git version 2.56.1
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7935077Z Temporarily overriding HOME='/home/runner/work/_temp/7a7468b5-1de8-448a-b86b-1ab8d9ad55c9' before making global git config changes
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7936480Z Adding repository directory to the temporary git global config as a safe directory
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7939340Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7970331Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.7996617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.8196719Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.8214107Z http.https://github.com/.extraheader
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.8223225Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.8252707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.8427040Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+h-s1	Post Run actions/checkout@v4	2026-12-19T12:40:34.8450197Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+h-s1	Complete job	﻿2026-12-19T12:40:34.8766785Z Cleaning up orphan processes
+h-s1	Complete job	2026-12-19T12:40:34.9065534Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
