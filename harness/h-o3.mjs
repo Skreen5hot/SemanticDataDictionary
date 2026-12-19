@@ -539,7 +539,8 @@ async function captureProject(s) {
       const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
       return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), only: document.querySelector('[data-testid="sdd-only"]') ? norm(document.querySelector('[data-testid="sdd-only"]').textContent) : null,
         prompts: document.querySelectorAll('[data-testid="review-prompts"] details').length, replies: document.querySelectorAll('[data-testid="review-replies"] details').length,
-        items: [...document.querySelectorAll('[data-testid="review-items"] [data-testid="item"]')].map((e) => [e.dataset.key, norm(e.querySelector('[data-testid="decision"]')?.textContent), e.querySelectorAll('button').length]) };
+        items: [...document.querySelectorAll('[data-testid="review-items"] [data-testid="item"]')].map((e) => [e.dataset.key, norm(e.querySelector('[data-testid="decision"]')?.textContent), e.querySelectorAll('button').length]),
+        saved: document.querySelectorAll('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"]').length }; // Task V (W-PRJ-Δ19, UAT2-Q2)
     });
   }
   return { drafts, sdds };
@@ -569,6 +570,7 @@ function reviewsShown(frozen, cap, what) {
     const sdd = JSON.parse(b64text(frozen.files[p])); const shown = new Map(v.items.map(([k, d]) => [k, d]));
     for (const m of sdd.mappings || []) if (m.acceptance && shown.get(m.key) !== `Accepted by ${m.acceptance.by}`) out.push(`${what}: ${p} item ${m.key} reads ${JSON.stringify(shown.get(m.key))}, want "Accepted by ${m.acceptance.by}"`);
     if (v.items.some(([, , b]) => b)) out.push(`${what}: ${p} review items carry buttons`);
+    if (v.saved) out.push(`${what}: ${p} (an earlier version) shows ${v.saved} saved-cards, saved-card or relationship-index elements (W-PRJ-Δ19, UAT2-Q2: its view is as before)`); // Task V
   }
   return out.length ? out.slice(0, 6).join(' | ') : true;
 }
@@ -861,7 +863,8 @@ const reviewOf = (s) => s.p.evaluate(() => {
     items: rv ? [...rv.querySelectorAll('[data-testid="item"]')].map((e) => [e.dataset.key, norm(e.querySelector('[data-testid="decision"]')?.textContent), e.querySelectorAll('button').length]) : [],
     thingsHeading: rv ? [...rv.querySelectorAll('[data-testid="things-heading"]')].map((e) => norm(e.textContent)) : [],
     confirmations: rv ? [...rv.querySelectorAll('[data-testid="confirmation"]')].map((e) => ({ thing: e.closest('[data-testid="thing"]')?.dataset.thing ?? null, text: norm(e.textContent), buttons: e.querySelectorAll('button').length })) : [],
-    thingButtons: rv ? [...rv.querySelectorAll('[data-testid="thing"] button')].length : 0 };
+    thingButtons: rv ? [...rv.querySelectorAll('[data-testid="thing"] button')].length : 0,
+    saved: document.querySelectorAll('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"]').length }; // Task V (W-PRJ-Δ19, UAT2-Q2)
 });
 async function openSdd(s, path) {
   const earlier = s.tree.locator('[data-testid="earlier"]');
@@ -922,7 +925,8 @@ else {
       await openSdd(s, sd.path); const v = await reviewOf(s);
       const want = sd.items.map(([k, d, by]) => [k, `${DECISION_TEXT[d] ?? d} ${by}`, 0]);
       res.push(eq(JSON.parse(b64text(frozen.files[sd.path])).sddVersion, 3, `harness: ${sd.path} is version 3`),
-        eq([v.review, v.readOnly, v.only], [true, true, null], `${sd.what}: its review, read-only`), eq(v.items, want, `${sd.what}: the review's items and decisions vs v2.0.0's`));
+        eq([v.review, v.readOnly, v.only], [true, true, null], `${sd.what}: its review, read-only`), eq(v.items, want, `${sd.what}: the review's items and decisions vs v2.0.0's`),
+        eq(v.saved, 0, `${sd.what}: saved-cards, saved-card and relationship-index elements (W-PRJ-Δ19, UAT2-Q2: a version-3 SDD's view is as before)`));
     }
     const after = await s.snapshot();
     // Export review details of the current version-3 SDD
@@ -1205,6 +1209,333 @@ await scene('W-PRO1-Δ34 (b): in a project the save preview is pure: no SDD file
       (seq1 || []).every((z, i) => isAccept(z, KEYS[i])) ? true : 'harness: the first acts are Accepts',
       eq(s.requests, [], 'requests after load'));
     return r;
+  } finally { await c.close(); }
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// ----- Task V: UAT-2, the saved SDD's cards and relationships (SDD-operator CV-O4 "What a saved SDD records, in
+// cards", 2026-12-19; harness/UI-CONTRACT.md "UAT-2, the saved SDD's cards and relationships"): W-PRJ-Δ17 to Δ21.
+// Written by the judge (Claude, an agent) at the direction of Aaron Damiano, registrar, relayed by the orchestrator,
+// from the scene text, CV-O4 and the contract only (prop-008 14e0b3f); no page code was read. Each scene's literal texts
+// are the scene's; beside them `cv04Check` derives what CV-O4 requires from the saved SDD's own bytes and the bundled
+// term list (ontology/term-list.json), so a scene's texts and the general rule are both judged. -----
+const TERM_LABEL = new Map(JSON.parse(rd(join(ROOT, 'ontology/term-list.json'))).terms.map((t) => [t.curie, t.label]));
+const NOT_RESOLVED = ' (not resolved: this SDD has no type mapping for it)';
+const DSUM = 'Details: keys, terms and provenance';
+const VALIDATED_V = 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.';
+/** CV-O4's term text: a class or relation by its term-list label; sdd:NoRelation as `No relation`. */
+const termLabel = (c) => (c === 'sdd:NoRelation' ? 'No relation' : TERM_LABEL.get(c));
+/** CV-O4 details `{value}`: a class or a relation as `{curie} ({label})`; anything else exactly as held. */
+const dval = (v, term = false) => (term ? `${v} (${termLabel(v)})` : v === null ? 'null' : String(v));
+
+/** The read-only view as the page shows it, by the UAT-2 rows of the UI contract. */
+const savedView = (s) => s.p.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const tid = (el, t) => (el ? el.querySelector(`[data-testid="${t}"]`) : null);
+  /** The outermost quoted elements inside el (el itself when it is one), by text. */
+  const quotedIn = (el) => (!el ? [] : el.matches('[data-quoted]') ? [norm(el.textContent)] : [...el.querySelectorAll('[data-quoted]')].filter((x) => { const p = x.parentElement.closest('[data-quoted]'); return !p || !el.contains(p); }).map((x) => norm(x.textContent)));
+  const textOut = (el, drop) => { if (!el) return null; const c = el.cloneNode(true); for (const x of c.querySelectorAll(drop)) x.remove(); return norm(c.textContent); };
+  const controls = (el) => (el ? el.querySelectorAll('button, input, select, textarea, [role="button"]').length : 0);
+  const det = (d) => (d ? { tag: d.tagName.toLowerCase(), open: d.hasAttribute('open'), summary: norm(d.querySelector(':scope > summary')?.textContent), lines: [...d.querySelectorAll('[data-testid="detail-line"]')].map((x) => norm(x.textContent)) } : null);
+  const relText = (t) => (t ? { text: norm(t.textContent), q: quotedIn(t), ends: [...t.querySelectorAll('[data-testid="rel-end"]')].map((e) => ({ end: e.dataset.end ?? null, tag: e.tagName.toLowerCase(), node: e.dataset.node ?? null, unresolved: e.hasAttribute('data-unresolved'), text: norm(e.textContent), q: quotedIn(e) })) } : null);
+  const relRow = (r) => { const acc = tid(r, 'accepted-by'); const dd = r.querySelector('[data-testid="rel-details"]');
+    return { key: r.dataset.key ?? null, kind: r.dataset.kind ?? null, rel: relText(tid(r, 'rel-text')), acc: norm(acc?.textContent), accQ: quotedIn(acc), details: dd && dd.tagName === 'DETAILS' ? det(dd) : dd ? { tag: dd.tagName.toLowerCase() } : null,
+      order: [...r.querySelectorAll('[data-testid="rel-text"], [data-testid="accepted-by"], [data-testid="rel-details"]')].map((x) => x.dataset.testid), controls: controls(r) }; };
+  const list = (el) => (el ? { heading: textOut(el, '[data-testid="rel-row"]'), rows: [...el.querySelectorAll('[data-testid="rel-row"]')].map(relRow) } : null);
+  const card = (c) => { const conn = tid(c, 'connections'); const og = conn && tid(conn, 'outgoing'), ic = conn && tid(conn, 'incoming'), nr = conn && tid(conn, 'no-relationships');
+    const tb = c.querySelector('table[data-testid="saved-values"]'); const cd = c.querySelector('[data-testid="saved-card-details"]');
+    const cell = (tr, col) => tr.querySelector(`td[data-column="${col}"] [data-testid="${col === 'saved' ? 'saved-value' : 'accepted-by'}"]`);
+    return { key: c.dataset.key ?? null, tabindex: c.getAttribute('tabindex'), nested: !!c.querySelector('[data-testid="item"], [data-testid="type-card"]'), controls: controls(c),
+      title: norm(tid(c, 'saved-card-title')?.textContent), titleQ: quotedIn(tid(c, 'saved-card-title')),
+      order: [...c.querySelectorAll('[data-testid="saved-card-title"], [data-testid="saved-values"], [data-testid="connections"], [data-testid="saved-card-details"]')].map((x) => x.dataset.testid),
+      table: tb ? { heads: [...tb.querySelectorAll('th[data-column]')].map((h) => [h.dataset.column, norm(h.textContent)]),
+        rows: [...tb.querySelectorAll('tr[data-testid="saved-value-row"]')].map((tr) => ({ row: tr.dataset.row ?? null, th: norm(tr.querySelector('th')?.textContent), value: norm(cell(tr, 'saved')?.textContent), valueQ: quotedIn(cell(tr, 'saved')), acc: norm(cell(tr, 'accepted')?.textContent), accQ: quotedIn(cell(tr, 'accepted')) })) } : null,
+      conn: conn ? { heading: norm(tid(conn, 'connections-heading')?.textContent), out: list(og), inc: list(ic), none: nr ? norm(nr.textContent) : null, rest: textOut(conn, '[data-testid="connections-heading"], [data-testid="no-relationships"]'), outFirst: og && ic ? !!(og.compareDocumentPosition(ic) & Node.DOCUMENT_POSITION_FOLLOWING) : null } : null,
+      details: cd && cd.tagName === 'DETAILS' ? det(cd) : cd ? { tag: cd.tagName.toLowerCase() } : null, plain: textOut(c, 'details') };
+  };
+  const ro = document.querySelector('[data-testid="read-only"]'); const sc = document.querySelector('[data-testid="saved-cards"]'), ri = document.querySelector('[data-testid="relationship-index"]');
+  const only = document.querySelector('[data-testid="sdd-only"]'), rv = document.querySelector('[data-testid="review"]'), ritems = document.querySelector('[data-testid="review-items"]'), head = document.querySelector('[data-testid="pane-title"]');
+  const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && !a.contains(b));
+  const items = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => (rv && rv.contains(e)) || (ritems && ritems.contains(e)));
+  return { title: norm(head?.textContent), readOnly: !!ro, only: only ? norm(only.textContent) : null,
+    prompts: document.querySelectorAll('[data-testid="review-prompts"] details').length, replies: document.querySelectorAll('[data-testid="review-replies"] details').length, reviewText: rv ? norm(rv.textContent) : '',
+    place: { sc: !!sc, ri: !!ri, inRo: !!(ro && sc && ri && ro.contains(sc) && ro.contains(ri)), afterHead: before(head, sc), scFirst: before(sc, ri), afterOnly: only ? before(only, sc) && before(only, ri) : null, beforeReview: rv ? before(ri, rv) && before(sc, rv) : ritems ? before(ri, ritems) && before(sc, ritems) : null },
+    scHeading: norm(tid(sc, 'saved-cards-heading')?.textContent), cards: sc ? [...sc.querySelectorAll('[data-testid="saved-card"]')].map(card) : [],
+    riHeading: norm(tid(ri, 'relationship-index-heading')?.textContent), index: ri ? [...ri.querySelectorAll('[data-testid="rel-row"]')].map(relRow) : [],
+    scText: sc ? norm(sc.textContent) : null, riText: ri ? norm(ri.textContent) : null, scPlain: textOut(sc, 'details'), riPlain: textOut(ri, 'details'),
+    controls: controls(sc) + controls(ri), openDetails: [...(sc ? sc.querySelectorAll('details') : []), ...(ri ? ri.querySelectorAll('details') : [])].filter((d) => d.hasAttribute('open')).length,
+    targets: [...(sc ? sc.querySelectorAll('[data-testid="rel-end"]') : []), ...(ri ? ri.querySelectorAll('[data-testid="rel-end"]') : [])].map((e) => [e.closest('[data-testid="saved-card"]')?.dataset.key ?? 'index', e.closest('[data-testid="rel-row"]')?.dataset.key, e.dataset.end, e.tagName.toLowerCase(), e.dataset.node ?? null]),
+    items: items.map((e) => ({ key: e.dataset.key, first: e.firstElementChild?.dataset.testid ?? null, rel: e.firstElementChild?.dataset.testid === 'rel-text' ? relText(e.firstElementChild) : null, relCount: e.querySelectorAll('[data-testid="rel-text"]').length, dec: norm(e.querySelector('[data-testid="decision"]')?.textContent), controls: controls(e) })) };
+});
+
+/** What CV-O4 requires of the view of SDD `j` (its own bytes), in either form. */
+function cv04Want(j) {
+  const types = (j.mappings || []).filter((m) => m.kind === 'type');
+  const nc = new Map(); for (const m of types) nc.set(m.source.name, (nc.get(m.source.name) || 0) + 1);
+  const nodeName = new Map(types.map((m) => [m.key, nc.get(m.source.name) > 1 ? `${m.source.name} (${m.key})` : m.source.name]));
+  const endText = (k) => (nodeName.has(k) ? nodeName.get(k) : `${k}${NOT_RESOLVED}`);
+  const acc = (a) => `${a.by}, ${a.at}`;
+  const prov = (m) => [...Object.entries(m.provenance || {}).map(([k, v]) => `Saved provenance.${k}: ${dval(v)}`), ...Object.entries(m.acceptance || {}).map(([k, v]) => `Saved acceptance.${k}: ${dval(v)}`)];
+  const rows = (j.mappings || []).filter((m) => m.kind === 'reference' || m.kind === 'containment').map((m) => {
+    const ref = m.kind === 'reference'; const src = ref ? m.source.owner : m.source.child, tgt = ref ? m.source.target : m.source.container;
+    const suffix = ref && tgt === src ? `, in the ${m.source.name} role` : '';
+    const endQ = (k) => (nodeName.has(k) ? [nodeName.get(k)] : [k]);
+    return { key: m.key, kind: m.kind, src, tgt, field: ref ? m.source.name : 'Containment',
+      text: `${ref ? m.source.name : 'Containment'}: ${endText(src)} → ${termLabel(m.relation)} → ${endText(tgt)}${suffix}`,
+      q: [...endQ(src), termLabel(m.relation), ...endQ(tgt), ...(suffix ? [m.source.name] : [])],
+      ends: [['source', src], ['target', tgt]].map(([end, k]) => ({ end, tag: nodeName.has(k) ? 'a' : 'span', node: k, unresolved: !nodeName.has(k), text: endText(k), q: endQ(k) })),
+      acc: acc(m.acceptance), accQ: [m.acceptance.by, m.acceptance.at],
+      details: [`Key: ${m.key}`, ...(ref ? [`Owner: ${src}`, `Target: ${tgt}`] : [`Child: ${src}`, `Container: ${tgt}`]),
+        ...('selector' in m.source ? [`Selector: ${m.source.selector}`] : 'attribute' in m.source ? [`Attribute: ${m.source.attribute}`] : []), `Saved relation: ${dval(m.relation, true)}`, ...prov(m)] };
+  });
+  const cards = types.map((m) => { const th = (j.things || []).find((t) => t.key === m.key);
+    return { key: m.key, title: nodeName.get(m.key),
+      rows: [{ row: 'recordClass', th: 'Information classification', value: termLabel(m.recordClass), valueQ: [termLabel(m.recordClass)], acc: acc(m.acceptance), accQ: [m.acceptance.by, m.acceptance.at] },
+        { row: 'referent', th: 'Describes', value: `${th?.label} (${termLabel(m.referentClass)})`, valueQ: [th?.label, termLabel(m.referentClass)], acc: acc(m.acceptance), accQ: [m.acceptance.by, m.acceptance.at] }],
+      out: rows.filter((r) => r.src === m.key).map((r) => r.key), inc: rows.filter((r) => r.tgt === m.key).map((r) => r.key),
+      details: [`Key: ${m.key}`, `Saved recordClass: ${dval(m.recordClass, true)}`, `Saved referentClass: ${dval(m.referentClass, true)}`, ...prov(m),
+        ...(th ? [`Saved thing key: ${th.key}`, `Saved thing class: ${dval(th.class, true)}`, `Saved thing label: ${th.label}`, ...Object.entries(th.acceptance || {}).map(([k, v]) => `Saved thing acceptance.${k}: ${dval(v)}`),
+          ...(th.confirmation === null ? ['Saved thing confirmation: null'] : Object.entries(th.confirmation || {}).map(([k, v]) => `Saved thing confirmation.${k}: ${dval(v)}`))] : [])] };
+  });
+  return { types, nodeName, rows, cards, resolvedEnds: rows.reduce((a, r) => a + r.ends.filter((e) => !e.unresolved).length, 0) };
+}
+/** A row as shown, for "equal" (CV-O4: the same text, the same link targets, the same Accepted by and the same details). */
+const rowSig = (r) => JSON.stringify([r?.rel?.text, (r?.rel?.ends || []).map((e) => [e.end, e.tag, e.node]), r?.acc, r?.details?.summary, r?.details?.lines]);
+/** CV-O4 judged against SDD j: placement, cards, connections, the index, agreement, details, the review's first lines. */
+function cv04Check(v, j, what, { form = 'review' } = {}) {
+  const W4 = cv04Want(j); const res = []; const p = v.place;
+  res.push(eq([p.sc, p.ri, p.inRo], [true, true, true], `${what}: saved-cards and relationship-index inside the read-only pane`));
+  if (!p.sc || !p.ri) return res.join(' | ');
+  res.push(eq([p.afterHead, p.scFirst, p.beforeReview], [true, true, true], `${what}: after the header, Saved record types then Relationship index, both before the ${form === 'review' ? 'review' : 'mappings (review-items)'}`));
+  if (form === 'none') res.push(eq(p.afterOnly, true, `${what}: both after the text that says the view shows what the SDD records`));
+  res.push(eq(v.scHeading, `Saved record types (${W4.types.length})`, `${what}: the cards' heading`), eq(v.riHeading, `Relationship index (${W4.rows.length})`, `${what}: the index heading`));
+  res.push(eq(v.cards.map((c) => c.key), W4.cards.map((c) => c.key), `${what}: one saved card per type mapping, in the SDD's order (data-key)`));
+  res.push(eq(v.controls, 0, `${what}: controls (button, input, select, textarea) in the cards and the index`), eq(v.openDetails, 0, `${what}: details elements open when first shown`));
+  const idx = new Map(v.index.map((r) => [r.key, r]));
+  for (const want of W4.cards) {
+    const c = v.cards.find((x) => x.key === want.key); if (!c) continue; const w = `${what}: the card ${want.key}`;
+    res.push(eq([c.title, c.tabindex, c.nested, c.controls], [want.title, '-1', false, 0], `${w}: [title, tabindex, holds an item or type-card, controls]`));
+    if (!/\(/.test(want.title)) res.push(eq(c.titleQ, [want.title], `${w}: the title's quoted element`));
+    res.push(eq(c.order, ['saved-card-title', 'saved-values', 'connections', 'saved-card-details'], `${w}: its parts in document order`));
+    res.push(eq(c.table?.heads, [['saved', 'Saved value'], ['accepted', 'Accepted by']], `${w}: the table's header cells`), eq(c.table?.rows, want.rows, `${w}: the table's rows (row, name, saved value, its quoted elements, Accepted by, its quoted elements)`));
+    const cn = c.conn || {}; res.push(eq(cn.heading, 'Relationships between the things described', `${w}: the connections heading`));
+    res.push(eq([cn.out?.heading ?? null, (cn.out?.rows || []).map((r) => r.key)], [want.out.length ? `Outgoing (${want.out.length})` : null, want.out], `${w}: Outgoing (heading or absent; rows by key, in the SDD's order)`),
+      eq([cn.inc?.heading ?? null, (cn.inc?.rows || []).map((r) => r.key)], [want.inc.length ? `Incoming (${want.inc.length})` : null, want.inc], `${w}: Incoming (heading or absent; rows by key, in the SDD's order)`));
+    if (want.out.length && want.inc.length) res.push(eq(cn.outFirst, true, `${w}: Outgoing before Incoming`));
+    res.push(want.out.length || want.inc.length ? eq(cn.none, null, `${w}: no-relationships beside a list`) : eq([cn.none, cn.rest], ['No relationships mapped', ''], `${w}: no list: exactly No relationships mapped and no other text`));
+    for (const r of [...(cn.out?.rows || []), ...(cn.inc?.rows || [])]) res.push(eq(rowSig(r), rowSig(idx.get(r.key)), `${w}: its row ${r.key} vs the index's (text, link targets, Accepted by, details)`));
+    res.push(eq([c.details?.tag, c.details?.open, c.details?.summary], ['details', false, DSUM], `${w}: its details element (closed, summary)`), eq(c.details?.lines, want.details, `${w}: its details lines`));
+  }
+  res.push(eq(v.index.map((r) => r.key), W4.rows.map((r) => r.key), `${what}: one index row per reference and containment, in the SDD's order (data-key)`));
+  for (const want of W4.rows) {
+    const r = idx.get(want.key); if (!r) continue; const w = `${what}: the index row ${want.key}`;
+    res.push(eq([r.kind, r.rel?.text, r.order, r.controls], [want.kind, want.text, ['rel-text', 'accepted-by', 'rel-details'], 0], `${w}: [kind, text, parts in order, controls]`));
+    res.push(eq((r.rel?.ends || []).map((e) => ({ end: e.end, tag: e.tag, node: e.node, unresolved: e.unresolved, text: e.text, q: e.q })), want.ends, `${w}: its two ends`));
+    const q = r.kind === 'containment' && r.rel?.q?.[0] === 'Containment' ? r.rel.q.slice(1) : r.rel?.q; res.push(eq(q, r.kind === 'reference' ? [want.field, ...want.q] : want.q, `${w}: the quoted elements of its text`));
+    res.push(eq([r.acc, r.accQ], [want.acc, want.accQ], `${w}: Accepted by`), eq([r.details?.tag, r.details?.open, r.details?.summary], ['details', false, DSUM], `${w}: its details element`), eq(r.details?.lines, want.details, `${w}: its details lines`));
+    // Cards and index agree: exactly one equal row under Outgoing on its source end's card, Incoming on its target end's
+    for (const [end, list, k] of [['source', 'out', want.src], ['target', 'inc', want.tgt]]) {
+      const holders = v.cards.flatMap((c) => (c.conn?.[list]?.rows || []).filter((x) => x.key === want.key).map(() => c.key));
+      res.push(eq(holders, W4.nodeName.has(k) ? [k] : [], `${w}: the cards holding it under ${list === 'out' ? 'Outgoing' : 'Incoming'} (its ${end} end ${k}${W4.nodeName.has(k) ? '' : ', unresolved'})`));
+    }
+  }
+  const cardRows = v.cards.reduce((a, c) => a + (c.conn?.out?.rows?.length || 0) + (c.conn?.inc?.rows?.length || 0), 0);
+  res.push(eq(cardRows, W4.resolvedEnds, `${what}: relationship rows on the cards in all (one per resolved end)`));
+  // A review item's first line equals its index row's text, with the same links (the relation shown is the saved one in these scenes)
+  for (const want of W4.rows) {
+    const it = v.items.filter((x) => x.key === want.key); const w = `${what}: the ${form === 'review' ? 'review' : 'mappings'}' item ${want.key}`;
+    res.push(eq(it.length, 1, `${w}: items`)); if (it.length !== 1) continue;
+    res.push(eq([it[0].first, it[0].relCount, it[0].rel?.text, (it[0].rel?.ends || []).map((e) => [e.end, e.tag, e.node])], ['rel-text', 1, want.text, want.ends.map((e) => [e.end, e.tag, e.node])], `${w}: [first child, rel-text count, its text, its ends]`));
+  }
+  for (const it of v.items) if (!W4.rows.some((r) => r.key === it.key) && it.relCount) res.push(`${what}: the item ${it.key} (not a reference or containment) has a rel-text`);
+  res.push(eq(v.items.filter((x) => x.controls).map((x) => x.key), [], `${what}: review items holding a control`));
+  return allF(...res);
+}
+/** Save the full fixture to a project as W-PRJ-Δ17 (or W-PRJ-Δ21, `rejectT1`) does; the saved SDD then opens. */
+async function fullSave(s, projName, { rejectT1 = false } = {}) {
+  await s.openFolder(); await s.makeProject(projName); await s.addSchema(F('synthetic-it-assets.json')); await s.openSchema(); await s.start();
+  await s.build(); const batches = await s.p.locator('[data-testid="batch"]').count(); const prompt = await s.copy();
+  await s.paste(rd(W('full/proposal-valid.txt'))); const status = (await s.p.locator('[data-testid="status"]').innerText()).trim();
+  await s.name(BY);
+  const thingBtn = async (id, name) => { const b = s.p.locator(`[data-testid="things"] [data-testid="thing"][data-thing="${id}"]`).first().getByRole('button', { name, exact: true }); if (!(await b.count())) throw new Error(`no ${name} button on thing ${id}`); await b.first().click(); await s.settle(); };
+  await thingBtn('t9', 'Confirm assessed');
+  let afterReject = null; if (rejectT1) { await thingBtn('t1', 'Reject thing'); afterReject = await draftItems(s); }
+  await s.p.getByRole('button', { name: `Accept all ${rejectT1 ? 49 : 52} validated`, exact: true }).click();
+  await s.p.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await s.settle();
+  await s.waitSaved(); await s.save(); const path = await s.waitCommitted(); const text = await s.readFile(path);
+  await s.p.locator('[data-testid="read-only"]').waitFor({ timeout: 10000 }).catch(() => {}); await s.settle();
+  return { batches, prompt, status, afterReject, path, text, j: JSON.parse(text) };
+}
+/** Activate a link (`click` or `enter`) and judge CV-O4: the card whose data-key is its data-node comes into view and is
+ *  document.activeElement; nothing else (the address and the pane are unchanged). */
+async function follow(s, sel, want, how, what) {
+  const loc = s.p.locator(sel); const n = await loc.count(); if (n !== 1) return `${what}: ${n} elements match (want one link)`;
+  const info = await loc.evaluate((e) => [e.tagName.toLowerCase(), e.dataset.node ?? null]);
+  if (info[0] !== 'a') return `${what}: the end is <${info[0]}>, not a link`;
+  const url0 = s.p.url(), t0 = await s.rawTitle();
+  await s.p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); for (const e of document.querySelectorAll('main, main *')) if (e.scrollTop) e.scrollTop = 0; });
+  if (how === 'click') await loc.click();
+  else { await loc.focus(); if (!(await loc.evaluate((e) => document.activeElement === e))) return `${what}: the link takes no keyboard focus`; await s.p.keyboard.press('Enter'); }
+  await s.p.waitForFunction(() => { const a = document.activeElement; if (!a || a.dataset?.testid !== 'saved-card') return false; const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }, null, { timeout: 2500 }).catch(() => {});
+  const st = await s.p.evaluate(() => { const a = document.activeElement; const r = a?.getBoundingClientRect(); return { tid: a?.dataset?.testid ?? a?.tagName?.toLowerCase() ?? null, key: a?.dataset?.key ?? null, inView: !!r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth }; });
+  return allF(eq(info[1], want, `${what}: its data-node`), eq([st.tid, st.key], ['saved-card', want], `${what} (${how}): the focused element`), st.inView ? true : `${what} (${how}): the focused card is not in view`,
+    eq([s.p.url(), await s.rawTitle()], [url0, t0], `${what} (${how}): the address and the pane title (the link does nothing else)`));
+}
+const cardEnd = (card, list, row, end) => `[data-testid="saved-cards"] [data-testid="saved-card"][data-key="${card}"] [data-testid="${list}"] [data-testid="rel-row"][data-key="${row}"] [data-testid="rel-end"][data-end="${end}"]`;
+const idxEnd = (row, end) => `[data-testid="relationship-index"] [data-testid="rel-row"][data-key="${row}"] [data-testid="rel-end"][data-end="${end}"]`;
+const itemEnd = (item, end) => `[data-testid="read-only"] [data-testid="item"][data-key="${item}"] > [data-testid="rel-text"] [data-testid="rel-end"][data-end="${end}"]`;
+const LINKS18 = {
+  a: [[cardEnd('ot:Blade Server', 'outgoing', 'ct:ot:Blade Server', 'target'), 'ot:Server', "Blade Server's card, its containment row's Server"], [idxEnd('ct:ot:Hard Drive', 'target'), 'ot:Server', "the index's Hard Drive containment row's Server"],
+    [idxEnd('ct:ot:Hard Drive', 'source'), 'ot:Hard Drive', "the index's Hard Drive containment row's Hard Drive"], [idxEnd('ct:ot:Blade Server', 'source'), 'ot:Blade Server', "the index's Blade Server containment row's Blade Server"]],
+  b: [[cardEnd('ot:Person', 'outgoing', 'at:Person/Manager', 'source'), 'ot:Person', "Person's card, Outgoing, Manager's source"], [cardEnd('ot:Person', 'outgoing', 'at:Person/Manager', 'target'), 'ot:Person', "Person's card, Outgoing, Manager's target"],
+    [cardEnd('ot:Person', 'incoming', 'at:Person/Manager', 'source'), 'ot:Person', "Person's card, Incoming, Manager's source"], [cardEnd('ot:Person', 'incoming', 'at:Person/Manager', 'target'), 'ot:Person', "Person's card, Incoming, Manager's target"],
+    [idxEnd('at:Person/Manager', 'source'), 'ot:Person', "the index's Manager row's source"], [idxEnd('at:Person/Manager', 'target'), 'ot:Person', "the index's Manager row's target"]],
+  c: [[cardEnd('ot:Hardware', 'incoming', 'at:Software/Installed On', 'source'), 'ot:Software', "Hardware's card, Incoming, Installed On's Software"], [idxEnd('at:Hardware/Owner', 'source'), 'ot:Hardware', "the index's Owner row's Hardware"],
+    [idxEnd('at:Hardware/Owner', 'target'), 'ot:Person', "the index's Owner row's Person"], [idxEnd('at:Hardware/Location', 'target'), 'ot:Location', "the index's Location row's Location"], [idxEnd('at:Person/Department', 'target'), 'ot:Organization', "the index's Department row's Organization"]],
+  d: [[itemEnd('at:Software/Installed On', 'target'), 'ot:Hardware', "the review item at:Software/Installed On's first line, its Hardware"]],
+};
+const followAll = async (s, groups) => { const out = []; for (const g of groups) for (const [sel, want, what] of LINKS18[g]) for (const how of ['click', 'enter']) out.push(await follow(s, sel, want, how, `W-PRJ-Δ18 (${g}) ${what}`)); return allF(...out); };
+// The scene's own texts (W-PRJ-Δ17)
+const CARDS17 = [['ot:Organization', 'Organization', 'Organization (Organization)'], ['ot:Person', 'Person', 'Person (Person)'], ['ot:Location', 'Location', 'Location (Facility)'], ['ot:Hardware', 'Hardware', 'Hardware (Material Artifact)'],
+  ['ot:Laptop', 'Laptop', 'Laptop (Computer)'], ['ot:Server', 'Server', 'Server (Computer)'], ['ot:Blade Server', 'Blade Server', 'Blade Server (Computer)'], ['ot:Hard Drive', 'Hard Drive', 'Hard Drive (Information Processing Artifact)'],
+  ['ot:Software', 'Software', 'Software (Descriptive Information Content Entity)'], ['ot:Scan Event', 'Scan Event', 'Scan Event (Act of Observation)']];
+const INDEX17 = [['at:Person/Department', 'Department: Person → is affiliated with → Organization', 'ot:Person', 'ot:Organization'], ['at:Person/Manager', 'Manager: Person → is supervised by → Person, in the Manager role', 'ot:Person', 'ot:Person'],
+  ['at:Hardware/Owner', 'Owner: Hardware → is used by → Person', 'ot:Hardware', 'ot:Person'], ['at:Hardware/Location', 'Location: Hardware → located in → Location', 'ot:Hardware', 'ot:Location'],
+  ['ct:ot:Blade Server', 'Containment: Blade Server → continuant part of → Server', 'ot:Blade Server', 'ot:Server'], ['ct:ot:Hard Drive', 'Containment: Hard Drive → continuant part of → Server', 'ot:Hard Drive', 'ot:Server'],
+  ['at:Software/Installed On', 'Installed On: Software → generically depends on → Hardware', 'ot:Software', 'ot:Hardware']];
+const CONN17 = { 'ot:Organization': [null, ['at:Person/Department']], 'ot:Person': [['at:Person/Department', 'at:Person/Manager'], ['at:Person/Manager', 'at:Hardware/Owner']], 'ot:Location': [null, ['at:Hardware/Location']],
+  'ot:Hardware': [['at:Hardware/Owner', 'at:Hardware/Location'], ['at:Software/Installed On']], 'ot:Laptop': 'none', 'ot:Server': [null, ['ct:ot:Blade Server', 'ct:ot:Hard Drive']], 'ot:Blade Server': [['ct:ot:Blade Server'], null],
+  'ot:Hard Drive': [['ct:ot:Hard Drive'], null], 'ot:Software': [['at:Software/Installed On'], null], 'ot:Scan Event': 'none' };
+const shownConn = (c) => (!c ? 'no card' : c.conn?.none === 'No relationships mapped' && !c.conn?.out && !c.conn?.inc ? 'none' : [c.conn?.out ? (c.conn.out.rows || []).map((r) => r.key) : null, c.conn?.inc ? (c.conn.inc.rows || []).map((r) => r.key) : null]);
+/** W-PRJ-Δ17 (1) to (6), the scene's literal texts, on view v of SDD j. */
+function scene17Texts(v, j) {
+  const at = (k) => j.mappings.find((m) => m.key === k)?.acceptance?.at; const th = (k) => j.things.find((t) => t.key === k);
+  const P = j.mappings.find((m) => m.key === 'ot:Person')?.provenance || {}; const B = 'ct:ot:Blade Server';
+  const res = [eq(v.scHeading, 'Saved record types (10)', '(1) heading'), eq(v.cards.map((c) => [c.key, c.title]), CARDS17.map(([k, t]) => [k, t]), '(1) the ten cards, in order, by heading')];
+  for (const [k, , desc] of CARDS17) { const c = v.cards.find((x) => x.key === k);
+    res.push(eq(c?.table?.rows?.map((r) => [r.th, r.value, r.acc]), [['Information classification', 'Descriptive Information Content Entity', `${BY}, ${at(k)}`], ['Describes', desc, `${BY}, ${at(k)}`]], `(1) ${k}'s table`)); }
+  res.push(eq(v.riHeading, 'Relationship index (7)', '(2) heading'), eq(v.index.map((r) => [r.key, r.rel?.text, r.acc]), INDEX17.map(([k, t]) => [k, t, `${BY}, ${at(k)}`]), '(2) the seven rows, in order'),
+    eq(v.index.map((r) => (r.rel?.ends || []).map((e) => [e.tag, e.node, e.unresolved])), INDEX17.map(([, , a, b]) => [['a', a, false], ['a', b, false]]), '(2) the fourteen ends: links to the keys the mappings\' source names'));
+  for (const [k, want] of Object.entries(CONN17)) res.push(eq(shownConn(v.cards.find((x) => x.key === k)), want, `(3) ${k}'s connections`));
+  res.push(eq(v.cards.reduce((a, c) => a + (c.conn?.out?.rows?.length || 0) + (c.conn?.inc?.rows?.length || 0), 0), 14, '(4) relationship rows on the cards in all'));
+  const curie = /\b(cco|bfo|ot|at|ct):/; res.push(curie.test(v.scPlain || '') || curie.test(v.riPlain || '') ? `(5) a CURIE or key outside the details: ${JSON.stringify((v.scPlain + ' ' + v.riPlain).match(/.{0,40}\b(cco|bfo|ot|at|ct):.{0,40}/)?.[0])}` : true);
+  const pt = th('ot:Person'), sw = th('ot:Software');
+  res.push(eq(v.cards.find((x) => x.key === 'ot:Person')?.details?.lines, ['Key: ot:Person', 'Saved recordClass: cco:ont00000853 (Descriptive Information Content Entity)', 'Saved referentClass: cco:ont00001262 (Person)', 'Saved provenance.round: 1', 'Saved provenance.batch: 1/1',
+    `Saved provenance.promptSha256: ${P.promptSha256}`, `Saved provenance.proposalSha256: ${P.proposalSha256}`, `Saved provenance.checkReportSha256: ${P.checkReportSha256}`, 'Saved acceptance.decision: accepted', `Saved acceptance.by: ${BY}`, `Saved acceptance.at: ${at('ot:Person')}`,
+    'Saved thing key: ot:Person', 'Saved thing class: cco:ont00001262 (Person)', 'Saved thing label: Person', 'Saved thing acceptance.decision: accepted', `Saved thing acceptance.by: ${BY}`, `Saved thing acceptance.at: ${pt?.acceptance?.at}`, 'Saved thing confirmation: null'], "(5) Person's card's details lines"));
+  res.push(eq(v.cards.find((x) => x.key === 'ot:Software')?.details?.lines?.slice(-2), [`Saved thing confirmation.by: ${BY}`, `Saved thing confirmation.at: ${sw?.confirmation?.at}`], "(5) Software's card's details, its last two lines"));
+  res.push(eq(v.index.find((r) => r.key === B)?.details?.lines, [`Key: ${B}`, 'Child: ot:Blade Server', 'Container: ot:Server', 'Selector: servers.blades', 'Saved relation: bfo:BFO_0000176 (continuant part of)', 'Saved provenance.round: 1', 'Saved provenance.batch: 1/1',
+    `Saved provenance.promptSha256: ${P.promptSha256}`, `Saved provenance.proposalSha256: ${P.proposalSha256}`, `Saved provenance.checkReportSha256: ${P.checkReportSha256}`, 'Saved acceptance.decision: accepted', `Saved acceptance.by: ${BY}`, `Saved acceptance.at: ${at(B)}`], '(5) the Blade Server containment row\'s details lines'));
+  res.push(eq([/^763cad07/.test(P.promptSha256 || ''), /^faae1fb5/.test(P.proposalSha256 || ''), /^6060198e/.test(P.checkReportSha256 || '')], [true, true, true], '(5) harness: the hashes the scene names (763cad07, faae1fb5, 6060198e)'));
+  res.push(/Information classification|Descriptive Information Content Entity/.test(v.riText || '') ? '(5) the index holds a classification' : true);
+  res.push(v.cards.some((c) => [...(c.conn?.out?.rows || []), ...(c.conn?.inc?.rows || [])].some((r) => /Information classification|Descriptive Information Content Entity/.test(r.rel?.text || ''))) ? '(5) a relationship list holds a classification' : true);
+  res.push(v.reviewText.includes('Reply 6060198e · batch 1/1 · round 1') ? true : '(6) the review does not show Reply 6060198e · batch 1/1 · round 1',
+    eq(v.items.filter((x) => x.dec !== `Accepted by ${BY}`).map((x) => [x.key, x.dec]), [], '(6) review items not reading Accepted by Aaron Damiano'), eq(v.items.length, 52, '(6) review items'));
+  return allF(...res);
+}
+
+await scene('W-PRJ-Δ17 (UAT-2; CV-O4): a saved SDD\'s cards and relationship index: ten cards, seven directed rows with linked ends, connections in context, cards and index agree, details closed, the review kept with each reference and containment\'s row as its first line', async () => {
+  const c = await computer(); const s = await page(c);
+  try {
+    const f = await fullSave(s, 'UAT-2 cards');
+    const v = await savedView(s);
+    return allF(eq(f.batches, 1, 'one batch'), eq(f.prompt, rd(W('full/prompt.txt')), 'the prompt vs full/prompt.txt'), eq(f.status, VALIDATED_V, 'status (validated)'), sddBytesMatch(f.text, 'full/sdd.jsonld'),
+      eq([v.readOnly, /^SDD · /.test(v.title), v.only, v.prompts, v.replies], [true, true, null, 1, 1], 'the saved SDD opens read-only with its review (one prompt, one reply)'),
+      scene17Texts(v, f.j), cv04Check(v, f.j, 'CV-O4'), eq(s.requests, [], 'requests after load'));
+  } finally { await c.close(); }
+});
+
+await scene('W-PRJ-Δ18 (UAT-2; CV-O4): each end leads to its own node, found by key (Server, Blade Server, Laptop all Computer; Manager\'s two ends Person; the review\'s first line), by click and by Enter; no other element focused; nothing written', async () => {
+  const c = await computer(); const s = await page(c);
+  try {
+    await fullSave(s, 'UAT-2 ends'); const before = await s.snapshot();
+    const r = await followAll(s, ['a', 'b', 'c', 'd']);
+    return allF(r, eq(await s.snapshot(), before, 'following the links changed a file (sha256, size or time)'), eq(s.requests, [], 'requests after load'));
+  } finally { await c.close(); }
+});
+
+await scene('W-PRJ-Δ19 (UAT-2; CV-O4, PR-O3(c)): opening and following the view writes nothing, downloads nothing, requests nothing; Accepted by as the file holds it; Download SDD gives the file; New SDD from this gives W-PRJ-Δ13\'s draft with no cards and no index', async () => {
+  const c = await computer(); let s = await page(c);
+  try {
+    const f = await fullSave(s, 'UAT-2 pure'); await s.p.close();
+    s = await page(c); const downloads = []; s.p.on('download', (d) => downloads.push(d.suggestedFilename()));
+    const before = await s.snapshot();
+    await s.openFolder(); await openSdd(s, f.path); await s.p.locator('[data-testid="read-only"]').waitFor({ timeout: 10000 }).catch(() => {}); await s.settle();
+    const v = await savedView(s);
+    // every end link of every card, of the index and of the review's first lines
+    const links = s.p.locator('[data-testid="read-only"] a[data-testid="rel-end"]'); const nLinks = await links.count();
+    for (let i = 0; i < nLinks; i++) { await links.nth(i).click(); await s.settle(); }
+    // open and close every details element of the view (in document order, then closed in reverse)
+    const det = s.p.locator('[data-testid="read-only"] details'); const nDet = await det.count(); let toggled = 0;
+    for (let i = 0; i < nDet; i++) { const sm = det.nth(i).locator(':scope > summary'); if (await sm.isVisible()) { await sm.click(); toggled++; } }
+    for (let i = nDet - 1; i >= 0; i--) { const d = det.nth(i); if ((await d.getAttribute('open')) !== null && (await d.locator(':scope > summary').isVisible())) await d.locator(':scope > summary').click(); }
+    await s.settle(); await s.p.waitForTimeout(1500);
+    const after = await s.snapshot(); const dl0 = [...downloads];
+    const accCells = v.cards.flatMap((x) => (x.table?.rows || []).map((r) => [x.key, r.acc])).concat(v.index.map((r) => [r.key, r.acc]));
+    const accWant = accCells.map(([k]) => [k, `${f.j.mappings.find((m) => m.key === k)?.acceptance?.by}, ${f.j.mappings.find((m) => m.key === k)?.acceptance?.at}`]);
+    // Download SDD
+    const dlb = s.p.getByRole('main').getByRole('button', { name: 'Download SDD', exact: true }); let dlBytes = null;
+    if (await dlb.count()) { const [d] = await Promise.all([s.p.waitForEvent('download'), dlb.first().click()]); dlBytes = readFileSync(await d.path()); }
+    // New SDD from this
+    const nf = s.p.getByRole('main').getByTestId('new-from'); let draft = null, noSaved = null, discarded = null;
+    if ((await nf.count()) && (await nf.isEnabled())) {
+      await nf.click(); await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle();
+      draft = await draftView(s);
+      noSaved = await s.p.evaluate(() => [document.querySelectorAll('[data-testid="saved-cards"], [data-testid="saved-card"], [data-testid="relationship-index"]').length, /Saved record types \(|Relationship index \(/.test(document.body.innerText)]);
+      await s.waitSaved().catch(() => {});
+      const row = s.tree.locator('[data-testid="draft"]');
+      if (await row.count()) { await row.first().click({ button: 'right' }); await s.p.getByRole('menu').getByRole('menuitem', { name: 'Discard draft', exact: true }).click();
+        const dlg = s.p.locator('[data-testid="dialog-discard"]'); await dlg.waitFor(); await dlg.getByRole('button', { name: 'Discard', exact: true }).click();
+        await s.p.waitForFunction(() => !document.querySelector('[data-testid="draft"]'), null, { timeout: 10000 }).catch(() => {}); await s.settle(); discarded = await s.tree.locator('[data-testid="draft"]').count(); }
+    }
+    const nItems = f.j.mappings.length;
+    return allF(eq(after, before, 'opening the SDD, following every link and opening and closing every details element changed, added or removed a file (sha256, size or time)'),
+      nLinks >= 56 ? true : `end links followed: ${nLinks} (want 56: 14 in the index, 28 on the cards, 14 in the review's first lines)`, toggled > 0 ? true : 'no details element was opened',
+      eq(dl0, [], 'downloads while opening and following the view'), eq(accCells, accWant, 'each Accepted by cell vs its mapping\'s acceptance.by and acceptance.at in the file'), accCells.length === 27 ? true : `Accepted by cells: ${accCells.length} (want 27: two per card, one per index row)`,
+      dlBytes ? (dlBytes.toString('utf8') === f.text ? true : 'Download SDD: bytes differ from the SDD\'s file') : 'no Download SDD button in the pane',
+      draft ? allF(eq(draft.message, REOPENED, 'the draft\'s message (as W-PRJ-Δ13)'), eq(draft.items.length, nItems, 'the draft\'s items'), eq(draft.items.filter((x) => x.decision !== `Accepted by ${BY}`).map((x) => x.key), [], 'draft items not reading Accepted by Aaron Damiano'),
+        eq(draft.items.filter((x) => !x.buttons.includes('Reconsider')).map((x) => x.key), [], 'draft items without Reconsider (present and enabled)'), eq(noSaved, [0, false], 'the draft: [saved-cards, saved-card and relationship-index elements; their headings in the text]')) : 'New SDD from this gave no draft',
+      eq(discarded, 0, 'draft rows after Discard draft'), eq(s.requests, [], 'requests after load'));
+  } finally { await c.close(); }
+});
+
+await scene('W-PRJ-Δ20 (UAT-2; CV-O4): with no review details the same cards and index, with the same texts and link targets, after the SDD-only text; each reference and containment of the mappings has its row as its first line; the links of W-PRJ-Δ18 (a) to (c) still focus their cards', async () => {
+  const c = await computer(); const s = await page(c);
+  try {
+    const f = await fullSave(s, 'UAT-2 no review'); const v0 = await savedView(s);
+    await s.p.getByRole('main').getByRole('button', { name: 'More actions' }).click();
+    await s.p.getByRole('menuitem', { name: 'Remove review details' }).click();
+    const dialog = s.p.locator('[data-testid="dialog-remove"]'); await dialog.waitFor(); await dialog.getByRole('button', { name: 'Remove', exact: true }).click();
+    await s.p.locator('[data-testid="sdd-only"]').waitFor(); await s.settle();
+    const v = await savedView(s);
+    return allF(eq(v0.place.sc && v0.place.ri, true, 'before the removal: the two sections'),
+      eq(v.only, NO_REVIEW_TEXT, 'the SDD-only text'), eq([v.scText, v.riText], [v0.scText, v0.riText], 'the texts of Saved record types (10) and Relationship index (7) vs before the removal'),
+      eq(v.targets, v0.targets, 'each link\'s target vs before the removal'), eq(v.scHeading, 'Saved record types (10)', 'heading'), eq(v.riHeading, 'Relationship index (7)', 'heading'),
+      cv04Check(v, f.j, 'CV-O4 (no review)', { form: 'none' }), await followAll(s, ['a', 'b', 'c']), eq(s.requests, [], 'requests after load'));
+  } finally { await c.close(); }
+});
+
+await scene('W-PRJ-Δ21 (UAT-2; CV-O4, SDD R-S35): Reject thing on t1, then the save: Organization open; Department\'s target is shown unresolved, as its key, no link, on Person\'s card only; the other six rows as W-PRJ-Δ17; cards and index agree', async () => {
+  const c = await computer(); const s = await page(c);
+  try {
+    const f = await fullSave(s, 'UAT-2 unresolved', { rejectT1: true }); const v = await savedView(s); const j = f.j;
+    const dec = (k) => f.afterReject?.find((x) => x.key === k);
+    const dep = j.mappings.find((m) => m.key === 'at:Person/Department');
+    const row = v.index[0]; const tEnd = row?.rel?.ends?.find((e) => e.end === 'target'), sEnd = row?.rel?.ends?.find((e) => e.end === 'source');
+    const person = v.cards.find((x) => x.key === 'ot:Person');
+    return allF(eq(f.status, VALIDATED_V, 'status (validated)'),
+      eq(['ot:Organization', 'at:Organization/Name', 'at:Organization/Cost Center'].map((k) => dec(k)?.decision), Array(3).fill(`Rejected by ${BY}`), 'after Reject thing on t1: the three items'),
+      eq([/^(Accepted|Rejected) by/.test(dec('at:Person/Department')?.decision ?? 'x'), dec('at:Person/Department')?.undecided], [false, true], 'after Reject thing on t1: at:Person/Department undecided'),
+      eq([...(j.open || [])].sort(), ['at:Organization/Cost Center', 'at:Organization/Name', 'ot:Organization'], 'the SDD\'s open'), eq((j.things || []).some((t) => t.key === 'ot:Organization'), false, 'the SDD\'s things hold ot:Organization'),
+      eq([dep?.source?.target, dep?.relation], ['ot:Organization', 'cco:ont00001939'], 'the SDD\'s at:Person/Department (target, relation)'),
+      eq(v.scHeading, 'Saved record types (9)', 'heading'), eq(v.cards.some((x) => x.key === 'ot:Organization' || x.title === 'Organization'), false, 'a card for Organization'), eq(v.riHeading, 'Relationship index (7)', 'heading'),
+      eq(row?.rel?.text, 'Department: Person → is affiliated with → ot:Organization (not resolved: this SDD has no type mapping for it)', 'the first index row'),
+      eq([sEnd?.tag, sEnd?.node], ['a', 'ot:Person'], 'its Person: a link to ot:Person\'s card'), eq([tEnd?.tag, tEnd?.unresolved, tEnd?.node, tEnd?.q], ['span', true, 'ot:Organization', ['ot:Organization']], 'its ot:Organization: a quoted element and no link (span, data-unresolved, data-node)'),
+      eq(shownConn(person), [['at:Person/Department', 'at:Person/Manager'], ['at:Person/Manager', 'at:Hardware/Owner']], 'Person\'s card: Outgoing (2) with the Department and Manager rows'),
+      eq(v.cards.filter((x) => (x.conn?.inc?.rows || []).some((r) => r.key === 'at:Person/Department')).map((x) => x.key), [], 'cards holding the Department row under Incoming'),
+      eq(v.index.slice(1).map((r) => [r.key, r.rel?.text]), INDEX17.slice(1).map(([k, t]) => [k, t]), 'the other six rows as W-PRJ-Δ17'),
+      eq(v.cards.reduce((a, x) => a + (x.conn?.out?.rows?.length || 0) + (x.conn?.inc?.rows?.length || 0), 0), 13, 'relationship rows on the cards (the unresolved end counting for no card)'),
+      cv04Check(v, j, 'CV-O4'), eq(s.requests, [], 'requests after load'));
   } finally { await c.close(); }
 });
 

@@ -2857,3 +2857,120 @@ No clause was loosened: the scope is computed by the same rule; only the thing i
 - **The control:** still caught (one clause, 7 pass / 5 fail).
 
 **Questions for the registrar:** none.
+
+# Task V: H-O3 scenes for UAT-2, the saved SDD's cards and relationships
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar, as relayed by the SDD orchestrator, also
+Claude, an agent) wrote H-O3 scenes W-PRJ-Δ17 to Δ21 from the text alone:
+- CV-O4 **What a saved SDD records, in cards** (`spec/sdd-operator.md`);
+- the scenes and their preamble;
+- the UI contract's rows **UAT-2, the saved SDD's cards and relationships**;
+- the registrar's direction of 2026-12-19.
+
+The text is prop-008 `14e0b3f`, merged into `p8-m8judge-u` at `327ee10`. UAT2-Q1 to Q5 are read as their
+recommendations: B, A, A, A and A. No page code, builder record or builder worktree was read. Evidence is in
+`m8/judge-v/`.
+
+## V1. The scenes
+
+All are in `harness/h-o3.mjs`, after Task R. Each scene builds its own project.
+
+**Two layers of checks.**
+- **The scene's own texts.** Δ17's ten cards and their `Describes` texts, the seven rows, the connections card by
+  card, Person's card's details lines, and the Blade Server row's details lines.
+- **`cv04Check`.** It derives CV-O4's general rule from the saved SDD's own bytes and `ontology/term-list.json`:
+  - one card per type mapping, in order, with its title, its table and its details lines;
+  - `Outgoing ({n})` and `Incoming ({n})`, or exactly `No relationships mapped`;
+  - one index row per reference and containment, in order, with its text, its quoted elements, its two ends (an `<a>`
+    to the key's card, or the unresolved `<span>`), `Accepted by` and details;
+  - cards and index agreeing: each index row once under `Outgoing` on its source end's card and once under `Incoming`
+    on its target end's card, equal in text, link targets, `Accepted by` and details; one card row per resolved end;
+  - placement, no control, and every details element closed;
+  - each reference and containment item's first line, in the review or the mappings.
+
+| The direction asks | Where it is judged |
+|---|---|
+| All seven relationships, with the right ends and direction | Δ17 (2): the seven texts in order and the fourteen ends by `data-node`. `cv04Check`: owner or child is the source, target or container is the target. Δ21: an unresolved end |
+| Cards and index agree | Δ17 (3) and (4); `cv04Check` in Δ17, Δ20 and Δ21 (Δ21: 13 card rows, the unresolved end on no card) |
+| Navigation reaches the right node, same-type Manager and the three Computer nodes included | Δ18 (a) to (d): 16 links, each by click and by Enter. After each, the card with the link's `data-node` must be in view and be `document.activeElement`; the address and pane title must be unchanged. Δ20 repeats (a) to (c) with no review |
+| Nothing written by opening or navigating | Δ19: snapshot before opening; then open the SDD, follow every end link (56), open and close every details element. Then compare the snapshot (sha256, size, mtime; none added or removed), check no download and the request log `[]`. Δ18 and Δ20 also compare snapshots or the request log |
+| Draft controls and historical replay unchanged | Δ19: Download SDD gives the file's bytes. New SDD from this gives W-PRJ-Δ13's draft (its message; every item `Accepted by Aaron Damiano` with Reconsider), with no card or index; then Discard draft. W-PRJ-Δ7 and Δ10 now also require no `saved-cards`, `saved-card` or `relationship-index` in the views of earlier SDDs (UAT2-Q2). W-PRO1-Δ32 to Δ37 and W-PRJ-Δ13 are judged by their own scenes in the same run |
+
+**Readings of the text (recorded).**
+1. **"Does nothing else"** (an end link) is judged as: the focused element is the card, and the page address and the
+   pane title are unchanged. In Δ18 and Δ19, no file changes and nothing is requested.
+2. **"In view"** means the card's box meets the viewport after activation.
+3. **`Containment`** is the page's word: CV-O4 names `{field}` a name only for a reference. It is admitted quoted or
+   not. A reference's `{field}`, each end's name or key, the relation's label and the suffix's `{name}` must each be a
+   quoted element.
+4. **A review item's first line** is judged for every reference and containment item. In these scenes the relation
+   each item shows is the saved one.
+
+## V2. The run on `c00482d7`, which has no saved cards
+
+The run is `judge-v/c00482d7/h-o3-uat2.*`. The page's sha256 was the same before and after (`judge-v/hashes.txt`).
+
+- **W-PRJ-Δ17 to Δ21:** all five fail. Every failing clause is about the missing cards, index, ends or first lines:
+  - Δ17: 30 clauses;
+  - Δ18: 32 (no link to follow);
+  - Δ19: 3 (no end link, no details element, no `Accepted by` cell);
+  - Δ20: 34;
+  - Δ21: 9.
+
+  So the scenes fail on this page, as they should.
+- **The parts the page already does pass.** These are:
+  - the prompt equals `full/prompt.txt`;
+  - the SDD equals `full/sdd.jsonld` except `at`;
+  - read-only, with one prompt and one reply, and `Reply 6060198e · batch 1/1 · round 1`;
+  - 52 items `Accepted by Aaron Damiano`;
+  - opening, following and toggling write nothing, download nothing and request nothing;
+  - Download SDD;
+  - New SDD from this, with the reopened draft, then Discard;
+  - Reject thing on t1: three items rejected and Department undecided;
+  - the SDD's `open`, `things` and Department mapping.
+
+  So the scenes' flow is sound on a real page.
+- **W-PRJ-Δ7 and Δ10,** with the new absence check, pass.
+
+## V3. Self-test of the checker
+
+The scenes could not pass anywhere yet. So `judge-v/selftest/` checks the committed harness's Task V functions:
+- **The mock.** `mock.mjs` is a page written from the contract's UAT-2 rows and CV-O4 only.
+- **Correct forms pass.** The full SDD in both forms, and the Δ21 SDD (Organization open), pass `cv04Check`,
+  Δ17's texts, and the links of Δ18 (a) to (d).
+- **Every mutation is caught.** There are eleven:
+  - a containment end resolved to Laptop;
+  - a details element left open;
+  - `, in the manager role`;
+  - a wrong `Outgoing` count;
+  - a button in a card;
+  - the index after the review;
+  - a word beside `No relationships mapped`;
+  - a wrong `Accepted by` time in one copy of a row;
+  - a review item missing its first line;
+  - a link that focuses nothing;
+  - a link that changes the address.
+- **Result:** `SELFTEST OK` (`selftest.txt`).
+
+## V4. A V-O clause for the saved view: not added
+
+The text does not put the saved view in V-O's scope:
+- **No session reaches it.** V-O1, V-O2 and V-O3 range over G2 sessions. G2's project sessions are never saved,
+  because a save ends the draft, so no session reaches a saved SDD's view.
+- **V-O1 has nothing to judge there.** Its property is about decisions and the acts that change them; the saved view
+  holds no decision and offers no act.
+- **CV-O4 names scenes only.** It gives W-PRJ-Δ17 to Δ21 as its scenes and names no V-O property.
+
+Adding saves to G2 sessions would change G2, which is the spec's to change, not the judge's. So no clause is added. The
+question is put to the registrar:
+
+**V-Q1 (to the registrar).** Should V-O1 (and V-O3's grounding) extend to the saved view? G2's project sessions would
+save at their end and open the SDD. The run would then judge purity and agreement on random SDDs:
+- **purity:** opening, following every end link and toggling every details element writes nothing and requests
+  nothing;
+- **agreement:** `cv04Check` on the SDD saved.
+
+Random SDDs would reach cases the fixture does not: two types with one `source.name`, unresolved ends at either side,
+`sdd:NoRelation`, a contract containment with `attribute`, and self-references other than Manager. `cv04Check` is
+already general, so the harness change would be small.
+- *The judge's recommendation:* yes, as a V-O1 extension, once the builder's page passes the scenes.
