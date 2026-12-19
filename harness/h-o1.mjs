@@ -287,7 +287,7 @@ async function scene(id, fn, opts) {
     const mode = (await banner.count()) && (await banner.isVisible()) && norm(await banner.innerText()) === NO_API ? true : 'W-PRJ-Δ4: the page does not show the no-folder-access text, so this scene is not in that mode';
     const r = all(mode, await fn(s)); rec(id, r === true, r === true ? '' : r);
   }
-  catch (e) { rec(id, false, 'error: ' + e.message.split('\n')[0]); }
+  catch (e) { const w = e.message.split('\n').find((l) => /waiting for /.test(l)); rec(id, false, 'error: ' + e.message.split('\n')[0] + (w ? ` (${w.replace(/\x1b\[[0-9;]*m/g, '').trim().replace(/^- /, '')})` : '')); } // Task Z: the locator awaited, when Playwright names one
   finally { if (s) { if (s.requests.length) rec(`${id}: request log after load is []`, false, s.requests.join(', ')); await s.close(); } }
 }
 const pasted = rd(W('minimal/proposal-pasted.txt'));
@@ -479,7 +479,7 @@ const thingsView = (s) => s.page.evaluate(() => {
   const items = [...document.querySelectorAll('[data-testid="item"]')].filter(vis);
   return { sections: things.length, heading: h.map((e) => norm(e.textContent)), precedes: h.length === 1 && items.every((i) => h[0].compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING),
     blocks: things[0] ? [...things[0].querySelectorAll('[data-testid="thing"]')].filter(vis).map((b) => b.dataset.thing ?? null) : [],
-    mergeNotes: [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => ({ text: norm((() => { const c = e.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')), quoted: [...e.querySelectorAll('[data-quoted]')].filter((q) => !q.closest('[data-save-check], [data-testid="preview-note"]')).map((q) => norm(q.textContent)), insideThings: !!e.closest('[data-testid="things"]') })),
+    mergeNotes: [...document.querySelectorAll('[data-testid="merge-note"]')].filter(vis).map((e) => ({ /* Task Z: the note's text is merge-note-text, in the merge's details (§13 reading (2)) */ text: (() => { const x = e.querySelector('[data-testid="merge-note-text"]'); return x ? norm(x.textContent) : null; })(), quoted: [...(e.querySelector('[data-testid="merge-note-text"]')?.querySelectorAll('[data-quoted]') || [])].map((q) => norm(q.textContent)), insideThings: !!e.closest('[data-testid="things"]') })),
     splits: [...document.querySelectorAll('[data-testid="thing"][data-split-from]')].filter(vis).map((b) => ({ from: b.dataset.splitFrom, text: norm(b.querySelector('[data-testid="split-from"]')?.textContent), items: [...b.querySelectorAll('[data-testid="item"]')].map((i) => i.dataset.key) })),
     confirmations: [...document.querySelectorAll('[data-testid="confirmation"]')].filter(vis).map((e) => norm(e.textContent)),
     stale: [...document.querySelectorAll('[data-testid="prompts-stale"]')].filter(vis).map((e) => norm(e.textContent)) };
@@ -488,7 +488,9 @@ const thingsView = (s) => s.page.evaluate(() => {
 const thingState = (s, id) => s.thing(id).first().evaluate((b) => {
   const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
-  const own = (sel) => [...b.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="thing"]') === b && vis(e));
+  // Task Z (§13 reading (1)): a text inside a closed <details> is read whether it is open or not, when the details are shown
+  const shown = (e) => { let top = null; for (let d = e.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) top = d; return top ? vis(top) : vis(e); };
+  const own = (sel) => [...b.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="thing"]') === b && !e.closest('[data-testid="merge-details"]') && !e.matches('[data-testid^="structure"]') && shown(e));
   const one = (sel) => own(sel)[0] || null;
   const region = (e) => !!(e && e.closest('[aria-label="From the LLM\'s reply"]') && b.contains(e.closest('[aria-label="From the LLM\'s reply"]')));
   const quoted = (e) => (e ? [...e.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)).concat(e.hasAttribute('data-quoted') ? [norm(e.textContent)] : []) : []);
@@ -529,7 +531,8 @@ const thingsReply = () => replyOf('minimal/proposal-things.txt');
 // eb3de95"). Texts exact from §13 (W-PRO1-Δ18–Δ23, W-PRO8-Δ12–Δ15, W-PRO7-Δ2), CV-O2 and CV-O3. Written by the judge
 // (Claude, an agent) at the registrar's direction, from the spec and the UI contract only. -----
 const NOT_RECORDED = 'This save would not record your decisions as made';
-const KEPT_FOR_ACTS = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Clear decision removes that act.";
+// Task Z (§13 reading (5), 2026-12-19): read with its last clause `Undo merge or Clear decision removes that act.`
+const KEPT_FOR_ACTS = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act.";
 const START_NOTE = 'This previous SDD was made from another source, so no prompt can name it. Start without previous SDD starts a fresh review of this source: nothing is carried from it, and every item is open.';
 const START_DIALOG = "Starting without the previous SDD clears this session's replies, decisions and acts. Nothing from them has been saved. Export review details first to keep them.";
 const MERGE_NOTICE = 'Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.)';
@@ -554,7 +557,7 @@ const replySections = (s) => s.page.evaluate(() => {
     blocks: [...r.querySelectorAll('[data-testid="thing"]')].filter(vis).map((b) => ({ thing: b.dataset.thing ?? null, known: b.hasAttribute('data-known'), splitFrom: b.getAttribute('data-split-from'),
       knownText: norm(b.querySelector('[data-testid="thing-known"]')?.textContent) || null,
       items: [...b.querySelectorAll('[data-testid="item"]')].filter((i) => i.closest('[data-testid="thing"]') === b && vis(i)).map((i) => i.dataset.key),
-      mergeNotes: [...b.querySelectorAll('[data-testid="merge-note"]')].filter((m) => m.closest('[data-testid="thing"]') === b && vis(m)).map((m) => ({ text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })) })),
+      mergeNotes: [...b.querySelectorAll('[data-testid="merge-note"]')].filter((m) => m.closest('[data-testid="thing"]') === b && vis(m)).map((m) => ({ /* Task Z (§13 readings (2), (3)) */ text: (() => { const x = m.querySelector('[data-testid="merge-note-text"]'); return x ? norm(x.textContent) : null; })(), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Undo merge') && ![...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })) })),
   }));
 });
 /** The refused-save notice's quoted elements: outside its link, and inside the link. */
@@ -583,7 +586,8 @@ async function dialogVia(s, block, button, name, pick, how) {
   if (n) { if (how === 'Escape') await s.page.keyboard.press('Escape'); else await dlg.first().getByRole('button', { name: how, exact: true }).click(); await s.settle(); }
   return { opened: n, after: await s.page.getByRole('dialog').count() };
 }
-const mergeT2 = (s, how) => dialogVia(s, s.thing('t2'), 'Merge with…', 'Merge t2 with', (d) => d.getByRole('radio', { name: 't1', exact: true }).check(), how);
+// Task Z (§13 reading (4)): the dialog opened on t2 is `Merge {thing} with`, t2's description; t1's choice by data-thing
+const mergeT2 = (s, how) => zMergeVia(s, s.thing('t2'), Z_MERGE_TITLE(zDesc('minimal/proposal-things.txt', 't2')), { thing: 't1' }, how);
 /** The review details as downloaded: its acts. */
 async function exportedActs(s) { const ex = await s.download('Export review details'); let x = null; try { x = JSON.parse(ex.bytes.toString('utf8')); } catch { /* judged below */ } return { ex, x, acts: Array.isArray(x?.acts) ? x.acts : null }; }
 /** Each saved acceptance (mapping `m:` or thing `t:` key) by `by` and with its `at` in the window `w` (SDD R-S43). */
@@ -717,12 +721,12 @@ const blockView = (s, report, thing) => s.page.evaluate(({ report, thing }) => {
   return { section: true, count: bs.length, known: b.hasAttribute('data-known'), report: b.dataset.report ?? null, mergedInto: b.getAttribute('data-merged-into'),
     knownText: norm(one('[data-testid="thing-known"]')?.textContent) || null, iceNote: norm(one('[data-testid="thing-ice-note"]')?.textContent) || null,
     items: own('[data-testid="item"]').map((i) => i.dataset.key),
-    mergeNotes: own('[data-testid="merge-note"]').map((m) => ({ text: norm((() => { const c = m.cloneNode(true); c.querySelectorAll('[data-save-check], [data-testid="preview-note"]').forEach((x) => x.remove()); return c.textContent; })().replace(/Clear decision\s*$/, '')), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })),
+    mergeNotes: own('[data-testid="merge-note"]').map((m) => ({ /* Task Z (§13 readings (2), (3)) */ text: (() => { const x = m.querySelector('[data-testid="merge-note-text"]'); return x ? norm(x.textContent) : null; })(), clear: [...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Undo merge') && ![...m.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Clear decision') })),
     confirmation: conf ? norm(conf.textContent.replace(/Clear decision\s*$/, '')) : null,
     into: note(one('[data-testid="merged-into-note"]')), from: note(one('[data-testid="merged-from-note"]')), go: go ? norm(go.textContent) : null,
     confElse: note(one('[data-testid="confirmed-elsewhere-note"]')), goConf: norm(one('[data-testid="go-to-confirmation"]')?.textContent) || null,
     rows: own('[data-testid="problem-row"]').map((r) => norm(r.textContent)),
-    buttons: own('button').filter((x) => !x.closest('[data-testid="item"]')).map((x) => norm(x.textContent)) };
+    buttons: own('button').filter((x) => !x.closest('[data-testid="item"]') && !x.matches('[data-testid^="structure"]')).map((x) => norm(x.textContent)) };
 }, { report, thing });
 /** Click the block's Go to the merge (from the top of the page), then: is the focused element `sel`, and in view. */
 async function goToMerge(s, report, thing, sel) {
@@ -801,7 +805,7 @@ const cardPage = (s) => s.page.evaluate(() => {
       ends: [...root.querySelectorAll('[data-testid="end-type"]')].map((e) => ({ key: e.dataset.key ?? null, text: without(e, '[data-testid="go-to-type"]'), link: T(e.querySelector('[data-testid="go-to-type"]')) })) }; };
   const controls = (root) => { const c = root.querySelector('[data-testid="controls"]'); if (!c) return null;
     return { heading: T(c.querySelector('[data-testid="controls-heading"]')), buttons: [...c.querySelectorAll('button')].map((b) => ({ name: T(b), disabled: b.disabled })),
-      effects: [...c.querySelectorAll('[data-testid="effect"]')].map((e) => ({ for: e.dataset.for ?? null, text: T(e) })) }; };
+      /* Task Z (UI-CONTRACT UAT-3 "The mapping review": every effect is inside the item's review, not inside controls) */ effects: [...root.querySelectorAll('[data-testid="effect"]')].filter((e) => e.closest('[data-testid="item"], [data-testid="mapping-view"]') === root).map((e) => ({ for: e.dataset.for ?? null, text: T(e) })) }; };
   const OUT = ['outcome-head', 'blocked-cause', 'recovery', 'related-blocks', 'outcome-message', 'refusal-hint', 'preview-note'];
   const outcome = (it, d) => { const o = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !(d && d.contains(x))); if (!o) return null;
     const q = (t) => o.querySelector(`[data-testid="${t}"]`); const rd = q('recovery-decide'), rb = q('related-blocks'), rec = q('recovery');
@@ -889,7 +893,7 @@ const whyOutside = (s, key) => s.item(key).first().evaluate((it) => {
  *  the save check on the page (UI-CONTRACT "One row of the save check": "at most one problem-row with data-save-check on
  *  the page"), and where each check-report row (a problem-row without data-save-check) with `code` stands. */
 const rowsOpened = async (s, key, code) => {
-  const it = s.item(key).first(); const d = it.locator('[data-testid="item-details"]').first();
+  const it = s.item(key).first(); await zOpenReview(s, key); /* Task Z (§13 reading (1)): its details are inside its review */ const d = it.locator('[data-testid="item-details"]').first();
   if ((await d.count()) && !(await d.evaluate((e) => e.hasAttribute('open')))) { await d.locator('summary').first().click(); await s.settle(); }
   return it.evaluate((el, code) => {
     const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const dd = el.querySelector('[data-testid="item-details"]');
@@ -961,6 +965,192 @@ const state2Acts = (acts, w, what) => { if (!Array.isArray(acts)) return `${what
     actIs(acts[3], /^clear ?decision$/i, ['ct:ot:Blade Server'], BY, w.wClr, `${what}: act 4 (Clear decision of that Reject)`)); };
 /** Click a link (scrolled to the top first) and judge the focused element: the item `key`, in view. */
 const goItem = (s, linkSel, key) => goVia(s, linkSel, `[data-testid="item"][data-key="${key}"]`);
+
+// ----- Task Z: UAT-3, merge clarity (SDD-operator CV-O2 "The planned structure", CV-O3 "A merge not ready to save",
+// RV-O1 and V-O1 as revised 2026-12-19; the §13 preamble's five readings; scenes W-PRO8-Δ24 to Δ30; UI-CONTRACT "UAT-3,
+// merge clarity"). Texts exact from §13, CV-O2, CV-O3 and RV-O1; locators from the contract's rows. Written by the judge
+// (Claude, an agent) for Task Z, at the direction of Aaron Damiano, registrar and product owner, relayed by the SDD
+// orchestrator, from spec/sdd-operator.md and harness/UI-CONTRACT.md at prop-008 6c720c9 only. "In view" is the
+// contract's: outside every <details> element without the `open` attribute (its <summary> excepted), and rendered.
+// The self-test (review/proposals/prop-008/m8/judge-z/selftest) slices this block, from its marker to the next one. -----
+const Z_CAP_PLANNED = 'Planned structure: the decisions below do not yet support saving it.';
+const Z_CAP_SELECTED = (save = 'Save SDD') => `Structure selected for saving: nothing is written until ${save}.`;
+const Z_LEGEND = 'Each line shows which thing a source field describes. It adds no ontology relation.';
+const Z_ONE = 'One planned thing:';
+const Z_EMPTY = 'No field about this thing is shown in this section.';
+const Z_SEL = (n) => `selected for saving by ${n}`;
+const Z_REJ = (n) => `rejected by ${n}`;
+const Z_CARRIED = 'carried from the previous SDD';
+const Z_CARRIED_RECON = 'carried from the previous SDD, reconsidered';
+const Z_ARIA = (name, status, thing) => `${name}: ${status}. Describes ${thing}.`;
+/** CV-O2: "A list of names reads `{a} and {b}`, or `{a}, {b} and {c}` and so on, with no comma before `and`." */
+const zJoin = (xs) => (xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const Z_STATUS = (fields, cls) => (fields.length < 2 ? 'Merge planned: these two proposed things will be one thing.' : cls ? `Merge planned: ${zJoin(fields)} will describe the same ${cls}.` : `Merge planned: ${zJoin(fields)} will describe the same thing.`);
+const Z_UNDO = 'Undo merge';
+const Z_UNDO_EFFECT = 'Undoes the merge: the two things and their fields are shown apart again. Your Accept and Reject decisions on the fields do not change.';
+const Z_NOT_READY = (fields) => (fields.length === 1 ? `This merge is not ready to save. Review the ${fields[0]} mapping, or undo the merge.` : `This merge is not ready to save. Review the ${zJoin(fields)} mappings, or undo the merge.`);
+const Z_NOT_READY_PREFIX = 'This merge is not ready to save.';
+const Z_DIAG_SUMMARY = "Details: the save check's diagnostic";
+const Z_DETAILS = 'Details: keys, terms and provenance';
+const Z_INTRO = 'Merge only if both are the same thing. Sharing a class alone does not make two things the same thing.';
+const Z_NO_ACCEPT = 'Merging accepts no mapping. You still decide each field on its own.';
+const Z_EFFECT = (a, b, fields) => `Merging says that ${a} and ${b} are the same thing.${fields.length >= 2 ? ` ${zJoin(fields)} will then describe one thing.` : ''}`;
+const Z_THING_ACTS = "The acts on this thing are on its block, above this card; they are not acts on this card's mappings.";
+const Z_KEPT = "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act.";
+const Z_ELSEWHERE = 'Save is blocked elsewhere; nothing is saved until that is decided.';
+const Z_MERGE_DIAG = 'A merge, split or confirmation of these decisions names no thing of this act in a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the merge.)';
+const Z_PREVIEW = "Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD validates again.";
+/** A thing as CV-O2 reads it, `{label} ({class})`: of a reply (`file`, `id`) or of a previous SDD (`sdd`, `key`). */
+const zDesc = (src, ref) => { const t = /\.jsonld$/.test(src) ? JSON.parse(rd(W(src))).things.find((x) => x.key === ref) : (() => { const x = rd(W(src)); return JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)); })().things.find((x) => x.id === ref);
+  return t ? `${t.label} (${termLabel(t.class)})` : null; };
+const Z_MERGE_TITLE = (desc) => `Merge ${desc} with`;
+/** A choice of the Merge dialog, by the contract's attributes (§13 reading (4): "choose `t1`" selects the choice whose thing it is). */
+const zRadio = (d, thing, o = {}) => d.locator(`input[type="radio"][data-thing="${thing}"]${o.report ? `[data-report="${o.report}"]` : ''}${o.known ? '[data-known]' : ''}`);
+/** Merge with… on `block`, the dialog found by its data-testid, its accessible name `title` (null: not judged), the choice
+ *  by `pick` ({thing, report?, known?}), then `how` (Merge, Cancel, Escape). Reports the dialogs before and after, and
+ *  whether the dialog's accessible name is `title`. */
+async function zMergeVia(s, block, title, pick, how) {
+  await block.first().getByRole('button', { name: 'Merge with…', exact: true }).click(); await s.settle();
+  const d = s.page.locator('[role="dialog"][data-testid="dialog-merge"]'); const n = await d.count();
+  const named = n && title ? await s.page.getByRole('dialog', { name: title, exact: true }).count() : null;
+  // Task Z: a page without the contract's dialog, or without the choice, stops the scene here and says so (an open dialog
+  // left behind would only turn every later step into a timeout)
+  if (!n) { const any = await s.page.getByRole('dialog').count(); if (any) await s.page.keyboard.press('Escape'); throw new Error(`Merge with… opened ${any ? 'a dialog without data-testid="dialog-merge"' : 'no dialog'}`); }
+  if (pick) { const r = zRadio(d.first(), pick.thing, pick); if (!(await r.count())) { await s.page.keyboard.press('Escape'); throw new Error(`the Merge dialog has no choice with data-thing="${pick.thing}"${pick.report ? ` and data-report="${pick.report.slice(0, 8)}…"` : ''}${pick.known ? ' and data-known' : ''}`); } await r.first().check(); }
+  if (n) { if (how === 'Escape') await s.page.keyboard.press('Escape'); else await d.first().getByRole('button', { name: how, exact: true }).click(); await s.settle(); }
+  return { opened: n, named, after: await s.page.getByRole('dialog').count() };
+}
+/** Undo merge in the merge note `note` (a locator); an error the scene reports when absent. */
+async function zUndo(s, note) { const b = note.first().getByRole('button', { name: Z_UNDO, exact: true }); if (!(await b.count())) throw new Error('no Undo merge button in the merge note'); await b.first().click(); await s.settle(); }
+/** Everything UAT-3 shows, page-wide, from the contract's locators. */
+const zView = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const T = (e) => (e ? norm(e.textContent) : null);
+  const rendered = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const inView = (e) => { if (!e) return false; for (let d = e.parentElement && e.parentElement.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) { const sm = d.querySelector(':scope > summary'); if (!d.hasAttribute('open') && !(sm && sm.contains(e))) return false; } return rendered(e); };
+  const V = (e) => (e && inView(e) ? T(e) : null);
+  const quoted = (e) => (e ? [...e.querySelectorAll('[data-quoted]')].map(T).concat(e.hasAttribute('data-quoted') ? [T(e)] : []) : []);
+  const secOf = (e) => e.closest('[data-testid="reply"]')?.dataset.report ?? null;
+  const details = (d) => (d ? { open: d.hasAttribute('open'), tag: d.tagName.toLowerCase(), summary: T(d.querySelector(':scope > summary')), text: T(d) } : null);
+  const blocks = [...document.querySelectorAll('[data-testid="things"] [data-testid="thing"]')].filter(rendered);
+  const own = (b, sel) => [...b.querySelectorAll(sel)].filter((e) => e.closest('[data-testid="thing"]') === b);
+  const figures = blocks.map((b) => {
+    const f = own(b, '[data-testid="structure"]')[0] || null; const tn = f && f.querySelector('[data-testid="structure-thing"]');
+    const items = own(b, '[data-testid="item"]').filter((i) => !i.closest('[data-testid="type-card"]')).map((i) => i.dataset.key);
+    return { sec: secOf(b), thing: b.dataset.thing ?? null, known: b.hasAttribute('data-known'), splitFrom: b.getAttribute('data-split-from'), items,
+      typeItems: own(b, '[data-testid="type-card"] [data-testid="item"]').map((i) => i.dataset.key), hasNote: own(b, '[data-testid="merge-note"]').some(rendered),
+      figure: !!f, tag: f ? f.tagName.toLowerCase() : null, first: !!f && b.firstElementChild === f, inView: !!f && inView(f),
+      caption: f ? V(f.querySelector('[data-testid="structure-caption"]')) : null, captions: f ? f.querySelectorAll('[data-testid="structure-caption"]').length : 0, legend: f ? V(f.querySelector('[data-testid="structure-legend"]')) : null,
+      thingNode: tn ? { tag: tn.tagName.toLowerCase(), text: T(tn), merged: V(tn.querySelector('[data-testid="structure-merged"]')), lines: [...tn.querySelectorAll('[data-testid="structure-thing-line"]')].map(T), lineQuoted: [...tn.querySelectorAll('[data-testid="structure-thing-line"]')].map(quoted), known: V(tn.querySelector('[data-testid="thing-known"]')), inView: inView(tn) } : null,
+      fields: f ? [...f.querySelectorAll('[data-testid="structure-field"]')].map((x) => ({ key: x.dataset.key ?? null, tag: x.tagName.toLowerCase(), name: T(x.querySelector('[data-testid="structure-field-name"]')), nameQuoted: quoted(x.querySelector('[data-testid="structure-field-name"]')), status: T(x.querySelector('[data-testid="structure-field-status"]')), aria: x.getAttribute('aria-label'), inView: inView(x) })) : [],
+      links: f ? [...f.querySelectorAll('[data-testid="structure-link"]')].map((l) => l.getAttribute('aria-hidden')) : [], empty: f ? V(f.querySelector('[data-testid="structure-empty"]')) : null,
+      ids: [...b.querySelectorAll('[data-testid="thing-id"], [data-testid="thing-class"]')].filter((e) => e.closest('[data-testid="thing"]') === b && !e.closest('[data-testid="merge-details"]')).map((e) => ({ testid: e.dataset.testid, text: T(e), inView: inView(e), inDetails: !!e.closest('[data-testid="thing-details"]') })),
+      thingDetails: (() => { const d = own(b, '[data-testid="thing-details"]')[0]; if (!d) return null; const r = d.querySelector('[aria-label="From the LLM\'s reply"]');
+        return { ...details(d), id: T(d.querySelector('[data-testid="thing-id"]')), cls: T(d.querySelector('[data-testid="thing-class"]')), label: T(r && r.querySelector('[data-testid="thing-label"]')), evidence: r ? [...(r.querySelector('[data-testid="thing-evidence"]')?.querySelectorAll('[data-quoted]') || [])].map(T) : null, rationale: T(r && r.querySelector('[data-testid="thing-rationale"]')) }; })() };
+  });
+  const notes = [...document.querySelectorAll('[data-testid="merge-note"]')].filter(rendered).map((n) => {
+    const md = n.querySelector('[data-testid="merge-details"]'); const SEQ = ['merge-status', 'merge-not-ready', 'problem-row', 'preview-note', 'effect', 'merge-details'];
+    const seq = [...n.querySelectorAll('[data-testid], button')].filter((e) => !(md && md.contains(e)) && inView(e)).map((e) => (e.tagName === 'BUTTON' ? `button:${T(e)}` : e.dataset.testid)).filter((t) => SEQ.includes(t) || /^button:/.test(t));
+    if (md) seq.push('merge-details');
+    const undo = [...n.querySelectorAll('button')].filter((x) => T(x) === 'Undo merge');
+    const eff = n.querySelector('[data-testid="effect"][data-for="undo-merge"]');
+    const mt = md && md.querySelector('[data-testid="merged-thing"]'); const mr = mt && mt.querySelector('[aria-label="From the LLM\'s reply"]');
+    return { sec: secOf(n), thing: n.closest('[data-testid="thing"]')?.dataset.thing ?? null, known: !!n.closest('[data-testid="thing"]')?.hasAttribute('data-known'), seq,
+      status: V(n.querySelector('[data-testid="merge-status"]')), statusQuoted: quoted(n.querySelector('[data-testid="merge-status"]')), notReady: V(n.querySelector('[data-testid="merge-not-ready"]')), notReadyAny: T(n.querySelector('[data-testid="merge-not-ready"]')),
+      notReadyQuoted: quoted(n.querySelector('[data-testid="merge-not-ready"]')), previewInView: [...n.querySelectorAll('[data-testid="preview-note"]')].filter(inView).map(T),
+      undo: undo.map((x) => ({ disabled: x.disabled, inView: inView(x), described: (x.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => T(document.getElementById(id))) })),
+      effect: eff ? { text: T(eff), inView: inView(eff) } : null, clear: [...n.querySelectorAll('button')].filter((x) => T(x) === 'Clear decision').length,
+      details: md ? { ...details(md), noteText: T(md.querySelector('[data-testid="merge-note-text"]')), noteQuoted: quoted(md.querySelector('[data-testid="merge-note-text"]')),
+        merged: mt ? { text: T(mt), quoted: quoted(mt), label: T(mr && mr.querySelector('[data-testid="thing-label"]')), inRegion: !!mr } : null,
+        rows: [...md.querySelectorAll('[data-testid="problem-row"]')].map((r) => ({ text: T(r), check: r.hasAttribute('data-save-check') })) } : null,
+      rowsInView: [...n.querySelectorAll('[data-testid="problem-row"]')].filter((r) => !(md && md.contains(r)) && inView(r)).map((r) => ({ text: T(r), check: r.hasAttribute('data-save-check') })) };
+  });
+  const cards = [...document.querySelectorAll('[data-testid="type-card"]')].filter(rendered).map((c) => { const a = [...c.querySelectorAll('[data-testid="answer"]')].filter((x) => x.closest('[data-testid="type-card"]') === c);
+    const ans = (k) => a.find((x) => x.dataset.answer === k); const out = ans('outcome'); const ot = out && out.querySelector('[data-testid="outcome-text"]');
+    const seq = out ? [...out.querySelectorAll('[data-testid]')].map((e) => e.dataset.testid).filter((t) => ['outcome-text', 'outcome-link', 'outcome-message', 'preview-note'].includes(t)) : [];
+    return { key: c.dataset.key, thing: c.closest('[data-testid="thing"]')?.dataset.thing ?? null, sec: secOf(c), answers: a.map((x) => x.dataset.answer), inView: a.map((x) => inView(x)),
+      decision: ans('decision') ? T(ans('decision')).replace(/^Current decision\s*/, '') : null,
+      outcome: ot ? (() => { const y = ot.cloneNode(true); y.querySelectorAll('[data-testid="outcome-link"]').forEach((z) => z.remove()); return norm(y.textContent); })() : null,
+      link: out ? T(out.querySelector('[data-testid="outcome-link"]')) : null, note: out ? T(out.querySelector('[data-testid="preview-note"]')) : null, seq,
+      thingActs: T([...c.querySelectorAll('[data-testid="thing-acts-note"]')].find((x) => x.closest('[data-testid="type-card"]') === c)) };
+  });
+  const items = [...document.querySelectorAll('[data-testid="item"]')].filter(rendered).map((it) => { const rv = it.querySelector('[data-testid="item-review"]'); const sm = rv && rv.querySelector(':scope > summary');
+    const ctl = (nm) => { const bs = [...it.querySelectorAll('[data-testid="controls"] button')].filter((b) => T(b) === nm); return !bs.length ? 'absent' : bs.every((b) => b.disabled) ? 'disabled' : 'enabled'; };
+    return { key: it.dataset.key, thing: it.closest('[data-testid="thing"]')?.dataset.thing ?? null, decision: T(it.querySelector('[data-testid="decision"]')), decisionInView: inView(it.querySelector('[data-testid="decision"]')),
+      review: rv ? { tag: rv.tagName.toLowerCase(), open: rv.hasAttribute('open'), summaryIsTitle: !!sm && !!sm.querySelector('[data-testid="item-title"]') || (!!sm && sm.matches('[data-testid="item-title"]')) } : null,
+      titleInView: inView(it.querySelector('[data-testid="item-title"]')), title: T(it.querySelector('[data-testid="item-title"]')),
+      valuesInView: [...it.querySelectorAll('table[data-testid="values"]')].some(inView), effectsInView: [...it.querySelectorAll('[data-testid="effect"]')].filter(inView).length,
+      valuesInReview: !!rv && [...it.querySelectorAll('table[data-testid="values"]')].every((t) => rv.contains(t)) && it.querySelectorAll('table[data-testid="values"]').length > 0,
+      effectsInReview: !!rv && [...it.querySelectorAll('[data-testid="effect"]')].every((t) => rv.contains(t)) && it.querySelectorAll('[data-testid="effect"]').length > 0,
+      accept: ctl('Accept'), reject: ctl('Reject'), controlsInView: [...it.querySelectorAll('[data-testid="controls"] button')].every(inView) };
+  });
+  const sr = [...document.querySelectorAll('[data-testid="save-refusal"]')].find(rendered) || null; let notice = null;
+  if (sr) { const c = sr.cloneNode(true); c.querySelectorAll('[data-testid="save-refusal-link"], [data-testid="save-refusal-details"]').forEach((x) => x.remove()); const d = sr.querySelector('[data-testid="save-refusal-details"]');
+    notice = { text: norm(c.textContent), link: T(sr.querySelector('[data-testid="save-refusal-link"]')), details: d ? { ...details(d), diag: T(d.querySelector('[data-testid="save-refusal-diagnostic"]')), diagInView: inView(d.querySelector('[data-testid="save-refusal-diagnostic"]')) } : null, summaries: [...sr.querySelectorAll('summary')].map(T) }; }
+  // the texts that say a merge's status or readiness, wherever they are (in view or not), but the dialog's
+  const says = (p) => { const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let x = w.nextNode(); x; x = w.nextNode()) { const el = x.parentElement; if (!el || el.closest('script, style, textarea, [role="dialog"]')) continue; if (norm(x.nodeValue).includes(p) || (el.textContent && norm(el.textContent).startsWith(p) && el.firstChild === x)) out.push(norm(el.textContent).slice(0, 160)); } return [...new Set(out)]; };
+  // §13 W-PRO8-Δ26 and the contract's row "No identifier in view": every text node in view, no dialog open
+  const idHits = []; if (!document.querySelector('[role="dialog"]') || ![...document.querySelectorAll('[role="dialog"]')].some(rendered)) { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let x = w.nextNode(); x; x = w.nextNode()) { const el = x.parentElement; if (!el || el.closest('script, style, textarea, select, option') || !inView(el)) continue; const v = x.nodeValue; if (/\b(t1|t2)\b|\bR-S39\b|\bE-ACC-/.test(v)) idHits.push(norm(v).slice(0, 120)); } }
+  const a = document.activeElement;
+  return { figures, notes, cards, items, notice, notReadyTexts: says('This merge is not ready to save.'), plannedTexts: says('Merge planned:'), idHits,
+    saveRows: [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => ({ text: T(r), inMergeDetails: !!r.closest('[data-testid="merge-details"]'), inNote: !!r.closest('[data-testid="merge-note"]') })),
+    mergeNotes: document.querySelectorAll('[data-testid="merge-note"]').length,
+    active: a ? { testid: a.dataset?.testid ?? null, key: a.dataset?.key ?? null, thing: a.closest('[data-testid="thing"]')?.dataset.thing ?? null, tag: a.tagName.toLowerCase(), inDetails: a.closest('details')?.dataset.testid ?? null, text: T(a).slice(0, 80) } : null };
+});
+/** One figure of a reply's thing block (by data-thing; the first such). */
+const zFig = (v, thing) => v.figures.find((f) => f.thing === thing && !f.splitFrom) || null;
+/** A figure as the scene states it: the thing node's lines (and `One planned thing:` when merged), the field nodes by name
+ *  and status in order, each with its accessible name, each joined by one line, the caption and the legend. */
+function zFigIs(f, want, what) {
+  if (!f) return `${what}: no block`; if (!f.figure) return `${what}: no data-testid="structure" in the block`;
+  const desc0 = want.lines[0];
+  return allF(eq(f.tag, 'figure', `${what}: the structure's element`), eq(f.first, true, `${what}: the structure is the block's first element`), eq(f.inView, true, `${what}: the structure in view`),
+    f.thingNode ? true : `${what}: no structure-thing`, eq(f.thingNode?.tag, 'button', `${what}: the thing node is a button`),
+    eq(f.thingNode?.merged ?? null, want.lines.length === 2 ? Z_ONE : null, `${what}: the thing node's ${JSON.stringify(Z_ONE)}`), eq(f.thingNode?.lines, want.lines, `${what}: the thing node's lines`),
+    eq((f.thingNode?.lineQuoted || []).map((q) => q.length), want.lines.map(() => 2), `${what}: each line's label and class label quoted`),
+    eq(f.fields.map((x) => [x.name, x.status]), want.fields.map(([n, st]) => [n, st]), `${what}: the field nodes (name, status), in order`),
+    eq(f.fields.map((x) => x.key), want.fields.map(([, , k]) => k), `${what}: the field nodes' data-key`),
+    eq(f.fields.map((x) => x.tag), want.fields.map(() => 'button'), `${what}: each field node is a button`),
+    eq(f.fields.map((x) => x.aria), want.fields.map(([n, st]) => Z_ARIA(n, st, desc0)), `${what}: the field nodes' accessible names (aria-label)`),
+    eq(f.fields.map((x) => x.nameQuoted.length > 0), want.fields.map(() => true), `${what}: each field's name quoted`),
+    eq(f.links, want.fields.map(() => 'true'), `${what}: one structure-link per field node, each aria-hidden="true"`),
+    eq(f.empty, want.fields.length ? null : Z_EMPTY, `${what}: the no-field text`),
+    eq([f.captions, f.caption], [1, want.caption], `${what}: the caption`), eq(f.legend, Z_LEGEND, `${what}: the legend`));
+}
+/** The merge note's primary view as W-PRO8-Δ26 states it (`notReady` null: absent; `row` true: the save-check row inside the details). */
+function zNoteIs(n, want, what) {
+  if (!n) return `${what}: no merge note`;
+  const order = ['merge-status', ...(want.notReady ? ['merge-not-ready', 'preview-note'] : []), ...(want.rowInView ? ['problem-row', 'preview-note'] : []), 'button:Undo merge', 'merge-details'];
+  const seq = n.seq.filter((t) => t !== 'effect' && !/^button:(?!Undo merge)/.test(t));
+  return allF(eq(n.status, want.status, `${what}: the merge status (merge-status), in view`), eq(n.notReady, want.notReady, `${what}: the not-ready text (merge-not-ready), in view`),
+    eq(seq, order, `${what}: the note's parts in view, in order`),
+    eq(n.undo.map((u) => [u.disabled, u.inView]), [[false, true]], `${what}: Undo merge, present and enabled, in view`), eq(n.effect, { text: Z_UNDO_EFFECT, inView: true }, `${what}: Undo merge's line beside it (effect data-for="undo-merge")`),
+    (n.undo[0]?.described || []).includes(Z_UNDO_EFFECT) ? true : `${what}: Undo merge's accessible description does not name its line: ${JSON.stringify(n.undo[0]?.described)}`,
+    eq(n.clear, 0, `${what}: buttons Clear decision in the merge note`),
+    n.details ? allF(eq([n.details.tag, n.details.open, n.details.summary], ['details', false, Z_DETAILS], `${what}: the merge's details (closed)`), eq(n.details.noteText, want.noteText, `${what}: the note's text (merge-note-text), in the merge's details`))
+      : `${what}: no merge-details`,
+    want.notReady ? eq(n.previewInView, [Z_PREVIEW], `${what}: the preview note after the not-ready text`) : true,
+    want.row ? (n.details && n.details.rows.some((r) => r.check && want.row(r.text)) ? true : `${what}: no row of the save check (${want.rowWhat}) in the merge's details: ${JSON.stringify(n.details?.rows)}`) : true,
+    want.row && !want.rowInView ? eq(n.rowsInView.filter((r) => r.check).length, 0, `${what}: rows of the save check in view on the note`) : true);
+}
+/** The not-ready text: on the note only, in each card answer 5 of form (iv), and nowhere else (`fields` null: nowhere). */
+function zNotReadyIs(v, fields, what) {
+  const t = fields ? Z_NOT_READY(fields) : null;
+  const onNotes = v.notes.map((n) => n.notReadyAny).filter(Boolean);
+  return allF(eq(onNotes, t ? [t] : [], `${what}: the not-ready text on the merge notes`),
+    fields ? true : eq(v.notReadyTexts, [], `${what}: texts "This merge is not ready to save. …" on the page`));
+}
+/** Press Tab (or Shift+Tab) until `pred(active)` holds; returns the trail of focused elements. */
+async function zTabTo(s, pred, { back = false, max = 120 } = {}) {
+  const read = () => s.page.evaluate(() => { const e = document.activeElement; const n = (t) => (t || '').replace(/\s+/g, ' ').trim(); return e && e !== document.body ? { testid: e.dataset?.testid ?? null, key: e.dataset?.key ?? e.closest('[data-testid="item"]')?.dataset.key ?? null, thing: e.closest('[data-testid="thing"]')?.dataset.thing ?? null, tag: e.tagName.toLowerCase(), text: n(e.textContent).slice(0, 60), aria: e.getAttribute('aria-label'), inSummaryOf: e.closest('summary')?.parentElement?.dataset.testid ?? null, inNote: !!e.closest('[data-testid="merge-note"]'), dialog: !!e.closest('[role="dialog"]'), radio: e.matches('input[type="radio"]') ? e.dataset.thing ?? null : null } : null; });
+  const trail = []; const a0 = await read(); if (a0 && pred(a0)) return { found: true, trail: [a0] };
+  for (let i = 0; i < max; i++) { await s.page.keyboard.press(back ? 'Shift+Tab' : 'Tab'); const a = await read(); trail.push(a); if (a && pred(a)) return { found: true, trail }; }
+  return { found: false, trail };
+}
+/** The accessible name Chromium computes, as Playwright's role locator finds it: is `loc` a button named exactly `name`? */
+const zNamed = async (s, scope, name, testid) => { const b = scope.getByRole('button', { name, exact: true }); const n = await b.count(); if (!n) return false; for (let i = 0; i < n; i++) if ((await b.nth(i).getAttribute('data-testid')) === testid) return true; return false; };
+// ----- end of Task Z helpers -----
+/** Open an item's review (a click on its summary) unless it is open (§13 reading (1): "opens it first"). */
+async function zOpenReview(s, key) { const r = s.item(key).first().locator('[data-testid="item-review"]').first(); if ((await r.count()) && !(await r.evaluate((e) => e.hasAttribute('open')))) { await r.locator(':scope > summary').first().click(); await s.settle(); } }
 
 // ---------- scenes ----------
 async function scenes() {
@@ -1513,15 +1703,19 @@ async function scenes() {
     const reportSha = sha(rdb(W('minimal/check-report-things.jsonld')));
     const t1r = await thingState(s, 't1');
     await s.thingButton('t2', 'Merge with…');
-    const dlg = s.page.getByRole('dialog', { name: 'Merge t2 with', exact: true });
+    // Task Z (restated 2026-12-19, §13 reading (4)): the dialog `Merge the cost center an organization is charged to (Organization) with`; its one choice, t1's, labelled by t1's description and `Fields: Name`
+    const dlg = s.page.getByRole('dialog', { name: Z_MERGE_TITLE(zDesc('minimal/proposal-things.txt', 't2')), exact: true });
     const nd = await dlg.count(); const tid = nd ? await dlg.first().getAttribute('data-testid') : null;
-    const radios = nd ? await dlg.first().locator('input[type="radio"]').count() : 0; const r1 = nd ? await dlg.first().getByRole('radio', { name: 't1', exact: true }).count() : 0;
-    if (r1) await dlg.first().getByRole('radio', { name: 't1', exact: true }).check();
+    const radios = nd ? await dlg.first().locator('input[type="radio"]').count() : 0; const r1 = nd ? await zRadio(dlg.first(), 't1').count() : 0;
+    const lab1 = nd ? await dlg.first().locator('[data-testid="merge-choice"]').evaluateAll((cs) => cs.map((c) => [c.querySelector('[data-testid="choice-thing"]')?.textContent.replace(/\s+/g, ' ').trim() ?? null, c.querySelector('[data-testid="choice-fields"]')?.textContent.replace(/\s+/g, ' ').trim() ?? null])) : null;
+    if (r1) await zRadio(dlg.first(), 't1').first().check();
+    if (!nd || !r1) { const any = await s.page.getByRole('dialog').count(); if (any) await s.page.keyboard.press('Escape'); throw new Error(!nd ? `no dialog named ${JSON.stringify(Z_MERGE_TITLE(zDesc('minimal/proposal-things.txt', 't2')))} (${any} dialog(s) open)` : 'the Merge dialog has no choice with data-thing="t1"'); } // Task Z: stop here and say so
     if (nd) { await dlg.first().getByRole('button', { name: 'Merge', exact: true }).click(); await s.settle(); }
     const v = await thingsView(s); const t1 = await thingState(s, 't1'); const cc = await chooser(s, KEYS[2]); const secs2 = await replySections(s); const blocks2 = secs2[0]?.blocks || [];
     const saved = await s.save(); const ex = await s.download('Export review details');
     return all(eq(t1r.report, reportSha, 'harness: t1\'s data-report is the sha256 of minimal/check-report-things.jsonld (SDD W-CS4-Δ21)'),
-      eq(nd, 1, 'one dialog named "Merge t2 with"'), eq(tid, 'dialog-merge', 'its data-testid'), eq([radios, r1], [1, 1], 'the dialog lists t1 only (radios, radio t1)'),
+      eq(nd, 1, 'one dialog named "Merge the cost center an organization is charged to (Organization) with" (restated 2026-12-19)'), eq(tid, 'dialog-merge', 'its data-testid'), eq([radios, r1], [1, 1], 'the dialog lists t1 only (radios, t1\'s choice by data-thing)'),
+      eq(lab1, [[zDesc('minimal/proposal-things.txt', 't1'), 'Fields: Name']], 'the choice\'s labels (restated 2026-12-19)'),
       eq(v.mergeNotes.map((m) => m.text), ['t2 and t1 will be saved as ot:Organization.'], 'the merge note'), eq(v.mergeNotes[0]?.insideThings, true, 'the merge note is inside things'),
       ['t2', 't1', 'ot:Organization'].every((q) => v.mergeNotes[0]?.quoted.includes(q)) ? true : `the names are not quoted: ${JSON.stringify(v.mergeNotes[0]?.quoted)}`,
       t1.items.includes(KEYS[2]) ? true : `Cost Center is not under t1's block: ${JSON.stringify(t1.items)}`, eq(cc, null, 'Cost Center\'s chooser after the merge'),
@@ -1542,7 +1736,7 @@ async function scenes() {
   await scene('G2 (judge, Task G): a merge whose referent\'s type is not accepted: the note names R-S39\'s survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))', async (s) => {
     const CC = 'th:at:Organization/Cost Center';
     await things8(s); await s.name(BY);
-    await dialogVia(s, s.thing('t2'), 'Merge with…', 'Merge t2 with', (d) => d.getByRole('radio', { name: 't1', exact: true }).check(), 'Merge');
+    await mergeT2(s, 'Merge'); // Task Z (§13 reading (4))
     await s.accept(KEYS[1]); await s.accept(KEYS[2]);
     const v1b = await thingsView(s); const chN1b = await chooser(s, KEYS[1]), chC1b = await chooser(s, KEYS[2]);
     const saved1 = await s.save().catch((e) => ({ error: `no download: ${String(e.message || e).slice(0, 160)}` }));
@@ -1584,7 +1778,7 @@ async function scenes() {
     await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); const stB = await s.status();
     const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
     const bT2 = s.page.locator(`[data-testid="thing"][data-report="${B}"][data-thing="t2"]`).first();
-    const opened = B ? await dialogVia(s, bT2, 'Merge with…', 'Merge t2 with', (d) => d.getByRole('radio', { name: 't1', exact: true }).check(), 'Merge') : null;
+    const opened = B ? await zMergeVia(s, bT2, Z_MERGE_TITLE(zDesc('minimal/proposal-things-mappings-first.txt', 't2')), { thing: 't1', report: B }, 'Merge') /* Task Z (§13 reading (4)) */ : null;
     await s.accept(KEYS[1]); await s.accept(KEYS[2]);
     const v2 = await thingsView(s); const chN = await chooser(s, KEYS[1]), chC = await chooser(s, KEYS[2]);
     const saved = await s.save().catch((e) => ({ error: `no download: ${String(e.message || e).slice(0, 160)}` }));
@@ -1627,7 +1821,7 @@ async function scenes() {
     const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
     await s.accept(PER); await s.accept(NAME);
     const bT1 = s.page.locator(`[data-testid="thing"][data-report="${B}"][data-thing="t1"]`).first();
-    const opened = B ? await dialogVia(s, bT1, 'Merge with…', 'Merge t1 with', (d) => d.getByRole('radio', { name: 't2', exact: true }).check(), 'Merge') : null;
+    const opened = B ? await zMergeVia(s, bT1, Z_MERGE_TITLE(zDesc('full/proposal-things.txt', 't1')), { thing: 't2', report: B }, 'Merge') /* Task Z (§13 reading (4)) */ : null;
     const v = await thingsView(s); const chName = await chooser(s, NAME);
     const saved = await s.save().catch((e) => ({ error: `no download: ${String(e.message || e).slice(0, 160)}` }));
     const refusal = saved.error ? await s.page.evaluate(() => [...document.querySelectorAll('[data-testid="save-refusal"], [data-testid="problem-row"]')].map((e) => e.textContent.trim()).slice(0, 3)) : null;
@@ -1963,7 +2157,7 @@ async function scenes() {
     const none = await s.saveNone(); const shown = await refusalState(s);
     const noteRows = (await s.page.locator('[data-testid="merge-note"] [data-testid="problem-row"]').allInnerTexts()).map(norm);
     const place = await followLink(s, '[data-testid="merge-note"]');
-    await s.page.locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+    await zUndo(s, s.page.locator('[data-testid="merge-note"]')); // Task Z (§13 reading (3))
     const secs2 = await replySections(s); const gone = await refusalState(s);
     const saved = await s.save(); const j = saved.json;
     const provB = (m) => m.provenance?.checkReportSha256 === B?.report && m.provenance?.proposalSha256 === sha(Buffer.from(pasteB));
@@ -2224,7 +2418,7 @@ async function scenes() {
     const kA = await blockView(s, A, CCT), tA = await blockView(s, A, 't1');
     const wc = await timed(() => s.confirmAssessed(CCT));
     await s.page.waitForTimeout(1100);
-    const wm = await timed(() => dialogVia(s, s.thing('t1'), 'Merge with…', 'Merge t1 with', (d) => d.getByRole('radio', { name: CCT, exact: true }).check(), 'Merge'));
+    const wm = await timed(() => zMergeVia(s, s.thing('t1'), Z_MERGE_TITLE(zDesc('minimal/proposal-org-new-cc-ice-a.txt', 't1')), { thing: CCT, known: true }, 'Merge') /* Task Z (§13 reading (4)) */);
     const tM = await blockView(s, A, 't1'), kM = await blockView(s, A, CCT);
     await s.page.waitForTimeout(1100); const wOrg = await timedAccept(s, KEYS[0]); const tO = await blockView(s, A, 't1');
     await s.page.waitForTimeout(1100); await s.paste(rd(W('minimal/proposal-org-new-cc-ice-b.txt'))); const stB = await s.status();
@@ -2266,7 +2460,7 @@ async function scenes() {
     const wr = await timed(() => s.reconsider(KEYS[0])); await s.build(); const clip = await s.copy(0);
     await s.paste(rd(W('minimal/proposal-org-cc-new.txt'))); const stN = await s.status();
     await s.name(BY);
-    const wm = await timed(() => dialogVia(s, s.thing('t1'), 'Merge with…', 'Merge t1 with', (d) => d.getByRole('radio', { name: CCT, exact: true }).check(), 'Merge'));
+    const wm = await timed(() => zMergeVia(s, s.thing('t1'), Z_MERGE_TITLE(zDesc('minimal/proposal-org-cc-new.txt', 't1')), { thing: CCT, known: true }, 'Merge') /* Task Z (§13 reading (4)) */);
     const kN = await blockView(s, N, CCT), tN = await blockView(s, N, 't1');
     await s.page.waitForTimeout(1100); await s.paste(rd(W('minimal/proposal-org-cc-known.txt'))); const stK = await s.status();
     const secs = await replySections(s); const secN = secs.find((x) => x.report === N), secK = secs.find((x) => x.report === K);
@@ -2277,11 +2471,11 @@ async function scenes() {
       eq(tN.count, 0, 'N\'s t1 block after the merge'), eq(stK, VALIDATED, 'status after K'), eq(secs.map((x) => x.report), [N, K], 'the sections are N\'s, then K\'s'),
       secK && [KEYS[0], KEYS[2]].every((k) => secK.items.includes(k)) ? true : `ot:Organization and Cost Center are not in K's section: ${JSON.stringify(secK?.items)}`, eq(decsK, [RECONSIDERING(BY), ''], 'ot:Organization (reconsidered, no new decision) and Cost Center (undecided) in K\'s section'),
       eq([kK.count, kK.items?.includes(KEYS[2]), kK.from?.text, kK.go], [1, true, MERGED_FROM('t1', hN, CCT), 'Go to the merge'], 'K\'s known block: Cost Center, the merged-from note and the link'),
-      eq([kK.mergeNotes?.length, (kK.buttons || []).filter((b) => ['Clear decision', 'Confirm assessed', 'Merge with…', 'Split…', 'Reject thing'].includes(b))], [0, []], 'K\'s known block: no merge note, no Clear decision for the merge, no act buttons'),
+      eq([kK.mergeNotes?.length, (kK.buttons || []).filter((b) => ['Clear decision', 'Undo merge' /* Task Z, §13 reading (3) */, 'Confirm assessed', 'Merge with…', 'Split…', 'Reject thing'].includes(b))], [0, []], 'K\'s known block: no merge note, no Clear decision for the merge, no act buttons'),
       eq(secN?.kept, [KEPT_FOR_ACTS], 'N\'s section stays, with the kept-for-acts text'), eq(kN2.mergeNotes?.map((m) => m.text), [UNDET('t1', CCT)], 'N\'s authoritative block holds the merge note, still the undetermined text (no Accept is made in this scene)'), eq(notes, 1, 'merge notes on the page'));
     if (shown !== true) return shown;
     const place = await goToMerge(s, K, CCT, `[data-testid="reply"][data-report="${N}"] [data-testid="merge-note"]`);
-    const wclr = await timed(async () => { await s.page.locator(`[data-testid="reply"][data-report="${N}"] [data-testid="merge-note"]`).first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle(); });
+    const wclr = await timed(async () => { await zUndo(s, s.page.locator(`[data-testid="reply"][data-report="${N}"] [data-testid="merge-note"]`)); /* Task Z (§13 reading (3)) */ });
     const secs2 = await replySections(s); const kK2 = await blockView(s, K, CCT);
     const { acts } = await exportedActs(s); const X = acts || [];
     return allF(eq(place.focused, true, `Go to the merge: N's merge note focused (${place.active})`), eq(secs2.map((x) => x.report), [K], 'after Clear decision: N\'s section is gone'),
@@ -2377,7 +2571,7 @@ async function scenes() {
     await s.rejectThing('t1'); const decs = await s.decisions(); const noteRej = (await replySections(s))[0]?.blocks.find((b) => b.thing === 't1')?.mergeNotes.map((m) => m.text);
     const none = await s.saveNone(); const shown = await refusalState(s);
     const noteRows = (await s.page.locator('[data-testid="merge-note"] [data-testid="problem-row"]').allInnerTexts()).map(norm);
-    await s.page.locator('[data-testid="merge-note"]').first().getByRole('button', { name: 'Clear decision', exact: true }).click(); await s.settle();
+    await zUndo(s, s.page.locator('[data-testid="merge-note"]')); // Task Z (§13 reading (3))
     const t2back = await thingState(s, 't2'); const cc = await s.decision(KEYS[2]);
     const saved = await s.save(); const j = saved.json;
     const same = (a, b) => JSON.stringify([a.items, a.rows, a.buttons]) === JSON.stringify([b.items, b.rows, b.buttons]);
@@ -2428,7 +2622,7 @@ async function scenes() {
     await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
     await s.paste(rd(W('minimal/proposal-org-cc-known.txt'))); const stB = await s.status();
     const oB = await blockView(s, B, ORG), kB = await blockView(s, B, CCT);
-    const wm = await timed(() => dialogVia(s, blockIn(s, B, CCT), 'Merge with…', `Merge ${CCT} with`, (d) => d.getByRole('radio', { name: ORG, exact: true }).check(), 'Merge'));
+    const wm = await timed(() => zMergeVia(s, blockIn(s, B, CCT), Z_MERGE_TITLE(zDesc('minimal/sdd-things.jsonld', CCT)), { thing: ORG, known: true }, 'Merge') /* Task Z (§13 reading (4)) */);
     const oM = await blockView(s, B, ORG), kM = await blockView(s, B, CCT);
     await s.page.waitForTimeout(1100); await s.paste(rd(W('minimal/proposal-org-cc-known-c.txt'))); const stC = await s.status();
     const secs = await replySections(s); const sB = secOf(secs, B);
@@ -2443,7 +2637,7 @@ async function scenes() {
       eq([oC.count, oC.known, [...(oC.items || [])].sort()], [1, true, [CC, ORG].sort()], 'C\'s known block ot:Organization holds ot:Organization and Cost Center'),
       eq(kC.count, 0, 'C\'s block for the thing merged away (C shows a block for the survivor, so none for it: CV-O2)'),
       eq(oC.from?.text, MERGED_FROM(CCT, hB, ORG), 'C\'s ot:Organization block: the merged-from text'), eq(oC.go, 'Go to the merge', 'C\'s ot:Organization block: the link'),
-      eq([oC.mergeNotes?.length, (oC.buttons || []).filter((b) => ['Clear decision', 'Merge with…', 'Split…', 'Reject thing'].includes(b))], [0, []], 'C\'s ot:Organization block: no merge note, no Clear decision for the merge, no Merge with…, Split… or Reject thing'),
+      eq([oC.mergeNotes?.length, (oC.buttons || []).filter((b) => ['Clear decision', 'Undo merge' /* Task Z, §13 reading (3) */, 'Merge with…', 'Split…', 'Reject thing'].includes(b))], [0, []], 'C\'s ot:Organization block: no merge note, no Clear decision for the merge, no Merge with…, Split… or Reject thing'),
       eq([sB.items, sB.kept], [[], [KEPT_FOR_ACTS]], 'B\'s section stays: no item, the kept-for-acts text'),
       eq(oB2.mergeNotes?.map((m) => [m.text, m.clear]), [[UNDET(CCT, ORG), true]], 'B\'s ot:Organization block keeps the merge note (undetermined) and its Clear decision'), eq(notes, 1, 'merge notes on the page'));
     if (shown !== true) return shown;
@@ -2451,7 +2645,7 @@ async function scenes() {
     await s.page.waitForTimeout(1100); const wCC = await timedAccept(s, CC); const ccDec = await s.decision(CC); const secs2 = await replySections(s); const n2 = await noteTexts(s);
     await s.page.waitForTimeout(1100); const wcl = await timed(() => s.clear(CC)); const n3 = await noteTexts(s);
     const { acts } = await exportedActs(s); const X = acts || [];
-    await blockClick(s, s.page.locator(`[data-testid="reply"][data-report="${B}"] [data-testid="merge-note"]`), 'Clear decision');
+    await zUndo(s, s.page.locator(`[data-testid="reply"][data-report="${B}"] [data-testid="merge-note"]`)); // Task Z (§13 reading (3))
     const secs3 = await replySections(s); const kC3 = await blockView(s, C, CCT), oC3 = await blockView(s, C, ORG);
     return allF(eq([place.focused, place.inView], [true, true], `Go to the merge: B's merge note focused and in view (${place.active})`),
       eq(ccDec, `Accepted by ${BY}`, 'Cost Center after Accept'), secOf(secs2, C).items.includes(CC) ? true : 'Cost Center is not in C\'s section after its Accept',
@@ -2902,7 +3096,7 @@ async function scenes() {
       eq([c?.sec, c?.thing], [SEC6, 't7'], '(1) the card of ot:Blade Server: its section and thing block'),
       t7n && t7text.includes('t7') && t7text.includes('cco:ont00000420 (Computer)') ? true : `(1) t7's block does not show t7 and cco:ont00000420 (Computer): ${t7text.slice(0, 200)}`,
       eq(c?.title, 'Blade Server', '(1) card-title'), eq(c?.contained, 'Its records are listed inside Server records.', '(1) card-contained'),
-      eq(c?.thingActs, 'The acts on the thing t7 are on its block, above this card; they are not acts on this card\'s mappings.', '(1) thing-acts-note'),
+      eq(c?.thingActs, Z_THING_ACTS, '(1) thing-acts-note (Task Z: §13 reading (5), UAT3-Q3 B)'),
       eq(c?.kids, [['item', 'ot:Blade Server'], ['item', 'ct:ot:Blade Server']], '(1) the card\'s items and views, in order'),
       eq(itemsOf(P, 'ct:ot:Blade Server').filter((i) => i.inRefs || i.inContained).length, 0, '(1) items ct:ot:Blade Server under References or Contained types'),
       eq((c?.buttons || []).filter((b) => ['Merge with…', 'Split…', 'Reject thing', 'Confirm assessed'].includes(b)), [], '(1) acts on things in the card'),
@@ -3063,6 +3257,7 @@ async function scenes() {
       eq(P.views.filter((v) => v.endTypes).map((v) => v.key), [], 'views with an end-type line (CV-O2, clarified 2026-12-18: "the lines under a relation line, with their links, are on the item only")'));
     const g1 = await goItem(s, `[data-testid="reply"] [data-testid="type-card"][data-key="ot:Blade Server"] [data-testid="mapping-view"][data-key="ot:Blade Server"] [data-testid="go-to-controls"]`, 'ot:Blade Server');
     const g2 = await goItem(s, `[data-testid="carried"] [data-testid="type-card"][data-key="ot:Blade Server"] [data-testid="mapping-view"][data-key="ct:ot:Blade Server"] [data-testid="go-to-controls"]`, 'ct:ot:Blade Server');
+    await zOpenReview(s, 'ct:ot:Blade Server'); // Task Z (§13 reading (1)): the end-type line is in the item's review, so it is opened before its link is clicked
     const g3 = await goItem(s, `[data-testid="item"][data-key="ct:ot:Blade Server"] [data-testid="end-type"][data-key="ot:Server"] [data-testid="go-to-type"]`, 'ot:Server');
     const x = await exportedActs(s);
     const goes = allF(eq([g1.clicked, g1.focused, g1.inView], [true, true, true], `Go to ot:Blade Server under Contained types: clicked, focused, in view (${g1.active})`),
@@ -3186,6 +3381,266 @@ async function scenes() {
     timings['E-O2 paste-to-rows ms (5 runs)'] = runs; const worst = Math.max(...runs);
     return worst <= 1000 ? true : `worst ${worst} ms of ${JSON.stringify(runs)}`;
   });
+  // ----- Task Z: W-PRO8-Δ24 to Δ30 (UAT-3, the direction's acceptance checks 1 to 8 on the Minimal Organization
+  // fixture; CV-O2 "The planned structure", CV-O3 "A merge not ready to save"). Written by the judge (Claude, an agent)
+  // for Task Z, at the direction of Aaron Damiano, registrar and product owner, relayed by the SDD orchestrator. -----
+  const ZR = sha(rdb(W('minimal/check-report-things.jsonld'))); const ZH = ZR.slice(0, 8);
+  const ZD1 = zDesc('minimal/proposal-things.txt', 't1'), ZD2 = zDesc('minimal/proposal-things.txt', 't2');
+  const Z_NAME = KEYS[1], Z_CC = KEYS[2], Z_ORG = KEYS[0];
+  const Z_ST_BOTH = 'Merge planned: Name and Cost Center will describe the same Organization.';
+  const zThingActRow = (t) => t.startsWith('E-ACC-THING-ACT · — · ') && t.includes(' · R-S39 — ');
+  /** W-PRO8-Δ24's opening: one batch equal to minimal/prompt.txt; the paste validated with no row; the name typed. */
+  async function zOpening(s) { await s.openSchema(F('minimal-organization.json')); await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-things.txt'))); const st = await s.status(); const rows = await s.rows(); await s.name(BY);
+    return allF(eq(n, 1, 'the opening: batches'), bytesEq(clip, rdb(W('minimal/prompt.txt')), 'the opening: the batch vs minimal/prompt.txt'), eq(st, VALIDATED, 'the opening: status'), eq(rows, [], 'the opening: rows')); }
+  /** W-PRO8-Δ24's two structures, before a merge (`st` the statuses of Name and Cost Center). */
+  const zTwo = (v, stN, stC, what) => allF(zFigIs(zFig(v, 't1'), { lines: [ZD1], fields: [['Name', stN, Z_NAME]], caption: Z_CAP_PLANNED }, `${what}: t1's structure`),
+    zFigIs(zFig(v, 't2'), { lines: [ZD2], fields: [['Cost Center', stC, Z_CC]], caption: Z_CAP_PLANNED }, `${what}: t2's structure`), eq(v.mergeNotes, 0, `${what}: merge notes on the page`));
+  /** The item `key` in the viewport and the focused element. */
+  const zFocusIs = (s, sel) => s.page.evaluate((sel) => { const a = document.activeElement; const r = a ? a.getBoundingClientRect() : null; return { focused: !!(a && a.matches(sel)), inView: !!r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth, active: a ? `${a.tagName.toLowerCase()}[data-testid=${a.dataset?.testid}]` : null }; }, sel);
+  const zItemSel = (k) => `[data-testid="item"][data-key="${k}"]`;
+  const zT1 = (s) => s.thing('t1').first(), zT2 = (s) => s.thing('t2').first();
+  const zMergeT2 = (s, how = 'Merge') => zMergeVia(s, s.thing('t2'), Z_MERGE_TITLE(ZD2), { thing: 't1', report: ZR }, how);
+  const zMergeAct = (a, w, what) => actIs(a, /^merge$/i, ['t1', 't2', ZR], BY, w, what);
+  /** The Merge dialog as shown (UI-CONTRACT "Merge with…", UAT-3). */
+  const zDialog = (s) => s.page.evaluate(() => {
+    const norm = (t) => (t || '').replace(/\s+/g, ' ').trim(); const T = (e) => (e ? norm(e.textContent) : null);
+    const d = [...document.querySelectorAll('[role="dialog"][data-testid="dialog-merge"]')].find((x) => x.getClientRects().length); if (!d) return null;
+    const det = d.querySelector('[data-testid="dialog-merge-details"]');
+    const texts = []; const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); for (let x = w.nextNode(); x; x = w.nextNode()) { if (det && det.contains(x)) continue; if (x.nodeValue.trim()) texts.push(norm(x.nodeValue)); }
+    return { intro: T(d.querySelector('[data-testid="dialog-merge-intro"]')), noAccept: T(d.querySelector('[data-testid="dialog-merge-no-accept"]')), effect: T(d.querySelector('[data-testid="dialog-merge-effect"]')),
+      choices: [...d.querySelectorAll('[data-testid="merge-choice"]')].map((c) => { const r = c.querySelector('input[type="radio"]'); return { thing: r?.dataset.thing ?? null, report: r?.dataset.report ?? null, known: !!r?.hasAttribute('data-known'), checked: !!r?.checked, label: T(c.querySelector('[data-testid="choice-thing"]')), fields: T(c.querySelector('[data-testid="choice-fields"]')), reply: T(c.querySelector('[data-testid="choice-reply"]')), knownText: T(c.querySelector('[data-testid="thing-known"]')) }; }),
+      radios: d.querySelectorAll('input[type="radio"]').length,
+      details: det ? { tag: det.tagName.toLowerCase(), open: det.hasAttribute('open'), summary: T(det.querySelector(':scope > summary')), lines: [...det.querySelectorAll('[data-testid="detail-line"]')].map(T) } : null,
+      idTexts: texts.filter((t) => /\b(t1|t2)\b/.test(t)), buttons: [...d.querySelectorAll('button')].map(T) };
+  });
+
+  await scene('W-PRO8-Δ24: two proposed things before a merge: two groups, each with its own field; opening a review or details records nothing (UAT-3 check 1; CV-O2)', async (s) => {
+    const dl = downloadLog(s); const op = await zOpening(s);
+    const tv = await thingsView(s); const v = await zView(s); const f1 = zFig(v, 't1'), f2 = zFig(v, 't2');
+    const r = thingsReply(); const th = (id) => r.things.find((t) => t.id === id);
+    const n1 = await zNamed(s, zT1(s), Z_ARIA('Name', 'undecided', ZD1), 'structure-field'), n2 = await zNamed(s, zT2(s), Z_ARIA('Cost Center', 'undecided', ZD2), 'structure-field');
+    const tn1 = await zNamed(s, zT1(s), ZD1, 'structure-thing'), tn2 = await zNamed(s, zT2(s), ZD2, 'structure-thing');
+    const card = v.cards.find((c) => c.key === Z_ORG);
+    const det = (f, id) => { const d = f?.thingDetails; return d ? allF(eq([d.tag, d.open, d.summary], ['details', false, Z_DETAILS], `${id}'s block details (closed)`), eq([d.id, d.cls], [id, 'cco:ont00001180 (Organization)'], `${id}'s id and class, in its details`),
+      eq([d.label, d.evidence, d.rationale], [th(id).label, th(id).evidence, th(id).rationale], `${id}'s From the LLM's reply, in its details`), eq((f.ids || []).filter((x) => x.inView).map((x) => x.text), [], `${id}: an id or a CURIE of the thing in view`)) : `${id}: no thing-details`; };
+    const itemsOk = allF(...KEYS.map((k) => { const it = v.items.find((x) => x.key === k); return it ? allF(eq([it.review?.tag, it.review?.open, it.review?.summaryIsTitle], ['details', false, true], `${k}: its review (closed, the title its summary)`),
+      eq([it.titleInView, it.decision, it.decisionInView, it.accept, it.reject, it.controlsInView], [true, '', true, 'enabled', 'enabled', true], `${k}: title, empty decision, Accept and Reject in view`),
+      eq([it.valuesInView, it.effectsInView], [false, 0], `${k}: a value comparison or effect line in view`)) : `${k}: no item`; }));
+    // select the field node Name, then t2's thing node
+    await zT1(s).locator(`[data-testid="structure-field"][data-key="${Z_NAME}"]`).first().click(); await s.settle(); await s.page.waitForTimeout(300);
+    const fN = await zFocusIs(s, zItemSel(Z_NAME)); const vN = await zView(s); const itN = vN.items.find((x) => x.key === Z_NAME);
+    await zT2(s).locator('[data-testid="structure-thing"]').first().click(); await s.settle(); await s.page.waitForTimeout(300);
+    const vT = await zView(s); const fT = vT.active; const d2 = zFig(vT, 't2')?.thingDetails;
+    const { acts } = await exportedActs(s);
+    return allF(op, eq(tv.heading, ['Things (2)'], 'the things heading'), zTwo(v, 'undecided', 'undecided', 'after the opening'),
+      eq((f1?.fields || []).map((x) => x.key).filter((k) => (f2?.fields || []).some((y) => y.key === k)), [], 'field nodes in both structures'),
+      eq([n1, n2], [true, true], 'the field nodes\' accessible names, as Chromium computes them'), eq([tn1, tn2], [true, true], 'the thing nodes\' accessible names (their text), as Chromium computes them'),
+      det(f1, 't1'), det(f2, 't2'),
+      card ? allF(eq(card.inView, [true, true, true, true, true], "t1's type card: its five answers in view"), eq(card.decision, 'Type mapping: undecided.', "t1's type card: answer 4"), eq(card.thingActs, Z_THING_ACTS, "t1's type card: its note on thing acts"), eq(card.thing, 't1', "the type card is in t1's block")) : "no type card ot:Organization",
+      itemsOk,
+      eq([itN?.review?.open, itN?.valuesInView, (itN?.effectsInView || 0) > 0], [true, true, true], 'after the field node Name: its review open, its comparison and effect lines in view'),
+      eq([fN.focused, fN.inView], [true, true], `after the field node Name: Name's item focused and in the viewport (${fN.active})`),
+      eq(d2?.open, true, "after t2's thing node: t2's block details open"), fT && (fT.testid === 'thing-details' || fT.inDetails === 'thing-details') && fT.thing === 't2' ? true : `after t2's thing node: the focused element is ${JSON.stringify(fT)}, want t2's block details (or their summary)`,
+      eq(acts, [], 'the acts exported'), eq(dl.map((d) => d.name).filter((n) => !/^sdd-review-/.test(n)), [], 'downloads but the export'), eq(s.requests, [], 'request log'));
+  });
+
+  await scene('W-PRO8-Δ25: the Merge dialog says what a merge does; Cancel and Escape record nothing (UAT-3 checks 3, 4; CV-O2)', async (s) => {
+    const op = await zOpening(s); const v0 = await zView(s);
+    await zT2(s).getByRole('button', { name: 'Merge with…', exact: true }).click(); await s.settle();
+    const named = await s.page.getByRole('dialog', { name: Z_MERGE_TITLE(ZD2), exact: true }).count(); const d0 = await zDialog(s);
+    const dl = s.page.locator('[role="dialog"][data-testid="dialog-merge"]').first(); if (await zRadio(dl, 't1').count()) await zRadio(dl, 't1').first().check(); await s.settle(); const d1 = await zDialog(s);
+    await dl.getByRole('button', { name: 'Cancel', exact: true }).click().catch(() => {}); await s.settle();
+    const fC = await zFocusIs(s, '[data-testid="thing"][data-thing="t2"] button'); const btnC = await s.page.evaluate(() => (document.activeElement?.textContent || '').trim()); const vC = await zView(s); const nC = await s.page.getByRole('dialog').count();
+    await zT2(s).getByRole('button', { name: 'Merge with…', exact: true }).click(); await s.settle(); await s.page.keyboard.press('Escape'); await s.settle();
+    const fE = await zFocusIs(s, '[data-testid="thing"][data-thing="t2"] button'); const btnE = await s.page.evaluate(() => (document.activeElement?.textContent || '').trim()); const vE = await zView(s); const nE = await s.page.getByRole('dialog').count();
+    const { acts } = await exportedActs(s);
+    const c = d0?.choices || [];
+    return allF(op, eq(named, 1, `a dialog whose accessible name is ${JSON.stringify(Z_MERGE_TITLE(ZD2))}`), d0 ? true : 'no dialog data-testid="dialog-merge"',
+      eq(d0?.intro, Z_INTRO, 'the dialog\'s intro'), eq(d0?.noAccept, Z_NO_ACCEPT, 'the dialog\'s no-accept text'),
+      eq([c.length, d0?.radios], [1, 1], 'the choices (one)'), eq(c.map((x) => [x.thing, x.report, x.known]), [['t1', ZR, false]], 'the choice\'s thing (data-thing, data-report)'),
+      eq(c.map((x) => [x.label, x.fields, x.reply, x.knownText]), [[ZD1, 'Fields: Name', null, null]], 'the choice\'s labels (no In Reply, no Known from the previous SDD)'),
+      eq(d0?.effect ?? null, null, 'the effect text before a choice is selected'),
+      eq([d0?.details?.tag, d0?.details?.open, d0?.details?.summary], ['details', false, Z_DETAILS], 'the dialog\'s details (closed)'),
+      eq(d0?.details?.lines, [`This thing: t2 of Reply ${ZH}`, `Choice 1: t1 of Reply ${ZH}`], 'the dialog\'s detail lines'),
+      eq(d0?.idTexts, [], 'texts of the dialog, outside its details, that are or contain t1 or t2'),
+      eq(d1?.effect, Z_EFFECT(ZD2, ZD1, ['Name', 'Cost Center']), 'the effect text with the choice selected'),
+      eq([nC, fC.focused, btnC], [0, true, 'Merge with…'], 'after Cancel: no dialog, focus on t2\'s Merge with…'), zTwo(vC, 'undecided', 'undecided', 'after Cancel'),
+      eq([nE, fE.focused, btnE], [0, true, 'Merge with…'], 'after Escape: no dialog, focus on t2\'s Merge with…'), zTwo(vE, 'undecided', 'undecided', 'after Escape'),
+      eq(JSON.stringify(vE.figures), JSON.stringify(v0.figures), 'the structures after Cancel and Escape, as in W-PRO8-Δ24'),
+      eq(acts, [], 'the acts exported'), eq(s.requests, [], 'request log'));
+  });
+
+  /** W-PRO8-Δ26's merge, and the page right after it. */
+  async function zMerged(s) { const w = await timed(() => zMergeT2(s, 'Merge')); const v = await zView(s); return { w, v }; }
+  const zAfterMerge = (v, what) => allF(eq(v.figures.filter((f) => f.thing === 't2').length, 0, `${what}: t2's block`),
+    zFigIs(zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', 'undecided', Z_NAME], ['Cost Center', 'undecided', Z_CC]], caption: Z_CAP_PLANNED }, `${what}: t1's structure`));
+
+  await scene('W-PRO8-Δ26: one planned thing after the merge; the page says what it means and why it cannot be saved yet, with no id or code; merging accepts nothing (UAT-3 checks 2, 3, 4; CV-O2, CV-O3)', async (s) => {
+    const op = await zOpening(s); const { w, v } = await zMerged(s);
+    const n = v.notes[0]; const card = v.cards.find((c) => c.key === Z_ORG);
+    const { acts } = await exportedActs(s);
+    const go = await goVia(s, `[data-testid="type-card"][data-key="${Z_ORG}"] [data-testid="outcome-link"]`, '[data-testid="merge-note"]');
+    const NR = Z_NOT_READY(['Name', 'Cost Center']);
+    return allF(op, eq(v.active?.testid, 'merge-note', `after Merge: the focused element (${JSON.stringify(v.active)})`), zAfterMerge(v, 'after Merge'),
+      eq(v.notes.map((x) => x.thing), ['t1'], 'the merge notes (one, on t1\'s block)'),
+      zNoteIs(n, { status: Z_ST_BOTH, notReady: NR, noteText: UNDET('t2', 't1'), row: zThingActRow, rowWhat: 'E-ACC-THING-ACT, key —, rule R-S39' }, "t1's merge note"),
+      eq(n?.statusQuoted, ['Name', 'Cost Center', 'Organization'], 'the merge status\'s names and class, quoted'),
+      n?.details?.merged ? allF(['t2', 'cco:ont00001180', 'Organization'].every((q) => n.details.merged.quoted.includes(q)) ? true : `the merged thing's id and class in the merge's details: ${JSON.stringify(n.details.merged.quoted)}`,
+        eq([n.details.merged.inRegion, n.details.merged.label], [true, 'the cost center an organization is charged to'], "t2's From the LLM's reply in the merge's details")) : "no merged-thing in the merge's details",
+      eq(v.saveRows.length, 1, 'rows of the save check on the page (one)'), eq(v.saveRows[0]?.inMergeDetails, true, "the row of the save check is in the merge's details"),
+      card ? allF(eq(card.outcome, NR, "t1's type card: answer 5"), eq(card.link, 'Go to the merge', 'answer 5\'s link'), eq(card.note, Z_PREVIEW, 'answer 5\'s preview note'), eq(card.seq, ['outcome-text', 'outcome-link', 'preview-note'], 'answer 5\'s parts in order'),
+        eq(card.decision, 'Type mapping: undecided.', 'answer 4')) : 'no type card ot:Organization',
+      ...KEYS.map((k) => { const it = v.items.find((x) => x.key === k); return eq([it?.decision, it?.accept, it?.reject], ['', 'enabled', 'enabled'], `${k} after the merge: decision text, Accept, Reject`); }),
+      Array.isArray(acts) ? allF(eq(acts.length, 1, `the acts exported (exactly one): ${JSON.stringify(acts).slice(0, 400)}`), zMergeAct(acts[0], w, 'act 1 (the Merge)')) : 'the export has no acts',
+      eq(v.idHits, [], 'texts in view that are or contain t1, t2, R-S39 or an E-ACC- code'),
+      eq([go.clicked, go.focused, go.inView], [true, true, true], `Go to the merge in answer 5: the merge note focused and in the viewport (${go.active})`), eq(s.requests, [], 'request log'));
+  });
+
+  /** W-PRO8-Δ27 (2)'s page: both selected, no not-ready text, no save-check row, the caption selected, the note's survivor. */
+  const z27two = (v, what) => allF(zFigIs(zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_SELECTED() }, `${what}: t1's structure`),
+    zNotReadyIs(v, null, what), eq(v.saveRows, [], `${what}: rows of the save check`), eq(v.notes[0]?.status, Z_ST_BOTH, `${what}: the merge status (unchanged)`),
+    eq(v.notes[0]?.details?.noteText, SAVED_AS('t2', 't1', CCT), `${what}: the note's text`),
+    eq([v.cards.find((c) => c.key === Z_ORG)?.outcome, v.cards.find((c) => c.key === Z_ORG)?.note], ['If saved now, the type mapping is listed as open.', Z_PREVIEW], `${what}: answer 5`));
+  await scene('W-PRO8-Δ27: reviewing the fields updates the structure and the save status as the save does; a refused save keeps every decision (UAT-3 checks 5, 6; CV-O2, CV-O3, V-O1)', async (s) => {
+    const op = await zOpening(s); const { w } = await zMerged(s);
+    const wN = await timed(() => s.accept(Z_NAME)); const v1 = await zView(s);
+    const wC = await timed(() => s.accept(Z_CC)); const v2 = await zView(s);
+    const wR = await timed(() => s.reject(Z_CC)); const v3 = await zView(s);
+    const none = await s.saveNone(); const v3s = await zView(s); const dec3 = await s.decisions();
+    const { acts } = await exportedActs(s);
+    const place = await followLink(s, '[data-testid="merge-note"]');
+    await s.accept(Z_CC); const v4 = await zView(s);
+    const saved = await s.save(); const J = saved.json;
+    const NRC = Z_NOT_READY(['Cost Center']);
+    return allF(op,
+      // (1)
+      zFigIs(zFig(v1, 't1'), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', 'undecided', Z_CC]], caption: Z_CAP_PLANNED }, '(1) t1\'s structure'),
+      zNoteIs(v1.notes[0], { status: Z_ST_BOTH, notReady: NRC, noteText: UNDET('t2', 't1'), row: zThingActRow, rowWhat: 'E-ACC-THING-ACT' }, '(1) the merge note'), zNotReadyIs(v1, ['Cost Center'], '(1)'),
+      // (2)
+      z27two(v2, '(2)'),
+      // (3)
+      zFigIs(zFig(v3, 't1'), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', Z_REJ(BY), Z_CC]], caption: Z_CAP_PLANNED }, '(3) t1\'s structure'),
+      zNoteIs(v3.notes[0], { status: Z_ST_BOTH, notReady: NRC, noteText: UNDET('t2', 't1'), row: zThingActRow, rowWhat: 'E-ACC-THING-ACT' }, '(3) the merge note'),
+      none === null ? true : `(3) a download (${none?.suggestedFilename?.()}) at the refused Save SDD`,
+      v3s.notice ? allF(eq(v3s.notice.text, `Nothing was saved. ${NRC}`, '(3) the notice'), eq(v3s.notice.link, 'Go to the merge', '(3) its link'),
+        eq([v3s.notice.details?.tag, v3s.notice.details?.open, v3s.notice.details?.summary], ['details', false, Z_DIAG_SUMMARY], '(3) its details (closed)'), eq(v3s.notice.details?.diag, Z_MERGE_DIAG, '(3) the diagnostic in its details')) : '(3) no notice beside Save SDD',
+      eq(dec3, ['', `Accepted by ${BY}`, `Rejected by ${BY}`], '(3) the decisions after the refused save'), eq(v3s.notes.map((x) => x.thing), ['t1'], '(3) the merge note, on t1\'s block, after the refused save'),
+      Array.isArray(acts) ? allF(eq(acts.length, 4, `(3) the acts exported: ${JSON.stringify(acts).slice(0, 500)}`), zMergeAct(acts[0], w, '(3) act 1 (Merge)'), actIs(acts[1], /^decide$/, [Z_NAME, 'accept'], BY, wN, '(3) act 2 (Accept Name)'),
+        actIs(acts[2], /^decide$/, [Z_CC, 'accept'], BY, wC, '(3) act 3 (Accept Cost Center)'), actIs(acts[3], /^decide$/, [Z_CC, 'reject'], BY, wR, '(3) act 4 (Reject Cost Center)')) : '(3) the export has no acts',
+      eq([place.clicked, place.focused, place.inView], [true, true, true], `(3) Go to the merge: the merge note focused and in the viewport (${place.active})`),
+      // (4)
+      eq(v4.notice, null, '(4) the notice after Accept Cost Center'), z27two(v4, '(4)'),
+      eq((J.things || []).map((t) => [t.key, t.label]), [[CCT, 'the cost center an organization is charged to']], '(4) the saved things'),
+      eq((J.mappings || []).map((m) => m.key).sort(), [Z_CC, Z_NAME].sort(), '(4) the saved mappings'), eq((J.mappings || []).map((m) => m.about), [CCT, CCT], '(4) each mapping about th:at:Organization/Cost Center'),
+      eq(J.open, [Z_ORG], '(4) open'), eq(s.requests, [], 'request log'));
+  });
+
+  await scene('W-PRO8-Δ28 (a): Undo merge restores the separate groups, keeps every decision, and is exported as the merge\'s Clear decision (UAT-3 check 7; CV-O2)', async (s) => {
+    const op = await zOpening(s); const { w } = await zMerged(s);
+    const wN = await timed(() => s.accept(Z_NAME)); const wR = await timed(() => s.reject(Z_CC));
+    const wU = await timed(() => zUndo(s, s.page.locator('[data-testid="merge-note"]'))); const v = await zView(s); const dec = await s.decisions();
+    const { acts } = await exportedActs(s);
+    return allF(op, eq(v.mergeNotes, 0, 'merge notes after Undo merge'), eq(v.plannedTexts, [], 'texts "Merge planned: …" after Undo merge'), zNotReadyIs(v, null, 'after Undo merge'),
+      zFigIs(zFig(v, 't2'), { lines: [ZD2], fields: [['Cost Center', Z_REJ(BY), Z_CC]], caption: Z_CAP_PLANNED }, "t2's structure, back"),
+      zFigIs(zFig(v, 't1'), { lines: [ZD1], fields: [['Name', Z_SEL(BY), Z_NAME]], caption: Z_CAP_PLANNED }, "t1's structure"),
+      eq(dec, ['', `Accepted by ${BY}`, `Rejected by ${BY}`], 'the decisions after Undo merge'),
+      eq([v.active?.testid, v.active?.thing], ['structure-thing', 't1'], `the focused element after Undo merge (${JSON.stringify(v.active)})`),
+      Array.isArray(acts) ? allF(eq(acts.length, 4, `the acts exported: ${JSON.stringify(acts).slice(0, 500)}`), zMergeAct(acts[0], w, 'act 1 (Merge)'), actIs(acts[1], /^decide$/, [Z_NAME, 'accept'], BY, wN, 'act 2 (Accept Name)'),
+        actIs(acts[2], /^decide$/, [Z_CC, 'reject'], BY, wR, 'act 3 (Reject Cost Center)'), actIs(acts[3], /^clear/i, ['t1', 't2', ZR], BY, wU, 'act 4 (the Clear decision of the Merge)')) : 'the export has no acts',
+      eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ28 (b): Undo merge with Your name empty: present and enabled, exported with the name "" (UAT-3 check 7; CV-O2)', async (s) => {
+    const op = await zOpening(s); const { w } = await zMerged(s);
+    await s.name(''); const v0 = await zView(s);
+    const wU = await timed(() => zUndo(s, s.page.locator('[data-testid="merge-note"]'))); const v = await zView(s);
+    const { acts } = await exportedActs(s);
+    return allF(op, eq(v0.notes[0]?.undo?.map((u) => u.disabled), [false], 'Undo merge with Your name empty (present and enabled)'),
+      zFig(v, 't2') ? true : "t2's block is not back after Undo merge",
+      Array.isArray(acts) ? allF(eq(acts.length, 2, `the acts exported: ${JSON.stringify(acts).slice(0, 400)}`), zMergeAct(acts[0], w, 'act 1 (Merge)'), actIs(acts[1], /^clear/i, ['t1', 't2', ZR], '', wU, 'act 2 (the Clear decision of the Merge, the name "")')) : 'the export has no acts',
+      eq(s.requests, [], 'request log'));
+  });
+
+  await scene('W-PRO8-Δ29: the structure, the dialog\'s choice, the reviews and Undo merge by keyboard, with names that carry each description and status (UAT-3 check 8; CV-O2)', async (s) => {
+    const op = await zOpening(s);
+    const order = await s.page.evaluate(() => [...document.querySelectorAll('[data-testid="things"] [data-testid="structure-thing"], [data-testid="things"] [data-testid="structure-field"], [data-testid="things"] button')].filter((e) => e.matches('[data-testid^="structure-"]') || (e.textContent || '').trim() === 'Merge with…').map((e) => `${e.closest('[data-testid="thing"]')?.dataset.thing}:${e.dataset.testid === 'structure-field' ? e.dataset.key : e.dataset.testid === 'structure-thing' ? 'structure-thing' : 'Merge with…'}`));
+    const WANT6 = ['t1:structure-thing', `t1:${Z_NAME}`, 't1:Merge with…', 't2:structure-thing', `t2:${Z_CC}`, 't2:Merge with…'];
+    // from the top of the page, Tab through it once, recording each focused element
+    await s.page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); }); await s.page.locator('body').focus().catch(() => {});
+    const sweep = await zTabTo(s, () => false, { max: 160 });
+    const seen = sweep.trail.filter(Boolean).map((a) => `${a.thing}:${a.testid === 'structure-field' ? a.key : a.testid === 'structure-thing' ? 'structure-thing' : a.text === 'Merge with…' ? 'Merge with…' : '-'}`).filter((x) => WANT6.includes(x));
+    const names = await Promise.all([zNamed(s, zT1(s), ZD1, 'structure-thing'), zNamed(s, zT1(s), Z_ARIA('Name', 'undecided', ZD1), 'structure-field'), zNamed(s, zT2(s), ZD2, 'structure-thing'), zNamed(s, zT2(s), Z_ARIA('Cost Center', 'undecided', ZD2), 'structure-field')]);
+    // the field node Name, Enter
+    await zT1(s).locator(`[data-testid="structure-field"][data-key="${Z_NAME}"]`).first().focus(); await s.page.keyboard.press('Enter'); await s.settle(); await s.page.waitForTimeout(200);
+    const aN = await zFocusIs(s, zItemSel(Z_NAME)); const rN = (await zView(s)).items.find((x) => x.key === Z_NAME)?.review?.open;
+    const toTitle = await zTabTo(s, (a) => a.inSummaryOf === 'item-review' && a.key === Z_NAME, { max: 12 });
+    await s.page.keyboard.press('Enter'); await s.settle(); const rClosed = (await zView(s)).items.find((x) => x.key === Z_NAME)?.review?.open;
+    await s.page.keyboard.press('Space'); await s.settle(); const rOpen = (await zView(s)).items.find((x) => x.key === Z_NAME)?.review?.open;
+    // t2's Merge with…, Enter; a choice by Space; Escape
+    await zT2(s).getByRole('button', { name: 'Merge with…', exact: true }).focus(); await s.page.keyboard.press('Enter'); await s.settle();
+    const inDlg = await s.page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+    const toRadio = await zTabTo(s, (a) => a.dialog && a.radio === 't1', { max: 12 }); if (!toRadio.found) await zTabTo(s, (a) => a.dialog && a.radio === 't1', { max: 12, back: true });
+    await s.page.keyboard.press('Space'); await s.settle(); const dE = await zDialog(s);
+    await s.page.keyboard.press('Escape'); await s.settle(); const afterEsc = await s.page.evaluate(() => ({ dialogs: [...document.querySelectorAll('[role="dialog"]')].filter((d) => d.getClientRects().length).length, active: (document.activeElement?.textContent || '').trim(), thing: document.activeElement?.closest('[data-testid="thing"]')?.dataset.thing ?? null, notes: document.querySelectorAll('[data-testid="merge-note"]').length }));
+    // Enter again, the choice, Tab to Merge, Enter
+    const t0m = Date.now(); await s.page.keyboard.press('Enter'); await s.settle();
+    const r2 = await zTabTo(s, (a) => a.dialog && a.radio === 't1', { max: 12 }); if (!r2.found) await zTabTo(s, (a) => a.dialog && a.radio === 't1', { max: 12, back: true });
+    await s.page.keyboard.press('Space'); await s.settle();
+    const toMerge = await zTabTo(s, (a) => a.dialog && a.tag === 'button' && a.text === 'Merge', { max: 12 });
+    await s.page.keyboard.press('Enter'); await s.settle(); const wm = { t0: t0m, t1: Date.now() }; const vM = await zView(s);
+    // the field node Cost Center in t1's structure (it precedes the note: Shift+Tab), Enter; Tab to its Accept, Enter
+    const toCC = await zTabTo(s, (a) => a.testid === 'structure-field' && a.key === Z_CC && a.thing === 't1', { back: true, max: 40 });
+    const ccName = await zNamed(s, zT1(s), Z_ARIA('Cost Center', 'undecided', ZD1), 'structure-field');
+    await s.page.keyboard.press('Enter'); await s.settle(); await s.page.waitForTimeout(200); const aC = await zFocusIs(s, zItemSel(Z_CC)); const rC = (await zView(s)).items.find((x) => x.key === Z_CC)?.review?.open;
+    const toAcc = await zTabTo(s, (a) => a.tag === 'button' && a.key === Z_CC && a.text === 'Accept', { max: 30 });
+    const t0a = Date.now(); await s.page.keyboard.press('Enter'); await s.settle(); const wa = { t0: t0a, t1: Date.now() }; const vA = await zView(s);
+    // Undo merge, by Tab or Shift+Tab
+    let toUndo = await zTabTo(s, (a) => a.tag === 'button' && a.text === 'Undo merge', { max: 40 }); if (!toUndo.found) toUndo = await zTabTo(s, (a) => a.tag === 'button' && a.text === 'Undo merge', { max: 80, back: true });
+    const t0u = Date.now(); await s.page.keyboard.press('Enter'); await s.settle(); const wu = { t0: t0u, t1: Date.now() }; const vU = await zView(s); const dec = await s.decisions();
+    const { acts } = await exportedActs(s);
+    return allF(op, eq([...order].sort(), [...WANT6].sort(), 'the four nodes and the two Merge with… on the page'), eq(seen, order, 'Tab reaches t1\'s and t2\'s thing nodes, Name, Cost Center and both Merge with…, each once, in document order'),
+      eq(names, [true, true, true, true], 'the four nodes\' accessible names (W-PRO8-Δ24\'s)'),
+      eq([aN.focused, rN], [true, true], `Enter on the field node Name: Name's review open and its item focused (${aN.active})`),
+      eq(toTitle.found, true, `Tab from Name's item reaches its title (the review's summary): ${JSON.stringify(toTitle.trail.slice(-3))}`), eq([rClosed, rOpen], [false, true], 'Enter on the title closes the review; Space opens it again'),
+      eq(inDlg, true, 'Enter on t2\'s Merge with…: the dialog open with focus inside it'), eq(dE?.effect, Z_EFFECT(ZD2, ZD1, ['Name', 'Cost Center']), 'the dialog\'s effect text after Space on t1\'s choice'),
+      eq([afterEsc.dialogs, afterEsc.active, afterEsc.thing, afterEsc.notes], [0, 'Merge with…', 't2', 0], 'Escape: the dialog closed with no merge, focus on t2\'s Merge with…'),
+      eq(toMerge.found, true, 'Tab reaches the dialog\'s Merge'), eq(vM.active?.testid, 'merge-note', `Enter on Merge: the merge made, the merge note focused (${JSON.stringify(vM.active)})`), zAfterMerge(vM, 'after the keyboard merge'),
+      eq([toCC.found, ccName], [true, true], `Shift+Tab reaches the field node Cost Center in t1's structure, named ${JSON.stringify(Z_ARIA('Cost Center', 'undecided', ZD1))}`),
+      eq([aC.focused, rC], [true, true], `Enter on it: Cost Center's review open and its item focused (${aC.active})`), eq(toAcc.found, true, 'Tab reaches Cost Center\'s Accept'),
+      eq(vA.items.find((x) => x.key === Z_CC)?.decision, `Accepted by ${BY}`, 'Enter on Accept: Cost Center'), eq(zFig(vA, 't1')?.fields.find((x) => x.key === Z_CC)?.status, Z_SEL(BY), 'its node after Accept'),
+      eq(toUndo.found, true, 'Tab or Shift+Tab reaches Undo merge'),
+      eq([vU.mergeNotes, vU.active?.testid, vU.active?.thing], [0, 'structure-thing', 't1'], `Enter on Undo merge: no merge note, t1's thing node focused (${JSON.stringify(vU.active)})`),
+      zFigIs(zFig(vU, 't2'), { lines: [ZD2], fields: [['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_PLANNED }, "after Undo merge: t2's structure"), eq(dec, ['', '', `Accepted by ${BY}`], 'the decisions after Undo merge (Cost Center accepted, Name undecided)'),
+      Array.isArray(acts) ? allF(eq(acts.length, 3, `the acts exported: ${JSON.stringify(acts).slice(0, 400)}`), zMergeAct(acts[0], wm, 'act 1 (Merge)'), actIs(acts[1], /^decide$/, [Z_CC, 'accept'], BY, wa, 'act 2 (Accept Cost Center)'), actIs(acts[2], /^clear/i, ['t1', 't2', ZR], BY, wu, 'act 3 (the Clear decision of the Merge)')) : 'the export has no acts',
+      eq(s.requests, [], 'request log'));
+  });
+
+  await scene('W-PRO8-Δ30 (a): control: E-ACC-THING-ACT after Reject thing on the survivor (F3) keeps its own explanation, with no not-ready text (UAT-3; CV-O3)', async (s) => {
+    const op = await zOpening(s); await zMergeT2(s, 'Merge'); await s.rejectThing('t1');
+    const none = await s.saveNone(); const v = await zView(s); const n = v.notes[0]; const card = v.cards.find((c) => c.key === Z_ORG);
+    return allF(op, none === null ? true : 'a download at the refused save',
+      eq(n?.status, Z_ST_BOTH, 'the merge status'), eq(n?.rowsInView.filter((r) => r.check && zThingActRow(r.text)).length, 1, "the save check's row (E-ACC-THING-ACT, key —), in view on the merge note"),
+      eq(n?.previewInView, [Z_PREVIEW], 'the preview note after it, in view'), eq(n?.notReadyAny ?? null, null, 'merge-not-ready on the note'), zNotReadyIs(v, null, 'the page'),
+      eq([card?.outcome, card?.link], [Z_ELSEWHERE, 'Go to the merge'], "t1's card's answer 5"),
+      eq([v.notice?.text, v.notice?.link], [MERGE_NOTICE, 'Go to the merge'], 'the notice (W-PRO8-Δ14\'s)'), eq(v.notice?.summaries, [], `the notice's details (none; no ${JSON.stringify(Z_DIAG_SUMMARY)})`), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ30 (b): control: E-ACC-THING-ACT on a merge whose items are all shown with a later reply keeps its own explanation (UAT-3; CV-O3)', async (s) => {
+    const op = await zOpening(s); await zMergeT2(s, 'Merge');
+    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); for (const k of KEYS) await s.accept(k);
+    const none = await s.saveNone(); const v = await zView(s); const n = v.notes[0];
+    return allF(op, none === null ? true : 'a download at the refused save', eq(v.notes.length, 1, 'merge notes'), eq(n?.sec, ZR, "the merge note in A's section"),
+      eq(n?.status, 'Merge planned: these two proposed things will be one thing.', "A's merge status (no field about A's things is shown with A)"),
+      eq(n?.rowsInView.filter((r) => r.check && zThingActRow(r.text)).length, 1, "the save check's row, in view on the merge note"), eq(n?.previewInView, [Z_PREVIEW], 'the preview note after it, in view'),
+      zNotReadyIs(v, null, 'the page'), eq([v.notice?.text, v.notice?.link], [MERGE_NOTICE, 'Go to the merge'], 'the notice (W-PRO1-Δ21 (b)\'s)'), eq(v.notice?.summaries, [], "the notice's details (none)"), eq(s.requests, [], 'request log'));
+  });
+  await scene('W-PRO8-Δ30 (c): control: E-ACC-UNCONFIRMED, with no merge, has no merge text (UAT-3; CV-O3)', async (s) => {
+    await things8(s, rd(W('minimal/proposal-thing-ice.txt'))); await s.name(BY); for (const k of KEYS) await s.accept(k);
+    const none = await s.saveNone(); const v = await zView(s);
+    return allF(none === null ? true : 'a download at the refused save', zNotReadyIs(v, null, 'the page'), eq(v.plannedTexts, [], 'texts "Merge planned: …"'),
+      (v.notice?.text || '').startsWith('Nothing was saved. th:at:Organization/Cost Center: ') && (v.notice?.text || '').endsWith('(E-ACC-UNCONFIRMED; its row is on the thing.)') ? true : `the notice: ${JSON.stringify(v.notice)}`,
+      eq(v.notice?.summaries, [], "the notice's details (none)"), eq(s.requests, [], 'request log'));
+  });
+
 }
 
 // ---------- run ----------

@@ -1,0 +1,112 @@
+// Task Z self-test (the judge, Claude, an agent, at the direction of Aaron Damiano, registrar and product owner, relayed
+// by the SDD orchestrator): the Task Z helpers of harness/h-o1.mjs and the Task Z V-O1 clauses of
+// harness/props/v-o10.mjs, each sliced from its committed file between its markers, against mock.mjs (a page written from
+// the UI contract's UAT-3 rows and CV-O2/CV-O3's texts) and against mutations of it, each of which must be caught by every
+// check that applies to it.
+//   node review/proposals/prop-008/m8/judge-z/selftest/run.mjs   (from a folder whose node_modules holds playwright)
+import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mockHtml, NAME, CC, ORG } from './mock.mjs';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../../../../..');
+const rd = (p) => readFileSync(p, 'utf8'); const W = (p) => join(ROOT, 'fixtures/witnesses', p); const BY = 'Aaron Damiano';
+const eq = (a, b, what) => (JSON.stringify(a) === JSON.stringify(b) ? true : `${what}: got ${JSON.stringify(a)?.slice(0, 300)}, want ${JSON.stringify(b)?.slice(0, 300)}`);
+const allF = (...xs) => { const f = xs.filter((x) => x !== true); return f.length ? f.join(' | ') : true; };
+const termLabel = (c) => ({ 'cco:ont00001180': 'Organization' }[c] ?? c);
+const slice = (file, a, b) => { const t = rd(join(ROOT, file)); const i = t.indexOf(a), j = t.indexOf(b); if (i < 0 || j < i) throw new Error(`markers not found in ${file}`); return t.slice(i, j); };
+// the Task Z helpers of h-o1.mjs, from their marker to their end marker
+const H = new Function('rd', 'W', 'eq', 'allF', 'termLabel', `${slice('harness/h-o1.mjs', '// ----- Task Z: UAT-3, merge clarity', '// ----- end of Task Z helpers -----')};
+  return { Z_CAP_PLANNED, Z_CAP_SELECTED, Z_SEL, Z_REJ, Z_ARIA, Z_NOT_READY, Z_UNDO, zDesc, zView, zFig, zFigIs, zNoteIs, zNotReadyIs, zTabTo, zNamed, zUndo };`)(rd, W, eq, allF, termLabel);
+// the Task Z V-O1 clauses of v-o10.mjs, from their marker to their end marker
+const V = new Function(`${slice('harness/props/v-o10.mjs', "// ----- Task Z: V-O1's UAT-3 clauses, pure", '// ----- end of Task Z V-O1 clauses -----')};
+  return { ZV, zvCause, zvFigure, zvExplain, zvNotReady, zvStatus, zvNames };`)();
+
+const ZD1 = H.zDesc('minimal/proposal-things.txt', 't1'), ZD2 = H.zDesc('minimal/proposal-things.txt', 't2');
+const ST_BOTH = 'Merge planned: Name and Cost Center will describe the same Organization.';
+const NEUTRAL = 't2 and t1 are to be merged; the key they will be saved as is not yet determined.';
+const rowPred = (t) => t.startsWith('E-ACC-THING-ACT · — · ');
+const browser = await chromium.launch(); const out = [];
+async function view(st) { const page = await browser.newPage(); await page.setContent(mockHtml(st)); const s = { page, settle: () => page.waitForTimeout(30) }; return { s, v: await H.zView(s) }; }
+const report = (what, r, wantTrue) => { const ok = wantTrue ? r === true : r !== true; out.push(ok); console.log(`${ok ? 'ok  ' : 'BAD '} ${what}${r === true ? '' : ': ' + String(r).slice(0, 400)}`); return ok; };
+const nrCount = (s) => s.page.evaluate(() => (document.body.textContent.match(/This merge is not ready to save\./g) || []).length);
+
+// ---- the model's states (V-O1): the U4 state and its variants, things as {report, id}
+const A = { report: 'R', id: 't2' }, B = { report: 'R', id: 't1' }; const same = (u, v) => JSON.stringify(u) === JSON.stringify(v);
+const V0 = { res: false, ref: false, rejType: false };
+const stOf = (o = {}) => ({ code: 'E-ACC-THING-ACT', unmodelled: false, splitsOrConfirms: 0, same,
+  merges: [{ things: [A, B], views: [o.vA || V0, o.vB || V0], first: B }],
+  attrs: [{ key: NAME, accepted: !!o.nameAcc, about: o.aboutN || B }, { key: CC, accepted: !!o.ccAcc, about: o.aboutC || A }], ...o.st });
+const NAMES = new Map([[NAME, ['Name', 'Organization']], [CC, ['Cost Center', 'Organization']]]);
+const nrOf = (c) => V.zvNotReady(V.zvNames(c.fields, c.fields, NAMES));
+// zView's figure and notes in the form V-O1's observation gives them
+const fOf = (f) => ({ fig: f.figure, first: f.first && f.tag === 'figure', legend: f.legend, thingTag: f.thingNode?.tag?.toUpperCase() ?? null, merged: f.thingNode?.merged ?? null, lines: f.thingNode?.lines || [], empty: f.empty, caption: f.caption, links: f.links.length,
+  fields: f.fields.map((x) => ({ key: x.key, tag: x.tag.toUpperCase(), name: x.name, status: x.status, aria: x.aria })) });
+const notesOf = (v) => v.notes.map((n) => ({ z: { notReady: n.notReadyAny, rowIn: !!n.details?.rows.some((r) => r.check) } }));
+const vFig = (v, thing, keys, dec, merged, caption) => V.zvFigure(fOf(H.zFig(v, thing)), { keys, status: (k) => V.zvStatus({ d: dec[k] ? { d: dec[k][0], by: dec[k][1] } : null, carried: false, recon: false }), names: new Map(keys.map((k) => [k, NAMES.get(k)[0]])), merged, mergedMany: false, caption: caption ?? V.ZV.PLANNED });
+const vExplain = async (s, v, c, iM = 0) => V.zvExplain(c, { notes: notesOf(v), iM, nr: c.holds ? nrOf(c) : null, cards: v.cards.map((k) => ({ outcome: k.outcome, link: k.link })), notice: undefined, rows: v.saveRows, nrCount: await nrCount(s) });
+const lst = (bad) => (bad.length ? bad.join('; ') : true);
+
+// ---- the model alone (CV-O3 (a)–(d))
+{ const c = V.zvCause(stOf()); report('model: U4 state, (a)–(d) hold, fields Name then Cost Center', eq([c.holds, c.fields], [true, [NAME, CC]], 'U4'), true);
+  report('model: the text for Name and Cost Center', eq(nrOf(c), 'This merge is not ready to save. Review the Name and Cost Center mappings, or undo the merge.', 'text'), true);
+  const c2 = V.zvCause(stOf({ nameAcc: true, vB: { res: true, ref: false, rejType: false } })); report('model: Name accepted, only Cost Center', eq([c2.holds, c2.fields, nrOf(c2)], [true, [CC], 'This merge is not ready to save. Review the Cost Center mapping, or undo the merge.'], 'Name accepted'), true);
+  report('model: F3 (t1 the referent of a rejected type), (c) fails', eq([V.zvCause(stOf({ vB: { res: false, ref: false, rejType: true } })).holds], [false], 'F3'), true);
+  report('model: E-ACC-UNCONFIRMED is never this cause', eq([V.zvCause(stOf({ st: { code: 'E-ACC-UNCONFIRMED' } })).holds, V.zvCause(stOf({ st: { code: 'E-ACC-UNCONFIRMED' } })).free], [false, true], 'other code'), true);
+  report('model: items shown with a later reply (W-PRO1-Δ21 (b)), (d) fails', eq(V.zvCause(stOf({ aboutN: { report: 'R2', id: 't1' }, aboutC: { report: 'R2', id: 't2' } })).holds, false, 'later reply'), true);
+  report('model: two referents, both resolved, (b) fails', eq(V.zvCause(stOf({ vA: { res: true, ref: true, rejType: false }, vB: { res: true, ref: true, rejType: false } })).holds, false, 'two referents'), true);
+  report('model: a chain of merges is not judged', eq(V.zvCause(stOf({ st: { merges: [{ things: [A, B], views: [V0, V0], first: B }, { things: [B, { report: 'R', id: 't3' }], views: [V0, V0], first: B }] } })).judged, false, 'chain'), true);
+  report('model: a refused split with no refused merge, (a) fails', eq(V.zvCause(stOf({ vA: { res: true, ref: false, rejType: false }, vB: { res: true, ref: false, rejType: false }, st: { splitsOrConfirms: 1 } })).holds, false, 'split'), true);
+  report('model: statuses', eq([V.zvStatus({ d: null, carried: false }), V.zvStatus({ d: { d: 'accept', by: BY } }), V.zvStatus({ d: { d: 'reject', by: BY } }), V.zvStatus({ d: null, carried: true, recon: false }), V.zvStatus({ d: null, carried: true, recon: true })],
+    ['undecided', `selected for saving by ${BY}`, `rejected by ${BY}`, 'carried from the previous SDD', 'carried from the previous SDD, reconsidered'], 'statuses'), true);
+  report("model: {type}'s {name} where two share a name", eq(V.zvNames(['a', 'b', 'c'], ['a', 'b', 'c'], new Map([['a', ['Name', 'Person']], ['b', ['Name', 'Organization']], ['c', ['Cost Center', 'Organization']]])), ["Person's Name", "Organization's Name", 'Cost Center'], 'names'), true); }
+
+// ---- the mock, unmutated: every check passes
+const D24 = { merged: false, dec: {} }; const D26 = { merged: true, dec: {}, notReady: ['Name', 'Cost Center'] };
+const D28 = { merged: true, dec: { [NAME]: ['accept', BY], [CC]: ['reject', BY] }, notReady: ['Cost Center'] };
+const U4 = V.zvCause(stOf()), U28 = V.zvCause(stOf({ nameAcc: true, vB: { res: true, ref: false, rejType: false } }));
+{ const { s, v } = await view(D24);
+  report('Δ24 mock: the two structures (H-O1)', allF(H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1], fields: [['Name', 'undecided', NAME]], caption: H.Z_CAP_PLANNED }, 't1'), H.zFigIs(H.zFig(v, 't2'), { lines: [ZD2], fields: [['Cost Center', 'undecided', CC]], caption: H.Z_CAP_PLANNED }, 't2'), H.zNotReadyIs(v, null, 'Δ24'), eq(v.idHits, [], 'ids in view')), true);
+  report('Δ24 mock: the structures (V-O1)', lst([...vFig(v, 't1', [NAME], {}, false), ...vFig(v, 't2', [CC], {}, false)]), true);
+  report('Δ24 mock: no explanation (V-O1, a state with no merge)', lst(await vExplain(s, v, { judged: true, holds: false, why: 'no merge', free: true })), true); await s.page.close(); }
+{ const { s, v } = await view(D26);
+  report('Δ26 mock: one planned thing, the note, the text (H-O1)', allF(H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', 'undecided', NAME], ['Cost Center', 'undecided', CC]], caption: H.Z_CAP_PLANNED }, 't1'),
+    H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note'), H.zNotReadyIs(v, ['Name', 'Cost Center'], 'Δ26'), eq(v.idHits, [], 'ids in view')), true);
+  report('Δ26 mock: structure and explanation (V-O1)', lst([...vFig(v, 't1', [NAME, CC], {}, true), ...(await vExplain(s, v, U4))]), true);
+  report('Δ26 mock: the field node is named by its aria-label (H-O1)', (await H.zNamed(s, s.page.locator('body'), H.Z_ARIA('Name', 'undecided', ZD1), 'structure-field')) ? true : 'not named', true);
+  const t = await H.zTabTo(s, (a) => a.testid === 'structure-field' && a.key === CC); await s.page.keyboard.press('Enter'); await s.settle(); const v2 = await H.zView(s);
+  report('Δ26 mock: Tab to the Cost Center node, Enter: its item focused, review open (H-O1)', allF(t.found ? true : 'not reached by Tab', eq([v2.active?.testid, v2.active?.key], ['item', CC], 'focus'), eq(v2.items.find((i) => i.key === CC)?.review?.open, true, 'review open')), true);
+  await s.page.locator('[data-testid="structure-thing"]').first().focus(); await s.page.keyboard.press('Space'); await s.settle(); const v3 = await H.zView(s);
+  report('Δ26 mock: Space on the thing node opens and focuses its details (H-O1)', eq([v3.active?.inDetails, H.zFig(v3, 't1').thingDetails.open], ['thing-details', true], 'thing node'), true); await s.page.close(); }
+{ const { s, v } = await view(D28);
+  report('Δ28 mock: before Undo merge (V-O1: statuses and the Cost Center text)', lst([...vFig(v, 't1', [NAME, CC], D28.dec, true), ...(await vExplain(s, v, U28))]), true);
+  await H.zUndo(s, s.page.locator('[data-testid="merge-note"]')); const v2 = await H.zView(s);
+  report('Δ28 mock: after Undo merge, two groups, decisions kept, focus on the thing node (H-O1)', allF(H.zFigIs(H.zFig(v2, 't2'), { lines: [ZD2], fields: [['Cost Center', H.Z_REJ(BY), CC]], caption: H.Z_CAP_PLANNED }, 't2'), H.zFigIs(H.zFig(v2, 't1'), { lines: [ZD1], fields: [['Name', H.Z_SEL(BY), NAME]], caption: H.Z_CAP_PLANNED }, 't1'), eq([v2.active?.testid, v2.active?.thing], ['structure-thing', 't1'], 'focus'), eq(v2.mergeNotes, 0, 'notes')), true);
+  report('Δ28 mock: after Undo merge (V-O1)', lst([...vFig(v2, 't1', [NAME], D28.dec, false), ...vFig(v2, 't2', [CC], D28.dec, false)]), true); await s.page.close(); }
+
+// ---- mutations: each must be caught by every check that applies
+const muts = [];
+const mut = (what, fn) => muts.push([what, fn]);
+mut('the explanation shown for another cause (F3: t1 the referent of a rejected type, as after Reject thing; W-PRO8-Δ30 (a))', async () => { const { s, v } = await view(D26);
+  const r = [H.zNotReadyIs(v, null, 'Δ30 (a)'), lst(await vExplain(s, v, V.zvCause(stOf({ vB: { res: false, ref: false, rejType: true } }))))]; await s.page.close(); return r; });
+mut('a wrong field list (Cost Center and Name)', async () => { const { s, v } = await view({ ...D26, notReady: ['Cost Center', 'Name'] });
+  const r = [allF(H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note'), H.zNotReadyIs(v, ['Name', 'Cost Center'], 'Δ26')), lst(await vExplain(s, v, U4))]; await s.page.close(); return r; });
+mut('a field list missing Cost Center', async () => { const { s, v } = await view({ ...D26, notReady: ['Name'] });
+  const r = [H.zNotReadyIs(v, ['Name', 'Cost Center'], 'Δ26'), lst(await vExplain(s, v, U4))]; await s.page.close(); return r; });
+mut("a field node's status disagreeing with its item's decision (Name accepted, node undecided)", async () => { const { s, v } = await view({ ...D28, statusOverride: { [NAME]: 'undecided' } });
+  const r = [H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', H.Z_SEL(BY), NAME], ['Cost Center', H.Z_REJ(BY), CC]], caption: H.Z_CAP_PLANNED }, 't1'), lst(vFig(v, 't1', [NAME, CC], D28.dec, true))]; await s.page.close(); return r; });
+mut('Undo merge that also clears the acceptance of Name', async () => { const { s } = await view({ ...D28, undoClearsName: true }); await H.zUndo(s, s.page.locator('[data-testid="merge-note"]')); const v = await H.zView(s);
+  const r = [H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1], fields: [['Name', H.Z_SEL(BY), NAME]], caption: H.Z_CAP_PLANNED }, 't1'), lst(vFig(v, 't1', [NAME], D28.dec, false))]; await s.page.close(); return r; });
+mut('a field node that is not keyboard-operable (a div)', async () => { const { s, v } = await view({ ...D26, fieldTag: 'div' }); const t = await H.zTabTo(s, (a) => a.testid === 'structure-field', { max: 40 });
+  const r = [allF(H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', 'undecided', NAME], ['Cost Center', 'undecided', CC]], caption: H.Z_CAP_PLANNED }, 't1'), t.found ? true : 'no field node reached by Tab'), (t.found ? true : 'Tab reaches no field node'), lst(vFig(v, 't1', [NAME, CC], {}, true))]; await s.page.close(); return r; });
+mut('t1 in the primary text (the thing node)', async () => { const { s, v } = await view({ ...D26, idInView: true }); const r = [eq(v.idHits, [], 'texts in view naming t1, t2, R-S39 or E-ACC-*')]; await s.page.close(); return r; });
+mut('the caption says selected for saving while every field is undecided', async () => { const { s, v } = await view({ ...D24, caption: 'Structure selected for saving: nothing is written until Save SDD.' });
+  const r = [H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1], fields: [['Name', 'undecided', NAME]], caption: H.Z_CAP_PLANNED }, 't1'), lst(vFig(v, 't1', [NAME], {}, false))]; await s.page.close(); return r; });
+mut("the save check's row in view on the note, not in the merge's details", async () => { const { s, v } = await view({ ...D26, rowInView: true });
+  const r = [H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note'), lst(await vExplain(s, v, U4))]; await s.page.close(); return r; });
+mut('the merge note keeps a Clear decision beside Undo merge', async () => { const { s, v } = await view({ ...D26, clearButton: true });
+  const r = [H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note')]; await s.page.close(); return r; });
+let caught = 0;
+for (const [what, fn] of muts) { const rs = await fn(); const all = rs.every((x) => x !== true); if (all) caught++; out.push(all); console.log(`${all ? 'ok  ' : 'BAD '} mutation caught by ${rs.length === 1 ? 'its check' : `all ${rs.length} checks`}: ${what}${rs.map((x, i) => `\n       [${i + 1}] ${x === true ? 'NOT CAUGHT' : String(x).slice(0, 220)}`).join('')}`); }
+console.log(`mutations caught: ${caught} of ${muts.length}`);
+await browser.close(); console.log(out.every(Boolean) ? 'SELFTEST OK' : 'SELFTEST FAILED'); process.exitCode = out.every(Boolean) ? 0 : 1;
