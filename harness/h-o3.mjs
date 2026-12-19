@@ -1253,13 +1253,14 @@ const savedView = (s) => s.p.evaluate(() => {
       conn: conn ? { heading: norm(tid(conn, 'connections-heading')?.textContent), out: list(og), inc: list(ic), none: nr ? norm(nr.textContent) : null, rest: textOut(conn, '[data-testid="connections-heading"], [data-testid="no-relationships"]'), outFirst: og && ic ? !!(og.compareDocumentPosition(ic) & Node.DOCUMENT_POSITION_FOLLOWING) : null } : null,
       details: cd && cd.tagName === 'DETAILS' ? det(cd) : cd ? { tag: cd.tagName.toLowerCase() } : null, plain: textOut(c, 'details') };
   };
-  const ro = document.querySelector('[data-testid="read-only"]'); const sc = document.querySelector('[data-testid="saved-cards"]'), ri = document.querySelector('[data-testid="relationship-index"]');
+  // Task W: `read-only` is the pane's marker (UI contract "An SDD open"), not a container: the sections stand in the main pane that holds it
+  const ro = document.querySelector('[data-testid="read-only"]'); const pane = ro ? ro.closest('main') : null; const sc = document.querySelector('[data-testid="saved-cards"]'), ri = document.querySelector('[data-testid="relationship-index"]');
   const only = document.querySelector('[data-testid="sdd-only"]'), rv = document.querySelector('[data-testid="review"]'), ritems = document.querySelector('[data-testid="review-items"]'), head = document.querySelector('[data-testid="pane-title"]');
   const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && !a.contains(b));
   const items = [...document.querySelectorAll('[data-testid="item"]')].filter((e) => (rv && rv.contains(e)) || (ritems && ritems.contains(e)));
   return { title: norm(head?.textContent), readOnly: !!ro, only: only ? norm(only.textContent) : null,
     prompts: document.querySelectorAll('[data-testid="review-prompts"] details').length, replies: document.querySelectorAll('[data-testid="review-replies"] details').length, reviewText: rv ? norm(rv.textContent) : '',
-    place: { sc: !!sc, ri: !!ri, inRo: !!(ro && sc && ri && ro.contains(sc) && ro.contains(ri)), afterHead: before(head, sc), scFirst: before(sc, ri), afterOnly: only ? before(only, sc) && before(only, ri) : null, beforeReview: rv ? before(ri, rv) && before(sc, rv) : ritems ? before(ri, ritems) && before(sc, ritems) : null },
+    place: { sc: !!sc, ri: !!ri, inRo: !!(pane && sc && ri && pane.contains(sc) && pane.contains(ri)), afterHead: before(head, sc), scFirst: before(sc, ri), afterOnly: only ? before(only, sc) && before(only, ri) : null, beforeReview: rv ? before(ri, rv) && before(sc, rv) : ritems ? before(ri, ritems) && before(sc, ritems) : null },
     scHeading: norm(tid(sc, 'saved-cards-heading')?.textContent), cards: sc ? [...sc.querySelectorAll('[data-testid="saved-card"]')].map(card) : [],
     riHeading: norm(tid(ri, 'relationship-index-heading')?.textContent), index: ri ? [...ri.querySelectorAll('[data-testid="rel-row"]')].map(relRow) : [],
     scText: sc ? norm(sc.textContent) : null, riText: ri ? norm(ri.textContent) : null, scPlain: textOut(sc, 'details'), riPlain: textOut(ri, 'details'),
@@ -1304,7 +1305,7 @@ const rowSig = (r) => JSON.stringify([r?.rel?.text, (r?.rel?.ends || []).map((e)
 /** CV-O4 judged against SDD j: placement, cards, connections, the index, agreement, details, the review's first lines. */
 function cv04Check(v, j, what, { form = 'review' } = {}) {
   const W4 = cv04Want(j); const res = []; const p = v.place;
-  res.push(eq([p.sc, p.ri, p.inRo], [true, true, true], `${what}: saved-cards and relationship-index inside the read-only pane`));
+  res.push(eq([p.sc, p.ri, p.inRo], [true, true, true], `${what}: saved-cards and relationship-index inside the main pane, the one with data-testid="read-only"`));
   if (!p.sc || !p.ri) return res.join(' | ');
   res.push(eq([p.afterHead, p.scFirst, p.beforeReview], [true, true, true], `${what}: after the header, Saved record types then Relationship index, both before the ${form === 'review' ? 'review' : 'mappings (review-items)'}`));
   if (form === 'none') res.push(eq(p.afterOnly, true, `${what}: both after the text that says the view shows what the SDD records`));
@@ -1383,7 +1384,7 @@ async function follow(s, sel, want, how, what) {
 }
 const cardEnd = (card, list, row, end) => `[data-testid="saved-cards"] [data-testid="saved-card"][data-key="${card}"] [data-testid="${list}"] [data-testid="rel-row"][data-key="${row}"] [data-testid="rel-end"][data-end="${end}"]`;
 const idxEnd = (row, end) => `[data-testid="relationship-index"] [data-testid="rel-row"][data-key="${row}"] [data-testid="rel-end"][data-end="${end}"]`;
-const itemEnd = (item, end) => `[data-testid="read-only"] [data-testid="item"][data-key="${item}"] > [data-testid="rel-text"] [data-testid="rel-end"][data-end="${end}"]`;
+const itemEnd = (item, end) => `main [data-testid="item"][data-key="${item}"] > [data-testid="rel-text"] [data-testid="rel-end"][data-end="${end}"]`;
 const LINKS18 = {
   a: [[cardEnd('ot:Blade Server', 'outgoing', 'ct:ot:Blade Server', 'target'), 'ot:Server', "Blade Server's card, its containment row's Server"], [idxEnd('ct:ot:Hard Drive', 'target'), 'ot:Server', "the index's Hard Drive containment row's Server"],
     [idxEnd('ct:ot:Hard Drive', 'source'), 'ot:Hard Drive', "the index's Hard Drive containment row's Hard Drive"], [idxEnd('ct:ot:Blade Server', 'source'), 'ot:Blade Server', "the index's Blade Server containment row's Blade Server"]],
@@ -1463,10 +1464,10 @@ await scene('W-PRJ-Δ19 (UAT-2; CV-O4, PR-O3(c)): opening and following the view
     await s.openFolder(); await openSdd(s, f.path); await s.p.locator('[data-testid="read-only"]').waitFor({ timeout: 10000 }).catch(() => {}); await s.settle();
     const v = await savedView(s);
     // every end link of every card, of the index and of the review's first lines
-    const links = s.p.locator('[data-testid="read-only"] a[data-testid="rel-end"]'); const nLinks = await links.count();
+    const links = s.p.locator('main a[data-testid="rel-end"]'); /* Task W: the main pane (read-only is its marker) */ const nLinks = await links.count();
     for (let i = 0; i < nLinks; i++) { await links.nth(i).click(); await s.settle(); }
     // open and close every details element of the view (in document order, then closed in reverse)
-    const det = s.p.locator('[data-testid="read-only"] details'); const nDet = await det.count(); let toggled = 0;
+    const det = s.p.locator('main details'); const nDet = await det.count(); let toggled = 0;
     for (let i = 0; i < nDet; i++) { const sm = det.nth(i).locator(':scope > summary'); if (await sm.isVisible()) { await sm.click(); toggled++; } }
     for (let i = nDet - 1; i >= 0; i--) { const d = det.nth(i); if ((await d.getAttribute('open')) !== null && (await d.locator(':scope > summary').isVisible())) await d.locator(':scope > summary').click(); }
     await s.settle(); await s.p.waitForTimeout(1500);

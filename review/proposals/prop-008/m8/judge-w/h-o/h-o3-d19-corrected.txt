@@ -1,0 +1,4 @@
+H-O3 against http://127.0.0.1:59339/ (Chromium 141.0.7390.37)
+PASS  W-PRJ-Δ19 (UAT-2; CV-O4, PR-O3(c)): opening and following the view writes nothing, downloads nothing, requests nothing; Accepted by as the file holds it; Download SDD gives the file; New SDD from this gives W-PRJ-Δ13's draft with no cards and no index
+
+ok: all 1 H-O3 checks pass
