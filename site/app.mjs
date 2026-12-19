@@ -832,15 +832,18 @@ function draftThingEl(op, b, opts) {
   const elsewhere = b.splitElsewhere || null;
   const save = project.mode === 'project' ? 'Save SDD to project' : 'Save SDD';
   const blockKey = `${b.reportSha} ${b.token}`;
-  // The things the node names: the block's own, then the things merged into it here.
+  // CV-O2, Order (2026-12-19, UAT3-B1 settled): the block's thing order (session: the latest merge, not undone, whose
+  // thing order holds the block's thing; else the thing alone). On a block that shows a merge the node names every
+  // thing of it in that order; else the block's own thing. No decision, survivor or block placement changes it.
   const own = { token: b.token, label: b.label, class: b.class, classLabel: b.class ? op.terms.label(b.class) : null, known: Boolean(b.known) };
-  const things = [own];
-  for (const n of b.mergeNotes) for (const f of n.things || []) if (f.token !== b.token && !things.some((t) => t.token === f.token)) things.push(f);
+  const order = Array.isArray(b.order) && b.order.length ? b.order : [own];
   const merged = b.mergeNotes.length > 0;
-  // The field nodes: the attribute items shown in the block, those about the block's own thing first, then those about
-  // the thing merged away (by the proposal shown, before the merge re-points it), each in skeleton order.
+  const things = merged ? order : [own];
+  // The field nodes: the attribute items shown in the block in the thing order's field order: for each thing in turn,
+  // the items about it (by the proposal shown, before the merge re-points it), each in skeleton order.
   const keys = (opts.block ? opts.block.items : []).filter((k) => opts.byKey.get(k)?.kind === 'attribute');
-  const rank = (k) => { const i = things.findIndex((t) => t.token === opts.byKey.get(k).aboutToken); return i < 0 ? 0 : i; };
+  const ownRank = Math.max(0, order.findIndex((t) => t.token === b.token));
+  const rank = (k) => { const i = order.findIndex((t) => t.token === opts.byKey.get(k).aboutToken); return i < 0 ? ownRank : i; };
   const ordered = keys.map((k, i) => ({ k, i, r: rank(k) })).sort((x, y) => x.r - y.r || x.i - y.i).map((x) => x.k);
   const fields = ordered.map((k) => ({ key: k, name: cm.items.get(k).name, type: cm.items.get(k).typeName }));
   const names = fieldNames(fields);
@@ -1171,23 +1174,29 @@ function mergeDialogEl(b) {
     list.sort((x, y) => (order.get(x.key) ?? 0) - (order.get(y.key) ?? 0));
     return list.map((it) => ({ key: it.key, name: V.cm.items.get(it.key)?.name ?? it.key, type: V.cm.items.get(it.key)?.typeName ?? '' }));
   };
-  /** The position of a thing's block on the page (known things that no section shows a block for come last). */
-  const blockPos = (() => {
-    const pos = new Map();
-    let n = 0;
-    for (const g of groups) for (const bl of g.blocks) if (!pos.has(bl.token)) pos.set(bl.token, n++);
-    return (tok) => pos.get(tok) ?? Number.MAX_SAFE_INTEGER;
-  })();
+  /**
+   * CV-O2, Order (UAT3-B1 settled): a group's fields in its field order: for each thing of the group's thing order, the
+   * attribute items currently about the group (wherever shown) whose shown proposal is about that thing, in skeleton
+   * order; any other item about the group after them.
+   */
+  const groupFields = (tok, orderToks) => {
+    const all = [];
+    for (const g of groups) for (const bl of g.blocks) for (const it of bl.items) if (it.kind === 'attribute' && it.thing === tok && !all.includes(it)) all.push(it);
+    const rank = (it) => { const i = orderToks.indexOf(it.aboutToken); return i < 0 ? orderToks.length : i; };
+    all.sort((x, y) => rank(x) - rank(y) || (order.get(x.key) ?? 0) - (order.get(y.key) ?? 0));
+    return all.map((it) => ({ key: it.key, name: V.cm.items.get(it.key)?.name ?? it.key, type: V.cm.items.get(it.key)?.typeName ?? '' }));
+  };
+  const selfOrder = (b.order || []).map((t) => t.token);
   const self = b.face;
   const selfParts = faceParts(self);
   const choices = b.mergeOptions.map((x) => ({ ...x, fields: fieldsOf(x.token) }));
-  const selfFields = fieldsOf(b.token);
   const effectHost = h('div', { id: 'tdialog-effect', class: 'dialog-effect', 'aria-live': 'polite' });
   const showEffect = (token) => {
     const x = choices.find((c) => c.token === token);
     if (!x) { effectHost.replaceChildren(); return; }
-    const pair = [{ token: b.token, fields: selfFields }, { token: x.token, fields: x.fields }].sort((p, q2) => blockPos(p.token) - blockPos(q2.token));
-    const names = fieldNames(pair.flatMap((p) => p.fields));
+    // The field order the merge would have if Merge were pressed now: the chosen thing's group, then this thing's.
+    const seq = [...groupFields(x.token, x.order || [x.token]), ...groupFields(b.token, selfOrder.length ? selfOrder : [b.token])];
+    const names = fieldNames(seq.filter((f, i) => seq.findIndex((g) => g.key === f.key) === i));
     effectHost.replaceChildren(h('p', { 'data-testid': 'dialog-merge-effect', class: 'dialog-merge-effect' }, P(mergeEffect(selfParts, faceParts(x), names))));
   };
   const radios = choices.map((x) => {

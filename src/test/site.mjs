@@ -2520,6 +2520,41 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(out.bytes && eq(v.things.map((x) => x.key), [CCT]) && v.things[0].label === 'the cost center an organization is charged to' &&
           v.mappings.filter((m) => m.kind === 'attribute').every((m) => m.about === CCT) && eq(v.open, [ORG]), why(out)));
     });
+    // UAT3-B1 settled (2026-12-19; CV-O2 *The planned structure*, Order): a merge's thing order is the chosen thing's
+    // group, then the pressed thing's; a group is found through the latest earlier merge, not undone, that holds it; no
+    // decision or survivor changes it; undoing an earlier merge takes its things out. Written by Claude, an agent, the
+    // builder, at the orchestrator's direction.
+    test('UAT3-B1 (model): U4\'s order is t1, t2 whatever is accepted; a chain (t1 chosen for the known Cost Center thing, then the known Organization thing pressed choosing Cost Center) orders t1, Cost Center, Organization; undoing the first merge leaves Cost Center, Organization', () => {
+      const s = fresh();
+      const c = pasteMinimal(s, 'minimal/proposal-things.txt');
+      s.setName(NAME);
+      const t1 = M.replyToken(c.reportId, 't1'), t2 = M.replyToken(c.reportId, 't2');
+      const shown = (x) => blocksOf(x).filter((b) => b.mergeNotes.length > 0).map((b) => [b.token, b.order.map((t) => t.token)]);
+      s.mergeThings(t2, t1, T(1));
+      const u0 = shown(s);
+      const nr0 = s.preview().notReady;
+      s.decide(NAMEK, 'accept', T(2));
+      s.decide(CC, 'accept', T(3));
+      const u2 = shown(s);
+      s.decide(CC, 'reject', T(4));
+      const nr3 = s.preview().notReady;
+      const { s: k } = rerun('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
+      const N = k.checkPaste(text(W('minimal/proposal-org-cc-new.txt')));
+      k.setName(NAME);
+      const nt1 = M.replyToken(N.reportId, 't1'), kcc = M.knownToken(CCT), korg = M.knownToken(ORG);
+      k.mergeThings(kcc, nt1, T(1), N.reportId);
+      const c1 = shown(k);
+      k.mergeThings(korg, kcc, T(2), N.reportId);
+      const c2 = shown(k);
+      k.clearMerge(kcc, nt1, T(3));
+      const c3 = shown(k);
+      const last = (x) => x.length ? x[x.length - 1][1] : null;
+      return all(expect(eq(u0.map((x) => x[1]), [[t1, t2]]) && eq(u2.map((x) => x[1]), [[t1, t2]]) && u2[0][0] === t2, `U4: ${JSON.stringify({ u0, u2 })}`),
+        expect(nr0 && eq(nr0.fields.map((f) => f.name), ['Name', 'Cost Center']) && nr3 && eq(nr3.fields.map((f) => f.name), ['Cost Center']), JSON.stringify({ nr0, nr3 })),
+        expect(eq(last(c1), [nt1, kcc]), `the first merge: ${JSON.stringify(c1)}`),
+        expect(eq(last(c2), [nt1, kcc, korg]), `the chain: ${JSON.stringify(c2)}`),
+        expect(eq(last(c3), [kcc, korg]), `the first merge undone: ${JSON.stringify(c3)}`));
+    });
     test('UAT-3 W-PRO8-Δ30 (a) (model): Reject thing on t1 after the merge -> E-ACC-THING-ACT on the merge, CV-O3 (c) fails: not ready is not given; W-PRO8-Δ1 -> E-ACC-UNCONFIRMED: not given', () => {
       const s = fresh();
       const c = pasteMinimal(s, 'minimal/proposal-things.txt');

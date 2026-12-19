@@ -911,9 +911,23 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (info(sp.thing)) splits.push({ ...sp, index: i, rep: find(sp.thing), token: `s${i}` });
     });
     const splitOf = (tok) => splits.find((x) => x.token === tok);
+    // CV-O2 *The planned structure*, Order (2026-12-19, UAT3-B1 settled): a merge's **thing order** is the group of the
+    // thing chosen in its dialog (`b`), then the group of the thing whose Merge with... was pressed (`a`), a thing
+    // already listed not listed again; a thing's group is the thing order of the latest earlier merge, not undone,
+    // that holds it, else the thing alone. It depends only on the merges held, in the order made: no decision,
+    // survivor, save or block placement changes it.
+    const thingOrders = [];
+    merges.forEach((m, i) => {
+      const group = (t) => { for (let j = i - 1; j >= 0; j--) if (thingOrders[j].includes(t)) return thingOrders[j]; return [t]; };
+      const o = [];
+      for (const t of [...group(m.b), ...group(m.a)]) if (!o.includes(t)) o.push(t);
+      thingOrders.push(o);
+    });
+    /** A block's (or a thing's) thing order: that of the latest merge whose thing order holds `tok`, else `tok` alone. */
+    const thingOrderOf = (tok) => { for (let j = thingOrders.length - 1; j >= 0; j--) if (thingOrders[j].includes(tok)) return thingOrders[j]; return [tok]; };
     const keyCache = new Map();
     const model = {
-      info, find, merges, splits, members, splitOf,
+      info, find, merges, splits, members, splitOf, thingOrders, thingOrderOf,
       /** Whether `tok` survives a merge whose saved survivor is undetermined (CV-O2, Q-M7-3 option B). */
       undetermined: (tok) => pending.has(tok),
       /** Whether `tok` survives any merge (it has members other than itself). */
@@ -1327,6 +1341,9 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
             .filter((t) => model.find(t) === t).map((t) => ({ token: t, name: parseToken(t).key })),
         ].map((x) => ({ ...x, ...thingFace(x.token) }));
         b.face = b.split ? null : thingFace(b.token);
+        // CV-O2, Order (UAT3-B1 settled): the block's thing order, and each choice's (its group if Merge were pressed now).
+        b.order = model.thingOrderOf(b.token).map(thingFace);
+        for (const x of b.mergeOptions) x.order = model.thingOrderOf(x.token);
       }
       const rep = s.reports[R].report;
       groups.push({
@@ -2338,8 +2355,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     const judged = [M.a, M.b].map((t) => ({ token: t, j: at.judge(t) }));
     if (judged.some((x) => x.j.fail === 'rejected')) return null; // (c)
     if (!judged.some((x) => x.j.fail === 'unresolved')) return null; // (b): R-S39's third key rule decides it
-    // The thing whose block shows M first (its survivor while undetermined), then the other.
-    const order = M.survivor === M.b ? [M.b, M.a] : [M.a, M.b];
+    // CV-O3 (UAT3-B1 settled, 2026-12-19): the fields to review in M's field order (M's thing order).
+    const order = (model.thingOrders[i] || [M.b, M.a]).filter((t) => t === M.a || t === M.b);
     const same = (x, y) => {
       const p = parseToken(x), q = parseToken(y);
       if (!p || !q || p.known !== q.known) return false;

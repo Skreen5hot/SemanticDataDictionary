@@ -2749,17 +2749,18 @@ try {
     const v = out4.text ? JSON.parse(out4.text) : null;
     const n1 = s1.notes[0] || {}, n2 = s2.notes[0] || {}, n3 = s3.notes[0] || {};
     const fig2 = s2.t1 || s2.t2 || {};
-    // UAT3-B1 (the builder's question, recorded in builder.md §22): once Name and Cost Center are accepted the merge is
-    // determined, t2 survives (R-S39 rule (4)) and the page shows the merge on t2's block (Q-M8-2, unruled, as before);
-    // CV-O2's order (the block's own thing first) then reads Cost Center first. The scene's "the merge status is
-    // unchanged" is not met in (2); this check holds the page's reading, and the rest of (2) as the scene gives it.
+    // Restated 2026-12-19 on UAT3-B1, settled (CV-O2 Order; the restated W-PRO8-Δ27): whichever block shows the merge
+    // in (2) (Q-M8-2, unruled: the page shows it on t2's, the survivor's), the node reads t1's line then t2's, the
+    // field nodes Name then Cost Center, and the status is unchanged.
     check('W-PRO8-Δ27 (1) Accept Name -> Name selected for saving, Cost Center undecided; planned; not ready names Cost Center only, the row still in the details, the note\'s text unchanged',
       JSON.stringify(s1.t1.fields) === JSON.stringify([['Name', U3T.SEL(ND)], ['Cost Center', 'undecided']]) && s1.t1.caption === U3T.PLANNED && n1.notReady === U3T.NRCC &&
       JSON.stringify(n1.rows) === JSON.stringify([['E-ACC-THING-ACT · —', true, false]]) && n1.text === U3T.PEND && n1.status === U3T.STATUS,
       JSON.stringify(s1));
-    check('W-PRO8-Δ27 (2) Accept Cost Center -> both selected for saving; no not-ready text and no row of the save check; Structure selected for saving; the note\'s text t2 and t1 will be saved as th:at:Organization/Cost Center.; answer 5 the type mapping listed as open, the preview note (merge status: UAT3-B1, the page shows it on t2\'s block, Cost Center first)',
-      fig2.fields && fig2.fields.every(([, st]) => st === U3T.SEL(ND)) && fig2.fields.length === 2 && s2.notReadyAll === 0 && s2.saveRows === 0 && fig2.caption === U3T.SELECTED &&
-      n2.text === `t2 and t1 will be saved as ${CCT}.` && n2.status === 'Merge planned: Cost Center and Name will describe the same Organization.' && n2.block === 't2' &&
+    check('W-PRO8-Δ27 (2) Accept Cost Center -> both selected for saving, Name then Cost Center; the node One planned thing: t1\'s line then t2\'s; no not-ready text and no row of the save check; Structure selected for saving; the merge status unchanged; the note\'s text t2 and t1 will be saved as th:at:Organization/Cost Center.; answer 5 the type mapping listed as open, the preview note',
+      JSON.stringify(fig2.fields) === JSON.stringify([['Name', U3T.SEL(ND)], ['Cost Center', U3T.SEL(ND)]]) && fig2.merged === 'One planned thing:' && JSON.stringify(fig2.lines) === JSON.stringify([U3T.ORG, U3T.CC]) &&
+      JSON.stringify(fig2.labels) === JSON.stringify([`Name: ${U3T.SEL(ND)}. Describes ${U3T.ORG}.`, `Cost Center: ${U3T.SEL(ND)}. Describes ${U3T.ORG}.`]) &&
+      s2.notReadyAll === 0 && s2.saveRows === 0 && fig2.caption === U3T.SELECTED &&
+      n2.text === `t2 and t1 will be saved as ${CCT}.` && n2.status === U3T.STATUS && n2.status === n1.status &&
       JSON.stringify(s2.answer5) === JSON.stringify(['If saved now, the type mapping is listed as open.', null, PREVIEW_NOTE]),
       JSON.stringify(s2));
     check('W-PRO8-Δ27 (3) Reject Cost Center -> rejected by; planned; not ready names Cost Center, the row in the details, on t1\'s block; Save SDD -> nothing downloaded; the notice, Go to the merge, the closed diagnostic details; decisions kept; the acts Merge, Accept Name, Accept, Reject Cost Center; Go to the merge focuses the note',

@@ -1462,3 +1462,47 @@ Q5 A. No service rule, code, message, act, attribution, save, replay or file for
 | Browser scenes, three runs | 154/154, 154/154, 154/154 (141 and the 13 new) |
 
 Page: `dist/index.html` 2,623,949 bytes, sha256 `35befb7dbab54c64932ef54e7f6f2748067aa1d749ee3b8b965c4c31fa1a806f`.
+
+### 22.1 UAT3-B1 settled: a merge's order is the merge's (prop-008 `f26b612` merged in, `898777e`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Sources: `m8/spec.md`, *UAT3-B1, settled (clarification)*; CV-O2 *The planned structure*, **Order**; UI-CONTRACT rows
+`structure-thing` and `structure-field`; the restated W-PRO8-Δ27. Q-M8-2's block placement is unchanged.
+
+- `site/session.mjs`, `thingModel()`: each merge held (in the order made, undone ones absent) gets its **thing
+  order**: the chosen thing's group (`b`), then the pressed thing's (`a`), a thing listed once. A thing's group is the
+  thing order of the latest earlier merge that holds it, else the thing alone. `thingOrderOf(tok)` gives a block's
+  order: the latest merge whose order holds `tok`, else `tok` alone. Nothing but the merges held enters it.
+  - `review()` gives each block `order` (the faces of its thing order) and each Merge with… choice `order` (its group).
+  - `mergeNotReady` (CV-O3) lists the fields to review in M's thing order, replacing "the block that shows M first".
+- `site/app.mjs`:
+  - The thing node's lines on a block that shows a merge are the block's thing order; other blocks show their own
+    thing. A field node's `Describes {thing}` is the first line, as before.
+  - The field nodes are ordered by the block's thing order (for each thing, the items whose shown proposal is about
+    it, in skeleton order). The merge status's `{fields}` is the field nodes' order, so it follows.
+  - The dialog's effect text lists the chosen thing's group's fields, then this thing's, each in its group's field
+    order. The choice's own `Fields:` line is unchanged (skeleton order).
+- In U4, after **Accept** Name and Cost Center, the merge is still shown on t2's block (Q-M8-2). It now reads `One
+  planned thing:`, t1's line then t2's, `Name` then `Cost Center`, and `Merge planned: Name and Cost Center will
+  describe the same Organization.`, as before the acceptances. Seen in the 1360px screenshots after the merge and after
+  both acceptances.
+- **Reading.** An item in a block whose shown proposal names no thing of the block's order (a moved or carried item)
+  is placed with the block's own thing.
+- **Tests.**
+  - Site: one new test. U4's order stays t1, t2 through Accept and Reject, with the block showing it being t2's once
+    determined, and CV-O3's fields in that order. The chain is the reply's t1 chosen for the known Cost Center thing,
+    then the known Organization thing pressed choosing Cost Center, giving t1, Cost Center, Organization. Undoing the
+    first merge gives Cost Center, Organization.
+  - Browser: W-PRO8-Δ27 (2) restated as the scene is: the node's lines, the field nodes and their accessible names,
+    and the status equal to (1)'s. Its block is not judged. Earlier in this section, under UAT3-B1, this check held
+    the page's old reading; that reading is gone.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 (142 and the 1 new) |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 154/154, 154/154, 154/154 |
+
+Page: `dist/index.html` 2,626,376 bytes, sha256 `1c5481e94c3da93dc5f559f9de03a7a416eb230cbba7ca62e9eaa7ce1e1ba9c0`.
