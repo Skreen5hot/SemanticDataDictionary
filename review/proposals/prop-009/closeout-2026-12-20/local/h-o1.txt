@@ -1,0 +1,45 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:59681/ (Chromium 141.0.7390.37)
+PASS  W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary
+PASS  W-PRO1-Δ1: bulk act (cancel → 0 decisions, confirm → same SDD)
+PASS  W-PRO1-Δ2: a paste cannot decide or name (adversarial)
+PASS  W-PRO1-Δ3: null-equivalents entry
+PASS  W-PRO1-Δ4: reversible act (accept ×3, reject Cost Center)
+PASS  W-PRO1-Δ5: an opened SDD names someone (adversarial)
+PASS  W-PRO1-Δ6 (a): a decision belongs to its skeleton (adversarial, RV-O2)
+PASS  W-PRO1-Δ6 (b): carried under R-S17, never leaked across skeletons (adversarial)
+PASS  W-PRO2-Δ2: foreign @context refused, never fetched (adversarial)
+PASS  W-PRO1-Δ7: no specific classification is shown, then accepted only by acts
+PASS  W-PRO2-Δ3: a version-1 previous SDD is refused (R-S24)
+PASS  W-PRO3-N: a bad paste never costs work
+PASS  W-PRO3-Δ1 / W-JO4 step 4: garbage pastes (adversarial)
+PASS  W-PRO3-Δ2: no control overwrites or deletes (L2 empty)
+PASS  W-PRO3-Δ3: repair never un-accepts
+PASS  W-PRO4-N: validated never reads as approved
+PASS  W-PRO4-Δ1: warning row
+PASS  W-PRO4-Δ2: approval claim in rationales (adversarial)
+PASS  W-PRO4-Δ3: approval words in keys and names (adversarial)
+PASS  W-JO2 / W-PRO5-N: repair, in the browser
+PASS  W-PRO5-Δ1: many errors, none dropped (adversarial)
+PASS  W-PRO6-Δ1: batches (full fixture, budget 69,000)
+PASS  W-PRO6-Δ2: hostile separators (adversarial)
+PASS  W-PRO1-Δ9: Reconsider, then no decision → the previous SDD byte for byte (AC1, AC3)
+PASS  W-PRO1-Δ10: Reconsider, then Reject → minimal/sdd-withdrawn.jsonld; the withdrawal notice; Export review details (AC1, AC2)
+PASS  W-PRO1-Δ11: Reconsider, then Accept → minimal/sdd-name-reaccepted.jsonld; reopened, it shows the state saved (AC1, AC4)
+PASS  W-PRO1-Δ12: Clear decision (a) on a fresh item, (b) on a carried one, then (c) Keep as carried (prop-009 P2)
+PASS  W-PRO1-Δ13: a type reconsidered brings its containments; E-ACC-RANGE refuses the save; deciding them saves (AC6)
+PASS  W-PRO1-Δ14: a relation accepted on one reply, then the type it connects on another → full/sdd-person-two-replies.jsonld (CV-O3, AC3, AC4)
+PASS  W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)
+PASS  CV-O2 (v0.10): prompts built before a Reconsider act are stale; building again covers the reconsidered key
+PASS  W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)
+PASS  W-PRO1-Δ17: Reconsider explained in 4. Decide: absent before, shown after Reconsider and Build prompt, gone after the validated reply or Keep as carried (CV-O2)
+PASS  W-PRO7-N: a contract opens; summary, readiness and every finding shown; no finding or readiness disables a control (PR-O7(b), (c))
+PASS  W-PRO7-N (not ready): a contract not ready for execution is reviewed like any other (PR-O7(b), (c); SDD W-CS1-Δ18)
+PASS  W-PRO7-Δ1: a contract SDD does not admit opens nothing; one row per reason (PR-O7(a); SDD W-CS1-Δ15)
+PASS  W-PRO7-Δ2: a previous SDD from another source: named by contractId, nothing carried (PR-O7(d); SDD W-CS7-Δ8, R-S32)
+PASS  Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)
+PASS  Parity: browser full-fixture prompt = CLI witness (default budget)
+PASS  E-O2: paste-to-rows ≤ 1 s (full fixture)
+PASS  E-O1: W-JO1 from a saved copy (file://, offline throughout)
+
+ok: all 42 H-O1 checks pass

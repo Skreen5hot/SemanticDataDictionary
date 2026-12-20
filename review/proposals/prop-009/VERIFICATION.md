@@ -2,10 +2,69 @@
 
 **From:** SDD (Claude Opus 5.5, an agent, at the direction of Aaron Damiano, registrar and product owner).
 **For:** the registrar's review before merging `prop-009` and deciding on v2.0.0.
-**Branch:** `prop-009`. First returned at `2caa3fa` (2026-12-11); revised on the registrar's review and returned again
+**Branch:** `prop-009`. Closed out for merge approval at `9df2843` under the direction of 2026-12-20 (the first section
+below). First returned at `2caa3fa` (2026-12-11); revised on the registrar's review and returned again
 (2026-12-12); revised on the registrar's UX review and returned a third time (2026-12-12); revised on the review of
 the save explanation and returned a fourth time (2026-12-12, the first section below).
 Nothing is merged to `main`. Merge and release approval are held.
+
+## Closeout under the registrar's direction of 2026-12-20
+
+The direction ([`registrar-direction-2026-12-20.md`](registrar-direction-2026-12-20.md)) separates this v2 closeout
+from the v3 work on `prop-008`. It asks for the two open rc.3 checks to be verified on the pinned rc.3 page, with who
+performed them and how, and with automated evidence kept apart from the registrar's hand checks. Recorded by the SDD
+orchestrator (Claude Opus 5.5, an agent, at Aaron Damiano's direction). Evidence is in
+[`closeout-2026-12-20/`](closeout-2026-12-20/).
+
+**The pinned page.** `47a82a54c264717327084a0bd1ddf57021b86b8a978b5aa511368c6043d70141`, 1,892,312 bytes. Built by
+`node tools/build-site.mjs` from `2da0399` and again from `9df2843`, byte for byte.
+`9df2843` changes only the acceptance workflow's checkout (below), so no product file has changed since `2da0399`.
+
+### The two open checks
+
+These are check 7 steps 3 and 4 of [`project/RC3-CHECK.md`](../../../project/RC3-CHECK.md): **Go to** the affected
+item, and the notice clearing at the next checked reply.
+
+| | Who, how | Result |
+|---|---|---|
+| **By hand** | The registrar, in his own browser, on `47a82a54…`, 2026-12-12 | Steps 1 and 2 passed: the refusal's reason is visible and clear beside **Save SDD**. **Steps 3 and 4 have not been performed by hand.** |
+| **Automated: the judge's scene** | W-PRO1-Δ16, written by the judge (Claude, an agent) from the spec. Playwright's Chromium, single-file page, 1280 × 720. Run on the final tree by the orchestrator, 2026-12-20 (`closeout-2026-12-20/local/h-o1.txt`), and by GitHub on `9df2843` | Pass, in both runs. Scrolled to the top, the link `Go to ct:ot:Blade Server` brings the item into view, focused. **Reject** removes the notice. (b) Pasting the reply again and pressing **Check reply** removes the notice and the item's problem row. (c) Opening a schema removes it. (d) So does a refused opened file. |
+| **Automated: the orchestrator's replay of check 7 as written** | Steps 1 to 4 exactly as the guide gives them, on the pinned page opened from disk (`file://`), with folder access absent so that the single-file page shows (as the judge's scenes do). Playwright's Chromium, 1280 × 720, 2026-12-20 (`closeout-2026-12-20/check7/`: script, log, screenshots) | Step 2: nothing downloaded, and the notice reads exactly the guide's text with **Go to ct:ot:Blade Server**. It is wholly in the viewport at the page's end. The decisions are unchanged. Step 3: from the top, the item is off-screen; after the link it is in view and focused, and its problem row has the same message. Step 4: after **Check reply**, there is no notice and no problem row. There were no page errors. |
+
+None of the automated runs is a hand check, and none is recorded as one.
+
+### Is the registrar's confirmation still required?
+
+That is the registrar's decision. The automated evidence covers both behaviours exactly as check 7 describes them.
+Every earlier hand check in this record was the registrar's own, and the record so far calls steps 3 and 4 "open:
+not yet confirmed by hand".
+
+If a hand confirmation is wanted, the request is **only check 7 steps 3 and 4**, about 4 minutes, done the same way
+as steps 1 and 2 were. Repeat step 1 and step 2's **Accept** and **Save SDD** only to bring the notice back. No other
+check is to be repeated.
+
+### The required checks on the final branch (`9df2843`)
+
+| Check | Result |
+|---|---|
+| GitHub acceptance on `9df2843` (`closeout-2026-12-20/ci-9df2843/`) | Pass: witnesses 283/283; H-O1 42/42; H-O2 3/3; H-O3 12/12 |
+| GitHub release verification on `2da0399` (`closeout-2026-12-20/ci-2da0399/`; same product as `9df2843`) | Pass: V-S1 to V-S10 and V-O1 to V-O3, 0 violations, 0 incomplete; `pageSha256` `47a82a54…` |
+| Local, on the final tree (`closeout-2026-12-20/local/`) | Witnesses 283/283; H-O1 42/42; H-O2 3/3; H-O3 12/12 |
+
+**One CI configuration fix, `9df2843`.** GitHub acceptance on `2da0399` failed only W-PRJ-Δ7 and Δ8 (`git archive:
+not a valid object name: v2.0.0-rc.2`). The workflow's default shallow checkout has no tags, so those scenes cannot
+build the rc.2 page from its tag. Locally they pass. The checkout now fetches history and tags, as `prop-008`'s
+workflow already does. No product file changed.
+
+### For the merge decision
+
+- **Ready for merge approval:** `prop-009` alone, at its head: `9df2843` and the commit of this closeout record, which
+  changes only records. It contains no v3 work. J-M8-15 belongs to `prop-008`
+  and does not concern this branch.
+- **Merging `prop-009` into `main` updates the public page.** The Pages workflow publishes `main`, so the published
+  page becomes rc.3, `47a82a54…`. Tagging `v2.0.0-rc.3`, or a v2.0.0 release, is a separate decision.
+- **Open for the registrar:** whether steps 3 and 4 need a hand confirmation (above). Item 3 under "For the
+  registrar's review" (the generator's `open` order) is backlog and predates prop-009.
 
 ## Revision after the registrar's review of the save explanation (2026-12-12)
 

@@ -1,0 +1,1232 @@
+browser-properties	Set up job	﻿2026-12-20T10:41:57.4715662Z Current runner version: '2.338.2'
+browser-properties	Set up job	2026-12-20T10:41:57.4738894Z ##[group]Runner Image Provisioner
+browser-properties	Set up job	2026-12-20T10:41:57.4739814Z Hosted Compute Agent
+browser-properties	Set up job	2026-12-20T10:41:57.4740314Z Version: 20261111.635
+browser-properties	Set up job	2026-12-20T10:41:57.4740879Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+browser-properties	Set up job	2026-12-20T10:41:57.4741504Z Build Date: 2026-11-11T01:49:01Z
+browser-properties	Set up job	2026-12-20T10:41:57.4742069Z Worker ID: {22d508c2-64f7-419a-bccd-6e3bc92093cd}
+browser-properties	Set up job	2026-12-20T10:41:57.4742844Z Region: westus2
+browser-properties	Set up job	2026-12-20T10:41:57.4743317Z Cloud: Azure
+browser-properties	Set up job	2026-12-20T10:41:57.4743764Z ##[endgroup]
+browser-properties	Set up job	2026-12-20T10:41:57.4744936Z ##[group]Operating System
+browser-properties	Set up job	2026-12-20T10:41:57.4745531Z Ubuntu
+browser-properties	Set up job	2026-12-20T10:41:57.4746038Z 24.04.5
+browser-properties	Set up job	2026-12-20T10:41:57.4746476Z LTS
+browser-properties	Set up job	2026-12-20T10:41:57.4746897Z ##[endgroup]
+browser-properties	Set up job	2026-12-20T10:41:57.4747420Z ##[group]Runner Image
+browser-properties	Set up job	2026-12-20T10:41:57.4748140Z Image: ubuntu-24.04
+browser-properties	Set up job	2026-12-20T10:41:57.4748674Z Version: 20261129.29.1
+browser-properties	Set up job	2026-12-20T10:41:57.4749561Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+browser-properties	Set up job	2026-12-20T10:41:57.4751037Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+browser-properties	Set up job	2026-12-20T10:41:57.4751853Z ##[endgroup]
+browser-properties	Set up job	2026-12-20T10:41:57.4752830Z ##[group]GITHUB_TOKEN Permissions
+browser-properties	Set up job	2026-12-20T10:41:57.4754386Z Contents: read
+browser-properties	Set up job	2026-12-20T10:41:57.4754975Z Metadata: read
+browser-properties	Set up job	2026-12-20T10:41:57.4755524Z ##[endgroup]
+browser-properties	Set up job	2026-12-20T10:41:57.4757334Z Secret source: Actions
+browser-properties	Set up job	2026-12-20T10:41:57.4758447Z Cache mode: write
+browser-properties	Set up job	2026-12-20T10:41:57.4759039Z Prepare workflow directory
+browser-properties	Set up job	2026-12-20T10:41:57.5024670Z Prepare all required actions
+browser-properties	Set up job	2026-12-20T10:41:57.5081255Z Getting action download info
+browser-properties	Set up job	2026-12-20T10:41:57.9222599Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+browser-properties	Set up job	2026-12-20T10:41:58.1912418Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+browser-properties	Set up job	2026-12-20T10:41:58.3184111Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+browser-properties	Set up job	2026-12-20T10:41:58.5543033Z Complete job name: browser-properties
+browser-properties	Run actions/checkout@v4	﻿2026-12-20T10:41:58.6243298Z ##[group]Run actions/checkout@v4
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6244062Z with:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6244497Z   repository: Skreen5hot/SemanticDataDictionary
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6248305Z   token: ***
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6248696Z   ssh-strict: true
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6249077Z   ssh-user: git
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6249465Z   persist-credentials: true
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6249889Z   clean: true
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6250275Z   sparse-checkout-cone-mode: true
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6250724Z   fetch-depth: 1
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6251096Z   fetch-tags: false
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6251485Z   show-progress: true
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6251873Z   lfs: false
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6252275Z   submodules: false
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6252713Z   set-safe-directory: true
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6253169Z   allow-unsafe-pr-checkout: false
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:58.6254778Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.5976020Z Syncing repository: Skreen5hot/SemanticDataDictionary
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.5978420Z ##[group]Getting Git version info
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.5979693Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.5981540Z [command]/usr/bin/git version
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6023902Z git version 2.56.1
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6039928Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6051350Z Temporarily overriding HOME='/home/runner/work/_temp/4715a291-26eb-4da7-884f-de5d2b352ac8' before making global git config changes
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6054187Z Adding repository directory to the temporary git global config as a safe directory
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6057334Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6095251Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6098665Z ##[group]Initializing the repository
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6101942Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6226807Z hint: Using 'master' as the name for the initial branch. This default branch name
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6229078Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6230990Z hint: to use in all of your new repositories, which will suppress this warning,
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6232884Z hint: call:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6234002Z hint:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6235305Z hint: 	git config --global init.defaultBranch <name>
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6237034Z hint:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6238496Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6240737Z hint: 'development'. The just-created branch can be renamed via this command:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6242807Z hint:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6243885Z hint: 	git branch -m <name>
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6244900Z hint:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6246255Z hint: Disable this message with "git config set advice.defaultBranchName false"
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6249092Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6252953Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6285440Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6287295Z ##[group]Disabling automatic garbage collection
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6289107Z [command]/usr/bin/git config --local gc.auto 0
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6314401Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6315840Z ##[group]Setting up auth
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6318808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6348104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6634469Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6664013Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6865240Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.6895090Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.7095138Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.7130416Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.7131830Z ##[group]Fetching the repository
+browser-properties	Run actions/checkout@v4	2026-12-20T10:41:59.7140177Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2da0399903f22314ae3fc7a93681b7b64f469e13:refs/remotes/origin/prop-009
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4016392Z From https://github.com/Skreen5hot/SemanticDataDictionary
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4017876Z  * [new ref]         2da0399903f22314ae3fc7a93681b7b64f469e13 -> origin/prop-009
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4021542Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4022009Z ##[group]Determining the checkout info
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4024208Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4030732Z [command]/usr/bin/git sparse-checkout disable
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4081714Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4119353Z ##[group]Checking out the ref
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4130140Z [command]/usr/bin/git checkout --progress --force -B prop-009 refs/remotes/origin/prop-009
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4650115Z Switched to a new branch 'prop-009'
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4652790Z branch 'prop-009' set up to track 'origin/prop-009'.
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4661713Z ##[endgroup]
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4700648Z [command]/usr/bin/git log -1 --format=%H
+browser-properties	Run actions/checkout@v4	2026-12-20T10:42:00.4721673Z 2da0399903f22314ae3fc7a93681b7b64f469e13
+browser-properties	Run actions/setup-node@v4	﻿2026-12-20T10:42:00.4976539Z ##[group]Run actions/setup-node@v4
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.4976937Z with:
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.4977110Z   node-version: 22
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.4977284Z   always-auth: false
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.4977588Z   check-latest: false
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.4979660Z   token: ***
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.4979836Z ##[endgroup]
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.6785997Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.6789963Z (node:2067) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.6790864Z (Use `node --trace-deprecation ...` to show where the warning was created)
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.6792560Z ##[group]Environment details
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.9839256Z node: v22.23.5
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.9839665Z npm: 10.9.9
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.9839904Z yarn: 1.22.22
+browser-properties	Run actions/setup-node@v4	2026-12-20T10:42:00.9840482Z ##[endgroup]
+browser-properties	Build the page	﻿2026-12-20T10:42:00.9970691Z ##[group]Run node tools/build-site.mjs
+browser-properties	Build the page	2026-12-20T10:42:00.9971057Z ^[[36;1mnode tools/build-site.mjs^[[0m
+browser-properties	Build the page	2026-12-20T10:42:01.0018656Z shell: /usr/bin/bash -e {0}
+browser-properties	Build the page	2026-12-20T10:42:01.0018922Z ##[endgroup]
+browser-properties	Build the page	2026-12-20T10:42:01.0720520Z dist/index.html: 1892312 bytes, 81 modules (src/core/canonical.mjs, src/core/jsonschema.mjs, vendor/nsc/src/types.mjs, vendor/nsc/src/strict-json.mjs, vendor/nsc/src/admission.mjs, vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/nsc/src/schema-check.mjs, vendor/nsc/src/contract-index.mjs, vendor/nsc/src/rules-reference.mjs, vendor/nsc/src/locator-grammar.mjs, vendor/nsc/src/normalization.mjs, vendor/nsc/src/rules-value.mjs, vendor/nsc/src/jcs.mjs, vendor/nsc/src/pointer.mjs, vendor/nsc/vendor/sha256.mjs, vendor/nsc/src/rules-provenance.mjs, vendor/nsc/src/report.mjs, vendor/nsc/src/nsc-validator.mjs, src/core/nsc.mjs, src/core/skeleton.mjs, src/core/parse.mjs, src/core/prompt.mjs, src/core/terms.mjs, src/core/check.mjs, src/core/repair.mjs, src/core/carry.mjs, src/core/accept.mjs, src/core/rerun.mjs, site/session.mjs, vendor/edge-project-store/browser/access.mjs, vendor/edge-project-store/browser/handle-store.mjs, vendor/edge-project-store/src/sha256.mjs, vendor/edge-project-store/src/jsonschema.mjs, vendor/edge-project-store/src/schemas.mjs, vendor/edge-project-store/src/contract.mjs, vendor/edge-project-store/src/browser-backend.mjs, vendor/edge-project-store/src/project.mjs, vendor/sdd-v1.2.0/src/core/canonical.mjs, vendor/sdd-v1.2.0/src/core/jsonschema.mjs, vendor/sdd-v1.2.0/src/core/parse.mjs, vendor/sdd-v1.2.0/src/core/skeleton.mjs, vendor/sdd-v1.2.0/src/core/prompt.mjs, vendor/sdd-v1.2.0/src/core/terms.mjs, vendor/sdd-v1.2.0/src/core/check.mjs, vendor/sdd-v1.2.0/src/core/repair.mjs, vendor/sdd-v1.2.0/src/core/carry.mjs, vendor/sdd-v1.2.0/src/core/accept.mjs, vendor/sdd-v1.2.0/src/core/rerun.mjs, vendor/sdd-v1.2.0/site/session.mjs, vendor/sdd-v2.0.0-rc.2/src/core/canonical.mjs, vendor/sdd-v2.0.0-rc.2/src/core/jsonschema.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0-rc.2/src/core/nsc.mjs, vendor/sdd-v2.0.0-rc.2/src/core/skeleton.mjs, vendor/sdd-v2.0.0-rc.2/src/core/parse.mjs, vendor/sdd-v2.0.0-rc.2/src/core/prompt.mjs, vendor/sdd-v2.0.0-rc.2/src/core/terms.mjs, vendor/sdd-v2.0.0-rc.2/src/core/check.mjs, vendor/sdd-v2.0.0-rc.2/src/core/repair.mjs, vendor/sdd-v2.0.0-rc.2/src/core/carry.mjs, vendor/sdd-v2.0.0-rc.2/src/core/accept.mjs, vendor/sdd-v2.0.0-rc.2/src/core/rerun.mjs, vendor/sdd-v2.0.0-rc.2/site/session.mjs, site/project-mode.mjs, site/project-view.mjs, site/app.mjs)
+browser-properties	Install the harness (test-only)	﻿2026-12-20T10:42:01.0803449Z ##[group]Run npm ci --no-audit --no-fund
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:01.0803743Z ^[[36;1mnpm ci --no-audit --no-fund^[[0m
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:01.0804005Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:01.0843452Z shell: /usr/bin/bash -e {0}
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:01.0843677Z ##[endgroup]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:02.8321226Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:02.8321927Z added 2 packages in 2s
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.5545261Z Installing dependencies...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.5598909Z Switching to root user to install dependencies...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.6175353Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.6508848Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.6528588Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.6532363Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.6568173Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.6598703Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.7586505Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [918 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.7749730Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [996 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.7791999Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8006304Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1554 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8075663Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8098756Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8172775Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8197978Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8285686Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8314838Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8323497Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8523145Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.8945448Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9451411Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9472420Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9528284Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9548199Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9630258Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9656457Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:03.9668422Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:09.3058888Z Fetched 14.6 MB in 1s (12.4 MB/s)
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:10.5807054Z Reading package lists...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:10.6080959Z Reading package lists...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:10.9282837Z Building dependency tree...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:10.9289422Z Reading state information...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0641933Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0642865Z libatk-bridge2.0-0t64 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0643244Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0643807Z libatk1.0-0t64 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0644137Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0644489Z libatspi2.0-0t64 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0644799Z libcairo2 is already the newest version (1.18.0-3build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0645097Z libcairo2 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0645439Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0645749Z libdrm2 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0646056Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0646353Z libgbm1 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0646671Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0647002Z libglib2.0-0t64 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0647330Z libnspr4 is already the newest version (2:4.35-1.1build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0647914Z libnspr4 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0648396Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0648785Z libnss3 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0649106Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0649408Z libx11-6 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0649700Z libxcb1 is already the newest version (1.15-1ubuntu2).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0649981Z libxcb1 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0650306Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0650632Z libxcomposite1 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0650990Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0651370Z libxdamage1 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0651688Z libxext6 is already the newest version (2:1.3.4-1build2).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0651977Z libxext6 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0652284Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0652582Z libxfixes3 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0652930Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0653384Z libxkbcommon0 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0653690Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0653978Z libxrandr2 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0654275Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0654683Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0655112Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0655446Z libfontconfig1 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0655780Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0656113Z libfreetype6 set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0656426Z fonts-liberation is already the newest version (1:2.1.5-3).
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0656740Z fonts-liberation set to manually installed.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0657061Z The following additional packages will be installed:
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0657651Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0658391Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0658890Z   xfonts-encodings xfonts-utils
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0668136Z Suggested packages:
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0668553Z   alsa-utils libasound2-plugins cups-common
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0668974Z Recommended packages:
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.0669497Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1614695Z The following NEW packages will be installed:
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1615593Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1624864Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1625333Z   xfonts-utils
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1628613Z The following packages will be upgraded:
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1629224Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1631307Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1635467Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1813389Z 13 upgraded, 9 newly installed, 0 to remove and 196 not upgraded.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1813997Z Need to get 22.7 MB of archives.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1814516Z After this operation, 79.6 MB of additional disk space will be used.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.1815126Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.2073350Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.2810644Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.2847762Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.2904605Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.2926457Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.2971367Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.3013720Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.3040908Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.3136160Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.5348098Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.5393484Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.6396797Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.8593408Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.8765103Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.8797108Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.8907707Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.8929955Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.9007851Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.9534432Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.9693763Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.9730871Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:11.9872392Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.4034300Z Fetched 22.7 MB in 1s (27.4 MB/s)
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5543977Z Selecting previously unselected package fonts-ipafont-gothic.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5741552Z (Reading database ... 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5742362Z (Reading database ... 5%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5742698Z (Reading database ... 10%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5743004Z (Reading database ... 15%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5743297Z (Reading database ... 20%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5743494Z (Reading database ... 25%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5743689Z (Reading database ... 30%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5743872Z (Reading database ... 35%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5744057Z (Reading database ... 40%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5744244Z (Reading database ... 45%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5744438Z (Reading database ... 50%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.5773450Z (Reading database ... 55%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.7060689Z (Reading database ... 60%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.7993399Z (Reading database ... 65%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:12.8958644Z (Reading database ... 70%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.1014955Z (Reading database ... 75%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.3021750Z (Reading database ... 80%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.5065237Z (Reading database ... 85%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.6928413Z (Reading database ... 90%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.8605367Z (Reading database ... 95%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.8605776Z (Reading database ... 100%
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.8606132Z (Reading database ... 217194 files and directories currently installed.)
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.8648476Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:13.8849183Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.1365269Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.1441125Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.1824810Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.1841580Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.2192488Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.2406737Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.2772841Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.2790827Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.3199136Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.3224982Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.4628560Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.4701987Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.5246023Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.5276699Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.5538288Z Selecting previously unselected package fonts-freefont-ttf.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.5668103Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.5674842Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.6610189Z Selecting previously unselected package fonts-tlwg-loma-otf.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.6736721Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.6863020Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.7083809Z Selecting previously unselected package fonts-unifont.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.7210291Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.7217069Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.9166942Z Selecting previously unselected package fonts-wqy-zenhei.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.9295371Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:14.9401342Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.4519055Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.4748909Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.5267778Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.5287663Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.6165429Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.6200263Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.6613446Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.6635409Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7007891Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7029320Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7399407Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7422135Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7756119Z Selecting previously unselected package xfonts-encodings.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7891555Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.7900546Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.8228249Z Selecting previously unselected package xfonts-utils.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.8357678Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.8365147Z Unpacking xfonts-utils (1:7.7+6build3) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.8756530Z Selecting previously unselected package xfonts-cyrillic.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.8885145Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.8905327Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.9227954Z Selecting previously unselected package xfonts-scalable.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.9358944Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.9366067Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.9975205Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:15.9994337Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0101802Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0117344Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0323827Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0344100Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0366111Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0382960Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0400535Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0461107Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0475868Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0550219Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.0604980Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1067008Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1083843Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1099506Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1120685Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1137105Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1222857Z Setting up xfonts-utils (1:7.7+6build3) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1261751Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1287700Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1418263Z A reboot is required to replace the running dbus-daemon.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.1419322Z Please reboot the system when convenient.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.3737820Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.4052588Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:16.4409833Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:17.1965527Z Processing triggers for man-db (2.12.0-4build2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:17.1984298Z Not building database; man-db/auto-update is not 'true'.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:17.1995563Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1150824Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1151487Z Running kernel seems to be up-to-date.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1151786Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1151886Z Restarting services...
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1280702Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1281293Z Service restarts being deferred:
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1282689Z  /etc/needrestart/restart.d/dbus.service
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1283000Z  systemctl restart networkd-dispatcher.service
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1283267Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1283577Z No containers need to be restarted.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1283739Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1283897Z No user sessions are running outdated binaries.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1284119Z 
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:18.1284426Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.2372718Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.3603243Z |                                                                                |   0% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.4600288Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.5200867Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.5788458Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.6246050Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.6670157Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.7050972Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.7488186Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.7904772Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.8347246Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:19.8815745Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.3833001Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.3835990Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5021344Z |                                                                                |   0% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5150703Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5202830Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5243553Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5263273Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5279877Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5298961Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5313113Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5328464Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5340278Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5348454Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5751827Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.5754354Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.6876978Z |                                                                                |   0% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.7634541Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.8028304Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.8408762Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.8824234Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.9178032Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.9482049Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:22.9819747Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:23.0145307Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:23.0444669Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:23.0668575Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+browser-properties	Install the harness (test-only)	2026-12-20T10:42:24.3820631Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	﻿2026-12-20T10:42:24.4561957Z ##[group]Run node harness/props/v-o.mjs --n 300 --seed rc-vo-2da0399903f22314ae3fc7a93681b7b64f469e13 --out v-o-results.json --shots v-o-shots --jobs 3
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:42:24.4562847Z ^[[36;1mnode harness/props/v-o.mjs --n 300 --seed rc-vo-2da0399903f22314ae3fc7a93681b7b64f469e13 --out v-o-results.json --shots v-o-shots --jobs 3^[[0m
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:42:24.4601108Z shell: /usr/bin/bash -e {0}
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:42:24.4601339Z ##[endgroup]
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:42:24.9236315Z V-O1–V-O3: n=300 seed=rc-vo-2da0399903f22314ae3fc7a93681b7b64f469e13 jobs=3 Chromium 141.0.7390.37
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:43:01.2878862Z 10/300 sessions  37 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:43:48.0416233Z 20/300 sessions  83 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:44:32.9672914Z 30/300 sessions  128 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:45:40.6795890Z 40/300 sessions  196 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:46:36.0428900Z 50/300 sessions  251 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:47:51.8946773Z 60/300 sessions  327 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:48:24.8578691Z 70/300 sessions  360 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:49:27.0692508Z 80/300 sessions  422 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:50:25.0788903Z 90/300 sessions  480 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:50:56.1972432Z 100/300 sessions  511 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:51:41.0201887Z 110/300 sessions  556 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:52:40.3911586Z 120/300 sessions  616 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:53:40.8649215Z 130/300 sessions  676 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:54:39.3398075Z 140/300 sessions  735 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:55:34.8213052Z 150/300 sessions  790 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:56:20.8908775Z 160/300 sessions  836 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:56:57.7405549Z 170/300 sessions  873 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:57:46.8155193Z 180/300 sessions  922 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:59:02.0384586Z 190/300 sessions  997 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T10:59:50.5840378Z 200/300 sessions  1046 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:00:58.6750183Z 210/300 sessions  1114 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:01:45.6839272Z 220/300 sessions  1161 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:02:35.9688253Z 230/300 sessions  1211 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:03:34.1021543Z 240/300 sessions  1269 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:04:31.8167810Z 250/300 sessions  1327 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:05:21.3046406Z 260/300 sessions  1377 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:06:33.9523949Z 270/300 sessions  1449 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:07:19.2801137Z 280/300 sessions  1495 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:09.3582450Z 290/300 sessions  1545 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.4711050Z 300/300 sessions  1591 s  fails V-O1 0 V-O2 0 V-O3 0
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5270234Z 
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5271378Z V-O1 300/300 · V-O2 300/300 · V-O3 300/300 · crashed 0 · 1591 s · CLI calls 4695
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5304340Z   rc.3 UX texts: {"sessions":{"saveRefusal":235,"saveRefusalProblem":27,"saveRefusalNotRecorded":0,"saveRefusalOther":210,"saveRefusalRowGone":0,"reconsiderNext":30,"reopened":0},"steps":{"saveRefusal":1948,"saveRefusalProblem":62,"saveRefusalNotRecorded":0,"saveRefusalOther":1886,"saveRefusalRowGone":0,"reconsiderNext":106,"reopened":0},"groundedRefusalNodes":310,"refusalTexts":{"Check a reply that validates before saving.":178,"Nothing was saved. at:Rack 0/Version 2: The range of bfo:BFO_0000178 (has continuant part) does not admit ot:Contract 1, whose referentClass is cco:ont00000223 (Time of Day) in this SDD. Decide the re":1,"Nothing was saved. at:Software 1/Name: The range of bfo:BFO_0000178 (has continuant part) does not admit ot:Site 0, whose referentClass is cco:ont00000999 (Defunct Stasis) in this SDD. Decide the rela":1,"Open a schema first.":71,"Nothing was saved. at:object-type-attribute~1vendor-1~1code-21: The domain of bfo:BFO_0000115 (has member part) does not admit ot:object-type~1vendor-1-1, whose referentClass is cco:ont00000512 (Radia":1,"Nothing was saved. at:Software 1/IP Address: The domain of bfo:BFO_0000129 (member part of) does not admit ot:Software 1, whose referentClass is cco:ont00001329 (Education Artifact Function) in this S":1,"Nothing was saved. at:object-type-attribute~1ports-protocols-1~1gro-e-25: The range of bfo:BFO_0000196 (bearer of) does not admit ot:object-type~1ports-protocols-1-1, whose referentClass is cco:ont000":1,"Nothing was saved. at:Data \"Center\" 2/Code 2: The domain of bfo:BFO_0000057 (has participant) does not admit ot:Data \"Center\" 2, whose referentClass is cco:ont00000678 (Voltage Regulating Artifact Fun":1,"Nothing was saved. at:Data \"Center\" 2/Version 2: The domain of bfo:BFO_0000057 (has participant) does not admit ot:Data \"Center\" 2, whose referentClass is cco:ont00000678 (Voltage Regulating Artifact ":1,"Nothing was saved. at:object-type-attribute~1software-0~1start-4: The domain of cco:ont00001803 (is cause of) does not admit ot:object-type~1software-0-0, whose referentClass is cco:ont00000481 (Resea":1,"Nothing was saved. at:Licence 0/Email: The domain of cco:ont00001928 (is predecessor of) does not admit ot:Licence 0, whose referentClass is cco:ont00000964 (Medium Frequency) in this SDD. Decide the ":1,"Nothing was saved. ct:ot:Server 1: The domain of bfo:BFO_0000195 (specifically depends on) does not admit ot:Server 1, whose referentClass is cco:ont00000039 (Portion of Solid Fuel) in this SDD. Decid":1,"Nothing was saved. at:Rack 🖥 0/Purchase Date: The range of cco:ont00001841 (is input of) does not admit ot:object-type~1server-2-2, whose referentClass is cco:ont00000590 (Convex Shape) in this SDD. ":1,"Nothing was saved. at:Cost~0Center 0/Email: The range of cco:ont00001895 (accomplice in) does not admit ot:Rack 2, whose referentClass is cco:ont00000387 (Axis of Rotation) in this SDD. Decide the rel":1,"Nothing was saved. at:Rack 🖥 2/Version: The domain of bfo:BFO_0000178 (has continuant part) does not admit ot:object-type~1rack-2-2, whose referentClass is cco:ont00000550 (Morning) in this SDD. Deci":1,"Nothing was saved. at:Scan Event 1/Capacity GB 3: The domain of bfo:BFO_0000115 (has member part) does not admit ot:Scan Event 1, whose referentClass is cco:ont00000273 (Communication Interference Art":1,"Nothing was saved. at:object-type-attribute~1data-center-0~1active-5: The domain of cco:ont00001775 (is successor of) does not admit ot:Data \"Center\" 0, whose referentClass is cco:ont00000137 (Act of ":1,"Nothing was saved. at:object-type-attribute~1rack-1~1label-2-21: The domain of bfo:BFO_0000115 (has member part) does not admit ot:object-type~1rack-1-1, whose referentClass is cco:ont00000842 (Sub-Ba":1,"Nothing was saved. at:object-type-attribute~1rack-1~1status-20: The domain of cco:ont00001775 (is successor of) does not admit ot:object-type~1rack-1-1, whose referentClass is cco:ont00000842 (Sub-Bas":1,"Nothing was saved. at:object-type-attribute~1location-1~1version-7: The domain of cco:ont00001841 (is input of) does not admit ot:object-type~1location-1-1, whose referentClass is cco:ont00000123 (Act":1,"Nothing was saved. at:Network 1/Serial Number: The range of cco:ont00001841 (is input of) does not admit ot:Rack 🖥 0, whose referentClass is cco:ont00001286 (Waveform) in this SDD. Decide the relatio":1,"Nothing was saved. ct:ot:Rack 0: The range of cco:ont00001928 (is predecessor of) does not admit ot:Vendor 1, whose referentClass is cco:ont00000608 (Financial Value) in this SDD. Decide the relation ":1,"Nothing was saved. at:object-type-attribute~1gro-e-3~1cost-center-2-35: The range of bfo:BFO_0000115 (has member part) does not admit ot:object-type~1licence-2-2, whose referentClass is cco:ont0000038":1,"Nothing was saved. at:object-type-attribute~1cafe-2~1notes-2-22: The range of bfo:BFO_0000176 (continuant part of) does not admit ot:object-type~1hardware-0-0, whose referentClass is cco:ont00000286 (":1,"Nothing was saved. at:object-type-attribute~1gro-e-1~1label-20: The range of bfo:BFO_0000178 (has continuant part) does not admit ot:object-type~1hardware-0-0, whose referentClass is cco:ont00000286 (":1,"Nothing was saved. at:Ports~1Protocols 0/Status: The domain of bfo:BFO_0000129 (member part of) does not admit ot:Ports~1Protocols 0, whose referentClass is cco:ont00000601 (Imaging Artifact Function)":1,"Nothing was saved. at:Rack 1/a~1b~0c: The domain of cco:ont00001921 (has input) does not admit ot:Rack 1, whose referentClass is cco:ont00000160 (Manual Tool) in this SDD. Decide the relation or the t":1,"Nothing was saved. at:object-type-attribute~1person-0~1label-5: The range of cco:ont00001852 (accessory in) does not admit ot:Rack 1, whose referentClass is cco:ont00000160 (Manual Tool) in this SDD. ":1,"Nothing was saved. at:object-type-attribute~1rack-0~1gro-e-14: The domain of bfo:BFO_0000132 (occurrent part of) does not admit ot:object-type~1rack-0-0, whose referentClass is cco:ont00000681 (Extern":1,"Nothing was saved. at:object-type-attribute~1scan-event-2~1serial-number-16: The range of cco:ont00001841 (is input of) does not admit ot:object-type~1rack-0-0, whose referentClass is cco:ont00000681 ":1,"Nothing was saved. at:object-type-attribute~1contract-0~1email-2-12: The domain of bfo:BFO_0000176 (continuant part of) does not admit ot:object-type~1contract-0-0, whose referentClass is cco:ont00001":1,"Nothing was saved. at:Organization 2/Start 2: The range of cco:ont00001921 (has input) does not admit ot:Server 1, whose referentClass is cco:ont00000836 (Act of Financial Instrument Use) in this SDD.":1,"Nothing was saved. at:Server 1/Active: The domain of cco:ont00001816 (is output of) does not admit ot:Server 1, whose referentClass is cco:ont00000836 (Act of Financial Instrument Use) in this SDD. De":1,"Nothing was saved. at:Organization 2/Start 2: The range of bfo:BFO_0000055 (realizes) does not admit ot:Server 1, whose referentClass is cco:ont00001017 (Agent) in this SDD. Decide the relation or the":1,"Nothing was saved. at:Site 2/Größe: The range of bfo:BFO_0000115 (has member part) does not admit ot:object-type~1ticket-0-0, whose referentClass is cco:ont00001094 (Act of Espionage) in this SDD. Dec":1,"Nothing was saved. at:Ticket 0/Größe: The domain of bfo:BFO_0000176 (continuant part of) does not admit ot:object-type~1ticket-0-0, whose referentClass is cco:ont00001094 (Act of Espionage) in this SD":1,"Nothing was saved. at:Größe 0/Label 🏷: The domain of cco:ont00001775 (is successor of) does not admit ot:Größe 0, whose referentClass is cco:ont00001354 (Vermilion) in this SDD. Decide the relation o":1,"Nothing was saved. at:Ports~1Protocols 2/Email 2: The range of cco:ont00001986 (has output) does not admit ot:Rack 🖥 1, whose referentClass is cco:ont00000622 (Stasis of Fully Mission Capable) in thi":1}}
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5337374Z   V-O1  pass  decision texts change only on CV-O2 acts, only for named keys: 7862 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5338224Z   V-O1  pass  acceptorName changes only on CV-O2 acts: 7862 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5338860Z   V-O1  pass  nullEquivalents change only on CV-O2 acts: 7862 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5339740Z   V-O1  pass  saved SDD: mappings only from acts (or carried), decisions as acted, nullEquivalents as typed: 512 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5340525Z   V-O1  pass  (v0.10) no saved SDD fails SDD R-S35: 512 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5341626Z   V-O1  pass  (v0.10) a prompt built after Reconsider includes every reconsidered key with no decision (C-S3 --keys): 67 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5342768Z   V-O1  pass  (v0.10) a refused save shows E-ACC-RANGE inside an item whose key fails R-S35 in the SDD the model would save: 62 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5343618Z   V-O1  pass  (v0.10) the page refuses on the key C-S6 names: 62 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5344388Z   V-O1  pass  PR-O3(a): after a rejected paste the next save equals the save before it: 72 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5345260Z   V-O1  pass  (v0.10) Accept all N validated does not count a reconsidered item with no decision: 34 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5346302Z   V-O1  pass  (v0.10) Accept all N validated does not take a reconsidered item with no decision: 33 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5347358Z   V-O1  pass  (v0.10) prompts built before a Reconsider act that lack a reconsidered key no validated reply covers are marked stale: 37 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5349100Z   V-O1  pass  (rc.3) a save of decisions held that pass R-S35 downloads the SDD (CV-O3): 54 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5350096Z   V-O1  pass  (rc.3) a later validated reply changes nothing saved: each decision keeps its own reply, name and time: 27 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5351125Z   V-O1  pass  designated carried-mapping session exercises bulk, per-item and saved carry: 30 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5352281Z   V-O1  pass  (rc.3) designated carried-mapping session decides a type and a relation connecting it over two or more validated replies: 30 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5353501Z   V-O1  pass  (v0.10) designated carried-mapping session performs Reconsider, Keep as carried and Clear decision: 30 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5354250Z   V-O2  pass  request log after load is empty: 7862 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5354736Z   V-O3  pass  no paste content is interpreted as markup: 7862 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5355418Z   V-O3  pass  every text node is RV-O1 vocabulary, a fixed UI label, or a reliance-set substring: 7862 pass, 0 fail
+browser-properties	Properties V-O1–V-O3 (OO-2, n = 300)	2026-12-20T11:08:55.5356218Z   V-O3  pass  PR-O4(b) words outside quoted elements only in act texts after a CV-O2 act: 7862 pass, 0 fail
+browser-properties	Browser property verdict	﻿2026-12-20T11:08:55.5591223Z ##[group]Run node tools/props-verdict.mjs v-o-results.json --title "browser properties"
+browser-properties	Browser property verdict	2026-12-20T11:08:55.5591739Z ^[[36;1mnode tools/props-verdict.mjs v-o-results.json --title "browser properties"^[[0m
+browser-properties	Browser property verdict	2026-12-20T11:08:55.5633812Z shell: /usr/bin/bash -e {0}
+browser-properties	Browser property verdict	2026-12-20T11:08:55.5634044Z ##[endgroup]
+browser-properties	Browser property verdict	2026-12-20T11:08:55.6058581Z ##[notice]{"verdict":"pass","violations":0,"incomplete":0,"env":{"node":"v22.23.5","os":"linux 7.0.0-1020-azure x64","cpu":"AMD EPYC 9V74 80-Core Processor","cpuCount":4,"memoryBytes":16760320000,"chromium":"141.0.7390.37","playwright":"1.56.1","runnerImage":"ubuntu24 20261129.29.1","page":"dist/ served on 127.0.0.1","distSha256":"47a82a54c264717327084a0bd1ddf57021b86b8a978b5aa511368c6043d70141","jobs":3,"startedAt":"2026-12-20T10:42:24.923Z","finishedAt":"2026-12-20T11:08:55.515Z","runtimeSeconds":1591},"seed":"rc-vo-2da0399903f22314ae3fc7a93681b7b64f469e13","n":300,"cli":{"calls":4695,"netguardLogLines":0},"pr3":72,"obs":{"itemDecisions":94874,"nullEqFields":49559,"textNodes":2641722,"steps":7862,"sddMappingsChecked":4667,"carriedMappingsVerified":2420,"carriedScenarioSessions":30,"sessionsWithCarriedVerified":30,"bulkActsWithCarriedPresent":64,"carriedLeftAloneByBulk":659,"perItemAcceptsOnCarried":30,"noneAssertedTextsGrounded":9580,"savedNullIceMappings":462,"reconsiders":157,"keeps":32,"clears":62,"bulkTookReconsidered":0,"bulkWithReconsidered":34,"staleRequired":37,"staleWhenCovered":0,"quietWhenCovered":90,"rs35.saves":512,"rs35.refused":62,"rs35.perSideOnlySaved":0,"rs35.cliSame":62,"rs35.cliOther":0,"rs35.seqReconstructions":6},"props":{"V-O1":{"n":300,"pass":300,"violated":0,"incomplete":0},"V-O2":{"n":300,"pass":300,"violated":0,"incomplete":0},"V-O3":{"n":300,"pass":300,"violated":0,"incomplete":0}}}
+browser-properties	Run actions/upload-artifact@v4	﻿2026-12-20T11:08:55.6530035Z ##[group]Run actions/upload-artifact@v4
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6530284Z with:
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6530458Z   name: browser-properties
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6530667Z   path: v-o-results.json
+browser-properties	Run actions/upload-artifact@v4	v-o-shots/
+browser-properties	Run actions/upload-artifact@v4	
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6530882Z   if-no-files-found: warn
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6531074Z   compression-level: 6
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6531256Z   overwrite: false
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6531432Z   include-hidden-files: false
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.6531626Z ##[endgroup]
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8112983Z (node:43954) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8115084Z (Use `node --trace-deprecation ...` to show where the warning was created)
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8219032Z Multiple search paths detected. Calculating the least common ancestor of all paths
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8230239Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8231372Z With the provided path, there will be 1 file uploaded
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8233497Z Artifact name is valid!
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:55.8234297Z Root directory input is valid!
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:56.2230093Z Beginning upload of artifact content to blob storage
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:56.2576135Z (node:43954) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:56.7955299Z Uploaded bytes 81566
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:56.8750957Z Finished uploading artifact content to blob storage!
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:56.8751943Z SHA256 digest of uploaded artifact zip is 0f070d66e874471f9f7325b632db09ac1b190de1ce7a847512ebcd708d08daa1
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:56.8752629Z Finalizing artifact upload
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:57.2631408Z Artifact browser-properties.zip successfully finalized. Artifact ID 17362114416
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:57.2632603Z Artifact browser-properties has been successfully uploaded! Final size is 81566 bytes. Artifact ID is 17362114416
+browser-properties	Run actions/upload-artifact@v4	2026-12-20T11:08:57.2638056Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/50614730251/artifacts/17362114416
+browser-properties	Post Run actions/setup-node@v4	﻿2026-12-20T11:08:57.4382986Z Post job cleanup.
+browser-properties	Post Run actions/setup-node@v4	2026-12-20T11:08:57.5405511Z (node:43966) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+browser-properties	Post Run actions/setup-node@v4	2026-12-20T11:08:57.5406719Z (Use `node --trace-deprecation ...` to show where the warning was created)
+browser-properties	Post Run actions/checkout@v4	﻿2026-12-20T11:08:57.5571530Z Post job cleanup.
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6274232Z [command]/usr/bin/git version
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6307003Z git version 2.56.1
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6337394Z Temporarily overriding HOME='/home/runner/work/_temp/0fc9b1a5-9f24-4040-a7aa-2c42e7d76b62' before making global git config changes
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6338713Z Adding repository directory to the temporary git global config as a safe directory
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6342226Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6378628Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6411275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6660286Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6687806Z http.https://github.com/.extraheader
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6697967Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6730464Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6958032Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+browser-properties	Post Run actions/checkout@v4	2026-12-20T11:08:57.6995532Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+browser-properties	Complete job	﻿2026-12-20T11:08:57.7341768Z Cleaning up orphan processes
+browser-properties	Complete job	2026-12-20T11:08:57.7654468Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+verify	Set up job	﻿2026-12-20T10:41:56.8139473Z Current runner version: '2.338.2'
+verify	Set up job	2026-12-20T10:41:56.8156351Z ##[group]Runner Image Provisioner
+verify	Set up job	2026-12-20T10:41:56.8157102Z Hosted Compute Agent
+verify	Set up job	2026-12-20T10:41:56.8157533Z Version: 20261111.635
+verify	Set up job	2026-12-20T10:41:56.8157965Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+verify	Set up job	2026-12-20T10:41:56.8158403Z Build Date: 2026-11-11T01:49:01Z
+verify	Set up job	2026-12-20T10:41:56.8158874Z Worker ID: {90c36931-08d4-4640-8d69-edd370512d34}
+verify	Set up job	2026-12-20T10:41:56.8159319Z Region: centralus
+verify	Set up job	2026-12-20T10:41:56.8159692Z Cloud: Azure
+verify	Set up job	2026-12-20T10:41:56.8160117Z ##[endgroup]
+verify	Set up job	2026-12-20T10:41:56.8161134Z ##[group]Operating System
+verify	Set up job	2026-12-20T10:41:56.8161663Z Ubuntu
+verify	Set up job	2026-12-20T10:41:56.8161999Z 24.04.5
+verify	Set up job	2026-12-20T10:41:56.8162373Z LTS
+verify	Set up job	2026-12-20T10:41:56.8162812Z ##[endgroup]
+verify	Set up job	2026-12-20T10:41:56.8163163Z ##[group]Runner Image
+verify	Set up job	2026-12-20T10:41:56.8163571Z Image: ubuntu-24.04
+verify	Set up job	2026-12-20T10:41:56.8163931Z Version: 20261129.29.1
+verify	Set up job	2026-12-20T10:41:56.8164578Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+verify	Set up job	2026-12-20T10:41:56.8165700Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+verify	Set up job	2026-12-20T10:41:56.8166305Z ##[endgroup]
+verify	Set up job	2026-12-20T10:41:56.8167199Z ##[group]GITHUB_TOKEN Permissions
+verify	Set up job	2026-12-20T10:41:56.8168467Z Contents: read
+verify	Set up job	2026-12-20T10:41:56.8168868Z Metadata: read
+verify	Set up job	2026-12-20T10:41:56.8169290Z ##[endgroup]
+verify	Set up job	2026-12-20T10:41:56.8170703Z Secret source: Actions
+verify	Set up job	2026-12-20T10:41:56.8171573Z Cache mode: write
+verify	Set up job	2026-12-20T10:41:56.8172049Z Prepare workflow directory
+verify	Set up job	2026-12-20T10:41:56.8378817Z Prepare all required actions
+verify	Set up job	2026-12-20T10:41:56.8435381Z Getting action download info
+verify	Set up job	2026-12-20T10:41:57.1755611Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+verify	Set up job	2026-12-20T10:41:57.2606219Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+verify	Set up job	2026-12-20T10:41:57.3856787Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+verify	Set up job	2026-12-20T10:41:57.5810127Z Complete job name: verify
+verify	Run actions/checkout@v4	﻿2026-12-20T10:41:57.6343969Z ##[group]Run actions/checkout@v4
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6344436Z with:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6344734Z   repository: Skreen5hot/SemanticDataDictionary
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6347058Z   token: ***
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6347317Z   ssh-strict: true
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6347576Z   ssh-user: git
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6347845Z   persist-credentials: true
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6348135Z   clean: true
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6348405Z   sparse-checkout-cone-mode: true
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6348727Z   fetch-depth: 1
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6348987Z   fetch-tags: false
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6349297Z   show-progress: true
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6349570Z   lfs: false
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6349818Z   submodules: false
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6350089Z   set-safe-directory: true
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6350395Z   allow-unsafe-pr-checkout: false
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.6350795Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8559845Z Syncing repository: Skreen5hot/SemanticDataDictionary
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8561867Z ##[group]Getting Git version info
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8562716Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8563916Z [command]/usr/bin/git version
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8630773Z git version 2.56.1
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8643983Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8653335Z Temporarily overriding HOME='/home/runner/work/_temp/a37848c9-a0be-427f-a209-5aa4f2a946dd' before making global git config changes
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8654804Z Adding repository directory to the temporary git global config as a safe directory
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8656518Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8701780Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8715924Z ##[group]Initializing the repository
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8717052Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8813664Z hint: Using 'master' as the name for the initial branch. This default branch name
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8814642Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8815554Z hint: to use in all of your new repositories, which will suppress this warning,
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8816041Z hint: call:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8816283Z hint:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8816612Z hint: 	git config --global init.defaultBranch <name>
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8817138Z hint:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8817506Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8818055Z hint: 'development'. The just-created branch can be renamed via this command:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8818536Z hint:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8818881Z hint: 	git branch -m <name>
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8819168Z hint:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8819547Z hint: Disable this message with "git config set advice.defaultBranchName false"
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8823342Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8830672Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8873920Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8874425Z ##[group]Disabling automatic garbage collection
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8876181Z [command]/usr/bin/git config --local gc.auto 0
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8901938Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8902632Z ##[group]Setting up auth
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8905921Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.8934681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9249877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9275242Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9452111Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9477233Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9658257Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9688531Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9689305Z ##[group]Fetching the repository
+verify	Run actions/checkout@v4	2026-12-20T10:41:57.9697440Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2da0399903f22314ae3fc7a93681b7b64f469e13:refs/remotes/origin/prop-009
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4896677Z From https://github.com/Skreen5hot/SemanticDataDictionary
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4900714Z  * [new ref]         2da0399903f22314ae3fc7a93681b7b64f469e13 -> origin/prop-009
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4904958Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4906136Z ##[group]Determining the checkout info
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4907620Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4908550Z [command]/usr/bin/git sparse-checkout disable
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4961942Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4989525Z ##[group]Checking out the ref
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.4991629Z [command]/usr/bin/git checkout --progress --force -B prop-009 refs/remotes/origin/prop-009
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.5522289Z Switched to a new branch 'prop-009'
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.5526689Z branch 'prop-009' set up to track 'origin/prop-009'.
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.5537432Z ##[endgroup]
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.5572910Z [command]/usr/bin/git log -1 --format=%H
+verify	Run actions/checkout@v4	2026-12-20T10:41:58.5594104Z 2da0399903f22314ae3fc7a93681b7b64f469e13
+verify	Run actions/setup-node@v4	﻿2026-12-20T10:41:58.5980910Z ##[group]Run actions/setup-node@v4
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.5981723Z with:
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.5982426Z   node-version: 22
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.5983000Z   always-auth: false
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.5983607Z   check-latest: false
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.5990054Z   token: ***
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.5990601Z ##[endgroup]
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.7036357Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.7039007Z (node:2035) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.7040938Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Run actions/setup-node@v4	2026-12-20T10:41:58.7042955Z ##[group]Environment details
+verify	Run actions/setup-node@v4	2026-12-20T10:41:59.0055000Z node: v22.23.5
+verify	Run actions/setup-node@v4	2026-12-20T10:41:59.0055818Z npm: 10.9.9
+verify	Run actions/setup-node@v4	2026-12-20T10:41:59.0056389Z yarn: 1.22.22
+verify	Run actions/setup-node@v4	2026-12-20T10:41:59.0057701Z ##[endgroup]
+verify	Build the page	﻿2026-12-20T10:41:59.0209429Z ##[group]Run node tools/build-site.mjs
+verify	Build the page	2026-12-20T10:41:59.0210390Z ^[[36;1mnode tools/build-site.mjs^[[0m
+verify	Build the page	2026-12-20T10:41:59.0261925Z shell: /usr/bin/bash -e {0}
+verify	Build the page	2026-12-20T10:41:59.0262631Z ##[endgroup]
+verify	Build the page	2026-12-20T10:41:59.0894655Z dist/index.html: 1892312 bytes, 81 modules (src/core/canonical.mjs, src/core/jsonschema.mjs, vendor/nsc/src/types.mjs, vendor/nsc/src/strict-json.mjs, vendor/nsc/src/admission.mjs, vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/nsc/src/schema-check.mjs, vendor/nsc/src/contract-index.mjs, vendor/nsc/src/rules-reference.mjs, vendor/nsc/src/locator-grammar.mjs, vendor/nsc/src/normalization.mjs, vendor/nsc/src/rules-value.mjs, vendor/nsc/src/jcs.mjs, vendor/nsc/src/pointer.mjs, vendor/nsc/vendor/sha256.mjs, vendor/nsc/src/rules-provenance.mjs, vendor/nsc/src/report.mjs, vendor/nsc/src/nsc-validator.mjs, src/core/nsc.mjs, src/core/skeleton.mjs, src/core/parse.mjs, src/core/prompt.mjs, src/core/terms.mjs, src/core/check.mjs, src/core/repair.mjs, src/core/carry.mjs, src/core/accept.mjs, src/core/rerun.mjs, site/session.mjs, vendor/edge-project-store/browser/access.mjs, vendor/edge-project-store/browser/handle-store.mjs, vendor/edge-project-store/src/sha256.mjs, vendor/edge-project-store/src/jsonschema.mjs, vendor/edge-project-store/src/schemas.mjs, vendor/edge-project-store/src/contract.mjs, vendor/edge-project-store/src/browser-backend.mjs, vendor/edge-project-store/src/project.mjs, vendor/sdd-v1.2.0/src/core/canonical.mjs, vendor/sdd-v1.2.0/src/core/jsonschema.mjs, vendor/sdd-v1.2.0/src/core/parse.mjs, vendor/sdd-v1.2.0/src/core/skeleton.mjs, vendor/sdd-v1.2.0/src/core/prompt.mjs, vendor/sdd-v1.2.0/src/core/terms.mjs, vendor/sdd-v1.2.0/src/core/check.mjs, vendor/sdd-v1.2.0/src/core/repair.mjs, vendor/sdd-v1.2.0/src/core/carry.mjs, vendor/sdd-v1.2.0/src/core/accept.mjs, vendor/sdd-v1.2.0/src/core/rerun.mjs, vendor/sdd-v1.2.0/site/session.mjs, vendor/sdd-v2.0.0-rc.2/src/core/canonical.mjs, vendor/sdd-v2.0.0-rc.2/src/core/jsonschema.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0-rc.2/src/core/nsc.mjs, vendor/sdd-v2.0.0-rc.2/src/core/skeleton.mjs, vendor/sdd-v2.0.0-rc.2/src/core/parse.mjs, vendor/sdd-v2.0.0-rc.2/src/core/prompt.mjs, vendor/sdd-v2.0.0-rc.2/src/core/terms.mjs, vendor/sdd-v2.0.0-rc.2/src/core/check.mjs, vendor/sdd-v2.0.0-rc.2/src/core/repair.mjs, vendor/sdd-v2.0.0-rc.2/src/core/carry.mjs, vendor/sdd-v2.0.0-rc.2/src/core/accept.mjs, vendor/sdd-v2.0.0-rc.2/src/core/rerun.mjs, vendor/sdd-v2.0.0-rc.2/site/session.mjs, site/project-mode.mjs, site/project-view.mjs, site/app.mjs)
+verify	Install the harness (test-only)	﻿2026-12-20T10:41:59.1008919Z ##[group]Run npm ci --no-audit --no-fund
+verify	Install the harness (test-only)	2026-12-20T10:41:59.1009727Z ^[[36;1mnpm ci --no-audit --no-fund^[[0m
+verify	Install the harness (test-only)	2026-12-20T10:41:59.1010547Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+verify	Install the harness (test-only)	2026-12-20T10:41:59.1050860Z shell: /usr/bin/bash -e {0}
+verify	Install the harness (test-only)	2026-12-20T10:41:59.1051477Z ##[endgroup]
+verify	Install the harness (test-only)	2026-12-20T10:41:59.8189946Z 
+verify	Install the harness (test-only)	2026-12-20T10:41:59.8190929Z added 2 packages in 674ms
+verify	Install the harness (test-only)	2026-12-20T10:42:00.5046360Z Installing dependencies...
+verify	Install the harness (test-only)	2026-12-20T10:42:00.5094037Z Switching to root user to install dependencies...
+verify	Install the harness (test-only)	2026-12-20T10:42:00.5697541Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.6098443Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.6745049Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.6856845Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [996 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.6989265Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [918 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.7142195Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+verify	Install the harness (test-only)	2026-12-20T10:42:00.7153246Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.7207821Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.7236763Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8328617Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1554 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8398121Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8428335Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8568095Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8587097Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8717914Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8747892Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.8749096Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.9202028Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:00.9833268Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0301626Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0338571Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0365174Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0390837Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0455479Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0476804Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:01.0486330Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:04.4092550Z Fetched 14.6 MB in 1s (12.1 MB/s)
+verify	Install the harness (test-only)	2026-12-20T10:42:05.4066393Z Reading package lists...
+verify	Install the harness (test-only)	2026-12-20T10:42:05.4351730Z Reading package lists...
+verify	Install the harness (test-only)	2026-12-20T10:42:05.6623816Z Building dependency tree...
+verify	Install the harness (test-only)	2026-12-20T10:42:05.6629331Z Reading state information...
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7725842Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7727258Z libatk-bridge2.0-0t64 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7727641Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7728241Z libatk1.0-0t64 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7728598Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7728941Z libatspi2.0-0t64 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7729275Z libcairo2 is already the newest version (1.18.0-3build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7729587Z libcairo2 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7729932Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7730276Z libdrm2 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7730518Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7730777Z libgbm1 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7731169Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7731433Z libglib2.0-0t64 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7731672Z libnspr4 is already the newest version (2:4.35-1.1build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7731900Z libnspr4 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7732392Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7732605Z libnss3 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7732827Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7733042Z libx11-6 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7733246Z libxcb1 is already the newest version (1.15-1ubuntu2).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7733484Z libxcb1 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7733715Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7733951Z libxcomposite1 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7734254Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7734632Z libxdamage1 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7734858Z libxext6 is already the newest version (2:1.3.4-1build2).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7735067Z libxext6 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7735289Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7735510Z libxfixes3 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7735737Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7735959Z libxkbcommon0 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7736188Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7736404Z libxrandr2 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7736629Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7737074Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7737423Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7737661Z libfontconfig1 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7737914Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7738158Z libfreetype6 set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7738389Z fonts-liberation is already the newest version (1:2.1.5-3).
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7738634Z fonts-liberation set to manually installed.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7738859Z The following additional packages will be installed:
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7739191Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7739510Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7739753Z   xfonts-encodings xfonts-utils
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7739918Z Suggested packages:
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7740080Z   alsa-utils libasound2-plugins cups-common
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7740281Z Recommended packages:
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7740502Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7949271Z The following NEW packages will be installed:
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7949580Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7952420Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7952655Z   xfonts-utils
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7954490Z The following packages will be upgraded:
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7955104Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7955821Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+verify	Install the harness (test-only)	2026-12-20T10:42:05.7958179Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8120024Z 13 upgraded, 9 newly installed, 0 to remove and 196 not upgraded.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8120431Z Need to get 22.7 MB of archives.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8120812Z After this operation, 79.6 MB of additional disk space will be used.
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8121274Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8472065Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8722797Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8745090Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8765620Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8777197Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8802636Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8819717Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8832551Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.8872564Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9206410Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9220720Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9380538Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9704881Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9729606Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9739108Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9759115Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9769094Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:05.9779246Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:06.0212407Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:06.0252596Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:06.0264172Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:06.0289639Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2350233Z Fetched 22.7 MB in 0s (99.1 MB/s)
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2544337Z Selecting previously unselected package fonts-ipafont-gothic.
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2786797Z (Reading database ... 
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2787457Z (Reading database ... 5%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2787617Z (Reading database ... 10%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2787766Z (Reading database ... 15%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2787971Z (Reading database ... 20%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2788190Z (Reading database ... 25%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2788428Z (Reading database ... 30%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2788641Z (Reading database ... 35%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2788859Z (Reading database ... 40%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2789088Z (Reading database ... 45%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2789329Z (Reading database ... 50%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.2827135Z (Reading database ... 55%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.4020436Z (Reading database ... 60%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.4962862Z (Reading database ... 65%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.5934223Z (Reading database ... 70%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.7980703Z (Reading database ... 75%
+verify	Install the harness (test-only)	2026-12-20T10:42:06.9536776Z (Reading database ... 80%
+verify	Install the harness (test-only)	2026-12-20T10:42:07.0457584Z (Reading database ... 85%
+verify	Install the harness (test-only)	2026-12-20T10:42:07.1105350Z (Reading database ... 90%
+verify	Install the harness (test-only)	2026-12-20T10:42:07.2292304Z (Reading database ... 95%
+verify	Install the harness (test-only)	2026-12-20T10:42:07.2293424Z (Reading database ... 100%
+verify	Install the harness (test-only)	2026-12-20T10:42:07.2297858Z (Reading database ... 217194 files and directories currently installed.)
+verify	Install the harness (test-only)	2026-12-20T10:42:07.2377521Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.2510830Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.4989339Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.5006514Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.5375544Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.5394114Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.5732399Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.5751215Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.6232159Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.6249668Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.6655096Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.6672693Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7140662Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7219128Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7611173Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7638799Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7862513Z Selecting previously unselected package fonts-freefont-ttf.
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7971923Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.7977516Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.8860458Z Selecting previously unselected package fonts-tlwg-loma-otf.
+verify	Install the harness (test-only)	2026-12-20T10:42:07.8973583Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.8980620Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.9317969Z Selecting previously unselected package fonts-unifont.
+verify	Install the harness (test-only)	2026-12-20T10:42:07.9429186Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:07.9435474Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.1364597Z Selecting previously unselected package fonts-wqy-zenhei.
+verify	Install the harness (test-only)	2026-12-20T10:42:08.1477065Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.1695262Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.6513020Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.6537110Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.6908754Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.6927316Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.7421333Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.7440973Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.7788358Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.7809362Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8174150Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8194667Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8634675Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8654432Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8882030Z Selecting previously unselected package xfonts-encodings.
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8990357Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.8997191Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.9245013Z Selecting previously unselected package xfonts-utils.
+verify	Install the harness (test-only)	2026-12-20T10:42:08.9351399Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.9358034Z Unpacking xfonts-utils (1:7.7+6build3) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.9640952Z Selecting previously unselected package xfonts-cyrillic.
+verify	Install the harness (test-only)	2026-12-20T10:42:08.9746003Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:08.9751601Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0025161Z Selecting previously unselected package xfonts-scalable.
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0129340Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0134583Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0595232Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0614106Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0803789Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0821317Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0868768Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0885312Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0901451Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0918607Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0934121Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.0986420Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1000934Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1018653Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1035930Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1351137Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1370001Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1388535Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1407238Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1424185Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1502720Z Setting up xfonts-utils (1:7.7+6build3) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1539606Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1566387Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1670964Z A reboot is required to replace the running dbus-daemon.
+verify	Install the harness (test-only)	2026-12-20T10:42:09.1671562Z Please reboot the system when convenient.
+verify	Install the harness (test-only)	2026-12-20T10:42:09.3696458Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.3939499Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.4155140Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.6108530Z Processing triggers for man-db (2.12.0-4build2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:09.6128210Z Not building database; man-db/auto-update is not 'true'.
+verify	Install the harness (test-only)	2026-12-20T10:42:09.6140285Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1505278Z 
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1505882Z Running kernel seems to be up-to-date.
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1506069Z 
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1506145Z Restarting services...
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1627055Z 
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1627742Z Service restarts being deferred:
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1630116Z  /etc/needrestart/restart.d/dbus.service
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1630453Z  systemctl restart networkd-dispatcher.service
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1630680Z 
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1630934Z No containers need to be restarted.
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1631100Z 
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1631213Z No user sessions are running outdated binaries.
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1631342Z 
+verify	Install the harness (test-only)	2026-12-20T10:42:10.1631499Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+verify	Install the harness (test-only)	2026-12-20T10:42:11.0248219Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+verify	Install the harness (test-only)	2026-12-20T10:42:11.2245886Z |                                                                                |   0% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.3917760Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.4767946Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.5680673Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.6559023Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.7523767Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.8563656Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:11.9510666Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:12.0589487Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:12.1383604Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:12.2286269Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.2922079Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+verify	Install the harness (test-only)	2026-12-20T10:42:14.2924286Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+verify	Install the harness (test-only)	2026-12-20T10:42:14.4783626Z |                                                                                |   0% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5302721Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5515901Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5658520Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5743607Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5819802Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5883640Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5933419Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.5980026Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.6015643Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.6051705Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:14.6389392Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+verify	Install the harness (test-only)	2026-12-20T10:42:14.6392342Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+verify	Install the harness (test-only)	2026-12-20T10:42:14.8260488Z |                                                                                |   0% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.0437656Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.1200443Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.2046664Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.2889403Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.3539228Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.4398336Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.5260025Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.6155399Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.6928476Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:15.7765776Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+verify	Install the harness (test-only)	2026-12-20T10:42:16.8850585Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	﻿2026-12-20T10:42:16.9528257Z ##[group]Run python3 -m venv /tmp/os1 && /tmp/os1/bin/pip install --quiet jsonschema pyshacl rdflib
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:16.9528693Z ^[[36;1mpython3 -m venv /tmp/os1 && /tmp/os1/bin/pip install --quiet jsonschema pyshacl rdflib^[[0m
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:16.9529031Z ^[[36;1mset -o pipefail; /tmp/os1/bin/python -I harness/os1_judge.py . | tee os1-judge.txt^[[0m
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:16.9529344Z ^[[36;1mecho "::notice title=os1 judge::$(tail -1 os1-judge.txt)"^[[0m
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:16.9565450Z shell: /usr/bin/bash -e {0}
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:16.9565613Z ##[endgroup]
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:28.7651114Z witnesses per type: {'CheckReport': 18, 'Inventory': 28, 'RerunPlan': 15, 'SemanticDataDictionary': 15, 'Skeleton': 8, 'PromptSet': 1} (NSC: 39)
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:28.7651580Z 268 checks, 0 failed
+verify	OS-1 independent judge (Python jsonschema + pyshacl)	2026-12-20T10:42:28.8157868Z ##[notice]268 checks, 0 failed
+verify	Envelopes E-S1–E-S3 (OS-6)	﻿2026-12-20T10:42:28.8206475Z ##[group]Run node bench/run.mjs --runs 5 | tee bench-out.json
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:28.8206751Z ^[[36;1mnode bench/run.mjs --runs 5 | tee bench-out.json^[[0m
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:28.8207347Z ^[[36;1mnode -e "const o=JSON.parse(require('fs').readFileSync('bench/results.jsonl','utf8').trim().split('\n').pop()); console.log('::notice title=bench::'+JSON.stringify(o))"^[[0m
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:28.8242235Z shell: /usr/bin/bash -e {0}
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:28.8242391Z ##[endgroup]
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3798320Z {
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3798584Z   "envelopes": {
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3798749Z     "E-S1": {
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3798884Z       "limitMs": 2000,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799035Z       "runsMs": [
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799164Z         187,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799285Z         190,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799427Z         192,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799591Z         191,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799760Z         190
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3799946Z       ],
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3800116Z       "worstMs": 192,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3800320Z       "pass": true
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3800640Z     },
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3800808Z     "E-S3": {
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3800984Z       "batches": 1,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3801170Z       "bytes": [
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3801345Z         71027
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3801526Z       ],
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3801684Z       "pass": true
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3801855Z     },
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3802009Z     "E-S2": {
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3802178Z       "seed": "e-s2/600",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3802379Z       "slots": 5233,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3802588Z       "status": "validated",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3802792Z       "limitMs": 5000,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3802972Z       "runsMs": [
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3803140Z         123,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3803299Z         123,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3803455Z         124,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3803611Z         127,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3803771Z         127
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3803924Z       ],
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3804084Z       "worstMs": 127,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3804290Z       "pass": true
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3804460Z     }
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3804613Z   },
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3804773Z   "environment": {
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3804983Z     "at": "2026-12-20T10:42:31.378Z",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3805212Z     "node": "v22.23.5",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3805383Z     "os": "linux 7.0.0-1020-azure x64",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3805579Z     "cpu": "AMD EPYC 9V45 96-Core Processor",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3805752Z     "cpuCount": 4,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3805899Z     "memoryBytes": 16760320000,
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3806476Z     "runnerImage": "ubuntu24 20261129.29.1",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3806784Z     "commit": "2da0399903f22314ae3fc7a93681b7b64f469e13",
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3807315Z     "conditions": "CLI, cold process per command, 5 runs, worst binds"
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3807622Z   }
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.3807788Z }
+verify	Envelopes E-S1–E-S3 (OS-6)	2026-12-20T10:42:31.4124461Z ##[notice]{"envelopes":{"E-S1":{"limitMs":2000,"runsMs":[187,190,192,191,190],"worstMs":192,"pass":true},"E-S3":{"batches":1,"bytes":[71027],"pass":true},"E-S2":{"seed":"e-s2/600","slots":5233,"status":"validated","limitMs":5000,"runsMs":[123,123,124,127,127],"worstMs":127,"pass":true}},"environment":{"at":"2026-12-20T10:42:31.378Z","node":"v22.23.5","os":"linux 7.0.0-1020-azure x64","cpu":"AMD EPYC 9V45 96-Core Processor","cpuCount":4,"memoryBytes":16760320000,"runnerImage":"ubuntu24 20261129.29.1","commit":"2da0399903f22314ae3fc7a93681b7b64f469e13","conditions":"CLI, cold process per command, 5 runs, worst binds"}}
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	﻿2026-12-20T10:42:31.4198605Z ##[group]Run node harness/props/v-s.mjs --seed rc-2da0399903f22314ae3fc7a93681b7b64f469e13 --out vs-results.json
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:42:31.4199073Z ^[[36;1mnode harness/props/v-s.mjs --seed rc-2da0399903f22314ae3fc7a93681b7b64f469e13 --out vs-results.json^[[0m
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:42:31.4233605Z shell: /usr/bin/bash -e {0}
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:42:31.4233762Z ##[endgroup]
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:42:31.4925199Z 10:42:31 OS-3 property run rc-2da0399903f22314ae3fc7a93681b7b64f469e13, work dir /tmp/sdd-props-YA3sQt
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:42:31.8217575Z 10:42:31 V-S1 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:46:18.5595778Z 10:46:18 V-S1 CLI part done: 10 cases finished early, 430 for browser parity
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:46:40.5256349Z 10:46:40 V-S1 browser 25/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:47:00.3290473Z 10:47:00 V-S1 browser 50/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:47:30.0707125Z 10:47:30 V-S1 browser 75/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:48:02.3232404Z 10:48:02 V-S1 browser 100/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:48:33.7453326Z 10:48:33 V-S1 browser 125/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:48:57.9351594Z 10:48:57 V-S1 browser 150/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:49:22.6494533Z 10:49:22 V-S1 browser 175/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:49:43.2106821Z 10:49:43 V-S1 browser 200/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:50:03.5275649Z 10:50:03 V-S1 browser 225/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:50:25.5768311Z 10:50:25 V-S1 browser 250/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:50:51.7908265Z 10:50:51 V-S1 browser 275/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:51:17.4864783Z 10:51:17 V-S1 browser 300/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:51:43.4883879Z 10:51:43 V-S1 browser 325/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:52:07.1242786Z 10:52:07 V-S1 browser 350/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:52:32.2257740Z 10:52:32 V-S1 browser 375/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:52:53.9139908Z 10:52:53 V-S1 browser 400/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:53:17.6814758Z 10:53:17 V-S1 browser 425/430
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:53:22.8072183Z 10:53:22 V-S1: n=440 pass=440 fail=0 (651 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:53:22.8072581Z 10:53:22 V-S2 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:54:22.5388242Z 10:54:22 V-S2: n=400 pass=400 fail=0 (60 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:54:22.5388686Z 10:54:22 V-S3 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:55:00.4825801Z 10:55:00 V-S3: n=200 pass=200 fail=0 (38 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:55:00.4826120Z 10:55:00 V-S4 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:57:28.1099133Z 10:57:28 V-S4: n=400 pass=400 fail=0 (148 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:57:28.1099632Z 10:57:28 V-S5 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:59:41.9089848Z 10:59:41 V-S5: n=200 pass=200 fail=0 (134 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:59:41.9639567Z 10:59:41 V-S6: n=651 pass=651 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T10:59:41.9639987Z 10:59:41 V-S7 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:19.7023030Z 11:01:19 V-S7: n=200 pass=200 fail=0 (98 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:19.7023339Z 11:01:19 V-S8 start
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8595504Z 11:01:25 V-S8: n=200 pass=200 fail=0 (6 s)
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8613127Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8613346Z V-S1: n=440 pass=440 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8613717Z   ok   two runs identical: parse: 440 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8614199Z   ok   R-S1 canonical bytes (JSON.stringify(v,null,2)+LF): 3432 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8614621Z   ok   pinned W-CS1-N: 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8614963Z   ok   two runs identical: skeleton: 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8615305Z   ok   pinned W-CS2-N: 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8615692Z   ok   two runs identical: prompt (default budget): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8618416Z   ok   two runs identical: prompt (budget 69000): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8618773Z   ok   pinned W-CS3-N: 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8619076Z   ok   pinned W-CS4-N: 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8619464Z   ok   two runs identical: check (valid paste): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8619862Z   ok   two runs identical: check (rejected paste): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8620239Z   ok   two runs identical: repair: 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8620599Z   ok   two runs identical: check (round 2): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8620983Z   ok   harness: correct proposal validates: 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8621297Z   ok   two runs identical: accept (acceptance.at masked): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8621853Z   ok   acceptance.at is ISO-8601 UTC within ±5 s of the act: 1217 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8622104Z   ok   two runs identical: rerun: 147 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8622492Z   ok   pinned W-CS1-N2 (v0.8, extra): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8622707Z   ok   browser = CLI: batch count: 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8623015Z   ok   browser = CLI: prompt bytes (Copy prompt): 428 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8623425Z   ok   browser = CLI: saved SDD bytes (acceptance.at masked): 278 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8623702Z   ok   browser SDD is canonical (R-S1): 278 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8624039Z   ok   browser = CLI: repair prompt bytes: 278 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8624380Z   ok   browser: no request after load: 430 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8624921Z   ok   browser = CLI (C-S1): the FL-NSC-FINDING rows are the CLI inventory's findings (RV-O4): 221 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8625562Z   ok   browser = CLI (C-S1): the readiness text is the CLI inventory's (RV-O1): 221 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8626186Z   ok   browser = CLI (C-S7, NSC): the plan lists are the CLI RerunPlan's: 191 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8626693Z   ok   browser = CLI (C-S7, NSC): one plan flag row per RerunPlan flag (extra): 191 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8627991Z   ok   browser = CLI (C-S1, refused contract): the E-SRC-NSC-INVALID rows are the CLI inventory's errors (RV-O4): 2 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8628462Z   ok   browser (refused contract): no items (PR-O7(a)): 2 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8628951Z   ok   browser = CLI (C-S3 after C-S7, NSC): batch count for the open keys: 64 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8629381Z   ok   browser = CLI (C-S3 after C-S7, NSC): prompt bytes: 64 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8629914Z   ok   browser = CLI (C-S6 --previous after C-S7, NSC): saved SDD bytes (acceptance.at masked): 59 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8630455Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8630742Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8630825Z V-S2: n=400 pass=400 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8631148Z   ok   keys unique or E-SRC-KEY-COLLISION names every colliding key: 800 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8631636Z   ok   R-S3: errored inventory has empty objectTypes and attributes: 144 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8632177Z   ok   oracle: key set equals the R-S2 keys computed from the generator model: 656 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8632605Z   ok   every key unescapes (RFC 6901) to its source identifier: 656 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8633005Z   ok   source.identification per R-S2: 656 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8633383Z   ok   flags sorted and shaped per R-S19: 656 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8633873Z   ok   oracle: flags equal the R-S19 set computed from the generator model: 656 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8634485Z   ok   no slot is derived from a children edge (slots = items + nested selectors): 328 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8635017Z   ok   every nested selector yields exactly one containment slot (R-S4): 328 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8635568Z   ok   key set invariant under permutation and description edits: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8636044Z   ok   harness: every variant is admitted by the validator: 600 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8636821Z   ok   NSC: the key set equals the entity and attribute ids of the contract, one per id (R-S26, R-S27): 600 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8637497Z   ok   NSC: every key matches the stableId pattern (R-S27): 600 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8637929Z   ok   NSC: slot kinds from R-S26 (extra): 600 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8638300Z   ok   NSC: flags sorted per R-S19 (extra): 600 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8638689Z   ok   NSC: one skeleton slot per id (R-S26): 600 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8639097Z   ok   NSC: the key set is invariant under member reordering: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8639633Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8639959Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8640079Z V-S3: n=200 pass=200 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8640599Z   ok   budget 50,000 ⇒ E-PROMPT-BUDGET (exit 1, nothing written): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8641156Z   ok   the batches' DATA keys partition the skeleton's slot keys: 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8641478Z   ok   R-S12: every batch is whole groups (starts with a type slot): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8641778Z   ok   every batch boundary is forced (greedy fill, R-S12): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8642082Z   ok   R-S12: W-PROMPT-OVERSIZE exactly for oversize groups (extra): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8642362Z   ok   every mutation is caught with its code: 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8642656Z   ok   no error beyond the mutations (extra: the base proposal is correct): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8643005Z   ok   validated ⇒ mapping keys = the DATA keys exactly: 98 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8643325Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8643673Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8643741Z V-S4: n=400 pass=400 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8644144Z   ok   (ii) exactly one LF-delimited line equals -----END DATA-----: 1200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8644568Z   ok   (ii) no CR, U+2028 or U+2029 in the prompt: 1200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8645076Z   ok   (i) every DATA line parses as JSON (R-S11 field set, verbatim JSON-escaped source text): 1200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8645725Z   ok   (i) source strings occur only inside DATA (outside-DATA text independent of descriptions): 1200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8646320Z   ok   repair: same DATA lines as the checked prompt (R-S22, extra): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8646881Z   ok   repair: every ERRORS line parses as JSON (copied text JSON-escaped): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8647809Z   ok   repair: the ERRORS lines are exactly the report's errors, in report order, JSON-encoded (R-S22): 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8648540Z   ok   (iii) description-only pair: prompts differ only inside DATA and in the 2 skeleton-hash occurrences: 400 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8649185Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8649489Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8649588Z V-S5: n=200 pass=200 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8649849Z   ok   harness: prompt succeeds: 886 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8650337Z   ok   R-S14: no message the CLI composes contains correct/approved/accepted/verified: 5423 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8651087Z   ok   harness: correct proposal validates: 1366 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8651578Z   ok   the accepted set changes only at C-S6 steps: 3084 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8652406Z   ok   R-S23: existing --out/--out-dir ⇒ exit 2, E-OUT-EXISTS, target unchanged: 131 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8653050Z   ok   refused accept: exit 1, its code, no SDD written (state unchanged): 121 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8653734Z   ok   (v0.8.1) every SDD C-S6 writes passes R-S35 (judge, both connected types mapped): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8654553Z   ok   accepted set changes only for decided keys or keys moved by R-S17; carried mappings byte-identical: 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8655425Z   ok   C-S3/C-S4/C-S5/C-S7 never change an SDD (files unchanged): 6317 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8655992Z   ok   harness: repair succeeds on a rejected report: 192 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8667356Z   ok   harness: mutated proposal is rejected: 383 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8668390Z   ok   R-S16 (v0.8): historical @context sdd-v1 ⇒ exit 2, E-USAGE with the R-S16 detail (a previous SDD with sddVersion 3 too, never the R-S24 detail), never E-CTX-EXTERNAL, nothing written, no network attempt: 55 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8669574Z   ok   (v0.8.1) every E-ACC-RANGE refusal names a key that fails R-S35 (judge: R-S8 over the term list, the SDD as it would be written; a relation with an unmapped side is not checked): 38 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8670288Z   ok   (v0.8.1) E-ACC-RANGE: exit 1, nothing written (R-S23): 38 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8670978Z   ok   (v0.8.1) E-ACC-RANGE names the first failing key in code-unit order (the order of open): 38 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8671822Z   ok   R-S17 (v0.7; N-3 ruling 3): the rerun plan is the exact partition (carried unchanged, others changed, every other current key added, gone removed; each once, sorted): 59 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8672709Z   ok   R-S16: foreign @context ⇒ exit 1, E-CTX-EXTERNAL, nothing written, no network attempt: 88 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8673335Z   ok   R-S17 (NSC input: R1 on R-S31 item hashes, R7/R-S32, R-S33 flags): the plan equals the judge's: 116 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8673917Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8674239Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8674338Z V-S6: n=651 pass=651 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8674611Z   ok   SDD records the bundled term list: 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8675029Z   ok   every CURIE is in the term list, permitted, and of its field kind: 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8675538Z   ok   every recordClass and every non-null iceClass is ICE-descended: 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8676103Z   ok   every attribute mapping has an iceClass member and no valueProperty (R-S5, R-S9, v0.5): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8676566Z   ok   sddVersion is 3 (R-S24, v0.8): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8677057Z   ok   absenceKinds present (R-S15, v0.8: with empty_array): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8677460Z   ok   bundled context sdd-v2 (R-S16, v0.8): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8677889Z   ok   every attribute mapping carries nullEquivalents, sorted (R-S15): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8678416Z   ok   no ISO-8601 date/time value except acceptance.at and copied text (R-S9): 651 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8678983Z   ok   NSC: every attribute mapping's datatype is R-S28's value for its valueKind (v0.8): 386 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8679534Z   ok   NSC: entities present, sorted by key, last member (R-S24, R-S33, v0.8): 386 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8679824Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8679922Z V-S7: n=200 pass=200 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8680291Z   ok   the original's item hashes equal R-S31 recomputed by the judge (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8680737Z   ok   harness: every (a) contract is admitted: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8681076Z   ok   (a) no item hash changes (R-S31): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8681480Z   ok   (a) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8681927Z   ok   (a) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8682318Z   ok   harness: every (b) contract is admitted: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8682657Z   ok   (b) no item hash changes (R-S31): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8683058Z   ok   (b) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8683503Z   ok   (b) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8684135Z   ok   (c) one projected member changed: exactly that element's item hash changes (R-S31): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8684628Z   ok   (c) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8685010Z   ok   harness: every (d) contract is admitted: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8685348Z   ok   (d) no item hash changes (R-S31): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8685743Z   ok   (d) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8686179Z   ok   (d) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8686560Z   ok   (d) every (d) contract is admitted (R-S25): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8687259Z   ok   (d) every replaced member listed in FL-EXTENSION-IGNORED (R-S30): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8687750Z   ok   (d) the extension flags equal the judge's R-S30 reading (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8688230Z   ok   (d) C-S2 exits 0: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8688490Z   ok   (d) C-S3 exits 0: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8688847Z   ok   harness: every (e) contract is admitted: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8689184Z   ok   (e) no item hash changes (R-S31): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8689582Z   ok   (e) C-S7 against an SDD of the original marks every key unchanged: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8690020Z   ok   (e) the plan equals the judge's R-S17 plan (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8690400Z   ok   (e) every (e) contract is admitted (R-S25): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8690886Z   ok   (e) every count is written exactly, at most 9007199254740991 (R-S30, the sum's range): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8691498Z   ok   (e) FL-MULTILINE and FL-EXTENSION-IGNORED are those R-S30 gives (the judge's reading): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8692329Z   ok   harness: the judge's model's sums equal G3's BigInt sums (the sum's range): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8692870Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8693160Z 
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8693251Z V-S8: n=200 pass=200 fail=0
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8693787Z   ok   every readiness/advisory diagnostic appears as exactly one FL-NSC-FINDING (nscCode, class, path, message), and no other: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8694421Z   ok   source.readiness equals the report's readiness.status: 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8694950Z   ok   FL-NSC-FINDING keys (the deepest slot containing path) and R-S19 order (extra): 200 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8695637Z   ok   refused G3 draws: C-S1 exits 1 with one E-SRC-NSC-INVALID per validity/fault diagnostic, no slots (R-S25, extra): 11 pass, 0 fail
+verify	Properties V-S1–V-S8 (OS-3, full n; G1 and G3)	2026-12-20T11:01:25.8696293Z   ok   network guard log empty for every CLI call of this property (R-S16/NG-S4): 1 pass, 0 fail
+verify	Property verdict	﻿2026-12-20T11:01:25.8737664Z ##[group]Run node tools/props-verdict.mjs vs-results.json --title properties
+verify	Property verdict	2026-12-20T11:01:25.8738018Z ^[[36;1mnode tools/props-verdict.mjs vs-results.json --title properties^[[0m
+verify	Property verdict	2026-12-20T11:01:25.8772786Z shell: /usr/bin/bash -e {0}
+verify	Property verdict	2026-12-20T11:01:25.8772946Z ##[endgroup]
+verify	Property verdict	2026-12-20T11:01:25.9043218Z ##[notice]{"verdict":"pass","violations":0,"incomplete":0,"env":{"node":"v22.23.5","os":"linux 7.0.0-1020-azure x64","cpu":"AMD EPYC 9V45 96-Core Processor","cpuCount":4,"memoryBytes":16760320000,"chromium":"141.0.7390.37","jobs":4,"scale":1,"runTag":"rc-2da0399903f22314ae3fc7a93681b7b64f469e13","workDir":"/tmp/sdd-props-YA3sQt","startedAt":"2026-12-20T10:42:31.491Z","termsSha256":"a9e01756d749655a53088833bb97612791caf9a19220065848c826f99985cd39","cliSha256":"b29b6875b6e6b824d27d7d738d59aff3401e8c4b2bd12bad4ba87a76aa751455","impl":"src/cli/sdd.mjs","g3":{"contracts":200,"origin":{"hand":113,"nsc-gen-json":38,"nsc-gen-csv":49},"attempts":{"hand":124,"nsc-gen-json":47,"nsc-gen-csv":56},"admitted":{"hand":113,"nsc-gen-json":38,"nsc-gen-csv":49},"refusalCodes":{"NSC-GEN-E05":3,"NSC-GEN-E09":5,"NSC-GEN-E08":7,"NSC-R06":11,"NSC-GEN-E04":1},"valueKinds":{"decimal":170,"uri":139,"string":321,"object":145,"datetime":144,"binary":131,"time":143,"date":149,"boolean":185,"integer":189},"slotKinds":{"type":446,"reference":172,"containment":175,"attribute":1716},"readiness":{"blocked":103,"ready":97},"noArtifact":36,"twoArtifacts":26,"noRecordedDigest":58,"withExtension":165,"entities":{"1":100,"2":32,"3":17,"4":24,"5":27},"collectionsPerEntity":{"1":191,"2":124,"3":131}},"pageSha256":"47a82a54c264717327084a0bd1ddf57021b86b8a978b5aa511368c6043d70141","finishedAt":"2026-12-20T11:01:25.859Z","totalMs":1134368,"cliCalls":26807,"cliMsSum":2816489},"props":{"V-S1":{"n":440,"pass":440,"violated":0,"incomplete":0},"V-S2":{"n":400,"pass":400,"violated":0,"incomplete":0},"V-S3":{"n":200,"pass":200,"violated":0,"incomplete":0},"V-S4":{"n":400,"pass":400,"violated":0,"incomplete":0},"V-S5":{"n":200,"pass":200,"violated":0,"incomplete":0},"V-S6":{"n":651,"pass":651,"violated":0,"incomplete":0},"V-S7":{"n":200,"pass":200,"violated":0,"incomplete":0},"V-S8":{"n":200,"pass":200,"violated":0,"incomplete":0}}}
+verify	Run actions/upload-artifact@v4	﻿2026-12-20T11:01:25.9103956Z ##[group]Run actions/upload-artifact@v4
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9104126Z with:
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9104255Z   name: release-verification
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9104438Z   path: vs-results.json
+verify	Run actions/upload-artifact@v4	bench/results.jsonl
+verify	Run actions/upload-artifact@v4	os1-judge.txt
+verify	Run actions/upload-artifact@v4	
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9104636Z   if-no-files-found: warn
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9104776Z   compression-level: 6
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9104904Z   overwrite: false
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9105032Z   include-hidden-files: false
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:25.9105175Z ##[endgroup]
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0202231Z (node:224275) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0202798Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0237961Z Multiple search paths detected. Calculating the least common ancestor of all paths
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0243777Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0244415Z With the provided path, there will be 3 files uploaded
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0244704Z Artifact name is valid!
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.0244879Z Root directory input is valid!
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.3011961Z Beginning upload of artifact content to blob storage
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.3260481Z (node:224275) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.4909048Z Uploaded bytes 21228
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.5288513Z Finished uploading artifact content to blob storage!
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.5289109Z SHA256 digest of uploaded artifact zip is f99474ab7416f0ab7795a4c2e5c78a05f28efd79ebf7c3c49c9b233316f60317
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.5290769Z Finalizing artifact upload
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.8698022Z Artifact release-verification.zip successfully finalized. Artifact ID 17362327178
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.8698837Z Artifact release-verification has been successfully uploaded! Final size is 21228 bytes. Artifact ID is 17362327178
+verify	Run actions/upload-artifact@v4	2026-12-20T11:01:26.8699752Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/50614730251/artifacts/17362327178
+verify	Post Run actions/setup-node@v4	﻿2026-12-20T11:01:26.8865620Z Post job cleanup.
+verify	Post Run actions/setup-node@v4	2026-12-20T11:01:26.9674951Z (node:224287) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+verify	Post Run actions/setup-node@v4	2026-12-20T11:01:26.9675525Z (Use `node --trace-deprecation ...` to show where the warning was created)
+verify	Post Run actions/checkout@v4	﻿2026-12-20T11:01:26.9807499Z Post job cleanup.
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0404785Z [command]/usr/bin/git version
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0435727Z git version 2.56.1
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0458968Z Temporarily overriding HOME='/home/runner/work/_temp/3bf8af00-2e76-4e5a-a508-d7a5efbb1310' before making global git config changes
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0460176Z Adding repository directory to the temporary git global config as a safe directory
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0462759Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0493467Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0520990Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0717913Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0744032Z http.https://github.com/.extraheader
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0752709Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0781262Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.0981997Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+verify	Post Run actions/checkout@v4	2026-12-20T11:01:27.1043956Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+verify	Complete job	﻿2026-12-20T11:01:27.1385699Z Cleaning up orphan processes
+verify	Complete job	2026-12-20T11:01:27.1660642Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

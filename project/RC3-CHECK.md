@@ -19,6 +19,11 @@ on `47a82a54…` (the reason beside **Save SDD**); its link and clearing steps r
 | `47a82a54…` | **The save explanation**, check 7 steps 1 and 2: the actual refusal reason beside **Save SDD**, visible and clear | passed |
 | `47a82a54…` | Check 7 steps 3 and 4: the **Go to** link, and the notice clearing at the next checked reply | **open**: not yet confirmed by hand |
 
+On 2026-12-20, check 7 steps 3 and 4 were **verified automatically, not by hand**, on `47a82a54…`: by the judge's
+scene W-PRO1-Δ16, and by the orchestrator's replay of steps 1 to 4 as written (Playwright's Chromium, single-file page).
+Whether a hand confirmation is still wanted is the registrar's decision. If it is, only steps 3 and 4 are asked for
+([`VERIFICATION.md`](../review/proposals/prop-009/VERIFICATION.md#closeout-under-the-registrars-direction-of-2026-12-20)).
+
 **Not tested by hand:** the single-file page (checks 1 to 4 and 6 as written here, which open the page from disk) and
 the continuation of an rc.2 draft (check 5). They are covered only by the judge's scenes (H-O1, H-O3) and the
 builder's tests, and must not be recorded as manually verified.

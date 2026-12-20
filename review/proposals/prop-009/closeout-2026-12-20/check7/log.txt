@@ -1,0 +1,18 @@
+mode: file inputs present = 1 1
+1. status: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+1. notice before any save: 
+2. downloads: 0
+2. notice: Nothing was saved. ct:ot:Blade Server: The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again. (E-ACC-RANGE; its row is on the item.) Go to ct:ot:Blade Server
+2. notice wholly within the viewport, scrolled to the page end (W-PRO1-Δ16 reading): true
+2. link: Go to ct:ot:Blade Server
+2. ot:Server decision: Accepted by Aaron Damiano
+2. ct:ot:Blade Server decision: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.
+2. ct:ot:Hard Drive decision: Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.
+3. item in view before the link: false
+3. item in view after the link: true
+3. item focused: ct:ot:Blade Server
+3. item problem rows: ["E-ACC-RANGE · ct:ot:Blade Server · relation · bfo:BFO_0000176 · R-S35 — The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again."]
+4. status: Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+4. notice: 
+4. Blade Server problem rows: []
+page errors: []
