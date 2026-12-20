@@ -3773,3 +3773,107 @@ SDD` as one line.**
 SDD</span>`, as in the thing node, or leave it out.
 
 Nothing else fails. No harness defect and no text question remain.
+
+# Task AD: CI 2ed987e's new V-O3 failure
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ad`, from prop-008 `d710758`. The page was judged as a black
+box: it was loaded only in Playwright's Chromium, and no builder file was read.*
+
+**The run.** GitHub release verification on prop-008 `2ed987e`, page `d0658d5b`, seed
+`rc-vo-2ed987edc8f9e7fd80c2385a4d191cc79dd987fa`, n = 300. V-O1 300/300, V-O2 300/300, V-O3 238/300. The pins: V-O3
+10/11. The judge's grouping of the result file is `judge-ad/d0658d5b/evidence/ci-2ed987e-breakdown.txt`. The page's
+hash was the same before and after every run here (`judge-ad/d0658d5b/hashes.txt`).
+
+## AD1. Clause (2): where it fails
+
+"A quoted text is a substring of the reliance set" fails 394 checks in four sessions: 98 (16), 126 (160), 227 (2) and
+237 (216). The recorded set `2ed987e` reruns them on the page and fails the same 394 checks (`judge-ad/d0658d5b/2ed987e.txt`).
+
+Every failure is in `merge-status`:
+- In each of those states, two field nodes of the merge's figure share a source name, for example two types that both
+  have `URL`.
+- Each field node reads `{type}'s {name}`. It quotes the two names apart:
+  `<span data-quoted>Vendor 0</span>'s <span data-quoted>URL</span>`.
+- The merge status, in the same state, quotes the composed name whole: `Merge planned: <span data-quoted>Vendor 0's
+  URL</span>, … will describe the same thing.`
+- No artifact holds `Vendor 0's URL`, so the reliance-set check fails.
+- Evidence: `evidence/j-m8-13-merge-status.txt`. It was captured by a temporary debug copy of the harness, deleted
+  afterwards.
+
+## AD2. Page defect J-M8-13
+
+**J-M8-13. The merge status quotes a field's `{type}'s {name}` as one quoted element, not as two quoted names.**
+
+The spec and contract words:
+- CV-O2, field node: "Where two field nodes of one figure share a source name, each reads `{type}'s {name}`, `{type}`
+  its owning type's source name."
+- CV-O2, merge status: "`{fields}` the source names of the figure's field nodes in its order".
+- CV-O3, fields to review: "named by their source names (`{type}'s {name}` where two share a name)".
+- `m8/spec.md`, *Fixed texts (exact)*: `{type}'s {name}` is listed as a fixed text. So `'s ` is the tool's text, and
+  `{type}` and `{name}` are its slots.
+- RV-O1 (2026-12-18): "a slot that quotes an artifact's value (… a name …) holds it as the artifact gives it. A text
+  that matches none is a defect of the page, not a variant to allow."
+- PR-O4(b): "Text copied from an artifact (… source names …) is always rendered inside a quoted element …; the clause
+  binds the text the tool composes."
+- UI-CONTRACT, the merge's place: `merge-status` "(names and class quoted)". The field node row:
+  `structure-field-name` "(the source name, or `{type}'s {name}`, quoted)".
+- Precedent: the S-Q1 follow-up. A pair (a CURIE and its label) is two quoted elements, never one quoted element
+  "which no artifact holds".
+
+So each slot is quoted and holds a source name as the schema gives it, and `'s ` stays unquoted. The page already does
+this in the field node.
+
+**This is not a harness defect.** Adding the composed `{type}'s {name}` to the reliance set would admit a quoted element
+holding text that no artifact gives.
+
+The contract's field-node phrase "(… `{type}'s {name}`, quoted)" can be read as quoting the whole. RV-O1 settles it, but
+the spec author may want to make that phrase say "each name quoted".
+
+**Reproduction (behaviour):**
+1. Open a schema in which two object types each have an attribute with the same source name. For example, types `A`
+   and `B` each have `Version`.
+2. Paste a valid reply that proposes one thing about `A`'s fields and another about `B`'s fields, and check it.
+3. Type a name. Press **Merge with…** on one of the two things, choose the other, and press **Merge**.
+4. Read the result:
+   - The field nodes read `"A"'s "Version"` and `"B"'s "Version"`, each as two quoted elements.
+   - The merge status reads `Merge planned: "A's Version", … and "B's Version" will describe the same thing.` (or `…
+     the same {class}.`), with each composed name in one quoted element.
+   - Expected: `Merge planned: "A"'s "Version", … and "B"'s "Version" …`, quoted as the field nodes are.
+
+The exact reproducer is `--recorded 2ed987e`. Session 126 shows it at step 1: paste a valid reply, type a name, then
+Merge with….
+
+**Fix needed in the page.** In the merge status, render `{type}'s {name}` as the field node does. The same rule holds
+wherever the page names fields this way: CV-O3's `merge-not-ready` (and its copies in `outcome-text` and
+`save-refusal`) and `dialog-merge-effect`. These sessions met it only in the merge status.
+
+## AD3. Why AC did not meet it
+
+AC ran no fresh draw. It ran the recorded sets: 82 sessions in 20 runs (the drop-confirm control among them), each session chosen for an
+earlier failure, plus the 11
+pins.
+
+To meet J-M8-13, a session must make a merge between two things whose fields include two of the same source name from
+different types. Merge with… is drawn at 3% of steps, and R-S39 refuses most merges of two type referents. Four of CI's
+300 fresh sessions drew that state; none of AC's 82 did.
+
+## AD4. The failing pin is J-M8-12 only
+
+Pin Q-M7-2 A (CI session 100 of rc-vo-5274a24) passes V-O1 and V-O2. It fails 57 V-O3 checks. Every one is "an
+unquoted text is fixed UI text or RV-O1 vocabulary" on `{q} {q} ({q}) Known from the previous SDD`, which is J-M8-12, as
+in AC.
+
+All 1,236 clause-(1) checks in the run are that same text, in 60 sessions.
+
+The 62 sessions that fail V-O3 are these 60 J-M8-12 sessions together with the 4 J-M8-13 sessions; sessions 227 and 237
+have both defects. Nothing else fails.
+
+## AD5. Harness change
+
+The only change is the recorded set `'2ed987e': { seed: 'rc-vo-2ed987edc8f9e7fd80c2385a4d191cc79dd987fa', sessions:
+[98, 126, 227, 237] }`, kept as a regression pin for J-M8-13. With no harness defect, the self-test needs no new
+mutation. It reports `SELFTEST OK`, 12 of 12 (`judge-ad/d0658d5b/selftest.txt`).
+
+The recorded set's run gives V-O1 4/4 and V-O2 4/4. It fails V-O3 4/4: 394 checks of J-M8-13, plus 33 of J-M8-12 in
+sessions 227 and 237.

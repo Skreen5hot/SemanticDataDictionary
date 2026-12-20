@@ -135,6 +135,9 @@ const RECORDED = {
   // known things merged in the earlier section, then the survivor merged with the later reply's t1 there), Q-M8-2/K-Q2;
   // the same on the pre-UAT-3 page 15a1e422. Also its block of three thing lines (UAT3-B1's chain order)
   '5046335': { seed: 'rc-vo-50463355c4be6643e4e26f3a6f05d3cecde9904c', sessions: [40] },
+  // Task AD: CI 2ed987e's V-O3 'a quoted text is a substring of the reliance set' failures on page d0658d5b (m8/judge.md
+  // AD): J-M8-13, a merge status that names a field `{type}'s {name}` in one quoted element (98, 126, 227, 237)
+  '2ed987e': { seed: 'rc-vo-2ed987edc8f9e7fd80c2385a4d191cc79dd987fa', sessions: [98, 126, 227, 237] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
