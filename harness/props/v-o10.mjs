@@ -150,6 +150,9 @@ const RECORDED = {
   // Task AG: CI aa968a3's V-O1 failure on page 2e6bb806 (m8/judge.md AG): J-M6-6 C, a known thing merged away named by a later
   // reply, in session 123's known phase
   'aa968a3': { seed: 'rc-vo-aa968a3ccb2b2be5248c1cffd6f8dd0738439437', sessions: [123] },
+  // Task AJ: CI 26208d3's V-O1 failures on page d4084a38 (m8/judge.md AJ): the field order of a known block's figure in 180;
+  // the E-ACC-UNCONFIRMED row of a split thing after Clear decision on a thing act in 266
+  '26208d3': { seed: 'rc-vo-26208d3459e41073124fd696142175ce7a4d42fe', sessions: [180, 266] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }

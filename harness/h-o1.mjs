@@ -2546,6 +2546,56 @@ async function scenes() {
     return allF(ahRowOnKnown(rowsA, { report: A, key: CCT, cls: ICE }, 'after Accept Name on reply A'),
       ahRowOnKnown(rowsB, { report: A, key: CCT, cls: ICE }, 'after reply B is checked (it names no known thing and changes no decision)'), eq(s.requests, [], 'request log'));
   });
+  // Task AJ (the judge, at the orchestrator's direction): J-M8-16 and J-M8-17, reduced from CI 26208d3's V-O sessions 180 and
+  // 266 (recorded set 26208d3; m8/judge.md AJ). Replies are written here from the prompt the page builds; the fixtures are issued.
+  await scene('J-M8-16 (judge, Task AJ): a merge\'s field order takes a carried item by the about of its carried record, the proposal currently shown, not a reply\'s (CV-O2 "Order", "The proposal shown for an item")', async (s) => {
+    await s.openPrevious(W('minimal/sdd-thing-ice.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    await s.name(BY); await s.reconsider(KEYS[1]); await s.reconsider(KEYS[2]);
+    await s.build(); const clip = (await s.copy(0)).toString('utf8'); const skel = /^skeleton: ([0-9a-f]{64})$/m.exec(clip)?.[1] ?? null;
+    // the reply puts Name and Cost Center about its new t1; the previous SDD holds Cost Center about th:at:Organization/Cost Center
+    const reply = { skeletonSha256: skel, batch: '1/1', things: [{ id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [KEYS[1]], rationale: 'The Name column names a unit.' }],
+      mappings: [{ key: KEYS[1], about: 't1', role: 'designates', iceClass: 'cco:ont00001014', rationale: 'The label names the unit.' },
+        { key: KEYS[2], about: 't1', role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A code identifier.' }] };
+    await s.paste(asReply(reply)); const st = await s.status();
+    // Keep as carried: Cost Center is a carried item not reconsidered, so the proposal currently shown for it is its carried
+    // record, about th:at:Organization/Cost Center (CV-O2); Name, reconsidered and covered, shows the reply's, about t1
+    await s.keep(KEYS[2]); const dec = [await s.decision(KEYS[1]), await s.decision(KEYS[2])];
+    // Merge with… pressed on t1, th:at:Organization/Cost Center chosen: the thing order is the chosen thing, then t1; the field
+    // order is the items about the first (Cost Center), then those about t1 (Name)
+    const m = await zMergeVia(s, s.thing('t1'), null, { thing: CCT, known: true }, 'Merge'); const v = await zView(s);
+    const merged = v.figures.filter((f) => f.hasNote);
+    const pre = allF(eq(st, VALIDATED, 'status'), eq(dec, [RECONSIDERING(BY), `Accepted by ${BY}`], 'Name reconsidered, Cost Center carried after Keep as carried'), eq([m.opened, m.after], [1, 0], 'the Merge dialog opened and closed'), eq(merged.length, 1, 'one block shows the merge'));
+    if (pre !== true) return `the scene's state was not reached: ${pre}`;
+    return allF(eq(merged[0].fields.map((x) => x.key), [KEYS[2], KEYS[1]], 'the field nodes of the block that shows the merge, in CV-O2\'s field order (Cost Center about the chosen known thing, then Name about t1)'), eq(s.requests, [], 'request log'));
+  });
+  await scene('J-M8-17 (judge, Task AJ): a split whose new thing\'s first evidence is a known thing\'s key leaves that known thing\'s save-check row on its own block (RV-O4; UI-CONTRACT "A row of the save check", S-Q2; SDD R-S39 Keys, Split; R-S40)', async (s) => {
+    const K1 = 'ot:Organization', K2 = 'th:at:Software/Vendor Site', A = 'at:Software/Vendor Site', B = 'at:Software/Notes', C = 'at:Software/Version', ICE = 'cco:ont00000853';
+    // full/sdd-split-ice.jsonld holds K2 (information content, confirmed, first evidence A) and K1 (an organizational unit)
+    await s.openPrevious(W('full/sdd-split-ice.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+    await s.name(BY); for (const k of [A, B, C]) await s.reconsider(k);
+    await s.build(); const nb = await s.batches().count(); const clip = (await s.copy(0)).toString('utf8'); const skel = /^skeleton: ([0-9a-f]{64})$/m.exec(clip)?.[1] ?? null;
+    const reply = { skeletonSha256: skel, batch: '1/1', things: [], mappings: [
+      { key: A, about: K1, role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A site of the unit.' },
+      { key: B, about: K2, role: 'describes', iceClass: ICE, rationale: 'Notes on the vendor site.' },
+      { key: C, about: K1, role: 'describes', iceClass: 'cco:ont00000077', rationale: 'A version of the unit.' }] };
+    const saveRows = () => s.page.evaluate(() => [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => { const b = r.closest('[data-testid="thing"]');
+      return { text: r.textContent.replace(/\s+/g, ' ').trim(), report: r.closest('[data-testid="reply"]')?.dataset.report ?? null, thing: b?.dataset.thing ?? null, known: !!b?.hasAttribute('data-known'), item: r.closest('[data-testid="item"]')?.dataset.key ?? null }; }));
+    await s.paste(asReply(reply)); const st = await s.status(); const R = (await replySections(s))[0]?.report ?? null;
+    // B names K2 again (SDD R-S40), so K2 keeps its key and needs Confirm assessed in this session (R-S38)
+    for (const k of [A, B, C]) await s.accept(k); const rows1 = await saveRows();
+    // Split… on K1, moving A: the new thing has K1's class, and its candidate key th:at:Software/Vendor Site is taken by K2,
+    // which this act writes, so it is keyed with #2 (R-S39 Keys, Split); no act names K2
+    const kb = s.page.locator(`[data-testid="thing"][data-thing="${K1}"][data-known]`);
+    await kb.first().getByRole('button', { name: 'Split…', exact: true }).click(); await s.settle();
+    const d = s.page.locator('[data-testid="dialog-split"]'); const nd = await d.count();
+    if (nd) { await d.getByRole('checkbox', { name: A, exact: true }).check(); await d.getByRole('button', { name: 'Split', exact: true }).click(); await s.settle(); }
+    const secs = await replySections(s); const rows2 = await saveRows();
+    const blocks = (secs[0]?.blocks || []).map((b) => [b.thing, b.known, b.splitFrom, b.items]);
+    const pre = allF(eq(nb, 1, 'one batch'), eq(st, VALIDATED, 'status'), eq(nd, 1, 'the Split dialog'),
+      eq(blocks, [[K1, true, null, [C]], [null, false, K1, [A]], [K2, true, null, [B]]], 'after the split: K1 with Version, the split block with Vendor Site, K2 with Notes'));
+    if (pre !== true) return `the scene's state was not reached: ${pre}`;
+    return allF(ahRowOnKnown(rows1, { report: R, key: K2, cls: ICE }, 'after the Accepts'), ahRowOnKnown(rows2, { report: R, key: K2, cls: ICE }, 'after the split of ot:Organization'), eq(s.requests, [], 'request log'));
+  });
   await scene('W-PRO1-Δ23 (b): a refused save\'s reason for the binding, beside the previous SDD; the right previous SDD saves as made (CV-O3, RV-O4; SDD R-S18)', async (s) => {
     const { opening } = await registrarSequence(s, false);
     await s.openPrevious(W('minimal/sdd.jsonld')); const kept = [await s.decision(KEYS[0]), await s.decision(KEYS[2])];

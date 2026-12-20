@@ -4409,3 +4409,129 @@ row by its proposed key. I judged its reach from behaviour only. I see nothing t
 
 So I agree with the builder: no part of U1–U5 needs repeating for this change. One limit: the U4 probe used the
 single-file page and the H-O1 fixtures, not the walkthrough's two projects.
+
+# Task AJ: CI 26208d3's two V-O1 sessions on page `d4084a38`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-aj`, from prop-008 `f77721a`. The pages were judged as black
+boxes: they were loaded only in Playwright's Chromium, and no builder file was read. Temporary debug copies of the
+harness printed the states quoted below; they are deleted.*
+
+**The record.** GitHub release verification on prop-008 `26208d3`, page `d4084a38`, seed
+`rc-vo-26208d3459e41073124fd696142175ce7a4d42fe` (`m8/ci-26208d3/`). Acceptance passed. V-O1 failed in two sessions:
+- **180:** UAT-3's figure clause, 4 checks;
+- **266:** RV-O4's row clause, 1 check.
+
+They are now recorded set `26208d3`. The hashes of `d4084a38`, `2e6bb806` and `15a1e422` were the same before and
+after the runs (`judge-aj/hashes.txt`).
+
+**Classification: both are page defects, and neither was introduced by `d4084a38`.** On each page, each session fails
+the same clause with the same counts (`judge-aj/<page>/26208d3.*`):
+- `d4084a38`: 180 fails 4 checks, 266 fails 1.
+- `2e6bb806`: the same, so both were on the page of Aaron's U4 and U5 passes.
+- `15a1e422`: 266 fails the same check. Session 180 also fails the same figure clause, among the UAT-3 clauses that page
+  fails throughout because it has no figure.
+
+So neither comes from J-M8-15's fix. No harness defect was found, and the harness changes only by the pin and two
+scenes. The page was not touched.
+
+## AJ1. Session 180: page defect J-M8-16
+
+**J-M8-16. A merge's field order takes a carried item by a reply's `about`, not by the proposal currently shown for
+it (its carried record).**
+
+**The state** at steps 12–14 and save step 13 (`evidence/s180-state.txt`):
+- The previous SDD holds the known thing K, `th:at:Location 2/Ports~1Protocols`. `at:Location 2/Ports~1Protocols`
+  is carried, not reconsidered, and reads `Accepted by Bob`. Its carried record is about K.
+- `…a-b-c-2-6` is reconsidered.
+- Two validated replies each put Ports~1Protocols about their t2 and a-b-c-2-6 about their t3.
+- In the later reply's section, two merges are made: **Merge with…** pressed on t3 with K chosen (M1), then on t2 with
+  K chosen (M2). Both notes are on K's block.
+
+**What CV-O2 gives.**
+- *The proposal shown for an item*: "for a carried item decided by its carried record (not reconsidered, …), its
+  carried record". So Ports~1Protocols is about K. a-b-c-2-6, reconsidered and covered, takes the latest reply's
+  proposal, which puts it about t3.
+- *Order*:
+  - M1's thing order is the chosen thing's group, then the pressed thing's: K, t3.
+  - M2's is the group of K (M1's order), then t2: K, t3, t2.
+  - The block's thing order is that of the latest merge holding its thing, M2. Its field order is "for each thing of
+    its thing order in turn, the attribute items about it (by the `about` of the proposal currently shown for each,
+    before a merge re-points it)".
+  - So the field nodes are Ports~1Protocols (about K), then a-b-c-2-6 (about t3).
+- **The page shows a-b-c-2-6, then Ports~1Protocols.** That is the order the field nodes would have if
+  Ports~1Protocols were about t2, which is the reply's `about`, not the proposal shown.
+
+**Focused scene (independent):** `J-M8-16 (judge, Task AJ): …` in H-O1, on `minimal/sdd-thing-ice.jsonld` and
+`minimal-organization.json`.
+1. Reconsider Name and Cost Center.
+2. Check a reply in which t1 (an organizational unit) has Name and Cost Center about it.
+3. **Keep as carried** on Cost Center. It is now carried and not reconsidered, so its carried record, about
+   `th:at:Organization/Cost Center`, is the proposal shown.
+4. **Merge with…** on t1, choosing `th:at:Organization/Cost Center`. CV-O2's field order is Cost Center, then Name.
+
+The page shows Name, then Cost Center:
+- on `d4084a38` and `2e6bb806`: `got ["at:Organization/Name","at:Organization/Cost Center"]`;
+- on `15a1e422`: the scene stops at the Merge dialog, which predates UAT-3's contract.
+
+Evidence: `scenes-<page>/h-o1-j-m8-16-17.*`.
+
+**Also seen, not judged.** Before the merge, the page shows Cost Center under t1's block although the proposal shown
+puts it about the known thing. Where a carried item decided by its carried record is shown, when a covering reply puts
+it about another thing, is near Q-M8-6. I assume no answer, and no check judges it.
+
+## AJ2. Session 266: page defect J-M8-17
+
+**J-M8-17. A split's new thing whose first evidence key is a known thing's key takes that known thing's
+E-ACC-UNCONFIRMED row onto the split block.** It is J-M8-15's family. Here the thing matched by the key is a split's new
+thing, which the save does write (under another key), not a reply thing the save does not write.
+
+**The state** (`evidence/s266-state.txt`):
+- The previous SDD holds:
+  - K1, `ot:object-type~1vendor-0-0`: `cco:ont00000447`, the type's referent;
+  - K2, `th:at:Vendor 0/Status 2`: `cco:ont00001010`, information content, confirmed, first evidence
+    `at:Vendor 0/Status 2`.
+- The reply puts `at:Vendor 0/Start` about K2 and `at:Vendor 0/Status 2` about K1. Both are accepted, so K2 is named
+  again (SDD R-S40) and its row `E-ACC-UNCONFIRMED · th:at:Vendor 0/Status 2 · — · cco:ont00001010 · …` is on K2's
+  known block.
+- Then: Merge K1 with K2 (a determined note: saved as K1); Split… on K1, moving Status 2; then **Clear decision** on
+  the merge.
+- At that observation the same row is on the `Split from ot:object-type~1vendor-0-0` block. It was not on either of
+  K2's known blocks.
+
+**What the spec gives.**
+- R-S39 *Split*: the new thing has K1's class (447), and its candidate key `th:at:Vendor 0/Status 2` is taken by K2,
+  which this act writes. R-S39 *Keys* therefore appends `#2`.
+- The row names `th:at:Vendor 0/Status 2` with class 1010. That is K2, not the split's thing.
+- With the merge cleared, no act names K2 (the split names K1). So by RV-O4 and the UI contract's S-Q2 the row is on
+  "the thing's block in the last section in page order". That is K2's known block in the later section, which is
+  where the harness wanted it.
+
+**Focused scene (independent)**, with no merge needed: `J-M8-17 (judge, Task AJ): …` in H-O1, on
+`full/sdd-split-ice.jsonld` and `synthetic-it-assets.json`.
+- K2 is `th:at:Software/Vendor Site`: information content, confirmed.
+- K1 is `ot:Organization`.
+- Steps:
+  1. Reconsider Vendor Site, Notes and Version.
+  2. Check a reply with Notes about K2, and Vendor Site and Version about K1.
+  3. Accept all three. The row is on K2's known block.
+  4. **Split…** on K1, moving Vendor Site.
+
+The row moves to the split block (`got [R, null, false, null]`, want `[R, "th:at:Software/Vendor Site", true, null]`)
+on `d4084a38`, `2e6bb806` and `15a1e422`. The scene uses AH's `ahRowOnKnown`, which the self-test already covers.
+
+## AJ3. Reach, and what was run
+
+- **U4 and U5 are not reached.**
+  - U4's merge is in a first review, with no previous SDD. It has no carried item (J-M8-16), and no known thing named
+    again beside a split of another thing (J-M8-17).
+  - U4's split (t11) moves Purchase Date from a reply's thing with no known thing of that key.
+  - U5 shows a saved SDD.
+
+  Both defects were on `2e6bb806` when Aaron passed U4 and U5. Neither is on the walkthrough's path.
+- **Harness:**
+  - recorded set `26208d3` (sessions 180 and 266), which fails until the page is fixed;
+  - the two H-O1 scenes above, each failing on `d4084a38` and `2e6bb806`.
+
+  Nothing in V-O's judging changed, so the sets, pins and control were not rerun. The self-test reports
+  `SELFTEST OK`, 12 of 12 mutations caught (`judge-aj/selftest.txt`).

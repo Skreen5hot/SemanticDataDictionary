@@ -1,0 +1,195 @@
+Task AJ: CI 26208d3 session 266 on d4084a38, printed by temporary debug copies of harness/props/v-o10.mjs (deleted).
+Section hashes are this run's. (1) every observation from the known phase's thing acts on: the save-check rows and their place,
+the model's acts, the merge notes and the split blocks; (2) at the failing check: the previous SDD's things and the blocks.
+
+44:AJ-OBS act accept | rows [["E-ACC-UNCONFIRMED · th:at:Vendor 0/Status 2 · — · cco:ont000","a6a99b42418aeddd22326f8ffc3f00a59850586f8196e223334414bb80c35918|thing:th:at:Vendor 0/Status 2:known"]] | made [] | notes [] | splits []
+45:AJ-OBS act accept | rows [["E-ACC-UNCONFIRMED · th:at:Vendor 0/Status 2 · — · cco:ont000","a6a99b42418aeddd22326f8ffc3f00a59850586f8196e223334414bb80c35918|thing:th:at:Vendor 0/Status 2:known"]] | made [] | notes [] | splits []
+46:AJ-OBS act merge | rows [] | made [] | notes [["a6a99b42","ot:object-type~1vendor-0-0","ot:object-type~1vendor-0-0 and th:at:Vendor 0/Status 2 will be saved as ot:objec"]] | splits []
+47:AJ-OBS act accept | rows [] | made [["merge","a6a99b42","ot:object-type~1vendor-0-0","th:at:Vendor 0/Status 2"]] | notes [["a6a99b42","ot:object-type~1vendor-0-0","ot:object-type~1vendor-0-0 and th:at:Vendor 0/Status 2 will be saved as ot:objec"]] | splits []
+48:AJ-OBS act split | rows [] | made [["merge","a6a99b42","ot:object-type~1vendor-0-0","th:at:Vendor 0/Status 2"]] | notes [["a6a99b42","ot:object-type~1vendor-0-0","ot:object-type~1vendor-0-0 and th:at:Vendor 0/Status 2 will be saved as ot:objec"]] | splits [["a6a99b42","ot:object-type~1vendor-0-0",["at:Vendor 0/Status 2"]]]
+49:AJ-OBS act clearThingAct | rows [["E-ACC-UNCONFIRMED · th:at:Vendor 0/Status 2 · — · cco:ont000","a6a99b42418aeddd22326f8ffc3f00a59850586f8196e223334414bb80c35918|thing::split"]] | made [["merge","a6a99b42","ot:object-type~1vendor-0-0","th:at:Vendor 0/Status 2"],["split","a6a99b42","ot:object-type~1vendor-0-0",""]] | notes [] | splits [["a6a99b42","ot:object-type~1vendor-0-0",["at:Vendor 0/Status 2"]]]
+50:AJ-OBS act clear | rows [["E-ACC-THING-ACT · ot:object-type~1vendor-0-0 · — · — · R-S39","a6a99b42418aeddd22326f8ffc3f00a59850586f8196e223334414bb80c35918|thing::split"]] | made [["split","a6a99b42","ot:object-type~1vendor-0-0",""]] | notes [] | splits [["a6a99b42","ot:object-type~1vendor-0-0",[]],["b973c32b","ot:object-type~1vendor-0-0",["at:Vendor 0/Status 2"]]]
+51:AJ-OBS save known phase final | rows [["E-ACC-THING-ACT · ot:object-type~1vendor-0-0 · — · — · R-S39","a6a99b42418aeddd22326f8ffc3f00a59850586f8196e223334414bb80c35918|thing::split"]] | made [["split","a6a99b42","ot:object-type~1vendor-0-0",""]] | notes [] | splits [["a6a99b42","ot:object-type~1vendor-0-0",[]],["b973c32b","ot:object-type~1vendor-0-0",["at:Vendor 0/Status 2"]]]
+
+{"prev":[["ot:object-type~1vendor-0-0","cco:ont00000447",["at:Vendor 0/Status 2","ot:object-type~1vendor-0-0"],null,"accepted"],["th:at:Vendor 0/Status 2","cco:ont00001010",["at:Vendor 0/Status 2"],"confirmed","accepted"]],"prevMaps":[["ot:object-type~1vendor-0-0",null,"cco:ont00000447"],["at:object-type-attribute~1vendor-0~1status-0","record",null],["at:Vendor 0/Serial Number","record",null],["at:object-type-attribute~1vendor-0~1ip-address-1","ot:object-type~1vendor-0-0",null],["at:Vendor 0/Start","record",null],["at:Vendor 0/Status 2","th:at:Vendor 0/Status 2",null],["at:Vendor 0/Serial Number 2",null,null]],"conf":[],"blocksFull":[["18046005","ot:object-type~1vendor-0-0",true,null,["ot:object-type~1vendor-0-0"],null,""],["18046005",null,false,"ot:object-type~1vendor-0-0",["at:Vendor 0/Status 2"],null,""],["18046005","th:at:Vendor 0/Status 2",true,null,["at:Vendor 0/Start"],null,""],["619bf63d","ot:object-type~1vendor-0-0",true,null,["at:object-type-attribute~1vendor-0~1ip-address-1"],null,""],["619bf63d","th:at:Vendor 0/Status 2",true,null,[],null,""]]}
+
+{
+ "what": "act clearThingAct",
+ "row": "E-ACC-UNCONFIRMED · th:at:Vendor 0/Status 2 · — · cco:ont00001010 · R-S38 — The thing th:at:Vendor 0/Status 2 is classed as information content; confirm that its evidence and rationale were assessed before accepting it.",
+ "rowBlk": {
+  "sec": "ff67af9f8cda1a83adbb082d8ed816522ac0c9d1c77a88ba05ddcc9b7b2c91d9",
+  "id": null,
+  "splitFrom": "ot:object-type~1vendor-0-0",
+  "known": false
+ },
+ "B": [
+  {
+   "id": "th:at:Vendor 0/Status 2",
+   "sec": "ff67af9f8cda1a83adbb082d8ed816522ac0c9d1c77a88ba05ddcc9b7b2c91d9",
+   "merge": false,
+   "split": false,
+   "conf": false,
+   "pointer": false
+  },
+  {
+   "id": "th:at:Vendor 0/Status 2",
+   "sec": "f9864aa2219ae7a833ab0bb8251d184718c23d6c4a0e5c42ed2cbed0a541f864",
+   "merge": false,
+   "split": false,
+   "conf": false,
+   "pointer": false
+  }
+ ],
+ "made": [
+  {
+   "kind": "merge",
+   "sec": "ff67af9f",
+   "a": "ot:object-type~1vendor-0-0",
+   "b": "th:at:Vendor 0/Status 2"
+  },
+  {
+   "kind": "split",
+   "sec": "ff67af9f",
+   "from": "ot:object-type~1vendor-0-0",
+   "known": true,
+   "moved": [
+    "at:Vendor 0/Status 2"
+   ]
+  }
+ ],
+ "blocks": [
+  [
+   "ff67af9f",
+   "ot:object-type~1vendor-0-0",
+   true,
+   null,
+   [
+    "ot:object-type~1vendor-0-0"
+   ]
+  ],
+  [
+   "ff67af9f",
+   null,
+   false,
+   "ot:object-type~1vendor-0-0",
+   [
+    "at:Vendor 0/Status 2"
+   ]
+  ],
+  [
+   "ff67af9f",
+   "th:at:Vendor 0/Status 2",
+   true,
+   null,
+   [
+    "at:Vendor 0/Start"
+   ]
+  ],
+  [
+   "f9864aa2",
+   "ot:object-type~1vendor-0-0",
+   true,
+   null,
+   [
+    "at:object-type-attribute~1vendor-0~1ip-address-1"
+   ]
+  ],
+  [
+   "f9864aa2",
+   "th:at:Vendor 0/Status 2",
+   true,
+   null,
+   []
+  ]
+ ],
+ "replies": [
+  {
+   "h": "ff67af9f",
+   "things": [],
+   "maps": [
+    [
+     "at:Vendor 0/Serial Number",
+     null,
+     null
+    ],
+    [
+     "at:Vendor 0/Start",
+     "th:at:Vendor 0/Status 2",
+     null
+    ],
+    [
+     "at:Vendor 0/Status 2",
+     "ot:object-type~1vendor-0-0",
+     null
+    ],
+    [
+     "at:Vendor 0/Serial Number 2",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "h": "9e9e2486",
+   "things": [],
+   "maps": [
+    [
+     "at:Vendor 0/Serial Number",
+     null,
+     null
+    ],
+    [
+     "at:Vendor 0/Start",
+     "th:at:Vendor 0/Status 2",
+     null
+    ],
+    [
+     "at:Vendor 0/Status 2",
+     "ot:object-type~1vendor-0-0",
+     null
+    ],
+    [
+     "at:Vendor 0/Serial Number 2",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "h": "f9864aa2",
+   "things": [],
+   "maps": [
+    [
+     "at:Vendor 0/Serial Number",
+     null,
+     null
+    ],
+    [
+     "at:Vendor 0/Start",
+     "th:at:Vendor 0/Status 2",
+     null
+    ],
+    [
+     "at:Vendor 0/Status 2",
+     "ot:object-type~1vendor-0-0",
+     null
+    ],
+    [
+     "at:Vendor 0/Serial Number 2",
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ "prevThings": [
+  [
+   "th:at:Vendor 0/Status 2",
+   "cco:ont00001010",
+   [
+    "at:Vendor 0/Status 2"
+   ],
+   true
+  ]
+ ]
+}
