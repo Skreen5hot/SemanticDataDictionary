@@ -1153,6 +1153,25 @@ const zNamed = async (s, scope, name, testid) => { const b = scope.getByRole('bu
 async function zOpenReview(s, key) { const r = s.item(key).first().locator('[data-testid="item-review"]').first(); if ((await r.count()) && !(await r.evaluate((e) => e.hasAttribute('open')))) { await r.locator(':scope > summary').first().click(); await s.settle(); } }
 
 // ---------- scenes ----------
+// ----- Task AH: J-M8-15, pure (sliced by the judge's self-test) -----
+// Written by the judge (Claude, an agent) at the orchestrator's direction, for the registrar's direction of 2026-12-20 ("Fix
+// J-M8-15, using an independent regression check that demonstrates the failure on the old page and passes after the fix"),
+// from the spec and the UI contract only. RV-O4: an entry about a thing is rendered on the block of the thing whose key it
+// names. UI-CONTRACT "A row of the save check" (S-Q2): a thing's row is on one `thing` block only, the authoritative block of
+// the first act naming the thing, else the thing's block in the last section in page order. A known thing that an accepted
+// mapping names again keeps its key (SDD R-S40, "Named again"); a later reply's new thing whose first evidence key is the
+// same is another thing, of its own reply (CV-O2, "Scope across sections").
+const AH_UNCONFIRMED = (key, cls) => `E-ACC-UNCONFIRMED · ${key} · — · ${cls} · R-S38 — The thing ${key} is classed as information content; confirm that its evidence and rationale were assessed before accepting it.`;
+/** `rows`: every `data-save-check` row on the page, as { text, report, thing, known, item }. The one row naming `key` is RV-O4's
+ *  E-ACC-UNCONFIRMED row for it, on the known block `key` in the section `report`; no other row names `key`. */
+const ahRowOnKnown = (rows, { report, key, cls }, what) => {
+  const named = rows.filter((r) => r.text.startsWith(`E-ACC-UNCONFIRMED · ${key} · `));
+  if (named.length !== 1) return `${what}: ${named.length} rows of the save check name ${key}, want 1: ${JSON.stringify(rows).slice(0, 600)}`;
+  const r = named[0];
+  return allF(eq(r.text, AH_UNCONFIRMED(key, cls), `${what}: the row`),
+    eq([r.report, r.thing, r.known, r.item], [report, key, true, null], `${what}: the row's block ([section's report, data-thing, data-known, item]); RV-O4 puts it on the known block ${key}`));
+};
+// ----- end of Task AH pure -----
 async function scenes() {
   await scene('W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary', async (s) => {
     await s.openSchema(F('minimal-organization.json'));
@@ -2493,6 +2512,39 @@ async function scenes() {
       eq(shown?.text, `Nothing was saved. ${CCT}: The thing ${CCT} is classed as information content; confirm that its evidence and rationale were assessed before accepting it. (E-ACC-UNCONFIRMED; its row is on the thing.)`, 'the notice'),
       eq(shown?.link, `Go to ${CCT}`, 'the link'), q?.notice.includes(CCT) ? true : `the key is not a quoted element of the notice: ${JSON.stringify(q?.notice)}`, q?.link.includes(CCT) ? true : `the key is not a quoted element of the link: ${JSON.stringify(q?.link)}`,
       eq([place.focused, place.inView], [true, true], `after the link, t2's block is focused and in view (${place.active})`), eq(gone, null, 'the notice after Confirm assessed'), eq(s.requests, [], 'request log'));
+  });
+  // Task AH (the judge, at the orchestrator's direction): J-M8-15's regression check, reduced from V-O session 22 of seed
+  // judge-af-2e6bb806 (m8/judge.md AF5, AH). The replies are written here from the prompt the page builds, as V-O writes
+  // them; the fixtures are the issued minimal/sdd-thing-ice.jsonld and minimal-organization.json.
+  await scene('J-M8-15 (judge, Task AH): a known thing named again keeps its save-check row on its own block when a later reply has new things whose first evidence is its key\'s (RV-O4; UI-CONTRACT "A row of the save check", S-Q2; SDD R-S40)', async (s) => {
+    const ICE = 'cco:ont00000965'; // the class of th:at:Organization/Cost Center in minimal/sdd-thing-ice.jsonld
+    await s.openPrevious(W('minimal/sdd-thing-ice.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    await s.name(BY); await s.reconsider(KEYS[2]); await s.reconsider(KEYS[1]);
+    await s.build(); const nb = await s.batches().count(); const clip = (await s.copy(0)).toString('utf8');
+    const skel = /^skeleton: ([0-9a-f]{64})$/m.exec(clip)?.[1] ?? null;
+    // reply A names the known thing K (th:at:Organization/Cost Center) by its key, through Name
+    const replyA = { skeletonSha256: skel, batch: '1/1', things: [], mappings: [
+      { key: KEYS[1], about: CCT, role: 'designates', iceClass: 'cco:ont00001014', rationale: 'The label names the cost center.' },
+      { key: KEYS[2], about: 'record', role: null, iceClass: 'cco:ont00000077', rationale: 'A code of the record.' }] };
+    // reply B has two new things whose first evidence is at:Organization/Cost Center, K's: t1 of another class, t2 information content
+    const replyB = { skeletonSha256: skel, batch: '1/1', things: [
+      { id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [KEYS[2]], rationale: 'The cost center belongs to a unit.' },
+      { id: 't2', class: ICE, label: 'a cost center', evidence: [KEYS[2]], rationale: 'The Cost Center column names a cost center.' }], mappings: [
+      { key: KEYS[1], about: 'record', role: null, iceClass: 'cco:ont00001014', rationale: 'The label of the record.' },
+      { key: KEYS[2], about: 't2', role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A code identifier.' }] };
+    const saveRows = () => s.page.evaluate(() => [...document.querySelectorAll('[data-testid="problem-row"][data-save-check]')].map((r) => { const b = r.closest('[data-testid="thing"]');
+      return { text: r.textContent.replace(/\s+/g, ' ').trim(), report: r.closest('[data-testid="reply"]')?.dataset.report ?? null, thing: b?.dataset.thing ?? null, known: !!b?.hasAttribute('data-known'), item: r.closest('[data-testid="item"]')?.dataset.key ?? null }; }));
+    await s.paste(asReply(replyA)); const stA = await s.status(); const A = (await replySections(s))[0]?.report ?? null;
+    await s.accept(KEYS[1]); const nameA = await s.decision(KEYS[1]); const rowsA = await saveRows();
+    await s.paste(asReply(replyB)); const stB = await s.status(); const secs = await replySections(s); const rowsB = await saveRows();
+    const blocks = (x) => (x?.blocks || []).filter((b) => !b.splitFrom).map((b) => [b.thing, b.known, b.items]);
+    const pre = allF(eq(nb, 1, 'one batch'), skel ? true : 'no skeleton line in the prompt', eq(stA, VALIDATED, 'status after reply A'), eq(nameA, `Accepted by ${BY}`, 'Name after Accept on reply A'),
+      eq(stB, VALIDATED, 'status after reply B'), eq(secs.map((x) => x.report === A), [true, false], 'the sections: reply A\'s, then reply B\'s'),
+      eq(blocks(secs[0]), [[CCT, true, [KEYS[1]]]], 'reply A\'s section: the known block th:at:Organization/Cost Center, holding Name'),
+      eq(blocks(secs[1]), [['t1', false, []], ['t2', false, [KEYS[2]]]], 'reply B\'s section: t1, and t2 holding Cost Center'));
+    if (pre !== true) return `the scene's state was not reached: ${pre}`;
+    return allF(ahRowOnKnown(rowsA, { report: A, key: CCT, cls: ICE }, 'after Accept Name on reply A'),
+      ahRowOnKnown(rowsB, { report: A, key: CCT, cls: ICE }, 'after reply B is checked (it names no known thing and changes no decision)'), eq(s.requests, [], 'request log'));
   });
   await scene('W-PRO1-Δ23 (b): a refused save\'s reason for the binding, beside the previous SDD; the right previous SDD saves as made (CV-O3, RV-O4; SDD R-S18)', async (s) => {
     const { opening } = await registrarSequence(s, false);

@@ -4272,3 +4272,79 @@ clause at the same four steps (10 pass, 4 fail), plus the UAT-3 figure clauses, 
   sliced block.
 
 No J-M8-n is raised.
+
+# Task AH: an independent regression check for J-M8-15
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. The registrar's direction of 2026-12-20 asks to "Fix J-M8-15, using an
+independent regression check that demonstrates the failure on the old page and passes after the fix". The builder
+fixes the page in parallel; this check was written without the builder's work. Worktree `m8judge-ah`, from prop-008
+`04d2273`. The pages were loaded only in Playwright's Chromium, and no builder file was read.*
+
+**Evidence.** `judge-ah/`. The hashes of pages `2e6bb806` and `15a1e422` were the same before and after the runs
+(`judge-ah/hashes.txt`).
+
+## AH1. The scene
+
+The new H-O1 scene is `J-M8-15 (judge, Task AH): a known thing named again keeps its save-check row on its own block
+when a later reply has new things whose first evidence is its key's`. Run it with
+`node harness/h-o1.mjs --dist <dist> --only "J-M8-15"`.
+
+It uses issued fixtures only: `minimal/sdd-thing-ice.jsonld` and `minimal-organization.json`. No new fixture was
+needed. The two replies are written in the scene from the skeleton of the prompt the page builds, as V-O writes its
+replies. The previous SDD holds K, `th:at:Organization/Cost Center`: class `cco:ont00000965` (information content),
+confirmed, with its first evidence `at:Organization/Cost Center`.
+
+The steps:
+1. Open the previous SDD and the schema, type a name, and Reconsider `at:Organization/Cost Center` (at:A) and
+   `at:Organization/Name` (B). The prompt has one batch.
+2. Check reply A: Name about K, by its key; Cost Center about `"record"`. Accept Name, on reply A.
+3. Check reply B. It has two new things whose first evidence is `at:Organization/Cost Center`:
+   - t1, `cco:ont00001180`, about which nothing is said;
+   - t2, `cco:ont00000965`, with Cost Center about t2.
+
+   Name is about `"record"`. Reply B names no known thing and changes no decision.
+
+The scene first checks that the state was reached:
+- both replies are validated, and Name is `Accepted by Aaron Damiano`;
+- reply A's section shows the known block K holding Name;
+- reply B's section shows t1, and t2 holding Cost Center.
+
+It then judges the rows of the save check twice: after the Accept, and after reply B. At each point there must be
+exactly one row naming K. Its text must be exactly RV-O4's
+`E-ACC-UNCONFIRMED · th:at:Organization/Cost Center · — · cco:ont00000965 · R-S38 — The thing … is classed as
+information content; confirm …`, and it must be on K's known block in reply A's section (`data-known`, on no item).
+
+**The rule.**
+- RV-O4: an entry about a thing is rendered on the block of the thing whose key it names.
+- UI-CONTRACT, "A row of the save check" (S-Q2): no act names K, so the row goes on K's block in the last section that
+  shows one. That is reply A's.
+- SDD R-S40, "Named again": the accepted Name names K, so K keeps its key. Reply B's t1 is another thing, of its own
+  reply (CV-O2, *Scope across sections*), of another class.
+
+**How it differs from the AF5 reduction.** One step is in another order: the Accept comes before reply B. With one
+object type the prompt has one batch, even at one line per batch. A later reply to the same batch would then take
+Name's undecided item into its own section. In V-O session 22 the two replies were in two batches, so the order did
+not matter there. The defect is the same.
+
+## AH2. Results
+
+- **`2e6bb806`: fails.** After the Accept, the row is on K's known block in reply A's section, as it should be. After
+  reply B is checked, the same row is on reply B's **t1**
+  (`judge-ah/2e6bb806/h-o1-j-m8-15.*`):
+  `got ["e15ef2b2…","t1",false,null], want ["9cd5c78e…","th:at:Organization/Cost Center",true,null]`.
+  Two more runs read the same, so the check is deterministic.
+- **`15a1e422`: fails the same way**, with the same reports and the same blocks
+  (`judge-ah/15a1e422/h-o1-j-m8-15.*`). J-M8-15 predates UAT-3, as AF5 found.
+- **Self-test.** The scene's judgment is a pure block in `harness/h-o1.mjs`, *Task AH: J-M8-15, pure*: `ahRowOnKnown`
+  and the row's text. The self-test slices it and checks six cases:
+  - the row on K's known block passes;
+  - the row on reply B's t1 (what `2e6bb806` shows) fails;
+  - the row on t2 fails;
+  - no row, or two rows naming K, fail;
+  - the row on an item, or with another class, fails;
+  - another row beside it does not count.
+
+  The self-test reports `SELFTEST OK`, 12 of 12 mutations caught (`judge-ah/selftest.txt`).
+
+The passing run on the builder's fixed page, and the final verification, wait for that page.
