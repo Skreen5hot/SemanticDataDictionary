@@ -1,0 +1,61 @@
+// Orchestrator's replay of project/RC3-CHECK.md check 7, steps 1-4, on the pinned rc.3 page opened from disk.
+import { chromium } from 'file:///C:/Users/aaron/sdd-wt/node_modules/playwright/index.mjs';
+import fs from 'node:fs';
+const [PAGE, REPO, OUT] = process.argv.slice(2);
+fs.mkdirSync(OUT, { recursive: true });
+const log = (...a) => { const s = a.join(' '); console.log(s); fs.appendFileSync(`${OUT}/log.txt`, s + '\n'); };
+const norm = (t) => t.replace(/\s+/g, ' ').trim();
+const W = (f) => `${REPO}/fixtures/witnesses/${f}`, F = (f) => `${REPO}/fixtures/jira-assets/${f}`;
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, acceptDownloads: true });
+await ctx.addInitScript(() => { Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true }); });
+const page = await ctx.newPage();
+const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+let downloads = 0; page.on('download', () => downloads++);
+const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 50))));
+await page.goto('file:///' + PAGE.replace(/\\/g, '/'), { waitUntil: 'load' }); await settle();
+log('mode: file inputs present =', await page.locator('input[aria-label="Open previous SDD"]').count(), await page.locator('input[aria-label="Open schema"]').count());
+const item = (k) => page.locator(`[data-testid="item"][data-key="${k}"]`);
+const taken = (sel) => page.waitForFunction((x) => document.querySelector(x).value === '', sel).then(settle);
+const notice = async () => { const n = page.locator('[data-testid="save-refusal"]'); return (await n.count()) && (await n.first().isVisible()) ? norm(await n.first().innerText()) : null; };
+// Step 1
+await page.setInputFiles('input[aria-label="Open previous SDD"]', W('full/sdd.jsonld')); await taken('input[aria-label="Open previous SDD"]');
+await page.setInputFiles('input[aria-label="Open schema"]', F('synthetic-it-assets.json')); await taken('input[aria-label="Open schema"]');
+await page.getByLabel('Your name').fill('Aaron Damiano');
+await item('ot:Server').first().getByRole('button', { name: 'Reconsider', exact: true }).click(); await settle();
+await page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle();
+const reply = fs.readFileSync(W('full/proposal-server-ct.txt'), 'utf8');
+await page.getByLabel('Paste reply').fill(reply); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle();
+log('1. status:', norm(await page.locator('[data-testid="status"]').innerText()));
+log('1. notice before any save:', await notice());
+// Step 2
+await item('ot:Server').first().getByRole('button', { name: 'Accept', exact: true }).click(); await settle();
+const save = page.getByRole('button', { name: 'Save SDD', exact: true });
+await save.scrollIntoViewIfNeeded(); await save.click(); await settle(); await page.waitForTimeout(1500);
+log('2. downloads:', downloads);
+log('2. notice:', await notice());
+await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await settle();
+const nb = await page.locator('[data-testid="save-refusal"]').first().boundingBox();
+log('2. notice wholly within the viewport, scrolled to the page end (W-PRO1-Δ16 reading):', nb && nb.y >= 0 && nb.y + nb.height <= 720);
+log('2. link:', await page.locator('[data-testid="save-refusal"]').getByRole('link').allInnerTexts());
+log('2. ot:Server decision:', norm(await item('ot:Server').first().locator('[data-testid="decision"]').innerText()));
+for (const k of ['ct:ot:Blade Server', 'ct:ot:Hard Drive']) log('2.', k, 'decision:', norm(await item(k).first().locator('[data-testid="decision"]').innerText()));
+await page.screenshot({ path: `${OUT}/step2.png` });
+// Step 3: scroll up, press the link
+await page.evaluate(() => window.scrollTo(0, 0)); await settle();
+const inView = () => item('ct:ot:Blade Server').first().evaluate((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+log('3. item in view before the link:', await inView());
+await page.locator('[data-testid="save-refusal"]').getByRole('link', { name: 'Go to ct:ot:Blade Server', exact: true }).click(); await settle(); await page.waitForTimeout(500);
+log('3. item in view after the link:', await inView());
+log('3. item focused:', await page.evaluate(() => document.activeElement?.getAttribute('data-key')));
+const rows = (await item('ct:ot:Blade Server').first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+log('3. item problem rows:', JSON.stringify(rows));
+await page.screenshot({ path: `${OUT}/step3.png` });
+// Step 4: paste the reply again, Check reply
+await page.getByLabel('Paste reply').fill(reply); await page.getByRole('button', { name: 'Check reply', exact: true }).click(); await settle();
+log('4. status:', norm(await page.locator('[data-testid="status"]').innerText()));
+log('4. notice:', await notice());
+log('4. Blade Server problem rows:', JSON.stringify((await item('ct:ot:Blade Server').first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm)));
+await page.screenshot({ path: `${OUT}/step4.png` });
+log('page errors:', JSON.stringify(errs));
+await browser.close();

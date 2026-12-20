@@ -1,0 +1,11 @@
+C-S1: 70/70 pass
+C-S2: 13/13 pass
+C-S3: 22/22 pass
+C-S4: 29/29 pass
+C-S5: 13/13 pass
+C-S6: 48/48 pass
+C-S7: 51/51 pass
+other: 7/7 pass
+static (N-3 witness files): 30/30 pass
+
+283 pass, 0 fail, 0 skip (pending) — ok: all 283 witnesses pass
