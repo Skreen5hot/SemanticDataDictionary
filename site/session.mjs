@@ -692,6 +692,18 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     return R === null ? null : { reportId: R, mapping: mappingIn(R, key) };
   }
 
+  /**
+   * J-M8-16 (CV-O2 Order): the thing an attribute's proposal currently shown (`shownProposal`) is about, as a token, for
+   * the field order of a merge's block: a known thing for a carried record about one; that reply's thing or a known
+   * thing for a reply's proposal; `fallback` (the section's reply's) when no proposal is shown or it names no thing.
+   */
+  function shownAboutToken(key, fallback) {
+    const p = shownProposal(key);
+    if (p && p.carried) return namesThing(p.carried.about) ? knownToken(p.carried.about) : fallback;
+    if (p && p.mapping) return namesThing(p.mapping.about) ? tokenIn(p.reportId, p.mapping.about) : fallback;
+    return fallback;
+  }
+
   /** The token of a thing a reply's mapping names (`referent` or `about`): a thing of that reply, else a known thing. */
   function tokenIn(reportId, v) {
     const a = validatedAnswer(reportId);
@@ -799,7 +811,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       const k = keyOf(token);
       return k === undefined ? { fail: 'unresolved' } : { key: k };
     };
-    return { entries, keyOf, judge };
+    return { entries, keyOf, judge, taken };
   }
 
   /** SDD R-S39's survivor of two things of the act (actThings' entries), as C-S6 decides it: rules (1) to (4). */
@@ -911,6 +923,23 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       if (info(sp.thing)) splits.push({ ...sp, index: i, rep: find(sp.thing), token: `s${i}` });
     });
     const splitOf = (tok) => splits.find((x) => x.token === tok);
+    // J-M8-17 (2026-12-20; SDD R-S39 *Split* and *Keys*): the key each split's new thing is written as, as C-S6 gives it:
+    // `th:` + its first moved attribute in key order, then `#n` (smallest n >= 2) while a thing of the act holds that key
+    // after the merges and the earlier splits, or retiredThings does. A new thing merged away holds no key, so its key is
+    // free; a known one merged away is kept in retiredThings, so its key stays taken. Until this revision the split was
+    // given the plain candidate even when a known thing held it, so a row about that known thing went on the split block.
+    const splitKeys = new Map();
+    {
+      const taken = new Set(act.taken);
+      for (const m of merges) { const k = act.keyOf(m.away); if (k !== undefined && !act.entries.get(k).previous) taken.delete(k); }
+      for (const sp of splits) {
+        const c = 'th:' + [...sp.attributes].sort(cmp)[0];
+        let k = c;
+        for (let n = 2; taken.has(k); n++) k = `${c}#${n}`;
+        taken.add(k);
+        splitKeys.set(sp.token, k);
+      }
+    }
     // CV-O2 *The planned structure*, Order (2026-12-19, UAT3-B1 settled): a merge's **thing order** is the group of the
     // thing chosen in its dialog (`b`), then the group of the thing whose Merge with... was pressed (`a`), a thing
     // already listed not listed again; a thing's group is the thing order of the latest earlier merge, not undone,
@@ -943,7 +972,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       /** The key the SDD is expected to write for an effective thing (texts and the Relation chooser). */
       savedKey(eff) {
         const sp = splitOf(eff);
-        if (sp) return 'th:' + [...sp.attributes].sort(cmp)[0];
+        if (sp) return splitKeys.get(sp.token);
         const i = info(eff);
         if (!i) return null;
         // 2026-12-14 (Q-M7-3, option B): a thing the save made now writes is given the key that save assigns it.
@@ -1308,7 +1337,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
           it.thing = eff;
           // CV-O2 (2026-12-19, UAT-3): the thing the proposal shown says it is about, before a merge re-points it (the
           // figure's order).
-          it.aboutToken = base;
+          // J-M8-16 (2026-12-20; CV-O2 Order, The proposal shown for an item): the proposal *currently shown* for the
+          // item, as `shownProposal` gives it, not the reply of the section it is listed in: for a carried item not
+          // reconsidered, its carried record, so a reply that also puts it elsewhere does not move it in the order.
+          // Until this revision it was always the section's reply's `about` (`base`). Where it is shown is unchanged.
+          it.aboutToken = shownAboutToken(it.key, base);
           // CV-O2 (2026-12-14, Q-M7-3, option B): an attribute about a merged thing whose saved survivor is undetermined
           // has the chooser unless the thing that shows the merge is its owning type's effective referent; otherwise the
           // chooser is offered when the key the save writes for its thing is not the owning type's key.
@@ -2462,13 +2495,17 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
     }
     for (const sp of model.splits) if (model.savedKey(sp.token) === key) return sp.token;
     for (const tok of fresh) { const e = model.find(tok); if (model.savedKey(e) === key) return e; }
+    // J-M8-17 (2026-12-20; SDD R-S39 *Keys*): a known thing's key names the known thing. R-S39 never gives a new thing a
+    // key a thing of the previous SDD holds (carried, or kept in retiredThings), so a split or new thing whose candidate
+    // is that key is written `#n` and is not this thing. Until this revision the candidate fallbacks below came first,
+    // and a split whose first moved attribute was a known thing's first evidence took the known thing's row.
+    if (s.previous && s.previous.things.some((t) => t.key === key)) return model.find(knownToken(key));
     const base = key.replace(/#[0-9]+$/, '');
     for (const sp of model.splits) if ('th:' + sp.attributes[0] === base) return sp.token;
     for (const tok of fresh) {
       const i = model.info(tok);
       if (i && !i.known && i.candidate === base) return model.find(tok);
     }
-    if (s.previous && s.previous.things.some((t) => t.key === key)) return model.find(knownToken(key));
     return null;
   }
 

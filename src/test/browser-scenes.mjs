@@ -3137,6 +3137,61 @@ try {
       JSON.stringify({ st1, st2, pre, out, post, ref, go }));
   } catch (e) { check('J-M8-15 (driver)', false, e.stack || String(e)); }
 
+  // J-M8-16 (CV-O2 Order; CV-O2 The proposal shown for an item): a merge's field order goes by the `about` of the proposal
+  // shown for each item; for a carried item not reconsidered that is its carried record, whatever a reply says. Small
+  // form: minimal/sdd-thing-ice.jsonld (Cost Center about the known thing th:at:Organization/Cost Center, K); Reconsider
+  // Name and Cost Center; a reply with both about t1; Keep as carried on Cost Center; Merge with... on t1, choosing K.
+  // The thing order is K, t1, so the fields read Cost Center (carried, about K) then Name (about t1). Until this
+  // revision the reply's `about` (t1) ranked Cost Center, and they read Name then Cost Center.
+  try {
+    await fresh('J-M8-16');
+    const x = cliInputs('minimal-organization.json', 'minimal/sdd-thing-ice.jsonld', [NAMEK, CCK]);
+    const r1 = replyOf(x, [
+      { id: 't1', class: 'cco:ont00000965', label: 'the cost center code', evidence: [CCK, NAMEK], rationale: 'The cost center and its name.' }], [
+      { key: NAMEK, about: 't1', role: 'designates', iceClass: 'cco:ont00001014', rationale: 'The name of the cost center.' },
+      { key: CCK, about: 't1', role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' }]);
+    await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization.json', [NAMEK, CCK]);
+    await typeName(ND);
+    const st = await pasteText(r1);
+    await ev(`${HELPERS} click('Keep as carried', item(${JSON.stringify(CCK)}));`);
+    await mergeIn('t1', CCT);
+    const s = await u3(`const n = document.querySelector('[data-testid="merge-note"]'); const b = n ? n.closest('[data-testid="thing"]') : null;
+      return { block: b ? b.dataset.thing : null, fig: fig(b), cc: dec(${JSON.stringify(CCK)}), reconsidered: Boolean(item(${JSON.stringify(CCK)}).dataset.reconsidered) };`);
+    check('J-M8-16 minimal/sdd-thing-ice.jsonld; Reconsider Name and Cost Center; a reply with both about t1; Keep as carried on Cost Center; Merge t1 with th:at:Organization/Cost Center -> the merge\'s fields read Cost Center (its carried record about the known thing, first in the thing order) then Name (about t1)',
+      st.startsWith('Validated:') && s.fig && !s.reconsidered && JSON.stringify(s.fig.fields.map((f) => f[0])) === JSON.stringify(['Cost Center', 'Name']),
+      JSON.stringify({ st, s }));
+  } catch (e) { check('J-M8-16 (driver)', false, e.stack || String(e)); }
+
+  // J-M8-17 (SDD R-S39 Split and Keys; RV-O4; UI-CONTRACT S-Q2): a split's new thing whose first evidence key is a known
+  // thing's key is keyed `#2`, so a row about the known thing never goes on the split block. Small form, no merge:
+  // full/sdd-split-ice.jsonld (K2 = th:at:Software/Vendor Site, information content, confirmed); Reconsider Notes,
+  // Vendor Site and Version; a reply with Notes about K2 and Vendor Site and Version about ot:Organization; Accept the
+  // three; Split... on ot:Organization moving Vendor Site. K2's E-ACC-UNCONFIRMED row stays on K2's block (until this
+  // revision it moved onto the split block, whose candidate key equals K2's).
+  try {
+    await fresh('J-M8-17');
+    const NOTES = 'at:Software/Notes', VSITE = 'at:Software/Vendor Site', VER = 'at:Software/Version', K2 = 'th:at:Software/Vendor Site';
+    const x = cliInputs('synthetic-it-assets.json', 'full/sdd-split-ice.jsonld', [NOTES, VSITE, VER]);
+    const r1 = replyOf(x, [], [
+      { key: VER, about: ORGK, role: 'describes', iceClass: 'cco:ont00000853', rationale: 'Taken as about the organization.' },
+      { key: VSITE, about: ORGK, role: 'describes', iceClass: 'cco:ont00000853', rationale: 'Taken as about the organization.' },
+      { key: NOTES, about: K2, role: 'describes', iceClass: 'cco:ont00000853', rationale: 'Notes on the vendor site.' }]);
+    await rerunInPage('full/sdd-split-ice.jsonld', 'synthetic-it-assets.json', [NOTES, VSITE, VER]);
+    await typeName(ND);
+    const st = await pasteText(r1);
+    for (const k of [NOTES, VSITE, VER]) await ev(`${HELPERS} click('Accept', item(${JSON.stringify(k)}));`);
+    const ROWS = `return $$('[data-testid="problem-row"]').filter((r) => txt(r).startsWith('E-ACC-UNCONFIRMED · ${K2} ·')).map((r) => { const b = r.closest('[data-testid="thing"]');
+      return b ? [b.dataset.thing ?? null, b.dataset.splitFrom ?? null] : null; });`;
+    const pre = await ev(`${HELPERS} ${ROWS}`);
+    await ev(`${HELPERS} click('Split…', thing(${JSON.stringify(ORGK)})); const d = document.querySelector('[data-testid="dialog-split"]');
+      $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === ${JSON.stringify(VSITE)}).click(); click('Split', d);`);
+    const post = await ev(`${HELPERS} ${ROWS}`);
+    const split = await ev(`${HELPERS} return $$('[data-testid="thing"]').filter((b) => b.dataset.splitFrom).map((b) => [b.dataset.splitFrom, $$('[data-testid="item"]', b).map((y) => y.dataset.key)]);`);
+    check('J-M8-17 full/sdd-split-ice.jsonld; a reply with Notes about th:at:Software/Vendor Site and Vendor Site and Version about ot:Organization; Accept the three -> the save preview\'s E-ACC-UNCONFIRMED row on th:at:Software/Vendor Site\'s block; Split ot:Organization moving Vendor Site -> the split block holds Vendor Site, and the row stays on th:at:Software/Vendor Site\'s block, never on the split block',
+      st.startsWith('Validated:') && JSON.stringify(pre) === JSON.stringify([[K2, null]]) && JSON.stringify(split) === JSON.stringify([[ORGK, [VSITE]]]) && JSON.stringify(post) === JSON.stringify([[K2, null]]),
+      JSON.stringify({ st, pre, split, post }));
+  } catch (e) { check('J-M8-17 (driver)', false, e.stack || String(e)); }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
