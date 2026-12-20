@@ -147,6 +147,9 @@ const RECORDED = {
   // Task AF: the judge's fresh draw on page 2e6bb806 (m8/judge.md AF): J-M8-15, the E-ACC-UNCONFIRMED row of a known thing named
   // again shown on another reply's block, in session 22's known phase
   'judge-af': { seed: 'judge-af-2e6bb806', sessions: [22] },
+  // Task AG: CI aa968a3's V-O1 failure on page 2e6bb806 (m8/judge.md AG): J-M6-6 C, a known thing merged away named by a later
+  // reply, in session 123's known phase
+  'aa968a3': { seed: 'rc-vo-aa968a3ccb2b2be5248c1cffd6f8dd0738439437', sessions: [123] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -1610,7 +1613,15 @@ async function runSession(i, browser, opts = {}) {
           // code-1). Two per-merge rules then meet in h: M1's (a block by the key, with M1's pointer) and M2's (the block that
           // shows M2 holds both things' items). Where a chain's notes and pointers are shown, and what a pointer names, is
           // Q-M8-2 as extended by K-Q2 (open): not judged here, counted (chainAcrossSections)
+          // Task AG (CI aa968a3 session 123): the chain's link may be the merge's OTHER thing. There M1, made in the earlier section,
+          // put the known th:at:Scan Event 0/Name into the known ot:object-type~1scan-event-0-0 (key, the thing merged away here),
+          // and M2, made in this later section, merged its t1 with ot:object-type~1scan-event-0-0, M1's other thing, not key. Until
+          // AG only a merge in h naming key itself was set aside, so this chain was judged by M1's rule alone. It is the same
+          // case as AB's, left open by Q-M8-2 as extended (K-Q2); M2 is also a pair of two referents (Q-M8-2, K-Q3): not judged,
+          // counted (chainAcrossSectionsByLink)
+          const linkOf = (x) => obs.mergeNotes.some((z) => z !== n && z.sec === h && (() => { const p2 = pairOf(z); return p2 ? p2.surv === x || p2.away === x : (z.quoted || []).slice(0, 2).includes(x); })());
           if (obs.mergeNotes.some((z) => z !== n && z.sec === h && (() => { const p2 = pairOf(z); return p2 ? p2.surv === key || p2.away === key : (z.quoted || []).slice(0, 2).includes(key); })())) { ex.chainAcrossSections = (ex.chainAcrossSections || 0) + 1; continue; }
+          if (linkOf(into ? pr.surv : pr.away)) { ex.chainAcrossSectionsByLink = (ex.chainAcrossSectionsByLink || 0) + 1; continue; }
           ok(P1, c1, into ? RC.mergedInto : RC.mergedFrom, obs.blocks.some((b) => b.sec === h && b.known && b.id === key), `${what}: reply ${h.slice(0, 8)} names ${key} (${into ? 'merged into' : 'the survivor of'} ${JSON.stringify(n.text)} in reply ${n.sec?.slice(0, 8)}) and shows its items ${JSON.stringify([...about])}, with no known block ${key}; its blocks: ${JSON.stringify(obs.blocks.filter((b) => b.sec === h).map((b) => [b.id, b.known ? 'known' : '', b.items]))}`); } } }
     // Task N (M-Q1, answered 2026-12-15: decided (1) and (2); Q-M8-12 open): an EARLIER section than the merge's that names
     // the known thing K a later section's merge put into that later reply's thing S (K merged away, S a reply's id). Until
