@@ -1,0 +1,24 @@
+J-M8-13 evidence. Page d0658d5b (sha256 d0658d5b38bf323e02d118fcf0c341ef5c341b9adec37745d9ccae3efc130863).
+Seed rc-vo-2ed987edc8f9e7fd80c2385a4d191cc79dd987fa, session 126, step 1 (paste a valid reply, type a name, Merge with...).
+Captured by a temporary debug copy of harness/props/v-o10.mjs (deleted afterwards) that logged, for each quoted text
+missing from the reliance set, the nearest data-testid ancestor's outerHTML; and each unquoted {q}'s {q} text's element.
+
+== The merge status (the composed name quoted whole) ==
+merge-status <= <p data-testid="merge-status" class="merge-status">Merge planned: <span data-quoted="" class="q">Vendor 0's URL</span>, <span data-quoted="" class="q">Purchase Date</span>, <span data-quoted="" class="q">Vendor 0's Status</span>, <span data-quoted="" class="q">Größe</span>, <span data-quoted="" class="q">Capacity GB</span>, <span data-quoted="" class="q">Accepted's URL</span>, <span data-quoted="" class="q">Serial Number</span>, <span data-quoted="" class="q">Accepted's Status</span> and <span data-quoted="" class="q">Active</span> will describe the same thing.</p>
+
+== The field node, same state (each name quoted, 's composed between them) ==
+<span data-testid="structure-field-name" class="structure-field-name"><span data-quoted="" class="q">Vendor 0</span>'s <span data-quoted="" class="q">URL</span></span>
+
+== Every whole-quoted composed name: session, first step it showed, element ==
+s126  step 1  "Vendor 0's URL"  merge-status
+s126  step 1  "Vendor 0's Status"  merge-status
+s126  step 1  "Accepted's URL"  merge-status
+s126  step 1  "Accepted's Status"  merge-status
+s237  step 5  "Network 1's Label 🏷"  merge-status
+s237  step 5  "Network 1's Code"  merge-status
+s237  step 5  "Location 2's Code"  merge-status
+s237  step 5  "Café 0's Label 🏷"  merge-status
+s98  step 13  "Café 0's Version"  merge-status
+s98  step 13  "Ports/Protocols 3's Version"  merge-status
+s227  step 23  "Location 0's Serial Number"  merge-status
+s227  step 23  "Café 1's Serial Number"  merge-status
