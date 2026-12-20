@@ -435,6 +435,8 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   - V-O2 and V-O3 pass 300/300, and every pin passes;
   - V-O1 passes 298/300. The two failing sessions were harness defects (judge §AF); with the fix they pass, and they
     fail the same way on `15a1e422`.
+  - A second run on `aa968a3`, with the same page and a new seed: everything passes except one V-O1 session. It was
+    a harness defect (judge §AG), already present on `15a1e422`, and now passes.
 
 ## Results form (v3 UAT, page `2e6bb806…9013`)
 
