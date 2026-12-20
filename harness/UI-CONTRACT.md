@@ -255,3 +255,21 @@ attribute.
 | The card's note on thing acts (CV-O2; replaces the text of `thing-acts-note`) | `data-testid="thing-acts-note"`, text exactly `The acts on this thing are on its block, above this card; they are not acts on this card's mappings.` |
 | A section kept for acts (CV-O2; replaces the text of `kept-for-acts`) | `data-testid="kept-for-acts"`, text exactly `This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act.` |
 | No identifier in view (W-PRO8-Δ26) | the harness reads every text node in view (no `role="dialog"` open) and finds none equal to, or containing as a word, `t1`, `t2`, `R-S39` or a code beginning `E-ACC-` |
+
+## The registrar's decision round of 2026-12-20 (SDD-operator v1.0 as revised 2026-12-20)
+
+*(2026-12-20, on the registrar's decision round, `review/proposals/prop-008/m8/registrar-direction-2026-12-20b.md`;
+written by Claude, an agent, the spec author's delegate, at the orchestrator's direction for Aaron Damiano, registrar
+and product owner.)* These rows fix how the harness finds what CV-O2 and CV-O3 add for Q-M8-13 and P-Q1 (RV-O1, V-O1;
+scenes W-PRO8-Δ31 to Δ38 and W-PRO1-Δ38). Q-M8-3, Q-M8-4, Q-M8-6, Q-M8-7, Q-M8-8 and Y-Q1 change which acts a press
+makes, which controls a block offers, which candidates a chooser holds or which refusal a save names; the harness reads
+them through the locators above, unchanged.
+
+| Thing | Locator |
+|---|---|
+| A reopened carried item (CV-O3, **A carried item that a merge or split reopens**) | the `item` has the attribute `data-reopened` with the value `merge` or `split` exactly while CV-O3 says it is reopened, and no such attribute otherwise; its `data-testid="decision"` text is exactly `Open after the merge: …` or `Open after the split: …` (RV-O1; `{name}`, the label and the class each a quoted element) |
+| Its cells (CV-O2, **The value comparison**) | in each `value-row`, the `<td data-column="selected">`'s `value` reads `Nothing selected.` and its `value-source` exactly `The carried value is not saved after the merge: {save} lists it as open.` or `The carried value is not saved after the split: {save} lists it as open.` |
+| Its field node (CV-O2) | `structure-field-status`, text exactly `open after the merge` or `open after the split`; the node's `aria-label` is `{name}: {status}. Describes {thing}.` with that status |
+| Its outcome in the save preview (CV-O3; widens **The item's outcome**) | while a preview is made and would save, the reopened `item` holds `item-outcome`, outside `item-details`, holding `outcome-head` with text exactly `If saved now, this {kind} is listed as open.` and then `preview-note`; **The item's outcome**'s "only on the item the preview's refusal names and on those D4 names" gains this case |
+| Undo merge while a split depends on it (CV-O2, P-Q1; widens **Undo merge**, replacing "enabled whenever the merge note is shown" for this case) | the button `Undo merge` inside `merge-note` has the `disabled` attribute exactly while a split depends on its merge, and `aria-describedby` naming `data-testid="undo-merge-blocked"`, inside `merge-note` after the `effect` `data-for="undo-merge"`, text exactly `This merge cannot be undone while the split that moved {fields} stands. Clear decision on that split first, then Undo merge.` (names quoted), followed by the link `Go to the split` (`data-testid="undo-merge-blocked-link"`), which focuses that split's authoritative `split-from` block. Otherwise `Undo merge` has no `disabled` attribute and `undo-merge-blocked` is absent |
+| The thing node's focus (CV-O2; Z-Q2, option A, confirmed) | activating `structure-thing` focuses `thing-details`'s `<summary>`, as above; the `<details>` element itself is not admitted |
