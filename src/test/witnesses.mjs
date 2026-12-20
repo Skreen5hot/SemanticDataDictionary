@@ -2462,6 +2462,29 @@ witness('W-CS6-Δ106 (a known thing confirmed with no reply of its own, accepted
     refusedKey(b, 'E-ACC-UNCONFIRMED', CCKEY, out));
 });
 
+// ---------- 2026-12-20, the registrar's decision round (SDD W-CS6-Δ107; Q-M8-3, option A) ----------
+witness('W-CS6-Δ107 (a rejected type takes the referent that any supplied reply gives it: E-ACC-ABOUT on Name, the reject naming R_B; (b) naming R_A, the same; (c) control: Name rejected)', () => {
+  const pasteB = W('minimal/proposal-things-mappings-first.txt');
+  const cb = sdd('check', MSK, MPR, pasteB);
+  if (cb.status !== 0) return `check of B exit ${cb.status} ${cb.stderr}`;
+  const PB = [put('check-report-things-mappings-first.jsonld', cb.stdout), pasteB];
+  const B = sha(PB[0]);
+  const run = (orgReport, nameDecision) => DEC([
+    { key: 'at:Organization/Name', decision: nameDecision, report: R_TH },
+    { key: 'at:Organization/Cost Center', decision: 'accept', report: B },
+    { key: 'ot:Organization', decision: 'reject', report: orgReport }]);
+  const o1 = tmp('never.jsonld'), o2 = tmp('never.jsonld');
+  const a = accept(MSK, MIN, run(B, 'accept'), [TH_PAIR, PB], '--out', o1);
+  const b = accept(MSK, MIN, run(R_TH, 'accept'), [TH_PAIR, PB], '--out', o2);
+  const c = accept(MSK, MIN, run(B, 'reject'), [TH_PAIR, PB]);
+  if (c.status !== 0) return all(refusedKey(a, 'E-ACC-ABOUT', 'at:Organization/Name', o1), `(c) exit ${c.status} ${c.stderr}`);
+  const v = json(c.stdout);
+  const cc = v.mappings.length === 1 ? v.mappings[0] : null;
+  return all(refusedKey(a, 'E-ACC-ABOUT', 'at:Organization/Name', o1), refusedKey(b, 'E-ACC-ABOUT', 'at:Organization/Name', o2),
+    expect(cc !== null && cc.key === 'at:Organization/Cost Center' && eq(cc.provenance, provenanceOf(PB)), `(c) mappings ${JSON.stringify(v.mappings)}`),
+    expect(eq(v.open, ['at:Organization/Name', 'ot:Organization']), `(c) open ${JSON.stringify(v.open)}`));
+});
+
 // ---------- C-S7 ----------
 witness('W-CS7-Δ21 (a version-3 previous SDD: E-USAGE, R-S24\'s detail)', () => {
   const d = tmp('rr');

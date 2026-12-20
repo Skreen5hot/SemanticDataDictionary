@@ -136,6 +136,9 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
         selected = { value: valueOf(key, row, sel.record, 'previous'), source: CARRIED_VALUE_TEXT };
       } else if (sel.state === 'rejected') {
         selected = { value: NOTHING_SELECTED_TEXT, source: ['Rejected in this session by ', by(sel.d.by), `. ${save} lists it as open.`] };
+      } else if (it.reopened) {
+        // 2026-12-20 (Q-M8-13, option A; CV-O3 **A carried item that a merge or split reopens**).
+        selected = { value: NOTHING_SELECTED_TEXT, source: reopenedSource(it.reopened.kind, save) };
       } else {
         selected = { value: NOTHING_SELECTED_TEXT, source: `${save} lists it as open.` };
       }
@@ -325,6 +328,14 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     }
   }
   for (const m of model.values()) if (m.outcome && m.outcome.headKey) m.outcome.head = [m.outcome.head, Q(m.outcome.headKey), '.'];
+  // CV-O3 (2026-12-20, Q-M8-13, option A; widens *The outcome on an item*): while a preview is made and would save, a
+  // carried item that a merge or split reopens shows its outcome, then the preview note.
+  if (p && p.saves) {
+    for (const m of model.values()) {
+      const it = items.get(m.key);
+      if (it && it.reopened && !m.outcome) m.outcome = { head: reopenedOutcome(m.kindText), link: null, cause: null, recovery: null, related: null, message: null, hint: false, note };
+    }
+  }
 
   // ---------- the type card (CV-O2) ----------
   const cards = new Map();
@@ -520,5 +531,25 @@ export const inReply = (h) => ['In Reply ', Q(h)];
 export const mergeEffect = (self, chosen, names) => ['Merging says that ', self, ' and ', chosen, ' are the same thing.', names.length >= 2 ? [' ', joinNames(names), ' will then describe one thing.'] : null];
 export const MERGE_NO_ACCEPT = 'Merging accepts no mapping. You still decide each field on its own.';
 export const thingRef = (face) => (face.known ? [Q(face.name)] : [Q(face.name), ' of Reply ', Q((face.reportSha ?? '').slice(0, 8))]);
+// ---------- the registrar's decision round of 2026-12-20 (CV-O2, CV-O3; RV-O1) ----------
+
+/**
+ * Q-M8-13, option A: a reopened carried item's decision text. `r` is the session's {kind, thing, survivor} (faces),
+ * `name` the carried record's `acceptance.by`, quoted as the record's history: no act of this session is named.
+ */
+export const reopenedDecision = (r, name, save) => (r.kind === 'merge'
+  ? ["Open after the merge: the previous SDD's acceptance by ", Q(name ?? '—'), ' is about ', thingParts(r.thing.label, r.thing.classLabel), ', which the merge puts into ',
+    thingParts(r.survivor.label, r.survivor.classLabel), `. A carried mapping is saved only as it was, so ${save} lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance.`]
+  : ["Open after the split: the previous SDD's acceptance by ", Q(name ?? '—'), ' is about ', thingParts(r.thing.label, r.thing.classLabel),
+    `, and the split moves this field to a new thing. A carried mapping is saved only as it was, so ${save} lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance.`]);
+/** Its `Selected for saving` cells' source. */
+export const reopenedSource = (kind, save) => `The carried value is not saved after the ${kind}: ${save} lists it as open.`;
+/** Its field node's status. */
+export const reopenedStatus = (kind) => `open after the ${kind}`;
+/** Its outcome in the save preview, while the preview would save. */
+export const reopenedOutcome = (kindText) => `If saved now, this ${kindText} is listed as open.`;
+/** P-Q1: the reason Undo merge is disabled while a split depends on the merge; `fields` [{name, type}]. */
+export const undoBlockedText = (fields) => ['This merge cannot be undone while the split that moved ', joinNames(fieldNameList(fields)), ' stands. Clear decision on that split first, then Undo merge.'];
+
 /** CV-O2: the heading of an item's controls. */
 export const controlsHeading = (kindText) => `Decide this ${kindText} only`;

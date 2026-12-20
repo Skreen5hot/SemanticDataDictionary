@@ -2573,7 +2573,10 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       return all(expect(!p.saves && p.code === 'E-ACC-THING-ACT' && p.notReady === null && !r.bytes && !r.notReady, JSON.stringify([p.code, p.notReady, r.notReady])),
         expect(!p2.saves && p2.code === 'E-ACC-UNCONFIRMED' && p2.notReady === null, JSON.stringify([p2.code, p2.notReady])));
     });
-    test('Task J question 2 (CV-O2, clarified 2026-12-14): after a split of T, Reject thing on T does not reach the moved attribute, though the previous SDD held it about T\'s type; Reject thing on the Split from block reaches it instead', () => {
+    // Restated 2026-12-20 (the registrar's decision round, Q-M8-6 C with Q-M8-13 A; question 3 of builder.md §23): Name,
+    // carried with no decision, is reopened by the split (a save writes it open, about no thing), so Reject thing on the
+    // Split from block does not reach it either. Until this revision that block's Reject thing rejected it.
+    test('Task J question 2 (CV-O2, clarified 2026-12-14; restated 2026-12-20): after a split of T, Reject thing on T does not reach the moved attribute, though the previous SDD held it about T\'s type; the moved attribute, carried with no decision, is reopened, so Reject thing on the Split from block does not reach it either', () => {
       const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG, NAMEK]);
       const T1 = { id: 't1', class: 'cco:ont00001180', label: 'an organizational unit', evidence: [ORG], rationale: 'Each record is about one organizational unit.' };
       const R = s.checkPaste(replyText(skOf(prompt), [T1], [{ ...ORG_M, referent: 't1' }, { ...NAME_M, about: 't1' }, { ...CC_M, about: 't1' }]));
@@ -2588,7 +2591,8 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const acts2 = actsOf(s, n + acts1.length).map((x) => [x.act, x.key, x.decision ?? null]);
       return all(expect(R.report.status === 'validated' && carriedAbout === ORG && sp.ok && split && eq(keyed(split), [NAMEK]), JSON.stringify([R.report.status, carriedAbout, sp, split && keyed(split)])),
         expect(r1.ok && eq(acts1, [['decide', CC, 'reject'], ['decide', ORG, 'reject']]), `Reject thing on t1: ${JSON.stringify(acts1)}`),
-        expect(r2 && r2.ok && eq(acts2, [['decide', NAMEK, 'reject']]), `Reject thing on the split block: ${JSON.stringify(acts2)}`));
+        expect(r2 && r2.ok && eq(acts2, []), `Reject thing on the split block: ${JSON.stringify(acts2)}`),
+        expect(s.items().find((x) => x.key === NAMEK).reopened?.kind === 'split', 'Name is not reopened by the split'));
     });
     test('Task J question 3 (CV-O2, clarified 2026-12-14): a known survivor of two merges made in two sections shows, in each, that section\'s merge note and Clear decision and the pointer to the other merge; clearing the merge made in N2 leaves the one made in N, and the t1 of N2 returns', () => {
       const { s } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG]);
@@ -2902,6 +2906,207 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(x.shown, [x.hA]), `the sections that show the confirmation: ${JSON.stringify(x.shown)}`),
         expect(x.splitPointer && x.splitPointer.h === x.hA, `the split block's confirmation pointer: ${JSON.stringify(x.splitPointer)}`),
         expect(x.pointers.length > 0 && x.pointers.every((p) => p.ok && p.kind === 'confirmation' && p.h === x.hA), `the pointers: ${JSON.stringify(x.pointers)}`));
+    });
+
+    // ---------- The registrar's decision round of 2026-12-20 (the builder's own tests; W-PRO8-Δ31 to Δ38, W-PRO1-Δ38) ----------
+    const C20 = sandbox.__t.C;
+    const decOf = (s, k) => { const it = s.items().find((x) => x.key === k); return it && it.decision ? [it.decision.decision, Boolean(it.decision.carried), Boolean(it.decision.reconsidered)] : null; };
+    const rowsOf = (s, n) => actsOf(s, n).map((x) => [x.act, x.key ?? null, x.decision ?? null]);
+    const PREV = () => JSON.parse(text(W('minimal/sdd-things.jsonld')));
+    const savedOf = (s) => { const r = s.buildSdd(); return r.bytes ? JSON.parse(text(r.bytes)) : { refused: r }; };
+
+    test('W-PRO8-Δ31 (Q-M8-6 C, state 1): Name accepted on A about th:at:Organization/Cost Center; Reject thing on the known ot:Organization -> only ot:Organization is rejected; Name keeps its acceptance; the save writes Name about th:at:Organization/Cost Center', () => {
+      const { s } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG, NAMEK]);
+      const A = s.checkPaste(text(W('minimal/proposal-org-name-cc-known-a.txt')));
+      const d = s.decide(NAMEK, 'accept', T(1));
+      const n = actsOf(s).length;
+      const r = s.rejectThing(ORG_T, T(2));
+      const v = savedOf(s);
+      const name = v.mappings ? v.mappings.find((m) => m.key === NAMEK) : null;
+      return all(expect(A.report.status === 'validated' && d.ok && r.ok, JSON.stringify([A.report.status, d, r])),
+        expect(eq(rowsOf(s, n), [['decide', ORG, 'reject']]), `acts ${JSON.stringify(rowsOf(s, n))}`),
+        expect(eq(decOf(s, NAMEK), ['accept', false, false]), `Name ${JSON.stringify(decOf(s, NAMEK))}`),
+        expect(Boolean(name) && name.about === CCT && name.acceptance.by === NAME, `the save: ${JSON.stringify(v.refused ?? name)}`));
+    });
+    test('W-PRO8-Δ32 (Q-M8-6 C, state 2): Name reconsidered with no decision, covered by A about th:at:Organization/Cost Center; Reject thing on the known ot:Organization reaches it by its carried record and rejects it', () => {
+      const { s } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORG, NAMEK]);
+      s.checkPaste(text(W('minimal/proposal-org-name-cc-known-a.txt')));
+      const n = actsOf(s).length;
+      const r = s.rejectThing(ORG_T, T(2));
+      return all(expect(r.ok, JSON.stringify(r)), expect(eq(rowsOf(s, n), [['decide', NAMEK, 'reject'], ['decide', ORG, 'reject']]), `acts ${JSON.stringify(rowsOf(s, n))}`));
+    });
+    test('W-PRO8-Δ38 (Q-M8-8 A), at the session (question 2 of builder.md §23: the dialog does not offer A\'s t1 in B\'s section): ot:Organization accepted on A; B\'s t1 merged with A\'s t1; Reject thing on either thing reaches ot:Organization by (a) through the merge, and Name, never Cost Center', () => {
+      const out = [];
+      for (const on of ['B', 'A']) {
+        const s = fresh();
+        s.openSchema(minimal());
+        s.setName(NAME);
+        const { prompts } = s.buildPromptSet('');
+        s.activate(prompts[0].id);
+        const A = s.checkPaste(text(W('minimal/proposal-things.txt')));
+        s.decide(ORG, 'accept', T(1));
+        const B = s.checkPaste(text(W('minimal/proposal-things-mappings-first.txt')));
+        const bt1 = M.replyToken(B.reportId, 't1'), at1 = M.replyToken(A.reportId, 't1');
+        const m = s.mergeThings(bt1, at1, T(2), B.reportId);
+        const n = actsOf(s).length;
+        const r = s.rejectThing(on === 'B' ? bt1 : at1, T(3));
+        out.push(expect(m.ok && r.ok && eq(rowsOf(s, n), [['decide', NAMEK, 'reject'], ['decide', ORG, 'reject']]) && decOf(s, CC) === null, `on ${on}'s t1: ${JSON.stringify([m, r, rowsOf(s, n), decOf(s, CC)])}`));
+      }
+      return all(...out);
+    });
+
+    /** W-PRO8-Δ33's state: minimal/sdd-things.jsonld, minimal-organization.json, Cost Center reconsidered and its reply; th:at:Organization/Cost Center merged into ot:Organization. */
+    const d33 = () => {
+      const { s } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization.json', [CC]);
+      const R = s.checkPaste(text(W('minimal/proposal-cost-center.txt')));
+      const m = s.mergeThings(CC_T, ORG_T, T(1), R.reportId);
+      return { s, R, m };
+    };
+    test('W-PRO8-Δ33 (Q-M8-13 A, merges): the carried Cost Center, about the thing the merge takes away, is reopened: Open after the merge, open for Build prompt, decidable (not by Accept all), its cells and outcome; the save writes it open; Undo merge restores the Reconsidering state; an Accept made meanwhile is kept', () => {
+      const { s, R, m } = d33();
+      const it = s.items().find((x) => x.key === CC);
+      const cm = C20.cardModel(s);
+      const cell = cm.items.get(CC).rows.map((r) => [C20.text(r.selected.value), C20.text(r.selected.source)]);
+      const dt = C20.text(C20.reopenedDecision(it.reopened, it.decision.by, 'Save SDD'));
+      const v = savedOf(s);
+      const prev = PREV();
+      const sameAs = (k) => v.mappings && eq(v.mappings.find((x) => x.key === k), prev.mappings.find((x) => x.key === k));
+      const name = s.items().find((x) => x.key === NAMEK);
+      const ok1 = all(expect(R.report.status === 'validated' && m.ok, JSON.stringify([R.report.status, m])),
+        expect(it.reopened && it.reopened.kind === 'merge' && it.canDecide && !s.bulkKeys().includes(CC) && s.openKeys().includes(CC), JSON.stringify(it.reopened)),
+        expect(dt === "Open after the merge: the previous SDD's acceptance by Aaron Damiano is about the cost center an organization is charged to (Organization), which the merge puts into an organizational unit (Organization). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance.", dt),
+        expect(cell.length > 0 && cell.every((c) => c[0] === 'Nothing selected.' && c[1] === 'The carried value is not saved after the merge: Save SDD lists it as open.'), JSON.stringify(cell)),
+        expect(cm.items.get(CC).outcome && C20.text(cm.items.get(CC).outcome.head) === 'If saved now, this attribute mapping is listed as open.' && Boolean(cm.items.get(CC).outcome.note), JSON.stringify(cm.items.get(CC).outcome)),
+        expect(name.reopened === null && !s.promptsStale(), `Name ${JSON.stringify(name.reopened)}, stale ${s.promptsStale()}`),
+        expect(eq(v.open, [CC]) && sameAs(ORG) && sameAs(NAMEK) && !v.mappings.some((x) => x.key === CC), JSON.stringify(v.refused ?? v.open)));
+      // The orchestrator's settlement 4: Reject thing on the survivor does not reach the reopened item.
+      const n = actsOf(s).length;
+      const rj = s.rejectThing(ORG_T, T(2));
+      const ok2 = expect(rj.ok && !rowsOf(s, n).some((x) => x[1] === CC), `Reject thing on ot:Organization: ${JSON.stringify(rowsOf(s, n))}`);
+      // Undo merge, with no decision on it: its carried state again.
+      const u = d33();
+      u.s.clearMerge(CC_T, ORG_T, T(3));
+      const ui = u.s.items().find((x) => x.key === CC);
+      const ucm = C20.cardModel(u.s);
+      const ok3 = expect(ui.reopened === null && ui.reconsidered && u.s.openKeys().includes(CC) && ucm.items.get(CC).outcome === null &&
+        ucm.items.get(CC).rows.every((r) => C20.text(r.selected.source) === "The previous SDD's value, carried. This is not a new acceptance."), JSON.stringify(ui.reopened));
+      // An Accept made meanwhile is kept by Undo merge.
+      const c = d33();
+      const acc = c.s.decide(CC, 'accept', T(2));
+      const ci = () => c.s.items().find((x) => x.key === CC);
+      const before = ci().reopened;
+      c.s.clearMerge(CC_T, ORG_T, T(3));
+      const ok4 = expect(acc.ok && before === null && eq(decOf(c.s, CC), ['accept', false, false]), JSON.stringify([acc, before, decOf(c.s, CC)]));
+      return all(ok1, ok2, ok3, ok4);
+    });
+    test('Q-M8-13 A (the builder\'s own): a carried attribute not reconsidered and covered by no reply, reopened by a merge, counts as open: the stale-prompts text, and Build prompt then includes it; Accept is refused until a reply covers it', () => {
+      const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization.json', [NAMEK]);
+      const R = s.checkPaste(replyText(skOf(prompt), [], [{ ...NAME_M, about: CCT }]));
+      const pre = s.promptsStale();
+      const m = s.mergeThings(CC_T, ORG_T, T(1), R.reportId);
+      const it = s.items().find((x) => x.key === CC);
+      const stale = s.promptsStale();
+      const acc = s.decide(CC, 'accept', T(2));
+      const { prompts } = s.buildPromptSet('');
+      return all(expect(R.report.status === 'validated' && m.ok && !pre && stale, JSON.stringify([R.report.status, m, pre, stale])),
+        expect(it.reopened && it.reopened.kind === 'merge' && !it.canDecide && Boolean(acc.message), JSON.stringify([it.reopened, it.canDecide, acc])),
+        expect(eq(s.openKeys(), [NAMEK, CC]) && prompts.length === 1 && !s.promptsStale(), JSON.stringify([s.openKeys(), prompts.length])));
+    });
+    test('W-PRO8-Δ34 (Q-M8-13 A, splits): Name, carried and kept as carried, moved by a split, is reopened: Open after the split, open for Build prompt, its outcome; the save writes it open; Clear decision on the split restores its carried state', () => {
+      const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization.json', [CC, NAMEK]);
+      const R = s.checkPaste(replyText(skOf(prompt), [], [CC_M, NAME_M]));
+      s.keepCarried(NAMEK, T(1));
+      s.mergeThings(CC_T, ORG_T, T(2), R.reportId);
+      s.decide(CC, 'accept', T(3));
+      const sp = s.splitThing(ORG_T, [NAMEK], T(4), R.reportId);
+      const it = s.items().find((x) => x.key === NAMEK);
+      const cm = C20.cardModel(s);
+      const dt = it.reopened ? C20.text(C20.reopenedDecision(it.reopened, it.decision.by, 'Save SDD')) : null;
+      const v = savedOf(s);
+      const open = s.openKeys();
+      const split = s.review().groups[0].blocks.find((b) => b.split);
+      s.clearSplit(split ? split.split.thing : '', [NAMEK], T(5));
+      const after = s.items().find((x) => x.key === NAMEK);
+      return all(expect(R.report.status === 'validated' && sp.ok, JSON.stringify([R.report.status, sp])),
+        expect(it.reopened && it.reopened.kind === 'split' && it.canDecide && dt === "Open after the split: the previous SDD's acceptance by Aaron Damiano is about an organizational unit (Organization), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance.", dt),
+        expect(cm.items.get(NAMEK).rows.every((r) => C20.text(r.selected.source) === 'The carried value is not saved after the split: Save SDD lists it as open.') && C20.text(cm.items.get(NAMEK).outcome?.head) === 'If saved now, this attribute mapping is listed as open.', 'cells or outcome'),
+        expect(eq(v.open, [NAMEK]) && v.mappings.find((x) => x.key === CC)?.about === ORG && !v.mappings.some((x) => x.key === NAMEK) && eq(open, [NAMEK]), JSON.stringify([v.refused ?? v.open, open])),
+        expect(after.reopened === null && !after.reconsidered && !s.openKeys().includes(NAMEK), JSON.stringify(after.reopened)));
+    });
+    test('W-PRO8-Δ35 (P-Q1): a split that moved an attribute the merge brought holds Undo merge: the merge note says so, with the split\'s fields and its block; a split that did not (the control) does not; Clear decision on the split ends it', () => {
+      const run = (moved) => {
+        const s = fresh();
+        s.openSchema(minimal());
+        s.setName(NAME);
+        const { prompts } = s.buildPromptSet('');
+        s.activate(prompts[0].id);
+        const A = s.checkPaste(text(W('minimal/proposal-things.txt')));
+        const t1 = M.replyToken(A.reportId, 't1'), t2 = M.replyToken(A.reportId, 't2');
+        s.mergeThings(t2, t1, T(1), A.reportId);
+        s.splitThing(t1, [moved], T(2), A.reportId);
+        const note = () => s.review().groups[0].blocks.flatMap((b) => b.mergeNotes)[0];
+        return { s, note, t1, t2 };
+      };
+      const a = run(CC);
+      const blocked = a.note().blocked;
+      const txtA = blocked ? C20.text(C20.undoBlockedText(blocked.fields)) : null;
+      const sp = a.s.review().groups[0].blocks.find((b) => b.split);
+      a.s.clearSplit(sp.split.thing, [CC], T(3));
+      const b = run(NAMEK);
+      return all(expect(blocked && blocked.token === 's0' && blocked.report === a.s.state.reports[0].sha256 && txtA === 'This merge cannot be undone while the split that moved Cost Center stands. Clear decision on that split first, then Undo merge.', JSON.stringify([blocked, txtA])),
+        expect(a.note().blocked === null, 'still blocked after Clear decision on the split'),
+        expect(b.note().blocked === null, `the control: ${JSON.stringify(b.note().blocked)}`));
+    });
+    test('W-PRO8-Δ36 (Q-M8-4 A): a carried type reconsidered with no decision and no covering reply gives its carried referentClass to the Relation chooser: the candidates do not change', () => {
+      const { s } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization.json', [CC]);
+      s.checkPaste(text(W('minimal/proposal-cost-center.txt')));
+      const groups = () => { const it = s.review().groups[0].blocks.flatMap((b) => b.items).find((x) => x.key === CC); return it && it.relation && it.relation.groups ? [it.relation.groups.a, it.relation.groups.b, it.relation.groups.c] : null; };
+      const g0 = groups();
+      s.reconsider(ORG, T(1));
+      const g1 = groups();
+      return expect(g0 !== null && eq(g0, g1) && s.promptsStale(), JSON.stringify([g0 && g0.map((x) => x.length), g1 && g1.map((x) => x.length)]));
+    });
+    test('Q-M8-7 A (the builder\'s own; no issued fixture reaches it): a known information-content thing, the survivor of a merge made in N and one made in N2, confirmed in N: N\'s block shows the confirmation, N2\'s says where it is; both blocks offer their acts', () => {
+      const s = fresh();
+      s.openPrevious(W('minimal/sdd-thing-ice.jsonld'));
+      s.openSchema(minimal());
+      s.setName(NAME);
+      [NAMEK, CC].forEach((k) => s.reconsider(k, T(0)));
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const sk = skOf(prompts[0]);
+      const ICE = (label, ev) => ({ id: 't1', class: 'cco:ont00000965', label, evidence: ev, rationale: 'A code that finance assigns.' });
+      const N = s.checkPaste(replyText(sk, [ICE('a cost center code', [CC])], [{ ...NAME_M }, { ...CC_M, about: 't1' }]));
+      const N2 = s.checkPaste(replyText(sk, [ICE('a finance code', [NAMEK])], [{ ...NAME_M, about: 't1' }, { ...CC_M }]));
+      const m1 = s.mergeThings(M.replyToken(N.reportId, 't1'), CC_T, T(1), N.reportId);
+      const m2 = s.mergeThings(M.replyToken(N2.reportId, 't1'), CC_T, T(2), N2.reportId);
+      const c = s.confirmThing(CC_T, T(3), N.reportId);
+      const groups = s.review().groups;
+      const blockIn = (R) => groups.find((g) => g.reportId === R)?.blocks.find((b) => b.token === CC_T) ?? null;
+      const bN = blockIn(N.reportId), bN2 = blockIn(N2.reportId);
+      const hN = s.state.reports[N.reportId].sha256.slice(0, 8);
+      return all(expect(N.report.status === 'validated' && N2.report.status === 'validated' && m1.ok && m2.ok && c.ok, JSON.stringify([N.report.status, N2.report.status, m1, m2, c])),
+        expect(bN && bN2 && bN.mergeNotes.length === 1 && bN.mergedFrom.length === 1 && bN2.mergeNotes.length === 1 && bN2.mergedFrom.length === 1 && !bN.passive && !bN2.passive, 'the two blocks'),
+        expect(bN.confirmation && bN.confirmation.token === CC_T && bN.confirmedElsewhere === null, `N: ${JSON.stringify([bN.confirmation, bN.confirmedElsewhere])}`),
+        expect(bN2.confirmation === null && !bN2.ice && bN2.confirmedElsewhere && bN2.confirmedElsewhere.h === hN, `N2: ${JSON.stringify([bN2.confirmation, bN2.confirmedElsewhere])}`));
+    });
+    test('Y-Q1 A (the builder\'s own; already so): the save gives the splits in the order made, so its refusal names the first failing split in that order, whatever the things\' order', () => {
+      const run = (order) => {
+        const s = fresh();
+        s.openSchema(F('synthetic-it-assets.json'));
+        s.setName(NAME);
+        const { prompts } = s.buildPromptSet('');
+        s.activate(prompts[0].id);
+        const R = s.checkPaste(text(W('full/proposal-things.txt')));
+        const sp = { t9: () => s.splitThing(M.replyToken(R.reportId, 't9'), ['at:Software/Name'], T(1), R.reportId), t2: () => s.splitThing(M.replyToken(R.reportId, 't2'), ['at:Person/Email'], T(2), R.reportId) };
+        const made = order.map((k) => sp[k]());
+        const p = s.preview();
+        return { ok: made.every((x) => x.ok), code: p.code, place: p.place, first: s.state.splits.get(s.state.skeletonSha)[0].thing };
+      };
+      const a = run(['t9', 't2']), b = run(['t2', 't9']);
+      return all(expect(a.ok && b.ok && a.code === 'E-ACC-THING-ACT' && b.code === 'E-ACC-THING-ACT', JSON.stringify([a, b])),
+        expect(a.place && a.place.kind === 'split' && a.place.token === 's0' && a.first.endsWith(':t9'), JSON.stringify(a)),
+        expect(b.place && b.place.kind === 'split' && b.place.token === 's0' && b.first.endsWith(':t2'), JSON.stringify(b)));
     });
 
   }

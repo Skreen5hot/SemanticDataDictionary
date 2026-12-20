@@ -1883,3 +1883,251 @@ After the fix, 164/164.
 | Browser scenes (Playwright's Chromium), three runs | 164/164, 164/164, 164/164 (162 and the 2 new) |
 
 Page: `dist/index.html` 2,633,840 bytes, sha256 `5826d9b023a1277a90ae72c0eeaac9638955e7a75dedcccf9046dea2612cd200`.
+
+## 23. The registrar's decision round of 2026-12-20 (branch `p8-m8build17`, from prop-008 `cb874f7`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano,
+registrar and product owner.
+
+**What was read.**
+- `m8/registrar-direction-2026-12-20b.md`.
+- `m8/spec.md`, *Addendum: the registrar's decision round of 2026-12-20*, with the orchestrator's settlement of its
+  four questions.
+- `spec/sdd-operator.md`: CV-O2, CV-O3, CV-O4, RV-O1, V-O1's 2026-12-20 sentence, and §13's W-PRO8-Δ31 to Δ38 and
+  W-PRO1-Δ38.
+- `spec/sdd-service.md`: R-S39 *Construction* and W-CS6-Δ107.
+- `harness/UI-CONTRACT.md`, *The registrar's decision round of 2026-12-20*.
+- `m8/V3-UAT.md`, U1–U5.
+
+The judge's records, scenes and worktree were not read.
+
+### Failing checks first
+
+The new checks were run on `cb874f7`'s page before any change to `site/`.
+
+- **Browser scenes, on page `5826d9b0`:** 172/179. All 172 issued and earlier checks passed. Seven new checks failed:
+  - W-PRO8-Δ31;
+  - W-PRO8-Δ33 (a), its first check;
+  - W-PRO8-Δ33 (builder: stale);
+  - W-PRO8-Δ34, both checks;
+  - W-PRO8-Δ35 (a), which stopped in its driver because the page had no `undo-merge-blocked-link`;
+  - W-PRO8-Δ36.
+
+  These new checks already passed there, as the old code already did what they check:
+  - W-PRO8-Δ32;
+  - W-PRO8-Δ33 (a)'s save, (b) and (c);
+  - W-PRO8-Δ35 (b);
+  - W-PRO8-Δ37, both forms;
+  - W-PRO1-Δ38.
+- **Site tests,** with `site/` put back to `cb874f7` and the new tests in place: 145/153. Eight failed:
+  - W-PRO8-Δ31, Δ33, Δ34, Δ35 and Δ36;
+  - Q-M8-13 (the builder's stale case);
+  - Q-M8-7 (the confirmation);
+  - Task J question 2, as restated below.
+
+  These passed there:
+  - W-PRO8-Δ32;
+  - W-PRO8-Δ38, at the session level;
+  - Y-Q1 (already so).
+
+  `site/` was then restored from a copy. `git stash` was not used.
+- **After the change:** browser scenes 180/180 three times, and site tests 153/153.
+
+### What changed, ruling by ruling (`site/session.mjs`, `site/card.mjs`, `site/app.mjs`)
+
+**Q-M8-13 A, merges and splits: a carried item that a merge or split reopens.**
+- **The test.** `reopenedIn` and `reopenedMap` (session) decide which carried attributes are reopened. Such an
+  attribute has no decision in this session; it may be reconsidered or not, and a cleared decision counts. It is
+  reopened while either of these holds:
+  - its carried record is about a known thing that a merge takes away (`find(t) !== t`), and the survivor is
+    determined (`model.undetermined`, the set from before J-M8-14's unwritten step), so an undetermined merge reopens
+    nothing;
+  - a split moves it.
+
+  The merge text takes precedence. Types are never reopened.
+- **On the item.** `items()` gives each item `reopened` (`{kind, thing, survivor}`, with read-only faces) and
+  `decision.reopened`.
+- **Open for Build prompt.** `openKeys` counts a reopened item as open. So the stale-prompts text covers it, and the
+  next prompt's `--keys` include it.
+- **Deciding it.**
+  - `canDecide` holds while a validated reply covers it.
+  - `decide` accepts it without a Reconsider.
+  - `bulkKeys` never takes it, because it still has its carried decision object.
+  - `shownProposal` shows the covering reply's proposal, as for a reconsidered item with no decision.
+- **The four places, in the texts of CV-O3** (the texts are in `card.mjs`: `reopenedDecision`, `reopenedSource`,
+  `reopenedStatus`, `reopenedOutcome`):
+  - the decision text `Open after the merge: …` or `Open after the split: …`, with `{name}`, each label and each class
+    quoted;
+  - `data-reopened="merge"` or `"split"`;
+  - each `Selected for saving` cell, `Nothing selected.` with `The carried value is not saved after the …`;
+  - the field node `open after the merge` or `open after the split`, its `aria-label`, and the caption
+    `Planned structure: …`;
+  - while the preview would save, the outcome `If saved now, this {kind} is listed as open.` and the preview note,
+    outside the details.
+- **Not shown as accepted.** A reopened item gets the class `reopened`, not `accept`, and the mark `○` in project mode.
+  So it has no accepted border, and its `Nothing selected.` cell is not styled as selected.
+- **Undo.** **Undo merge**, or **Clear decision** on the split, ends it, since `reopenedIn` no longer holds.
+  - With no decision on the item, it reads its carried text again.
+  - A decision made meanwhile is kept.
+- **Unchanged:**
+  - the save itself: `finalMappings` and the CLI already wrote the item open;
+  - the attribution: `{name}` is the carried record's `acceptance.by`, quoted as history, and no act is made.
+
+**Q-M8-6 C** (`rejectThing`, (b)). The changes:
+- An attribute decided in this session counts only by the reply it was decided on. The carried-record clause no
+  longer applies to it, so an acceptance that puts it about another thing is kept (W-PRO8-Δ31).
+- A carried attribute with no decision counts by its carried record, whatever a covering reply proposes.
+- A reopened attribute is not reached, as settlement 4 says.
+- Any other item counts by the proposal currently shown, as before.
+
+**Q-M8-8 A.** (a) and (c) already took `model.find(r) === t`, so a type whose effective referent was merged into T was
+already reached. W-PRO8-Δ38's outcome holds at the session level, from either block. See question 2 for its dialog step.
+
+**Q-M8-4 A** (`currentReferentClass`). The class is the shown proposal's (`shownProposal`):
+- the carried record's class while that record is the proposal shown;
+- else the reply's.
+
+The one state that changes is a reconsidered carried type with no decision and no covering reply. It now gives its
+carried `referentClass` instead of `null`, so the chooser keeps its groups (W-PRO8-Δ36).
+
+**Q-M8-7 A** (`review`, `confirmedElsewhere`).
+- **The acts.** The acts were already offered: such a block had `passive` false. W-PRO8-Δ37 passed on `5826d9b0`.
+- **The confirmation.** Take a known survivor of merges made in two sections: a block that holds a merge's note and
+  points to another (`mergedFrom`). Its confirmation is now shown only where its **Confirm assessed** was made. Its
+  other blocks show the pointer.
+- **Unchanged.** A merge made in one section keeps "alone holds … any confirmation" (W-PRO8-Δ16).
+
+**P-Q1** (`dependentSplit`, `fieldOf`, the merge note).
+- **The order.** Merges and splits now hold `seq`, their place in the acts, which decides "made after".
+- **The test.** For each merge M, the first split in the order made counts when it:
+  - stands;
+  - was made after M;
+  - moved an attribute whose shown proposal's `about`, grouped by every merge held but M, is not in the split thing's
+    group.
+
+  That split, with those fields and its section, is the note's `blocked`.
+- **The page.** While `blocked` is set, Undo merge has `disabled`, and its `aria-describedby` names the effect line and
+  `undo-merge-blocked`. After the effect line come `This merge cannot be undone while the split that moved {fields}
+  stands. Clear decision on that split first, then Undo merge.` (fields as `joinNames(fieldNameList(...))`) and the
+  link `Go to the split`, which goes to the split's authoritative block (`split-made`).
+- **The session.** It has no guard of its own. The disabled button records nothing, and a guard in `clearMerge` would
+  refuse, on replay, a work file of an earlier page that cleared such a merge.
+
+**Y-Q1 A.** Already so: `model.splits` is the held order, and the save passes it as made. A site test checks that a
+refusal names the first split made, in either order.
+
+**Q-M8-3 A, the CLI.** No CLI change.
+- W-CS6-Δ107 is added to `src/test/witnesses.mjs`. It uses R_B, written by `sdd check` at the run, as settlement 2
+  says.
+- It passes on `cb874f7`'s CLI, unchanged: (a) and (b) are E-ACC-ABOUT on `at:Organization/Name`, and the control's
+  SDD holds Cost Center alone, with R_B's provenance, and open `["at:Organization/Name", "ot:Organization"]`.
+- No SDD output or witness outcome changes.
+
+### Tests
+
+- **Browser** (`src/test/browser-scenes.mjs`, before J-M4-1):
+  - W-PRO8-Δ31 and Δ32;
+  - W-PRO8-Δ33 (a), (b), (c), and the builder's stale case (a carried item no prompt covers, reopened, then **Build
+    prompt** equal to C-S3 with both keys);
+  - W-PRO8-Δ34, in the builder's form (question 1);
+  - W-PRO8-Δ35 (a) and (b);
+  - W-PRO8-Δ36;
+  - W-PRO8-Δ37, with **Reject thing** on N's block and on K's;
+  - W-PRO1-Δ38.
+- **Site** (`src/test/site.mjs`):
+  - W-PRO8-Δ31, Δ32, Δ33 (with settlement 4, Undo merge and an Accept kept), Δ34, Δ35, Δ36;
+  - W-PRO8-Δ38 at the session level;
+  - Q-M8-13 (the stale case);
+  - Q-M8-7 (the confirmation, with replies built from the CLI's skeleton);
+  - Y-Q1.
+- **Witnesses:** W-CS6-Δ107.
+
+Two earlier checks of mine change with the rulings. Both are restated, with the reason in the test:
+- **Task J question 2** (site and browser).
+  - The setup: Name is carried with no decision and moved by a split.
+  - The change: it now reads `Open after the split: …` and the save writes it open, so **Reject thing** on the
+    `Split from` block no longer reaches it (question 3).
+- **J-M8-5** (browser).
+  - The setup: `ot:Data "Center" 0` is a known survivor of merges made in X and in Y, and the confirmation was made in
+    Y.
+  - The change: X's block now shows the pointer instead of the confirmation, so the page has four Go to links, not
+    three. Each still focuses its target in the section it names.
+  - For the judge: its own J-M8-5 may count these links.
+
+### U1–U5
+
+Nothing in this change reaches U1–U5.
+- **U1–U3** make no merge and no split, so nothing is reopened and no Undo merge is shown.
+  - In U1–U3, Reconsider is followed by a covering reply before any chooser is judged. So `currentReferentClass` gives
+    what it gave before.
+  - No **Reject thing** is pressed.
+- **U4's merge** (parts 1–6) is a first review with no previous SDD.
+  - There is no carried item, so nothing is reopened.
+  - There is no split, so Undo merge is enabled as before.
+  - The merge is made in one section.
+- **U4's split** (parts 7–8) has no merge, so P-Q1 does not apply.
+  - **Reject thing** on the purchase block reaches Purchase Cost, undecided and not carried, by the proposal shown, as
+    before.
+  - Purchase Date, moved, is not carried, so it is not reopened, and it stays undecided as before.
+- **U5** opens the prepared SDD read-only. `saved.mjs` is unchanged.
+
+### Questions (not assumed; the page follows the text where it can)
+
+1. **W-PRO8-Δ34's first steps are not reachable as written.**
+   - The scene's steps:
+     - Name is carried, not reconsidered, and covered by no reply in W-PRO8-Δ33's state.
+     - So the page lists it under `Carried from the previous SDD` (CV-O2, OO-5), not in `ot:Organization`'s block.
+     - **Split…** there would list Cost Center alone. It is in fact absent, since a split needs two attributes.
+   - Its **Build prompt** step expects `--keys ["at:Organization/Cost Center", "at:Organization/Name"]`, but Cost Center
+     was accepted earlier in the scene. C-S3's keys are the open keys, so the page gives Name alone.
+   - What I built: a form that reaches the same state. Name and Cost Center are both reconsidered and covered, and
+     **Keep as carried** is pressed on Name.
+   - Options:
+     - A: restate the scene in that form, with `--keys ["at:Organization/Name"]`;
+     - B: the page shows a carried attribute no reply covers in its known thing's block (a CV-O2 change).
+2. **W-PRO8-Δ38's merge choice is not offered.**
+   - **Merge with…** on B's t1 lists B's section's things and the known things. A's t1 is in A's section and is not
+     a choice. It has been so since M4 (`mergeOptions`).
+   - The text "lists the other things of the review", and `In Reply {h}` "while more than one reply section is shown",
+     can be read either way.
+   - The outcome the scene states holds at the session level, from either block (site test).
+   - Options:
+     - A: the dialog lists the things of every reply section shown, made in the pressed block's section (a change to
+       the dialog's candidates);
+     - B: restate the scene in one section, or at the session level.
+3. **Task J question 2's clarification against Q-M8-6 C with Q-M8-13 A.**
+   - The 2026-12-14 clarification says a moved attribute is reached "instead" by **Reject thing** on the split's block.
+   - The 2026-12-20 text says a carried attribute that a split reopens is not reached by (b).
+   - The two meet when the moved attribute is carried with no decision. I followed the later text, as settlement 4
+     does for merges, and restated my two checks.
+   - Options:
+     - A: as built;
+     - B: the split block's **Reject thing** still reaches it.
+4. **Reconsider and Keep as carried on a reopened item.** Their effect lines still say "the carried value stays
+   selected" (Reconsider: `Until you decide, the carried value stays selected.`; Keep as carried: `… the carried value,
+   with its acceptance, stays selected …`).
+   - These lines are inside the item's closed review. For a reopened item the save writes it open, so they contradict
+     V-O1 (4) ("no text … says that it is accepted or selected").
+   - The text gives no other wording, and I wrote none.
+   - Options:
+     - A: the two controls are not offered while the item is reopened;
+     - B: the spec author gives these two effect lines a reopened form;
+     - C: as now.
+5. **Cells under an undetermined merge.** A carried attribute about a thing that an undetermined merge takes away is
+   not reopened, as CV-O3 says, and keeps its carried text. Its `Selected for saving` cells read `Nothing selected.` and
+   `Save SDD lists it as open.`, as before this change, because `finalMappings` follows R-S39's merge whether or not
+   the survivor is determined.
+   - The save is refused in that state anyway.
+   - Options:
+     - A: as now;
+     - B: those cells show the carried value until the merge is determined.
+
+| Suite | After this section |
+|---|---|
+| Witnesses | 281/281 (280 and W-CS6-Δ107) |
+| Schemas | PASS |
+| Site | 153/153 (143 and 10 new) |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 180/180, 180/180, 180/180 (164 and 16 new; two restated) |
+
+Page: `dist/index.html` 2,647,148 bytes, sha256 `f76ad230698b944d0b685dd91e7528256656f14e981c36ab50471c193ec9a8f4`.
