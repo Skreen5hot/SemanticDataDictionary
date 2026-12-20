@@ -103,6 +103,28 @@ const vFig27 = (v) => { const f = v.figures.find((x) => x.hasNote); return f ? V
   report('Δ27 (2) mock, the merge on t2\'s block: t1\'s line first, Name then Cost Center (H-O1)', allF(H.zFigIs(v.figures.find((x) => x.hasNote), want27, 'merged'), eq(v.notes[0]?.status, ST_BOTH, 'status')), true);
   report('Δ27 (2) mock, the merge on t2\'s block (V-O1)', lst(vFig27(v)), true); await s.page.close(); }
 
+// ---- Task AE: two pure checks of v-o10.mjs, sliced between their markers (with RECON and CARRIED, which they use)
+{ const AE = new Function(`${slice('harness/props/v-o10.mjs', 'const RECON = (n) =>', 'const CONFIRMED = (n) =>')}
+${slice('harness/props/v-o10.mjs', '// ----- Task AE: pure -----', '// ----- end of Task AE pure -----')}
+  return { RECON, CARRIED, openFormOk, rowStale };`)();
+  const AL = 'Alice', ME = 'Dana Reviewer', acc = 'Accepted by Alice';
+  const f = (o) => AE.openFormOk({ name: ME, carriedBy: AL, shownCarried: true, isC: false, before: acc, ...o });
+  // CI 1f1e129 session 170: a carried type, shown by its carried record, whose effective referent is merged with T, is reconsidered
+  report('AE Q-M8-8: a carried type no reply covers, reconsidered (session 170)', eq(f({ after: AE.RECON(AL) }), true, 's170'), true);
+  report('AE Q-M8-8: the type rejected', eq(f({ after: `Rejected by ${ME}` }), true, 'reject'), true);
+  report('AE Q-M8-8: the type left as it is', eq(f({ after: acc }), true, 'left'), true);
+  report('AE Q-M8-8: reconsidered while a validated reply covers it (it is rejected then)', eq(f({ after: AE.RECON(AL), shownCarried: false }), false, 'covered'), true);
+  report('AE Q-M8-8: a type accepted by Reject thing', eq(f({ before: '', after: `Accepted by ${ME}`, carriedBy: null }), false, 'accepted'), true);
+  report('AE Q-M8-8: a reference rejected (items (c) are never rejected)', eq(f({ isC: true, after: `Rejected by ${ME}` }), false, '(c) rejected'), true);
+  report('AE Q-M8-8: a reference reconsidered, or cleared', eq([f({ isC: true, after: AE.RECON(AL) }), f({ isC: true, before: `Accepted by ${ME}`, after: '', carriedBy: null })], [true, true], '(c)'), true);
+  const oldRule = (o) => o.after === o.before || o.after === `Rejected by ${ME}`; // the rule before Task AE, for a type
+  report('AE Q-M8-8: the rule before Task AE fails session 170', eq(oldRule({ before: acc, after: AE.RECON(AL) }), false, 'pre-AE'), true);
+  // CI 1f1e129 session 56: the observation of Accept all, before the model records that it accepted the type
+  const r = (o) => AE.rowStale({ what: 'act acceptAll', typeK: true, shown: [`Accepted by ${ME}`], expected: '', ...o });
+  report('AE rowThing: a type decided by the act just made, not yet modelled, is not judged (session 56)', eq(r({}), true, 's56'), true);
+  report('AE rowThing: judged when the model holds what the page shows, at a step, or for a key that is no type', eq([r({ expected: `Accepted by ${ME}` }), r({ what: 'step 31' }), r({ typeK: false })], [false, false, false], 'judged'), true);
+}
+
 // ---- mutations: each must be caught by every check that applies
 const muts = [];
 const mut = (what, fn) => muts.push([what, fn]);

@@ -3877,3 +3877,167 @@ mutation. It reports `SELFTEST OK`, 12 of 12 (`judge-ad/d0658d5b/selftest.txt`).
 
 The recorded set's run gives V-O1 4/4 and V-O2 4/4. It fails V-O3 4/4: 394 checks of J-M8-13, plus 33 of J-M8-12 in
 sessions 227 and 237.
+
+# Task AE: the final judge run on page `5cafaf3f`, and CI 1f1e129's three V-O1 sessions
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ae`, from prop-008 `1f1e129`. The pages were judged as black
+boxes: they were loaded only in Playwright's Chromium, and no builder file was read. Temporary debug copies of the
+harness printed what is quoted below; they are deleted.*
+
+**The page.** `C:/Users/aaron/sdd-wt/pages/5cafaf3f/dist/index.html`, sha256
+`5cafaf3f301e69ac305afab1eb29318a56752dca647b16af9c44bf8ca52ae5df`. Its hash, and the hashes of `d0658d5b` and
+`15a1e422`, were the same before and after every run (`judge-ae/hashes.txt`). Evidence is in `judge-ae/5cafaf3f/`
+(JSON gzipped) and `judge-ae/regression-<page>/`.
+
+## AE1. Results
+
+- **H-O1, in full: 120 of 120 pass. H-O3, in full: 25 of 25 pass.**
+- **V-O on the 14 recorded sets, plus 3104635, 066f6a8, ff6126c, 5046335 and 2ed987e, and every pin: everything
+  passes.** V-O1, V-O2 and V-O3 pass in every set. The pins pass 11 of 11: ten run as pins, and Q-M7-1 A within m4's
+  set.
+- **A fresh draw, seed `judge-ae-5cafaf3f`, n = 120:** V-O1, V-O2 and V-O3 pass 120 of 120, with no crash. That is
+  4,793,233 checks, with no unknown text and no quoted text missing.
+- **CI 5046335's 30 J-M8-10 and J-M8-11 sessions:** 30 of 30 pass on every property.
+- **The drop-confirm control (116cde0): still caught.** "acts as performed" fails 5 checks. Nothing else fails.
+- **In all, 12.15 million checks**, counting the sets, the pins, the fresh draw, the 30 sessions and the final
+  1f1e129 set. The one failure is J-M8-14 (AE3).
+
+## AE2. The items
+
+- **J-M8-12: fixed.**
+  - The pin Q-M7-2 A passes V-O3.
+  - In W-PRO8-Δ18, the known `merged-thing` line now reads `{key} {curie} ({label})`, each part quoted, with no
+    unquoted text (`evidence/j-m8-12-merged-thing-w-pro8-d18.txt`).
+- **J-M8-13: fixed.**
+  - The 2ed987e sessions (98, 126, 227 and 237) pass V-O3 4 of 4.
+  - Session 126's merge status now reads `<span data-quoted>Vendor 0</span>'s <span data-quoted>URL</span>, …`, as
+    the field node does (`evidence/q-aa-1-and-j-m8-13-probes.txt`).
+- **J-M8-10: stays fixed.**
+  - The G2 (c) dialog scrolls (`overflow-y: auto`, `max-height` of the viewport less 32 px).
+  - At 1280×720, 1024×600, 800×500, 640×400 and 390×640, its intro and **Merge** each come into view and are the
+    topmost element at their centre. Playwright's trial click on **Merge** succeeds at every size.
+  - Evidence: `evidence/j-m8-10-dialog-viewports.txt`.
+- **J-M8-11: stays fixed.** Its sessions pass: m4 s110, m8-m-b s28, 3104635 s162, 4ab8a6e s61, 05d260d s247, and the
+  11 from CI 5046335.
+- **Q-AA-1: stays fixed.**
+  - A known block's `structure-thing-line` is exactly `{label} ({class})`.
+  - `thing-known` is its own element.
+  - V-O1's thing-line check passes (`evidence/q-aa-1-and-j-m8-13-probes.txt`).
+
+## AE3. CI 1f1e129: V-O1 297/300, sessions 56, 170 and 268
+
+The orchestrator's record: GitHub release verification on prop-008 `1f1e129`, page `5cafaf3f`, seed
+`rc-vo-1f1e129cc96f3d913b75ebc0eae485ed2530b1be` (prop-008 `da2c832`, `m8/ci-1f1e129/`). The sessions are now recorded
+set `1f1e129`.
+
+**On all three pages.** Rerun on `5cafaf3f`, `d0658d5b` and `15a1e422`, each session fails the same V-O1 clauses with
+the same counts:
+- `d0658d5b` adds only J-M8-12's text.
+- `15a1e422` adds only the UAT-3 figure clauses, since that page has no figure.
+
+None of the three comes from J-M8-12's fix, J-M8-13's fix or UAT-3.
+
+### Session 56: harness defect (fixed)
+
+**What failed.** One check, `rowThing` (RV-O4, S-Q2), on the observation taken right after **Accept all**:
+- The row `E-ACC-THING-ACT · ot:Server 1` is on reply `a18c8b95`'s block `Split from t2`.
+- The harness wanted the block of the merge of t2 and t1 in reply `33c1c48d`.
+
+**Why** (`evidence/s56-row-thing.txt`):
+- `act()` observes the page before the model records the decisions the act made.
+- **Accept all** had just accepted `ot:Server 1` on `a18c8b95`. The page shows `Accepted by …`, but the model still
+  held the type undecided.
+- So the harness used F3's reading, where every reply's referent is the thing, and took the first merge naming any
+  reply's t2.
+- At the next observation the model holds the acceptance. The harness then wants `a18c8b95`'s split block, as Task Y
+  established: a type accepted on a reply names that reply's referent. That is where the page has the row.
+- The harness already left thing acts unjudged on this observation. It had not done so for decision acts.
+
+**The fix.** `rowStale` (`harness/props/v-o10.mjs`, in the new *Task AE: pure* block). When the page shows the type
+with another decision than the model holds, the act's observation is not judged for that row. It is counted as "the
+type's decision act just made, not yet modelled", and the next observation is judged.
+
+### Session 170: harness defect (fixed)
+
+**What failed.** At step 11, **Reject thing** on the known block `ot:object-type~1data-center-1-1`. The block is in
+reply `1fed361d`, through a merge.
+
+**What the page did.**
+- `ot:object-type~1person-0-0` is a carried type whose effective referent is merged with T. That is Q-M8-8, which is
+  open.
+- It is shown by its carried record, and no validated reply covers it.
+- The page reconsidered it: `Accepted by Alice` became `Reconsidering. The acceptance by Alice …`.
+
+**The rule.** CV-O2, Reject thing's scope: "an item a validated reply covers is rejected …; a carried item a validated
+reply covers is reconsidered and rejected; a carried item none covers is reconsidered".
+
+**Why that is a harness defect.**
+- Q-M8-8 leaves it open whether (a) reaches this type. Its recommendation, option A, reaches it.
+- Reconsidering it is the form (a) gives this item.
+- The harness admitted only `Rejected by {name}` for such a type. Its model then kept "Accepted by Alice", and every
+  later observation failed "the decisions shown are exactly those held" (6 checks).
+
+**The fix.** `openFormOk` (same block) also admits that form for a type that is carried and shown by its carried
+record. The model records the reconsideration.
+
+### Session 268: page defect J-M8-14
+
+**J-M8-14. After splits move away the accepted attributes that make two things resolve, a determined merge of the two
+takes the Relation chooser off the other attributes about the merged thing.**
+
+The state at step 23 (`evidence/j-m8-14-s268-chooser.txt`), all in reply `2be1f286`:
+- `ot:Server 0` (`ot:object-type~1server-0-0`) is undecided. Its reply gives t1 as its referent.
+- `…name-1`, about t1, is accepted, then moved by a Split… of t1.
+- `at:Server 0/IP Address`, about t2, is moved by a Split… of t2, then accepted.
+- Then **Merge with…** on t1, choosing t2.
+- Four attributes owned by `ot:Server 0` stay about t1 or t2, all undecided: `…ports-protocols-0` (t1), and
+  `at:Server 0/Email`, `…name-2-3` and `at:Server 0/a~1b~0c` (t2).
+- The page shows none of them with the Relation chooser. Every attribute the splits moved has it.
+
+**What CV-O2 requires.**
+- "A merge's saved survivor is determined when a save made now would write both things the merge names as things of
+  its act **before its merges and splits**, and … each of the two references resolves (… a reply's thing when an item
+  accepted in this session on that reply names it, as its `about` …), and the two are not the referents of two types."
+  Here `…name-1` and `IP Address` are accepted on `2be1f286` with `about` t1 and t2.
+- "A referent being the referent of a type accepted in this session, or of a carried type the save carries."
+  `ot:Server 0` is neither, so neither thing is a referent. R-S39 rule (4) keeps t2.
+- **The Relation chooser follows the same rule:** an attribute about the merged thing "has no chooser, while the
+  survivor is determined and is that type's referent in the save (keyed by the type's key) …; else it has the
+  chooser". t2 is no type's referent, so all four should have the chooser.
+
+**The other reading still finds a defect.** One could read "a save made now would write both things" as false
+because a save in this state is refused with `E-ACC-THING-ACT`. Then the merge is undetermined, and "the merge is
+shown on the block of the thing that R-S39's survivor rules keep when they are applied to the replies as proposed".
+That is t1, `ot:Server 0`'s referent as proposed. Under that reading the page's missing chooser would be right, but
+it shows the merge note on t2's block, not t1's. So the page departs from CV-O2 under either reading. The harness
+judges the first reading, which follows the definition's words.
+
+The note reads the undetermined text. V-O1 admits that for a determined survivor a save made now would not write
+(N-Q3), and this save is refused.
+
+**Reproduction (behaviour).** I reduced this from the session; I did not run the reduced form separately:
+1. Paste a valid reply in which type T is undecided and its referent is t1. Attributes P1 and P2 are about t1, and Q1
+   and Q2 are about t2, all owned by T.
+2. Type a name and accept P1.
+3. Split… t1, moving P1. Split… t2, moving Q1. Accept Q1.
+4. Press **Merge with…** on t1, choose t2, and press **Merge**.
+5. P2 and Q2 have no Relation chooser. CV-O2 gives each the chooser: the survivor is determined, kept by rule (4),
+   and is not T's referent.
+
+The exact reproducer is `--recorded 1f1e129`, session 268, at step 23.
+
+## AE4. Harness changes in AE
+
+- `harness/props/v-o10.mjs`:
+  - a *Task AE: pure* block with `openFormOk` (session 170) and `rowStale` (session 56);
+  - their two uses;
+  - recorded set `'1f1e129'` (sessions 56, 170 and 268).
+- The self-test slices that block and checks ten cases. Among them are session 170's reconsideration and session
+  56's stale observation, and a check that the rule before AE fails session 170. It reports `SELFTEST OK`, 12 of 12
+  mutations caught (`judge-ae/5cafaf3f/selftest.txt`).
+- **Recorded set `1f1e129` on `5cafaf3f` with the corrected harness:** sessions 56 and 170 pass. Session 268 fails
+  only the chooser clause: 21 checks, J-M8-14 (`judge-ae/5cafaf3f/v-o/1f1e129.txt`; the run before the fixes is
+  `1f1e129-before-fix.*`).
+- **Not rerun with the corrected harness:** the other sets and the fresh draw. Both changes only admit or leave
+  unjudged what the earlier harness failed. On those runs it failed nothing, so the result is the same.
