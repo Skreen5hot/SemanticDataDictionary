@@ -131,6 +131,10 @@ const RECORDED = {
   // Task Y: CI ff6126c's V-O1 failure on page 15a1e422 (m8/judge.md Y): session 199, rowThing (RV-O4, S-Q2) on a Split
   // from t1 block in another section than the harness wanted
   'ff6126c': { seed: 'rc-vo-ff6126ca7493341cb05ca1162c132e5ca4800962', sessions: [199] },
+  // Task AB: CI 5046335's V-O1 J-M6-6 C failure on page 1c5481e9 (m8/judge.md AB): session 40, a chain across sections (two
+  // known things merged in the earlier section, then the survivor merged with the later reply's t1 there), Q-M8-2/K-Q2;
+  // the same on the pre-UAT-3 page 15a1e422. Also its block of three thing lines (UAT3-B1's chain order)
+  '5046335': { seed: 'rc-vo-50463355c4be6643e4e26f3a6f05d3cecde9904c', sessions: [40] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -559,8 +563,9 @@ function zvFigure(f, want) {
   if (want.keys.length && f.empty !== null) bad.push('the empty text with field nodes');
   // Task AA (UAT3-B1): a block that shows a merge reads `One planned thing:` and one line per thing of its thing order, in
   // that order (`want.lines`: the descriptions, or null when the model cannot word them: then their number, `want.nLines`)
-  const linesOk = (n) => (want.lines ? JSON.stringify(f.lines) === JSON.stringify(want.lines) : f.lines.length === n);
-  if (!want.mergedMany) { if (want.merged && (f.merged !== ZV.ONE || !linesOk(want.nLines ?? 2))) bad.push(`a block that shows a merge: ${JSON.stringify([f.merged, f.lines])}; want "One planned thing:" and ${want.lines ? JSON.stringify(want.lines) : `${want.nLines ?? 2} lines`} (the block's thing order)`);
+  // Task AB: `nLines` null: the model has no thing order for the block (a chain it cannot place): at least two lines
+  const linesOk = (n) => (want.lines ? JSON.stringify(f.lines) === JSON.stringify(want.lines) : n === null ? f.lines.length >= 2 : f.lines.length === n);
+  if (!want.mergedMany) { if (want.merged && (f.merged !== ZV.ONE || !linesOk(want.nLines === undefined ? 2 : want.nLines))) bad.push(`a block that shows a merge: ${JSON.stringify([f.merged, f.lines])}; want "One planned thing:" and ${want.lines ? JSON.stringify(want.lines) : want.nLines === null ? 'at least 2 lines' : `${want.nLines ?? 2} lines`} (the block's thing order)`);
     if (!want.merged && (f.merged !== null || !linesOk(1))) bad.push(`a block that shows no merge: ${JSON.stringify([f.merged, f.lines])}; want ${want.lines ? JSON.stringify(want.lines) : 'one line'}`); }
   if (f.caption !== want.caption) bad.push(`caption ${JSON.stringify(f.caption)}; want ${JSON.stringify(want.caption)}`);
   return bad;
@@ -929,7 +934,7 @@ async function runSession(i, browser, opts = {}) {
         if (nMerge === 1) { const n_ = ob.mergeNotes.find((m) => m.blk && m.sec === b.sec && m.blk.id === b.id && !!m.blk.known === !!b.known && !m.blk.splitFrom); const cls = [...new Set(bo.map(zCls))];
           const nm = zvNames(keys, keys, zNames()); const wantS = nm.length < 2 ? 'Merge planned: these two proposed things will be one thing.' : `Merge planned: ${zvJoin(nm)} will describe the same ${cls.length === 1 && cls[0] ? cls[0] : 'thing'}.`;
           if (n_ && n_.z.status !== null) ok(P1, c1, RC.zStructure, n_.z.status === wantS, `${what}: block ${b.ref}: the merge status ${JSON.stringify(n_.z.status)}; want ${JSON.stringify(wantS)} (the merge's field order)`); } }
-      else if (nMerge >= 1) { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; keys = f.fields.length === keys0.length && f.fields.every((x) => keys0.includes(x.key)) ? f.fields.map((x) => x.key) : keys; }
+      else if (nMerge >= 1) { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; nLines = null; /* Task AB: no order modelled (CI 5046335 s40, a chain across sections): the number of lines is not judged beyond two */ keys = f.fields.length === keys0.length && f.fields.every((x) => keys0.includes(x.key)) ? f.fields.map((x) => x.key) : keys; }
       const names = new Map(zvNames(keys, keys, zNames()).map((n, i) => [keys[i], n]));
       const typeSel = b.items.filter((k) => typeSlots.has(k)).some((k) => zvSelected(zItemState(k)));
       const sel = pv.kind === 'save' && keys.every((k) => zvSelected(zItemState(k))) && (keys.length > 0 || typeSel);
@@ -1554,6 +1559,12 @@ async function runSession(i, browser, opts = {}) {
       for (const [key, into] of [[pr.away, true], [pr.surv, false]]) { if (/^t\d+$/.test(key)) continue;
         for (const h of g.replies) { if (h === n.sec || (into && !(g.replies.indexOf(h) > g.replies.indexOf(n.sec))) || (into && survIn(pr, h))) continue; const rp = M.rpBySha.get(h); if (!rp) continue;
           const about = new Set((rp.obj.mappings || []).filter((m) => m.about === key || m.referent === key).map((m) => m.key)); if (!about.size || !obs.blocks.some((b) => b.sec === h && b.items.some((k) => about.has(k)))) continue;
+          // Task AB (CI 5046335 session 40): a chain across sections. A merge MADE IN section h also holds the known thing (here
+          // M1 put code-1#2 into the known code-1 in the earlier section; M2, made in this later section, merged its t1 with
+          // code-1). Two per-merge rules then meet in h: M1's (a block by the key, with M1's pointer) and M2's (the block that
+          // shows M2 holds both things' items). Where a chain's notes and pointers are shown, and what a pointer names, is
+          // Q-M8-2 as extended by K-Q2 (open): not judged here, counted (chainAcrossSections)
+          if (obs.mergeNotes.some((z) => z !== n && z.sec === h && (() => { const p2 = pairOf(z); return p2 ? p2.surv === key || p2.away === key : (z.quoted || []).slice(0, 2).includes(key); })())) { ex.chainAcrossSections = (ex.chainAcrossSections || 0) + 1; continue; }
           ok(P1, c1, into ? RC.mergedInto : RC.mergedFrom, obs.blocks.some((b) => b.sec === h && b.known && b.id === key), `${what}: reply ${h.slice(0, 8)} names ${key} (${into ? 'merged into' : 'the survivor of'} ${JSON.stringify(n.text)} in reply ${n.sec?.slice(0, 8)}) and shows its items ${JSON.stringify([...about])}, with no known block ${key}; its blocks: ${JSON.stringify(obs.blocks.filter((b) => b.sec === h).map((b) => [b.id, b.known ? 'known' : '', b.items]))}`); } } }
     // Task N (M-Q1, answered 2026-12-15: decided (1) and (2); Q-M8-12 open): an EARLIER section than the merge's that names
     // the known thing K a later section's merge put into that later reply's thing S (K merged away, S a reply's id). Until

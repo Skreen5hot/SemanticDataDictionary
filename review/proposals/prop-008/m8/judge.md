@@ -3586,3 +3586,114 @@ before it, are in `h-o/h-o1-corrected-uat3.*`: 11 of 12 pass, and G2 (c) fails o
 Neither defect touches the merge's order, the status, the not-ready text or Undo merge: all of UAT-3's own scenes
 pass.
 
+# Task AB: CI 5046335's release verification, rerun with the corrected harness
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ab`, from prop-008 `e991c40`. The page was judged as a black
+box; no builder file was read.*
+
+**What was asked.** GitHub release verification on `5046335` ran V-O on page `1c5481e9` with my part-1 harness: seed
+`rc-vo-50463355c4be6643e4e26f3a6f05d3cecde9904c`, `--n 300 --jobs 3`. V-O1 had 207 sessions pass, 87 violated and
+6 incomplete.
+
+One failing clause was not in my part-2 list: `V-O1 (J-M6-6 C; CV-O2, RV-O1): a known survivor shown in another reply
+has the merged-from note and Go to the merge, and no act, confirmation or merge note of its own`, 3 failures. The task:
+rerun the seed with my corrected harness (AA part 2, as merged in `e991c40`), classify every failure, settle whether
+UAT-3 broke the J-M6-6 C clause, and pin the sessions.
+
+**Evidence:** `judge-ab/1c5481e9/`. The page's sha256 was `1c5481e9…` before and after (`hashes.txt`).
+
+## AB1. The J-M6-6 C failure: CI session 40
+
+**What the page shows.**
+- All three failures are session 40, at known steps 10, 11 and 12.
+- Two merges hold the known thing `th:at:object-type-attribute~1vendor-0~1code-1` (here *code-1*):
+  - **M1**, made in the earlier reply's section: code-1 and code-1#2, both known. Its note is on code-1's block and
+    is neutral: "the key they will be saved as is not yet determined".
+  - **M2**, made in the later reply's section: **Merge with…** pressed on that reply's `t1`, with code-1 chosen. The
+    note `t1 and th:…code-1 are to be merged; …` is on `t1`'s block.
+- In the later section, the reply says `at:Vendor 0/Status` is about code-1. The page shows Status under `t1`'s block,
+  the block that shows M2. That block also carries M1's pointer:
+  `th:…code-1#2 of Reply {h} is merged into t1; the merge is on its block in Reply {h}.` with `Go to the merge`.
+- The later section has no block for code-1 by its key.
+- State dumps: `s40-state-1c5481e9.txt`.
+
+**What the harness wanted.** The clause's last check reads: "a reply other than the merge's that names the known thing
+… and whose section shows items it says about it: that section shows the known block by its key". It applies M1's
+rule to the later section. That is CV-O2: "Every other section that shows a block for that known thing (a reply that
+names it) shows there that reply's items about it and says `{id} of Reply {h} is merged into {thing}; …`".
+
+**Why the harness cannot judge it.** M2 was made in that same section and holds code-1. CV-O2's removal clause for M2
+then applies there: "In the sections that hold the survivor, the block of the thing merged away is removed, its items
+shown under the survivor's block". It applies whichever of the two survives: M2's note is neutral, and its block is
+`t1`'s, where **Merge with…** was pressed.
+
+CV-O2 says "These rules are per merge". Here two per-merge rules meet in one section, with one thing in both merges:
+this is a chain across sections. The text leaves exactly this open: "in a chain of merges a note names a key only while
+every merge of the chain is determined …" (K-Q2), and "Q-M8-2 now also asks where a chain's notes are shown and what
+its pointer names". The page's choice is one coherent reading:
+- the chain's items go on the block that shows M2;
+- M1's pointer names `t1`.
+
+No decided rule forbids it.
+
+**Did UAT-3 break it? No.**
+- Session 40 of the same seed on the pre-UAT-3 page `15a1e422` draws the same acts and the same two merges. It fails
+  the same clause in the same three places (6 pass, 3 fail); state in `s40-state-15a1e422.txt`.
+- The merged-from note and `Go to the merge` are in view on `t1`'s block on both pages: they did not move into a
+  closed details.
+- No merge note appears on a known survivor's block in another reply.
+- The new layout did not upset the harness's reading.
+- This is a case that earlier seeds never drew.
+
+**Classification: harness defect.** The check judged a chain that Q-M8-2 / K-Q2 leave open. It now sets aside a
+section where a merge made in that section also holds the known thing, and counts it (`chainAcrossSections`).
+
+**A second reading in the same session: harness defect.** Back in M1's section, code-1's block shows the merge with
+three thing lines. That is UAT3-B1's chain order: M2's order is the chosen thing's group (M1's two) and then `t1`.
+CV-O2: "A block's **thing order** is that of the latest merge, made and not undone, whose thing order holds the
+block's thing". So the page is right. The harness could not model this session's merges, and where it has no order it
+wanted exactly two lines. It now asks only for at least two, counted under `zOrderUnjudged`.
+
+**Pinned:** `--recorded 5046335` (session 40). With the AB harness, V-O1 passes in session 40 (`rec-5046335.*`). The
+only remaining failure is the known-thing line, which the builder is fixing (below).
+
+**No new page defect, so no J-M8-n.**
+
+## AB2. The seed rerun (n = 300) and every failure classified
+
+**The rerun.** Seed `rc-vo-50463355c4be6643e4e26f3a6f05d3cecde9904c`, `--n 300 --jobs 3`, page `1c5481e9`, with the
+corrected harness as merged in `e991c40`. Files: `v-o-300.txt`, `v-o-300.json.gz`, and `v-o-300-kinds.txt` (every
+failure, grouped).
+
+**Results.**
+- **V-O1: 270 of 300 pass; V-O2: 300 of 300; V-O3: 262 of 300.** No session is incomplete.
+- **Pins:** V-O1 10 of 11 and V-O3 10 of 11. The UAT-3 pins and both chain pins pass.
+
+**Every failure, by kind.**
+
+| Kind | Count | Class |
+|---|---|---|
+| V-O1 harness exception: the dialog's **Merge** cannot be clicked ("element is outside of the viewport") | 18 sessions, plus pin m4 s60 | **Page defect J-M8-10** (AA2.2), being fixed |
+| V-O1 zStructure caption: `Planned structure: …` where V-O1 wants `Structure selected for saving: …` | 11 sessions (12, 58, 61, 66, 73, 116, 132, 157, 182, 253, 260), 40 checks | **Page defect J-M8-11** (AA2.2), being fixed. Browser dumps of all 11 (`caption-states-j-m8-11.txt`) show the same cause each time. Every field node is selected for saving, at least one reads `carried from the previous SDD, reconsidered`, and the preview would save (no row). Split blocks (`Split from …`) and known blocks are included. CV-O2: "every field node's item is selected for saving (accepted in this session, or carried with no decision in this session)". |
+| V-O1 J-M6-6 C | Session 40, 3 checks | **Harness defect** (AB1). The case is a chain across sections, left open by Q-M8-2 and K-Q2. |
+| V-O1 zStructure: 3 thing lines where the harness wanted 2 | Session 40, 4 checks | **Harness defect** (AB1). UAT3-B1's chain order is right. |
+| V-O3 `{q} {q} ({q}) Known from the previous SDD` | 38 sessions, 783 checks, plus 57 in the pins | The known thing's `merged-thing` line. **The builder is fixing it** on the orchestrator's reading of Q-AA-1: the line's text is exactly the thing line, and `thing-known` is a separate element. |
+
+**Against CI.** The 87 sessions CI counted as violated had three causes:
+- the accessible-name and `merged-thing` failures, which AA corrected;
+- J-M8-10;
+- J-M8-11.
+
+What remains is listed above, and nothing else fails.
+
+**The corrected session 40** (`--recorded 5046335`, AB harness): V-O1 1 of 1 passes.
+
+## AB3. Harness changes in AB
+
+All in `harness/props/v-o10.mjs`:
+- the J-M6-6 C "known block by its key" check sets aside chains across sections;
+- `zvFigure` accepts `nLines: null`, meaning "at least two lines", used when no thing order is modelled;
+- the recorded set `5046335`.
+
+Self-test: `SELFTEST OK`, with 12 of 12 mutations caught (`judge-ab/selftest.txt`).
