@@ -4535,3 +4535,75 @@ on `d4084a38`, `2e6bb806` and `15a1e422`. The scene uses AH's `ahRowOnKnown`, wh
 
   Nothing in V-O's judging changed, so the sets, pins and control were not rerun. The self-test reports
   `SELFTEST OK`, 12 of 12 mutations caught (`judge-aj/selftest.txt`).
+
+# Task AK: the final verification of J-M8-16 and J-M8-17 on page `5826d9b0`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ak`, from prop-008 `7a63e30`, which merges the builder's fix
+for J-M8-16 and J-M8-17. The pages were loaded only in Playwright's Chromium, and no builder file was read. A
+temporary copy of `harness/h-o1.mjs` ran the U4 probe below; it is deleted. No harness file is changed.*
+
+**The page.** `C:/Users/aaron/sdd-wt/pages/5826d9b0/dist/index.html`, sha256
+`5826d9b023a1277a90ae72c0eeaac9638955e7a75dedcccf9046dea2612cd200`. It was the same before and after every run
+(`judge-ak/hashes.txt`). Evidence is in `judge-ak/5826d9b0/` (JSON gzipped).
+
+## AK1. Results
+
+- **The J-M8-15, J-M8-16 and J-M8-17 scenes (AH, AJ) pass.** They were run alone first
+  (`h-o/h-o1-j-m8-15-16-17.*`), then again within the full H-O1.
+  - J-M8-16: the merge's field order takes the carried item by its carried record's `about`.
+  - J-M8-17: the split leaves the known thing's E-ACC-UNCONFIRMED row on its own block.
+- **H-O1, in full: 123 of 123 pass.** The run was made on a quiet machine. **H-O3, in full: 25 of 25 pass.**
+- **V-O on all 24 recorded sets: every one passes.**
+  - The sets: m4, b6cd6c4, 704f416, 5274a24, 620b72b, 135afc1, m8-m-a, m8-m-b, 4ab8a6e, m8-o-a, 05d260d, m8-p-a,
+    m8-p-b, 116cde0, 3104635, 066f6a8, ff6126c, 5046335, 2ed987e, 1f1e129, bf82236, aa968a3, judge-af and
+    26208d3.
+  - **26208d3 passes 2 of 2: sessions 180 and 266.**
+  - The pins pass 11 of 11: ten run as pins, and Q-M7-1 A within m4's set.
+- **The fresh draws, 120 sessions each:** `judge-ak-5826d9b0` (new) and `judge-af-2e6bb806` (repeated) each pass
+  V-O1, V-O2 and V-O3 120 of 120. There was no crash, no unknown text and no quoted text missing (4,764,077 and
+  5,245,697 checks).
+- **The drop-confirm control (116cde0): still caught.** "acts as performed" fails 5 checks. Nothing else fails.
+- **Self-test:** `SELFTEST OK`, 12 of 12 mutations caught (`selftest.txt`).
+- **No failure to classify.**
+
+## AK2. The items
+
+- **J-M8-16: fixed.** Both its checks pass: the AJ scene and session 180 of `26208d3`.
+- **J-M8-17: fixed.** Both its checks pass: the AJ scene and session 266 of `26208d3`.
+- **Everything earlier stays fixed:**
+  - J-M8-15 (its AH scene, and judge-af session 22);
+  - J-M8-14 (1f1e129);
+  - J-M8-12 (pin Q-M7-2 A) and J-M8-13 (2ed987e);
+  - J-M8-10 (H-O1 G2 (c));
+  - J-M8-11 (its sessions in the sets);
+  - Q-AA-1 (V-O1's thing-line check).
+
+  The harness defects classified in AE, AF, AG and AJ stay passing in their recorded sets.
+
+## AK3. Can the change reach the walkthrough's U1–U5?
+
+The builder says nothing does. I checked each of the builder's reasons against `V3-UAT.md`, and against the
+page's behaviour. I agree:
+
+- **What the two defects need.**
+  - J-M8-16 needs a merge that holds a carried item, which takes a previous SDD.
+  - J-M8-17 needs a split whose new thing's first evidence key is held by a known thing, which also takes a
+    previous SDD.
+- **U1–U3 merge and split nothing.**
+  - U1 mentions Merge and Split only in the name-required text.
+  - U3 is a rerun with **Reconsider** and Accept, Reject and Clear decision on items.
+- **U4 is made in two New SDD drafts, not reruns.**
+  - In the merge (steps 1–6), Name's review reads `Previous SDD` `No previous SDD is open.`, so nothing is carried.
+  - The split (steps 7–8) is a **New SDD (not Rerun)**, so no known thing exists, and none holds
+    `th:at:Hardware/Purchase Date`.
+- **U5 is a saved SDD and was not repeated.**
+- **A direct probe of U4 on both pages** (`evidence/u4-probe.txt`) repeated Task AI's two scenes.
+  - The scenes were run in single-file mode, on steps 1–6 and steps 7–8.
+  - They read every `data-save-check` row with its block, and the refused-save notice, at each state.
+  - The outputs from `2e6bb806` and `5826d9b0` are byte-identical to each other, and to Task AI's outputs.
+- **The scenes that state the walkthrough's texts pass:** H-O1's UAT-3 scenes W-PRO8-Δ24 to Δ30 (U4), and H-O3's
+  UAT-2 scenes W-PRJ-Δ17 to Δ21 (U5).
+
+So no part of U1–U5 needs repeating for this change. One limit, as in AI: the U4 probe used the single-file page and
+the H-O1 fixtures, not the walkthrough's two projects.
