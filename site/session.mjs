@@ -938,6 +938,8 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         const sp = splits.find((x) => x.rep === rep && x.attributes.includes(key));
         return sp ? sp.token : rep;
       },
+      /** Whether the save made now writes a thing for `eff` before its merges and splits (actThings: SDD R-S39 *Keys*). */
+      written: (eff) => act.keyOf(eff) !== undefined,
       /** The key the SDD is expected to write for an effective thing (texts and the Relation chooser). */
       savedKey(eff) {
         const sp = splitOf(eff);
@@ -1508,9 +1510,21 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
    * rejected type's referent in a reply no section shows while a later reply's split names it, had it nowhere (J-M8-9).
    * The thing is the one the save keys `{key}`: the token the row was placed under, the things merged with it, and every
    * thing whose saved key is `{key}`. Changes `groups`' block rows in place.
+   *
+   * J-M8-15 (2026-12-20; RV-O4, SDD R-S39 *Keys*, R-S40 *Named again*): "whose saved key is `{key}`" counts a reply's
+   * thing only while the save writes it. `savedKey` gives a thing the save does not write the key its reply would
+   * propose (its type's key, or `th:` + its first evidence key), for the page's texts. That key names no thing of the
+   * save: a key R-S39 gives is held by one thing, and a known thing named again keeps its own. Until this revision such
+   * a thing of a later reply, whose first evidence was a known thing's, took the row about the known thing (the last
+   * section in page order wins), and Go to and the notice's target followed the row there. A known thing, a split and a
+   * thing the save writes are matched by `savedKey`, as before.
    */
   function placeThingRows(groups, thingRows, model, auth, valid) {
-    const keyOf = (t) => model.savedKey(model.splitOf(t) ? t : model.find(t));
+    const keyOf = (t) => {
+      const e = model.splitOf(t) ? t : model.find(t);
+      const i = model.splitOf(e) ? null : model.info(e);
+      return i && !i.known && !model.written(e) ? null : model.savedKey(e);
+    };
     const blocks = groups.flatMap((g) => g.blocks.filter((b) => !b.passive).map((b) => ({ R: g.reportId, b })));
     for (const [tok, list] of thingRows) {
       const own = (list || []).filter(thingKeyed);

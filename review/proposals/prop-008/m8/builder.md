@@ -1717,3 +1717,76 @@ N-Q3, **The Relation chooser follows the same rule**); the judge's records and t
 | Browser scenes (Playwright's Chromium), three runs | 161/161, 161/161, 161/161 (160 and the 1 new) |
 
 Page: `dist/index.html` 2,630,023 bytes, sha256 `2e6bb8061d20967e596f0a1821bf7a70dd84b4f2c9617743e222d93d3cc29013`.
+
+### 22.6 J-M8-15: a save-check row about a known thing named again, on a later reply's new thing (branch `p8-m8build15`, from prop-008 `04d2273`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Built from the orchestrator's description of the behaviour, RV-O4, SDD R-S39 *Keys* and R-S40 *Named again*; the
+judge's records and regression check were not read. Under the registrar's direction of 2026-12-20 this is a correction
+only: no label-selection or presentation change.
+
+- **Reproduced first**, with Playwright's Chromium driving page `2e6bb806` (a scratch probe). No fixture holds the
+  replies, so they are written as data against the CLI's skeleton for the prompt:
+  - previous SDD `minimal/sdd-thing-ice.jsonld` (K = `th:at:Organization/Cost Center`, `cco:ont00000965`, information
+    content, accepted and confirmed; Cost Center about it), schema `minimal-organization.json`; Name and Cost Center
+    reconsidered; Build prompt.
+  - Reply 1: Name and Cost Center about K by key. Accept Name (on reply 1).
+  - Reply 2: t1 (`cco:ont00001196`, evidence Cost Center, nothing about it) and t2 (`cco:ont00000965`, evidence Cost
+    Center, Cost Center about it); Name about `record`.
+  - Result: K's one known block, in reply 1's section, holds Name. The save preview's row `E-ACC-UNCONFIRMED ·
+    th:at:Organization/Cost Center · — · cco:ont00000965 · R-S38 — …` was on t1's block in reply 2's section; after
+    Save SDD the row stayed there and Go to focused t1.
+  - The probe used `cco:ont00000965`, the fixture's information-content class, for K, not `cco:ont00000263`; the class
+    plays no part in the placement.
+- **The cause** (`site/session.mjs`, `placeThingRows`). RV-O4's placement takes "the thing the save keys `{key}`" as the
+  token the row was placed under (K, correctly, from `thingTokenFor`), the things merged with it, **and every thing
+  whose `savedKey` is `{key}`**, then the last section in page order that shows one. `savedKey` gives a reply's thing
+  the save does not write the key its reply would propose, for the page's texts: here `predictedKeys` keys only things
+  a mapping is about, so t1 fell back to its candidate, `th:` + its first evidence key, `th:at:Organization/Cost
+  Center`. That key names no thing of the save: K is named again and keeps it (R-S40), and R-S39 gives a key to one
+  thing only (t2 would be `#2`). Reply 2's section follows reply 1's, so t1 won.
+- **The fix.** In `placeThingRows`, a reply's thing (not known, not a split) is matched by `savedKey` only while the
+  save made now writes it (`model.written`, new: `actThings().keyOf` is defined for it, before merges and splits). A
+  known thing, a split and a thing the save writes are matched as before. The same reading also stops a type's
+  undecided proposed referent (whose `savedKey` is its type's key) from taking a row about a written thing of that key.
+- **Every place that resolves a thing key to a block, checked:**
+  1. The row's placement (`placeThingRows`; the refused save's row and the save preview's row, which share it): fixed.
+  2. Go to from the notice beside Save SDD (`goTo`, `place: 'thing'`): goes to the block that holds the row, else the
+     token's block. It followed the misplaced row; with the row on K's block it now focuses K's block. No change.
+  3. The notice's target and the card's form (iv) link (`card.mjs` `noticeLink`; `app.mjs` `saveRefusal.thing`): the
+     token `refusalOf` gives, from `thingTokenFor`, which matches the key exactly over the things accepted mappings
+     name before any candidate derivation, so it was already K. No change.
+  4. "its row is on the thing" (`SAVE_REFUSED_THING_TEXT`): a fixed text; it is now true. No change.
+  5. `thingTokenFor`'s own candidate fallback (`th:` + first evidence, `#n` stripped) looks only at things accepted
+     mappings name, which the save writes; t1 and an undecided t2 are not among them. No change.
+- **What it can change:** only a session where a save or its preview is refused with E-ACC-UNCONFIRMED or a keyed
+  E-ACC-THING-ACT, and a reply's thing that the save does not write has a proposed key equal to the row's. The row then
+  goes to the thing the save keys so, and Go to with it. Nothing else reads `written`.
+- **U1–U5** (`V3-UAT.md`): not reached.
+  - U1 and U2: the reply (`minimal/proposal-org-cc-known.txt`) has no reply things, and the save succeeds; no
+    thing-keyed row is shown.
+  - U3: the refusal and every preview refusal are E-ACC-RANGE, on items.
+  - U4 parts 1–6: the refusal is E-ACC-THING-ACT with no key (`· — ·`), placed on the merge (CV-O3, *A merge not ready
+    to save*), not by `placeThingRows`; once both fields are accepted the preview saves. Parts 7–9: no save; the
+    preview's refusal is the split's, with no key.
+  - U5: the saved SDD's read-only view; no draft review and no save.
+  - So Aaron's U4 and U5 passes on `2e6bb806` stand; no step needs repeating.
+- **Browser scenes**, one new check (J-M8-15), the probe's steps through the controls, the replies built with the
+  CLI's skeleton (`cliInputs`, `replyOf`):
+  - one known block of K, in reply 1's section, holding Name; the preview's E-ACC-UNCONFIRMED row on it and on no other
+    block (none on t1); Save SDD refused with nothing downloaded and the row still there only; the notice `Nothing was
+    saved. th:at:Organization/Cost Center: The thing … (E-ACC-UNCONFIRMED; its row is on the thing.) Go to
+    th:at:Organization/Cost Center`; Go to focuses K's block in reply 1's section, in view.
+  - On page `2e6bb806` (prop-008's `site/session.mjs`, the new check in place) the run was 161/162: J-M8-15 failed
+    with the row on `[reply 2, t1]` before and after Save. After the fix, 162/162.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 162/162, 162/162, 162/162 (161 and the 1 new) |
+
+Page: `dist/index.html` 2,631,126 bytes, sha256 `d4084a389bd55b091d3e825183358688b16be536f30322da38fe5cbd6f532fc4`
+(two builds, the same bytes).
