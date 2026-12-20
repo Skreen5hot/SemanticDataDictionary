@@ -3697,3 +3697,79 @@ All in `harness/props/v-o10.mjs`:
 - the recorded set `5046335`.
 
 Self-test: `SELFTEST OK`, with 12 of 12 mutations caught (`judge-ab/selftest.txt`).
+
+# Task AC: the final judge run on page `d0658d5b`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ac`, from prop-008 `2ed987e`; the harness is the AB harness,
+unchanged. The page was judged as a black box: it was loaded only in Playwright's Chromium, and no builder file was
+read.*
+
+**The page.** `C:/Users/aaron/sdd-wt/pages/d0658d5b/dist/index.html`, sha256
+`d0658d5b38bf323e02d118fcf0c341ef5c341b9adec37745d9ccae3efc130863`. The hash was the same before and after every run
+(`judge-ac/d0658d5b/hashes.txt`).
+
+## AC1. Results
+
+All evidence is in `judge-ac/d0658d5b/`; the JSON files are gzipped.
+
+- **H-O1, full: 120 of 120 pass.** This includes:
+  - W-PRO8-Δ24 to Δ30;
+  - the restated W-PRO8-N, Δ2, Δ14, Δ16–Δ18 and Δ23;
+  - W-PRO1-Δ21, Δ22 and Δ32;
+  - G2 (c).
+- **H-O3, full: 25 of 25 pass**, W-PRJ-Δ16 included.
+- **V-O on all 14 recorded sets, plus 3104635, 066f6a8, ff6126c and 5046335 (session 40), and every pin (m4's):**
+  - 3,629,503 checks.
+  - **V-O1 and V-O2 pass in every set and every pin**: no crash, and no caption, J-M6-6 C or accessible-name failure.
+    The UAT-3 pins and both chain pins pass.
+  - **V-O3 fails 573 checks, and 57 more in the pins.** Every one is the same text, the known thing's `merged-thing`
+    line (J-M8-12, below).
+- **CI 5046335's J-M8-10 and J-M8-11 sessions,** rerun on this page (19 with the Merge click, 11 with the caption):
+  V-O1 passes 30 of 30, and V-O2 passes 30 of 30. V-O3 fails only on J-M8-12's line.
+- **The drop-confirm control (116cde0): still caught.** "acts as performed" fails 5 times; its other failures are
+  J-M8-12's line, 6 times.
+
+## AC2. The three items
+
+- **J-M8-10: fixed.** In G2 (c), the dialog has `overflow-y: auto` and a `max-height` of the viewport less 32 px. I
+  checked it at 1280×720, 1024×600, 800×500, 640×400 and 390×640. At every size, the dialog's intro and **Merge** can
+  be scrolled into view, each is the topmost element at its centre, and Playwright's trial click on **Merge**
+  succeeds. At 640×400 the dialog scrolls (452 px of content in 366 px). Evidence:
+  `evidence/j-m8-10-dialog-viewports.txt`. No Merge click timed out in any V-O session.
+- **J-M8-11: fixed.** Every session that showed it before now passes V-O1:
+  - from the recorded sets: m4 s110, m8-m-b s28, 3104635 s162, 4ab8a6e s61, 05d260d s247;
+  - from CI 5046335: s12, 58, 61, 66, 73, 116, 132, 157, 182, 253 and 260.
+- **Q-AA-1, on the orchestrator's reading (the known thing's line in the thing node): fixed.** On a known block, the
+  `structure-thing-line` is exactly `{label} ({class})`, each part quoted, and `thing-known` (`Known from the previous
+  SDD`) is its own element inside the thing node. V-O1's thing-line check passes. Evidence:
+  `evidence/q-aa-1-thing-node-and-merged-thing-5274a24.txt`, first and third entries.
+- **The `merged-thing` line of a known thing: not fixed.** This is the line my Q-AA-1 was about (AA2.2); see J-M8-12.
+
+## AC3. The remaining failure: page defect J-M8-12
+
+**J-M8-12. In the merge's details, a known thing merged away reads `{key} {curie} ({label}) Known from the previous
+SDD` as one line.**
+- UI-CONTRACT, "The merge note's text": inside `merge-details`, "`data-testid="merged-thing"` holding the thing merged
+  away's id or key (quoted), its class as `{curie} ({label})` and its region `aria-label="From the LLM's reply"`".
+- The contract gives that line no other text. `Known from the previous SDD` is the fixed text of the element
+  `thing-known`.
+- On this page the text is unquoted inside the same `<p class="detail">`. It is neither absent nor its own
+  `thing-known` element, so V-O3 reads `{q} {q} ({q}) Known from the previous SDD`, which no text admits.
+- The orchestrator's reading of Q-AA-1 makes `thing-known` a separate element. The thing node now follows that reading;
+  this line does not.
+
+**Reproduction (behaviour; W-PRO8-Δ18's opening):**
+1. Open `minimal/sdd-things.jsonld` as the previous SDD, then `minimal-organization-v2.json`.
+2. Type "Aaron Damiano"; press **Reconsider** on `ot:Organization`, then **Build prompt**.
+3. Paste `minimal/proposal-org-cc-known.txt` and press **Check reply**.
+4. Press **Merge with…** on the known block `th:at:Organization/Cost Center`, choose `ot:Organization`, and press
+   **Merge**.
+5. Open `ot:Organization`'s merge details. `merged-thing` reads, in one element:
+   `th:at:Organization/Cost Center cco:ont00001180 (Organization) Known from the previous SDD`.
+   (`evidence/j-m8-12-merged-thing-w-pro8-d18.txt`)
+
+**Fix needed in the page.** Either wrap that text as `<span data-testid="thing-known">Known from the previous
+SDD</span>`, as in the thing node, or leave it out.
+
+Nothing else fails. No harness defect and no text question remain.
