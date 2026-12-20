@@ -1506,3 +1506,51 @@ Sources: `m8/spec.md`, *UAT3-B1, settled (clarification)*; CV-O2 *The planned st
 | Browser scenes, three runs | 154/154, 154/154, 154/154 |
 
 Page: `dist/index.html` 2,626,376 bytes, sha256 `1c5481e94c3da93dc5f559f9de03a7a416eb230cbba7ca62e9eaa7ce1e1ba9c0`.
+
+### 22.2 The judge's run on `1c5481e9`: J-M8-10, J-M8-11 and the known thing's line (prop-008 `e991c40` merged in, `5ddf343`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Built from the orchestrator's description of the behaviour and from CV-O2 and the UI-CONTRACT; the judge's records
+were not read.
+
+- **J-M8-10, the dialog fits the viewport** (`site/style.css` only).
+  - Every `.dialog` (Merge, Split, the bulk confirmation, Start without) has a max-height of the viewport less the
+    backdrop's padding. It is a flex column that scrolls itself as a last resort.
+  - A dialog's choice list (`.choices`) is the part that shrinks and scrolls, with a thin border above and below so
+    that it reads as a scrolling list. The title, intro, effect text, no-accept text, **Merge**/**Cancel** and the
+    details stay in view.
+  - Each Merge choice keeps its radio beside its text (`flex-wrap: nowrap`). Before, a long `Fields:` line wrapped the
+    text under the radio.
+  - The 52-item reply's largest list is t1's, 10 choices. With the last choice selected, the dialog spans 16 to 704px
+    at 1280×720 (**Merge** at 618 to 655px, the element at its centre) and 16 to 884px at 1360×900 (**Merge** at 798
+    to 835px). I looked at the 1280×720 screenshot.
+- **J-M8-11, the caption for carried, reconsidered fields** (`site/app.mjs`).
+  - The caption's "selected for saving" now reads the field node's own state (`fieldState`): accepted in this session,
+    or carried with no decision in this session. That includes a carried item reconsidered, or whose decision was
+    cleared, as CV-O2 states and as **Reconsider**'s text says.
+  - Before, it read the card model's selection, which counts a reconsidered item covered by a reply as open.
+  - Every other part of the rule is unchanged: a preview that would save, every field node selected, and a field node
+    or a selected type.
+- **The known thing's line** (`site/app.mjs`).
+  - Each `structure-thing-line` is exactly `{label} ({class})`.
+  - `thing-known` is its own element in the node, directly after the line of the known thing it belongs to, for every
+    known thing of the block's thing order.
+  - Before, one tag came after the last line, so it sat under the merged-away thing's line.
+- **Browser scenes**, four new checks:
+  - J-M8-10 at 1280×720 and at 1360×900 (CDP device metrics): the thing with the most choices (at least 10), the last
+    selected, then the dialog inside the viewport and each of its parts in view, **Merge** the element at its centre.
+  - J-M8-11: `minimal/sdd.jsonld`, the three items reconsidered, `minimal/proposal-things.txt` checked. Each field
+    node reads `carried from the previous SDD, reconsidered`, each caption reads `Structure selected for saving: …`,
+    and Save SDD saves.
+  - The known line: W-PRO8-Δ17's merge, on the known Cost Center thing's block. The node reads `One planned thing:`,
+    the known line, `Known from the previous SDD` as its own element, then t1's line, and no line holds the tag.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 |
+| Project mode | 46/46 |
+| Browser scenes, three runs | 158/158, 158/158, 158/158 (154 and the 4 new) |
+
+Page: `dist/index.html` 2,627,883 bytes, sha256 `d0658d5b38bf323e02d118fcf0c341ef5c341b9adec37745d9ccae3efc130863`.

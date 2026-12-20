@@ -851,7 +851,10 @@ function draftThingEl(op, b, opts) {
   const thingText = partsText(faceParts(things[0]));
   // The caption: selected for saving only while a preview would save, every field node's item is selected for saving,
   // and the figure has a field node or the block's type item is selected for saving.
-  const selected = (k) => selectedForSaving(cm.items.get(k)?.selection);
+  // J-M8-11 (2026-12-19): "selected for saving" is CV-O2's: accepted in this session, or carried with no decision in
+  // this session (a carried item reconsidered, or its decision cleared, included), read from the same state as the
+  // field node's status.
+  const selected = (k) => { const it = opts.byKey.get(k); if (!it) return selectedForSaving(cm.items.get(k)?.selection); const st = fieldState(it).state; return st === 'selected' || st === 'carried' || st === 'reconsidered'; };
   const typeSelected = (opts.block ? opts.block.cards : []).some((c) => selected(c.type));
   const supports = Boolean(cm.preview && cm.preview.saves) && fields.every((f) => selected(f.key)) && (fields.length > 0 || typeSelected);
   const openThing = () => {
@@ -871,8 +874,10 @@ function draftThingEl(op, b, opts) {
     h('div', { class: 'structure-graph' },
       h('button', { type: 'button', 'data-testid': 'structure-thing', class: `structure-thing${merged ? ' merged' : ''}`, onclick: openThing },
         merged ? h('span', { 'data-testid': 'structure-merged', class: 'structure-merged' }, ONE_PLANNED_THING) : null,
-        things.map((t) => [' ', h('span', { 'data-testid': 'structure-thing-line', class: 'structure-thing-line' }, P(faceParts(t)))]),
-        own.known ? [' ', h('span', { 'data-testid': 'thing-known', class: 'tag' }, KNOWN_THING_TEXT)] : null),
+        // UI-CONTRACT structure-thing (2026-12-19, the orchestrator's reading after the judge's run on 1c5481e9): each line
+        // is exactly `{label} ({class})`; a known thing's `thing-known` is its own element in the node, after its line.
+        things.map((t) => [' ', h('span', { 'data-testid': 'structure-thing-line', class: 'structure-thing-line' }, P(faceParts(t))),
+          t.known ? [' ', h('span', { 'data-testid': 'thing-known', class: 'tag' }, KNOWN_THING_TEXT)] : null])),
       fields.length
         ? h('div', { class: 'structure-fields' }, fields.map((f, i) => {
           const st = fieldState(opts.byKey.get(f.key));

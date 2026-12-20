@@ -2916,6 +2916,79 @@ try {
       JSON.stringify({ outC, c }));
   } catch (e) { check('W-PRO8-Δ30 (driver)', false, e.stack || String(e)); }
 
+  // ---------- The judge's run on 1c5481e9 (2026-12-19): J-M8-10, J-M8-11 and the known thing's line, as the orchestrator
+  // described them; written from that description and CV-O2 by Claude, an agent, the builder. ----------
+  // J-M8-10: the Merge dialog fits the viewport; with the 52-item reply's longest choice list, Merge is in view and clickable.
+  for (const [vw, vh] of [[1280, 720], [1360, 900]]) {
+    try {
+      await fresh(`J-M8-10 ${vw}x${vh}`);
+      await cdp('Emulation.setDeviceMetricsOverride', { width: vw, height: vh, deviceScaleFactor: 1, mobile: false });
+      await setFile('input[aria-label="Open schema"]', SCHEMA('synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+      await ev(`${HELPERS} click('Build prompt');`);
+      await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+      await pasteText(fs.readFileSync(W('full/proposal-things.txt'), 'utf8'));
+      await typeName(ND);
+      const best = await ev(`${HELPERS} let best = null;
+        for (const b of $$('[data-testid="thing"]')) { const m = btn('Merge with…', b); if (!m || m.disabled) continue; m.click();
+          const d = document.querySelector('[data-testid="dialog-merge"]'); const n = d ? $$('[data-testid="merge-choice"]', d).length : 0;
+          if (d) click('Cancel', d); if (!best || n > best.n) best = { id: b.dataset.thing, n }; }
+        return best;`);
+      await ev(`${HELPERS} click('Merge with…', thing(${JSON.stringify(best.id)}));`);
+      // Select the last choice (the list scrolls to it) and read where each part of the dialog is.
+      const m = await ev(`${HELPERS} const d = document.querySelector('[data-testid="dialog-merge"]'); const rs = $$('input[type="radio"]', d); rs[rs.length - 1].click();
+        const inPort = (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; };
+        const go = btn('Merge', d); const g = go.getBoundingClientRect(); const hit = document.elementFromPoint(g.left + g.width / 2, g.top + g.height / 2);
+        const r = d.getBoundingClientRect();
+        return { n: rs.length, dialog: [Math.round(r.top), Math.round(r.bottom)], vh: innerHeight, title: inPort(document.getElementById('tdialog-title')),
+          intro: inPort(d.querySelector('[data-testid="dialog-merge-intro"]')), effect: inPort(d.querySelector('[data-testid="dialog-merge-effect"]')),
+          noAccept: inPort(d.querySelector('[data-testid="dialog-merge-no-accept"]')), merge: inPort(go) && hit === go, cancel: inPort(btn('Cancel', d)),
+          details: inPort(d.querySelector('[data-testid="dialog-merge-details"] > summary')), checked: inPort(rs[rs.length - 1]) };`);
+      await ev(`${HELPERS} click('Cancel', document.querySelector('[data-testid="dialog-merge"]'));`);
+      check(`J-M8-10 ${vw}x${vh}: Merge with… on the 52-item reply's thing with the most choices (10) -> the dialog within the viewport; title, intro, the selected choice, effect, no-accept text, Merge (clickable), Cancel and the details summary in view`,
+        best && best.n >= 10 && m.dialog[0] >= 0 && m.dialog[1] <= m.vh && m.title && m.intro && m.effect && m.noAccept && m.merge && m.cancel && m.details && m.checked,
+        JSON.stringify({ best, m }));
+    } catch (e) { check(`J-M8-10 ${vw}x${vh} (driver)`, false, e.stack || String(e)); }
+    await cdp('Emulation.clearDeviceMetricsOverride').catch(() => {});
+  }
+
+  // J-M8-11: every field node's item carried and reconsidered, no decision in this session, the preview saves -> the
+  // caption reads Structure selected for saving (CV-O2: carried with no decision in this session is selected for saving).
+  try {
+    await fresh('J-M8-11');
+    await setFile('input[aria-label="Open previous SDD"]', W('minimal/sdd.jsonld'), "return document.querySelector('[data-testid=\"previous\"]');", 'the previous SDD');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('minimal-organization.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await typeName(ND);
+    for (const k of [ORGK, NAMEK, CCK]) await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(k)}));`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st = await pasteText(fs.readFileSync(W('minimal/proposal-things.txt'), 'utf8'));
+    const s = await u3State();
+    const out = await save();
+    check('J-M8-11 the three items carried and reconsidered, minimal/proposal-things.txt checked, no decision -> each field node carried from the previous SDD, reconsidered; each caption Structure selected for saving: nothing is written until Save SDD.; Save SDD saves',
+      st.startsWith('Validated:') && JSON.stringify(s.t1.fields) === JSON.stringify([['Name', 'carried from the previous SDD, reconsidered']]) &&
+      JSON.stringify(s.t2.fields) === JSON.stringify([['Cost Center', 'carried from the previous SDD, reconsidered']]) &&
+      s.t1.caption === U3T.SELECTED && s.t2.caption === U3T.SELECTED && !out.refused,
+      JSON.stringify({ st, s, refused: out.refused }));
+  } catch (e) { check('J-M8-11 (driver)', false, e.stack || String(e)); }
+
+  // The known thing's line (UI-CONTRACT structure-thing, the orchestrator's reading): each line exactly {label} ({class});
+  // thing-known its own element in the node, after the known thing's line.
+  try {
+    await fresh('structure-thing known line');
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    await pasteText(fs.readFileSync(W('minimal/proposal-org-cc-new.txt'), 'utf8'));
+    await typeName(ND);
+    await mergeIn('t1', CCT);
+    const k = await u3(`const b = $$('[data-testid="thing"]').find((x) => x.dataset.thing === ${JSON.stringify(CCT)} && x.querySelector('[data-testid="merge-note"]'));
+      const n = b && b.querySelector('[data-testid="structure-thing"]');
+      return n ? { seq: $$('[data-testid="structure-merged"], [data-testid="structure-thing-line"], [data-testid="thing-known"]', n).map((x) => [x.dataset.testid, txt(x)]),
+        nested: $$('[data-testid="structure-thing-line"] [data-testid="thing-known"]', n).length } : null;`);
+    check('structure-thing on the known Cost Center thing\'s block after Merge with… on t1 choosing it: One planned thing:, its line exactly {label} ({class}), then Known from the previous SDD as its own element, then t1\'s line; no line holds the tag',
+      k && k.nested === 0 && k.seq.length === 4 && k.seq[0][0] === 'structure-merged' && k.seq[1][0] === 'structure-thing-line' && /^.+ \(.+\)$/.test(k.seq[1][1]) && !k.seq[1][1].includes('Known') &&
+      JSON.stringify(k.seq[2]) === JSON.stringify(['thing-known', 'Known from the previous SDD']) && k.seq[3][0] === 'structure-thing-line' && !k.seq[3][1].includes('Known'),
+      JSON.stringify(k));
+  } catch (e) { check('structure-thing known line (driver)', false, e.stack || String(e)); }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
