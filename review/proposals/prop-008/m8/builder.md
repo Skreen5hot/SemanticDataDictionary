@@ -1554,3 +1554,108 @@ were not read.
 | Browser scenes, three runs | 158/158, 158/158, 158/158 (154 and the 4 new) |
 
 Page: `dist/index.html` 2,627,883 bytes, sha256 `d0658d5b38bf323e02d118fcf0c341ef5c341b9adec37745d9ccae3efc130863`.
+
+### 22.3 J-M8-12: the merged-away known thing's line (branch `p8-m8build13`, from prop-008 `7f0ac00`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Built from the orchestrator's description of the behaviour and from the UI-CONTRACT row "The merge note's text"; the
+judge's records were not read.
+
+- **The defect.** In `merge-details`, `merged-thing` for a known thing merged away read as one element:
+  `th:at:Organization/Cost Center cco:ont00001180 (Organization) Known from the previous SDD`. The known text was
+  unquoted text in the same `<p>`, not a `thing-known` element. The contract gives `merged-thing` the id or key
+  (quoted), the class as `{curie} ({label})` and, for a reply's thing, its region; nothing more.
+- **The fix** (`site/app.mjs`, the merge note's details in `draftThingEl`). `merged-thing`'s line is now the key
+  (quoted) and the class only. For a known thing, `thing-known` (`Known from the previous SDD`) is its own element in
+  `merge-details`, directly after `merged-thing` and outside it. This is the same treatment §22.2 gave the thing node.
+  A reply's thing merged away is unchanged.
+- **The other places a known thing is named in a merge**, checked; none needed a change:
+  - The Merge dialog's choice: `choice-thing` is `{label} ({class})`, and `thing-known` is already its own element
+    after `choice-fields`. The dialog's `detail-line`s give a known thing's key only (`thingRef`).
+  - The merge note: `merge-status` and `merge-note-text` name keys and ids only. `merged-into-note` and
+    `merged-from-note` name keys, ids and replies only.
+  - The structure view: fixed in §22.2; each line is `{label} ({class})` and each known thing's `thing-known` follows
+    its line.
+  - The block's own `thing-details` line is the key and the class, with no known text.
+  - The other rendering of a block (`thingEl`, for a saved SDD's view and outside a draft review): its merge note names
+    keys only and has no `merged-thing`; its head's `thing-known` was already its own element.
+- **Browser scenes**, one new check (J-M8-12): the orchestrator's reproduction. `minimal/sdd-things.jsonld`, then
+  `minimal-organization-v2.json`; the name; Reconsider on `ot:Organization`; Build prompt;
+  `minimal/proposal-org-cc-known.txt` checked.
+  - Before merging, the dialog on `ot:Organization`'s block: the known Cost Center thing's `choice-thing` is
+    `{label} ({class})` without the known text, and its one `thing-known` is outside `choice-thing` and `choice-fields`.
+  - Merge with… on `th:at:Organization/Cost Center`, choosing `ot:Organization`, Merge; the merge's details opened (on
+    `ot:Organization`'s block). `merged-thing` reads exactly `th:at:Organization/Cost Center cco:ont00001180
+    (Organization)`. Its quoted parts are the key, the curie and the label, and it holds no `thing-known`.
+  - `merge-details` holds one `thing-known`, after `merged-thing`. The status and the note's text hold no known text.
+  - The structure node reads line, `thing-known`, line, `thing-known`: both things are known here, since
+    `ot:Organization` is in the previous SDD. No line holds the tag.
+  - The first run of the new check failed on my own expectation of one tag in the node. Both things are known, so the
+    check now reads the sequence.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 159/159, 159/159, 159/159 (158 and the 1 new) |
+
+Page: `dist/index.html` 2,628,323 bytes, sha256 `2c80e0d129c9d2ba0224318992c8b3011aac4a87bccac543f47e259213b7f237`.
+
+### 22.4 J-M8-13: a shared field name quoted as one element (branch `p8-m8build13`, on `22932bc`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Built from the orchestrator's description of the behaviour, RV-O1 and PR-O4(b); the judge's records were not read.
+
+- **The defect.** Where two fields of a list share a source name, the page writes `{type}'s {name}` (RV-O1, UAT-3's
+  texts). The field node already quoted `{type}` and `{name}` apart, with the page's `'s ` between them. Every
+  composed `{fields}` list instead quoted the whole string as one element, `Location's Name`, which no artifact holds.
+  The cause was one helper: `fieldNames` (`site/card.mjs`) returned `{type}'s {name}` as a string, and `joinNames`
+  quoted each string whole.
+- **The fix** (`site/card.mjs`, `site/app.mjs`).
+  - `fieldNameList(fields)` is new. It gives each field's name as parts: its name quoted, or `{type}` quoted, `'s `,
+    `{name}` quoted, using the field node's own `fieldNameParts`.
+  - `joinNames` keeps a name given as parts as those parts, and still quotes a string name whole.
+  - `fieldNames` (strings) is kept only for the field node's `aria-label`. An attribute value holds no elements, so
+    plain text is right there.
+- **Each place `{type}'s {name}` is composed, and what was done:**
+  1. `merge-status` (`mergeStatus`, `draftThingEl`): now `fieldNameList`. Fixed.
+  2. `merge-not-ready` (`notReadyText`): now `fieldNameList`. That one change fixes its three copies, all built by
+     `notReadyText`: the merge note, the refused-save notice's `.refusal-text`, and the card's answer 5
+     (`outcome-text`, `card.mjs` *The save outcome on a card*). Fixed.
+  3. `dialog-merge-effect` (`mergeEffect`, `mergeDialogEl`): now `fieldNameList`. Fixed.
+  4. `choice-fields` (`choiceFields`, `mergeDialogEl`): now `fieldNameList`. It lists one thing's fields, so a shared
+     name is unlikely there, but it takes the same form if one occurs. Fixed.
+  5. The field node's `structure-field-name`: already `fieldNameParts`. Unchanged.
+  6. The field node's `aria-label` (`{name}: {status}. Describes {thing}.`): plain text in an attribute. Unchanged.
+  7. CV-O3's related blocks (`{owner}'s {name}`, `{child}'s relationship to {container}`) and the recovery texts
+     (`{type}'s class …`, `{type}'s classification`, `{type}'s type mapping`, `Reply {h}'s …`): already quoted
+     apart. Unchanged.
+  `fieldNames` composed the only string of that form; no other site text does.
+- **Reproduction.** `synthetic-it-assets.json` (Organization, Location and Software each have `Name`) and
+  `full/proposal-things.txt`; the name; **Merge with…** on t1 (Organization) with t3 (Location) selected.
+  - On page `2c80e0d1` (§22.3), I drove it with Playwright's Chromium (a scratch probe). The effect, `merge-status`,
+    `merge-not-ready` and the notice each held the quoted elements `Location's Name` and `Organization's Name`.
+  - After the fix, each holds `Location`, `Name`, …, `Organization`, `Name` as separate quoted elements.
+- **Browser scenes**, one new check (J-M8-13), the same reproduction.
+  - The effect reads `Merging says that Organization (Organization) and Location (Facility) are the same thing.
+    Location's Name, Site Code, Country, Address, Latitude, Longitude, Organization's Name and Cost Center will then
+    describe one thing.`
+  - Its quoted elements are the two things' label and class, then `Location`, `Name`, `Site Code`, …, `Organization`,
+    `Name`, `Cost Center`.
+  - After Merge, `merge-status`, `merge-not-ready` and the Organization card's answer 5 read their exact texts, with
+    the same quoted elements. The field nodes `Location's Name` and `Organization's Name` are each quoted apart.
+  - After Save SDD, the notice reads `Nothing was saved. This merge is not ready to save. Review the … mappings, or
+    undo the merge. Go to the merge`, with the same quoted elements.
+  - No quoted element in any of them holds `'s`.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 160/160, 160/160, 160/160 (159 and the 1 new) |
+
+Page: `dist/index.html` 2,629,159 bytes, sha256 `5cafaf3f301e69ac305afab1eb29318a56752dca647b16af9c44bf8ca52ae5df`.
