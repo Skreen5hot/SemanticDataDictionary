@@ -15,7 +15,9 @@ Updated 2026-12-18: UAT found a clarity blocker (UAT-1); the mockup is with Aaro
 Updated 2026-12-19 (later): U5 passed; U4's grouping was observed but its usability did not pass (UAT-3, merge clarity),
 under `registrar-direction-2026-12-19b.md`.
 
-Updated 2026-12-20: UAT-3 built and judged; J-M8-10 to J-M8-13 fixed; J-M8-14 (present since before UAT-3) being fixed.
+Updated 2026-12-20: UAT-3 built and judged; J-M8-10 to J-M8-14 fixed; J-M8-15 (present since before UAT-3) open, not on
+the walkthrough's path. The candidate for U4 is `2e6bb806…9013` (prop-008 `bf82236`); judge §AF: H-O3 25/25, H-O1 120/120
+(E-O2 once over 1 s under load), V-O on every recorded set and pin, two fresh draws (one session: J-M8-15), control caught.
 CI on prop-008 `1f1e129` (page `5cafaf3f`): acceptance and V-S pass; V-O2, V-O3 300/300; V-O1 297/300 (two harness defects, J-M8-14).
 
 Updated again 2026-12-18: UAT-1 built and judged on `c00482d7` (prop-008 `3104635`); J-M8-7, J-M8-8 and J-M8-9 fixed;
@@ -25,7 +27,7 @@ Updated 2026-12-19: GitHub on `3104635` and `066f6a8`: harness defects (Task T) 
 found a second presentation gap in the saved SDD view (UAT-2).
 Both GitHub workflows green on `3ac1f83` (page `15a1e422`): acceptance 469/0; V-O1–V-O3 300/300; V-S1–V-S10 pass.
 
-The current page is `15a1e422…52eb` (prop-008 `71d05be`: `c00482d7` with UAT-2). Before it, the page was `c00482d7…7b17` (prop-008 `3104635`: `3f83be46` with the mapping card and save preview, and the
+The current page is `2e6bb806…9013` (prop-008 `bf82236`: `15a1e422` with UAT-3 and J-M8-10 to J-M8-14). Before it, `15a1e422…52eb` (prop-008 `71d05be`: `c00482d7` with UAT-2); before that, the page was `c00482d7…7b17` (prop-008 `3104635`: `3f83be46` with the mapping card and save preview, and the
 J-M8-7 to J-M8-9 fixes). Evidence for each row is in the record named
 in its last column.
 
@@ -64,7 +66,10 @@ Types:
 | **Q-AA-1** (judge §AA). A known thing's line in the structure carried `Known from the previous SDD` in its text | Text form only | Settled by the orchestrator by the existing contract: the line is exactly `{label} ({class})`, `thing-known` its own element | **Fixed** (builder §22.2); judge §AC | None | No (fixed) |
 | **J-M8-12** (judge §AC). The same in a merge's details: the merged-away known thing's line held `Known from the previous SDD` as unquoted text | Text form only | Product | **Fixed** (builder §22.3); CI `1f1e129` V-O3 300/300; judge §AE | None | No (fixed) |
 | **J-M8-13** (CI `2ed987e`, judge §AD). Where two fields share a name, the merge status, the not-ready text and the dialog's effect quoted `{type}'s {name}` as one quoted element; the field node quotes the two names apart | Quoting only (RV-O1: the page's `'s ` is not part of an artifact's value) | Product | **Fixed** (builder §22.4); CI `1f1e129` V-O3 300/300; judge §AE | None | No (fixed) |
-| **J-M8-14** (CI `1f1e129` session 268, judge §AE). After splits move away the accepted attributes that made two things resolve, merging them leaves the undecided attributes about the merged thing without a Relation chooser, though CV-O2 judges the survivor before splits and R-S39 rule (4) keeps a thing that is no type's referent | A relation could not be chosen for those attributes until the merge was undone | Product. Present on `15a1e422` too; not reached by U1–U5 | Being fixed (builder §22.5) | None | Yes until fixed |
+| **J-M8-14** (CI `1f1e129` session 268, judge §AE). After splits move away the accepted attributes that made two things resolve, merging them leaves the undecided attributes about the merged thing without a Relation chooser, though CV-O2 judges the survivor before splits and R-S39 rule (4) keeps a thing that is no type's referent | A relation could not be chosen for those attributes until the merge was undone | Product. Present on `15a1e422` too; not reached by U1–U5 | **Fixed** (builder §22.5): the chooser judges the survivor before splits, as CV-O2 says; recorded set `1f1e129` passes (judge §AF) | None | No (fixed) |
+| **J-M8-15** (judge §AF, fresh draw `judge-af-2e6bb806` session 22). A known thing named again by an accepted mapping, while a later reply has new things whose first evidence is the same key: the known thing's `E-ACC-UNCONFIRMED` save-check row is shown on the later reply's t1 block instead of the known thing's own block (RV-O4) | The refusal is right; it is shown on the wrong block, which names another class | Product. Present on `15a1e422` too; not on the walkthrough's path | Open: to fix after U4, before any release recommendation (the replacement page will name which of U1–U5 it can reach) | None | Yes for release; not for U4 |
+| CI `bf82236` V-O sessions 48 and 123 | None: the page was right (48: a moved attribute proposed `about: record` names no thing, R-S37; 123: a Confirm assessed cleared on the survivor's block stays cleared). Both the same on `15a1e422` | Test (judge §AF) | Fixed; recorded set `bf82236`; passes | None | No |
+| Judge §AF H-O1 E-O2 (paste to rows 1069 ms against 1 s) | None: run while about ten browsers ran; alone, three of three pass | Machine load | None | None | No |
 | CI `1f1e129` V-O sessions 56 and 170 | None: the page was right (56: the harness checked before its model recorded Accept all; 170: Reject thing's reconsidered form on a carried type no reply covers, Q-M8-8) | Test (judge §AE) | Fixed; recorded set `1f1e129`; passes | None | No |
 | CI `5046335` V-O session 40 (J-M6-6 C) | None: a merge chain across sections, which K-Q2 leaves open; the same on `15a1e422` | Test (judge §AB) | Fixed; pinned | None | No |
 | Observation (U4, after both acceptances): a merge is saved under its survivor's key **and label**. On U4's path the survivor is t2, so the saved organization is labelled `the cost center an organization is charged to` | Possibly surprising; it is what R-S39 requires (the survivor keeps its key, class and label) | Semantics, outside UAT-3's scope | For Aaron: whether R-S39 should let a merge choose the label | None | No |

@@ -376,6 +376,9 @@ These are disclosed and are not reached by the steps above unless a step says so
   notice until you scroll to the end (layout).
 - The single-file page (**Schema** and **Previous SDD** pickers) is not shown in Edge, so it is not part of this
   walkthrough; the judge's scenes cover it.
+- J-M8-15 is open. In a rare case it shows a save-check row on the wrong block: a known thing named again, and a
+  later reply with new things that have the same first evidence. It was present before UAT-3 and is to be fixed
+  after U4.
 
 ## If the candidate is replaced
 
@@ -406,9 +409,32 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   all seven relationships, both ends by key, cards and index agreeing, 16 links by click and by Enter, nothing written);
   H-O1 110/110; V-O on all 14 sets with exactly the totals of `c00482d7` (3,163,450 checks, 0 failures), so no draft
   behaviour moved; the control is still caught.
-- **GitHub, on prop-008 `3ac1f83`** (this page, rebuilt there byte for byte): acceptance (H-S1, H-O1–H-O3) and release
+- **GitHub, on prop-008 `3ac1f83`** (page `15a1e422`, rebuilt there byte for byte): acceptance (H-S1, H-O1–H-O3) and release
   verification (V-S1–V-S10; V-O1–V-O3, 300 random sessions each) all pass. Earlier runs on this candidate found only
   harness defects (`m8/judge.md` §T, §U, §X, §Y), each fixed.
+- **2026-12-19 and 2026-12-20, on `1c5481e9`, `d0658d5b`, `5cafaf3f` and `2e6bb806`**, by the orchestrator, in
+  the same way. Every step of the revised U4 (1–9) was replayed, and every expected text in U4 is what each page
+  showed: the two figures, the dialog's texts, One planned thing, the merge status, the not-ready text narrowing to
+  the Cost Center mapping, the caption after both acceptances, Undo merge, the keyboard path, the split and Reject
+  thing. There were no page errors. U3 and U5 showed the same texts as on `15a1e422`, except that U3's tables are
+  inside the closed reviews. The launch code is unchanged.
+- The judge's runs on the UAT-3 pages (`m8/judge.md` §Z to §AF). The new scenes for UAT-3 (W-PRO8-Δ24 to Δ30) and
+  every restated scene pass. On `2e6bb806` the results were:
+  - H-O3 25/25 and H-O1 120/120; one timing check ran over once while about ten browsers were running, and passed
+    three times out of three when run alone;
+  - V-O on all 14 recorded sets, the five CI sets and every pin, and two fresh draws of 120 sessions: everything
+    passes except one session of the second draw, J-M8-15. That defect is a save-check row shown on the wrong
+    block, in a case with two replies and a known thing. It was already present on `15a1e422`, is not on this
+    walkthrough's path, and is listed in `ISSUES.md` to fix after U4;
+  - the control is still caught.
+
+  Five page defects found along the way (J-M8-10 to J-M8-14) are fixed.
+- **GitHub, on prop-008 `bf82236`** (this page, rebuilt there byte for byte):
+  - acceptance passes;
+  - V-S1 to V-S10 pass;
+  - V-O2 and V-O3 pass 300/300, and every pin passes;
+  - V-O1 passes 298/300. The two failing sessions were harness defects (judge §AF); with the fix they pass, and they
+    fail the same way on `15a1e422`.
 
 ## Results form (v3 UAT, page `2e6bb806…9013`)
 
