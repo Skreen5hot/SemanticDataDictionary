@@ -4207,3 +4207,68 @@ earlier draw had reached it.
 6. The row `E-ACC-UNCONFIRMED · th:at:A` is shown on the second reply's t1 block. RV-O4 puts it on K's known block.
 
 The exact reproducer is `--recorded judge-af`, session 22. Run alone on `2e6bb806` with the AF harness, it fails the same clause, 3 checks (`v-o-af/judge-af.*`).
+
+# Task AG: CI aa968a3's V-O1 session 123
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ag`, from prop-008 `04fd932`. The pages were judged as black
+boxes: they were loaded only in Playwright's Chromium, and no builder file was read. A temporary debug copy of the
+harness printed the state quoted below; it is deleted.*
+
+**The record.** GitHub release verification on prop-008 `aa968a3`: page `2e6bb806` with the AF harness, seed
+`rc-vo-aa968a3ccb2b2be5248c1cffd6f8dd0738439437` (`m8/ci-aa968a3/`). V-O1 passed 299 of 300. Session 123 failed 4 checks
+of `V-O1 (J-M6-6 C; CV-O2, RV-O1): a known thing merged away, shown in a later reply, is its block by key with the
+merged-into note and Go to the merge, …`, at known steps 6 to 9. Everything else passed. The session is now recorded
+set `aa968a3`.
+
+**Evidence.** `judge-ag/`. The hashes of pages `2e6bb806` and `15a1e422` were the same before and after the runs
+(`judge-ag/hashes.txt`).
+
+## AG1. What the page shows
+
+The state at known step 6 (`judge-ag/2e6bb806/evidence/s123-state.txt`):
+- **Two replies.** Both give `ot:object-type~1scan-event-0-0` (a carried type) the referent `t1`. Both say
+  `at:Scan Event 0/Name` is about the known thing `th:at:Scan Event 0/Name`.
+- **M1, made in the earlier reply's section.** The known `th:at:Scan Event 0/Name` is merged with the known
+  `ot:object-type~1scan-event-0-0`. The note is neutral and sits on the known block `ot:object-type~1scan-event-0-0`.
+- **M2, made in the later reply's section.** That reply's `t1` is merged with the same known
+  `ot:object-type~1scan-event-0-0`. The note is neutral and sits on `t1`'s block.
+- **The later section's one block is `t1`'s.** It holds the type, `at:Scan Event 0/a~1b~0c` (about `t1`) and
+  `at:Scan Event 0/Name` (about the known Name). It has no block for `th:at:Scan Event 0/Name` by its key.
+
+The harness applied M1's rule to the later section ("A later reply that names a known thing merged away shows it …
+by its key"). It wanted a known block `th:at:Scan Event 0/Name` there.
+
+## AG2. Classification: harness defect, the chain AB set aside, in a form AB's check missed
+
+- **This is a chain across sections.** M1 and M2 share the known `ot:object-type~1scan-event-0-0`. In the later
+  section two per-merge rules meet:
+  - M1's rule: a block by key for the thing merged away;
+  - M2's rule: "In the sections that hold the survivor, the block of the thing merged away is removed, its items shown
+    under the survivor's block". M2 is shown on `t1`'s block.
+- **The text leaves the case open.** Q-M8-2 as extended by K-Q2 leaves open which block shows a chain's notes and
+  items. M2 is also a pair of two referents, which has no survivor under R-S39 (Q-M8-2, K-Q3): `t1` is the later
+  reply's referent of the type, and `ot:object-type~1scan-event-0-0` is a known thing keyed by that type's key.
+- **The page's choice is coherent.** It puts the chain's items on the block that shows the later merge. That is
+  Q-M8-2's recommendation A, and the reading AB accepted for CI 5046335 session 40 (AB1). No decided rule forbids it.
+- **Why AB's check missed it.** AB set aside a section only when a merge made there named the checked key itself. In
+  session 40, M2 named `code-1`, the thing checked. Here the checked thing is M1's thing merged away (Name). M2 names
+  M1's other thing (`ot:object-type~1scan-event-0-0`), which is the chain's link.
+
+**Not new with UAT-3.** On `15a1e422`, session 123 draws the same acts and the same two merges. It fails the same
+clause at the same four steps (10 pass, 4 fail), plus the UAT-3 figure clauses, since that page has no figure
+(`regression-15a1e422/aa968a3-before-fix.*`). The case predates UAT-3; no earlier draw had reached it.
+
+## AG3. The fix and the pin
+
+- **`harness/props/v-o10.mjs`.** In the J-M6-6 C "known block by its key" check, a section is now also set aside when
+  a merge made there names the checked merge's other thing (`linkOf`). It is counted as `chainAcrossSectionsByLink`.
+  AB's own test is unchanged. The change only sets cases aside, so nothing that passed can now fail.
+- **Recorded set `aa968a3`** (session 123).
+- **With the fix:** session 123 passes V-O1, V-O2 and V-O3 on `2e6bb806`, with `chainAcrossSectionsByLink` 4 (`judge-ag/2e6bb806/aa968a3.*`; the run before the
+  fix is `aa968a3-before-fix.*`). On `15a1e422` only the UAT-3 figure clauses fail.
+- AB's set `5046335` still passes on `2e6bb806` (`chainAcrossSections` 3, `chainAcrossSectionsByLink` 0).
+- The self-test reports `SELFTEST OK`, 12 of 12 mutations caught (`judge-ag/selftest.txt`). The changed check is not in a
+  sliced block.
+
+No J-M8-n is raised.

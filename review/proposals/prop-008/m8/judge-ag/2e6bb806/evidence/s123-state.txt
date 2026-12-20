@@ -1,0 +1,162 @@
+Task AG: state at the first failing check (known step 6) of recorded set aa968a3, session 123, on page 2e6bb806, printed by a
+temporary debug copy of harness/props/v-o10.mjs (deleted) with the harness as at prop-008 04fd932. Section hashes are this run's.
+
+AG-DBG {
+ "key": "th:at:Scan Event 0/Name",
+ "into": true,
+ "pr": {
+  "away": "th:at:Scan Event 0/Name",
+  "surv": "ot:object-type~1scan-event-0-0",
+  "sv": null,
+  "sec": "89055ba2a96c0d035f9fcb9cc61b66ab9bf7eec448f48bbd21ccf101d9bd5e16"
+ },
+ "note": {
+  "text": "th:at:Scan Event 0/Name and ot:object-type~1scan-event-0-0 are to be merged; the key they will be saved as is not yet determined.",
+  "sec": "89055ba2a96c0d035f9fcb9cc61b66ab9bf7eec448f48bbd21ccf101d9bd5e16",
+  "blk": {
+   "id": "ot:object-type~1scan-event-0-0",
+   "known": true
+  }
+ },
+ "replies": [
+  "89055ba2",
+  "72450f67"
+ ],
+ "typeSlots": [
+  "ot:object-type~1scan-event-0-0"
+ ],
+ "made": [
+  {
+   "kind": "merge",
+   "sec": "89055ba2",
+   "a": "th:at:Scan Event 0/Name",
+   "b": "ot:object-type~1scan-event-0-0"
+  },
+  {
+   "kind": "merge",
+   "sec": "72450f67",
+   "a": "t1",
+   "b": "ot:object-type~1scan-event-0-0"
+  }
+ ],
+ "maps": [
+  [
+   "89055ba2",
+   [
+    [
+     "ot:object-type~1scan-event-0-0",
+     null,
+     "t1"
+    ],
+    [
+     "at:Scan Event 0/a~1b~0c",
+     "t1",
+     null
+    ],
+    [
+     "at:Scan Event 0/Active",
+     null,
+     null
+    ],
+    [
+     "at:Scan Event 0/Name",
+     "th:at:Scan Event 0/Name",
+     null
+    ],
+    [
+     "at:object-type-attribute~1scan-event-0~1serial-number-0",
+     null,
+     null
+    ]
+   ]
+  ],
+  [
+   "72450f67",
+   [
+    [
+     "ot:object-type~1scan-event-0-0",
+     null,
+     "t1"
+    ],
+    [
+     "at:Scan Event 0/a~1b~0c",
+     "t1",
+     null
+    ],
+    [
+     "at:Scan Event 0/Active",
+     null,
+     null
+    ],
+    [
+     "at:Scan Event 0/Name",
+     "th:at:Scan Event 0/Name",
+     null
+    ],
+    [
+     "at:object-type-attribute~1scan-event-0~1serial-number-0",
+     null,
+     null
+    ]
+   ]
+  ]
+ ],
+ "things": [
+  [
+   "89055ba2",
+   [
+    [
+     "t1",
+     "cco:ont00001281",
+     [
+      "ot:object-type~1scan-event-0-0"
+     ]
+    ]
+   ]
+  ],
+  [
+   "72450f67",
+   [
+    [
+     "t1",
+     "cco:ont00001281",
+     [
+      "ot:object-type~1scan-event-0-0"
+     ]
+    ]
+   ]
+  ]
+ ],
+ "blocks": [
+  [
+   "89055ba2",
+   "ot:object-type~1scan-event-0-0",
+   true,
+   null,
+   []
+  ],
+  [
+   "72450f67",
+   "t1",
+   false,
+   null,
+   [
+    "ot:object-type~1scan-event-0-0",
+    "at:Scan Event 0/a~1b~0c",
+    "at:Scan Event 0/Name"
+   ]
+  ]
+ ],
+ "notes": [
+  [
+   "89055ba2",
+   "ot:object-type~1scan-event-0-0",
+   "th:at:Scan Event 0/Name and ot:object-type~1scan-event-0-0 are to be merged; the key they will be saved as is not yet determined."
+  ],
+  [
+   "72450f67",
+   "t1",
+   "t1 and ot:object-type~1scan-event-0-0 are to be merged; the key they will be saved as is not yet determined."
+  ]
+ ]
+}
