@@ -1631,3 +1631,232 @@ chains of merges and known things. Keep Q-M8-2 unruled.
 | `citations.mjs` | `ok: 330 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` |
 | `registry-check.mjs` | `ok: 557 registry rows recompute (current and superseded), the term-list hash matches, all 555 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule` |
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+## Addendum: the registrar's decision round of 2026-12-20
+
+*Written by Claude, an agent: the SDD spec author's delegate, at the SDD orchestrator's direction for Aaron Damiano,
+registrar and product owner.* Worktree `C:/Users/aaron/sdd-wt/m8spec9`, branch `p8-m8spec9`, from `prop-008` at
+`53af0ed`. Not pushed or merged. Prop-008's merge and release approval remain held.
+
+**Read.**
+- `m8/registrar-direction-2026-12-20b.md` (binding, verbatim), `m8/ISSUES.md` §1 *Open questions* and §3, and
+  `m8/V3-UAT.md` U1–U5 and its known issues.
+- Each question's options: `m7/spec-open-questions.md` (Q-M8-3, Q-M8-4, Q-M8-6 to Q-M8-8, Q-M8-13) and this record's
+  UAT-2 and UAT-3 questions.
+- From `m8/judge.md`, only the *Task Z* section's Z6 (Z-Q1 to Z-Q4), as the brief allowed.
+- `spec/sdd-operator.md` (CV-O1 to CV-O4, RV-O1, V-O1, §13, §15), `spec/sdd-service.md` (R-S39, W-CS4-Δ39, W-CS6-Δ25,
+  Δ29, Δ48–Δ50, Δ62, Δ97, Δ98), `harness/UI-CONTRACT.md`.
+- Fixture values: the `minimal/` replies, prompts and SDDs that the new scenes use, and the sha256 of each
+  `minimal-organization*.json` (to confirm that `minimal/sdd-things.jsonld` was made from `minimal-organization.json`).
+
+I read nothing under `src/`, `site/`, `aids/`, `tools/lib/`, `tools/oracle/` or `harness/` (but `UI-CONTRACT.md`), no
+builder record, and nothing named `judge*` except that one section. I created no fixture.
+
+**P-Q1, Y-Q1 and V-Q1 are defined only in the judge's records**, which I may not read. I wrote P-Q1 from its row in
+`m8/ISSUES.md` (§1 and §3). I wrote Y-Q1 from the direction's own words ("splits apply in the order made"). V-Q1 I
+recorded as approved, with no text of mine: see question 1.
+
+### What the text now says, ruling by ruling
+
+1. **Q-M8-6, C** (CV-O2, *Reject thing's scope*, new paragraph **Reject thing follows what would be saved**).
+   - (b) reaches exactly the attributes that a save made now would write about T, or about a thing merged into T.
+   - An attribute decided in this session counts by the reply it was decided on. So an acceptance that maps the
+     attribute to another thing is never reached.
+   - A carried attribute with no decision counts by its carried record, whatever a covering reply proposes. That is
+     the direction's "a new proposal alone does not replace a carried acceptance".
+   - A carried attribute that a merge or split reopens is written open, and (b) does not reach it. That follows from
+     "what would actually be saved" together with Q-M8-13.
+2. **Q-M8-8, A**: (a) and (c) reach a type whose effective referent is a thing merged into T.
+3. **Q-M8-4, A** (CV-O2, *Relation*): a type's current `referentClass` is that of the proposal shown for it, the
+   effective referent's.
+   - The one state that changes: a reconsidered carried type, with no decision and no covering reply, now gives its
+     carried record's class instead of no domain side.
+4. **Q-M8-7, A** (CV-O2, after the per-merge clarification).
+   - A known survivor's block that holds one merge's note and points to another is an ordinary block of its section,
+     with its acts. "Offers no act of its own" applies only to a block that is nothing but a pointer.
+   - A confirmation of that survivor is shown only where its **Confirm assessed** was made. Every other block of it says
+     (iii)'s pointer.
+   - This applies only to a known survivor of merges made in two sections. A merge made in one section keeps "alone
+     holds … any confirmation of either thing" (W-PRO8-Δ16 is unchanged).
+5. **Q-M8-13, A, merges and splits** (CV-O3, new paragraph **A carried item that a merge or split reopens**, replacing
+   N-Q1's open sentence; CV-O3's "carried record byte-identical" gains its exception).
+   - **Reopened** means: a carried item with no decision whose carried record R-S39 would move to `open`, because a
+     determined merge takes its thing away or a split moves it.
+   - While an item is reopened, the page shows it in four places:
+     - its decision text reads `Open after the merge: …` or `Open after the split: …`;
+     - its `Selected for saving` cells read `Nothing selected.` with `The carried value is not saved after the …`;
+     - its field node reads `open after the merge` or `open after the split`;
+     - while the preview would save, its outcome reads `If saved now, this {kind} is listed as open.`
+   - It counts as open for **Build prompt**, and the stale-prompts text covers it.
+   - Undo (**Undo merge**, or **Clear decision** on the split) restores its carried status when it has no decision.
+   - No acceptance is invented or transferred. The previous record's `acceptance.by` is quoted only as history.
+6. **Q-M8-3, A** (SDD R-S39 *Construction*): it now says outright that a rejected type takes the referent that any
+   supplied reply gives it. The new CLI witness is SDD W-CS6-Δ107; the page scene is W-PRO1-Δ38.
+7. **P-Q1** (CV-O2, *The merge, in the primary view*, after **Undo merge**).
+   - **Undo merge** is **present and disabled** while a split **depends on** the merge.
+   - Depends on: the split stands, was made after the merge, and moved an attribute that the merge brought to the
+     thing it splits. That is judged by the UAT3-B1 groups: were the merge undone, the attribute's thing and the
+     split's thing would be in different groups.
+   - After the effect line, the note shows `This merge cannot be undone while the split that moved {fields} stands.
+     Clear decision on that split first, then Undo merge.` with `Go to the split`. The text is the button's accessible
+     description.
+   - I chose present and disabled rather than absent. The control stays where the person learned to find it, and the
+     reason sits beside it, as with the disabled controls under an empty **Your name**.
+8. **Y-Q1, A** (CV-O3): the page gives the splits in the order made. A refusal names the first failing split in that
+   order. R-S39 already applies splits in array order.
+9. **V-Q1** is approved as an extension of the existing saved-view checks. No text of mine changes (question 1).
+10. **Confirmed as recommended and built:**
+    - UAT2-Q1 B, Q2 A, Q3 A, Q4 A, Q5 A;
+    - UAT3-Q1 B, Q2 B, Q3 B, Q4 A, Q5 A;
+    - Z-Q1 A, Z-Q2 A (CV-O2 now says the thing node focuses the details' `<summary>`), Z-Q3 A (CV-O3: "two of the
+      fields listed"), Z-Q4 A (CV-O3 (d): only reply proposals count).
+11. **UAT2-Q3, the limitation** (CV-O4): the saved SDD keeps every attribute `relation`; the cards and the index do not
+    show it; the view shows it only in the review.
+12. **Backlog** (SDD-operator §15 and SDD §11), not in this release:
+    - merge-label editing (R-S39 keeps the survivor's label);
+    - observation A's wording (an SDD message change);
+    - observation B's layout;
+    - `a`/`an`;
+    - O-Q1, P-Q2 and AM-Q1;
+    - the routine Q-M8 items (Q-M8-1, Q-M8-2, Q-M8-5, Q-M8-9 to Q-M8-12), which stay as the text now reads them.
+
+The texts are in RV-O1; the locators are in the UI contract's new section *The registrar's decision round of
+2026-12-20*. It covers:
+- `data-reopened`, the cells, the node status and the outcome;
+- `undo-merge-blocked`, with its link and the `disabled` attribute;
+- Z-Q2's focus target.
+
+### New scenes, for the judge (fixtures: issued files only)
+
+| Scene | Ruling | Fixtures | Controls asserted |
+|---|---|---|---|
+| W-PRO8-Δ31 | Q-M8-6 C, state 1: an acceptance about another thing is kept | `minimal/sdd-things.jsonld`, `minimal-organization-v2.json`, `prompt-org-name-cc-known.txt`, `proposal-org-name-cc-known-a.txt` | Reject thing on the known block; the save is expected to succeed |
+| W-PRO8-Δ32 | Q-M8-6 C, state 2: a carried attribute that a reply proposes elsewhere is reached; the E-ACC-ABOUT hint holds | as Δ31 | E-ACC-ABOUT row and hint; acts in key order |
+| W-PRO8-Δ33 | Q-M8-13 A, merge: text, cells, node, preview outcome, save writes it open; (b) Undo restores; (c) a decision made meanwhile is kept | `minimal/sdd-things.jsonld`, `minimal-organization.json`, `prompt-cost-center.txt`, `proposal-cost-center.txt` (W-CS6-Δ25's inputs) | **Accept** and **Reject** present and enabled on the reopened item |
+| W-PRO8-Δ34 | Q-M8-13 A, split: a carried, not reconsidered item is reopened, the stale-prompts text appears, **Build prompt** includes it, and Clear decision on the split restores it | as Δ33 | **Undo merge** present and enabled (control for P-Q1) |
+| W-PRO8-Δ35 | P-Q1: **Undo merge** present and disabled, with text and link; (b) a non-dependent split leaves it enabled | `minimal/proposal-things.txt` | disabled, then enabled after the split's Clear decision |
+| W-PRO8-Δ36 | Q-M8-4 A: the chooser is unchanged by reconsidering an uncovered type | as Δ33 | chooser options and group counts compared before and after |
+| W-PRO8-Δ37 | Q-M8-7 A, acts: both blocks of a known survivor of two merges offer **Merge with…** and **Reject thing**, present and enabled; Reject thing from either gives the same acts | `minimal/sdd-things.jsonld`, `minimal-organization-v2.json`, `prompt-org-cc-known.txt`, `proposal-org-cc-new.txt`, `proposal-org-cc-known.txt` | pointer-only block: acts absent; **Confirm assessed** absent (not information content) |
+| W-PRO8-Δ38 | Q-M8-8 A: Reject thing reaches the type through a merge of two proposed referents, whichever block shows it (Q-M8-2 untouched) | `minimal/proposal-things.txt`, `proposal-things-mappings-first.txt` | Reject thing on the block that shows the merge |
+| W-PRO1-Δ38 | Q-M8-3 A, on the page | as Δ38 | the refusal, then recovery by Reject thing |
+| SDD W-CS6-Δ107 | Q-M8-3 A, the CLI | `check-report-things.jsonld` and its paste, and B's report written by C-S4 at the run (W-CS4-Δ39) | exit codes and the refusal key |
+
+**No issued scene is restated.** I checked every scene that combines a previous SDD with **Reject thing**, a merge or
+a split:
+- W-PRO8-Δ7, Δ12, Δ13 and Δ21: each carried attribute they reach is covered by no reply, or its carried record
+  already counts as about T.
+- W-PRO8-Δ22: Name is accepted about the thing Reject thing is pressed on.
+- W-PRO8-Δ16 to Δ19: Cost Center is changed, so not carried, in `minimal-organization-v2.json`, and Name is about the
+  survivor.
+- W-PRO8-Δ28 and Δ29 undo merges with no split.
+
+**A fixture is needed for one point, and I stopped there.** Q-M8-7's confirmation placement needs a known survivor,
+classed as information content, of merges made in two sections. No issued reply gives a second section a thing that
+such a survivor keeps.
+- **What it needs:** two validated replies to `minimal/prompt-org-cc-ice.txt` (previous SDD
+  `minimal/sdd-thing-ice.jsonld`, schema `minimal-organization-v2.json`), each with a new thing that is no type's
+  referent. For example, `minimal/proposal-org-new-cc-ice-a.txt` plus a thing t2, `cco:ont00000965`, evidence
+  `["at:Organization/Cost Center"]`, which a merge with the known `th:at:Organization/Cost Center` would give way to
+  (SDD R-S39 rule (2)).
+- **What the scene would then judge:** Confirm assessed on that survivor in section A, merges in A and B, then the
+  confirmation shown only in A, and B's block saying `The confirmation of … is on its block in Reply {hA}.`
+
+### What V-O1 now judges (its 2026-12-20 sentence)
+
+1. Reject thing's scope as ruled (Q-M8-6 C, Q-M8-8 A), with no E-ACC-ABOUT left on an attribute it reached.
+2. The chooser by the effective referent's class (Q-M8-4).
+3. The acts and the single confirmation of a known survivor of merges in two sections (Q-M8-7).
+4. Reopened items (Q-M8-13):
+   - the text exactly while reopened, with the cells, node and outcome agreeing;
+   - saved in `open` (the v0.10 "byte-identical" clause excepts them);
+   - in the next `--keys`;
+   - restored by the undo;
+   - no attribution given.
+5. **Undo merge** disabled exactly while a split depends on it (P-Q1).
+6. Splits saved in the order made (Y-Q1).
+7. Z-Q2 to Z-Q4, judging A only. Until now the harness admitted either outcome on these.
+
+### What reaches the CLI, the SDD output, the prompt bytes and the witnesses
+
+- **CLI and SDD output: no change.**
+  - Q-M8-3 states what the CLI does. W-CS6-Δ107 is a new witness with no new file.
+  - Q-M8-13 keeps R-S39, and W-CS6-Δ48 to Δ50 are unchanged.
+  - Y-Q1 is R-S39's array order.
+- **The page's saved SDDs change in one way: a different decision.** Under Q-M8-6 C, **Reject thing** no longer
+  rejects an acceptance that maps the attribute to another thing. A session in that state now saves that acceptance
+  where the old page saved the attribute open.
+- **Prompt bytes: the page's prompt changes in one state, and no issued witness changes.**
+  - The state: a carried, not reconsidered item reopened by a merge or split. The page now passes its key in `--keys`.
+  - So **Build prompt** in that state writes a prompt with one more DATA line than today's page would. It is the C-S3
+    prompt for those keys.
+  - No issued prompt witness is made in such a state. `minimal/prompt-cost-center.txt`, which W-PRO8-Δ33 uses, is
+    built before the merge.
+  - W-PRO8-Δ34's second prompt is compared with C-S3's output for the two keys, not with an issued file.
+  - A reconsidered item reopened by a merge was already open for the prompt.
+- **Witness files: none change.** `witness-check.mjs` passes as before (261 files).
+
+### U1–U5 (`m8/V3-UAT.md`), step by step
+
+| Step | Can a ruling reach it? |
+|---|---|
+| U1.1 | No: no previous SDD, no act |
+| U1.2 | No: the rerun opens; no type is reconsidered yet |
+| U1.3 | No. After **Reconsider** `ot:Organization` and before the paste, the type is reconsidered and uncovered (Q-M8-4's state), but no attribute has a **Relation** chooser then: Cost Center has no proposal until the reply, so nothing in view changes. After the paste the reply covers the type |
+| U1.4, U2.1–U2.4 | No: Accept, save and the saved view; no merge, split or Reject thing |
+| U3.1–U3.8 | No. Reconsider of `ot:Server` is covered by the reply at once; the containment's recovery and Clear decision are unchanged; no merge, split or Reject thing |
+| U4.1–U4.6 | No: no previous SDD, so no carried item (Q-M8-13 and Q-M8-6 do not arise); no split stands when **Undo merge** is pressed in step 6 (P-Q1); the merge is in one section (Q-M8-7) |
+| U4.7–U4.8 | No: Split then Reject thing on `full/proposal-things.txt` with no previous SDD; Reject thing on t11 reaches what it did (no carried item; the type is not merged) |
+| U5.1–U5.8 | No: the saved view is unchanged; the limitation is recorded, not changed |
+
+**No retest is needed.** Aaron's U4 and U5 passes stand.
+
+`m8/V3-UAT.md`'s known issues now need updating; that is the orchestrator's document, so I have not edited it:
+- the first bullet says that the page claims the carried acceptance will be saved (Q-M8-13);
+- the P-Q1 bullet.
+
+### Routine choices (mine, consistent with the direction)
+
+1. **No reopening while the survivor is undetermined.** A merge with an undetermined survivor reopens nothing: the save
+   is then refused anyway, and no one can say which thing is taken away.
+2. **Accept all leaves reopened items alone.** **Accept all N validated** neither counts nor takes a reopened item, as
+   for any carried item (PR-O1(a)).
+3. **The reopen texts name things readably.** They use `{label} ({class})`, as UAT-3 does, so that no id appears in
+   view.
+4. **The merge text takes precedence.** When a merge and a split both reopen an item, the merge text is shown.
+5. **The text names only the first dependent split.** When several splits depend on a merge, P-Q1's text names the
+   first in the order made; its `Go to the split` reaches that split.
+
+### Questions (the text follows my recommendation in each until ruled)
+
+1. **V-Q1's content.** V-Q1 is defined in the judge's record, which I may not read, so this text says only that it is
+   approved.
+   - A: the judge's harness carries it, and no spec text changes.
+   - B: the orchestrator sends me its wording to add to V-O3's saved-view clause.
+   - *Recommended: A*, since the direction calls it an extension of the existing checks.
+2. **R_B in W-CS6-Δ107.** B's CheckReport is written by C-S4 at the run (W-CS4-Δ39), not issued.
+   - A: keep it so.
+   - B: the generator issues `minimal/check-report-things-mappings-first.jsonld`.
+   - *Recommended: A*. W-CS4-Δ39 already fixes its bytes, as `check-report-things.jsonld` but for `proposalSha256`.
+3. **The Q-M8-7 confirmation scene.** It needs the fixture named above.
+   - A: issue it and add the scene in the next round.
+   - B: leave the placement judged by V-O1 alone.
+   - *Recommended: A*, since the page changes there (J-M8-5's state).
+4. **Reject thing and reopened items (a consequence of Q-M8-6 C with Q-M8-13 A).** Take a carried attribute about a
+   known thing that a determined merge takes into T. Until now **Reject thing** on T reached it, through the
+   membership. Now it does not, since the save writes it open.
+   - A: as written.
+   - B: still reach it, and reject it.
+   - *Recommended: A*: it is what would actually be saved, and rejecting it changes nothing that is saved.
+
+None of these changes a mapping's meaning, attribution, a format, an SDD rule or message, or an issued witness's
+outcome.
+
+### Tool results
+
+Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs --write`.
+
+| Check | Result |
+|---|---|
+| `citations.mjs` | `ok: 344 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` (up from 330: the new scenes' citations of R-S35, R-S39, R-S42 and C-S3, and W-CS6-Δ107's of SDD-operator W-PRO1-Δ38) |
+| `registry-check.mjs` | `ok: 557 registry rows recompute (current and superseded), the term-list hash matches, all 555 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule` (the *Cited by* cells of the fixtures the new scenes use gained them) |
+| `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
