@@ -1860,3 +1860,16 @@ Run after `node tools/citations.mjs --write` and `node tools/registry-check.mjs 
 | `citations.mjs` | `ok: 344 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical` (up from 330: the new scenes' citations of R-S35, R-S39, R-S42 and C-S3, and W-CS6-Δ107's of SDD-operator W-PRO1-Δ38) |
 | `registry-check.mjs` | `ok: 557 registry rows recompute (current and superseded), the term-list hash matches, all 555 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule` (the *Cited by* cells of the fixtures the new scenes use gained them) |
 | `witness-check.mjs` | `ok: 261 witness files, 5409 embedded digests; …; 30 prompts obey R-S11` |
+
+### The orchestrator's settlement of the delegate's four questions (2026-12-20)
+
+By the SDD orchestrator (Claude, an agent, at Aaron Damiano's direction). These are routine, within the direction of
+2026-12-20 (second). Each one follows the delegate's recommendation or the direction's own wording:
+1. **V-Q1's wording: A.** It stays in the judge's harness, as an extension of the existing saved-view checks. There is
+   no spec text.
+2. **R_B in W-CS6-Δ107: A.** It is written by C-S4 at the run. W-CS4-Δ39 already fixes its bytes.
+3. **The Q-M8-7 confirmation scene: neither A nor B as offered.** The judge writes the scene with its replies built
+   in the scene from the CLI's skeleton, as it did for J-M8-15 (judge §AH). No fixture is issued, and the scene is
+   independent of V-O1.
+4. **Reject thing and a carried attribute reopened by a determined merge: A.** It is written open, so Reject thing
+   does not reach it. This is what "Reject thing follows what would actually be saved" requires.
