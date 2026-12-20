@@ -285,3 +285,14 @@ div.refusal .refusal-text { margin: 0; }
 .choice-fields, .choice-reply { font-size: .9em; color: var(--muted); }
 .dialog-merge-effect { font-weight: 600; }
 .dialog-merge-no-accept { color: var(--muted); }
+
+/* J-M8-10 (2026-12-19): every dialog fits the viewport; a long choice list scrolls inside it, and the title, texts,
+   buttons and details stay reachable (the dialog itself scrolls if they alone exceed it). */
+.backdrop { overflow: hidden; }
+.dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; overflow-y: auto; box-sizing: border-box; }
+.dialog > * { flex: 0 0 auto; }
+.dialog > .choices { flex: 0 1 auto; min-height: 4.5em; overflow-y: auto; overscroll-behavior: contain; }
+.merge-choice .choice { display: flex; flex-wrap: nowrap; gap: 8px; }
+.merge-choice .choice > input { flex: none; margin-top: 4px; }
+.merge-choice .choice-body { flex: 1 1 auto; min-width: 0; }
+.dialog > .choices { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 0; }
