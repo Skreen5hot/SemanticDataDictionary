@@ -4041,3 +4041,169 @@ The exact reproducer is `--recorded 1f1e129`, session 268, at step 23.
   `1f1e129-before-fix.*`).
 - **Not rerun with the corrected harness:** the other sets and the fresh draw. Both changes only admit or leave
   unjudged what the earlier harness failed. On those runs it failed nothing, so the result is the same.
+
+# Task AF: the final judge run on page `2e6bb806`, CI bf82236's two V-O1 sessions, and J-M8-15
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-af`, from prop-008 `bf82236`. The pages were judged as black
+boxes: they were loaded only in Playwright's Chromium, and no builder file was read. Temporary debug copies of the
+harness printed what is described below; they are deleted.*
+
+**The page.** `C:/Users/aaron/sdd-wt/pages/2e6bb806/dist/index.html`, sha256
+`2e6bb8061d20967e596f0a1821bf7a70dd84b4f2c9617743e222d93d3cc29013`. Its hash, and the hashes of `5cafaf3f` and
+`15a1e422`, were the same before and after every run (`judge-af/hashes.txt`). Evidence is in `judge-af/2e6bb806/`
+(JSON gzipped) and `judge-af/regression-<page>/`:
+- `v-o/` holds the runs with the harness as it was at `bf82236`;
+- `v-o-af/` holds every set rerun with the harness as corrected in AF (AF4).
+
+## AF1. Results
+
+- **H-O3, in full: 25 of 25 pass.**
+- **H-O1, in full: 119 of 120 pass.** The one failure is E-O2, "paste-to-rows ≤ 1 s (full fixture)": worst 1069 ms
+  of [1069, 705, 528, 584, 941]. That run shared the machine with about ten browsers. Run alone afterwards on a quiet machine, three times, E-O2 passed each time (`h-o/h-o1-e-o2-quiet-{1,2,3}.txt`). So I class it as a load artefact, not a page defect.
+- **V-O on the 14 recorded sets, plus 3104635, 066f6a8, ff6126c, 5046335, 2ed987e and 1f1e129, and every pin:
+  everything passes**, with the harness at `bf82236` and again with the AF harness. The pins pass 11 of 11: ten run
+  as pins, and Q-M7-1 A within m4's set. **1f1e129 passes 3 of 3: session 268 now passes.**
+- **The fresh draw again, seed `judge-ae-5cafaf3f`, n = 120:** V-O1, V-O2 and V-O3 pass 120 of 120, with no crash:
+  4,793,230 checks, no unknown text, no quoted text missing.
+- **A second fresh draw, seed `judge-af-2e6bb806`, n = 120:** V-O2 and V-O3 pass 120 of 120. V-O1 passes 119 of 120:
+  5,245,698 checks, no crash, no unknown text, no quoted text missing. The one failing session, 22, fails one clause
+  3 times: J-M8-15 (AF5).
+  Rerun with the AF harness, the result is the same: session 22 only, the same clause, 3 checks (`v-o-af/fresh-judge-af-2e6bb806.*`).
+- **The drop-confirm control (116cde0): still caught**, with both harnesses. "acts as performed" fails 5 checks.
+  Nothing else fails.
+- **CI bf82236's sessions 48 and 123:** both are harness defects, now fixed. Both pass on `2e6bb806` with the AF
+  harness (AF3).
+
+## AF2. The items
+
+- **J-M8-14: fixed.** Recorded set 1f1e129 passes 3 of 3. Session 268's Relation chooser clause, which failed 21
+  checks on `5cafaf3f`, now passes.
+- **J-M8-12 and J-M8-13: stay fixed.** The pin Q-M7-2 A passes V-O3, and 2ed987e's four sessions pass V-O3 4 of 4.
+- **J-M8-10: stays fixed.** H-O1's G2 (c) passes. I did not repeat AE's probe at five viewport sizes.
+- **J-M8-11: stays fixed.** Its sessions pass in m4, m8-m-b, 3104635, 4ab8a6e, 05d260d and 5046335.
+- **Q-AA-1: stays fixed.** V-O1's thing-line check passes in every run.
+
+## AF3. CI bf82236: V-O1 298/300, sessions 48 and 123
+
+The orchestrator's record: GitHub release verification on prop-008 `bf82236`, page `2e6bb806`, seed
+`rc-vo-bf8223607c577cd537e6b125d3da624ad78df049` (prop-008 `759e81b`, `m8/ci-bf82236/`). The sessions are now
+recorded set `bf82236`.
+
+**Reproduced.** With the harness at `bf82236`, both sessions fail on `2e6bb806` as in CI (`v-o/bf82236-before-fix.*`):
+- session 48: "the decisions shown are exactly those held", 5 checks, and "Reject thing rejects the items about the
+  thing", 1 check;
+- session 123: Q-M7-1 A's "the section where a merge, a split or a Confirm assessed was made is shown while the act
+  stands", 1 check.
+
+**On `15a1e422`** (`regression-15a1e422/bf82236.*`). Each session fails the same clauses with the same counts. The page
+adds only the UAT-3 clauses, since it has no figure. So neither failure comes from J-M8-14's fix or from UAT-3.
+
+### Session 48: harness defect (fixed)
+
+**What failed.** **Reject thing** on reply `4796f657`'s block `Split from t1`. The split had moved
+`at:Vendor 0/Email`. The proposal now shown for Email is from a later reply, `9acf0528`, and its `about` is
+`"record"`. The page left Email undecided. The harness wanted `Rejected by …`, and its model then held a rejection the
+page does not show: the 5 later checks.
+
+**The rule.**
+- CV-O2 "Scope across sections": an attribute is currently about T when the proposal currently shown for it has T as
+  its `about`.
+- R-S37: `about: "record"` means the reply is about the record itself, and `about: null` means the reply does not
+  say. Neither names a thing.
+
+So Email is not about the split's new thing, and Reject thing does not reach it. The page is right.
+
+**Why the harness erred.** In the split branch, it resolved `"record"` to its type's effective referent. That referent
+is `4796f657`'s t1, the thing the split came from, so Email stayed in scope.
+
+**The fix.** `namesNoThing` (`harness/props/v-o10.mjs`, *Task AE: pure* block). A moved attribute whose current
+proposal has `about` `"record"`, `null` or absent is out of the split's scope. Such attributes are counted as
+`rtSplitMovedToNoThing`.
+
+### Session 123: harness defect (fixed)
+
+**What failed.** One check, Q-M7-1 A's section clause:
+- Step 25: Confirm assessed on reply `4473376e`'s t2.
+- Step 26: a merge takes t2 into t1, so the page shows the confirmation on t1's block.
+- Step 37: **Clear decision** on that confirmation. This undoes the Confirm assessed.
+- Later, after the merges are undone, the harness still held the Confirm as standing. It wanted section `4473376e`
+  shown as "the section where … a Confirm assessed was made". The page does not show it, and that is right: the act
+  no longer stands.
+
+**Why the harness erred.** `reconcileMade` kept a Confirm while any block on the page with the same id was confirmed,
+in any section. Reply `01074d0f` has its own t2, confirmed, so the cleared Confirm was kept alive.
+
+**The fix.** `confirmStands` (same block). A Confirm of a new thing stands only when one of these is confirmed:
+- its own block, in its section;
+- the block of a thing it was merged into.
+
+A known thing is matched by its key, in any section.
+
+## AF4. Harness changes in AF
+
+- `harness/props/v-o10.mjs`:
+  - `namesNoThing` and `confirmStands`, added to the *Task AE: pure* block, and their uses in Reject thing's split
+    scope and in `reconcileMade`;
+  - recorded set `'bf82236'` (sessions 48 and 123);
+  - recorded set `'judge-af'` (seed `judge-af-2e6bb806`, session 22: J-M8-15).
+- The self-test slices that block and now checks 16 cases, 10 from AE and 6 from AF. Among them:
+  - `"record"` and `null` name no thing;
+  - a Confirm stands on its own block and on its survivor's block;
+  - another reply's t2 does not keep it (session 123);
+  - the match before AF kept session 123's cleared confirmation.
+
+  It reports `SELFTEST OK`, 12 of 12 mutations caught (`judge-af/2e6bb806/selftest.txt`).
+- **Rerun with the AF harness (`v-o-af/`):** every set, the pins, both CI sets, the control and the second fresh
+  draw. Everything passes except J-M8-15's session 22 in the fresh draw, and the control is still caught with 5 checks. `namesNoThing` took an attribute out of a split's scope three times (`rtSplitMovedToNoThing`): session 48, once in 05d260d and once in the fresh draw. None of those runs fails. Both changes only narrow what the harness expects, so nothing that passed before can now fail for
+  them.
+
+## AF5. J-M8-15: a known thing's save check row is shown on another reply's new block
+
+**J-M8-15. When a known thing named again shares its first evidence key with new things of a later reply, the
+thing's `E-ACC-UNCONFIRMED` row is shown on one of those new blocks, not on the known thing's block.**
+
+Found by the second fresh draw: seed `judge-af-2e6bb806`, session 22, known phase. It is now recorded set
+`judge-af`. The clause is V-O1's RV-O4 row clause, "a thing's row of the save check is on one block only …". It
+fails 3 checks, one at each of three accepts in a row, so the row stays where it is.
+
+**The state** (`evidence/j-m8-15-s22-row.txt`):
+- The previous SDD holds the known thing `th:at:Person 1/Active`, class `cco:ont00000263` (information content).
+  It is accepted and confirmed. Its one attribute, `at:Person 1/Active`, is carried and has been reconsidered.
+- Reply `7efcb609` has `at:Vendor 0/Email` about the known thing, by key. The page shows the known block
+  `th:at:Person 1/Active` in that reply's section, holding Email. That is the only block with that key.
+- Reply `3eec605f` has two new things, both with first evidence `at:Person 1/Active`:
+  - t1, class `cco:ont00001196`, no mappings;
+  - t2, class `cco:ont00000263`, with the mapping `at:Person 1/Active`, undecided.
+- **Accept** `at:Vendor 0/Email`. The save check row now reads
+  `E-ACC-UNCONFIRMED · th:at:Person 1/Active · — · cco:ont00000263 · R-S38 — The thing th:at:Person 1/Active is
+  classed as information content; …`, and it is shown on reply `3eec605f`'s **t1** block.
+
+**What the spec requires.**
+- RV-O4: an entry about a thing is rendered on the block of the thing whose key it names.
+- The row names `th:at:Person 1/Active`. The thing with that key is the known thing:
+  - R-S40, "Named again": a known thing that an accepted mapping names is re-accepted with its key.
+  - The accepted Email names it.
+  - R-S39 Keys gives a thing reopened and decided again its key back. That is the known thing here, not a new thing
+    of another reply.
+- The row's own text agrees. It gives class `cco:ont00000263`, which is the known thing's class, not t1's
+  (`cco:ont00001196`).
+
+The page shows the row on a block of another reply, for a thing of another class. Under no reading is t1 the block
+for this row.
+
+**On the earlier pages.** Session 22 fails the same clause, 3 checks, on `5cafaf3f` and on `15a1e422`
+(`regression-5cafaf3f/fresh-s22.*`, `regression-15a1e422/fresh-s22.*`). So it predates UAT-3 and J-M8-14's fix. No
+earlier draw had reached it.
+
+**Reproduction (behaviour).** I reduced this from the session. I did not run the reduced form separately.
+1. Open a previous SDD holding a confirmed information-content thing K, key `th:at:A`, with its attribute `at:A`
+   about it.
+2. Reconsider `at:A`.
+3. Paste a valid reply with another attribute, B, about K.
+4. Paste a valid reply with two new things, both with first evidence `at:A`: t1, of another class, and t2, of the
+   information-content class.
+5. Accept B.
+6. The row `E-ACC-UNCONFIRMED · th:at:A` is shown on the second reply's t1 block. RV-O4 puts it on K's known block.
+
+The exact reproducer is `--recorded judge-af`, session 22. Run alone on `2e6bb806` with the AF harness, it fails the same clause, 3 checks (`v-o-af/judge-af.*`).
