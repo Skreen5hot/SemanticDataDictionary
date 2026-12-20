@@ -1,0 +1,15 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:52702/ (Chromium 141.0.7390.37)
+FAIL  G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39's survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43): error: locator.click: Timeout 30000ms exceeded. (waiting for locator('[role="dialog"][data-testid="dialog-merge"]').first().getByRole('button', { name: 'Merge', exact: true }))
+PASS  W-PRO8-Δ24: two proposed things before a merge: two groups, each with its own field; opening a review or details records nothing (UAT-3 check 1; CV-O2)
+PASS  W-PRO8-Δ25: the Merge dialog says what a merge does; Cancel and Escape record nothing (UAT-3 checks 3, 4; CV-O2)
+PASS  W-PRO8-Δ26: one planned thing after the merge; the page says what it means and why it cannot be saved yet, with no id or code; merging accepts nothing (UAT-3 checks 2, 3, 4; CV-O2, CV-O3)
+PASS  W-PRO8-Δ27: reviewing the fields updates the structure and the save status as the save does; a refused save keeps every decision (UAT-3 checks 5, 6; CV-O2, CV-O3, V-O1)
+PASS  W-PRO8-Δ28 (a): Undo merge restores the separate groups, keeps every decision, and is exported as the merge's Clear decision (UAT-3 check 7; CV-O2)
+PASS  W-PRO8-Δ28 (b): Undo merge with Your name empty: present and enabled, exported with the name "" (UAT-3 check 7; CV-O2)
+PASS  W-PRO8-Δ29: the structure, the dialog's choice, the reviews and Undo merge by keyboard, with names that carry each description and status (UAT-3 check 8; CV-O2)
+PASS  W-PRO8-Δ30 (a): control: E-ACC-THING-ACT after Reject thing on the survivor (F3) keeps its own explanation, with no not-ready text (UAT-3; CV-O3)
+PASS  W-PRO8-Δ30 (b): control: E-ACC-THING-ACT on a merge whose items are all shown with a later reply keeps its own explanation (UAT-3; CV-O3)
+PASS  W-PRO8-Δ30 (c): control: E-ACC-UNCONFIRMED, with no merge, has no merge text (UAT-3; CV-O3)
+
+1 of 12 H-O1 checks failed

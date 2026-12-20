@@ -3354,3 +3354,235 @@ Read: the spec, the UI contract, the direction, the fixtures, `tools/lib/things-
 judge's own harness and records. The CLI (`src/cli/sdd.mjs`) ran as a black box, as the harness always has; the page
 `15a1e422` ran only in Playwright's Chromium. No page code, builder record (`m8/builder*`, `m7/builder-fix.md`), `src/`,
 `site/`, `aids/` or builder worktree was read.
+
+# Task AA: UAT3-B1 (the merge's order), and the run on the builder's page
+
+The judge (Claude, an agent, at the direction of Aaron Damiano, registrar and product owner, as relayed by the SDD
+orchestrator, also Claude, an agent) brought the harness to the clarification **UAT3-B1, settled** (prop-008
+`574d89b`, merged at `f26b612`). Branch `p8-m8judge-aa`, from `f26b612`. Evidence is in `m8/judge-aa/`.
+
+## AA (part 1). The harness, brought to UAT3-B1
+
+**What was read:** the addendum's section *UAT3-B1, settled (clarification)* (`m8/spec.md`); CV-O2 *The planned
+structure*, **Order**; the merge status's and the dialog effect's `{fields}`; CV-O3's fields to review; V-O1's added
+words; the UI contract's `structure-thing` and `structure-field` rows; W-PRO8-Δ27 as restated.
+
+**The rule, as the judge models it.** A merge's thing order is the chosen thing's group, then the pressed thing's, each
+thing once. A thing's group is the thing order of the latest earlier merge, not undone, that holds it; with none, the
+thing alone. A block's thing order is that of the latest merge holding its thing. A field order lists, for each thing
+in turn, the attribute items about it (the `about` of the proposal currently shown), in skeleton order. Nothing but the
+merges made and not undone changes these orders.
+
+**V-O (`harness/props/v-o10.mjs`).**
+- New pure functions, inside the sliced block: `zvThingOrders` (each merge's thing order, from the merges in the
+  order made), `zvBlockOrder` and `zvFieldOrder`. The session hands them `mergeThings`'s pair (the pressed block's
+  thing, the chosen thing) for every merge in `M.made`, which drops an undone merge.
+- **`zStructure`** now orders each block's field nodes by its thing order's field order, for every block whose thing
+  the model knows (until now: the block's own thing first). On a block that shows a merge, the thing node's lines must
+  be the thing order's things, in order, each worded `{label} ({class})` from the reply or the previous SDD and the
+  term list; chains are judged (until now, only a block with one merge was, and only by its line count). The merge
+  status is now judged too: `{fields}` the figure's names in that order, `{class}` the class label every thing of the
+  order shares, else `thing`. Not judged (counted, `zOrderUnjudged`): a block whose items are not all about things of
+  its order, a split block, and a merge the model cannot place.
+- **`zExplain`:** CV-O3's fields to review now follow M's field order (until now: the thing whose block shows M first).
+  Chains stay unjudged for the cause, as before: R-S39's handling of a chain is not modelled.
+- **Chain pins:** two new pinned sessions, `UAT-3 chain (1)` and `(2)` (script `y`). After U4's merge, a later reply
+  (`minimal/proposal-things-mappings-first.txt`, the same ids) is checked, and its t2 is merged with the earlier
+  reply's t2, which the first merge took away (else its t1, else any choice). So the second merge's thing order comes
+  through the first merge's group. Then 16 drawn steps, with merges on any block and any choice, Undo merge, decisions,
+  Reject thing and saves.
+
+**H-O1.** W-PRO8-Δ27 (2) and (4), as restated: the scene no longer looks for the merge on t1's block. It takes the one
+block that shows the merge, whichever it is (Q-M8-2 is not judged), and requires its thing node to read t1's line then
+t2's, its field nodes Name then Cost Center, and the status unchanged. (3) still requires t1's block, since its survivor
+is undetermined again. Δ25, Δ26, Δ29 and Δ30 (a) already expected the merge's order (t2 pressed, t1 chosen), as the
+clarification says; they are unchanged.
+
+**Self-test** (`judge-z/selftest`, extended; output `judge-aa/selftest.txt`): `SELFTEST OK`.
+- The order model: U4 gives t1, t2; the clarification's own chain (M1 joins a and s, M2 s and d, M3 names a) gives M3
+  M2's order with d; undoing M1 recomputes M2 and M3 without it; a thing named twice is listed once; a known thing has no
+  special place; a block's order; U4's field order; the fields to review with Name accepted.
+- The mock now can show the merge on t2's block, as when t2 survives. With the merge's order it passes H-O1's
+  `zFigIs` and the status, and V-O1's `zvFigure`.
+- **The new mutation:** the order follows the block that shows the merge (t2's line and Cost Center first). It is
+  caught by H-O1 (lines, fields, status) and by V-O1 (lines and field nodes). **Mutations caught: 11 of 11.**
+
+**A shake-down on `15a1e422`** (no UAT-3; `judge-aa/15a1e422/v-o-pins.*`; the page's sha256 unchanged,
+`hashes.txt`). Every pin, the two chain pins included, runs to its end with no crash and no failure outside the UAT-3
+clauses: `zStructure` fails 613 of 613 (no figure); `zExplain` fails 28 of 120, each a state where the model finds
+(a)–(d) hold and the page shows the old text; `zNever` passes 130 of 130. Each chain pin made both merges. This page's
+dialog has no `data-thing`, so its second choice was drawn at random; on a UAT-3 page it is the earlier reply's t2.
+
+**Part 2** (the run on the builder's page) follows below.
+
+## AA (part 2). The run on the builder's page `1c5481e9`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. The page was judged as a black box. It was loaded only in Playwright's
+Chromium; no builder file was read.*
+
+**The page.** It is `C:/Users/aaron/sdd-wt/pages/1c5481e9/dist/index.html`, sha256
+`1c5481e94c3da93dc5f559f9de03a7a416eb230cbba7ca62e9eaa7ce1e1ba9c0`. The hash was the same before and after every run
+(`judge-aa/1c5481e9/hashes.txt`).
+
+### AA2.0 The orchestrator's question: why the part-1 shake-down was not vacuous
+
+My part-1 hand-back said zStructure "failed 0 of 613" on `15a1e422`. **That sentence was wrong; the harness was not.**
+- The run's own summary (`judge-aa/15a1e422/v-o-pins.txt`) reads `0 pass, 613 fail`.
+- Section AA (part 1) above says "fails 613 of 613 (no figure)".
+- All 613 failure details read `no structure figure in the block`, counted in `v-o-pins.json`.
+
+I inverted the numbers in the hand-back only.
+
+**What part 1 did not change.** V-O's observation lists every shown thing block. A block with no `structure` element
+is listed with `fig: false`, and `zvFigure` fails it (`no structure figure in the block`). The loop's
+`if (!f) continue` skips only a block that is not shown: those are absent from the observation by design. Part 1 did
+not change any of this; it is Task Z's code.
+
+**Hardening added in AA.**
+- A shown block that is missing from the observation now fails `zStructure` ("shown, but not observed"); it is never
+  skipped.
+- The self-test has a 12th mutation: "a draft thing block without its figure". It is caught by both H-O1
+  (`no data-testid="structure" in the block`) and V-O1 (`no structure figure in the block`).
+- Self-test: **12 of 12 mutations caught, `SELFTEST OK`** (`judge-aa/selftest.txt`).
+
+### AA2.1 Results, first run (harness at part 1)
+
+Evidence is in `judge-aa/1c5481e9/h-o/` and `judge-aa/1c5481e9/v-o/`. The JSON files are gzipped.
+
+- **H-O1, full: 116 of 120 pass.** The 4 failures are the same as in GitHub's acceptance run on `5046335`:
+  - G2 (c);
+  - W-PRO8-Δ24;
+  - W-PRO8-Δ28 (a);
+  - W-PRO8-Δ29.
+
+  Every other new or restated scene passes:
+  - W-PRO8-Δ25, Δ26, Δ27, Δ28 (b), Δ30 (a)–(c);
+  - W-PRO8-N, Δ2, Δ14, Δ16–Δ18, Δ23;
+  - W-PRO1-Δ21, Δ22, Δ32.
+- **H-O3, full: 25 of 25 pass**, W-PRJ-Δ16 included.
+- **V-O: all 14 recorded sets, plus 3104635, 066f6a8 and ff6126c.** V-O2 passes in every set. The failures fall into
+  the five kinds below, and nothing else failed. The UAT-3 pins and both chain pins pass V-O1, all 10 pins included;
+  only V-O3 fails in the pins.
+- **The drop-confirm control (116cde0) is still caught.** "acts as performed" fails 5 times, in the control only.
+
+### AA2.2 Classification
+
+| Failure | Where | Class | The spec's words, and why |
+|---|---|---|---|
+| The dialog's **Merge** cannot be clicked: the click times out with "element is outside of the viewport" | H-O1 G2 (c). V-O harness exceptions in m4 s60, 135afc1 s148, m8-m-a s197 and s237, b6cd6c4 s280, 620b72b s61 and s183, 704f416 s90 (8 sessions) | **Page defect J-M8-10** | See *J-M8-10* below. |
+| The type card has 4 answers, and the scene wants "five answers in view" | H-O1 W-PRO8-Δ24 | **Harness defect** | See *Five answers* below. |
+| After **Undo merge**, t1's caption reads `Structure selected for saving: …`, and the harness wanted `Planned structure: …` | H-O1 W-PRO8-Δ28 (a); the tail of Δ29 (t2) | **Harness defect** | See *The caption after Undo merge* below. |
+| The Tab sequence repeats | H-O1 W-PRO8-Δ29 | **Harness defect** | The harness pressed Tab 160 times "to go through the page once". This short page has fewer tab stops than that, so focus wrapped around twice. The scene says "Tab reaches, in document order, …"; nothing on the page repeats. The trail now ends where focus returns to its first element. |
+| V-O3 `{q} {q} ({q})` (the `merged-thing` line) | Every set | **Harness defect** | UI-CONTRACT, "The merge note's text": "`data-testid="merged-thing"` holding the thing merged away's id or key (quoted), its class as `{curie} ({label})`". The page's line is exactly that: the id, then the CURIE and the label, each quoted. Task Z's V-O3 additions missed this line. It is now admitted. |
+| V-O3 `{q} {q} ({q}) Known from the previous SDD` (the `merged-thing` line of a known thing) | Most sets | **Text question Q-AA-1** | See *Q-AA-1* below. This line is not admitted, so these failures remain. |
+| zStructure: a field node's accessible name "differs" when the thing's label holds line breaks, tabs or U+2029 | m4 s110 and s271, 116cde0, m8-m-a, 620b72b, 4ab8a6e, ff6126c | **Harness defect** | CV-O2: the accessible name is "exactly `{name}: {status}. Describes {thing}.`". The page writes the label as given. The harness compared that raw value with the thing line, which it reads with white space collapsed. It now collapses both. |
+| zStructure: the caption reads `Planned structure: …` where V-O1 wants `Structure selected for saving: …` | m4 s110, m8-m-b s28, 3104635 s162, 4ab8a6e s61, 05d260d s247 | **Page defect J-M8-11** | See *J-M8-11* below. |
+
+**J-M8-10. The Merge dialog does not fit a 1280 × 720 viewport and cannot be scrolled.**
+- In G2 (c) the dialog offers 10 choices, each with its `choice-fields` line. The dialog is a static `div`
+  1055 px tall, inside a `position: fixed` backdrop 720 px tall with `overflow: visible`.
+- The dialog runs from −167 px to 887 px, and **Merge** sits at 801–838 px. Neither the top of the dialog (its name
+  and intro) nor **Merge** can be brought into view: the page cannot scroll a fixed element. A mouse user cannot merge.
+- Evidence: `evidence/j-m8-10-g2c-dialog-1280x720.png`, and the geometry above, read in the browser.
+- The spec words: UI-CONTRACT "Merge with…" (the dialog's intro, its choices, `dialog-merge-effect` and its buttons);
+  V-O1's draws of **Merge with…**; and UAT-3 check 3, "Before confirming, explain which two things will become one".
+  A dialog whose top and confirming button are out of reach meets none of these.
+- **Fix needed in the page.** The dialog, or its backdrop, must scroll within the viewport: for example a
+  `max-height` of the viewport with `overflow: auto`.
+
+**Five answers (W-PRO8-Δ24).** The scene says "t1's type card shows its five answers in view". CV-O2 defines the
+five answers this way: "1. `Information classification` …; 2. `Describes` …; 3. **only for a contained type**,
+`Relationship to {container}` …; 4. `Current decision` …; 5. …". UI-CONTRACT "The five answers" also says
+"`relationship` (contained types only)". `ot:Organization` in the minimal fixture is not contained, so CV-O2 gives
+four answers: classification, describes, decision and outcome. The page shows exactly those, all in view. "Five
+answers" is CV-O2's name for the set, not a count. The scene now requires those four, in view.
+
+**The caption after Undo merge (W-PRO8-Δ28 (a), Δ29).**
+- In Δ28 (a), Name is accepted and Cost Center rejected. In Δ29, Cost Center is accepted and Name undecided. In both,
+  the type is undecided and no merge is left.
+- CV-O2's rule: "Its caption reads `Planned structure: …` until the decisions support saving it, and then
+  `Structure selected for saving: nothing is written until {save}.` The decisions **support saving it** when a save
+  preview is made and would save (CV-O3), every field node's item is selected for saving (accepted in this session,
+  or carried with no decision in this session), and the figure has at least one field node or the block's type item
+  is selected for saving."
+- After the undo, the block holding the accepted field (t1 in Δ28 (a), t2 in Δ29) meets all three conditions:
+  - its one field node is accepted;
+  - it has a field node;
+  - the preview would save, since no merge is left. An open type does not stop a save: W-PRO8-Δ27 (4) saves with
+    `open` `["ot:Organization"]`.
+- So the rule gives `Structure selected for saving: nothing is written until Save SDD.` on that block, and
+  `Planned structure: …` on the other block (Δ28 (a): t2, rejected; Δ29: t1, undecided).
+- The scenes themselves state no caption after the undo. My harness assumed `Planned`. The page is right.
+- (The orchestrator's note describes Δ28 (a) as "Name and Cost Center accepted"; in the scene Cost Center is
+  rejected. The rule gives the same caption for t1 either way.)
+
+**J-M8-11. A block whose field nodes are all `carried from the previous SDD, reconsidered` gets `Planned structure`
+when the save would succeed.**
+- In every one of these failures, every field node of the block reads `carried from the previous SDD, reconsidered`.
+  The node statuses agree with V-O1, the page's preview would save (no row of the save check), and the block shows
+  `Planned structure: …`. Evidence: `evidence/j-m8-11-caption-s110.txt` and `…-s162.txt`.
+- CV-O2 counts such an item as selected for saving:
+  - the caption rule's "carried with no decision in this session";
+  - the status `carried from the previous SDD, reconsidered`, defined as "reconsidered with no decision in this
+    session";
+  - Reconsider's own text: "`Reconsidering. The acceptance by {name} from the previous SDD is what will be saved
+    unless you decide again.`"
+- So the caption should read `Structure selected for saving: …`.
+- If the spec author meant "carried" in the caption rule to exclude reconsidered items, this becomes a harness defect
+  instead. I read the spec as written.
+
+**Q-AA-1 (text question). The `merged-thing` line of a known thing.**
+- UI-CONTRACT gives `merged-thing` "the thing merged away's id or key (quoted), its class as `{curie} ({label})` and
+  its region `aria-label="From the LLM's reply"`".
+- A known thing has no reply region. On it the page writes `{key} {curie} ({label}) Known from the previous SDD` as
+  one line: the fixed text is unquoted inside the same element, not a `thing-known` element.
+- The contract does not say what a known thing's `merged-thing` holds. **Recommendation:** the contract names it as
+  the key and class line, then `thing-known` (`Known from the previous SDD`) as its own element, as on a known
+  thing's block. That would need a one-element change in the page, and the harness would admit it.
+- Until it is ruled, V-O3 keeps failing on these lines. This is the only V-O3 failure left.
+
+### AA2.3 The harness corrections, and the run with them
+
+**H-O1 corrections** (`harness/h-o1.mjs`):
+- Δ24: the card's answers are exactly those CV-O2 gives this type, all in view.
+- Δ28 (a) and Δ29: the caption after the undo follows CV-O2's rule.
+- Δ29: the Tab trail ends at the wrap.
+
+**V-O corrections** (`harness/props/v-o10.mjs`):
+- V-O3 admits `merged-thing`'s line.
+- zvFigure compares the accessible name with white space collapsed.
+- A shown block that is missing from the observation fails.
+
+**Self-test:** 12 of 12 mutations caught.
+
+The full rerun with the corrected harness is in `judge-aa/1c5481e9/corrected/` (results below). The UAT-3 scenes alone,
+before it, are in `h-o/h-o1-corrected-uat3.*`: 11 of 12 pass, and G2 (c) fails on J-M8-10.
+
+**The corrected run** (`corrected/`; per set: `corrected/summary.txt`):
+- **H-O1, full: 119 of 120 pass.** Only G2 (c) fails: J-M8-10.
+- **V-O: the 14 sets, plus 3104635, 066f6a8 and ff6126c.**
+  - 3,341,766 checks in all, pins included.
+  - V-O2 passes in every set. m8-o-a and ff6126c pass in full.
+  - Exactly three failures remain:
+    - V-O1 harness exception, 8 sessions: each is the Merge click of **J-M8-10**.
+    - V-O1 zStructure, 22 checks in 5 sessions: each is the caption of **J-M8-11**. I confirmed the cause in browser
+      dumps of m4 s110, m8-m-b s28 and 3104635 s162. The other two sessions fail only on the caption.
+    - V-O3, 483 checks: each is the known-thing `merged-thing` line of **Q-AA-1**.
+  - No accessible-name failure and no other clause fails.
+  - The UAT-3 pins and both chain pins pass V-O1.
+- **The drop-confirm control (116cde0): still caught.** "acts as performed" fails 5 times; its other failures are
+  Q-AA-1's V-O3 lines.
+- **Self-test:** `SELFTEST OK`, with 12 of 12 mutations caught.
+- **The page's hash** was the same after every run.
+
+### AA2.4 For the builder (through the orchestrator)
+
+- **J-M8-10:** make the Merge dialog fit the viewport and scroll.
+- **J-M8-11:** count a reconsidered carried item with no decision in this session as selected for saving in the
+  caption.
+- **Q-AA-1:** await the spec author's ruling.
+
+Neither defect touches the merge's order, the status, the not-ready text or Undo merge: all of UAT-3's own scenes
+pass.
+

@@ -3437,7 +3437,7 @@ async function scenes() {
       eq((f1?.fields || []).map((x) => x.key).filter((k) => (f2?.fields || []).some((y) => y.key === k)), [], 'field nodes in both structures'),
       eq([n1, n2], [true, true], 'the field nodes\' accessible names, as Chromium computes them'), eq([tn1, tn2], [true, true], 'the thing nodes\' accessible names (their text), as Chromium computes them'),
       det(f1, 't1'), det(f2, 't2'),
-      card ? allF(eq(card.inView, [true, true, true, true, true], "t1's type card: its five answers in view"), eq(card.decision, 'Type mapping: undecided.', "t1's type card: answer 4"), eq(card.thingActs, Z_THING_ACTS, "t1's type card: its note on thing acts"), eq(card.thing, 't1', "the type card is in t1's block")) : "no type card ot:Organization",
+      card ? allF(eq([card.answers, card.inView], [['classification', 'describes', 'decision', 'outcome'], [true, true, true, true]], "t1's type card: its answers in view (Task AA: CV-O2's five answers less `relationship`, which the contract gives contained types only; ot:Organization is not contained)"), eq(card.decision, 'Type mapping: undecided.', "t1's type card: answer 4"), eq(card.thingActs, Z_THING_ACTS, "t1's type card: its note on thing acts"), eq(card.thing, 't1', "the type card is in t1's block")) : "no type card ot:Organization",
       itemsOk,
       eq([itN?.review?.open, itN?.valuesInView, (itN?.effectsInView || 0) > 0], [true, true, true], 'after the field node Name: its review open, its comparison and effect lines in view'),
       eq([fN.focused, fN.inView], [true, true], `after the field node Name: Name's item focused and in the viewport (${fN.active})`),
@@ -3498,7 +3498,12 @@ async function scenes() {
   });
 
   /** W-PRO8-Δ27 (2)'s page: both selected, no not-ready text, no save-check row, the caption selected, the note's survivor. */
-  const z27two = (v, what) => allF(zFigIs(zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_SELECTED() }, `${what}: t1's structure`),
+  // Task AA (W-PRO8-Δ27 restated 2026-12-19 on UAT3-B1, CV-O2 "Order"): in (2) and (4) t2 survives and the scene does not
+  // judge which block shows the merge (Q-M8-2, unruled); whichever it is, its thing node reads t1's line then t2's and its
+  // field nodes Name then Cost Center: the merge's order (t1 chosen, t2 pressed), not the block's
+  const zFigMerged = (v) => { const fs = v.figures.filter((f) => f.hasNote); return fs.length === 1 ? fs[0] : null; };
+  const z27two = (v, what) => allF(eq(v.figures.filter((f) => f.hasNote).map((f) => f.thing), [v.notes[0]?.thing ?? '(none)'], `${what}: one block shows the merge`),
+    zFigIs(zFigMerged(v), { lines: [ZD1, ZD2], fields: [['Name', Z_SEL(BY), Z_NAME], ['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_SELECTED() }, `${what}: the structure of the block that shows the merge (${zFigMerged(v)?.thing ?? 'none'})`),
     zNotReadyIs(v, null, what), eq(v.saveRows, [], `${what}: rows of the save check`), eq(v.notes[0]?.status, Z_ST_BOTH, `${what}: the merge status (unchanged)`),
     eq(v.notes[0]?.details?.noteText, SAVED_AS('t2', 't1', CCT), `${what}: the note's text`),
     eq([v.cards.find((c) => c.key === Z_ORG)?.outcome, v.cards.find((c) => c.key === Z_ORG)?.note], ['If saved now, the type mapping is listed as open.', Z_PREVIEW], `${what}: answer 5`));
@@ -3543,7 +3548,7 @@ async function scenes() {
     const { acts } = await exportedActs(s);
     return allF(op, eq(v.mergeNotes, 0, 'merge notes after Undo merge'), eq(v.plannedTexts, [], 'texts "Merge planned: …" after Undo merge'), zNotReadyIs(v, null, 'after Undo merge'),
       zFigIs(zFig(v, 't2'), { lines: [ZD2], fields: [['Cost Center', Z_REJ(BY), Z_CC]], caption: Z_CAP_PLANNED }, "t2's structure, back"),
-      zFigIs(zFig(v, 't1'), { lines: [ZD1], fields: [['Name', Z_SEL(BY), Z_NAME]], caption: Z_CAP_PLANNED }, "t1's structure"),
+      zFigIs(zFig(v, 't1'), { lines: [ZD1], fields: [['Name', Z_SEL(BY), Z_NAME]], caption: Z_CAP_SELECTED() }, "t1's structure") /* Task AA: CV-O2's caption rule (Name selected, the preview would save: no merge is left) */,
       eq(dec, ['', `Accepted by ${BY}`, `Rejected by ${BY}`], 'the decisions after Undo merge'),
       eq([v.active?.testid, v.active?.thing], ['structure-thing', 't1'], `the focused element after Undo merge (${JSON.stringify(v.active)})`),
       Array.isArray(acts) ? allF(eq(acts.length, 4, `the acts exported: ${JSON.stringify(acts).slice(0, 500)}`), zMergeAct(acts[0], w, 'act 1 (Merge)'), actIs(acts[1], /^decide$/, [Z_NAME, 'accept'], BY, wN, 'act 2 (Accept Name)'),
@@ -3568,6 +3573,8 @@ async function scenes() {
     // from the top of the page, Tab through it once, recording each focused element
     await s.page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); }); await s.page.locator('body').focus().catch(() => {});
     const sweep = await zTabTo(s, () => false, { max: 160 });
+    // Task AA: "once": the trail ends where focus comes back to its first element (Tab wraps round a short page)
+    { const k = (a) => JSON.stringify(a); const f0 = sweep.trail.findIndex(Boolean); const back = f0 < 0 ? -1 : sweep.trail.findIndex((a, i) => i > f0 && a && k(a) === k(sweep.trail[f0])); if (back > 0) sweep.trail.length = back; }
     const seen = sweep.trail.filter(Boolean).map((a) => `${a.thing}:${a.testid === 'structure-field' ? a.key : a.testid === 'structure-thing' ? 'structure-thing' : a.text === 'Merge with…' ? 'Merge with…' : '-'}`).filter((x) => WANT6.includes(x));
     const names = await Promise.all([zNamed(s, zT1(s), ZD1, 'structure-thing'), zNamed(s, zT1(s), Z_ARIA('Name', 'undecided', ZD1), 'structure-field'), zNamed(s, zT2(s), ZD2, 'structure-thing'), zNamed(s, zT2(s), Z_ARIA('Cost Center', 'undecided', ZD2), 'structure-field')]);
     // the field node Name, Enter
@@ -3610,7 +3617,7 @@ async function scenes() {
       eq(vA.items.find((x) => x.key === Z_CC)?.decision, `Accepted by ${BY}`, 'Enter on Accept: Cost Center'), eq(zFig(vA, 't1')?.fields.find((x) => x.key === Z_CC)?.status, Z_SEL(BY), 'its node after Accept'),
       eq(toUndo.found, true, 'Tab or Shift+Tab reaches Undo merge'),
       eq([vU.mergeNotes, vU.active?.testid, vU.active?.thing], [0, 'structure-thing', 't1'], `Enter on Undo merge: no merge note, t1's thing node focused (${JSON.stringify(vU.active)})`),
-      zFigIs(zFig(vU, 't2'), { lines: [ZD2], fields: [['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_PLANNED }, "after Undo merge: t2's structure"), eq(dec, ['', '', `Accepted by ${BY}`], 'the decisions after Undo merge (Cost Center accepted, Name undecided)'),
+      zFigIs(zFig(vU, 't2'), { lines: [ZD2], fields: [['Cost Center', Z_SEL(BY), Z_CC]], caption: Z_CAP_SELECTED() }, "after Undo merge: t2's structure") /* Task AA: CV-O2's caption rule (every field node selected, the preview would save: no merge is left), as W-PRO8-Δ27 (4) saves with the type open */, eq(dec, ['', '', `Accepted by ${BY}`], 'the decisions after Undo merge (Cost Center accepted, Name undecided)'),
       Array.isArray(acts) ? allF(eq(acts.length, 3, `the acts exported: ${JSON.stringify(acts).slice(0, 400)}`), zMergeAct(acts[0], wm, 'act 1 (Merge)'), actIs(acts[1], /^decide$/, [Z_CC, 'accept'], BY, wa, 'act 2 (Accept Cost Center)'), actIs(acts[2], /^clear/i, ['t1', 't2', ZR], BY, wu, 'act 3 (the Clear decision of the Merge)')) : 'the export has no acts',
       eq(s.requests, [], 'request log'));
   });
