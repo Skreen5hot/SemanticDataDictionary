@@ -3063,6 +3063,35 @@ try {
       JSON.stringify({ st, eff, m, refused: out.refused, nt }));
   } catch (e) { check('J-M8-13 (driver)', false, e.stack || String(e)); }
 
+  // J-M8-14 (CV-O2, Merge with…, the Relation chooser; N-Q3): splits move away the accepted attributes that made t1
+  // (ot:Organization's referent, the type undecided) and t11 resolve; then t1 is merged with t11. The survivor is
+  // determined (both resolve before merges and splits; neither is a referent of the act; R-S39 rule (4) keeps t11), and
+  // no accepted mapping names it after the splits, so the note reads the neutral text (N-Q3). The chooser follows the
+  // determined rule: t11 is no type's referent in the save, so every attribute about the merged thing has it.
+  try {
+    await fresh('J-M8-14');
+    await setFile('input[aria-label="Open schema"]', SCHEMA('synthetic-it-assets.json'), "return txt(document.querySelector('[data-testid=\"summary\"]'));", 'the schema summary');
+    await ev(`${HELPERS} click('Build prompt');`);
+    await waitFor("return $$('[data-testid=\"batch\"]').length > 0;", 'a batch');
+    const st = await pasteText(fs.readFileSync(W('full/proposal-things.txt'), 'utf8'));
+    await typeName(ND);
+    const NM = 'at:Organization/Name', CC = 'at:Organization/Cost Center', PD = 'at:Hardware/Purchase Date', PC = 'at:Hardware/Purchase Cost';
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(NM)}));`);
+    await ev(`${HELPERS} click('Split…', thing('t1')); const d = document.querySelector('[data-testid="dialog-split"]');
+      $$('input[type="checkbox"]', d).find((x) => x.getAttribute('aria-label') === ${JSON.stringify(NM)}).click(); click('Split', d);`);
+    await ev(`${HELPERS} click('Split…', thing('t11')); const d = document.querySelector('[data-testid="dialog-split"]');
+      $$('input[type="checkbox"]', d).find((x) => x.getAttribute('aria-label') === ${JSON.stringify(PD)}).click(); click('Split', d);`);
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(PD)}));`);
+    await mergeIn('t1', 't11');
+    const s = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]');
+      return { block: n ? n.closest('[data-testid="thing"]').dataset.thing : null, note: noteTxt(n), t1: Boolean(thing('t1')),
+        chooser: ${JSON.stringify([CC, PC])}.map((k) => { const i = item(k); return [k, i ? i.closest('[data-testid="thing"]').dataset.thing : null, Boolean(i && i.querySelector('select[aria-label="Relation"]'))]; }) };`);
+    check('J-M8-14 full/proposal-things.txt; Accept Name; Split t1 moving Name; Split t11 moving Purchase Date; Accept Purchase Date; Merge with… on t1 choosing t11 -> the merge on t11\'s block, t1 gone, the note t1 and t11 are to be merged (neutral, N-Q3); Cost Center and Purchase Cost, about the merged thing, each with the Relation chooser',
+      st.startsWith('Validated:') && s.block === 't11' && !s.t1 && s.note === 't1 and t11 are to be merged; the key they will be saved as is not yet determined.' &&
+      JSON.stringify(s.chooser) === JSON.stringify([[CC, 't11', true], [PC, 't11', true]]),
+      JSON.stringify({ st, s }));
+  } catch (e) { check('J-M8-14 (driver)', false, e.stack || String(e)); }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).

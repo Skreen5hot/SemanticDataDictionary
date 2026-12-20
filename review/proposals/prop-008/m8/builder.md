@@ -1659,3 +1659,61 @@ Built from the orchestrator's description of the behaviour, RV-O1 and PR-O4(b); 
 | Browser scenes (Playwright's Chromium), three runs | 160/160, 160/160, 160/160 (159 and the 1 new) |
 
 Page: `dist/index.html` 2,629,159 bytes, sha256 `5cafaf3f301e69ac305afab1eb29318a56752dca647b16af9c44bf8ca52ae5df`.
+
+### 22.5 J-M8-14: the Relation chooser after a merge whose determined survivor no mapping names (branch `p8-m8build14`, from prop-008 `c3b454e`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Built from the orchestrator's description of the behaviour and from CV-O2 (**Merge with…**, the determination rule,
+N-Q3, **The Relation chooser follows the same rule**); the judge's records and the recorded session were not read.
+
+- **Reproduced first**, with Playwright's Chromium driving the page (a scratch probe), on page `5cafaf3f`. I used the
+  full fixture (`synthetic-it-assets.json`, `full/proposal-things.txt`), because no fixture holds the reduced reply as
+  stated:
+  - t1 is `ot:Organization`'s referent (the type undecided), with Name and Cost Center about it. t11 is no type's
+    referent, with Purchase Date and Purchase Cost about it.
+  - Steps: type a name; Accept Name; Split t1, moving Name; Split t11, moving Purchase Date; Accept Purchase Date;
+    Merge with… on t1, choosing t11.
+  - Result: the merge on t11's block, with the neutral note. Cost Center had no Relation chooser; Purchase Cost, whose
+    owning type is Hardware, kept its chooser.
+- **The cause** (`site/session.mjs`, `thingModel`). The determination itself is judged before merges and splits, as
+  CV-O2 says (`actThings` reads each accepted mapping's own `about`):
+  - Both things resolve (Name names t1, Purchase Date names t11), and neither is a referent of the act. R-S39 rule (4)
+    keeps t11, so the survivor is determined and the merge is placed on t11's block.
+  - Then the N-Q3 step (§16, J-M8-3) found that no accepted mapping names t11 after the splits, so the save writes no
+    thing for it. It rightly gave the note the neutral text. But it also added t11 to `pending`, the set the chooser
+    reads as **undetermined**.
+  - The chooser then applied the undetermined rule: the thing that shows the merge (t11) took in ot:Organization's
+    effective referent (t1), so Cost Center had no chooser.
+  - N-Q3 says such a survivor "is determined, and R-S39's rules choose it as they choose any other". Only its note
+    reads the undetermined text. The determined rule gives the chooser: t11 is no type's referent in the save. The
+    page also contradicted itself: undetermined for the chooser, yet on the determined survivor's block.
+- **The fix.** `model.undetermined`, read only by the chooser, is now the set of survivors left undetermined by the
+  determination rule and the chain rule (K-Q2), taken before the N-Q3 step. The N-Q3 step still gives the note the
+  neutral text and still adds the survivor to `pending`. So every other result is unchanged: the note's text, the
+  block that shows the merge, `savedKey` (the keys a text names, and the thing a save's refusal row is placed on), and
+  the save.
+- **What it can change:** only a session holding a merge whose survivor is determined, but which no accepted mapping
+  (and no carried one the save writes) names after the merges and splits. In such a session, an attribute about the
+  merged thing whose owning type's effective referent was merged into that survivor now has the chooser, as CV-O2
+  gives it. A save changes only if the person then chooses a relation there.
+- **U1–U5** (`V3-UAT.md`): not reached.
+  - U1–U3 and U5 make no merge.
+  - U4's merge (`minimal/proposal-things.txt`, no split) is undetermined with nothing or only Name accepted (steps 3
+    and 4, and step 5's first Accept). With both accepted (step 5) it is determined and written, because the accepted
+    fields name the survivor after the merge.
+  - U4's split (parts 7–9, the IT asset fixture) has no merge.
+  - The scenes that reach N-Q3's state (J-M8-3 in the site and browser suites) pass unchanged.
+- **Browser scenes**, one new check (J-M8-14), the probe's steps through the controls:
+  - The merge is on t11's block, t1's block is gone, and the note reads `t1 and t11 are to be merged; the key they
+    will be saved as is not yet determined.`
+  - Cost Center and Purchase Cost, each shown on t11's block, each have the Relation chooser.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 161/161, 161/161, 161/161 (160 and the 1 new) |
+
+Page: `dist/index.html` 2,630,023 bytes, sha256 `2e6bb8061d20967e596f0a1821bf7a70dd84b4f2c9617743e222d93d3cc29013`.

@@ -1002,6 +1002,15 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       const e = k === undefined ? undefined : act.entries.get(k);
       return e && e.referent ? typeHeld(e.key) : names.has(r);
     };
+    // J-M8-14 (2026-12-20): such a survivor is still **determined** (N-Q3: "Such a survivor is determined, and R-S39's
+    // rules choose it as they choose any other"); only its note reads the neutral text. So the Relation chooser, which
+    // follows the determined rule ("while the survivor is determined and is that type's referent in the save"), does
+    // not count it as undetermined: `undetermined` is the set before this step. Until this revision a merge whose
+    // determined survivor no accepted mapping named after the splits took away every chooser from the attributes about
+    // the type's effective referent merged into it, as if undetermined, while the merge was shown on the determined
+    // survivor's block. The key texts read (savedKey) are unchanged.
+    const open = new Set(pending);
+    model.undetermined = (tok) => open.has(tok);
     const unwritten = new Set(merges.filter((m) => m.determined && !writes(find(m.survivor))).map((m) => find(m.survivor)));
     for (const m of merges) if (m.determined && unwritten.has(find(m.survivor))) { m.determined = false; m.survivorKey = null; }
     for (const r of unwritten) pending.add(r);
