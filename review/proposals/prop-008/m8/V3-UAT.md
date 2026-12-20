@@ -1,4 +1,4 @@
-# SDD v3 user acceptance test: the primary walkthrough in project mode (about 34 minutes; this repeat about 13)
+# SDD v3 user acceptance test: the primary walkthrough in project mode (about 34 minutes; this repeat about 9)
 
 **For:** Aaron Damiano, registrar.
 **From:** the SDD orchestrator (Claude Opus 5.5, an agent, at Aaron Damiano's direction). First written 2026-12-16 under
@@ -6,6 +6,8 @@ the direction of 2026-12-16 (`m8/registrar-direction-2026-12-16.md`). Rewritten 
 `c00482d7`, which fixes the UAT-1 clarity blocker under the directions of 2026-12-18 (`m8/registrar-direction-2026-12-18.md`,
 `-18b.md`, `-18c.md`). Revised 2026-12-19 for the candidate `15a1e422`, which adds the saved SDD's cards and directed
 relationships (UAT-2) under the direction of 2026-12-19 (`m8/registrar-direction-2026-12-19.md`), and the part U5.
+Revised again 2026-12-19 for the candidate `1c5481e9`, which explains a merge in readable terms (UAT-3) under the U4
+merge clarity direction (`m8/registrar-direction-2026-12-19b.md`), with U4 rewritten.
 **Record:** this is a **v3** record. The v2 (rc.3) record is `project/RC3-CHECK.md` on branch `prop-009`. A pass
 here does not close rc.3's open Go to and notice-clearing checks.
 
@@ -16,7 +18,32 @@ This walkthrough does not repeat the automated suite; the independent judge runs
 4. understand what reconsidering, merging, splitting and rerunning do;
 5. read a saved SDD: which nodes each relationship connects, in which direction, and who accepted it.
 
-## What changed since `c00482d7`, and what to do now
+## What changed since `15a1e422` (UAT-3), and what to do now
+
+In a draft review, each thing now begins with its **planned structure**: the thing, by its description and class
+(`an organizational unit (Organization)`), with the source fields that describe it attached, each with its decision
+(`undecided`, `selected for saving by {name}`, `rejected by {name}`). The caption says whether the decisions yet support
+saving it; nothing in the figure means a mapping is accepted or a file written. Ids such as `t1` and `t2`, CURIEs and
+the LLM's raw evidence are under **Details: keys, terms and provenance**.
+- **Merge with…** lists its choices by description and fields, says what merging means (a shared class is not
+  enough), and that it accepts no mapping. After a merge the block shows **One planned thing:** with both fields, and
+  beside it `Merge planned: … will describe the same …` with **Undo merge** (the former **Clear decision** of the
+  merge, unchanged in effect).
+- A save refused because the merge's things are not yet decided now says `This merge is not ready to save. Review the
+  … mappings, or undo the merge.`, on the merge and beside **Save SDD**; the original check is under **Details: the save
+  check's diagnostic**. Other refusals keep their own texts.
+- Each mapping's comparison table, effect lines and details are now in its **review**, closed at first. Click the
+  item's title, or its field in the structure, to open it (Enter works too); **Go to** and **Next undecided** open it
+  for you. The card's top lines (Selected, Current decision, Save outcome) and every button stay in view.
+
+**Do U4 only, from clean copies of the projects** (about 9 minutes). U5 passed and stands; the saved SDD's view did not
+change. U1–U3 need not be repeated: their decisions and texts are the same, except that the comparison tables they
+quote are now inside each item's review (open it by its title to see them).
+
+Until you rule on UAT3-Q1 to Q5 (`m8/spec.md`, the UAT-3 addendum), the page follows the recommendations. The one you
+will notice is Q1: every item's review is closed at first, not only those in a thing's block.
+
+## What changed from `c00482d7` to `15a1e422` (UAT-2)
 
 The read-only view of a saved SDD now begins with **Saved record types**: one card per record type, with **Saved
 value** and **Accepted by**, and its relationships, each reading `{field}: {source} → {relation} → {target}`, with both
@@ -24,7 +51,7 @@ ends as links. Then **Relationship index** lists the same rows. The review (prom
 unchanged, except that each reference and containment item now begins with its row. Keys, CURIEs and provenance are
 under **Details**. Drafts are unchanged.
 
-**Do U5 (new, about 6 minutes) and U4 (still pending), from clean copies of the projects.** U1–U3 need not be
+On `15a1e422` you were asked to **do U5 (new) and U4 (still pending), from clean copies of the projects**; U5 passed. U1–U3 need not be
 repeated: the change does not reach a draft. The judge's checks of the draft pass unchanged on this page, with the same
 totals as on `c00482d7`. The one place U1–U3 show a saved SDD, U2 step 2, now shows the cards first (its expected text
 below says so).
@@ -52,9 +79,9 @@ On `c00482d7` U1–U3 were to be repeated, and U4's texts were unchanged by UAT-
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-15a1e422.html` in this folder |
-| SHA-256 | `15a1e422db4880ca5dd583dab1d1df51b97660d559941318b247bddb34ad52eb` |
-| Built from | prop-008 `71d05be` (`node tools/build-site.mjs`): `c00482d7` (the mapping card and save preview, UAT-1) with the saved SDD's cards and directed relationships (UAT-2) |
+| Page | `sdd-v3.0.0-candidate-1c5481e9.html` in this folder |
+| SHA-256 | `1c5481e94c3da93dc5f559f9de03a7a416eb230cbba7ca62e9eaa7ce1e1ba9c0` |
+| Built from | prop-008 `5046335` (`node tools/build-site.mjs`): `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
 | Test projects | `projects/` in this folder: `uat-project-1-minimal` and `uat-project-2-it-assets` (public test data only; unchanged since `3f83be46`) |
 | Replies and schema | `fixtures/` in this folder: public test files only |
 | Hashes | `SHA256SUMS.txt`; in PowerShell, `Get-FileHash <file>` |
@@ -79,7 +106,7 @@ write a project unless its SDD is byte-identical to the witness.
    saved SDD. Close any page that has a project open, then run in PowerShell:
    ```
    Remove-Item -Recurse -Force "$env:USERPROFILE\SDD-v3-UAT"
-   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-15a1e422\projects" "$env:USERPROFILE\SDD-v3-UAT"
+   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-1c5481e9\projects" "$env:USERPROFILE\SDD-v3-UAT"
    ```
    Use these copies, never this folder's `projects\` (that is the clean copy). Run the same two lines to start again at
    any time. Keep project folders out of `AppData`: Edge refuses them there ("can't open this folder because it
@@ -88,7 +115,7 @@ write a project unless its SDD is byte-identical to the witness.
    the page offers **Reopen …** for any folder whose name does not start with `uat-project-`, do not press it; use
    **Open project folder**. After the sitting, the rc.3 page may offer **Reopen uat-project-…**: do not press that
    either; open your rc.3 project with **Open project folder** as usual.
-3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-15a1e422.html` from this folder (drag it onto Edge, or
+3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-1c5481e9.html` from this folder (drag it onto Edge, or
    right-click it, **Open with**, **Microsoft Edge**). If Edge still has the old page open, close that tab first.
    - Expected: the heading **Semantic Data Dictionary** and, under **Project**, the button **Open project folder**
      (or **Reopen uat-project-…**, which is safe to press once the copies are fresh).
@@ -107,7 +134,8 @@ from **1. Open** to **5. Save**, which holds **Save SDD to project**. No reload 
 
 How to read a card: the top lines say, for each part of the mapping, what is **Selected** and where it came from;
 **Current decision** says what you have decided; **Save outcome** says what a save would do now. The table below them
-compares the three sources. **Details: keys, terms and provenance** is closed at first. It holds the keys and terms
+compares the three sources; it is inside the card's **review**, which you open by clicking the card's title (on
+`1c5481e9` and later). **Details: keys, terms and provenance** is closed at first. It holds the keys and terms
 behind the card; you do not need it for this walkthrough.
 
 ## U1. Proposals and your own decisions (about 7 minutes; project 1)
@@ -221,28 +249,62 @@ behind the card; you do not need it for this walkthrough.
    review first? At step 7, could you tell what the mapping means and which value a save would use (the point UAT-1
    raised)? How to undo a decision?
 
-## U4. Merging and splitting (about 7 minutes; project 2) — still pending
+## U4. Merging and splitting (about 9 minutes; project 2)
+
+Parts 1–6 are the merge (the change to judge); parts 7–9 are the split, whose page is unchanged.
 
 1. Click `Minimal Organization` under **SCHEMAS**, then **New SDD**. **Build prompt**, paste
    `minimal/proposal-things.txt`, **Check reply**. Type your name.
-2. **Merge with…** on t2, choose `t1`, **Merge**.
-   - Expected: t1's block holds `t2 and t1 are to be merged; the key they will be saved as is not yet determined.`
-     with **Clear decision**. t2's block is gone, and Cost Center is now under t1.
-3. **Accept** Name, then Cost Center.
-   - Expected: the note reads `t2 and t1 will be saved as th:at:Organization/Cost Center.`
-4. **Clear decision** on the merge note. Expected: t2's block is back, with Cost Center under it.
-5. Click `Synthetic IT Asset Register` under **SCHEMAS**, then **New SDD** (not Rerun). **Build prompt**, paste
+   - Expected: under **Things (2)**, two blocks, each beginning `Planned structure: the decisions below do not yet
+     support saving it.` and `Each line shows which thing a source field describes. It adds no ontology relation.`
+     The first shows `an organizational unit (Organization)` with the field `Name` `undecided`; the second
+     `the cost center an organization is charged to (Organization)` with `Cost Center` `undecided`. No `t1`, `t2`
+     or code is in view (they are under each block's **Details**).
+2. On the second block (the cost center), press **Merge with…**.
+   - Expected: the dialog `Merge the cost center an organization is charged to (Organization) with`, then `Merge only
+     if both are the same thing. Sharing a class alone does not make two things the same thing.`, one choice
+     `an organizational unit (Organization)` with `Fields: Name`, and `Merging accepts no mapping. You still decide
+     each field on its own.`
+   - Select the choice. Expected: `Merging says that the cost center an organization is charged to (Organization) and
+     an organizational unit (Organization) are the same thing. Name and Cost Center will then describe one thing.`
+   - Press **Merge**.
+3. Expected: one block. Its figure reads `One planned thing:`, `an organizational unit (Organization)`, `the cost
+   center an organization is charged to (Organization)`, with `Name` `undecided` and `Cost Center` `undecided`
+   attached. Beside it: `Merge planned: Name and Cost Center will describe the same Organization.`, then `This merge is
+   not ready to save. Review the Name and Cost Center mappings, or undo the merge.`, and **Undo merge** with `Undoes
+   the merge: the two things and their fields are shown apart again. Your Accept and Reject decisions on the fields do
+   not change.` Nothing reads `Accepted by`: the merge accepted nothing.
+   - Using the keyboard, Tab to the `Name` field in the figure and press Enter. Expected: Name's review opens below,
+     with **LLM recommends** `Proper Name` (`Reply 8b2e8bcb`), **Previous SDD** `No previous SDD is open.` and
+     **Selected for saving** `Nothing selected.`
+4. Press **Save SDD to project**.
+   - Expected: beside the button, `Nothing was saved. This merge is not ready to save. Review the Name and Cost Center
+     mappings, or undo the merge.` with **Go to the merge**, and a closed **Details: the save check's diagnostic**
+     (it holds the original `E-ACC-THING-ACT` text). Every item is still undecided; nothing was lost.
+5. **Accept** Name. Expected: `Name` reads `selected for saving by` your name; the explanation now reads `Review the
+   Cost Center mapping, or undo the merge.` **Accept** Cost Center. Expected: the caption reads `Structure selected
+   for saving: nothing is written until Save SDD to project.`, both fields read `selected for saving by` your name,
+   the not-ready text is gone, and the merge status still reads `Merge planned: Name and Cost Center will describe the
+   same Organization.` (Do not save; see the known issues on the saved label.)
+6. Press **Undo merge**. Expected: two blocks again, as in step 1, but each field reads `selected for saving by` your
+   name: undoing the merge kept your Accept decisions.
+7. Click `Synthetic IT Asset Register` under **SCHEMAS**, then **New SDD** (not Rerun). **Build prompt**, paste
    `full/proposal-things.txt`, **Check reply**. Expected: validated, and `Accept all 52 validated`. Type your name.
-   **Split…** on t11, check `at:Hardware/Purchase Date`, **Split**.
-   - Expected: a block `Split from t11` holds Purchase Date.
-6. **Reject thing** on t11.
-   - Expected: Purchase Cost reads `Rejected by` your name. Purchase Date, which moved with the split, stays undecided.
+   Find the block `the purchase of the equipment (Act of Purchasing)` (fields `Purchase Date`, `Purchase Cost`) and
+   press its **Split…**; check `at:Hardware/Purchase Date`, **Split**.
+   - Expected: a new block with `Purchase Date` attached, labelled `Split from t11` (the split's texts are unchanged
+     and still use ids; see the known issues).
+8. **Reject thing** on the purchase block.
+   - Expected: Purchase Cost reads `Rejected by` your name and, in the figure, `rejected by` your name. Purchase Date,
+     which moved with the split, stays undecided.
    - Do not save this draft: see the known issues.
-7. **Ask yourself:** is it clear what a merge and a split do, what each **Reject thing** covered, and how to undo them?
+9. **Ask yourself:** from the page alone, is it clear what the merge meant (two proposed things are the same thing),
+   that it accepted nothing, why the save was refused and what to do, and how to undo it? Is the split still clear
+   enough?
 
 The drafts made in each part stay in the sidebar (✎); leave them. They are in the test projects only.
 
-## U5. The saved SDD's relationships (about 6 minutes; project 2)
+## U5. The saved SDD's relationships (about 6 minutes; project 2) — passed 2026-12-19; not repeated
 
 It opens project 2's prepared SDD only, and changes nothing. Note the status bar before step 1.
 
@@ -292,6 +354,13 @@ These are disclosed and are not reached by the steps above unless a step says so
 - Two splits of one thing in one section leave two identical empty `Split from` blocks (O-Q1).
 - Clearing a merge while a split of one of its things stands can leave the save refused until the split is cleared
   (P-Q1).
+- **The split is unchanged by UAT-3** (the direction keeps split behaviour as it is): its dialog reads `Split t11` with
+  keys, its block `Split from t11`, and while a split is not yet saveable its block shows the technical save-check row
+  (`E-ACC-THING-ACT · R-S39 — …`) in view (UAT3-Q4: other refusals keep that row for now).
+- **A merge is saved under its survivor's key and label** (SDD R-S39, unchanged). In U4 after step 5 the merged thing
+  would be saved as `th:at:Organization/Cost Center` with the label `the cost center an organization is charged to`,
+  though it also stands for the organizational unit; the key is under the merge's **Details**. This is a semantic
+  question about the service rule, not part of the presentation change.
 - Saving U4's second draft (a split of t11, then **Reject thing** on t11) is refused with `E-ACC-THING-ACT`.
   The notice reads `Nothing was saved. A merge, split or confirmation of these decisions names no thing of this act in
   a way R-S39 does not admit. (E-ACC-THING-ACT; its row is on the split.)` with **Go to the split**, and the row is on
@@ -335,20 +404,22 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   verification (V-S1–V-S10; V-O1–V-O3, 300 random sessions each) all pass. Earlier runs on this candidate found only
   harness defects (`m8/judge.md` §T, §U, §X, §Y), each fixed.
 
-## Results form (v3 UAT, page `15a1e422…52eb`)
+## Results form (v3 UAT, page `1c5481e9…a9c0`)
 
 | | |
 |---|---|
-| Date; page hash matched `15a1e422…52eb` (yes / no); working copies reset (yes / no) | |
+| Date; page hash matched `1c5481e9…a9c0` (yes / no); working copies reset (yes / no) | |
 | Setup: page opened in project mode; both projects opened with Open project folder and Allow (yes / no); notes | |
 | U1: proposals, carried decisions and your own decisions told apart; the value a save would record clear (yes / no / partly); notes | |
 | U2: saved file attributes each decision to the right person and time (yes / no); clear on the page? | |
 | U3: preview before Save, refusal and review order understood; Go to worked; mistake undone; step 7 clear (yes / no); notes | |
-| U4: merge, split and Reject thing understood and undone (yes / no); notes | |
+| U4 steps 1–6: from the page alone, the merge's meaning, that it accepted nothing, the refused save's reason and remedy, and Undo merge are clear (yes / no / partly); keyboard step worked (yes / no); notes | |
+| U4 steps 7–9: split and Reject thing still clear enough (yes / no); notes | |
 | U5: for Person, Hardware and Blade Server, which nodes each relationship connects, its direction and who accepted it are clear; links landed right (yes / no / partly); notes | |
 | Anything that differed from an expected text, any error | |
 | Anything confusing, and how much it matters (blocker / should fix / acceptable) | |
 | UAT-1 resolved (yes / no / partly) | |
-| UAT-2 resolved (yes / no / partly) | |
+| UAT-2 resolved (yes / no / partly) | yes (U5 passed 2026-12-19) |
+| UAT-3 resolved (yes / no / partly) | |
 | Overall: accept for release, subject to the open questions (yes / no / with conditions) | |
 | Time taken | |
