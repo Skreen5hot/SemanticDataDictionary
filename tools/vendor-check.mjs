@@ -4,8 +4,9 @@
 //   node tools/vendor-check.mjs
 //
 // Each folder's PROVENANCE.md lists every vendored file with its SHA-256 and size: vendor/edge-project-store (the EPS
-// module, prop-005 §7, M3-8), vendor/nsc (the NSC validator, prop-007 N-2, SDD-service R-S25) and vendor/sdd-v1.2.0
-// (SDD v1.2.0's session and core, the pinned replay of sdd-work/1 files, prop-006 Q3) and vendor/nsc-gen (NSC-GEN,
+// module, prop-005 §7, M3-8), vendor/nsc (the NSC validator, prop-007 N-2, SDD-service R-S25), vendor/sdd-v1.2.0
+// (SDD v1.2.0's session and core, the pinned replay of sdd-work/1 files, prop-006 Q3), vendor/sdd-v2.0.0-rc.2 (rc.2's
+// session, core and resources, the pinned replay of sdd-work/2 files, prop-009 §4.3) and vendor/nsc-gen (NSC-GEN,
 // for the property harness's generator G3 only; never imported by the product, NG-S12). This recomputes
 // each one from the bytes on disk and fails on a changed byte, a missing file or an extra file. The folders are -text,
 // so a checkout never rewrites line endings; the digest is the check (EPS's LICENSE is committed with CRLF, and
@@ -17,7 +18,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MODULES = [['edge-project-store', 'EPS'], ['nsc', 'NSC validator'], ['sdd-v1.2.0', 'SDD v1.2.0 (sdd-work/1 replay)'], ['nsc-gen', 'NSC-GEN (test only, G3)']];
+const MODULES = [['edge-project-store', 'EPS'], ['nsc', 'NSC validator'], ['sdd-v1.2.0', 'SDD v1.2.0 (sdd-work/1 replay)'],
+  ['sdd-v2.0.0-rc.2', 'SDD v2.0.0-rc.2 (sdd-work/2 replay, with its resources)'], ['nsc-gen', 'NSC-GEN (test only, G3)']];
 const COMMIT = /commit `([0-9a-f]{40})`/;
 const ROW = /^\| `([^`]+)` \| `([0-9a-f]{64})` \| ([0-9]+) \|$/;
 

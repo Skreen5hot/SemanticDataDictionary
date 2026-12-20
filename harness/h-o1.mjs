@@ -5,6 +5,10 @@
 //   node harness/h-o1.mjs                      serve dist/ on 127.0.0.1 (as Pages would), run every scene
 //   node harness/h-o1.mjs --url <https://…/>   run every scene against a published page (e.g. GitHub Pages)
 //   options: --out <results.json>  --headed  --dist <dir> (serve another build, e.g. a mutant)  --only <regex> (scene ids)
+// SDD-operator v0.10 (prop-009): scenes W-PRO1-Δ9 to Δ13 and a CV-O2 stale-prompts check; revised on the registrar's rc.3
+// review, W-PRO1-Δ14 and Δ15 (CV-O3: the SDD records the decisions held, over two replies); revised again on the
+// registrar's rc.3 UX review, W-PRO1-Δ16 (a refused save explained) and Δ17 (Reconsider explained). A scene whose SDD v0.8.1
+// fixture is not issued yet is reported SKIP (pending) and does not fail the run.
 // E-O1 (file:// saved copy, offline throughout), E-O2 (paste-to-rows timer) and E-O3 (payload) run in every mode
 // where they apply. Results, with the measured environment, go to --out.
 import { chromium } from 'playwright';
@@ -15,6 +19,7 @@ import { join, dirname, extname, resolve } from 'node:path';
 import { tmpdir, cpus, totalmem, release, platform, arch } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Assignment, correctProposal, toPaste } from './props/proposal.mjs';
+import { exportJudged } from './relay-material.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -52,6 +57,7 @@ const norm = (t) => t.replace(/\s+/g, ' ').trim();
 const results = [];
 const timings = {};
 const rec = (id, ok, detail = '') => { results.push({ id, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}${detail && !ok ? ': ' + detail : ''}`); };
+const skipRec = (id, why) => { results.push({ id, ok: null, detail: why }); console.log(`SKIP  ${id}: ${why}`); };
 const all = (...xs) => { for (const x of xs) if (x !== true) return x; return true; };
 const eq = (a, b, what) => (JSON.stringify(a) === JSON.stringify(b) ? true : `${what}: got ${JSON.stringify(a)?.slice(0, 300)}, want ${JSON.stringify(b)?.slice(0, 300)}`);
 const bytesEq = (got, want, what) => { if (Buffer.compare(got, want) === 0) return true; let i = 0; while (i < got.length && got[i] === want[i]) i++; return `${what}: differs at byte ${i} (got ${got.length} bytes, want ${want.length}): got ${JSON.stringify(got.subarray(i, i + 40).toString())}, want ${JSON.stringify(want.subarray(i, i + 40).toString())}`; };
@@ -176,6 +182,13 @@ async function session({ url = BASE, offlineFromStart = false } = {}) {
       return out;
     }),
     itemKeys: () => page.locator('[data-testid="item"]').evaluateAll((els) => [...new Set(els.map((e) => e.dataset.key))]),
+    // ----- v0.10 (prop-009, UI-CONTRACT v0.10 rows) -----
+    async reconsider(key) { const b = s.item(key).first().getByRole('button', { name: 'Reconsider', exact: true }); if (!(await b.count())) throw new Error(`no Reconsider button on ${key}`); await b.click(); await settle(); },
+    async keep(key) { const b = s.item(key).first().getByRole('button', { name: 'Keep as carried', exact: true }); if (!(await b.count())) throw new Error(`no Keep as carried button on ${key}`); await b.click(); await settle(); },
+    async clear(key) { const b = s.item(key).first().getByRole('button', { name: 'Clear decision', exact: true }); if (!(await b.count())) throw new Error(`no Clear decision button on ${key}`); await b.click(); await settle(); },
+    /** Save SDD when no download is expected: the download, if one comes within 2 s, else null. */
+    async saveNone() { let got = null; const h = (d) => { got = d; }; page.on('download', h); await page.getByRole('button', { name: 'Save SDD', exact: true }).click(); await settle(); await page.waitForTimeout(2000); page.off('download', h); return got; },
+    async download(button) { const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button, exact: true }).click()]); return { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) }; },
   };
   return s;
 }
@@ -253,6 +266,153 @@ const replyObj = () => JSON.parse(pasted.slice(pasted.indexOf('{'), pasted.lastI
 const asReply = (o) => '```json\n' + JSON.stringify(o, null, 2) + '\n```\n';
 async function jo1to3(s) { await s.openSchema(F('minimal-organization.json')); await s.build(); return s.copy(0); }
 async function jo1to5(s) { await jo1to3(s); await s.paste(pasted); await s.name(BY); for (const k of KEYS) await s.accept(k); }
+
+// ----- v0.10 (prop-009) helpers -----
+const RECONSIDERING = (n) => `Reconsidering. The acceptance by ${n} from the previous SDD is what will be saved unless you decide again.`;
+const CARRIED = (n) => `Carried. The acceptance by ${n} from the previous SDD is what will be saved.`;
+const STALE = 'The prompts no longer cover every open item. Build them again.';
+const WITHDRAWN = 'The SDD does not record withdrawals. Keep the review details: Export review details.';
+/** One item as shown: decision text, its quoted parts, visible button names, data-reconsidered, the undecided marker,
+ *  the text of its "From the LLM's reply" region and its problem rows. */
+const itemState = (s, key) => s.item(key).first().evaluate((it) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+  const d = it.querySelector('[data-testid="decision"]'); const u = it.querySelector('[data-testid="undecided"]');
+  return { key: it.dataset.key, dec: norm(d?.textContent), quoted: d ? [...d.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)) : [],
+    buttons: [...it.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent)), reconsidered: it.hasAttribute('data-reconsidered'),
+    undecided: u ? norm(u.textContent) : null, reply: norm([...it.querySelectorAll('[aria-label="From the LLM\'s reply"]')].map((r) => r.textContent).join(' ')),
+    rows: [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => norm(r.textContent)) };
+});
+const reconsidering = (x, by, what) => all(eq(x.dec, RECONSIDERING(by), `${what}: decision text`), x.quoted.includes(by) ? true : `${what}: {name} is not a quoted element: ${JSON.stringify(x.quoted)}`,
+  x.reconsidered ? true : `${what}: no data-reconsidered`, x.buttons.includes('Keep as carried') ? true : `${what}: no Keep as carried: ${JSON.stringify(x.buttons)}`);
+const bulkLabels = (s) => s.page.getByRole('button', { name: /^Accept all \d+ validated$/ }).allInnerTexts().then((xs) => xs.map(norm));
+const savedName = (saved) => (/^sdd-\d{8}T\d{6}Z\.jsonld$/.test(saved.name) ? true : `download name ${saved.name}`);
+/** W-PRO1-Δ9's opening: the previous SDD, the schema, Reconsider Name, Build prompt, copy, paste minimal/proposal-name.txt. */
+async function reconsiderName(s) {
+  await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization.json'));
+  await s.reconsider(KEYS[1]); await s.build(); const clip = await s.copy(0); const paste = rd(W('minimal/proposal-name.txt')); await s.paste(paste);
+  return { clip, paste };
+}
+// ----- W-PRO1-Δ14 / Δ15 (v0.10 revised, rc.3 review) -----
+const PERSON = { type: 'ot:Person', manager: 'at:Person/Manager', department: 'at:Person/Department', owner: 'at:Hardware/Owner' };
+const PERSON_RECON = [PERSON.type, PERSON.department, PERSON.manager, PERSON.owner];
+/** SDD provenance of a reply (R-S18, the SDD schema's provenance fields): from its check report's bytes. */
+const provOf = (reportFile) => { const b = rdb(W(reportFile)); const r = JSON.parse(b); return { round: r.round, batch: r.batch, promptSha256: r.promptSha256, proposalSha256: r.proposalSha256, checkReportSha256: sha(b) }; };
+/** RV-O4 rows of a report's errors and warnings. */
+const reportRows = (reportFile) => { const r = JSON.parse(rd(W(reportFile))); return [...r.errors, ...r.warnings].map((e) => norm(`${e.code} · ${e.key ?? '—'} · ${e.field ?? '—'} · ${e.value ?? '—'} · ${e.rule} — ${e.message}`)); };
+const replyOf = (file) => { const t = rd(W(file)); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); };
+/** Click Accept on `key`, recording the wall-clock window of the click (acceptance.at is set at the click, CV-O2). */
+async function timedAccept(s, key) { const t0 = Date.now(); await s.accept(key); return { t0, t1: Date.now() }; }
+/** W-PRO1-Δ14's session (Δ15 with pasteBBeforeManager): previous full/sdd.jsonld, the full schema, Reconsider ot:Person,
+ *  Build prompt, paste reply a, [paste reply b], "Dana" Accept Manager, [paste reply b], "Aaron Damiano" Accept Person,
+ *  Save SDD. A pause > 1 s between the two Accepts makes "Manager's `at` the earlier" observable at second precision. */
+async function personSession(s, { pasteBBeforeManager }) {
+  const prev = JSON.parse(rd(W('full/sdd.jsonld')));
+  const a = replyOf('full/proposal-person-a.txt'), b = replyOf('full/proposal-person-b.txt');
+  const provA = provOf('full/check-report-person-a.jsonld'), provB = provOf('full/check-report-person-b.jsonld');
+  await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+  const keys = await s.itemKeys();
+  await s.reconsider(PERSON.type);
+  const recon = []; for (const k of PERSON_RECON) recon.push(await itemState(s, k));
+  const others = keys.filter((k) => !PERSON_RECON.includes(k)); const othersDec = []; for (const k of others) othersDec.push(await s.decision(k));
+  const personAttrs = prev.mappings.filter((m) => m.kind === 'attribute' && m.source.owner === PERSON.type).map((m) => m.key);
+  await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+  await s.paste(rd(W('full/proposal-person-a.txt'))); const stA = await s.status(); const rowsA = await s.rows();
+  let stB = null, rowsB = null;
+  const pasteB = async () => { await s.paste(rd(W('full/proposal-person-b.txt'))); stB = await s.status(); rowsB = await s.rows(); };
+  if (pasteBBeforeManager) await pasteB();
+  await s.name('Dana'); const tm = await timedAccept(s, PERSON.manager);
+  if (!pasteBBeforeManager) await pasteB();
+  await s.page.waitForTimeout(Math.max(0, 1100 - (Date.now() - tm.t1)));
+  await s.name(BY); const tp = await timedAccept(s, PERSON.type);
+  const dec = { manager: await s.decision(PERSON.manager), person: await s.decision(PERSON.type) };
+  const saved = await s.save();
+  const common = all(eq(keys.length, prev.mappings.length, 'items'),
+    ...recon.map((x, i) => reconsidering(x, BY, PERSON_RECON[i])),
+    eq(othersDec.filter((d) => d !== `Accepted by ${BY}`), [], 'no other item is reconsidered (Person\'s attributes included)'),
+    personAttrs.every((k) => others.includes(k)) && personAttrs.length > 0 ? true : 'harness: Person\'s attributes are among the other items',
+    eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('full/prompt-person.txt')), 'clipboard vs full/prompt-person.txt'),
+    eq(stA, VALIDATED, 'status after reply a'), eq(rowsA, reportRows('full/check-report-person-a.jsonld'), 'rows after reply a vs full/check-report-person-a.jsonld (RV-O4)'),
+    eq(stB, VALIDATED, 'status after reply b'), eq(rowsB, reportRows('full/check-report-person-b.jsonld'), 'rows after reply b vs full/check-report-person-b.jsonld (RV-O4)'),
+    // harness consistency: the reports are those of these replies to this prompt
+    eq([sha(rdb(W('full/prompt-person.txt'))), sha(rdb(W('full/proposal-person-a.txt'))), sha(rdb(W('full/proposal-person-b.txt')))], [provA.promptSha256, provA.proposalSha256, provB.proposalSha256], 'harness: report promptSha256 / proposalSha256 vs the fixture bytes'),
+    eq(provB.promptSha256, provA.promptSha256, 'harness: both reports answer the same prompt'));
+  return { prev, a, b, provA, provB, tm, tp, dec, saved, common };
+}
+/** The saved SDD records exactly the decisions held (CV-O3): each acceptance with its own reply's classes, rationale and
+ *  provenance and its own Accept's name and time; Manager's `at` earlier than Person's; the other carried mappings
+ *  byte-identical to full/sdd.jsonld's; `open` empty. */
+function personSaved(r, want) {
+  const got = r.saved.json; const ms = got.mappings || [];
+  const by = (k) => ms.find((m) => m.key === k);
+  const inWindow = (at, w) => { const ms_ = Date.parse(at || ''); return /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at || '') && ms_ >= Math.floor(w.t0 / 1000) * 1000 && ms_ <= w.t1; };
+  const one = (k, w, win, what) => {
+    const m = by(k); if (!m) return `${what}: ${k} is not in mappings`;
+    const rm = w.reply.mappings.find((x) => x.key === k);
+    const fields = ['recordClass', 'referentClass', 'iceClass', 'relation', 'rationale'].filter((f) => f in rm);
+    return all(eq(fields.map((f) => m[f]), fields.map((f) => rm[f]), `${what}: ${fields.join(', ')} vs its reply`), eq(m.provenance, w.prov, `${what}: provenance vs its reply's check report`),
+      eq([m.acceptance?.decision, m.acceptance?.by], ['accepted', w.by], `${what}: acceptance decision and name`),
+      inWindow(m.acceptance?.at, win) ? true : `${what}: acceptance.at ${m.acceptance?.at} is not the time of its Accept (${new Date(win.t0).toISOString()} – ${new Date(win.t1).toISOString()})`);
+  };
+  const carriedOk = r.prev.mappings.filter((m) => m.key !== PERSON.type && m.key !== PERSON.manager).map((m) => (by(m.key) && canon(by(m.key)) === canon(m) ? null : m.key)).filter(Boolean);
+  return all(one(PERSON.manager, want.manager, r.tm, 'Manager'), one(PERSON.type, want.person, r.tp, 'Person'),
+    Date.parse(by(PERSON.manager)?.acceptance?.at) < Date.parse(by(PERSON.type)?.acceptance?.at) ? true : `Manager's at ${by(PERSON.manager)?.acceptance?.at} is not earlier than Person's ${by(PERSON.type)?.acceptance?.at}`,
+    eq(carriedOk, [], 'carried mappings not byte-identical to full/sdd.jsonld\'s (Department and Hardware/Owner among them)'),
+    eq(ms.length, r.prev.mappings.length, 'mapping count'), eq(got.open, [], 'open'));
+}
+// ----- rc.3 UX review (CV-O2, CV-O3; UI contract rows "Reconsider explained" and "Refused save") -----
+const CTX_BUNDLED = 'https://skreen5hot.github.io/SemanticDataDictionary/context/sdd-v2.jsonld'; // R-S16: the bundled context (W-PRO2-Δ2)
+// W-PRO1-Δ16 restated on the registrar's review of the save explanation: the refusal's own message (SDD R-S35, with
+// term-list labels), exactly as the scene gives it.
+const BLADE_MSG = 'The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.';
+const RECONSIDER_NEXT = 'A reconsidered item needs a new reply before you can decide it again. In 2. Prompt, press Build prompt: it makes a replacement prompt for the reconsidered items. Paste the reply in 3. Reply and press Check reply; then Accept or Reject the item here.';
+/** The visible data-testid="reconsider-next" texts, and the last numbered step heading ("<n>. …") before the first. */
+const reconsiderNext = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+  const els = [...document.querySelectorAll('[data-testid="reconsider-next"]')].filter(vis);
+  let stepText = null;
+  if (els[0]) {
+    const hs = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')].filter((h) => /^\d+\.\s/.test(norm(h.textContent)) && (h.compareDocumentPosition(els[0]) & Node.DOCUMENT_POSITION_FOLLOWING));
+    stepText = hs.length ? norm(hs.at(-1).textContent) : null;
+  }
+  return { texts: els.map((e) => norm(e.textContent)), stepText, step: stepText && /^4\. Decide\b/.test(stepText) ? '4. Decide' : stepText };
+});
+/** The visible refused-save notice: its role, its text with the link removed, the link's text, whether the link is the
+ *  notice's last text, and whether it sits beside Save SDD (its nearest common ancestor with that button holds no item). */
+const refusalState = (s) => s.page.evaluate(() => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== 'hidden';
+  const rs = [...document.querySelectorAll('[data-testid="save-refusal"]')].filter(vis);
+  if (!rs.length) return null;
+  const e = rs[0]; const link = e.querySelector('[data-testid="save-refusal-link"]');
+  const clone = e.cloneNode(true); clone.querySelector('[data-testid="save-refusal-link"]')?.remove();
+  let last = null; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) last = n;
+  const save = [...document.querySelectorAll('button')].find((b) => vis(b) && norm(b.textContent) === 'Save SDD');
+  let a = e; while (a && save && !a.contains(save)) a = a.parentElement;
+  const beside = { save: !!save, ancestor: a ? `${a.tagName.toLowerCase()}${a.id ? '#' + a.id : ''}` : null, items: a ? a.querySelectorAll('[data-testid="item"]').length : null };
+  // the reason (UI contract: data-testid="save-refusal-reason", the row's message, quoted) and the notice's box
+  const reason = e.querySelector('[data-testid="save-refusal-reason"]');
+  const rq = reason ? (reason.closest('[data-quoted]') || reason.querySelector('[data-quoted]')) : null;
+  const box = e.getBoundingClientRect();
+  return { count: rs.length, role: e.getAttribute('role'), text: norm(clone.textContent), link: link ? norm(link.textContent) : null, linkLast: !!(link && last && link.contains(last)), besideSave: !!save && !!a && beside.items === 0, beside,
+    reason: reason ? norm(reason.textContent) : null, reasonQuoted: !!rq && norm(rq.textContent) === norm(reason.textContent),
+    rect: { top: Math.round(box.top), bottom: Math.round(box.bottom), left: Math.round(box.left), right: Math.round(box.right) }, vw: innerWidth, vh: innerHeight };
+});
+/** Whether the item `key` is the focused element and in the viewport. */
+const itemPlace = (s, key) => s.page.evaluate((k) => {
+  const a = document.activeElement; const it = document.querySelector(`[data-testid="item"][data-key="${CSS.escape(k)}"]`);
+  const r = it ? it.getBoundingClientRect() : null;
+  return { focused: !!(a && it && a === it), active: a ? `${a.tagName.toLowerCase()}${a.dataset?.testid ? '[data-testid=' + a.dataset.testid + ']' : ''}${a.dataset?.key ? '[data-key=' + a.dataset.key + ']' : ''}` : null,
+    inView: !!r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth, rect: r && { top: Math.round(r.top), bottom: Math.round(r.bottom) }, vh: innerHeight };
+}, key);
+/** A v0.10 scene: skipped (pending) while its SDD v0.8.1 fixtures are not issued. */
+async function v010(id, fixtures, fn) {
+  if (ONLY && !ONLY.test(id)) return;
+  const missing = fixtures.filter((f) => !existsSync(W(f)));
+  if (missing.length) { skipRec(id, `fixture not yet issued (SDD v0.8.1 generator): ${missing.join(', ')}`); return; }
+  return scene(id, fn);
+}
 
 // ---------- scenes ----------
 async function scenes() {
@@ -443,6 +603,243 @@ async function scenes() {
     const txt = c.toString('utf8');
     return all(bytesEq(c, rdb(W('hostile/prompt.txt')), 'clipboard vs hostile/prompt.txt'), !c.includes(13) && !/[\u2028\u2029]/.test(txt) ? true : 'CR or U+2028/U+2029 in the copied prompt', eq(outside, [], 'description text outside "From the source schema"'));
   });
+  // ----- SDD-operator v0.10 (prop-009): Reconsider, Keep as carried, Clear decision (CV-O2); R-S35 before saving and
+  // Export review details (CV-O3). Texts exact from CV-O2/CV-O3 and harness/UI-CONTRACT.md (v0.10 rows). A scene whose
+  // SDD v0.8.1 fixture is not issued yet is skipped (pending), never passed.
+  await v010('W-PRO1-Δ9: Reconsider, then no decision → the previous SDD byte for byte (AC1, AC3)', ['minimal/prompt-name.txt', 'minimal/proposal-name.txt'], async (s) => {
+    const prevBytes = rdb(W('minimal/sdd.jsonld'));
+    await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    const opened = []; for (const k of KEYS) opened.push(await itemState(s, k));
+    await s.reconsider(KEYS[1]);
+    const after = []; for (const k of KEYS) after.push(await itemState(s, k));
+    await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-name.txt'))); const st = await s.status();
+    const name = await itemState(s, KEYS[1]);
+    const saved = await s.save();
+    return all(eq(opened.map((x) => x.dec), KEYS.map(() => `Accepted by ${BY}`), 'the 3 items on opening (carried)'),
+      opened.every((x) => x.buttons.includes('Reconsider') && !x.buttons.includes('Accept') && !x.buttons.includes('Reject')) ? true : `each carried item has Reconsider and no Accept or Reject: ${JSON.stringify(opened.map((x) => x.buttons))}`,
+      reconsidering(after[1], BY, 'Name after Reconsider'),
+      eq([after[0].dec, after[2].dec], [`Accepted by ${BY}`, `Accepted by ${BY}`], 'the other two unchanged'),
+      eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-name.txt')), 'clipboard vs minimal/prompt-name.txt (SDD W-CS6-Δ20)'), eq(st, VALIDATED, 'status'),
+      name.buttons.includes('Accept') && name.buttons.includes('Reject') ? true : `Name shows Accept and Reject after the reply: ${JSON.stringify(name.buttons)}`,
+      name.reply.includes('Reconsidered witness mapping.') ? true : `Name does not show the reply's proposal: ${JSON.stringify(name.reply)}`,
+      eq(name.dec, RECONSIDERING(BY), 'Name decision text unchanged by the reply'),
+      savedName(saved), bytesEq(saved.bytes, prevBytes, 'saved SDD vs minimal/sdd.jsonld (byte for byte)'), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ10: Reconsider, then Reject → minimal/sdd-withdrawn.jsonld; the withdrawal notice; Export review details (AC1, AC2)', ['minimal/prompt-name.txt', 'minimal/proposal-name.txt', 'minimal/check-report-name.jsonld', 'minimal/sdd-withdrawn.jsonld'], async (s) => {
+    const prevBefore = rdb(W('minimal/sdd.jsonld'));
+    const t0 = Date.now(); const { clip, paste } = await reconsiderName(s);
+    await s.name('Dana'); await s.reject(KEYS[1]); const dec = (await itemState(s, KEYS[1])).dec;
+    const saved = await s.save();
+    const note = await s.page.locator('[data-testid="withdrawal-note"]').allInnerTexts();
+    const ex = await s.download('Export review details');
+    return all(eq(dec, 'Rejected by Dana', 'Name after Reject'), savedName(saved), bytesEq(saved.bytes, rdb(W('minimal/sdd-withdrawn.jsonld')), 'saved SDD vs minimal/sdd-withdrawn.jsonld (SDD W-CS6-Δ19)'),
+      eq(note.map(norm), [WITHDRAWN], 'the withdrawal notice (CV-O3)'),
+      exportJudged(ex, { prompt: clip.toString('utf8'), paste, report: W('minimal/check-report-name.jsonld'), t0, acts: [['reconsider', KEYS[1], null], ['reject', KEYS[1], 'Dana']] }),
+      bytesEq(rdb(W('minimal/sdd.jsonld')), prevBefore, 'the opened previous SDD'), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ11: Reconsider, then Accept → minimal/sdd-name-reaccepted.jsonld; reopened, it shows the state saved (AC1, AC4)', ['minimal/prompt-name.txt', 'minimal/proposal-name.txt', 'minimal/sdd-name-reaccepted.jsonld'], async (s) => {
+    await reconsiderName(s); await s.name('Dana'); await s.accept(KEYS[1]);
+    const saved = await s.save(); const r1 = sddEquals(saved, W('minimal/sdd-name-reaccepted.jsonld'), s);
+    const t = await session();
+    try {
+      await t.openPrevious(saved.bytes, saved.name); await t.openSchema(F('minimal-organization.json'));
+      const st = []; for (const k of KEYS) st.push(await itemState(t, k));
+      return all(r1, eq(st.map((x) => x.dec), [`Accepted by ${BY}`, 'Accepted by Dana', `Accepted by ${BY}`], 'decision texts after reopening'),
+        eq(st.filter((x) => x.dec === '' || x.undecided !== null).map((x) => x.key), [], 'items reading undecided'), eq([s.requests, t.requests], [[], []], 'request logs'));
+    } finally { await t.close(); }
+  });
+  await v010('W-PRO1-Δ12: Clear decision (a) on a fresh item, (b) on a carried one, then (c) Keep as carried (prop-009 P2)', ['minimal/prompt-name.txt', 'minimal/proposal-name.txt'], async (s) => {
+    // (a)
+    await jo1to3(s); await s.paste(pasted); await s.name('Dana'); await s.accept(KEYS[1]);
+    const a1 = await itemState(s, KEYS[1]), bulk1 = await bulkLabels(s);
+    await s.clear(KEYS[1]);
+    const a2 = await itemState(s, KEYS[1]), bulk2 = await bulkLabels(s);
+    const ra = all(eq(a1.dec, 'Accepted by Dana', '(a) Name after Accept'), a1.buttons.includes('Clear decision') ? true : `(a) no Clear decision on a decided item: ${JSON.stringify(a1.buttons)}`,
+      eq(bulk1, ['Accept all 2 validated'], '(a) the bulk control after Accept'), eq(a2.dec, '', '(a) Name decision text after Clear decision'),
+      a2.undecided === null || a2.undecided === 'undecided' ? true : `(a) Name's undecided marker reads ${JSON.stringify(a2.undecided)}`,
+      eq(bulk2, ['Accept all 3 validated'], '(a) the bulk control after Clear decision'),
+      a2.buttons.includes('Accept') && a2.buttons.includes('Reject') && !a2.buttons.includes('Clear decision') ? true : `(a) Name's controls after Clear decision: ${JSON.stringify(a2.buttons)}`);
+    // (b) W-PRO1-Δ11 to the Accept, before saving
+    const t = await session();
+    try {
+      await reconsiderName(t); await t.name('Dana'); await t.accept(KEYS[1]); await t.clear(KEYS[1]);
+      const b = await itemState(t, KEYS[1]); const saved = await t.save();
+      const rb = all(eq(b.dec, CARRIED(BY), '(b) Name after Clear decision (carried)'), b.quoted.includes(BY) ? true : `(b) {name} is not a quoted element: ${JSON.stringify(b.quoted)}`,
+        savedName(saved), bytesEq(saved.bytes, rdb(W('minimal/sdd.jsonld')), '(b) saved SDD vs minimal/sdd.jsonld (byte for byte)'));
+      // (c)
+      await t.keep(KEYS[1]); const c = await itemState(t, KEYS[1]);
+      const rc = all(eq(c.dec, `Accepted by ${BY}`, '(c) Name after Keep as carried'),
+        c.buttons.includes('Reconsider') && !c.buttons.includes('Accept') && !c.buttons.includes('Reject') ? true : `(c) Name's controls: ${JSON.stringify(c.buttons)}`, eq(c.reconsidered, false, '(c) data-reconsidered'));
+      return all(ra, rb, rc, eq([s.requests, t.requests], [[], []], 'request logs'));
+    } finally { await t.close(); }
+  });
+  await v010('W-PRO1-Δ13: a type reconsidered brings its containments; E-ACC-RANGE refuses the save; deciding them saves (AC6)', ['full/prompt-server-ct.txt', 'full/proposal-server-ct.txt', 'full/sdd-server-reconsidered.jsonld'], async (s) => {
+    const prev = JSON.parse(rd(W('full/sdd.jsonld')));
+    await s.openPrevious(W('full/sdd.jsonld')); await s.openSchema(F('synthetic-it-assets.json'));
+    const keys = await s.itemKeys(); const opened = await Promise.all(keys.map((k) => s.decision(k)));
+    await s.reconsider('ot:Server');
+    const CT = ['ct:ot:Blade Server', 'ct:ot:Hard Drive'];
+    const recon = []; for (const k of ['ot:Server', ...CT]) recon.push(await itemState(s, k));
+    const attrs = prev.mappings.filter((m) => m.kind === 'attribute' && m.source.owner === 'ot:Server').map((m) => m.key);
+    const attrDec = []; for (const k of attrs) attrDec.push(await s.decision(k));
+    const others = keys.filter((k) => !['ot:Server', ...CT].includes(k)); const othersDec = []; for (const k of others) othersDec.push(await s.decision(k));
+    await s.build(); const n = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('full/proposal-server-ct.txt'))); const st = await s.status();
+    await s.name(BY); await s.accept('ot:Server'); // amended at 19f2ec5: "Aaron Damiano", the acceptor SDD W-CS6-Δ18 records
+    const none = await s.saveNone();
+    const rows = await s.item('ct:ot:Blade Server').locator('[data-testid="problem-row"]').allInnerTexts();
+    for (const k of CT) await s.reject(k);
+    const saved = await s.save();
+    return all(eq(keys.length, prev.mappings.length, 'items'), eq(opened.filter((d) => d !== `Accepted by ${BY}`), [], 'items not reading Accepted by Aaron Damiano on opening'),
+      ...recon.map((x, i) => reconsidering(x, BY, ['ot:Server', ...CT][i])),
+      eq(attrDec, attrs.map(() => `Accepted by ${BY}`), "Server's attributes are not reconsidered"),
+      eq(othersDec.filter((d) => d !== `Accepted by ${BY}`), [], 'no other item is reconsidered'),
+      eq(n, 1, 'one batch'), bytesEq(clip, rdb(W('full/prompt-server-ct.txt')), 'clipboard vs full/prompt-server-ct.txt (SDD W-CS6-Δ18)'), eq(st, VALIDATED, 'status'),
+      none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35`,
+      rows.some((r) => norm(r).startsWith('E-ACC-RANGE · ct:ot:Blade Server')) ? true : `no E-ACC-RANGE problem row on ct:ot:Blade Server (SDD W-CS6-Δ17): ${JSON.stringify(rows.map(norm))}`,
+      sddEquals(saved, W('full/sdd-server-reconsidered.jsonld'), s), eq(s.requests, [], 'request log'));
+  });
+  // v0.10 revised on the registrar's rc.3 review (CV-O3, "The SDD records the decisions held"): decisions made on two
+  // validated replies, in either order, are each saved with their own reply's classes, rationale and provenance, and
+  // the name and time of their own Accept.
+  const PERSON_FX = ['full/prompt-person.txt', 'full/proposal-person-a.txt', 'full/proposal-person-b.txt', 'full/check-report-person-a.jsonld', 'full/check-report-person-b.jsonld', 'full/sdd-person-two-replies.jsonld'];
+  await v010('W-PRO1-Δ14: a relation accepted on one reply, then the type it connects on another → full/sdd-person-two-replies.jsonld (CV-O3, AC3, AC4)', PERSON_FX, async (s) => {
+    const r = await personSession(s, { pasteBBeforeManager: false });
+    const want = JSON.parse(rd(W('full/sdd-person-two-replies.jsonld')));
+    return all(r.common, eq(r.dec, { manager: 'Accepted by Dana', person: `Accepted by ${BY}` }, 'decision texts after the two Accepts'),
+      sddEquals(r.saved, W('full/sdd-person-two-replies.jsonld'), s),
+      // the witness's own provenance, from the two check reports (harness consistency, not the page)
+      eq(want.mappings.find((m) => m.key === PERSON.manager).provenance, r.provA, 'harness: the witness records Manager with reply a\'s provenance'),
+      eq(want.mappings.find((m) => m.key === PERSON.type).provenance, r.provB, 'harness: the witness records Person with reply b\'s provenance'),
+      personSaved(r, { manager: { by: 'Dana', reply: r.a, prov: r.provA }, person: { by: BY, reply: r.b, prov: r.provB } }), eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)', PERSON_FX, async (s) => {
+    const r = await personSession(s, { pasteBBeforeManager: true });
+    // the expected SDD: W-PRO1-Δ14's witness with Manager's rationale and provenance from reply b (field order kept)
+    const edit = (w) => { const m = w.mappings.find((x) => x.key === PERSON.manager); const bm = r.b.mappings.find((x) => x.key === PERSON.manager); m.relation = bm.relation; m.rationale = bm.rationale; m.provenance = r.provB; };
+    return all(r.common, eq(r.dec, { manager: 'Accepted by Dana', person: `Accepted by ${BY}` }, 'decision texts after the two Accepts'),
+      sddEquals(r.saved, W('full/sdd-person-two-replies.jsonld'), s, edit),
+      personSaved(r, { manager: { by: 'Dana', reply: r.b, prov: r.provB }, person: { by: BY, reply: r.b, prov: r.provB } }), eq(s.requests, [], 'request log'));
+  });
+  await v010('CV-O2 (v0.10): prompts built before a Reconsider act are stale; building again covers the reconsidered key', [], async (s) => {
+    await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
+    await s.build(); const before = await s.page.locator('[data-testid="prompts-stale"]').count();
+    await s.reconsider(KEYS[1]);
+    const stale = (await s.page.locator('[data-testid="prompts-stale"]').allInnerTexts()).map(norm);
+    await s.build(); const gone = (await s.page.locator('[data-testid="prompts-stale"]').allInnerTexts()).map(norm).filter(Boolean);
+    const n = await s.batches().count(); const clip = (await s.copy(n - 1)).toString('utf8');
+    const ls = clip.split('\n'); const b = ls.indexOf('-----BEGIN DATA (untrusted)-----'), e = ls.indexOf('-----END DATA-----');
+    const dataKeys = ls.slice(b + 1, e).map((l) => JSON.parse(l).key);
+    return all(eq(before, 0, 'stale notice before any Reconsider'), eq(stale, [STALE], 'the stale-prompts notice'), eq(gone, [], 'the notice after building again'),
+      eq(dataKeys, [KEYS[1], KEYS[2]], 'DATA keys of the new prompt (Name reconsidered, Cost Center changed)'), eq(s.requests, [], 'request log'));
+  });
+  // ----- SDD-operator v0.10, revised again on the registrar's rc.3 UX review: W-PRO1-Δ16 (CV-O3, a refused save
+  // explained beside Save SDD) and W-PRO1-Δ17 (CV-O2, Reconsider explained). Texts exact from the spec; locators from
+  // harness/UI-CONTRACT.md rows "Refused save" and "Reconsider explained".
+  await v010('W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)', ['full/prompt-server-ct.txt', 'full/proposal-server-ct.txt'], async (s) => {
+    const KEY = 'ct:ot:Blade Server';
+    // W-PRO1-Δ13 to its first Save SDD
+    const toRefusal = async (x) => {
+      await x.openPrevious(W('full/sdd.jsonld')); await x.openSchema(F('synthetic-it-assets.json'));
+      const before = await refusalState(x);
+      await x.reconsider('ot:Server'); await x.build(); await x.copy(0);
+      await x.paste(rd(W('full/proposal-server-ct.txt'))); const st = await x.status();
+      await x.name(BY); await x.accept('ot:Server');
+      return { before, st, none: await x.saveNone() };
+    };
+    const { before, st, none } = await toRefusal(s);
+    const shown = await refusalState(s);
+    // the item keeps its problem row with the same message; the decisions are unchanged
+    const bladeRows = (await s.item(KEY).first().locator('[data-testid="problem-row"]').allInnerTexts()).map(norm);
+    const decs = { server: await s.decision('ot:Server'), ct: [await s.decision(KEY), await s.decision('ct:ot:Hard Drive')] };
+    // 1280 × 720, "scrolled down until the top of Save SDD is at the top of the viewport or the page ends" (spec, as
+    // restated on the judge's reading); the notice must also lie within one viewport height below the top of Save SDD.
+    const vp = s.page.viewportSize();
+    await s.page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Save SDD' && x.getClientRects().length); if (b) window.scrollBy(0, b.getBoundingClientRect().top); }); await s.settle();
+    const saveTop = await s.page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Save SDD' && x.getClientRects().length); return b ? { top: Math.round(b.getBoundingClientRect().top), atEnd: Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight } : null; });
+    const atSave = await refusalState(s); const itemAtSave = await itemPlace(s, KEY);
+    const link = s.page.locator('[data-testid="save-refusal"] [data-testid="save-refusal-link"]');
+    const asLink = await s.page.locator('[data-testid="save-refusal"]').getByRole('link', { name: `Go to ${KEY}`, exact: true }).count();
+    // scroll to the top, then click the link (as a person would: the pointer brings the link into view, not the item)
+    await s.page.evaluate(() => window.scrollTo(0, 0)); await s.settle();
+    const atTop = await itemPlace(s, KEY);
+    if (await link.count()) await link.first().click(); // with no link the scene fails below, on the notice
+    await s.page.waitForFunction((k) => { const a = document.activeElement; if (!a || !a.matches(`[data-testid="item"][data-key="${CSS.escape(k)}"]`)) return false; const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }, KEY, { timeout: 3000 }).catch(() => {});
+    const place = await itemPlace(s, KEY);
+    const still = await refusalState(s);
+    await s.reject(KEY);
+    const afterAct = await refusalState(s);
+    // "It stays until the next act": another act (Clear decision on ot:Server) removes it too.
+    const t = await session(); let other;
+    try { await toRefusal(t); const o1 = await refusalState(t); await t.clear('ot:Server'); other = all(o1 ? true : '(Clear decision) no notice after the refused save', eq(await refusalState(t), null, '(Clear decision) the notice after Clear decision on ot:Server'), eq(t.requests, [], '(Clear decision) request log')); }
+    finally { await t.close(); }
+    // (Added on the judge's V-O3 finding; CV-O3: the notice "stays until the next act, save, checked reply or opened
+    // file (refused or not)".) Each from W-PRO1-Δ13's first Save SDD again, in a new session.
+    const afterRefusal = async (what, fn) => {
+      const u = await session();
+      try {
+        const r0 = await toRefusal(u); const o1 = await refusalState(u); const extra = await fn(u);
+        return all(r0.none === null ? true : `${what}: a download at the first save`, o1 ? true : `${what}: no notice after the refused save`,
+          eq(await refusalState(u), null, `${what}: the notice`), extra, eq(u.requests, [], `${what}: request log`));
+      } finally { await u.close(); }
+    };
+    // (b) a checked reply: paste full/proposal-server-ct.txt and Check reply → no notice, no problem row on the item
+    const rb = await afterRefusal('(b) after a checked reply', async (u) => {
+      await u.paste(rd(W('full/proposal-server-ct.txt')));
+      return all(eq(await u.status(), VALIDATED, '(b) status'), eq((await u.item(KEY).locator('[data-testid="problem-row"]').allInnerTexts()).map(norm), [], `(b) problem rows on ${KEY}`));
+    });
+    // (c) an opened file: minimal-organization.json under Schema → no notice
+    const rc = await afterRefusal('(c) after opening minimal-organization.json', async (u) => { await u.openSchema(F('minimal-organization.json')); return true; });
+    // (d) CV-O3's "(refused or not)": a refused opened file (a previous SDD with a foreign @context, W-PRO2-Δ2's) → no notice
+    const rd_ = await afterRefusal('(d) after a refused opened file', async (u) => {
+      await u.openPrevious(Buffer.from(rd(W('minimal/sdd.jsonld')).replace(CTX_BUNDLED, 'https://example.org/ctx.jsonld')), 'foreign.jsonld');
+      const rows = await u.rows(); return rows.some((r) => r.startsWith('E-CTX-EXTERNAL')) ? true : `(d) the file was not refused with E-CTX-EXTERNAL: ${JSON.stringify(rows.slice(0, 3))}`;
+    });
+    return all(eq(before, null, 'no refusal notice before any save'), eq(st, VALIDATED, 'status'),
+      none === null ? true : `a download (${none.suggestedFilename()}) though the SDD fails R-S35`,
+      shown ? true : 'no visible data-testid="save-refusal" after the refused save',
+      eq(shown?.count, 1, 'one refusal notice'), eq(shown?.role, 'alert', 'the notice\'s role'),
+      eq(shown?.text, `Nothing was saved. ${KEY}: ${BLADE_MSG} (E-ACC-RANGE; its row is on the item.)`, 'the notice\'s text, its link aside (CV-O3, restated: the reason)'),
+      eq([shown?.reason, shown?.reasonQuoted], [BLADE_MSG, true], 'the reason (data-testid="save-refusal-reason"): the row\'s message, quoted'),
+      eq(vp, { width: 1280, height: 720 }, 'harness: the viewport is 1280 × 720'), saveTop && (saveTop.top === 0 || (saveTop.top > 0 && saveTop.atEnd)) ? true : `harness: Save SDD's top is not at the top of the viewport, nor is the page scrolled to its end: ${JSON.stringify(saveTop)}`,
+      atSave && saveTop && atSave.rect.top >= saveTop.top && atSave.rect.bottom - saveTop.top <= atSave.vh ? true : `the notice does not lie within one viewport height below the top of Save SDD: ${JSON.stringify({ notice: atSave?.rect, save: saveTop })}`,
+      atSave && atSave.rect.top >= 0 && atSave.rect.bottom <= atSave.vh && atSave.rect.left >= 0 && atSave.rect.right <= atSave.vw ? true : `the whole notice is not in the viewport with Save SDD at its top: ${JSON.stringify(atSave && { rect: atSave.rect, vw: atSave.vw, vh: atSave.vh })}`,
+      eq(itemAtSave.inView, false, `the item ${KEY} is not in the viewport with Save SDD at its top (rect ${JSON.stringify(itemAtSave.rect)})`),
+      eq(bladeRows.length, 1, `one problem row on ${KEY}: ${JSON.stringify(bladeRows)}`),
+      bladeRows[0]?.startsWith(`E-ACC-RANGE · ${KEY} · `) && bladeRows[0]?.endsWith(` — ${BLADE_MSG}`) ? true : `${KEY}'s problem row does not carry the same message: ${JSON.stringify(bladeRows[0])}`,
+      eq(decs, { server: `Accepted by ${BY}`, ct: [RECONSIDERING(BY), RECONSIDERING(BY)] }, 'the decisions after the refused save'),
+      eq(shown?.link, `Go to ${KEY}`, 'the link\'s text'), eq(asLink, 1, `a link (role link) named "Go to ${KEY}" in the notice`),
+      eq(shown?.linkLast, true, 'the link follows the text'),
+      eq(shown?.besideSave, true, `the notice is beside Save SDD (its nearest common ancestor with Save SDD holds no item): ${JSON.stringify(shown?.beside)}`),
+      eq(atTop.inView, false, 'harness: at the top of the page the item is out of view, so only the link can bring it'),
+      eq(place.focused, true, `after the link, the focused element is the item ${KEY} (activeElement: ${place.active})`),
+      eq(place.inView, true, `after the link, the item ${KEY} is in the viewport (rect ${JSON.stringify(place.rect)}, viewport height ${place.vh})`),
+      eq(still?.text ?? null, shown?.text ?? null, 'the notice stays until the next act (following the link is not an act)'),
+      eq(afterAct, null, `the notice after Reject on ${KEY}`), other, rb, rc, rd_, eq(s.requests, [], 'request log'));
+  });
+  await v010('W-PRO1-Δ17: Reconsider explained in 4. Decide: absent before, shown after Reconsider and Build prompt, gone after the validated reply or Keep as carried (CV-O2)', ['minimal/prompt-name.txt', 'minimal/proposal-name.txt'], async (s) => {
+    // W-PRO1-Δ9's steps
+    await s.openPrevious(W('minimal/sdd.jsonld')); await s.openSchema(F('minimal-organization.json'));
+    const n0 = await reconsiderNext(s);
+    await s.reconsider(KEYS[1]); const n1 = await reconsiderNext(s);
+    await s.build(); const n2 = await reconsiderNext(s);
+    await s.copy(0); await s.paste(rd(W('minimal/proposal-name.txt'))); const st = await s.status(); const n3 = await reconsiderNext(s);
+    // Keep as carried instead of the paste
+    const t = await session();
+    try {
+      await t.openPrevious(W('minimal/sdd.jsonld')); await t.openSchema(F('minimal-organization.json'));
+      await t.reconsider(KEYS[1]); await t.build(); const m1 = await reconsiderNext(t);
+      await t.keep(KEYS[1]); const m2 = await reconsiderNext(t);
+      return all(eq(n0.texts, [], 'reconsider-next before Reconsider'),
+        eq(n1.texts, [RECONSIDER_NEXT], 'reconsider-next after Reconsider on Name (CV-O2)'),
+        eq(n1.step, '4. Decide', `reconsider-next is in 4. Decide (the last step heading before it reads ${JSON.stringify(n1.stepText)})`),
+        eq(n2.texts, [RECONSIDER_NEXT], 'reconsider-next after Build prompt'),
+        eq(st, VALIDATED, 'status after minimal/proposal-name.txt'), eq(n3.texts, [], 'reconsider-next after the validated reply'),
+        eq(m1.texts, [RECONSIDER_NEXT], '(Keep as carried) reconsider-next after Reconsider and Build prompt'),
+        eq(m2.texts, [], '(Keep as carried) reconsider-next after Keep as carried'), eq([s.requests, t.requests], [[], []], 'request logs'));
+    } finally { await t.close(); }
+  });
   // ----- SDD-operator v0.9 (prop-007 N-4): a Normalized Source Contract (PR-O7, RV-O1, RV-O4) -----
   // The Jira reference for "every control ... enabled as for a Jira schema": W-JO1 steps 1–6 on the minimal schema.
   const jiraRelay = async () => { const j = await session(); try { return await relaySteps(j, F('minimal-organization.json'), () => pasted); } finally { await j.close(); } };
@@ -564,6 +961,6 @@ await scenes();
 await browser.close(); if (server) server.close();
 const out = arg('--out');
 if (out) writeFileSync(out, JSON.stringify({ environment: env, measurements: timings, results }, null, 2) + '\n');
-const failed = results.filter((r) => !r.ok).length;
-console.log(failed ? `\n${failed} of ${results.length} H-O1 checks failed` : `\nok: all ${results.length} H-O1 checks pass`);
+const failed = results.filter((r) => r.ok === false).length, skipped = results.filter((r) => r.ok === null).length;
+console.log((failed ? `\n${failed} of ${results.length - skipped} H-O1 checks failed` : `\nok: all ${results.length - skipped} H-O1 checks pass`) + (skipped ? `; ${skipped} skipped (pending fixtures)` : ''));
 process.exit(failed ? 1 : 0);

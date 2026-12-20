@@ -4,7 +4,7 @@
 // read-only. A status bar runs along the bottom. It drives site/project-mode.mjs over a folder the person picked.
 //
 // The page shows a person's terms: a draft is an unfinished work session, review details are a saved SDD's prompts,
-// replies and check reports. The files are unchanged: an SDD's review is found by replaying the work file that
+// replies, check reports and (v0.10) acts. The files are unchanged: an SDD's review is found by replaying the work file that
 // committed it, never attached and never written (prop-006 §2).
 //
 // Text rules as in app.mjs: every string from a file (paths, names, codes) is set as text inside a `data-quoted`
@@ -20,7 +20,10 @@ const HANDLE_KEY = 'sdd-project-folder';
 const WRITE_LABELS = ['SDD', 'record', 'revision'];
 export const REMOVE_TEXT = 'This removes the review details of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.';
 export const DISCARD_TEXT = 'This discards the draft and every decision in it. Nothing from it has been saved to the project.';
-export const NO_RERUN_TEXT = 'All mappings carry over to a new SDD from the same schema. Reopening a mapping isn\'t available yet.';
+/** CV-O4 (rc.3 UX review): New SDD from this, disabled only when no version of the SDD's schema is in the project. */
+export const NO_RERUN_TEXT = 'The schema this SDD was made from is not in this project. Add it to start a new SDD from this one.';
+/** CV-O4 (rc.3 UX review): a draft started from an SDD on the same version of its schema, by either route. */
+export const REOPENED_TEXT = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
 const NO_REVIEW_TEXT = 'The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.';
 const MISMATCH_TEXT = 'Review details were found, but they don\'t rebuild this SDD. This shows what the SDD records.';
 const CONFLICT_TEXT = 'This project has two current SDDs, saved on two PCs. Choose the one to keep.';
@@ -173,14 +176,18 @@ export function createProjectView(ui) {
   }
 
   async function onStart(input, previous) {
-    try { await begin(await st.pm.startSession({ input, previous }), previous ? 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.' : 'New SDD started.'); } catch (e) {
+    // CV-O4: the SDD's own schema version, or a copy of it with the same bytes (every mapping is then carried).
+    const own = previous ? sddOf(previous.path)?.schema : null;
+    const same = Boolean(own && (own.path === input.path || (own.sha256 && own.sha256 === input.sha256)));
+    try { await begin(await st.pm.startSession({ input, previous }), same ? REOPENED_TEXT : previous ? 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.' : 'New SDD started.'); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}: ${e?.message ?? ''}).`); ui.render();
     }
   }
 
   async function onNewFrom(entry) {
     if (!st.pm.rerunTarget(entry)) return;
-    try { await begin(await st.pm.newSddFrom(entry), 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
+    const same = st.pm.rerunTarget(entry) === entry.schema?.path || Boolean(entry.schema?.sha256 && entry.schema.sha256 === entry.schema.newestSha256);
+    try { await begin(await st.pm.newSddFrom(entry), same ? REOPENED_TEXT : 'Rerun started: unchanged mappings are carried; the rest go into the next prompt.'); } catch (e) {
       ui.say(`The draft could not start (${fail(e)}).`); ui.render();
     }
   }
@@ -226,7 +233,7 @@ export function createProjectView(ui) {
   function exportReview(op, session) {
     const material = st.pm.relayMaterial({ op, doc: session });
     ui.download(`sdd-review-${session.session}.json`, new TextEncoder().encode(JSON.stringify(material, null, 2) + '\n'), 'application/json');
-    ui.say('Review details downloaded: the prompts, replies and check reports.');
+    ui.say('Review details downloaded: the prompts, replies, check reports and acts.');
     ui.render();
   }
 

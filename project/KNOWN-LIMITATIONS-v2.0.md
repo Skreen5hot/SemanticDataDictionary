@@ -79,9 +79,9 @@ planned.
 ## The review
 
 Usability gaps found by the save-and-reopen check
-([`PILOT-RESULT.md`](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)), in priority order. Each is planned in
-[prop-009](../review/proposals/prop-009/) (draft, pending the registrar's review). Which of them v2.0.0 waits for is
-the registrar's scope decision.
+([`PILOT-RESULT.md`](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)), in priority order. The registrar chose option B: items 11
+and 12 are fixed in release candidate v2.0.0-rc.3 ([prop-009](../review/proposals/prop-009/) Draft 2), and v2.0.0
+waits for them. If rc.3 passes review, they leave this list. Item 13 is assessed separately.
 
 11. **Priority 1. A mistaken acceptance cannot be reconsidered after reopening.**
     - What happens: when a saved SDD is opened as the previous SDD, each accepted mapping is carried and shows no
@@ -89,18 +89,25 @@ the registrar's scope decision.
       every later SDD.
     - Meanwhile: open the contract without the previous SDD and review every item again from a new reply. This
       also redoes the decisions that were right, and the new reply may propose them differently.
-    - Planned: prop-009 §3.1, a **Reconsider** act that puts the mapping back into the next prompt, so a fresh
-      validated proposal can be accepted or rejected.
+    - Planned for rc.3: a **Reconsider** act that puts the mapping back into the next prompt, so a fresh validated
+      proposal can be accepted or rejected (prop-009 §4.1).
 
 12. **Priority 2. Before saving, a decision cannot be returned to undecided.**
     - What happens: Accept and Reject stay on a decided item, so a decision can be switched, but not cleared.
     - Meanwhile: press **Reject** to undo a mistaken Accept. The saved SDD is the same: a rejected and an undecided
       mapping are both listed as open. The page and the review details show it as rejected, not undecided.
-    - Planned: prop-009 §3.2, a **Clear decision** act.
+    - Planned for rc.3: a **Clear decision** act (prop-009 §4.1).
 
 13. **Priority 3. An expert cannot enter a corrected mapping.**
     - What happens: the LLM proposes and the person accepts or rejects. A rejected mapping stays open until a later
       reply proposes something acceptable.
     - Meanwhile: reject the mapping, note the correct one outside SDD, and ask for it again in a later reply.
-    - Planned: prop-009 §3.3, assessed separately: an expert's corrected proposal, checked by the existing checks
-      and explicitly accepted, with its origin recorded. It changes the SDD format, so it is not for v2.0.
+    - Planned: prop-009 P3, assessed separately: an expert's corrected proposal, checked by the existing checks and
+      explicitly accepted, with authorship and acceptance recorded separately. It changes the SDD format, so it is not
+      for v2.0; it may join `sddVersion` 4 only by an approved amendment before that format is final.
+
+14. **The checks validate a pasted reply; they do not authenticate who wrote it.**
+    - What happens: C-S4 checks the bytes that are pasted. A reply edited before it is pasted passes the same checks,
+      and the SDD records it as the reply, with its provenance. Names are not verified either (NG-S5).
+    - Meanwhile: paste the LLM's reply as it came. If a mapping is wrong, reject it rather than editing the reply.
+    - Planned: none. This is stated in the operator spec (NP-O6, rc.3).

@@ -6,10 +6,21 @@
 // origin-private file system: a real FileSystemDirectoryHandle, written by the page's real browser backend. The page
 // loads, then the context goes offline; every request after load is logged and must be none.
 //
-//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>]
+//   node harness/h-o3.mjs [--out <results.json>] [--headed] [--dist <dir>] [--only <regex>] [--rc2-dist <dir>]
+//
+// SDD-operator v0.10 (prop-009): W-PRJ-Δ7 to Δ9 at the end; revised again on the registrar's rc.3 UX review, W-PRJ-Δ13
+// (one route to reopen an SDD) and W-PRJ-Δ14 (New SDD from this with no version of its schema) after them, and W-PRJ-Δ5 and W-PRJ-Δ6 restated (New SDD from this enabled on the SDD's
+// own version). W-PRJ-Δ7 and Δ8 compare with rc.2's own page on the frozen
+// projects: --rc2-dist names a built rc.2 page; by default it is built once from git tag v2.0.0-rc.2 into the temp
+// directory. A scene whose frozen project or SDD v0.8.1 fixture is not in the tree yet is reported SKIP (pending).
 
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { exportJudged } from './relay-material.mjs';
+import { createHash } from 'node:crypto';
+import * as NSCSPEC from '../tools/lib/nsc-spec.mjs';
 import { createServer } from 'node:http';
 import { join, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,21 +38,27 @@ const BY = 'Aaron Damiano';
 // prop-006 §3 and the registrar's rulings on Q1 and Q3 (2026-11-07), exactly.
 const REMOVE_TEXT = 'This removes the review details of this SDD: its prompts, replies and check reports. The SDD itself is kept, and keeps their hashes.';
 const NO_REVIEW_TEXT = 'The review details of this SDD are not in the project (removed, or made elsewhere). This shows what the SDD records.';
-const NO_RERUN_TEXT = "All mappings carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.";
+// SDD-operator v0.10, revised again on the registrar's rc.3 UX review (CV-O4): New SDD from this is offered from the SDD's
+// own schema version too; the earlier tooltip (until rc.3 it was disabled there) must appear nowhere.
+const OLD_NO_RERUN_TEXT = "All mappings carry over to a new SDD from the same schema. Reopening a mapping isn't available yet.";
+const REOPENED = 'Every mapping is carried. To change one, press Reconsider on it; Build prompt then makes a replacement prompt for it.';
+/** Whether the earlier tooltip text is anywhere on the page (as a title or as text). */
+const oldTooltipShown = (s) => s.p.evaluate((t) => document.body.innerText.includes(t) || [...document.querySelectorAll('[title]')].some((e) => e.getAttribute('title') === t), OLD_NO_RERUN_TEXT);
 // The single-file fallback's explanation is the EPS module's own words (vendor/edge-project-store/browser/access.mjs).
 const NO_API = 'This browser cannot open folders: it does not have the File System Access API (Chrome and Edge on a computer have it). A tool such as SDD can still open and save single files instead of a project folder.';
 
 const results = [];
 const rec = (id, ok, detail = '') => { results.push({ id, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}${detail && !ok ? ': ' + detail : ''}`); };
+const skipRec = (id, why) => { if (ONLY && !ONLY.test(id)) return; results.push({ id, ok: null, detail: why }); console.log(`SKIP  ${id}: ${why}`); };
 const all = (...xs) => { for (const x of xs) if (x !== true) return x; return true; };
 const eq = (a, b, what) => (JSON.stringify(a) === JSON.stringify(b) ? true : `${what}: got ${JSON.stringify(a)?.slice(0, 400)}, want ${JSON.stringify(b)?.slice(0, 400)}`);
 const MIME = { '.html': 'text/html; charset=utf-8', '.jsonld': 'application/ld+json', '.json': 'application/json' };
 
-function serve() {
+function serve(dir = DIST) {
   return new Promise((res) => {
     const s = createServer((req, rsp) => {
       let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
-      const f = join(DIST, p); if (!f.startsWith(DIST) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; }
+      const f = join(dir, p); if (!f.startsWith(dir) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; }
       rsp.writeHead(200, { 'content-type': MIME[extname(f)] || 'application/octet-stream' }); rsp.end(readFileSync(f));
     }).listen(0, '127.0.0.1', () => res(s));
   });
@@ -62,13 +79,13 @@ async function computer({ folderAccess = true } = {}) {
   return context;
 }
 
-async function page(context) {
+async function page(context, base = BASE) {
   const p = await context.newPage();
   const requests = []; let loaded = false;
   p.on('request', (r) => { const u = r.url(); if (loaded && !/^(blob|data):/.test(u)) requests.push(u); });
   p.on('dialog', (d) => d.dismiss());
   await context.setOffline(false); // each page loads once, then the whole context is offline again
-  await p.goto(BASE, { waitUntil: 'load' });
+  await p.goto(base, { waitUntil: 'load' });
   loaded = true;
   await context.setOffline(true);
   const settle = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
@@ -310,7 +327,8 @@ await scene('W-PRJ-Δ3 (prop-006 §2, added check 1): an SDD opens with its full
   await c.close(); return r;
 });
 
-await scene('prop-006 change 7 and Q1: the sidebar tree by keyboard (arrows, Enter opens, Shift+F10 shows the actions); New SDD from this is disabled on the newest schema, with the reason', async () => {
+// W-PRJ-Δ5, restated at the rc.3 UX review: New SDD from this, in the menu and in the pane, is enabled (it was disabled).
+await scene('W-PRJ-Δ5 (prop-006 change 7 and Q1; restated at the rc.3 UX review): the sidebar tree by keyboard (arrows, Enter opens, Shift+F10 shows the actions); New SDD from this and Download SDD both enabled; the pane\'s New SDD from this enabled with no tooltip', async () => {
   const c = await computer(); const s = await page(c);
   await s.openFolder(); await s.makeProject('M3 keys');
   await s.addSchema(F('minimal-organization.json'));
@@ -334,16 +352,17 @@ await scene('prop-006 change 7 and Q1: the sidebar tree by keyboard (arrows, Ent
   await s.p.keyboard.press('Escape'); await s.settle();
   const closed = await s.p.getByRole('menu').count();
   const paneButton = s.p.getByRole('main').getByTestId('new-from');
-  const pane = [await paneButton.isDisabled(), await paneButton.getAttribute('title')];
+  const pane = [await paneButton.isEnabled(), await paneButton.getAttribute('title')];
   const r = all(eq(path.at(-1), `sdd:${sddPath}`, `arrow keys reach the SDD row: ${JSON.stringify(path)}`),
     eq(opened, 'SDD · Minimal Organization', 'Enter opens it'),
-    eq(items, [['New SDD from this', true, NO_RERUN_TEXT], ['Download SDD', false, '']], 'its actions (Q1: disabled, with the reason)'),
-    eq(closed, 0, 'Escape closes the menu'), eq(pane, [true, NO_RERUN_TEXT], 'the pane button (Q1)'),
+    eq(items.map(([t, d]) => [t, d]), [['New SDD from this', false], ['Download SDD', false]], 'its actions: New SDD from this and Download SDD, both enabled (restated at the rc.3 UX review)'),
+    eq(closed, 0, 'Escape closes the menu'), eq(pane, [true, null], 'the pane\'s New SDD from this: enabled, with no title (no tooltip)'),
+    eq(items.some(([, , t]) => t === OLD_NO_RERUN_TEXT), false, 'a menu item has the earlier tooltip'), eq(await oldTooltipShown(s), false, 'the earlier tooltip text is on the page'),
     eq(s.requests, [], 'requests after load'));
   await c.close(); return r;
 });
 
-await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this offered once a newer version is added, and the rerun draft carries every mapping', async () => {
+await scene('W-PRJ-Δ6 (v0.9, N-4; restated at the rc.3 UX review): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this enabled on the same version and once a newer version is added, and the rerun draft carries every mapping', async () => {
   const CID = 'nsc:gen:4a022d9dbb2b84f1';
   const c = await computer(); const s = await page(c);
   await s.openFolder(); await s.makeProject('N4 contract');
@@ -371,7 +390,7 @@ await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/
   const sddText = await s.readFile(sddPath);
   const record = JSON.parse(await s.readFile(sddPath + '.record.jsonld'));
   const paneButton = s.p.getByRole('main').getByTestId('new-from');
-  const before = [await paneButton.isDisabled(), await paneButton.getAttribute('title')];
+  const before = [await paneButton.isEnabled(), await paneButton.getAttribute('title')];
   // A newer extract of the same source (the same contractId). Reading of "the same row, now version 2": a schema row
   // reading the contractId shows version 2 and no schema row reads anything else; whether the first version keeps a
   // row of its own is not asserted. Wait for the file in source/, then for a row reading v2.
@@ -401,7 +420,7 @@ await scene('W-PRJ-Δ6 (v0.9, N-4): a contract in a project: kind nsc in source/
     eq(status, 'Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.', 'nsc/proposal-pasted.txt is validated'),
     sddBytesMatch(sddText, 'nsc/sdd.jsonld'),
     eq([record.kind, record.producedBy?.tool, record.producedBy?.version, record.inputs.map((i) => [i.role, i.relation, i.path])], ['sdd', 'sdd', '2.0.0', [['structure', 'dependency', src]]], 'the SDD record: the contract as its one structure dependency'),
-    eq(before, [true, NO_RERUN_TEXT], 'New SDD from this before a newer version: disabled, with the CV-O4 tooltip'),
+    eq(before, [true, null], 'New SDD from this on the SDD\'s own version: enabled, with no title (restated at the rc.3 UX review)'),
     eq(after.every(([l]) => l === CID), true, `every schema row reads the contractId: ${JSON.stringify(after)}`),
     v2Row ? true : `no schema row reading ${CID} shows version 2: ${JSON.stringify(after)}`,
     eq(v2Record?.kind, 'nsc', 'the second version in source/ also has kind nsc'),
@@ -425,8 +444,361 @@ await scene('W-PRJ-Δ4 (M3-7): with no folder access the page says so and the si
   await c.close(); return r;
 });
 
-await browser.close(); server.close();
-const failed = results.filter((x) => !x.ok).length;
-console.log(failed ? `\n${failed} of ${results.length} H-O3 checks failed` : `\nok: all ${results.length} H-O3 checks pass`);
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD-operator v0.10 (prop-009 AC5, CV-O4): W-PRJ-Δ7 to Δ9.
+// The frozen rc.2 project `src/test/fixtures/rc2-build-project.json` (test data written by v2.0.0-rc.2, not product code)
+// is read in the shape of `m3-build-project.json`: `about`, `sdd`, `files` {path: base64}. W-PRJ-Δ8 needs, beside each
+// draft, the SDD bytes rc.2 saved from it; the judge expects a top-level `draftSaves` {work-file path: base64 SDD bytes}
+// (assumed shape, to be reconciled with the builder). "Every draft is listed with the counts rc.2 listed" and "every item
+// shows the decision rc.2 recorded" are judged against rc.2 itself: the page of tag v2.0.0-rc.2, built from git
+// (`git archive` + its own tools/build-site.mjs) or given with --rc2-dist <dir>, opens the same frozen project in its
+// own origin, and what it shows is the reference. Independently of rc.2, each committed SDD's items are judged against
+// the SDD's own acceptance records.
+const FROZEN_RC2 = join(ROOT, 'src/test/fixtures/rc2-build-project.json');
+const FROZEN_M3 = join(ROOT, 'src/test/fixtures/m3-build-project.json');
+// Added to W-PRJ-Δ7 after the mutant runs (spec at 0243f0b): a frozen rc.2 project whose one committed review of
+// synthetic-it-assets.json (replies full/proposal-batch1-process.txt and full/proposal-batch2.txt, every item accepted)
+// fails SDD R-S35 (prop-009 §1.2 case A). Judged like the first one against rc.2's own page, with the review's prompts,
+// replies and items compared, and independently: its replies are those two files (proposalSha256), and the judge's own
+// R-S35 (tools/lib/nsc-spec.mjs, strict, ends from full/inventory.jsonld) fails it on ct:ot:Hard Drive (W-CS6-Δ16's key).
+const FROZEN_GAP = join(ROOT, 'src/test/fixtures/rc2-gap-project.json');
+function gapFixture(frozen) {
+  const out = []; const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+  const want = [sha(W('full/proposal-batch1-process.txt')), sha(W('full/proposal-batch2.txt'))].sort();
+  const ends = NSCSPEC.jiraEnds(JSON.parse(readFileSync(W('full/inventory.jsonld'), 'utf8')));
+  const sdds = committedSdds(frozen); let failing = 0;
+  for (const p of sdds) {
+    const o = JSON.parse(b64text(frozen.files[p]));
+    const got = [...new Set((o.mappings || []).map((m) => m.provenance?.proposalSha256).filter(Boolean))].sort();
+    const keys = NSCSPEC.rs35Keys(NSCSPEC.rs35Failures(o.mappings || [], (m) => ends.get(m.key) || [])).sorted;
+    if (keys.length) failing++;
+    if (JSON.stringify(got) === JSON.stringify(want)) {
+      if (!keys.includes('ct:ot:Hard Drive')) out.push(`${p}: the judge's R-S35 finds ${JSON.stringify(keys)}, want ct:ot:Hard Drive among them`);
+      if ((o.open || []).length) out.push(`${p}: open ${JSON.stringify(o.open)}, want every item accepted`);
+    }
+  }
+  if (!sdds.some((p) => JSON.stringify([...new Set((JSON.parse(b64text(frozen.files[p])).mappings || []).map((m) => m.provenance?.proposalSha256).filter(Boolean))].sort()) === JSON.stringify(want))) out.push(`no committed SDD whose replies are full/proposal-batch1-process.txt and full/proposal-batch2.txt (${sdds.length} committed)`);
+  if (!failing) out.push('no committed SDD fails R-S35 (judge)');
+  return out.length ? 'rc.2 gap project: ' + out.join(' | ') : true;
+}
+let rc2Base = null;
+async function rc2Page() {
+  if (rc2Base) return rc2Base;
+  let dir = arg('--rc2-dist') ? resolve(arg('--rc2-dist')) : null;
+  if (!dir) {
+    const tag = 'v2.0.0-rc.2'; const commit = spawnSync('git', ['-C', ROOT, 'rev-parse', `${tag}^{commit}`], { encoding: 'utf8' }).stdout.trim();
+    if (!commit) throw new Error(`git tag ${tag} not found: give --rc2-dist <dir>`);
+    const base = join(tmpdir(), `sdd-judge-rc2-${commit.slice(0, 12)}`); dir = join(base, 'dist');
+    if (!existsSync(join(dir, 'index.html'))) {
+      mkdirSync(join(base, 'src'), { recursive: true }); const tar = join(base, 'src.tar');
+      let r = spawnSync('git', ['-C', ROOT, 'archive', '--format=tar', '-o', tar, commit], { encoding: 'utf8' }); if (r.status) throw new Error('git archive: ' + r.stderr);
+      r = spawnSync('tar', ['-xf', 'src.tar', '-C', 'src'], { cwd: base, encoding: 'utf8' }); // relative paths: GNU tar reads `C:` as a host if (r.status) throw new Error('tar: ' + r.stderr);
+      r = spawnSync(process.execPath, [join(base, 'src/tools/build-site.mjs'), '--out', dir], { encoding: 'utf8' }); if (r.status) throw new Error('rc.2 build: ' + r.stderr);
+    }
+  }
+  const srv = await serve(dir); rc2Base = { url: `http://127.0.0.1:${srv.address().port}/`, srv, dir };
+  return rc2Base;
+}
+/** Write a frozen project's files into the context's project folder (OPFS 'M3 project'), byte for byte. */
+const loadProject = (s, files) => s.p.evaluate(async (files) => {
+  const root = await (await navigator.storage.getDirectory()).getDirectoryHandle('M3 project', { create: true });
+  for (const [path, b64] of Object.entries(files)) {
+    let d = root; const parts = path.split('/');
+    for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true });
+    const w = await (await d.getFileHandle(parts.at(-1), { create: true })).createWritable();
+    await w.write(Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0))); await w.close();
+  }
+}, files);
+const b64text = (b) => Buffer.from(b, 'base64').toString('utf8');
+/** What a page shows for an opened frozen project: draft rows, SDD rows, and each SDD's review (items and decisions). */
+async function captureProject(s) {
+  const earlier = s.tree.locator('[data-testid="earlier"]');
+  if ((await earlier.count()) && (await earlier.first().getAttribute('aria-expanded')) === 'false') { await earlier.first().click(); await s.settle(); }
+  const drafts = await s.tree.locator('[data-testid="draft"]').evaluateAll((els) => els.map((e) => ({ key: e.dataset.key, light: e.querySelector('.light')?.textContent.trim() ?? '', sr: e.querySelector('.sr')?.textContent.trim() ?? '', warning: e.querySelectorAll('[data-testid="warning"]').length })));
+  const sddKeys = await s.tree.locator('[data-testid="sdd"]').evaluateAll((els) => els.map((e) => e.dataset.key));
+  const sdds = {};
+  for (const k of sddKeys) {
+    await s.p.evaluate(() => { for (const e of document.querySelectorAll('[data-testid="review"], [data-testid="sdd-only"]')) e.dataset.judgeSeen = '1'; });
+    await s.tree.locator(`[data-testid="sdd"][data-key="${k}"]`).click();
+    await s.p.waitForFunction(() => [...document.querySelectorAll('[data-testid="review"], [data-testid="sdd-only"]')].some((e) => !e.dataset.judgeSeen), null, { timeout: 8000 }).catch(() => {});
+    await s.settle();
+    sdds[k] = await s.p.evaluate(() => {
+      const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+      return { title: norm(document.querySelector('[data-testid="pane-title"]')?.textContent), only: document.querySelector('[data-testid="sdd-only"]') ? norm(document.querySelector('[data-testid="sdd-only"]').textContent) : null,
+        prompts: document.querySelectorAll('[data-testid="review-prompts"] details').length, replies: document.querySelectorAll('[data-testid="review-replies"] details').length,
+        items: [...document.querySelectorAll('[data-testid="review-items"] [data-testid="item"]')].map((e) => [e.dataset.key, norm(e.querySelector('[data-testid="decision"]')?.textContent), e.querySelectorAll('button').length]) };
+    });
+  }
+  return { drafts, sdds };
+}
+/** A draft's items as shown when it is opened (resumed): key, decision text, undecided marker. */
+async function openDraft(s, sessionId) {
+  await s.tree.locator(`[data-testid="draft"][data-key="${sessionId}"]`).click();
+  await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  return s.p.locator('#items [data-testid="item"]').evaluateAll((els) => els.map((e) => [e.dataset.key, e.querySelector('[data-testid="decision"]')?.textContent.trim() ?? '', e.querySelector('[data-testid="undecided"]') ? 'undecided' : '']));
+}
+/** A frozen project opened on a page (rc.3 under test, or rc.2's own): its capture and the snapshots around it. */
+async function openFrozen(frozen, base) {
+  const c = await computer(); const s = await page(c, base);
+  await loadProject(s, frozen.files); const before = await s.snapshot();
+  await s.openFolder(); const cap = await captureProject(s); const after = await s.snapshot();
+  return { c, s, cap, before, after };
+}
+const committedSdds = (frozen) => Object.keys(frozen.files).filter((p) => /^sdd\/[^/]+\.jsonld$/.test(p) && !p.endsWith('.record.jsonld'));
+/** Independent of rc.2: every committed SDD shows its review (not the SDD-only view), and every mapping it records is an
+ *  item reading `Accepted by {acceptance.by}` (W-PRJ-Δ3's rule). */
+function reviewsShown(frozen, cap, what) {
+  const out = [];
+  for (const p of committedSdds(frozen)) {
+    const v = cap.sdds[p]; if (!v) { out.push(`${what}: no SDD row for ${p}`); continue; }
+    if (v.only !== null) out.push(`${what}: ${p} shows "${v.only}" instead of its review`);
+    if (!v.prompts || !v.replies) out.push(`${what}: ${p} review has ${v.prompts} prompt(s), ${v.replies} reply(ies)`);
+    const sdd = JSON.parse(b64text(frozen.files[p])); const shown = new Map(v.items.map(([k, d]) => [k, d]));
+    for (const m of sdd.mappings || []) if (m.acceptance && shown.get(m.key) !== `Accepted by ${m.acceptance.by}`) out.push(`${what}: ${p} item ${m.key} reads ${JSON.stringify(shown.get(m.key))}, want "Accepted by ${m.acceptance.by}"`);
+    if (v.items.some(([, , b]) => b)) out.push(`${what}: ${p} review items carry buttons`);
+  }
+  return out.length ? out.slice(0, 6).join(' | ') : true;
+}
+const pendingFrozen = (id) => { if (existsSync(FROZEN_RC2)) return false; skipRec(id, 'the frozen project src/test/fixtures/rc2-build-project.json is not in this tree yet (builder, prop-009 step 1)'); return true; };
+
+await scene('W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every committed SDD shows its review as rc.2 showed it; every draft listed with rc.2\'s counts; opening writes nothing. The rc.2 gap project (a committed SDD that fails R-S35) shows its review as rc.2 did. The M3 project (sdd-work/1) still shows its review', async () => {
+  const id = 'W-PRJ-Δ7'; const res = [];
+  for (const [file, name] of [[FROZEN_RC2, 'rc.2 project'], [FROZEN_GAP, 'rc.2 gap project'], [FROZEN_M3, 'M3 project']]) {
+    if (!existsSync(file)) {
+      if (file === FROZEN_RC2 && pendingFrozen(`${id}: the frozen rc.2 project`)) continue;
+      if (file === FROZEN_GAP) { skipRec(`${id}: the frozen rc.2 gap project (a committed review that fails R-S35)`, 'src/test/fixtures/rc2-gap-project.json is not in this tree yet (builder, after the mutant runs)'); continue; }
+      res.push(`${name}: ${file} missing`); continue;
+    }
+    const frozen = JSON.parse(readFileSync(file, 'utf8'));
+    if (file === FROZEN_GAP) res.push(gapFixture(frozen));
+    const cur = await openFrozen(frozen, BASE); const ref = await openFrozen(frozen, (await rc2Page()).url);
+    res.push(all(reviewsShown(frozen, cur.cap, name), eq(cur.after, cur.before, `${name}: opening the project and every SDD changed a file (sha256, size or time)`),
+      eq(cur.cap.drafts, ref.cap.drafts, `${name}: draft rows (counts) vs rc.2's`), eq(Object.keys(cur.cap.sdds).sort(), Object.keys(ref.cap.sdds).sort(), `${name}: SDD rows vs rc.2's`),
+      eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, v.items])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, v.items])), `${name}: every review's items and decisions vs rc.2's`),
+      file === FROZEN_GAP ? eq(Object.fromEntries(Object.entries(cur.cap.sdds).map(([k, v]) => [k, [v.only, v.prompts, v.replies]])), Object.fromEntries(Object.entries(ref.cap.sdds).map(([k, v]) => [k, [v.only, v.prompts, v.replies]])), `${name}: every review's prompts and replies vs rc.2's`) : true,
+      eq([cur.s.requests, ref.s.requests], [[], []], `${name}: requests after load`)));
+    await cur.c.close(); await ref.c.close();
+  }
+  return all(...res);
+});
+
+if (!existsSync(FROZEN_RC2)) pendingFrozen('W-PRJ-Δ8 (v0.10, AC5): an rc.2 draft continued');
+else await scene('W-PRJ-Δ8 (v0.10, AC5): an rc.2 draft continued: rc.2\'s decisions shown; with no new act the save gives the bytes rc.2 saved (except at); the work file becomes sdd-work/3 with the draft\'s acts first, unchanged', async () => {
+  const frozen = JSON.parse(readFileSync(FROZEN_RC2, 'utf8'));
+  if (!frozen.draftSaves || typeof frozen.draftSaves !== 'object' || !Object.keys(frozen.draftSaves).length) return 'the frozen project has no draftSaves {work-file path: base64 SDD bytes} (the shape the judge assumed; see the header of this section)';
+  const res = [];
+  for (const [wp, saveB64] of Object.entries(frozen.draftSaves)) {
+    if (!frozen.files[wp]) { res.push(`draftSaves names ${wp}, which is not in files`); continue; }
+    const work = JSON.parse(b64text(frozen.files[wp])); const sid = work.session;
+    const rc2 = await computer(); const r2 = await page(rc2, (await rc2Page()).url); await loadProject(r2, frozen.files); await r2.openFolder(); const want = await openDraft(r2, sid); await rc2.close();
+    const c = await computer(); const s = await page(c); await loadProject(s, frozen.files); await s.openFolder();
+    const shown = await openDraft(s, sid);
+    await s.save();
+    const heads = s.p.locator('[data-testid="dialog-heads"]');
+    await s.p.waitForFunction(() => document.querySelector('[data-testid="dialog-heads"]') || /^Saved to the project: sdd\//.test(document.querySelector('[data-testid="message"]')?.textContent ?? ''), null, { timeout: 15000 });
+    if (await heads.count()) await heads.getByRole('button', { name: 'Save anyway', exact: true }).click(); // a newer head in the frozen project: not this scene's subject
+    const path = await s.waitCommitted(); const text = await s.readFile(path);
+    const after = JSON.parse(await s.readFile(wp));
+    const want2 = JSON.parse(b64text(saveB64)); const got = JSON.parse(text);
+    const at = (o) => (o.mappings || []).map((m) => m.acceptance?.at).filter(Boolean);
+    const okAt = at(got).every((x) => /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)) ? true : `${wp}: a malformed acceptance.at`;
+    for (const o of [got, want2]) for (const m of o.mappings || []) if (m.acceptance) m.acceptance.at = '—';
+    const canon = (v) => JSON.stringify(v, null, 2) + '\n';
+    res.push(all(eq(shown, want, `${wp}: the items and decisions vs rc.2's`), canon(JSON.parse(text)) === text ? true : `${wp}: saved SDD is not canonical (R-S1)`, okAt,
+      eq(got, want2, `${wp}: saved SDD vs the bytes rc.2 saved from the draft (acceptance.at masked)`), eq(after.format, 'sdd-work/3', `${wp}: work format after the save`),
+      eq((after.acts || []).slice(0, (work.acts || []).length), work.acts || [], `${wp}: the draft's acts first and unchanged`), eq(s.requests, [], `${wp}: requests after load`)));
+    await c.close();
+  }
+  return all(...res);
+});
+
+const P9_NEED = ['minimal/prompt-name.txt', 'minimal/proposal-name.txt', 'minimal/check-report-name.jsonld', 'minimal/sdd-withdrawn.jsonld'].filter((f) => !existsSync(W(f)));
+if (P9_NEED.length) skipRec('W-PRJ-Δ9 (v0.10): Reconsider in a project', `fixture not yet issued (SDD v0.8.1 generator): ${P9_NEED.join(', ')}`);
+else await scene('W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10\'s acts on a rerun of the minimal schema) → the SDD saved equals minimal/sdd-withdrawn.jsonld; the previous SDD unchanged; work file sdd-work/3; Export review details has the acts', async () => {
+  const c = await computer(); const s = await page(c); const t0 = Date.now();
+  await s.openFolder(); await s.makeProject('P9 reconsider');
+  await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
+  const prevPath = await s.waitCommitted(); const prevText = await s.readFile(prevPath);
+  await s.openSchema();
+  await s.p.getByRole('main').getByRole('button', { name: 'Rerun from current SDD', exact: true }).click();
+  await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  const rb = s.p.locator(`#items [data-testid="item"][data-key="${KEYS[1]}"]`).getByRole('button', { name: 'Reconsider', exact: true });
+  if (!(await rb.count())) { await c.close(); return `no Reconsider button on ${KEYS[1]} in the rerun draft`; }
+  await rb.click(); await s.settle();
+  await s.build(); const prompt = await s.copy();
+  const paste = rd(W('minimal/proposal-name.txt')); await s.paste(paste); await s.name('Dana');
+  await s.p.locator(`#items [data-testid="item"][data-key="${KEYS[1]}"]`).getByRole('button', { name: 'Reject', exact: true }).click(); await s.settle();
+  await s.waitSaved(); await s.save(); const path = await s.waitCommitted(); const text = await s.readFile(path);
+  const prev = JSON.parse(prevText), got = JSON.parse(text);
+  const carriedSame = eq(got.mappings.map((m) => JSON.stringify(m)), prev.mappings.filter((m) => m.key !== KEYS[1]).map((m) => JSON.stringify(m)), 'carried mappings byte-identical to the project\'s previous SDD');
+  const works = []; for (const f of await s.list('sdd/work')) { const w = JSON.parse(await s.readFile(`sdd/work/${f}`)); if (JSON.stringify(w).includes(path)) works.push(w); }
+  await s.p.getByRole('main').getByRole('button', { name: 'More actions' }).click();
+  const [dl] = await Promise.all([s.p.waitForEvent('download'), s.p.getByRole('menuitem', { name: 'Export review details' }).click()]);
+  const ex = { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) };
+  const r = all(eq(prompt, rd(W('minimal/prompt-name.txt')), 'the prompt vs minimal/prompt-name.txt'),
+    sddBytesMatch(text, 'minimal/sdd-withdrawn.jsonld'), carriedSame, eq(await s.readFile(prevPath), prevText, 'the previous SDD\'s file in the project'),
+    eq(works.map((w) => w.format), ['sdd-work/3'], 'the session\'s work file (naming the saved SDD) and its format'),
+    exportJudged(ex, { prompt, paste, report: W('minimal/check-report-name.jsonld'), t0, acts: [['reconsider', KEYS[1], null], ['reject', KEYS[1], 'Dana']] }),
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// SDD-operator v0.10, revised again on the registrar's rc.3 UX review (CV-O4): W-PRJ-Δ13, one route to reopen an SDD.
+// New SDD from this on the SDD's own (newest) schema version and the schema's Rerun from current SDD start the same
+// draft, with the same items, texts and message (UI contract row "Reopened draft").
+/** A draft's items as shown: key, decision text, visible enabled button names, undecided marker. */
+const draftItems = (s) => s.p.locator('#items [data-testid="item"]').evaluateAll((els) => els.map((e) => {
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const vis = (b) => !!(b.offsetWidth || b.offsetHeight || b.getClientRects().length);
+  return { key: e.dataset.key, decision: norm(e.querySelector('[data-testid="decision"]')?.textContent), buttons: [...e.querySelectorAll('button')].filter((b) => vis(b) && !b.disabled).map((b) => norm(b.textContent)),
+    undecided: Boolean(e.querySelector('[data-testid="undecided"]') || e.hasAttribute('data-undecided') || /\bundecided\b/.test(e.innerText)) };
+}));
+const draftView = async (s) => ({ title: await s.title(), message: (await s.p.locator('[data-testid="message"]').count()) ? (await s.message()).replace(/\s+/g, ' ').trim() : null, items: await draftItems(s) });
+const reopenedOk = (v, what) => all(eq(v.message, REOPENED, `${what}: the message (CV-O4)`), eq(v.items.length, KEYS.length, `${what}: items`),
+  eq(v.items.map((x) => x.decision), KEYS.map(() => `Accepted by ${BY}`), `${what}: every item reads Accepted by ${BY}`),
+  eq(v.items.filter((x) => !x.buttons.includes('Reconsider')).map((x) => x.key), [], `${what}: items without Reconsider`),
+  eq(v.items.filter((x) => x.undecided).map((x) => x.key), [], `${what}: items reading undecided`));
+
+await scene('W-PRJ-Δ13 (rc.3 UX review, CV-O4): one route to reopen an SDD: New SDD from this on the SDD\'s own version is enabled with no title and starts a draft with every mapping carried and the message; after Discard draft, Rerun from current SDD gives the same items, texts and message', async () => {
+  const c = await computer(); const s = await page(c);
+  // W-PRJ-N to its save
+  await s.openFolder(); await s.makeProject('UX reopen');
+  await s.addSchema(F('minimal-organization.json')); await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
+  const sddPath = await s.waitCommitted();
+  const schemaRows = await s.tree.locator('[data-testid="schema"]').count();
+  // Open the SDD
+  await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click();
+  await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+  const btn = s.p.getByRole('main').getByTestId('new-from');
+  const state = [await btn.innerText().then((t) => t.trim()), await btn.isEnabled(), await btn.getAttribute('title')];
+  const oldTip1 = await oldTooltipShown(s);
+  let a = null, b = null, discarded = null, dialogText = null, preRerun = null;
+  if (state[1]) {
+    await btn.click();
+    await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+    a = await draftView(s);
+    // Discard draft (the draft row's actions; its confirmation)
+    await s.waitSaved().catch(() => {});
+    const row = s.tree.locator('[data-testid="draft"]');
+    if (await row.count()) {
+      await row.first().click({ button: 'right' });
+      await s.p.getByRole('menu').getByRole('menuitem', { name: 'Discard draft', exact: true }).click();
+      const dlg = s.p.locator('[data-testid="dialog-discard"]'); await dlg.waitFor();
+      dialogText = (await dlg.innerText()).replace(/\s+/g, ' ').trim();
+      await dlg.getByRole('button', { name: 'Discard', exact: true }).click();
+      await s.p.waitForFunction(() => !document.querySelector('[data-testid="draft"]'), null, { timeout: 10000 }).catch(() => {});
+      await s.settle(); discarded = await s.tree.locator('[data-testid="draft"]').count();
+    }
+    // open the schema → Rerun from current SDD
+    await s.openSchema(); preRerun = (await draftView(s)).message;
+    await s.p.getByRole('main').getByRole('button', { name: 'Rerun from current SDD', exact: true }).click();
+    await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle();
+    b = await draftView(s);
+  }
+  const r = all(eq(schemaRows, 1, 'one schema (the SDD is from the newest version of its schema)'),
+    eq(state, ['New SDD from this', true, null], 'the SDD\'s New SDD from this: enabled, with no title'), eq(oldTip1, false, 'the earlier tooltip text is on the page'),
+    a ? reopenedOk(a, 'New SDD from this') : 'no draft from New SDD from this',
+    eq(discarded, 0, 'draft rows after Discard draft'),
+    dialogText === null || dialogText.includes('This discards the draft and every decision in it. Nothing from it has been saved to the project.') ? true : `the discard confirmation reads ${JSON.stringify(dialogText)}`,
+    preRerun === REOPENED ? 'harness: the message already read the reopened text before Rerun from current SDD, so the message of the rerun is not observed' : true,
+    b ? reopenedOk(b, 'Rerun from current SDD') : 'no draft from Rerun from current SDD',
+    a && b ? eq(b, a, 'Rerun from current SDD vs New SDD from this: the same draft (title, message, items, texts and controls)') : true,
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+// W-PRJ-Δ14 (rc.3, CV-O4): New SDD from this with no version of its schema in the project. The schema's file is deleted
+// "outside the page": from a page of the same origin that is not the app (a 404 path of the test server), through OPFS,
+// with the app's page closed. Locators: the pane's `new-from` (UI contract); the row's right-click menu (UI contract);
+// the row's hover actions (spec text; the UI contract names no locator: a visible button named "New SDD from this"
+// inside the SDD's row while the pointer is on it).
+const NO_SCHEMA_TEXT = 'The schema this SDD was made from is not in this project. Add it to start a new SDD from this one.';
+/** The SDD's New SDD from this, in the pane, in the row's hover actions and in the row's menu: [enabled, title]. */
+async function newFromStates(s, sddPath) {
+  const pane = s.p.getByRole('main').getByTestId('new-from');
+  const paneState = (await pane.count()) ? [await pane.isEnabled(), await pane.getAttribute('title')] : null;
+  const row = s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`);
+  await row.hover(); await s.settle();
+  const hb = row.getByRole('button', { name: 'New SDD from this', exact: true });
+  const hoverState = (await hb.count()) && (await hb.first().isVisible()) ? [await hb.first().isEnabled(), await hb.first().getAttribute('title')] : null;
+  await row.click({ button: 'right' }); const menu = s.p.getByRole('menu'); let menuState = null;
+  if (await menu.count()) { const mi = menu.getByRole('menuitem', { name: 'New SDD from this', exact: true }); if (await mi.count()) menuState = [await mi.isEnabled(), await mi.getAttribute('title')]; await s.p.keyboard.press('Escape'); await s.settle(); }
+  await s.p.mouse.move(0, 0); await s.settle();
+  return { pane: paneState, hover: hoverState, menu: menuState };
+}
+await scene('W-PRJ-Δ14 (rc.3, CV-O4): the SDD\'s schema file deleted from source/ outside the page → New SDD from this (pane and row hover action) disabled with its exact title, starting nothing and writing nothing; Add schema again → enabled with no title, and it starts a draft on the re-added schema with every mapping carried and the reopened-draft text', async () => {
+  const c = await computer(); let s = await page(c);
+  // W-PRJ-N to its save
+  await s.openFolder(); await s.makeProject('No schema');
+  await s.addSchema(F('minimal-organization.json'));
+  const schemaPath = await s.tree.locator('[data-testid="schema"]').first().getAttribute('data-key');
+  await s.openSchema(); await s.start(); await relay(s); await s.waitSaved(); await s.save();
+  const sddPath = await s.waitCommitted();
+  await s.p.close();
+  // outside the page: delete the schema's file, keeping every other file
+  await c.setOffline(false); const q = await c.newPage(); await q.goto(BASE + 'judge-not-the-app'); await c.setOffline(true);
+  const removed = await q.evaluate(async (path) => {
+    let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('M3 project'); const parts = path.split('/');
+    for (const x of parts.slice(0, -1)) d = await d.getDirectoryHandle(x);
+    await d.removeEntry(parts.at(-1)); const left = []; for await (const [n] of d.entries()) left.push(n); return left;
+  }, schemaPath);
+  await q.close();
+  s = await page(c);
+  await s.openFolder();
+  const listed = await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).count();
+  await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click();
+  await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle();
+  const opened = await s.title();
+  const off = await newFromStates(s, sddPath);
+  // clicking it (a disabled control: forced, as a pointer would press it) starts no draft and writes nothing
+  const before = await s.snapshot();
+  const pane = s.p.getByRole('main').getByTestId('new-from');
+  if (await pane.count()) await pane.click({ force: true }).catch(() => {});
+  await s.settle(); await s.p.waitForTimeout(1000);
+  const afterClick = { title: await s.title(), drafts: await s.tree.locator('[data-testid="draft"]').count(), same: JSON.stringify(await s.snapshot()) === JSON.stringify(before) };
+  // Add schema minimal-organization.json again
+  await s.addSchema(F('minimal-organization.json'));
+  if (!/^SDD · /.test(await s.rawTitle())) { await s.tree.locator(`[data-testid="sdd"][data-key="${sddPath}"]`).click(); await s.p.waitForFunction(() => /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? '')); await s.settle(); }
+  const on = await newFromStates(s, sddPath);
+  // (spec, restated) click it → a draft on the re-added schema, with the reopened-draft text, every item carried
+  const newSchema = (await s.tree.locator('[data-testid="schema"]').evaluateAll((els) => els.map((e) => e.dataset.key))).filter((k) => k !== schemaPath);
+  const worksBefore = new Set(await s.list('sdd/work').catch(() => []));
+  let draft = null;
+  const paneBtn = s.p.getByRole('main').getByTestId('new-from');
+  if (on.pane && on.pane[0]) {
+    await paneBtn.click();
+    await s.p.waitForFunction(() => /^Draft · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {}); await s.settle();
+    await s.waitSaved().catch(() => {});
+    const newWorks = (await s.list('sdd/work').catch(() => [])).filter((n) => !worksBefore.has(n));
+    const workTexts = []; for (const n of newWorks) workTexts.push(await s.readFile(`sdd/work/${n}`));
+    draft = { title: await s.rawTitle(), view: await draftView(s), works: newWorks.length,
+      onNew: workTexts.some((t) => newSchema.some((k) => t.includes(k))), onOld: workTexts.some((t) => t.includes(schemaPath)) };
+  }
+  const r = all(eq(removed.includes(schemaPath.split('/').at(-1)), false, 'harness: the schema file was deleted'),
+    eq(removed.some((n) => n.endsWith('.record.jsonld')), true, 'harness: every other file kept (the schema\'s record is still in source/)'),
+    eq(listed, 1, 'the SDD is listed'), eq(opened, 'SDD · Minimal Organization', 'the SDD opens'),
+    eq(off.pane, [false, NO_SCHEMA_TEXT], 'the pane\'s New SDD from this with no schema: disabled, with its title'),
+    eq(off.hover, [false, NO_SCHEMA_TEXT], 'the row\'s hover action New SDD from this with no schema: disabled, with its title'),
+    off.menu === null || off.menu[0] === false ? true : `the row menu's New SDD from this is enabled with no schema: ${JSON.stringify(off.menu)}`,
+    eq(afterClick, { title: 'SDD · Minimal Organization', drafts: 0, same: true }, 'clicking the disabled New SDD from this: no draft, nothing written'),
+    eq(on.pane, [true, null], 'the pane\'s New SDD from this after Add schema: enabled, with no title'),
+    // Reading (recorded): "enabled with no title" binds the pane's control (UI contract, "An SDD open"); the row's hover
+    // action is an icon control that may carry its own name as its tooltip, but never the "not in this project" text.
+    on.hover && on.hover[0] === true && (on.hover[1] === null || on.hover[1] === 'New SDD from this') ? true : `the row's hover action New SDD from this after Add schema: want enabled, with no title or only its own name, got ${JSON.stringify(on.hover)}`,
+    draft ? true : 'no draft from New SDD from this after Add schema',
+    eq(newSchema.length, 1, `harness: one re-added schema row: ${JSON.stringify(newSchema)}`),
+    draft ? eq(/^Draft · /.test(draft.title), true, `a draft opens: ${draft.title}`) : true,
+    draft ? eq(draft.view.message, REOPENED, `the draft's message (CV-O4: a copy with the SDD's own bytes counts as its own version)`) : true,
+    draft ? eq([draft.view.items.length, draft.view.items.filter((x) => x.decision !== `Accepted by ${BY}`).map((x) => x.key)], [KEYS.length, []], 'every item reads Accepted by Aaron Damiano') : true,
+    draft ? eq([draft.works >= 1, draft.onNew, draft.onOld], [true, true, false], `the draft is on the re-added schema (its work file names the re-added schema's path, not the deleted one)`) : true,
+    on.menu === null || on.menu[0] === true ? true : `the row menu's New SDD from this after Add schema: ${JSON.stringify(on.menu)}`,
+    eq(s.requests, [], 'requests after load'));
+  await c.close(); return r;
+});
+
+await browser.close(); server.close(); if (rc2Base) rc2Base.srv.close();
+const failed = results.filter((x) => x.ok === false).length, skipped = results.filter((x) => x.ok === null).length;
+console.log((failed ? `\n${failed} of ${results.length - skipped} H-O3 checks failed` : `\nok: all ${results.length - skipped} H-O3 checks pass`) + (skipped ? `; ${skipped} skipped (pending fixtures)` : ''));
 const out = arg('--out'); if (out) writeFileSync(out, JSON.stringify({ chromium: browser.version(), results }, null, 2) + '\n');
 process.exitCode = failed ? 1 : 0;

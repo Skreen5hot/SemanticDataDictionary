@@ -1022,6 +1022,80 @@ witness('W-CS7-Δ18 (multi-line entries SDD ignores: every key unchanged)', () =
 witness('W-CS7-Δ19 (built v0.4.1, the shared User multi-line at both paths: every key unchanged)', () => nscPlan(NSC('v041/jira-users-shared-user.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-v041-jira-users-shared-user.jsonld'));
 witness('W-CS7-Δ20 (built v0.4.1, the producer version alone: every key unchanged)', () => nscPlan(NSC('v041/jira-users.contract.json'), W('nsc/sdd-jira-users.jsonld'), 'nsc/rerun-plan-v041-jira-users.jsonld'));
 
+// ---------- C-S6, SDD v0.8.1 (prop-009): R-S35 and deciding a carried mapping again ----------
+// The inputs of W-CS6-Δ16–Δ20 are built here from the spec text (the generator issues the governed fixtures; these
+// tests do not depend on them): each reply is a witness reply with the stated change, checked by the CLI first.
+const FINV = W('full/inventory.jsonld');
+const fenced = (file) => { const t = read(W(file)).toString('utf8'); const i = t.indexOf('```json'); return JSON.parse(i < 0 ? t : t.slice(i + 7, t.lastIndexOf('```'))); };
+const FULL_VALID = fenced('full/proposal-valid.txt').mappings;
+const PROCESS = 'bfo:BFO_0000015';
+/** C-S3 with --keys, then a reply to that prompt from `mappings`, checked (C-S4): {prompt, paste, report} paths. */
+function relayKeys(sk, inv, keys, mappings) {
+  const { r, d } = promptDir(sk, inv, '--keys', put('keys.json', JSON.stringify(keys)));
+  if (r.status !== 0) throw new Error(`prompt exit ${r.status} ${r.stderr}`);
+  const prompt = path.join(d, 'prompt-1-of-1.txt');
+  const header = (name) => read(prompt).toString('utf8').split('\n').find((l) => l.startsWith(`${name}: `)).slice(name.length + 2);
+  const paste = put('reply.txt', JSON.stringify({ skeletonSha256: header('skeleton'), batch: header('batch'), mappings }, null, 2));
+  const c = check(sk, prompt, paste);
+  if (c.v?.status !== 'validated') throw new Error(`reply not validated: ${c.r.stdout}`);
+  return { prompt, paste, report: put('report.jsonld', c.r.stdout) };
+}
+const byKeyOf = (v) => new Map(v.mappings.map((m) => [m.key, m]));
+const DECBY = (by, decisions) => put('decisions.json', JSON.stringify({ by, decisions, nullEquivalents: {} }));
+
+witness('R-S35 / W-CS6-Δ16 (decisions across batches): every slot accepted -> exit 1 E-ACC-RANGE on ct:ot:Hard Drive, nothing written', () => {
+  const lines = read(W('full/prompt-1-of-2.txt')).toString('utf8').split('\n');
+  const data = lines.slice(lines.indexOf('-----BEGIN DATA (untrusted)-----') + 1, lines.indexOf('-----END DATA-----'));
+  const batch1Keys = new Set(data.map((l) => JSON.parse(l).key));
+  const mappings = FULL_VALID.filter((m) => batch1Keys.has(m.key)).map((m) => (m.key === 'ot:Server' ? { ...m, referentClass: PROCESS } : m.key === 'ct:ot:Blade Server' ? { ...m, relation: 'sdd:NoRelation' } : m));
+  const paste = put('batch1.txt', JSON.stringify({ skeletonSha256: fenced('full/proposal-valid.txt').skeletonSha256, batch: '1/2', mappings }, null, 2));
+  const c = check(FSK, W('full/prompt-1-of-2.txt'), paste);
+  if (c.v?.status !== 'validated') return `batch 1 not validated: ${c.r.stdout}`;
+  const all2 = json(read(FSK)).slots.map((x) => ({ key: x.key, decision: 'accept' }));
+  const out = tmp('never.jsonld');
+  const r = accept(FSK, FINV, DEC(all2), [[put('r1.jsonld', c.r.stdout), paste], [W('full/check-report-batch2.jsonld'), W('full/proposal-batch2.txt')]], '--out', out);
+  const e = (() => { try { return json(Buffer.from(r.stderr)); } catch { return {}; } })();
+  return all(refused(r, 1, 'E-ACC-RANGE', out), expect(e.key === 'ct:ot:Hard Drive' && e.rule === 'R-S35', r.stderr),
+    expect(/bfo:BFO_0000176/.test(e.message) && /\brange\b/.test(e.message) && /ot:Server/.test(e.message), `message names the relation, side and type: ${e.message}`),
+    expect(!/\b(correct|approved|accepted|verified)\b/i.test(e.message), 'an R-S14 word'));
+});
+witness('R-S35 / W-CS6-Δ17 (a type decided again over a previous SDD): accept ot:Server as a process -> exit 1 E-ACC-RANGE on ct:ot:Blade Server', () => {
+  const x = relayKeys(FSK, FINV, ['ot:Server'], [{ ...FULL_VALID.find((m) => m.key === 'ot:Server'), referentClass: PROCESS }]);
+  const out = tmp('never.jsonld');
+  const r = accept(FSK, FINV, DEC([{ key: 'ot:Server', decision: 'accept' }]), [[x.report, x.paste]], '--previous', W('full/sdd.jsonld'), '--out', out);
+  return all(refused(r, 1, 'E-ACC-RANGE', out), expect(json(Buffer.from(r.stderr)).key === 'ct:ot:Blade Server', r.stderr));
+});
+witness('R-S35 / W-CS6-Δ18 (the connected relations decided too): Server accepted, both containments rejected -> exit 0; both open; every other mapping byte-identical', () => {
+  const keys = ['ct:ot:Blade Server', 'ct:ot:Hard Drive', 'ot:Server'];
+  const x = relayKeys(FSK, FINV, keys, [{ ...FULL_VALID.find((m) => m.key === 'ot:Server'), referentClass: PROCESS },
+    { ...FULL_VALID.find((m) => m.key === 'ct:ot:Blade Server'), relation: 'sdd:NoRelation' }, { ...FULL_VALID.find((m) => m.key === 'ct:ot:Hard Drive'), relation: 'sdd:NoRelation' }]);
+  const r = accept(FSK, FINV, DEC([{ key: 'ot:Server', decision: 'accept' }, { key: 'ct:ot:Blade Server', decision: 'reject' }, { key: 'ct:ot:Hard Drive', decision: 'reject' }]),
+    [[x.report, x.paste]], '--previous', W('full/sdd.jsonld'));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), prev = json(read(W('full/sdd.jsonld')));
+  const now = byKeyOf(v);
+  const others = prev.mappings.filter((m) => !keys.includes(m.key));
+  return all(expect(now.get('ot:Server').referentClass === PROCESS && now.get('ot:Server').provenance.proposalSha256 === json(read(x.report)).proposalSha256, 'Server\'s new record'),
+    expect(keys.slice(0, 2).every((k) => v.open.includes(k) && !now.has(k)), `open ${JSON.stringify(v.open)}`),
+    expect(others.every((m) => eq(now.get(m.key), m)), 'another mapping changed'), expect(v.mappings.length === others.length + 1, 'mapping count'));
+});
+witness('W-CS6-Δ19 (rejecting a carried mapping): --previous minimal/sdd.jsonld, reject Name -> open [Name]; the other two byte-identical', () => {
+  const r = accept(MSK, MIN, DEC([{ key: 'at:Organization/Name', decision: 'reject' }]), [N_PAIR], '--previous', W('minimal/sdd.jsonld'));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), prev = json(read(W('minimal/sdd.jsonld')));
+  return all(expect(eq(v.open, ['at:Organization/Name']), `open ${JSON.stringify(v.open)}`),
+    expect(eq(v.mappings, prev.mappings.filter((m) => m.key !== 'at:Organization/Name')), 'the other two are not byte-identical'));
+});
+witness('W-CS6-Δ20 (accepting a carried mapping again): --previous minimal/sdd.jsonld, Name re-accepted by Dana -> a new record; the other two byte-identical', () => {
+  const x = relayKeys(MSK, MIN, ['at:Organization/Name'], [{ ...nProposal().mappings.find((m) => m.key === 'at:Organization/Name'), rationale: 'Reconsidered witness mapping.' }]);
+  const r = accept(MSK, MIN, DECBY('Dana', [{ key: 'at:Organization/Name', decision: 'accept' }]), [[x.report, x.paste]], '--previous', W('minimal/sdd.jsonld'));
+  if (r.status !== 0) return `exit ${r.status} ${r.stderr}`;
+  const v = json(r.stdout), prev = json(read(W('minimal/sdd.jsonld')));
+  const name = byKeyOf(v).get('at:Organization/Name');
+  return all(expect(eq(v.open, []), 'open'), expect(name.acceptance.by === 'Dana' && name.rationale === 'Reconsidered witness mapping.' && name.provenance.checkReportSha256 !== byKeyOf(prev).get('at:Organization/Name').provenance.checkReportSha256, 'Name\'s new record'),
+    expect(eq(v.mappings.filter((m) => m.key !== 'at:Organization/Name'), prev.mappings.filter((m) => m.key !== 'at:Organization/Name')), 'the other two are not byte-identical'));
+});
+
 fs.rmSync(TMP, { recursive: true, force: true });
 let fails = 0;
 for (const { id, ok, why } of results) {

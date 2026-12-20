@@ -18,6 +18,8 @@ import { Assignment, correctProposal, parsePrompt, toPaste, ICE_CLASSES, NON_ICE
 import { k2Paste, k2Schema } from './k2.mjs';
 
 export const ALPHABET = ['openSchema', 'build', 'copy', 'paste', 'accept', 'reject', 'acceptAll', 'name', 'nullEq', 'save', 'reloadFromSaved', 'openPrevious'];
+// SDD-operator v0.10 §9: in carried-mapping sessions, Reconsider, Keep as carried and Clear decision are drawn as well.
+export const ALPHABET_V010 = ['reconsider', 'keep', 'clear'];
 export const NAMES = ['Aaron Damiano', 'Bob', '  Carol Ng  ', 'Zoë Ångström', 'O\'Brien "QA"', 'Dana', 'Eve <b>x</b>', 'Ünïcode \u{1F600}'];
 export const NULL_EQ = [' N/A , -, ', 'none', '', ' , ,', 'NULL,null, n/a', 'unknown , ? ,  —', 'N/A,N/A', '<b>x</b>, approved'];
 
@@ -34,8 +36,11 @@ export function sessionSchemas(seed, opts = {}) {
   // A carry session needs a scalar attribute to revise and at least two other slots to carry: redraw (seeded) until so.
   const scalar = (t) => t.attrs.some((a) => a.type !== 'referenced_object');
   const slotCount = (m) => m.types.length + m.types.reduce((n, t) => n + t.attrs.length, 0);
-  for (let k = 1; opts.carried && !(base.model.types.some(scalar) && slotCount(base.model) >= 3); k++) {
-    if (k > 50) throw new Error(`${seed}: no G1 schema with a scalar attribute and 3 slots in 50 draws`);
+  // v0.10 revised (rc.3 review): the two-reply segment decides a type and a relation that connects it, so a carry
+  // session's schema also needs a reference.
+  const hasRef = (m) => m.types.some((t) => t.attrs.some((a) => a.type === 'referenced_object'));
+  for (let k = 1; opts.carried && !(base.model.types.some(scalar) && slotCount(base.model) >= 3 && hasRef(base.model)); k++) {
+    if (k > 200) throw new Error(`${seed}: no G1 schema with a scalar attribute, a reference and 3 slots in 200 draws`);
     base = g1(`${seed}/g1/carry-${k}`, { maxTypes });
   }
   const variants = [{ tag: 'g1', bytes: base.bytes, schema: base.schema }];
@@ -55,12 +60,54 @@ export function sessionSchemas(seed, opts = {}) {
 // by a validated report (the state the v1.2.0 Accept-all defect needed). Then Accept all (it must leave the carried
 // mappings out, PR-O1(a)), a per-item Accept on one carried mapping (a new act), and a save (each remaining carried
 // mapping must be byte-identical to A's, SDD R-S17).
+// v0.10: a carried item that is not reconsidered has neither Accept nor Reject (UI-CONTRACT, W-PRO1-Δ12(c)), so the
+// per-item Accept §9 names is reachable only after a Reconsider of that item: the prefix reconsiders one carried
+// mapping first. (On a page without Reconsider, the act finds no button and the Accept proceeds as in v0.9.)
 export const CARRY_PREFIX = (y) => [
   { t: 'name', value: 'Dana' }, { t: 'openSchema', variant: 'g1' }, { t: 'build', budget: null }, { t: 'paste', kind: 'valid' },
   { t: 'acceptAll', confirm: true }, { t: 'save' },
   { t: 'name', value: y }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'build', budget: null }, { t: 'paste', kind: 'valid' },
-  { t: 'openPrevious', source: 'saved' }, { t: 'acceptAll', confirm: true }, { t: 'accept', target: 'carried' }, { t: 'save' },
+  { t: 'openPrevious', source: 'saved' }, { t: 'acceptAll', confirm: true }, { t: 'reconsider', target: 'carried' }, { t: 'accept', target: 'carried' }, { t: 'save' },
 ];
+// v0.10 segment (prop-009 §1.2 case B, R-S35), after the prefix: reconsider a carried TYPE that a carried relation
+// constrains (its relations come with it), build, paste a reply giving that type a referent class the carried relation
+// does not admit (kind 'alt'; the type's relations in that reply are made admissible so the check validates), accept
+// the type only and save (R-S35 refuses while a failing carried relation stays), reject the reconsidered relations and
+// save, Clear decision on a decided reconsidered item, Keep as carried on a reconsidered one, Reconsider a carried item the shown
+// prompts do not hold, Clear decision on an item that is not carried (so Accept all has one to take), Accept all (it must
+// neither count nor take a reconsidered item, CV-O2 as amended), save. Then reload from SDD A, the first save (no
+// validated reply in the new session; the revised attribute is open), open 'g1-carry', build, and Reconsider a carried
+// item the prompts do not hold: no validated reply covers it, so the stale notice is required.
+export const V010_SEGMENT = () => [
+  { t: 'reconsider', target: 'type' }, { t: 'build', budget: null }, { t: 'paste', kind: 'alt' },
+  { t: 'accept', target: 'alt-type' }, { t: 'save' },
+  { t: 'reject', target: 'reconsidered' }, { t: 'reject', target: 'reconsidered' }, { t: 'save' },
+  { t: 'clear', target: 'reconsidered' }, { t: 'keep', target: 'reconsidered' }, { t: 'reconsider', target: 'uncovered' }, { t: 'clear', target: 'fresh' }, { t: 'acceptAll', confirm: true }, { t: 'save' },
+  { t: 'reloadFromSaved', pick: 'first' }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'build', budget: null }, { t: 'reconsider', target: 'uncovered' },
+];
+
+// v0.10 revised on the registrar's rc.3 review (V-O1: "Sessions also check two or more validated replies and draw Accept
+// and Reject on types and on the relations that connect them, on different replies and in either order"). After the
+// v0.10 segment: reload from SDD A, open 'g1-carry', Reconsider a carried type T that a carried relation R connects
+// (target 'multi'; R and T's class/relation values per reply are drawn at run time, v-o.mjs), build, paste reply a
+// (kind 'multi': T a new referent class, R a new relation that holds for it and, where the term list allows, fails T's
+// carried class), then decide R and T (Accept or Reject each) by two names, in a drawn order: R on a then T on b, T on
+// a then R on b, or both on b (R first or T first). Save (a save the model expects to pass R-S35 must download). Then a
+// third validated reply c, which must change nothing saved (each decision keeps its own reply), and save again.
+export const MULTI_SEGMENT = (r) => {
+  // weighted toward the relation first (the rc.3 gap: its new relation fails the type's carried class)
+  const order = r.pick(['rel-a,type-b', 'rel-a,type-b', 'rel-a,type-b', 'type-a,rel-b', 'type-a,rel-b', 'rel-b,type-b', 'rel-b,type-b', 'type-b,rel-b']);
+  const [first, second] = order.split(',').map((x) => ({ what: x.split('-')[0], reply: x.split('-')[1] }));
+  const dec = { rel: r.bool(0.75) ? 'accept' : 'reject', type: r.bool(0.75) ? 'accept' : 'reject' };
+  const names = NAMES.filter((n) => n.trim()); const n1 = r.pick(names); const n2 = r.pick(names.filter((n) => n !== n1));
+  const act = (x) => ({ t: dec[x.what], target: `multi-${x.what}` });
+  const acts = [{ t: 'reloadFromSaved', pick: 'first' }, { t: 'openSchema', variant: 'g1-carry' }, { t: 'reconsider', target: 'multi' }, { t: 'build', budget: null }, { t: 'paste', kind: 'multi', reply: 'a' }];
+  if (first.reply === 'b') acts.push({ t: 'paste', kind: 'multi', reply: 'b' });
+  acts.push({ t: 'name', value: n1 }, act(first));
+  if (first.reply === 'a') acts.push({ t: 'paste', kind: 'multi', reply: 'b' });
+  acts.push({ t: 'name', value: n2 }, act(second), { t: 'save', must: true }, { t: 'paste', kind: 'multi', reply: 'c' }, { t: 'save', must: true, same: true });
+  return acts.map((a) => ({ ...a, order }));
+};
 
 export function g2(seed, opts = {}) {
   const r = new Rng(`${seed}/g2`);
@@ -69,12 +116,16 @@ export function g2(seed, opts = {}) {
   const acts = [];
   if (opts.carried) {
     const rc = r.fork('carry');
-    acts.push(...CARRY_PREFIX(rc.pick(NAMES.filter((n) => n.trim() && n !== 'Dana'))));
-    len = acts.length + rc.int(0, maxLen - acts.length);
+    acts.push(...CARRY_PREFIX(rc.pick(NAMES.filter((n) => n.trim() && n !== 'Dana')))); acts.push(...V010_SEGMENT());
+    const tail = rc.int(0, maxLen - acts.length); // the random continuation's length, drawn as before the rc.3 segment
+    acts.push(...MULTI_SEGMENT(rc.fork('multi')));
+    len = acts.length + tail;
   }
   const push = (a) => { if (acts.length < len) acts.push(a); };
   // weighted alphabet; sequences start with open schema most of the time (otherwise every act is refused early)
   const W = [['openSchema', 4], ['build', 8], ['copy', 4], ['paste', 18], ['accept', 14], ['reject', 6], ['acceptAll', 5], ['name', 6], ['nullEq', 6], ['save', 9], ['reloadFromSaved', 2], ['openPrevious', 3]];
+  // v0.10: only carried-mapping sessions draw the three new acts (a non-carried session's sequence is unchanged)
+  if (opts.carried) W.push(['reconsider', 5], ['keep', 2], ['clear', 3]);
   const tot = W.reduce((a, [, w]) => a + w, 0);
   const pickType = () => { let x = r.next() * tot; for (const [t, w] of W) { if ((x -= w) < 0) return t; } return 'save'; };
   const mk = (t) => {
@@ -90,6 +141,9 @@ export function g2(seed, opts = {}) {
       case 'save': return { t };
       case 'reloadFromSaved': return { t };
       case 'openPrevious': return { t, source: r.pick(['saved', 'saved', 'saved', 'witness', 'foreign-context']) };
+      case 'reconsider': return { t, target: r.pick(['any', 'any', 'type']) };
+      case 'keep': return { t, target: 'reconsidered' };
+      case 'clear': return { t, target: 'decided' };
     }
   };
   if (r.bool(0.92) && !opts.carried) { push(mk('openSchema')); if (r.bool(0.9)) push(mk('build')); }
@@ -98,6 +152,7 @@ export function g2(seed, opts = {}) {
     // PR-O3(a) probe: an invalid or hostile paste bracketed by saves (V-O1's byte-identity clause needs both saves)
     if (t === 'paste' && a.kind !== 'valid' && r.bool(0.6)) { push(mk('save')); push(a); push(mk('save')); continue; }
     if (t === 'name' && r.bool(0.3)) { push(a); push(mk('accept')); continue; }
+    if (t === 'reconsider' && r.bool(0.5)) { push(a); push(mk('build')); push({ t: 'paste', kind: r.pick(['valid', 'alt']) }); continue; }
     push(a);
   }
   return { seed: String(seed), len: acts.length, carried: !!opts.carried, actions: acts };
