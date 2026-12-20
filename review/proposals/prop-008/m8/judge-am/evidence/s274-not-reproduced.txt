@@ -1,0 +1,54 @@
+Task AM: session 274 of rc-vo-9d11691e783f9bc49dc42817af2b2908fbeae546, not reproduced.
+(1) Plain runs of the harness as at aab7424 (judge-am/repro/s274-*): 5826d9b0 5 of 5 pass, 2e6bb806 5 of 5, d4084a38 1 of 1.
+(2) A temporary copy of harness/props/v-o10.mjs (deleted) slowed the page's CPU through CDP Emulation.setCPUThrottlingRate
+    (4 and 8), on 5826d9b0 and 2e6bb806: 4 of 4 runs pass; every structure-node selection passes, step 13 (Enter on a thing
+    node) included. Lines DBG274ok: the selections, by step.
+(3) The same copy recorded the focus every 10 ms for 1.5 s after focus() and before the key press (rate 1 and 8, 5826d9b0):
+    lines DBG274focus. The focus stays on the node pressed every time; nothing the page renders takes it.
+
+== (2) am-thr-4-5826d9b0
+DBG274ok {"step":2,"how":"Enter","field":true}
+DBG274ok {"step":5,"how":"Space","field":true}
+DBG274ok {"step":10,"how":"Enter","field":true}
+DBG274ok {"step":12,"how":"Space","field":true}
+DBG274ok {"step":13,"how":"Enter","field":false}
+== (2) am-thr-4-2e6bb806
+DBG274ok {"step":2,"how":"Enter","field":true}
+DBG274ok {"step":5,"how":"Space","field":true}
+DBG274ok {"step":10,"how":"Enter","field":true}
+DBG274ok {"step":12,"how":"Space","field":true}
+DBG274ok {"step":13,"how":"Enter","field":false}
+== (2) am-thr-8-5826d9b0
+DBG274ok {"step":2,"how":"Enter","field":true}
+DBG274ok {"step":5,"how":"Space","field":true}
+DBG274ok {"step":10,"how":"Enter","field":true}
+DBG274ok {"step":12,"how":"Space","field":true}
+DBG274ok {"step":13,"how":"Enter","field":false}
+== (2) am-thr-8-2e6bb806
+DBG274ok {"step":2,"how":"Enter","field":true}
+DBG274ok {"step":5,"how":"Space","field":true}
+DBG274ok {"step":10,"how":"Enter","field":true}
+DBG274ok {"step":12,"how":"Space","field":true}
+DBG274ok {"step":13,"how":"Enter","field":false}
+== (3) rate 1, 5826d9b0
+DBG274focus {"step":2,"how":"Enter","field":true,"tl":[[0,"BUTTON[structure-field]"]]}
+DBG274ok {"step":2,"how":"Enter","field":true}
+DBG274focus {"step":5,"how":"Space","field":true,"tl":[[0,"BUTTON[structure-field]"]]}
+DBG274ok {"step":5,"how":"Space","field":true}
+DBG274focus {"step":10,"how":"Enter","field":true,"tl":[[0,"BUTTON[structure-field]"]]}
+DBG274ok {"step":10,"how":"Enter","field":true}
+DBG274focus {"step":12,"how":"Space","field":true,"tl":[[0,"BUTTON[structure-field]"]]}
+DBG274ok {"step":12,"how":"Space","field":true}
+DBG274focus {"step":13,"how":"Enter","field":false,"tl":[[0,"BUTTON[structure-thing]"]]}
+DBG274ok {"step":13,"how":"Enter","field":false}
+== (3) rate 8, 5826d9b0
+DBG274focus {"step":2,"how":"Enter","field":true,"tl":[[1,"BUTTON[structure-field]"]]}
+DBG274ok {"step":2,"how":"Enter","field":true}
+DBG274focus {"step":5,"how":"Space","field":true,"tl":[[0,"BUTTON[structure-field]"]]}
+DBG274ok {"step":5,"how":"Space","field":true}
+DBG274focus {"step":10,"how":"Enter","field":true,"tl":[[2,"BUTTON[structure-field]"]]}
+DBG274ok {"step":10,"how":"Enter","field":true}
+DBG274focus {"step":12,"how":"Space","field":true,"tl":[[0,"BUTTON[structure-field]"]]}
+DBG274ok {"step":12,"how":"Space","field":true}
+DBG274focus {"step":13,"how":"Enter","field":false,"tl":[[1,"BUTTON[structure-thing]"]]}
+DBG274ok {"step":13,"how":"Enter","field":false}
