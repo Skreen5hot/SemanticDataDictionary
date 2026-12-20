@@ -153,6 +153,9 @@ const RECORDED = {
   // Task AJ: CI 26208d3's V-O1 failures on page d4084a38 (m8/judge.md AJ): the field order of a known block's figure in 180;
   // the E-ACC-UNCONFIRMED row of a split thing after Clear decision on a thing act in 266
   '26208d3': { seed: 'rc-vo-26208d3459e41073124fd696142175ce7a4d42fe', sessions: [180, 266] },
+  // Task AL: CI 7a63e30's V-O1 failure on page 5826d9b0 (m8/judge.md AL), a harness defect: Clear decision on a split of a
+  // known thing while another known thing's split, merged into it, is shown with its label
+  '7a63e30': { seed: 'rc-vo-7a63e300528c978654bbfd003459648731efde42', sessions: [176] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -1465,7 +1468,13 @@ async function runSession(i, browser, opts = {}) {
   // things (CV-O2, the same reply and another reply); a merge note naming an id of that reply is taken to (not judged)
   function afterClear(e, what) {
     const s = (o.sections || []).find((z) => z.h === e.sec); const bad = [];
-    if (e.kind === 'split' && e.known && !M.made.some((z) => z.kind === 'split' && z.from === e.from)) { const left = o.blocks.filter((z) => z.splitFrom === e.from); if (left.length) bad.push(`${left.length} block(s) Split from ${e.from} remain, in ${JSON.stringify(left.map((z) => z.sec?.slice(0, 8)))}`); }
+    // Task AL (CI 7a63e30, V-O session 176): a standing split of another known thing that a standing merge takes into
+    // e.from is shown as `Split from {e.from}` (Q-M8-11 A; Task P keeps it in the model under its own key). Its block is that
+    // split's, not one left by the split cleared: CV-O2, "a merge or a split stands until its Clear decision". Such a block
+    // (its section the other split's; its items, if any, moved by it) is not judged here (counted, splitClearOtherJoined)
+    const joinedOther = (y) => M.made.some((x) => x !== e && x.kind === 'split' && x.known && x.from !== e.from && x.sec === y.sec && y.items.every((k) => x.moved.includes(k))
+      && (o.mergeNotes.some((n) => (n.quoted || []).slice(0, 2).includes(x.from) && (n.quoted || []).slice(0, 2).includes(e.from)) || membersOf({ known: x.from }).mem.some((U) => U.known && U.known === e.from)));
+    if (e.kind === 'split' && e.known && !M.made.some((z) => z.kind === 'split' && z.from === e.from)) { const all = o.blocks.filter((z) => z.splitFrom === e.from); const left = all.filter((z) => !joinedOther(z)); if (all.length > left.length) ex.splitClearOtherJoined = (ex.splitClearOtherJoined || 0) + 1; if (left.length) bad.push(`${left.length} block(s) Split from ${e.from} remain, in ${JSON.stringify(left.map((z) => z.sec?.slice(0, 8)))}`); }
     if (e.kind === 'confirm' && e.known && !M.made.some((z) => z.kind === 'confirm' && z.known && z.id === e.id)) { const left = o.blocks.filter((z) => z.known && z.id === e.id && (z.confirmedElsewhereNote.length || z.goToConfirmation.length)); if (left.length) bad.push(`${left.length} block(s) of ${e.id} still say where its confirmation is`); }
     if (s && !s.items) {
       const ids = new Set((M.rpBySha.get(e.sec)?.obj.things || []).map((t) => t.id));

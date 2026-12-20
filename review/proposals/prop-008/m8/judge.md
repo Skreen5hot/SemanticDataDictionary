@@ -4607,3 +4607,61 @@ page's behaviour. I agree:
 
 So no part of U1–U5 needs repeating for this change. One limit, as in AI: the U4 probe used the single-file page and
 the H-O1 fixtures, not the walkthrough's two projects.
+
+# Task AL: CI 7a63e30's V-O1 session 176 on page `5826d9b0`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-al`, from `3914370`. The pages were loaded only in
+Playwright's Chromium, and no builder file was read. A temporary copy of `harness/props/v-o10.mjs` printed the known
+phase step by step; it is deleted.*
+
+**The failure.** Release verification on 7a63e30 (`ci-7a63e30/release.log`, about line 528) ran seed
+`rc-vo-7a63e300528c978654bbfd003459648731efde42`, session 176. It failed the clause "V-O1 (Q-M7-1 A; CV-O2): Clear
+decision on an act removes its links from the other sections, and the section where it was made goes …". The detail:
+at step known 6, Clear decision on the split of `ot:object-type~1hardware-1-1` (moving code-6) left one block
+`Split from ot:object-type~1hardware-1-1` in the same section.
+
+## AL1. Classification: a harness defect, not a regression from task 16
+
+- **The failure is not new.** Session 176 fails the same way on `5826d9b0`, `d4084a38` and `2e6bb806`
+  (`judge-al/repro/`). The pages before builder task 16 (J-M8-17's fix, which keys a split by `#n`) fail it too.
+- **What the session does** (`evidence/s176-known-steps.txt`). K is `ot:object-type~1hardware-1-1` and E is
+  `th:at:Hardware 1/Email`. Both are known things, and all of these steps happen in one reply's section:
+  - known 0: Split… on K, moving code-6, gives the block `Split from K` (code-6).
+  - known 2: Split… on E, moving Notes, gives the block `Split from th:at:Hardware 1/Email` (Notes).
+  - known 5: Merge with… on K, choosing E. The note reads `… will be saved as ot:object-type~1hardware-1-1.` E's
+    split block is now labelled `Split from K` (Notes). The section shows two `Split from K` blocks.
+  - known 6: Clear decision on the code-6 block. That block goes, and code-6 returns to K's block.
+- **The block that remains, `Split from K` holding Notes, is E's split.** It still stands: CV-O2 says "a merge or a
+  split stands until its Clear decision". Its label follows the merge's survivor, as Q-M8-11 A (as built) has it.
+- **So the page is right.** Clear decision removed exactly the split it was pressed on, and nothing else of it is
+  left.
+- **The harness was wrong.** Since Task P, its model keeps E's split under E's own key. `afterClear` then counted
+  every block `Split from K` as one left behind by K's cleared split.
+
+## AL2. The fix (`harness/props/v-o10.mjs`)
+
+- **In `afterClear`**, after Clear decision on a split of a known thing, a block `Split from {that thing}` is not
+  counted as left behind when it is another standing split's block. That means a standing split of another known
+  thing:
+  - made in the block's section;
+  - whose moved attributes include every item the block holds;
+  - whose thing a merge note or a standing merge joins with the thing whose split was cleared.
+
+  Such blocks are counted as `splitClearOtherJoined`. All other blocks are judged as before.
+- **Recorded set `7a63e30`:** seed `rc-vo-7a63e300528c978654bbfd003459648731efde42`, session [176].
+
+## AL3. Results after the fix
+
+- **Session 176 now passes on all three pages** (`judge-al/fixed/`). `splitClearOtherJoined` is 1 on each.
+- **On `5826d9b0`, all 25 recorded sets pass,** 7a63e30 included (1 of 1), with the pins:
+  - 10 of 10 pins pass, and Q-M7-1 A passes within m4.
+- **The drop-confirm control (116cde0) is still caught:** "acts as performed" fails 5. Nothing else fails.
+- **A fresh draw, `judge-al-5826d9b0`, 120 sessions:** V-O1, V-O2 and V-O3 pass 120 of 120 (5,264,357 checks).
+  There was no unknown text and no quoted text missing.
+- **Self-test:** `SELFTEST OK`, 12 of 12.
+- The pages' hashes were the same before and after (`judge-al/hashes.txt`). Evidence is in `judge-al/` (JSON
+  gzipped).
+
+There is no page defect, so nothing reaches U1–U5. In any case, U4's split and merge are made in separate New SDD
+drafts, with no known thing (Task AK, AK3).
