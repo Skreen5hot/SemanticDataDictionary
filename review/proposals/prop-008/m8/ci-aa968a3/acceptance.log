@@ -1,0 +1,1290 @@
+local	Set up job	﻿2026-12-20T08:40:08.6845468Z Current runner version: '2.338.2'
+local	Set up job	2026-12-20T08:40:08.6866830Z ##[group]Runner Image Provisioner
+local	Set up job	2026-12-20T08:40:08.6867570Z Hosted Compute Agent
+local	Set up job	2026-12-20T08:40:08.6868066Z Version: 20261111.635
+local	Set up job	2026-12-20T08:40:08.6868628Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+local	Set up job	2026-12-20T08:40:08.6869226Z Build Date: 2026-11-11T01:49:01Z
+local	Set up job	2026-12-20T08:40:08.6869871Z Worker ID: {28e8fe66-55e5-4762-ae27-4cc20ce23e3b}
+local	Set up job	2026-12-20T08:40:08.6870490Z Region: westus2
+local	Set up job	2026-12-20T08:40:08.6870961Z Cloud: Azure
+local	Set up job	2026-12-20T08:40:08.6871447Z ##[endgroup]
+local	Set up job	2026-12-20T08:40:08.6872545Z ##[group]Operating System
+local	Set up job	2026-12-20T08:40:08.6873071Z Ubuntu
+local	Set up job	2026-12-20T08:40:08.6873576Z 24.04.5
+local	Set up job	2026-12-20T08:40:08.6874005Z LTS
+local	Set up job	2026-12-20T08:40:08.6874457Z ##[endgroup]
+local	Set up job	2026-12-20T08:40:08.6874937Z ##[group]Runner Image
+local	Set up job	2026-12-20T08:40:08.6875681Z Image: ubuntu-24.04
+local	Set up job	2026-12-20T08:40:08.6876256Z Version: 20261129.29.1
+local	Set up job	2026-12-20T08:40:08.6877135Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+local	Set up job	2026-12-20T08:40:08.6878629Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+local	Set up job	2026-12-20T08:40:08.6879411Z ##[endgroup]
+local	Set up job	2026-12-20T08:40:08.6880353Z ##[group]GITHUB_TOKEN Permissions
+local	Set up job	2026-12-20T08:40:08.6881902Z Contents: read
+local	Set up job	2026-12-20T08:40:08.6882494Z Metadata: read
+local	Set up job	2026-12-20T08:40:08.6883002Z ##[endgroup]
+local	Set up job	2026-12-20T08:40:08.6884702Z Secret source: Actions
+local	Set up job	2026-12-20T08:40:08.6885727Z Cache mode: write
+local	Set up job	2026-12-20T08:40:08.6886627Z Prepare workflow directory
+local	Set up job	2026-12-20T08:40:08.7146593Z Prepare all required actions
+local	Set up job	2026-12-20T08:40:08.7208248Z Getting action download info
+local	Set up job	2026-12-20T08:40:09.2452328Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+local	Set up job	2026-12-20T08:40:09.3477383Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+local	Set up job	2026-12-20T08:40:09.4647387Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+local	Set up job	2026-12-20T08:40:09.6976272Z Complete job name: local
+local	Run actions/checkout@v4	﻿2026-12-20T08:40:09.7687591Z ##[group]Run actions/checkout@v4
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7688342Z with:
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7688707Z   fetch-depth: 0
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7689100Z   fetch-tags: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7689534Z   repository: Skreen5hot/SemanticDataDictionary
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7692890Z   token: ***
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7693272Z   ssh-strict: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7693647Z   ssh-user: git
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7694074Z   persist-credentials: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7694499Z   clean: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7694877Z   sparse-checkout-cone-mode: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7695597Z   show-progress: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7695995Z   lfs: false
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7696348Z   submodules: false
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7696723Z   set-safe-directory: true
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7697142Z   allow-unsafe-pr-checkout: false
+local	Run actions/checkout@v4	2026-12-20T08:40:09.7697797Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0531128Z Syncing repository: Skreen5hot/SemanticDataDictionary
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0532819Z ##[group]Getting Git version info
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0533592Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0535195Z [command]/usr/bin/git version
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0614438Z git version 2.56.1
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0630756Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0642230Z Temporarily overriding HOME='/home/runner/work/_temp/583c8da7-14d3-43b7-a919-50dafb326ee7' before making global git config changes
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0646715Z Adding repository directory to the temporary git global config as a safe directory
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0647951Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0689473Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0692750Z ##[group]Initializing the repository
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0695959Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0949575Z hint: Using 'master' as the name for the initial branch. This default branch name
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0950836Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0951660Z hint: to use in all of your new repositories, which will suppress this warning,
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0952294Z hint: call:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0952641Z hint:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0953094Z hint: 	git config --global init.defaultBranch <name>
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0953617Z hint:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0954108Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0954931Z hint: 'development'. The just-created branch can be renamed via this command:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0955810Z hint:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0956193Z hint: 	git branch -m <name>
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0956595Z hint:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0957120Z hint: Disable this message with "git config set advice.defaultBranchName false"
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0959601Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+local	Run actions/checkout@v4	2026-12-20T08:40:10.0968394Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1015737Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1016444Z ##[group]Disabling automatic garbage collection
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1019300Z [command]/usr/bin/git config --local gc.auto 0
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1046769Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1047793Z ##[group]Setting up auth
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1052553Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1083537Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1440518Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1469171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1662985Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1691733Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1884475Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1980756Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1981463Z ##[group]Fetching the repository
+local	Run actions/checkout@v4	2026-12-20T08:40:10.1991209Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8780954Z From https://github.com/Skreen5hot/SemanticDataDictionary
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8781834Z  * [new branch]      fix-comms-inbox-pyyaml -> origin/fix-comms-inbox-pyyaml
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8782486Z  * [new branch]      main                   -> origin/main
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8783023Z  * [new branch]      prop-008               -> origin/prop-008
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8783532Z  * [new branch]      prop-009               -> origin/prop-009
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8784092Z  * [new branch]      rc3-template-wording   -> origin/rc3-template-wording
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8784631Z  * [new tag]         v1.0.0                 -> v1.0.0
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8784957Z  * [new tag]         v1.0.0-rc.1            -> v1.0.0-rc.1
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8785467Z  * [new tag]         v1.0.0-rc.2            -> v1.0.0-rc.2
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8785823Z  * [new tag]         v1.0.0-rc.3            -> v1.0.0-rc.3
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8786129Z  * [new tag]         v1.1.0                 -> v1.1.0
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8786465Z  * [new tag]         v1.2.0                 -> v1.2.0
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8786770Z  * [new tag]         v2.0.0-rc.1            -> v2.0.0-rc.1
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8787366Z  * [new tag]         v2.0.0-rc.2            -> v2.0.0-rc.2
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8791352Z [command]/usr/bin/git branch --list --remote origin/prop-008
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8848189Z   origin/prop-008
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8854552Z [command]/usr/bin/git rev-parse refs/remotes/origin/prop-008
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8873748Z aa968a3ccb2b2be5248c1cffd6f8dd0738439437
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8877375Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8877784Z ##[group]Determining the checkout info
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8878367Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8881896Z [command]/usr/bin/git sparse-checkout disable
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8936654Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8960678Z ##[group]Checking out the ref
+local	Run actions/checkout@v4	2026-12-20T08:40:11.8963397Z [command]/usr/bin/git checkout --progress --force -B prop-008 refs/remotes/origin/prop-008
+local	Run actions/checkout@v4	2026-12-20T08:40:12.3052548Z Switched to a new branch 'prop-008'
+local	Run actions/checkout@v4	2026-12-20T08:40:12.3056727Z branch 'prop-008' set up to track 'origin/prop-008'.
+local	Run actions/checkout@v4	2026-12-20T08:40:12.3121632Z ##[endgroup]
+local	Run actions/checkout@v4	2026-12-20T08:40:12.3165047Z [command]/usr/bin/git log -1 --format=%H
+local	Run actions/checkout@v4	2026-12-20T08:40:12.3187162Z aa968a3ccb2b2be5248c1cffd6f8dd0738439437
+local	Run actions/setup-node@v4	﻿2026-12-20T08:40:12.3492642Z ##[group]Run actions/setup-node@v4
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.3492886Z with:
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.3493059Z   node-version: 22
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.3493247Z   always-auth: false
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.3493428Z   check-latest: false
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.3495544Z   token: ***
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.3495726Z ##[endgroup]
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.4671535Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.4675472Z (node:2036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.4676392Z (Use `node --trace-deprecation ...` to show where the warning was created)
+local	Run actions/setup-node@v4	2026-12-20T08:40:12.4677967Z ##[group]Environment details
+local	Run actions/setup-node@v4	2026-12-20T08:40:13.0746193Z node: v22.23.5
+local	Run actions/setup-node@v4	2026-12-20T08:40:13.0746573Z npm: 10.9.9
+local	Run actions/setup-node@v4	2026-12-20T08:40:13.0746838Z yarn: 1.22.22
+local	Run actions/setup-node@v4	2026-12-20T08:40:13.0747979Z ##[endgroup]
+local	Core and CLI checks	﻿2026-12-20T08:40:13.0881665Z ##[group]Run node tools/run-witnesses.mjs
+local	Core and CLI checks	2026-12-20T08:40:13.0881994Z ^[[36;1mnode tools/run-witnesses.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0882236Z ^[[36;1mnode src/test/witnesses.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0882461Z ^[[36;1mnode src/test/schemas.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0882686Z ^[[36;1mnode tools/registry-check.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0882919Z ^[[36;1mnode tools/witness-check.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0883132Z ^[[36;1mnode tools/oracle-check.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0883346Z ^[[36;1mnode tools/citations.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0883555Z ^[[36;1mnode tools/vendor-check.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0883776Z ^[[36;1mnode src/test/project-mode.mjs^[[0m
+local	Core and CLI checks	2026-12-20T08:40:13.0931623Z shell: /usr/bin/bash -e {0}
+local	Core and CLI checks	2026-12-20T08:40:13.0931863Z ##[endgroup]
+local	Core and CLI checks	2026-12-20T08:40:52.2656104Z C-S1: 70/70 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2656607Z C-S2: 14/14 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2656893Z C-S3: 42/42 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2657150Z C-S4: 59/59 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2657335Z C-S5: 15/15 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2657549Z C-S6: 272/272 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2657817Z C-S7: 60/60 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2658071Z journeys (W-JS*): 9/9 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2658295Z other: 6/6 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2658593Z static (witness files judged by the spec text): 94/94 pass
+local	Core and CLI checks	2026-12-20T08:40:52.2658811Z 
+local	Core and CLI checks	2026-12-20T08:40:52.2659265Z 641 pass, 0 fail, 0 skip (pending) — ok: all 641 witnesses pass
+local	Core and CLI checks	2026-12-20T08:41:26.5736490Z PASS  W-CS1-N
+local	Core and CLI checks	2026-12-20T08:41:26.5739224Z PASS  W-CS1-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5739627Z PASS  W-CS1-Δ2
+local	Core and CLI checks	2026-12-20T08:41:26.5739941Z PASS  W-CS1-Δ3
+local	Core and CLI checks	2026-12-20T08:41:26.5740284Z PASS  W-CS1-Δ4
+local	Core and CLI checks	2026-12-20T08:41:26.5740613Z PASS  W-CS1-Δ5
+local	Core and CLI checks	2026-12-20T08:41:26.5740918Z PASS  W-CS1-Δ6
+local	Core and CLI checks	2026-12-20T08:41:26.5741232Z PASS  W-CS1-Δ7
+local	Core and CLI checks	2026-12-20T08:41:26.5741541Z PASS  W-CS1-Δ8
+local	Core and CLI checks	2026-12-20T08:41:26.5742641Z PASS  W-CS1-Δ9
+local	Core and CLI checks	2026-12-20T08:41:26.5742973Z PASS  W-CS1-Δ10
+local	Core and CLI checks	2026-12-20T08:41:26.5743276Z PASS  W-CS1-Δ11
+local	Core and CLI checks	2026-12-20T08:41:26.5744012Z PASS  W-CS1-Δ13
+local	Core and CLI checks	2026-12-20T08:41:26.5744338Z PASS  W-CS1-Δ12
+local	Core and CLI checks	2026-12-20T08:41:26.5744648Z PASS  W-CS1-Δ25
+local	Core and CLI checks	2026-12-20T08:41:26.5745006Z PASS  W-CS2-N
+local	Core and CLI checks	2026-12-20T08:41:26.5745513Z PASS  W-CS2-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5745828Z PASS  W-CS2-Δ2
+local	Core and CLI checks	2026-12-20T08:41:26.5746129Z PASS  W-CS2-Δ3
+local	Core and CLI checks	2026-12-20T08:41:26.5746390Z PASS  W-CS3-N
+local	Core and CLI checks	2026-12-20T08:41:26.5746677Z PASS  W-CS3-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5746967Z PASS  W-CS3-Δ2
+local	Core and CLI checks	2026-12-20T08:41:26.5747267Z PASS  W-CS3-Δ3
+local	Core and CLI checks	2026-12-20T08:41:26.5747559Z PASS  W-CS3-Δ4
+local	Core and CLI checks	2026-12-20T08:41:26.5747894Z PASS  W-CS3-Δ5
+local	Core and CLI checks	2026-12-20T08:41:26.5748186Z PASS  W-CS3-Δ6
+local	Core and CLI checks	2026-12-20T08:41:26.5748465Z PASS  W-CS4-N
+local	Core and CLI checks	2026-12-20T08:41:26.5748754Z PASS  W-CS4-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5749048Z PASS  W-CS4-Δ2
+local	Core and CLI checks	2026-12-20T08:41:26.5749417Z PASS  W-CS4-Δ3
+local	Core and CLI checks	2026-12-20T08:41:26.5749716Z PASS  W-CS4-Δ4
+local	Core and CLI checks	2026-12-20T08:41:26.5750016Z PASS  W-CS4-Δ5
+local	Core and CLI checks	2026-12-20T08:41:26.5750309Z PASS  W-CS4-Δ6
+local	Core and CLI checks	2026-12-20T08:41:26.5750618Z PASS  W-CS4-Δ7
+local	Core and CLI checks	2026-12-20T08:41:26.5750914Z PASS  W-CS4-Δ8
+local	Core and CLI checks	2026-12-20T08:41:26.5751203Z PASS  W-CS4-Δ9
+local	Core and CLI checks	2026-12-20T08:41:26.5751512Z PASS  W-CS4-Δ10
+local	Core and CLI checks	2026-12-20T08:41:26.5751815Z PASS  W-CS4-Δ11
+local	Core and CLI checks	2026-12-20T08:41:26.5752125Z PASS  W-CS4-Δ12
+local	Core and CLI checks	2026-12-20T08:41:26.5752420Z PASS  W-CS4-Δ13
+local	Core and CLI checks	2026-12-20T08:41:26.5752734Z PASS  W-CS4-Δ14
+local	Core and CLI checks	2026-12-20T08:41:26.5753029Z PASS  W-CS4-Δ15
+local	Core and CLI checks	2026-12-20T08:41:26.5753321Z PASS  W-CS4-Δ16
+local	Core and CLI checks	2026-12-20T08:41:26.5753623Z PASS  W-CS4-Δ17
+local	Core and CLI checks	2026-12-20T08:41:26.5753917Z PASS  W-CS4-Δ18
+local	Core and CLI checks	2026-12-20T08:41:26.5754239Z PASS  W-JS1 (steps 1-5)
+local	Core and CLI checks	2026-12-20T08:41:26.5754609Z PASS  W-JS2 (steps 1-5, 8)
+local	Core and CLI checks	2026-12-20T08:41:26.5754946Z PASS  W-JS3 (steps 3-5)
+local	Core and CLI checks	2026-12-20T08:41:26.5755442Z PASS  W-JS4 (prompt/check steps)
+local	Core and CLI checks	2026-12-20T08:41:26.5755781Z PASS  W-CS5-N
+local	Core and CLI checks	2026-12-20T08:41:26.5756083Z PASS  W-CS5-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5756446Z PASS  C-S5 mismatch: report/prompt
+local	Core and CLI checks	2026-12-20T08:41:26.5756881Z PASS  C-S5 mismatch: prompt/skeleton
+local	Core and CLI checks	2026-12-20T08:41:26.5757329Z PASS  C-S5 mismatch: skeleton/inventory
+local	Core and CLI checks	2026-12-20T08:41:26.5757758Z PASS  C-S5 mismatch: tampered report
+local	Core and CLI checks	2026-12-20T08:41:26.5758286Z PASS  C-S5 wrong kinds (report as skeleton; prompt as report)
+local	Core and CLI checks	2026-12-20T08:41:26.5758818Z PASS  C-S5 E-CTX-EXTERNAL (R-S16)
+local	Core and CLI checks	2026-12-20T08:41:26.5759548Z PASS  C-S5 E-IO / E-USAGE / E-OUT-EXISTS
+local	Core and CLI checks	2026-12-20T08:41:26.5760010Z PASS  C-S5 round 3 (repair of a repair prompt)
+local	Core and CLI checks	2026-12-20T08:41:26.5760651Z PASS  C-S5 placeholder text in an error stays inert (R-S11 single pass)
+local	Core and CLI checks	2026-12-20T08:41:26.5761231Z PASS  W-JS2 (full chain through the CLI)
+local	Core and CLI checks	2026-12-20T08:41:26.5761592Z PASS  R-S23 E-OUT-EXISTS
+local	Core and CLI checks	2026-12-20T08:41:26.5761863Z PASS  W-CS6-N
+local	Core and CLI checks	2026-12-20T08:41:26.5762200Z PASS  W-CS6-N (by is the input string verbatim)
+local	Core and CLI checks	2026-12-20T08:41:26.5762646Z PASS  W-CS6-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5763038Z PASS  W-CS6-Δ2
+local	Core and CLI checks	2026-12-20T08:41:26.5763664Z PASS  C-S6 property 1: undecided keys stay open; a validated report accepts nothing by itself
+local	Core and CLI checks	2026-12-20T08:41:26.5764207Z PASS  W-CS6-Δ3
+local	Core and CLI checks	2026-12-20T08:41:26.5764466Z PASS  W-CS6-Δ4
+local	Core and CLI checks	2026-12-20T08:41:26.5764719Z PASS  W-CS6-Δ5
+local	Core and CLI checks	2026-12-20T08:41:26.5764967Z PASS  W-CS6-Δ6
+local	Core and CLI checks	2026-12-20T08:41:26.5765609Z PASS  W-CS6-Δ6 (an uncovered reject is refused too)
+local	Core and CLI checks	2026-12-20T08:41:26.5766032Z PASS  W-CS6-Δ7
+local	Core and CLI checks	2026-12-20T08:41:26.5766305Z PASS  W-CS6-Δ8
+local	Core and CLI checks	2026-12-20T08:41:26.5766663Z PASS  W-CS6-Δ9 (both argument orders)
+local	Core and CLI checks	2026-12-20T08:41:26.5767441Z PASS  C-S6 R-S9/R-S10: datatype from the value table, no valueProperty; nullEquivalents default []
+local	Core and CLI checks	2026-12-20T08:41:26.5768410Z PASS  C-S6 full fixture: all 52 accepted → full/sdd.jsonld (masked; reference and containment shapes)
+local	Core and CLI checks	2026-12-20T08:41:26.5769186Z PASS  C-S6 refusals: usage, I/O, context, kinds (nothing written)
+local	Core and CLI checks	2026-12-20T08:41:26.5769605Z PASS  W-JS1 (step 6)
+local	Core and CLI checks	2026-12-20T08:41:26.5769872Z PASS  W-JS2 (step 9)
+local	Core and CLI checks	2026-12-20T08:41:26.5770260Z PASS  W-JS3 (step 6, --previous)
+local	Core and CLI checks	2026-12-20T08:41:26.5770853Z PASS  W-JS3 (no decision: the changed key is open, never silently re-accepted)
+local	Core and CLI checks	2026-12-20T08:41:26.5771461Z PASS  W-JS4 (both C-S6 steps, --previous)
+local	Core and CLI checks	2026-12-20T08:41:26.5772222Z PASS  C-S6 merge after W-CS7-Δ1 (removed key → retired with its acceptance record)
+local	Core and CLI checks	2026-12-20T08:41:26.5773029Z PASS  W-CS6-Δ10
+local	Core and CLI checks	2026-12-20T08:41:26.5773671Z PASS  W-CS6-Δ10 (another term list: removed keys still retire, nothing carried)
+local	Core and CLI checks	2026-12-20T08:41:26.5774185Z PASS  W-CS7-N
+local	Core and CLI checks	2026-12-20T08:41:26.5774487Z PASS  W-CS7-Δ1
+local	Core and CLI checks	2026-12-20T08:41:26.5775542Z PASS  W-CS7-Δ1 (continuation through the CLI: the next C-S6 merge retires Cost Center with its last acceptance record)
+local	Core and CLI checks	2026-12-20T08:41:26.5776295Z PASS  W-CS7-Δ2
+local	Core and CLI checks	2026-12-20T08:41:26.5776621Z PASS  W-CS7-Δ3
+local	Core and CLI checks	2026-12-20T08:41:26.5777017Z PASS  C-S7 determinism (two runs, identical bytes)
+local	Core and CLI checks	2026-12-20T08:41:26.5777535Z PASS  C-S7 same schema again: every item unchanged
+local	Core and CLI checks	2026-12-20T08:41:26.5778264Z PASS  C-S7 errored new schema: exit 1, the errored inventory (= sdd parse) alone, no plan
+local	Core and CLI checks	2026-12-20T08:41:26.5779120Z PASS  C-S7 refusals (exit codes, nothing written, one stderr line, precedence)
+local	Core and CLI checks	2026-12-20T08:41:26.5780118Z PASS  W-JS3 (full chain through the CLI: rerun → skeleton → prompt --keys → check → accept --previous)
+local	Core and CLI checks	2026-12-20T08:41:26.5780990Z PASS  E2E schema→…→accept ×3 = minimal/sdd.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5781743Z PASS  E2E schema→…→accept, accept, reject = minimal/sdd-partial.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5782735Z PASS  R-S17 R3/R4: a type referenced from elsewhere reopens its attributes and every relation that connects it
+local	Core and CLI checks	2026-12-20T08:41:26.5783839Z PASS  R-S17 R6: a carried relation whose domain no longer admits the connected type reopens, alone
+local	Core and CLI checks	2026-12-20T08:41:26.5785024Z PASS  R-S17: C-S6 carries exactly the plan's unchanged keys (W-CS7-Δ6 previous, Organization decided again)
+local	Core and CLI checks	2026-12-20T08:41:26.5786181Z PASS  W-CS6-Δ13 / W-JS5 step 6 (NSC: every slot accepted → nsc/sdd.jsonld, masked)
+local	Core and CLI checks	2026-12-20T08:41:26.5786991Z PASS  W-CS7-Δ10 chain: C-S6 → nsc/sdd-two-entities.jsonld (masked)
+local	Core and CLI checks	2026-12-20T08:41:26.5787744Z PASS  W-CS7-Δ7 / W-JS5 step 7 (a new extract: every key unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5788606Z PASS  W-JS5 steps 6-7 through the CLI (the SDD C-S6 writes, masked, is the previous SDD of C-S7)
+local	Core and CLI checks	2026-12-20T08:41:26.5789557Z PASS  W-CS7-Δ8 (another contractId: nothing unchanged, FL-SOURCE-CHANGED)
+local	Core and CLI checks	2026-12-20T08:41:26.5790712Z PASS  W-CS7-Δ9 (an NSC + an SDD from Jira input: E-USAGE, nothing written; restated 2026-12-12: R-S17's detail exactly)
+local	Core and CLI checks	2026-12-20T08:41:26.5791963Z PASS  W-CS7-Δ10 (an attribute moved between entities: it alone changed)
+local	Core and CLI checks	2026-12-20T08:41:26.5792657Z PASS  W-CS7-Δ11 (member order: every key unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5793398Z PASS  W-CS7-Δ12 (identity only: every key unchanged, FL-IDENTITY-CHANGED)
+local	Core and CLI checks	2026-12-20T08:41:26.5794334Z PASS  W-CS7-Δ13 (a contract that is not admitted: errored inventory, exit 1, no plan)
+local	Core and CLI checks	2026-12-20T08:41:26.5795470Z PASS  C-S6 NSC --previous merge: undecided unchanged keys are carried byte-identical; entities written afresh
+local	Core and CLI checks	2026-12-20T08:41:26.5796357Z PASS  C-S6 NSC --previous with another contractId carries nothing (R-S32)
+local	Core and CLI checks	2026-12-20T08:41:26.5797236Z PASS  R-S30 amended: entries without `attribute` are read as before (first per slot; other entries listed)
+local	Core and CLI checks	2026-12-20T08:41:26.5798111Z PASS  R-S30 amended: two entries name one attribute: one FL-MULTILINE, 3 + 2 = 5
+local	Core and CLI checks	2026-12-20T08:41:26.5798998Z PASS  R-S30 amended: an `attribute` that names no attribute slot is listed, never a fallback to `node`
+local	Core and CLI checks	2026-12-20T08:41:26.5799682Z PASS  R-S30 amended: with `attribute`, a missing or non-string `node` and a bad `count` are listed
+local	Core and CLI checks	2026-12-20T08:41:26.5800612Z PASS  R-S30 amended: a repeated (attribute, node) pair is counted once, from its first entry, whatever its count
+local	Core and CLI checks	2026-12-20T08:41:26.5801332Z PASS  R-S30 amended: an entry without `attribute` for a slot entries with `attribute` name is listed, before or after
+local	Core and CLI checks	2026-12-20T08:41:26.5802348Z PASS  R-S30 amended: an ignored entry with `attribute` does not displace an entry without it
+local	Core and CLI checks	2026-12-20T08:41:26.5803086Z PASS  R-S30 amended: listed paths are sorted in JavaScript string order
+local	Core and CLI checks	2026-12-20T08:41:26.5803797Z PASS  R-S30 range: 9007199254740991 + 2 is not rounded: the second entry is listed
+local	Core and CLI checks	2026-12-20T08:41:26.5804463Z PASS  R-S30 range: a sum that reaches 9007199254740991 exactly is shown
+local	Core and CLI checks	2026-12-20T08:41:26.5805575Z PASS  R-S30 range: a later entry that fits is still added; a listed entry still holds its pair
+local	Core and CLI checks	2026-12-20T08:41:26.5806204Z PASS  R-S30 range: the range is per slot
+local	Core and CLI checks	2026-12-20T08:41:26.5806923Z PASS  R-S30 amended: the flag is advisory: skeleton (but inventorySha256) and DATA lines unchanged
+local	Core and CLI checks	2026-12-20T08:41:26.5807748Z PASS  W-CS1-Δ26 (R-S30 amended: inventory-jira-users)
+local	Core and CLI checks	2026-12-20T08:41:26.5808392Z PASS  W-CS1-Δ27 (R-S30 amended: inventory-jira-users-multiline)
+local	Core and CLI checks	2026-12-20T08:41:26.5809076Z PASS  W-CS1-Δ28 (R-S30 amended: inventory-jira-users-multiline-legacy)
+local	Core and CLI checks	2026-12-20T08:41:26.5809794Z PASS  W-CS1-Δ29 (R-S30 amended: inventory-jira-users-multiline-invalid)
+local	Core and CLI checks	2026-12-20T08:41:26.5810489Z PASS  W-CS1-Δ30 (R-S30 amended: inventory-jira-users-multiline-mixed)
+local	Core and CLI checks	2026-12-20T08:41:26.5811173Z PASS  W-CS1-Δ31 (R-S30 amended: inventory-jira-users-multiline-limit)
+local	Core and CLI checks	2026-12-20T08:41:26.5811844Z PASS  W-CS1-Δ32 (R-S30 amended: inventory-v041-jira-users-multiline)
+local	Core and CLI checks	2026-12-20T08:41:26.5812561Z PASS  W-CS1-Δ33 (R-S30 amended: inventory-v041-jira-users-shared-user)
+local	Core and CLI checks	2026-12-20T08:41:26.5813257Z PASS  W-CS1-Δ34 (R-S30 amended: inventory-v041-jira-search-users)
+local	Core and CLI checks	2026-12-20T08:41:26.5814121Z PASS  W-CS1-Δ26 chain: C-S2 → nsc/skeleton-jira-users.jsonld; C-S3 → nsc/prompt-jira-users.txt
+local	Core and CLI checks	2026-12-20T08:41:26.5815085Z PASS  W-CS1-Δ27 chain: the skeleton equals W-CS1-Δ26's but for inventorySha256; DATA lines equal
+local	Core and CLI checks	2026-12-20T08:41:26.5816145Z PASS  W-CS7-Δ17 (multi-line entries added to the next extract: every key unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5816914Z PASS  W-CS7-Δ18 (multi-line entries SDD ignores: every key unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5817761Z PASS  W-CS7-Δ19 (built v0.4.1, the shared User multi-line at both paths: every key unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5818605Z PASS  W-CS7-Δ20 (built v0.4.1, the producer version alone: every key unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5819745Z PASS  R-S35 / W-CS6-Δ16 (decisions across batches): every slot accepted -> exit 1 E-ACC-RANGE on ct:ot:Hard Drive, nothing written
+local	Core and CLI checks	2026-12-20T08:41:26.5821140Z PASS  R-S35 / W-CS6-Δ17 (a type decided again over a previous SDD): accept ot:Server as a process -> exit 1 E-ACC-RANGE on ct:ot:Blade Server
+local	Core and CLI checks	2026-12-20T08:41:26.5822515Z PASS  R-S35 / W-CS6-Δ18 (the connected relations decided too) -> full/sdd-server-reconsidered.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5823414Z PASS  W-CS6-Δ19 (rejecting a carried mapping) -> minimal/sdd-withdrawn.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5824307Z PASS  W-CS6-Δ20 (accepting a carried mapping again) -> minimal/sdd-name-reaccepted.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5825409Z PASS  W-CS2-Δ6 (the SDD context on an inventory: E-USAGE with R-S16's detail, never E-CTX-EXTERNAL)
+local	Core and CLI checks	2026-12-20T08:41:26.5826193Z PASS  W-CS3-N (v1.0: previous none, no KNOWN line, maxLines 120, lines 3)
+local	Core and CLI checks	2026-12-20T08:41:26.5827069Z PASS  W-CS3-Δ11 (--max-lines 39 -> full/prompt-lines-*-of-2.txt, full/prompt-set-lines.jsonld)
+local	Core and CLI checks	2026-12-20T08:41:26.5827969Z PASS  W-CS3-Δ12 (--max-lines 8: 9 batches, the Hardware group whole, W-PROMPT-LINES)
+local	Core and CLI checks	2026-12-20T08:41:26.5828729Z PASS  W-CS3-Δ13 (a bad line limit: E-USAGE, nothing written)
+local	Core and CLI checks	2026-12-20T08:41:26.5829457Z PASS  W-CS3-Δ14 (known things -> minimal/prompt-rerun.txt; previousSddSha256)
+local	Core and CLI checks	2026-12-20T08:41:26.5830199Z PASS  W-CS3-Δ15 (a version-3 previous SDD: E-USAGE, R-S24's detail)
+local	Core and CLI checks	2026-12-20T08:41:26.5831121Z PASS  W-CS3-Δ16 (a previous SDD of another source: E-USAGE; restated 2026-12-13: R-S17's detail)
+local	Core and CLI checks	2026-12-20T08:41:26.5832146Z PASS  W-CS3-Δ19 (a previous SDD of another contract: E-USAGE, the contract detail; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5832947Z PASS  W-CS3-Δ17 (the catalogue's order: 1,291, 130 and 265 lines)
+local	Core and CLI checks	2026-12-20T08:41:26.5833676Z PASS  W-CS3-Δ18 (hostile text in a known thing -> hostile/prompt-known.txt)
+local	Core and CLI checks	2026-12-20T08:41:26.5834643Z PASS  W-CS3-Δ18 (C-S4 and C-S6 behind it: hostile/check-report-things.jsonld, hostile/sdd-things.jsonld)
+local	Core and CLI checks	2026-12-20T08:41:26.5835586Z PASS  E-S3 (v1.0: the default-budget full prompt is 75,832 bytes, one batch)
+local	Core and CLI checks	2026-12-20T08:41:26.5836399Z PASS  W-CS4-Δ21 (a thing behind a column) -> minimal/check-report-things.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5837181Z PASS  W-CS4-Δ22 (evidence outside the batch)
+local	Core and CLI checks	2026-12-20T08:41:26.5837651Z PASS  W-CS4-Δ23 (about names nothing)
+local	Core and CLI checks	2026-12-20T08:41:26.5838163Z PASS  W-CS4-Δ24 (referent and referentClass disagree)
+local	Core and CLI checks	2026-12-20T08:41:26.5838675Z PASS  W-CS4-Δ25 (an unknown referent)
+local	Core and CLI checks	2026-12-20T08:41:26.5839128Z PASS  W-CS4-Δ26 (one thing, two referents)
+local	Core and CLI checks	2026-12-20T08:41:26.5839728Z PASS  W-CS4-Δ27 (the model gives an attribute relation)
+local	Core and CLI checks	2026-12-20T08:41:26.5840202Z PASS  W-CS4-Δ28 (a role without a thing)
+local	Core and CLI checks	2026-12-20T08:41:26.5840617Z PASS  W-CS4-Δ29 (a repeated thing id)
+local	Core and CLI checks	2026-12-20T08:41:26.5841447Z PASS  W-CS4-Δ30 (a thing classed as information content) -> minimal/check-report-thing-ice.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5842106Z PASS  W-CS4-Δ31 (a thing's class of the wrong kind)
+local	Core and CLI checks	2026-12-20T08:41:26.5842711Z PASS  W-CS4-Δ32 (Agent, the reverse case) -> full/check-report-agent.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5843284Z PASS  W-CS4-Δ33 (Agent, the forward case)
+local	Core and CLI checks	2026-12-20T08:41:26.5843887Z PASS  W-CS4-Δ34 (Agent and another failure: E-CHK-RANGE)
+local	Core and CLI checks	2026-12-20T08:41:26.5844872Z PASS  W-CS4-Δ35 (a type's known referent) -> full/prompt-server.txt, full/check-report-server-known.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5845736Z PASS  W-CS4-Δ36 (another type's known thing)
+local	Core and CLI checks	2026-12-20T08:41:26.5846243Z PASS  W-CS4-Δ37 (a top-level class on a thing)
+local	Core and CLI checks	2026-12-20T08:41:26.5846892Z PASS  W-CS4-Δ38 (an act behind two columns) -> full/check-report-things.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5847331Z PASS  W-CS4-Δ39 (member order does not decide validity)
+local	Core and CLI checks	2026-12-20T08:41:26.5847803Z PASS  W-CS4-Δ40 (a thing no mapping names) -> minimal/check-report-unreferenced.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5848770Z PASS  W-CS4-Δ42 (a type wrongly claims another type's known referent, before it) -> full/prompt-org-person.txt, full/proposal-referent-claimed.txt, full/check-report-referent-claimed.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5849939Z PASS  W-CS4-Δ43 (the same claim, after the valid type) -> full/prompt-org-person.txt, full/proposal-referent-claimed-after.txt, full/check-report-referent-claimed-after.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5850914Z PASS  W-CS4-Δ41 (a prompt whose previous: line this release does not write: E-USAGE)
+local	Core and CLI checks	2026-12-20T08:41:26.5851463Z PASS  W-CS4-Δ19 (no specific classification) -> minimal/check-report-null.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5851965Z PASS  W-CS4-Δ20 (retired field valueProperty: E-CHK-SHAPE at /mappings/1)
+local	Core and CLI checks	2026-12-20T08:41:26.5852442Z PASS  W-CS5-Δ2 (known things kept) -> minimal/repair-prompt-rerun.txt
+local	Core and CLI checks	2026-12-20T08:41:26.5852901Z PASS  W-CS6-Δ21 (a thing behind a column) -> minimal/sdd-things.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5853294Z PASS  W-CS6-Δ22 (information content not confirmed)
+local	Core and CLI checks	2026-12-20T08:41:26.5853751Z PASS  W-CS6-Δ23 (information content confirmed) -> minimal/sdd-thing-ice.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5854242Z PASS  W-CS6-Δ24 (merging two new things) -> minimal/sdd-merged-new.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5854848Z PASS  W-CS6-Δ25 (merging two accepted things) -> minimal/prompt-cost-center.txt, minimal/sdd-merged.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5855682Z PASS  W-CS6-Δ26 (a relation where none can be: E-ACC-RELATION)
+local	Core and CLI checks	2026-12-20T08:41:26.5856197Z PASS  W-CS6-Δ27 (a relation that fails domain and range: E-ACC-RANGE, the thing named)
+local	Core and CLI checks	2026-12-20T08:41:26.5856814Z PASS  W-CS6-Δ68 (an attribute relation whose domain side alone fails: E-ACC-RANGE, the type named)
+local	Core and CLI checks	2026-12-20T08:41:26.5857347Z PASS  W-CS6-Δ28 (Agent at accept) -> full/sdd-agent.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5857784Z PASS  W-CS6-Δ29 (a type rejected, its attributes kept: E-ACC-ABOUT)
+local	Core and CLI checks	2026-12-20T08:41:26.5858230Z PASS  W-CS6-Δ30 (an act behind two columns) -> full/sdd-things.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5858623Z PASS  W-CS6-Δ31 (a split) -> full/sdd-split.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5859056Z PASS  W-CS6-Δ32 (a split whose key is taken) -> full/sdd-split-suffix.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5859525Z PASS  W-CS6-Δ33 (a split that moves every attribute: E-ACC-THING-ACT)
+local	Core and CLI checks	2026-12-20T08:41:26.5860048Z PASS  W-CS6-Δ12 / Δ14 / Δ34 (previous SDDs of versions 1, 2 and 3: E-USAGE with R-S24's detail)
+local	Core and CLI checks	2026-12-20T08:41:26.5860755Z PASS  W-CS6-Δ35 (a thing retired with its columns) -> full/sdd-purchase-retired.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5861363Z PASS  W-CS6-Δ36 (a thing kept although its first evidence is gone) -> full/sdd-purchase-kept.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5862069Z PASS  W-CS6-Δ37 / W-JS6 steps 1-4 (things from a contract) -> nsc/check-report-things.jsonld, nsc/sdd-things.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5862813Z PASS  W-CS6-Δ38 / W-JS6 steps 5-8 (a contract's next extract, a thing decided again) -> nsc/sdd-things-v2.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5863476Z PASS  W-CS6-Δ39 (a type rejected with its carried attributes) -> minimal/sdd-thing-rejected.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5864073Z PASS  W-CS6-Δ40 (another previous SDD with the same key and another class: E-ACC-MISMATCH)
+local	Core and CLI checks	2026-12-20T08:41:26.5864587Z PASS  W-CS6-Δ41 (known things without the previous SDD: E-ACC-MISMATCH)
+local	Core and CLI checks	2026-12-20T08:41:26.5865153Z PASS  W-CS6-Δ42 (--known, and a previous SDD whose known thing differs: E-ACC-MISMATCH on Cost Center)
+local	Core and CLI checks	2026-12-20T08:41:26.5865820Z PASS  W-CS6-Δ43 (--known, the known thing unchanged)
+local	Core and CLI checks	2026-12-20T08:41:26.5866207Z PASS  W-CS6-Δ44 (merge: two referents: E-ACC-THING-ACT)
+local	Core and CLI checks	2026-12-20T08:41:26.5866768Z PASS  W-CS6-Δ45 (merge: a previously accepted thing and a new one) -> minimal/sdd-merged-previous.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5867441Z PASS  W-CS6-Δ46 (merge: two new things, the earlier candidate key) -> minimal/sdd-merged-two-new.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5868089Z PASS  W-CS6-Δ47 (merge: two new things with one candidate key) -> minimal/sdd-merged-two-new-tie.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5868724Z PASS  W-CS6-Δ48 (merge: two previously accepted things of one time) -> full/sdd-merged-tie.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5869290Z PASS  W-CS6-Δ49 (merge: two previously accepted things, the earlier acceptance)
+local	Core and CLI checks	2026-12-20T08:41:26.5869851Z PASS  W-CS6-Δ50 (split: a thing whose attributes are carried) -> full/sdd-split-carried.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5870449Z PASS  W-CS6-Δ51 (merge: the survivor is information content, not confirmed: E-ACC-UNCONFIRMED)
+local	Core and CLI checks	2026-12-20T08:41:26.5871084Z PASS  W-CS6-Δ52 (merge: the survivor is information content, confirmed) -> minimal/sdd-merged-ice.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5871749Z PASS  W-CS6-Δ53 (split: information content) -> full/sdd-split-ice.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5872252Z PASS  W-CS6-Δ54 (a thing no mapping names) -> minimal/sdd-unreferenced.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5872849Z PASS  W-CS6-Δ55 (a confirmation made in an earlier act of a sequence) -> sdd-confirm-alice, sdd-confirm-bob
+local	Core and CLI checks	2026-12-20T08:41:26.5873498Z PASS  W-CS6-Δ56 (confirmed by one person, accepted by another) -> minimal/sdd-confirm-other.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5874182Z PASS  W-CS6-Δ57 / Δ58 (a confirmation without a name, or with a time not in the SDD's form: E-USAGE, R-S39's detail)
+local	Core and CLI checks	2026-12-20T08:41:26.5874916Z PASS  W-CS6-Δ67 (the other malformed confirmations: E-USAGE, R-S39's detail; controls -> minimal/sdd-thing-ice.jsonld)
+local	Core and CLI checks	2026-12-20T08:41:26.5875932Z PASS  W-CS6-Δ59 (a confirmation in an earlier act of a sequence bound by --known) -> prompt-chain, check-report-chain, sdd-chain-alice, sdd-chain-bob
+local	Core and CLI checks	2026-12-20T08:41:26.5876875Z PASS  W-CS6-Δ60 (a merge, then a split of the survivor, confirmed by an entry naming the thing merged away) -> minimal/sdd-merged-split-ice.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5877632Z PASS  W-CS6-Δ61 (a split's new thing takes the key a merge freed) -> minimal/sdd-merged-split-reuse.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5878285Z PASS  W-CS6-Δ62 (a key retired in this act stays reserved) -> minimal/sdd-merged-split-reserved.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5878874Z PASS  W-CS6-Δ63 (retired history across a later act) -> full/sdd-retired-kept.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5879415Z PASS  W-CS6-Δ64 (the retired columns restored) -> full/sdd-purchase-restored.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5880095Z PASS  W-CS6-Δ65 (refusal order: the known binding before the source format; restated: the second command's detail exactly)
+local	Core and CLI checks	2026-12-20T08:41:26.5880772Z PASS  W-CS6-Δ66 (the source format alone: E-USAGE, R-S17's detail; control -> minimal/sdd.jsonld)
+local	Core and CLI checks	2026-12-20T08:41:26.5881789Z PASS  W-CS6-Δ69 (a) (both sides fail by an error: the domain is named): full/check-report-person-sides.jsonld; Department -> E-ACC-RANGE; reject control
+local	Core and CLI checks	2026-12-20T08:41:26.5882769Z PASS  W-CS6-Δ69 (b) (a reference from a type to itself): reply b, ot:Person a process -> E-ACC-RANGE on the carried at:Person/Manager, the domain named; control
+local	Core and CLI checks	2026-12-20T08:41:26.5883539Z PASS  W-CS6-Δ70 (the range side alone fails: the range is named): W-CS6-Δ17's command; control W-CS6-Δ18
+local	Core and CLI checks	2026-12-20T08:41:26.5884349Z PASS  W-CS6-Δ71 (the domain side alone fails: the domain is named): full/check-report-server-sides.jsonld; Hard Drive -> E-ACC-RANGE; reject control
+local	Core and CLI checks	2026-12-20T08:41:26.5885207Z PASS  W-CS6-Δ72 (Agent cases on the domain side, an error on the range side: the range is named): Owner -> E-ACC-RANGE; reject control
+local	Core and CLI checks	2026-12-20T08:41:26.5886317Z PASS  W-CS6-Δ73 (an error on the domain side, Agent cases on the range side: the domain is named): Blade Server -> E-ACC-RANGE; reject control
+local	Core and CLI checks	2026-12-20T08:41:26.5887109Z PASS  W-CS6-Δ74 (Agent cases only: no refusal): Manager accepted with cco:ont00001993; everything else byte-identical
+local	Core and CLI checks	2026-12-20T08:41:26.5887903Z PASS  W-CS6-Δ75 (the known SDD's source format alone: E-USAGE, its detail; --previous checked first; control -> minimal/sdd.jsonld)
+local	Core and CLI checks	2026-12-20T08:41:26.5888714Z PASS  W-CS6-Δ76 (refusal order: the binding before the known SDD's source format): E-ACC-MISMATCH; control -> minimal/sdd-v2.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5889556Z PASS  W-CS6-Δ77 (refusal order: a malformed input before the binding and the source format): E-USAGE with its detail; control E-ACC-MISMATCH
+local	Core and CLI checks	2026-12-20T08:41:26.5890090Z PASS  C-S6 --known without --previous: E-USAGE
+local	Core and CLI checks	2026-12-20T08:41:26.5890559Z PASS  C-S6 R-S18 order: E-USAGE (decisions) before E-ACC-UNVALIDATED; UNVALIDATED before THING-ACT
+local	Core and CLI checks	2026-12-20T08:41:26.5891362Z PASS  W-CS6-Δ78 (a known thing named again although no column about it remains: accepted again, in things only; control: a mention alone retires it)
+local	Core and CLI checks	2026-12-20T08:41:26.5892137Z PASS  W-CS6-Δ79 (a retired thing named again in a later act: E-ACC-MISMATCH, the retired message; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5893003Z PASS  W-CS6-Δ80 (each decision's own name and time, in one act: the registrar's sequence; as a sequence, and the refused order)
+local	Core and CLI checks	2026-12-20T08:41:26.5893749Z PASS  W-CS6-Δ81 (two known things decided at different times: one act writes them; no sequence of two acts does)
+local	Core and CLI checks	2026-12-20T08:41:26.5894546Z PASS  W-CS6-Δ82 (a decision's own report: one act) -> full/sdd-person-two-replies.jsonld byte for byte
+local	Core and CLI checks	2026-12-20T08:41:26.5895387Z PASS  W-CS6-Δ83 (a malformed attribution: E-USAGE, its detail; a report that does not cover its key: E-ACC-UNCOVERED)
+local	Core and CLI checks	2026-12-20T08:41:26.5896202Z PASS  W-CS6-Δ84 (a merge's own name and time; the thing takes the latest attribution)
+local	Core and CLI checks	2026-12-20T08:41:26.5896849Z PASS  W-CS6-Δ85 (the owner type decided on another reply: judged as the one SDD they make; negative E-ACC-RANGE)
+local	Core and CLI checks	2026-12-20T08:41:26.5897552Z PASS  W-CS6-Δ86 (an attribute relation whose owning type has no mapping: the range side judged; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5898503Z PASS  W-CS6-Δ87 (a thing reference to the referent of a type this act rejects: E-ACC-THING-ACT, the type's key; a confirmation has no effect, with or without a previous SDD; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5899326Z PASS  W-CS6-Δ88 (a merge's survivor dropped in the same act: it moves to retiredThings, mergedInto null)
+local	Core and CLI checks	2026-12-20T08:41:26.5899922Z PASS  W-CS6-Δ89 (a merge's survivor dropped by a later act, then its type accepted again)
+local	Core and CLI checks	2026-12-20T08:41:26.5900583Z PASS  W-CS6-Δ90 (a version-3 --known SDD: E-USAGE naming the known SDD; --previous checked first; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5901328Z PASS  W-CS6-Δ91 (R-S43's tie: of equal times, the last attribution wins: mappings in key order, then the merge, then the split)
+local	Core and CLI checks	2026-12-20T08:41:26.5902108Z PASS  W-CS6-Δ92 (F5: the type-slot exception holds only while a merge needs the entry: sdd-merged-dropped, Cost Center alone)
+local	Core and CLI checks	2026-12-20T08:41:26.5903092Z PASS  W-CS6-Δ93 (F3: a confirmation naming a rejected type's referent, no previous SDD: no effect, in either form; control: a merge naming it)
+local	Core and CLI checks	2026-12-20T08:41:26.5903804Z PASS  J-M6-3 (E-ACC-UNCOVERED names the first uncovered key in key order, not in the order of decisions)
+local	Core and CLI checks	2026-12-20T08:41:26.5904501Z PASS  J-M6-5 (a confirmation {key} naming a reopened thing of --previous, whose key a new reply thing took: E-ACC-THING-ACT; controls)
+local	Core and CLI checks	2026-12-20T08:41:26.5905589Z PASS  W-CS6-Δ98 (Q-D1 C: a type rejected, an attribute about its reply referent accepted: E-ACC-ABOUT; (b) a merge naming the referent: F3; controls)
+local	Core and CLI checks	2026-12-20T08:41:26.5906444Z PASS  W-CS6-Δ99 (Q-D1 C: the referent classed as information content and confirmed: E-ACC-ABOUT, not E-ACC-UNCONFIRMED; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5907287Z PASS  W-CS6-Δ100 (Q-D1 C: a known referent of a rejected type, named again by an accepted attribute: E-ACC-ABOUT, confirmed or not; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5908164Z PASS  W-CS6-Δ101 (the tie between covering reports of one round: the first supplied wins; reversed, the other; an entry's report overrides)
+local	Core and CLI checks	2026-12-20T08:41:26.5909046Z PASS  W-CS6-Δ102 (a malformed nullEquivalents: E-USAGE before the binding and coverage, the first faulty member in key order; controls)
+local	Core and CLI checks	2026-12-20T08:41:26.5909662Z PASS  R-S15 (2026-12-14): nullEquivalents' member faults, the builder's cases
+local	Core and CLI checks	2026-12-20T08:41:26.5910366Z PASS  W-CS6-Δ103 (E-ACC-THING-ACT's key: the reference that names no thing, either order; both resolved: the earlier key; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5910971Z PASS  R-S39 (2026-12-14): an unresolved reference keys a pair before F3, either order
+local	Core and CLI checks	2026-12-20T08:41:26.5911826Z PASS  W-CS6-Δ104 (J-M6-6 at the CLI: a known thing merged into reply A's referent, Cost Center accepted on reply B; (b) unconfirmed, the same; (c) neither: E-ACC-UNCONFIRMED)
+local	Core and CLI checks	2026-12-20T08:41:26.5912814Z PASS  W-CS6-Δ105 (two unresolved {key} references: the earlier key in key order, either order; (c)(d) one names a reopened known thing; control W-CS6-Δ103)
+local	Core and CLI checks	2026-12-20T08:41:26.5913882Z PASS  W-CS6-Δ106 (a known thing confirmed with no reply of its own, accepted on reply B) -> minimal/sdd-org-cc-ice-confirmed.jsonld; (b) without the confirmation: E-ACC-UNCONFIRMED
+local	Core and CLI checks	2026-12-20T08:41:26.5914743Z PASS  W-CS7-Δ21 (a version-3 previous SDD: E-USAGE, R-S24's detail)
+local	Core and CLI checks	2026-12-20T08:41:26.5915448Z PASS  W-CS7-Δ22 (a column behind a shared thing changes) -> full/rerun-plan-purchase-cost.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5916129Z PASS  W-CS7-Δ23 / W-JS6 step 5 (a contract's column behind a thing changes) -> nsc/rerun-plan-maintainer.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5916884Z PASS  W-CS7-Δ24 (the columns behind a thing removed) -> full/inventory-v4.jsonld, full/rerun-plan-purchase-removed.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5917604Z PASS  W-CS7-Δ25 (one of them removed) -> full/inventory-v5.jsonld, full/rerun-plan-cost-removed.jsonld
+local	Core and CLI checks	2026-12-20T08:41:26.5918190Z PASS  W-CS7-Δ26 (a version-4 SDD in the context of version 3: E-USAGE, R-S16's detail)
+local	Core and CLI checks	2026-12-20T08:41:26.5918844Z PASS  W-CS7-Δ27 (an attribute relation whose owning type has no mapping, at carry: changed; C-S6 alike; control)
+local	Core and CLI checks	2026-12-20T08:41:26.5919174Z 
+local	Core and CLI checks	2026-12-20T08:41:26.5919262Z 280/280 passed
+local	Core and CLI checks	2026-12-20T08:41:27.0440993Z shapes: InformationContentEntityClass = 130 terms, matches ontology/term-list.json
+local	Core and CLI checks	2026-12-20T08:41:27.0444619Z shapes: PermittedClass = 1421 terms, matches ontology/term-list.json
+local	Core and CLI checks	2026-12-20T08:41:27.0447079Z shapes: PermittedObjectProperty = 265 terms, matches ontology/term-list.json
+local	Core and CLI checks	2026-12-20T08:41:27.0447774Z valid: derived CheckReport = 36
+local	Core and CLI checks	2026-12-20T08:41:27.0448196Z valid: derived Inventory = 13
+local	Core and CLI checks	2026-12-20T08:41:27.0448564Z valid: derived PromptSet = 6
+local	Core and CLI checks	2026-12-20T08:41:27.0449003Z valid: derived SemanticDataDictionary = 5
+local	Core and CLI checks	2026-12-20T08:41:27.0449445Z valid: witness CheckReport = 52
+local	Core and CLI checks	2026-12-20T08:41:27.0449821Z valid: witness Inventory = 32
+local	Core and CLI checks	2026-12-20T08:41:27.0451679Z valid: witness PromptSet = 2
+local	Core and CLI checks	2026-12-20T08:41:27.0452073Z valid: witness RerunPlan = 19
+local	Core and CLI checks	2026-12-20T08:41:27.0452938Z valid: witness SemanticDataDictionary = 60
+local	Core and CLI checks	2026-12-20T08:41:27.0453325Z valid: witness Skeleton = 13
+local	Core and CLI checks	2026-12-20T08:41:27.0453987Z witness files: 178; v0.7 artifacts rejected: 36; v0.8.1 SDDs, PromptSets and CheckReports rejected: 34; corruptions rejected: 154/154
+local	Core and CLI checks	2026-12-20T08:41:27.0455674Z keywords used: $defs $id $ref $schema additionalProperties allOf anyOf const description else enum if items minItems minLength minimum oneOf pattern properties required then title type uniqueItems (supplement-checked: minimum)
+local	Core and CLI checks	2026-12-20T08:41:27.0456594Z PASS
+local	Core and CLI checks	2026-12-20T08:41:27.9290555Z ok: 557 registry rows recompute (current and superseded), the term-list hash matches, all 555 governed files are listed, every cited prefix resolves, every "Cited by" cell matches the rule
+local	Core and CLI checks	2026-12-20T08:41:28.2467271Z ok: 261 witness files, 5409 embedded digests; all name current governed files (or, for NSC contractSha256, recompute) and agree with each other; 30 prompts obey R-S11
+local	Core and CLI checks	2026-12-20T08:41:28.2469768Z    7 RerunPlan inventorySha256 name a rerun inventory no witness file holds (the spec names only the plan): rerun-plan-purchase-cost.jsonld, rerun-plan-identity.jsonld, rerun-plan-moved.jsonld, rerun-plan-reordered.jsonld, rerun-plan-source-identity.jsonld, rerun-plan-source.jsonld, rerun-plan-v041-jira-users.jsonld
+local	Core and CLI checks	2026-12-20T08:41:28.3353236Z ok: CheckReport witnesses agree with the independent oracles (errors, warnings, order, status): oracle-b 0, oracle-n 0, oracle-v1 52 (whole entries and previousSddSha256 too); 0 out of their scope
+local	Core and CLI checks	2026-12-20T08:41:28.3873397Z ok: 330 cross-document citations, recorded identically in both tables; 6 mirrored seam rows identical
+local	Core and CLI checks	2026-12-20T08:41:28.4233744Z ok: 10 vendored EPS files match their pins at 346b886
+local	Core and CLI checks	2026-12-20T08:41:28.4245582Z ok: 18 vendored NSC validator files match their pins at 44494fb
+local	Core and CLI checks	2026-12-20T08:41:28.4258552Z ok: 12 vendored SDD v1.2.0 (sdd-work/1 replay) files match their pins at 7d5d6f6
+local	Core and CLI checks	2026-12-20T08:41:28.4283736Z ok: 34 vendored SDD v2.0.0-rc.2 (sdd-work/2 replay, with its resources) files match their pins at 55ac58f
+local	Core and CLI checks	2026-12-20T08:41:28.4312116Z ok: 34 vendored SDD v2.0.0 (sdd-work/3 replay, with its resources; prop-008 M3) files match their pins at bcb5013
+local	Core and CLI checks	2026-12-20T08:41:28.4329005Z ok: 47 vendored NSC-GEN (test only, G3) files match their pins at 6754158
+local	Core and CLI checks	2026-12-20T08:41:29.5439440Z PASS  M3-2: the first SDD from a schema in source/ is committed with the §2 record, and EPS reports it up to date
+local	Core and CLI checks	2026-12-20T08:41:29.5446542Z PASS  M3-4: a session closed mid-way resumes from sdd/work/ with nothing lost, and commits the same SDD
+local	Core and CLI checks	2026-12-20T08:41:29.5447753Z PASS  M3-4: autosaves never overlap; a failed save keeps every decision and the next save writes it
+local	Core and CLI checks	2026-12-20T08:41:29.5448798Z PASS  M3-3: a rerun commits an SDD citing the previous one as history; it is up to date; unchanged acceptances are carried
+local	Core and CLI checks	2026-12-20T08:41:29.5450012Z PASS  M3-3 (EX-20 regression): with a superseded input, history keeps a rerun SDD up to date where dependency would not; SDD writes history
+local	Core and CLI checks	2026-12-20T08:41:29.5451125Z PASS  M3-3: SDD never records a dependency on an earlier SDD (every sdd/ input it writes is history)
+local	Core and CLI checks	2026-12-20T08:41:29.5451996Z PASS  M3-5 D1: a newer schema in source/ is detected for a session started on the older one
+local	Core and CLI checks	2026-12-20T08:41:29.5453016Z PASS  M3-5 D2: a newer SDD head blocks the commit until the person confirms it; nothing is written before
+local	Core and CLI checks	2026-12-20T08:41:29.5454545Z PASS  M3-5 D2 window: a head that arrives after the check by SDD but before EPS starts writing is refused (expectedHeads); nothing is written and the confirmation names it
+local	Core and CLI checks	2026-12-20T08:41:29.5456103Z PASS  M3-6: Keep this SDD is refused (HEADS-CHANGED) when the heads the person chose among have changed
+local	Core and CLI checks	2026-12-20T08:41:29.5457307Z PASS  M3-5 D2 window: a head that arrives while EPS is writing is refused (R-W5 STAGE-CHANGED), and theirs stays current
+local	Core and CLI checks	2026-12-20T08:41:29.5458574Z PASS  M3-5 D3: another page saving the same session stops autosave; this page never overwrites; it can save as a new session
+local	Core and CLI checks	2026-12-20T08:41:29.5460262Z PASS  M3-5 D4: a OneDrive conflict copy of a session is shown as one diverged session; nothing is merged
+local	Core and CLI checks	2026-12-20T08:41:29.5461237Z PASS  M3-5 D5: a session started under another term list or tool version is detected
+local	Core and CLI checks	2026-12-20T08:41:29.5462252Z PASS  M3-5 D6: a session file that cannot be read (offline) is listed as unreadable, not lost or fatal
+local	Core and CLI checks	2026-12-20T08:41:29.5463415Z PASS  M3-6: two PCs committing from the same head make the stage conflicted; a person chooses one and the stage is ok
+local	Core and CLI checks	2026-12-20T08:41:29.5464866Z PASS  M3-2/M3-4: a commit interrupted after write 1 of 3 makes nothing current, keeps the session unfinished, and a retry commits the same SDD bytes
+local	Core and CLI checks	2026-12-20T08:41:29.5466518Z PASS  M3-2/M3-4: a commit interrupted after write 2 of 3 makes nothing current, keeps the session unfinished, and a retry commits the same SDD bytes
+local	Core and CLI checks	2026-12-20T08:41:29.5468364Z PASS  §3.1: a committed session is kept until removed; its relay material can be exported first; removal deletes it and nothing but a session file
+local	Core and CLI checks	2026-12-20T08:41:29.5469837Z PASS  prop-006 listings: schemas by name and version, SDDs current and earlier with their schema, drafts with undecided counts
+local	Core and CLI checks	2026-12-20T08:41:29.5471109Z PASS  prop-006 added check 1: listing and opening an SDD write nothing (every file's sha256 before = after)
+local	Core and CLI checks	2026-12-20T08:41:29.5472451Z PASS  prop-006 §2: an opened SDD shows the review whose replay rebuilds it byte for byte, with every item and its decision
+local	Core and CLI checks	2026-12-20T08:41:29.5474048Z PASS  prop-006 added check 2: duplicate work files (two that rebuild: the earliest saved, with the count; one that does not: never shown; none: the SDD-only view)
+local	Core and CLI checks	2026-12-20T08:41:29.5476058Z PASS  prop-006 Q3 condition 1: a project written by the M3 build still shows its review (pinned replay, src/test/fixtures/m3-build-project.json)
+local	Core and CLI checks	2026-12-20T08:41:29.5477713Z PASS  prop-007 N-2 (v1.0: sdd-work/4): new sessions are sdd-work/4 and commit sddVersion 4; a sdd-work/1 draft is listed, replayed by v1.2.0 (pinned) and never resumed
+local	Core and CLI checks	2026-12-20T08:41:29.5479381Z PASS  prop-006 Q1, rc.3 UX review: New SDD from an SDD is a rerun on the newest version of its schema; from that same version it starts too, every mapping carried
+local	Core and CLI checks	2026-12-20T08:41:29.5481912Z PASS  rc.3 UX review, CV-O4: an SDD whose schema file was removed from the project (outside the page) has no target and New SDD from this is refused; Add schema of the same bytes again -> it starts there, every mapping carried (W-PRJ-Δ14)
+local	Core and CLI checks	2026-12-20T08:41:29.5483808Z PASS  prop-006: a conflicted stage lists each head's SDD (EPS gives no current list for a conflict); discard and remove act only on their own files
+local	Core and CLI checks	2026-12-20T08:41:29.5485605Z PASS  N-4: Add schema detects the format (R-S25): a contract goes to source/ as kind nsc, a Jira schema as kind schema; bytes that are neither are refused and nothing is written
+local	Core and CLI checks	2026-12-20T08:41:29.5487258Z PASS  N-4 / CV-O4: contracts are listed by contractId and versioned among contracts of that contractId; another contractId and a Jira schema are their own
+local	Core and CLI checks	2026-12-20T08:41:29.5489329Z PASS  W-PRJ-Δ6 (project side): an SDD from a contract is nsc/sdd.jsonld (at masked) with the contract as its one structure dependency; New SDD from this reruns on the newer version, every mapping carried
+local	Core and CLI checks	2026-12-20T08:41:29.5491280Z PASS  N-4 / CV-O4: a draft from an older contract version shows D1-NEWER-INPUT (Its schema has a newer version.); another contractId or a Jira schema is not a newer version of it
+local	Core and CLI checks	2026-12-20T08:41:29.5492826Z PASS  N-4 / R-S17: a rerun across source formats carries nothing, and the SDD it commits does not record the refused SDD as its history
+local	Core and CLI checks	2026-12-20T08:41:29.5494747Z PASS  W-PRJ-Δ7 (AC5): the frozen rc.2 project: every committed review rebuilds byte for byte by the pinned rc.2 engine, with rc.2's items; every draft is listed with rc.2's counts; nothing is written
+local	Core and CLI checks	2026-12-20T08:41:29.5496454Z PASS  prop-009 §4.3: sdd-work/2 replay depends only on rc.2's pinned resources, never on the current ones
+local	Core and CLI checks	2026-12-20T08:41:29.5498136Z PASS  W-PRJ-Δ8 (v1.0, CV-O4): each rc.2 draft is listed with rc.2's counts and is not continued (EARLIER-FORMAT, the v1.2 draft text); nothing is written; Discard draft removes only its file
+local	Core and CLI checks	2026-12-20T08:41:29.5500400Z PASS  W-PRJ-Δ9: Reconsider, reply, Reject in a project rerun -> minimal/sdd-withdrawn.jsonld (W-CS6-Δ19); the previous SDD is unchanged; sdd-work/4 (v1.0); the export holds the acts
+local	Core and CLI checks	2026-12-20T08:41:29.5502570Z PASS  W-PRJ-Δ7 (amended): the frozen rc.2 SDD that fails R-S35 (ct:ot:Hard Drive) shows its review, rebuilt byte for byte by the pinned rc.2 engine; the current engine refuses it with E-ACC-RANGE; nothing is written
+local	Core and CLI checks	2026-12-20T08:41:29.5504888Z PASS  W-PRJ-Δ10: the frozen v2.0.0 project: every committed SDD shows its review, rebuilt byte for byte by the pinned v2.0.0 engine, read-only; Export review details is v2.0.0's (sdd-relay-material/2); opening writes nothing
+local	Core and CLI checks	2026-12-20T08:41:29.5507776Z PASS  W-PRJ-Δ10: New SDD from the current version-3 SDD (after Add schema of a newer version) -> a draft on the newer version, every item open, nothing carried, no previous SDD, the earlier-release text; its prompt reads previous: none
+local	Core and CLI checks	2026-12-20T08:41:29.5509972Z PASS  W-PRJ-Δ11: the frozen v2.0.0 project's drafts are listed with v2.0.0's counts; opening one is refused with the sdd-work/3 text and writes nothing; Discard draft is available
+local	Core and CLI checks	2026-12-20T08:41:29.5512267Z PASS  W-PRJ-Δ12: W-PRO8-Δ1's acts in a project -> minimal/sdd-thing-ice.jsonld except at; sdd-work/4; reopened: Things (2), t2 confirmed by Aaron Damiano, every item with who decided it; the export holds the confirm act
+local	Core and CLI checks	2026-12-20T08:41:29.5514442Z PASS  J-M6-1 / J-M6-2: null-equivalents edits in a project: two in a row on one item are two acts of the work file, each with its time; the export holds each with its name and time; the resumed session the same
+local	Core and CLI checks	2026-12-20T08:41:29.5517427Z PASS  W-PRJ-Δ16: a merge an earlier page made with no name, continued with this page: the note and the three Accepts are shown; the save is refused with the unnamed-act text and the draft is unchanged; Clear decision and the merge by name -> minimal/sdd-merged-new.jsonld, each at its own act's
+local	Core and CLI checks	2026-12-20T08:41:29.5519780Z PASS  Q-D3 in a project: an act the session refuses for want of a name is not written to the work file, so the continued draft does not make it
+local	Core and CLI checks	2026-12-20T08:41:29.5522615Z PASS  UAT-1 W-PRO1-Δ34 (b) in a project: the save preview and the card model write no file, start no autosave and record no act (the work file and every project file byte-identical); Save validates again: Reject, Clear decision and Accept, then the commit, equal minimal/sdd.jsonld except at, each acceptance at its own Accept
+local	Core and CLI checks	2026-12-20T08:41:29.5524169Z 
+local	Core and CLI checks	2026-12-20T08:41:29.5524289Z 46/46 passed
+local	Build the page	﻿2026-12-20T08:41:29.5662253Z ##[group]Run node tools/build-site.mjs
+local	Build the page	2026-12-20T08:41:29.5662566Z ^[[36;1mnode tools/build-site.mjs^[[0m
+local	Build the page	2026-12-20T08:41:29.5699352Z shell: /usr/bin/bash -e {0}
+local	Build the page	2026-12-20T08:41:29.5699586Z ##[endgroup]
+local	Build the page	2026-12-20T08:41:29.6572633Z dist/index.html: 2630023 bytes, 113 modules (src/core/canonical.mjs, src/core/jsonschema.mjs, vendor/nsc/src/types.mjs, vendor/nsc/src/strict-json.mjs, vendor/nsc/src/admission.mjs, vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/nsc/src/schema-check.mjs, vendor/nsc/src/contract-index.mjs, vendor/nsc/src/rules-reference.mjs, vendor/nsc/src/locator-grammar.mjs, vendor/nsc/src/normalization.mjs, vendor/nsc/src/rules-value.mjs, vendor/nsc/src/jcs.mjs, vendor/nsc/src/pointer.mjs, vendor/nsc/vendor/sha256.mjs, vendor/nsc/src/rules-provenance.mjs, vendor/nsc/src/report.mjs, vendor/nsc/src/nsc-validator.mjs, src/core/nsc.mjs, src/core/skeleton.mjs, src/core/parse.mjs, src/core/terms.mjs, src/core/check.mjs, src/core/carry.mjs, src/core/things.mjs, src/core/accept.mjs, src/core/prompt.mjs, src/core/repair.mjs, src/core/rerun.mjs, site/session.mjs, vendor/edge-project-store/browser/access.mjs, vendor/edge-project-store/browser/handle-store.mjs, vendor/edge-project-store/src/sha256.mjs, vendor/edge-project-store/src/jsonschema.mjs, vendor/edge-project-store/src/schemas.mjs, vendor/edge-project-store/src/contract.mjs, vendor/edge-project-store/src/browser-backend.mjs, vendor/edge-project-store/src/project.mjs, vendor/sdd-v1.2.0/src/core/canonical.mjs, vendor/sdd-v1.2.0/src/core/jsonschema.mjs, vendor/sdd-v1.2.0/src/core/parse.mjs, vendor/sdd-v1.2.0/src/core/skeleton.mjs, vendor/sdd-v1.2.0/src/core/prompt.mjs, vendor/sdd-v1.2.0/src/core/terms.mjs, vendor/sdd-v1.2.0/src/core/check.mjs, vendor/sdd-v1.2.0/src/core/repair.mjs, vendor/sdd-v1.2.0/src/core/carry.mjs, vendor/sdd-v1.2.0/src/core/accept.mjs, vendor/sdd-v1.2.0/src/core/rerun.mjs, vendor/sdd-v1.2.0/site/session.mjs, vendor/sdd-v2.0.0-rc.2/src/core/canonical.mjs, vendor/sdd-v2.0.0-rc.2/src/core/jsonschema.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0-rc.2/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0-rc.2/src/core/nsc.mjs, vendor/sdd-v2.0.0-rc.2/src/core/skeleton.mjs, vendor/sdd-v2.0.0-rc.2/src/core/parse.mjs, vendor/sdd-v2.0.0-rc.2/src/core/prompt.mjs, vendor/sdd-v2.0.0-rc.2/src/core/terms.mjs, vendor/sdd-v2.0.0-rc.2/src/core/check.mjs, vendor/sdd-v2.0.0-rc.2/src/core/repair.mjs, vendor/sdd-v2.0.0-rc.2/src/core/carry.mjs, vendor/sdd-v2.0.0-rc.2/src/core/accept.mjs, vendor/sdd-v2.0.0-rc.2/src/core/rerun.mjs, vendor/sdd-v2.0.0-rc.2/site/session.mjs, vendor/sdd-v2.0.0/src/core/canonical.mjs, vendor/sdd-v2.0.0/src/core/jsonschema.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/types.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/strict-json.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/admission.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/nsc-schema-validate.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/schema-check.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/contract-index.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-reference.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/locator-grammar.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/normalization.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-value.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/jcs.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/pointer.mjs, vendor/sdd-v2.0.0/vendor/nsc/vendor/sha256.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/rules-provenance.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/report.mjs, vendor/sdd-v2.0.0/vendor/nsc/src/nsc-validator.mjs, vendor/sdd-v2.0.0/src/core/nsc.mjs, vendor/sdd-v2.0.0/src/core/skeleton.mjs, vendor/sdd-v2.0.0/src/core/parse.mjs, vendor/sdd-v2.0.0/src/core/prompt.mjs, vendor/sdd-v2.0.0/src/core/terms.mjs, vendor/sdd-v2.0.0/src/core/check.mjs, vendor/sdd-v2.0.0/src/core/repair.mjs, vendor/sdd-v2.0.0/src/core/carry.mjs, vendor/sdd-v2.0.0/src/core/accept.mjs, vendor/sdd-v2.0.0/src/core/rerun.mjs, vendor/sdd-v2.0.0/site/session.mjs, site/project-mode.mjs, site/project-view.mjs, site/card.mjs, site/saved.mjs, site/app.mjs)
+local	Install the harness (test-only)	﻿2026-12-20T08:41:29.6656303Z ##[group]Run npm ci --no-audit --no-fund
+local	Install the harness (test-only)	2026-12-20T08:41:29.6656647Z ^[[36;1mnpm ci --no-audit --no-fund^[[0m
+local	Install the harness (test-only)	2026-12-20T08:41:29.6656927Z ^[[36;1mnpx playwright install --with-deps chromium^[[0m
+local	Install the harness (test-only)	2026-12-20T08:41:29.6693938Z shell: /usr/bin/bash -e {0}
+local	Install the harness (test-only)	2026-12-20T08:41:29.6694169Z ##[endgroup]
+local	Install the harness (test-only)	2026-12-20T08:41:30.5617112Z 
+local	Install the harness (test-only)	2026-12-20T08:41:30.5617772Z added 2 packages in 844ms
+local	Install the harness (test-only)	2026-12-20T08:41:31.4263247Z Installing dependencies...
+local	Install the harness (test-only)	2026-12-20T08:41:31.4317195Z Switching to root user to install dependencies...
+local	Install the harness (test-only)	2026-12-20T08:41:31.5067055Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+local	Install the harness (test-only)	2026-12-20T08:41:31.5329772Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+local	Install the harness (test-only)	2026-12-20T08:41:31.5879252Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [918 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:31.6047565Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:31.6093130Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [996 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:31.6674009Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+local	Install the harness (test-only)	2026-12-20T08:41:31.6683820Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:31.6704589Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:31.6716375Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0347290Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1554 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0424233Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0442399Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0516796Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0540615Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0615111Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0691405Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0698969Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.0844903Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.1308519Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.1870389Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.1887686Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.1945873Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.2347424Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.2421001Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.2446504Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:32.2449764Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:37.1570535Z Fetched 14.6 MB in 2s (9644 kB/s)
+local	Install the harness (test-only)	2026-12-20T08:41:38.4949464Z Reading package lists...
+local	Install the harness (test-only)	2026-12-20T08:41:38.5223496Z Reading package lists...
+local	Install the harness (test-only)	2026-12-20T08:41:38.8415949Z Building dependency tree...
+local	Install the harness (test-only)	2026-12-20T08:41:38.8422339Z Reading state information...
+local	Install the harness (test-only)	2026-12-20T08:41:39.0001938Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0002961Z libatk-bridge2.0-0t64 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0003517Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0004637Z libatk1.0-0t64 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0005170Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0005903Z libatspi2.0-0t64 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0006399Z libcairo2 is already the newest version (1.18.0-3build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0006858Z libcairo2 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0007380Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0007881Z libdrm2 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0008592Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0009061Z libgbm1 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0009543Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0010047Z libglib2.0-0t64 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0010546Z libnspr4 is already the newest version (2:4.35-1.1build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0011017Z libnspr4 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0011481Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0011935Z libnss3 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0012402Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0012860Z libx11-6 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0013304Z libxcb1 is already the newest version (1.15-1ubuntu2).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0013754Z libxcb1 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0014278Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0014834Z libxcomposite1 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0015529Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0016018Z libxdamage1 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0016558Z libxext6 is already the newest version (2:1.3.4-1build2).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0017032Z libxext6 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0017493Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0017966Z libxfixes3 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0018449Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0018889Z libxkbcommon0 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0019332Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0019733Z libxrandr2 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0020048Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0020473Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0020929Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0021263Z libfontconfig1 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0021618Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0021957Z libfreetype6 set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0022441Z fonts-liberation is already the newest version (1:2.1.5-3).
+local	Install the harness (test-only)	2026-12-20T08:41:39.0022776Z fonts-liberation set to manually installed.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0023099Z The following additional packages will be installed:
+local	Install the harness (test-only)	2026-12-20T08:41:39.0023481Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+local	Install the harness (test-only)	2026-12-20T08:41:39.0023937Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+local	Install the harness (test-only)	2026-12-20T08:41:39.0024387Z   xfonts-encodings xfonts-utils
+local	Install the harness (test-only)	2026-12-20T08:41:39.0024619Z Suggested packages:
+local	Install the harness (test-only)	2026-12-20T08:41:39.0024843Z   alsa-utils libasound2-plugins cups-common
+local	Install the harness (test-only)	2026-12-20T08:41:39.0025098Z Recommended packages:
+local	Install the harness (test-only)	2026-12-20T08:41:39.0025818Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+local	Install the harness (test-only)	2026-12-20T08:41:39.0295494Z The following NEW packages will be installed:
+local	Install the harness (test-only)	2026-12-20T08:41:39.0296207Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+local	Install the harness (test-only)	2026-12-20T08:41:39.0304798Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+local	Install the harness (test-only)	2026-12-20T08:41:39.0305390Z   xfonts-utils
+local	Install the harness (test-only)	2026-12-20T08:41:39.0308198Z The following packages will be upgraded:
+local	Install the harness (test-only)	2026-12-20T08:41:39.0308766Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+local	Install the harness (test-only)	2026-12-20T08:41:39.0310557Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+local	Install the harness (test-only)	2026-12-20T08:41:39.0314254Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+local	Install the harness (test-only)	2026-12-20T08:41:39.0493898Z 13 upgraded, 9 newly installed, 0 to remove and 196 not upgraded.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0494457Z Need to get 22.7 MB of archives.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0494819Z After this operation, 79.6 MB of additional disk space will be used.
+local	Install the harness (test-only)	2026-12-20T08:41:39.0495717Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0688796Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0913084Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0922667Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0936599Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0945153Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0959597Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0969977Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.0979171Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.1013662Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.1305361Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.1315496Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.1485875Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3092788Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3139421Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3147778Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3183506Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3193346Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3206658Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3657486Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3737657Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3756471Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.3836119Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+local	Install the harness (test-only)	2026-12-20T08:41:39.7158131Z Fetched 22.7 MB in 0s (64.7 MB/s)
+local	Install the harness (test-only)	2026-12-20T08:41:39.8486666Z Selecting previously unselected package fonts-ipafont-gothic.
+local	Install the harness (test-only)	2026-12-20T08:41:39.8719816Z (Reading database ... 
+local	Install the harness (test-only)	2026-12-20T08:41:39.8720830Z (Reading database ... 5%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8721382Z (Reading database ... 10%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8721720Z (Reading database ... 15%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8722036Z (Reading database ... 20%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8722323Z (Reading database ... 25%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8722524Z (Reading database ... 30%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8722727Z (Reading database ... 35%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8722940Z (Reading database ... 40%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8723138Z (Reading database ... 45%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8723337Z (Reading database ... 50%
+local	Install the harness (test-only)	2026-12-20T08:41:39.8764374Z (Reading database ... 55%
+local	Install the harness (test-only)	2026-12-20T08:41:39.9975051Z (Reading database ... 60%
+local	Install the harness (test-only)	2026-12-20T08:41:40.0913490Z (Reading database ... 65%
+local	Install the harness (test-only)	2026-12-20T08:41:40.2305620Z (Reading database ... 70%
+local	Install the harness (test-only)	2026-12-20T08:41:40.4352880Z (Reading database ... 75%
+local	Install the harness (test-only)	2026-12-20T08:41:40.5901782Z (Reading database ... 80%
+local	Install the harness (test-only)	2026-12-20T08:41:40.6657571Z (Reading database ... 85%
+local	Install the harness (test-only)	2026-12-20T08:41:40.7465981Z (Reading database ... 90%
+local	Install the harness (test-only)	2026-12-20T08:41:40.8465620Z (Reading database ... 95%
+local	Install the harness (test-only)	2026-12-20T08:41:40.8465999Z (Reading database ... 100%
+local	Install the harness (test-only)	2026-12-20T08:41:40.8466370Z (Reading database ... 217194 files and directories currently installed.)
+local	Install the harness (test-only)	2026-12-20T08:41:40.8509942Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:40.8594558Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.1065609Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.1085003Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.1474324Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.1593653Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.1957513Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.1976765Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.2350237Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.2367622Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.2782449Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.2801406Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.3478110Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.3724440Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.4147392Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.4177565Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.4414131Z Selecting previously unselected package fonts-freefont-ttf.
+local	Install the harness (test-only)	2026-12-20T08:41:41.4543534Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.4551990Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.5474088Z Selecting previously unselected package fonts-tlwg-loma-otf.
+local	Install the harness (test-only)	2026-12-20T08:41:41.5598810Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.5606719Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.5889871Z Selecting previously unselected package fonts-unifont.
+local	Install the harness (test-only)	2026-12-20T08:41:41.6015846Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.6022222Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.8220108Z Selecting previously unselected package fonts-wqy-zenhei.
+local	Install the harness (test-only)	2026-12-20T08:41:41.8344166Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:41.8442254Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.3460816Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.3489395Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.3890474Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.3939619Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.4708187Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.4732820Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.5206296Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.5380054Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.6259829Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.6292682Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.7722653Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.7746003Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.7986971Z Selecting previously unselected package xfonts-encodings.
+local	Install the harness (test-only)	2026-12-20T08:41:42.8111149Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.8119175Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.8395971Z Selecting previously unselected package xfonts-utils.
+local	Install the harness (test-only)	2026-12-20T08:41:42.8520573Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.8527117Z Unpacking xfonts-utils (1:7.7+6build3) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.8827704Z Selecting previously unselected package xfonts-cyrillic.
+local	Install the harness (test-only)	2026-12-20T08:41:42.8953135Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.8961545Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.9294870Z Selecting previously unselected package xfonts-scalable.
+local	Install the harness (test-only)	2026-12-20T08:41:42.9419492Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+local	Install the harness (test-only)	2026-12-20T08:41:42.9428220Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0119649Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0142102Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0243989Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0259987Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0280939Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0298339Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0315141Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0330552Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0345598Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0403396Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+local	Install the harness (test-only)	2026-12-20T08:41:43.0416134Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0430887Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0475211Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.0846079Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.1189933Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.1206604Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.1222663Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.1241249Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.1323546Z Setting up xfonts-utils (1:7.7+6build3) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.1360262Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.2397751Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.2510344Z A reboot is required to replace the running dbus-daemon.
+local	Install the harness (test-only)	2026-12-20T08:41:43.2511040Z Please reboot the system when convenient.
+local	Install the harness (test-only)	2026-12-20T08:41:43.4800623Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.5064291Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.5312228Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.7380381Z Processing triggers for man-db (2.12.0-4build2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:43.7402426Z Not building database; man-db/auto-update is not 'true'.
+local	Install the harness (test-only)	2026-12-20T08:41:43.7414892Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+local	Install the harness (test-only)	2026-12-20T08:41:44.4854440Z 
+local	Install the harness (test-only)	2026-12-20T08:41:44.4982268Z Running kernel seems to be up-to-date.
+local	Install the harness (test-only)	2026-12-20T08:41:44.4982549Z 
+local	Install the harness (test-only)	2026-12-20T08:41:44.4982661Z Restarting services...
+local	Install the harness (test-only)	2026-12-20T08:41:44.4982785Z 
+local	Install the harness (test-only)	2026-12-20T08:41:44.4982919Z Service restarts being deferred:
+local	Install the harness (test-only)	2026-12-20T08:41:44.4984678Z  /etc/needrestart/restart.d/dbus.service
+local	Install the harness (test-only)	2026-12-20T08:41:44.4985070Z  systemctl restart networkd-dispatcher.service
+local	Install the harness (test-only)	2026-12-20T08:41:44.4985433Z 
+local	Install the harness (test-only)	2026-12-20T08:41:44.4995891Z No containers need to be restarted.
+local	Install the harness (test-only)	2026-12-20T08:41:44.4996127Z 
+local	Install the harness (test-only)	2026-12-20T08:41:44.4996353Z No user sessions are running outdated binaries.
+local	Install the harness (test-only)	2026-12-20T08:41:44.4996626Z 
+local	Install the harness (test-only)	2026-12-20T08:41:44.4996901Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+local	Install the harness (test-only)	2026-12-20T08:41:45.7912851Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip
+local	Install the harness (test-only)	2026-12-20T08:41:45.9919348Z |                                                                                |   0% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.2379115Z |■■■■■■■■                                                                        |  10% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.3558749Z |■■■■■■■■■■■■■■■■                                                                |  20% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.4733957Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.5920721Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.7040430Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.8307395Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:46.9421901Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:47.0710200Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:47.1795081Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:47.3185718Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 173.9 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:49.7839043Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194
+local	Install the harness (test-only)	2026-12-20T08:41:49.7842217Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+local	Install the harness (test-only)	2026-12-20T08:41:49.9766747Z |                                                                                |   0% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0259574Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0472161Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0611566Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0688238Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0762425Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0826129Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0878391Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0921134Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0960144Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.0995061Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.1410425Z FFMPEG playwright build v1011 downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+local	Install the harness (test-only)	2026-12-20T08:41:50.1413097Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip
+local	Install the harness (test-only)	2026-12-20T08:41:50.3436815Z |                                                                                |   0% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.5400217Z |■■■■■■■■                                                                        |  10% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.6077437Z |■■■■■■■■■■■■■■■■                                                                |  20% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.6819206Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.7555835Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.8162588Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.8915914Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:50.9675504Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:51.0433849Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:51.1031192Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:51.1785850Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 104.3 MiB
+local	Install the harness (test-only)	2026-12-20T08:41:52.5001745Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194
+local	H-O2 in a container with networking disabled	﻿2026-12-20T08:41:52.5741881Z ##[group]Run docker run --rm --network none -v "$PWD":/w -w /w node:22 node harness/h-o2.mjs --out h-o2-results.json
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:52.5742659Z ^[[36;1mdocker run --rm --network none -v "$PWD":/w -w /w node:22 node harness/h-o2.mjs --out h-o2-results.json^[[0m
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:52.5780408Z shell: /usr/bin/bash -e {0}
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:52.5780638Z ##[endgroup]
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:52.6984526Z Unable to find image 'node:22' locally
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.6393580Z 22: Pulling from library/node
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8895959Z 7a0f09ed50fc: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8896401Z 947a1ddac059: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8896708Z ed3691e25b33: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8897094Z d55abb2a91a4: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8897416Z 149b9d96e22c: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8897649Z 241a103bf556: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8897898Z b6368a1eefe8: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8898234Z a676935e70d5: Pulling fs layer
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8898448Z 149b9d96e22c: Waiting
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8898733Z 241a103bf556: Waiting
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8899014Z b6368a1eefe8: Waiting
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8899198Z a676935e70d5: Waiting
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:53.8899381Z d55abb2a91a4: Waiting
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.2703377Z 947a1ddac059: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.2704383Z 947a1ddac059: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.3233836Z 7a0f09ed50fc: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.3688289Z ed3691e25b33: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.3688828Z ed3691e25b33: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.5539940Z 149b9d96e22c: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.5540745Z 149b9d96e22c: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.8086845Z 241a103bf556: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.8087377Z 241a103bf556: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.8253394Z b6368a1eefe8: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:54.8254155Z b6368a1eefe8: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:55.0431291Z a676935e70d5: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:55.0431809Z a676935e70d5: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:55.1681724Z d55abb2a91a4: Verifying Checksum
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:55.1682152Z d55abb2a91a4: Download complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:41:56.3670582Z 7a0f09ed50fc: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:04.6567667Z 947a1ddac059: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:07.4985599Z ed3691e25b33: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:15.3788983Z d55abb2a91a4: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:15.3893012Z 149b9d96e22c: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:18.1550499Z 241a103bf556: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:18.2181521Z b6368a1eefe8: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:18.2296110Z a676935e70d5: Pull complete
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:18.2329109Z Digest: sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:18.2350190Z Status: Downloaded newer image for node:22
+local	H-O2 in a container with networking disabled	2026-12-20T08:42:18.4399901Z PASS  control: guard blocks and logs a deliberate fetch: stdout=ENETGUARD, log lines=1
+local	H-O2 in a container with networking disabled	2026-12-20T08:43:02.0062100Z PASS  W-PRO2-Δ1 / W-JO3 / W-PRO3-Δ2: every CLI witness and chain (W-JS1–W-JS4, W-CS6-Δ5) passes under the guard: 641 pass, 0 fail, 0 skip (pending) — ok: all 641 witnesses pass
+local	H-O2 in a container with networking disabled	2026-12-20T08:43:02.0068602Z PASS  netguard.log is empty (V-O2, PR-O2(b)): 0 attempts
+local	H-O2 in a container with networking disabled	2026-12-20T08:43:02.0073159Z 
+local	H-O2 in a container with networking disabled	2026-12-20T08:43:02.0073599Z ok: all 3 H-O2 checks pass
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	﻿2026-12-20T08:43:02.0533668Z ##[group]Run node harness/h-o1.mjs --out h-o1-results.json
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:02.0534071Z ^[[36;1mnode harness/h-o1.mjs --out h-o1-results.json^[[0m
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:02.0570869Z shell: /usr/bin/bash -e {0}
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:02.0571105Z ##[endgroup]
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:02.4953109Z PASS  E-O3: payload ≤ 3 MB
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:02.4953823Z H-O1 against http://127.0.0.1:37385/ (Chromium 141.0.7390.37)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:03.2055600Z PASS  W-JO1 / W-PRO6-N / W-PRO1-N / W-PRO2-N: first dictionary
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:03.8546555Z PASS  W-PRO1-Δ1: bulk act (cancel → 0 decisions, confirm → same SDD)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:04.3864402Z PASS  W-PRO1-Δ2: a paste cannot decide or name (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:05.0384087Z PASS  W-PRO1-Δ3: null-equivalents entry
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:05.7537982Z PASS  W-PRO1-Δ4: reversible act (accept ×3, reject Cost Center)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:05.9816273Z PASS  W-PRO1-Δ5: an opened SDD names someone (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:06.9033860Z PASS  W-PRO1-Δ6 (a): a decision belongs to its skeleton (adversarial, RV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:07.9555806Z PASS  W-PRO1-Δ6 (b): carried under R-S17, never leaked across skeletons (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:08.1469859Z PASS  W-PRO2-Δ2: foreign @context refused, never fetched (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:08.8273474Z PASS  W-PRO1-Δ8: bulk act and carried mappings: the bulk control present and disabled until a name is typed; it neither counts nor re-accepts a carried mapping (CV-O2; restated 2026-12-14, §5)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:09.4868906Z PASS  W-PRO1-Δ7: no specific classification is shown, then accepted only by acts
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:09.7142055Z PASS  W-PRO2-Δ3: a version-1 previous SDD is refused (R-S24)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:10.4722394Z PASS  W-PRO3-N: a bad paste never costs work
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:11.6376818Z PASS  W-PRO3-Δ1 / W-JO4 step 4: garbage pastes (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:12.2484183Z PASS  W-PRO3-Δ2: no control overwrites or deletes (L2 empty)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:13.4041056Z PASS  W-PRO3-Δ3: repair never un-accepts
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:13.8653108Z PASS  W-PRO4-N: validated never reads as approved
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:14.3340842Z PASS  W-PRO4-Δ1: warning row (v1.0: the thing's, on t1's block)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:14.8010369Z PASS  W-PRO4-Δ2: approval claim in rationales (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:15.2630457Z PASS  W-PRO4-Δ3: approval words in keys and names (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:16.1030712Z PASS  W-JO2 / W-PRO5-N: repair, in the browser
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:16.6664008Z PASS  W-PRO5-Δ1: many errors, none dropped (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:17.0531636Z PASS  W-PRO6-Δ1: batches (full fixture, budget 73,805; v1.0)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:17.3489501Z PASS  W-PRO6-Δ2: hostile separators (adversarial)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:17.9534167Z PASS  W-PRO1-Δ9: Reconsider, then no decision → the previous SDD byte for byte (AC1, AC3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:18.6546107Z PASS  W-PRO1-Δ10: Reconsider, then Reject → minimal/sdd-withdrawn.jsonld; the withdrawal notice; Export review details (AC1, AC2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:19.5402774Z PASS  W-PRO1-Δ11: Reconsider, then Accept → minimal/sdd-name-reaccepted.jsonld; reopened, it shows the state saved (AC1, AC4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:20.8515842Z PASS  W-PRO1-Δ12: Clear decision (a) on a fresh item, (b) on a carried one, then (c) Keep as carried (prop-009 P2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:24.2082654Z PASS  W-PRO1-Δ13: a type reconsidered brings its containments; E-ACC-RANGE refuses the save; deciding them saves (AC6)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:26.4859601Z PASS  W-PRO1-Δ14: a relation accepted on one reply, then the type it connects on another → full/sdd-person-two-replies.jsonld (CV-O3, AC3, AC4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:28.9747510Z PASS  W-PRO1-Δ15: both replies validated; the relation accepted before the type, by another name, both on reply b (CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:29.4329854Z PASS  CV-O2 (v0.10): prompts built before a Reconsider act are stale; building again covers the reconsidered key
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:44.9827616Z PASS  W-PRO1-Δ16: a refused save is explained beside Save SDD; with the reason, readable with Save SDD at the top of a 1280 × 720 viewport; its link brings the item into view and focuses it; the next act, a checked reply or an opened file removes the notice (CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:45.9299325Z PASS  W-PRO1-Δ17: Reconsider explained in 4. Decide: absent before, shown after Reconsider and Build prompt, gone after the validated reply or Keep as carried (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:46.1487899Z PASS  W-PRO2-Δ4: a version-3 previous SDD is refused (v1.0, SDD R-S24, W-CS6-Δ34)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:46.5636207Z PASS  W-PRO6-Δ3: Lines per batch 39 → two batches; 0 → one E-USAGE row and no batch (v1.0, SDD W-CS3-Δ11, Δ13)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:47.2551342Z PASS  W-PRO8-N: things first (v1.0, SDD W-CS4-Δ21, W-CS6-Δ21)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:50.0193168Z PASS  W-PRO8-Δ1: information content: Confirm assessed before the save (v1.0, SDD W-CS4-Δ30, W-CS6-Δ22, Δ23)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:50.9739823Z PASS  W-PRO8-Δ2: Merge with… (v1.0, SDD W-CS6-Δ24)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:52.0175122Z PASS  G2 (judge, Task G): a merge whose referent's type is not accepted: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39 rules (1), (4))
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:53.0437409Z PASS  G2 (b) (judge, Task G): a merge in a later reply whose type was accepted on an earlier reply: the note names R-S39's survivor, and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:54.9529353Z PASS  G2 (c) (judge, Task G): a merge in a later reply of a referent with a thing whose type was accepted on an earlier reply: the note names R-S39's survivor (rule (1)), and the save writes that key (CV-O2, CV-O3; SDD R-S39, R-S43)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:56.6093504Z PASS  W-PRO8-Δ3: Split… (v1.0, SDD W-CS4-Δ38, W-CS6-Δ31)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:57.3552946Z PASS  W-PRO8-Δ4: the Relation chooser (v1.0, SDD R-S42, V-S10)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:57.9710360Z PASS  W-PRO8-Δ5: a reply that decides (adversarial; v1.0, SDD R-S10, R-S13)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:43:59.1990019Z PASS  W-PRO8-Δ6: Reject thing (v1.0)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:01.9360141Z PASS  W-PRO8-Δ7: Reject thing on a referent whose attributes are carried (v1.0, SDD W-CS6-Δ29, Δ39)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:02.5551566Z PASS  W-PRO8-Δ8: the save bound to the previous SDD; an earlier relation not carried (v1.0, SDD W-JS6, W-CS6-Δ38)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:03.2543799Z PASS  W-PRO8-Δ9: a thing no item is about (v1.0, SDD W-CS4-Δ40, W-CS6-Δ54)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:06.9585763Z PASS  W-PRO8-Δ10: confirmed by one person, accepted by another (v1.0, SDD W-CS6-Δ55, Δ56)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:09.2591372Z PASS  W-PRO8-Δ11: confirmed by one person, accepted by another, on a prompt that names a previous SDD (v1.0, SDD W-CS6-Δ59)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:11.1472779Z PASS  W-PRO1-Δ18: the registrar's sequence: a known thing decided again by two people at two times saves as made, in one act (CV-O3; SDD W-CS6-Δ80, R-S43)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:12.9541985Z PASS  W-PRO1-Δ18 (b): the registrar's sequence with the Accepts in the other order (Cost Center by Dana first) → the same SDD except at (CV-O3; SDD R-S43)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:14.7535117Z PASS  W-PRO1-Δ19: two known things decided at different times → minimal/sdd-two-known.jsonld except at (CV-O3; SDD W-CS6-Δ81)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:16.5716821Z PASS  W-PRO1-Δ19 (b): two known things decided at different times, Cost Center by Dana first → minimal/sdd-two-known.jsonld except at (CV-O3; SDD W-CS6-Δ81)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:18.4699374Z PASS  W-PRO1-Δ20 (a): an attribute relation whose owning type is decided on another reply (CV-O2, CV-O3; SDD W-CS6-Δ85)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:20.4210111Z PASS  W-PRO1-Δ20 (b): an attribute relation whose owning type is decided on another reply; the relation cleared because it no longer fits, with no act (CV-O2, CV-O3; SDD W-CS6-Δ85)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:23.4355715Z PASS  W-PRO1-Δ21 (a): a merge among decisions made at several times: the thing takes the merge's name and time (CV-O2, CV-O3; SDD W-CS6-Δ84, R-S43)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:26.8021211Z PASS  W-PRO1-Δ21 (b): a different reply with the same ids inherits no act; the section kept for the merge; the merge whose things are not saved is refused beside Save SDD (CV-O2, CV-O3; SDD R-S39)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:27.7014604Z PASS  W-PRO1-Δ22: the same reply checked again keeps its acts and adds none (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:29.5338186Z PASS  W-PRO1-Δ24 (a): a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:31.3683037Z PASS  W-PRO1-Δ24 (b) Your name changed to "Dana" just before the entry: a null-equivalents edit is an act like every other: one act, with the name in Your name and its time (CV-O2, CV-O3, V-O1; J-M6-1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:34.3334923Z PASS  W-PRO1-Δ25: two null-equivalents edits in a row on one item give two acts, each with its own window; the SDD holds the latest (CV-O2, CV-O3, V-O1; J-M6-2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:36.0555483Z PASS  W-PRO1-Δ26: an earlier reply checked again changes nothing: the sections, the reply each item is shown with, the reply an Accept takes (CV-O2, V-O1; J-M6-4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:38.5360659Z PASS  W-PRO1-Δ27: a paste is checked against the current prompt, never a replaced one; the same reply is still the same reply (CV-O1, CV-O2; Q-D2 option A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:39.2350041Z PASS  W-PRO1-Δ28 (a): a name before a decision: the decide controls disabled with RV-O1's text while Your name is empty; clicking them records nothing; Clear decision allowed unnamed (CV-O2, RV-O1; Q-D3 option A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:39.5796830Z PASS  W-PRO1-Δ28 (b): Reconsider and Keep as carried with Your name empty are allowed, each act with the name "" and its time (CV-O2; Q-D3 option A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:40.0279221Z PASS  W-PRO1-Δ28 (c): Confirm assessed is disabled with Your name empty, with RV-O1's text beside it (CV-O2, RV-O1; Q-D3 option A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:46.1395542Z PASS  W-PRO1-Δ29 (a): a save under another name keeps every act's own name and time: none is the saver's, none the save's time (CV-O3; Q-D3 option A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:52.2568719Z PASS  W-PRO1-Δ29 (b): a save with Your name empty keeps every act's own name and time: none is the saver's, none the save's time (CV-O3; Q-D3 option A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:55.3309014Z PASS  W-PRO1-Δ30 (a), (b): a null-equivalents act is one committed change, not one per keystroke; focusing and leaving records none; a save commits an uncommitted entry first (CV-O2, CV-O3, V-O1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:44:58.1011992Z PASS  W-PRO1-Δ31: a rejected type takes its referent with it, on the page: E-ACC-ABOUT on Name with the hint, beside Save SDD; Reject thing recovers (CV-O2, CV-O3; SDD W-CS6-Δ98; Q-D1 option C)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:03.8338312Z PASS  W-PRO8-Δ16: a later reply names a known thing merged into an earlier reply's thing: the known block by its key with the note and Go to the merge; no duplicate t1; the merge and the confirmation on the authoritative block (CV-O2, CV-O3; SDD W-CS6-Δ104; J-M6-6 option C)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:06.1524020Z PASS  W-PRO8-Δ17: a reply's new thing merged into a known thing, and that known thing in a later reply: the authoritative block in the merge's section, the later reply's block links there (CV-O2; J-M6-6)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:09.2565618Z PASS  W-PRO1-Δ23 (a): a refused save's reason for a thing; keys quoted; the link focuses the thing's block (CV-O3, RV-O4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:13.5669514Z PASS  W-PRO1-Δ23 (b): a refused save's reason for the binding, beside the previous SDD; the right previous SDD saves as made (CV-O3, RV-O4; SDD R-S18)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:16.7814032Z PASS  W-PRO8-Δ12: Reject thing on a type with outgoing, incoming and self references: they are reconsidered, never rejected (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:19.8034565Z PASS  W-PRO8-Δ13: Reject thing on a type with containments: they are reconsidered, never rejected (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:22.8500611Z PASS  W-PRO8-Δ14: Reject thing after a merge reaches the survivor's members; Cancel and Escape record nothing; the merge note on the survivor (CV-O2, CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:25.2302778Z PASS  W-PRO8-Δ15: Reject thing after a split: the split block's attributes are its own; Cancel and Escape record nothing (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:29.7913527Z PASS  W-PRO8-Δ18: a merge of two known things, then a later reply that covers every item of its section: the merge stays where it was made, the later reply's survivor block links there (CV-O2, V-O1; Q-M7-1 A)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:33.2529239Z PASS  W-PRO8-Δ19 (a): a split of a known thing, then a later reply: the split stays where it was made, the later reply's split block links there (CV-O2; Q-M7-1 A widened to splits)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:34.1470302Z PASS  W-PRO8-Δ19 (b): a split whose moved attribute is accepted on its reply: no empty duplicate in the later reply (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:38.6524956Z PASS  W-PRO8-Δ20 (a): a Confirm assessed of a known thing shown in two replies: the confirmation stays where it was made, the later reply's block links there; the save (CV-O2, CV-O3; SDD W-CS6-Δ106; Q-M7-1 A widened to confirmations)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:42.6219332Z PASS  W-PRO8-Δ20 (b): the confirmation cleared: the later reply's block asks for it again; the save is refused E-ACC-UNCONFIRMED (CV-O2; SDD W-CS6-Δ106 (b))
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:44.5231733Z PASS  W-PRO8-Δ21 (a): Reject thing reaches a type only on its effective referent: on A's t1 nothing changes once K names the known thing; on K's known block the type is rejected (CV-O2; Q-M7-2 A; the CI's V-O session 100)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:45.9186871Z PASS  W-PRO8-Δ21 (b): the control: the type accepted on A; A still governs it after K, and Reject thing on A's t1 rejects it (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:47.3628515Z PASS  W-PRO8-Δ21 (c): a carried type: Reject thing on A's t1 changes nothing (CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:48.2548642Z PASS  W-PRO8-Δ22 (a): Reject thing on B's known block reaches the items about the known thing in every section (CV-O2, "Scope across sections"; J-M7-3, the registrar's reproduction)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:49.1399573Z PASS  W-PRO8-Δ22 (b): Reject thing on A's known block reaches the items about the known thing in every section (CV-O2, "Scope across sections"; J-M7-3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:50.0834503Z PASS  W-PRO8-Δ22 (c): the control, reply-local ids: Reject thing on one reply's t1 or t2 never reaches the items about the other reply's (CV-O2; SDD W-CS4-Δ39)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:51.1649183Z PASS  W-PRO8-Δ23: the merge note before and after its survivor is determined; the Relation chooser follows it, and a lost choice is cleared with no act (CV-O2, V-O1; Q-M7-3 B; the registrar's review §5)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:52.5839068Z PASS  W-PRO7-N: a contract opens; summary, readiness and every finding shown; no finding or readiness disables a control (PR-O7(b), (c))
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:54.3343461Z PASS  W-PRO7-N (not ready): a contract not ready for execution is reviewed like any other (PR-O7(b), (c); SDD W-CS1-Δ18)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:54.5317109Z PASS  W-PRO7-Δ1: a contract SDD does not admit opens nothing; one row per reason (PR-O7(a); SDD W-CS1-Δ15)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:54.9589096Z PASS  W-PRO7-Δ2: a previous SDD from another source: named by contractId, nothing carried (PR-O7(d); SDD W-CS7-Δ8, R-S32)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:56.0077471Z PASS  W-PRO7-Δ2 (b): Start without previous SDD after acts: the confirmation dialog, Cancel, Escape, Export review details, then a fresh start (CV-O3; restated 2026-12-13, OO-8)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:45:57.2338359Z PASS  W-PRO1-Δ32: the mapping card, state 1: a fresh proposal; placement, the five answers, the items, Accept, and nothing written until the save (CV-O2, CV-O3; UAT-1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:00.3977054Z PASS  W-PRO1-Δ33: the mapping card, state 2: a carried acceptance reconsidered and the save blocked; placement (D1), the answers, the containment item, the view and the other cards (CV-O2, CV-O3; UAT-1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:07.6467451Z PASS  W-PRO1-Δ34 (a): the save preview is pure: no download, no act, no name or time; checked again, renamed and back, nothing changes; the save validates again (CV-O3, V-O1; UAT-1 D3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:12.8726921Z PASS  W-PRO1-Δ35: one authoritative set of controls per mapping: one item, one view elsewhere, no controls on a view; the Go to links focus the item; no act (CV-O2; UAT-1 D1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:18.4190293Z PASS  W-PRO1-Δ36 (a): other mappings blocked by the same cause: named under Also blocked; after Reject the preview moves to ct:ot:Hard Drive, with its recovery; Save refused there, then saved (CV-O3; UAT-1 D4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:23.9530198Z PASS  W-PRO1-Δ36 (b): Accept Reply 8d7ad880's No relation on ct:ot:Blade Server: the preview moves to ct:ot:Hard Drive and Save is refused there; Accept it too, and the save records No relation (CV-O3; UAT-1 D4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:27.7054362Z PASS  W-PRO1-Δ37 (a): recovery preserves meaning, the type first: step 1 before step 2, Reject before No relation, nothing says an option passes; Clear decision on ot:Server recovers and saves the previous SDD's mappings (CV-O3; UAT-1 clarification 4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:30.0146031Z PASS  W-PRO1-Δ37 (b): a reference with a carried type: the recovery names Person's classification first and offers only Reject; ot:Person's card says why; after the Accept of ot:Person no row and W-PRO1-Δ14's save (CV-O3; UAT-1 clarification 4)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:30.5952424Z PASS  Workflow 7: previous SDD + changed schema → plan, re-prompt, merge (W-JS3 in the browser)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:30.9094179Z PASS  Parity: browser full-fixture prompt = CLI witness (default budget)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:33.8222763Z PASS  E-O2: paste-to-rows ≤ 1 s (full fixture)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:35.0928788Z PASS  W-PRO8-Δ24: two proposed things before a merge: two groups, each with its own field; opening a review or details records nothing (UAT-3 check 1; CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:35.8139177Z PASS  W-PRO8-Δ25: the Merge dialog says what a merge does; Cancel and Escape record nothing (UAT-3 checks 3, 4; CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:36.8192173Z PASS  W-PRO8-Δ26: one planned thing after the merge; the page says what it means and why it cannot be saved yet, with no id or code; merging accepts nothing (UAT-3 checks 2, 3, 4; CV-O2, CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:40.1344219Z PASS  W-PRO8-Δ27: reviewing the fields updates the structure and the save status as the save does; a refused save keeps every decision (UAT-3 checks 5, 6; CV-O2, CV-O3, V-O1)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:40.9326583Z PASS  W-PRO8-Δ28 (a): Undo merge restores the separate groups, keeps every decision, and is exported as the merge's Clear decision (UAT-3 check 7; CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:41.7012938Z PASS  W-PRO8-Δ28 (b): Undo merge with Your name empty: present and enabled, exported with the name "" (UAT-3 check 7; CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:43.2150575Z PASS  W-PRO8-Δ29: the structure, the dialog's choice, the reviews and Undo merge by keyboard, with names that carry each description and status (UAT-3 check 8; CV-O2)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:45.9331926Z PASS  W-PRO8-Δ30 (a): control: E-ACC-THING-ACT after Reject thing on the survivor (F3) keeps its own explanation, with no not-ready text (UAT-3; CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:48.8423155Z PASS  W-PRO8-Δ30 (b): control: E-ACC-THING-ACT on a merge whose items are all shown with a later reply keeps its own explanation (UAT-3; CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:51.5381643Z PASS  W-PRO8-Δ30 (c): control: E-ACC-UNCONFIRMED, with no merge, has no merge text (UAT-3; CV-O3)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:52.2453745Z PASS  E-O1: W-JO1 from a saved copy (file://, offline throughout)
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:52.2692731Z 
+local	H-O1 (page served from dist/, offline after load; E-O1, E-O2, E-O3)	2026-12-20T08:46:52.2694363Z ok: all 120 H-O1 checks pass
+local	H-O3 project mode (Chromium, a real directory handle)	﻿2026-12-20T08:46:52.2868137Z ##[group]Run node harness/h-o3.mjs --out h-o3-results.json
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:52.2868506Z ^[[36;1mnode harness/h-o3.mjs --out h-o3-results.json^[[0m
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:52.2905128Z shell: /usr/bin/bash -e {0}
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:52.2905530Z ##[endgroup]
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:52.6276448Z H-O3 against http://127.0.0.1:46417/ (Chromium 141.0.7390.37)
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:54.2366633Z PASS  W-PRJ-N (M3-1/M3-2; tool sdd 3.0.0 from v1.0): make a project, add a schema, build an SDD and save it to the project (3 files, offline); the saved SDD opens read-only
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:55.8606186Z PASS  W-PRJ-Δ1 (M3-4, prop-006 added check 3): closed mid-draft; the draft row shows ○ 1; opening it shows every item with its decision
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:46:58.4619009Z PASS  W-PRJ-Δ2 (M3-5 D2): a newer SDD saved from another page is never superseded without a confirmation naming it
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:00.3365003Z PASS  W-PRJ-Δ3 (prop-006 §2, added check 1): an SDD opens with its full review and writes nothing; Remove review details says what it removes
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:01.6532935Z PASS  W-PRJ-Δ5 (prop-006 change 7 and Q1; restated at the rc.3 UX review): the sidebar tree by keyboard (arrows, Enter opens, Shift+F10 shows the actions); New SDD from this and Download SDD both enabled; the pane's New SDD from this enabled with no tooltip
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:03.0683033Z PASS  W-PRJ-Δ6 (v0.9, N-4; restated at the rc.3 UX review): a contract in a project: kind nsc in source/, listed and versioned by contractId; New SDD from this enabled on the same version and once a newer version is added, and the rerun draft carries every mapping
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:03.2340164Z PASS  W-PRJ-Δ4 (M3-7): with no folder access the page says so and the single-file fallback works
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:06.3153490Z PASS  W-PRJ-Δ7 (v0.10, AC5): the frozen rc.2 project opens; every committed SDD shows its review as rc.2 showed it; every draft listed with rc.2's counts; opening writes nothing. The rc.2 gap project (a committed SDD that fails R-S35) shows its review as rc.2 did. The M3 project (sdd-work/1) still shows its review
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:07.3243603Z PASS  W-PRJ-Δ8 (v0.10, AC5; v1.0 restated): an rc.2 (sdd-work/2) draft is listed with the counts rc.2 listed; opening it shows CV-O4's v1.2 text and Discard draft, no control continues it, and it writes nothing
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:09.4916970Z PASS  W-PRJ-Δ9 (v0.10): Reconsider in a project (W-PRO1-Δ10's acts on a rerun of the minimal schema) → the SDD saved equals minimal/sdd-withdrawn.jsonld; the previous SDD unchanged; work file sdd-work/4 (v1.0); Export review details has the acts, sdd-relay-material/3 (v1.0)
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:11.6603828Z PASS  W-PRJ-Δ13 (rc.3 UX review, CV-O4): one route to reopen an SDD: New SDD from this on the SDD's own version is enabled with no title and starts a draft with every mapping carried and the message; after Discard draft, Rerun from current SDD gives the same items, texts and message
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:14.8663183Z PASS  W-PRJ-Δ14 (rc.3, CV-O4): the SDD's schema file deleted from source/ outside the page → New SDD from this (pane and row hover action) disabled with its exact title, starting nothing and writing nothing; Add schema again → enabled with no title, and it starts a draft on the re-added schema with every mapping carried and the reopened-draft text
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:16.3289011Z PASS  W-PRJ-Δ10 (v1.0, SDD R-S24; restated 2026-12-12): the frozen v2.0.0 project: every committed version-3 SDD shows its review, read-only, as v2.0.0 showed it; opening writes nothing; New SDD from this on its current SDD (after Add schema of a newer version) reopens every item with the earlier-release text and builds prompts with previous: none; Export review details of a version-3 SDD is sdd-relay-material/2, as v2.0.0 wrote it
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:17.1944051Z PASS  CV-O4 v1.0 (rerun over a version-3 SDD; restated 2026-12-12): the schema's Rerun from current SDD, its current SDD version 3, carries nothing: every item open, no previous SDD, the earlier-release text, never the reopened text; prompts with previous: none
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:17.7956953Z PASS  W-PRJ-Δ11 (v1.0; restated 2026-12-12): each unfinished sdd-work/3 draft is listed with the counts v2.0.0 listed; opening it shows the sdd-work/3 text and Discard draft, no control continues it; opening writes nothing and its work file is byte-identical
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:19.6125948Z PASS  W-PRJ-Δ12 (v1.0; restated 2026-12-12): things in a project: W-PRO8-Δ1's acts → the SDD equals minimal/sdd-thing-ice.jsonld except at; the work file is sdd-work/4; reopened, the review shows Things (2), t2's confirmation and every item with who decided it; Export review details has the Confirm assessed act
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:23.5124181Z PASS  W-PRJ-Δ15: two null-equivalents entries in a project: two acts in the work file, each with its name and its own window; the SDD saved holds the latest; the saved SDD's review details hold the work file's acts (CV-O3, CV-O4, V-O1; J-M6-1, J-M6-2)
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:28.3087142Z PASS  W-PRJ-Δ16: an act with no name from an earlier page (96c1b02e) is never saved under the saver's name: the save refused with the act named, Go to the merge; made again by name, each acceptance its own act's time (CV-O3, CV-O4; Q-D3 option A)
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:34.2095870Z PASS  W-PRO1-Δ30 (c): in a project, an entry typed and not left records no act in the work file; left (Tab), exactly one, with that entry (CV-O2, CV-O3, V-O1; J-M6-2)
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:40.2242524Z PASS  W-PRO1-Δ34 (b): in a project the save preview is pure: no SDD file, record or revision; the work file holds only the acts; idle, nothing is written; the save validates again (CV-O3, V-O1; UAT-1 D3)
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:42.5540321Z PASS  W-PRJ-Δ17 (UAT-2; CV-O4): a saved SDD's cards and relationship index: ten cards, seven directed rows with linked ends, connections in context, cards and index agree, details closed, the review kept with each reference and containment's row as its first line
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:45.9285124Z PASS  W-PRJ-Δ18 (UAT-2; CV-O4): each end leads to its own node, found by key (Server, Blade Server, Laptop all Computer; Manager's two ends Person; the review's first line), by click and by Enter; no other element focused; nothing written
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:55.6697523Z PASS  W-PRJ-Δ19 (UAT-2; CV-O4, PR-O3(c)): opening and following the view writes nothing, downloads nothing, requests nothing; Accepted by as the file holds it; Download SDD gives the file; New SDD from this gives W-PRJ-Δ13's draft with no cards and no index
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:47:59.2082767Z PASS  W-PRJ-Δ20 (UAT-2; CV-O4): with no review details the same cards and index, with the same texts and link targets, after the SDD-only text; each reference and containment of the mappings has its row as its first line; the links of W-PRJ-Δ18 (a) to (c) still focus their cards
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:48:01.9166274Z PASS  W-PRJ-Δ21 (UAT-2; CV-O4, SDD R-S35): Reject thing on t1, then the save: Organization open; Department's target is shown unresolved, as its key, no link, on Person's card only; the other six rows as W-PRJ-Δ17; cards and index agree
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:48:01.9381472Z 
+local	H-O3 project mode (Chromium, a real directory handle)	2026-12-20T08:48:01.9382024Z ok: all 25 H-O3 checks pass
+local	Run actions/upload-artifact@v4	﻿2026-12-20T08:48:01.9607284Z ##[group]Run actions/upload-artifact@v4
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9607632Z with:
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9607814Z   name: acceptance-results-local
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9608088Z   path: h-o1-results.json
+local	Run actions/upload-artifact@v4	h-o2-results.json
+local	Run actions/upload-artifact@v4	h-o3-results.json
+local	Run actions/upload-artifact@v4	
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9608373Z   if-no-files-found: warn
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9608573Z   compression-level: 6
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9608754Z   overwrite: false
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9608939Z   include-hidden-files: false
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:01.9609134Z ##[endgroup]
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1000435Z (node:19557) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1001168Z (Use `node --trace-deprecation ...` to show where the warning was created)
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1047807Z Multiple search paths detected. Calculating the least common ancestor of all paths
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1054106Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1055217Z With the provided path, there will be 3 files uploaded
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1055978Z Artifact name is valid!
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.1056229Z Root directory input is valid!
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.4761118Z Beginning upload of artifact content to blob storage
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.5097378Z (node:19557) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.7888032Z Uploaded bytes 8647
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.8599419Z Finished uploading artifact content to blob storage!
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.8600214Z SHA256 digest of uploaded artifact zip is 9aa1bcca76d6d28b2233184674c310050a4418723867f3baf769a7b8b329bcd4
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:02.8601213Z Finalizing artifact upload
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:03.2038025Z Artifact acceptance-results-local.zip successfully finalized. Artifact ID 17356547479
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:03.2050712Z Artifact acceptance-results-local has been successfully uploaded! Final size is 8647 bytes. Artifact ID is 17356547479
+local	Run actions/upload-artifact@v4	2026-12-20T08:48:03.2051710Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/50603040272/artifacts/17356547479
+local	Post Run actions/setup-node@v4	﻿2026-12-20T08:48:03.2222105Z Post job cleanup.
+local	Post Run actions/setup-node@v4	2026-12-20T08:48:03.3266512Z (node:19571) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+local	Post Run actions/setup-node@v4	2026-12-20T08:48:03.3267206Z (Use `node --trace-deprecation ...` to show where the warning was created)
+local	Post Run actions/checkout@v4	﻿2026-12-20T08:48:03.3413768Z Post job cleanup.
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4090819Z [command]/usr/bin/git version
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4156740Z git version 2.56.1
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4188649Z Temporarily overriding HOME='/home/runner/work/_temp/e41cb1b0-ee37-4316-856a-6dc2c3271715' before making global git config changes
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4189955Z Adding repository directory to the temporary git global config as a safe directory
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4194039Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4230091Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4263815Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4489692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4517894Z http.https://github.com/.extraheader
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4526637Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4559643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4777194Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+local	Post Run actions/checkout@v4	2026-12-20T08:48:03.4810130Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+local	Complete job	﻿2026-12-20T08:48:03.5156523Z Cleaning up orphan processes
+local	Complete job	2026-12-20T08:48:03.5459857Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+h-s1	Set up job	﻿2026-12-20T08:40:08.7339924Z Current runner version: '2.338.2'
+h-s1	Set up job	2026-12-20T08:40:08.7362733Z ##[group]Runner Image Provisioner
+h-s1	Set up job	2026-12-20T08:40:08.7363518Z Hosted Compute Agent
+h-s1	Set up job	2026-12-20T08:40:08.7364058Z Version: 20261111.635
+h-s1	Set up job	2026-12-20T08:40:08.7364645Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+h-s1	Set up job	2026-12-20T08:40:08.7365267Z Build Date: 2026-11-11T01:49:01Z
+h-s1	Set up job	2026-12-20T08:40:08.7365882Z Worker ID: {1a610b9c-605d-4c21-b22b-c60df17fe48c}
+h-s1	Set up job	2026-12-20T08:40:08.7366648Z Region: westus2
+h-s1	Set up job	2026-12-20T08:40:08.7367181Z Cloud: Azure
+h-s1	Set up job	2026-12-20T08:40:08.7367685Z ##[endgroup]
+h-s1	Set up job	2026-12-20T08:40:08.7368823Z ##[group]Operating System
+h-s1	Set up job	2026-12-20T08:40:08.7369415Z Ubuntu
+h-s1	Set up job	2026-12-20T08:40:08.7369870Z 24.04.5
+h-s1	Set up job	2026-12-20T08:40:08.7370301Z LTS
+h-s1	Set up job	2026-12-20T08:40:08.7370841Z ##[endgroup]
+h-s1	Set up job	2026-12-20T08:40:08.7371328Z ##[group]Runner Image
+h-s1	Set up job	2026-12-20T08:40:08.7371873Z Image: ubuntu-24.04
+h-s1	Set up job	2026-12-20T08:40:08.7372376Z Version: 20261129.29.1
+h-s1	Set up job	2026-12-20T08:40:08.7373267Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+h-s1	Set up job	2026-12-20T08:40:08.7374807Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+h-s1	Set up job	2026-12-20T08:40:08.7375614Z ##[endgroup]
+h-s1	Set up job	2026-12-20T08:40:08.7376897Z ##[group]GITHUB_TOKEN Permissions
+h-s1	Set up job	2026-12-20T08:40:08.7378617Z Contents: read
+h-s1	Set up job	2026-12-20T08:40:08.7379134Z Metadata: read
+h-s1	Set up job	2026-12-20T08:40:08.7379580Z ##[endgroup]
+h-s1	Set up job	2026-12-20T08:40:08.7381786Z Secret source: Actions
+h-s1	Set up job	2026-12-20T08:40:08.7382573Z Cache mode: write
+h-s1	Set up job	2026-12-20T08:40:08.7383294Z Prepare workflow directory
+h-s1	Set up job	2026-12-20T08:40:08.7651491Z Prepare all required actions
+h-s1	Set up job	2026-12-20T08:40:08.7707474Z Getting action download info
+h-s1	Set up job	2026-12-20T08:40:09.2192864Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+h-s1	Set up job	2026-12-20T08:40:09.3266932Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+h-s1	Set up job	2026-12-20T08:40:09.5310369Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+h-s1	Set up job	2026-12-20T08:40:09.7694482Z Complete job name: h-s1
+h-s1	Run actions/checkout@v4	﻿2026-12-20T08:40:09.8418962Z ##[group]Run actions/checkout@v4
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8419770Z with:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8420197Z   repository: Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8423503Z   token: ***
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8423887Z   ssh-strict: true
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8424281Z   ssh-user: git
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8424674Z   persist-credentials: true
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8425101Z   clean: true
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8425493Z   sparse-checkout-cone-mode: true
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8425950Z   fetch-depth: 1
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8426481Z   fetch-tags: false
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8426893Z   show-progress: true
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8427292Z   lfs: false
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8427656Z   submodules: false
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8428048Z   set-safe-directory: true
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8428485Z   allow-unsafe-pr-checkout: false
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:09.8429113Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2675783Z Syncing repository: Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2681138Z ##[group]Getting Git version info
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2682446Z Working directory is '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2685629Z [command]/usr/bin/git version
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2836702Z git version 2.56.1
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2855054Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2868265Z Temporarily overriding HOME='/home/runner/work/_temp/2fd78650-9c92-4b0b-92f7-2f8eed9083a1' before making global git config changes
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2870377Z Adding repository directory to the temporary git global config as a safe directory
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.2873725Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3200317Z Deleting the contents of '/home/runner/work/SemanticDataDictionary/SemanticDataDictionary'
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3204350Z ##[group]Initializing the repository
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3208967Z [command]/usr/bin/git init /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3357563Z hint: Using 'master' as the name for the initial branch. This default branch name
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3359896Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3361910Z hint: to use in all of your new repositories, which will suppress this warning,
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3363828Z hint: call:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3364695Z hint:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3366168Z hint: 	git config --global init.defaultBranch <name>
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3367831Z hint:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3369064Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3371028Z hint: 'development'. The just-created branch can be renamed via this command:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3372852Z hint:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3373811Z hint: 	git branch -m <name>
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3374828Z hint:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3376314Z hint: Disable this message with "git config set advice.defaultBranchName false"
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3378845Z Initialized empty Git repository in /home/runner/work/SemanticDataDictionary/SemanticDataDictionary/.git/
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3383166Z [command]/usr/bin/git remote add origin https://github.com/Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3466649Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3468206Z ##[group]Disabling automatic garbage collection
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3469733Z [command]/usr/bin/git config --local gc.auto 0
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3504000Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3505362Z ##[group]Setting up auth
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3509906Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.3541922Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.4439833Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.4469872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.4675703Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.4706759Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.4907177Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.6294530Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.6296290Z ##[group]Fetching the repository
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:10.6304777Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aa968a3ccb2b2be5248c1cffd6f8dd0738439437:refs/remotes/origin/prop-008
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5777737Z From https://github.com/Skreen5hot/SemanticDataDictionary
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5779330Z  * [new ref]         aa968a3ccb2b2be5248c1cffd6f8dd0738439437 -> origin/prop-008
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5781156Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5781694Z ##[group]Determining the checkout info
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5783287Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5788313Z [command]/usr/bin/git sparse-checkout disable
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5859620Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5887799Z ##[group]Checking out the ref
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:12.5891938Z [command]/usr/bin/git checkout --progress --force -B prop-008 refs/remotes/origin/prop-008
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:13.0205366Z Switched to a new branch 'prop-008'
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:13.0210070Z branch 'prop-008' set up to track 'origin/prop-008'.
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:13.0259081Z ##[endgroup]
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:13.0303606Z [command]/usr/bin/git log -1 --format=%H
+h-s1	Run actions/checkout@v4	2026-12-20T08:40:13.0327286Z aa968a3ccb2b2be5248c1cffd6f8dd0738439437
+h-s1	Run actions/setup-node@v4	﻿2026-12-20T08:40:13.0580550Z ##[group]Run actions/setup-node@v4
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.0580863Z with:
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.0581312Z   node-version: 22
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.0581505Z   always-auth: false
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.0581687Z   check-latest: false
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.0583567Z   token: ***
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.0583749Z ##[endgroup]
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.2204595Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.2209241Z (node:2049) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.2209935Z (Use `node --trace-deprecation ...` to show where the warning was created)
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.2211560Z ##[group]Environment details
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.8420917Z node: v22.23.5
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.8421370Z npm: 10.9.9
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.8421818Z yarn: 1.22.22
+h-s1	Run actions/setup-node@v4	2026-12-20T08:40:13.8422897Z ##[endgroup]
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	﻿2026-12-20T08:40:13.8546438Z ##[group]Run sh harness/h-s1-controls.sh h-s1-controls
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:13.8546933Z ^[[36;1msh harness/h-s1-controls.sh h-s1-controls^[[0m
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:13.8595105Z shell: /usr/bin/bash -e {0}
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:13.8595388Z ##[endgroup]
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:30.6208041Z ok  clean: exit 3 (want 3); H-S1 incomplete (exit 3): 0 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:30.6208827Z ok  runner-fails: exit 1 (want 1); H-S1 fail (exit 1): 1 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:30.6209327Z ok  suite-fails: exit 1 (want 1); H-S1 fail (exit 1): 1 failed, 0 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:30.6209816Z ok  suite-absent: exit 3 (want 3); H-S1 incomplete (exit 3): 0 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:30.6210311Z ok  network-attempt: exit 1 (want 1); H-S1 fail (exit 1): 1 failed, 1 incomplete
+h-s1	H-S1 controls (each planted failure mode must fail the script; the clean copy is incomplete)	2026-12-20T08:40:30.6210757Z ok  guard-silent: exit 1 (want 1); H-S1 fail (exit 1): 2 failed, 1 incomplete
+h-s1	H-S1 in a container with networking disabled (full n)	﻿2026-12-20T08:40:30.6260187Z ##[group]Run docker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-aa968a3ccb2b2be5248c1cffd6f8dd0738439437
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:30.6260959Z ^[[36;1mdocker run --rm --network none -v "$PWD":/w -w /w node:22 sh harness/h-s1.sh h-s1-results 1 h-s1-aa968a3ccb2b2be5248c1cffd6f8dd0738439437^[[0m
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:30.6298650Z shell: /usr/bin/bash -e {0}
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:30.6298880Z ##[endgroup]
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:30.7068929Z Unable to find image 'node:22' locally
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.0717568Z 22: Pulling from library/node
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3363463Z 7a0f09ed50fc: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3364003Z 947a1ddac059: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3364416Z ed3691e25b33: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3364820Z d55abb2a91a4: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3365185Z 149b9d96e22c: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3365543Z 241a103bf556: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3365914Z b6368a1eefe8: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3366512Z a676935e70d5: Pulling fs layer
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3366938Z d55abb2a91a4: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3367453Z 149b9d96e22c: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3367824Z 241a103bf556: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3368163Z b6368a1eefe8: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.3368567Z a676935e70d5: Waiting
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.6800643Z 947a1ddac059: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.6801422Z 947a1ddac059: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.7657200Z 7a0f09ed50fc: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.7657722Z 7a0f09ed50fc: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.7779316Z ed3691e25b33: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:32.7779919Z ed3691e25b33: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.0009559Z 149b9d96e22c: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.0009948Z 149b9d96e22c: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.2678422Z 241a103bf556: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.2679777Z 241a103bf556: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.2680336Z b6368a1eefe8: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.4960601Z a676935e70d5: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.4961267Z a676935e70d5: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.6210643Z d55abb2a91a4: Verifying Checksum
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:33.6211183Z d55abb2a91a4: Download complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:34.2402928Z 7a0f09ed50fc: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:38.9866526Z 947a1ddac059: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:41.9702453Z ed3691e25b33: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:49.3905177Z d55abb2a91a4: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:49.4116456Z 149b9d96e22c: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:52.1443075Z 241a103bf556: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:52.1980145Z b6368a1eefe8: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:52.2106533Z a676935e70d5: Pull complete
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:52.2209710Z Digest: sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T08:40:52.2220594Z Status: Downloaded newer image for node:22
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2875591Z PASS  guard control (process): a guarded fetch and net.connect are logged, 2 of 2 lines
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2877098Z PASS  guard control (child): a fetch in a child node process is logged, 1 of 1 line
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2877749Z PASS  runner: 641 pass, 0 fail, 0 pending, exit 0
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2878302Z PASS  property suites: every suite ran at the stated n and passed
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2878927Z SCOPE  V-S1 browser half: not in H-S1 (no browser in the container); judged by release verification
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2879602Z PASS  guard log: empty: no network attempt
+h-s1	H-S1 in a container with networking disabled (full n)	2026-12-20T09:01:04.2880075Z H-S1 pass (exit 0): 0 failed, 0 incomplete
+h-s1	Run actions/upload-artifact@v4	﻿2026-12-20T09:01:04.3798636Z ##[group]Run actions/upload-artifact@v4
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3798881Z with:
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3799049Z   name: h-s1-results
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3799240Z   path: h-s1-controls/
+h-s1	Run actions/upload-artifact@v4	h-s1-results/
+h-s1	Run actions/upload-artifact@v4	
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3799464Z   if-no-files-found: warn
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3799653Z   compression-level: 6
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3799835Z   overwrite: false
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3800014Z   include-hidden-files: false
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.3800219Z ##[endgroup]
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5229398Z (node:282050) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5230513Z (Use `node --trace-deprecation ...` to show where the warning was created)
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5348852Z Multiple search paths detected. Calculating the least common ancestor of all paths
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5350845Z The least common ancestor is /home/runner/work/SemanticDataDictionary/SemanticDataDictionary. This will be the root directory of the artifact
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5351524Z With the provided path, there will be 63 files uploaded
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5354785Z Artifact name is valid!
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:04.5355313Z Root directory input is valid!
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:05.1325587Z Beginning upload of artifact content to blob storage
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:05.1905370Z (node:282050) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:05.5725444Z Uploaded bytes 81198
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:05.6447520Z Finished uploading artifact content to blob storage!
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:05.6448891Z SHA256 digest of uploaded artifact zip is d2814906dac0ad2ca46d3c333d00a6432b54aa0ce73dc32fc2e7e7f28c8a6cc2
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:05.6449885Z Finalizing artifact upload
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:06.0092961Z Artifact h-s1-results.zip successfully finalized. Artifact ID 17357302103
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:06.0093858Z Artifact h-s1-results has been successfully uploaded! Final size is 81198 bytes. Artifact ID is 17357302103
+h-s1	Run actions/upload-artifact@v4	2026-12-20T09:01:06.0100556Z Artifact download URL: https://github.com/Skreen5hot/SemanticDataDictionary/actions/runs/50603040272/artifacts/17357302103
+h-s1	Post Run actions/setup-node@v4	﻿2026-12-20T09:01:06.0305549Z Post job cleanup.
+h-s1	Post Run actions/setup-node@v4	2026-12-20T09:01:06.1339147Z (node:282062) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+h-s1	Post Run actions/setup-node@v4	2026-12-20T09:01:06.1339850Z (Use `node --trace-deprecation ...` to show where the warning was created)
+h-s1	Post Run actions/checkout@v4	﻿2026-12-20T09:01:06.1488004Z Post job cleanup.
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2190265Z [command]/usr/bin/git version
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2224412Z git version 2.56.1
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2252900Z Temporarily overriding HOME='/home/runner/work/_temp/baa8bf78-eb8d-4cac-8101-52198b8e5e97' before making global git config changes
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2254004Z Adding repository directory to the temporary git global config as a safe directory
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2257589Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SemanticDataDictionary/SemanticDataDictionary
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2291698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2346421Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2559924Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2584444Z http.https://github.com/.extraheader
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2593196Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2623890Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2833422Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+h-s1	Post Run actions/checkout@v4	2026-12-20T09:01:06.2862404Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+h-s1	Complete job	﻿2026-12-20T09:01:06.3202589Z Cleaning up orphan processes
+h-s1	Complete job	2026-12-20T09:01:06.3576606Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
