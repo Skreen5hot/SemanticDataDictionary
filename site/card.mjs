@@ -457,11 +457,17 @@ export const THING_ACTS_NOTE = "The acts on this thing are on its block, above t
 
 // ---------- UAT-3, merge clarity (CV-O2 *The planned structure*, CV-O3 *A merge not ready to save*; RV-O1) ----------
 
-/** `{a} and {b}`, `{a}, {b} and {c}`: each name a quoted part, no comma before `and`. */
-export const joinNames = (names) => names.flatMap((n, i) => (i === 0 ? [Q(n)] : [i === names.length - 1 ? ' and ' : ', ', Q(n)]));
 /**
- * The names of a list of fields as a figure, the dialog or the fields to review read them: the source name, or
- * `{type}'s {name}` where two of the list share a name. `fields`: [{name, type}].
+ * `{a} and {b}`, `{a}, {b} and {c}`, no comma before `and`. A name given as a string is one quoted part; a name given
+ * as parts (fieldNameList's `{type}'s {name}`) keeps its own parts.
+ */
+export const joinNames = (names) => names.flatMap((n, i) => {
+  const name = Array.isArray(n) ? n : [Q(n)];
+  return i === 0 ? name : [i === names.length - 1 ? ' and ' : ', ', ...name];
+});
+/**
+ * The names of a list of fields as plain text (an aria-label): the source name, or `{type}'s {name}` where two of the
+ * list share a name. `fields`: [{name, type}]. A text the page shows uses fieldNameList.
  */
 export function fieldNames(fields) {
   const count = new Map();
@@ -470,6 +476,16 @@ export function fieldNames(fields) {
 }
 /** A field name as parts: `{type}'s {name}` keeps the two names quoted. */
 export const fieldNameParts = (f, dup) => (dup ? [Q(f.type), "'s ", Q(f.name)] : [Q(f.name)]);
+/**
+ * J-M8-13 (2026-12-19; RV-O1, PR-O4(b)): the names of a list of fields as parts, as a figure, the dialog or the fields to
+ * review show them: each its source name quoted, or, where two of the list share a name, `{type}` and `{name}` each
+ * quoted with the page's `'s ` between them, as the field node shows it. Never `{type}'s {name}` as one quoted element.
+ */
+export function fieldNameList(fields) {
+  const count = new Map();
+  for (const f of fields) count.set(f.name, (count.get(f.name) ?? 0) + 1);
+  return fields.map((f) => fieldNameParts(f, count.get(f.name) > 1));
+}
 export const STRUCTURE_PLANNED = 'Planned structure: the decisions below do not yet support saving it.';
 export const structureSelected = (save) => `Structure selected for saving: nothing is written until ${save}.`;
 export const STRUCTURE_LEGEND = 'Each line shows which thing a source field describes. It adds no ontology relation.';
@@ -493,7 +509,7 @@ export const UNDO_MERGE = 'Undo merge';
 export const UNDO_MERGE_EFFECT = 'Undoes the merge: the two things and their fields are shown apart again. Your Accept and Reject decisions on the fields do not change.';
 /** CV-O3: `This merge is not ready to save. Review the {fields} mappings, or undo the merge.` (one field: `… the {field} mapping, …`). */
 export function notReadyText(fields) {
-  const names = fieldNames(fields);
+  const names = fieldNameList(fields);
   return ['This merge is not ready to save. Review the ', joinNames(names), names.length === 1 ? ' mapping, or undo the merge.' : ' mappings, or undo the merge.'];
 }
 export const NOT_READY_DIAGNOSTIC_SUMMARY = "Details: the save check's diagnostic";

@@ -37,7 +37,7 @@ import {
 import { createProjectView } from './project-view.mjs';
 import {
   cardModel, CONTAINED_HEADING, COLUMNS, DETAILS_SUMMARY, Q, THING_ACTS_NOTE, controlsHeading, text as partsText,
-  fieldNames, fieldNameParts, STRUCTURE_PLANNED, structureSelected, STRUCTURE_LEGEND, ONE_PLANNED_THING, NO_FIELD_IN_SECTION, fieldStatus,
+  fieldNames, fieldNameParts, fieldNameList, STRUCTURE_PLANNED, structureSelected, STRUCTURE_LEGEND, ONE_PLANNED_THING, NO_FIELD_IN_SECTION, fieldStatus,
   thingParts, mergeStatus, UNDO_MERGE, UNDO_MERGE_EFFECT, notReadyText, NOT_READY_DIAGNOSTIC_SUMMARY, mergeDialogTitle, MERGE_DIALOG_INTRO,
   choiceFields, inReply, mergeEffect, MERGE_NO_ACCEPT, thingRef, selectedForSaving,
 } from './card.mjs';
@@ -900,7 +900,7 @@ function draftThingEl(op, b, opts) {
     const away = (m.things || []).find((t) => t.token !== b.token) ?? (m.things || [])[1] ?? null;
     const undoId = idFor('effect-undo-merge', id);
     return h('div', { 'data-testid': 'merge-note', 'data-merge': id, tabindex: '-1', class: 'note merge-note' },
-      h('p', { 'data-testid': 'merge-status', class: 'merge-status' }, P(mergeStatus(names, statusClass))),
+      h('p', { 'data-testid': 'merge-status', class: 'merge-status' }, P(mergeStatus(fieldNameList(fields), statusClass))),
       mine ? [h('p', { 'data-testid': 'merge-not-ready', class: 'merge-not-ready' }, P(notReadyText(mine.fields))), previewNoteEl(cm.note)] : null,
       rows.map(problemRow), rows.some((r) => r.saveCheck) ? previewNoteEl(cm.note) : null,
       h('div', { class: 'control' },
@@ -1205,11 +1205,11 @@ function mergeDialogEl(b) {
     if (!x) { effectHost.replaceChildren(); return; }
     // The field order the merge would have if Merge were pressed now: the chosen thing's group, then this thing's.
     const seq = [...groupFields(x.token, x.order || [x.token]), ...groupFields(b.token, selfOrder.length ? selfOrder : [b.token])];
-    const names = fieldNames(seq.filter((f, i) => seq.findIndex((g) => g.key === f.key) === i));
+    const names = fieldNameList(seq.filter((f, i) => seq.findIndex((g) => g.key === f.key) === i));
     effectHost.replaceChildren(h('p', { 'data-testid': 'dialog-merge-effect', class: 'dialog-merge-effect' }, P(mergeEffect(selfParts, faceParts(x), names))));
   };
   const radios = choices.map((x) => {
-    const names = fieldNames(x.fields);
+    const names = fieldNameList(x.fields);
     const input = h('input', { type: 'radio', name: 'merge-with', value: x.token, 'data-thing': x.name, 'data-report': x.known ? null : x.reportSha, 'data-known': x.known ? true : null,
       onchange: () => { thingDialog.selected = x.token; showEffect(x.token); } });
     if (thingDialog.selected === x.token) input.checked = true;
