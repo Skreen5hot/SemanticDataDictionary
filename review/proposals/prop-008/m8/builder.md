@@ -1790,3 +1790,96 @@ only: no label-selection or presentation change.
 
 Page: `dist/index.html` 2,631,126 bytes, sha256 `d4084a389bd55b091d3e825183358688b16be536f30322da38fe5cbd6f532fc4`
 (two builds, the same bytes).
+
+### 22.7 J-M8-16 and J-M8-17: a merge's field order for a carried item, and a split keyed as a known thing (branch `p8-m8build16`, from prop-008 `d0be1ea`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano.
+Built from the orchestrator's description of both defects, CV-O2 *Order* and *The proposal shown for an item*, SDD
+R-S39 *Split* and *Keys*, RV-O4 and UI-CONTRACT S-Q2. The judge's records, scenes and recorded set were not read.
+Both are corrections only; no presentation or label changed.
+
+**Failing checks first.** Two browser scenes, run on page `d4084a38` (prop-008's sources, the new scenes in place).
+The run was 162/164, both new checks failing as described:
+- J-M8-16 read the merge's fields as `Name, Cost Center`;
+- J-M8-17 had the row on K2's block before the split and on the split block (`Split from ot:Organization`) after it.
+
+After the fix, 164/164.
+
+**J-M8-16** (`site/session.mjs`, `review`).
+- **The cause.** Each attribute item's `aboutToken`, which ranks it in a merge's field order (the figure's field
+  nodes, and the merge dialog's `Fields:`), was the `about` of the reply of the section it is listed in. For a carried
+  item that is not reconsidered, the proposal shown is its carried record (`shownProposal`), not that reply's.
+- **The fix.** `aboutToken` is now the thing the proposal currently shown is about (`shownAboutToken`):
+  - for a carried record about a thing, that known thing;
+  - for a reply's proposal, that reply's thing or a known thing;
+  - otherwise, as before, the section's reply's.
+  Which block an item is listed on is unchanged.
+- **Scene J-M8-16** (the small form):
+  - `minimal/sdd-thing-ice.jsonld`; Reconsider Name and Cost Center; a reply with both about t1 (built against the
+    CLI's skeleton);
+  - **Keep as carried** on Cost Center; **Merge with…** on t1, choosing `th:at:Organization/Cost Center`;
+  - result: the fields read Cost Center, then Name.
+- **What it can change.** Only the order of fields on a block that shows a merge, and in the merge dialog's
+  `Fields:`, when an item there has a proposal shown whose `about` differs from its section's reply's. That is a
+  carried item, not reconsidered, which a reply also covers. Without a merge every field has the same rank.
+
+**J-M8-17** (`site/session.mjs`, `thingModel`, `actThings`, `thingTokenFor`).
+- **The cause.**
+  - `savedKey` gave a split the plain candidate, `th:` + its first moved attribute, even when a thing held that key.
+    R-S39 then writes `#2`.
+  - In the small form, `th:at:Software/Vendor Site` is K2's, a known thing named again. So `thingTokenFor` (first
+    loop) took K2's E-ACC-UNCONFIRMED row for the split, and `placeThingRows` matched the split by that key.
+  - Behind them, `thingTokenFor`'s candidate fallback (a key's `#n` stripped, matched against a split's first moved
+    attribute) also came before the exact known-thing match.
+- **The fix.**
+  - The thing model keys each split as C-S6 does (`src/core/things.mjs`, step 6). The candidate gets `#n` (smallest
+    n ≥ 2) while the key is held by:
+    - a thing of the act before the merges (`actThings`, which now also returns its `taken` set, retiredThings
+      included);
+    - a known thing merged away (it stays in retiredThings);
+    - an earlier split.
+    A new thing merged away frees its key.
+  - `thingTokenFor` matches a previous-SDD thing's exact key before the candidate fallbacks. R-S39 never gives a new
+    thing a key a previous thing holds.
+  - Reading `model.written` alone would not cover this, as the orchestrator noted: the split is a thing the save writes.
+- **Every reader of a split's `savedKey`, checked:**
+  - `placeThingRows` and `thingTokenFor`: fixed.
+  - The Relation chooser's test, `savedKey(eff) !== owner`: a split's key is `th:…`, never a type key, so the result
+    is the same.
+  - The merge note's key: a survivor is never a split.
+  - No text shows a split's key.
+- **Scene J-M8-17** (the small form, with no merge):
+  - `full/sdd-split-ice.jsonld`; Reconsider Notes, Vendor Site and Version; a reply with Notes about
+    `th:at:Software/Vendor Site` and Vendor Site and Version about `ot:Organization`; Accept the three;
+  - the save preview's E-ACC-UNCONFIRMED row is on K2's block;
+  - **Split…** on `ot:Organization`, moving Vendor Site: the split block holds Vendor Site, and the row stays on K2's
+    block.
+- **What it can change.** Where a thing-keyed refusal row (E-ACC-UNCONFIRMED, or E-ACC-THING-ACT with a key) is
+  placed, and where Go to goes with it. This happens only when a split's candidate key is already held, or when the
+  row's key is a previous-SDD thing's that a split's or new thing's candidate equals.
+
+**U1–U5** (`V3-UAT.md`): nothing in this change reaches them.
+- **U1–U3** make no merge and no split.
+  - Without a merge, a block's thing order is its own thing alone, so every field ranks the same. The field order is
+    skeleton order, as before, whatever `aboutToken` is.
+  - No merge dialog is opened.
+  - U2's save succeeds, and U3's refusals are E-ACC-RANGE, on items; no thing-keyed row is placed.
+- **U4's merge** (parts 1–6): a first review (New SDD, no previous SDD), so there is no carried item.
+  - Every item's proposal shown is the reply's, and its `aboutToken` is what it was.
+  - Its refusal is E-ACC-THING-ACT with no key, placed on the merge.
+- **U4's split** (parts 7–8): New SDD on `full/proposal-things.txt`, moving Purchase Date from t11.
+  - Its candidate `th:at:Hardware/Purchase Date` is no thing's key. No thing of that reply has Purchase Date as its
+    first evidence (t11's is Purchase Cost), and there is no previous SDD. So its key is unchanged.
+  - The known-thing match needs a previous SDD.
+- **U5** opens the prepared SDD read-only. Its replayed review makes no merge or split.
+- So Aaron's U4 and U5 passes stand.
+
+| Suite | After this subsection |
+|---|---|
+| Witnesses | 280/280 |
+| Schemas | PASS |
+| Site | 143/143 |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 164/164, 164/164, 164/164 (162 and the 2 new) |
+
+Page: `dist/index.html` 2,633,840 bytes, sha256 `5826d9b023a1277a90ae72c0eeaac9638955e7a75dedcccf9046dea2612cd200`.
