@@ -4665,3 +4665,97 @@ at step known 6, Clear decision on the split of `ot:object-type~1hardware-1-1` (
 
 There is no page defect, so nothing reaches U1–U5. In any case, U4's split and merge are made in separate New SDD
 drafts, with no known thing (Task AK, AK3).
+
+# Task AM: CI 9d11691's V-O1 sessions 230 and 274 on page `5826d9b0`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-am`, from `aab7424`. The pages were loaded only in
+Playwright's Chromium, and no builder file was read. Temporary copies of `harness/props/v-o10.mjs` printed the states
+described below and slowed the CPU; they are deleted.*
+
+**The failures.** Release verification on 9d11691 (`ci-9d11691/release.log`, lines 556–557) ran seed
+`rc-vo-9d11691e783f9bc49dc42817af2b2908fbeae546` and failed two sessions:
+- **Session 230**, clause "a split of a known thing: a section other than the one where it was made shows the moved
+  attributes … in a block Split from {thing} (data-split-elsewhere) …".
+- **Session 274**, clause "selecting a structure node … a field node opens its item's review and focuses the item".
+  After Enter on a thing node the focus was on BODY.
+
+**Both are harness defects. Neither is a regression from builder task 16 (J-M8-17).**
+
+## AM1. Session 230: a moved attribute that a later reply puts about another thing
+
+- **Session 230 fails the same way on all three pages:** `5826d9b0`, `d4084a38` and `2e6bb806`
+  (`judge-am/repro/s230-*`). It is older than task 16's keying change.
+- **What the session does** (`evidence/s230-split-elsewhere.txt`; reply hashes differ from CI's from run to run):
+  - Step 4: **Split…** on the known thing `ot:Rack 🖥 0` moves `at:Rack 🖥 0/Start`.
+  - **Keep as carried** on Start, then **Reject thing** on the `Split from` block.
+  - A new prompt is built, and step 24 pastes a later reply.
+  - That reply proposes Start about **its own new thing `t1`**. The page shows Start on that reply's `t1` block
+    ("Physical IT equipment …"), not on `ot:Rack 🖥 0`'s block and not in a block `Split from ot:Rack 🖥 0`.
+- **The harness expected a pointer block.** Its (ii) check took every moved attribute shown with another reply as
+  needing a block `Split from ot:Rack 🖥 0`.
+- **The texts.**
+  - CV-O2 (ii) says "the attributes the split moved that are shown with another section's reply are shown in that
+    section in a block `Split from {thing}`".
+  - SDD R-S39 *Split* says a split moves "a proper, non-empty subset of the attributes about the thing in the SDD
+    being written".
+  - CV-O2 *Scope across sections* says an attribute is currently about a thing when "the proposal currently shown
+    for it has T as its `about`, after the session's merges and splits".
+  - Start's proposal shown is the later reply's, and it is about `t1`. So in that section Start is not about
+    `ot:Rack 🖥 0`, and the split of `ot:Rack 🖥 0` does not apply to it.
+  - Task K read a split of a reply's thing the same way (V-O session 132: "the split … no longer applies to it").
+    CV-O2 (ii) does not say this for a known thing.
+- **Classification: a harness defect.** The check judged a state the text does not decide, and the page's rendering
+  follows the reply. I assume no answer and put question **AM-Q1** below.
+- **The fix (`harness/props/v-o10.mjs`, the (ii) check).**
+  - A moved attribute whose proposal shown with that section's reply puts it about another thing is counted apart,
+    as `splitElsewhereAboutOther`, and is not judged. "Another thing" means not the known thing, not a thing merged
+    with it, and resolved as Task K and Task P resolve `about`, `record` included.
+  - Every other moved attribute is judged as before.
+  - After the fix, session 230 passes on all three pages (`judge-am/fixed/s230-*`). The counter is 1, and 23 other
+    such checks are still judged.
+
+**AM-Q1 (for the spec delegate; open, either rendering admitted).** CV-O2 (ii) covers a split of a known thing K.
+Suppose a later reply puts a moved attribute about another thing, such as its own new thing. Is the attribute shown
+there in a block `Split from K`, or on that reply's thing, as the page does? R-S39 and *Scope across sections*
+suggest the second.
+
+## AM2. Session 274: Enter on a thing node on the CI runner
+
+- **The failure is not reproduced.** I ran 274 with the harness as it stood at `aab7424` (`judge-am/repro/s274-*`):
+  5 of 5 pass on `5826d9b0`, 5 of 5 on `2e6bb806` and 1 of 1 on `d4084a38`. (Runs 2–5 started after AM1's change
+  to the (ii) check, which does not touch this clause.)
+- **With the CPU slowed** through CDP `Emulation.setCPUThrottlingRate`, at 4 and 8, on `5826d9b0` and `2e6bb806`:
+  4 of 4 runs pass. Every node selection passes, step 13's Enter on the thing node included.
+- **The focus timeline.** I recorded the focus every 10 ms for 1.5 s after `focus()` and before the key. It stays
+  on the node every time (`evidence/s274-not-reproduced.txt`).
+- **What CI's detail says.** The focus was on BODY. That means the node, or the details, had left the DOM while the
+  runner was busy: a render raced the key press or the read.
+- **What the harness did.** It pressed the key without checking that the node held the focus, and it judged the
+  state 150 ms after the press. CV-O2 *Selecting a node* sets no time, and V-O1 judges what selecting does, not how
+  fast it does it.
+- **Classification: a harness defect.** The check imposed a timing the clause does not state. On this evidence
+  there is no page defect: the page did what the clause says every time locally, slowed down included. If the
+  failure comes back with the fix below in place, I will treat it as possibly the page's.
+- **The fix (`zSelect`).**
+  - The key is pressed only once the node holds the focus. If a render took the focus, the node is focused once
+    more (counted, `zRefocused`).
+  - The state is read until it holds, for up to 2 s (counted, `zSelectLate`).
+  - A page that leaves the focus elsewhere still fails.
+  - Neither counter fired in any local run.
+
+## AM3. Results after both fixes
+
+- **Recorded set `9d11691`** (sessions 230 and 274) passes on `5826d9b0`, `d4084a38` and `2e6bb806`
+  (`judge-am/fixed/9d11691-*`, and `5826d9b0/v-o/9d11691.*`).
+- **On `5826d9b0`, all 26 recorded sets pass, with the pins:**
+  - 10 of 10 pins pass, and Q-M7-1 A passes within m4.
+  - `splitElsewhereAboutOther` fires only in `9d11691`.
+- **The drop-confirm control (116cde0) is still caught:** "acts as performed" fails 5. Nothing else fails.
+- **A fresh draw, `judge-am-5826d9b0`, 120 sessions:** V-O1, V-O2 and V-O3 pass 120 of 120 (4,786,087 checks).
+  There was no unknown text and no quoted text missing.
+- **Self-test:** `SELFTEST OK`, 12 of 12.
+- The pages' hashes were the same before and after (`judge-am/hashes.txt`). Evidence is in `judge-am/` (JSON
+  gzipped).
+
+There is no page defect, so nothing reaches U1–U5.

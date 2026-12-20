@@ -156,6 +156,9 @@ const RECORDED = {
   // Task AL: CI 7a63e30's V-O1 failure on page 5826d9b0 (m8/judge.md AL), a harness defect: Clear decision on a split of a
   // known thing while another known thing's split, merged into it, is shown with its label
   '7a63e30': { seed: 'rc-vo-7a63e300528c978654bbfd003459648731efde42', sessions: [176] },
+  // Task AM: CI 9d11691's V-O1 failures on page 5826d9b0 (m8/judge.md AM), harness defects: in 230 a moved attribute a later
+  // reply puts about another thing (AM-Q1); in 274 Enter on a thing node, judged before the focus settled on the CI runner
+  '9d11691': { seed: 'rc-vo-9d11691e783f9bc49dc42817af2b2908fbeae546', sessions: [230, 274] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -1441,7 +1444,14 @@ async function runSession(i, browser, opts = {}) {
           const mine = (z) => (z.splitElsewhere ? !(z.splitElsewhereNote.length === 1 && [...otherSecs].some((h) => z.splitElsewhereNote[0].includes(`in Reply ${h}.`))) : !otherHere) && (!sameSec || z.items.some((k) => moved.has(k)));
           if (sameSec) ex.splitTwoInOneSection = (ex.splitTwoInOneSection || 0) + 1;
           if (otherHere || otherSecs.size) ex.splitTwoSections = (ex.splitTwoSections || 0) + 1;
-          const bs = obs.blocks.filter((z) => z.sec === s2.h && z.splitFrom === e.from && mine(z)); const here = obs.items.filter((it) => it.sec === s2.h && moved.has(it.key)).map((it) => it.key); const bad2 = [];
+          const bs = obs.blocks.filter((z) => z.sec === s2.h && z.splitFrom === e.from && mine(z)); // Task AM (CI 9d11691, V-O session 230): a split of the known thing K acts on the attributes about K (SDD R-S39 Split:
+          // "a proper, non-empty subset of the attributes about the thing"). A moved attribute whose proposal shown with s2's
+          // reply puts it about another thing (not K, nor a thing merged with K) is not about K there, so the split does not
+          // apply to it in s2: (ii) gives it no block Split from K (Task K's reading for a reply's thing, V-O session 132).
+          // The text does not say this for a known thing (AM-Q1): such an attribute is counted apart (splitElsewhereAboutOther), not judged
+          const FMk = membersOf({ known: e.from }).mem;
+          const aboutOther = (k) => { const p = proposalOf(k); const u = p && p.m && p.m.about === 'record' && OWNER.has(k) ? effRef(OWNER.get(k)) : aboutNow(k); return !!u && !FMk.some((U) => sameThing(u, U) || isAboutT(k, U)); };
+          const here = obs.items.filter((it) => it.sec === s2.h && moved.has(it.key) && !(aboutOther(it.key) && (ex.splitElsewhereAboutOther = (ex.splitElsewhereAboutOther || 0) + 1))).map((it) => it.key); const bad2 = [];
           if (!here.length) { if (bs.length) bad2.push(`${bs.length} block(s) Split from ${e.from} holding ${JSON.stringify(bs.map((z) => z.items))}, though the section shows none of the moved attributes`); }
           else { ex.splitElsewhereJudged = (ex.splitElsewhereJudged || 0) + 1; if (bs.length !== 1) bad2.push(`${bs.length} block(s) Split from ${e.from} for the moved attributes ${JSON.stringify(here)}`);
             for (const z of bs) { const want = `The split of ${e.from} is on its block in Reply ${h8}.`;
@@ -1939,13 +1949,20 @@ async function runSession(i, browser, opts = {}) {
     const L = () => page.locator('[data-testid="structure-field"], [data-testid="structure-thing"]').filter({ visible: true }); const n = await L().count(); if (!n) return;
     const k = rz.int(0, n - 1); const how = rz.pick(['click', 'Enter', 'Space']); const before = stateOf(o); const p0 = performed.length; rec.push({ t: 'zSelect', k, how });
     const loc = L().nth(k); const info = await loc.evaluate((e) => ({ field: e.dataset.testid === 'structure-field', key: e.dataset.key ?? null }));
-    if (how === 'click') await loc.click(); else { await loc.focus(); await page.keyboard.press(how); } await settle(); await page.waitForTimeout(150);
-    const f = await page.evaluate(({ key }) => { const a = document.activeElement; const it = key ? [...document.querySelectorAll('[data-testid="item"]')].find((x) => x.dataset.key === key) : null;
+    // Task AM (CI 9d11691, V-O session 274, not reproduced: 11 runs on three pages, and 4 with the CPU slowed 4 and 8 times):
+    // on the CI runner the focus was on BODY after Enter on a thing node, so the node or the details had left the DOM. CV-O2
+    // (Selecting a node) sets no time, and V-O1 judges what selecting does, not how fast: the key is pressed only once the
+    // node holds the focus (focused again once if a render took it, counted zRefocused), and the state is read until it
+    // holds, for up to 2 s (counted zSelectLate). A page that leaves the focus elsewhere still fails
+    if (how === 'click') await loc.click(); else { await loc.focus(); if (!(await loc.evaluate((e) => e === document.activeElement))) { ex.zRefocused = (ex.zRefocused || 0) + 1; await loc.focus(); } await page.keyboard.press(how); } await settle(); await page.waitForTimeout(150);
+    const zGood = (x) => (info.field ? x.itemFocused && x.reviewOpen && x.itemInView : x.detailsFocused && x.detailsOpen);
+    const zProbe = () => page.evaluate(({ key }) => { const a = document.activeElement; const it = key ? [...document.querySelectorAll('[data-testid="item"]')].find((x) => x.dataset.key === key) : null;
       const td = a && a.closest('[data-testid="thing-details"]'); const r_ = it ? it.getBoundingClientRect() : null;
       return { itemFocused: !!it && it === a, reviewOpen: !!it && !!it.querySelector('[data-testid="item-review"]')?.hasAttribute('open'), itemInView: !!r_ && r_.bottom > 0 && r_.top < innerHeight,
         detailsFocused: !!td && (a === td || a === td.querySelector(':scope > summary')), detailsOpen: !!td && td.hasAttribute('open'), at: a ? `${a.tagName}[${a.dataset?.testid ?? ''}]` : null }; }, { key: info.key });
+    let f = await zProbe(); if (!zGood(f)) { for (let t = 0; t < 20 && !zGood(f); t++) { await page.waitForTimeout(100); f = await zProbe(); } if (zGood(f)) ex.zSelectLate = (ex.zSelectLate || 0) + 1; }
     o = await observe(page); ex.zSelects = (ex.zSelects || 0) + 1;
-    ok(P1, c1, RC.zSelect, performed.length === p0 && (info.field ? f.itemFocused && f.reviewOpen && f.itemInView : f.detailsFocused && f.detailsOpen), `${what}: ${how} on ${info.field ? `the field node ${info.key}` : 'a thing node'}: ${JSON.stringify(f)}`);
+    ok(P1, c1, RC.zSelect, performed.length === p0 && zGood(f), `${what}: ${how} on ${info.field ? `the field node ${info.key}` : 'a thing node'}: ${JSON.stringify(f)}`);
     sameState(before, stateOf(o), `${what}: selecting a structure node (${how})`);
   }
   // an act on items: returns after observing; `targets` are the keys allowed to change
