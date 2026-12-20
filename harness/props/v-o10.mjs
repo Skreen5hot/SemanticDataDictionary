@@ -442,6 +442,8 @@ for (const m of ['Planned structure: the decisions below do not yet support savi
   'Undoes the merge: the two things and their fields are shown apart again. Your Accept and Reject decisions on the fields do not change.',
   "Details: the save check's diagnostic", 'Merge only if both are the same thing. Sharing a class alone does not make two things the same thing.',
   'Merging accepts no mapping. You still decide each field on its own.', 'No field is shown with it.',
+  // Task AA: `merged-thing`'s line (UI-CONTRACT "The merge note's text"): the id or key, quoted, then the class as `{curie} ({label})`
+  '{q} {q} ({q})',
   "The acts on this thing are on its block, above this card; they are not acts on this card's mappings.",
   "This reply's items are now shown under a later reply. This section stays because an act below was made on its things; Undo merge or Clear decision removes that act."]) FIXED.add(m);
 const Z_TPL = (() => {
@@ -549,7 +551,9 @@ function zvFigure(f, want) {
     if (!want.keys.includes(x.key)) continue; const st = want.status(x.key), nm = want.names.get(x.key);
     if (x.status !== st) bad.push(`${x.key}: status ${JSON.stringify(x.status)}; its item's decision reads ${JSON.stringify(st)}`);
     if (x.name !== nm) bad.push(`${x.key}: name ${JSON.stringify(x.name)}; want ${JSON.stringify(nm)}`);
-    if (f.lines[0] && x.aria !== `${nm}: ${st}. Describes ${f.lines[0]}.`) bad.push(`${x.key}: accessible name ${JSON.stringify(x.aria)}`); }
+    // Task AA: the aria-label holds the label as written (line breaks, tabs, U+2029); the line is read with its white space
+    // collapsed, so the accessible name is compared the same way (as every other text of RV-O1)
+    if (f.lines[0] && (x.aria ?? '').replace(/\s+/g, ' ').trim() !== `${nm}: ${st}. Describes ${f.lines[0]}.`) bad.push(`${x.key}: accessible name ${JSON.stringify(x.aria)}`); }
   if (f.links !== f.fields.length) bad.push(`${f.links} structure links for ${f.fields.length} field nodes`);
   if (!want.keys.length && f.empty !== ZV.EMPTY) bad.push(`no field node and the empty text reads ${JSON.stringify(f.empty)}`);
   if (want.keys.length && f.empty !== null) bad.push('the empty text with field nodes');
@@ -908,7 +912,10 @@ async function runSession(i, browser, opts = {}) {
     if (!ob.zobs) return; const Z = ob.zobs; ex.zChecked = (ex.zChecked || 0) + 1;
     // The structure, block by block
     const pv = previewOf(ob); const save = PROJECT ? 'Save SDD to project' : 'Save SDD';
-    for (const b of ob.blocks) { const f = Z.figs.find((x) => x.j === b.j); if (!f) continue;
+    for (const b of ob.blocks) { const f = Z.figs.find((x) => x.j === b.j);
+      // Task AA: Z.figs holds every shown block, with fig false when it has no structure (zvFigure then fails it); a block
+      // is passed over only when it is not shown, and a shown block missing from Z.figs is itself a failure, never a skip
+      if (!f) { if (b.vis) ok(P1, c1, RC.zStructure, false, `${what}: block ${b.ref}: shown, but not observed (harness)`); continue; }
       const keys0 = b.items.filter(zAttr); const T = zBlockThing(b); const nMerge = b.ownMergeNotes;
       let keys = [...keys0].sort((x, y) => slotKeys.indexOf(x) - slotKeys.indexOf(y)); let lines = null, nLines = nMerge >= 1 ? 2 : 1, mergedMany = nMerge > 1;
       // Task AA (CV-O2 "Order", UAT3-B1): the block's thing order (that of the latest merge holding its thing) gives its

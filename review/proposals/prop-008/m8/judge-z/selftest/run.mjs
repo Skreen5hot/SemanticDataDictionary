@@ -127,6 +127,8 @@ mut('the merge note keeps a Clear decision beside Undo merge', async () => { con
   const r = [H.zNoteIs(v.notes[0], { status: ST_BOTH, notReady: H.Z_NOT_READY(['Name', 'Cost Center']), noteText: NEUTRAL, row: rowPred, rowWhat: 'E-ACC-THING-ACT' }, 'note')]; await s.page.close(); return r; });
 mut('an order that follows the block that shows the merge (t2 survives: t2\'s line and Cost Center first)', async () => { const { s, v } = await view({ ...D27, blockOrder: true });
   const r = [allF(H.zFigIs(v.figures.find((x) => x.hasNote), want27, 'merged'), eq(v.notes[0]?.status, ST_BOTH, 'the merge status')), lst(vFig27(v))]; await s.page.close(); return r; });
+mut('a draft thing block without its figure (the block shown, no data-testid="structure")', async () => { const { s, v } = await view({ ...D26, noFigure: true });
+  const r = [H.zFigIs(H.zFig(v, 't1'), { lines: [ZD1, ZD2], fields: [['Name', 'undecided', NAME], ['Cost Center', 'undecided', CC]], caption: H.Z_CAP_PLANNED }, 't1'), lst(vFig(v, 't1', [NAME, CC], {}, true))]; await s.page.close(); return r; });
 let caught = 0;
 for (const [what, fn] of muts) { const rs = await fn(); const all = rs.every((x) => x !== true); if (all) caught++; out.push(all); console.log(`${all ? 'ok  ' : 'BAD '} mutation caught by ${rs.length === 1 ? 'its check' : `all ${rs.length} checks`}: ${what}${rs.map((x, i) => `\n       [${i + 1}] ${x === true ? 'NOT CAUGHT' : String(x).slice(0, 220)}`).join('')}`); }
 console.log(`mutations caught: ${caught} of ${muts.length}`);

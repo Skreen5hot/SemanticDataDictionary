@@ -62,5 +62,8 @@ ok   mutation caught by its check: the merge note keeps a Clear decision beside 
 ok   mutation caught by all 2 checks: an order that follows the block that shows the merge (t2 survives: t2's line and Cost Center first)
        [1] merged: the thing node's lines: got ["the cost center an organization is charged to (Organization)","an organizational unit (Organization)"], want ["an organizational unit (Organization)","the cost center an organization
        [2] field nodes ["at:Organization/Cost Center","at:Organization/Name"]; want ["at:Organization/Name","at:Organization/Cost Center"] (one per attribute item in the block, CV-O2's order); a block that shows a merge: ["One plan
-mutations caught: 11 of 11
+ok   mutation caught by all 2 checks: a draft thing block without its figure (the block shown, no data-testid="structure")
+       [1] t1: no data-testid="structure" in the block
+       [2] no structure figure in the block
+mutations caught: 12 of 12
 SELFTEST OK

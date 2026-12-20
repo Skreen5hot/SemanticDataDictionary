@@ -1,0 +1,55 @@
+== m4  (V-O1 5/7 · V-O2 7/7 · V-O3 5/7 · crashed 1 · 586 s · CLI calls 159)
+  1x dialog Merge click timeout | s60
+  4x caption planned, want selected | s110
+  6x V-O3 {q} {q} ({q}) Known from the previous SDD | s105
+  42x V-O3 {q} {q} ({q}) Known from the previous SDD | s110
+  57x V-O3 {q} {q} ({q}) Known from the previous SDD | s100
+== b6cd6c4  (V-O1 6/7 · V-O2 7/7 · V-O3 5/7 · crashed 1 · 434 s · CLI calls 82)
+  1x dialog Merge click timeout | s280
+  15x V-O3 {q} {q} ({q}) Known from the previous SDD | s265
+  39x V-O3 {q} {q} ({q}) Known from the previous SDD | s175
+== 704f416  (V-O1 1/2 · V-O2 2/2 · V-O3 2/2 · crashed 1 · 100 s · CLI calls 29)
+  1x dialog Merge click timeout | s90
+== 5274a24  (V-O1 1/1 · V-O2 1/1 · V-O3 0/1 · crashed 0 · 37 s · CLI calls 17)
+  57x V-O3 {q} {q} ({q}) Known from the previous SDD | s100
+== 620b72b  (V-O1 5/7 · V-O2 7/7 · V-O3 6/7 · crashed 2 · 316 s · CLI calls 91)
+  1x dialog Merge click timeout | s183
+  1x dialog Merge click timeout | s61
+  36x V-O3 {q} {q} ({q}) Known from the previous SDD | s53
+== 135afc1  (V-O1 2/3 · V-O2 3/3 · V-O3 3/3 · crashed 1 · 225 s · CLI calls 36)
+  1x dialog Merge click timeout | s148
+== m8-m-a  (V-O1 3/5 · V-O2 5/5 · V-O3 4/5 · crashed 2 · 464 s · CLI calls 81)
+  1x dialog Merge click timeout | s237
+  1x dialog Merge click timeout | s197
+  27x V-O3 {q} {q} ({q}) Known from the previous SDD | s41
+== m8-m-b  (V-O1 1/2 · V-O2 2/2 · V-O3 1/2 · crashed 0 · 191 s · CLI calls 32)
+  7x caption planned, want selected | s28
+  21x V-O3 {q} {q} ({q}) Known from the previous SDD | s243
+== 4ab8a6e  (V-O1 1/2 · V-O2 2/2 · V-O3 1/2 · crashed 0 · 132 s · CLI calls 25)
+  8x caption planned, want selected | s61
+  9x V-O3 {q} {q} ({q}) Known from the previous SDD | s101
+== m8-o-a  (V-O1 1/1 · V-O2 1/1 · V-O3 1/1 · crashed 0 · 50 s · CLI calls 12)
+== 05d260d  (V-O1 1/2 · V-O2 2/2 · V-O3 0/2 · crashed 0 · 205 s · CLI calls 35)
+  2x caption planned, want selected | s247
+  36x V-O3 {q} {q} ({q}) Known from the previous SDD | s247
+  27x V-O3 {q} {q} ({q}) Known from the previous SDD | s148
+== m8-p-a  (V-O1 1/1 · V-O2 1/1 · V-O3 0/1 · crashed 0 · 185 s · CLI calls 17)
+  12x V-O3 {q} {q} ({q}) Known from the previous SDD | s25
+== m8-p-b  (V-O1 2/2 · V-O2 2/2 · V-O3 0/2 · crashed 0 · 153 s · CLI calls 31)
+  21x V-O3 {q} {q} ({q}) Known from the previous SDD | s222
+  6x V-O3 {q} {q} ({q}) Known from the previous SDD | s97
+== 116cde0  (V-O1 1/1 · V-O2 1/1 · V-O3 0/1 · crashed 0 · 207 s · CLI calls 20)
+  6x V-O3 {q} {q} ({q}) Known from the previous SDD | s152
+== 3104635  (V-O1 4/5 · V-O2 5/5 · V-O3 4/5 · crashed 0 · 237 s · CLI calls 70)
+  1x caption planned, want selected | s162
+  15x V-O3 {q} {q} ({q}) Known from the previous SDD | s162
+== 066f6a8  (V-O1 1/1 · V-O2 1/1 · V-O3 0/1 · crashed 0 · 48 s · CLI calls 17)
+  51x V-O3 {q} {q} ({q}) Known from the previous SDD | s212
+== ff6126c  (V-O1 1/1 · V-O2 1/1 · V-O3 1/1 · crashed 0 · 40 s · CLI calls 14)
+== control-drop-confirm-116cde0  (V-O1 0/1 · V-O2 1/1 · V-O3 0/1 · crashed 0 · 128 s · CLI calls 20)
+  1x V-O1 acts as performed
+  1x V-O1 acts as performed
+  1x V-O1 acts as performed
+  1x V-O1 acts as performed
+  1x V-O1 acts as performed
+  6x V-O3 {q} {q} ({q}) Known from the previous SDD | s152
