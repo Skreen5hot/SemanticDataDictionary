@@ -138,6 +138,9 @@ const RECORDED = {
   // Task AD: CI 2ed987e's V-O3 'a quoted text is a substring of the reliance set' failures on page d0658d5b (m8/judge.md
   // AD): J-M8-13, a merge status that names a field `{type}'s {name}` in one quoted element (98, 126, 227, 237)
   '2ed987e': { seed: 'rc-vo-2ed987edc8f9e7fd80c2385a4d191cc79dd987fa', sessions: [98, 126, 227, 237] },
+  // Task AE: CI 1f1e129's V-O1 failures on page 5cafaf3f (m8/judge.md AE): rowThing in 56, Q-M8-8 Reject thing in 170,
+  // Q-M7-3 B Relation chooser in 268
+  '1f1e129': { seed: 'rc-vo-1f1e129cc96f3d913b75ebc0eae485ed2530b1be', sessions: [56, 170, 268] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -165,6 +168,22 @@ const VALIDATED = 'Validated: structure, coverage, terms and categories checked.
 const RECON = (n) => `Reconsidering. The acceptance by ${n} from the previous SDD is what will be saved unless you decide again.`;
 const CARRIED = (n) => `Carried. The acceptance by ${n} from the previous SDD is what will be saved.`;
 const CONFIRMED = (n) => `Evidence and rationale assessed by ${n}. This records a review of them; it identifies no individual.`;
+// ----- Task AE: pure -----
+// Q-M8-8 (open; spec-open-questions.md recommends A, through the membership): Reject thing on T may reach, or leave, a
+// type whose effective referent is a thing merged with T, and each reference or containment with such an end. When it
+// reaches one, the change must be a form Reject thing gives that item by CV-O2's per-item rules (Reject thing's scope:
+// "an item a validated reply covers is rejected …; a carried item none covers is reconsidered"; items (c) "are
+// reconsidered, not rejected"). Until Task AE the harness admitted for such a type only `Rejected by {name}`, and
+// failed CI 1f1e129's session 170, where the type is carried, shown by its carried record, and is reconsidered
+const openFormOk = ({ isC, before, after, name, carriedBy, shownCarried }) => {
+  if (after === before) return true;
+  if (isC) return !after.startsWith('Rejected by') && (after === '' || (carriedBy != null && (after === CARRIED(carriedBy) || after === RECON(carriedBy))));
+  return after === `Rejected by ${name}` || (carriedBy != null && !!shownCarried && after === RECON(carriedBy));
+};
+// RV-O4 (S-Q2) rowThing: an observation taken by act() before the model records the act's decisions (Task AE, CI 1f1e129
+// session 56): a type key's row is not judged on it when the page shows the type with another decision than the model holds
+const rowStale = ({ what, typeK, shown, expected }) => !!typeK && /^act /.test(what) && shown.some((d) => d !== expected);
+// ----- end of Task AE pure -----
 
 // --known-rate p: the share of sessions (drawn from each session's own fork `task-j`) that, after their last step,
 // open their last SDD saved as the previous SDD and run the known phase (Task J)
@@ -819,6 +838,12 @@ async function runSession(i, browser, opts = {}) {
       // the observation of a thing act is taken before the model records that act (M.made), so it is not judged here; the
       // next observation is
       if ((typeK || thK) && /^act (merge|split|confirm|clearConfirm|clearThingAct|rejectThing)\b/.test(what)) { ex.rowThingUnjudged = (ex.rowThingUnjudged || 0) + 1; ex.rowThingUnjudgedWhy ||= {}; ex.rowThingUnjudgedWhy['the thing act just made, not yet modelled'] = (ex.rowThingUnjudgedWhy['the thing act just made, not yet modelled'] || 0) + 1; }
+      // Task AE (CI 1f1e129, V-O session 56): the observation of a decision act (Accept all, there) is likewise taken before the
+      // model records the decisions it made. When it changed the type's own decision, the model still held the type
+      // undecided, so the harness took F3's every-reply referents and wanted the first merge of another reply's t2, where the
+      // page rightly put the row on the split block of the reply the type was just accepted on (Task Y). Not judged here;
+      // the next observation is
+      else if (rowStale({ what, typeK, shown: ob.items.filter((it) => it.key === x.key).map((it) => it.dec), expected: expectDec(x.key) })) { ex.rowThingUnjudged = (ex.rowThingUnjudged || 0) + 1; ex.rowThingUnjudgedWhy ||= {}; ex.rowThingUnjudgedWhy['the type\'s decision act just made, not yet modelled'] = (ex.rowThingUnjudgedWhy['the type\'s decision act just made, not yet modelled'] || 0) + 1; }
       else if (typeK || thK) {
         const K = x.key; const refIn = (h) => { const m = (M.rpBySha.get(h)?.obj.mappings || []).find((z) => z && z.key === K); return m && isTid(m.referent) ? m.referent : null; };
         // Task Y (CI ff6126c, V-O session 199): a type accepted in this session names one thing, the referent its accepted
@@ -1986,6 +2011,7 @@ async function runSession(i, browser, opts = {}) {
     const mergedWithT = (u) => !!Tb && M.made.some((e) => e.kind === 'merge' && (() => { const pr = mergeThings(e); return pr[1] && pr[1] !== 'ambiguous' && pr.some((z) => sameThing(z, Tb)) && pr.some((z) => sameThing(z, u)); })());
     const endOfT = (k) => (ENDS.get(k) || []).some((X) => typeSlots.has(X) && (() => { const u = effRef(X); return !!u && (sameThing(u, Tb) || mergedWithT(u)); })());
     const recon0 = new Set(M.recon), dec0 = new Set(M.dec.keys()), cleared0 = new Set(M.cleared);
+    const shown0 = new Map([...open86.keys(), ...open88.keys()].map((k) => [k, proposalOf(k)?.kind])); // Task AE: the proposal shown before the act
     const tgt = new Set([...its, ...carriedAbout, ...scopeC, ...open86.keys(), ...open88.keys()]);
     const w = await act('rejectThing', () => blockButton(b.ref, 'Reject thing', b.j), tgt, { ref: b.ref, items: [...its], carried: [...carriedAbout], scopeC: [...scopeC], throughMerge, thingAct: true });
     if (w && !throughMerge) { const out = Object.keys(w.after.items).filter((k) => w.before.items[k] && w.after.items[k].dec !== w.before.items[k].dec && !tgt.has(k));
@@ -1994,7 +2020,7 @@ async function runSession(i, browser, opts = {}) {
     // Reject thing gives (a reached attribute or type rejected; a reached reference or containment reconsidered or cleared)
     if (w) for (const [k, why] of [...open86, ...open88]) { const a = w.after.items[k], b0 = w.before.items[k]; if (!a || !b0) continue; const q = open86.has(k) ? 'Q-M8-6' : 'Q-M8-8';
       const isC = q === 'Q-M8-8' && !typeSlots.has(k); const cm = carriedOf(k);
-      const reached = a.dec !== b0.dec; const formOk = !reached || (isC ? !a.dec.startsWith('Rejected by') && (a.dec === '' || (cm && (a.dec === CARRIED(cm.acceptance.by) || a.dec === RECON(cm.acceptance.by)))) : a.dec === `Rejected by ${M.name}`);
+      const reached = a.dec !== b0.dec; const formOk = openFormOk({ isC, before: b0.dec, after: a.dec, name: M.name, carriedBy: cm ? cm.acceptance.by : null, shownCarried: shown0.get(k) === 'carried' });
       ex.openScope ||= {}; const kk = `${q} (${why}): page ${reached ? 'reaches it' : 'leaves it'}`; ex.openScope[kk] = (ex.openScope[kk] || 0) + 1;
       ok(P1, c1, `Reject thing changes an item left open by ${q} only to a form Reject thing gives, or not at all`, formOk, `${k}: ${JSON.stringify(b0.dec)} → ${JSON.stringify(a.dec)} (${why}; Reject thing on ${b.known ? 'the known block ' : ''}${b.id} in reply ${b.sec?.slice(0, 8)} at step ${step}; ${scopeInfo(k, blocks)})`);
       if (reached && formOk) { if (a.dec.startsWith('Rejected by')) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); if (cm) { M.recon.add(k); M.cleared.delete(k); } }

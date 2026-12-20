@@ -1,0 +1,2 @@
+AE-MT "<div data-testid=\"merged-thing\" class=\"merged-thing\"><p class=\"detail\"><span data-quoted=\"\" class=\"q\">t1</span> <span data-quoted=\"\" class=\"q\">cco:ont00001180</span> (<span data-quoted=\"\" class=\"q\">Organization</span>)</p>"
+AE-MT "<div data-testid=\"merged-thing\" class=\"merged-thing\"><p class=\"detail\"><span data-quoted=\"\" class=\"q\">th:at:Organization/Cost Center</span> <span data-quoted=\"\" class=\"q\">cco:ont00001180</span> (<span data-quoted=\"\" class=\"q\">Organization</span>)</p></div>"

@@ -1,0 +1,16 @@
+CI 1f1e129 session 268 (seed rc-vo-1f1e129cc96f3d913b75ebc0eae485ed2530b1be), page 5cafaf3f, step 23 (just after the merge).
+Printed by a temporary debug copy of harness/props/v-o10.mjs (deleted afterwards).
+
+== The merge and the model's view of its two things ==
+AE-CH {"step":23,"k":"at:Server 0/Email","X":"ot:object-type~1server-0-0","note":"t1 and t2 are to be merged; the key they will be saved as is not yet determined.","q":["t1","t2"],"A":{"report":"2be1f286920002a56788031217e603e8f25f82527cdec53582a3626a224d0219","id":"t1"},"B":{"report":"2be1f286920002a56788031217e603e8f25f82527cdec53582a3626a224d0219","id":"t2"},"S":{"report":"2be1f286920002a56788031217e603e8f25f82527cdec53582a3626a224d0219","id":"t2"},"vA":{"res":true,"ref":false,"key":null,"rejType":false,"ev":["ot:object-type~1server-0-0","at:object-type-attribute~1server-0~1status-2-4"]},"vB":{"res":true,"ref":false,"key":null,"rejType":false,"ev":["at:Server 0/URL"]},"recon":false,"pX":{"kind":"reply","sha":"2be1f286","ref":"t1"},"decShownX":"","names":[["ot:object-type~1server-0-0",null,"t1",null,null,""],["at:Server 0/Email","t2",null,null,null,""],["at:object-type-attribute~1server-0~1ports-protocols-0","t1",null,null,null,""],["at:object-type-attribute~1server-0~1name-1","t1",null,"accept","2be1f286","Accepted by Aaron Damiano"],["at:object-type-attribute~1server-0~1status-2","t2",null,null,null,""],["at:Server 0/Größe","t2",null,"reject","2be1f286","Rejected by Aaron Damiano"],["at:object-type-attribute~1server-0~1name-2-3","t2",null,null,null,""],["at:object-type-attribute~1server-0~1email-2-5","t2",null,null,null,""],["at:Server 0/URL","t2",null,null,null,""],["at:object-type-attribute~1server-0~1active-6","t2",null,"reject","2be1f286","Rejected by Aaron Damiano"],["at:Server 0/a~1b~0c","t2",null,null,null,""],["at:Server 0/IP Address","t2",null,"accept","2be1f286","Accepted by Aaron Damiano"]],"effRefX":{"report":"2be1f286920002a56788031217e603e8f25f82527cdec53582a3626a224d0219","id":"t1"},"blk":{"id":"t2","known":false,"report":"2be1f286920002a56788031217e603e8f25f82527cdec53582a3626a224d0219","splitFrom":null}}
+
+== Every attribute about t1 or t2, owned by ot:object-type~1server-0-0: decision, chooser on the page, chooser wanted ==
+AE-ALL 23 at:Server 0/Email "" about t2 owner ot:object-type~1server-0-0 chooser false want true det true
+AE-ALL 23 at:Server 0/IP Address "Accepted by Aaron Damiano" MOVED by split chooser true
+AE-ALL 23 at:Server 0/URL "" MOVED by split chooser true
+AE-ALL 23 at:Server 0/a~1b~0c "" about t2 owner ot:object-type~1server-0-0 chooser false want true det true
+AE-ALL 23 at:object-type-attribute~1server-0~1email-2-5 "" MOVED by split chooser true
+AE-ALL 23 at:object-type-attribute~1server-0~1name-1 "Accepted by Aaron Damiano" MOVED by split chooser true
+AE-ALL 23 at:object-type-attribute~1server-0~1name-2-3 "" about t2 owner ot:object-type~1server-0-0 chooser false want true det true
+AE-ALL 23 at:object-type-attribute~1server-0~1ports-protocols-0 "" about t1 owner ot:object-type~1server-0-0 chooser false want true det true
+AE-ALL 23 at:object-type-attribute~1server-0~1status-2 "" MOVED by split chooser true
