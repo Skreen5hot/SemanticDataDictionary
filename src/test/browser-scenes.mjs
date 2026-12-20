@@ -3092,6 +3092,51 @@ try {
       JSON.stringify({ st, s }));
   } catch (e) { check('J-M8-14 (driver)', false, e.stack || String(e)); }
 
+  // J-M8-15 (RV-O4; SDD R-S39 Keys, R-S40 Named again): a row about a known thing's key is on that known thing's block,
+  // never on a later reply's new thing whose first evidence was the known thing's, so that its own key would be the
+  // same. The previous SDD holds th:at:Organization/Cost Center (K, information content, confirmed); Name and Cost
+  // Center are reconsidered. Reply 1 has Name (and Cost Center) about K by key; Name is accepted on it. Reply 2 has t1
+  // (another class, nothing about it) and t2 (information content, Cost Center about it), both first evidenced by Cost
+  // Center. K is named again and keeps its key, so the save refuses on K's confirmation, and the row is on K's block in
+  // reply 1's section (until this revision on t1's), as is Go to's focus.
+  try {
+    await fresh('J-M8-15');
+    const x = cliInputs('minimal-organization.json', 'minimal/sdd-thing-ice.jsonld', [NAMEK, CCK]);
+    const r1 = replyOf(x, [], [
+      { key: NAMEK, about: CCT, role: 'designates', iceClass: 'cco:ont00001014', rationale: 'The name of the cost center.' },
+      { key: CCK, about: CCT, role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code identifier assigned by finance.' }]);
+    const r2 = replyOf(x, [
+      { id: 't1', class: 'cco:ont00001196', label: 'an assembly', evidence: [CCK], rationale: 'Another reading of the column.' },
+      { id: 't2', class: 'cco:ont00000965', label: 'the cost center code', evidence: [CCK], rationale: 'The cost center as a directive.' }], [
+      { key: NAMEK, about: 'record', role: null, iceClass: 'cco:ont00001014', rationale: 'Taken as about the record.' },
+      { key: CCK, about: 't2', role: 'designates', iceClass: 'cco:ont00000077', rationale: 'A cost center is a code.' }]);
+    await rerunInPage('minimal/sdd-thing-ice.jsonld', 'minimal-organization.json', [NAMEK, CCK]);
+    await typeName(ND);
+    const st1 = await pasteText(r1);
+    await ev(`${HELPERS} click('Accept', item(${JSON.stringify(NAMEK)}));`);
+    const st2 = await pasteText(r2);
+    const ROWS = `const secs = $$('[data-testid="things"]').map((x) => x.dataset.report);
+      const where = (r) => { const b = r.closest('[data-testid="thing"]'); return b ? [secs.indexOf(b.closest('[data-testid="things"]').dataset.report), b.dataset.thing] : null; };
+      return { sections: secs.length, kBlocks: $$('[data-testid="thing"]').filter((b) => b.dataset.thing === ${JSON.stringify(CCT)}).map(where),
+        nameOn: where(item(${JSON.stringify(NAMEK)})), t1: where(thing('t1') || document.body),
+        rows: $$('[data-testid="problem-row"]').filter((r) => txt(r).startsWith('E-ACC-UNCONFIRMED')).map((r) => [where(r), txt(r)]) };`;
+    const pre = await ev(`${HELPERS} ${ROWS}`);
+    const out = await save();
+    const post = await ev(`${HELPERS} ${ROWS}`);
+    const ref = await refusalState();
+    const go = await ev(`${HELPERS} const secs = $$('[data-testid="things"]').map((x) => x.dataset.report); window.scrollTo(0, 0);
+      document.querySelector('[data-testid="save-refusal-link"]').click(); const a = document.activeElement; const r = a.getBoundingClientRect();
+      return { testid: a.dataset.testid || null, thing: a.dataset.thing || null, section: a.closest('[data-testid="things"]') ? secs.indexOf(a.closest('[data-testid="things"]').dataset.report) : null, inView: r.bottom > 0 && r.top < innerHeight };`);
+    const ROW = `E-ACC-UNCONFIRMED · ${CCT} · — · cco:ont00000965 · R-S38 — The thing ${CCT} is classed as information content; confirm that its evidence and rationale were assessed before accepting it.`;
+    const onK = (s) => s.sections === 2 && JSON.stringify(s.kBlocks) === JSON.stringify([[0, CCT]]) && JSON.stringify(s.nameOn) === JSON.stringify([0, CCT]) &&
+      JSON.stringify(s.t1) === JSON.stringify([1, 't1']) && JSON.stringify(s.rows) === JSON.stringify([[[0, CCT], ROW]]);
+    check('J-M8-15 minimal/sdd-thing-ice.jsonld; Name and Cost Center reconsidered; reply 1 (Name and Cost Center about th:at:Organization/Cost Center by key), Accept Name; reply 2 (t1 and t2, first evidence Cost Center; Cost Center about t2) -> one known block of th:at:Organization/Cost Center, in reply 1\'s section, holding Name; the save preview\'s E-ACC-UNCONFIRMED row on it, none on t1; Save SDD refused, the row still there only; the notice names th:at:Organization/Cost Center, and Go to focuses that block, in reply 1\'s section',
+      st1.startsWith('Validated:') && st2.startsWith('Validated:') && onK(pre) && out.refused && out.count === 0 && onK(post) &&
+      ref.link === `Go to ${CCT}` && ref.notice.startsWith(`Nothing was saved. ${CCT}: The thing ${CCT} is classed as information content;`) && ref.notice.endsWith('(E-ACC-UNCONFIRMED; its row is on the thing.) Go to ' + CCT) &&
+      go.testid === 'thing' && go.thing === CCT && go.section === 0 && go.inView,
+      JSON.stringify({ st1, st2, pre, out, post, ref, go }));
+  } catch (e) { check('J-M8-15 (driver)', false, e.stack || String(e)); }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
