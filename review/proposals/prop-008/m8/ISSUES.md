@@ -33,6 +33,7 @@ Updated again 2026-12-20, under `registrar-direction-2026-12-20.md`:
   - the self-test passes, 12/12.
 - **No step of U1–U5 needs repeating.** The judge, the builder and the orchestrator's replay (`replay-5826d9b0/`) agree on
   this: U3–U5 are text-identical on `2e6bb806` and `5826d9b0`, and U1–U2 differ only in the saved file's name.
+- Both GitHub workflows are green on prop-008 `b6d850e` (page `5826d9b0`): acceptance passes; release verification passes (V-S1–V-S10; V-O1–V-O3, 300 fresh sessions each; 0 violations). This followed harness fixes for CI `7a63e30` and `9d11691` (judge §AL, §AM).
 
 Updated again 2026-12-18: UAT-1 built and judged on `c00482d7` (prop-008 `3104635`); J-M8-7, J-M8-8 and J-M8-9 fixed;
 the UAT guide rewritten for the repeat.

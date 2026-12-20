@@ -458,7 +458,8 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
     - H-O1 123/123 and H-O3 25/25.
     - V-O passes on all 25 recorded sets and every pin. Two fresh draws pass 120/120 each.
     - The control is still caught.
-  - GitHub, on `26208d3`, found J-M8-16 and J-M8-17. On `7a63e30` it found one harness defect, now fixed.
+  - GitHub, on `26208d3`, found J-M8-16 and J-M8-17. On `7a63e30` and `9d11691` it found harness defects only, now
+    fixed. On `b6d850e` (this page) both workflows pass, with 0 violations.
   - The orchestrator's replay of U1–U5 on `2e6bb806` and `5826d9b0` is in `m8/replay-5826d9b0/`. Only the name of
     U2's saved file differs.
 
