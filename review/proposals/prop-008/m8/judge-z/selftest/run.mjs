@@ -135,6 +135,19 @@ ${slice('harness/props/v-o10.mjs', '// ----- Task AE: pure -----', '// ----- end
   report('AF confirm: the match before Task AF kept session 123\'s cleared confirmation', eq(oldStands([{ sec: R2, report: R2, id: 't2', confirmation: true }]), true, 'pre-AF'), true);
 }
 
+// ---- Task AH: J-M8-15's check in H-O1, sliced between its markers (ahRowOnKnown and the row's text)
+{ const AH = new Function('eq', 'allF', `${slice('harness/h-o1.mjs', '// ----- Task AH: J-M8-15, pure', '// ----- end of Task AH pure -----')}
+  return { AH_UNCONFIRMED, ahRowOnKnown };`)(eq, allF);
+  const K = 'th:at:Organization/Cost Center', C = 'cco:ont00000965', RA = 'a'.repeat(64), RB = 'b'.repeat(64), want = { report: RA, key: K, cls: C };
+  const row = (o) => ({ text: AH.AH_UNCONFIRMED(K, C), report: RA, thing: K, known: true, item: null, ...o });
+  report('AH J-M8-15: the row on the known block in reply A\'s section passes', eq(AH.ahRowOnKnown([row({})], want, 'ok'), true, 'ok'), true);
+  report('AH J-M8-15: the row on reply B\'s t1 (what 2e6bb806 shows) fails', AH.ahRowOnKnown([row({ report: RB, thing: 't1', known: false })], want, 'J-M8-15'), false);
+  report('AH J-M8-15: the row on t2, the information-content thing of reply B, fails', AH.ahRowOnKnown([row({ report: RB, thing: 't2', known: false })], want, 't2'), false);
+  report('AH J-M8-15: no row, or two rows naming the key, fail', eq([AH.ahRowOnKnown([], want, '0') === true, AH.ahRowOnKnown([row({}), row({ report: RB, thing: 't1', known: false })], want, '2') === true], [false, false], 'counts'), true);
+  report('AH J-M8-15: the row on an item, or with another text, fails', eq([AH.ahRowOnKnown([row({ item: 'at:Organization/Name' })], want, 'item') === true, AH.ahRowOnKnown([row({ text: AH.AH_UNCONFIRMED(K, 'cco:ont00001180') })], want, 'text') === true], [false, false], 'item, text'), true);
+  report('AH J-M8-15: another row (not naming the key) beside it does not count against it', eq(AH.ahRowOnKnown([row({}), { text: 'E-ACC-THING-ACT · t1 · …', report: RB, thing: 't1', known: false, item: null }], want, 'other'), true, 'other'), true);
+}
+
 // ---- mutations: each must be caught by every check that applies
 const muts = [];
 const mut = (what, fn) => muts.push([what, fn]);
