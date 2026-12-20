@@ -7,7 +7,8 @@ the direction of 2026-12-16 (`m8/registrar-direction-2026-12-16.md`). Rewritten 
 `-18b.md`, `-18c.md`). Revised 2026-12-19 for the candidate `15a1e422`, which adds the saved SDD's cards and directed
 relationships (UAT-2) under the direction of 2026-12-19 (`m8/registrar-direction-2026-12-19.md`), and the part U5.
 Revised again 2026-12-19 for the candidate `2e6bb806`, which explains a merge in readable terms (UAT-3) under the U4
-merge clarity direction (`m8/registrar-direction-2026-12-19b.md`), with U4 rewritten.
+merge clarity direction (`m8/registrar-direction-2026-12-19b.md`), with U4 rewritten. Revised 2026-12-20 for the
+replacement `5826d9b0` under the direction of 2026-12-20 (`m8/registrar-direction-2026-12-20.md`).
 **Record:** this is a **v3** record. The v2 (rc.3) record is `project/RC3-CHECK.md` on branch `prop-009`. A pass
 here does not close rc.3's open Go to and notice-clearing checks.
 
@@ -18,7 +19,23 @@ This walkthrough does not repeat the automated suite; the independent judge runs
 4. understand what reconsidering, merging, splitting and rerunning do;
 5. read a saved SDD: which nodes each relationship connects, in which direction, and who accepted it.
 
-## What changed since `15a1e422` (UAT-3), and what to do now
+## The replacement `5826d9b0` (2026-12-20): nothing to repeat
+
+Your U4 and U5 passes on `2e6bb806` stand. The replacement `5826d9b0` fixes three rare defects that the automated
+checks found:
+- **J-M8-15** and **J-M8-17:** a save-check row could be shown on the wrong thing's block.
+- **J-M8-16:** a merged thing's fields could be listed out of order when one was carried from the previous SDD.
+
+Each needs a previous SDD together with a merge or split that this walkthrough does not make. **No step of U1–U5
+needs repeating.** Three checks agree on that:
+- the judge (§AI, §AK);
+- the builder (§22.6, §22.7);
+- a replay of U1–U5 on both pages (`m8/replay-5826d9b0/`). U3, U4 and U5 showed the same texts on both pages, and U1–U2
+  differed only in the saved file's name, which carries the time.
+
+The rest of this guide describes the page as you tested it, and is unchanged for `5826d9b0`.
+
+## What changed since `15a1e422` (UAT-3)
 
 In a draft review, each thing now begins with its **planned structure**: the thing, by its description and class
 (`an organizational unit (Organization)`), with the source fields that describe it attached, each with its decision
@@ -42,7 +59,7 @@ the LLM's raw evidence are under **Details: keys, terms and provenance**.
   - fields sharing a name are quoted name by name;
   - a Relation chooser now shows after a split and then a merge (`ISSUES.md`, J-M8-10 to J-M8-14).
 
-**Do U4 only, from clean copies of the projects** (about 9 minutes). U5 passed and stands; the saved SDD's view did not
+For the sitting on `2e6bb806` (done 2026-12-19/20; U4 and U5 passed): **Do U4 only, from clean copies of the projects** (about 9 minutes). U5 passed and stands; the saved SDD's view did not
 change. U1–U3 need not be repeated: their decisions and texts are the same, except that the comparison tables they
 quote are now inside each item's review (open it by its title to see them).
 
@@ -85,9 +102,9 @@ On `c00482d7` U1–U3 were to be repeated, and U4's texts were unchanged by UAT-
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-2e6bb806.html` in this folder |
-| SHA-256 | `2e6bb8061d20967e596f0a1821bf7a70dd84b4f2c9617743e222d93d3cc29013` |
-| Built from | prop-008 `bf82236` (`node tools/build-site.mjs`): `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
+| Page | `sdd-v3.0.0-candidate-5826d9b0.html` in this folder |
+| SHA-256 | `5826d9b023a1277a90ae72c0eeaac9638955e7a75dedcccf9046dea2612cd200` |
+| Built from | prop-008 `7a63e30` (`node tools/build-site.mjs`): `2e6bb806` (prop-008 `bf82236`, where U4 and U5 passed) with J-M8-15 to J-M8-17 fixed; `2e6bb806` is `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
 | Test projects | `projects/` in this folder: `uat-project-1-minimal` and `uat-project-2-it-assets` (public test data only; unchanged since `3f83be46`) |
 | Replies and schema | `fixtures/` in this folder: public test files only |
 | Hashes | `SHA256SUMS.txt`; in PowerShell, `Get-FileHash <file>` |
@@ -112,7 +129,7 @@ write a project unless its SDD is byte-identical to the witness.
    saved SDD. Close any page that has a project open, then run in PowerShell:
    ```
    Remove-Item -Recurse -Force "$env:USERPROFILE\SDD-v3-UAT"
-   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-2e6bb806\projects" "$env:USERPROFILE\SDD-v3-UAT"
+   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-5826d9b0\projects" "$env:USERPROFILE\SDD-v3-UAT"
    ```
    Use these copies, never this folder's `projects\` (that is the clean copy). Run the same two lines to start again at
    any time. Keep project folders out of `AppData`: Edge refuses them there ("can't open this folder because it
@@ -121,7 +138,7 @@ write a project unless its SDD is byte-identical to the witness.
    the page offers **Reopen …** for any folder whose name does not start with `uat-project-`, do not press it; use
    **Open project folder**. After the sitting, the rc.3 page may offer **Reopen uat-project-…**: do not press that
    either; open your rc.3 project with **Open project folder** as usual.
-3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-2e6bb806.html` from this folder (drag it onto Edge, or
+3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-5826d9b0.html` from this folder (drag it onto Edge, or
    right-click it, **Open with**, **Microsoft Edge**). If Edge still has the old page open, close that tab first.
    - Expected: the heading **Semantic Data Dictionary** and, under **Project**, the button **Open project folder**
      (or **Reopen uat-project-…**, which is safe to press once the copies are fresh).
@@ -376,9 +393,6 @@ These are disclosed and are not reached by the steps above unless a step says so
   notice until you scroll to the end (layout).
 - The single-file page (**Schema** and **Previous SDD** pickers) is not shown in Edge, so it is not part of this
   walkthrough; the judge's scenes cover it.
-- J-M8-15 is open. In a rare case it shows a save-check row on the wrong block: a known thing named again, and a
-  later reply with new things that have the same first evidence. It was present before UAT-3 and is to be fixed
-  after U4.
 
 ## If the candidate is replaced
 
@@ -438,7 +452,17 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   - A second run on `aa968a3`, with the same page and a new seed: everything passes except one V-O1 session. It was
     a harness defect (judge §AG), already present on `15a1e422`, and now passes.
 
-## Results form (v3 UAT, page `2e6bb806…9013`)
+- **2026-12-20, on `d4084a38` and `5826d9b0`** (J-M8-15 to J-M8-17 fixed):
+  - The judge (§AH to §AL):
+    - Its independent scenes for the three defects fail on `2e6bb806` and pass on `5826d9b0`.
+    - H-O1 123/123 and H-O3 25/25.
+    - V-O passes on all 25 recorded sets and every pin. Two fresh draws pass 120/120 each.
+    - The control is still caught.
+  - GitHub, on `26208d3`, found J-M8-16 and J-M8-17. On `7a63e30` it found one harness defect, now fixed.
+  - The orchestrator's replay of U1–U5 on `2e6bb806` and `5826d9b0` is in `m8/replay-5826d9b0/`. Only the name of
+    U2's saved file differs.
+
+## Results form (v3 UAT, page `2e6bb806…9013`; U4 and U5 passed there, preserved on `5826d9b0`)
 
 | | |
 |---|---|
