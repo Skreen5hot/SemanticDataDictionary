@@ -6,7 +6,7 @@ the direction of 2026-12-16 (`m8/registrar-direction-2026-12-16.md`). Rewritten 
 `c00482d7`, which fixes the UAT-1 clarity blocker under the directions of 2026-12-18 (`m8/registrar-direction-2026-12-18.md`,
 `-18b.md`, `-18c.md`). Revised 2026-12-19 for the candidate `15a1e422`, which adds the saved SDD's cards and directed
 relationships (UAT-2) under the direction of 2026-12-19 (`m8/registrar-direction-2026-12-19.md`), and the part U5.
-Revised again 2026-12-19 for the candidate `5cafaf3f`, which explains a merge in readable terms (UAT-3) under the U4
+Revised again 2026-12-19 for the candidate `2e6bb806`, which explains a merge in readable terms (UAT-3) under the U4
 merge clarity direction (`m8/registrar-direction-2026-12-19b.md`), with U4 rewritten.
 **Record:** this is a **v3** record. The v2 (rc.3) record is `project/RC3-CHECK.md` on branch `prop-009`. A pass
 here does not close rc.3's open Go to and notice-clearing checks.
@@ -35,6 +35,12 @@ the LLM's raw evidence are under **Details: keys, terms and provenance**.
 - Each mapping's comparison table, effect lines and details are now in its **review**, closed at first. Click the
   item's title, or its field in the structure, to open it (Enter works too); **Go to** and **Next undecided** open it
   for you. The card's top lines (Selected, Current decision, Save outcome) and every button stay in view.
+- Five smaller defects found by the automated checks are fixed. None is on this walkthrough's path:
+  - the Merge dialog now fits a small window;
+  - the caption is right when a field is carried and reconsidered;
+  - a known thing's lines keep `Known from the previous SDD` apart;
+  - fields sharing a name are quoted name by name;
+  - a Relation chooser now shows after a split and then a merge (`ISSUES.md`, J-M8-10 to J-M8-14).
 
 **Do U4 only, from clean copies of the projects** (about 9 minutes). U5 passed and stands; the saved SDD's view did not
 change. U1–U3 need not be repeated: their decisions and texts are the same, except that the comparison tables they
@@ -79,9 +85,9 @@ On `c00482d7` U1–U3 were to be repeated, and U4's texts were unchanged by UAT-
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-5cafaf3f.html` in this folder |
-| SHA-256 | `5cafaf3f301e69ac305afab1eb29318a56752dca647b16af9c44bf8ca52ae5df` |
-| Built from | prop-008 `1f1e129` (`node tools/build-site.mjs`): `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
+| Page | `sdd-v3.0.0-candidate-2e6bb806.html` in this folder |
+| SHA-256 | `2e6bb8061d20967e596f0a1821bf7a70dd84b4f2c9617743e222d93d3cc29013` |
+| Built from | prop-008 `bf82236` (`node tools/build-site.mjs`): `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
 | Test projects | `projects/` in this folder: `uat-project-1-minimal` and `uat-project-2-it-assets` (public test data only; unchanged since `3f83be46`) |
 | Replies and schema | `fixtures/` in this folder: public test files only |
 | Hashes | `SHA256SUMS.txt`; in PowerShell, `Get-FileHash <file>` |
@@ -106,7 +112,7 @@ write a project unless its SDD is byte-identical to the witness.
    saved SDD. Close any page that has a project open, then run in PowerShell:
    ```
    Remove-Item -Recurse -Force "$env:USERPROFILE\SDD-v3-UAT"
-   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-5cafaf3f\projects" "$env:USERPROFILE\SDD-v3-UAT"
+   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-2e6bb806\projects" "$env:USERPROFILE\SDD-v3-UAT"
    ```
    Use these copies, never this folder's `projects\` (that is the clean copy). Run the same two lines to start again at
    any time. Keep project folders out of `AppData`: Edge refuses them there ("can't open this folder because it
@@ -115,7 +121,7 @@ write a project unless its SDD is byte-identical to the witness.
    the page offers **Reopen …** for any folder whose name does not start with `uat-project-`, do not press it; use
    **Open project folder**. After the sitting, the rc.3 page may offer **Reopen uat-project-…**: do not press that
    either; open your rc.3 project with **Open project folder** as usual.
-3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-5cafaf3f.html` from this folder (drag it onto Edge, or
+3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-2e6bb806.html` from this folder (drag it onto Edge, or
    right-click it, **Open with**, **Microsoft Edge**). If Edge still has the old page open, close that tab first.
    - Expected: the heading **Semantic Data Dictionary** and, under **Project**, the button **Open project folder**
      (or **Reopen uat-project-…**, which is safe to press once the copies are fresh).
@@ -404,11 +410,11 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   verification (V-S1–V-S10; V-O1–V-O3, 300 random sessions each) all pass. Earlier runs on this candidate found only
   harness defects (`m8/judge.md` §T, §U, §X, §Y), each fixed.
 
-## Results form (v3 UAT, page `5cafaf3f…e5df`)
+## Results form (v3 UAT, page `2e6bb806…9013`)
 
 | | |
 |---|---|
-| Date; page hash matched `5cafaf3f…e5df` (yes / no); working copies reset (yes / no) | |
+| Date; page hash matched `2e6bb806…9013` (yes / no); working copies reset (yes / no) | |
 | Setup: page opened in project mode; both projects opened with Open project folder and Allow (yes / no); notes | |
 | U1: proposals, carried decisions and your own decisions told apart; the value a save would record clear (yes / no / partly); notes | |
 | U2: saved file attributes each decision to the right person and time (yes / no); clear on the page? | |
