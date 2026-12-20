@@ -106,7 +106,7 @@ const vFig27 = (v) => { const f = v.figures.find((x) => x.hasNote); return f ? V
 // ---- Task AE: two pure checks of v-o10.mjs, sliced between their markers (with RECON and CARRIED, which they use)
 { const AE = new Function(`${slice('harness/props/v-o10.mjs', 'const RECON = (n) =>', 'const CONFIRMED = (n) =>')}
 ${slice('harness/props/v-o10.mjs', '// ----- Task AE: pure -----', '// ----- end of Task AE pure -----')}
-  return { RECON, CARRIED, openFormOk, rowStale };`)();
+  return { RECON, CARRIED, openFormOk, rowStale, namesNoThing, confirmStands };`)();
   const AL = 'Alice', ME = 'Dana Reviewer', acc = 'Accepted by Alice';
   const f = (o) => AE.openFormOk({ name: ME, carriedBy: AL, shownCarried: true, isC: false, before: acc, ...o });
   // CI 1f1e129 session 170: a carried type, shown by its carried record, whose effective referent is merged with T, is reconsidered
@@ -123,6 +123,16 @@ ${slice('harness/props/v-o10.mjs', '// ----- Task AE: pure -----', '// ----- end
   const r = (o) => AE.rowStale({ what: 'act acceptAll', typeK: true, shown: [`Accepted by ${ME}`], expected: '', ...o });
   report('AE rowThing: a type decided by the act just made, not yet modelled, is not judged (session 56)', eq(r({}), true, 's56'), true);
   report('AE rowThing: judged when the model holds what the page shows, at a step, or for a key that is no type', eq([r({ expected: `Accepted by ${ME}` }), r({ what: 'step 31' }), r({ typeK: false })], [false, false, false], 'judged'), true);
+  // Task AF: CI bf82236 session 48 (a moved attribute now shown about "record") and session 123 (a confirmation cleared on the survivor's block)
+  report('AF split scope: about "record" or null names no thing; a thing id or a known key does', eq([AE.namesNoThing({ m: { about: 'record' } }), AE.namesNoThing({ m: { about: null } }), AE.namesNoThing({ m: { about: 't1' } }), AE.namesNoThing({ m: { about: 'ot:Org' } }), AE.namesNoThing(null)], [true, true, false, false, false], 'record'), true);
+  const R1 = 'R1', R2 = 'R2', sameT = (u, v) => JSON.stringify(u) === JSON.stringify(v); const e2 = { kind: 'confirm', sec: R1, report: R1, id: 't2' };
+  const cs = (blocks, members = [{ report: R1, id: 't2' }]) => AE.confirmStands({ e: e2, blocks, members, same: sameT });
+  report('AF confirm: stands on its own block in its section', eq(cs([{ sec: R1, report: R1, id: 't2', confirmation: true }]), true, 'own'), true);
+  report('AF confirm: stands on the survivor\'s block when merged away', eq(cs([{ sec: R1, report: R1, id: 't1', confirmation: true }], [{ report: R1, id: 't2' }, { report: R1, id: 't1' }]), true, 'survivor'), true);
+  report('AF confirm: another reply\'s t2 confirmed does not keep it (session 123)', eq(cs([{ sec: R2, report: R2, id: 't2', confirmation: true }, { sec: R1, report: R1, id: 't1', confirmation: false }], [{ report: R1, id: 't2' }, { report: R1, id: 't1' }]), false, 's123'), true);
+  report('AF confirm: a known thing by its key, in any section', eq(AE.confirmStands({ e: { kind: 'confirm', sec: R1, id: 'th:x', known: true }, blocks: [{ sec: R2, id: 'th:x', known: true, confirmation: true }], members: [], same: sameT }), true, 'known'), true);
+  const oldStands = (blocks) => blocks.some((z) => z.id === e2.id && z.confirmation); // the match before Task AF
+  report('AF confirm: the match before Task AF kept session 123\'s cleared confirmation', eq(oldStands([{ sec: R2, report: R2, id: 't2', confirmation: true }]), true, 'pre-AF'), true);
 }
 
 // ---- mutations: each must be caught by every check that applies

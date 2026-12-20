@@ -1,0 +1,5 @@
+h-o1 exit 1
+h-o3 exit 0
+e-o2 quiet 1 exit 0
+e-o2 quiet 2 exit 0
+e-o2 quiet 3 exit 0

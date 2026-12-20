@@ -141,6 +141,12 @@ const RECORDED = {
   // Task AE: CI 1f1e129's V-O1 failures on page 5cafaf3f (m8/judge.md AE): rowThing in 56, Q-M8-8 Reject thing in 170,
   // Q-M7-3 B Relation chooser in 268
   '1f1e129': { seed: 'rc-vo-1f1e129cc96f3d913b75ebc0eae485ed2530b1be', sessions: [56, 170, 268] },
+  // Task AF: CI bf82236's V-O1 failures on page 2e6bb806 (m8/judge.md AF): Reject thing on a split block in 48; the section
+  // of a Confirm assessed in 123
+  'bf82236': { seed: 'rc-vo-bf8223607c577cd537e6b125d3da624ad78df049', sessions: [48, 123] },
+  // Task AF: the judge's fresh draw on page 2e6bb806 (m8/judge.md AF): J-M8-15, the E-ACC-UNCONFIRMED row of a known thing named
+  // again shown on another reply's block, in session 22's known phase
+  'judge-af': { seed: 'judge-af-2e6bb806', sessions: [22] },
 };
 const REC = arg('--recorded', null) ? RECORDED[arg('--recorded')] : null;
 if (arg('--recorded', null) && !REC) { console.error(`--recorded: one of ${Object.keys(RECORDED).join(', ')}`); process.exit(2); }
@@ -183,6 +189,18 @@ const openFormOk = ({ isC, before, after, name, carriedBy, shownCarried }) => {
 // RV-O4 (S-Q2) rowThing: an observation taken by act() before the model records the act's decisions (Task AE, CI 1f1e129
 // session 56): a type key's row is not judged on it when the page shows the type with another decision than the model holds
 const rowStale = ({ what, typeK, shown, expected }) => !!typeK && /^act /.test(what) && shown.some((d) => d !== expected);
+// Task AF (CI bf82236, V-O session 48): SDD R-S37: an attribute `about` "record" is "about the record itself", and `about`
+// null is one the reply does not say; neither names a thing. So an attribute a split moved, whose proposal currently shown
+// is about "record" or null, is about no thing now, not about the split's new thing (CV-O2 (b), "Scope across sections":
+// currently about). Task P resolved "record" to its type's effective referent, and so still took such an attribute as
+// the split's when that referent is the thing split
+const namesNoThing = (p) => !!(p && p.m && (p.m.about === 'record' || p.m.about === null || p.m.about === undefined));
+// Task AF (CI bf82236, V-O session 123): a Confirm assessed of a reply's thing stands while its section shows the
+// confirmation on that thing's block or, the thing merged away, on the block of a thing it is merged with (SDD R-S39: a
+// confirmation naming a thing merged away names the survivor). Until Task AF the model matched any block of that id in
+// any section, so another reply's t2 kept a confirmation that Clear decision had undone
+const confirmStands = ({ e, blocks, members, same }) => blocks.some((z) => (z.confirmation || z.confirmations) && (e.known ? z.id === e.id
+  : !z.known && !z.splitFrom && z.sec === e.sec && members.some((U) => same(U, { report: z.report || z.sec, id: z.id }))));
 // ----- end of Task AE pure -----
 
 // --known-rate p: the share of sessions (drawn from each session's own fork `task-j`) that, after their last step,
@@ -1081,7 +1099,7 @@ async function runSession(i, browser, opts = {}) {
       // its type's effective referent (CV-O2 (b): currently about); until Task P `record` resolved to no thing, so such an
       // attribute was still taken as about the split's new thing (counted, rtSplitMovedToRecord)
       const aboutNowR = (k) => { const p = proposalOf(k); if (p && p.m && p.m.about === 'record' && OWNER.has(k)) return effRef(OWNER.get(k)); return aboutNow(k); };
-      for (const k of e ? e.moved : b.items) { const u = F ? aboutNowR(k) : null; if (u && !FM.some((U) => sameThing(u, U) || isAboutT(k, U))) { ex.rtSplitMovedElsewhere = (ex.rtSplitMovedElsewhere || 0) + 1; if (!aboutNow(k)) ex.rtSplitMovedToRecord = (ex.rtSplitMovedToRecord || 0) + 1; continue; } ab.add(k); }
+      for (const k of e ? e.moved : b.items) { if (F && namesNoThing(proposalOf(k))) { ex.rtSplitMovedToNoThing = (ex.rtSplitMovedToNoThing || 0) + 1; continue; } const u = F ? aboutNowR(k) : null; if (u && !FM.some((U) => sameThing(u, U) || isAboutT(k, U))) { ex.rtSplitMovedElsewhere = (ex.rtSplitMovedElsewhere || 0) + 1; if (!aboutNow(k)) ex.rtSplitMovedToRecord = (ex.rtSplitMovedToRecord || 0) + 1; continue; } ab.add(k); }
     } else if (b.id) {
       const T = b.known ? { known: b.id } : { report: b.report, id: b.id };
       const mb = membersOf(T); const members = mb.mem; unknownMembers = mb.unknown;
@@ -1455,7 +1473,7 @@ async function runSession(i, browser, opts = {}) {
   // page no longer shows anywhere after another act is dropped (counted: the act that took it is judged where it happened)
   const madeDesc = (e) => (e.kind === 'merge' ? e.P.replace('|', ' and ') : e.kind === 'split' ? `of ${e.from} (${e.moved.join(', ')})` : `of ${e.id}`);
   function reconcileMade() {
-    for (const e of [...M.made]) { let there = e.kind === 'merge' ? o.mergeNotes.some((n) => pairKey(n) === e.P) : e.kind === 'split' ? o.blocks.some((z) => z.splitFrom === e.from) : o.blocks.some((z) => z.id === e.id && (z.confirmation || z.confirmations));
+    for (const e of [...M.made]) { let there = e.kind === 'merge' ? o.mergeNotes.some((n) => pairKey(n) === e.P) : e.kind === 'split' ? o.blocks.some((z) => z.splitFrom === e.from) : confirmStands({ e, blocks: o.blocks, members: e.known ? [] : membersOf({ report: e.report || e.sec, id: e.id }).mem, same: sameThing });
       // Task L (CI 620b72b, V-O sessions 172, 206, 266): a split of a reply's thing that a later merge takes away is shown
       // as `Split from {survivor}`, its block in the section where it was made, with the attributes it moved. It is the same
       // split (CV-O2: a merge or a split stands until its Clear decision), and its moved attributes are about its new thing,
