@@ -1,0 +1,5 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:49694/ (Chromium 141.0.7390.37)
+PASS  J-M8-15 (judge, Task AH): a known thing named again keeps its save-check row on its own block when a later reply has new things whose first evidence is its key's (RV-O4; UI-CONTRACT "A row of the save check", S-Q2; SDD R-S40)
+
+ok: all 2 H-O1 checks pass

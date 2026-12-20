@@ -4348,3 +4348,64 @@ not matter there. The defect is the same.
   The self-test reports `SELFTEST OK`, 12 of 12 mutations caught (`judge-ah/selftest.txt`).
 
 The passing run on the builder's fixed page, and the final verification, wait for that page.
+
+# Task AI: the final verification on page `d4084a38`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron
+Damiano, registrar and product owner. Worktree `m8judge-ai`, from prop-008 `26208d3`, which merges the builder's fix
+for J-M8-15 and my AH scene. The pages were loaded only in Playwright's Chromium, and no builder file was read.
+A temporary copy of `harness/h-o1.mjs` ran the U4 probe below; it is deleted.*
+
+**The page.** `C:/Users/aaron/sdd-wt/pages/d4084a38/dist/index.html`, sha256
+`d4084a389bd55b091d3e825183358688b16be536f30322da38fe5cbd6f532fc4`, the same before and after every run
+(`judge-ai/hashes.txt`). Evidence is in `judge-ai/d4084a38/` (JSON gzipped).
+
+## AI1. Results
+
+- **The J-M8-15 scene (AH): passes.** It was run alone first, then within the full H-O1
+  (`h-o/h-o1-j-m8-15.*`, `h-o/h-o1.*`). After reply B is checked, the E-ACC-UNCONFIRMED row stays on K's known block.
+- **H-O1, in full: 121 of 121 pass**, E-O2 included. The run was made on a quiet machine. **H-O3, in full: 25 of 25
+  pass.**
+- **V-O on every set: everything passes.** That covers the 14 sets, plus 3104635, 066f6a8, ff6126c, 5046335, 2ed987e,
+  1f1e129, bf82236, aa968a3 and judge-af. **judge-af (session 22) passes 1 of 1.** The pins pass 11 of 11: ten run as
+  pins, and Q-M7-1 A within m4's set.
+- **The fresh draws, 120 sessions each:** `judge-ae-5cafaf3f` and `judge-af-2e6bb806` each pass V-O1, V-O2 and V-O3
+  120 of 120. There was no crash, no unknown text and no quoted text missing (4,793,227 and 5,245,697 checks).
+- **The drop-confirm control (116cde0): still caught.** "acts as performed" fails 5 checks. Nothing else fails.
+- **Self-test:** `SELFTEST OK`, 12 of 12 mutations caught (`selftest.txt`).
+- **No failure remains to classify.**
+
+## AI2. The items
+
+- **J-M8-15: fixed.** Both its checks now pass: the AH scene and V-O session 22 of `judge-af-2e6bb806`, which is
+  recorded set `judge-af` and is also in the fresh draw.
+- **Everything earlier stays fixed:**
+  - J-M8-14 (1f1e129 session 268);
+  - J-M8-12 (pin Q-M7-2 A) and J-M8-13 (2ed987e);
+  - J-M8-10 (H-O1 G2 (c));
+  - J-M8-11 (its sessions in the sets);
+  - Q-AA-1 (V-O1's thing-line check).
+
+  The harness defects classified in AE, AF and AG stay passing in their recorded sets.
+
+## AI3. Can the change reach the walkthrough's U1–U5?
+
+The builder describes the change as follows: a reply thing that the save does not write no longer matches a save-check
+row by its proposed key. I judged its reach from behaviour only. I see nothing that reaches U1–U5:
+
+- **The rows the walkthrough shows are not placed by a thing's key.**
+  - U3's rows are on items (`E-ACC-RANGE` on `ct:ot:Blade Server`, and the containment cards).
+  - U4's rows are `E-ACC-THING-ACT` rows with no key (`· — ·`). They are placed by the act: the merge in steps 4–5,
+    and the split if U4's second draft were saved.
+  - U5 shows a saved SDD, which has no save check.
+- **A direct probe of U4 on both pages** (`evidence/u4-probe.txt`), in single-file mode, read every `data-save-check`
+  row with its block, and the refused-save notice, at each state:
+  - steps 1–6: merge, Save, Accept both fields, Save;
+  - steps 7–8: Split t11 moving Purchase Date, Reject thing on t11, Save.
+
+  The outputs from `2e6bb806` and `d4084a38` are byte-identical.
+- **The scenes that state the walkthrough's texts pass:** H-O1's UAT-3 scenes W-PRO8-Δ24 to Δ30 (U4), and H-O3's
+  UAT-2 scenes W-PRJ-Δ17 to Δ21 (U5).
+
+So I agree with the builder: no part of U1–U5 needs repeating for this change. One limit: the U4 probe used the
+single-file page and the H-O1 fixtures, not the walkthrough's two projects.
