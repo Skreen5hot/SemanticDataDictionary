@@ -913,9 +913,13 @@ function draftThingEl(op, b, opts) {
         h('summary', {}, DETAILS_SUMMARY),
         h('p', { 'data-testid': 'merge-note-text', class: 'detail' },
           m.determined ? [T[0], q(m.a), T[1], q(m.b), T[2], q(m.survivor), T[3]] : [MERGE_PENDING_TEXT[0], q(m.a), MERGE_PENDING_TEXT[1], q(m.b), MERGE_PENDING_TEXT[2]]),
+        // UI-CONTRACT "The merge note's text" (J-M8-12, 2026-12-19): merged-thing holds the merged-away thing's id or key
+        // (quoted) and its class as `{curie} ({label})`, and for a reply's thing its region; nothing more. A known thing's
+        // `thing-known` is its own element, after merged-thing, as on the thing node (§22.2).
         away ? h('div', { 'data-testid': 'merged-thing', class: 'merged-thing' },
-          h('p', { class: 'detail' }, q(away.name), away.class ? [' ', classEl(op, away.class)] : null, away.known ? [' ', KNOWN_THING_TEXT] : null),
+          h('p', { class: 'detail' }, q(away.name), away.class ? [' ', classEl(op, away.class)] : null),
           !away.known && away.label !== null ? replyThingRegion(away) : null) : null,
+        away && away.known ? h('p', { class: 'detail' }, h('span', { 'data-testid': 'thing-known', class: 'tag' }, KNOWN_THING_TEXT)) : null,
         mine ? mine.rows.map(problemRow) : null));
   };
   // The block's own rows; a save-check row moves into M's details while the merge is not ready to save.

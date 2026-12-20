@@ -2989,6 +2989,41 @@ try {
       JSON.stringify(k));
   } catch (e) { check('structure-thing known line (driver)', false, e.stack || String(e)); }
 
+  // J-M8-12 (UI-CONTRACT "The merge note's text"): merged-thing holds the merged-away thing's key (quoted) and its class
+  // as {curie} ({label}), nothing more; a known thing's thing-known is its own element after it. Also, where a known
+  // thing is named in that merge: the dialog's choice, the merge note's status and text, and the structure node.
+  try {
+    await fresh('J-M8-12');
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization-v2.json', [ORGK]);
+    await typeName(ND);
+    const st = await pasteText(fs.readFileSync(W('minimal/proposal-org-cc-known.txt'), 'utf8'));
+    // The dialog on ot:Organization's block: the known Cost Center thing's choice.
+    await ev(`${HELPERS} click('Merge with…', thing(${JSON.stringify(ORGK)}));`);
+    const dlg = await ev(`${HELPERS} const d = document.querySelector('[data-testid="dialog-merge"]');
+      const c = $$('[data-testid="merge-choice"]', d).find((x) => x.querySelector('input').dataset.thing === ${JSON.stringify(CCT)});
+      return c ? { thing: txt(c.querySelector('[data-testid="choice-thing"]')), fields: txt(c.querySelector('[data-testid="choice-fields"]')), known: $$('[data-testid="thing-known"]', c).map(txt),
+        nested: $$('[data-testid="choice-thing"] [data-testid="thing-known"], [data-testid="choice-fields"] [data-testid="thing-known"]', c).length } : null;`);
+    await ev(`${HELPERS} click('Cancel', document.querySelector('[data-testid="dialog-merge"]'));`);
+    // Steps 4 and 5: Merge with… on the known block, choosing ot:Organization; the merge's details opened.
+    await mergeIn(CCT, ORGK);
+    const m = await ev(`${HELPERS} const n = document.querySelector('[data-testid="merge-note"]'); if (!n) return null;
+      const md = n.querySelector('[data-testid="merge-details"]'); md.open = true; const mt = md.querySelector('[data-testid="merged-thing"]');
+      const b = n.closest('[data-testid="thing"]'); const sn = b.querySelector('[data-testid="structure-thing"]');
+      return { block: b.dataset.thing, merged: txt(mt), quoted: mt ? $$('[data-quoted]', mt).map(txt) : null, inMerged: mt ? $$('[data-testid="thing-known"]', mt).length : null,
+        known: $$('[data-testid="thing-known"]', md).map(txt), after: mt ? $$('[data-testid="thing-known"]', md).every((k) => mt.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING) : null,
+        status: txt(n.querySelector('[data-testid="merge-status"]')), text: noteTxt(n),
+        lines: sn ? $$('[data-testid="structure-thing-line"]', sn).map(txt) : null,
+        seq: sn ? $$('[data-testid="structure-thing-line"], [data-testid="thing-known"]', sn).map((x) => x.dataset.testid) : null,
+        nested: sn ? $$('[data-testid="structure-thing-line"] [data-testid="thing-known"]', sn).length : null };`);
+    check('J-M8-12 minimal/proposal-org-cc-known.txt checked; the dialog on ot:Organization: the known Cost Center thing\'s choice-thing exactly {label} ({class}), thing-known its own element; Merge with… on the known block choosing ot:Organization -> in merge-details, merged-thing exactly th:at:Organization/Cost Center cco:ont00001180 (Organization), its quoted parts the key, the curie and the label, with no tag; thing-known its own element after it; the status, the note text and each structure line without the tag, each known thing\'s thing-known (both are known) its own element after its line',
+      st.startsWith('Validated:') && dlg && /^.+ \(.+\)$/.test(dlg.thing) && !dlg.thing.includes('Known') && !dlg.fields.includes('Known') && JSON.stringify(dlg.known) === JSON.stringify(['Known from the previous SDD']) && dlg.nested === 0 &&
+      m && m.merged === `${CCT} cco:ont00001180 (Organization)` && JSON.stringify(m.quoted) === JSON.stringify([CCT, 'cco:ont00001180', 'Organization']) && m.inMerged === 0 &&
+      JSON.stringify(m.known) === JSON.stringify(['Known from the previous SDD']) && m.after && !m.status.includes('Known') && !m.text.includes('Known') &&
+      m.lines.length === 2 && m.lines.every((l) => /^.+ \(.+\)$/.test(l) && !l.includes('Known')) &&
+      JSON.stringify(m.seq) === JSON.stringify(['structure-thing-line', 'thing-known', 'structure-thing-line', 'thing-known']) && m.nested === 0,
+      JSON.stringify({ st, dlg, m }));
+  } catch (e) { check('J-M8-12 (driver)', false, e.stack || String(e)); }
+
   // ---------- J-M4-1 (CV-O4 v1.0): Rerun from current SDD over a version-3 SDD ----------
   // The frozen v2.0.0 project (src/test/fixtures/v200-build-project.json) in a folder of the origin's private file
   // system, which a stand-in showDirectoryPicker returns; the page is served from http://127.0.0.1 (a secure context).
