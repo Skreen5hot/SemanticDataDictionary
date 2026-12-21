@@ -23,6 +23,17 @@ const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { encoding: 'utf8', t
 const say = (s) => console.log(`[comms] ${s}`);
 
 function main() {
+  // The clone lives in the system temp directory, where a cleanup can delete files that have not been used for a
+  // while; git pull does not bring them back. Restore any tracked file missing from the working tree first.
+  if (existsSync(join(CLONE, '.git'))) {
+    const missing = run('git', ['-C', CLONE, 'ls-files', '--deleted']).stdout.split('\n').filter(Boolean);
+    if (missing.length) {
+      const back = run('git', ['-C', CLONE, 'checkout', '-q', 'HEAD', '--', ...missing]);
+      say(back.status === 0
+        ? `restored ${missing.length} file(s) a temp cleanup had removed from the clone`
+        : `could not restore files missing from the clone: ${(back.stderr || '').trim()}`);
+    }
+  }
   const pull = existsSync(join(CLONE, '.git'))
     ? run('git', ['-C', CLONE, 'pull', '-q', '--ff-only'])
     : run('git', ['clone', '-q', REMOTE, CLONE]);
@@ -48,8 +59,14 @@ function main() {
     if (!base || run(base, ['-m', 'venv', VENV]).status !== 0) { say(`no Python to run inbox.py; check the board by hand: ${ALERTS}`); return; }
   }
   if (run(py, ['-c', 'import yaml']).status !== 0) {
-    const pip = run(py, ['-m', 'pip', 'install', '-q', '-r', join(CLONE, 'requirements.txt')]);
-    if (pip.status !== 0) { say(`could not install PyYAML: ${pip.stderr.trim()}`); return; }
+    // Its tools need only PyYAML; install it by name if requirements.txt is missing.
+    const req = join(CLONE, 'requirements.txt');
+    const pip = run(py, ['-m', 'pip', 'install', '-q', ...(existsSync(req) ? ['-r', req] : ['pyyaml'])]);
+    if (pip.status !== 0 || run(py, ['-c', 'import yaml']).status !== 0) {
+      say(`could not install PyYAML: ${(pip.stderr || '').trim()}`);
+      say(`check the board by hand: ${ALERTS}`);
+      return;
+    }
   }
 
   const inbox = run(py, [join(CLONE, 'tools', 'inbox.py'), '--code', 'SDD', '--record', join(ROOT, 'communications')]);
