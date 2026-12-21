@@ -8,7 +8,8 @@ the direction of 2026-12-16 (`m8/registrar-direction-2026-12-16.md`). Rewritten 
 relationships (UAT-2) under the direction of 2026-12-19 (`m8/registrar-direction-2026-12-19.md`), and the part U5.
 Revised again 2026-12-19 for the candidate `2e6bb806`, which explains a merge in readable terms (UAT-3) under the U4
 merge clarity direction (`m8/registrar-direction-2026-12-19b.md`), with U4 rewritten. Revised 2026-12-20 for the
-replacement `5826d9b0` under the direction of 2026-12-20 (`m8/registrar-direction-2026-12-20.md`).
+replacement `5826d9b0` under the direction of 2026-12-20 (`m8/registrar-direction-2026-12-20.md`). Revised 2026-12-21
+for the final candidate `19c068c2` under the direction of 2026-12-20 (second) (`m8/registrar-direction-2026-12-20b.md`).
 **Record:** this is a **v3** record. The v2 (rc.3) record is `project/RC3-CHECK.md` on branch `prop-009`. A pass
 here does not close rc.3's open Go to and notice-clearing checks.
 
@@ -18,6 +19,31 @@ This walkthrough does not repeat the automated suite; the independent judge runs
 3. recover from a mistaken decision and from a refused save;
 4. understand what reconsidering, merging, splitting and rerunning do;
 5. read a saved SDD: which nodes each relationship connects, in which direction, and who accepted it.
+
+## The final candidate `19c068c2` (2026-12-21): nothing to repeat
+
+Your U4 and U5 passes on `2e6bb806` stand. `19c068c2` builds the decisions of the direction of 2026-12-20 (second):
+- **Q-M8-13 (A):** a carried mapping that a merge or split will save open now reads `Open after the merge: …` or
+  `Open after the split: …`, and is listed in **Build prompt**. **Undo** restores its carried status when you have made
+  no new decision on it.
+- **P-Q1:** **Undo merge** is disabled while a split that depends on the merge stands. The page explains this and tells
+  you to undo the split first.
+- **Q-M8-6 (C):** **Reject thing** follows what a save would write. It keeps an acceptance that maps the attribute to
+  another thing.
+- **Q-M8-3, Q-M8-4, Q-M8-7 and Q-M8-8 (A each), Y-Q1 (A: splits apply in the order made) and V-Q1** (the saved-view
+  checks).
+- **Narrower dialogs:** **Merge with…** offers only things of its own section's reply and the known things. A merge
+  across two replies' sections is not offered (see Known issues). **Split…** lists only the items shown.
+- **Not moved:** a split never reopens an attribute that the save would refuse to move. It keeps its carried text, and
+  the save stays refused.
+
+Each of these needs several replies or a previous SDD together with a merge or split that this walkthrough does not
+make. **No step of U1–U5 needs repeating.** Three checks agree:
+- the judge (§AP, §AR): a replay of U1–U5 on `ff4167b8` and `19c068c2` shows the same text at all 26 states, and no
+  item reopened;
+- the builder (§23, §24): U1–U5 are not reached;
+- the orchestrator's replay on `2e6bb806` and `19c068c2` (`m8/replay-19c068c2/`): U3–U5 showed the same texts, and
+  U1–U2 differed only in the saved file's name, which carries the time.
 
 ## The replacement `5826d9b0` (2026-12-20): nothing to repeat
 
@@ -33,7 +59,7 @@ needs repeating.** Three checks agree on that:
 - a replay of U1–U5 on both pages (`m8/replay-5826d9b0/`). U3, U4 and U5 showed the same texts on both pages, and U1–U2
   differed only in the saved file's name, which carries the time.
 
-The rest of this guide describes the page as you tested it, and is unchanged for `5826d9b0`.
+The rest of this guide describes the page as you tested it, and is unchanged for `5826d9b0` and `19c068c2`.
 
 ## What changed since `15a1e422` (UAT-3)
 
@@ -102,9 +128,9 @@ On `c00482d7` U1–U3 were to be repeated, and U4's texts were unchanged by UAT-
 
 | | |
 |---|---|
-| Page | `sdd-v3.0.0-candidate-5826d9b0.html` in this folder |
-| SHA-256 | `5826d9b023a1277a90ae72c0eeaac9638955e7a75dedcccf9046dea2612cd200` |
-| Built from | prop-008 `7a63e30` (`node tools/build-site.mjs`): `2e6bb806` (prop-008 `bf82236`, where U4 and U5 passed) with J-M8-15 to J-M8-17 fixed; `2e6bb806` is `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
+| Page | `sdd-v3.0.0-candidate-19c068c2.html` in this folder |
+| SHA-256 | `19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6` |
+| Built from | prop-008 `3026652` (`node tools/build-site.mjs`; prop-008 `05db801` rebuilds it byte for byte): `5826d9b0` with the decisions of 2026-12-20 (second) built; `5826d9b0` is `2e6bb806` (prop-008 `bf82236`, where U4 and U5 passed) with J-M8-15 to J-M8-17 fixed; `2e6bb806` is `15a1e422` (the mapping card and save preview, UAT-1; the saved SDD's cards and directed relationships, UAT-2) with the planned structure and readable merge (UAT-3) |
 | Test projects | `projects/` in this folder: `uat-project-1-minimal` and `uat-project-2-it-assets` (public test data only; unchanged since `3f83be46`) |
 | Replies and schema | `fixtures/` in this folder: public test files only |
 | Hashes | `SHA256SUMS.txt`; in PowerShell, `Get-FileHash <file>` |
@@ -129,7 +155,7 @@ write a project unless its SDD is byte-identical to the witness.
    saved SDD. Close any page that has a project open, then run in PowerShell:
    ```
    Remove-Item -Recurse -Force "$env:USERPROFILE\SDD-v3-UAT"
-   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-5826d9b0\projects" "$env:USERPROFILE\SDD-v3-UAT"
+   Copy-Item -Recurse "$env:USERPROFILE\OneDrive\Documents\SemanticDataDictionary\dist\sdd-v3-uat-19c068c2\projects" "$env:USERPROFILE\SDD-v3-UAT"
    ```
    Use these copies, never this folder's `projects\` (that is the clean copy). Run the same two lines to start again at
    any time. Keep project folders out of `AppData`: Edge refuses them there ("can't open this folder because it
@@ -138,7 +164,7 @@ write a project unless its SDD is byte-identical to the witness.
    the page offers **Reopen …** for any folder whose name does not start with `uat-project-`, do not press it; use
    **Open project folder**. After the sitting, the rc.3 page may offer **Reopen uat-project-…**: do not press that
    either; open your rc.3 project with **Open project folder** as usual.
-3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-5826d9b0.html` from this folder (drag it onto Edge, or
+3. **Open the page.** In Edge, open `sdd-v3.0.0-candidate-19c068c2.html` from this folder (drag it onto Edge, or
    right-click it, **Open with**, **Microsoft Edge**). If Edge still has the old page open, close that tab first.
    - Expected: the heading **Semantic Data Dictionary** and, under **Project**, the button **Open project folder**
      (or **Reopen uat-project-…**, which is safe to press once the copies are fresh).
@@ -367,16 +393,25 @@ It opens project 2's prepared SDD only, and changes nothing. Note the status bar
 ## Known issues (outside this walkthrough)
 
 These are disclosed and are not reached by the steps above unless a step says so. The full list is `m8/ISSUES.md`.
-- Seven open questions await your decision (`m8/ISSUES.md` §3). They concern multi-reply chains of merges, splits and
-  confirmations, and a carried item that a merge reopens (Q-M8-13: the page says the carried acceptance will be saved;
-  the save writes it open).
+- The seven questions of `m8/ISSUES.md` §3 are decided (direction of 2026-12-20, second) and built in `19c068c2`. A
+  carried item that a merge or split reopens now reads `Open after the merge: …` or `Open after the split: …`, which is
+  what the save writes.
+- **Merge with… offers no thing from another reply's section.** It offers only things of the block's own reply and
+  the known things. A merge across two replies' sections is a v3 limitation, in the backlog. This narrows the
+  settlement S2 (orchestrator's decision V1; you may overturn it).
+- **Attribute relations are not on the saved SDD's cards.** The saved SDD keeps every attribute's `relation`, but the
+  cards and the `Relationship index` list only references and containments. The view shows an attribute relation only
+  in the review below the cards (UAT2-Q3 A; recorded as a presentation limitation under the direction of 2026-12-20,
+  second). U5's fixture has none.
 - The review under a saved SDD's cards keeps the earlier item form (CURIEs first, as before UAT-1); the cards above it
   are the readable form. This preserves the historical review, as directed.
 - A card's table heading reads `What a {type} record is` whatever the type's first letter, so U1 and U2 show `What a
   Organization record is` (wording; routine fix in the next builder round).
 - Two splits of one thing in one section leave two identical empty `Split from` blocks (O-Q1).
-- Clearing a merge while a split of one of its things stands can leave the save refused until the split is cleared
-  (P-Q1).
+- **Undo merge** is disabled while a split of one of its things stands. The page explains this and tells you to undo
+  the split first (P-Q1, as decided).
+- Editing a merge's label, and the other non-blocking presentation improvements listed in `m8/ISSUES.md`, are in the
+  backlog.
 - **The split is unchanged by UAT-3** (the direction keeps split behaviour as it is): its dialog reads `Split t11` with
   keys, its block `Split from t11`, and while a split is not yet saveable its block shows the technical save-check row
   (`E-ACC-THING-ACT · R-S39 — …`) in view (UAT3-Q4: other refusals keep that row for now).
@@ -463,7 +498,7 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
   - The orchestrator's replay of U1–U5 on `2e6bb806` and `5826d9b0` is in `m8/replay-5826d9b0/`. Only the name of
     U2's saved file differs.
 
-## Results form (v3 UAT, page `2e6bb806…9013`; U4 and U5 passed there, preserved on `5826d9b0`)
+## Results form (v3 UAT, page `2e6bb806…9013`; U4 and U5 passed there, preserved on `5826d9b0` and `19c068c2`)
 
 | | |
 |---|---|
