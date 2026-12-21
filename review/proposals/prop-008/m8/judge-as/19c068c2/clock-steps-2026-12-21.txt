@@ -1,0 +1,23 @@
+﻿
+
+TimeCreated : 12/21/2026 5:09:59 AM
+Message     : The system time has changed to ‎2026‎-‎12‎-‎21T10:09:57.396817200Z from ‎2026‎-‎12‎-‎21T10:09:57.396749200Z.
+              
+              Change Reason: An application or system component changed the time.
+              Process: '\Device\HarddiskVolume3\Windows\System32\svchost.exe' (PID 20952).
+
+TimeCreated : 12/21/2026 5:09:57 AM
+Message     : The system time has changed to ‎2026‎-‎12‎-‎21T10:09:55.391402800Z from ‎2026‎-‎12‎-‎21T10:09:55.388976300Z.
+              
+              Change Reason: An application or system component changed the time.
+              Process: '\Device\HarddiskVolume3\Windows\System32\svchost.exe' (PID 20952).
+
+TimeCreated : 12/21/2026 5:09:55 AM
+Message     : The system time has changed to ‎2026‎-‎12‎-‎21T10:09:55.239602500Z from ‎2026‎-‎12‎-‎21T10:09:56.733099000Z.
+              
+              Change Reason: An application or system component changed the time.
+              Process: '\Device\HarddiskVolume3\Windows\System32\svchost.exe' (PID 20952).
+
+
+
+
