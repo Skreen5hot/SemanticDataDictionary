@@ -114,6 +114,10 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     if (d && d.decision === 'reject') return { state: 'rejected', d };
     const it = items.get(key);
     if (it && it.carriedRecord && final.has(key)) return { state: 'carried', record: it.carriedRecord };
+    // CV-O3 (2026-12-20, second settlement, S5, option B): while a merge that would reopen a carried item with no
+    // decision is undetermined, the item is not reopened and keeps its carried value (the save is refused meanwhile, so
+    // what it would write does not decide the cell). Until this revision it read `Nothing selected.`
+    if (it && it.carriedRecord && !d && !it.reopened) return { state: 'carried', record: it.carriedRecord };
     return { state: 'open' };
   }
   function itemModel(it) {
@@ -136,10 +140,13 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
         selected = { value: valueOf(key, row, sel.record, 'previous'), source: CARRIED_VALUE_TEXT };
       } else if (sel.state === 'rejected') {
         selected = { value: NOTHING_SELECTED_TEXT, source: ['Rejected in this session by ', by(sel.d.by), `. ${save} lists it as open.`] };
+      } else if (it.reopened) {
+        // 2026-12-20 (Q-M8-13, option A; CV-O3 **A carried item that a merge or split reopens**).
+        selected = { value: NOTHING_SELECTED_TEXT, source: reopenedSource(it.reopened.kind, save) };
       } else {
         selected = { value: NOTHING_SELECTED_TEXT, source: `${save} lists it as open.` };
       }
-      return { row, name, llm, previous, selected, raw: { llm: rawOf(row, llmMapping), previous: rawOf(row, prev), selected: sel.state === 'accepted' || sel.state === 'carried' ? rawOf(row, final.get(key)) : null } };
+      return { row, name, llm, previous, selected, raw: { llm: rawOf(row, llmMapping), previous: rawOf(row, prev), selected: sel.state === 'accepted' ? rawOf(row, final.get(key)) : sel.state === 'carried' ? rawOf(row, sel.record) : null } };
     });
     // Title.
     const s = src(key);
@@ -196,9 +203,13 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
       effects.reject = [`Selects nothing for this ${K}: ${save} lists it as open.`, carriedItem ? ' It does not record the carried value.' : null,
         kind === 'type' ? ' Attributes about the thing it describes must then be decided as well.' : null];
     }
-    if (it.canClear) effects.clear = carriedItem ? "Undoes your decision in this session: the previous SDD's value, with its acceptance, is selected again." : `Undoes your decision in this session: the ${K} is undecided again.`;
-    if (it.canKeep) effects.keep = `Stops reconsidering: the carried value, with its acceptance, stays selected, and what ${save} records does not change.`;
-    if (it.canReconsider) effects.reconsider = [`Opens this ${K} for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected.`,
+    // CV-O2 **Controls and effect lines** (2026-12-20, second settlement, S4, option B): on a reopened item, whose carried
+    // value is not selected, Reconsider and Keep as carried read their reopened forms; on a carried item with a decision
+    // that clearing would leave reopened, so does Clear decision (RV-O1).
+    if (it.canClear) effects.clear = carriedItem && it.reopenedOnClear ? reopenedClearEffect(it.reopenedOnClear.kind, K, save)
+      : carriedItem ? "Undoes your decision in this session: the previous SDD's value, with its acceptance, is selected again." : `Undoes your decision in this session: the ${K} is undecided again.`;
+    if (it.canKeep) effects.keep = it.reopened ? reopenedKeepEffect(it.reopened.kind, K, save) : `Stops reconsidering: the carried value, with its acceptance, stays selected, and what ${save} records does not change.`;
+    if (it.canReconsider) effects.reconsider = it.reopened ? reopenedReconsiderEffect(it.reopened.kind, K, save) : [`Opens this ${K} for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected.`,
       kind === 'type' ? ' The carried references and containments that connect it are reconsidered with it.' : null];
     // Details (CV-O2; S-Q1, 2026-12-18: one fixed line each, in this order). `ends` are the mapping's `source` members,
     // `Owner`, `Target` or `Child`, `Container`, `Selector`; `previous` is one line per member of the previous SDD
@@ -325,6 +336,14 @@ export function cardModel(op, { save = 'Save SDD', basis = null } = {}) {
     }
   }
   for (const m of model.values()) if (m.outcome && m.outcome.headKey) m.outcome.head = [m.outcome.head, Q(m.outcome.headKey), '.'];
+  // CV-O3 (2026-12-20, Q-M8-13, option A; widens *The outcome on an item*): while a preview is made and would save, a
+  // carried item that a merge or split reopens shows its outcome, then the preview note.
+  if (p && p.saves) {
+    for (const m of model.values()) {
+      const it = items.get(m.key);
+      if (it && it.reopened && !m.outcome) m.outcome = { head: reopenedOutcome(m.kindText), link: null, cause: null, recovery: null, related: null, message: null, hint: false, note };
+    }
+  }
 
   // ---------- the type card (CV-O2) ----------
   const cards = new Map();
@@ -520,5 +539,34 @@ export const inReply = (h) => ['In Reply ', Q(h)];
 export const mergeEffect = (self, chosen, names) => ['Merging says that ', self, ' and ', chosen, ' are the same thing.', names.length >= 2 ? [' ', joinNames(names), ' will then describe one thing.'] : null];
 export const MERGE_NO_ACCEPT = 'Merging accepts no mapping. You still decide each field on its own.';
 export const thingRef = (face) => (face.known ? [Q(face.name)] : [Q(face.name), ' of Reply ', Q((face.reportSha ?? '').slice(0, 8))]);
+// ---------- the registrar's decision round of 2026-12-20 (CV-O2, CV-O3; RV-O1) ----------
+
+/**
+ * Q-M8-13, option A: a reopened carried item's decision text. `r` is the session's {kind, thing, survivor} (faces),
+ * `name` the carried record's `acceptance.by`, quoted as the record's history: no act of this session is named.
+ */
+export const reopenedDecision = (r, name, save) => (r.kind === 'merge'
+  ? ["Open after the merge: the previous SDD's acceptance by ", Q(name ?? '—'), ' is about ', thingParts(r.thing.label, r.thing.classLabel), ', which the merge puts into ',
+    thingParts(r.survivor.label, r.survivor.classLabel), `. A carried mapping is saved only as it was, so ${save} lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance.`]
+  : ["Open after the split: the previous SDD's acceptance by ", Q(name ?? '—'), ' is about ', thingParts(r.thing.label, r.thing.classLabel),
+    `, and the split moves this field to a new thing. A carried mapping is saved only as it was, so ${save} lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance.`]);
+/** Its `Selected for saving` cells' source. */
+export const reopenedSource = (kind, save) => `The carried value is not saved after the ${kind}: ${save} lists it as open.`;
+/** Its field node's status. */
+export const reopenedStatus = (kind) => `open after the ${kind}`;
+/** Its outcome in the save preview, while the preview would save. */
+export const reopenedOutcome = (kindText) => `If saved now, this ${kindText} is listed as open.`;
+/** P-Q1: the reason Undo merge is disabled while a split depends on the merge; `fields` [{name, type}]. */
+export const undoBlockedText = (fields) => ['This merge cannot be undone while the split that moved ', joinNames(fieldNameList(fields)), ' stands. Clear decision on that split first, then Undo merge.'];
+
 /** CV-O2: the heading of an item's controls. */
 export const controlsHeading = (kindText) => `Decide this ${kindText} only`;
+/**
+ * 2026-12-20 (second settlement, S4, option B; RV-O1): the effect lines of a reopened item's Reconsider and Keep as
+ * carried, and of Clear decision on a carried item that clearing would leave reopened. `kind` is 'merge' or 'split',
+ * `K` the item's kind text, `save` the save button's name.
+ */
+const UNDONE = { merge: 'the merge is undone', split: 'the split is cleared' };
+export const reopenedReconsiderEffect = (kind, K, save) => `Marks this ${K} for a new decision. Nothing changes while the ${kind} stands: ${save} lists this ${K} as open. If ${UNDONE[kind]} before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.`;
+export const reopenedKeepEffect = (kind, K, save) => `Stops reconsidering. Nothing changes while the ${kind} stands: ${save} lists this ${K} as open, and the next Build prompt includes it. If ${UNDONE[kind]} before you decide, the carried value, with its acceptance, is saved again.`;
+export const reopenedClearEffect = (kind, K, save) => `Undoes your decision in this session. While the ${kind} stands, the carried value is not saved: ${save} lists this ${K} as open.`;

@@ -40,6 +40,7 @@ import {
   fieldNames, fieldNameParts, fieldNameList, STRUCTURE_PLANNED, structureSelected, STRUCTURE_LEGEND, ONE_PLANNED_THING, NO_FIELD_IN_SECTION, fieldStatus,
   thingParts, mergeStatus, UNDO_MERGE, UNDO_MERGE_EFFECT, notReadyText, NOT_READY_DIAGNOSTIC_SUMMARY, mergeDialogTitle, MERGE_DIALOG_INTRO,
   choiceFields, inReply, mergeEffect, MERGE_NO_ACCEPT, thingRef, selectedForSaving,
+  reopenedDecision, reopenedStatus, undoBlockedText,
 } from './card.mjs';
 import {
   savedModel, appliesTo as savedCardsApply, savedCardsHeading, relationshipIndexHeading, SAVED_VALUE_TEXT, ACCEPTED_BY_TEXT, CONNECTIONS_HEADING,
@@ -259,9 +260,10 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false,
   // CV-O2 (v0.10): a carried acceptance being reconsidered, or whose decision in this session was cleared, says that it
   // is what will be saved; otherwise the decision and its name.
   const decisionText = !it.decision ? []
-    : it.decision.carried && it.decision.cleared ? [CARRIED_TEXT[0], by, CARRIED_TEXT[1]]
-      : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
-        : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
+    : it.decision.carried && it.reopened ? P(reopenedDecision(it.reopened, it.decision.by, saveLabel()))
+      : it.decision.carried && it.decision.cleared ? [CARRIED_TEXT[0], by, CARRIED_TEXT[1]]
+        : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
+          : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
   const acts = readOnly ? [] : [
     it.canDecide ? h('button', { type: 'button', class: 'accept', ...needsName(nameFor), onclick: () => act(it.key, 'accept') }, 'Accept') : null,
     it.canDecide ? h('button', { type: 'button', class: 'reject', ...needsName(nameFor), onclick: () => act(it.key, 'reject') }, 'Reject') : null,
@@ -278,13 +280,13 @@ function itemEl(op, it, { readOnly = false, itemRows = new Map(), marks = false,
         oninput: (e) => { neTyped.set(it.key, e.target.value); },
         onchange: (e) => { neTyped.delete(it.key); doAct('setNullEquivalents', it.key, e.target.value, actTime(new Date())); } })) : null,
   ].filter(Boolean);
-  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
-    'data-reconsidered': it.reconsidered ? true : null, tabindex: marks ? '-1' : null },
+  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item ${it.reopened ? 'reopened' : d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
+    'data-reconsidered': it.reconsidered ? true : null, 'data-reopened': it.reopened ? it.reopened.kind : null, tabindex: marks ? '-1' : null },
     // CV-O4 (2026-12-19, UAT-2, UAT2-Q5): in the review of a saved SDD, a reference or containment item shows first its
     // relationship row's text, built from the relation the item shows, with the same links.
     relLine && (it.kind === 'reference' || it.kind === 'containment') ? relLine(it.key, it.kind, m ? m.relation : undefined, itemSource(op, it)) : null,
     h('div', { class: 'item-head' },
-      marks ? h('span', { class: `mark ${d ?? 'undecided'}`, 'aria-hidden': 'true' }, d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
+      marks ? h('span', { class: `mark ${it.reopened ? 'reopened' : d ?? 'undecided'}`, 'aria-hidden': 'true' }, it.reopened ? '○' : d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
       q(it.key, 'key'), ' ', q(it.kind, 'kind'),
       // CV-O2 (v0.10): an undecided item reads `undecided` (in the single-file page too, e.g. after Clear decision).
       !d && (marks || !readOnly) ? h('span', { class: 'undecided-label', 'data-testid': 'undecided' }, 'undecided') : null,
@@ -585,10 +587,12 @@ function cardItemEl(op, it, opts) {
   const m = cm.items.get(it.key);
   const d = it.decision ? it.decision.decision : null;
   const by = q(it.decision?.by ?? '—');
+  // CV-O3 (2026-12-20, Q-M8-13, option A): a carried item that a merge or split reopens reads `Open after …`.
   const decisionText = !it.decision ? []
-    : it.decision.carried && it.decision.cleared ? [CARRIED_TEXT[0], by, CARRIED_TEXT[1]]
-      : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
-        : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
+    : it.decision.carried && it.reopened ? P(reopenedDecision(it.reopened, it.decision.by, saveLabel()))
+      : it.decision.carried && it.decision.cleared ? [CARRIED_TEXT[0], by, CARRIED_TEXT[1]]
+        : it.decision.carried && it.decision.reconsidered ? [RECONSIDERING_TEXT[0], by, RECONSIDERING_TEXT[1]]
+          : [d === 'accept' ? 'Accepted by ' : 'Rejected by ', by];
   const rows = (itemRows.get(it.key) || []).filter((r) => !(opts.notReady && r.saveCheck));
   const saveRows = rows.filter((r) => r.saveCheck);
   const checkRows = rows.filter((r) => !r.saveCheck);
@@ -615,8 +619,9 @@ function cardItemEl(op, it, opts) {
         onchange: (e) => { neTyped.delete(it.key); doAct('setNullEquivalents', it.key, e.target.value, actTime(new Date())); } })) : null,
   ].filter(Boolean);
   const effects = present.map(eff).filter(Boolean);
-  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item card-item ${d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
-    'data-reconsidered': it.reconsidered ? true : null, tabindex: '-1' },
+  // CV-O3 (2026-12-20, Q-M8-13): a reopened item is not styled or marked as accepted: it is saved open.
+  return h('div', { 'data-testid': 'item', 'data-key': it.key, class: `item card-item ${it.reopened ? 'reopened' : d ?? 'undecided'}${it.reconsidered ? ' reconsidered' : ''}`, 'data-undecided': marks && !d ? true : null,
+    'data-reconsidered': it.reconsidered ? true : null, 'data-reopened': it.reopened ? it.reopened.kind : null, tabindex: '-1' },
   keptDetails(reviewOpen, it.key, { 'data-testid': 'item-review', class: 'item-review' },
     h('summary', { 'data-testid': 'item-title', class: 'item-title' }, h('h4', { class: 'item-title-text' }, P(m.title))),
     h('div', { class: 'item-review-body' },
@@ -628,7 +633,7 @@ function cardItemEl(op, it, opts) {
   h('div', { 'data-testid': 'controls', class: 'item-controls' },
     h('h5', { 'data-testid': 'controls-heading', class: 'controls-heading' }, controlsHeading(m.kindText)),
     h('div', { class: 'item-head' },
-      marks ? h('span', { class: `mark ${d ?? 'undecided'}`, 'aria-hidden': 'true' }, d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
+      marks ? h('span', { class: `mark ${it.reopened ? 'reopened' : d ?? 'undecided'}`, 'aria-hidden': 'true' }, it.reopened ? '○' : d === 'accept' ? '✓' : d === 'reject' ? '✗' : '○') : null,
       !d ? h('span', { class: 'undecided-label', 'data-testid': 'undecided' }, 'undecided') : null,
       marks && it.decision && it.decision.carried ? h('span', { class: 'carried', 'data-testid': 'carried' }, 'carried from the previous SDD') : null,
       h('span', { 'data-testid': 'decision', class: 'decision' }, decisionText)),
@@ -810,9 +815,15 @@ function thingEl(op, b, opts) {
 /** CV-O2 (2026-12-19, UAT-3): a field node's state, read from its item's decision as CV-O2 states it. */
 function fieldState(it) {
   if (it.decision && !it.decision.carried) return { state: it.decision.decision === 'accept' ? 'selected' : 'rejected', by: it.decision.by };
+  // CV-O2 (2026-12-20, Q-M8-13, option A): a carried item that a merge or split reopens, in place of either carried status.
+  if (it.decision && it.decision.carried && it.reopened) return { state: `open-${it.reopened.kind}`, by: null, reopened: it.reopened.kind };
   if (it.decision && it.decision.carried) return { state: it.reconsidered ? 'reconsidered' : 'carried', by: null };
   return { state: 'undecided', by: null };
 }
+/** A field node's status for fieldState's state. */
+const fieldStatusOf = (st) => (st.reopened ? reopenedStatus(st.reopened) : fieldStatus(st.state, st.by));
+/** The name of the save button, as the page shows it (single-file page or project mode). */
+const saveLabel = () => (project.mode === 'project' ? 'Save SDD to project' : 'Save SDD');
 
 /** The thing node's or the dialog's `{label} ({class})` for a thing face (session `thingFace`), quoted parts. */
 const faceParts = (f) => thingParts(f.label, f.classLabel);
@@ -881,7 +892,7 @@ function draftThingEl(op, b, opts) {
       fields.length
         ? h('div', { class: 'structure-fields' }, fields.map((f, i) => {
           const st = fieldState(opts.byKey.get(f.key));
-          const status = fieldStatus(st.state, st.by);
+          const status = fieldStatusOf(st);
           return h('div', { class: 'structure-branch' },
             h('span', { 'data-testid': 'structure-link', class: 'structure-link', 'aria-hidden': 'true' }),
             h('button', { type: 'button', 'data-testid': 'structure-field', 'data-key': f.key, class: `structure-field ${st.state}`,
@@ -899,16 +910,23 @@ function draftThingEl(op, b, opts) {
     const rows = (m.rows || []).filter((r) => !(nr && r.saveCheck));
     const away = (m.things || []).find((t) => t.token !== b.token) ?? (m.things || [])[1] ?? null;
     const undoId = idFor('effect-undo-merge', id);
+    // CV-O2 (2026-12-20, the registrar's decision round, P-Q1): while a split depends on the merge, Undo merge is present
+    // and disabled; after its effect line, the reason (its accessible description too) and Go to the split.
+    const blocked = m.blocked || null;
+    const blockedId = idFor('undo-merge-blocked', id);
     return h('div', { 'data-testid': 'merge-note', 'data-merge': id, tabindex: '-1', class: 'note merge-note' },
       h('p', { 'data-testid': 'merge-status', class: 'merge-status' }, P(mergeStatus(fieldNameList(fields), statusClass))),
       mine ? [h('p', { 'data-testid': 'merge-not-ready', class: 'merge-not-ready' }, P(notReadyText(mine.fields))), previewNoteEl(cm.note)] : null,
       rows.map(problemRow), rows.some((r) => r.saveCheck) ? previewNoteEl(cm.note) : null,
       h('div', { class: 'control' },
-        h('button', { type: 'button', 'aria-describedby': undoId, onclick: () => {
+        h('button', { type: 'button', 'aria-describedby': blocked ? `${undoId} ${blockedId}` : undoId, disabled: blocked ? true : null, onclick: () => {
+          if (blocked) return; // a press of the disabled button records nothing
           pendingFocus = { kind: 'thing-node', token: b.token, report: b.reportSha };
           thingAct('clearMerge', m.tokens[0], m.tokens[1]);
         } }, UNDO_MERGE),
-        h('p', { 'data-testid': 'effect', 'data-for': 'undo-merge', id: undoId, class: 'effect' }, UNDO_MERGE_EFFECT)),
+        h('p', { 'data-testid': 'effect', 'data-for': 'undo-merge', id: undoId, class: 'effect' }, UNDO_MERGE_EFFECT),
+        blocked ? [h('p', { 'data-testid': 'undo-merge-blocked', id: blockedId, class: 'note undo-merge-blocked' }, P(undoBlockedText(blocked.fields))),
+          h('a', { href: '#', 'data-testid': 'undo-merge-blocked-link', class: 'undo-merge-blocked-link', onclick: (e) => { e.preventDefault(); goTo({ place: 'split-made', thing: blocked.token, report: blocked.report }); } }, GO_TO_SPLIT_TEXT)] : null),
       keptDetails(mergeDetailsOpen, id, { 'data-testid': 'merge-details', class: 'merge-details' },
         h('summary', {}, DETAILS_SUMMARY),
         h('p', { 'data-testid': 'merge-note-text', class: 'detail' },
