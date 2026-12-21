@@ -1,0 +1,7 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:64063/ (Chromium 141.0.7390.37)
+PASS  W-PRO8-Δ38: Reject thing reaches a type through a merge of two referents, A's t1 and the known ot:Organization, whichever block shows it (Q-M8-8, option A; restated 2026-12-21, fourth settlement V1; CV-O2 "(a) and (c) through a merge")
+PASS  V1 (judge, Task AR; fourth settlement V1, S2 B): Merge with… offers the block's own section's reply things (not its own thing) and the known things, never a thing of another reply section; In Reply {h} names that section while two are shown (CV-O2 "Merge with…, readable"; UI-CONTRACT)
+FAIL  V2 (judge, Task AR; fourth settlement V2, AP-Q1): a split never reopens a carried attribute whose carried record is about another thing: Name keeps its Reconsidering text, no data-reopened, no `— (—)`; the save is refused on the split (CV-O3, SDD R-S39; UI-CONTRACT): Name after the split: its Selected for saving cells, unchanged: got [["Nothing selected.","Save SDD lists it as open."],["Nothing selected.","Save SDD lists it as open."],["Nothing selected.","Save SDD lists it as open."],["Nothing selected.","Save SDD lists it as open."]], want [["Proper Name","The previous SDD's value, carried. This is not a new acceptance."],["an organizational unit (Organization)","The previous SDD's value, carried. This is not a new acceptance."],["names or identifies it","The previous SDD's value, carried. This is not a new acceptance."],["No relation
+
+1 of 4 H-O1 checks failed

@@ -1,0 +1,9 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:64626/ (Chromium 141.0.7390.37)
+PASS  UPROBE U1 step 1: New SDD, minimal/proposal-things.txt, no name
+PASS  UPROBE U1 steps 2–3, U2 step 1–2: rerun on v2 from minimal/sdd-things.jsonld
+PASS  UPROBE U3: full/sdd.jsonld, Reconsider ot:Server, proposal-server-ct, Accept, Save, Reject, Clear decision
+PASS  UPROBE U4 steps 1–6: merge on minimal/proposal-things.txt
+PASS  UPROBE U4 steps 7–8: split on full/proposal-things.txt
+
+ok: all 6 H-O1 checks pass
