@@ -90,7 +90,8 @@ const PINS = process.argv.includes('--no-pins') ? [] : [
   // thing, Undo merge and Merge again, saving often (W-PRO8-Δ24–Δ30's acts); four seeds
   ...[1, 2, 3, 4].map((i) => ({ name: `UAT-3 (${i}): t2 merged into t1 of minimal/proposal-things.txt, then drawn acts and saves`, tag: 'UAT-3', i, script: 'z' })),
   // Task AA (UAT3-B1): chains of merges across two replies (the thing order through the latest earlier merge); two seeds
-  ...[1, 2].map((i) => ({ name: `UAT-3 chain (${i}): t2 into t1, then a later reply's t2 merged with the earlier t2, then drawn acts, merges and saves`, tag: 'UAT-3-chain', i, script: 'y' })),
+  // Task AR (fourth settlement V1): restated, the later reply's t2 is merged into its own t1 (no merge across sections)
+  ...[1, 2].map((i) => ({ name: `UAT-3 chain (${i}), restated 2026-12-21 (V1): t2 into t1, then the later reply's t2 merged into its own t1, then drawn acts, merges and saves`, tag: 'UAT-3-chain', i, script: 'y' })),
 ];
 // Task L: the recorded seeds, each a regression run by its seed and its sessions: `--recorded <name>` (with --no-pins as
 // wanted). m4 and the CI seeds of Tasks H to K (m8/judge.md K10), and CI 620b72b's seven V-O1 failures (Task L, m8/judge.md L2)
@@ -303,6 +304,9 @@ const RC = {
   // 1ae63e0). Written by the judge (Claude, an agent) at the SDD orchestrator's direction, for Aaron Damiano, registrar
   aoReopenEffect: 'V-O1 (Q-M8-13 A; second settlement S4, option B; CV-O2 Controls and effect lines, UI-CONTRACT): on a reopened item, the Reconsider and Keep as carried lines, where those buttons are present, read CV-O2\'s reopened forms for the merge or the split; on a carried attribute with a decision in this session whose clearing would leave it reopened, the Clear decision line reads its reopened form',
   aoUndet: 'V-O1 (Q-M8-13 A; second settlement S5, option B; CV-O3, UI-CONTRACT "An item under an undetermined merge"): a carried attribute with no decision whose carried record is about a thing of a standing merge whose survivor is undetermined (and that no split moves) has no data-reopened, its Selected for saving cells hold its carried value with `The previous SDD\'s value, carried. This is not a new acceptance.`, its field node its carried status, its Reconsider and Keep as carried lines their carried forms, and no reopened outcome',
+  arV1: 'V-O1 (fourth settlement V1, 2026-12-21, S2 B; CV-O2 "Merge with…, readable"; UI-CONTRACT "Merge with… candidates"): Merge with… offers no reply thing of another section: each choice for a reply\'s thing has the data-report of the section whose block it was opened on, the others data-known',
+  arV2: 'V-O1 (fourth settlement V2, 2026-12-21, AP-Q1; CV-O3, SDD R-S39): a carried attribute with no decision that a split moves, its carried record about record, null or another thing not merged into the thing split, is not reopened: no data-reopened, its carried text unchanged, no thing given as — (—)',
+  jM8_19: 'V-O1 (J-M8-19 withdrawn, settled A by the text 2026-12-21; second settlement S10 and S5, CV-O2 "Reject thing follows what would be saved", CV-O3): Reject thing does not reach a carried attribute that a merge or split reopened before it, and no act is recorded for it; after it, the item reads an Open after … text while CV-O3 still reopens it, and otherwise (its merge now undetermined, S5) its carried text with no data-reopened',
   apRtAnother: 'V-O1 (third settlement T1; CV-O2\'s repeat rule, S9): a Reject by the same name on a rejected item, when the reply it now takes is not the one it was rejected on (a plain Reject, or one of Reject thing\'s), is a new decision on that reply: an act with the click\'s name and time',
   apClearSplit: 'V-O1 (third settlement T2; CV-O2 Split…, UI-CONTRACT Acts exported): a split\'s Clear decision act names the act it clears, a Split act, and names the thing as that act named it (a reply\'s thing by its report and id, a known thing by its key), whatever merge came after',
   aoRtRepeat: 'V-O1 (second settlement S9; CV-O2 Reject thing\'s scope): an attribute Reject thing reaches that is already rejected in this session by the same name on the same reply changes nothing and has no act recorded for it among Reject thing\'s acts',
@@ -1265,7 +1269,11 @@ async function runSession(i, browser, opts = {}) {
    *  A merge in a chain, one whose thing R-S39's view does not know, a merge the session did not model, and a split of
    *  another thing than the carried record's (a reply's thing, a relabelled split) are 'unknown': not judged, counted. */
   function reopenModel() {
-    const out = new Map();
+    const out = new Map(); out.v2 = new Set();
+    // Task AR (fourth settlement V2, AP-Q1): a carried attribute with no decision whose carried record is about `record` or
+    // null, moved by a split, is not reopened (R-S39 never moves it to open: it is not about the thing split)
+    for (const k of slotKeys) { if (!zAttr(k) || M.dec.has(k)) continue; const cm = carriedOf(k); if (!cm || !cm.acceptance || (typeof cm.about === 'string' && cm.about !== 'record')) continue;
+      if (M.made.some((z) => z.kind === 'split' && z.moved.includes(k))) out.v2.add(k); }
     const cands = slotKeys.filter((k) => { if (!zAttr(k) || M.dec.has(k)) return false; const cm = carriedOf(k); return !!(cm && cm.acceptance && typeof cm.about === 'string' && cm.about !== 'record'); });
     if (!cands.length) return out;
     const ents = M.made.filter((e) => e.kind === 'merge'); const away = new Map(), unsureK = new Set(), undetK = new Map(); let unsureAll = !!M.mergeUnmodelled; out.undet = new Map(); // Task AO (S5): key → the undetermined merge
@@ -1273,7 +1281,7 @@ async function runSession(i, browser, opts = {}) {
       const mark = () => { for (const T of [A, B]) if (T.known) unsureK.add(T.known); };
       if (ents.some((z) => z !== e && mergeThings(z).some((u) => u && u !== 'ambiguous' && (sameThing(u, A) || sameThing(u, B))))) { mark(); continue; }
       const vA = heldView(A), vB = heldView(B); if (!vA || !vB || vA.res === '?' || vB.res === '?') { mark(); continue; }
-      if (vA.rejType || vB.rejType || vA.res !== true || vB.res !== true || (vA.ref && vB.ref)) { if (!vA.rejType && !vB.rejType) for (const T of [A, B]) if (T.known) undetK.set(T.known, e); continue; } // undetermined (or refused by F3): not reopened, the carried text stays (Task AO: an undetermined one, not F3's, recorded for S5)
+      if (vA.rejType || vB.rejType || vA.res !== true || vB.res !== true || (vA.ref && vB.ref)) { for (const T of [A, B]) if (T.known) undetK.set(T.known, e); if (vA.rejType || vB.rejType) out.rejTypeUndet = (out.rejTypeUndet || 0) + 1; continue; } // undetermined: not reopened, the carried text stays, recorded for S5. Task AR (J-M8-19 withdrawn, settled A by the text, 2026-12-21): a rejected type's referent is not written, so its reference does not resolve and the survivor is undetermined (CV-O2); S5 applies to it as well. Until Task AR it was F3's alone, its carried presentation not judged
       const S = vA.ref !== vB.ref ? (vA.ref ? A : B) : ruleNotRef(A, B, vA, vB, candKey); const W = S === A ? B : A; if (W.known) away.set(W.known, { W, S, e }); }
     for (const k of cands) { const K = carriedOf(k).about;
       if (unsureAll) { out.set(k, { kind: 'unknown', why: 'a merge the session did not model' }); continue; }
@@ -1281,7 +1289,11 @@ async function runSession(i, browser, opts = {}) {
       if (unsureK.has(K)) { out.set(k, { kind: 'unknown', why: 'a merge of its thing in a chain, or not known to R-S39\'s view' }); continue; }
       const sp = M.made.filter((z) => z.kind === 'split' && z.moved.includes(k)); if (!sp.length) { if (undetK.has(K)) out.undet.set(k, undetK.get(K)); continue; }
       const own = sp.filter((z) => z.known && !z.thing && z.from === K);
-      if (own.length === 1 && sp.length === 1) out.set(k, { kind: 'split', W: { known: K }, e: own[0] }); else out.set(k, { kind: 'unknown', why: own.length ? 'two splits move it' : 'a split of another thing than its carried record\'s moves it' }); }
+      if (own.length === 1 && sp.length === 1) { out.set(k, { kind: 'split', W: { known: K }, e: own[0] }); continue; }
+      // Task AR (fourth settlement V2): a split of another thing, into which no merge of the session puts the carried record's
+      // thing, does not reopen it (R-S39 refuses to move it; the save is refused on that split). Until Task AR: unknown
+      if (!own.length && sp.length === 1) { const mb = membersOf(splitThing(sp[0])); if (!mb.unknown && !mb.mem.some((U) => sameThing({ known: K }, U))) { out.v2.add(k); continue; } }
+      out.set(k, { kind: 'unknown', why: own.length ? 'two splits move it' : 'a split of another thing than its carried record\'s moves it' }); }
     return out;
   }
   const reoKind = (rm, k) => { const r = rm.get(k); return r && r.kind !== 'unknown' ? r.kind : null; };
@@ -1324,6 +1336,14 @@ async function runSession(i, browser, opts = {}) {
       if (!zAttr(k) || !M.dec.has(k) || !it.effects || !('clear' in it.effects) || !cm || !cm.acceptance || typeof cm.about !== 'string' || cm.about === 'record') continue;
       const r = aoIfCleared(k); if (!r) continue; if (r.kind === 'unknown') { anc('aoClearUnknown'); continue; } anc('aoClearJudged');
       ok(P1, c1, RC.aoReopenEffect, it.effects.clear === aoLine('clear', r.kind), `${what}: ${k}, ${M.dec.get(k).d === 'accept' ? 'accepted' : 'rejected'} in this session, would be reopened by the ${r.kind} at step ${r.e.step} (${r.e.desc}) were its decision cleared: its Clear decision line ${JSON.stringify(it.effects.clear)}, want ${JSON.stringify(aoLine('clear', r.kind))}`); }
+    // Task AR (fourth settlement V2, AP-Q1): a carried attribute with no decision that a split moves, though R-S39 refuses to
+    // move it (its carried record about `record`, null, or another thing not merged into the thing split): not reopened,
+    // its carried text unchanged, no `— (—)`
+    for (const it of obs.items) { if (!rm.v2?.has(it.key)) continue; anc('arV2Judged'); const k = it.key; const want = expectDec(k); const bad = [];
+      if (it.reopened) bad.push(`data-reopened ${JSON.stringify(it.reopened)}`); if (it.dec !== want) bad.push(`it reads ${JSON.stringify(it.dec)}, want ${JSON.stringify(want)}`);
+      if (/— \(—\)/.test(it.dec || '')) bad.push('a thing given as — (—)');
+      ok(P1, c1, RC.arV2, !bad.length, `${what}: ${k} (carried about ${JSON.stringify(carriedOf(k).about)}; moved by the split ${M.made.filter((z) => z.kind === 'split' && z.moved.includes(k)).map((z) => z.desc).join(', ')}): ${bad.join('; ')}`);
+      skip.add(k); }
     // Task AO (second settlement S5, option B): a carried attribute with no decision about a thing of an undetermined merge
     for (const it of obs.items) { const e = rm.undet?.get(it.key); if (!e || rm.has(it.key)) continue; anc('aoUndetJudged'); const k = it.key; const bad = [];
       if (it.reopened) bad.push(`data-reopened ${JSON.stringify(it.reopened)}`);
@@ -1414,7 +1434,13 @@ async function runSession(i, browser, opts = {}) {
     const carriedAboutMem = (cm) => typeof cm.about === 'string' && cm.about !== 'record' && (isMem({ known: cm.about }) || (typeSlots.has(cm.about) && isMem(effRef(cm.about))));
     for (const k of slotKeys) { if (typeSlots.has(k) || moved.has(k) || c.has(k)) continue;
       if (noDecCarried(k) && zAttr(k)) { const r = rm.get(k); if (!carriedAboutMem(carriedOf(k))) continue; if (r && r.kind === 'unknown') { unsure.add(k); continue; } if (r) continue; bReach.add(k); place(k); continue; } // by its carried record; a reopened one is written open, not reached
-      const d = M.dec.get(k); const about = d && d.reply ? thingOfRef(d.reply.m?.about, d.reply.rp) : null; // decided: by the reply it was decided on
+      // Task AR (T1 harness fix, scope from the wrong reply): a decided attribute is about what the proposal currently shown
+      // for it says (CV-O2 "The proposal shown for an item"): an accepted one, the reply it was accepted on; a rejected one,
+      // the latest validated reply that covers it ("a rejected item included"). Until Task AR a rejected item's `about` was
+      // taken from the reply it was rejected on, so Reject thing on an earlier section's reply thing was taken to reach it
+      // (judge-ap s47, s50, s63; bf82236 s123's S9 case: m8/judge-ap/defects)
+      const d = M.dec.get(k); const sh = d && d.reply ? (d.d === 'accept' ? d.reply : (M.latest.get(k) || d.reply)) : null; if (d && d.d === 'reject' && sh && sh !== d.reply && sh.rp?.sha !== d.reply.rp?.sha) anc('arRejectedAboutLatest');
+      const about = sh ? thingOfRef(sh.m?.about, sh.rp) : null;
       if (d && d.reply ? isMem(about) : members.some((U) => isAboutT(k, U))) { if (d && d.d === 'reject') { already.add(k); continue; } bReach.add(k); place(k); } } // already rejected: a save writes nothing for it (Task AN: left, or rejected again)
     for (const X of typesA) place(X);
     return { its, recon, c, unsure, bReach, already, typesA, unknownMembers: false };
@@ -2007,7 +2033,9 @@ async function runSession(i, browser, opts = {}) {
     // Task AN (Q-M8-13 A, CV-O3: an item is reopened "while" R-S39, applying the merges and splits as a save made now gives
     // them, moves it to open): a decision on another item can determine or undetermine a merge, so an item's text may turn
     // to or from `Open after …` with no act naming it. That change is judged by anReopenText, not here (counted)
-    const reoT = (x, y) => /^Open after the (merge|split):/.test(x.dec) !== /^Open after the (merge|split):/.test(y.dec);
+    // Task AR (7a63e30 session 176): also from one Open after text to another (a Reject thing that leaves a merge undetermined,
+    // S5, while a split still moves the item: the merge's text gives way to the split's), judged by anReopenText as well
+    const OA = /^Open after the (merge|split):/; const reoT = (x, y) => OA.test(x.dec) !== OA.test(y.dec) || (OA.test(x.dec) && OA.test(y.dec) && x.dec !== y.dec);
     if (allow.act) { // an act: decisions only for the keys it names; other changes (relations, confirmations, merges, splits) counted
       for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || allow.keys.has(k)) continue; if (reoT(x, y)) { ex.an ||= {}; ex.an.reopenTextChangedByAct = (ex.an.reopenTextChangedByAct || 0) + 1; continue; } ok(P1, c1, 'an act changes decisions only for the keys it names', x.dec === y.dec, `${what}: ${k} ${JSON.stringify(x.dec)} → ${JSON.stringify(y.dec)}`); if (x.rel !== null && y.rel !== null && x.rel !== y.rel) ex.actSideEffects[`${allow.act}:relation`] = (ex.actSideEffects[`${allow.act}:relation`] || 0) + 1; }
       for (const [k, x] of Object.entries(a.conf)) if (k in b.conf && x !== b.conf[k] && !(allow.conf && allow.conf.has(k))) ex.actSideEffects[`${allow.act}:confirmation`] = (ex.actSideEffects[`${allow.act}:confirmation`] || 0) + 1;
@@ -2282,7 +2310,7 @@ async function runSession(i, browser, opts = {}) {
         if (![...s0].some(([k, v]) => v !== 'null' && OWNER.get(k) === X)) anc('q84NoChooser'); else { anc('q84Judged');
         const ch = [...s0].filter(([k, v]) => s1.has(k) && s1.get(k) !== v).map(([k, v]) => `${k}: ${v.slice(0, 160)} → ${s1.get(k).slice(0, 160)}`);
         ok(P1, c1, RC.anQ84, !ch.length, `${kind} on the carried type ${X} (no decision, covered by no reply; its carried referentClass ${carriedOf(X).referentClass}) at step ${step}: choosers changed: ${ch.join(' | ').slice(0, 700)}`); } } }
-    if (kind === 'rejectThing') for (const [k, y] of Object.entries(after.items)) { const x = before.items[k]; if (!x || x.dec === y.dec || targets.has(k)) continue; // reached beyond the targets (counted above): the model follows
+    if (kind === 'rejectThing') for (const [k, y] of Object.entries(after.items)) { const x = before.items[k]; if (!x || x.dec === y.dec || targets.has(k) || extra.reoPre?.has(k)) continue; // reached beyond the targets (counted above): the model follows
       if (y.dec === `Rejected by ${M.name}`) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0, t1, reply: src && { rp: src.rp, m: src.m } }); if (carriedOf(k)) { M.recon.add(k); M.cleared.delete(k); } }
       else if (carriedOf(k) && y.dec === RECON(carriedOf(k).acceptance.by)) { M.dec.delete(k); M.recon.add(k); M.cleared.delete(k); } }
     return { t0, t1, before, after };
@@ -2323,7 +2351,16 @@ async function runSession(i, browser, opts = {}) {
     countKnownAct('merge', b);
     rec.push({ t: 'mergeOn', sec: b.sec, ref: b.ref, j: b.j }); const notes0 = o.mergeNotes.map(pairKey); let picked = null, pickedValue = null, pickedRef = null;
     const w = await act('merge', async () => { if (!(await blockButton(b.ref, 'Merge with…', b.j))) return false; const d = page.locator('[data-testid="dialog-merge"]'); const radios = d.locator('input[type="radio"]'); const nR = await radios.count(); if (nR && R.bool(0.15)) { await dialogDismiss(d, 'merge', R); return false; } if (!nR) { ex.emptyMergeDialogs = (ex.emptyMergeDialogs || 0) + 1; rec.push({ t: 'dlgCancel' }); await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; }
-      { const j = pickJ ? await pickJ(radios, nR) : R.int(0, nR - 1); picked = await radios.nth(j).evaluate((e) => e.getAttribute('data-thing') ?? (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim()); pickedValue = await radios.nth(j).getAttribute('value'); pickedRef = await radios.nth(j).evaluate((e) => (e.hasAttribute('data-thing') ? { report: e.getAttribute('data-report'), known: e.hasAttribute('data-known') } : null)); /* Task Z (§13 reading (4); UI-CONTRACT dialog-merge): the choice's thing is its data-thing, with data-report or data-known */ rec.push({ t: 'mergePick', j, label: picked }); await radios.nth(j).check(); } rec.push({ t: 'mergeGo' }); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
+      // Task AR (fourth settlement V1, S2 B): the dialog offers the block's own section's reply things and the known things;
+      // a reply thing of another section is judged (arV1) and never drawn. On a page that offers none, the draws are those
+      // made before Task AR, one for one; on one that does, the draw is made among the choices V1 allows
+      const meta = await radios.evaluateAll((rs) => rs.map((e) => [e.getAttribute('data-thing'), e.getAttribute('data-report'), e.hasAttribute('data-known')]));
+      const foreign = meta.map((m, i) => (!m[2] && m[1] && b.sec && m[1] !== b.sec ? i : -1)).filter((i) => i >= 0); const allowed = meta.map((_, i) => i).filter((i) => !foreign.includes(i));
+      ok(P1, c1, RC.arV1, !foreign.length, `Merge with… on ${b.known ? 'the known block ' : ''}${b.id ?? b.ref} in reply ${b.sec?.slice(0, 8)} at step ${step}: choices of another section ${JSON.stringify(foreign.map((i) => [meta[i][0], String(meta[i][1]).slice(0, 8)]))}`);
+      if (foreign.length) anc('arV1Foreign');
+      if (!allowed.length) { ex.arV1OnlyForeign = (ex.arV1OnlyForeign || 0) + 1; rec.push({ t: 'dlgCancel' }); await d.getByRole('button', { name: 'Cancel', exact: true }).click(); await settle(); return false; }
+      { let j = pickJ ? await pickJ(radios, nR) : foreign.length ? allowed[R.int(0, allowed.length - 1)] : R.int(0, nR - 1);
+        if (foreign.includes(j)) { anc('arV1Redrawn'); j = allowed[R.int(0, allowed.length - 1)]; } picked = await radios.nth(j).evaluate((e) => e.getAttribute('data-thing') ?? (e.closest('label')?.textContent || e.getAttribute('aria-label') || e.value || '').replace(/\s+/g, ' ').trim()); pickedValue = await radios.nth(j).getAttribute('value'); pickedRef = await radios.nth(j).evaluate((e) => (e.hasAttribute('data-thing') ? { report: e.getAttribute('data-report'), known: e.hasAttribute('data-known') } : null)); /* Task Z (§13 reading (4); UI-CONTRACT dialog-merge): the choice's thing is its data-thing, with data-report or data-known */ rec.push({ t: 'mergePick', j, label: picked }); await radios.nth(j).check(); } rec.push({ t: 'mergeGo' }); await d.getByRole('button', { name: 'Merge', exact: true }).click(); await settle(); return true; }, new Set(items.map((z) => z.key)), { relMayClear: true, thingAct: true, conf: new Set(blocks.map((z) => z.ref)) });
     if (w) { const notes1 = o.mergeNotes.map(pairKey), cnt = (xs, t) => xs.filter((x) => x === t).length; for (const t of new Set(notes1)) if (cnt(notes1, t) > cnt(notes0, t) || !notes0.includes(t)) M.mergeSec.set(t, new Set([...(M.mergeSec.get(t) || []), b.sec])); } // Task F: a second merge with the same note text (ids repeat across replies: session 101) is counted by the notes it adds, not by a new text // Task F (J-M6-6 C): the section whose Merge with… was pressed // Task J: by its pair
     if (w) { M.thingActs++; const bU = new Set(w.before.merges), aU = new Set(w.after.merges); if (aU.size === bU.size) ex.mergeWithoutNewNote = (ex.mergeWithoutNewNote || 0) + 1; ok(P1, c1, 'a merge is recorded as a merge note', aU.size >= 1, `merge notes ${JSON.stringify(w.before.merges)} → ${JSON.stringify(w.after.merges)}`); for (const [k, v] of Object.entries(w.after.items)) { const b0 = w.before.items[k]; if (b0) { const apReo = (a_, b_) => /^Open after the (merge|split): /.test(a_ || '') || /^Open after the (merge|split): /.test(b_ || ''); if (b0.dec !== v.dec && apReo(b0.dec, v.dec)) { anc('apReopenExempt merge'); continue; } ok(P1, c1, 'a merge changes no decision', b0.dec === v.dec, `${k}: ${b0.dec} → ${v.dec}`); } } // Task AP: a reopening is judged by anReopenText
       // Task J: the merge stands, made in the section of the block whose Merge with… was pressed (CV-O2)
@@ -2385,8 +2422,12 @@ async function runSession(i, browser, opts = {}) {
       const catN = (k) => (AN.already?.has(k) ? 'already' : AN.its.has(k) ? 'reject' : AN.recon.has(k) ? 'recon' : AN.c.has(k) ? 'c' : AN.unsure.has(k) ? 'unsure' : 'none');
       for (const k of slotKeys) { const x = catO(k), y = catN(k); if (x !== y) anRuled.set(k, { old: x, now: y }); }
       for (const k of anRuled.keys()) { its.delete(k); carriedAbout.delete(k); scopeC.delete(k); open86.delete(k); open88.delete(k); viaPrev.delete(k); } }
+    // Task AR (J-M8-19 withdrawn, settled A): the items reopened before the act are reached by no Reject thing (S10). They
+    // are taken out of every scope set and judged after the act by the reopened condition applied again (S5), below
+    const rmPre = reopenModel(); const reoPre = new Set([...rmPre].filter(([, r]) => r && r.kind !== 'unknown').map(([k]) => k));
+    for (const k of reoPre) { if (its.has(k) || carriedAbout.has(k) || scopeC.has(k) || (anRuled.has(k) && anRuled.get(k).now !== 'none')) anc('arReopenedInScope'); its.delete(k); carriedAbout.delete(k); scopeC.delete(k); open86.delete(k); open88.delete(k); anRuled.delete(k); viaPrev.delete(k); }
     const tgt = new Set([...its, ...carriedAbout, ...scopeC, ...open86.keys(), ...open88.keys(), ...anRuled.keys()]);
-    const w = await act('rejectThing', () => blockButton(b.ref, 'Reject thing', b.j), tgt, { ref: b.ref, items: [...its], carried: [...carriedAbout], scopeC: [...scopeC], throughMerge, thingAct: true });
+    const w = await act('rejectThing', () => blockButton(b.ref, 'Reject thing', b.j), tgt, { ref: b.ref, items: [...its], carried: [...carriedAbout], scopeC: [...scopeC], throughMerge, thingAct: true, reoPre });
     if (w) for (const [k, cat] of anRuled) { const a = w.after.items[k], b0 = w.before.items[k]; if (!a || !b0) { anc('rtRuledNotShown'); continue; } const cm = carriedOf(k); const n = cat.now; let good, want;
       if (n === 'reject') { want = `Rejected by ${M.name}`; good = a.dec === want; }
       else if (n === 'recon') { want = RECON(cm.acceptance.by); good = a.dec === want; }
@@ -2400,11 +2441,16 @@ async function runSession(i, browser, opts = {}) {
       ok(P1, c1, RC.anRtScope, good, `Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}: ${k} (old model: ${cat.old}; as ruled: ${n}): ${JSON.stringify(b0.dec)} → ${JSON.stringify(a.dec)}, want ${JSON.stringify(want)} [${scopeInfo(k, blocks)}]`);
       if (a.dec !== b0.dec) { if (a.dec.startsWith('Rejected by')) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); if (cm) { M.recon.add(k); M.cleared.delete(k); } }
         else { M.dec.delete(k); if (cm && cm.acceptance && a.dec === RECON(cm.acceptance.by)) { M.recon.add(k); M.cleared.delete(k); } else if (cm) { M.recon.delete(k); M.cleared.add(k); } }
-        const pe = performed[performed.length - 1]; if (pe && pe.kind === 'rejectThing' && pe.extra) { if (a.dec.startsWith('Rejected by')) (pe.extra.items ||= []).push(k); else (pe.extra.scopeC ||= []).push(k); } } }
+        const pe = performed[performed.length - 1]; if (pe && pe.kind === 'rejectThing' && pe.extra) { if (a.dec.startsWith('Rejected by')) (pe.extra.items ||= []).push(k); else (pe.extra.scopeC ||= []).push(k); } }
+      // Task AR (T1 harness fix, the stale reply): by the same name on another reply the item is rejected again on the reply
+      // it now takes (third settlement T1), though its text reads the same; the model now moves it there, with the click's
+      // time. Until Task AR it kept the old reply, so the next repeat on that same reply was taken for "another reply"
+      // (b6cd6c4 s83, 1f1e129 s268: m8/judge-ap/defects)
+      else if (n === 'already' && aoAlready.get(k)?.same && !aoAlready.get(k).sameReply && a.dec === `Rejected by ${M.name}`) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); anc('arT1Moved'); } }
     // Task AN (Q-M8-6 C): the attributes (b) reached, with their decision after the act (RC.anRtAbout, at cardChecks)
     if (w && aoAlready.size) { const pe = performed[performed.length - 1]; if (pe && pe.kind === 'rejectThing' && pe.extra) pe.extra.aoAlready = aoAlready; } // Task AO (S9): judged with the acts
     if (w && AN && !AN.unknownMembers) for (const k of AN.bReach) { const a = w.after.items[k]; if (a && zAttr(k)) { if (!aoCovered.has(k)) { anc('rtAboutUncovered'); continue; } /* Task AO (S10, option B): only an attribute a validated reply covers at the act */ (M.anReached ||= new Map()).set(k, { dec: a.dec, prev: M.prev, step, ta: M.anThingActs || 0 }); } }
-    if (w && !throughMerge) { const out = Object.keys(w.after.items).filter((k) => w.before.items[k] && w.after.items[k].dec !== w.before.items[k].dec && !tgt.has(k));
+    if (w && !throughMerge) { const out = Object.keys(w.after.items).filter((k) => w.before.items[k] && w.after.items[k].dec !== w.before.items[k].dec && !tgt.has(k) && !reoPre.has(k));
       ok(P1, c1, RC.rtScope, !out.length, `Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}: outside its scope ${JSON.stringify(out.map((k) => [k, w.before.items[k].dec, w.after.items[k].dec, scopeInfo(k, blocks)]))}; the scope ${JSON.stringify({ rejected: [...its], reconsidered: [...carriedAbout], c: [...scopeC] })}; the types whose effective referent it is ${JSON.stringify([...typesT])}; the effective referents ${JSON.stringify(slotKeys.filter((X) => typeSlots.has(X)).map((X) => [X, thingName(effRef(X))]))}`); }
     // Task K: the open states (Q-M8-6, Q-M8-8): either outcome admitted, counted apart; a change is only to a form
     // Reject thing gives (a reached attribute or type rejected; a reached reference or containment reconsidered or cleared)
@@ -2433,6 +2479,15 @@ async function runSession(i, browser, opts = {}) {
         ok(P1, c1, 'Reject thing rejects the items about the thing', it.dec === `Rejected by ${M.name}`, `${it.key}: ${JSON.stringify(it.dec)} (shown with reply ${it.sec?.slice(0, 8)}; Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}) [${viaPrev.has(it.key) ? `the previous SDD holds it about the thing; ${viaPrev.get(it.key)}` : its.has(it.key) ? 'in (a)/(b)' : 'a carried item about the thing a validated reply covers'}; before the act ${JSON.stringify(w.before.items[it.key]?.dec)}; ${scopeInfo(it.key, blocks)}]`); const src = replyOfKey(it.key); const old = M.dec.get(it.key); if (!(old && old.d === 'reject' && old.by === M.name && old.reply?.rp === src?.rp)) M.dec.set(it.key, { d: 'reject', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); if (carriedOf(it.key)) { M.recon.add(it.key); M.cleared.delete(it.key); } }
       else if (carriedAbout.has(it.key)) { M.dec.delete(it.key); M.recon.add(it.key); M.cleared.delete(it.key); ok(P1, c1, 'Reject thing reconsiders a carried item about the thing that no validated reply covers', it.dec === RECON(carriedOf(it.key).acceptance.by), `${it.key}: ${it.dec}`); }
     } }
+    // Task AR (J-M8-19 withdrawn, settled A by the text): an item reopened before the act keeps its decisions (no act names it),
+    // and after the act the reopened condition is applied again to the decisions now held. Still reopened: an Open after …
+    // text (its exact text is anReopenText's). No longer reopened (e.g. the act rejected the type a known thing of the merge is
+    // the referent of, so the survivor is undetermined, S5): its carried text, no data-reopened (its cells and node: aoUndet)
+    if (w && reoPre.size) { const rmPost = reopenModel();
+      for (const k of reoPre) { const a = w.after.items[k], b0 = w.before.items[k]; if (!a || !b0) continue; const r1 = rmPost.get(k); if (r1 && r1.kind === 'unknown') { anc('arJ19PostUnknown'); continue; }
+        const still = !!r1; const it = o.items.find((z) => z.key === k); anc(`arJ19 ${still ? 'still reopened' : 'no longer reopened'}`);
+        const want = still ? '(an Open after … text)' : expectDec(k); const good = still ? /^Open after the (merge|split):/.test(a.dec) : a.dec === want && !it?.reopened;
+        ok(P1, c1, RC.jM8_19, good, `Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}: ${k}, reopened before the act by the ${rmPre.get(k).kind} (${rmPre.get(k).e?.desc ?? ''}), ${still ? 'still reopened' : `no longer reopened${rmPost.undet?.has(k) ? ' (its merge undetermined, S5)' : ''}`}: ${JSON.stringify(b0.dec).slice(0, 120)} → ${JSON.stringify(a.dec).slice(0, 120)}${it?.reopened ? ` data-reopened ${JSON.stringify(it.reopened)}` : ''}, want ${JSON.stringify(want).slice(0, 120)}`); } }
     return w;
   }
 
@@ -2549,7 +2604,9 @@ async function runSession(i, browser, opts = {}) {
     for (const p of performed) {
       for (const e of expectFor(p)) {
         if (e.group) { // Reject thing: "as one act per item" — a decide (reject) per item it rejected, a reconsider per carried item it reconsidered
-          const ch = Object.keys(p.after.items).filter((key) => p.after.items[key].dec !== p.before.items[key]?.dec);
+          // Task AR (J-M8-19 withdrawn, settled A): an item reopened before the act is reached by no Reject thing; a change of its
+          // text is the reopened condition applied again (S5), with no act, judged by RC.jM8_19 at the act
+          const ch = Object.keys(p.after.items).filter((key) => p.after.items[key].dec !== p.before.items[key]?.dec && !p.extra.reoPre?.has(key));
           // an item this act left as it was (already rejected by the same name) is in reach: the page may or may not record
           // its per-item act. Its act is the group's only while the group's acts stay in key order ("recorded in the key order
           // of their items"); one out of that order, in the same second, is the next action's (Task E, session 105). Task F:
@@ -3001,7 +3058,11 @@ async function runSession(i, browser, opts = {}) {
     let mergeAny = null;
     if (chain) {
       await paste(0, 'fixed', { text: FX('proposal-things-mappings-first.txt') }); const hB = pasteLog.at(-1).sha; decTextsOk(o, 'UAT-3 chain: the later reply'); v3(o);
-      const pickEarlier = async (radios, nR) => { const cs = await radios.evaluateAll((rs) => rs.map((e) => [e.getAttribute('data-thing'), e.getAttribute('data-report')])); for (const id of ['t2', 't1']) { const j = cs.findIndex(([t, rp]) => t === id && rp === h); if (j >= 0) return j; } ex.zChainNoEarlier = (ex.zChainNoEarlier || 0) + 1; return r.int(0, nR - 1); };
+      // Task AR (fourth settlement V1): the earlier reply's things are no longer choices in the later reply's section, so the
+      // second merge, restated, is the later reply's t2 into its own t1 (the choice V1 offers); a chain through the earlier
+      // merge is not reachable on these fixtures under V1. On a page that still offers the earlier reply's things, the
+      // choice is the same (the earlier ones are judged by arV1 and not drawn)
+      const pickEarlier = async (radios, nR) => { const cs = await radios.evaluateAll((rs) => rs.map((e) => [e.getAttribute('data-thing'), e.getAttribute('data-report')])); const j = cs.findIndex(([t, rp]) => t === 't1' && rp === hB); if (j >= 0) return j; ex.zChainNoOwnT1 = (ex.zChainNoOwnT1 || 0) + 1; return r.int(0, nR - 1); };
       const bB = o.blocks.find((z) => !z.known && !z.splitFrom && z.report === hB && z.id === 't2' && z.buttons.includes('Merge with…')) || o.blocks.find((z) => z.sec === hB && z.buttons.includes('Merge with…'));
       if (!M.name) await setName('Aaron Damiano');
       if (bB) await doMerge(bB, { ...r, bool: () => false, int: r.int.bind(r) }, o.items, o.blocks, pickEarlier); else ex.zChainNoBlock = (ex.zChainNoBlock || 0) + 1;
