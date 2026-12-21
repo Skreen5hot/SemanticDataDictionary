@@ -622,10 +622,10 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/jira-assets/invalid/two-containers.json` | 4.1 | `f747a948434d84438324d90255b954aa01cf9e1b0d37a06e572411ec9495d79b` | W-CS1-Δ13 |
 | `fixtures/jira-assets/invalid/unknown-attribute-type.json` | 1 | `0f754ada66d9d471716c92035fc29ee71ba0221cf8585ee51cc165567a840304` | W-CS1-Δ7 |
 | `fixtures/jira-assets/invalid/unknown-reference-target.json` | 1 | `ef2337610680a27c2d00e1e9dd80bba8e99c94d666d4ec11fb445706c059c398` | W-CS1-Δ2 |
-| `fixtures/jira-assets/minimal-organization-v2.json` | 2 | `e86ef883322aa194ed10bda51118d02a9b0ddc51892d09d781514e9b11f5373b` | H-S1, W-CS6-Δ81, W-CS7-N, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ15, W-CS7-Δ21, W-CS7-Δ26, W-JS3, W-PRO1-Δ6, W-PRO1-Δ18, W-PRO1-Δ27, W-PRO8-Δ16, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ19, W-PRO8-Δ20, W-PRO8-Δ22, W-PRO8-Δ31, W-PRO8-Δ37 |
+| `fixtures/jira-assets/minimal-organization-v2.json` | 2 | `e86ef883322aa194ed10bda51118d02a9b0ddc51892d09d781514e9b11f5373b` | H-S1, W-CS6-Δ81, W-CS7-N, W-CS7-Δ3, W-CS7-Δ4, W-CS7-Δ15, W-CS7-Δ21, W-CS7-Δ26, W-JS3, W-PRO1-Δ6, W-PRO1-Δ18, W-PRO1-Δ27, W-PRO8-Δ16, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ19, W-PRO8-Δ20, W-PRO8-Δ22, W-PRO8-Δ31, W-PRO8-Δ37, W-PRO8-Δ38 |
 | `fixtures/jira-assets/minimal-organization-v3-removed.json` | 4 | `0ced1f7e469fd90db9aaec1bd4cb317c871129341822836c84c90f8b16144ad7` | W-CS7-Δ1 |
 | `fixtures/jira-assets/minimal-organization-v4.json` | 1.0 | `ea3005de69ec9f1ac9d3bde8f0ea91633f3eef71205a1bbec4bb5f172ad9fa92` | SDD §11, W-CS6-Δ81, W-PRO1-Δ19 |
-| `fixtures/jira-assets/minimal-organization.json` | 1 | `3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869` | H-S1, SDD §11, W-CS1-N, W-CS1-Δ25, W-CS7-Δ6, W-CS7-Δ27, W-JO1, W-PRJ-N, W-PRJ-Δ12, W-PRJ-Δ14, W-PRJ-Δ15, W-PRJ-Δ16, W-PRO1-Δ6, W-PRO1-Δ8, W-PRO1-Δ9, W-PRO1-Δ11, W-PRO1-Δ16, W-PRO1-Δ20, W-PRO1-Δ26, W-PRO1-Δ34, W-PRO1-Δ38, W-PRO8-N, W-PRO8-Δ7, W-PRO8-Δ9, W-PRO8-Δ11, W-PRO8-Δ22, W-PRO8-Δ23, W-PRO8-Δ24, W-PRO8-Δ33, W-PRO8-Δ34, W-PRO8-Δ36, W-PRO8-Δ38 |
+| `fixtures/jira-assets/minimal-organization.json` | 1 | `3239b1f085d090c71027032833831cf151b28ec90a935e01788b992ec6363869` | H-S1, SDD §11, W-CS1-N, W-CS1-Δ25, W-CS7-Δ6, W-CS7-Δ27, W-JO1, W-PRJ-N, W-PRJ-Δ12, W-PRJ-Δ14, W-PRJ-Δ15, W-PRJ-Δ16, W-PRO1-Δ6, W-PRO1-Δ8, W-PRO1-Δ9, W-PRO1-Δ11, W-PRO1-Δ16, W-PRO1-Δ20, W-PRO1-Δ26, W-PRO1-Δ34, W-PRO1-Δ38, W-PRO8-N, W-PRO8-Δ7, W-PRO8-Δ9, W-PRO8-Δ11, W-PRO8-Δ22, W-PRO8-Δ23, W-PRO8-Δ24, W-PRO8-Δ33, W-PRO8-Δ34, W-PRO8-Δ36 |
 | `fixtures/jira-assets/synthetic-it-assets-externalids.json` | 1 | `b6692a952b16c198499c4268938636dcf80f01a8956b66b7b000351e1d59c750` | W-CS1-Δ5, W-CS7-Δ2 |
 | `fixtures/jira-assets/synthetic-it-assets-v2.json` | 7 | `a41188a0df5a440f08630b6ae7062f659945a31a9e9b9831f1ef1d4d7e553209` | W-CS7-Δ5 |
 | `fixtures/jira-assets/synthetic-it-assets-v3-purchase-cost.json` | 1.0 | `34d41484e99ad1c6ea7c43c12af118de33fdd9727aeb79f033b242c3d09f21b5` | SDD §11, W-CS7-Δ22 |
@@ -790,14 +790,14 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/minimal/prompt-cost-center.txt` | 1.0 | `dc7f99d1eaf973c1f52460a172425976b6c93e105fdbc55e0d413ba3a003f09c` | W-CS6-Δ25, W-CS6-Δ45, W-CS6-Δ62, W-PRO8-Δ33, W-PRO8-Δ36 |
 | `fixtures/witnesses/minimal/prompt-name.txt` | 1.0 | `afd982eacaa27b4c70e0a7b4ce6435e745061382e89f51e81b5c9bdb9d5d6859` | W-CS6-Δ20, W-PRO1-Δ9 |
 | `fixtures/witnesses/minimal/prompt-open.txt` | 1.0 | `532af3552ccc126d733cec1bc39d289c51d10e4e89e92a6926aa098783350933` | W-JS4 |
-| `fixtures/witnesses/minimal/prompt-org-cc-ice.txt` | 1.0 | `d806571b07d905f833cdfad283f9cea6657138c179497a42fe3495a1d0eebd8c` | W-CS6-Δ104, W-CS6-Δ106, W-PRO8-Δ16, W-PRO8-Δ20 |
+| `fixtures/witnesses/minimal/prompt-org-cc-ice.txt` | 1.0 | `d806571b07d905f833cdfad283f9cea6657138c179497a42fe3495a1d0eebd8c` | W-CS6-Δ104, W-CS6-Δ106, W-PRO8-Δ16, W-PRO8-Δ20, W-PRO8-Δ38 |
 | `fixtures/witnesses/minimal/prompt-org-cc-known.txt` | 1.0 | `4047eb3d2089e553433194b0f9c2ae72958d6ac5e3f20b2ecebfbffdb207600a` | SDD §11, W-CS6-Δ80, W-CS6-Δ97, W-PRO1-Δ18, W-PRO1-Δ27, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ37 |
 | `fixtures/witnesses/minimal/prompt-org-name-cc-known.txt` | 1.0 | `94fb1a4ad2e93a9e389220aa3510e1d1a266fbec2d24d15fe44d5cad8cc64270` | W-PRO8-Δ19, W-PRO8-Δ22, W-PRO8-Δ31 |
 | `fixtures/witnesses/minimal/prompt-rerun.txt` | 1.0 | `6f923e888f37ffde39eb285ff026948e0da5214b2b63f8c156a5b925f668e0a1` | SDD §6, W-CS3-Δ14, W-CS4-Δ41, W-CS5-Δ2, W-JS3 |
 | `fixtures/witnesses/minimal/prompt-set.jsonld` | 1.0 | `d1157c64bb80d32fe8dba180b965da7cce11889a3df74e40f4945247c2108085` | S-S8, W-CS3-N |
 | `fixtures/witnesses/minimal/prompt-two-known.txt` | 1.0 | `c99965471a7b947beb58ac31ddebf90857f1ebc4f9dffccf56528dec7a8c13ea` | W-CS6-Δ81, W-PRO1-Δ19 |
 | `fixtures/witnesses/minimal/prompt-v3-known.txt` | 1.0 | `20a89acc45f635c3a32b2c8305cb9fea6d25029f708a4c08bfe5ace825d0864f` | W-CS6-Δ78 |
-| `fixtures/witnesses/minimal/prompt.txt` | 1.0 | `e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6` | S-O1, SDD §11, W-CS3-N, W-CS3-Δ17, W-CS4-N, W-CS4-Δ19, W-CS4-Δ21, W-CS4-Δ41, W-CS5-N, W-CS6-Δ46, W-CS6-Δ59, W-CS6-Δ60, W-CS6-Δ85, W-CS6-Δ107, W-JO1, W-JS1, W-PRJ-N, W-PRO1-Δ20, W-PRO1-Δ26, W-PRO1-Δ38, W-PRO6-N, W-PRO8-Δ22, W-PRO8-Δ24, W-PRO8-Δ38 |
+| `fixtures/witnesses/minimal/prompt.txt` | 1.0 | `e6a50e31df7d588e003f3b89c37dbb5c665497d28b564b01c954a9d80b97fcd6` | S-O1, SDD §11, W-CS3-N, W-CS3-Δ17, W-CS4-N, W-CS4-Δ19, W-CS4-Δ21, W-CS4-Δ41, W-CS5-N, W-CS6-Δ46, W-CS6-Δ59, W-CS6-Δ60, W-CS6-Δ85, W-CS6-Δ107, W-JO1, W-JS1, W-PRJ-N, W-PRO1-Δ20, W-PRO1-Δ26, W-PRO1-Δ38, W-PRO6-N, W-PRO8-Δ22, W-PRO8-Δ24 |
 | `fixtures/witnesses/minimal/proposal-chain.txt` | 1.0 | `3c4d586783c1b7f9480a6def21de3a9517ca615b6858c8f2daf4f3cf753878cf` | SDD-operator §15, W-CS6-Δ59, W-PRO8-Δ11, W-PRO8-Δ34 |
 | `fixtures/witnesses/minimal/proposal-cost-center-new.txt` | 1.0 | `dd75c30cc134226be2af97ea6891a7b1a30de5f243d94d677e92b74d7d4f2e4b` | W-CS6-Δ45, W-CS6-Δ51, W-CS6-Δ97 |
 | `fixtures/witnesses/minimal/proposal-cost-center.txt` | 1.0 | `f2a30890eb6d74edd03b77bd1e11d8bd65a20bc0da50acd78212a7ddae91bbbc` | SDD §11, W-CS6-Δ25, W-CS6-Δ62, W-CS6-Δ78, W-CS6-Δ95, W-PRO8-Δ33, W-PRO8-Δ36 |
@@ -809,14 +809,14 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/minimal/proposal-org-cc-new.txt` | 1.0 | `e89d69dd1928040a4be9f8bbd845616eee2ed78483c16db07223990df85ce788` | W-CS6-Δ97, W-CS6-Δ105, W-PRO8-Δ17, W-PRO8-Δ37 |
 | `fixtures/witnesses/minimal/proposal-org-name-cc-known-a.txt` | 1.0 | `046be4adb97e3710510091169b52278e7c17805812e8c8ef08deffbfce9ea46e` | W-PRO8-Δ19, W-PRO8-Δ22, W-PRO8-Δ31 |
 | `fixtures/witnesses/minimal/proposal-org-name-cc-known-b.txt` | 1.0 | `c2f5aa159dbed0ffe68c11e072368b9a41cc4aae45d6bb10a101666fbc949246` | W-PRO8-Δ19, W-PRO8-Δ22 |
-| `fixtures/witnesses/minimal/proposal-org-new-cc-ice-a.txt` | 1.0 | `f6af3fe397a828a91b07c71f873b3089d4f26eecb5a49c3944747069fd9e9aef` | W-CS6-Δ104, W-PRO8-Δ16, W-PRO8-Δ20 |
+| `fixtures/witnesses/minimal/proposal-org-new-cc-ice-a.txt` | 1.0 | `f6af3fe397a828a91b07c71f873b3089d4f26eecb5a49c3944747069fd9e9aef` | W-CS6-Δ104, W-PRO8-Δ16, W-PRO8-Δ20, W-PRO8-Δ38 |
 | `fixtures/witnesses/minimal/proposal-org-new-cc-ice-b.txt` | 1.0 | `f0b86b976c012632bdb8c3323d037649f49d1ff4c05bdb4785373b0b0c636e6c` | W-CS6-Δ104, W-CS6-Δ106, W-PRO8-Δ16, W-PRO8-Δ20 |
 | `fixtures/witnesses/minimal/proposal-org-process.txt` | 1.0 | `e37f4749d4b00050bd2b58abd461abd5701a2e10467870198ea7d1b40885c071` | W-CS6-Δ85, W-PRO1-Δ20 |
 | `fixtures/witnesses/minimal/proposal-pasted.txt` | 1.0 | `20dba870ca192c32294aa10898cb02319749698465c2f048b5d0daa24cb26ddd` | S-O2, W-CS4-N, W-CS6-Δ10, W-CS6-Δ20, W-CS6-Δ66, W-JO1, W-JO2, W-JO4, W-JS1, W-JS2, W-PRO1-Δ2, W-PRO1-Δ8, W-PRO1-Δ24, W-PRO4-Δ2, W-PRO4-Δ3, W-PRO5-Δ1, W-PRO8-Δ7 |
 | `fixtures/witnesses/minimal/proposal-rerun.txt` | 1.0 | `b9dc7553b1a47c74e7a70779ee92ba1ca711bd40258fff3250d1df2cae574ffc` | W-CS4-Δ41, W-CS6-Δ65, W-JS3, W-PRO1-Δ6 |
 | `fixtures/witnesses/minimal/proposal-thing-ice.txt` | 1.0 | `865b94b8b6b8f0ea6b50fdf8d569005abf17eaacdc7e7b3485afce1db5d473c2` | SDD §11, W-CS4-Δ30, W-CS6-Δ59, W-PRO8-Δ1, W-PRO8-Δ10 |
-| `fixtures/witnesses/minimal/proposal-things-mappings-first.txt` | 1.0 | `472ab72429083355b717dec721e4fa3d852bb7fd6282c8127cf78069d8f69b74` | W-CS4-Δ39, W-CS6-Δ107, W-PRO1-Δ21, W-PRO1-Δ26, W-PRO1-Δ38, W-PRO8-Δ22, W-PRO8-Δ38 |
-| `fixtures/witnesses/minimal/proposal-things.txt` | 1.0 | `0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f` | CV-O2, CV-O3, W-CS4-Δ21, W-CS4-Δ39, W-CS4-Δ40, W-CS4-Δ41, W-CS6-Δ84, W-CS6-Δ85, W-CS6-Δ86, W-CS6-Δ91, W-CS6-Δ96, W-CS6-Δ98, W-CS6-Δ105, W-CS6-Δ107, W-PRJ-Δ16, W-PRO1-Δ20, W-PRO1-Δ21, W-PRO1-Δ22, W-PRO1-Δ26, W-PRO1-Δ28, W-PRO1-Δ31, W-PRO1-Δ38, W-PRO8-N, W-PRO8-Δ5, W-PRO8-Δ22, W-PRO8-Δ23, W-PRO8-Δ24, W-PRO8-Δ35, W-PRO8-Δ38 |
+| `fixtures/witnesses/minimal/proposal-things-mappings-first.txt` | 1.0 | `472ab72429083355b717dec721e4fa3d852bb7fd6282c8127cf78069d8f69b74` | W-CS4-Δ39, W-CS6-Δ107, W-PRO1-Δ21, W-PRO1-Δ26, W-PRO1-Δ38, W-PRO8-Δ22 |
+| `fixtures/witnesses/minimal/proposal-things.txt` | 1.0 | `0fe2c7d4fa131319209551b51a6b8378acbdcce04ff7453ce4d850f55519149f` | CV-O2, CV-O3, W-CS4-Δ21, W-CS4-Δ39, W-CS4-Δ40, W-CS4-Δ41, W-CS6-Δ84, W-CS6-Δ85, W-CS6-Δ86, W-CS6-Δ91, W-CS6-Δ96, W-CS6-Δ98, W-CS6-Δ105, W-CS6-Δ107, W-PRJ-Δ16, W-PRO1-Δ20, W-PRO1-Δ21, W-PRO1-Δ22, W-PRO1-Δ26, W-PRO1-Δ28, W-PRO1-Δ31, W-PRO1-Δ38, W-PRO8-N, W-PRO8-Δ5, W-PRO8-Δ22, W-PRO8-Δ23, W-PRO8-Δ24, W-PRO8-Δ35 |
 | `fixtures/witnesses/minimal/proposal-two-known.txt` | 1.0 | `01f93c56dbb48887f7c10dac9ceb4998eb7d824ed68a805dd576e85bdfef90d7` | SDD §11, W-CS6-Δ81, W-CS6-Δ100, W-PRO1-Δ19 |
 | `fixtures/witnesses/minimal/proposal-two-things-ice.txt` | 1.0 | `857b6029929f8b6de096cc1e31f152fe20a2c4c577aeb5cf0759b03fb141d6c5` | W-CS6-Δ60 |
 | `fixtures/witnesses/minimal/proposal-two-things-tie.txt` | 1.0 | `38fc7ce2958abadf87a2ea3a0395a611b4ef8e8548b65fdf153502dd5c8287a3` | W-CS6-Δ47 |
@@ -856,7 +856,7 @@ prop-001 are retained under `fixtures/witnesses/superseded/v1/` with their v1 ha
 | `fixtures/witnesses/minimal/sdd-partial.jsonld` | 1.0 | `64a538f29f682aae6c630e57957ef4fa08fff87c19f6c56a37cac39742790d32` | W-CS6-Δ2, W-JS4, W-PRO1-Δ5, W-PRO1-Δ8 |
 | `fixtures/witnesses/minimal/sdd-recheck-previous.jsonld` | 1.0 | `7e191e7e7172e1e6992c5455f3897ab4c6df21cd2ca41339df884ba61513c603` | W-CS7-Δ6 |
 | `fixtures/witnesses/minimal/sdd-round2.jsonld` | 1.0 | `c937a1ac452e31dede00f9dcbba9ce323cec51093c16482f55f8f2e80f1af841` | W-CS6-Δ7, W-CS6-Δ9, W-JO2, W-JS2 |
-| `fixtures/witnesses/minimal/sdd-thing-ice.jsonld` | 1.0 | `da00d3411b243cabeac9b51938242f8fb21313fc1e841d77b96e8a1dc0fc0e5f` | SDD §11, W-CS6-Δ23, W-CS6-Δ40, W-CS6-Δ42, W-CS6-Δ51, W-CS6-Δ56, W-CS6-Δ57, W-CS6-Δ58, W-CS6-Δ67, W-CS6-Δ104, W-CS6-Δ106, W-PRJ-Δ12, W-PRO8-Δ1, W-PRO8-Δ16, W-PRO8-Δ20 |
+| `fixtures/witnesses/minimal/sdd-thing-ice.jsonld` | 1.0 | `da00d3411b243cabeac9b51938242f8fb21313fc1e841d77b96e8a1dc0fc0e5f` | SDD §11, W-CS6-Δ23, W-CS6-Δ40, W-CS6-Δ42, W-CS6-Δ51, W-CS6-Δ56, W-CS6-Δ57, W-CS6-Δ58, W-CS6-Δ67, W-CS6-Δ104, W-CS6-Δ106, W-PRJ-Δ12, W-PRO8-Δ1, W-PRO8-Δ16, W-PRO8-Δ20, W-PRO8-Δ38 |
 | `fixtures/witnesses/minimal/sdd-thing-rejected.jsonld` | 1.0 | `4e532ebb4c0166fa133249a6434a1090bf0c9193144b1ba1f3d3ac697878224e` | W-CS6-Δ39, W-PRO8-Δ7 |
 | `fixtures/witnesses/minimal/sdd-things.jsonld` | 1.0 | `d23460ac091dd9b7a859855034b82ffd032ff3c69686d4eb0a45ef279471af75` | SDD §11, W-CS6-Δ21, W-CS6-Δ25, W-CS6-Δ40, W-CS6-Δ42, W-CS6-Δ43, W-CS6-Δ45, W-CS6-Δ62, W-CS6-Δ78, W-CS6-Δ79, W-CS6-Δ80, W-CS6-Δ81, W-CS6-Δ87, W-CS6-Δ95, W-CS6-Δ97, W-CS6-Δ98, W-CS6-Δ100, W-CS6-Δ105, W-PRO1-Δ18, W-PRO1-Δ19, W-PRO1-Δ23, W-PRO1-Δ27, W-PRO8-N, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ19, W-PRO8-Δ22, W-PRO8-Δ31, W-PRO8-Δ33, W-PRO8-Δ36, W-PRO8-Δ37 |
 | `fixtures/witnesses/minimal/sdd-two-known.jsonld` | 1.0 | `4245dba0f4ff5a6bfc6c2e250f0fb7eb28cce725690ae60d59dbfbd7aa19c714` | W-CS6-Δ81, W-CS6-Δ100, W-PRO1-Δ19 |
@@ -1226,7 +1226,7 @@ enumerated from both documents:
 | R-S36 | CV-O2, PR-O8, RV-O1 |
 | R-S37 | CV-O2 |
 | R-S38 | CV-O2, CV-O3, PR-O8, W-PRO8-Δ1, W-PRO8-Δ10, W-PRO8-Δ11 |
-| R-S39 | CV-O2, CV-O3, CV-O4, PR-O8, RV-O4, SDD-operator §5, SDD-operator §6, SDD-operator §15, V-O1, W-PRO1-Δ21, W-PRO1-Δ38, W-PRO8-Δ14, W-PRO8-Δ16, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ23, W-PRO8-Δ26, W-PRO8-Δ27, W-PRO8-Δ30, W-PRO8-Δ32, W-PRO8-Δ33, W-PRO8-Δ34, W-PRO8-Δ37 |
+| R-S39 | CV-O2, CV-O3, CV-O4, PR-O8, RV-O4, SDD-operator §5, SDD-operator §6, SDD-operator §15, V-O1, W-PRO1-Δ21, W-PRO1-Δ38, W-PRO8-Δ14, W-PRO8-Δ16, W-PRO8-Δ17, W-PRO8-Δ18, W-PRO8-Δ23, W-PRO8-Δ26, W-PRO8-Δ27, W-PRO8-Δ30, W-PRO8-Δ32, W-PRO8-Δ33, W-PRO8-Δ34, W-PRO8-Δ37, W-PRO8-Δ38 |
 | R-S40 | CV-O2, PR-O8, SDD-operator §15 |
 | R-S41 | CV-O2, CV-O3, W-PRO7-Δ2 |
 | R-S42 | CV-O2, CV-O3, PR-O8, RV-O1, SDD-operator §5, SDD-operator §15, W-PRO8-Δ4, W-PRO8-Δ36 |

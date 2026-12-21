@@ -2008,3 +2008,74 @@ unchanged.
 
 **Tool results.** `node tools/citations.mjs`: ok, 344 citations. `node tools/registry-check.mjs`: ok, 557 rows, with
 no cell changed. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
+
+### Fourth settlement (2026-12-21)
+
+By Claude, an agent, the SDD spec author's delegate, at the SDD orchestrator's direction (the orchestrator is also
+Claude, an agent) for Aaron Damiano, registrar and product owner. Each change in `spec/sdd-operator.md` has a dated
+note, "2026-12-21, fourth settlement".
+
+1. **V1: S2 reversed to B.** This is the orchestrator's decision, for the stability of the candidate; Aaron may
+   overturn it.
+   - **Why the reversal.** S2 A widened **Merge with…** to the things of every shown section. The page built that way
+     failed in a family that the earlier page never reached: a later section showed two blocks of its own `t1`, and
+     the thing merged away still held an attribute. Those failures break J-M6-6 C, Q-M7-1 A, Q-M7-3 B, the UAT-3
+     chain pins and CI's release verification. The page that U4 passed on never offered such a merge.
+   - **What CV-O2 now says** (**Merge with…, readable**, and a pointer in **Merge with…**). The choices are the reply
+     things of the block's own section, except the block's own thing and any thing merged away, plus the known things.
+     No thing of another reply section is a choice. S2 A is retired by name.
+   - **Limitation and backlog** (§15). Version 3 does not offer a merge with another reply section's thing. Merges
+     across reply sections are a backlog item, needing a design and a test round of their own.
+   - **`In Reply {h}` stays.** Under B, a reply's thing that is a choice is always of the block's own section. While
+     more than one reply section is shown, the label names that section's reply, as it did before S2. The label is
+     not dead text. It no longer tells two `t1` choices apart, since they cannot both appear (UAT-3 routine choice 12),
+     but removing it would change a page that passed U4.
+   - **W-PRO8-Δ38 restated** so that the merge is one the page offers: in one section, with a known thing.
+     - Setup: as in W-PRO8-Δ20, with `minimal/sdd-thing-ice.jsonld` as the previous SDD and
+       `minimal-organization-v2.json`; **Reconsider** `ot:Organization`; `prompt-org-cc-ice.txt`; reply A,
+       `proposal-org-new-cc-ice-a.txt`. All are issued files.
+     - Merge: **Merge with…** on A's t1, which is the type's effective referent, choosing the known thing
+       `ot:Organization`.
+     - **Reject thing** on the block that shows the merge rejects `ot:Organization` through the merge, by (a).
+     - Name is carried and uncovered, with its carried record about the known thing, so (b) reaches it. It is
+       reconsidered, not rejected (S10).
+     - The acts after the Merge are the Reconsider of `at:Organization/Name`, then the Reject of `ot:Organization`.
+     - Like the original, this is a merge of two referents. It is the only kind in which the type's effective referent
+       can be merged into the block that shows the merge, since otherwise the referent survives and its own block shows
+       the merge. Which block shows it is Q-M8-2, and either block gives the same outcome.
+   - **UI contract:** a row saying that a reply thing's `merge-choice` carries the block's own reply's `data-report`
+     and never another.
+
+2. **V2 (AP-Q1): not reopened. SDD R-S39 refuses the split. This settles what the text already decides.**
+   - **Reason.**
+     - CV-O3 reopens an item only "while SDD R-S39, applying the session's merges and splits as a save made now gives
+       them, moves it to `open`".
+     - R-S39 lets a split name only "the attributes about the thing in the SDD being written", and refuses any other,
+       E-ACC-THING-ACT.
+     - A carried attribute with no decision whose carried record is about `record` or `null` is not about the thing,
+       so R-S39 never moves it to `open`. The same holds for a record about another thing, unless a merge of the
+       session puts that thing into the thing split.
+   - **What it shows.** Its carried text, cells, node and effect lines, unchanged, and no reopened outcome. No
+     `Open after the split: …` text is shown for it, so `{thing}` never reads `— (—)`.
+   - **What the save writes.** Nothing while that split stands: a save made now, and its preview, are refused on the
+     split, as R-S39 gives it.
+   - **What the person does.** Clear the split, or accept the item on a reply that covers it about the thing split.
+     The split then moves it as accepted.
+   - **Attribution** (Q-M8-13 A). No acceptance or name is invented or transferred. The carried record is neither
+     written to `open` nor given to the split, its new thing or the save.
+   - **Where it is written.** In CV-O3 (the reopened paragraph), with a pointer in CV-O2 **Split…**, V-O1 (4), and a
+     UI contract row.
+   - **The earlier gap.** This also settles the gap I recorded under the second settlement, "Noticed, not settled": a
+     covered carried attribute whose carried record is about another thing.
+   - **The page is at fault.** On ff4167b8 it showed `… is about — (—) …`, which is no text of CV-O3.
+
+**Left for the registrar.** V1 is the orchestrator's decision, and the registrar may overturn it. If he wants merges
+across reply sections, that is a new capability with its own design. V2 needs nothing. If he would rather the page not
+let a person make a split that the save refuses, the option would be for **Split…** to withhold such items; it is not
+written here.
+
+**Unchanged.** No SDD output, CLI behaviour, witness, issued prompt or fixture changes.
+
+**Tool results.** `node tools/citations.mjs`: ok, 345 cross-document citations (one added: R-S39 is now cited by
+W-PRO8-Δ38). `node tools/registry-check.mjs`: ok, 557 rows; `--write` updated the "Cited by" cells of
+`spec/sdd-service.md` for Δ38's fixtures. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
