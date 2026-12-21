@@ -296,18 +296,23 @@ const RC = {
   // SDD-operator V-O1 as extended that day, CV-O2, CV-O3, UI-CONTRACT "The registrar's decision round of 2026-12-20").
   // Written by the judge (Claude, an agent) for Task AN, at the direction of Aaron Damiano, registrar and product owner,
   // relayed by the SDD orchestrator. Each clause admits only the ruled outcome
-  anRtScope: 'V-O1 (Q-M8-6 C, Q-M8-8 A, 2026-12-20; CV-O2 "Reject thing follows what would be saved", "(a) and (c) through a merge"): Reject thing on T reaches exactly what a save made now would write about T or a thing merged into T: an attribute decided in this session by the reply it was decided on (an acceptance that puts it about another thing is kept), a carried attribute with no decision by its carried record whatever a covering reply proposes, a carried attribute a merge or split reopens not at all; (a) and (c) also through a type whose effective referent is a thing merged into T; each reached item takes its per-item form (an attribute already rejected on a reply about T: left, or rejected again by the name typed, either admitted)',
-  anRtAbout: 'V-O1 (Q-M8-6 C, 2026-12-20): after Reject thing on T, no save or preview is refused E-ACC-ABOUT on an attribute (b) reached (its decision unchanged, and no merge, split, confirmation or undo since)',
+  anRtScope: 'V-O1 (Q-M8-6 C, Q-M8-8 A, 2026-12-20; CV-O2 "Reject thing follows what would be saved", "(a) and (c) through a merge"): Reject thing on T reaches exactly what a save made now would write about T or a thing merged into T: an attribute decided in this session by the reply it was decided on (an acceptance that puts it about another thing is kept), a carried attribute with no decision by its carried record whatever a covering reply proposes, a carried attribute a merge or split reopens not at all; (a) and (c) also through a type whose effective referent is a thing merged into T; each reached item takes its per-item form; an attribute already rejected in this session is left as it is when rejected before by the name typed (second settlement S9: by the same name on the same reply it changes nothing; the same name on another reply, AO-Q1, admits either reading of the act), and is rejected again by the name typed under another name (S9)',
+  anRtAbout: 'V-O1 (Q-M8-6 C, 2026-12-20; second settlement S10, option B): after Reject thing on T, no save or preview is refused E-ACC-ABOUT on an attribute (b) reached that a validated reply covers at the act (its decision unchanged, and no merge, split, confirmation or undo since); one that none covers stays reconsidered and saved as carried, and is not judged here',
   anQ84: 'V-O1 (Q-M8-4 A, 2026-12-20; CV-O2 Relation, W-PRO8-Δ36): the Relation chooser follows the type\'s current referentClass, that of the proposal currently shown for it: Reconsider or Keep as carried on a carried type with no decision and no covering reply (its carried record shown before and after) changes no attribute\'s chooser (presence, candidates, groups)',
+  // Task AO (the second settlement of 2026-12-20, S4, S5, S9; spec/sdd-operator.md and harness/UI-CONTRACT.md at prop-008
+  // 1ae63e0). Written by the judge (Claude, an agent) at the SDD orchestrator's direction, for Aaron Damiano, registrar
+  aoReopenEffect: 'V-O1 (Q-M8-13 A; second settlement S4, option B; CV-O2 Controls and effect lines, UI-CONTRACT): on a reopened item, the Reconsider and Keep as carried lines, where those buttons are present, read CV-O2\'s reopened forms for the merge or the split; on a carried attribute with a decision in this session whose clearing would leave it reopened, the Clear decision line reads its reopened form',
+  aoUndet: 'V-O1 (Q-M8-13 A; second settlement S5, option B; CV-O3, UI-CONTRACT "An item under an undetermined merge"): a carried attribute with no decision whose carried record is about a thing of a standing merge whose survivor is undetermined (and that no split moves) has no data-reopened, its Selected for saving cells hold its carried value with `The previous SDD\'s value, carried. This is not a new acceptance.`, its field node its carried status, its Reconsider and Keep as carried lines their carried forms, and no reopened outcome',
+  aoRtRepeat: 'V-O1 (second settlement S9; CV-O2 Reject thing\'s scope): an attribute Reject thing reaches that is already rejected in this session by the same name on the same reply changes nothing and has no act recorded for it among Reject thing\'s acts',
   anQ87Acts: 'V-O1 (Q-M8-7 A, 2026-12-20; CV-O2, W-PRO8-Δ37): a known survivor of merges made in two sections: its block in each section where it holds a merge note offers CV-O2\'s acts (Merge with… and Reject thing present, and enabled while a name is typed)',
   anQ87Conf: 'V-O1 (Q-M8-7 A, 2026-12-20; CV-O2 (iii)): a confirmation of a known survivor of merges made in two sections is shown exactly once, on its block in the section where the Confirm assessed was made; its other blocks show no confirmation, no information-content text and no Confirm assessed',
   anReopenText: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly while CV-O3 says it is reopened (a carried attribute with no decision whose thing a determined merge takes away, or that a split moves; the merge first), and its decision text is then exactly `Open after the merge: …` or `Open after the split: …` with the carried record\'s name, its thing and the survivor',
   anReopenAgree: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O2, CV-O3): a reopened item\'s Selected for saving cells read `Nothing selected.` with `The carried value is not saved after the merge|split: {save} lists it as open.`, its field node `open after the merge|split` (the structure then captioned `Planned structure: …`), and, while the preview would save, its outcome outside its details `If saved now, this attribute mapping is listed as open.` then the preview note',
   anReopenSaved: 'V-O1 (Q-M8-13 A, 2026-12-20; SDD R-S39, W-CS6-Δ48–Δ50; replaces "Q-M8-13 open, either text admitted"): an SDD saved holds each reopened item in open and not in mappings (excepted from "each carried mapping not decided again is byte-identical")',
-  anReopenPrompt: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Build prompt): a reopened item\'s key is among the next Build prompt\'s --keys',
+  anReopenPrompt: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Build prompt; second settlement S8): a reopened item\'s key is among the next Build prompt\'s --keys, whether or not a validated reply covers it',
   anReopenUndo: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Undo): after Undo merge or Clear decision on the split, an item it reopened, with no decision in this session, reads its carried text again and has no data-reopened',
   anReopenNoAttr: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Attribution): no text, cell, node or outcome of a reopened item says it is accepted, carried, reconsidered or selected',
-  anUndoBlocked: 'V-O1 (P-Q1, 2026-12-20; CV-O2 "Undo merge while a split depends on it", UI-CONTRACT): Undo merge is present and disabled exactly while a split depends on its merge, described by `This merge cannot be undone while the split that moved {fields} stands. Clear decision on that split first, then Undo merge.` ({fields}: the attributes the merge brought to the first such split in the order made) with Go to the split; otherwise it has no disabled attribute and no such text',
+  anUndoBlocked: 'V-O1 (P-Q1, 2026-12-20; CV-O2 "Undo merge while a split depends on it", UI-CONTRACT): Undo merge is present and disabled exactly while a split depends on its merge, described by `This merge cannot be undone while the split that moved {fields} stands. Clear decision on that split first, then Undo merge.` ({fields}: the attributes the merge brought to the first such split in the order made, in skeleton order, second settlement S7) with Go to the split; otherwise it has no disabled attribute and no such text',
   anUndoNoRefuse: 'V-O1 (P-Q1, 2026-12-20): no session reaches a save refused E-ACC-THING-ACT while a split stands whose merge was undone while the split depended on it',
   anY1: 'V-O1 (Y-Q1 A, 2026-12-20; RV-O4, SDD R-S39: splits in array order, the order made): with two or more standing splits of one thing, the save check\'s row for that thing is on the first split in the order made',
   anZQ2: 'V-O1 (Z-Q2 A, confirmed 2026-12-20; UI-CONTRACT): activating a thing node focuses its thing-details\' <summary> (the details element itself is not admitted) and opens the details',
@@ -478,7 +483,13 @@ const UAT1_TEMPLATES = ['Contained types', 'References', 'Its records are listed
   'This save would not record your decisions as made, on {key}.',
   // Task AN (Q-M8-13 A, 2026-12-20; CV-O2 The value comparison, CV-O3 "In the save preview"; UI-CONTRACT): a reopened item's
   // cell source and its outcome
-  'The carried value is not saved after the merge: {save} lists it as open.', 'The carried value is not saved after the split: {save} lists it as open.', 'If saved now, this {kind} is listed as open.'];
+  'The carried value is not saved after the merge: {save} lists it as open.', 'The carried value is not saved after the split: {save} lists it as open.', 'If saved now, this {kind} is listed as open.',
+  // Task AO (second settlement S4, option B; CV-O2 Controls and effect lines, RV-O1): the reopened forms of the Reconsider,
+  // Keep as carried and Clear decision lines, for the merge and the split
+  ...['merge', 'split'].flatMap((h) => { const u = h === 'merge' ? 'the merge is undone' : 'the split is cleared';
+    return [`Marks this {kind} for a new decision. Nothing changes while the ${h} stands: {save} lists this {kind} as open. If ${u} before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.`,
+      `Stops reconsidering. Nothing changes while the ${h} stands: {save} lists this {kind} as open, and the next Build prompt includes it. If ${u} before you decide, the carried value, with its acceptance, is saved again.`,
+      `Undoes your decision in this session. While the ${h} stands, the carried value is not saved: {save} lists this {kind} as open.`]; })];
 const UAT1_RE = (() => {
   const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Task S: a class or relation in a relation line may carry RV-O1's `{class}, recommended` and ` (recommended, not
@@ -714,6 +725,8 @@ async function observe(page) {
         // Task AN (Q-M8-13 A; UI-CONTRACT "A reopened carried item", "Its outcome in the save preview"): data-reopened, and the
         // item's outcome outside its details (its head, and whether the preview note follows it)
         reopened: it.getAttribute('data-reopened'),
+        // Task AO (second settlement S4, S5; UI-CONTRACT "Controls and effect lines"): the item's own effect lines, by data-for
+        effects: Object.fromEntries([...it.querySelectorAll('[data-testid="effect"][data-for]')].filter((e) => e.closest('[data-testid="item"]') === it).map((e) => [e.dataset.for, norm(e.textContent)])),
         outcome: (() => { const oc = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !x.closest('[data-testid="item-details"]')); if (!oc) return null; const h = oc.querySelector('[data-testid="outcome-head"]'), n = oc.querySelector('[data-testid="preview-note"]');
           return { head: h ? norm(h.textContent) : null, noteAfter: !!(h && n && (h.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) }; })() };
     });
@@ -1252,18 +1265,18 @@ async function runSession(i, browser, opts = {}) {
     const out = new Map();
     const cands = slotKeys.filter((k) => { if (!zAttr(k) || M.dec.has(k)) return false; const cm = carriedOf(k); return !!(cm && cm.acceptance && typeof cm.about === 'string' && cm.about !== 'record'); });
     if (!cands.length) return out;
-    const ents = M.made.filter((e) => e.kind === 'merge'); const away = new Map(), unsureK = new Set(); let unsureAll = !!M.mergeUnmodelled;
+    const ents = M.made.filter((e) => e.kind === 'merge'); const away = new Map(), unsureK = new Set(), undetK = new Map(); let unsureAll = !!M.mergeUnmodelled; out.undet = new Map(); // Task AO (S5): key → the undetermined merge
     for (const e of ents) { const [A, B] = mergeThings(e); if (!A || !B || B === 'ambiguous') { unsureAll = true; continue; }
       const mark = () => { for (const T of [A, B]) if (T.known) unsureK.add(T.known); };
       if (ents.some((z) => z !== e && mergeThings(z).some((u) => u && u !== 'ambiguous' && (sameThing(u, A) || sameThing(u, B))))) { mark(); continue; }
       const vA = heldView(A), vB = heldView(B); if (!vA || !vB || vA.res === '?' || vB.res === '?') { mark(); continue; }
-      if (vA.rejType || vB.rejType || vA.res !== true || vB.res !== true || (vA.ref && vB.ref)) continue; // undetermined (or refused by F3): not reopened, the carried text stays
+      if (vA.rejType || vB.rejType || vA.res !== true || vB.res !== true || (vA.ref && vB.ref)) { if (!vA.rejType && !vB.rejType) for (const T of [A, B]) if (T.known) undetK.set(T.known, e); continue; } // undetermined (or refused by F3): not reopened, the carried text stays (Task AO: an undetermined one, not F3's, recorded for S5)
       const S = vA.ref !== vB.ref ? (vA.ref ? A : B) : ruleNotRef(A, B, vA, vB, candKey); const W = S === A ? B : A; if (W.known) away.set(W.known, { W, S, e }); }
     for (const k of cands) { const K = carriedOf(k).about;
       if (unsureAll) { out.set(k, { kind: 'unknown', why: 'a merge the session did not model' }); continue; }
       if (away.has(K)) { out.set(k, { kind: 'merge', ...away.get(K) }); continue; }
       if (unsureK.has(K)) { out.set(k, { kind: 'unknown', why: 'a merge of its thing in a chain, or not known to R-S39\'s view' }); continue; }
-      const sp = M.made.filter((z) => z.kind === 'split' && z.moved.includes(k)); if (!sp.length) continue;
+      const sp = M.made.filter((z) => z.kind === 'split' && z.moved.includes(k)); if (!sp.length) { if (undetK.has(K)) out.undet.set(k, undetK.get(K)); continue; }
       const own = sp.filter((z) => z.known && !z.thing && z.from === K);
       if (own.length === 1 && sp.length === 1) out.set(k, { kind: 'split', W: { known: K }, e: own[0] }); else out.set(k, { kind: 'unknown', why: own.length ? 'two splits move it' : 'a split of another thing than its carried record\'s moves it' }); }
     return out;
@@ -1297,9 +1310,39 @@ async function runSession(i, browser, opts = {}) {
       for (const c of sel) if (c[1] !== 'Nothing selected.') attr.push(`a Selected for saving cell reads ${JSON.stringify(c[1])} (${JSON.stringify(c[2])})`);
       if (node && /^(selected for saving|carried from the previous SDD)/.test(node.status || '')) attr.push(`its field node reads ${JSON.stringify(node.status)}`);
       if (it.outcome && /recorded (as you selected it|as carried)/.test(it.outcome.head || '')) attr.push(`its outcome reads ${JSON.stringify(it.outcome.head)}`);
-      ok(P1, c1, RC.anReopenNoAttr, !attr.length, `${what}: ${it.key} (reopened: ${why}): ${attr.join('; ')}`); }
+      ok(P1, c1, RC.anReopenNoAttr, !attr.length, `${what}: ${it.key} (reopened: ${why}): ${attr.join('; ')}`);
+      // Task AO (second settlement S4, option B): its Reconsider and Keep as carried lines, where those buttons are present
+      { const ef = it.effects || {}; const b4 = [];
+        for (const [f, w] of [['reconsider', aoLine('recon', kind)], ['keep', aoLine('keep', kind)]]) if (f in ef && ef[f] !== w) b4.push(`its ${f} line ${JSON.stringify(ef[f])}, want ${JSON.stringify(w)}`);
+        if ('reconsider' in ef || 'keep' in ef) { anc('aoEffectReopenedJudged'); ok(P1, c1, RC.aoReopenEffect, !b4.length, `${what}: ${it.key} (reopened: ${why}): ${b4.join('; ')}`); } } }
+    // Task AO (S4): Clear decision on a carried attribute with a decision in this session whose clearing would leave it
+    // reopened (the model recomputed with that decision removed, so a decision that determines a merge counts as it should)
+    if (M.made.some((z) => z.kind === 'merge' || z.kind === 'split')) for (const it of obs.items) { const k = it.key; const cm = carriedOf(k);
+      if (!zAttr(k) || !M.dec.has(k) || !it.effects || !('clear' in it.effects) || !cm || !cm.acceptance || typeof cm.about !== 'string' || cm.about === 'record') continue;
+      const r = aoIfCleared(k); if (!r) continue; if (r.kind === 'unknown') { anc('aoClearUnknown'); continue; } anc('aoClearJudged');
+      ok(P1, c1, RC.aoReopenEffect, it.effects.clear === aoLine('clear', r.kind), `${what}: ${k}, ${M.dec.get(k).d === 'accept' ? 'accepted' : 'rejected'} in this session, would be reopened by the ${r.kind} at step ${r.e.step} (${r.e.desc}) were its decision cleared: its Clear decision line ${JSON.stringify(it.effects.clear)}, want ${JSON.stringify(aoLine('clear', r.kind))}`); }
+    // Task AO (second settlement S5, option B): a carried attribute with no decision about a thing of an undetermined merge
+    for (const it of obs.items) { const e = rm.undet?.get(it.key); if (!e || rm.has(it.key)) continue; anc('aoUndetJudged'); const k = it.key; const bad = [];
+      if (it.reopened) bad.push(`data-reopened ${JSON.stringify(it.reopened)}`);
+      const sel = (obs.uat?.itemValues?.[k] || []).flatMap((row) => row.slice(1).filter((c) => c[0] === 'selected'));
+      if (!sel.length) bad.push('no Selected for saving cell'); for (const c of sel) if (c[1] === 'Nothing selected.' || c[2] !== AO_CARRIED_SRC) bad.push(`a Selected for saving cell ${JSON.stringify([c[1], c[2]])}, want the carried value with ${JSON.stringify(AO_CARRIED_SRC)}`);
+      const node = (obs.zobs?.figs || []).flatMap((f) => f.fields).find((x) => x.key === k); const wantSt = isRecon(k) ? ZV.RECON : ZV.CARRIED;
+      if (node && node.status !== wantSt) bad.push(`its field node ${JSON.stringify(node.status)}, want ${JSON.stringify(wantSt)}`);
+      const ef = it.effects || {}; for (const [f, w] of [['reconsider', AO_RECON_CARRIED], ['keep', AO_KEEP_CARRIED()]]) if (f in ef && ef[f] !== w) bad.push(`its ${f} line ${JSON.stringify(ef[f])}, want ${JSON.stringify(w)}`);
+      if (it.outcome && it.outcome.head === 'If saved now, this attribute mapping is listed as open.') bad.push(`its outcome ${JSON.stringify(it.outcome.head)}`);
+      ok(P1, c1, RC.aoUndet, !bad.length, `${what}: ${k}, carried with no decision, about ${carriedOf(k).about}, a thing of the merge ${e.desc} at step ${e.step}, whose survivor is undetermined: ${bad.join('; ')}`); }
     return skip;
   }
+  // Task AO (second settlement S4, option B; CV-O2 Controls and effect lines): the reopened lines, and the carried ones
+  const aoLine = (which, how) => { const save = SAVE_NAME(); const u = how === 'merge' ? 'the merge is undone' : 'the split is cleared';
+    if (which === 'recon') return `Marks this attribute mapping for a new decision. Nothing changes while the ${how} stands: ${save} lists this attribute mapping as open. If ${u} before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.`;
+    if (which === 'keep') return `Stops reconsidering. Nothing changes while the ${how} stands: ${save} lists this attribute mapping as open, and the next Build prompt includes it. If ${u} before you decide, the carried value, with its acceptance, is saved again.`;
+    return `Undoes your decision in this session. While the ${how} stands, the carried value is not saved: ${save} lists this attribute mapping as open.`; };
+  const AO_RECON_CARRIED = 'Opens this attribute mapping for a new decision. Next: build a replacement prompt, then check the reply. Until you decide, the carried value stays selected.';
+  const AO_KEEP_CARRIED = () => `Stops reconsidering: the carried value, with its acceptance, stays selected, and what ${SAVE_NAME()} records does not change.`;
+  const AO_CARRIED_SRC = "The previous SDD's value, carried. This is not a new acceptance.";
+  /** Task AO (S4): the reopening an item with a decision would have were that decision cleared (null when none). */
+  const aoIfCleared = (k) => { const keep = M.dec; M.dec = new Map([...keep].filter(([x]) => x !== k)); try { return reopenModel().get(k) || null; } finally { M.dec = keep; } };
   /** Task AN (Q-M8-13 A, CV-O3 Undo): after Undo merge or Clear decision on a split, each item the act ended the reopening of,
    *  with no decision in this session, reads its carried text again with no data-reopened. `rm0` the model before the act. */
   function anUndone(rm0, what) {
@@ -1333,10 +1376,10 @@ async function runSession(i, browser, opts = {}) {
       const deps = anDeps(e); if (!deps) { anc('undoUnknown'); continue; } anc('undoJudged'); if (deps.length) anc('undoDepends');
       const bad = [];
       if (n.undoOff !== deps.length > 0) bad.push(`Undo merge is ${n.undoOff ? 'disabled' : 'enabled'}`);
-      if (deps.length) { const d = deps[0]; const names = zvNames(d.brought, d.brought, zNames()); const B = n.blocked;
+      if (deps.length) { const d = deps[0]; const sk = slotKeys.filter((k) => d.brought.includes(k)); /* Task AO (S7): skeleton order */ const names = zvNames(sk, sk, zNames()); const B = n.blocked;
         const g = B && /^This merge cannot be undone while the split that moved (.+) stands\. Clear decision on that split first, then Undo merge\.$/.exec(B.text);
         if (!B) bad.push('no undo-merge-blocked text');
-        else { if (!g || !(names.length <= 6 ? anPerms(names).some((p) => zvJoin(p) === g[1]) : g[1].length === zvJoin(names).length)) bad.push(`the text ${JSON.stringify(B.text)}, want the fields ${JSON.stringify(names)} (any order) in CV-O2's sentence`);
+        else { if (!g || g[1] !== zvJoin(names)) bad.push(`the text ${JSON.stringify(B.text)}, want the fields ${JSON.stringify(names)}, in skeleton order (second settlement S7), in CV-O2's sentence`);
           if (B.link !== 'Go to the split') bad.push(`the link ${JSON.stringify(B.link)}`); if (!B.described) bad.push('Undo merge is not described by it'); if (!B.afterEffect) bad.push('it is not after the effect line'); } }
       else if (n.blocked) bad.push(`the blocked text ${JSON.stringify(n.blocked.text)} with no split depending on the merge`);
       ok(P1, c1, RC.anUndoBlocked, !bad.length, `${what}: the merge ${e.desc} made in reply ${e.sec.slice(0, 8)} at step ${e.step}: ${deps.length ? `the split ${deps[0].z.desc} (step ${deps[0].z.step}) depends on it, through ${JSON.stringify(deps[0].brought)}` : 'no split depends on it'}: ${bad.join('; ')}`); }
@@ -2015,7 +2058,7 @@ async function runSession(i, browser, opts = {}) {
     // does"): each reopened key is in the prompts built. One a validated reply already covers is counted apart (whether
     // C-S3's --keys hold a covered open item is not what the ruling adds), with whether the prompts hold it
     { const keys = new Set(M.prompts.flatMap((p) => p.keys));
-      for (const [k, r] of rmB) { if (r.kind === 'unknown') continue; if (M.latest.has(k)) { anc(`promptCoveredReopened ${keys.has(k) ? 'in the prompts' : 'not in the prompts'}`); continue; } anc('promptJudged');
+      for (const [k, r] of rmB) { if (r.kind === 'unknown') continue; if (M.latest.has(k)) anc(`promptCoveredReopened ${keys.has(k) ? 'in the prompts' : 'not in the prompts'}`); /* Task AO (S8): judged as well */ anc('promptJudged');
         ok(P1, c1, RC.anReopenPrompt, keys.has(k), `Build prompt at step ${step}: ${k}, reopened by the ${r.kind} (${r.e.desc} at step ${r.e.step}), is not among the prompts' keys (${M.prompts.length} batch(es): ${JSON.stringify([...keys]).slice(0, 300)})`); } }
     return nb;
   }
@@ -2228,9 +2271,14 @@ async function runSession(i, browser, opts = {}) {
     // shown for it"): Reconsider or Keep as carried on a carried type with no decision and no covering reply leaves its
     // proposal shown its carried record, so no attribute's chooser changes (metamorphic: before and after the act)
     if (kind === 'reconsider' || kind === 'keep') { const X = extra.key ?? [...rec.slice(r0)].reverse().find((z) => z.t === 'item')?.key;
-      if (X && typeSlots.has(X) && !M.dec.has(X) && !M.latest.has(X) && carriedOf(X)?.acceptance) { anc('q84Judged'); const sig = (ob) => new Map(ob.items.filter((it) => zAttr(it.key)).map((it) => [it.key, JSON.stringify(it.chooser ? [it.chooser.options, it.chooser.groups] : null)]));
-        const s0 = sig(bo), s1 = sig(o); const ch = [...s0].filter(([k, v]) => s1.has(k) && s1.get(k) !== v).map(([k, v]) => `${k}: ${v.slice(0, 160)} → ${s1.get(k).slice(0, 160)}`);
-        ok(P1, c1, RC.anQ84, !ch.length, `${kind} on the carried type ${X} (no decision, covered by no reply; its carried referentClass ${carriedOf(X).referentClass}) at step ${step}: choosers changed: ${ch.join(' | ').slice(0, 700)}`); } }
+      if (X && typeSlots.has(X) && !M.dec.has(X) && !M.latest.has(X) && carriedOf(X)?.acceptance) { const sig = (ob) => new Map(ob.items.filter((it) => zAttr(it.key)).map((it) => [it.key, JSON.stringify(it.chooser ? [it.chooser.options, it.chooser.groups] : null)]));
+        const s0 = sig(bo), s1 = sig(o);
+        // Task AO: W-PRO8-Δ36's state needs an attribute showing the Relation chooser before the act. Task AN judged the clause
+        // without an attribute of that type showing one, so its 146 passes compared no such chooser (vacuous); now such an act is
+        // counted (q84NoChooser), not judged
+        if (![...s0].some(([k, v]) => v !== 'null' && OWNER.get(k) === X)) anc('q84NoChooser'); else { anc('q84Judged');
+        const ch = [...s0].filter(([k, v]) => s1.has(k) && s1.get(k) !== v).map(([k, v]) => `${k}: ${v.slice(0, 160)} → ${s1.get(k).slice(0, 160)}`);
+        ok(P1, c1, RC.anQ84, !ch.length, `${kind} on the carried type ${X} (no decision, covered by no reply; its carried referentClass ${carriedOf(X).referentClass}) at step ${step}: choosers changed: ${ch.join(' | ').slice(0, 700)}`); } } }
     if (kind === 'rejectThing') for (const [k, y] of Object.entries(after.items)) { const x = before.items[k]; if (!x || x.dec === y.dec || targets.has(k)) continue; // reached beyond the targets (counted above): the model follows
       if (y.dec === `Rejected by ${M.name}`) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0, t1, reply: src && { rp: src.rp, m: src.m } }); if (carriedOf(k)) { M.recon.add(k); M.cleared.delete(k); } }
       else if (carriedOf(k) && y.dec === RECON(carriedOf(k).acceptance.by)) { M.dec.delete(k); M.recon.add(k); M.cleared.delete(k); } }
@@ -2327,7 +2375,8 @@ async function runSession(i, browser, opts = {}) {
     // either-outcome admissions of Task K and AE, now removed) leaves the old sets and is judged under RC.anRtScope by the
     // ruled form alone; the model then follows the page there. Through an unknown membership (Task J's lenient form) the
     // ruled scope is not computed (counted)
-    const AN = throughMerge ? null : rtScopeAN(b, blocks); const anRuled = new Map();
+    const AN = throughMerge ? null : rtScopeAN(b, blocks); const anRuled = new Map(); const aoCovered = new Set([...M.latest.keys()]); // Task AO (S10): covered at the act
+    const aoAlready = new Map(); // Task AO (S9): key → { by: the earlier rejection's name, same: whether Reject thing takes the reply it was rejected on }
     if (!AN || AN.unknownMembers) anc('rtScopeNotComputed');
     else { const catO = (k) => (its.has(k) ? 'reject' : carriedAbout.has(k) ? (M.latest.has(k) ? 'reject' : 'recon') : scopeC.has(k) ? 'c' : open86.has(k) || open88.has(k) ? 'open' : 'none');
       const catN = (k) => (AN.already?.has(k) ? 'already' : AN.its.has(k) ? 'reject' : AN.recon.has(k) ? 'recon' : AN.c.has(k) ? 'c' : AN.unsure.has(k) ? 'unsure' : 'none');
@@ -2339,7 +2388,9 @@ async function runSession(i, browser, opts = {}) {
       if (n === 'reject') { want = `Rejected by ${M.name}`; good = a.dec === want; }
       else if (n === 'recon') { want = RECON(cm.acceptance.by); good = a.dec === want; }
       else if (n === 'c') { const w0 = dec0.has(k) ? null : cm && cm.acceptance && !recon0.has(k) && !cleared0.has(k) ? RECON(cm.acceptance.by) : b0.dec; want = w0 === null ? '(its decision in this session cleared)' : w0; good = !(a.dec.startsWith('Rejected by') && a.dec !== b0.dec) && (w0 === null ? !/^(Accepted|Rejected) by /.test(a.dec) : a.dec === w0); }
-      else if (n === 'already') { want = `${b0.dec} (left), or Rejected by ${M.name}`; good = a.dec === b0.dec || a.dec === `Rejected by ${M.name}`; }
+      else if (n === 'already') { const d0 = M.dec.get(k); const src = replyOfKey(k); const same = !!d0 && d0.by === M.name; aoAlready.set(k, { by: d0?.by, same, sameReply: !!(same && d0.reply && src && d0.reply.rp === src.rp) });
+        // Task AO (second settlement S9): by the same name it changes nothing; under another name it is rejected again with the name typed
+        want = same ? b0.dec : `Rejected by ${M.name}`; good = a.dec === want; anc(`aoAlready ${same ? (aoAlready.get(k).sameReply ? 'same name, same reply' : 'same name, another reply') : 'another name'}`); }
       else if (n === 'unsure') { want = '(unchanged, or its per-item form: its reopening is not modelled)'; good = openFormOk({ isC: false, before: b0.dec, after: a.dec, name: M.name, carriedBy: cm?.acceptance?.by ?? null, shownCarried: true }); }
       else { want = b0.dec; good = a.dec === b0.dec; }
       anc(`rtRuled ${cat.old}→${n}, page ${a.dec === b0.dec ? 'leaves it' : 'changes it'}`);
@@ -2348,7 +2399,8 @@ async function runSession(i, browser, opts = {}) {
         else { M.dec.delete(k); if (cm && cm.acceptance && a.dec === RECON(cm.acceptance.by)) { M.recon.add(k); M.cleared.delete(k); } else if (cm) { M.recon.delete(k); M.cleared.add(k); } }
         const pe = performed[performed.length - 1]; if (pe && pe.kind === 'rejectThing' && pe.extra) { if (a.dec.startsWith('Rejected by')) (pe.extra.items ||= []).push(k); else (pe.extra.scopeC ||= []).push(k); } } }
     // Task AN (Q-M8-6 C): the attributes (b) reached, with their decision after the act (RC.anRtAbout, at cardChecks)
-    if (w && AN && !AN.unknownMembers) for (const k of AN.bReach) { const a = w.after.items[k]; if (a && zAttr(k)) (M.anReached ||= new Map()).set(k, { dec: a.dec, prev: M.prev, step, ta: M.anThingActs || 0 }); }
+    if (w && aoAlready.size) { const pe = performed[performed.length - 1]; if (pe && pe.kind === 'rejectThing' && pe.extra) pe.extra.aoAlready = aoAlready; } // Task AO (S9): judged with the acts
+    if (w && AN && !AN.unknownMembers) for (const k of AN.bReach) { const a = w.after.items[k]; if (a && zAttr(k)) { if (!aoCovered.has(k)) { anc('rtAboutUncovered'); continue; } /* Task AO (S10, option B): only an attribute a validated reply covers at the act */ (M.anReached ||= new Map()).set(k, { dec: a.dec, prev: M.prev, step, ta: M.anThingActs || 0 }); } }
     if (w && !throughMerge) { const out = Object.keys(w.after.items).filter((k) => w.before.items[k] && w.after.items[k].dec !== w.before.items[k].dec && !tgt.has(k));
       ok(P1, c1, RC.rtScope, !out.length, `Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}: outside its scope ${JSON.stringify(out.map((k) => [k, w.before.items[k].dec, w.after.items[k].dec, scopeInfo(k, blocks)]))}; the scope ${JSON.stringify({ rejected: [...its], reconsidered: [...carriedAbout], c: [...scopeC] })}; the types whose effective referent it is ${JSON.stringify([...typesT])}; the effective referents ${JSON.stringify(slotKeys.filter((X) => typeSlots.has(X)).map((X) => [X, thingName(effRef(X))]))}`); }
     // Task K: the open states (Q-M8-6, Q-M8-8): either outcome admitted, counted apart; a change is only to a form
@@ -2517,6 +2569,11 @@ async function runSession(i, browser, opts = {}) {
           const clearedK = new Set(got.filter((a) => /^clearDecision$/i.test(kindOf(a))).map((a) => a.key));
           const missX = ch.filter((key) => (p.extra.scopeC || []).includes(key) && !p.after.items[key].dec.startsWith('Reconsidering.') && !p.after.items[key].dec.startsWith('Rejected by') && !clearedK.has(key));
           if (missR.length || missC.length || missX.length) { fail(P1, c1, AC.order, `${what}: Reject thing at step ${p.step} rejected ${JSON.stringify(missR)}, reconsidered ${JSON.stringify(missC)} and cleared ${JSON.stringify(missX)} with no act exported for them; exported here ${ctx(i)}`); return; }
+          // Task AO (second settlement S9): an item already rejected by the same name on the same reply has no act among the
+          // group's; by the same name on another reply (AO-Q1) either is admitted, counted
+          for (const [k, v] of p.extra.aoAlready || []) { if (!v.same) continue; const has = got.some((a) => /^decide$/i.test(kindOf(a)) && strsOf(a).includes(k));
+            if (v.sameReply) okOnce(p, `aoRep ${k}`, RC.aoRtRepeat, !has, `${what}: Reject thing at step ${p.step}: ${k}, already rejected by ${JSON.stringify(v.by)} on the reply it takes, ${has ? 'has an act among its acts' : 'has none'}`);
+            else if (!(judged.get(p) || new Set()).has(`aoQ1 ${k}|count`)) { (judged.get(p) || judged.set(p, new Set()).get(p)).add(`aoQ1 ${k}|count`); anc(`aoQ1 same name, another reply: ${has ? 'act recorded' : 'no act'}`); } }
           for (const a of got) { if (!checkNameTime(a, p, what)) return; }
           { const ks = got.map((a) => (typeof a.key === 'string' ? a.key : strsOf(a).find((z) => reach.has(z)))); const sorted = ks.every((k, j) => j === 0 || ks[j - 1] <= k);
             okOnce(p, 'x', AC.rt, sorted, `${what}: Reject thing at step ${p.step}: its acts name ${JSON.stringify(ks)}, not in key order`); }

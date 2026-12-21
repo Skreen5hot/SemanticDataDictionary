@@ -1240,7 +1240,7 @@ const savedView = (s) => s.p.evaluate(() => {
   const quotedIn = (el) => (!el ? [] : el.matches('[data-quoted]') ? [norm(el.textContent)] : [...el.querySelectorAll('[data-quoted]')].filter((x) => { const p = x.parentElement.closest('[data-quoted]'); return !p || !el.contains(p); }).map((x) => norm(x.textContent)));
   const textOut = (el, drop) => { if (!el) return null; const c = el.cloneNode(true); for (const x of c.querySelectorAll(drop)) x.remove(); return norm(c.textContent); };
   const controls = (el) => (el ? el.querySelectorAll('button, input, select, textarea, [role="button"]').length : 0);
-  const det = (d) => (d ? { tag: d.tagName.toLowerCase(), open: d.hasAttribute('open'), summary: norm(d.querySelector(':scope > summary')?.textContent), lines: [...d.querySelectorAll('[data-testid="detail-line"]')].map((x) => norm(x.textContent)) } : null);
+  const det = (d) => (d ? { tag: d.tagName.toLowerCase(), open: d.hasAttribute('open'), summary: norm(d.querySelector(':scope > summary')?.textContent), lines: [...d.querySelectorAll('[data-testid="detail-line"]')].map((x) => norm(x.textContent)), /* Task AO (S11) */ lq: [...d.querySelectorAll('[data-testid="detail-line"]')].map((x) => quotedIn(x)) } : null);
   const relText = (t) => (t ? { text: norm(t.textContent), q: quotedIn(t), ends: [...t.querySelectorAll('[data-testid="rel-end"]')].map((e) => ({ end: e.dataset.end ?? null, tag: e.tagName.toLowerCase(), node: e.dataset.node ?? null, unresolved: e.hasAttribute('data-unresolved'), text: norm(e.textContent), q: quotedIn(e) })) } : null);
   const relRow = (r) => { const acc = tid(r, 'accepted-by'); const dd = r.querySelector('[data-testid="rel-details"]');
     return { key: r.dataset.key ?? null, kind: r.dataset.kind ?? null, rel: relText(tid(r, 'rel-text')), acc: norm(acc?.textContent), accQ: quotedIn(acc), details: dd && dd.tagName === 'DETAILS' ? det(dd) : dd ? { tag: dd.tagName.toLowerCase() } : null,
@@ -1287,7 +1287,8 @@ function cv04Want(j) {
     const endQ = (k) => (nodeName.has(k) ? [nodeName.get(k)] : [k]);
     return { key: m.key, kind: m.kind, src, tgt, field: ref ? m.source.name : 'Containment',
       text: `${ref ? m.source.name : 'Containment'}: ${endText(src)} → ${termLabel(m.relation)} → ${endText(tgt)}${suffix}`,
-      q: [...endQ(src), termLabel(m.relation), ...endQ(tgt), ...(suffix ? [m.source.name] : [])],
+      // Task AO (second settlement S11): `No relation` is RV-O1's text, not a quoted element (the term list holds no label for it)
+      q: [...endQ(src), ...(m.relation === 'sdd:NoRelation' ? [] : [termLabel(m.relation)]), ...endQ(tgt), ...(suffix ? [m.source.name] : [])],
       ends: [['source', src], ['target', tgt]].map(([end, k]) => ({ end, tag: nodeName.has(k) ? 'a' : 'span', node: k, unresolved: !nodeName.has(k), text: endText(k), q: endQ(k) })),
       acc: acc(m.acceptance), accQ: [m.acceptance.by, m.acceptance.at],
       details: [`Key: ${m.key}`, ...(ref ? [`Owner: ${src}`, `Target: ${tgt}`] : [`Child: ${src}`, `Container: ${tgt}`]),
@@ -1338,6 +1339,8 @@ function cv04Check(v, j, what, { form = 'review' } = {}) {
     res.push(eq((r.rel?.ends || []).map((e) => ({ end: e.end, tag: e.tag, node: e.node, unresolved: e.unresolved, text: e.text, q: e.q })), want.ends, `${w}: its two ends`));
     const q = r.kind === 'containment' && r.rel?.q?.[0] === 'Containment' ? r.rel.q.slice(1) : r.rel?.q; res.push(eq(q, r.kind === 'reference' ? [want.field, ...want.q] : want.q, `${w}: the quoted elements of its text`));
     res.push(eq([r.acc, r.accQ], [want.acc, want.accQ], `${w}: Accepted by`), eq([r.details?.tag, r.details?.open, r.details?.summary], ['details', false, DSUM], `${w}: its details element`), eq(r.details?.lines, want.details, `${w}: its details lines`));
+    // Task AO (second settlement S11): on an sdd:NoRelation row the details' relation line quotes the CURIE and not `No relation`
+    if (want.text.includes(' → No relation → ')) { const i = (r.details?.lines || []).indexOf('Saved relation: sdd:NoRelation (No relation)'); res.push(eq(i >= 0 ? r.details.lq?.[i] : null, ['sdd:NoRelation'], `${w}: the quoted elements of its Saved relation line`)); }
     // Cards and index agree: exactly one equal row under Outgoing on its source end's card, Incoming on its target end's
     for (const [end, list, k] of [['source', 'out', want.src], ['target', 'inc', want.tgt]]) {
       const holders = v.cards.flatMap((c) => (c.conn?.[list]?.rows || []).filter((x) => x.key === want.key).map(() => c.key));
