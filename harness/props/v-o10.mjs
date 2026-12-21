@@ -34,6 +34,11 @@
 //   every unquoted text, as its element's text with quoted parts as {q}, is a fixed UI text (the page as loaded, the
 //   spec's and UI-CONTRACT's texts, RV-O1 templates); no element is created from a paste; PR-O4(b)'s words outside
 //   quoted elements only in decision texts.
+// Task AN (the registrar's decision round of 2026-12-20; V-O1 as extended that day, (1)–(7)): Reject thing's scope as
+//   ruled (Q-M8-6 C, Q-M8-8 A), the chooser (Q-M8-4 A), a known survivor of merges in two sections (Q-M8-7 A), reopened
+//   carried items (Q-M8-13 A), Undo merge while a split depends on it (P-Q1), splits in the order made (Y-Q1 A) and
+//   Z-Q2 to Z-Q4 (A), each under its own RC.an… clause; V-Q1 (under V-O3): each project session saves, and its SDD is
+//   opened in the saved view and judged by H-O3's cv04Check, and opening it and following its links writes nothing.
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -285,7 +290,31 @@ const RC = {
   // Task N (M-Q1, decided in part 2026-12-15, CV-O2 "An earlier reply's section and a known thing merged in a later one")
   earlierKnown: 'V-O1 (M-Q1 decided (1) and (2); CV-O2 2026-12-15): an earlier section that names a known thing which a merge made in a later section put into that later reply\'s thing shows exactly one block for it, by its key, holding that section\'s items about it; no block there is marked as the survivor or carries the survivor\'s id, other than that earlier reply\'s own thing of the same id',
   earlierKnownForm: 'V-O1 (Q-M8-12 (i), open: either rendering admitted): that known block says either the later-reply text {thing} is merged into {id} of Reply {h} and will be saved with it. with Go to the merge, or nothing of the merge; no other merge text',
-  q813: 'V-O1 (Q-M8-13 open, either text admitted; SDD R-S39 Merge, W-CS6-Δ48): a save does not write the carried record of an attribute about a known thing that a standing determined merge takes away and that is not decided in this session (it is open)',
+  // Task AN (the registrar's decision round of 2026-12-20, Q-M8-13 A): RC.q813 ("Q-M8-13 open, either text admitted") is
+  // replaced by anReopenSaved and the other anReopen clauses below; its counters (q813Open, q813Written, q813Split…) are kept
+  // Task AN (the registrar's decision round of 2026-12-20, `review/proposals/prop-008/m8/registrar-direction-2026-12-20b.md`;
+  // SDD-operator V-O1 as extended that day, CV-O2, CV-O3, UI-CONTRACT "The registrar's decision round of 2026-12-20").
+  // Written by the judge (Claude, an agent) for Task AN, at the direction of Aaron Damiano, registrar and product owner,
+  // relayed by the SDD orchestrator. Each clause admits only the ruled outcome
+  anRtScope: 'V-O1 (Q-M8-6 C, Q-M8-8 A, 2026-12-20; CV-O2 "Reject thing follows what would be saved", "(a) and (c) through a merge"): Reject thing on T reaches exactly what a save made now would write about T or a thing merged into T: an attribute decided in this session by the reply it was decided on (an acceptance that puts it about another thing is kept), a carried attribute with no decision by its carried record whatever a covering reply proposes, a carried attribute a merge or split reopens not at all; (a) and (c) also through a type whose effective referent is a thing merged into T; each reached item takes its per-item form (an attribute already rejected on a reply about T: left, or rejected again by the name typed, either admitted)',
+  anRtAbout: 'V-O1 (Q-M8-6 C, 2026-12-20): after Reject thing on T, no save or preview is refused E-ACC-ABOUT on an attribute (b) reached (its decision unchanged, and no merge, split, confirmation or undo since)',
+  anQ84: 'V-O1 (Q-M8-4 A, 2026-12-20; CV-O2 Relation, W-PRO8-Δ36): the Relation chooser follows the type\'s current referentClass, that of the proposal currently shown for it: Reconsider or Keep as carried on a carried type with no decision and no covering reply (its carried record shown before and after) changes no attribute\'s chooser (presence, candidates, groups)',
+  anQ87Acts: 'V-O1 (Q-M8-7 A, 2026-12-20; CV-O2, W-PRO8-Δ37): a known survivor of merges made in two sections: its block in each section where it holds a merge note offers CV-O2\'s acts (Merge with… and Reject thing present, and enabled while a name is typed)',
+  anQ87Conf: 'V-O1 (Q-M8-7 A, 2026-12-20; CV-O2 (iii)): a confirmation of a known survivor of merges made in two sections is shown exactly once, on its block in the section where the Confirm assessed was made; its other blocks show no confirmation, no information-content text and no Confirm assessed',
+  anReopenText: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 "A carried item that a merge or split reopens", UI-CONTRACT): an item has data-reopened="merge" or "split" exactly while CV-O3 says it is reopened (a carried attribute with no decision whose thing a determined merge takes away, or that a split moves; the merge first), and its decision text is then exactly `Open after the merge: …` or `Open after the split: …` with the carried record\'s name, its thing and the survivor',
+  anReopenAgree: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O2, CV-O3): a reopened item\'s Selected for saving cells read `Nothing selected.` with `The carried value is not saved after the merge|split: {save} lists it as open.`, its field node `open after the merge|split` (the structure then captioned `Planned structure: …`), and, while the preview would save, its outcome outside its details `If saved now, this attribute mapping is listed as open.` then the preview note',
+  anReopenSaved: 'V-O1 (Q-M8-13 A, 2026-12-20; SDD R-S39, W-CS6-Δ48–Δ50; replaces "Q-M8-13 open, either text admitted"): an SDD saved holds each reopened item in open and not in mappings (excepted from "each carried mapping not decided again is byte-identical")',
+  anReopenPrompt: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Build prompt): a reopened item\'s key is among the next Build prompt\'s --keys',
+  anReopenUndo: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Undo): after Undo merge or Clear decision on the split, an item it reopened, with no decision in this session, reads its carried text again and has no data-reopened',
+  anReopenNoAttr: 'V-O1 (Q-M8-13 A, 2026-12-20; CV-O3 Attribution): no text, cell, node or outcome of a reopened item says it is accepted, carried, reconsidered or selected',
+  anUndoBlocked: 'V-O1 (P-Q1, 2026-12-20; CV-O2 "Undo merge while a split depends on it", UI-CONTRACT): Undo merge is present and disabled exactly while a split depends on its merge, described by `This merge cannot be undone while the split that moved {fields} stands. Clear decision on that split first, then Undo merge.` ({fields}: the attributes the merge brought to the first such split in the order made) with Go to the split; otherwise it has no disabled attribute and no such text',
+  anUndoNoRefuse: 'V-O1 (P-Q1, 2026-12-20): no session reaches a save refused E-ACC-THING-ACT while a split stands whose merge was undone while the split depended on it',
+  anY1: 'V-O1 (Y-Q1 A, 2026-12-20; RV-O4, SDD R-S39: splits in array order, the order made): with two or more standing splits of one thing, the save check\'s row for that thing is on the first split in the order made',
+  anZQ2: 'V-O1 (Z-Q2 A, confirmed 2026-12-20; UI-CONTRACT): activating a thing node focuses its thing-details\' <summary> (the details element itself is not admitted) and opens the details',
+  anZQ3: 'V-O1 (Z-Q3 A, confirmed 2026-12-20; CV-O3): in the not-ready text, `{type}\'s {name}` follows two of the fields listed sharing a name, not two field nodes of the figure',
+  anZQ4: 'V-O1 (Z-Q4 A, confirmed 2026-12-20; CV-O3 (d)): (d) counts only reply proposals, not carried records',
+  anVQ1Agree: 'V-O3 (V-Q1, approved 2026-12-20 as an extension of the saved-view checks; CV-O4): a G2 project session\'s SDD, saved to the project and opened in the saved view, shows the cards, the index and the review\'s first lines as CV-O4 derives them from its own bytes (H-O3\'s cv04Check)',
+  anVQ1Pure: 'V-O3 (V-Q1, approved 2026-12-20; CV-O4, PR-O3(c)): opening that saved SDD, following every end link and opening and closing every details element writes, adds or removes no project file (sha256, size, time), downloads nothing and requests nothing',
   noteNeutralSave: 'V-O1 (N-Q3, CV-O2 2026-12-15): at a save, a merge whose survivor is determined reads the neutral text only when the SDD written holds no thing with the survivor key',
   noteKeyWritten: 'V-O1 (Q-M7-3 B, K-Q2; CV-O2): at a save, a determined merge note (in a chain or not) names a key the SDD written holds in things ("exactly the key that a save made now writes for the thing that survives")',
   earlierStays: 'V-O1 (M-Q1 decided (3); CV-O2 "Where an act on a thing is made"): the earlier section stays while a Confirm assessed made in it on that known thing stands, also after the later merge; where the confirmation is shown is Q-M8-12 (ii), either admitted',
@@ -293,6 +322,15 @@ const RC = {
 const NEUTRAL = (a, b) => `${a} and ${b} are to be merged; the key they will be saved as is not yet determined.`;
 const neNorm = (v) => String(v).split(',').map((z) => z.trim()).filter(Boolean).sort(); // CV-O2: comma-separated; each value trimmed; empty values dropped; sorted on save
 
+// Task AN (V-Q1, approved 2026-12-20 "as an extension of the existing saved-view checks"): H-O3's CV-O4 judgement of a
+// saved SDD's view (savedView, cv04Want, cv04Check; Task V/W, W-PRJ-Δ17–Δ21), taken from harness/h-o3.mjs by its source
+// text, unchanged (h-o3 runs its scenes on import and exports nothing): the block from `const TERM_LABEL = ` to `/** Save
+// the full fixture to a project`, with h-o3's `allF` and `eq`. A change to that block changes V-Q1's judgement with it
+const HO3 = (() => {
+  const src = readFileSync(join(ROOT, 'harness/h-o3.mjs'), 'utf8'); const a = src.indexOf('const TERM_LABEL = '), b = src.indexOf('/** Save the full fixture to a project');
+  const p0 = src.indexOf('const allF = '), p1 = src.indexOf('\n', src.indexOf('const eq = ')); if (a < 0 || b < a || p0 < 0 || p1 < p0) throw new Error('V-Q1: harness/h-o3.mjs no longer holds the CV-O4 block');
+  return new Function('rd', 'join', 'ROOT', `${src.slice(p0, p1 + 1)}${src.slice(a, b)}\nreturn { savedView, cv04Check, cv04Want };`)((q) => readFileSync(q, 'utf8'), join, ROOT);
+})();
 // ---------- serving ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.jsonld': 'application/ld+json', '.json': 'application/json' };
 const server = await new Promise((res) => { const s = createServer((req, rsp) => { let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = join(DIST, p); if (!f.startsWith(DIST) || !existsSync(f) || statSync(f).isDirectory()) { rsp.writeHead(404); rsp.end(); return; } rsp.writeHead(200, { 'content-type': MIME[extname(f)] || 'application/octet-stream' }); rsp.end(readFileSync(f)); }).listen(0, '127.0.0.1', () => res(s)); });
@@ -437,7 +475,10 @@ const UAT1_TEMPLATES = ['Contained types', 'References', 'Its records are listed
   "Save blocked by this card's {kind}. {message}",
   // RV-O1 as of e855ff7 (UAT1-Q5 option A): a preview's forms of the page's two refusals whose save texts hold "Nothing was saved"
   'A {act} act was made with no name ({target}), and an SDD records who made each decision. Clear it and make it again with your name.',
-  'This save would not record your decisions as made, on {key}.'];
+  'This save would not record your decisions as made, on {key}.',
+  // Task AN (Q-M8-13 A, 2026-12-20; CV-O2 The value comparison, CV-O3 "In the save preview"; UI-CONTRACT): a reopened item's
+  // cell source and its outcome
+  'The carried value is not saved after the merge: {save} lists it as open.', 'The carried value is not saved after the split: {save} lists it as open.', 'If saved now, this {kind} is listed as open.'];
 const UAT1_RE = (() => {
   const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Task S: a class or relation in a relation line may carry RV-O1's `{class}, recommended` and ` (recommended, not
@@ -521,6 +562,16 @@ const Z_TPL = (() => {
   ];
 })();
 FIXED_RE.push(...Z_TPL);
+// Task AN (the registrar's decision round of 2026-12-20; CV-O2, CV-O3, RV-O1, UI-CONTRACT): a reopened item's decision text
+// (`{name}`, the label and the class each quoted), its field node's status, and Undo merge's blocked text (names quoted, as
+// CV-O2's lists of field names), each exactly the spec's
+{
+  const Q = '\\{q\\}', N = `${Q}(?:'s ${Q})?`, F = `${N}(?:(?:, ${N})* and ${N})?`, SAVE = '(?:Save SDD to project|Save SDD|\\{q\\})';
+  FIXED_RE.push(new RegExp(`^Open after the merge: the previous SDD's acceptance by ${Q} is about ${Q} \\(${Q}\\), which the merge puts into ${Q} \\(${Q}\\)\\. A carried mapping is saved only as it was, so ${SAVE} lists this item as open\\. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance\\.$`),
+    new RegExp(`^Open after the split: the previous SDD's acceptance by ${Q} is about ${Q} \\(${Q}\\), and the split moves this field to a new thing\\. A carried mapping is saved only as it was, so ${SAVE} lists this item as open\\. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance\\.$`),
+    new RegExp(`^This merge cannot be undone while the split that moved ${F} stands\\. Clear decision on that split first, then Undo merge\\.(?: Go to the split)?$`));
+  for (const m of ['open after the merge', 'open after the split']) FIXED.add(m);
+}
 // ----- Task Z: V-O1's UAT-3 clauses, pure (SDD-operator V-O1 as revised 2026-12-19, "The structure" and "The merge
 // explanation"; CV-O2 "The planned structure"; CV-O3 "A merge not ready to save"). The judge's own model of CV-O3's cause,
 // written from CV-O3's text: the session supplies R-S39's view of each merge's two things (resolved, a referent, the
@@ -658,8 +709,13 @@ async function observe(page) {
       const btn = (n) => [...it.querySelectorAll('button')].some((b) => norm(b.textContent) === n && !b.disabled && vis(b));
       return { idx, key: it.dataset.key, dec: norm(it.querySelector('[data-testid="decision"]')?.textContent), block: blockRef(it.closest('[data-testid="thing"]')), sec: it.closest('[data-testid="reply"]')?.dataset.report ?? null, section: it.closest('[data-testid="about-record"]') ? 'record' : it.closest('[data-testid="not-said"]') ? 'not-said' : null,
         acts: { accept: btn('Accept'), reject: btn('Reject'), clear: btn('Clear decision'), reconsider: btn('Reconsider'), keep: btn('Keep as carried') },
-        chooser: sel ? { value: sel.value, options: [...sel.options].map((o) => o.value) } : null, ne: ne ? ne.value : null, cleared: !!it.querySelector('[data-testid="relation-cleared"]'),
-        rows: [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => norm(r.textContent)) };
+        chooser: sel ? { value: sel.value, options: [...sel.options].map((o) => o.value), groups: [...sel.querySelectorAll('optgroup')].map((g) => `${g.label}:${g.children.length}`) /* Task AN (Q-M8-4) */ } : null, ne: ne ? ne.value : null, cleared: !!it.querySelector('[data-testid="relation-cleared"]'),
+        rows: [...it.querySelectorAll('[data-testid="problem-row"]')].map((r) => norm(r.textContent)),
+        // Task AN (Q-M8-13 A; UI-CONTRACT "A reopened carried item", "Its outcome in the save preview"): data-reopened, and the
+        // item's outcome outside its details (its head, and whether the preview note follows it)
+        reopened: it.getAttribute('data-reopened'),
+        outcome: (() => { const oc = [...it.querySelectorAll('[data-testid="item-outcome"]')].find((x) => !x.closest('[data-testid="item-details"]')); if (!oc) return null; const h = oc.querySelector('[data-testid="outcome-head"]'), n = oc.querySelector('[data-testid="preview-note"]');
+          return { head: h ? norm(h.textContent) : null, noteAfter: !!(h && n && (h.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) }; })() };
     });
     const allBlocks = [...document.querySelectorAll('[data-testid="things"] [data-testid="thing"]')];
     const blocks = allBlocks.map((b, j) => ({ j, vis: vis(b), ref: blockRef(b), id: b.dataset.thing, report: b.dataset.report ?? null, known: b.hasAttribute('data-known'), splitFrom: b.getAttribute('data-split-from'),
@@ -680,7 +736,12 @@ async function observe(page) {
       /* Task J: the block that shows the note (CV-O2 "The block that shows the merge"), and its Clear decision */ blk: tb ? { id: tb.dataset.thing ?? null, known: tb.hasAttribute('data-known'), report: tb.dataset.report ?? null, splitFrom: tb.getAttribute('data-split-from') } : null, clear: [...e.querySelectorAll('button')].some((x) => norm(x.textContent) === UNDO_ACT && vis(x)) /* Task Z (§13 reading (3)): Undo merge is the merge's Clear decision */,
       /* Task Z (UI-CONTRACT UAT-3): the merge status, the not-ready text, whether the save check's row is in the merge's details, and the structure's field keys on its block */
       z: { status: norm(e.querySelector('[data-testid="merge-status"]')?.textContent) || null, notReady: e.querySelector('[data-testid="merge-not-ready"]') ? norm(e.querySelector('[data-testid="merge-not-ready"]').textContent) : null,
-        rowIn: !!e.querySelector('[data-testid="merge-details"] [data-testid="problem-row"][data-save-check]'), figKeys: tb ? [...tb.querySelectorAll('[data-testid="structure-field"]')].filter((x) => x.closest('[data-testid="thing"]') === tb).map((x) => x.dataset.key) : [] } }; });
+        rowIn: !!e.querySelector('[data-testid="merge-details"] [data-testid="problem-row"][data-save-check]'), figKeys: tb ? [...tb.querySelectorAll('[data-testid="structure-field"]')].filter((x) => x.closest('[data-testid="thing"]') === tb).map((x) => x.dataset.key) : [] },
+      /* Task AN (P-Q1; UI-CONTRACT "Undo merge while a split depends on it"): Undo merge's disabled attribute, and the blocked text (its link apart), its quoted names, its link, and whether the button's description names it */
+      undoOff: [...e.querySelectorAll('button')].some((x) => norm(x.textContent) === 'Undo merge' && x.hasAttribute('disabled')),
+      blocked: (() => { const bl = e.querySelector('[data-testid="undo-merge-blocked"]'); if (!bl) return null; const c2 = bl.cloneNode(true); for (const x of c2.querySelectorAll('[data-testid="undo-merge-blocked-link"]')) x.remove(); const btn = [...e.querySelectorAll('button')].find((x) => norm(x.textContent) === 'Undo merge');
+        const ln = e.querySelector('[data-testid="undo-merge-blocked-link"]'); const eff = e.querySelector('[data-testid="effect"][data-for="undo-merge"]');
+        return { text: norm(c2.textContent), quoted: [...c2.querySelectorAll('[data-quoted]')].map((q) => norm(q.textContent)), link: ln ? norm(ln.textContent) : null, described: !!(btn && bl.id && (btn.getAttribute('aria-describedby') || '').split(/\s+/).includes(bl.id)), afterEffect: !!(eff && (eff.compareDocumentPosition(bl) & Node.DOCUMENT_POSITION_FOLLOWING)) }; })() }; });
     // Task Z (UI-CONTRACT "UAT-3, merge clarity"): each shown block's structure, the refused-save notice's parts, and how
     // many times the not-ready text is on the page
     const zobs = (() => {
@@ -847,6 +908,11 @@ async function runSession(i, browser, opts = {}) {
   /** D1 and the card (V-O1 "The card"), and at most one row of the save check (V-O1 "The preview"), on an observation. */
   const cardChecks = (ob, what) => {
     const U = ob.uat; if (!U) return;
+    // Task AN (Q-M8-6 C; V-O1 (1) of 2026-12-20): no preview or save refused E-ACC-ABOUT on an attribute (b) reached, while
+    // its decision is the one Reject thing left and no merge, split, confirmation or undo has come since
+    if (M.anReached?.size) { const live = [...M.anReached].filter(([k, v]) => v.prev === M.prev && v.ta === (M.anThingActs || 0) && ob.items.some((it) => it.key === k && it.dec === v.dec));
+      if (live.length) { anc('rtAboutJudged'); const hit = U.saveRows.map((r) => rowParts(r.text)).filter((p) => p && p.code === 'E-ACC-ABOUT' && live.some(([k]) => k === p.key));
+        ok(P1, c1, RC.anRtAbout, !hit.length, `${what}: ${hit.map((p) => `${p.code} on ${p.key}, which Reject thing reached at step ${M.anReached.get(p.key).step} (it reads ${JSON.stringify(M.anReached.get(p.key).dec)})`).join('; ')}`); } }
     ok(P1, c1, RC.reserved, !(U.reserved || []).length, `${what}: ${JSON.stringify(U.reserved).slice(0, 300)}`);
     ok(P1, c1, RC.oneRow, U.saveRows.length <= 1, `${what}: ${U.saveRows.length} rows of the save check: ${JSON.stringify(U.saveRows).slice(0, 1500)}`);
     if (U.saveRows.length === 1) { const r0 = U.saveRows[0]; ok(P1, c1, RC.rowPlace, !r0.item || r0.inDetails, `${what}: the row of the save check on ${r0.item} is not inside its details`); }
@@ -896,7 +962,10 @@ async function runSession(i, browser, opts = {}) {
         // no act: a th: key's one reply thing is shown on its reply's block (the last section that shows one, as there is one)
         else if (!first && thK) { const bs = ob.blocks.filter((b) => b.sec === thK[0].report && b.id === thK[0].id && !b.known && !b.splitFrom && !b.splitElsewhere && !b.mergedInto); if (bs.length === 1) wantB = { sec: bs[0].sec, id: bs[0].id, splitFrom: null }; }
         if (!wantB || amb) { ex.rowThingUnjudged = (ex.rowThingUnjudged || 0) + 1; const why = amb ? 'a merge whose other thing is ambiguous' : !first ? 'no act naming the thing modelled' : `${first.kind}: its authoritative block not found`; ex.rowThingUnjudgedWhy ||= {}; ex.rowThingUnjudgedWhy[why] = (ex.rowThingUnjudgedWhy[why] || 0) + 1; }
-        else { const r = x.rowBlk; ok(P1, c1, RC.rowThing, !!r && r.sec === wantB.sec && (r.id ?? null) === (wantB.id ?? null) && (r.splitFrom ?? null) === (wantB.splitFrom ?? null), `${what}: ${x.code} on ${K}: the row is on ${JSON.stringify(r)}; the first act naming its thing (in any reply, R-S39 F3) is ${first ? `${first.desc || first.kind} (step ${first.step})` : 'none, so its reply thing\'s own block'}; want ${JSON.stringify(wantB)}`); }
+        else { const r = x.rowBlk; const okR = !!r && r.sec === wantB.sec && (r.id ?? null) === (wantB.id ?? null) && (r.splitFrom ?? null) === (wantB.splitFrom ?? null); const detR = `${what}: ${x.code} on ${K}: the row is on ${JSON.stringify(r)}; the first act naming its thing (in any reply, R-S39 F3) is ${first ? `${first.desc || first.kind} (step ${first.step})` : 'none, so its reply thing\'s own block'}; want ${JSON.stringify(wantB)}`;
+          ok(P1, c1, RC.rowThing, okR, detR);
+          // Task AN (Y-Q1 A, 2026-12-20: splits apply in the order made): with two or more splits naming the thing, the row is on the first made
+          if (first?.kind === 'split' && acts.filter((z) => z.kind === 'split').length >= 2) { anc('y1Judged'); ok(P1, c1, RC.anY1, okR, `${detR} (splits naming it, in the order made: ${acts.filter((z) => z.kind === 'split').map((z) => `${z.desc} at step ${z.step}`).join('; ')})`); } }
         ex.rowThingByActs = (ex.rowThingByActs || 0) + 1;
       } else {
       const only = (f) => { const i = B.map((b, j) => (f(b) ? j : -1)).filter((j) => j >= 0); return i.length === 1 ? i[0] : i.length > 1 ? 'many' : null; };
@@ -974,7 +1043,7 @@ async function runSession(i, browser, opts = {}) {
   const zChecks = (ob, what, press) => {
     if (!ob.zobs) return; const Z = ob.zobs; ex.zChecked = (ex.zChecked || 0) + 1;
     // The structure, block by block
-    const pv = previewOf(ob); const save = PROJECT ? 'Save SDD to project' : 'Save SDD';
+    const pv = previewOf(ob); const save = PROJECT ? 'Save SDD to project' : 'Save SDD'; const rmZ = reopenModel(); // Task AN
     for (const b of ob.blocks) { const f = Z.figs.find((x) => x.j === b.j);
       // Task AA: Z.figs holds every shown block, with fig false when it has no structure (zvFigure then fails it); a block
       // is passed over only when it is not shown, and a shown block missing from Z.figs is itself a failure, never a skip
@@ -994,26 +1063,38 @@ async function runSession(i, browser, opts = {}) {
           if (n_ && n_.z.status !== null) ok(P1, c1, RC.zStructure, n_.z.status === wantS, `${what}: block ${b.ref}: the merge status ${JSON.stringify(n_.z.status)}; want ${JSON.stringify(wantS)} (the merge's field order)`); } }
       else if (nMerge >= 1) { ex.zOrderUnjudged = (ex.zOrderUnjudged || 0) + 1; nLines = null; /* Task AB: no order modelled (CI 5046335 s40, a chain across sections): the number of lines is not judged beyond two */ keys = f.fields.length === keys0.length && f.fields.every((x) => keys0.includes(x.key)) ? f.fields.map((x) => x.key) : keys; }
       const names = new Map(zvNames(keys, keys, zNames()).map((n, i) => [keys[i], n]));
+      // Task AN (Q-M8-13 A; CV-O2 The planned structure, CV-O3): a reopened item's node reads `open after the merge|split`
+      // and is not selected; a block holding one is judged under anReopenAgree, one holding an item whose reopening the
+      // model does not know is not judged (counted)
+      const reo = keys.filter((k) => reoKind(rmZ, k)); if (keys.some((k) => rmZ.get(k)?.kind === 'unknown')) { anc('figReopenUnknown'); continue; }
       const typeSel = b.items.filter((k) => typeSlots.has(k)).some((k) => zvSelected(zItemState(k)));
-      const sel = pv.kind === 'save' && keys.every((k) => zvSelected(zItemState(k))) && (keys.length > 0 || typeSel);
-      const bad = zvFigure(f, { keys, status: (k) => zvStatus(zItemState(k)), names, merged: nMerge >= 1, mergedMany, lines, nLines, caption: sel ? ZV.SELECTED(save) : ZV.PLANNED });
-      ok(P1, c1, RC.zStructure, !bad.length, `${what}: block ${b.ref} (${b.sec?.slice(0, 8) ?? '—'}): ${bad.join('; ').slice(0, 900)}`); }
+      const sel = pv.kind === 'save' && keys.every((k) => !reo.includes(k) && zvSelected(zItemState(k))) && (keys.length > 0 || typeSel);
+      const bad = zvFigure(f, { keys, status: (k) => (reo.includes(k) ? `open after the ${reoKind(rmZ, k)}` : zvStatus(zItemState(k))), names, merged: nMerge >= 1, mergedMany, lines, nLines, caption: sel ? ZV.SELECTED(save) : ZV.PLANNED });
+      ok(P1, c1, reo.length ? RC.anReopenAgree : RC.zStructure, !bad.length, `${what}: block ${b.ref} (${b.sec?.slice(0, 8) ?? '—'})${reo.length ? ` holding the reopened ${JSON.stringify(reo)}` : ''}: ${bad.join('; ').slice(0, 900)}`); }
     // The merge explanation
     const row = pv.rows.length === 1 ? rowParts(pv.rows[0].text) : null;
     const st = zState(ob, row ? row.code : null); const c = zvCause(st);
     if (!c.judged) { ex.zExplainUnjudged = (ex.zExplainUnjudged || 0) + 1; ex.zExplainUnjudgedWhy ||= {}; ex.zExplainUnjudgedWhy[c.why] = (ex.zExplainUnjudgedWhy[c.why] || 0) + 1;
       // unjudged by the model: still, the text never stands for a refusal that is not E-ACC-THING-ACT (judged above), and shown at most on one note
       ok(P1, c1, RC.zExplain, ob.mergeNotes.filter((n) => n.z.notReady !== null).length <= 1, `${what}: the not-ready text on ${ob.mergeNotes.filter((n) => n.z.notReady !== null).length} notes`); return; }
-    let nr = null, iM = -1;
+    let nr = null, iM = -1, anZ3 = false;
+    // Task AN (Z-Q4 A, confirmed 2026-12-20; CV-O3 (d): only reply proposals count): where counting carried records as well
+    // would change CV-O3's outcome, the outcome here is the ruled one, recorded under RC.anZQ4
+    const cB = zvCause({ ...st, attrs: slotKeys.filter(zAttr).map((k) => ({ key: k, accepted: M.dec.get(k)?.d === 'accept', about: aboutNow(k) })) });
+    const anZ4 = c.judged && cB.judged && (c.holds !== cB.holds || JSON.stringify(c.fields || null) !== JSON.stringify(cB.fields || null)); if (anZ4) anc('zq4Differs');
     if (c.holds) { const e = st.merges[c.m]; iM = e.note; nr = zvNotReady(zvNames(c.fields, c.fields, zNames()));
       // Z-Q3: CV-O3 names a field `{type}'s {name}` "where two share a name"; read as two of the fields to review. Where the
       // other reading (two field nodes of M's figure) differs, the fields are not judged (counted)
+      // Task AN (Z-Q3 A, confirmed 2026-12-20): the fields listed decide; no longer the page's reading of the two. Where the
+      // readings differ the outcome is judged under RC.anZQ3 (and not under zExplain, whose result the ruling does not change)
       const alt = iM >= 0 ? zvNotReady(zvNames(c.fields, ob.mergeNotes[iM].z.figKeys.length ? ob.mergeNotes[iM].z.figKeys : c.fields, zNames())) : nr;
-      if (alt !== nr) { ex.zFieldNamesUnjudged = (ex.zFieldNamesUnjudged || 0) + 1; if (iM >= 0 && [nr, alt].includes(ob.mergeNotes[iM].z.notReady)) nr = ob.mergeNotes[iM].z.notReady; }
+      if (alt !== nr) { ex.zFieldNamesUnjudged = (ex.zFieldNamesUnjudged || 0) + 1; anZ3 = true; }
       if (iM < 0) { ex.zExplainUnjudged = (ex.zExplainUnjudged || 0) + 1; ex.zExplainUnjudgedWhy ||= {}; ex.zExplainUnjudgedWhy["M's note not found"] = (ex.zExplainUnjudgedWhy["M's note not found"] || 0) + 1; return; }
       ex.zHolds = (ex.zHolds || 0) + 1; } else ex.zNotHolds = { ...(ex.zNotHolds || {}), [c.why]: ((ex.zNotHolds || {})[c.why] || 0) + 1 };
     const bad = zvExplain(c, { notes: ob.mergeNotes, iM, nr, cards: ob.uat.cards, notice: press ? Z.notice : undefined, rows: pv.rows, nrCount: Z.nrCount });
-    ok(P1, c1, c.free ? RC.zNever : RC.zExplain, !bad.length, `${what}: ${c.why}${c.holds ? ` (M: ${st.merges[c.m].e.desc || st.merges[c.m].e.P}, fields ${JSON.stringify(c.fields)})` : ''}: ${bad.join('; ').slice(0, 900)}`);
+    const zDet = `${what}: ${c.why}${c.holds ? ` (M: ${st.merges[c.m].e.desc || st.merges[c.m].e.P}, fields ${JSON.stringify(c.fields)})` : ''}: ${bad.join('; ').slice(0, 900)}`;
+    if (anZ3) { anc('zq3Judged'); ok(P1, c1, RC.anZQ3, !bad.length, zDet); } else ok(P1, c1, c.free ? RC.zNever : RC.zExplain, !bad.length, zDet);
+    if (anZ4) { anc('zq4Judged'); ok(P1, c1, RC.anZQ4, !bad.length, `${zDet} (counting carried records would give: ${cB.why}${cB.holds ? `, fields ${JSON.stringify(cB.fields)}` : ''})`); }
   };
   // ---- the schema and its CLI reliance (inventory, skeleton)
   // Task J: a scripted session opens the witness fixtures its scene names (W-PRO8-Δ22)
@@ -1154,6 +1235,144 @@ async function runSession(i, browser, opts = {}) {
 
     return { its, carriedAbout, scopeC, typesT, viaPrev, open86, open88, unknownMembers };
   }
+  // ---- Task AN (the registrar's decision round of 2026-12-20; SDD-operator V-O1 as extended that day, (1)–(7); CV-O2,
+  // CV-O3; UI-CONTRACT "The registrar's decision round of 2026-12-20"). Written by the judge (Claude, an agent) for Task
+  // AN, at the direction of Aaron Damiano, registrar and product owner, relayed by the SDD orchestrator. The old model's
+  // clauses keep judging the keys and states where the ruling leaves them as they were; what a ruling decides is judged
+  // under the RC.an… clauses, which admit only the ruled outcome, and the model then follows the page there
+  const anc = (k, n = 1) => { ex.an ||= {}; ex.an[k] = (ex.an[k] || 0) + n; };
+  const SAVE_NAME = () => (PROJECT ? 'Save SDD to project' : 'Save SDD');
+  /** Task AN (Q-M8-13 A; CV-O3 "A carried item that a merge or split reopens"): key → { kind: 'merge', W, S, e } |
+   *  { kind: 'split', W, e } | { kind: 'unknown', why } for each carried attribute with no decision in this session
+   *  (reconsidered or not, a cleared decision included) that R-S39, applying the merges and splits standing, moves to open:
+   *  its carried record is about the thing a determined merge takes away (the merge's text first), or a split moves it.
+   *  A merge in a chain, one whose thing R-S39's view does not know, a merge the session did not model, and a split of
+   *  another thing than the carried record's (a reply's thing, a relabelled split) are 'unknown': not judged, counted. */
+  function reopenModel() {
+    const out = new Map();
+    const cands = slotKeys.filter((k) => { if (!zAttr(k) || M.dec.has(k)) return false; const cm = carriedOf(k); return !!(cm && cm.acceptance && typeof cm.about === 'string' && cm.about !== 'record'); });
+    if (!cands.length) return out;
+    const ents = M.made.filter((e) => e.kind === 'merge'); const away = new Map(), unsureK = new Set(); let unsureAll = !!M.mergeUnmodelled;
+    for (const e of ents) { const [A, B] = mergeThings(e); if (!A || !B || B === 'ambiguous') { unsureAll = true; continue; }
+      const mark = () => { for (const T of [A, B]) if (T.known) unsureK.add(T.known); };
+      if (ents.some((z) => z !== e && mergeThings(z).some((u) => u && u !== 'ambiguous' && (sameThing(u, A) || sameThing(u, B))))) { mark(); continue; }
+      const vA = heldView(A), vB = heldView(B); if (!vA || !vB || vA.res === '?' || vB.res === '?') { mark(); continue; }
+      if (vA.rejType || vB.rejType || vA.res !== true || vB.res !== true || (vA.ref && vB.ref)) continue; // undetermined (or refused by F3): not reopened, the carried text stays
+      const S = vA.ref !== vB.ref ? (vA.ref ? A : B) : ruleNotRef(A, B, vA, vB, candKey); const W = S === A ? B : A; if (W.known) away.set(W.known, { W, S, e }); }
+    for (const k of cands) { const K = carriedOf(k).about;
+      if (unsureAll) { out.set(k, { kind: 'unknown', why: 'a merge the session did not model' }); continue; }
+      if (away.has(K)) { out.set(k, { kind: 'merge', ...away.get(K) }); continue; }
+      if (unsureK.has(K)) { out.set(k, { kind: 'unknown', why: 'a merge of its thing in a chain, or not known to R-S39\'s view' }); continue; }
+      const sp = M.made.filter((z) => z.kind === 'split' && z.moved.includes(k)); if (!sp.length) continue;
+      const own = sp.filter((z) => z.known && !z.thing && z.from === K);
+      if (own.length === 1 && sp.length === 1) out.set(k, { kind: 'split', W: { known: K }, e: own[0] }); else out.set(k, { kind: 'unknown', why: own.length ? 'two splits move it' : 'a split of another thing than its carried record\'s moves it' }); }
+    return out;
+  }
+  const reoKind = (rm, k) => { const r = rm.get(k); return r && r.kind !== 'unknown' ? r.kind : null; };
+  /** CV-O3's exact text for a reopened item, or null when a thing's description is not known to the model. */
+  const reopenText = (k, r) => { const n = carriedOf(k).acceptance.by; const th = zDesc(r.W); if (!th) return null; const save = SAVE_NAME();
+    if (r.kind === 'merge') { const sv = zDesc(r.S); if (!sv) return null; return norm(`Open after the merge: the previous SDD's acceptance by ${n} is about ${th}, which the merge puts into ${sv}. A carried mapping is saved only as it was, so ${save} lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance.`); }
+    return norm(`Open after the split: the previous SDD's acceptance by ${n} is about ${th}, and the split moves this field to a new thing. A carried mapping is saved only as it was, so ${save} lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance.`); };
+  /** Task AN (Q-M8-13 A): the item clauses at an observation that decTextsOk judges: the text and data-reopened (exactly
+   *  while reopened), the cells, node and outcome (they agree), and no attribution. Returns the keys the old clause "the
+   *  decisions shown are exactly those held" passes over (reopened, or unknown to the model). */
+  function anReopenItems(obs, what) {
+    const rm = reopenModel(); const skip = new Set(); const pv = previewOf(obs); const save = SAVE_NAME();
+    for (const it of obs.items) { const r = rm.get(it.key);
+      if (r && r.kind === 'unknown') { skip.add(it.key); anc('reopenUnknown'); continue; }
+      if (!r) { if (zAttr(it.key)) ok(P1, c1, RC.anReopenText, !it.reopened && !/^Open after the (merge|split):/.test(it.dec), `${what}: ${it.key}, not reopened (${M.dec.has(it.key) ? 'decided in this session' : carriedOf(it.key) ? 'carried, its thing taken by no determined merge and moved by no split' : 'not carried'}), has data-reopened ${JSON.stringify(it.reopened)} and reads ${JSON.stringify(it.dec)}`); continue; }
+      skip.add(it.key); anc('reopenReached'); const want = reopenText(it.key, r); const kind = r.kind;
+      const why = kind === 'merge' ? `its carried record is about ${thingName(r.W)}, which the merge at step ${r.e.step} (${r.e.desc}) puts into ${thingName(r.S)}` : `the split at step ${r.e.step} (${r.e.desc}) moves it`;
+      if (!want) anc('reopenTextUnworded');
+      ok(P1, c1, RC.anReopenText, it.reopened === kind && (want ? it.dec === want : it.dec.startsWith(`Open after the ${kind}: `)), `${what}: ${it.key} is reopened (${why}): data-reopened ${JSON.stringify(it.reopened)}, want ${JSON.stringify(kind)}; it reads ${JSON.stringify(it.dec)}${want ? `, want ${JSON.stringify(want)}` : ''}`);
+      const bad = []; const vals = obs.uat?.itemValues?.[it.key] || null; const wantSrc = `The carried value is not saved after the ${kind}: ${save} lists it as open.`;
+      const sel = (vals || []).flatMap((row) => row.slice(1).filter((c) => c[0] === 'selected'));
+      if (!sel.length) bad.push('no Selected for saving cell'); for (const c of sel) if (c[1] !== 'Nothing selected.' || c[2] !== wantSrc) bad.push(`a Selected for saving cell ${JSON.stringify([c[1], c[2]])}, want ${JSON.stringify(['Nothing selected.', wantSrc])}`);
+      const node = (obs.zobs?.figs || []).flatMap((f) => f.fields).find((x) => x.key === it.key);
+      if (node && (node.status !== `open after the ${kind}` || !(node.aria || '').replace(/\s+/g, ' ').includes(`: open after the ${kind}. Describes `))) bad.push(`its field node ${JSON.stringify([node.status, node.aria])}, want the status "open after the ${kind}"`);
+      if (pv.kind === 'save') { const oc = it.outcome; if (!oc || oc.head !== 'If saved now, this attribute mapping is listed as open.' || !oc.noteAfter) bad.push(`its outcome outside its details ${JSON.stringify(oc)}, want "If saved now, this attribute mapping is listed as open." then the preview note`); }
+      ok(P1, c1, RC.anReopenAgree, !bad.length, `${what}: ${it.key} (reopened: ${why}): ${bad.join('; ')}`);
+      const attr = [];
+      if (/^(Accepted by|Rejected by|Carried\.|Reconsidering\.)/.test(it.dec)) attr.push(`it reads ${JSON.stringify(it.dec)}`);
+      for (const c of sel) if (c[1] !== 'Nothing selected.') attr.push(`a Selected for saving cell reads ${JSON.stringify(c[1])} (${JSON.stringify(c[2])})`);
+      if (node && /^(selected for saving|carried from the previous SDD)/.test(node.status || '')) attr.push(`its field node reads ${JSON.stringify(node.status)}`);
+      if (it.outcome && /recorded (as you selected it|as carried)/.test(it.outcome.head || '')) attr.push(`its outcome reads ${JSON.stringify(it.outcome.head)}`);
+      ok(P1, c1, RC.anReopenNoAttr, !attr.length, `${what}: ${it.key} (reopened: ${why}): ${attr.join('; ')}`); }
+    return skip;
+  }
+  /** Task AN (Q-M8-13 A, CV-O3 Undo): after Undo merge or Clear decision on a split, each item the act ended the reopening of,
+   *  with no decision in this session, reads its carried text again with no data-reopened. `rm0` the model before the act. */
+  function anUndone(rm0, what) {
+    const rm1 = reopenModel();
+    for (const [k, r] of rm0) { if (r.kind === 'unknown' || M.dec.has(k) || rm1.has(k)) continue; const it = o.items.find((z) => z.key === k); if (!it) continue; anc('undoneJudged');
+      ok(P1, c1, RC.anReopenUndo, !it.reopened && it.dec === expectDec(k), `${what}: ${k}, reopened by the ${r.kind} before the act and no longer, reads ${JSON.stringify(it.dec)} (data-reopened ${JSON.stringify(it.reopened)}); want ${JSON.stringify(expectDec(k))}`); }
+  }
+  /** Task AN (P-Q1; CV-O2 "Undo merge while a split depends on it"): the splits that depend on merge e, in the order made,
+   *  each with the attributes e brought to it, or null when a merge is not modelled. A split depends on e when it stands,
+   *  was made after e, and moved an attribute whose proposal currently shown is about a thing that, were e undone, would
+   *  not be in one group with the thing the split splits (groups by the merges made and not undone). */
+  function anDeps(e) {
+    if (M.mergeUnmodelled) return null; const ms = M.made.filter((z) => z.kind === 'merge'); const pairs = ms.map(mergeThings);
+    if (pairs.some((p) => !p[0] || !p[1] || p[1] === 'ambiguous')) return null;
+    const others = pairs.filter((p, i) => ms[i] !== e);
+    const group = (T) => { const mem = [T]; for (let grew = true; grew;) { grew = false; for (const [a, b] of others) { const ia = mem.some((u) => sameThing(u, a)), ib = mem.some((u) => sameThing(u, b)); if (ia && !ib) { mem.push(b); grew = true; } else if (ib && !ia) { mem.push(a); grew = true; } } } return mem; };
+    const iE = M.made.indexOf(e); const out = [];
+    for (const z of M.made) { if (z.kind !== 'split' || M.made.indexOf(z) < iE) continue; const g = group(splitThing(z));
+      const brought = z.moved.filter((k) => { const u = aboutNow(k); return !!u && !g.some((U) => sameThing(U, u)); }); if (brought.length) out.push({ z, brought }); }
+    return out;
+  }
+  /** Task AN: around an Undo merge or a split's Clear decision: the reopened items and each merge's dependent splits before
+   *  it; after it, a split whose merge was undone while it depended on it is marked (RC.anUndoNoRefuse at the saves), and
+   *  the items whose reopening ended are judged (RC.anReopenUndo). */
+  const anBeforeUndo = () => ({ rm: reopenModel(), deps: new Map(M.made.filter((z) => z.kind === 'merge').map((z) => [z, anDeps(z)])) });
+  const anAfterUndo = (pre, e, what) => { if (e && e.kind === 'merge') { const d = pre.deps.get(e); if (d && d.length) { anc('undoneWithDependentSplit'); for (const x of d) x.z.anOrphan = true; } } anUndone(pre.rm, what); };
+  const anPerms = (xs) => (xs.length <= 1 ? [xs] : xs.flatMap((x, i) => anPerms([...xs.slice(0, i), ...xs.slice(i + 1)]).map((p) => [x, ...p])));
+  /** Task AN: the merge notes' Undo merge (P-Q1), and the known survivors of merges made in two sections (Q-M8-7 A). */
+  function anNoteChecks(obs, what) {
+    for (const n of obs.mergeNotes) { const e = M.made.find((z) => z.kind === 'merge' && z.P === pairKey(n) && z.sec === n.sec); if (!e) { anc('undoNoModel'); continue; }
+      const deps = anDeps(e); if (!deps) { anc('undoUnknown'); continue; } anc('undoJudged'); if (deps.length) anc('undoDepends');
+      const bad = [];
+      if (n.undoOff !== deps.length > 0) bad.push(`Undo merge is ${n.undoOff ? 'disabled' : 'enabled'}`);
+      if (deps.length) { const d = deps[0]; const names = zvNames(d.brought, d.brought, zNames()); const B = n.blocked;
+        const g = B && /^This merge cannot be undone while the split that moved (.+) stands\. Clear decision on that split first, then Undo merge\.$/.exec(B.text);
+        if (!B) bad.push('no undo-merge-blocked text');
+        else { if (!g || !(names.length <= 6 ? anPerms(names).some((p) => zvJoin(p) === g[1]) : g[1].length === zvJoin(names).length)) bad.push(`the text ${JSON.stringify(B.text)}, want the fields ${JSON.stringify(names)} (any order) in CV-O2's sentence`);
+          if (B.link !== 'Go to the split') bad.push(`the link ${JSON.stringify(B.link)}`); if (!B.described) bad.push('Undo merge is not described by it'); if (!B.afterEffect) bad.push('it is not after the effect line'); } }
+      else if (n.blocked) bad.push(`the blocked text ${JSON.stringify(n.blocked.text)} with no split depending on the merge`);
+      ok(P1, c1, RC.anUndoBlocked, !bad.length, `${what}: the merge ${e.desc} made in reply ${e.sec.slice(0, 8)} at step ${e.step}: ${deps.length ? `the split ${deps[0].z.desc} (step ${deps[0].z.step}) depends on it, through ${JSON.stringify(deps[0].brought)}` : 'no split depends on it'}: ${bad.join('; ')}`); }
+    // Q-M8-7 A: its block in each section where it holds a merge note offers CV-O2's acts
+    for (const K of anSurvivors2(obs)) for (const b of obs.blocks.filter((z) => z.known && z.id === K && !z.splitFrom && !z.mergedInto && obs.mergeNotes.some((n) => n.sec === z.sec && n.blk && n.blk.known && n.blk.id === K))) {
+      anc('q87ActsJudged'); const miss = ['Merge with…', 'Reject thing'].filter((t) => !b.allButtons.includes(t) || (M.name && !b.buttons.includes(t)));
+      ok(P1, c1, RC.anQ87Acts, !miss.length, `${what}: the known survivor ${K}, merges shown on its blocks in ${JSON.stringify([...new Set(obs.mergeNotes.filter((n) => n.blk && n.blk.known && n.blk.id === K).map((n) => n.sec?.slice(0, 8)))])}: its block in reply ${b.sec?.slice(0, 8)} ${M.name ? 'offers no enabled' : 'has no'} ${JSON.stringify(miss)} (buttons ${JSON.stringify(b.allButtons)})`); }
+  }
+  /** The known things that hold a merge note on their blocks in two or more sections (Q-M8-7's state). */
+  const anSurvivors2 = (obs) => { const per = new Map(); for (const n of obs.mergeNotes) if (n.blk && n.blk.known && !n.blk.splitFrom) per.set(n.blk.id, new Set([...(per.get(n.blk.id) || []), n.sec])); return [...per].filter(([, s]) => s.size >= 2).map(([K]) => K); };
+  /** Task AN (Q-M8-6 C, Q-M8-8 A; CV-O2 "Reject thing follows what would be saved"): Reject thing's scope on block b as
+   *  ruled. Returns the items rejected (its), reconsidered (recon), (c), those whose reopening the model does not know
+   *  (unsure), and the attributes (b) reaches. Not computed (null) when the membership is unknown (Task J's lenient form). */
+  function rtScopeAN(b, blocks) {
+    const rm = reopenModel(); const its = new Set(), recon = new Set(), c = new Set(), unsure = new Set(), bReach = new Set(), already = new Set(); const typesA = new Set();
+    const noDecCarried = (k) => { const cm = carriedOf(k); return !M.dec.has(k) && !!(cm && cm.acceptance); };
+    const place = (k) => { if (noDecCarried(k) && !M.latest.has(k)) recon.add(k); else its.add(k); };
+    if (b.splitFrom) { const old = rtScope(b, blocks); // the split's new thing: (b) as before, but a carried attribute with no decision is about its carried record's thing, never the new thing
+      for (const k of [...old.its, ...old.carriedAbout]) { if (zAttr(k) && noDecCarried(k)) continue; bReach.add(k); place(k); }
+      return { its, recon, c, unsure, bReach, typesA, unknownMembers: old.unknownMembers }; }
+    if (!b.id) return null;
+    const T = b.known ? { known: b.id } : { report: b.report, id: b.id }; const mb = membersOf(T); if (mb.unknown) return { unknownMembers: true };
+    const members = mb.mem; const isMem = (u) => !!u && members.some((U) => sameThing(u, U));
+    const splitOfMember = (z) => members.some((U) => (U.known ? z.splitFrom === U.known : z.splitFrom === U.id && z.sec === U.report));
+    const moved = new Set(blocks.filter((z) => z.splitFrom && splitOfMember(z)).flatMap((z) => z.items));
+    for (const z of M.made) if (z.kind === 'split' && members.some((U) => sameThing(splitThing(z), U))) for (const k of z.moved) moved.add(k);
+    for (const X of slotKeys) if (typeSlots.has(X) && isMem(effRef(X))) typesA.add(X); // (a), through a merge as well (Q-M8-8 A)
+    for (const k of slotKeys) if ((ENDS.get(k) || []).some((x) => typesA.has(x))) c.add(k); // (c), likewise
+    const carriedAboutMem = (cm) => typeof cm.about === 'string' && cm.about !== 'record' && (isMem({ known: cm.about }) || (typeSlots.has(cm.about) && isMem(effRef(cm.about))));
+    for (const k of slotKeys) { if (typeSlots.has(k) || moved.has(k) || c.has(k)) continue;
+      if (noDecCarried(k) && zAttr(k)) { const r = rm.get(k); if (!carriedAboutMem(carriedOf(k))) continue; if (r && r.kind === 'unknown') { unsure.add(k); continue; } if (r) continue; bReach.add(k); place(k); continue; } // by its carried record; a reopened one is written open, not reached
+      const d = M.dec.get(k); const about = d && d.reply ? thingOfRef(d.reply.m?.about, d.reply.rp) : null; // decided: by the reply it was decided on
+      if (d && d.reply ? isMem(about) : members.some((U) => isAboutT(k, U))) { if (d && d.d === 'reject') { already.add(k); continue; } bReach.add(k); place(k); } } // already rejected: a save writes nothing for it (Task AN: left, or rejected again)
+    for (const X of typesA) place(X);
+    return { its, recon, c, unsure, bReach, already, typesA, unknownMembers: false };
+  }
 
 
   // ---- V-O3 and the per-step checks
@@ -1195,7 +1414,9 @@ async function runSession(i, browser, opts = {}) {
     ok(P3, c3, 'no element created from a paste (markup)', obs.marks === 0 && obs.srcMarks === 0 && !obs.pwned && obs.handlers === 0, { marks: obs.marks, srcMarks: obs.srcMarks, pwned: obs.pwned, handlers: obs.handlers });
   };
   const decTextsOk = (obs, what) => {
-    for (const it of obs.items) { const want = expectDec(it.key); ok(P1, c1, 'the decisions shown are exactly those held', it.dec === want, `${what}: ${it.key} reads ${JSON.stringify(it.dec)}, held ${JSON.stringify(want)}`); }
+    const anSkip = anReopenItems(obs, what); // Task AN (Q-M8-13 A): a reopened item's text is judged there; an item whose reopening the model does not know, nowhere (counted)
+    anNoteChecks(obs, what); // Task AN (P-Q1, Q-M8-7 A)
+    for (const it of obs.items) { if (anSkip.has(it.key)) { anc('oldDecTextPassedOver'); continue; } const want = expectDec(it.key); ok(P1, c1, 'the decisions shown are exactly those held', it.dec === want, `${what}: ${it.key} reads ${JSON.stringify(it.dec)}, held ${JSON.stringify(want)}`); }
     ok(P1, c1, 'acceptorName changes only on the name act', obs.name === M.name, `${what}: name field ${JSON.stringify(obs.name)}, held ${JSON.stringify(M.name)}`);
     for (const it of obs.items) if (it.chooser) { const want = M.rel.get(it.key) ?? ''; ok(P1, c1, 'relations change only on the Relation act', it.chooser.value === want || (want !== '' && it.chooser.value === '' && it.cleared), `${what}: ${it.key} chooser ${JSON.stringify(it.chooser.value)}, held ${JSON.stringify(want)}; the model's last clearing of it: ${M.relGone?.get(it.key) ?? 'none'}; carried relation ${JSON.stringify(carriedOf(it.key)?.relation ?? null)}; decision ${JSON.stringify(it.dec)}`); if (want !== '' && it.chooser.value === '' && it.cleared) M.rel.delete(it.key); }
     for (const [ref, shown] of Object.entries(stateOf(obs).conf)) { const c = M.conf.get(ref); const want = c ? CONFIRMED(c.by) : null; if (want || shown) ok(P1, c1, 'confirmations change only on Confirm assessed', shown === want, `${what}: ${ref} confirmation ${JSON.stringify(shown)}, held ${JSON.stringify(want)}`); }
@@ -1420,6 +1641,13 @@ async function runSession(i, browser, opts = {}) {
       // Task P (P-Q2, open): a known thing's split whose thing a merge took away: where another section shows its moved
       // attributes, in a block Split from (CV-O2 (ii)) or on the merged-away thing's block (Q-M8-12 (i) A), counted only
       if (e.kind === 'split' && e.known && inMerge(e)) { const mv = new Set(e.moved); for (const it of obs.items || []) { if (it.sec === e.sec || !mv.has(it.key)) continue; const inSplit = obs.blocks.some((z) => z.sec === it.sec && z.splitFrom && z.items.includes(it.key)); ex.pq2SplitMergedAway ||= {}; const kk = inSplit ? 'in a block Split from' : 'not in a split block'; ex.pq2SplitMergedAway[kk] = (ex.pq2SplitMergedAway[kk] || 0) + 1; } }
+      // Task AN (Q-M8-7 A, 2026-12-20): a Confirm assessed of a known survivor of merges made in two sections is shown once,
+      // where it was made; its other blocks hold no confirmation, no information-content text and no Confirm assessed. What
+      // those blocks say of it (the confirmed-elsewhere pointer) is not judged (counted)
+      if (e.kind === 'confirm' && e.known && anSurvivors2(obs).includes(e.id)) { anc('q87ConfJudged'); const bad = [];
+        const confs = obs.blocks.filter((z) => z.known && z.id === e.id && !z.splitFrom && (z.confirmation || z.confirmations)); if (confs.length !== 1 || confs[0].sec !== e.sec) bad.push(`${confs.length} confirmation(s) of it, in ${JSON.stringify(confs.map((z) => z.sec?.slice(0, 8)))}`);
+        for (const z of obs.blocks.filter((y) => y.known && y.id === e.id && !y.splitFrom && y.sec !== e.sec)) { if (z.iceNote || z.iceText) bad.push(`its block in reply ${z.sec?.slice(0, 8)} shows the information-content text`); if (z.allButtons.includes('Confirm assessed')) bad.push(`its block in reply ${z.sec?.slice(0, 8)} offers Confirm assessed`); if (z.confirmedElsewhereNote.length) anc('q87ConfPointerShown'); }
+        failOnce(e, 'an87', RC.anQ87Conf, !bad.length, `${what}: the Confirm assessed of ${e.id} made in reply ${e.sec.slice(0, 8)} at step ${e.step}, ${e.id} the survivor of merges shown in two sections: ${bad.join('; ')}`); }
       if (e.kind !== 'merge' && inMerge(e)) { ex.madeInNotJudged = (ex.madeInNotJudged || 0) + 1; continue; } // a split or confirmation of a thing merged: where it shows is the merge's
       const s = secs.get(e.sec); const bad = [];
       if (!s) bad.push('the section is not shown');
@@ -1730,8 +1958,12 @@ async function runSession(i, browser, opts = {}) {
   };
   const sameState = (a, b, what, allow = {}) => {
     const NA = 'a step that is not an act changes no decision, name, null-equivalents, relation, confirmation, merge or split';
+    // Task AN (Q-M8-13 A, CV-O3: an item is reopened "while" R-S39, applying the merges and splits as a save made now gives
+    // them, moves it to open): a decision on another item can determine or undetermine a merge, so an item's text may turn
+    // to or from `Open after …` with no act naming it. That change is judged by anReopenText, not here (counted)
+    const reoT = (x, y) => /^Open after the (merge|split):/.test(x.dec) !== /^Open after the (merge|split):/.test(y.dec);
     if (allow.act) { // an act: decisions only for the keys it names; other changes (relations, confirmations, merges, splits) counted
-      for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || allow.keys.has(k)) continue; ok(P1, c1, 'an act changes decisions only for the keys it names', x.dec === y.dec, `${what}: ${k} ${JSON.stringify(x.dec)} → ${JSON.stringify(y.dec)}`); if (x.rel !== null && y.rel !== null && x.rel !== y.rel) ex.actSideEffects[`${allow.act}:relation`] = (ex.actSideEffects[`${allow.act}:relation`] || 0) + 1; }
+      for (const [k, x] of Object.entries(a.items)) { const y = b.items[k]; if (!y || allow.keys.has(k)) continue; if (reoT(x, y)) { ex.an ||= {}; ex.an.reopenTextChangedByAct = (ex.an.reopenTextChangedByAct || 0) + 1; continue; } ok(P1, c1, 'an act changes decisions only for the keys it names', x.dec === y.dec, `${what}: ${k} ${JSON.stringify(x.dec)} → ${JSON.stringify(y.dec)}`); if (x.rel !== null && y.rel !== null && x.rel !== y.rel) ex.actSideEffects[`${allow.act}:relation`] = (ex.actSideEffects[`${allow.act}:relation`] || 0) + 1; }
       for (const [k, x] of Object.entries(a.conf)) if (k in b.conf && x !== b.conf[k] && !(allow.conf && allow.conf.has(k))) ex.actSideEffects[`${allow.act}:confirmation`] = (ex.actSideEffects[`${allow.act}:confirmation`] || 0) + 1;
       if (!allow.thing && (JSON.stringify(a.merges) !== JSON.stringify(b.merges) || JSON.stringify(a.splits) !== JSON.stringify(b.splits))) ex.actSideEffects[`${allow.act}:merge or split`] = (ex.actSideEffects[`${allow.act}:merge or split`] || 0) + 1;
       return;
@@ -1760,7 +1992,7 @@ async function runSession(i, browser, opts = {}) {
 
   async function buildAndCopy(lines) {
     rec.push({ t: 'build', lines });
-    const before = stateOf(o);
+    const before = stateOf(o); const rmB = reopenModel(); // Task AN (Q-M8-13 A): the items reopened when Build prompt is pressed
     await page.getByLabel('Lines per batch', { exact: true }).fill(lines ? String(lines) : ''); await page.getByRole('button', { name: 'Build prompt', exact: true }).click(); await settle();
     const nb = await page.locator('[data-testid="batch"]').count(); M.prompts = []; M.replies = new Map();
     for (let b = 0; b < nb; b++) {
@@ -1778,7 +2010,14 @@ async function runSession(i, browser, opts = {}) {
       corpus.addText(pr.stdout.toString('utf8')); corpus.addText(pr.stderr || '');
       for (const fn of ['prompt-set.jsonld']) { const fp = join(od, fn); if (existsSync(fp)) corpus.addJson(readFileSync(fp, 'utf8')); }
     }
-    o = await observe(page); sameState(before, stateOf(o), 'build/copy'); return nb;
+    o = await observe(page); sameState(before, stateOf(o), 'build/copy');
+    // Task AN (Q-M8-13 A; CV-O3 Build prompt: "It counts as open for Build prompt (C-S3 --keys), as a reconsidered item
+    // does"): each reopened key is in the prompts built. One a validated reply already covers is counted apart (whether
+    // C-S3's --keys hold a covered open item is not what the ruling adds), with whether the prompts hold it
+    { const keys = new Set(M.prompts.flatMap((p) => p.keys));
+      for (const [k, r] of rmB) { if (r.kind === 'unknown') continue; if (M.latest.has(k)) { anc(`promptCoveredReopened ${keys.has(k) ? 'in the prompts' : 'not in the prompts'}`); continue; } anc('promptJudged');
+        ok(P1, c1, RC.anReopenPrompt, keys.has(k), `Build prompt at step ${step}: ${k}, reopened by the ${r.kind} (${r.e.desc} at step ${r.e.step}), is not among the prompts' keys (${M.prompts.length} batch(es): ${JSON.stringify([...keys]).slice(0, 300)})`); } }
+    return nb;
   }
   // Task J: opts.fmt, a paste style other than r's draw (a later reply: the same answer as another paste, so a different
   // reply naming the same known things); opts.fresh, never the same reply again; kind 'fixed' pastes opts.text (a witness file)
@@ -1959,10 +2198,12 @@ async function runSession(i, browser, opts = {}) {
     const zProbe = () => page.evaluate(({ key }) => { const a = document.activeElement; const it = key ? [...document.querySelectorAll('[data-testid="item"]')].find((x) => x.dataset.key === key) : null;
       const td = a && a.closest('[data-testid="thing-details"]'); const r_ = it ? it.getBoundingClientRect() : null;
       return { itemFocused: !!it && it === a, reviewOpen: !!it && !!it.querySelector('[data-testid="item-review"]')?.hasAttribute('open'), itemInView: !!r_ && r_.bottom > 0 && r_.top < innerHeight,
-        detailsFocused: !!td && (a === td || a === td.querySelector(':scope > summary')), detailsOpen: !!td && td.hasAttribute('open'), at: a ? `${a.tagName}[${a.dataset?.testid ?? ''}]` : null }; }, { key: info.key });
+        detailsFocused: !!td && (a === td || a === td.querySelector(':scope > summary')), summaryFocused: !!td && a === td.querySelector(':scope > summary') /* Task AN (Z-Q2 A) */, detailsOpen: !!td && td.hasAttribute('open'), at: a ? `${a.tagName}[${a.dataset?.testid ?? ''}]` : null }; }, { key: info.key });
     let f = await zProbe(); if (!zGood(f)) { for (let t = 0; t < 20 && !zGood(f); t++) { await page.waitForTimeout(100); f = await zProbe(); } if (zGood(f)) ex.zSelectLate = (ex.zSelectLate || 0) + 1; }
     o = await observe(page); ex.zSelects = (ex.zSelects || 0) + 1;
     ok(P1, c1, RC.zSelect, performed.length === p0 && zGood(f), `${what}: ${how} on ${info.field ? `the field node ${info.key}` : 'a thing node'}: ${JSON.stringify(f)}`);
+    // Task AN (Z-Q2 A, confirmed 2026-12-20; UI-CONTRACT "The thing node's focus"): the <summary>, the details element itself not admitted
+    if (!info.field) { anc('zq2Judged'); ok(P1, c1, RC.anZQ2, f.summaryFocused && f.detailsOpen, `${what}: ${how} on a thing node: ${JSON.stringify(f)}`); }
     sameState(before, stateOf(o), `${what}: selecting a structure node (${how})`);
   }
   // an act on items: returns after observing; `targets` are the keys allowed to change
@@ -1973,6 +2214,8 @@ async function runSession(i, browser, opts = {}) {
     // Tab, Enter or save), not at the first keystroke
     const t0 = typeof done_ === 'object' && done_.tCommit ? done_.tCommit : tc;
     o = await observe(page); ex.acts[kind] = (ex.acts[kind] || 0) + 1; M.actSinceSave = true; trace.push({ t: kind, ...extra });
+    // Task AN (Q-M8-6 C): a later thing act (this one included, before its checks) ends what RC.anRtAbout judges (the state Reject thing left)
+    if (['merge', 'split', 'confirm', 'clearConfirm', 'clearThingAct'].includes(kind)) M.anThingActs = (M.anThingActs || 0) + 1;
     cardChecks(o, `act ${kind}`); // Task R
     performed.push({ kind, extra, by, t0, t1, before, after: stateOf(o), bo, ao: o, rec: rec.slice(r0), targets, step });
     const after = stateOf(o);
@@ -1981,6 +2224,13 @@ async function runSession(i, browser, opts = {}) {
     if (['merge', 'split', 'confirm', 'clearConfirm', 'clearThingAct', 'rejectThing'].includes(kind)) reconcileMade();
 
     adopt(o, `act ${kind}`);
+    // Task AN (Q-M8-4 A, 2026-12-20; CV-O2 Relation: "A type's current referentClass is that of the proposal currently
+    // shown for it"): Reconsider or Keep as carried on a carried type with no decision and no covering reply leaves its
+    // proposal shown its carried record, so no attribute's chooser changes (metamorphic: before and after the act)
+    if (kind === 'reconsider' || kind === 'keep') { const X = extra.key ?? [...rec.slice(r0)].reverse().find((z) => z.t === 'item')?.key;
+      if (X && typeSlots.has(X) && !M.dec.has(X) && !M.latest.has(X) && carriedOf(X)?.acceptance) { anc('q84Judged'); const sig = (ob) => new Map(ob.items.filter((it) => zAttr(it.key)).map((it) => [it.key, JSON.stringify(it.chooser ? [it.chooser.options, it.chooser.groups] : null)]));
+        const s0 = sig(bo), s1 = sig(o); const ch = [...s0].filter(([k, v]) => s1.has(k) && s1.get(k) !== v).map(([k, v]) => `${k}: ${v.slice(0, 160)} → ${s1.get(k).slice(0, 160)}`);
+        ok(P1, c1, RC.anQ84, !ch.length, `${kind} on the carried type ${X} (no decision, covered by no reply; its carried referentClass ${carriedOf(X).referentClass}) at step ${step}: choosers changed: ${ch.join(' | ').slice(0, 700)}`); } }
     if (kind === 'rejectThing') for (const [k, y] of Object.entries(after.items)) { const x = before.items[k]; if (!x || x.dec === y.dec || targets.has(k)) continue; // reached beyond the targets (counted above): the model follows
       if (y.dec === `Rejected by ${M.name}`) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0, t1, reply: src && { rp: src.rp, m: src.m } }); if (carriedOf(k)) { M.recon.add(k); M.cleared.delete(k); } }
       else if (carriedOf(k) && y.dec === RECON(carriedOf(k).acceptance.by)) { M.dec.delete(k); M.recon.add(k); M.cleared.delete(k); } }
@@ -2000,6 +2250,7 @@ async function runSession(i, browser, opts = {}) {
     return w;
   }
   async function doClearConfirm(b) {
+    const anPre = anBeforeUndo(); // Task AN
     const w = await act('clearConfirm', () => blockButton(b.ref, 'Clear decision', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref });
     if (w) { M.conf.delete(b.ref);
       // Task O (CI 4ab8a6e, V-O session 61): two splits of one known thing made in one section show two blocks with one ref,
@@ -2013,7 +2264,8 @@ async function runSession(i, browser, opts = {}) {
       const e = b.splitFrom ? (M.made.find((z) => z.kind === 'split' && z.sec === b.sec && z.from === b.splitFrom && !o.blocks.some((y) => y.sec === b.sec && y.splitFrom === b.splitFrom && !y.splitElsewhere))
           || (() => { const c = M.made.filter((z) => z.kind === 'split' && z.sec === b.sec && z.from === b.splitFrom && splitGone(z)); if (c.length === 1) { ex.splitOfTwoUndone = (ex.splitOfTwoUndone || 0) + 1; return c[0]; } return undefined; })())
         : M.made.find((z) => z.kind === 'confirm' && z.id === b.id && z.known === !!b.known && (b.known || z.report === b.report));
-      if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `step ${step}`); } }
+      if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `step ${step}`); }
+      if (b.splitFrom) anAfterUndo(anPre, e, `step ${step}: Clear decision on a split`); } // Task AN (Q-M8-13 A, CV-O3 Undo)
     return w;
   }
   async function doMerge(b, R, items, blocks, pickJ = null) {
@@ -2070,8 +2322,33 @@ async function runSession(i, browser, opts = {}) {
     const endOfT = (k) => (ENDS.get(k) || []).some((X) => typeSlots.has(X) && (() => { const u = effRef(X); return !!u && (sameThing(u, Tb) || mergedWithT(u)); })());
     const recon0 = new Set(M.recon), dec0 = new Set(M.dec.keys()), cleared0 = new Set(M.cleared);
     const shown0 = new Map([...open86.keys(), ...open88.keys()].map((k) => [k, proposalOf(k)?.kind])); // Task AE: the proposal shown before the act
-    const tgt = new Set([...its, ...carriedAbout, ...scopeC, ...open86.keys(), ...open88.keys()]);
+    // Task AN (Q-M8-6 C, Q-M8-8 A, 2026-12-20): the scope as ruled (rtScopeAN). Each key whose outcome the ruling makes
+    // other than the old model's (its form: rejected, reconsidered, (c), or left; and every key the old model left open, the
+    // either-outcome admissions of Task K and AE, now removed) leaves the old sets and is judged under RC.anRtScope by the
+    // ruled form alone; the model then follows the page there. Through an unknown membership (Task J's lenient form) the
+    // ruled scope is not computed (counted)
+    const AN = throughMerge ? null : rtScopeAN(b, blocks); const anRuled = new Map();
+    if (!AN || AN.unknownMembers) anc('rtScopeNotComputed');
+    else { const catO = (k) => (its.has(k) ? 'reject' : carriedAbout.has(k) ? (M.latest.has(k) ? 'reject' : 'recon') : scopeC.has(k) ? 'c' : open86.has(k) || open88.has(k) ? 'open' : 'none');
+      const catN = (k) => (AN.already?.has(k) ? 'already' : AN.its.has(k) ? 'reject' : AN.recon.has(k) ? 'recon' : AN.c.has(k) ? 'c' : AN.unsure.has(k) ? 'unsure' : 'none');
+      for (const k of slotKeys) { const x = catO(k), y = catN(k); if (x !== y) anRuled.set(k, { old: x, now: y }); }
+      for (const k of anRuled.keys()) { its.delete(k); carriedAbout.delete(k); scopeC.delete(k); open86.delete(k); open88.delete(k); viaPrev.delete(k); } }
+    const tgt = new Set([...its, ...carriedAbout, ...scopeC, ...open86.keys(), ...open88.keys(), ...anRuled.keys()]);
     const w = await act('rejectThing', () => blockButton(b.ref, 'Reject thing', b.j), tgt, { ref: b.ref, items: [...its], carried: [...carriedAbout], scopeC: [...scopeC], throughMerge, thingAct: true });
+    if (w) for (const [k, cat] of anRuled) { const a = w.after.items[k], b0 = w.before.items[k]; if (!a || !b0) { anc('rtRuledNotShown'); continue; } const cm = carriedOf(k); const n = cat.now; let good, want;
+      if (n === 'reject') { want = `Rejected by ${M.name}`; good = a.dec === want; }
+      else if (n === 'recon') { want = RECON(cm.acceptance.by); good = a.dec === want; }
+      else if (n === 'c') { const w0 = dec0.has(k) ? null : cm && cm.acceptance && !recon0.has(k) && !cleared0.has(k) ? RECON(cm.acceptance.by) : b0.dec; want = w0 === null ? '(its decision in this session cleared)' : w0; good = !(a.dec.startsWith('Rejected by') && a.dec !== b0.dec) && (w0 === null ? !/^(Accepted|Rejected) by /.test(a.dec) : a.dec === w0); }
+      else if (n === 'already') { want = `${b0.dec} (left), or Rejected by ${M.name}`; good = a.dec === b0.dec || a.dec === `Rejected by ${M.name}`; }
+      else if (n === 'unsure') { want = '(unchanged, or its per-item form: its reopening is not modelled)'; good = openFormOk({ isC: false, before: b0.dec, after: a.dec, name: M.name, carriedBy: cm?.acceptance?.by ?? null, shownCarried: true }); }
+      else { want = b0.dec; good = a.dec === b0.dec; }
+      anc(`rtRuled ${cat.old}→${n}, page ${a.dec === b0.dec ? 'leaves it' : 'changes it'}`);
+      ok(P1, c1, RC.anRtScope, good, `Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}: ${k} (old model: ${cat.old}; as ruled: ${n}): ${JSON.stringify(b0.dec)} → ${JSON.stringify(a.dec)}, want ${JSON.stringify(want)} [${scopeInfo(k, blocks)}]`);
+      if (a.dec !== b0.dec) { if (a.dec.startsWith('Rejected by')) { const src = replyOfKey(k); M.dec.set(k, { d: 'reject', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); if (cm) { M.recon.add(k); M.cleared.delete(k); } }
+        else { M.dec.delete(k); if (cm && cm.acceptance && a.dec === RECON(cm.acceptance.by)) { M.recon.add(k); M.cleared.delete(k); } else if (cm) { M.recon.delete(k); M.cleared.add(k); } }
+        const pe = performed[performed.length - 1]; if (pe && pe.kind === 'rejectThing' && pe.extra) { if (a.dec.startsWith('Rejected by')) (pe.extra.items ||= []).push(k); else (pe.extra.scopeC ||= []).push(k); } } }
+    // Task AN (Q-M8-6 C): the attributes (b) reached, with their decision after the act (RC.anRtAbout, at cardChecks)
+    if (w && AN && !AN.unknownMembers) for (const k of AN.bReach) { const a = w.after.items[k]; if (a && zAttr(k)) (M.anReached ||= new Map()).set(k, { dec: a.dec, prev: M.prev, step, ta: M.anThingActs || 0 }); }
     if (w && !throughMerge) { const out = Object.keys(w.after.items).filter((k) => w.before.items[k] && w.after.items[k].dec !== w.before.items[k].dec && !tgt.has(k));
       ok(P1, c1, RC.rtScope, !out.length, `Reject thing on ${b.known ? 'the known block ' : ''}${b.id ?? `Split from ${b.splitFrom}`} in reply ${b.sec?.slice(0, 8)} at step ${step}: outside its scope ${JSON.stringify(out.map((k) => [k, w.before.items[k].dec, w.after.items[k].dec, scopeInfo(k, blocks)]))}; the scope ${JSON.stringify({ rejected: [...its], reconsidered: [...carriedAbout], c: [...scopeC] })}; the types whose effective referent it is ${JSON.stringify([...typesT])}; the effective referents ${JSON.stringify(slotKeys.filter((X) => typeSlots.has(X)).map((X) => [X, thingName(effRef(X))]))}`); }
     // Task K: the open states (Q-M8-6, Q-M8-8): either outcome admitted, counted apart; a change is only to a form
@@ -2360,6 +2637,10 @@ async function runSession(i, browser, opts = {}) {
     if (PROJECT) { await workCheck(`work file at save ${what}`); return null; } // a project session is not saved: saving ends its draft
     const pv = pre === undefined ? previewOf(o) : null; // Task R: the preview shown before the press (a save inside a null-equivalents act commits first: compared below with the preview after the commit, V-O1 as of e855ff7)
     const before = stateOf(o); const bytes = pre !== undefined ? pre : await saveNow(); o = await observe(page);
+    // Task AN (P-Q1; V-O1 (5) of 2026-12-20): a split whose merge was undone while it depended on it (an enabled Undo merge
+    // pressed) leaves no save refused E-ACC-THING-ACT
+    { const orph = M.made.filter((z) => z.kind === 'split' && z.anOrphan); if (orph.length) { anc('undoOrphanSaves'); const code = bytes ? null : ((o.rows.find((x) => /^E-[A-Z-]+/.test(x)) || o.refusal[0] || '').match(/E-[A-Z-]+/)?.[0] || null);
+      ok(P1, c1, RC.anUndoNoRefuse, code !== 'E-ACC-THING-ACT', `save ${what}: refused E-ACC-THING-ACT with the split(s) ${orph.map((z) => `${z.desc} (step ${z.step})`).join('; ')} standing, whose merge was undone while they depended on it`); } }
     // V-O1 (e855ff7): "A {save} pressed while a null-equivalents entry is uncommitted commits it first, as an act (CV-O2), and its
     // outcome is compared with the preview of the state after that commit, never with the preview shown while the entry was
     // uncommitted; sessions that leave an entry uncommitted and save are compared so." The press changes no state but the
@@ -2409,12 +2690,15 @@ async function runSession(i, browser, opts = {}) {
         const vA = heldView(A), vB = heldView(B); if (!vA || !vB || vA.rejType || vB.rejType || vA.res !== true || vB.res !== true || (vA.ref && vB.ref)) continue;
         const S = vA.ref !== vB.ref ? (vA.ref ? A : B) : ruleNotRef(A, B, vA, vB, candKey); const W = S === A ? B : A; if (W.known) away813.set(W.known, `${thingName(W)} merged into ${thingName(S)} at step ${e.step}`); } }
     const split813 = new Set(M.made.filter((e) => e.kind === 'split' && e.known).flatMap((e) => e.moved));
+    // Task AN (Q-M8-13 A, 2026-12-20): RC.q813 is replaced by RC.anReopenSaved, judged on the reopened items of the model
+    // (reopenModel: a merge's, as away813, or a split's); the old counters are kept
+    const rmS = reopenModel();
     for (const k of slotKeys) {
       const d = M.dec.get(k); const cm = carriedOf(k);
-      if (!d && cm && typeof cm.about === 'string' && away813.has(cm.about)) { const w = ms.has(k);
-        if (w) ex.q813Written = (ex.q813Written || 0) + 1; else if ((J.open || []).includes(k)) ex.q813Open = (ex.q813Open || 0) + 1;
-        ok(P1, c1, RC.q813, !w, `${what}: carried ${k}, about ${cm.about} (${away813.get(cm.about)}), not decided in this session, is written: ${String(JSON.stringify(ms.get(k))).slice(0, 300)}`); continue; }
+      if (!d && cm && typeof cm.about === 'string' && away813.has(cm.about)) { if (ms.has(k)) ex.q813Written = (ex.q813Written || 0) + 1; else if ((J.open || []).includes(k)) ex.q813Open = (ex.q813Open || 0) + 1; }
       if (!d && cm && split813.has(k)) { if (ms.has(k)) ex.q813SplitWritten = (ex.q813SplitWritten || 0) + 1; else ex.q813SplitOpen = (ex.q813SplitOpen || 0) + 1; }
+      { const r = rmS.get(k); if (r && r.kind === 'unknown') { anc('savedReopenUnknown'); continue; }
+        if (r) { anc('savedReopenJudged'); ok(P1, c1, RC.anReopenSaved, !ms.has(k) && (J.open || []).includes(k), `${what}: carried ${k}, reopened by the ${r.kind} ${r.e.desc} (step ${r.e.step})${r.kind === 'merge' ? `, its thing ${thingName(r.W)} put into ${thingName(r.S)}` : ''}, is ${ms.has(k) ? `written: ${String(JSON.stringify(ms.get(k))).slice(0, 300)}` : 'not in open'}`); continue; } }
       if (d?.d === 'accept') {
         const m = ms.get(k); ex.mappingsChecked++;
         if (!m) { fail(P1, c1, C, `${what}: ${k} accepted in the session is not in mappings`); continue; }
@@ -2494,7 +2778,10 @@ async function runSession(i, browser, opts = {}) {
     const a2Same = kind === 'confirmation' && fz.ok && fz.sec === b.sec && M.made.some((z) => z.kind === 'merge' && z.sec === b.sec && [z.aId, z.bId].includes(id_)) && M.made.some((z) => z.kind === 'confirm' && z.known && z.id === id_ && z.sec !== b.sec);
     if (a2Same) ex.q812GoToSameSection = (ex.q812GoToSameSection || 0) + 1;
     const want = kind === 'split' ? fz.ok && fz.from === b.splitFrom && !fz.elsewhere && fz.sec !== b.sec && fz.inView : fz.ok && fz.known && fz.thing === id_ && (fz.sec !== b.sec || a2Same) && fz.inView;
-    ok(P1, c1, RC.goToElse, want, `${what}: Go to the ${kind} on ${id_} in reply ${b.sec?.slice(0, 8)}: ${fz.ok ? `the focus is in ${JSON.stringify(fz)}` : `the focus is on ${fz.at}`}`);
+    // Task AN (Q-M8-7 A, 2026-12-20): for a known survivor of merges made in two sections the admission does not hold (its
+    // confirmation is shown once, where it was made, CV-O2 (iii)): such a case is judged under RC.anQ87Conf, not goToElse
+    if (a2Same && anSurvivors2(o).includes(id_)) { anc('q87GoToJudged'); ok(P1, c1, RC.anQ87Conf, false, `${what}: Go to the confirmation on ${id_} in reply ${b.sec?.slice(0, 8)} brings a confirmation in the same section (${JSON.stringify(fz)}); ${id_} is the survivor of merges shown in two sections`); }
+    else ok(P1, c1, RC.goToElse, want, `${what}: Go to the ${kind} on ${id_} in reply ${b.sec?.slice(0, 8)}: ${fz.ok ? `the focus is in ${JSON.stringify(fz)}` : `the focus is on ${fz.at}`}`);
     // Task Q: the pointer's text and its link agree (CV-O2 (ii), (iii): the text names Reply {h}, the link brings the
     // authoritative block or confirmation; J-M8-5, J-M8-6). Judged when the text names one reply and the focus is on a target
     const noteT = (kind === 'split' ? b.splitElsewhereNote : b.confirmedElsewhereNote)[0] || ''; const named = [...noteT.matchAll(/in Reply ([0-9a-f]{8})./g)].pop()?.[1] ?? null;
@@ -2555,11 +2842,11 @@ async function runSession(i, browser, opts = {}) {
           if (w) { const old = M.dec.get(it.key); if (!(old && old.d === d && old.by === M.name && old.reply?.rp === src?.rp)) M.dec.set(it.key, { d, by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); M.cleared.delete(it.key); } } }
       else if (x < 0.85) { const c = items.filter((it) => it.acts.clear); if (c.length) { const it = rj.pick(c); const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } } }
       else if (x < 0.93) { // Clear decision on an act made in a section: its merge note, its authoritative split block, its confirmation
-        const c = [...o.blocks.filter((z) => z.confirmation && !z.splitFrom).map((z) => ['conf', z]), ...o.blocks.filter((z) => z.splitFrom && !z.splitElsewhere && z.allButtons.includes('Clear decision') && !z.confirmation).map((z) => ['split', z]), ...o.mergeNotes.filter((n) => n.clear).map((n) => ['merge', n])];
+        const c = [...o.blocks.filter((z) => z.confirmation && !z.splitFrom).map((z) => ['conf', z]), ...o.blocks.filter((z) => z.splitFrom && !z.splitElsewhere && z.allButtons.includes('Clear decision') && !z.confirmation).map((z) => ['split', z]), ...o.mergeNotes.filter((n) => n.clear && !n.undoOff /* Task AN (P-Q1): a disabled Undo merge is not pressable */).map((n) => ['merge', n])];
         if (c.length) { const [kind, z] = rj.pick(c);
           if (kind !== 'merge') await doClearConfirm(z);
-          else { let cleared_ = null; const idx = o.mergeNotes.indexOf(z); const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: o.undoName, exact: true }); /* Task Z: Undo merge */ rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
-            if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `known step ${s}`);
+          else { let cleared_ = null; const idx = o.mergeNotes.indexOf(z); const anPre = anBeforeUndo(); const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: o.undoName, exact: true }); /* Task Z: Undo merge */ rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
+            if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `known step ${s}`); anAfterUndo(anPre, e, `known step ${s}: Undo merge`);
               // Task P (m8-p-a V-O session 25): "Clear decision on the act removes it … and the other sections show the thing's
               // blocks as they would without the act" (CV-O2). A standing split of one of the merge's things that moved an
               // attribute only the merge brought no longer moves it: the page shows it on its own thing's block again, in no
@@ -2635,9 +2922,9 @@ async function runSession(i, browser, opts = {}) {
     const blk = (id) => o.blocks.find((z) => !z.known && !z.splitFrom && z.report === h && z.id === id);
     const pickT1 = async (radios, nR) => { const ids = await radios.evaluateAll((rs) => rs.map((e) => e.getAttribute('data-thing'))); const j = ids.indexOf('t1'); return j >= 0 ? j : r.int(0, nR - 1); };
     const mergeIn = async () => { const b = r.bool(0.8) ? blk('t2') : blk('t1'); if (b && b.buttons.includes('Merge with…')) await doMerge(b, r, o.items, o.blocks, b.id === 't2' ? pickT1 : null); };
-    const undo = async () => { const z = o.mergeNotes.find((n) => n.clear); if (!z) return; let cleared_ = null; const idx = o.mergeNotes.indexOf(z);
+    const undo = async () => { const z = o.mergeNotes.find((n) => n.clear && !n.undoOff /* Task AN (P-Q1) */); if (!z) return; let cleared_ = null; const idx = o.mergeNotes.indexOf(z); const anPre = anBeforeUndo();
       const w = await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"]').filter({ visible: true }).nth(idx).getByRole('button', { name: o.undoName, exact: true }); rec.push({ t: 'clearThingAct', merge: true, nth: idx }); cleared_ = { pair: pairKey(z), sec: z.sec }; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((y) => y.ref)) });
-      if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `UAT-3 step ${step}`); } } };
+      if (w && cleared_) { const e = M.made.find((y) => y.kind === 'merge' && y.P === cleared_.pair && y.sec === cleared_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, `UAT-3 step ${step}`); anAfterUndo(anPre, e, `UAT-3 step ${step}: Undo merge`); } } };
     await setName(r.bool(0.85) ? 'Aaron Damiano' : r.pick(NAMES)); await mergeIn(); decTextsOk(o, 'UAT-3 merge'); v3(o); await save('UAT-3 after the merge');
     let mergeAny = null;
     if (chain) {
@@ -2663,6 +2950,69 @@ async function runSession(i, browser, opts = {}) {
       if (r.bool(0.6)) await save(step);
     }
     await exportCheck('UAT-3 export'); await save('UAT-3 final');
+  }
+  // Task AN: the file-mode recovery, as a function of its draws (R), so that V-Q1's project sessions recover with their own
+  // fork (task-an) and file mode keeps r's draws (recovery(r)). A disabled control is not pressable (P-Q1): the selectors
+  // pass over a disabled Undo merge, and the split's Clear decision, enabled, is pressed instead
+  async function recovery(R) {
+    step = 'recovery';
+    if (!M.name) await setName(R.pick(NAMES));
+    for (let guard = 0; guard < 20; guard++) { let cleared_ = null; const n0 = await page.locator('[data-testid="merge-note"] button:not([disabled]), [data-testid="thing"][data-split-from] > button:not([disabled]), [data-testid="thing"][data-split-from] button:not([disabled])').filter({ hasText: /^\s*(Clear decision|Undo merge)\s*$/ }).count(); /* Task Z: Undo merge on a merge note */ if (!n0) break; const anPre = anBeforeUndo(); await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"] button:not([disabled]), [data-testid="thing"][data-split-from] button:not([disabled])').filter({ hasText: /^\s*(Clear decision|Undo merge)\s*$/ }).first(); const what_ = await btn.evaluate((b) => { const n = b.closest('[data-testid="merge-note"]'); const th = b.closest('[data-testid="thing"]'); return { merge: !!n, pair: n ? [...(n.querySelector('[data-testid="merge-note-text"]') || n).querySelectorAll('[data-quoted]')].slice(0, 2).map((q) => q.textContent.replace(/\s+/g, ' ').trim()).join('|') : null, sec: b.closest('[data-testid="reply"]')?.dataset.report ?? null, from: th?.getAttribute('data-split-from') ?? null }; }); rec.push({ t: 'clearThingAct', merge: what_.merge }); cleared_ = what_; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) });
+      if (cleared_) { const c_ = cleared_; const e = M.made.find((z) => (c_.merge ? z.kind === 'merge' && z.P === c_.pair : z.kind === 'split' && z.from === c_.from) && z.sec === c_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, 'recovery'); } anAfterUndo(anPre, e, 'recovery'); } }
+    for (const it of o.items) if (it.acts.clear && it.dec.startsWith('Rejected')) { const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
+    for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) await doConfirm(bl);
+    if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(o.items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const w = await act('acceptAll', async () => { rec.push({ t: 'bulk' }); await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); rec.push({ t: 'dialog', name: 'Confirm' }); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, undec); if (w) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length}`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); } } }
+    decTextsOk(o, 'recovery'); v3(o);
+  }
+  // ---- Task AN: V-Q1 (the registrar's decision round of 2026-12-20: "Approve V-Q1 as an extension of the existing
+  // saved-view checks"; CV-O4, PR-O3(c)). Until Task AN no G2 session saved in project mode (save() returns before the
+  // press) and none opened a saved SDD in the saved view: only H-O3's fixed scenes W-PRJ-Δ17–Δ21 judged that view (CV-O4's
+  // cards, index and first lines by cv04Check, on the full/ fixture; purity in W-PRJ-Δ19). Now each G2 project session,
+  // after its last step and work-file check, saves to the project (recovering first, with its own fork task-an, when the
+  // preview would not save), opens the saved SDD again from the project tree, judges the view by H-O3's cv04Check against
+  // the bytes saved, then follows every end link and opens and closes every details element, and judges that nothing was
+  // written, downloaded or requested
+  async function vq1() {
+    const ran = r.fork('task-an'); step = 'V-Q1'; rec.push({ t: 'step', step });
+    if (previewOf(o).kind !== 'save') { anc('vq1Recovered'); await recovery(ran); await workCheck('work file after the V-Q1 recovery'); }
+    const pk = previewOf(o).kind; if (pk !== 'save') { anc(`vq1NotSavable ${pk}`); return; }
+    await page.waitForFunction(() => /^Draft saved/.test(document.querySelector('[data-testid="work-status"]')?.textContent ?? ''), null, { timeout: 10000 }).catch(() => {});
+    rec.push({ t: 'saveToProject' }); await page.getByRole('button', { name: 'Save SDD to project', exact: true }).click();
+    let path = null; try { await page.waitForFunction(() => /^Saved to the project: sdd\//.test(document.querySelector('[data-testid="message"]')?.textContent ?? '') && /^SDD · /.test(document.querySelector('[data-testid="pane-title"]')?.textContent ?? ''), null, { timeout: 15000 }); await settle(); path = (await page.locator('[data-testid="message"]').innerText()).replace('Saved to the project: ', '').trim(); } catch { }
+    if (!path) { anc('vq1NotCommitted'); ex.notes.push(`V-Q1: Save SDD to project did not commit: ${JSON.stringify(await page.locator('[data-testid="message"]').innerText().catch(() => null))}`); return; }
+    anc('vq1Saves');
+    const text = await page.evaluate(async (pth) => { let d = await (await navigator.storage.getDirectory()).getDirectoryHandle('V-O project'); const ps = pth.split('/'); for (const x of ps.slice(0, -1)) d = await d.getDirectoryHandle(x); return (await (await d.getFileHandle(ps.at(-1))).getFile()).text(); }, path);
+    let J; try { J = JSON.parse(text); } catch { fail(P3, c3, RC.anVQ1Agree, `V-Q1: the SDD saved at ${path} is not JSON`); return; } corpus.addJson(text);
+    const snap = () => page.evaluate(async () => { const out = {}; const walk = async (dir, pre) => { for await (const [n, hd] of dir.entries()) { const q = pre ? `${pre}/${n}` : n; if (hd.kind === 'directory') { out[`${q}/`] = 'dir'; await walk(hd, q); continue; } const f = await hd.getFile(); const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())); out[q] = `${[...d].map((x) => x.toString(16).padStart(2, '0')).join('')} ${f.size} ${f.lastModified}`; } };
+      await walk(await (await navigator.storage.getDirectory()).getDirectoryHandle('V-O project'), ''); return JSON.stringify(Object.fromEntries(Object.entries(out).sort())); });
+    await page.waitForTimeout(1500); const s0 = await snap();
+    // open it again, as a person does (W-PRJ-Δ19): a new load, Open project folder, the SDD in the tree
+    await load(); const req0 = requests.length, dl0 = dlSeen.length;
+    await page.getByRole('button', { name: 'Open project folder', exact: true }).click(); await page.locator('[data-testid="tree"], [data-testid="not-a-project"]').first().waitFor({ timeout: 10000 }); await settle();
+    const tree = page.getByRole('navigation', { name: 'Project' }).getByRole('tree', { name: 'Project' });
+    const earlier = tree.locator('[data-testid="earlier"]'); if ((await earlier.count()) && (await earlier.first().getAttribute('aria-expanded')) === 'false') { await earlier.first().click(); await settle(); }
+    const row = tree.locator(`[data-testid="sdd"][data-key="${path}"]`); if (!(await row.count())) { fail(P3, c3, RC.anVQ1Agree, `V-Q1: no tree row for the SDD saved at ${path}`); return; }
+    await row.first().click(); await page.locator('[data-testid="read-only"]').waitFor({ timeout: 10000 }).catch(() => {}); await settle();
+    // savedView reads every text with its white space collapsed (as RV-O1's texts are read); a G4 label holding a line or
+    // paragraph separator (its hostile labels) is compared so: the SDD's thing labels, collapsed, in a copy given to cv04Check
+    const Jv = JSON.parse(text); for (const t of [...(Jv.things || []), ...(Jv.retiredThings || [])]) if (t && typeof t.label === 'string' && t.label !== norm(t.label)) { t.label = norm(t.label); anc('vq1LabelCollapsed'); }
+    const v = await HO3.savedView({ p: page }); let res = HO3.cv04Check(v, Jv, `V-Q1 (${path})`, { form: 'review' });
+    // cv04Check takes "a reference or containment" from the SDD's mappings (its fixture has every one mapped); UI-CONTRACT
+    // (A review item's relationship line) gives a rel-text to each reference and containment item, saved or not: an item
+    // the inventory makes a reference or containment (ENDS) and the SDD does not map as one is not held against the page
+    if (res !== true) { const rest = String(res).split(' | ').filter((m) => { const x = /: the item (.+) \(not a reference or containment\) has a rel-text$/.exec(m); if (!x || !ENDS.has(x[1])) return true;
+      const mp = (J.mappings || []).find((q) => q.key === x[1]); anc(`vq1RelItemNotMapped ${mp ? `in mappings as ${mp.kind}` : (J.open || []).some((q) => (q?.key ?? q) === x[1]) ? 'in open' : 'neither'}`); return false; });
+      res = rest.length ? rest.join(' | ') : true; }
+    ok(P3, c3, RC.anVQ1Agree, res === true, String(res).slice(0, 900));
+    const links = page.locator('main a[data-testid="rel-end"]'); const nL = await links.count(); let followed = 0;
+    for (let k = 0; k < nL; k++) { try { await links.nth(k).click({ timeout: 5000 }); followed++; await settle(); } catch { anc('vq1LinkNotClickable'); } }
+    const det = page.locator('main details'); const nD = await det.count(); let toggled = 0;
+    for (let k = 0; k < nD; k++) { const sm = det.nth(k).locator(':scope > summary'); if (await sm.isVisible().catch(() => false)) { await sm.click({ timeout: 5000 }).catch(() => {}); toggled++; } }
+    for (let k = nD - 1; k >= 0; k--) { const d = det.nth(k); if ((await d.getAttribute('open').catch(() => null)) !== null && (await d.locator(':scope > summary').isVisible().catch(() => false))) await d.locator(':scope > summary').click({ timeout: 5000 }).catch(() => {}); }
+    await settle(); await page.waitForTimeout(1500); const s1 = await snap();
+    anc('vq1Links', followed); anc('vq1Details', toggled);
+    const nreq = requests.slice(req0), ndl = dlSeen.slice(dl0);
+    ok(P3, c3, RC.anVQ1Pure, s1 === s0 && !nreq.length && !ndl.length, `V-Q1 (${path}; ${followed} of ${nL} end links followed, ${toggled} details opened and closed): ${s1 === s0 ? '' : `the project's files changed: ${JSON.stringify(Object.entries(JSON.parse(s1)).filter(([k, x]) => JSON.parse(s0)[k] !== x).concat(Object.keys(JSON.parse(s0)).filter((k) => !(k in JSON.parse(s1))).map((k) => [k, 'removed']))).slice(0, 400)}; `}${nreq.length ? `requests ${JSON.stringify(nreq.slice(0, 5))}; ` : ''}${ndl.length ? `downloads ${JSON.stringify(ndl)}` : ''}`);
   }
   const label = (b) => { const ps = M.prompts.length; return ps; };
   try {
@@ -2799,20 +3149,14 @@ async function runSession(i, browser, opts = {}) {
     if (!M.mismatch && !PROJECT) {
       let fin = await save('final');
       if (!fin) { // recovery: undo merges and splits, clear rejected items, confirm every thing classed as information content, accept all
-        step = 'recovery';
-        if (!M.name) await setName(r.pick(NAMES));
-        for (let guard = 0; guard < 20; guard++) { let cleared_ = null; const n0 = await page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] > button, [data-testid="thing"][data-split-from] button').filter({ hasText: /^\s*(Clear decision|Undo merge)\s*$/ }).count(); /* Task Z: Undo merge on a merge note */ if (!n0) break; await act('clearThingAct', async () => { const btn = page.locator('[data-testid="merge-note"] button, [data-testid="thing"][data-split-from] button').filter({ hasText: /^\s*(Clear decision|Undo merge)\s*$/ }).first(); const what_ = await btn.evaluate((b) => { const n = b.closest('[data-testid="merge-note"]'); const th = b.closest('[data-testid="thing"]'); return { merge: !!n, pair: n ? [...(n.querySelector('[data-testid="merge-note-text"]') || n).querySelectorAll('[data-quoted]')].slice(0, 2).map((q) => q.textContent.replace(/\s+/g, ' ').trim()).join('|') : null, sec: b.closest('[data-testid="reply"]')?.dataset.report ?? null, from: th?.getAttribute('data-split-from') ?? null }; }); rec.push({ t: 'clearThingAct', merge: what_.merge }); cleared_ = what_; await btn.click(); await settle(); return true; }, new Set(slotKeys), { relMayClear: true, thingAct: true, conf: new Set(o.blocks.map((z) => z.ref)) });
-          if (cleared_) { const c_ = cleared_; const e = M.made.find((z) => (c_.merge ? z.kind === 'merge' && z.P === c_.pair : z.kind === 'split' && z.from === c_.from) && z.sec === c_.sec); if (e) { M.made.splice(M.made.indexOf(e), 1); afterClear(e, 'recovery'); } } }
-        for (const it of o.items) if (it.acts.clear && it.dec.startsWith('Rejected')) { const w = await act('clear', () => itemButton(it.idx, 'Clear decision'), new Set([it.key]), { key: it.key }); if (w) { M.dec.delete(it.key); if (carriedOf(it.key)) { M.recon.delete(it.key); M.cleared.add(it.key); } } }
-        for (const bl of o.blocks) if (bl.buttons.includes('Confirm assessed') && !bl.confirmation) await doConfirm(bl);
-        if (o.bulk.length) { const n = Number(o.bulk[0].match(/\d+/)[0]); const undec = new Set(o.items.filter((it) => it.dec === '' && it.acts.accept).map((it) => it.key)); const w = await act('acceptAll', async () => { rec.push({ t: 'bulk' }); await page.getByRole('button', { name: o.bulk[0], exact: true }).click(); rec.push({ t: 'dialog', name: 'Confirm' }); await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click(); await settle(); return true; }, undec); if (w) { const changed = o.items.filter((it) => undec.has(it.key) && it.dec === `Accepted by ${M.name}`); ok(P1, c1, 'Accept all N decides exactly N undecided items', changed.length === n, `bulk ${n}: ${changed.length}`); for (const it of changed) { const src = replyOfKey(it.key); M.dec.set(it.key, { d: 'accept', by: M.name, t0: w.t0, t1: w.t1, reply: src && { rp: src.rp, m: src.m } }); } } }
-        decTextsOk(o, 'recovery'); v3(o);
+        await recovery(r);
         fin = await save('final (recovered)'); if (fin) ex.saves.recovered = (ex.saves.recovered || 0) + 1;
       }
     }
     await exportCheck('export at the end');
     { const st_ = strayDownloads(); ok(P1, c1, RC.pureNoDownload, st_.length === 0, `downloads outside a save or an export: ${JSON.stringify(st_).slice(0, 300)}`); } // Task R
     if (PROJECT) await workCheck('work file at the end');
+    if (PROJECT && !M.mismatch) await vq1(); // Task AN (V-Q1): the project session saves, and its SDD is opened in the saved view
     // Task J: the known phase (rj: a share of the file-mode sessions whose last save downloaded)
     if (!PROJECT && !M.mismatch && M.lastSave && rj.bool(KNOWN_RATE)) await knownPhase(M.lastSave);
     ok(P2, c2, 'the request log after load is empty', requests.length === 0, requests.slice(0, 5).join(', '));
@@ -2849,6 +3193,7 @@ function write(final) {
     fixedTexts: { fixed: [...FIXED], fixedPatterns: FIXED_RE.map(String), pageMessages: PAGE_MESSAGES, cs6Messages: CS6_MESSAGES.map((m) => ({ code: m.code, message: m.message })) },
     counts: { ...Object.fromEntries(['exportsChecked', 'workFilesChecked', 'dismissals', 'rejectThingScopeC', 'rejectThingScopeCItems', 'rejectThroughMerge', 'sameReplyAfterItsSectionWent', 'pasteForReplacedPrompt', 'pasteForReplacedPromptValidated', 'g2NoteJudged', 'g2NoteNotJudged', 'g2NoteNoWrite', 'g2UnacceptedType', 'g2TwoReferents', 'g2RejectedType', 'g2SaveJudged', 'g2SaveNotJudged', 'nullEqUnchanged', 'nullEqNoop', 'nullEqBySave', 'unnamedAttempts', 'goToMerge', 'goToElse', 'noteDetermined', 'noteUndetermined', 'noteKeyJudged', 'noteBlockJudged', 'noteQ82', 'noteChain', 'noteAmbiguous', 'noteUncertain', 'noteRejectedType', 'noteNoModel', 'chooserJudged', 'madeInKeptJudged', 'madeInNotJudged', 'madeRepeatFail', 'madeGone', 'splitElsewhereJudged', 'confElsewhereJudged', 'sectionGoesJudged', 'sectionGoesNotJudged', 'mergeNotModelled', 'splitNotModelled', 'mergeNoteNotByPair', 'rtPrevAbout', 'q82TwoRefs', 'q85Wording', 'sceneBlockAbsent', 'knownCoverageChecks', 'knownSurvivorTwoSections', 'rtTwoSplitsOfOneThing', 'rejectThroughMergeC', 'rtMembershipJudged', 'rtMembershipUnknown', 'rtSplitMovedElsewhere', 'rtSplitOfRelabelled', 'rowThingAcceptedType', 'mergeChainPointer', 'chooserSplitMoved', 'splitTwoSections', 'chainNeutralJudged', 'chainDeterminedJudged', 'chainKeyNotComputed', 'splitRelabelled', 'goToChain', 'splitTwoInOneSection', 'batchNoCurrent', 'pointerNotJudged', 'q812TwoRefs', 'earlierKnownJudged', 'earlierKnownNoItem', 'earlierStaysJudged', 'q812ConfOnMergeBlock', 'noteKeyWrittenJudged', 'earlierOwnMergeNotJudged', 'earlierOwnMergeJudged', 'noteNeutralDetermined', 'chainNeutralAllDetermined', 'noteNeutralSaveJudged', 'noteNeutralSaveNotJudged', 'noteNeutralSurvivorRetired', 'g2EvidenceDisagrees', 'q813Open', 'q813Written', 'q813SplitOpen', 'q813SplitWritten', 'clearConfirmViaKnownMerge', 'pointerOfJudgedInChain', 'chainNoteNotPlaced', 'splitOfTwoUndone', 'rtSplitMovedToRecord', 'clearSplitKnownViaMerge', 'knownSplitKeptThroughMerge', 'viaMergeThroughKnown', 'reliancePromptRetried', 'clearMergeSplitShrunk', 'q812GoToSameSection', 'goToNamedJudged', 'goToNamedNotJudged', 'zChecked', 'zHolds', 'zSelects', 'zExplainUnjudged', 'zFieldNamesUnjudged', 'zOrderUnjudged'].map((k) => [k, sessions.reduce((a, s) => a + (s.ex?.[k] || 0), 0)])), zNotHolds: sum((s) => s.ex?.zNotHolds), zExplainUnjudgedWhy: sum((s) => s.ex?.zExplainUnjudgedWhy), zHoldsSessions: sessions.filter((s) => s.ex?.zHolds).map((s) => Number(s.seed.split('/').pop())), rtPrevOutcome: sum((s) => s.ex?.rtPrevOutcome), chooserQ82: sum((s) => s.ex?.chooserQ82), lQ1: sum((s) => s.ex?.lQ1), q812Form: sum((s) => s.ex?.q812Form), rowThingUnjudgedWhy: sum((s) => s.ex?.rowThingUnjudgedWhy), q812Conf: sum((s) => s.ex?.q812Conf), pq2SplitMergedAway: sum((s) => s.ex?.pq2SplitMergedAway), pq2Sessions: sessions.filter((s) => s.ex?.pq2SplitMergedAway).map((s) => Number(s.seed.split('/').pop())),
       // Task K: the open states, counted apart (Q-M8-6, Q-M8-8 by outcome; Q-M8-7 by what the block offers), with their sessions
+      an: sum((s) => s.ex?.an), anSessions: Object.fromEntries(['reopenReached', 'undoDepends', 'q87ActsJudged', 'q87ConfJudged', 'q84Judged', 'y1Judged', 'zq3Judged', 'zq4Judged', 'vq1Saves', 'undoOrphanSaves', 'rtAboutJudged'].map((k) => [k, sessions.filter((s) => s.ex?.an?.[k]).map((s) => Number(s.seed.split('/').pop()))])), // Task AN
       openScope: sum((s) => s.ex?.openScope), openScopeSessions: sessions.filter((s) => s.ex?.openScope).map((s) => Number(s.seed.split('/').pop())), q87: sum((s) => s.ex?.q87), q87Sessions: sessions.filter((s) => s.ex?.q87).map((s) => Number(s.seed.split('/').pop())), carriedSessions: sessions.filter((s) => s.carriedSession).length, carriedMappingsVerified: sessions.reduce((a, s) => a + (s.ex?.carriedVerified || 0), 0), mappingsChecked: sessions.reduce((a, s) => a + (s.ex?.mappingsChecked || 0), 0), thingsChecked: sessions.reduce((a, s) => a + (s.ex?.thingsChecked || 0), 0), thingsFromReply: sessions.reduce((a, s) => a + (s.ex?.thingsFromReply || 0), 0), multiBatchSessions: sessions.filter((s) => (s.batches || 0) >= 2).length, crashed: sessions.filter((s) => s.crashed).length },
     regressions: Object.fromEntries(Object.entries(REGRESSIONS).map(([k, ids]) => { const ran = sessions.filter((s) => ids.includes(Number(s.seed.split('/').pop()))); return [k, { sessions: ids.length, ran: ran.length, failing: ran.filter((s) => !s.ok).map((s) => Number(s.seed.split('/').pop())).sort((a, b) => a - b) }]; })),
     // Task J: the known things (V-O1 as revised 2026-12-14): how often the sessions reach them
