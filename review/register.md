@@ -1237,3 +1237,65 @@ registry, citation, digest and vendor-pin checks. Merged at `55ac58f`; its tree 
   recorded as **skipped at `55ac58f`**; given byte identity and the earlier passing check, it does not block the
   offline pilot. The release notes now say that aggregation preserves exact parsed integer counts, with the agreed
   JSON-parsing limitation.
+
+## Service v1.0 and operator v1.0 accepted; release v3.0.0 (2026-12-21, appended; sections above unamended)
+
+The registrar accepted prop-008 on 2026-12-21: application v3.0.0, writing `sddVersion` 4. A reply first names the
+things a source is about, and each attribute says which thing it is `about` and its `role`.
+- **Directions:**
+  - `review/proposals/prop-008/m8/registrar-direction-2026-12-21.md` accepted the orchestrator's settlements V1, V2
+    and W1 and approved the merge, which was made at `cb73b5b`.
+  - `…-2026-12-21b.md` lifted the release-tagging hold and directed this release. No further UAT was required.
+- **UAT:** Aaron Damiano's U4 and U5 passes on `2e6bb806` stand for the final page `19c068c2`. A replay of U1–U5
+  shows the same texts on both, apart from the saved file's name (`m8/V3-UAT.md`, `m8/replay-19c068c2/`).
+- **The round's record:** `review/proposals/prop-008/m8/CLOSEOUT.md`, with its decisions, failure accounting, gates
+  and disclosures. `m8/ISSUES.md` holds the full list.
+- **Failure accounting:** the final round found one page defect, fixed by V2: a split showed `… is about — (—) …`.
+  Its other failures were harness defects, each fixed. The earlier page defects J-M8-1 to J-M8-17 are all fixed.
+
+All evidence below is from the merge commit `cb73b5b` on `ubuntu-24.04` (Node 22.23.5, Chromium 141.0.7390.37). Fresh
+seeds: `rc-cb73b5b…` (V-S), `rc-vo-cb73b5b…` (V-O).
+
+- **Release verification, run 50801781823 (both jobs green):**
+  - OS-1 independent judge: 608 checks, 0 failed.
+  - E-S1 worst 239 ms (≤ 2 s); E-S2 worst 178 ms on 5,233 slots (≤ 5 s); E-S3 one batch of 70,855 bytes.
+  - V-S1 to V-S10 at full n: no violation, none incomplete.
+  - **V-O1 300/300, V-O2 300/300, V-O3 300/300**, on the page with sha256 `19c068c2…cff6`.
+- **Operator acceptance, run 50801781862 (local):**
+  - core and CLI checks 281/281; project-mode checks 46/46;
+  - 644 CLI witnesses under the network guard;
+  - registry (557 rows), embedded digests (5,409), oracles, citations (345), every vendor pin;
+  - H-O1 144/144, H-O2 3/3, H-O3 25/25;
+  - H-S1 in a container with networking disabled.
+- **The published page:**
+  - Pages deploy run 50801781828.
+  - Acceptance against the published page, run 50801953839: H-O1 143/143. E-O3, the payload measure of the local
+    build, does not run against a URL, as before.
+  - The published page's sha256 is `19c068c2…cff6`, the same as the CI build's.
+- **Also green on the same page:**
+  - prop-008 `05db801` and `b45fc99` (`m8/ci-05db801/`, `m8/ci-b45fc99/`);
+  - `main` `aa6bc7e`, which changes only `tools/comms-inbox.mjs` (Pages run 50815585220; acceptance 50815585287; the
+    published page 50815801723).
+- **The independent judge** (`m8/judge.md` §AS), on the final harness: H-O1 144/144; all 26 recorded V-O sets with
+  every pin; two fresh draws of 120 sessions, both passing; the control still caught.
+- **SDD §10:** gates 1–7 hold. **SDD-operator §14:** gates 1–7 hold. **ACCEPT holds.**
+- **Readiness is READY** for service v1.0 and operator v1.0.
+- **Accepted limitations** (the registrar's directions of 2026-12-20 (second) and 2026-12-21):
+  - Merge with… offers only the block's own reply's things and the known things. Merges across reply sections are a
+    deferred capability (V1).
+  - A split that R-S39 would refuse keeps the carried mapping, and the save is refused (V2).
+  - A split-moved attribute that a later reply puts about its own thing is shown on that thing's block (W1; AM-Q1 in
+    the backlog).
+  - Attribute relations are not on the saved SDD's cards or relationship index; the review shows them (UAT2-Q3).
+  - A merge is saved under its survivor's key and label (R-S39), and a merge's label cannot be edited (backlog).
+  - Backlog presentation items: O-Q1; Observation A; the card heading's article (`What a Organization record is`);
+    the earlier item form of the review under a saved SDD's cards.
+- **Open, not blocking:**
+  - OS-9 (NSC dates and times have datatype `null`).
+  - OS-11 (an all-carried rerun cannot be saved).
+  - OS-13: the RML consumer's assessment of the version-4 format is still outstanding. A change after it would be
+    made by a supersession event.
+  - OS-14 (richer diagnostics, a follow-up).
+  - GitHub's Node 20 deprecation warning, unchanged.
+- **Release `v3.0.0`** is tagged on the commit that records this entry. Its asset is `sdd-v3.0.0.html`, sha256
+  `19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`. Earlier tags and releases are unchanged.

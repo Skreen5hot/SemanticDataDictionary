@@ -7,22 +7,29 @@ enterprise LLM through a copy-paste relay and accepted by a named person.
 
 **Governing documents.**
 - Decisions: [`DECISIONS.md`](DECISIONS.md), ADR-001 to ADR-011 (ADR-011: SDD reads the NSC).
-- Spec pair: [`../spec/sdd-service.md`](../spec/sdd-service.md) v0.8 and
-  [`../spec/sdd-operator.md`](../spec/sdd-operator.md) v0.9, both READY on the reference runs of 2026-12-07.
-- Evidence and rulings: [`../review/register.md`](../review/register.md). Current proposal:
+- Spec pair: [`../spec/sdd-service.md`](../spec/sdd-service.md) v1.0 and
+  [`../spec/sdd-operator.md`](../spec/sdd-operator.md) v1.0, both READY on the reference runs of 2026-12-21 and
+  released as v3.0.0. (v0.8 and v0.9 were READY on 2026-12-07 for the v2.0 candidates.)
+- Evidence and rulings: [`../review/register.md`](../review/register.md). Latest proposal released:
+  [prop-008](../review/proposals/prop-008/prop-008.md) (v3.0.0); before it,
   [prop-007](../review/proposals/prop-007/prop-007.md).
 - Messages to and from other teams: `communications/`, under the shared protocol in `Skreen5hot/communications`
   (see [`../CLAUDE.md`](../CLAUDE.md)).
 - Method: *The Falsifiable Spec v0.4* (Specification-Refinement-System).
 
-## Where things stand (2026-12-10)
+## Where things stand (2026-12-21)
 
 | | Version | State |
 |---|---|---|
-| Current release | `v1.2.0` (`7d5d6f6`): service v0.7, operator v0.8, `sddVersion` 2 | Accepted by the registrar 2026-12-05 (project mode, EPS milestone M3). Reads Jira Assets schemas only |
-| Release candidate | `v2.0.0-rc.2` (`55ac58f`): service v0.8 (R-S30 amended), operator v0.9, `sddVersion` 3; paired with NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) | Reference-verified 2026-12-10 and published as a prerelease, asset `sdd-v2.0.0-rc.2.html`, sha256 `8f805ee9…f836`. Reads a Jira Assets schema or an NSC. Final acceptance follows the pilot (N-5) |
+| Current release | `v3.0.0`: service v1.0, operator v1.0, `sddVersion` 4 (prop-008) | Accepted by the registrar 2026-12-21; asset `sdd-v3.0.0.html`, sha256 `19c068c2…cff6`. Reads a Jira Assets schema or an NSC; a reply names the things a source is about (`review/register.md`) |
+| Previous release | `v1.2.0` (`7d5d6f6`): service v0.7, operator v0.8, `sddVersion` 2 | Accepted by the registrar 2026-12-05 (project mode, EPS milestone M3). Reads Jira Assets schemas only |
+| v2.0 release candidate | `v2.0.0-rc.2` (`55ac58f`): service v0.8 (R-S30 amended), operator v0.9, `sddVersion` 3; paired with NSC-GEN v0.4.1 (`effddf0`, `nsc-gen/1.2.0`) | Reference-verified 2026-12-10 and published as a prerelease, asset `sdd-v2.0.0-rc.2.html`, sha256 `8f805ee9…f836`. Reads a Jira Assets schema or an NSC. Final acceptance follows the pilot (N-5) |
 | Earlier candidate | `v2.0.0-rc.1` (`4e8245a`) | Kept, unchanged (asset sha256 `fc5a0009…12317f`). Reads v0.4.1's multi-line entries as ignored extensions |
-| `main` | the release candidate, plus documentation | The online page serves `main`, so it shows v2.0 |
+| `main` | v3.0.0, plus documentation | The online page serves `main`, so it shows v3.0.0. The v2.0 line's rc.3 (prop-009, page `47a82a54`) was merged to `main` on 2026-12-20 but not published as a release |
+
+**v3.0.0 released** (2026-12-21), by the registrar's directions of 2026-12-21
+(`review/proposals/prop-008/m8/registrar-direction-2026-12-21.md` and `-21b.md`). prop-008 was merged at `cb73b5b`,
+and the reference runs passed there. The round's record is `review/proposals/prop-008/m8/CLOSEOUT.md`.
 
 prop-007 steps N-1 to N-4 are done and merged. **N-5, the pilot, was run on 2026-12-11** ([`PILOT-RESULT.md`](PILOT-RESULT.md)): the technical path worked first time; the review found that attributes are not classified by what they are about (prop-008). **The registrar's decision (2026-12-11, revised the same day):** release v2.0.0 with rc.2's behaviour unchanged and its [known limitations](KNOWN-LIMITATIONS-v2.0.md), the template wording among them, after a short save-and-reopen check by the partner on the unchanged rc.2 page ([`PILOT-RECHECK.md`](PILOT-RECHECK.md)). **The check passed the same day** ([result](PILOT-RESULT.md#the-save-and-reopen-check-2026-12-11)): decisions persist, including a mistaken acceptance, which the page cannot then reconsider. **Final release approval is held** while the registrar reviews a focused correction-workflow proposal, [prop-009](../review/proposals/prop-009/), and decides its scope against v2.0.0. No rc.3. The decision was first *fix, then release*, with the template wording as rc.3's only fix; building it showed that a template change breaks the replay of saved reviews (backlog: *Template pinning*), so the registrar withdrew it. The Agent warning stays separate, for its own review, and none of this approves prop-008's implementation.
 

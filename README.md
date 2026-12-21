@@ -4,30 +4,29 @@ An edge-canonical service for building **Semantic Data Dictionaries**: machine-r
 existing data schema (object types, attributes, references), a Jira Assets schema or a Normalized Source Contract,
 onto realist BFO / CCO terms — without restructuring the source system.
 
-**Status:** `v1.2.0` (service spec v0.7, operator spec v0.8) is the current release: SDD v1.2, project mode, accepted
-by the registrar on 2026-12-05 (EPS milestone M3, [`validation/M3-validation.md`](validation/M3-validation.md)).
-**Release candidate `v2.0.0-rc.3`** (service spec v0.8, operator spec v0.9; ADR-011,
-[prop-007](review/proposals/prop-007/prop-007.md)) reads the **Normalized Source Contract** (NSC) beside the Jira
-Assets schema, paired with the contract producer NSC-GEN v0.4.1. It passed the reference runs on 2026-12-10 (rc.1,
-2026-12-07, stays available) and is prepared for the enterprise pilot
-([`project/PILOT-SESSION.md`](project/PILOT-SESSION.md)); its final acceptance follows the pilot. rc.3 is **not yet
-published as a release**: its tagging is held. The latest published release candidate is `v2.0.0-rc.2`.
-**The `main` branch and the online page are the unreleased v3.0.0 candidate** (service spec v1.0, operator spec v1.0;
-[prop-008](review/proposals/prop-008/prop-008.md)), merged on 2026-12-21 with no release tag. Its page has SHA-256
-`19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`. This README still describes v2.0. See
-[`project/PLAN.md`](project/PLAN.md).
+**Status:** **`v3.0.0` is the current release** (service spec v1.0, operator spec v1.0, `sddVersion` 4;
+[prop-008](review/proposals/prop-008/prop-008.md)). The registrar accepted it on 2026-12-21. A reply first names the
+**things** a source is about. Each record type's referent is one of those things, and each attribute says which thing
+it is about and in what role (see the workflow below). Like v2.0, it reads a Jira Assets schema or a **Normalized
+Source Contract** (NSC). Its page has SHA-256 `19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`.
+- **The previous release** is `v1.2.0` (project mode, `sddVersion` 2).
+- **The v2.0 line** (ADR-011, [prop-007](review/proposals/prop-007/prop-007.md)) reads the NSC. Its release candidates
+  `v2.0.0-rc.1` and `v2.0.0-rc.2` stay available; rc.2 ran the enterprise pilot
+  ([`project/PILOT-SESSION.md`](project/PILOT-SESSION.md)). Its rc.3 was not published as a release.
+
+See [`project/PLAN.md`](project/PLAN.md).
 
 ## Use the application
 
 **Online:** <https://skreen5hot.github.io/SemanticDataDictionary/>. It serves the `main` branch and changes when `main`
-does. Since prop-008 was merged it is the **unreleased v3.0.0 candidate**, not a release. For a release, use one of the
-offline pages below. The page loads once and then makes no network request. Everything
+does. Today it serves the v3.0.0 release's bytes. To keep a fixed version, use an offline page. The page loads once and then makes no network request. Everything
 runs in your browser, and nothing you open or paste leaves your machine.
 
 **Offline (recommended inside an enterprise):**
 
 1. Download one release's page from [Releases](https://github.com/Skreen5hot/SemanticDataDictionary/releases):
-   `sdd-v1.2.0.html` (the current release) or `sdd-v2.0.0-rc.2.html` (the latest published release candidate). Check its SHA-256
+   `sdd-v3.0.0.html` (the current release), `sdd-v1.2.0.html` (the previous release) or `sdd-v2.0.0-rc.2.html` (the last
+   v2.0 release candidate). Check its SHA-256
    against the release notes (`Get-FileHash <file> -Algorithm SHA256`). The same bytes can be built from the release's
    tag with `node tools/build-site.mjs` (`dist/index.html`).
 2. Copy that one file to the offline machine and open it in a current Chromium-based browser (Chrome, Edge). It
@@ -59,7 +58,15 @@ Where the browser cannot open folders, the page says so and works with single fi
    - *Validated* means only that its structure, coverage, terms and categories passed the checks. The meaning is
      still yours to judge.
    - *Rejected* lists every problem; use **Build repair prompt** and relay again.
-4. Type your name, then **Accept** or **Reject** each mapping. Nothing is ever accepted for you. A reply may leave an
+4. Type your name, then **Accept** or **Reject** each item. Nothing is ever accepted for you.
+   - **Things (v3.0.0):** the reply first proposes the things the source is about, each with a class, a label,
+     evidence and a rationale. You decide each thing as well as each mapping.
+   - **Relations:** a relation from a record's referent to another thing is yours alone, chosen from checked
+     candidates.
+   - **Information content:** a thing classed as information content needs **Confirm assessed** before it can be
+     accepted.
+   - **Corrections:** **Merge with…** and **Split…** correct how the reply divided the things. **Reject thing**
+     rejects a thing and what a save would write about it. A reply may leave an
    attribute without a specific classification; the page then shows `iceClass — none asserted`, and accepting it
    records that no specific information content class is asserted (it is still a decision, unlike a rejected item,
    which stays open).
@@ -72,10 +79,11 @@ Where the browser cannot open folders, the page says so and works with single fi
    3. Unchanged mappings keep their original acceptance.
 
    A different term list re-opens everything for your decision, and so does a contract for another source (another
-   `contractId`). An SDD saved by v1.x (`sddVersion` 1 or 2) cannot be opened as the previous SDD in v2.0: start
-   again from the source.
+   `contractId`). In v3.0.0 the previous SDD must be `sddVersion` 4. An SDD saved by v2.0 (`sddVersion` 3) opens
+   read-only, and a new dictionary from the source starts with every item open and carries no acceptance. SDDs saved
+   by v1.x (`sddVersion` 1 or 2) are historical records and cannot be the previous SDD either.
 
-   **Known limit (v2.0, OS-11):** a rerun in which every mapping carries over, or a change that only removes items,
+   **Known limit (OS-11):** a rerun in which every mapping carries over, or a change that only removes items,
    makes no prompt and cannot be saved yet.
 
 **CLI (Node 22+), same core:** `node src/cli/sdd.mjs parse | skeleton | prompt | check | repair | accept | rerun …`.
@@ -93,8 +101,8 @@ The commands are listed in [`spec/sdd-service.md`](spec/sdd-service.md) §3.
 
 ## Specification
 
-The contract is the spec pair [`spec/sdd-service.md`](spec/sdd-service.md) (v0.8) and
-[`spec/sdd-operator.md`](spec/sdd-operator.md) (v0.9), governed by the decisions in
+The contract is the spec pair [`spec/sdd-service.md`](spec/sdd-service.md) (v1.0) and
+[`spec/sdd-operator.md`](spec/sdd-operator.md) (v1.0), governed by the decisions in
 [`project/DECISIONS.md`](project/DECISIONS.md). Its commitments:
 
 - **Record and referent are distinct.** Each object type maps to the class of the source record (an information
@@ -107,6 +115,9 @@ The contract is the spec pair [`spec/sdd-service.md`](spec/sdd-service.md) (v0.8
   where none is fixed yet (a contract's dates and times, opaque values) it is `null`, with a flag (R-S9, R-S28). An
   information content entity class is recorded when one is justified; otherwise `iceClass` is `null`, meaning no
   specific classification is asserted. No value property and no RDF projection is prescribed (R-S5).
+- **Things are explicit (v3.0.0).** A reply names the things a source is about. Every attribute says which thing it
+  is `about` and its `role`. Merges and splits of things are recorded as acts, with the person and time (R-S36 to
+  R-S43).
 - **Validated is not accepted.** Mechanical checks establish structure, coverage, terms and categories; only a
   named person accepts a mapping (ADR-004, R-S14).
 - **A mapping contract, not instance data.** SDD creates no RDF individuals, information bearers or

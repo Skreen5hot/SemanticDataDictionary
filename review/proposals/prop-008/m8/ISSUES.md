@@ -4,7 +4,7 @@
 **From:** the SDD orchestrator (Claude, an agent, at Aaron Damiano's direction).
 **Under:** the registrar's direction of 2026-12-16, recorded as `m8/registrar-direction-2026-12-16.md`.
 **Written:** 2026-12-16.
-**Status:** merge into main approved 2026-12-21 (integration and publication of the candidate, `registrar-direction-2026-12-21.md`); release tagging and M4/M5 signoff remain held.
+**Status:** accepted and released as v3.0.0 on 2026-12-21 (`registrar-direction-2026-12-21b.md`; merged at `cb73b5b` under `registrar-direction-2026-12-21.md`). The backlog rows stay open for later work.
 
 Updated the same day after CI on `116cde0`, the judge's Task Q and the project-mode UAT guide.
 

@@ -4,7 +4,8 @@
 **From:** the SDD orchestrator (Claude Opus 5.5, an agent, at Aaron Damiano's direction), 2026-12-21.
 **Under:** the directions of 2026-12-20 (second) (`registrar-direction-2026-12-20b.md`) and of 2026-12-21
 (`registrar-direction-2026-12-21.md`). The latter approves the merge into main and publication of the candidate on the
-public page. **Release tagging remains held.** This is not a tagged release.
+public page. The registrar's direction of 2026-12-21 (second) (`registrar-direction-2026-12-21b.md`) lifted the
+release-tagging hold. **The candidate is released as v3.0.0** (`review/register.md`).
 
 This record closes the round. `orchestrator.md` was a working record kept up to `05d260d`; its open sections are
 answered here and in `ISSUES.md`.
