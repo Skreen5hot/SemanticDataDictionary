@@ -1,0 +1,20 @@
+Case: T1, through Reject thing. Set seed rc-vo-1f1e129cc96f3d913b75ebc0eae485ed2530b1be, session 268, phase 2 step 6,
+3 items: at:object-type-attribute~1server-0~1ports-protocols-0, ...~1name-2-3 and ...~1email-2-5. Page ff4167b8.
+Classification: HARNESS. The page is right. No cross-section merge. Phase 2's only merge is of two known things.
+
+What happened (clicks.txt; acts.json, the page's export at the end of phase 2):
+- Phase 2 step 1, Reject thing on the known block of th:at:Server 0/URL#2 in section Reply f5dac7d6: acts 21-26.
+  The 3 items are "Rejected by Ж. Тестер 😀" on report f5dac7d6.
+- Phase 2 step 3 pasted a new validated reply, report 8bc021de. The 3 rejected items now take it.
+- Phase 2 step 5, Reject thing on the known block of ot:object-type~1server-0-0 (a known thing, so the same thing in
+  every section, CV-O2 "Scope across sections"): acts 28-30, decide reject on report 8bc021de for the 3 items. This
+  is T1: same name, another reply. The page recorded it.
+- Phase 2 step 6, the same Reject thing again. The 3 items are now rejected by the same name on the reply they take.
+  No act is right, and the page records none.
+
+What the spec requires: CV-O2, Reject thing's scope (S9 sentence, with the third settlement's T1 parenthesis): "An
+item it reaches that is already rejected in this session is handled as a repeated Reject on it is (above): by the
+same name on the same reply, it changes nothing, keeps its first click's name and time, and no act is recorded for
+it; ... (Third settlement, T1: the same holds by the same name on another reply, the reply the item now takes.)"
+
+Harness defect: the same one as t1-b6cd6c4-s83. Step 5's re-rejection was not carried into the model.

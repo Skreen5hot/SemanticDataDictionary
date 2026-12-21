@@ -1,0 +1,351 @@
+{
+ "note": "the page's exported acts (its Export acts output) at phase 2, step 8, the first export after the failure",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1cafe-0-0",
+   "keys": [
+    "ot:object-type~1cafe-0-0",
+    "at:object-type-attribute~1cafe-0~1ports-protocols-2-11",
+    "at:Location 2/Name 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:25Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Capacity GB",
+   "keys": [
+    "at:Café 0/Capacity GB"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:26Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1cafe-0~1version-0",
+   "keys": [
+    "at:object-type-attribute~1cafe-0~1version-0"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:27Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Cost~0Center",
+   "keys": [
+    "at:Café 0/Cost~0Center"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:28Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Ports~1Protocols",
+   "keys": [
+    "at:Café 0/Ports~1Protocols"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:28Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Label 🏷",
+   "keys": [
+    "at:Café 0/Label 🏷"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:30Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Email",
+   "keys": [
+    "at:Café 0/Email"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:31Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Purchase Date",
+   "keys": [
+    "at:Café 0/Purchase Date"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:32Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Notes 2",
+   "keys": [
+    "at:Café 0/Notes 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Cost~0Center 2",
+   "keys": [
+    "at:Café 0/Cost~0Center 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:33Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1cafe-0~1a-b-c-1",
+   "keys": [
+    "at:object-type-attribute~1cafe-0~1a-b-c-1"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:34Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1location-2-2",
+   "keys": [
+    "ot:object-type~1location-2-2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:35Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Location 2/Cost~0Center 3",
+   "keys": [
+    "at:Location 2/Cost~0Center 3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:36Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-2~1name-7",
+   "keys": [
+    "at:object-type-attribute~1location-2~1name-7"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Location 2/Version 2",
+   "keys": [
+    "at:Location 2/Version 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-2~1capacity-gb-2-8",
+   "keys": [
+    "at:object-type-attribute~1location-2~1capacity-gb-2-8"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-2~1purchase-date-2-9",
+   "keys": [
+    "at:object-type-attribute~1location-2~1purchase-date-2-9"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:39Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1location-2~1code-10",
+   "keys": [
+    "at:object-type-attribute~1location-2~1code-10"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:Network 1",
+   "keys": [
+    "ot:Network 1",
+    "at:object-type-attribute~1network-1~1serial-number-12"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-1~1label-2",
+   "keys": [
+    "at:object-type-attribute~1network-1~1label-2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 1/Name",
+   "keys": [
+    "at:Network 1/Name"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 1/Code",
+   "keys": [
+    "at:Network 1/Code"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:44Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-1~1capacity-gb-3",
+   "keys": [
+    "at:object-type-attribute~1network-1~1capacity-gb-3"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:45Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-1~1cost-center-4",
+   "keys": [
+    "at:object-type-attribute~1network-1~1cost-center-4"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:46Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Network 1/Code 2",
+   "keys": [
+    "at:Network 1/Code 2"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:46Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-1~1label-2-5",
+   "keys": [
+    "at:object-type-attribute~1network-1~1label-2-5"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:47Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1network-1~1status-6",
+   "keys": [
+    "at:object-type-attribute~1network-1~1status-6"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:48Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Café 0/Notes",
+   "keys": [
+    "at:Café 0/Notes"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:49Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Location 2/Serial Number",
+   "keys": [
+    "at:Location 2/Serial Number"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:50Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Café 0/Email"
+    },
+    {
+     "key": "ot:object-type~1cafe-0-0"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:10:58Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 0/Label 🏷",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 0/Notes",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 0/Notes 2",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1cafe-0~1a-b-c-1",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1cafe-0~1version-0",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1cafe-0-0",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Café 0/Email",
+   "decision": "reject",
+   "report": "e8d9aa35770c68f37c0d11cc5d9595d2b84b2d32fc4bc8b2bfcb32b5d9bf2d3b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:11Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "ot:Network 1"
+   },
+   "attributes": [
+    "at:Network 1/Code",
+    "at:object-type-attribute~1network-1~1capacity-gb-3",
+    "at:object-type-attribute~1network-1~1label-2-5"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:11:16Z"
+  }
+ ]
+}

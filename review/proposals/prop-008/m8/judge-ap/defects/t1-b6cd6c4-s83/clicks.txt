@@ -1,0 +1,21 @@
+Clicks in page terms (session 83), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: with Your name empty, Accept on at:Laptop 0/a~1b~0c (disabled; nothing recorded)
+     step 1: Your name set to "Bob"
+  1. step 1, Your name "Bob": pressed Accept all, then Confirm
+       ot:Laptop 0: "" -> "Accepted by Bob"
+       at:Laptop 0/a~1b~0c: "" -> "Accepted by Bob"
+       at:Laptop 0/Code: "" -> "Accepted by Bob"
+       at:Laptop 0/Status: "" -> "Accepted by Bob"
+     step 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  2. step 3, Your name "Bob": in section Reply 74a9f70f, on the block t1 `a person who uses it (Gain of Realizable Entity)`, pressed Reject thing
+       ot:Laptop 0: "Accepted by Bob" -> "Rejected by Bob"
+       at:Laptop 0/a~1b~0c: "Accepted by Bob" -> "Rejected by Bob"
+       at:Laptop 0/Code: "Accepted by Bob" -> "Rejected by Bob"
+       at:Laptop 0/Status: "Accepted by Bob" -> ""
+  3. step 4, Your name "Bob": in section Reply b437b9d2, on the block t1 `a person who uses it (Gain of Realizable Entity)`, pressed Reject thing
+  4. step 5, Your name "Bob": in section Reply b437b9d2, on the item at:Laptop 0/a~1b~0c (it read "Rejected by Bob"), pressed Reject
+  5. step 6, Your name "Bob": in section Reply b437b9d2, on the item at:Laptop 0/Code (it read "Rejected by Bob"), made an entry in its null-equivalents field
+     step 6: pressed Save SDD -> saved (downloaded)

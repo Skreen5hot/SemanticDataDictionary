@@ -1,0 +1,49 @@
+Clicks in page terms (session 50), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 0: Your name set to "Dana Reviewer"
+  1. step 0, Your name "Dana Reviewer": pressed Accept all, then Confirm
+       ot:object-type~1licence-0-0: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1version-0: "" -> "Accepted by Dana Reviewer"
+       at:Licence 0/Email: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1url-2-5: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1active-1: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1url-4: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1active-2-2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1active-3-3: "" -> "Accepted by Dana Reviewer"
+       at:Licence 0/Start: "" -> "Accepted by Dana Reviewer"
+       at:Licence 0/Email 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1version-2-6: "" -> "Accepted by Dana Reviewer"
+       at:Licence 0/Cost~0Center: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1licence-0~1serial-number-7: "" -> "Accepted by Dana Reviewer"
+     step 0: pressed Save SDD -> saved (downloaded)
+  2. step 0, Your name "": reconsider
+       ot:object-type~1licence-0-0: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1licence-0~1version-2-6: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:Licence 0/Cost~0Center: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1licence-0~1serial-number-7: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+  3. step 0, Your name "": reconsider
+       at:object-type-attribute~1licence-0~1version-0: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+  4. step 0, Your name "": reconsider
+       at:object-type-attribute~1licence-0~1active-2-2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+  5. step 0, Your name "": reconsider
+       at:Licence 0/Email 2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+  6. step 0, Your name "": reconsider
+       at:object-type-attribute~1licence-0~1url-2-5: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 0: Your name set to "Ж. Тестер 😀"
+  7. step 1, Your name "Ж. Тестер 😀": in section Reply ae1dd43b, on the item at:object-type-attribute~1licence-0~1active-2-2 (it read "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1licence-0~1active-2-2: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Accepted by Ж. Тестер 😀"
+  8. step 2, Your name "Ж. Тестер 😀": in section Reply ae1dd43b, on the item at:object-type-attribute~1licence-0~1url-2-5 (it read "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."), pressed Reject
+       at:object-type-attribute~1licence-0~1url-2-5: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Ж. Тестер 😀"
+     step 3: pressed Build prompt
+     step 4: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 5: pasted a reply for batch 1, pressed Check reply -> Rejected: 10 problem(s). Nothing from this reply can be used.
+  9. step 6, Your name "Ж. Тестер 😀": in section Reply ae1dd43b, on the item at:object-type-attribute~1licence-0~1active-2-2 (it read "Accepted by Ж. Тестер 😀"), made a choice in its Relation chooser
+     step 7: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 10. step 8, Your name "Ж. Тестер 😀": in section Reply ae1dd43b, on the item at:object-type-attribute~1licence-0~1active-2-2 (it read "Accepted by Ж. Тестер 😀"), pressed Clear decision
+       at:object-type-attribute~1licence-0~1active-2-2: "Accepted by Ж. Тестер 😀" -> "Carried. The acceptance by Dana Reviewer from the previous SDD is what will be saved."
+ 11. step 9, Your name "Ж. Тестер 😀": in section Reply d7faf2ac, on the item at:object-type-attribute~1licence-0~1version-0 (it read "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."), pressed Reject
+       at:object-type-attribute~1licence-0~1version-0: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Ж. Тестер 😀"
+ 12. step 10, Your name "Ж. Тестер 😀": in section Reply ae1dd43b, on the block t2 `a software product (Performance Specification)`, pressed Reject thing

@@ -1,0 +1,24 @@
+Clicks in page terms (session 47), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 1: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 3: Your name set to "Dana Reviewer"
+  1. step 3, Your name "Dana Reviewer": in section Reply 03cb60ae, on the block t2 `The "primary" contact's 'display' name, as typed (Military Facility)`, pressed Reject thing
+       at:object-type-attribute~1network-0~1purchase-date-1: "" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1network-0~1gro-e-4: "" -> "Rejected by Dana Reviewer"
+     step 4: pressed Save SDD -> saved (downloaded)
+  2. step 5, Your name "Dana Reviewer": in section Reply 03cb60ae, on the item at:object-type-attribute~1network-0~1purchase-date-1 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1network-0~1purchase-date-1: "Rejected by Dana Reviewer" -> ""
+  3. step 6, Your name "Dana Reviewer": in section Reply 03cb60ae, on the item at:object-type-attribute~1network-0~1cost-center-8 (it read ""), pressed Accept
+       at:object-type-attribute~1network-0~1cost-center-8: "" -> "Accepted by Dana Reviewer"
+     step 7: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 8: pressed Build prompt
+     step 9: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  4. step 10, Your name "Dana Reviewer": in section Reply 54787c15, on the item at:object-type-attribute~1network-0~1capacity-gb-0 (it read ""), made a choice in its Relation chooser
+  5. step 12, Your name "Dana Reviewer": in section Reply 54787c15, on the block t3 `a supplier (Locomotive)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1network-0~1gro-e-4'], pressed Split
+  6. step 13, Your name "Dana Reviewer": in section Reply 03cb60ae, on the item at:object-type-attribute~1network-0~1cost-center-8 (it read "Accepted by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1network-0~1cost-center-8: "Accepted by Dana Reviewer" -> ""
+     step 14: pressed Save SDD -> no download (refused)
+  7. step 15, Your name "Dana Reviewer": in section Reply 03cb60ae, on the block t2 `The "primary" contact's 'display' name, as typed (Military Facility)`, pressed Reject thing

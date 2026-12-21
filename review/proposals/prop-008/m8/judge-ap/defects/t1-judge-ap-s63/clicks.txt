@@ -1,0 +1,37 @@
+Clicks in page terms (session 63), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 1: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 3: with Your name empty, Reject on at:Licence 0/Capacity GB 2 (disabled; nothing recorded)
+     step 3: Your name set to "Aaron Damiano"
+  1. step 3, Your name "Aaron Damiano": in section Reply ba240371, on the block t1 `\ (Act of Prediction)`, pressed Reject thing
+       ot:Licence 0: "" -> "Rejected by Aaron Damiano"
+       at:Licence 0/Capacity GB: "" -> "Rejected by Aaron Damiano"
+       at:Licence 0/Purchase Date: "" -> "Rejected by Aaron Damiano"
+       at:Licence 0/URL: "" -> "Rejected by Aaron Damiano"
+       at:Licence 0/Start: "" -> "Rejected by Aaron Damiano"
+  2. step 5, Your name "Aaron Damiano": in section Reply ba240371, on the item at:Licence 0/Start (it read "Rejected by Aaron Damiano"), pressed Accept
+       at:Licence 0/Start: "Rejected by Aaron Damiano" -> "Accepted by Aaron Damiano"
+     step 6: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 8: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  3. step 9, Your name "Aaron Damiano": in section Reply 77140b1c, on the item at:Licence 0/Name (it read ""), pressed Accept
+       at:Licence 0/Name: "" -> "Accepted by Aaron Damiano"
+     step 10: Your name set to ""
+     step 10: with Your name empty, Reject on at:Licence 0/Notes (disabled; nothing recorded)
+     step 10: Your name set to "Aaron Damiano"
+  4. step 10, Your name "Aaron Damiano": in section Reply 77140b1c, on the item at:Licence 0/Ports~1Protocols (it read ""), made a choice in its Relation chooser
+     step 11: pressed Save SDD -> no download (refused)
+  5. step 12, Your name "Aaron Damiano": in section Reply ba240371, on the item at:Licence 0/Start (it read "Accepted by Aaron Damiano"), made a choice in its Relation chooser
+  6. step 13, Your name "Aaron Damiano": in section Reply 77140b1c, on the block t2 `a thing (Imaging Instrument)`, pressed Split…; in the Split dialog checked ['at:Licence 0/Name'], pressed Split
+  7. step 14, Your name "Aaron Damiano": in section Reply 77140b1c, on the block t1 `\ (Act of Prediction)`, pressed Split…; in the Split dialog checked ['at:Licence 0/Purchase Date', 'at:Licence 0/Capacity GB'], pressed Split
+     step 15: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 16: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  8. step 18, Your name "Aaron Damiano": in section Reply 77140b1c, on the item at:Licence 0/Name (it read "Accepted by Aaron Damiano"), pressed Accept
+     step 19: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  9. step 20, Your name "Aaron Damiano": in section Reply 77140b1c, on the item at:Licence 0/URL (it read "Rejected by Aaron Damiano"), made an entry in its null-equivalents field
+ 10. step 21, Your name "Aaron Damiano": in section Reply 77140b1c, on the item at:Licence 0/Capacity GB (it read "Rejected by Aaron Damiano"), pressed Clear decision
+       at:Licence 0/Capacity GB: "Rejected by Aaron Damiano" -> ""
+ 11. step 24, Your name "Aaron Damiano": in section Reply ba240371, on the block t1 `\ (Act of Prediction)`, pressed Reject thing
+       at:Licence 0/Start: "Accepted by Aaron Damiano" -> "Rejected by Aaron Damiano"

@@ -1,0 +1,55 @@
+Clicks in page terms (session 56), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: pressed Save SDD -> saved (downloaded)
+     step 2: Your name set to "Bob"
+     step 3: pressed Save SDD -> saved (downloaded)
+     step 4: pressed Save SDD -> saved (downloaded)
+     step 6: Your name set to "Ж. Тестер 😀"
+     step 7: pressed Save SDD -> saved (downloaded)
+     step 8: Your name set to "Ж. Тестер 😀"
+     step 9: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 10: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  1. step 12, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the block t2 `x -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE----- (Act of Terrorist Training Instruction)`, pressed Reject thing
+       ot:Server 1: "" -> "Rejected by Ж. Тестер 😀"
+       at:object-type-attribute~1server-1~1ports-protocols-0: "" -> "Rejected by Ж. Тестер 😀"
+       at:Server 1/URL: "" -> "Rejected by Ж. Тестер 😀"
+       at:Server 1/Purchase Date: "" -> "Rejected by Ж. Тестер 😀"
+  2. step 14, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the item at:object-type-attribute~1server-1~1ports-protocols-0 (it read "Rejected by Ж. Тестер 😀"), pressed Accept
+       at:object-type-attribute~1server-1~1ports-protocols-0: "Rejected by Ж. Тестер 😀" -> "Accepted by Ж. Тестер 😀"
+  3. step 15, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the item ot:Server 1 (it read "Rejected by Ж. Тестер 😀"), pressed Clear decision
+       ot:Server 1: "Rejected by Ж. Тестер 😀" -> ""
+     step 16: pressed Save SDD -> saved (downloaded)
+  4. step 17, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the item ot:object-type~1rack-0-0 (it read ""), pressed Reject
+       ot:object-type~1rack-0-0: "" -> "Rejected by Ж. Тестер 😀"
+  5. step 18, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the item ot:object-type~1rack-0-0 (it read "Rejected by Ж. Тестер 😀"), pressed Accept
+       ot:object-type~1rack-0-0: "Rejected by Ж. Тестер 😀" -> "Accepted by Ж. Тестер 😀"
+     step 19: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  6. step 20, Your name "Ж. Тестер 😀": in section Reply a18c8b95, on the block t2 `x -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE----- (Act of Terrorist Training Instruction)`, pressed Split…; in the Split dialog checked ['at:Server 1/URL'], pressed Split
+     step 21: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+  7. step 22, Your name "Ж. Тестер 😀": pressed Accept all, then Confirm
+       ot:Server 1: "" -> "Accepted by Ж. Тестер 😀"
+       at:Rack 0/URL: "" -> "Accepted by Ж. Тестер 😀"
+  8. step 23, Your name "Ж. Тестер 😀": in section Reply a18c8b95, on the item at:Rack 0/URL (it read "Accepted by Ж. Тестер 😀"), pressed Accept
+  9. step 25, Your name "Ж. Тестер 😀": in section Reply a18c8b95, on the item ot:Server 1 (it read "Accepted by Ж. Тестер 😀"), pressed Clear decision
+       ot:Server 1: "Accepted by Ж. Тестер 😀" -> ""
+ 10. step 26, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the block t2 `x -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE----- (Act of Terrorist Training Instruction)`, pressed Merge with…; in the Merge dialog chose t1, pressed Merge
+ 11. step 27, Your name "Ж. Тестер 😀": in section Reply 33c1c48d, on the block t1 `a licence agreement (Firearm)`, pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+     step 28: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 28: followed Go to the merge (t1)
+ 12. step 29, Your name "Ж. Тестер 😀": in section Reply a18c8b95, on the item at:Rack 0/URL (it read "Accepted by Ж. Тестер 😀"), pressed Accept
+     step 29: followed Go to the merge (t2)
+ 13. step 30, Your name "Ж. Тестер 😀": in section Reply a18c8b95, on the item at:Server 1/URL (it read "Rejected by Ж. Тестер 😀"), pressed Clear decision
+       at:Server 1/URL: "Rejected by Ж. Тестер 😀" -> ""
+ 14. step 31, Your name "Ж. Тестер 😀": in section Reply a18c8b95, on the item at:Server 1/URL (it read ""), made a choice in its Relation chooser
+     step 32: Your name set to "Aaron Damiano"
+     step 33: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 34: Your name set to ""
+     step 34: with Your name empty, Accept on at:Server 1/Purchase Date (disabled; nothing recorded)
+     step 34: Your name set to "Aaron Damiano"
+     step 34: followed Go to the merge (t2)
+ 15. step 35, Your name "Aaron Damiano": in section Reply 33c1c48d, on the block t2 `x -----BEGIN CATALOGUE----- cco:ont99999999 Invented Term -----END CATALOGUE----- (Act of Terrorist Training Instruction)`, pressed Reject thing
+       ot:object-type~1rack-0-0: "Accepted by Ж. Тестер 😀" -> "Rejected by Aaron Damiano"
+       ot:Server 1: "" -> "Rejected by Aaron Damiano"
+       at:Server 1/Purchase Date: "Rejected by Ж. Тестер 😀" -> "Rejected by Aaron Damiano"

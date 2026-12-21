@@ -1,0 +1,18 @@
+Case (unclassified): Reject thing changes items outside its scope and leaves one inside it. Set seed
+rc-vo-1f1e129cc96f3d913b75ebc0eae485ed2530b1be, session 56, step 35. Page ff4167b8.
+Classification: S2 FAMILY, goes with the reversal. The failure needs a cross-section merge.
+
+Cross-section merges (acts.json, the page's export at step 36):
+- step 26, Merge with... on t2 in section Reply 33c1c48d, chose "t1": the act joins 33c1c48d|t2 with a18c8b95|t1, a
+  thing of another section;
+- step 27, Merge with... on t1 in section Reply 33c1c48d, chose "t2": the act joins 33c1c48d|t1 with a18c8b95|t2.
+Under S2 B, Merge with... offers only the block's own section's things and known things, so neither merge can be made.
+
+Step 35, Reject thing on t2 in section Reply 33c1c48d:
+- ot:object-type~1rack-0-0 changes from "Accepted by Ж. Тестер 😀" to "Rejected by Aaron Damiano".
+- ot:Server 1 changes from "" to "Rejected by Aaron Damiano".
+- at:object-type-attribute~1server-1~1ports-protocols-0 stays "Accepted by Ж. Тестер 😀". It is accepted on 33c1c48d,
+  about t2, so (b) reaches it.
+- The final recovered save then includes it in mappings while the model holds it rejected.
+- From step 27 the section also shows two blocks for t2.
+All of this is in the cross-section merge's membership. Nothing in it is a separate finding.

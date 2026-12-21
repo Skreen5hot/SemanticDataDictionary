@@ -1,0 +1,124 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 26, the first export after the failure",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Capacity GB",
+   "decision": "reject",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Purchase Date",
+   "decision": "reject",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Start",
+   "decision": "reject",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/URL",
+   "decision": "reject",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Licence 0",
+   "decision": "reject",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:32Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Start",
+   "decision": "accept",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:34Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Name",
+   "decision": "accept",
+   "report": "77140b1cb2db914e785bb9089b36446d5f34122936d42833451f512e020ac54a",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:45Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Licence 0/Ports~1Protocols",
+   "relation": "cco:ont00001906",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:09:53Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "77140b1cb2db914e785bb9089b36446d5f34122936d42833451f512e020ac54a",
+    "id": "t2"
+   },
+   "attributes": [
+    "at:Licence 0/Name"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:10:07Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "77140b1cb2db914e785bb9089b36446d5f34122936d42833451f512e020ac54a",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Licence 0/Capacity GB",
+    "at:Licence 0/Purchase Date"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:10:10Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Licence 0/URL",
+   "text": "unknown , ? ,  —",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:10:26Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Licence 0/Capacity GB",
+   "decision": "reject",
+   "clears": 0,
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:10:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Start",
+   "decision": "reject",
+   "report": "ba24037119ccd80828072a023b4f36d34c89c0b03d900bfa891b5b9a9e54cf56",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:10:34Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Licence 0/Ports~1Protocols",
+   "decision": "reject",
+   "report": "77140b1cb2db914e785bb9089b36446d5f34122936d42833451f512e020ac54a",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:10:35Z"
+  }
+ ]
+}

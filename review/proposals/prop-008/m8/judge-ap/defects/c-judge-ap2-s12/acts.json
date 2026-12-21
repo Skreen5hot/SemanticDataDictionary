@@ -1,0 +1,256 @@
+{
+ "note": "the page's exported acts (its Export acts output) at phase 2, step 11, the first export after the failure",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1ticket-0-0",
+   "keys": [
+    "ot:object-type~1ticket-0-0"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:36Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1a-b-c-4",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1a-b-c-4"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1capacity-gb-3",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1capacity-gb-3"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1start-9",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1start-9"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1serial-number-2-6",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1serial-number-2-6"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1cost-center-5",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1cost-center-5"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:37Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1url-2-7",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1url-2-7"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1capacity-gb-2-10",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1capacity-gb-2-10"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1serial-number-1",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1serial-number-1"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1owner-2",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1owner-2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:38Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1cost-center-2-8",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1cost-center-2-8"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:39Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1ticket-0~1url-0",
+   "keys": [
+    "at:object-type-attribute~1ticket-0~1url-0"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:39Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1a-b-c-4",
+   "decision": "accept",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:42Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1capacity-gb-2-10",
+   "decision": "accept",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:42Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1serial-number-1",
+   "decision": "accept",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1capacity-gb-3",
+   "decision": "accept",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1start-9",
+   "decision": "accept",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:46Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1ticket-0~1serial-number-1"
+    },
+    {
+     "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+     "id": "t2"
+    }
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:47Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:object-type-attribute~1ticket-0~1serial-number-1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1ticket-0~1cost-center-2-8",
+    "at:object-type-attribute~1ticket-0~1owner-2"
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:52Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1ticket-0~1serial-number-1"
+    },
+    {
+     "key": "th:ot:object-type~1ticket-0-0"
+    }
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:53Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:ot:object-type~1ticket-0-0"
+    },
+    {
+     "key": "th:at:object-type-attribute~1ticket-0~1owner-2"
+    }
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:12:59Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1capacity-gb-2-10",
+   "decision": "reject",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:13:00Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1serial-number-2-6",
+   "decision": "reject",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:13:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1ticket-0~1url-0",
+   "decision": "reject",
+   "report": "5dfad701c2a4a01a290be7b36ab3caa1ec0a11977918af5a19bdaf47013ac949",
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:13:01Z"
+  },
+  {
+   "act": "clearMerge",
+   "things": [
+    {
+     "key": "th:ot:object-type~1ticket-0-0"
+    },
+    {
+     "key": "th:at:object-type-attribute~1ticket-0~1owner-2"
+    }
+   ],
+   "clears": 20,
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:13:02Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:ot:object-type~1ticket-0-0"
+    },
+    {
+     "key": "th:at:object-type-attribute~1ticket-0~1owner-2"
+    }
+   ],
+   "by": "Aaron Damiano",
+   "at": "2026-12-21T05:13:05Z"
+  }
+ ]
+}

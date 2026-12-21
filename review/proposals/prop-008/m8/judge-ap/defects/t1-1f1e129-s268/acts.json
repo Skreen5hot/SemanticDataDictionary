@@ -1,0 +1,285 @@
+{
+ "note": "the page's exported acts (its Export acts output) at phase 2, step 7, the first export after the failure",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:Server 0/Email",
+   "keys": [
+    "at:Server 0/Email"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:39Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+   "keys": [
+    "at:object-type-attribute~1server-0~1ports-protocols-0"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:39Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1status-2",
+   "keys": [
+    "at:object-type-attribute~1server-0~1status-2"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 0/Größe",
+   "keys": [
+    "at:Server 0/Größe"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:40Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1name-2-3",
+   "keys": [
+    "at:object-type-attribute~1server-0~1name-2-3"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1status-2-4",
+   "keys": [
+    "at:object-type-attribute~1server-0~1status-2-4"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:41Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1email-2-5",
+   "keys": [
+    "at:object-type-attribute~1server-0~1email-2-5"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1active-6",
+   "keys": [
+    "at:object-type-attribute~1server-0~1active-6"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 0/a~1b~0c",
+   "keys": [
+    "at:Server 0/a~1b~0c"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:42Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 0/IP Address",
+   "keys": [
+    "at:Server 0/IP Address"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 0/Purchase Date",
+   "keys": [
+    "at:Server 0/Purchase Date"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:43Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "ot:object-type~1server-0-0",
+   "keys": [
+    "ot:object-type~1server-0-0",
+    "at:object-type-attribute~1server-0~1version-7"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:44Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1server-0~1name-1",
+   "keys": [
+    "at:object-type-attribute~1server-0~1name-1"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:44Z"
+  },
+  {
+   "act": "reconsider",
+   "key": "at:Server 0/URL",
+   "keys": [
+    "at:Server 0/URL"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:45Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1status-2",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:49Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1status-2-4",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:50Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/a~1b~0c",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:51Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/URL",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:52Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1email-2-5",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:54Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1name-2-3",
+   "decision": "accept",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:55Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/Email",
+   "decision": "reject",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Server 0/Größe",
+   "decision": "reject",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1active-6",
+   "decision": "reject",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1email-2-5",
+   "decision": "reject",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1name-2-3",
+   "decision": "reject",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:57Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+   "decision": "reject",
+   "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:08:57Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:Server 0/URL#2"
+    },
+    {
+     "key": "ot:object-type~1server-0-0"
+    }
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:01Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1email-2-5",
+   "decision": "reject",
+   "report": "8bc021def05aa4f6d8a66cd45a2181c7e30347859ffc2729d8a0de90a27deb7e",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1name-2-3",
+   "decision": "reject",
+   "report": "8bc021def05aa4f6d8a66cd45a2181c7e30347859ffc2729d8a0de90a27deb7e",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:02Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1server-0~1ports-protocols-0",
+   "decision": "reject",
+   "report": "8bc021def05aa4f6d8a66cd45a2181c7e30347859ffc2729d8a0de90a27deb7e",
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:02Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "f5dac7d62819b5168f18803bcdb997c41de6fe8d59021fd9213047e5cf48d2e4",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1server-0~1status-2-4"
+   ],
+   "by": "Ж. Тестер 😀",
+   "at": "2026-12-21T05:09:05Z"
+  }
+ ]
+}
