@@ -1,0 +1,242 @@
+{
+ "page": "ff4167b8",
+ "session": "judge-ao-5826d9b0/V-O/103",
+ "exportedAt": "the known phase, after its step 9 (the last export of the session)",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-1~1status-13",
+   "keys": [
+    "at:object-type-attribute~1scan-event-1~1status-13"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1start-1",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1capacity-gb-0",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:10Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1scan-event-1-1",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:11Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1capacity-gb-2-6",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1serial-number-11",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:12Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1status-2-17",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:13Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1active-15",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:14Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1url-20",
+   "decision": "accept",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:14Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+   },
+   "attributes": [
+    "at:object-type-attribute~1laptop-0~1capacity-gb-2-6"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:15Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+    },
+    {
+     "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+     "id": "t3"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1a-b-c-10",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1cost-center-3-14",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1ip-address-19",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1label-18",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1notes-12",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1start-2-16",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1capacity-gb-4-8",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1ports-protocols-3",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1serial-number-11",
+   "decision": "reject",
+   "report": "829f0723e2893870a91af6a26c275a3524c10015c2c8996025d98adfa97dccfe",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1status-13",
+   "decision": "reject",
+   "report": "27fae16b64501cf8053e851bfe18af91d9e57defd88653be2e4e86bda75db391",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:22Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+   },
+   "attributes": [
+    "at:object-type-attribute~1laptop-0~1capacity-gb-2-6"
+   ],
+   "clears": 9,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:24Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "6bf1b56f078d5ad023f17fd0f58e2052513e5b713fa5f134a223e18199c92215",
+    "id": "t4"
+   },
+   "attributes": [
+    "at:object-type-attribute~1scan-event-1~1cost-center-3-14",
+    "at:object-type-attribute~1scan-event-1~1label-18",
+    "at:object-type-attribute~1scan-event-1~1notes-12",
+    "at:object-type-attribute~1scan-event-1~1start-2-16"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:28Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "6bf1b56f078d5ad023f17fd0f58e2052513e5b713fa5f134a223e18199c92215",
+    "id": "t4"
+   },
+   "attributes": [
+    "at:object-type-attribute~1scan-event-1~1cost-center-3-14",
+    "at:object-type-attribute~1scan-event-1~1label-18",
+    "at:object-type-attribute~1scan-event-1~1notes-12",
+    "at:object-type-attribute~1scan-event-1~1start-2-16"
+   ],
+   "clears": 22,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:30Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "6bf1b56f078d5ad023f17fd0f58e2052513e5b713fa5f134a223e18199c92215",
+     "id": "t4"
+    },
+    {
+     "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:05:31Z"
+  }
+ ]
+}

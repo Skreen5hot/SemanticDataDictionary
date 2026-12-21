@@ -1,0 +1,34 @@
+Task AP: the walkthrough U1-U4 replayed in single-file mode on 5826d9b0 and ff4167b8 (u-probe-scenes.mjs.txt, a temporary H-O1 copy, deleted).
+Each state: the text in view, the text of the whole page (closed details included) and the count of [data-reopened]; times normalized.
+
+U1a | checked, no name | in view identical | whole page identical | data-reopened 0 / 0
+U1b | rerun opened | in view identical | whole page identical | data-reopened 0 / 0
+U1b | named | in view identical | whole page identical | data-reopened 0 / 0
+U1b | Reconsider ot:Organization | in view identical | whole page identical | data-reopened 0 / 0
+U1b | reply checked | in view identical | whole page identical | data-reopened 0 / 0
+U1b | U2 step 1 | in view identical | whole page identical | data-reopened 0 / 0
+U1b | U2 step 2: saved SDD (times normalized) | saved SDD identical
+U1b | after save | in view differs | whole page differs | data-reopened 0 / 0
+    @@ -210,2 +210,2 @@
+    -sdd-20261221T030846Z.jsonld 5bd62d69
+    -Saved as a new download: sdd-20261221T030846Z.jsonld
+    +sdd-20261221T030939Z.jsonld d94272bf
+    +Saved as a new download: sdd-20261221T030939Z.jsonld
+U3 | reply checked | in view identical | whole page identical | data-reopened 0 / 0
+U3 | Accept ot:Server | in view identical | whole page identical | data-reopened 0 / 0
+U3 | Save (no download) | in view identical | whole page identical | data-reopened 0 / 0
+U3 | Reject ct:ot:Blade Server | in view identical | whole page identical | data-reopened 0 / 0
+U3 | Clear decision on ct:ot:Blade Server | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 1 | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 2: dialog open | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 2: choice selected | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 3: merged | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 4: Save (no download) | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 5: Accept Name | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 5: Accept Cost Center | in view identical | whole page identical | data-reopened 0 / 0
+U4a | step 6: Undo merge | in view identical | whole page identical | data-reopened 0 / 0
+U4b | step 7: checked | in view identical | whole page identical | data-reopened 0 / 0
+U4b | step 7: dialog open | in view identical | whole page identical | data-reopened 0 / 0
+U4b | step 7: split | in view identical | whole page identical | data-reopened 0 / 0
+U4b | step 8: Reject thing t11 | in view identical | whole page identical | data-reopened 0 / 0
+U4b | known issue: Save (no download) | in view identical | whole page identical | data-reopened 0 / 0

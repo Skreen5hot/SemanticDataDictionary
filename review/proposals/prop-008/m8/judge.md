@@ -4976,3 +4976,220 @@ other act is counted as `q84NoChooser` and not judged.
   - The decision text is the same either way. Both are admitted, and counted:
     - m4: 2, each with an act recorded;
     - the fresh draw: 2. One reached the act comparison, with an act recorded.
+
+# Task AP: final verification on the decision round's candidate `ff4167b8`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron Damiano,
+registrar and product owner.*
+
+*Setup:*
+- Worktree `m8judge-ap`, branch `p8-m8judge-ap`, from `e9ec9ee`, with prop-008 `a91b8b4` (the third settlement) merged in.
+- The page `C:/Users/aaron/sdd-wt/pages/ff4167b8/dist/index.html` (sha256 `ff4167b8…680a`) had the same hash before and
+  after every run.
+- The page was loaded only in Playwright's Chromium. No builder file or worktree was read, no fixture file was made, and
+  no helper agent was used.
+- The evidence is in `judge-ap/`, with JSON gzipped.
+- `judge-ap/tools/cmp.py` and `agg.py` compare AO's results on 5826d9b0 with AP's on ff4167b8. Their output is
+  `compare-ao-ap.txt` and `summary-ao-ap.txt`.
+
+## AP1. The ruled checks: every one that AO showed failing on 5826d9b0 now passes
+
+**H-O1, full:** 139 of 139 pass (`h-o/h-o1-full.txt`):
+- W-PRO8-Δ31;
+- Δ33 (a);
+- Δ34 (a) and (b), restated;
+- the S4 merge forms;
+- Δ35 (a);
+- Δ36;
+- Δ38 (the dialog now offers A's t1, as S2 requires);
+- Q-M8-7 placement.
+
+**V-O1 over the 26 recorded sets, pass/fail, with AO's results on 5826d9b0 for comparison** (the per-set table is in
+`summary-ao-ap.txt`):
+
+| Clause | AO on 5826d9b0 | AP on ff4167b8 |
+|---|---|---|
+| `aoReopenEffect` (S4) | 0/267 | 303/0 |
+| `aoUndet` (S5) | 70/92 | 133/0 |
+| `anUndoBlocked` (S7, P-Q1) | 863/152 | 1138/0 |
+| `anRtScope` (S9) | 163/63 | 235/11 |
+| `anReopenAgree` | 0/295 | 357/2 |
+| `anReopenNoAttr` | 0/165 | 208/0 |
+| `anReopenText` | 29110/165 | 29175/40 |
+
+- **S7's word order is now reached.** The page shows P-Q1's blocked text: `undoDepends` 134, and each blocked state's
+  `{fields}` is in skeleton order.
+- **The remaining failures** of `anRtScope`, `anReopenText` and `anReopenAgree` are in AP3 (a carried item about "record")
+  and AP4.
+- **Unchanged:**
+  - `aoRtRepeat`, `anRtAbout`, `anVQ1Agree` and `anVQ1Pure` still pass.
+  - `anReopenPrompt` is now reached once, and passes.
+  - `anQ84` is still not reached (`q84NoChooser` 90). H-O1's Δ36 carries Q-M8-4, and it passes.
+
+## AP2. The third settlement (T1, T2) and J-M8-18
+
+**The harness changes** (`harness/props/v-o10.mjs`, `harness/h-o1.mjs`):
+- **T1, new clause `apRtAnother`.** A Reject by the same name on a rejected item, when the reply it now takes is not the
+  one it was rejected on, is a new decision with an act. This holds for a plain Reject (the decision held before the act
+  now goes with it) and for Reject thing's per-item rejects (AO-Q1, which until now was only counted).
+- **T2, new clause `apClearSplit`.** A clearSplit act clears a Split act, and names that act's thing as made. For a
+  clearSplit that does so, the old "or a thing merged with it" reading is superseded.
+- **The H-O1 scenes `W-PRO8-T2`.** They take T2's own case on the witness fixtures, in two forms:
+  - split t1 of a reply, merge t1 with a known thing (Merge with… on t1's block, or on the known block), then Clear
+    decision on the split;
+  - the reply is built in the scene from `minimal/proposal-org-cc-new.txt`, with Name added about its t1. No file is made.
+
+**J-M8-18 is withdrawn: it was a harness defect, my AO-F1 classification was wrong, and the page is right.** The evidence,
+in page terms, is in `judge-ap/j-m8-18/`:
+- In session 103, Split… was pressed on the known thing K's own block, so the Split act names `{key: K}`.
+- Merge with… was then pressed on K's block, choosing t4. The split block then reads `Split from t4`.
+- The clearSplit names `{key: K}`, `clears` the Split act.
+- AO's model took the relabelled block for the thing split. AO-F1's description ("a split of t4") was therefore mine,
+  and wrong.
+
+**On ff4167b8:**
+- `apClearSplit` passes 55 of 55 in the recorded sets, including clearSplits after a merge with a known thing.
+- `W-PRO8-T2` passes in both forms, on ff4167b8 and on 5826d9b0.
+- No regression for J-M8-18 can fail on ff4167b8.
+
+**T1 on ff4167b8: 4 failures, a page defect.** The page records no act where T1 requires one:
+- `b6cd6c4` session 83: a plain Reject by Bob on `at:Laptop 0/a~1b~0c`, rejected by Bob on reply `74a9f70f` and now
+  taking `b437b9d2`;
+- `1f1e129` session 268: Reject thing's reject of an item already rejected by the same name on another reply.
+
+Elsewhere such acts are recorded: 12 plain and 13 through Reject thing.
+
+## AP3. New failures on ff4167b8, in two families that 5826d9b0 never reached
+
+The exit codes:
+- AO: 23 of 26 sets failed.
+- AP: 15 of 26 fail. These are clean: 05d260d, 135afc1, 26208d3, 5274a24, 704f416, aa968a3, ff6126c, m8-m-a, m8-m-b,
+  m8-o-a, m8-p-b.
+
+But ff4167b8 fails clauses that AO never failed (`compare-ao-ap.txt`).
+
+**(a) Merges across sections: page defect (`dup`); the rest of the family is not classified one by one.** S2's Merge
+dialog now lists other sections' things, so draws and the UAT-3 chain pins make cross-section merges for the first time.
+On 5826d9b0 the pins never made one (`zChainNoEarlier` 1).
+- **The pin `UAT-3 chain (1)`**, a scripted session on the witness fixtures (`evidence/uat3-chain-1-ff4167b8.*`):
+  - t2 is merged into t1 in reply `8b2e8bcb`;
+  - reply `370ae374` (`proposal-things-mappings-first.txt`) is pasted;
+  - Merge with… is pressed on its t2, choosing the earlier t1.
+- **After that merge, section `370ae374` shows:**
+  - two blocks with `data-thing="t1"` `data-report="370ae374…"`, one holding `ot:Organization` and Name, one empty;
+  - t2, merged away, in its own block, still holding Cost Center.
+- **That breaks:**
+  - J-M6-6 C (`dup`: 41 in the pins, 103 in the sets);
+  - Q-M7-1 A (`survivorSection` 144, `madeIn`);
+  - Q-M7-3 B (`noteBlock` 31);
+  - the planned structure (`zStructure`, its figure listing the cost center twice).
+- **The pins:** 8 of 10 pass. Q-M7-1 A also passes within m4. The chain pins (1) and (2) fail.
+- **Two blocks of one thing in one section** is wrong whatever the model says. The other clauses of the family follow the
+  same states. But the harness's model of cross-section merges has had no exercise until now, so I do not classify them
+  one by one:
+  - `survivorSection`, `noteBlock`, `madeIn`, `oneNote`, `zStructure`;
+  - RV-O4's row placement (`3104635` session 38);
+  - Go to (`116cde0` session 152);
+  - `splitElsewhere` (`9d11691`);
+  - a clearConfirmation's report (`bf82236` session 123).
+
+**(b) A split reopens a carried attribute whose carried record is about "record" or `null`: page text undefined; a
+question.**
+- The cases are in 116cde0, 2ed987e, 4ab8a6e, b6cd6c4 and bf82236. One example is `at:Laptop 0/Notes` in b6cd6c4 session
+  265.
+- The page reads `Open after the split: the previous SDD's acceptance by … is about — (—), and the split moves this
+  field to a new thing. …`.
+- That breaks:
+  - V-O3, because `—` is quoted but is no reliance text (78);
+  - "the decisions shown are exactly those held" (42);
+  - `anReopenText` (40).
+- The model holds such an item not reopened: CV-O3's condition reads "its carried record is about a thing … or one of
+  those splits moves it", and R-S39 lets a split name only attributes about its thing in the SDD being written.
+- **AP-Q1 (no answer assumed):** is a carried attribute about "record" or `null` that a split moves reopened? If it is,
+  what is `{thing}` in its text? Either way the page's `— (—)` is no text of CV-O3.
+
+**(c) Reject thing reaches an attribute that a merge reopens: page defect.** CV-O2 says (S10): "A carried attribute
+that a merge or split reopens … is written to `open`, about no thing, and (b) does not reach it."
+- **Where:**
+  - `2ed987e` session 237;
+  - `7a63e30` session 176;
+  - `judge-af` session 22;
+  - `m8-p-a`.
+- **What the page does:** Reject thing on a known block changes an item that reads `Open after the merge: …` to
+  Reconsidering, and exports no act for it.
+- **What fails:**
+  - `anRtScope` ("as ruled: none");
+  - "acts as performed: one act per act-performing action" (12, the reconsider with no act).
+
+**S9, "another name", still a page defect, as in AO:**
+- **Where:** `bf82236` session 123.
+- **What the page does:** after Reject thing by Bob, it leaves `Rejected by Eve <b>x</b>`.
+- **What S9 requires:** `Rejected by Bob`.
+
+**Unclassified, each one session:**
+- **`1f1e129` session 56:**
+  - Reject thing on t2 changes `ot:…rack-0-0` from `Accepted by Ж. Тестер 😀` to `Rejected by Aaron Damiano`.
+  - It leaves an item about t2 accepted.
+  - The saved SDD holds that item.
+- **`m8-p-a` session 25:**
+  - The Split dialog shows `Choose some but not all of the attributes about this thing.`, a text that no fixed list
+    holds.
+  - No split is made, though the draw chose a proper subset of the dialog's boxes.
+
+**One harness defect, fixed.** The v1.0 clauses "a merge changes no decision" and "a split changes no decision" predate
+Q-M8-13 A:
+- A merge or split that reopens an item changes its text to CV-O3's `Open after …` by rule.
+- Such an item is now passed over there (`apReopenExempt` 94), and `anReopenText` judges it at the same observation.
+- The first pass, on the harness as merged (`ff4167b8/v-o/first-pass-e9ec9ee/`: m4, b6cd6c4, 620b72b), shows the defect.
+
+## AP4. Regression
+
+- **The control** is still caught: "acts as performed" fails 5, as in AO.
+- **Self-test:** `SELFTEST OK`, 12 of 12.
+- **Witness runner:** 644 pass, 0 fail.
+- **H-O3:** 25 of 25.
+- **H-O2:** 3 of 3.
+- **The pins:** 8 of 10 (AP3 (a)).
+- **The fresh draws, n 120, no crash:**
+
+  | Seed | V-O1 | V-O2 | V-O3 |
+  |---|---|---|---|
+  | `judge-ap-ff4167b8` | 100/120 | 120/120 | 116/120 |
+  | `judge-ap2-ff4167b8` | 99/120 | 120/120 | 114/120 |
+
+  - **The ruled clauses pass** (`summary-ao-ap.txt`):
+    - `aoReopenEffect` 222/0 and 178/0;
+    - `aoUndet` 178/0 and 180/0;
+    - `anReopenNoAttr` 144/0 and 140/0;
+    - `anUndoBlocked` 980/2 and 1076/0.
+  - **Every other failure falls in AP3's families (a), (b) and (c)**, or is T1 (`apRtAnother` 4 in the first draw: Reject
+    thing's per-item reject with no act), with these exceptions:
+    - `judge-ap-ff4167b8` session 18: Undo merge stays enabled, with no blocked text, while a split of t1 moves two
+      attributes the merge brought (P-Q1). This is unclassified.
+    - `judge-ap2-ff4167b8`: "an act changes decisions only for the keys it names" (5) and `rtScope` (4), like `1f1e129`
+      session 56. These are unclassified.
+- **Session 103** of `judge-ao-5826d9b0` on ff4167b8: V-O1 fails only `survivorSection` (8, family (a)). No act clause
+  fails, and `apClearSplit` passes 4 of 4.
+
+## AP5. Can ff4167b8 reach the walkthrough's U1–U5?
+
+**Not in what the walkthrough shows.**
+- **The replay.** U1–U4 were replayed in single-file mode on 5826d9b0 and ff4167b8 (`evidence/u-probe-*`, by a
+  temporary copy of H-O1, deleted):
+  - U1 step 1;
+  - U1 steps 2–3 and U2 (the v2 rerun from `minimal/sdd-things.jsonld`, Reconsider, the reply, the two Accepts and the
+    save);
+  - U3 (state 2's steps, the refused save, Reject, Clear decision);
+  - U4 steps 1–6 and 7–8.
+- **What it read:** at each of 26 states, the text in view and the whole page's text (closed details included). Both
+  are identical on the two pages. The saved SDD is identical with times normalized, and no item is `data-reopened`.
+- **The only difference** is the saved file's name, which carries the time.
+- **U5 shows `full/sdd.jsonld`, which holds no `sdd:NoRelation`**, so S11 does not reach it. H-O3's W-PRJ-Δ17 to Δ21 pass.
+- **The rulings need states the walkthrough does not make:**
+  - a carried item under a merge or split (U4 is made in New SDD drafts);
+  - a split that depends on a merge (U4's merge and split are in separate drafts, so P-Q1's blocked Undo merge is not
+    reached);
+  - a merge across sections (U4's dialog has one choice, in one section).
+- **The limit is as in AI and AK:** single-file mode and the H-O1 fixtures, not the walkthrough's two projects.
+
+**So no part of U1–U5 needs repeating for ff4167b8.** AP3 (a) and (b) are not reached by the walkthrough.

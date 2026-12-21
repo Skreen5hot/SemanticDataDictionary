@@ -1,0 +1,661 @@
+=== 05d260d
+  V-O1             anReopenAgree                                                                              AO (0, 12) AP (12, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 6) AP (6, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (1851, 6) AP (1856, 0)  <-- CHANGED
+  V-O1             anReopenUndo                                                                               AO (1, 0) AP (1, 0)
+  V-O1             anRtAbout                                                                                  AO (13, 0) AP (13, 0)
+  V-O1             anRtScope                                                                                  AO (4, 5) AP (7, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (21, 0) AP (21, 0)
+  V-O1             anZQ2                                                                                      AO (4, 0) AP (4, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 15) AP (15, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (2, 0) AP (2, 0)
+  V-O1             aoUndet                                                                                    AO (10, 2) AP None  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (6, 0)  <-- CHANGED
+  V-O1             mergedFrom                                                                                 AO None AP (10, 0)  <-- CHANGED
+=== 066f6a8
+  V-O1             V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no AO (1, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO (4, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc AO (5, 0) AP None  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (86, 0) AP (79, 0)
+  V-O1             anRtAbout                                                                                  AO (1, 0) AP None  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (32, 1) AP (14, 0)  <-- CHANGED
+  V-O1             chainNote                                                                                  AO (26, 0) AP None  <-- CHANGED
+  V-O1             chooser                                                                                    AO (9, 0) AP None  <-- CHANGED
+  V-O1             dup                                                                                        AO (36, 0) AP (25, 7)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (3, 0)  <-- CHANGED
+  V-O1             mergedFrom                                                                                 AO None AP (16, 0)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO (1, 0) AP (4, 5)  <-- CHANGED
+  V-O1             noteKey                                                                                    AO (5, 0) AP None  <-- CHANGED
+  V-O1             noteKeyWritten                                                                             AO (2, 0) AP None  <-- CHANGED
+  V-O1             same                                                                                       AO (2, 0) AP None  <-- CHANGED
+  V-O1             sameNothing                                                                                AO (2, 0) AP None  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (21, 0) AP (17, 7)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (101, 0) AP (115, 7)  <-- CHANGED
+=== 116cde0
+  V-O1             anReopenText                                                                               AO (440, 0) AP (432, 6)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO (0, 3) AP (3, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (6, 0) AP (7, 0)
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (1, 0)
+  V-O1             goToElse                                                                                   AO (7, 0) AP (6, 1)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO (4, 0) AP None  <-- CHANGED
+  V-O1             noteKey                                                                                    AO None AP (3, 0)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (22, 0) AP (21, 3)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (704, 0) AP (696, 6)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (256, 0) AP (246, 7)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO (30071, 0) AP (30193, 12)  <-- CHANGED
+=== 135afc1
+  V-O1             anReopenAgree                                                                              AO (0, 28) AP (28, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 13) AP (13, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (871, 13) AP (884, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (7, 0) AP (7, 0)
+  V-O1             anRtScope                                                                                  AO (19, 0) AP (19, 0)
+  V-O1             anUndoBlocked                                                                              AO (7, 8) AP (15, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (3, 0) AP (3, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 23) AP (23, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (13, 0) AP (13, 0)
+  V-O1             apClearSplit                                                                               AO None AP (3, 0)  <-- CHANGED
+=== 1f1e129
+  V-O1             Reject thing's scope (CV-O2): every reference and containment one of whose ends is the typ AO (2, 0) AP None  <-- CHANGED
+  V-O1             V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AO (1, 0) AP None  <-- CHANGED
+  V-O1             Reject thing reconsiders a carried item about the thing that no validated reply covers     AO (6, 0) AP None  <-- CHANGED
+  V-O1             Reject thing rejects the items about the thing                                             AO (9, 0) AP (9, 1)  <-- CHANGED
+  V-O1             an act changes decisions only for the keys it names                                        AO (729, 0) AP (613, 2)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 25) AP (25, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 18) AP (18, 0)  <-- CHANGED
+  V-O1             anReopenSaved                                                                              AO (3, 0) AP (3, 0)
+  V-O1             anReopenText                                                                               AO (1166, 18) AP (1184, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (6, 0) AP (7, 0)
+  V-O1             anRtScope                                                                                  AO (12, 5) AP (18, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (49, 3) AP (55, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (5, 0) AP (5, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 46) AP (46, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO (23, 45) AP (50, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (4, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (3, 3)  <-- CHANGED
+  V-O1             dup                                                                                        AO (154, 0) AP (141, 12)  <-- CHANGED
+  V-O1             every SDD saved records exactly the decisions held (CV-O3 v1.0)                            AO (346, 0) AP (383, 1)  <-- CHANGED
+  V-O1             mergedFrom                                                                                 AO None AP (19, 0)  <-- CHANGED
+  V-O1             rtScope                                                                                    AO (6, 0) AP (5, 1)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (1559, 0) AP (1557, 2)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (587, 0) AP (621, 14)  <-- CHANGED
+=== 26208d3
+  V-O1             anReopenText                                                                               AO (540, 0) AP (540, 0)
+  V-O1             anRtAbout                                                                                  AO (13, 0) AP (13, 0)
+  V-O1             anRtScope                                                                                  AO (0, 1) AP (1, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (11, 0) AP (11, 0)
+  V-O1             anZQ2                                                                                      AO (6, 0) AP (6, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 4) AP (4, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO (4, 0) AP (4, 0)
+  V-O1             apClearSplit                                                                               AO None AP (1, 0)  <-- CHANGED
+=== 2ed987e
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO (48, 0) AP (46, 2)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 5) AP (3, 2)
+  V-O1             anReopenNoAttr                                                                             AO (0, 3) AP (3, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (3244, 3) AP (3246, 1)
+  V-O1             anRtAbout                                                                                  AO (7, 0) AP (3, 0)
+  V-O1             anRtScope                                                                                  AO (16, 6) AP (43, 1)
+  V-O1             anUndoBlocked                                                                              AO (77, 36) AP (134, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (2, 0)
+  V-O1             anZQ3                                                                                      AO (2, 0) AP (2, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 3) AP (3, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (10, 0) AP (16, 0)
+  V-O1             aoUndet                                                                                    AO (0, 22) AP (22, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (4, 0)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (5, 0)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (20, 0) AP (20, 27)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (4223, 0) AP (4222, 1)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (662, 0) AP (692, 23)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO (164807, 0) AP (165889, 2)  <-- CHANGED
+=== 3104635
+  V-O1             V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO (52, 0) AP (39, 2)  <-- CHANGED
+  V-O1             V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AO (1, 0) AP None  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 11) AP (11, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 5) AP (5, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (1206, 5) AP (1205, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (22, 0) AP (21, 0)
+  V-O1             anRtScope                                                                                  AO (9, 0) AP (14, 0)
+  V-O1             anUndoBlocked                                                                              AO (81, 0) AP (104, 0)
+  V-O1             anZQ2                                                                                      AO (7, 0) AP (7, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 5) AP (5, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (8, 0) AP (7, 0)
+  V-O1             apClearSplit                                                                               AO None AP (3, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (1, 0)  <-- CHANGED
+  V-O1             dup                                                                                        AO (197, 0) AP (171, 32)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (66, 0) AP (72, 6)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (909, 0) AP (959, 4)  <-- CHANGED
+=== 4ab8a6e
+  V-O1             anReopenAgree                                                                              AO (0, 36) AP (36, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 19) AP (19, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (942, 19) AP (953, 8)
+  V-O1             anReopenUndo                                                                               AO (2, 0) AP (2, 0)
+  V-O1             anRtAbout                                                                                  AO (14, 0) AP (14, 0)
+  V-O1             anUndoBlocked                                                                              AO (3, 0) AP (3, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 21) AP (21, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (5, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (1, 0)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (1349, 0) AP (1341, 8)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (379, 0) AP (370, 9)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO (50945, 0) AP (50993, 16)  <-- CHANGED
+=== 5046335
+  V-O1             anReopenAgree                                                                              AO (0, 4) AP (4, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 4) AP (4, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (151, 4) AP (155, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (37, 0) AP (37, 0)
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (1, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 4) AP (4, 0)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (33, 0) AP (30, 10)  <-- CHANGED
+=== 5274a24
+  V-O1             anUndoBlocked                                                                              AO (19, 0) AP (19, 0)
+  V-O1             anZQ2                                                                                      AO (7, 0) AP (7, 0)
+=== 620b72b
+  V-O1             anQ87Acts                                                                                  AO (4, 0) AP (4, 0)
+  V-O1             anReopenAgree                                                                              AO (0, 4) AP (12, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 2) AP (6, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (3407, 2) AP (3399, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (12, 0) AP (18, 0)
+  V-O1             anRtScope                                                                                  AO (31, 14) AP (42, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (139, 14) AP (176, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (8, 0) AP (10, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 7) AP (12, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (11, 0) AP (8, 0)
+  V-O1             aoUndet                                                                                    AO (3, 6) AP (3, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (7, 0)  <-- CHANGED
+  V-O1             dup                                                                                        AO (286, 0) AP (271, 17)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO (94, 0) AP (61, 15)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (167, 0) AP (126, 24)  <-- CHANGED
+=== 704f416
+  V-O1             anReopenAgree                                                                              AO (0, 9) AP None  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 4) AP None  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (1091, 4) AP (1095, 0)  <-- CHANGED
+  V-O1             anReopenUndo                                                                               AO (1, 0) AP None  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (2, 0) AP (5, 0)
+  V-O1             anRtScope                                                                                  AO (5, 2) AP (4, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (17, 0) AP (17, 0)
+  V-O1             anZQ2                                                                                      AO (4, 0) AP (5, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 4) AP None  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO (20, 0) AP (20, 0)
+  V-O1             apClearSplit                                                                               AO None AP (2, 0)  <-- CHANGED
+  V-O1             sectionGoes                                                                                AO (1, 0) AP None  <-- CHANGED
+=== 7a63e30
+  V-O1             V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order                AO (1, 0) AP None  <-- CHANGED
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO (16, 0) AP (14, 2)  <-- CHANGED
+  V-O1             an act changes decisions only for the keys it names                                        AO (468, 0) AP (467, 1)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 42) AP (42, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 20) AP (20, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (1001, 20) AP (1021, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (1, 0) AP (1, 0)
+  V-O1             anRtScope                                                                                  AO (3, 1) AP (3, 1)
+  V-O1             anUndoBlocked                                                                              AO (9, 0) AP (9, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 20) AP (20, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (1, 0)  <-- CHANGED
+  V-O1             rtScope                                                                                    AO (1, 0) AP (0, 1)  <-- CHANGED
+=== 9d11691
+  V-O1             V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO (2, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (UAT-1; CV-O3): on a mapping item the row of the save check is inside the item's deta AO (2, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc AO (2, 0) AP None  <-- CHANGED
+  V-O1             a refused save shows its refusal                                                           AO (1, 0) AP None  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 35) AP (44, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 17) AP (21, 0)  <-- CHANGED
+  V-O1             anReopenPrompt                                                                             AO None AP (1, 0)  <-- CHANGED
+  V-O1             anReopenSaved                                                                              AO (1, 0) AP (2, 0)
+  V-O1             anReopenText                                                                               AO (259, 17) AP (270, 0)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO (0, 1) AP (1, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (1, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 21) AP (21, 0)  <-- CHANGED
+  V-O1             splitElsewhere                                                                             AO (25, 0) AP (24, 1)  <-- CHANGED
+  V-O1             zExplain                                                                                   AO (5, 0) AP None  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO (1, 0) AP (1, 0)
+  V-O3             anVQ1Pure                                                                                  AO (1, 0) AP (1, 0)
+=== aa968a3
+  V-O1             anReopenAgree                                                                              AO (0, 8) AP (12, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 4) AP (6, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (131, 4) AP (131, 0)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO (1, 1) AP (2, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (14, 0) AP (14, 0)
+  V-O1             anZQ2                                                                                      AO (4, 0) AP (4, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 6) AP (6, 0)  <-- CHANGED
+=== b6cd6c4
+  V-O1             anReopenAgree                                                                              AO (0, 22) AP (22, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 14) AP (14, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (2955, 14) AP (2951, 21)
+  V-O1             anRtAbout                                                                                  AO (47, 0) AP (46, 0)
+  V-O1             anRtScope                                                                                  AO (11, 5) AP (16, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (96, 3) AP (120, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (11, 0) AP (11, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 26) AP (26, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (1, 0) AP (1, 0)
+  V-O1             aoUndet                                                                                    AO (0, 12) AP (12, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (3, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (0, 1)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (1, 0)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (4161, 0) AP (4143, 21)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (1073, 0) AP (1093, 11)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO (157669, 0) AP (158520, 40)  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO (2, 0) AP (2, 0)
+  V-O3             anVQ1Pure                                                                                  AO (2, 0) AP (2, 0)
+=== bf82236
+  V-O1             anReopenAgree                                                                              AO (0, 12) AP (12, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 8) AP (8, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (1045, 8) AP (1018, 4)
+  V-O1             anRtAbout                                                                                  AO (2, 0) AP (1, 0)
+  V-O1             anRtScope                                                                                  AO (21, 6) AP (7, 3)
+  V-O1             anUndoBlocked                                                                              AO (82, 23) AP (129, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (3, 0) AP (4, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 20) AP (20, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (13, 0) AP None  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (2, 0)  <-- CHANGED
+  V-O1             clear                                                                                      AO (59, 0) AP (35, 3)  <-- CHANGED
+  V-O1             dup                                                                                        AO (121, 0) AP (105, 14)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (6, 0)  <-- CHANGED
+  V-O1             sectionGoes                                                                                AO (1, 0) AP None  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (124, 0) AP (110, 21)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (1381, 0) AP (1346, 4)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (505, 0) AP (494, 21)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO (54347, 0) AP (55053, 8)  <-- CHANGED
+=== control-drop-confirm-116cde0
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO (7, 5) AP (7, 5)
+  V-O1             anReopenText                                                                               AO (440, 0) AP (432, 6)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO (0, 3) AP (3, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (6, 0) AP (7, 0)
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (1, 0)
+  V-O1             goToElse                                                                                   AO (7, 0) AP (6, 1)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO (4, 0) AP None  <-- CHANGED
+  V-O1             noteKey                                                                                    AO None AP (3, 0)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (22, 0) AP (21, 3)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO (704, 0) AP (696, 6)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (256, 0) AP (246, 7)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO (30071, 0) AP (30193, 12)  <-- CHANGED
+=== ff6126c
+  V-O1             V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AO None AP (3, 0)  <-- CHANGED
+  V-O1             a merge changes no decision                                                                AO None AP (16, 0)  <-- CHANGED
+  V-O1             a merge is recorded as a merge note                                                        AO None AP (1, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (468, 0) AP (468, 0)
+  V-O1             anRtAbout                                                                                  AO (7, 0) AP (7, 0)
+  V-O1             anUndoBlocked                                                                              AO None AP (14, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (1, 0)
+  V-O1             goTo                                                                                       AO None AP (5, 0)  <-- CHANGED
+  V-O1             goToElse                                                                                   AO None AP (3, 0)  <-- CHANGED
+  V-O1             goToNamed                                                                                  AO None AP (3, 0)  <-- CHANGED
+  V-O1             noteKey                                                                                    AO None AP (14, 0)  <-- CHANGED
+  V-O1             noteText                                                                                   AO None AP (14, 0)  <-- CHANGED
+  V-O1             oneNote                                                                                    AO None AP (14, 0)  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO (1, 0) AP (1, 0)
+  V-O3             anVQ1Pure                                                                                  AO (1, 0) AP (1, 0)
+=== fresh-judge-ao-5826d9b0-s103 (AO: fresh-judge-ao-5826d9b0)
+  V-O1             Reject thing's scope (CV-O2): every reference and containment one of whose ends is the typ AO (142, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no AO (87, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO (194, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): every view links to its key's one item, in another section, and ho AO (188, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): every view's values equal its item's                               AO (188, 0) AP None  <-- CHANGED
+  V-O1             V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AO (18, 0) AP None  <-- CHANGED
+  V-O1             no relation outside the chooser's candidates at the act                                    AO (90, 0) AP None  <-- CHANGED
+  V-O1             Accept all N decides exactly N undecided items                                             AO (130, 0) AP None  <-- CHANGED
+  V-O1             Reject thing reconsiders a carried item about the thing that no validated reply covers     AO (3, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc AO (447, 0) AP None  <-- CHANGED
+  V-O1             V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): in a project, no file but the work f AO (84, 0) AP None  <-- CHANGED
+  V-O1             V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing    AO (24, 0) AP None  <-- CHANGED
+  V-O1             a confirmation is the name and time of its Confirm assessed act                            AO (57, 0) AP None  <-- CHANGED
+  V-O1             a prompt built over a previous SDD names it                                                AO (12, 0) AP None  <-- CHANGED
+  V-O1             a session whose previous SDD is not the one its prompts name saves nothing                 AO (10, 0) AP None  <-- CHANGED
+  V-O1             after a rejected paste the next save is byte-identical (PR-O3(a))                          AO (2, 0) AP None  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 204) AP None  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 135) AP None  <-- CHANGED
+  V-O1             anReopenSaved                                                                              AO (17, 0) AP None  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (31395, 135) AP (482, 0)  <-- CHANGED
+  V-O1             anReopenUndo                                                                               AO (1, 0) AP None  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (256, 0) AP (1, 0)
+  V-O1             anRtScope                                                                                  AO (59, 20) AP (1, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (799, 106) AP (9, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (159, 0) AP (1, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 167) AP None  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (22, 0) AP None  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO (52, 42) AP (2, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (2, 0)  <-- CHANGED
+  V-O1             attempt                                                                                    AO (380, 0) AP None  <-- CHANGED
+  V-O1             chooser                                                                                    AO (1012, 0) AP None  <-- CHANGED
+  V-O1             clear                                                                                      AO (969, 2) AP (6, 0)  <-- CHANGED
+  V-O1             confElsewhere                                                                              AO (40, 0) AP None  <-- CHANGED
+  V-O1             current                                                                                    AO (85, 0) AP None  <-- CHANGED
+  V-O1             each carried mapping not decided again is byte-identical                                   AO (243, 0) AP None  <-- CHANGED
+  V-O1             goToElse                                                                                   AO (9, 0) AP None  <-- CHANGED
+  V-O1             goToNamed                                                                                  AO (9, 0) AP None  <-- CHANGED
+  V-O1             mergedInto                                                                                 AO (36, 0) AP None  <-- CHANGED
+  V-O1             neNoop                                                                                     AO (13, 0) AP None  <-- CHANGED
+  V-O1             noteKey                                                                                    AO (157, 0) AP None  <-- CHANGED
+  V-O1             noteKeyWritten                                                                             AO (7, 0) AP None  <-- CHANGED
+  V-O1             same                                                                                       AO (140, 0) AP None  <-- CHANGED
+  V-O1             sameNothing                                                                                AO (140, 0) AP None  <-- CHANGED
+  V-O1             sectionGoes                                                                                AO (9, 0) AP None  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (995, 0) AP (8, 8)  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO (24, 0) AP None  <-- CHANGED
+  V-O3             anVQ1Pure                                                                                  AO (24, 0) AP None  <-- CHANGED
+=== fresh-judge-ap-ff4167b8 (AO: None)
+  V-O1             Reject thing's scope (CV-O2): every reference and containment one of whose ends is the typ AO None AP (155, 0)  <-- CHANGED
+  V-O1             V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no AO None AP (166, 0)  <-- CHANGED
+  V-O1             V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO None AP (293, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): every view links to its key's one item, in another section, and ho AO None AP (110, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): every view's values equal its item's                               AO None AP (110, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's AO None AP (459, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's     AO None AP (3241, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1; CV-O3): on a mapping item the row of the save check is inside the item's deta AO None AP (1183, 0)  <-- CHANGED
+  V-O1             V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order                AO None AP (127, 0)  <-- CHANGED
+  V-O1             V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AO None AP (29, 0)  <-- CHANGED
+  V-O1             each thing a saved mapping names has its reply's class and label                           AO None AP (215, 0)  <-- CHANGED
+  V-O1             no relation outside the chooser's candidates at the act                                    AO None AP (90, 0)  <-- CHANGED
+  V-O1             Accept all N decides exactly N undecided items                                             AO None AP (138, 0)  <-- CHANGED
+  V-O1             Reject thing reconsiders a carried item about the thing that no validated reply covers     AO None AP (7, 0)  <-- CHANGED
+  V-O1             Reject thing rejects the items about the thing                                             AO None AP (258, 0)  <-- CHANGED
+  V-O1             V-O1 (CV-O3, RV-O1; UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18): no item  AO None AP (3241, 0)  <-- CHANGED
+  V-O1             V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc AO None AP (591, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): each key has exactly one item                                      AO None AP (3241, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcom AO None AP (3237, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): in a project, no file but the work f AO None AP (75, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): no download is made but by a save or AO None AP (120, 0)  <-- CHANGED
+  V-O1             V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing    AO None AP (37, 0)  <-- CHANGED
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO None AP (1394, 2)  <-- CHANGED
+  V-O1             a confirmation is the name and time of its Confirm assessed act                            AO None AP (68, 0)  <-- CHANGED
+  V-O1             a merge changes no decision                                                                AO None AP (1794, 0)  <-- CHANGED
+  V-O1             a merge is recorded as a merge note                                                        AO None AP (106, 0)  <-- CHANGED
+  V-O1             a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only o AO None AP (910, 0)  <-- CHANGED
+  V-O1             a prompt built over a previous SDD names it                                                AO None AP (11, 0)  <-- CHANGED
+  V-O1             a refused save shows its refusal                                                           AO None AP (206, 0)  <-- CHANGED
+  V-O1             a session whose previous SDD is not the one its prompts name saves nothing                 AO None AP (7, 0)  <-- CHANGED
+  V-O1             a split changes no decision                                                                AO None AP (2096, 0)  <-- CHANGED
+  V-O1             a split is recorded as a split block                                                       AO None AP (117, 0)  <-- CHANGED
+  V-O1             a split shows the moved attributes under a new block Split from {id} (CV-O2)               AO None AP (117, 0)  <-- CHANGED
+  V-O1             a step that is not an act changes no decision, name, null-equivalents, relation, confirmat AO None AP (43611, 0)  <-- CHANGED
+  V-O1             acceptorName changes only on the name act                                                  AO None AP (3711, 0)  <-- CHANGED
+  V-O1             after a rejected paste the next save is byte-identical (PR-O3(a))                          AO None AP (4, 0)  <-- CHANGED
+  V-O1             allowed                                                                                    AO None AP (4467, 0)  <-- CHANGED
+  V-O1             an act changes decisions only for the keys it names                                        AO None AP (24261, 0)  <-- CHANGED
+  V-O1             anQ84                                                                                      AO None AP (1, 0)  <-- CHANGED
+  V-O1             anQ87Acts                                                                                  AO None AP (2, 0)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO None AP (261, 4)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO None AP (144, 0)  <-- CHANGED
+  V-O1             anReopenSaved                                                                              AO None AP (5, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO None AP (34538, 22)  <-- CHANGED
+  V-O1             anReopenUndo                                                                               AO None AP (4, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO None AP (211, 0)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO None AP (163, 8)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO None AP (980, 2)  <-- CHANGED
+  V-O1             anY1                                                                                       AO None AP (16, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO None AP (201, 0)  <-- CHANGED
+  V-O1             aoReopenEffect                                                                             AO None AP (222, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO None AP (13, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO None AP (178, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (60, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (3, 4)  <-- CHANGED
+  V-O1             attempt                                                                                    AO None AP (514, 0)  <-- CHANGED
+  V-O1             chainNote                                                                                  AO None AP (163, 0)  <-- CHANGED
+  V-O1             chooser                                                                                    AO None AP (1000, 0)  <-- CHANGED
+  V-O1             clear                                                                                      AO None AP (1193, 2)  <-- CHANGED
+  V-O1             confElsewhere                                                                              AO None AP (48, 0)  <-- CHANGED
+  V-O1             confirmations change only on Confirm assessed                                              AO None AP (875, 0)  <-- CHANGED
+  V-O1             current                                                                                    AO None AP (96, 0)  <-- CHANGED
+  V-O1             diff                                                                                       AO None AP (456, 0)  <-- CHANGED
+  V-O1             dup                                                                                        AO None AP (4426, 41)  <-- CHANGED
+  V-O1             each carried mapping not decided again is byte-identical                                   AO None AP (317, 0)  <-- CHANGED
+  V-O1             every SDD saved records exactly the decisions held (CV-O3 v1.0)                            AO None AP (12973, 0)  <-- CHANGED
+  V-O1             gateOff                                                                                    AO None AP (3821, 0)  <-- CHANGED
+  V-O1             gateOn                                                                                     AO None AP (646, 0)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (79, 0)  <-- CHANGED
+  V-O1             goToElse                                                                                   AO None AP (5, 0)  <-- CHANGED
+  V-O1             goToNamed                                                                                  AO None AP (5, 0)  <-- CHANGED
+  V-O1             invented                                                                                   AO None AP (2241, 0)  <-- CHANGED
+  V-O1             madeIn                                                                                     AO None AP (3010, 6)  <-- CHANGED
+  V-O1             mergedFrom                                                                                 AO None AP (146, 0)  <-- CHANGED
+  V-O1             mergedInto                                                                                 AO None AP (1, 0)  <-- CHANGED
+  V-O1             name                                                                                       AO None AP (2646, 0)  <-- CHANGED
+  V-O1             neNoop                                                                                     AO None AP (17, 0)  <-- CHANGED
+  V-O1             neSave                                                                                     AO None AP (1, 0)  <-- CHANGED
+  V-O1             no saved thing classed as information content without a confirmation                       AO None AP (521, 0)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO None AP (518, 60)  <-- CHANGED
+  V-O1             noteKey                                                                                    AO None AP (209, 0)  <-- CHANGED
+  V-O1             noteKeyWritten                                                                             AO None AP (21, 0)  <-- CHANGED
+  V-O1             noteText                                                                                   AO None AP (686, 0)  <-- CHANGED
+  V-O1             oneNote                                                                                    AO None AP (1118, 11)  <-- CHANGED
+  V-O1             relations change only on the Relation act                                                  AO None AP (12567, 0)  <-- CHANGED
+  V-O1             reply                                                                                      AO None AP (564, 0)  <-- CHANGED
+  V-O1             rtScope                                                                                    AO None AP (147, 0)  <-- CHANGED
+  V-O1             same                                                                                       AO None AP (178, 0)  <-- CHANGED
+  V-O1             sameNothing                                                                                AO None AP (178, 0)  <-- CHANGED
+  V-O1             save                                                                                       AO None AP (459, 0)  <-- CHANGED
+  V-O1             sectionGoes                                                                                AO None AP (16, 0)  <-- CHANGED
+  V-O1             splitElsewhere                                                                             AO None AP (79, 0)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO None AP (952, 105)  <-- CHANGED
+  V-O1             target                                                                                     AO None AP (6411, 0)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO None AP (51162, 22)  <-- CHANGED
+  V-O1             the page validates a reply exactly when the CLI does (reliance)                            AO None AP (910, 0)  <-- CHANGED
+  V-O1             time                                                                                       AO None AP (2646, 0)  <-- CHANGED
+  V-O1             zExplain                                                                                   AO None AP (1338, 0)  <-- CHANGED
+  V-O1             zNever                                                                                     AO None AP (2850, 0)  <-- CHANGED
+  V-O1             zSelect                                                                                    AO None AP (460, 0)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO None AP (18571, 95)  <-- CHANGED
+  V-O2             the request log after load is empty                                                        AO None AP (120, 0)  <-- CHANGED
+  V-O3             V-O3 (CV-O2 Details, S-Q1 follow-up 2026-12-18): in a detail line, a class or relation is  AO None AP (72932, 0)  <-- CHANGED
+  V-O3             PR-O4(b) words outside quoted elements only in decision texts                              AO None AP (13408, 0)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO None AP (1723501, 38)  <-- CHANGED
+  V-O3             an unquoted text is fixed UI text or RV-O1 vocabulary                                      AO None AP (3249312, 0)  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO None AP (24, 0)  <-- CHANGED
+  V-O3             anVQ1Pure                                                                                  AO None AP (24, 0)  <-- CHANGED
+  V-O3             no element created from a paste (markup)                                                   AO None AP (3103, 0)  <-- CHANGED
+=== fresh-judge-ap2-ff4167b8 (AO: None)
+  V-O1             Reject thing's scope (CV-O2): every reference and containment one of whose ends is the typ AO None AP (132, 0)  <-- CHANGED
+  V-O1             V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no AO None AP (162, 0)  <-- CHANGED
+  V-O1             V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO None AP (233, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): every view links to its key's one item, in another section, and ho AO None AP (82, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): every view's values equal its item's                               AO None AP (82, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D3; CV-O3): the save preview shown (that the save would save, or its refusal's AO None AP (415, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1; CV-O3): at most one row of the save check is shown, the current preview's     AO None AP (2718, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1; CV-O3): on a mapping item the row of the save check is inside the item's deta AO None AP (1050, 0)  <-- CHANGED
+  V-O1             V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order                AO None AP (98, 0)  <-- CHANGED
+  V-O1             V-O1 the one exception: a chosen relation that no longer fits is cleared with CV-O2's text AO None AP (26, 0)  <-- CHANGED
+  V-O1             each thing a saved mapping names has its reply's class and label                           AO None AP (334, 0)  <-- CHANGED
+  V-O1             no relation outside the chooser's candidates at the act                                    AO None AP (63, 0)  <-- CHANGED
+  V-O1             Accept all N decides exactly N undecided items                                             AO None AP (125, 0)  <-- CHANGED
+  V-O1             Reject thing reconsiders a carried item about the thing that no validated reply covers     AO None AP (2, 0)  <-- CHANGED
+  V-O1             Reject thing rejects the items about the thing                                             AO None AP (224, 0)  <-- CHANGED
+  V-O1             V-O1 (CV-O3, RV-O1; UI-CONTRACT "Reserved for a refused save", ruled 2026-12-18): no item  AO None AP (2718, 0)  <-- CHANGED
+  V-O1             V-O1 (CV-O3, S-Q3 2026-12-18): a row with a thing key is on no item and gives no item outc AO None AP (434, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D1; CV-O2): each key has exactly one item                                      AO None AP (2718, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 D3; CV-O3 "Where the outcome is shown"): every type card shows the save outcom AO None AP (2710, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): in a project, no file but the work f AO None AP (72, 0)  <-- CHANGED
+  V-O1             V-O1 (UAT-1 clarification 3; CV-O3 "A pure preview"): no download is made but by a save or AO None AP (120, 0)  <-- CHANGED
+  V-O1             V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing    AO None AP (31, 0)  <-- CHANGED
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO None AP (1284, 10)  <-- CHANGED
+  V-O1             a confirmation is the name and time of its Confirm assessed act                            AO None AP (46, 0)  <-- CHANGED
+  V-O1             a merge changes no decision                                                                AO None AP (1422, 0)  <-- CHANGED
+  V-O1             a merge is recorded as a merge note                                                        AO None AP (98, 0)  <-- CHANGED
+  V-O1             a paste leaves every Confirm assessed, merge and split held (V-O1 v1.0: they change only o AO None AP (869, 0)  <-- CHANGED
+  V-O1             a prompt built over a previous SDD names it                                                AO None AP (11, 0)  <-- CHANGED
+  V-O1             a refused save shows its refusal                                                           AO None AP (178, 0)  <-- CHANGED
+  V-O1             a session whose previous SDD is not the one its prompts name saves nothing                 AO None AP (6, 0)  <-- CHANGED
+  V-O1             a split changes no decision                                                                AO None AP (1417, 0)  <-- CHANGED
+  V-O1             a split is recorded as a split block                                                       AO None AP (97, 0)  <-- CHANGED
+  V-O1             a split shows the moved attributes under a new block Split from {id} (CV-O2)               AO None AP (97, 0)  <-- CHANGED
+  V-O1             a step that is not an act changes no decision, name, null-equivalents, relation, confirmat AO None AP (36254, 0)  <-- CHANGED
+  V-O1             acceptorName changes only on the name act                                                  AO None AP (3435, 0)  <-- CHANGED
+  V-O1             after a rejected paste the next save is byte-identical (PR-O3(a))                          AO None AP (2, 0)  <-- CHANGED
+  V-O1             allowed                                                                                    AO None AP (4116, 0)  <-- CHANGED
+  V-O1             an act changes decisions only for the keys it names                                        AO None AP (18494, 5)  <-- CHANGED
+  V-O1             anQ84                                                                                      AO None AP (1, 0)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO None AP (225, 14)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO None AP (140, 0)  <-- CHANGED
+  V-O1             anReopenSaved                                                                              AO None AP (2, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO None AP (28365, 51)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO None AP (154, 0)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO None AP (118, 2)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO None AP (1076, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO None AP (167, 0)  <-- CHANGED
+  V-O1             aoReopenEffect                                                                             AO None AP (178, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO None AP (14, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO None AP (180, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (41, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (2, 0)  <-- CHANGED
+  V-O1             attempt                                                                                    AO None AP (452, 0)  <-- CHANGED
+  V-O1             chainNote                                                                                  AO None AP (219, 0)  <-- CHANGED
+  V-O1             chooser                                                                                    AO None AP (731, 0)  <-- CHANGED
+  V-O1             clear                                                                                      AO None AP (852, 0)  <-- CHANGED
+  V-O1             confElsewhere                                                                              AO None AP (24, 0)  <-- CHANGED
+  V-O1             confirmations change only on Confirm assessed                                              AO None AP (692, 0)  <-- CHANGED
+  V-O1             current                                                                                    AO None AP (110, 0)  <-- CHANGED
+  V-O1             diff                                                                                       AO None AP (408, 0)  <-- CHANGED
+  V-O1             dup                                                                                        AO None AP (4096, 20)  <-- CHANGED
+  V-O1             each carried mapping not decided again is byte-identical                                   AO None AP (269, 0)  <-- CHANGED
+  V-O1             earlierKnown                                                                               AO None AP (1, 0)  <-- CHANGED
+  V-O1             earlierKnownForm                                                                           AO None AP (1, 0)  <-- CHANGED
+  V-O1             every SDD saved records exactly the decisions held (CV-O3 v1.0)                            AO None AP (10986, 0)  <-- CHANGED
+  V-O1             gateOff                                                                                    AO None AP (3496, 0)  <-- CHANGED
+  V-O1             gateOn                                                                                     AO None AP (620, 0)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (52, 0)  <-- CHANGED
+  V-O1             goToElse                                                                                   AO None AP (11, 0)  <-- CHANGED
+  V-O1             goToNamed                                                                                  AO None AP (11, 0)  <-- CHANGED
+  V-O1             invented                                                                                   AO None AP (1872, 0)  <-- CHANGED
+  V-O1             madeIn                                                                                     AO None AP (2804, 2)  <-- CHANGED
+  V-O1             mergedFrom                                                                                 AO None AP (80, 0)  <-- CHANGED
+  V-O1             mergedInto                                                                                 AO None AP (20, 0)  <-- CHANGED
+  V-O1             name                                                                                       AO None AP (2148, 0)  <-- CHANGED
+  V-O1             neNoop                                                                                     AO None AP (24, 0)  <-- CHANGED
+  V-O1             no saved thing classed as information content without a confirmation                       AO None AP (394, 0)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO None AP (486, 31)  <-- CHANGED
+  V-O1             noteKey                                                                                    AO None AP (144, 0)  <-- CHANGED
+  V-O1             noteKeyWritten                                                                             AO None AP (7, 0)  <-- CHANGED
+  V-O1             noteText                                                                                   AO None AP (645, 0)  <-- CHANGED
+  V-O1             oneNote                                                                                    AO None AP (1198, 29)  <-- CHANGED
+  V-O1             relations change only on the Relation act                                                  AO None AP (9830, 0)  <-- CHANGED
+  V-O1             reply                                                                                      AO None AP (444, 0)  <-- CHANGED
+  V-O1             rtScope                                                                                    AO None AP (119, 4)  <-- CHANGED
+  V-O1             same                                                                                       AO None AP (158, 0)  <-- CHANGED
+  V-O1             sameNothing                                                                                AO None AP (158, 0)  <-- CHANGED
+  V-O1             save                                                                                       AO None AP (415, 0)  <-- CHANGED
+  V-O1             sectionGoes                                                                                AO None AP (10, 0)  <-- CHANGED
+  V-O1             splitElsewhere                                                                             AO None AP (44, 0)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO None AP (1022, 100)  <-- CHANGED
+  V-O1             target                                                                                     AO None AP (5202, 0)  <-- CHANGED
+  V-O1             the decisions shown are exactly those held                                                 AO None AP (42543, 51)  <-- CHANGED
+  V-O1             the page validates a reply exactly when the CLI does (reliance)                            AO None AP (869, 0)  <-- CHANGED
+  V-O1             time                                                                                       AO None AP (2148, 0)  <-- CHANGED
+  V-O1             zExplain                                                                                   AO None AP (1241, 0)  <-- CHANGED
+  V-O1             zNever                                                                                     AO None AP (2637, 0)  <-- CHANGED
+  V-O1             zSelect                                                                                    AO None AP (403, 0)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO None AP (15587, 71)  <-- CHANGED
+  V-O2             the request log after load is empty                                                        AO None AP (120, 0)  <-- CHANGED
+  V-O3             V-O3 (CV-O2 Details, S-Q1 follow-up 2026-12-18): in a detail line, a class or relation is  AO None AP (59549, 0)  <-- CHANGED
+  V-O3             PR-O4(b) words outside quoted elements only in decision texts                              AO None AP (11684, 0)  <-- CHANGED
+  V-O3             a quoted text is a substring of the reliance set                                           AO None AP (1402635, 90)  <-- CHANGED
+  V-O3             an unquoted text is fixed UI text or RV-O1 vocabulary                                      AO None AP (2642101, 0)  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO None AP (24, 0)  <-- CHANGED
+  V-O3             anVQ1Pure                                                                                  AO None AP (24, 0)  <-- CHANGED
+  V-O3             no element created from a paste (markup)                                                   AO None AP (2842, 0)  <-- CHANGED
+=== judge-af
+  V-O1             V-O1 acts as performed: Reject thing as CV-O2's per-item acts, in key order                AO (1, 0) AP None  <-- CHANGED
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO (14, 0) AP (11, 3)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 2) AP (2, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 1) AP (1, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (199, 1) AP (200, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (1, 0) AP (1, 0)
+  V-O1             anRtScope                                                                                  AO (0, 1) AP (0, 1)
+  V-O1             anUndoBlocked                                                                              AO (4, 0) AP (4, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 1) AP (1, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (1, 0)  <-- CHANGED
+=== m4
+  V-O1             anReopenAgree                                                                              AO (0, 12) AP (12, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 6) AP (6, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (2870, 6) AP (2872, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (16, 0) AP (14, 0)
+  V-O1             anRtScope                                                                                  AO (6, 3) AP (11, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (56, 61) AP (119, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (11, 0) AP (11, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 11) AP (11, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (1, 0) AP (1, 0)
+  V-O1             apClearSplit                                                                               AO None AP (5, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (3, 0)  <-- CHANGED
+  V-O1             dup                                                                                        AO (355, 0) AP (348, 10)  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (152, 0) AP (125, 35)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (1550, 0) AP (1613, 16)  <-- CHANGED
+  V-O3             anVQ1Agree                                                                                 AO (1, 0) AP (1, 0)
+  V-O3             anVQ1Pure                                                                                  AO (1, 0) AP (1, 0)
+  pin V-O1 (pins)  V-O1 (RV-O4, S-Q2 2026-12-18): a thing's row of the save check is on one block only: the a AO (1, 0) AP None  <-- CHANGED
+  pin V-O1 (pins)  anReopenText                                                                               AO (296, 0) AP (308, 0)
+  pin V-O1 (pins)  anRtAbout                                                                                  AO (17, 0) AP (16, 0)
+  pin V-O1 (pins)  anRtScope                                                                                  AO (2, 0) AP (3, 0)
+  pin V-O1 (pins)  anUndoBlocked                                                                              AO (106, 0) AP (134, 0)
+  pin V-O1 (pins)  anZQ2                                                                                      AO (24, 0) AP (24, 0)
+  pin V-O1 (pins)  aoRtRepeat                                                                                 AO (1, 0) AP (2, 0)
+  pin V-O1 (pins)  chainNote                                                                                  AO None AP (21, 0)  <-- CHANGED
+  pin V-O1 (pins)  dup                                                                                        AO (229, 0) AP (196, 41)  <-- CHANGED
+  pin V-O1 (pins)  madeIn                                                                                     AO (117, 0) AP (109, 2)  <-- CHANGED
+  pin V-O1 (pins)  noteBlock                                                                                  AO (53, 0) AP (29, 8)  <-- CHANGED
+  pin V-O1 (pins)  oneNote                                                                                    AO (116, 0) AP (104, 22)  <-- CHANGED
+  pin V-O1 (pins)  survivorSection                                                                            AO (94, 0) AP (67, 63)  <-- CHANGED
+  pin V-O1 (pins)  zStructure                                                                                 AO (543, 0) AP (581, 17)  <-- CHANGED
+=== m8-m-a
+  V-O1             anQ87Acts                                                                                  AO (8, 0) AP (8, 0)
+  V-O1             anReopenAgree                                                                              AO (0, 8) AP (8, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 5) AP (5, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (2728, 5) AP (2733, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (12, 0) AP (15, 0)
+  V-O1             anRtScope                                                                                  AO (16, 3) AP (19, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (48, 2) AP (48, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO (7, 0) AP (7, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 5) AP (5, 0)  <-- CHANGED
+  V-O1             aoRtRepeat                                                                                 AO (3, 0) AP (3, 0)
+  V-O1             aoUndet                                                                                    AO (2, 5) AP (8, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (2, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (8, 0)  <-- CHANGED
+  V-O1             earlierKnown                                                                               AO (1, 0) AP None  <-- CHANGED
+  V-O1             earlierKnownForm                                                                           AO (1, 0) AP None  <-- CHANGED
+=== m8-m-b
+  V-O1             anReopenText                                                                               AO (1034, 0) AP (1034, 0)
+  V-O1             anRtAbout                                                                                  AO (16, 0) AP (16, 0)
+  V-O1             anRtScope                                                                                  AO (3, 0) AP (3, 0)
+  V-O1             anUndoBlocked                                                                              AO (17, 0) AP (17, 0)
+  V-O1             anZQ2                                                                                      AO (2, 0) AP (2, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 7) AP (7, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO (6, 0) AP (6, 0)
+  V-O1             apClearSplit                                                                               AO None AP (3, 0)  <-- CHANGED
+=== m8-o-a
+  V-O1             anReopenText                                                                               AO (264, 0) AP (264, 0)
+  V-O1             anRtAbout                                                                                  AO (5, 0) AP (5, 0)
+  V-O1             apClearSplit                                                                               AO None AP (1, 0)  <-- CHANGED
+=== m8-p-a
+  V-O1             V-O1 (CV-O2 Split…, Relation): an attribute a split moved, about the split's new thing (no AO (2, 0) AP None  <-- CHANGED
+  V-O1             V-O1 acts as performed: Cancel or Escape on a dialog records no act and changes nothing    AO (1, 0) AP None  <-- CHANGED
+  V-O1             V-O1 acts as performed: one act per act-performing action, in order (a missing, extra or r AO (12, 0) AP (7, 5)  <-- CHANGED
+  V-O1             a split is recorded as a split block                                                       AO (4, 0) AP (3, 1)  <-- CHANGED
+  V-O1             a split shows the moved attributes under a new block Split from {id} (CV-O2)               AO (4, 0) AP (3, 1)  <-- CHANGED
+  V-O1             anReopenAgree                                                                              AO (0, 12) AP (64, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 8) AP (45, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (436, 8) AP (452, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO None AP (2, 0)  <-- CHANGED
+  V-O1             anRtScope                                                                                  AO (3, 4) AP (17, 5)
+  V-O1             anUndoBlocked                                                                              AO (14, 1) AP (26, 0)  <-- CHANGED
+  V-O1             anZQ2                                                                                      AO None AP (1, 0)  <-- CHANGED
+  V-O1             aoReopenEffect                                                                             AO (0, 10) AP (45, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO None AP (6, 0)  <-- CHANGED
+  V-O1             apClearSplit                                                                               AO None AP (1, 0)  <-- CHANGED
+  V-O1             chooser                                                                                    AO (86, 0) AP None  <-- CHANGED
+  V-O1             dup                                                                                        AO (45, 0) AP (28, 11)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (9, 0)  <-- CHANGED
+  V-O1             goToElse                                                                                   AO (3, 0) AP None  <-- CHANGED
+  V-O1             goToNamed                                                                                  AO (3, 0) AP None  <-- CHANGED
+  V-O1             mergedFrom                                                                                 AO None AP (16, 0)  <-- CHANGED
+  V-O1             noteBlock                                                                                  AO (13, 0) AP (11, 11)  <-- CHANGED
+  V-O1             sectionGoes                                                                                AO (1, 0) AP None  <-- CHANGED
+  V-O1             splitElsewhere                                                                             AO (26, 0) AP None  <-- CHANGED
+  V-O1             survivorSection                                                                            AO (21, 0) AP (23, 11)  <-- CHANGED
+  V-O1             zStructure                                                                                 AO (213, 0) AP (213, 13)  <-- CHANGED
+  V-O3             an unquoted text is fixed UI text or RV-O1 vocabulary                                      AO (49759, 0) AP (49610, 1)  <-- CHANGED
+=== m8-p-b
+  V-O1             anReopenAgree                                                                              AO (0, 8) AP (8, 0)  <-- CHANGED
+  V-O1             anReopenNoAttr                                                                             AO (0, 8) AP (8, 0)  <-- CHANGED
+  V-O1             anReopenText                                                                               AO (725, 8) AP (733, 0)  <-- CHANGED
+  V-O1             anRtAbout                                                                                  AO (4, 0) AP (4, 0)
+  V-O1             anRtScope                                                                                  AO (3, 2) AP (5, 0)  <-- CHANGED
+  V-O1             anUndoBlocked                                                                              AO (24, 0) AP (25, 0)
+  V-O1             anZQ2                                                                                      AO (1, 0) AP (1, 0)
+  V-O1             aoReopenEffect                                                                             AO (0, 8) AP (8, 0)  <-- CHANGED
+  V-O1             aoUndet                                                                                    AO (2, 0) AP (2, 0)
+  V-O1             apClearSplit                                                                               AO None AP (1, 0)  <-- CHANGED
+  V-O1             apRtAnother                                                                                AO None AP (1, 0)  <-- CHANGED
+  V-O1             goTo                                                                                       AO None AP (1, 0)  <-- CHANGED

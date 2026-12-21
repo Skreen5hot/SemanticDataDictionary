@@ -1,0 +1,211 @@
+{
+ "page": "5826d9b0",
+ "session": "judge-ao-5826d9b0/V-O/103",
+ "exportedAt": "the known phase, after its step 9 (the last export of the session)",
+ "acts": [
+  {
+   "act": "reconsider",
+   "key": "at:object-type-attribute~1scan-event-1~1status-13",
+   "keys": [
+    "at:object-type-attribute~1scan-event-1~1status-13"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:16Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1start-1",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1capacity-gb-0",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:19Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:object-type~1scan-event-1-1",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1capacity-gb-2-6",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:21Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1serial-number-11",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1status-2-17",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1active-15",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:23Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1laptop-0~1url-20",
+   "decision": "accept",
+   "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:24Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+   },
+   "attributes": [
+    "at:object-type-attribute~1laptop-0~1capacity-gb-2-6"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:25Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+    },
+    {
+     "report": "c6ed6cf48c4dff4a6ff12e0277521319accc129ba1444066c5b67d41794d6a97",
+     "id": "t4"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:28Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1a-b-c-10",
+   "decision": "reject",
+   "report": "8d03a36c9eb41c42492841885a99cff1e9412daae761c2edf0e8dc252c130b4c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1cost-center-3-14",
+   "decision": "reject",
+   "report": "8d03a36c9eb41c42492841885a99cff1e9412daae761c2edf0e8dc252c130b4c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1ip-address-19",
+   "decision": "reject",
+   "report": "8d03a36c9eb41c42492841885a99cff1e9412daae761c2edf0e8dc252c130b4c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1label-18",
+   "decision": "reject",
+   "report": "8d03a36c9eb41c42492841885a99cff1e9412daae761c2edf0e8dc252c130b4c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1notes-12",
+   "decision": "reject",
+   "report": "8d03a36c9eb41c42492841885a99cff1e9412daae761c2edf0e8dc252c130b4c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:29Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1scan-event-1~1start-2-16",
+   "decision": "reject",
+   "report": "8d03a36c9eb41c42492841885a99cff1e9412daae761c2edf0e8dc252c130b4c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:29Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "key": "th:at:object-type-attribute~1scan-event-1~1a-b-c-10"
+   },
+   "attributes": [
+    "at:object-type-attribute~1laptop-0~1capacity-gb-2-6"
+   ],
+   "clears": 9,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:32Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "8eb2b8ead314b6bbd522574d8ff6c4d88cea4327a168efdb3ab0b1bc8b7bed77",
+    "id": "t4"
+   },
+   "attributes": [
+    "at:object-type-attribute~1scan-event-1~1cost-center-3-14",
+    "at:object-type-attribute~1scan-event-1~1label-18",
+    "at:object-type-attribute~1scan-event-1~1notes-12",
+    "at:object-type-attribute~1scan-event-1~1start-2-16"
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:35Z"
+  },
+  {
+   "act": "clearSplit",
+   "thing": {
+    "report": "8eb2b8ead314b6bbd522574d8ff6c4d88cea4327a168efdb3ab0b1bc8b7bed77",
+    "id": "t4"
+   },
+   "attributes": [
+    "at:object-type-attribute~1scan-event-1~1cost-center-3-14",
+    "at:object-type-attribute~1scan-event-1~1label-18",
+    "at:object-type-attribute~1scan-event-1~1notes-12",
+    "at:object-type-attribute~1scan-event-1~1start-2-16"
+   ],
+   "clears": 18,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:37Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "8eb2b8ead314b6bbd522574d8ff6c4d88cea4327a168efdb3ab0b1bc8b7bed77",
+     "id": "t4"
+    },
+    {
+     "report": "8eb2b8ead314b6bbd522574d8ff6c4d88cea4327a168efdb3ab0b1bc8b7bed77",
+     "id": "t2"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T03:04:38Z"
+  }
+ ]
+}

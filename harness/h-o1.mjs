@@ -4275,6 +4275,46 @@ async function scenes() {
       eq(s.requests, [], 'request log'));
   });
   // ----- end of Task AO -----
+  // ----- Task AP: the third settlement's T2 (2026-12-20; CV-O2 Split…, UI-CONTRACT "Acts exported"), written by the judge
+  // (Claude, an agent) from the text: "Take a split of a reply's `t4`, then a merge of `t4` with a known thing K, then Clear
+  // decision on the split: that entry names `t4` by its report and id, never K's key." On the witness fixtures:
+  // minimal/sdd-things.jsonld as the previous SDD (known things ot:Organization and th:at:Organization/Cost Center),
+  // minimal-organization-v2.json, Reconsider ot:Organization and Name, Build prompt, and a reply the scene builds from
+  // minimal/proposal-org-cc-new.txt by adding Name about its t1 (so t1 holds two attributes; no file is made). Then Split
+  // t1 moving Name, a merge of t1 with a known thing, Clear decision on the split, and Export review details. Two forms:
+  // Merge with… on t1's block choosing th:at:Organization/Cost Center, and on ot:Organization's known block choosing t1. -----
+  for (const form of [{ on: 't1', K: 'th:at:Organization/Cost Center' }, { on: 'K', K: 'ot:Organization' }]) {
+    await scene(`W-PRO8-T2 (judge, Task AP; third settlement T2): split t1, merge t1 with the known ${form.K} (Merge with… on ${form.on === 't1' ? 't1' : form.K}), Clear decision on the split: the clearSplit act clears the Split act and names t1 by its report and id, as made, never the known key (CV-O2 Split…; UI-CONTRACT Acts exported)`, async (s) => {
+      const NAME = 'at:Organization/Name', CC = 'at:Organization/Cost Center', K = form.K;
+      const js = (f) => { const x = rd(W(f)); return JSON.parse(x.slice(x.indexOf('{'), x.lastIndexOf('}') + 1)); };
+      const base = js('minimal/proposal-org-cc-new.txt'); const nm = js('minimal/proposal-pasted.txt').mappings.find((m) => m.key === NAME);
+      base.things[0].evidence = [CC, NAME].sort(); base.mappings.splice(1, 0, { ...nm, about: 't1' });
+      await s.openPrevious(W('minimal/sdd-things.jsonld')); await s.openSchema(F('minimal-organization-v2.json')); await s.name(BY);
+      await s.reconsider('ot:Organization'); if (await s.item(NAME).first().getByRole('button', { name: 'Reconsider', exact: true }).count()) await s.reconsider(NAME);
+      await s.build(); await s.copy(0); await s.paste(asReply(base)); const st = await s.status();
+      if (st !== VALIDATED) return `the built reply did not validate (the scene's state is not reached): status ${JSON.stringify(st)}; rows ${JSON.stringify(await s.rows()).slice(0, 400)}`;
+      const sec = await s.page.locator('[data-testid="reply"]').last().getAttribute('data-report');
+      const inSec = (q) => s.page.locator(`[data-testid="reply"][data-report="${sec}"] ${q}`);
+      const t1 = inSec('[data-testid="thing"][data-thing="t1"]:not([data-split-from])'); if (!(await t1.count())) return `no block for t1 in the reply's section ${String(sec).slice(0, 8)}`;
+      await t1.first().getByRole('button', { name: 'Split…', exact: true }).click(); await s.settle();
+      const sd = s.page.locator('[role="dialog"][data-testid="dialog-split"]').first(); if (!(await sd.count())) return 'Split… opened no dialog-split';
+      const box = sd.getByRole('checkbox', { name: NAME, exact: true }); if (!(await box.count())) { await s.page.keyboard.press('Escape'); return `the Split dialog lists no ${NAME}`; }
+      await box.first().check(); await sd.getByRole('button', { name: 'Split', exact: true }).click(); await s.settle();
+      if (form.on === 't1') await zMergeVia(s, t1, null, { thing: K, known: true }, 'Merge');
+      else { const kb = inSec(`[data-testid="thing"][data-thing="${K}"]`); if (!(await kb.count())) return `no block of the known ${K} in the reply's section`; await zMergeVia(s, kb, null, { thing: 't1', report: sec }, 'Merge'); }
+      const sb = s.page.locator('[data-testid="thing"][data-split-from]'); if (!(await sb.count())) return 'no Split from block after the split and the merge';
+      const clr = sb.first().getByRole('button', { name: 'Clear decision', exact: true }); if (!(await clr.count())) return 'the Split from block has no Clear decision';
+      await clr.first().click(); await s.settle();
+      const { acts } = await exportedActs(s); if (!acts) return 'Export review details gave no acts';
+      const iS = acts.findIndex((a) => a.act === 'split'), iM = acts.findIndex((a) => a.act === 'merge'), iC = acts.findIndex((a) => a.act === 'clearSplit'); const want = { report: sec, id: 't1' };
+      return all(iS >= 0 ? true : `no split act among ${JSON.stringify(acts.map((a) => a.act))}`, iM > iS ? true : `no merge act after the split: ${JSON.stringify(acts.map((a) => a.act))}`,
+        iM >= 0 && JSON.stringify(acts[iM]).includes(JSON.stringify({ key: K })) ? true : `the merge act does not name ${JSON.stringify({ key: K })}: ${JSON.stringify(acts[iM])}`,
+        eq(acts[iS]?.thing, want, 'the Split act\'s thing (t1 of the reply, by its report and id)'), iC > iM ? true : `no clearSplit act after the merge: ${JSON.stringify(acts.map((a) => a.act))}`,
+        eq(acts[iC]?.clears, iS, 'the clearSplit act\'s clears (the Split act)'), eq(acts[iC]?.thing, want, 'the clearSplit act\'s thing: t1 by its report and id, as the split was made, never the known key (T2)'),
+        eq(s.requests, [], 'request log'));
+    });
+  }
+  // ----- end of Task AP -----
 
 }
 
