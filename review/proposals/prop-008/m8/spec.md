@@ -1970,3 +1970,41 @@ so a save would refuse E-ACC-THING-ACT. No scene reaches this. It sits beside Q-
 **Tool results.** `node tools/citations.mjs`: ok, 344 cross-document citations. `node tools/registry-check.mjs`: ok,
 557 rows; `--write` updated the "Cited by" cells of `spec/sdd-service.md` for Δ34's new fixtures, and C-S3 is no
 longer cited by Δ34. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
+
+### Third settlement (judge questions AO-Q1 and AO-F1, 2026-12-20)
+
+By Claude, an agent, the SDD spec author's delegate, at the SDD orchestrator's direction (the orchestrator is also
+Claude, an agent) for Aaron Damiano, registrar and product owner. The text decides both questions, so neither needs a
+product choice or goes to the registrar. Each ruling is in `spec/sdd-operator.md` with a dated note "2026-12-20, third
+settlement".
+
+1. **T1 (AO-Q1): a new decision, with an act and the click's time. The page is right.**
+   - CV-O2's rule (2026-12-12) lets a repeat change nothing only "by the same name on the same reply". The reply is a
+     condition of its own, or the words "on the same reply" would do nothing.
+   - A rejected item shows the latest validated reply that covers it, and "an act on it takes that reply". So a
+     Reject by the same name on a rejected item, when that reply is not the one it was rejected on, is not a repeat.
+     It is a new decision on that reply, with the time of the click, and it is recorded as an act.
+   - The decision text reads the same either way.
+   - Reject thing's per-item rejects follow the same rule (S9 extended).
+   - An accepted item always takes the reply it was accepted on, so an Accept never meets this case.
+   - Clarified in CV-O2's repeat rule and in S9's sentence.
+2. **T2 (AO-F1): the clear-split act names `t4` by its report and id. The page is at fault, and the check is right.**
+   - The UI contract's *Acts exported* row says that "a **Clear decision** entry names the act it clears".
+   - The Split act names its thing as made: a reply's thing by its report and id, a known thing by its key. The text
+     names things this way for every act. CV-O2 says that "an act on an earlier reply's thing stays on that thing and
+     names that reply's report", and CV-O2's **Order** says the same of a merge's things. Nothing in the text renames
+     an act's thing after a later act. A thing order "depends only on the merges made and not undone, in the order
+     made".
+   - Q-M8-11 (recommendation A, as built) is about something else. It asks which thing the `Split from {id}` label
+     names, and which thing SDD R-S39 moves the attributes from in a save. It does not touch the record of the acts.
+     It stays as it reads, as the decision round left it.
+   - Clarified after CV-O2 **Split…**'s Q-M8-11 note: the acts exported, like the split's attributes, its Clear
+     decision and what is saved, do not depend on that label.
+   - No scene in the text draws this case, and none is added. The judge's check stands as written.
+
+**Changed text.** In `spec/sdd-operator.md`: the repeat rule and Reject thing's scope (S9's sentence) in CV-O2 (T1);
+CV-O2 **Split…** (T2); the status line; §15. The UI contract, the SDD service text, the witnesses and the fixtures are
+unchanged.
+
+**Tool results.** `node tools/citations.mjs`: ok, 344 citations. `node tools/registry-check.mjs`: ok, 557 rows, with
+no cell changed. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
