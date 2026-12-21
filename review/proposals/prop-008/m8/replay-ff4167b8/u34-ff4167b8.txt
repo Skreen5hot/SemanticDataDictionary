@@ -1,0 +1,194 @@
+U3.1 status: uat-project-2-it-assets · 2 schemas, 1 SDD, 0 drafts
+U3.2 previous: Previous SDD open: Synthetic IT Asset Register, 52 mapping(s), 0 open, 0 retired.
+U3.3 ct Blade outcome (before Accept): (none)
+U3.4a Blade card (before Save):
+Blade Server
+Its records are listed inside Server records.
+Information classification Selected: Descriptive Information Content Entity Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Describes Selected: Blade Server (Computer) Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Relationship to Server Recommended in Reply 8d7ad880: No relation Selected: Blade Server — continuant part of → Server Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Current decision Type mapping: carried from the previous SDD. Containment: carried from the previous SDD, reconsidered.
+Save outcome Save blocked by this card's containment. "continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+What a Blade Server record is
+	LLM recommends	Previous SDD	Selected for saving
+Information classification	No checked reply covers it.	Descriptive Information Content Entity
+The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.
+	Descriptive Information Content Entity
+The previous SDD's value, carried. This is not a new acceptance.
+Describes	No checked reply covers it.	Blade Server (Computer)
+The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.
+	Blade Server (Computer)
+The previous SDD's value, carried. This is not a new acceptance.
+This type mapping's controls are under Carried from the previous SDD. Go to ot:Blade Server
+Relationship to Server
+Blade Server (Computer) — continuant part of → Server (process)
+Decide this containment only
+✓
+carried from the previous SDD
+Reconsidering. The acceptance by Aaron Damiano from the previous SDD is what will be saved unless you decide again.
+Accept
+Reject
+Keep as carried
+Save blocked by this containment.
+"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.
+What to review, in this order:
+1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that. Go to ot:Server
+2. If Server's class stays process, this containment must be decided again, because "continuant part of" cannot hold:
+Reject it: nothing is recorded for it, and Save SDD to project lists it as open for a later decision.
+Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check.
+Also blocked by the same cause:
+Hard Drive's relationship to Server Go to ct:ot:Hard Drive
+Deciding only this containment does not unblock them.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+U3.4a ct Blade outcome (before Save):
+Save blocked by this containment.
+"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.
+What to review, in this order:
+1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that. Go to ot:Server
+2. If Server's class stays process, this containment must be decided again, because "continuant part of" cannot hold:
+Reject it: nothing is recorded for it, and Save SDD to project lists it as open for a later decision.
+Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check.
+Also blocked by the same cause:
+Hard Drive's relationship to Server Go to ct:ot:Hard Drive
+Deciding only this containment does not unblock them.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+U3.4b notice: Nothing was saved. ct:ot:Blade Server: The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again. (E-ACC-RANGE; its row is on the item.) Go to ct:ot:Blade Server
+U3.4b status: uat-project-2-it-assets · 2 schemas, 1 SDD, 1 draft
+U3.5 focus: ct:ot:Blade Server
+U3.6 notice count: 0 | decision: Rejected by Aaron Damiano
+U3.6 Blade outcome: (none)
+U3.6 Hard Drive outcome:
+Save blocked by this containment.
+"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Hard Drive — continuant part of → Server" cannot be saved.
+What to review, in this order:
+1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that. Go to ot:Server
+2. If Server's class stays process, this containment must be decided again, because "continuant part of" cannot hold:
+Reject it: nothing is recorded for it, and Save SDD to project lists it as open for a later decision.
+Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Hard Drive and the Server that lists it. That is a statement of meaning, not a way to pass the check.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+U3.7 decision: Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.
+U3.7 buttons: ["Accept","Reject","Keep as carried"]
+U3.7 Blade card:
+Blade Server
+Its records are listed inside Server records.
+Information classification Selected: Descriptive Information Content Entity Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Describes Selected: Blade Server (Computer) Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Relationship to Server Recommended in Reply 8d7ad880: No relation Selected: Blade Server — continuant part of → Server Carried from the previous SDD: the acceptance by Aaron Damiano, 2026-10-27T18:00:00Z. This is not a new acceptance.
+Current decision Type mapping: carried from the previous SDD. Containment: carried from the previous SDD, reconsidered.
+Save outcome Save blocked by this card's containment. "continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+What a Blade Server record is
+	LLM recommends	Previous SDD	Selected for saving
+Information classification	No checked reply covers it.	Descriptive Information Content Entity
+The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.
+	Descriptive Information Content Entity
+The previous SDD's value, carried. This is not a new acceptance.
+Describes	No checked reply covers it.	Blade Server (Computer)
+The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.
+	Blade Server (Computer)
+The previous SDD's value, carried. This is not a new acceptance.
+This type mapping's controls are under Carried from the previous SDD. Go to ot:Blade Server
+Relationship to Server
+	LLM recommends	Previous SDD	Selected for saving
+Relation	No relation
+Reply 8d7ad880
+	continuant part of
+The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.
+	continuant part of
+The previous SDD's value, carried. This is not a new acceptance.
+Server's class: process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. Go to ot:Server
+Selects for saving the relation recommended in Reply 8d7ad880, No relation, as your acceptance. It takes the place of the carried value. Choose it only if no relation holds. Nothing is written until Save SDD to project.
+Selects nothing for this containment: Save SDD to project lists it as open. It does not record the carried value.
+Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD to project records does not change.
+Details: keys, terms and provenance
+Key: ct:ot:Blade Server
+Child: ot:Blade Server
+Container: ot:Server
+Selector: servers.blades
+Relation: LLM recommends sdd:NoRelation (No relation) · Previous SDD bfo:BFO_0000176 (continuant part of) · Selected for saving bfo:BFO_0000176 (continuant part of)
+Reply 8d7ad88049b943b8bbc6eb30d655975379e0c772e4f681e5fb2306692e2d6db8 · batch 1/1 · round 1
+Previous SDD provenance.round: 1
+Previous SDD provenance.batch: 1/1
+Previous SDD provenance.promptSha256: 763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30
+Previous SDD provenance.proposalSha256: faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b
+Previous SDD provenance.checkReportSha256: 6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc
+Previous SDD acceptance.decision: accepted
+Previous SDD acceptance.by: Aaron Damiano
+Previous SDD acceptance.at: 2026-10-27T18:00:00Z
+From the LLM's reply
+relation sdd:NoRelation
+Witness mapping.
+E-ACC-RANGE · ct:ot:Blade Server · relation · bfo:BFO_0000176 · R-S35 — The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.
+Blade Server (Computer) — continuant part of → Server (process)
+Decide this containment only
+✓
+carried from the previous SDD
+Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.
+Accept
+Reject
+Keep as carried
+Save blocked by this containment.
+"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.
+What to review, in this order:
+1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that. Go to ot:Server
+2. If Server's class stays process, this containment must be decided again, because "continuant part of" cannot hold:
+Reject it: nothing is recorded for it, and Save SDD to project lists it as open for a later decision.
+Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check.
+Also blocked by the same cause:
+Hard Drive's relationship to Server Go to ct:ot:Hard Drive
+Deciding only this containment does not unblock them.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+U3.7 probe: [{"title":"Blade Server","len":5449,"tlen":5326,"vis":true,"hidden":null,"sect":"reply"},{"title":"Blade Server","len":1717,"tlen":3425,"vis":true,"hidden":null,"sect":"carried"}]
+U3.7 ct Blade item:
+Relationship to Server
+	LLM recommends	Previous SDD	Selected for saving
+Relation	No relation
+Reply 8d7ad880
+	continuant part of
+The acceptance by Aaron Damiano, 2026-10-27T18:00:00Z.
+	continuant part of
+The previous SDD's value, carried. This is not a new acceptance.
+Server's class: process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. Go to ot:Server
+Selects for saving the relation recommended in Reply 8d7ad880, No relation, as your acceptance. It takes the place of the carried value. Choose it only if no relation holds. Nothing is written until Save SDD to project.
+Selects nothing for this containment: Save SDD to project lists it as open. It does not record the carried value.
+Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD to project records does not change.
+Details: keys, terms and provenance
+Key: ct:ot:Blade Server
+Child: ot:Blade Server
+Container: ot:Server
+Selector: servers.blades
+Relation: LLM recommends sdd:NoRelation (No relation) · Previous SDD bfo:BFO_0000176 (continuant part of) · Selected for saving bfo:BFO_0000176 (continuant part of)
+Reply 8d7ad88049b943b8bbc6eb30d655975379e0c772e4f681e5fb2306692e2d6db8 · batch 1/1 · round 1
+Previous SDD provenance.round: 1
+Previous SDD provenance.batch: 1/1
+Previous SDD provenance.promptSha256: 763cad07974401b52fe9a4982bf35707e6adf6caf4eb043cb081e88f1dd0fb30
+Previous SDD provenance.proposalSha256: faae1fb5fe14de0dd18f7add6636f035e4ce4d808bac4d5a19a0e5c8967dc58b
+Previous SDD provenance.checkReportSha256: 6060198ef39471e3fb62f5796d70cbec1c1beabb8ed7aa620c27081da01f12fc
+Previous SDD acceptance.decision: accepted
+Previous SDD acceptance.by: Aaron Damiano
+Previous SDD acceptance.at: 2026-10-27T18:00:00Z
+From the LLM's reply
+relation sdd:NoRelation
+Witness mapping.
+E-ACC-RANGE · ct:ot:Blade Server · relation · bfo:BFO_0000176 · R-S35 — The range of bfo:BFO_0000176 (continuant part of) does not admit ot:Server, whose referentClass is bfo:BFO_0000015 (process) in this SDD. Decide the relation or the type again.
+Blade Server (Computer) — continuant part of → Server (process)
+Decide this containment only
+✓
+carried from the previous SDD
+Carried. The acceptance by Aaron Damiano from the previous SDD is what will be saved.
+Accept
+Reject
+Keep as carried
+Save blocked by this containment.
+"continuant part of" relates continuant to continuant. Server's selected class, process, is not continuant, so "Blade Server — continuant part of → Server" cannot be saved.
+What to review, in this order:
+1. First, review Server's classification: it is process, selected in this session from Reply 8d7ad880. The previous SDD has Computer. If process is not what you meant, Clear decision on Server's type mapping: it goes back to the previous SDD's Computer, and this relation is checked against that. Go to ot:Server
+2. If Server's class stays process, this containment must be decided again, because "continuant part of" cannot hold:
+Reject it: nothing is recorded for it, and Save SDD to project lists it as open for a later decision.
+Or Accept Reply 8d7ad880's No relation, but only if you judge that no relation holds between Blade Server and the Server that lists it. That is a statement of meaning, not a way to pass the check.
+Also blocked by the same cause:
+Hard Drive's relationship to Server Go to ct:ot:Hard Drive
+Deciding only this containment does not unblock them.
+Preview: worked out with Save's own validation after your last change. Nothing is written, no decision is recorded, and no name or time changes. Save SDD to project validates again.
+U4.1 things: 2
