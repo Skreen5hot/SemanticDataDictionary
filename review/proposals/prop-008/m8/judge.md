@@ -5193,3 +5193,216 @@ Q-M8-13 A:
 - **The limit is as in AI and AK:** single-file mode and the H-O1 fixtures, not the walkthrough's two projects.
 
 **So no part of U1–U5 needs repeating for ff4167b8.** AP3 (a) and (b) are not reached by the walkthrough.
+
+# Task AR: the fourth settlement (V1, V2), the T1 fixes, J-M8-19 withdrawn, and the final verification on `19c068c2`
+
+*Written by the judge (Claude, an agent) at the SDD orchestrator's direction (also Claude, an agent), for Aaron Damiano,
+registrar and product owner.*
+
+*Setup:*
+- Worktree `m8judge-ar`, branch `p8-m8judge-ar`, from prop-008 `633780f` (the fourth settlement). The first harness commit is
+  `e49192b`; prop-008 `3026652` (J-M8-19 withdrawn; page `19c068c2`) is merged in at `22624fe`. The harness changes
+  made during the runs (AR3: `v2RefK`, `arReopenedPageOnly`, AR-Q1) are in this section's commit.
+- The pages were loaded only in Playwright's Chromium, as built HTML files:
+  - `ff4167b8` (`C:/Users/aaron/sdd-wt/pages/ff4167b8/dist/index.html`, sha256 `ff4167b8…680a`);
+  - `19c068c2` (`C:/Users/aaron/sdd-wt/pages/19c068c2/dist/index.html`, sha256 `19c068c2…cff6`).
+  Each had the same hash before and after every run (`judge-ar/hashes.txt`).
+- No builder file, record or worktree was read, no fixture was made, and no helper agent was used.
+- The evidence is in `judge-ar/`, with JSON gzipped. `judge-ar/tools/fails.py` lists the failing clauses per set and
+  page, and the watched clauses' totals; its output is `fails-ff4167b8-19c068c2.txt`.
+
+## AR1. The two T1 harness defects (Task AQ), fixed
+
+`harness/props/v-o10.mjs`:
+- **The stale reply.** When Reject thing by the same name rejects an item again on the reply it now takes (third
+  settlement T1), its text reads the same. The model now moves the item's decision to that reply, with the click's
+  time (`arT1Moved`). Until now it kept the old reply, so a later repeat on that same reply was taken for "another
+  reply" and an act was wanted that T1 does not require (`b6cd6c4` session 83, `1f1e129` session 268).
+- **Scope from the wrong reply.** Reject thing's scope (`rtScopeAN`) now reads a rejected item's `about` from the proposal
+  shown for it (CV-O2: the latest validated reply that covers it), not from the reply it was rejected on
+  (`arRejectedAboutLatest`). This was the S9 "another name" case (`bf82236` session 123) and the Task AQ T1 fresh-draw
+  cases.
+
+On `ff4167b8`, `apRtAnother` (T1) and `aoRtRepeat` (S9) now pass in every set and fresh session where they failed in
+Task AP. Over the 13 sets rerun there, `apRtAnother` passes 12 of 12 and `aoRtRepeat` 191 of 191
+(`compare-ap-ar.txt`). **So T1 does not fail on `ff4167b8`:** Task AQ showed its four AP failures were harness
+defects, and with the fixes the page passes. It passes on `19c068c2` as well.
+
+## AR2. H-O1
+
+**The changes** (`harness/h-o1.mjs`):
+- **W-PRO8-Δ38, restated as the spec now writes it:** a merge of A's t1 with the known `ot:Organization`, from
+  `minimal/sdd-thing-ice.jsonld`. The Merge dialog on A's t1 holds the known ORG, every choice is known or of report A,
+  and A's own t1 is not a choice. Then Reject thing on the block that shows the merge: ORG `Rejected by`, Name
+  Reconsidering, Cost Center unchanged, and the acts `[reconsider Name, decide ORG reject]`.
+- **New scene V1:** two replies (`proposal-things.txt`, then `proposal-things-mappings-first.txt`). On every block of
+  both sections whose **Merge with…** is enabled, the dialog offers only known things and things of the block's own
+  report, never the block's own thing, with each reply choice labelled `In Reply {h}` of its own reply.
+- **New scene V2:** the Δ31 opening (`sdd-things.jsonld`, the v2 schema, Reconsider ORG and Name, paste
+  `proposal-org-name-cc-known-a.txt`). On A's known block `th:at:Organization/Cost Center`, Split… moves Name, whose
+  carried record is about `ot:Organization`. Name must stay as it was (no `data-reopened`, the same decision, cells and
+  field status, no `— (—)`), Cost Center is not reopened, **Save SDD** downloads nothing, and the page shows
+  `E-ACC-THING-ACT`.
+
+**Results:**
+
+| Page | H-O1 | Failing |
+|---|---|---|
+| `ff4167b8` | 141 of 143 | V1 (the dialogs list the other section's t1 and t2); V2 (Name gets `data-reopened="split"` and reads `Open after the split: … is about an organizational unit (Organization) …`) |
+| `5826d9b0` (control, the three scenes only) | Δ38 and V1 pass | V2 (the cells change to `Nothing selected.` and `Save SDD lists it as open.`) |
+| `19c068c2` | **143 of 143** | none |
+
+`h-o/h-o1-full.*`, `h-o/h-o1-ar-5826d9b0.*`, `19c068c2/h-o/h-o1-full.*`.
+
+## AR3. V-O1
+
+**V1 (`arV1`).** On every Merge with… opened, each non-known radio's `data-report` must be the block's own section's.
+- The draw is unchanged where no foreign choice is offered. Where one is, it draws among the allowed choices only
+  (`arV1Redrawn`, `arV1OnlyForeign`: no allowed choice, Cancel). On a page that offers only allowed choices the draws are
+  therefore exactly as before. On `ff4167b8`, every set whose draws differ from AP's was offered a
+  choice from another section (`arV1Foreign` > 0), and every set offered none draws exactly as in AP
+  (`compare-ap-ar.txt`: "changed with no other-section choice offered: []").
+
+**V2 (`arV2`).** In the reopen model (`reopenModel`), a carried attribute with no decision that a split moves is not
+reopened when its carried record is about `record`, about `null`, or about another thing not merged into the thing split.
+- It must keep its carried text, have no `data-reopened`, and show no `— (—)`.
+- One narrowing was found on `19c068c2` (`116cde0` session 152): t1 of a reply is the referent that a reply gives for
+  the type whose key the carried record names. A save made now may write t1 as that key. That case stays unjudged, as
+  before Task AR (`v2RefK`).
+
+**J-M8-19, withdrawn and settled A by the text: my reading, from the spec alone, agrees.**
+- CV-O2: a merge's survivor is **determined** only when "each of the two references resolves (… a known thing when the
+  save carries it or an item accepted in this session names it again)".
+- In `2ed987e` session 237, Reject thing on the known block rejects the type whose referent is the known thing the merge
+  took, so the save no longer carries it and the survivor is undetermined.
+- CV-O3 S5: "While a merge that would reopen it is undetermined, the save is refused (R-S39), so the item is not
+  reopened and keeps its carried text."
+- S10 and S3: a reopened attribute is reached by no Reject thing. So no decision of the item changes and no act is due.
+- I found no text against it.
+
+**The harness now follows that reading** (`RC.jM8_19`, restated):
+- An item reopened before Reject thing is taken out of every scope set. That covers an item the page shows reopened
+  where the model leaves the reopening unmodelled (`arReopenedPageOnly`; `066f6a8` session 212).
+- After the act, the reopened condition is applied again to the decisions then held:
+  - if the item is still reopened, it must read an `Open after …` text;
+  - otherwise it must read its carried text and have no `data-reopened`;
+  - for an unmodelled one, either.
+- No act is wanted for it, and "acts as performed" and the act's scope pass it over (`p.extra.reoPre`).
+- A rejected type now counts as an undetermined merge for S5 (`aoUndet` judges its carried presentation). Until now it
+  was F3's alone and not judged.
+- "An act changes decisions only for the keys it names" now also passes over a change from one `Open after` text to
+  another (`7a63e30` session 176: the merge's text gives way to the split's), which `anReopenText` judges.
+
+**AR-Q1 (for the spec delegate; open; the harness counts it apart, `arReopenedShownElsewhere`).** This is `9d11691`
+session 230, failing on `ff4167b8` and `19c068c2` alike. Task AP put it in family (a); that was wrong, it is not a
+cross-section merge.
+- Step 4: Split… on the known `ot:Rack 🖥 0` moves `at:Rack 🖥 0/Start`, which is carried and not reconsidered.
+- Since S3, Reject thing on the split's block no longer reaches Start. So Start stays carried and reopened:
+  `Open after the split: …`. Its proposal shown is its carried record, about `ot:Rack 🖥 0` (CV-O2 *The proposal shown
+  for an item*: "not reconsidered … its carried record").
+- At step 24 a later reply covers Start about its own `t1`. The page shows Start in that section on `t1`'s block, and
+  in no block `Split from ot:Rack 🖥 0`.
+- CV-O2 (ii) puts "the attributes the split moved that are shown with another section's reply" in a block
+  `Split from {thing}`. S10 says a reopened item is "written to `open`, about no thing".
+- Task AM's reading (AM-Q1) assumed the proposal shown was the reply's, which it no longer is.
+- **The question:** in the later section, is such a reopened item shown in `Split from K`, or on the reply's thing, as
+  the page does? I assume neither. The check passes it over, counted; every other moved attribute is judged as before.
+
+## AR4. The runs
+
+**Pass/fail per set** is in `fails-ff4167b8-19c068c2.txt`. Exit codes are in `{page}/v-o/exits-final.txt`; `exits.txt` also
+keeps the superseded runs. The first-pass outputs that showed the three harness defects of AR3 are in
+`19c068c2/v-o/first-pass/`.
+
+**Watched clauses, pass/fail.** For `19c068c2`: the 26 sets and the control, on the final harness. The two fresh draws ran
+on the first AR harness; they are given below and are not in this table.
+
+| Clause | `ff4167b8` (13 sets) | `19c068c2` (26 sets, control) |
+|---|---|---|
+| `apRtAnother` (T1) | 12/0 | 18/0 |
+| `aoRtRepeat` (S9) | 191/0 | 285/0 |
+| `arV1` | **31/47** | 112/0 |
+| `arV2` | **0/32** | 97/0 |
+| `jM8_19` (restated) | 18/0 | 24/0 |
+| `aoUndet` (S5) | 167/0 | 230/0 |
+| `anRtScope` | 159/0 | 230/0 |
+| `dup` | 1894/0 | 3017/0 |
+
+**`ff4167b8`**, the AR harness on 13 of the 15 sets that failed in Task AP (`ff4167b8/v-o/`):
+- 12 of 13 fail, and 9d11691 passes.
+- What fails is V1, V2, and V2's consequences: `anReopenText`, the planned structure (the node `open after the split`),
+  and V-O3 quoted (`— (—)`).
+- T1, S9, J-M8-19 and `dup` do not fail, and no cross-section merge is made. AP's family (a) does not arise once the
+  draws offer none.
+- The pins: 8 of 10 pass. The restated chain pins (1) and (2) fail only on `arV1`, because the page still offers the
+  earlier reply's things.
+- Three single failures came from the overloaded machine (memory near zero while 7 runs shared it):
+  - `b6cd6c4` session 265: a click on **Merge with…** timed out under a dialog backdrop;
+  - `2ed987e` session 126: a reconsider was taken for another item;
+  - `m4` session 60 on `19c068c2`, below.
+  Run again alone (`recheck/`), 265 fails only V1 and V2, 126 passes, and 60 passes.
+- The other 13 sets were not rerun on `ff4167b8` (AR6). Task AP's runs of them stand for the clauses then in force.
+
+**`19c068c2`**, every recorded set, with the pins (`19c068c2/v-o/`):
+- **25 of 26 sets pass.**
+- **`m4`** fails only in sessions 60 and 105 (`recheck/19c068c2-m4-s60-s105.*`): 60 is the timeout above, and in 105
+  the page recorded a Clear decision the harness read too early. Both were under the load, and both pass when run alone.
+- **The pins: 10 of 10 pass**, including the restated chain pins and Q-M7-1 A within m4.
+- **The control** (`--control-drop-act confirm`, 116cde0) is still caught: "acts as performed" fails 5.
+- **The fresh draws, n 120, no crash.** They ran on the first AR harness, before AR3's three fixes:
+
+  | Seed | V-O1 | V-O2 | V-O3 |
+  |---|---|---|---|
+  | `judge-ar-19c068c2` | 117/120 | 120/120 | 120/120 |
+  | `judge-ar2-19c068c2` | 114/120 | 120/120 | 120/120 |
+
+  - **The failing sessions, run again with the final harness** (`fresh-recheck*`):
+    - Sessions 2, 53, 55, 61, 100 and 118 pass. Each was the `v2RefK` case: the carried record is about the type's key,
+      t1 is that type's referent in a reply, and the split is of t1 (`arV2RefK` counted 8 and 95).
+    - Sessions 93 and 118 pass. Their Reject-thing failures were page-shown reopened items (`arReopenedPageOnly`,
+      `arJ19Loose`).
+    - Session 14 passes. A Clear decision on another item had been read under load.
+  - **Session 113 of `judge-ar-19c068c2` still fails, and is unclassified:**
+    - **What it does:** Confirm assessed on t2 (by `Ж. Тестер 😀`), a rejected paste, a merge of t1 and t2, a name
+      change, Reject thing on t1, then Clear decision on t1's block. After that, the page still shows on t1 `Evidence and
+      rationale assessed by Ж. Тестер 😀. …`, while the model holds no confirmation.
+    - **What passes:** the exported acts pass "every Clear decision with the act it clears".
+    - **It is the same on `5826d9b0` and `ff4167b8`** (`recheck/s113-*`), so it is not a regression of task 19.
+    - **What I have not established:** whether t1 also held a confirmation of its own from before the trace's window.
+      If it did, the model, which keys confirmations by block, would be wrong. I have not produced the clicks and acts in
+      page terms; that is left open (below).
+
+**H-O2:** 3 of 3. **H-O3:** 25 of 25. **The witness runner:** 644 pass, 0 fail. **Self-test**, on the final harness:
+`SELFTEST OK`, 12 of 12 (`selftest.txt`). These are all on the tree with `3026652` merged.
+
+**V1, V2 and T1, page against page:**
+
+| Check | `ff4167b8` | `19c068c2` |
+|---|---|---|
+| H-O1 V1 | fail | pass |
+| H-O1 V2 | fail | pass |
+| V-O1 `arV1` | 31/47 | 112/0 |
+| V-O1 `arV2` | 0/32 | 97/0 (final harness) |
+| T1 (`apRtAnother`) | 12/0: **passes on both.** Its AP failures were harness defects (Task AQ), so with AR1's fixes there is no T1 failure on `ff4167b8` to show. | passes |
+
+## AR5. U1–U5
+
+The walkthrough's U1–U4 were replayed in single-file mode with Task AP's probe (`judge-ap/evidence/u-probe-scenes.mjs.txt`,
+placed in a temporary copy of H-O1, then deleted), on `ff4167b8` and `19c068c2` (`evidence/u-probe-*`,
+`tools/uprobe-cmp.py`).
+- At all 26 states, the text in view and the whole page's text are identical, and no item is `data-reopened`.
+- The saved SDD is identical with times normalized. The only difference is the saved file's name, which carries the time.
+- U4's Merge dialog has one choice in its own section on both pages, so V1 changes nothing there.
+- U5 is as in Task AP: `full/sdd.jsonld` holds no `sdd:NoRelation`, and H-O3's W-PRJ-Δ17 to Δ21 pass on `19c068c2`.
+- Task AP showed `ff4167b8` identical to `5826d9b0` on these states. **So `19c068c2` reaches U1–U5 as `5826d9b0`
+  did, and no part of the walkthrough needs repeating.**
+
+## AR6. What is left
+
+- **`judge-ar-19c068c2` session 113** (the confirmation after Clear decision on a merged block) needs its clicks and
+  exported acts in page terms before it is classified. It is not specific to `19c068c2`.
+- **AR-Q1** is open for the spec delegate.
+- **The 13 `ff4167b8` sets not rerun** with the AR harness were left out because the machine was overloaded; `19c068c2`
+  ran all 26. Two of them failed in Task AP, both in family (a), cross-section merges: `066f6a8` (`dup`, `survivorSection`,
+  `noteBlock`, the planned structure) and `5046335` (`survivorSection`). V1 removes that family, and both pass on
+  `19c068c2`.

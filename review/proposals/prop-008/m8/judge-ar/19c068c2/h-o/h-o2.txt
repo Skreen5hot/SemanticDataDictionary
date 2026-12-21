@@ -1,0 +1,5 @@
+PASS  control: guard blocks and logs a deliberate fetch: stdout=ENETGUARD, log lines=1
+PASS  W-PRO2-Δ1 / W-JO3 / W-PRO3-Δ2: every CLI witness and chain (W-JS1–W-JS4, W-CS6-Δ5) passes under the guard: 644 pass, 0 fail, 0 skip (pending) — ok: all 644 witnesses pass
+PASS  netguard.log is empty (V-O2, PR-O2(b)): 0 attempts
+
+ok: all 3 H-O2 checks pass

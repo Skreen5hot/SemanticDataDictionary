@@ -4069,31 +4069,41 @@ async function scenes() {
         X.every((a) => a.by === BY && inWin(a.at, w)) ? true : `an act not by ${BY} at the click: ${JSON.stringify(X.map((a) => [a.by, a.at]))}`, eq(s.requests, [], 'request log'));
     });
   }
-  await scene('W-PRO8-Δ38: Reject thing reaches a type through a merge of two proposed referents, whichever block shows it (Q-M8-8, option A; CV-O2 "(a) and (c) through a merge")', async (s) => {
-    const A = ZR; await s.openSchema(F('minimal-organization.json')); await s.build(); const clip = await s.copy(0);
-    await s.paste(rd(W('minimal/proposal-things.txt'))); const stA = await s.status(); await s.name(BY); await s.accept(ORG);
-    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); const stB = await s.status();
-    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
-    const oDec = await s.decision(ORG); const tB1 = await blockView(s, B, 't1'), tB2 = await blockView(s, B, 't2');
-    const opening = allF(bytesEq(clip, rdb(W('minimal/prompt.txt')), 'clipboard vs minimal/prompt.txt'), eq([stA, stB], [VALIDATED, VALIDATED], 'status after A and after B'), eq(secs.length, 2, 'two sections'),
-      secOf(secs, A).items.includes(ORG) ? true : 'ot:Organization is not in A\'s section', eq(oDec, `Accepted by ${BY}`, 'ot:Organization after B'),
-      eq([tB1.items, tB2.items], [[NAME], [CC]], 'Name and Cost Center in B\'s t1 and t2 blocks'));
+  // W-PRO8-Δ38 as restated 2026-12-21 (fourth settlement, V1; judge, Task AR): the merge is one the page offers, in one
+  // section, with a known thing. Until then the scene merged reply B's t1 with reply A's t1, across reply sections; that
+  // form is retired with S2 A, and the V1 scene of the Task AR block judges that the dialog no longer offers it.
+  await scene('W-PRO8-Δ38: Reject thing reaches a type through a merge of two referents, A\'s t1 and the known ot:Organization, whichever block shows it (Q-M8-8, option A; restated 2026-12-21, fourth settlement V1; CV-O2 "(a) and (c) through a merge")', async (s) => {
+    const A = repSha('minimal/check-report-org-new-cc-ice-a.jsonld');
+    await s.openPrevious(W('minimal/sdd-thing-ice.jsonld')); await s.openSchema(F('minimal-organization-v2.json'));
+    const changed = await s.shows('Changed (1)'); await s.name(BY); const wr = await timed(() => s.reconsider(ORG));
+    await s.build(); const nb = await s.batches().count(); const clip = await s.copy(0);
+    await s.paste(rd(W('minimal/proposal-org-new-cc-ice-a.txt'))); const stA = await s.status();
+    const tA = await blockView(s, A, 't1'), kA = await blockView(s, A, CCT); const secs = await replySections(s);
+    const d0 = [await decOf(s, ORG), await decOf(s, NAME), await decOf(s, CC)];
+    const opening = allF(eq(changed, true, 'the plan reads Changed (1)'), eq(nb, 1, 'one batch'), bytesEq(clip, rdb(W('minimal/prompt-org-cc-ice.txt')), 'clipboard vs minimal/prompt-org-cc-ice.txt'),
+      eq(stA, VALIDATED, 'status after A'), eq(secs.map((x) => x.report), [A], 'one section, A\'s'),
+      (tA.items || []).includes(ORG) ? true : `ot:Organization is not in A's t1 block: ${JSON.stringify(tA.items)}`, (kA.items || []).includes(CC) ? true : `Cost Center is not in A's known block th:at:Organization/Cost Center: ${JSON.stringify(kA.items)}`,
+      eq(d0, [RECONSIDERING(BY), `Accepted by ${BY}`, ''], 'ot:Organization (reconsidered, no decision), Name (carried) and Cost Center after A'));
     if (opening !== true) return `the scene's state was not reached: ${opening}`;
-    // the scene's step: the choice A's t1 (`In Reply {hA}`) in the dialog opened on B's t1; read before choosing it
-    await blockClick(s, blockIn(s, B, 't1'), 'Merge with…'); const dlg = await zDialog(s);
+    // the dialog on A's t1: the known things, among them ot:Organization, and no thing of another reply section (V1)
+    await blockClick(s, blockIn(s, A, 't1'), 'Merge with…'); const dlg = await zDialog(s);
     if (dlg) await s.page.keyboard.press('Escape'); await s.settle();
-    const hasA1 = (dlg?.choices || []).some((c) => c.thing === 't1' && c.report === A);
-    if (!hasA1) return `the scene's step cannot be followed: the Merge dialog opened on B's t1 has no choice t1 of Reply ${A.slice(0, 8)} (A's t1); its choices: ${JSON.stringify((dlg?.choices || []).map((c) => [c.thing, (c.report || '').slice(0, 8), c.known, c.label, c.reply]))}${dlg ? '' : ' (no dialog-merge opened)'}`;
-    const wm = await timed(() => zMergeVia(s, blockIn(s, B, 't1'), null, { thing: 't1', report: A }, 'Merge'));
+    const ch = dlg?.choices || [];
+    const dialog = allF(dlg ? true : 'no dialog-merge opened on A\'s t1', ch.some((c) => c.thing === ORG && c.known) ? true : `the dialog has no choice for the known ot:Organization: ${JSON.stringify(ch.map((c) => [c.thing, c.report, c.known]))}`,
+      ch.every((c) => c.known || c.report === A) ? true : `a choice of another reply section: ${JSON.stringify(ch.filter((c) => !c.known && c.report !== A).map((c) => [c.thing, c.report]))}`,
+      ch.every((c) => !(c.thing === 't1' && c.report === A)) ? true : 'the block\'s own thing is a choice');
+    if (!ch.some((c) => c.thing === ORG && c.known)) return dialog;
+    const wm = await timed(() => zMergeVia(s, blockIn(s, A, 't1'), null, { thing: ORG, known: true }, 'Merge'));
     const where = await s.page.evaluate(() => [...document.querySelectorAll('[data-testid="merge-note"]')].filter((n) => n.getClientRects().length).map((n) => ({ report: n.closest('[data-testid="reply"]')?.dataset.report ?? null, thing: n.closest('[data-testid="thing"]')?.dataset.thing ?? null })));
-    if (where.length !== 1) return `merge notes after the Merge: ${JSON.stringify(where)}, want one`;
+    if (where.length !== 1) return allF(dialog, `merge notes after the Merge: ${JSON.stringify(where)}, want one`);
     const x0 = await exportedActs(s); const X0 = x0.acts || []; const mi = X0.findIndex((a) => /^merge$/i.test(String(a.act)));
     const w = await timed(() => blockClick(s, blockIn(s, where[0].report, where[0].thing), 'Reject thing'));
-    const decs = [await decOf(s, ORG), await decOf(s, NAME), await decOf(s, CC)];
-    const { acts } = await exportedActs(s); const X = (acts || []).slice(mi + 1);
-    return allF(mi >= 0 ? true : 'no Merge among the acts', X0[mi] ? actIs(X0[mi], /^merge$/i, ['t1', A, B], BY, wm, 'the Merge') : true,
-      eq(decs, [`Rejected by ${BY}`, `Rejected by ${BY}`, ''], `after Reject thing on the block that shows the merge (${where[0].thing} in Reply ${String(where[0].report).slice(0, 8)}): ot:Organization ((a) through the survivor's membership), Name ((b)) and Cost Center (undecided)`),
-      acts ? true : 'the export has no acts', eq(anActs(X), [['decide', NAME, 'reject'], ['decide', ORG, 'reject']], 'the acts after the Merge: exactly two, in key order'),
+    const decs = [await decOf(s, ORG), await decOf(s, NAME), await decOf(s, CC)]; const stale = (await thingsView(s)).stale;
+    const { acts } = await exportedActs(s); const X = mi >= 0 ? (acts || []).slice(mi + 1) : [];
+    return allF(dialog, mi >= 0 ? true : 'no Merge among the acts', X0[mi] ? actIs(X0[mi], /^merge$/i, ['t1', A, ORG], BY, wm, 'the Merge') : true,
+      eq(decs, [`Rejected by ${BY}`, RECONSIDERING(BY), ''], `after Reject thing on the block that shows the merge (${where[0].thing} in Reply ${String(where[0].report).slice(0, 8)}): ot:Organization ((a) through the merge), Name ((b): carried, uncovered, reconsidered) and Cost Center (undecided)`),
+      eq(stale, [STALE], 'the stale-prompts text'), acts ? true : 'the export has no acts',
+      eq(anActs(X), [['reconsider', NAME], ['decide', ORG, 'reject']], 'the acts after the Merge: exactly two, in key order'),
       X.every((a) => a.by === BY && inWin(a.at, w)) ? true : `an act not by ${BY} at the click: ${JSON.stringify(X.map((a) => [a.by, a.at]))}`, eq(s.requests, [], 'request log'));
   });
   await scene('W-PRO1-Δ38: a rejected type takes every supplied reply\'s referent: the save refuses E-ACC-ABOUT on Name, and Reject thing on A\'s t1 recovers (Q-M8-3, option A; CV-O2, CV-O3, SDD R-S39, W-CS6-Δ107)', async (s) => {
@@ -4315,6 +4325,51 @@ async function scenes() {
     });
   }
   // ----- end of Task AP -----
+  // ----- Task AR: the fourth settlement of 2026-12-21 (review/proposals/prop-008/m8/spec.md "Fourth settlement"; CV-O2
+  // Merge with…, CV-O3; UI-CONTRACT "Merge with… candidates" and "A split of a carried attribute not about the thing
+  // split"), written by the judge (Claude, an agent) at the SDD orchestrator's direction for Aaron Damiano, registrar
+  await scene('V1 (judge, Task AR; fourth settlement V1, S2 B): Merge with… offers the block\'s own section\'s reply things (not its own thing) and the known things, never a thing of another reply section; In Reply {h} names that section while two are shown (CV-O2 "Merge with…, readable"; UI-CONTRACT)', async (s) => {
+    const A = ZR; await s.openSchema(F('minimal-organization.json')); await s.build();
+    await s.paste(rd(W('minimal/proposal-things.txt'))); const stA = await s.status(); await s.name(BY); await s.accept(ORG);
+    await s.paste(rd(W('minimal/proposal-things-mappings-first.txt'))); const stB = await s.status();
+    const secs = await replySections(s); const B = secs.map((x) => x.report).find((r) => r && r !== A) || null;
+    const opening = allF(eq([stA, stB], [VALIDATED, VALIDATED], 'status after A and after B'), eq(secs.length, 2, 'two sections'), B ? true : 'no second section');
+    if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    const out = [];
+    for (const R of [B, A]) {
+      const ids = await s.page.evaluate((r) => [...document.querySelectorAll(`[data-testid="reply"][data-report="${r}"] [data-testid="thing"]`)].filter((b) => b.getClientRects().length && !b.hasAttribute('data-split-from'))
+        .map((b) => b.dataset.thing).filter((t) => t && /^t\d+$/.test(t)), R);
+      for (const id of [...new Set(ids)]) {
+        const btn = blockIn(s, R, id).first().getByRole('button', { name: 'Merge with…', exact: true }); if (!(await btn.count()) || await btn.isDisabled()) continue;
+        await btn.click(); await s.settle(); const dlg = await zDialog(s); if (dlg) await s.page.keyboard.press('Escape'); await s.settle();
+        const ch = dlg?.choices || []; const tag = `the dialog on ${id} of Reply ${R.slice(0, 8)}`;
+        out.push(dlg ? true : `${tag}: no dialog-merge`,
+          ch.every((c) => c.known || c.report === R) ? true : `${tag}: a choice of another reply section: ${JSON.stringify(ch.filter((c) => !c.known && c.report !== R).map((c) => [c.thing, String(c.report).slice(0, 8), c.reply]))}`,
+          ch.every((c) => !(c.thing === id && c.report === R)) ? true : `${tag}: the block's own thing is a choice`,
+          ch.filter((c) => !c.known).every((c) => c.reply === `In Reply ${R.slice(0, 8)}`) ? true : `${tag}: a reply thing's In Reply {h} (two sections shown): ${JSON.stringify(ch.filter((c) => !c.known).map((c) => c.reply))}`);
+      }
+    }
+    return out.length ? allF(...out, eq(s.requests, [], 'request log')) : 'no Merge with… could be opened on a reply thing of either section';
+  });
+  await scene('V2 (judge, Task AR; fourth settlement V2, AP-Q1): a split never reopens a carried attribute whose carried record is about another thing: Name keeps its Reconsidering text, no data-reopened, no `— (—)`; the save is refused on the split (CV-O3, SDD R-S39; UI-CONTRACT)', async (s) => {
+    const { opening } = await an31(s); if (opening !== true) return `the scene's state was not reached: ${opening}`;
+    // Name: carried (about ot:Organization), reconsidered, no decision; A proposes it about th:at:Organization/Cost Center
+    const n0 = await anItem(s, NAME);
+    const boxes = await anSplit(s, blockIn(s, AN_A, CCT), [NAME]);
+    const sp = await anSplits(s, CCT); const n1 = await anItem(s, NAME); const c1 = await anItem(s, CC);
+    const none = await anSave(s); const body = await s.page.evaluate(() => document.body.innerText);
+    const fieldSt = (n) => (n?.fields || []).map((f) => f.status);
+    return allF(eq([...boxes].sort(), [CC, NAME].sort(), 'the Split dialog\'s boxes: Cost Center and Name'),
+      sp.some((b) => (b.items || []).includes(NAME)) ? true : `no Split from th:at:Organization/Cost Center block holds Name: ${JSON.stringify(sp)}`,
+      eq(n0?.dec, RECONSIDERING(BY), 'Name before the split'),
+      eq(n1?.reopened ?? null, null, 'Name after the split: data-reopened'), eq(n1?.dec, n0?.dec, 'Name after the split: its decision text, unchanged'),
+      eq(n1?.cells, n0?.cells, 'Name after the split: its Selected for saving cells, unchanged'), eq(fieldSt(n1), fieldSt(n0), 'Name after the split: its field node\'s status, unchanged'),
+      /— \(—\)/.test(n1?.text || '') ? `Name after the split: a text with — (—) in place of a thing: ${JSON.stringify(n1?.dec)}` : true,
+      eq(c1?.reopened ?? null, null, 'Cost Center (undecided, staying): data-reopened'),
+      none === null ? true : `a download (${none?.name}) though the split names Name, which R-S39 does not let it move`, body.includes('E-ACC-THING-ACT') ? true : 'after Save SDD: no E-ACC-THING-ACT shown',
+      eq(s.requests, [], 'request log'));
+  });
+  // ----- end of Task AR -----
 
 }
 
