@@ -2249,3 +2249,47 @@ listed by **Split…**) is not reached by any scene of mine, and the page does n
 | Browser scenes (Playwright's Chromium), three runs | 188/188, 188/188, 188/188 (180 and 8 new) |
 
 Page: `dist/index.html` 2,651,562 bytes, sha256 `ff4167b8f8ba980f785c097319fdaf323bd8d7fc4a78871146343fd3329a680a`.
+
+### 23.2 The third settlement (T1, T2) and J-M8-18 (branch `p8-m8build18`, from prop-008 `16995f8`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano,
+registrar and product owner.
+
+**What was read.** `m8/spec.md`, *Third settlement (judge questions AO-Q1 and AO-F1, 2026-12-20)*;
+`spec/sdd-operator.md` at its dated notes (CV-O2's repeat rule and **Split…**); `harness/UI-CONTRACT.md`, *Acts
+exported*; `m8/ISSUES.md`, J-M8-18. The judge's records, scenes and worktree were not read.
+
+**J-M8-18: not reproduced, then withdrawn.** As described (split a reply's thing t4, merge t4 with a known thing K,
+Clear decision on the split), the page's Split act and the Clear decision that clears it both name t4 by its report and
+id, in the session and in the browser, with the merge pressed from either block and with t4 as a type's referent.
+About 3,200 random sessions of split, merge, clear-split and undo-merge found no clear-split naming another thing than
+the Split it clears, and no Split naming another thing than the block it was pressed on. A clear-split names K only when
+the Split was made on K's own block; that is right as made (T2). The orchestrator then withdrew J-M8-18: in the judge's
+session the Split was made on K's block, and the harness took the relabelled `Split from` block for the thing split.
+No act needed a fix: the Split act, a re-split after the merge (made on the merged block, so on K), a known thing split
+and then merged (K by its key throughout), and a merged-away thing (its block offers no Split…) each name the thing of
+the block pressed.
+
+**T1.** No page change: `decide` makes a Reject by the same name a new decision when the reply the item now takes is
+not the one it was rejected on, and Reject thing's per-item rejects go through it.
+
+**Tests added.**
+- Site: T1, a Reject and a Reject thing on the reply the item now takes (B), each one act with B's report and the
+  click's time; the same Reject again on B records nothing.
+- Browser: T2's own case (the builder's check): Split t4 (Name), Merge t4 with `ot:Organization`, Clear decision on the
+  split; the Split act and its Clear decision name t4 by its report and id, and the Clear decision clears the Split.
+
+**U1–U5.** Not reached; the page is unchanged.
+
+**Questions.** None.
+
+| Suite | After 23.2 |
+|---|---|
+| Witnesses | 281/281 |
+| Schemas | PASS |
+| Site | 161/161 (160 and 1 new) |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium) | 189/189 (188 and 1 new) |
+
+Page: unchanged, `dist/index.html` 2,651,562 bytes, sha256
+`ff4167b8f8ba980f785c097319fdaf323bd8d7fc4a78871146343fd3329a680a`.

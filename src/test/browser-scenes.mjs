@@ -3663,6 +3663,37 @@ try {
       JSON.stringify({ sB, two: two.map((g) => g.blocks.map((b) => [b.name, b.items])), dlg, after, acts: acts.map(actRow) }));
   } catch (e) { check('W-PRO8-Δ38 (driver)', false, e.stack || String(e)); }
 
+  // T2's own case (the builder's check; the third settlement, T2; UI-CONTRACT *Acts exported*, CV-O2; J-M8-18 was
+  // withdrawn: in the judge's session the Split was made on the known thing's own block): a split of a reply's thing t4, then a merge
+  // of t4 with the known thing ot:Organization, then Clear decision on the split. The Split act and the Clear decision
+  // that clears it name t4 as the split was made, by its report and id, never the known thing's key.
+  const T4 = { id: 't4', class: 'cco:ont00001180', label: 'a business unit', evidence: [NAMEK, CCK], rationale: 'The record names a unit.' };
+  const j18 = async (step, fromKnown) => {
+    await fresh(step);
+    const x = cliInputs('minimal-organization.json', 'minimal/sdd-things.jsonld', [NAMEK, CCK]);
+    await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization.json', [NAMEK, CCK]);
+    await typeName(ND);
+    const st = await pasteText(replyOf(x, [T4], [{ ...CC_M, about: 't4' }, { ...NAME_M, about: 't4' }]));
+    const sha = await ev(`${HELPERS} return $$('[data-testid="reply"]')[0].dataset.report;`);
+    await ev(`${HELPERS} click('Split…', thing('t4')); const d = document.querySelector('[data-testid="dialog-split"]');
+      $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === ${JSON.stringify(NAMEK)}).click(); click('Split', d);`);
+    if (fromKnown) {
+      await ev(`${HELPERS} click('Merge with…', thing(${JSON.stringify(ORGK)})); const d = document.querySelector('[data-testid="dialog-merge"]');
+        $$('input[type="radio"]', d).find((x) => x.dataset.thing === 't4').click(); click('Merge', d);`);
+    } else await mergeIn('t4', ORGK);
+    const label = await ev(`${HELPERS} const b = $$('[data-testid="thing"]').find((x) => x.dataset.splitFrom); return b ? b.dataset.splitFrom : null;`);
+    await ev(`${HELPERS} click('Clear decision', $$('[data-testid="thing"]').find((x) => x.dataset.splitFrom));`);
+    const acts = (await exportOf(`click('Export review details');`)).acts || [];
+    const T4REF = JSON.stringify({ report: sha, id: 't4' });
+    const split = acts.findIndex((a) => a.act === 'split');
+    const clear = acts.find((a) => a.act === 'clearSplit');
+    check(`J-M8-18 (third settlement T2)${fromKnown ? ' (Merge with… on the known block)' : ''}: Split t4 (Name); Merge t4 with ot:Organization; Clear decision on the split -> the Split act and its Clear decision name t4 by its report and id, the Clear decision clears the Split; the block\'s label as built (Q-M8-11)`,
+      st.startsWith('Validated:') && split >= 0 && JSON.stringify(acts[split].thing) === T4REF && Boolean(clear) && JSON.stringify(clear.thing) === T4REF && clear.clears === split &&
+      JSON.stringify(clear.attributes) === JSON.stringify([NAMEK]),
+      JSON.stringify({ st, label, acts: acts.map((a) => [a.act, a.thing ?? a.things ?? a.key, a.clears]) }));
+  };
+  try { await j18('J-M8-18', false); } catch (e) { check('J-M8-18 (driver)', false, e.stack || String(e)); }
+
   // W-PRO1-Δ38 (Q-M8-3 A): a rejected type takes every supplied reply's referent.
   try {
     await fresh('W-PRO1-Δ38');

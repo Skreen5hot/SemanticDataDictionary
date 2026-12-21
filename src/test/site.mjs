@@ -3168,6 +3168,27 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(eq(rows1, [['decide', ORG, 'reject']]) && nameBy1 === 'Dana', `same name: ${JSON.stringify([rows1, nameBy1])}`),
         expect(eq(rows2, [['decide', NAMEK, 'reject'], ['decide', ORG, 'reject']]) && acts2.every((x) => x.by === NAME && x.at === T(3)) && s.items().find((x) => x.key === NAMEK).decision.by === NAME, `another name: ${JSON.stringify(rows2)}`));
     });
+    test('T1 (third settlement, AO-Q1): Name rejected on A; B covers it, so it takes B; a Reject by the same name is a new decision on B, recorded with the click\'s time; Reject thing reaching it on B\'s block after another Reject on A is the same', () => {
+      const run = (viaThing) => {
+        const s = fresh();
+        s.openSchema(minimal());
+        const { prompts } = s.buildPromptSet('');
+        s.activate(prompts[0].id);
+        const A = s.checkPaste(text(W('minimal/proposal-things.txt')));
+        s.setName(NAME);
+        const d1 = s.decide(NAMEK, 'reject', T(1));
+        const B = s.checkPaste(text(W('minimal/proposal-things-mappings-first.txt')));
+        const n = actsOf(s).length;
+        const r = viaThing ? s.rejectThing(M.replyToken(B.reportId, 't1'), T(2)) : s.decide(NAMEK, 'reject', T(2));
+        const acts = actsOf(s, n).filter((x) => x.key === NAMEK);
+        const again = viaThing ? null : s.decide(NAMEK, 'reject', T(3));
+        return { ok: A.report.status === 'validated' && B.report.status === 'validated' && d1.ok && (r.ok || r.unchanged), acts, bSha: s.state.reports[B.reportId].sha256, again, after: actsOf(s, n).filter((x) => x.key === NAMEK).length };
+      };
+      const a = run(false), b = run(true);
+      return all(expect(a.ok && a.acts.length === 1 && a.acts[0].decision === 'reject' && a.acts[0].report === a.bSha && a.acts[0].by === NAME && a.acts[0].at === T(2), `Reject: ${JSON.stringify(a)}`),
+        expect(a.again && a.again.unchanged && a.after === 1, `the same Reject again on B: ${JSON.stringify([a.again, a.after])}`),
+        expect(b.ok && b.acts.length === 1 && b.acts[0].decision === 'reject' && b.acts[0].report === b.bSha && b.acts[0].at === T(2), `Reject thing: ${JSON.stringify(b)}`));
+    });
     test('W-PRO8-Δ35 (P-Q1): a split that moved an attribute the merge brought holds Undo merge: the merge note says so, with the split\'s fields and its block; a split that did not (the control) does not; Clear decision on the split ends it', () => {
       const run = (moved) => {
         const s = fresh();
