@@ -2069,6 +2069,9 @@ note, "2026-12-21, fourth settlement".
      covered carried attribute whose carried record is about another thing.
    - **The page is at fault.** On ff4167b8 it showed `… is about — (—) …`, which is no text of CV-O3.
 
+**Accepted by the registrar, 2026-12-21** (`registrar-direction-2026-12-21.md`): V1 and V2 are accepted for this v3
+candidate, and cross-section merges are recorded as a deferred capability. The paragraph below is kept as written.
+
 **Left for the registrar.** V1 is the orchestrator's decision, and the registrar may overturn it. If he wants merges
 across reply sections, that is a new capability with its own design. V2 needs nothing. If he would rather the page not
 let a person make a split that the save refuses, the option would be for **Split…** to withhold such items; it is not
@@ -2082,7 +2085,7 @@ W-PRO8-Δ38). `node tools/registry-check.mjs`: ok, 557 rows; `--write` updated t
 
 ### Fifth settlement, AR-Q1 (2026-12-21)
 
-**Settled B by the orchestrator, 2026-12-21 (W1); Aaron may overturn it.** Option A's text is kept below as
+**Settled B by the orchestrator, 2026-12-21 (W1); accepted by the registrar, 2026-12-21 (`registrar-direction-2026-12-21.md`).** Option A's text is kept below as
 the recorded alternative. What was applied is listed under *Applied (W1)* at the end of this entry. The text from
 here to *Applied (W1)* is the proposal as written.
 

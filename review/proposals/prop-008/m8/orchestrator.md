@@ -41,16 +41,16 @@ Written by the SDD orchestrator (Claude, an agent) at the direction of Aaron Dam
 | Judge Task O: 61 a harness defect; 101 a page defect, J-M8-5; O-Q1 | judge | `e5af1f3` | `m8/judge.md` O, `m8/j-m8-5/` |
 | J-M8-5 fixed; page **`7872cf8a`** | builder | `7090d96` | `m8/builder.md` §18 |
 | Hands-on guide to `7872cf8a` | orchestrator | `05d260d` | `m8/V3-HANDS-ON.md` |
-| Judge Task P on `7872cf8a` | judge | TBD | `m8/judge.md` P |
-| GitHub Actions on `05d260d` | orchestrator | TBD | `m8/ci-05d260d/` |
+| Judge Task P on `7872cf8a` | judge | see `m8/judge.md` P | `m8/judge.md` P |
+| GitHub Actions on `05d260d` | orchestrator | see the record | `m8/ci-05d260d/` |
 
 ## 2. The candidate
 
-TBD
+Not completed in this working record, which stops at `05d260d`. The round's outcome is in `m8/ISSUES.md` and `m8/CLOSEOUT.md` (2026-12-21).
 
 ## 3. Local results on the candidate (judge Task P)
 
-TBD
+Not completed in this working record, which stops at `05d260d`. The round's outcome is in `m8/ISSUES.md` and `m8/CLOSEOUT.md` (2026-12-21).
 
 ## 4. GitHub Actions
 
@@ -62,17 +62,17 @@ TBD
 | | Release verification | **fail**: V-O 58, 148, 198 (harness defects, fixed in Task M) |
 | `4ab8a6e` (`3737e3df`) | Acceptance 49673602601 | **pass**. H-S1 in the container exit 0, guard log empty |
 | | Release verification 49673607695 | **fail**. `verify` pass. V-O 298/300: 61 (harness defect, fixed), 101 (J-M8-5, page defect, fixed) |
-| `05d260d` (`7872cf8a`) | Acceptance 49733106294 | TBD |
-| | Release verification 49733110528 | TBD |
+| `05d260d` (`7872cf8a`) | Acceptance 49733106294 | see `m8/ci-05d260d/` |
+| | Release verification 49733110528 | see `m8/ci-05d260d/` |
 
 ## 5. Mutants
 
-TBD
+Not completed in this working record, which stops at `05d260d`. The round's outcome is in `m8/ISSUES.md` and `m8/CLOSEOUT.md` (2026-12-21).
 
 ## 6. Open for the registrar
 
-TBD
+Not completed in this working record, which stops at `05d260d`. The round's outcome is in `m8/ISSUES.md` and `m8/CLOSEOUT.md` (2026-12-21).
 
 ## 7. Not verified, and disclosures
 
-TBD
+Not completed in this working record, which stops at `05d260d`. The round's outcome is in `m8/ISSUES.md` and `m8/CLOSEOUT.md` (2026-12-21).

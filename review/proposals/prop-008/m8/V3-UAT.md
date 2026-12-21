@@ -397,8 +397,8 @@ These are disclosed and are not reached by the steps above unless a step says so
   carried item that a merge or split reopens now reads `Open after the merge: …` or `Open after the split: …`, which is
   what the save writes.
 - **Merge with… offers no thing from another reply's section.** It offers only things of the block's own reply and
-  the known things. A merge across two replies' sections is a v3 limitation, in the backlog. This narrows the
-  settlement S2 (orchestrator's decision V1; you may overturn it).
+  the known things. A merge across two replies' sections is a deferred capability. This narrows the settlement S2
+  (V1, accepted 2026-12-21).
 - **Attribute relations are not on the saved SDD's cards.** The saved SDD keeps every attribute's `relation`, but the
   cards and the `Relationship index` list only references and containments. The view shows an attribute relation only
   in the review below the cards (UAT2-Q3 A; recorded as a presentation limitation under the direction of 2026-12-20,
@@ -503,8 +503,12 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
     - H-O1 144/144, H-O2 3/3 and H-O3 25/25; the witness runner 644/0; the self-test 12/12.
     - V-O passes on all 26 recorded sets and every pin, and two fresh draws pass 120/120 each.
     - The control is still caught.
-    - Every failure found along the way was a defect in the judge's own checks (J-M8-18, J-M8-19, session 113, the T1
-      cases), and each is fixed.
+    - **One page defect** was found and fixed. On `ff4167b8`, a split showed `… is about — (—) …` for a carried
+      attribute about `record` or null, which is no text of the spec. `19c068c2` keeps that attribute's carried text,
+      and the save is refused (V2).
+    - Cross-section merges broke existing rules, and are no longer offered (V1).
+    - Every other failure was a defect in the judge's own checks (J-M8-18, J-M8-19, session 113, the T1 cases), and
+      each is fixed.
     - Its replay of U1–U5 shows the same text at all 26 states.
   - GitHub, on prop-008 `05db801` and `b45fc99` (this page, rebuilt there byte for byte): both workflows pass, with
     0 violations. On `b45fc99`, H-O1 is 144/144 and V-O1 to V-O3 are 300/300 each.
