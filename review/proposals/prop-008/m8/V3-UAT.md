@@ -497,6 +497,19 @@ walkthrough does not show needs none. Use clean copies of the projects for any r
     fixed. On `b6d850e` (this page) both workflows pass, with 0 violations.
   - The orchestrator's replay of U1–U5 on `2e6bb806` and `5826d9b0` is in `m8/replay-5826d9b0/`. Only the name of
     U2's saved file differs.
+- **2026-12-21, on `19c068c2`** (the decisions of 2026-12-20, second, and the settlements S1–S11, T1–T2, V1–V2 and W1):
+  - The judge (§AP to §AS):
+    - The checks for V1 and V2 fail on `ff4167b8` and pass on `19c068c2`.
+    - H-O1 144/144, H-O2 3/3 and H-O3 25/25; the witness runner 644/0; the self-test 12/12.
+    - V-O passes on all 26 recorded sets and every pin, and two fresh draws pass 120/120 each.
+    - The control is still caught.
+    - Every failure found along the way was a defect in the judge's own checks (J-M8-18, J-M8-19, session 113, the T1
+      cases), and each is fixed.
+    - Its replay of U1–U5 shows the same text at all 26 states.
+  - GitHub, on prop-008 `05db801` and `b45fc99` (this page, rebuilt there byte for byte): both workflows pass, with
+    0 violations. On `b45fc99`, H-O1 is 144/144 and V-O1 to V-O3 are 300/300 each.
+  - The orchestrator's replay of U1–U5 on `2e6bb806` and `19c068c2` is in `m8/replay-19c068c2/`. Only the name of U2's
+    saved file differs.
 
 ## Results form (v3 UAT, page `2e6bb806…9013`; U4 and U5 passed there, preserved on `5826d9b0` and `19c068c2`)
 
