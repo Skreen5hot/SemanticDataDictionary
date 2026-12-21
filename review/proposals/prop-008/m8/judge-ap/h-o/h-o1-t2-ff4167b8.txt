@@ -1,0 +1,6 @@
+PASS  E-O3: payload ≤ 3 MB
+H-O1 against http://127.0.0.1:51711/ (Chromium 141.0.7390.37)
+PASS  W-PRO8-T2 (judge, Task AP; third settlement T2): split t1, merge t1 with the known th:at:Organization/Cost Center (Merge with… on t1), Clear decision on the split: the clearSplit act clears the Split act and names t1 by its report and id, as made, never the known key (CV-O2 Split…; UI-CONTRACT Acts exported)
+PASS  W-PRO8-T2 (judge, Task AP; third settlement T2): split t1, merge t1 with the known ot:Organization (Merge with… on ot:Organization), Clear decision on the split: the clearSplit act clears the Split act and names t1 by its report and id, as made, never the known key (CV-O2 Split…; UI-CONTRACT Acts exported)
+
+ok: all 3 H-O1 checks pass

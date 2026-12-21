@@ -1,0 +1,7 @@
+pin UAT-3 chain (1): t2 into t1, then a later reply's t2 merged with the earlier t2, then drawn acts, merges and saves: FAIL
+  V-O1 (pins)  FAIL  V-O1 (J-M6-6 C; CV-O2): no reply section shows two blocks of one thing (a thing's block is told apart by its section and its report): 19 pass, 13 fail
+  V-O1 (pins)  FAIL  V-O1 (UAT-3, CV-O2 "The planned structure"): each thing block's figure holds one field node per attribute item shown in the block, in CV-O2's order (the field order of the block's thing order, UAT3-B1), each node's status the item's decision as CV-O2's states map it; a block that shows a merge has its thing order's things in its thing node, in that order, and the merge status names the fields in that order (no decision, survivor, save or block changes it); the caption is `Structure selected for saving: …` exactly when CV-O2 says the decisions support saving it: 90 pass, 12 fail
+  V-O1 (pins)  FAIL  V-O1 (Q-M7-1 A; CV-O2 Merge with…): a section that shows a block for a merge's survivor shows no block for the thing merged away: 7 pass, 13 fail
+  V-O1 (pins)  FAIL  V-O1 (Q-M7-3 B; CV-O2 "The block that shows the merge"): while the survivor is undetermined the merge note is on the block of the thing R-S39's survivor rules keep for the replies as proposed (and so while a determined survivor is that thing): 2 pass, 8 fail
+
+V-O1 0/0 · V-O2 0/0 · V-O3 0/0 · crashed 0 · 46 s · CLI calls 10
