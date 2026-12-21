@@ -1,22 +1,22 @@
 26 recorded sets; [pass, fail, sets failing]; fresh: (pass, fail)
-aoReopenEffect   sets AO [0, 267, 21] AP [303, 0, 0]   fresh AO judge-ao (0, 167)   
-aoUndet          sets AO [70, 92, 6] AP [133, 0, 0]   fresh AO judge-ao (52, 42)   
-aoRtRepeat       sets AO [62, 0, 0] AP [51, 0, 0]   fresh AO judge-ao (22, 0)   
-anRtAbout        sets AO [208, 0, 0] AP [213, 0, 0]   fresh AO judge-ao (256, 0)   
-anRtScope        sets AO [163, 63, 17] AP [235, 11, 5]   fresh AO judge-ao (59, 20)   
-anUndoBlocked    sets AO [863, 152, 10] AP [1138, 0, 0]   fresh AO judge-ao (799, 106)   
-anReopenPrompt   sets AO [0, 0, 0] AP [1, 0, 0]   fresh AO judge-ao None   
-anReopenText     sets AO [29110, 165, 19] AP [29175, 40, 5]   fresh AO judge-ao (31395, 135)   
-anReopenAgree    sets AO [0, 295, 19] AP [357, 2, 1]   fresh AO judge-ao (0, 204)   
-anReopenNoAttr   sets AO [0, 165, 19] AP [208, 0, 0]   fresh AO judge-ao (0, 135)   
-anReopenSaved    sets AO [4, 0, 0] AP [5, 0, 0]   fresh AO judge-ao (17, 0)   
-anReopenUndo     sets AO [4, 0, 0] AP [3, 0, 0]   fresh AO judge-ao (1, 0)   
-anQ84            sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   
-anVQ1Agree       sets AO [5, 0, 0] AP [5, 0, 0]   fresh AO judge-ao (24, 0)   
-anVQ1Pure        sets AO [5, 0, 0] AP [5, 0, 0]   fresh AO judge-ao (24, 0)   
-anQ87Acts        sets AO [12, 0, 0] AP [12, 0, 0]   fresh AO judge-ao None   
-anQ87Conf        sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   
-anY1             sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   
-anZQ2            sets AO [88, 0, 0] AP [94, 0, 0]   fresh AO judge-ao (159, 0)   
-anZQ3            sets AO [2, 0, 0] AP [2, 0, 0]   fresh AO judge-ao None   
-anZQ4            sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   
+aoReopenEffect   sets AO [0, 267, 21] AP [303, 0, 0]   fresh AO judge-ao (0, 167)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (222, 0)  judge-ap2-ff4167b8 (178, 0)
+aoUndet          sets AO [70, 92, 6] AP [133, 0, 0]   fresh AO judge-ao (52, 42)   judge-ao-5826d9b0-s103 (2, 0)  judge-ap-ff4167b8 (178, 0)  judge-ap2-ff4167b8 (180, 0)
+aoRtRepeat       sets AO [62, 0, 0] AP [51, 0, 0]   fresh AO judge-ao (22, 0)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (13, 0)  judge-ap2-ff4167b8 (14, 0)
+anRtAbout        sets AO [208, 0, 0] AP [213, 0, 0]   fresh AO judge-ao (256, 0)   judge-ao-5826d9b0-s103 (1, 0)  judge-ap-ff4167b8 (211, 0)  judge-ap2-ff4167b8 (154, 0)
+anRtScope        sets AO [163, 63, 17] AP [235, 11, 5]   fresh AO judge-ao (59, 20)   judge-ao-5826d9b0-s103 (1, 0)  judge-ap-ff4167b8 (163, 8)  judge-ap2-ff4167b8 (118, 2)
+anUndoBlocked    sets AO [863, 152, 10] AP [1138, 0, 0]   fresh AO judge-ao (799, 106)   judge-ao-5826d9b0-s103 (9, 0)  judge-ap-ff4167b8 (980, 2)  judge-ap2-ff4167b8 (1076, 0)
+anReopenPrompt   sets AO [0, 0, 0] AP [1, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 None  judge-ap2-ff4167b8 None
+anReopenText     sets AO [29110, 165, 19] AP [29175, 40, 5]   fresh AO judge-ao (31395, 135)   judge-ao-5826d9b0-s103 (482, 0)  judge-ap-ff4167b8 (34538, 22)  judge-ap2-ff4167b8 (28365, 51)
+anReopenAgree    sets AO [0, 295, 19] AP [357, 2, 1]   fresh AO judge-ao (0, 204)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (261, 4)  judge-ap2-ff4167b8 (225, 14)
+anReopenNoAttr   sets AO [0, 165, 19] AP [208, 0, 0]   fresh AO judge-ao (0, 135)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (144, 0)  judge-ap2-ff4167b8 (140, 0)
+anReopenSaved    sets AO [4, 0, 0] AP [5, 0, 0]   fresh AO judge-ao (17, 0)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (5, 0)  judge-ap2-ff4167b8 (2, 0)
+anReopenUndo     sets AO [4, 0, 0] AP [3, 0, 0]   fresh AO judge-ao (1, 0)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (4, 0)  judge-ap2-ff4167b8 None
+anQ84            sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (1, 0)  judge-ap2-ff4167b8 (1, 0)
+anVQ1Agree       sets AO [5, 0, 0] AP [5, 0, 0]   fresh AO judge-ao (24, 0)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (24, 0)  judge-ap2-ff4167b8 (24, 0)
+anVQ1Pure        sets AO [5, 0, 0] AP [5, 0, 0]   fresh AO judge-ao (24, 0)   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (24, 0)  judge-ap2-ff4167b8 (24, 0)
+anQ87Acts        sets AO [12, 0, 0] AP [12, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (2, 0)  judge-ap2-ff4167b8 None
+anQ87Conf        sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 None  judge-ap2-ff4167b8 None
+anY1             sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 (16, 0)  judge-ap2-ff4167b8 None
+anZQ2            sets AO [88, 0, 0] AP [94, 0, 0]   fresh AO judge-ao (159, 0)   judge-ao-5826d9b0-s103 (1, 0)  judge-ap-ff4167b8 (201, 0)  judge-ap2-ff4167b8 (167, 0)
+anZQ3            sets AO [2, 0, 0] AP [2, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 None  judge-ap2-ff4167b8 None
+anZQ4            sets AO [0, 0, 0] AP [0, 0, 0]   fresh AO judge-ao None   judge-ao-5826d9b0-s103 None  judge-ap-ff4167b8 None  judge-ap2-ff4167b8 None
