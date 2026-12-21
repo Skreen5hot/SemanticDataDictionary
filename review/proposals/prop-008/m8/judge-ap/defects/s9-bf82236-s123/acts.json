@@ -1,0 +1,253 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 39, the first export after the failure",
+ "acts": [
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+    "id": "t2"
+   },
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:20Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Code",
+   "decision": "reject",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Email",
+   "decision": "reject",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Email 2",
+   "decision": "reject",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:22Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Version 2",
+   "decision": "reject",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:22Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+     "id": "t1"
+    },
+    {
+     "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+     "id": "t2"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:24Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+    "id": "t2"
+   },
+   "clears": 0,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:24Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Capacity GB",
+   "decision": "reject",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:25Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Code",
+   "decision": "accept",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:29Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Organization 0/Capacity GB",
+   "decision": "reject",
+   "clears": 7,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:34Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Start",
+   "decision": "accept",
+   "report": "01074d0fb8be117e25f4a73986e9b45ac04ae373fb28ec386fb47bc37d40d57c",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:35Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "01074d0fb8be117e25f4a73986e9b45ac04ae373fb28ec386fb47bc37d40d57c",
+    "id": "t2"
+   },
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:36Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Code",
+   "decision": "reject",
+   "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:42Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Organization 0/Code 2",
+   "text": " N/A , -, ",
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:43Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+     "id": "t1"
+    },
+    {
+     "report": "01074d0fb8be117e25f4a73986e9b45ac04ae373fb28ec386fb47bc37d40d57c",
+     "id": "t1"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:44Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "4473376ee835ee2a22c6cd55aeac6369e48fe0be29036ba09611d0c13e2a42ae",
+    "id": "t2"
+   },
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:51Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "4473376ee835ee2a22c6cd55aeac6369e48fe0be29036ba09611d0c13e2a42ae",
+     "id": "t2"
+    },
+    {
+     "report": "a0d298d524d836a2b1055f18e0bb23e57b7a32f32471927d7f421181aacd0f51",
+     "id": "t1"
+    }
+   ],
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:54Z"
+  },
+  {
+   "act": "clearDecision",
+   "key": "at:Organization 0/Version 2",
+   "decision": "reject",
+   "clears": 4,
+   "by": "Eve <b>x</b>",
+   "at": "2026-12-21T05:07:56Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Start",
+   "decision": "reject",
+   "report": "01074d0fb8be117e25f4a73986e9b45ac04ae373fb28ec386fb47bc37d40d57c",
+   "by": "Bob",
+   "at": "2026-12-21T05:08:02Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "d03e33c95bf3b309e2d09411ed628a94f3e013e16219b7d6c2c8b2a217d24862",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Organization 0/Capacity GB",
+    "at:Organization 0/Code 2"
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:05Z"
+  },
+  {
+   "act": "decide",
+   "key": "ot:Organization 0",
+   "decision": "accept",
+   "report": "d03e33c95bf3b309e2d09411ed628a94f3e013e16219b7d6c2c8b2a217d24862",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:08Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Organization 0/Code 2",
+   "decision": "accept",
+   "report": "d03e33c95bf3b309e2d09411ed628a94f3e013e16219b7d6c2c8b2a217d24862",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:10Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "d03e33c95bf3b309e2d09411ed628a94f3e013e16219b7d6c2c8b2a217d24862",
+     "id": "t2"
+    },
+    {
+     "report": "01074d0fb8be117e25f4a73986e9b45ac04ae373fb28ec386fb47bc37d40d57c",
+     "id": "t2"
+    }
+   ],
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:13Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "report": "01074d0fb8be117e25f4a73986e9b45ac04ae373fb28ec386fb47bc37d40d57c",
+    "id": "t2"
+   },
+   "clears": 11,
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:15Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Organization 0/Code 2",
+   "relation": "cco:ont00001802",
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:17Z"
+  },
+  {
+   "act": "clearConfirmation",
+   "thing": {
+    "report": "4473376ee835ee2a22c6cd55aeac6369e48fe0be29036ba09611d0c13e2a42ae",
+    "id": "t2"
+   },
+   "clears": 15,
+   "by": "Dana Reviewer",
+   "at": "2026-12-21T05:08:18Z"
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+Clicks in page terms (session 237), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: Your name set to "Dana Reviewer"
+  1. step 1, Your name "Dana Reviewer": in section Reply 20a6b47a, on the block t1 `a licence agreement (Carrier Air Wing)`, pressed Merge with…; in the Merge dialog chose t3, pressed Merge
+  2. step 2, Your name "Dana Reviewer": pressed Accept all, then Confirm
+       ot:object-type~1cafe-0-0: "" -> "Accepted by Dana Reviewer"
+       ot:object-type~1location-2-2: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Notes: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1version-0: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Label 🏷: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Notes 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1a-b-c-1: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1name-7: "" -> "Accepted by Dana Reviewer"
+       at:Location 2/Version 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1capacity-gb-2-8: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1purchase-date-2-9: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1code-10: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Cost~0Center: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Ports~1Protocols: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Email: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Cost~0Center 2: "" -> "Accepted by Dana Reviewer"
+       ot:Network 1: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1label-2: "" -> "Accepted by Dana Reviewer"
+       at:Network 1/Code: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1capacity-gb-3: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1cost-center-4: "" -> "Accepted by Dana Reviewer"
+       at:Network 1/Code 2: "" -> "Accepted by Dana Reviewer"
+       at:Network 1/Name: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Capacity GB: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Purchase Date: "" -> "Accepted by Dana Reviewer"
+       at:Location 2/Serial Number: "" -> "Accepted by Dana Reviewer"
+       at:Location 2/Cost~0Center 3: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1label-2-5: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1status-6: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1ports-protocols-2-11: "" -> "Accepted by Dana Reviewer"
+       at:Location 2/Name 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1serial-number-12: "" -> "Accepted by Dana Reviewer"
+  3. step 3, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Cost~0Center 2 (it read "Accepted by Dana Reviewer"), made a choice in its Relation chooser
+  4. step 4, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1location-2~1purchase-date-2-9 (it read "Accepted by Dana Reviewer"), pressed Accept
+  5. step 5, Your name "Dana Reviewer": in section Reply 20a6b47a, on the block t1 `a licence agreement (Carrier Air Wing)`, pressed Merge with…; in the Merge dialog chose t4, pressed Merge
+  6. step 6, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Location 2/Version 2 (it read "Accepted by Dana Reviewer"), pressed Accept
+  7. step 8, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Email (it read "Accepted by Dana Reviewer"), pressed Clear decision
+       at:Café 0/Email: "Accepted by Dana Reviewer" -> ""
+     step 9: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 10: Your name set to "Dana Reviewer"
+     step 11: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  8. step 12, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Purchase Date (it read "Accepted by Dana Reviewer"), pressed Clear decision
+       at:Café 0/Purchase Date: "Accepted by Dana Reviewer" -> ""
+     step 13: Your name set to ""
+     step 13: with Your name empty, Reject on at:Café 0/Notes (disabled; nothing recorded)
+     step 13: Your name set to "Dana Reviewer"
+     step 14: pressed Build prompt
+     step 15: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  9. step 17, Your name "Dana Reviewer": in section Reply 87d3cb2c, on the block t1 `First line Second line Fourth line after a blank (Act of Advising)`, pressed Merge with…; in the Merge dialog chose t4, pressed Merge
+     step 17: followed Go to the merge (t4)
+ 10. step 18, Your name "Dana Reviewer": pressed Accept all, then Confirm
+       at:Café 0/Email: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Purchase Date: "" -> "Accepted by Dana Reviewer"
+ 11. step 19, Your name "Dana Reviewer": in section Reply 20a6b47a, on the block t4 `the site it is kept at (Sewage Treatment Facility)`, pressed Reject thing
+       ot:object-type~1cafe-0-0: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       ot:object-type~1location-2-2: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       ot:Network 1: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:Café 0/Notes: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1version-0: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:Café 0/Label 🏷: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:Café 0/Notes 2: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1a-b-c-1: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1location-2~1name-7: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:Location 2/Version 2: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1location-2~1capacity-gb-2-8: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1location-2~1purchase-date-2-9: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1location-2~1code-10: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1network-1~1label-2: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:Network 1/Code: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1network-1~1capacity-gb-3: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1network-1~1cost-center-4: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:Network 1/Code 2: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1ports-protocols-2-11: "Accepted by Dana Reviewer" -> ""
+       at:Location 2/Name 2: "Accepted by Dana Reviewer" -> ""
+       at:object-type-attribute~1network-1~1serial-number-12: "Accepted by Dana Reviewer" -> ""
+       at:Café 0/Email: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+ 12. step 20, Your name "Dana Reviewer": in section Reply 20a6b47a, on the block t4 `the site it is kept at (Sewage Treatment Facility)`, pressed Split…; in the Split dialog checked ['at:Café 0/Notes'], pressed Split
+     step 22: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+ 13. step 23, Your name "Dana Reviewer": in section Reply 87d3cb2c, on the block t1 `First line Second line Fourth line after a blank (Act of Advising)`, pressed Reject thing
+ 14. step 24, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Location 2/Version 2 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Location 2/Version 2: "Rejected by Dana Reviewer" -> ""
+     step 25: Your name set to ""
+     step 25: with Your name empty, Reject on at:Café 0/Notes (disabled; nothing recorded)
+     step 25: Your name set to "Dana Reviewer"
+ 15. step 25, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Location 2/Serial Number (it read "Accepted by Dana Reviewer"), pressed Accept
+ 16. step 26, Your name "Dana Reviewer": pressed Accept all, then Confirm
+       at:Location 2/Version 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1ports-protocols-2-11: "" -> "Accepted by Dana Reviewer"
+       at:Location 2/Name 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1serial-number-12: "" -> "Accepted by Dana Reviewer"
+ 17. step 27, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Cost~0Center (it read "Accepted by Dana Reviewer"), made a choice in its Relation chooser
+     step 28: followed Go to the merge (t4)
+     step 29: followed Go to the merge (t4)
+     step 31: Your name set to ""
+     step 31: with Your name empty, Reject on ot:object-type~1location-2-2 (disabled; nothing recorded)
+     step 31: Your name set to "Dana Reviewer"
+ 18. step 31, Your name "Dana Reviewer": in section Reply 20a6b47a, on the block t4 `the site it is kept at (Sewage Treatment Facility)`, pressed Split…; in the Split dialog checked ['at:Network 1/Code 2', 'at:Location 2/Version 2', 'at:object-type-attribute~1location-2~1purchase-date-2-9', 'at:Network 1/Code', 'at:object-type-attribute~1network-1~1label-2', 'at:object-type-attribute~1network-1~1capacity-gb-3', 'at:Café 0/Notes 2', 'at:Café 0/Label 🏷', 'at:object-type-attribute~1cafe-0~1version-0', 'at:object-type-attribute~1network-1~1cost-center-4', 'at:object-type-attribute~1location-2~1name-7'], pressed Split
+ 19. step 32, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Location 2/Cost~0Center 3 (it read "Accepted by Dana Reviewer"), pressed Reject
+       at:Location 2/Cost~0Center 3: "Accepted by Dana Reviewer" -> "Rejected by Dana Reviewer"
+     step 33: pressed Save SDD -> no download (refused)
+     step 33: followed Go to the merge (t4)
+     step 34: followed Go to the merge (t4)
+ 20. step 35, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Notes 2 (it read "Rejected by Dana Reviewer"), made a choice in its Relation chooser
+     step 36: Your name set to ""
+     step 36: with Your name empty, Reject on at:Café 0/Capacity GB (disabled; nothing recorded)
+     step 36: Your name set to "Dana Reviewer"
+     step 36: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 21. step 37, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Notes (it read "Rejected by Dana Reviewer"), pressed Accept
+       at:Café 0/Notes: "Rejected by Dana Reviewer" -> "Accepted by Dana Reviewer"
+     step 38: pressed Save SDD -> no download (refused)
+ 22. phase 1, closing, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 23. phase 1, closing, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 24. phase 1, closing, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 25. phase 1, closing, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 26. phase 1, closing, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 27. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item ot:object-type~1cafe-0-0 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       ot:object-type~1cafe-0-0: "Rejected by Dana Reviewer" -> ""
+ 28. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1cafe-0~1version-0 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1cafe-0~1version-0: "Rejected by Dana Reviewer" -> ""
+ 29. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Label 🏷 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Café 0/Label 🏷: "Rejected by Dana Reviewer" -> ""
+ 30. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Café 0/Notes 2 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Café 0/Notes 2: "Rejected by Dana Reviewer" -> ""
+ 31. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1cafe-0~1a-b-c-1 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1cafe-0~1a-b-c-1: "Rejected by Dana Reviewer" -> ""
+ 32. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item ot:object-type~1location-2-2 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       ot:object-type~1location-2-2: "Rejected by Dana Reviewer" -> ""
+ 33. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1location-2~1name-7 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1location-2~1name-7: "Rejected by Dana Reviewer" -> ""
+ 34. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1location-2~1capacity-gb-2-8 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1location-2~1capacity-gb-2-8: "Rejected by Dana Reviewer" -> ""
+ 35. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1location-2~1purchase-date-2-9 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1location-2~1purchase-date-2-9: "Rejected by Dana Reviewer" -> ""
+ 36. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1location-2~1code-10 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1location-2~1code-10: "Rejected by Dana Reviewer" -> ""
+ 37. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item ot:Network 1 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       ot:Network 1: "Rejected by Dana Reviewer" -> ""
+ 38. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1network-1~1label-2 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1network-1~1label-2: "Rejected by Dana Reviewer" -> ""
+ 39. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Network 1/Code (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Network 1/Code: "Rejected by Dana Reviewer" -> ""
+ 40. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1network-1~1capacity-gb-3 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1network-1~1capacity-gb-3: "Rejected by Dana Reviewer" -> ""
+ 41. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:object-type-attribute~1network-1~1cost-center-4 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:object-type-attribute~1network-1~1cost-center-4: "Rejected by Dana Reviewer" -> ""
+ 42. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Network 1/Code 2 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Network 1/Code 2: "Rejected by Dana Reviewer" -> ""
+ 43. phase 1, closing, Your name "Dana Reviewer": in section Reply 20a6b47a, on the item at:Location 2/Cost~0Center 3 (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Location 2/Cost~0Center 3: "Rejected by Dana Reviewer" -> ""
+ 44. phase 1, closing, Your name "Dana Reviewer": in section Reply 6bae5b84, on the item at:Café 0/Email (it read "Rejected by Dana Reviewer"), pressed Clear decision
+       at:Café 0/Email: "Rejected by Dana Reviewer" -> ""
+ 45. phase 1, closing, Your name "Dana Reviewer": pressed Accept all, then Confirm
+       ot:object-type~1cafe-0-0: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1version-0: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Label 🏷: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Notes 2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1cafe-0~1a-b-c-1: "" -> "Accepted by Dana Reviewer"
+       ot:object-type~1location-2-2: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1name-7: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1capacity-gb-2-8: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1purchase-date-2-9: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1location-2~1code-10: "" -> "Accepted by Dana Reviewer"
+       ot:Network 1: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1label-2: "" -> "Accepted by Dana Reviewer"
+       at:Network 1/Code: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1capacity-gb-3: "" -> "Accepted by Dana Reviewer"
+       at:object-type-attribute~1network-1~1cost-center-4: "" -> "Accepted by Dana Reviewer"
+       at:Network 1/Code 2: "" -> "Accepted by Dana Reviewer"
+       at:Location 2/Cost~0Center 3: "" -> "Accepted by Dana Reviewer"
+       at:Café 0/Email: "" -> "Accepted by Dana Reviewer"
+     phase 1, closing: pressed Save SDD -> saved (downloaded)
+  -- phase 2: the SDD saved last in phase 1 is opened as the previous SDD --
+     phase 2: Your name set to "Bob"
+ 46. phase 2, Your name "Bob": in Known from the previous SDD, on the item ot:object-type~1cafe-0-0 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       ot:object-type~1cafe-0-0: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1cafe-0~1ports-protocols-2-11: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:Location 2/Name 2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 47. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Capacity GB (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Capacity GB: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 48. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1cafe-0~1version-0 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1cafe-0~1version-0: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 49. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Cost~0Center (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Cost~0Center: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 50. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Ports~1Protocols (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Ports~1Protocols: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 51. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Label 🏷 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Label 🏷: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 52. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Email (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Email: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 53. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Purchase Date (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Purchase Date: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 54. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Notes 2 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Notes 2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 55. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Cost~0Center 2 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Cost~0Center 2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 56. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1cafe-0~1a-b-c-1 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1cafe-0~1a-b-c-1: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 57. phase 2, Your name "Bob": in Known from the previous SDD, on the item ot:object-type~1location-2-2 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       ot:object-type~1location-2-2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 58. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Location 2/Cost~0Center 3 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Location 2/Cost~0Center 3: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 59. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1location-2~1name-7 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1location-2~1name-7: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 60. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Location 2/Version 2 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Location 2/Version 2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 61. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1location-2~1capacity-gb-2-8 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1location-2~1capacity-gb-2-8: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 62. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1location-2~1purchase-date-2-9 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1location-2~1purchase-date-2-9: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 63. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1location-2~1code-10 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1location-2~1code-10: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 64. phase 2, Your name "Bob": in Known from the previous SDD, on the item ot:Network 1 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       ot:Network 1: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1network-1~1serial-number-12: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 65. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1network-1~1label-2 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1network-1~1label-2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 66. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Network 1/Name (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Network 1/Name: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 67. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Network 1/Code (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Network 1/Code: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 68. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1network-1~1capacity-gb-3 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1network-1~1capacity-gb-3: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 69. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1network-1~1cost-center-4 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1network-1~1cost-center-4: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 70. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Network 1/Code 2 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Network 1/Code 2: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 71. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1network-1~1label-2-5 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1network-1~1label-2-5: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 72. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:object-type-attribute~1network-1~1status-6 (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:object-type-attribute~1network-1~1status-6: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 73. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Café 0/Notes (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Café 0/Notes: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+ 74. phase 2, Your name "Bob": in Known from the previous SDD, on the item at:Location 2/Serial Number (it read "Accepted by Dana Reviewer"), pressed Reconsider
+       at:Location 2/Serial Number: "Accepted by Dana Reviewer" -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+     phase 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 75. phase 2, step 2, Your name "Bob": in section Reply e8d9aa35, on the known block of th:at:Café 0/Email (Known from the previous SDD; cco:ont00000024 (Act of Advising)), pressed Merge with…; in the Merge dialog chose ot:object-type~1cafe-0-0, pressed Merge
+       at:Café 0/Email: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Open after the merge: the previous SDD's acceptance by Dana Reviewer is about First line Second line Fourth line after a blank (Act of Advising), which the merge puts into a licence agreement (Carrier Air Wing). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+ 76. phase 2, step 3, Your name "Bob": in section Reply e8d9aa35, on the known block of ot:object-type~1cafe-0-0 (Known from the previous SDD; cco:ont00001276 (Carrier Air Wing)), pressed Reject thing
+       ot:object-type~1cafe-0-0: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Bob"
+       at:Café 0/Notes: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Bob"
+       at:Café 0/Label 🏷: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Bob"
+       at:Café 0/Notes 2: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Bob"
+       at:object-type-attribute~1cafe-0~1a-b-c-1: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Bob"
+       at:Café 0/Email: "Open after the merge: the previous SDD's acceptance by Dana Reviewer is about First line Second line Fourth line after a blank (Act of Advising), which the merge puts into a licence agreement (Carrier Air Wing). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance." -> "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1cafe-0~1version-0: "Reconsidering. The acceptance by Dana Reviewer from the previous SDD is what will be saved unless you decide again." -> "Rejected by Bob"

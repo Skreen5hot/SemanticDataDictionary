@@ -1,0 +1,28 @@
+Clicks in page terms (session 25), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 2, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 1: pasted a reply for batch 2, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  1. step 4, Your name "": in section Reply d64eb29e, on the item at:object-type-attribute~1licence-0~1owner-7 (it read ""), made a choice in its Relation chooser
+     step 5: pasted a reply for batch 2, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 6: with Your name empty, Reject on at:object-type-attribute~1licence-0~1active-1 (disabled; nothing recorded)
+     step 6: Your name set to "Name \"quoted\" \\ back"
+  2. step 6, Your name "Name \"quoted\" \\ back": in section Reply d64eb29e, on the item at:object-type-attribute~1licence-0~1notes-2 (it read ""), pressed Accept
+       at:object-type-attribute~1licence-0~1notes-2: "" -> "Accepted by Name \"quoted\" \\ back"
+  3. step 7, Your name "Name \"quoted\" \\ back": in section Reply d64eb29e, on the block t3 `a team (Civilian Role)`, pressed Merge with…; in the Merge dialog chose t1, pressed Merge
+     step 7: followed Go to the merge (t1)
+     step 8: followed Go to the merge (t1)
+  4. step 10, Your name "Name \"quoted\" \\ back": in section Reply 45b8bd90, on the item ct:ot:object-type~1rack-1-1 (it read ""), pressed Accept
+       ct:ot:object-type~1rack-1-1: "" -> "Accepted by Name \"quoted\" \\ back"
+     step 10: followed Go to the merge (t1)
+  5. step 11, Your name "Name \"quoted\" \\ back": in section Reply d64eb29e, on the block t1 `a team (Dam)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1licence-0~1code-8', 'at:object-type-attribute~1licence-0~1a-b-c-4'], pressed Split
+     step 11: followed Go to the merge (t1)
+  6. step 12, Your name "Name \"quoted\" \\ back": in section Reply d64eb29e, on the item at:object-type-attribute~1licence-0~1a-b-c-4 (it read ""), made a choice in its Relation chooser
+  7. step 13, Your name "Name \"quoted\" \\ back": in section Reply 45b8bd90, on the block t2 `a supplier (Measurement Unit of Pressure)`, pressed Confirm assessed
+     step 13: followed Go to the merge (t1)
+     step 14: pressed Save SDD -> no download (refused)
+  8. step 15, Your name "Name \"quoted\" \\ back": in section Reply 45b8bd90, on the item at:object-type-attribute~1rack-1~1purchase-date-12 (it read ""), pressed Accept
+       at:object-type-attribute~1rack-1~1purchase-date-12: "" -> "Accepted by Name \"quoted\" \\ back"
+     step 15: followed Go to the merge (t1)
+  9. step 16, Your name "Name \"quoted\" \\ back": in section Reply d64eb29e, on the block t3 `a team (Civilian Role)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1licence-0~1purchase-date-3'], pressed Split

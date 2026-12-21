@@ -1,0 +1,101 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 22, the first export after the failure",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:Network 1/IP Address",
+   "decision": "reject",
+   "report": "830c16d9041e7ada9280ba34465eeafc5a60c28944365c38038682bae3a2ab1d",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:35Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Network 1/Name",
+   "decision": "reject",
+   "report": "830c16d9041e7ada9280ba34465eeafc5a60c28944365c38038682bae3a2ab1d",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:35Z"
+  },
+  {
+   "act": "setNullEquivalents",
+   "key": "at:Scan Event 2/Email",
+   "text": "unknown , ? ,  —",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:37Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Network 1/Name",
+   "relation": "cco:ont00001953",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:39Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 2/Approved",
+   "decision": "accept",
+   "report": "bbff61d16c415b3634793e4501eea248b14c6b681ac90ab10d563cb0c0ca902b",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:46Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Scan Event 0/Version",
+   "relation": "cco:ont00001985",
+   "by": "Bob",
+   "at": "2026-12-21T05:11:48Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "bfa2d47e7011410b4cc49609027798549ee1d5809291e68387af7d155652027d",
+     "id": "t2"
+    },
+    {
+     "report": "bbff61d16c415b3634793e4501eea248b14c6b681ac90ab10d563cb0c0ca902b",
+     "id": "t1"
+    }
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:11:57Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "bfa2d47e7011410b4cc49609027798549ee1d5809291e68387af7d155652027d",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:Scan Event 0/Active"
+   ],
+   "by": "Bob",
+   "at": "2026-12-21T05:12:00Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:Scan Event 2/Approved",
+   "decision": "reject",
+   "report": "bbff61d16c415b3634793e4501eea248b14c6b681ac90ab10d563cb0c0ca902b",
+   "by": "Bob",
+   "at": "2026-12-21T05:12:17Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "bbff61d16c415b3634793e4501eea248b14c6b681ac90ab10d563cb0c0ca902b",
+    "id": "t2"
+   },
+   "by": "Bob",
+   "at": "2026-12-21T05:12:20Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:Scan Event 0/Größe",
+   "relation": "cco:ont00001890",
+   "by": "Bob",
+   "at": "2026-12-21T05:12:25Z"
+  }
+ ]
+}

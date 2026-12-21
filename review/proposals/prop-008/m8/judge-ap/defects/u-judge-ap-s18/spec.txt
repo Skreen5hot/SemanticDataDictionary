@@ -1,0 +1,28 @@
+Case (unclassified): Undo merge is enabled while a split depends on the merge. Fresh seed judge-ap-ff4167b8, session
+18, phase 2 steps 10-11. Page ff4167b8.
+Classification: S2 FAMILY, goes with the reversal. This is inferred; see "Why S2" below.
+
+Clicks (clicks.txt, phase 2):
+- step 4, in section Reply 6c8f3e0f, on the block t1 `a supplier (Act of Possession)`: Merge with..., chose t2, Merge.
+  The act joins 6c8f3e0f|t1 with 6c8f3e0f|t2, in the same section.
+- step 7, on the same block: Merge with..., chose "t2", Merge. The act joins 6c8f3e0f|t1 with ea1aa1cb|t2, a thing of
+  another section, so this is a CROSS-SECTION merge on the same block.
+- step 8: another merge, in section Reply ea1aa1cb.
+- step 9: Clear decision on the block t1 of Reply 6c8f3e0f. The act recorded (acts.json act 20) is clearConfirmation of
+  ea1aa1cb|t2, the other section's thing merged in at step 7.
+- step 10, on the block t1 of Reply 6c8f3e0f: Split..., checked ...~1site-0~1cost-center-0 and ...~1site-0~1start-1,
+  Split. The split is made (acts.json).
+- At steps 10 and 11, the step-4 merge's Undo merge is enabled and shows no "This merge cannot be undone while the
+  split that moved {fields} stands. ..." text.
+
+What the spec requires: CV-O2, "Undo merge while a split depends on it" (P-Q1): "While a split depends on M, M's Undo
+merge is present and disabled, and after its effect line the note shows exactly `This merge cannot be undone while
+the split that moved {fields} stands. Clear decision on that split first, then Undo merge.` with the link `Go to the
+split` ..."
+
+Why S2: the plain case passes on ff4167b8. That case is a same-section merge, then a split that moves what the merge
+brought. W-PRO8-Δ35 (a) and (b) pass in AP's H-O1 run (judge-ap/h-o/h-o1-full.txt), and the anUndoBlocked clause
+passes all 1138 checks on the issued set seeds. This session is the only failure, and its block also carries a
+cross-section merge made before the split. Under S2 B that merge cannot be made.
+
+If the builder finds the cause outside that merge, this case is a page defect against P-Q1.

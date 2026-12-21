@@ -1,0 +1,20 @@
+Case: T1, plain Reject. Set seed rc-vo-b6cd6c4daf31fa13ff4f27ef48e25591a6d9c153, session 83, step 5. Page ff4167b8.
+Classification: HARNESS. The page is right. No cross-section merge in this session.
+
+What happened (clicks.txt; acts.json, the page's export at step 6):
+- Step 3, Reject thing on t1 in section Reply 74a9f70f: acts 1-4, on report 74a9f70f. at:Laptop 0/a~1b~0c is "Rejected by Bob" on 74a9f70f.
+- Step 2 pasted a second validated reply, b437b9d2. The rejected item now shows that reply.
+- Step 4, Reject thing on t1 in section Reply b437b9d2: acts 5-7, among them act 6, decide at:Laptop 0/a~1b~0c reject on
+  report b437b9d2 by Bob. The decision text stays "Rejected by Bob". This is T1: same name, another reply, so a new
+  decision. The page recorded it.
+- Step 5, Reject on at:Laptop 0/a~1b~0c in section Reply b437b9d2. The item is now rejected by Bob on b437b9d2, the
+  reply it takes, so this is the same name on the same reply. No act is right, and the page records none.
+
+What the spec requires: CV-O2 (spec/sdd-operator.md, the repeat rule, 2026-12-12 as clarified by the third settlement,
+T1): "A repeat changes nothing only when both hold, the same name and the same reply. ... So a Reject by the same name
+on a rejected item, when that reply is not the one it was rejected on, is a new decision on the reply it now takes."
+Step 4 meets the second sentence and step 5 the first.
+
+Harness defect (mine, not the builder's): when Reject thing rejects an item again by the same name on another reply,
+the model does not move the item's decision to the new reply, because the text it shows did not change. So the next
+Reject was judged against 74a9f70f.

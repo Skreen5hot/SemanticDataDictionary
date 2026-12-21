@@ -1,0 +1,133 @@
+Clicks in page terms (session 12), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: Your name set to "Bob"
+  1. step 1, Your name "Bob": in section Reply f09868a6, on the item at:object-type-attribute~1ticket-0~1serial-number-1 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1serial-number-1: "" -> "Accepted by Bob"
+  2. step 2, Your name "Bob": in section Reply f09868a6, on the block t1 `a supplier (Patch Antenna)`, pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+     step 3: Your name set to ""
+     step 3: with Your name empty, Reject on at:object-type-attribute~1ticket-0~1owner-2 (disabled; nothing recorded)
+     step 3: Your name set to "Bob"
+  3. step 3, Your name "Bob": in section Reply f09868a6, on the item at:object-type-attribute~1ticket-0~1serial-number-1 (it read "Accepted by Bob"), pressed Clear decision
+       at:object-type-attribute~1ticket-0~1serial-number-1: "Accepted by Bob" -> ""
+     step 4: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 5: pressed Save SDD -> no download (refused)
+  4. step 7, Your name "Bob": in section Reply 0731dadc, on the item at:object-type-attribute~1ticket-0~1capacity-gb-2-10 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1capacity-gb-2-10: "" -> "Accepted by Bob"
+  5. step 8, Your name "Bob": in section Reply 0731dadc, on the item at:object-type-attribute~1ticket-0~1start-9 (it read ""), made a choice in its Relation chooser
+     step 10: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  6. step 11, Your name "Bob": in section Reply 0731dadc, on the item at:object-type-attribute~1ticket-0~1capacity-gb-2-10 (it read "Accepted by Bob"), pressed Clear decision
+       at:object-type-attribute~1ticket-0~1capacity-gb-2-10: "Accepted by Bob" -> ""
+     step 12: Your name set to "Ж. Тестер 😀"
+  7. step 13, Your name "Ж. Тестер 😀": in section Reply 0731dadc, on the item at:object-type-attribute~1ticket-0~1capacity-gb-3 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1capacity-gb-3: "" -> "Accepted by Ж. Тестер 😀"
+     step 14: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  8. step 15, Your name "Ж. Тестер 😀": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1owner-2 (it read ""), pressed Reject
+       at:object-type-attribute~1ticket-0~1owner-2: "" -> "Rejected by Ж. Тестер 😀"
+  9. step 16, Your name "Ж. Тестер 😀": in section Reply ca934382, on the block t2 `\ (Nuclear Family)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1ticket-0~1url-0', 'at:object-type-attribute~1ticket-0~1serial-number-2-6'], pressed Split
+     step 17: Your name set to "Name \"quoted\" \\ back"
+     step 18: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 19: Your name set to ""
+     step 19: with Your name empty, Reject thing on t2 (disabled; nothing recorded)
+     step 19: Your name set to "Name \"quoted\" \\ back"
+     step 19: Your name set to "Alice"
+ 10. step 20, Your name "Alice": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1serial-number-1 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1serial-number-1: "" -> "Accepted by Alice"
+ 11. step 21, Your name "Alice": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1cost-center-5 (it read ""), pressed Reject
+       at:object-type-attribute~1ticket-0~1cost-center-5: "" -> "Rejected by Alice"
+ 12. step 22, Your name "Alice": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1start-9 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1start-9: "" -> "Accepted by Alice"
+     step 23: pressed Save SDD -> no download (refused)
+ 13. step 24, Your name "Alice": in section Reply 0731dadc, on the item at:object-type-attribute~1ticket-0~1capacity-gb-3 (it read "Accepted by Ж. Тестер 😀"), pressed Accept
+       at:object-type-attribute~1ticket-0~1capacity-gb-3: "Accepted by Ж. Тестер 😀" -> "Accepted by Alice"
+ 14. step 25, Your name "Alice": in section Reply 0731dadc, on the block t2 `\ (Nuclear Family)`, pressed Reject thing
+ 15. step 26, Your name "Alice": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1owner-2 (it read "Rejected by Ж. Тестер 😀"), pressed Clear decision
+       at:object-type-attribute~1ticket-0~1owner-2: "Rejected by Ж. Тестер 😀" -> ""
+     step 27: pressed Save SDD -> no download (refused)
+ 16. step 29, Your name "Alice": in section Reply 0731dadc, on the item at:object-type-attribute~1ticket-0~1capacity-gb-3 (it read "Accepted by Alice"), pressed Accept
+ 17. step 30, Your name "Alice": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1cost-center-2-8 (it read ""), made a choice in its Relation chooser
+     step 31: Your name set to ""
+     step 31: with Your name empty, Split… on t2 (disabled; nothing recorded)
+     step 31: Your name set to "Alice"
+ 18. step 31, Your name "Alice": in section Reply ca934382, on the item at:object-type-attribute~1ticket-0~1url-0 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1url-0: "" -> "Accepted by Alice"
+     step 32: pressed Build prompt
+     step 33: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 34: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 19. step 35, Your name "Alice": in section Reply 25a1d5dc, on the block t2 `\ (Measurement Unit of Mass Flow Rate)`, pressed Confirm assessed
+     step 36: Your name set to "Alice"
+ 20. step 37, Your name "Alice": in section Reply 25a1d5dc, on the item at:object-type-attribute~1ticket-0~1capacity-gb-2-10 (it read ""), pressed Accept
+       at:object-type-attribute~1ticket-0~1capacity-gb-2-10: "" -> "Accepted by Alice"
+     step 38: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 39: pressed Save SDD -> no download (refused)
+ 21. phase 1, closing, Your name "Alice": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 22. phase 1, closing, Your name "Alice": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 23. phase 1, closing, Your name "Alice": in section Reply 9a5ebe6e, on the item at:object-type-attribute~1ticket-0~1cost-center-5 (it read "Rejected by Alice"), pressed Clear decision
+       at:object-type-attribute~1ticket-0~1cost-center-5: "Rejected by Alice" -> ""
+ 24. phase 1, closing, Your name "Alice": in section Reply 9a5ebe6e, on the block t2 `\ (Measurement Unit of Mass Flow Rate)`, pressed Confirm assessed
+ 25. phase 1, closing, Your name "Alice": pressed Accept all, then Confirm
+       ot:object-type~1ticket-0-0: "" -> "Accepted by Alice"
+       at:object-type-attribute~1ticket-0~1a-b-c-4: "" -> "Accepted by Alice"
+       at:object-type-attribute~1ticket-0~1url-2-7: "" -> "Accepted by Alice"
+       at:object-type-attribute~1ticket-0~1cost-center-2-8: "" -> "Accepted by Alice"
+       at:object-type-attribute~1ticket-0~1serial-number-2-6: "" -> "Accepted by Alice"
+       at:object-type-attribute~1ticket-0~1owner-2: "" -> "Accepted by Alice"
+       at:object-type-attribute~1ticket-0~1cost-center-5: "" -> "Accepted by Alice"
+     phase 1, closing: pressed Save SDD -> saved (downloaded)
+  -- phase 2: the SDD saved last in phase 1 is opened as the previous SDD --
+     phase 2: Your name set to "Aaron Damiano"
+ 26. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item ot:object-type~1ticket-0-0 (it read "Accepted by Alice"), pressed Reconsider
+       ot:object-type~1ticket-0-0: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 27. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1a-b-c-4 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1a-b-c-4: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 28. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1capacity-gb-3 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1capacity-gb-3: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 29. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1start-9 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1start-9: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 30. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1serial-number-2-6 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1serial-number-2-6: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 31. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1cost-center-5 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1cost-center-5: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 32. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1url-2-7 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1url-2-7: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 33. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1capacity-gb-2-10 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1capacity-gb-2-10: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 34. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1serial-number-1 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1serial-number-1: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 35. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1owner-2 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1owner-2: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 36. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1cost-center-2-8 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1cost-center-2-8: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+ 37. phase 2, Your name "Aaron Damiano": in Known from the previous SDD, on the item at:object-type-attribute~1ticket-0~1url-0 (it read "Accepted by Alice"), pressed Reconsider
+       at:object-type-attribute~1ticket-0~1url-0: "Accepted by Alice" -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+     phase 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 38. phase 2, Your name "Aaron Damiano": in section Reply 5dfad701, on the item at:object-type-attribute~1ticket-0~1a-b-c-4 (it read "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1ticket-0~1a-b-c-4: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Accepted by Aaron Damiano"
+ 39. phase 2, Your name "Aaron Damiano": in section Reply 5dfad701, on the item at:object-type-attribute~1ticket-0~1capacity-gb-2-10 (it read "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1ticket-0~1capacity-gb-2-10: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Accepted by Aaron Damiano"
+ 40. phase 2, Your name "Aaron Damiano": in section Reply 5dfad701, on the item at:object-type-attribute~1ticket-0~1serial-number-1 (it read "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1ticket-0~1serial-number-1: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Accepted by Aaron Damiano"
+ 41. phase 2, Your name "Aaron Damiano": in section Reply 5dfad701, on the item at:object-type-attribute~1ticket-0~1capacity-gb-3 (it read "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1ticket-0~1capacity-gb-3: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Accepted by Aaron Damiano"
+ 42. phase 2, Your name "Aaron Damiano": in section Reply 5dfad701, on the item at:object-type-attribute~1ticket-0~1start-9 (it read "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."), pressed Accept
+       at:object-type-attribute~1ticket-0~1start-9: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Accepted by Aaron Damiano"
+ 43. phase 2, step 0, Your name "Aaron Damiano": in section Reply 5dfad701, on the known block of th:at:object-type-attribute~1ticket-0~1serial-number-1 (Known from the previous SDD; cco:ont00000383 (Nuclear Family)), pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+     phase 2, step 1: pressed Save SDD -> saved (downloaded)
+ 44. phase 2, step 2, Your name "Aaron Damiano": in section Reply 5dfad701, on the item at:object-type-attribute~1ticket-0~1a-b-c-4 (it read "Accepted by Aaron Damiano"), pressed Accept
+ 45. phase 2, step 3, Your name "Aaron Damiano": in section Reply 5dfad701, on the known block of th:at:object-type-attribute~1ticket-0~1serial-number-1 (Known from the previous SDD; cco:ont00000383 (Nuclear Family)), pressed Split…; in the Split dialog checked ['at:object-type-attribute~1ticket-0~1owner-2', 'at:object-type-attribute~1ticket-0~1cost-center-2-8'], pressed Split
+       at:object-type-attribute~1ticket-0~1cost-center-2-8: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Open after the split: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance."
+       at:object-type-attribute~1ticket-0~1owner-2: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Open after the split: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance."
+ 46. phase 2, step 4, Your name "Aaron Damiano": in section Reply 5dfad701, on the known block of th:at:object-type-attribute~1ticket-0~1serial-number-1 (Known from the previous SDD; cco:ont00000383 (Nuclear Family)), pressed Merge with…; in the Merge dialog chose th:ot:object-type~1ticket-0-0, pressed Merge
+       at:object-type-attribute~1ticket-0~1url-0: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Nuclear Family), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+     phase 2, step 5: pressed Save SDD -> no download (refused)
+ 47. phase 2, step 6, Your name "Aaron Damiano": in section Reply 5dfad701, on the known block of th:ot:object-type~1ticket-0-0 (Known from the previous SDD; cco:ont00001300 (Patch Antenna)), pressed Merge with…; in the Merge dialog chose th:at:object-type-attribute~1ticket-0~1owner-2, pressed Merge
+       at:object-type-attribute~1ticket-0~1serial-number-2-6: "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again." -> "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+       at:object-type-attribute~1ticket-0~1cost-center-2-8: "Open after the split: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance." -> "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+       at:object-type-attribute~1ticket-0~1owner-2: "Open after the split: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance." -> "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+ 48. phase 2, step 7, Your name "Aaron Damiano": in section Reply 5dfad701, on the known block of th:ot:object-type~1ticket-0-0 (Known from the previous SDD; cco:ont00001300 (Patch Antenna)), pressed Reject thing
+       at:object-type-attribute~1ticket-0~1serial-number-2-6: "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance." -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."
+       at:object-type-attribute~1ticket-0~1capacity-gb-2-10: "Accepted by Aaron Damiano" -> "Rejected by Aaron Damiano"
+       at:object-type-attribute~1ticket-0~1cost-center-2-8: "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance." -> "Open after the split: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance."
+       at:object-type-attribute~1ticket-0~1owner-2: "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance." -> "Open after the split: the previous SDD's acceptance by Alice is about \\ (Measurement Unit of Mass Flow Rate), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance."
+       at:object-type-attribute~1ticket-0~1url-0: "Open after the merge: the previous SDD's acceptance by Alice is about \\ (Nuclear Family), which the merge puts into a supplier (Patch Antenna). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance." -> "Reconsidering. The acceptance by Alice from the previous SDD is what will be saved unless you decide again."

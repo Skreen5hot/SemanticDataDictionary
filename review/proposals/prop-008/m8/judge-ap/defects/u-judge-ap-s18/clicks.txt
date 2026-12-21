@@ -1,0 +1,57 @@
+Clicks in page terms (session 18), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 1: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+     step 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 4: pressed Save SDD -> saved (downloaded)
+     step 6: pressed Save SDD -> saved (downloaded)
+     step 8: Your name set to "Name \"quoted\" \\ back"
+     step 9: Your name set to ""
+     step 9: with Your name empty, Reject on at:object-type-attribute~1location-1~1notes-6 (disabled; nothing recorded)
+     step 9: Your name set to "Name \"quoted\" \\ back"
+  1. step 9, Your name "Name \"quoted\" \\ back": in section Reply 40d2ef1a, on the item at:object-type-attribute~1site-0~1start-1 (it read ""), pressed Accept
+       at:object-type-attribute~1site-0~1start-1: "" -> "Accepted by Name \"quoted\" \\ back"
+     step 10: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 11: pressed Save SDD -> saved (downloaded)
+  -- phase 2: the SDD saved last in phase 1 is opened as the previous SDD --
+     phase 2: Your name set to "Dana Reviewer"
+  2. phase 2, Your name "Dana Reviewer": in Known from the previous SDD, on the item at:object-type-attribute~1site-0~1start-1 (it read "Accepted by Name \"quoted\" \\ back"), pressed Reconsider
+       at:object-type-attribute~1site-0~1start-1: "Accepted by Name \"quoted\" \\ back" -> "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again."
+     phase 2: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     phase 2: pasted a reply for batch 2, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  3. phase 2, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the item at:object-type-attribute~1site-0~1ip-address-2 (it read ""), pressed Accept
+       at:object-type-attribute~1site-0~1ip-address-2: "" -> "Accepted by Dana Reviewer"
+  4. phase 2, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the item at:object-type-attribute~1site-0~1cost-center-0 (it read ""), pressed Accept
+       at:object-type-attribute~1site-0~1cost-center-0: "" -> "Accepted by Dana Reviewer"
+  5. phase 2, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the item at:object-type-attribute~1site-0~1ports-protocols-14 (it read ""), pressed Accept
+       at:object-type-attribute~1site-0~1ports-protocols-14: "" -> "Accepted by Dana Reviewer"
+  6. phase 2, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the item at:object-type-attribute~1site-0~1notes-15 (it read ""), pressed Accept
+       at:object-type-attribute~1site-0~1notes-15: "" -> "Accepted by Dana Reviewer"
+  7. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item ot:object-type~1location-1-1 (it read ""), pressed Accept
+       ot:object-type~1location-1-1: "" -> "Accepted by Dana Reviewer"
+  8. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item at:object-type-attribute~1location-1~1name-2-11 (it read ""), pressed Accept
+       at:object-type-attribute~1location-1~1name-2-11: "" -> "Accepted by Dana Reviewer"
+  9. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item at:object-type-attribute~1location-1~1notes-6 (it read ""), pressed Accept
+       at:object-type-attribute~1location-1~1notes-6: "" -> "Accepted by Dana Reviewer"
+ 10. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item at:object-type-attribute~1location-1~1version-3-8 (it read ""), pressed Accept
+       at:object-type-attribute~1location-1~1version-3-8: "" -> "Accepted by Dana Reviewer"
+ 11. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item at:object-type-attribute~1location-1~1url-12 (it read ""), pressed Accept
+       at:object-type-attribute~1location-1~1url-12: "" -> "Accepted by Dana Reviewer"
+ 12. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item at:object-type-attribute~1location-1~1a-b-c-13 (it read ""), pressed Accept
+       at:object-type-attribute~1location-1~1a-b-c-13: "" -> "Accepted by Dana Reviewer"
+ 13. phase 2, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the item at:object-type-attribute~1location-1~1purchase-date-5 (it read ""), pressed Accept
+       at:object-type-attribute~1location-1~1purchase-date-5: "" -> "Accepted by Dana Reviewer"
+ 14. phase 2, step 0, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the block t2 `paragraph separator (Measurement Unit of Mass Flow Rate)`, pressed Merge with…; in the Merge dialog chose th:at:object-type-attribute~1site-0~1cost-center-0, pressed Merge
+ 15. phase 2, step 1, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the known block of th:at:object-type-attribute~1site-0~1cost-center-0 (Known from the previous SDD; cco:ont00001189 (Blue)), pressed Merge with…; in the Merge dialog chose t1, pressed Merge
+       at:object-type-attribute~1site-0~1start-1: "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again." -> "Open after the merge: the previous SDD's acceptance by Name \"quoted\" \\ back is about a piece of equipment (Blue), which the merge puts into Finance cost center code (Act of Official Documentation). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+ 16. phase 2, step 2, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+ 17. phase 2, step 3, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the block t2 `paragraph separator (Measurement Unit of Mass Flow Rate)`, pressed Confirm assessed
+ 18. phase 2, step 4, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the block t1 `a supplier (Act of Possession)`, pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+ 19. phase 2, step 6, Your name "Dana Reviewer": pressed Clear decision on a block (a merge, split or confirmation; the act it recorded names which)
+       at:object-type-attribute~1site-0~1start-1: "Open after the merge: the previous SDD's acceptance by Name \"quoted\" \\ back is about a piece of equipment (Blue), which the merge puts into Finance cost center code (Act of Official Documentation). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance." -> "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again."
+ 20. phase 2, step 7, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the block t1 `a supplier (Act of Possession)`, pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+ 21. phase 2, step 8, Your name "Dana Reviewer": in section Reply ea1aa1cb, on the block t1 `Finance cost center code (Act of Official Documentation)`, pressed Merge with…; in the Merge dialog chose th:at:object-type-attribute~1site-0~1cost-center-0, pressed Merge
+       at:object-type-attribute~1site-0~1start-1: "Reconsidering. The acceptance by Name \"quoted\" \\ back from the previous SDD is what will be saved unless you decide again." -> "Open after the merge: the previous SDD's acceptance by Name \"quoted\" \\ back is about a piece of equipment (Blue), which the merge puts into Finance cost center code (Act of Official Documentation). A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or undo the merge to keep the carried acceptance."
+ 22. phase 2, step 9, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the block t1 `a supplier (Act of Possession)`, pressed Clear decision
+ 23. phase 2, step 10, Your name "Dana Reviewer": in section Reply 6c8f3e0f, on the block t1 `a supplier (Act of Possession)`, pressed Split…; in the Split dialog checked ['at:object-type-attribute~1site-0~1cost-center-0', 'at:object-type-attribute~1site-0~1start-1'], pressed Split

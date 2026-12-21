@@ -1,0 +1,46 @@
+Clicks in page terms (session 123), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: Your name set to "Eve <b>x</b>"
+  1. step 1, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the block t2 `a thing (Action Permission)`, pressed Confirm assessed
+  2. step 3, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the block t2 `a thing (Action Permission)`, pressed Reject thing
+       at:Organization 0/Version 2: "" -> "Rejected by Eve <b>x</b>"
+       at:Organization 0/Email: "" -> "Rejected by Eve <b>x</b>"
+       at:Organization 0/Email 2: "" -> "Rejected by Eve <b>x</b>"
+       at:Organization 0/Code: "" -> "Rejected by Eve <b>x</b>"
+  3. step 4, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the block t1 `the site it is kept at (Emulsifier Artifact Function)`, pressed Merge with…; in the Merge dialog chose t2, pressed Merge
+  4. step 5, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the block t1 `the site it is kept at (Emulsifier Artifact Function)`, pressed Clear decision
+  5. step 6, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the item at:Organization 0/Capacity GB (it read ""), pressed Reject
+       at:Organization 0/Capacity GB: "" -> "Rejected by Eve <b>x</b>"
+     step 7: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+  6. step 8, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the item at:Organization 0/Code (it read "Rejected by Eve <b>x</b>"), pressed Accept
+       at:Organization 0/Code: "Rejected by Eve <b>x</b>" -> "Accepted by Eve <b>x</b>"
+     step 9: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  7. step 10, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the item at:Organization 0/Code (it read "Accepted by Eve <b>x</b>"), pressed Accept
+     step 11: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+  8. step 12, Your name "Eve <b>x</b>": in section Reply 01074d0f, on the item at:Organization 0/Capacity GB (it read "Rejected by Eve <b>x</b>"), pressed Clear decision
+       at:Organization 0/Capacity GB: "Rejected by Eve <b>x</b>" -> ""
+  9. step 13, Your name "Eve <b>x</b>": in section Reply 01074d0f, on the item at:Organization 0/Start (it read ""), pressed Accept
+       at:Organization 0/Start: "" -> "Accepted by Eve <b>x</b>"
+ 10. step 14, Your name "Eve <b>x</b>": in section Reply 01074d0f, on the block t2 `a thing (Action Permission)`, pressed Confirm assessed
+     step 15: pressed Save SDD -> no download (refused)
+ 11. step 16, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the item at:Organization 0/Code (it read "Accepted by Eve <b>x</b>"), pressed Reject
+       at:Organization 0/Code: "Accepted by Eve <b>x</b>" -> "Rejected by Eve <b>x</b>"
+ 12. step 17, Your name "Eve <b>x</b>": in section Reply 01074d0f, on the item at:Organization 0/Code 2 (it read ""), made an entry in its null-equivalents field
+ 13. step 18, Your name "Eve <b>x</b>": in section Reply a0d298d5, on the block t1 `the site it is kept at (Emulsifier Artifact Function)`, pressed Merge with…; in the Merge dialog chose t1, pressed Merge
+     step 19: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 20: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+ 14. step 21, Your name "Eve <b>x</b>": in section Reply 01074d0f, on the item at:Organization 0/Start (it read "Accepted by Eve <b>x</b>"), pressed Accept
+     step 22: pasted a reply for batch 1, pressed Check reply -> Rejected: 1 problem(s). Nothing from this reply can be used.
+ 15. step 23, Your name "Eve <b>x</b>": in section Reply 4473376e, on the block t2 `a thing (Action Permission)`, pressed Confirm assessed
+     step 23: followed Go to the merge (t1)
+ 16. step 24, Your name "Eve <b>x</b>": in section Reply 4473376e, on the block t2 `a thing (Action Permission)`, pressed Merge with…; in the Merge dialog chose t1, pressed Merge
+ 17. step 25, Your name "Eve <b>x</b>": in section Reply 4473376e, on the item at:Organization 0/Version 2 (it read "Rejected by Eve <b>x</b>"), pressed Clear decision
+       at:Organization 0/Version 2: "Rejected by Eve <b>x</b>" -> ""
+     step 25: followed Go to the merge (t1)
+     step 26: pressed Build prompt
+     step 27: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 28: Your name set to "Bob"
+ 18. step 29, Your name "Bob": in section Reply a0d298d5, on the block t1 `the site it is kept at (Emulsifier Artifact Function)`, pressed Reject thing
+       at:Organization 0/Start: "Accepted by Eve <b>x</b>" -> "Rejected by Bob"

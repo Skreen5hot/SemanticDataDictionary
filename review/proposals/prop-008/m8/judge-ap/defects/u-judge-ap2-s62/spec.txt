@@ -1,0 +1,14 @@
+Case (unclassified): Reject thing changes an item outside its scope. Fresh seed judge-ap2-ff4167b8, session 62, step
+18. Page ff4167b8.
+Classification: S2 FAMILY, goes with the reversal. The failure needs a cross-section merge.
+
+The cross-section merge is at step 12 (acts.json): in section Reply bfa2d47e, on the block t2, Merge with..., chose
+"t1". The act joins bfa2d47e|t2 with bbff61d1|t1, a thing of another section. From then on:
+- the merge note "t2 and t1 are to be merged; ..." is on bfa2d47e's t1 block;
+- that block's heading changes from `a supplier (Radio Receiver)` (step 13) to `Emoji 😀 rack ... (Bond Certificate)`
+  (step 18).
+
+Step 18, Reject thing on that block t1 in section Reply bfa2d47e: at:Scan Event 2/Approved, accepted by Bob on
+bbff61d1 about bbff61d1's t1, changes to "Rejected by Bob". The item lies in the cross-section merge's membership.
+
+Under S2 B the merge cannot be made, so this case goes with the reversal.

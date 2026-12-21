@@ -1,0 +1,38 @@
+Clicks in page terms (session 62), up to the failure. "phase 2" = the SDD saved at the end of phase 1 opened as the
+previous SDD, then the review continued with the same schema. Each numbered line is one act-performing click.
+
+     step 0: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 1: pressed Save SDD -> saved (downloaded)
+     step 2: pasted a reply for batch 2, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 3: pressed Build prompt
+     step 4: pasted a reply for batch 3, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 5: with Your name empty, Confirm assessed on t2 (disabled; nothing recorded)
+     step 5: Your name set to "Bob"
+  1. step 5, Your name "Bob": in section Reply 830c16d9, on the block t2 `a team (z-Axis)`, pressed Reject thing
+       at:Network 1/IP Address: "" -> "Rejected by Bob"
+       at:Network 1/Name: "" -> "Rejected by Bob"
+  2. step 7, Your name "Bob": in section Reply bbff61d1, on the item at:Scan Event 2/Email (it read ""), made an entry in its null-equivalents field
+  3. step 8, Your name "Bob": in section Reply 830c16d9, on the item at:Network 1/Name (it read "Rejected by Bob"), made a choice in its Relation chooser
+     step 9: Your name set to ""
+     step 9: with Your name empty, Reject thing on t2 (disabled; nothing recorded)
+     step 9: Your name set to "Bob"
+     step 9: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+  4. step 10, Your name "Bob": in section Reply bbff61d1, on the item at:Scan Event 2/Approved (it read ""), pressed Accept
+       at:Scan Event 2/Approved: "" -> "Accepted by Bob"
+  5. step 11, Your name "Bob": in section Reply bfa2d47e, on the item at:Scan Event 0/Version (it read ""), made a choice in its Relation chooser
+     step 12: Your name set to ""
+     step 12: with Your name empty, Accept on at:Scan Event 0/Owner (disabled; nothing recorded)
+     step 12: Your name set to "Bob"
+  6. step 12, Your name "Bob": in section Reply bfa2d47e, on the block t2 `the site it is kept at (Navigation System)`, pressed Merge with…; in the Merge dialog chose t1, pressed Merge
+  7. step 13, Your name "Bob": in section Reply bfa2d47e, on the block t1 `a supplier (Radio Receiver)`, pressed Split…; in the Split dialog checked ['at:Scan Event 0/Active'], pressed Split
+     step 13: followed Go to the merge (t1)
+     step 14: Your name set to ""
+     step 14: with Your name empty, Reject thing on t1 (disabled; nothing recorded)
+     step 14: Your name set to "Bob"
+     step 14: pasted a reply for batch 2, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 15: pressed Save SDD -> no download (refused)
+     step 16: pressed Build prompt
+     step 17: pasted a reply for batch 1, pressed Check reply -> Validated: structure, coverage, terms and categories checked. Meaning not yet reviewed: accept or reject each mapping.
+     step 17: followed Go to the merge (t1)
+  8. step 18, Your name "Bob": in section Reply bfa2d47e, on the block t1 `Emoji 😀 rack 🖥️, math 𝔘𝔫, CJK ext 𠜎 (Bond Certificate)`, pressed Reject thing
+       at:Scan Event 2/Approved: "Accepted by Bob" -> "Rejected by Bob"

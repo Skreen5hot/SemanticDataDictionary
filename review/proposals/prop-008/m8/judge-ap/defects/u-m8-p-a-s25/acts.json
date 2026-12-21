@@ -1,0 +1,89 @@
+{
+ "note": "the page's exported acts (its Export acts output) at step 18, the first export after the failure",
+ "acts": [
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1notes-2",
+   "decision": "accept",
+   "report": "d64eb29e9aa03cdd22ad90ba851bbfe93d6c45478fed2d1a330fb57090e793f1",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:26Z"
+  },
+  {
+   "act": "merge",
+   "things": [
+    {
+     "report": "d64eb29e9aa03cdd22ad90ba851bbfe93d6c45478fed2d1a330fb57090e793f1",
+     "id": "t3"
+    },
+    {
+     "report": "45b8bd90d8f37d0d53a55f67a1e2ed2006fcd1916fefbfe351ce20edd0d3f34f",
+     "id": "t1"
+    }
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:30Z"
+  },
+  {
+   "act": "decide",
+   "key": "ct:ot:object-type~1rack-1-1",
+   "decision": "accept",
+   "report": "45b8bd90d8f37d0d53a55f67a1e2ed2006fcd1916fefbfe351ce20edd0d3f34f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:36Z"
+  },
+  {
+   "act": "split",
+   "thing": {
+    "report": "d64eb29e9aa03cdd22ad90ba851bbfe93d6c45478fed2d1a330fb57090e793f1",
+    "id": "t1"
+   },
+   "attributes": [
+    "at:object-type-attribute~1licence-0~1a-b-c-4",
+    "at:object-type-attribute~1licence-0~1code-8"
+   ],
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:39Z"
+  },
+  {
+   "act": "relation",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "relation": "bfo:BFO_0000178",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:43Z"
+  },
+  {
+   "act": "confirm",
+   "thing": {
+    "report": "45b8bd90d8f37d0d53a55f67a1e2ed2006fcd1916fefbfe351ce20edd0d3f34f",
+    "id": "t2"
+   },
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:44Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1rack-1~1purchase-date-12",
+   "decision": "accept",
+   "report": "45b8bd90d8f37d0d53a55f67a1e2ed2006fcd1916fefbfe351ce20edd0d3f34f",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:53Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1a-b-c-4",
+   "decision": "reject",
+   "report": "d64eb29e9aa03cdd22ad90ba851bbfe93d6c45478fed2d1a330fb57090e793f1",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:58Z"
+  },
+  {
+   "act": "decide",
+   "key": "at:object-type-attribute~1licence-0~1code-8",
+   "decision": "reject",
+   "report": "d64eb29e9aa03cdd22ad90ba851bbfe93d6c45478fed2d1a330fb57090e793f1",
+   "by": "Name \"quoted\" \\ back",
+   "at": "2026-12-21T05:09:58Z"
+  }
+ ]
+}
