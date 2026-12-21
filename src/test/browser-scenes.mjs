@@ -3362,12 +3362,13 @@ try {
       JSON.stringify({ st, pre, a, prompts: m.prompts.length, n0, same: m.prompts[n0] && m.prompts[n0].text === want, after }));
   } catch (e) { check('W-PRO8-Δ33 (builder: stale) (driver)', false, e.stack || String(e)); }
 
-  // W-PRO8-Δ34 (Q-M8-13 A, splits), the builder's form (question 1 of builder.md §23): Name is shown in ot:Organization's
+  // Q-M8-13 A, splits: the builder's own, W-PRO8-Δ34's earlier form (question 1 of builder.md §23; the scene is restated
+  // below, second settlement S1): Name is shown in ot:Organization's
   // block only while a reply covers it, so Name and Cost Center are both reconsidered and covered, and Name is then kept as
   // carried. Merge th:at:Organization/Cost Center with ot:Organization; Accept Cost Center; Split... ot:Organization
   // moving Name -> Name, carried and not reconsidered, reads Open after the split.
   try {
-    await fresh('W-PRO8-Δ34');
+    await fresh('Q-M8-13 splits (builder)');
     const x = cliInputs('minimal-organization.json', 'minimal/sdd-things.jsonld', [CCK, NAMEK]);
     await rerunInPage('minimal/sdd-things.jsonld', 'minimal-organization.json', [CCK, NAMEK]);
     await typeName(ND);
@@ -3393,20 +3394,139 @@ try {
     await ev(`${HELPERS} click('Clear decision', $$('[data-testid="thing"]').find((b) => b.dataset.splitFrom === ${JSON.stringify(ORGK)}));`);
     const c = await r20(`return { dec: dec(${JSON.stringify(NAMEK)}), reopened: reopened(${JSON.stringify(NAMEK)}), split: $$('[data-testid="thing"]').filter((b) => b.dataset.splitFrom).length, outcome: outcome(${JSON.stringify(NAMEK)}) };`);
     const acts = (m.acts || []).map(actRow);
-    check('W-PRO8-Δ34 (builder\'s form) Split… ot:Organization lists Name and Cost Center; Split Name -> Split from ot:Organization holds Name, which reads Open after the split (exactly), data-reopened split, cells Nothing selected with the split text, node open after the split, the outcome; Undo merge enabled (the split moved only Name)',
+    check('Q-M8-13 splits (builder: W-PRO8-Δ34\'s earlier form) Split… ot:Organization lists Name and Cost Center; Split Name -> Split from ot:Organization holds Name, which reads Open after the split (exactly), data-reopened split, cells Nothing selected with the split text, node open after the split, the outcome; Undo merge enabled (the split moved only Name)',
       st.startsWith('Validated:') && JSON.stringify(dlg) === JSON.stringify([NAMEK, CCK]) && JSON.stringify(a.split) === JSON.stringify([NAMEK]) &&
       a.dec === OPEN_S(ND, ORGT) && a.reopened === 'split' && a.cells.length > 0 && a.cells.every((x) => x[0] === 'Nothing selected.' && x[1] === 'The carried value is not saved after the split: Save SDD lists it as open.') &&
       a.node && a.node[0] === 'open after the split' && a.node[1].startsWith('Name: open after the split. Describes ') && JSON.stringify(a.outcome) === JSON.stringify([OUT_OPEN, true, false]) &&
       a.cc === `Accepted by ${ND}` && a.undo.present && !a.undo.disabled && a.undo.blocked === null,
       JSON.stringify({ st, dlg, a }));
-    check('W-PRO8-Δ34 Save SDD -> open exactly Name; ot:Organization byte-identical; Cost Center about ot:Organization; no mapping for Name; Build prompt -> one batch equal to C-S3 with --keys Name (Cost Center is accepted); Clear decision on the split -> Name Accepted by Aaron Damiano again, in no split block, no outcome; no act on Name after the Keep as carried',
+    check('Q-M8-13 splits (builder) Save SDD -> open exactly Name; ot:Organization byte-identical; Cost Center about ot:Organization; no mapping for Name; Build prompt -> one batch equal to C-S3 with --keys Name (Cost Center is accepted); Clear decision on the split -> Name Accepted by Aaron Damiano again, in no split block, no outcome; no act on Name after the Keep as carried',
       Boolean(v) && JSON.stringify(v.open) === JSON.stringify([NAMEK]) && JSON.stringify(v.mappings.find((y) => y.key === ORGK)) === JSON.stringify(prev.mappings.find((y) => y.key === ORGK)) &&
       Boolean(cc) && cc.about === ORGK && !v.mappings.some((y) => y.key === NAMEK) &&
       m.prompts.length === n0 + 1 && m.prompts[n0].text === want &&
       c.dec === `Accepted by ${ND}` && c.reopened === null && c.split === 0 && c.outcome === null &&
       JSON.stringify(acts.map((y) => y[0])) === JSON.stringify(['reconsider', 'reconsider', 'keepCarried', 'merge', 'decide', 'split']),
       JSON.stringify({ v: v && { open: v.open, keys: v.mappings.map((y) => y.key) }, prompts: [n0, m.prompts.length], same: m.prompts[n0] && m.prompts[n0].text === want, c, acts }));
-  } catch (e) { check('W-PRO8-Δ34 (driver)', false, e.stack || String(e)); }
+  } catch (e) { check('Q-M8-13 splits (builder) (driver)', false, e.stack || String(e)); }
+
+  // W-PRO8-Δ34, restated (second settlement S1 A, S4 B, S8; issued fixtures, as in W-PRO8-Δ11): a carried mapping that a
+  // split leaves open, by its effect lines as well, in the next prompt.
+  const SPLIT_KEEP = 'Stops reconsidering. Nothing changes while the split stands: Save SDD lists this attribute mapping as open, and the next Build prompt includes it. If the split is cleared before you decide, the carried value, with its acceptance, is saved again.';
+  const SPLIT_RECONSIDER = 'Marks this attribute mapping for a new decision. Nothing changes while the split stands: Save SDD lists this attribute mapping as open. If the split is cleared before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.';
+  const ORG0 = 'Organization (Organization)';
+  const effectOf = (k, f) => `txt(item(${JSON.stringify(k)}).querySelector('[data-testid="effect"][data-for="${f}"]'))`;
+  const splitBlock = `$$('[data-testid="thing"]').find((b) => b.dataset.splitFrom === ${JSON.stringify(ORGK)})`;
+  const d34 = async (step) => {
+    await fresh(step);
+    await rerunInPage('minimal/sdd.jsonld', 'minimal-organization.json', [ORGK, NAMEK, CCK]);
+    await typeName(ND);
+    const st = await pasteText(read('minimal/proposal-chain.txt'));
+    const placed = await sectionsOf();
+    await acceptIn(CCK);
+    const choices = await ev(`${HELPERS} click('Merge with…', thing('t1')); const d = document.querySelector('[data-testid="dialog-merge"]');
+      const c = $$('input[type="radio"]', d).map((x) => [x.dataset.thing, x.hasAttribute('data-known')]); click('Cancel', d); return c;`);
+    await mergeIn('t1', ORGK);
+    const dlg = await ev(`${HELPERS} click('Split…', thing(${JSON.stringify(ORGK)})); const d = document.querySelector('[data-testid="dialog-split"]');
+      const boxes = $$('input[type="checkbox"]', d).map((b) => b.getAttribute('aria-label'));
+      $$('input[type="checkbox"]', d).find((b) => b.getAttribute('aria-label') === ${JSON.stringify(NAMEK)}).click(); click('Split', d); return boxes;`);
+    return { st, placed, choices, dlg };
+  };
+  try {
+    const s0 = await d34('W-PRO8-Δ34 (a)');
+    const m0 = await exportOf(`click('Export review details');`);
+    const a = await r20(`const sp = ${splitBlock};
+      return { split: sp ? $$('[data-testid="item"]', sp).map((x) => x.dataset.key) : null, dec: dec(${JSON.stringify(NAMEK)}), reopened: reopened(${JSON.stringify(NAMEK)}),
+        cells: selCells(${JSON.stringify(NAMEK)}), node: node(${JSON.stringify(NAMEK)}), outcome: outcome(${JSON.stringify(NAMEK)}), ctls: ctls(${JSON.stringify(NAMEK)}),
+        keep: ${effectOf(NAMEK, 'keep')}, reconsider: ${effectOf(NAMEK, 'reconsider')}, cc: dec(${JSON.stringify(CCK)}), stale: stale(),
+        undo: undoOf(document.querySelector('[data-testid="merge-note"]')) };`);
+    const out = await save();
+    const v = out.text ? parsed(out.text) : null;
+    const prev = JSON.parse(read('minimal/sdd.jsonld'));
+    const cc = v ? v.mappings.find((m) => m.key === CCK) : null;
+    check('W-PRO8-Δ34 (a), restated (S1 A): minimal/sdd.jsonld, Reconsider the three, Build prompt -> minimal/prompt-chain.txt; the chain reply -> t1 (Cost Center) and the known ot:Organization (ot:Organization, Name); Accept Cost Center; Merge with… on t1 lists ot:Organization (known); Merge; Split… lists Name and Cost Center',
+      s0.st.startsWith('Validated:') && m0.prompts.length === 1 && m0.prompts[0].text === read('minimal/prompt-chain.txt') &&
+      JSON.stringify(s0.placed[0].blocks.map((b) => [b.name, b.items])) === JSON.stringify([['t1', [CCK]], [ORGK, [ORGK, NAMEK]]]) &&
+      s0.choices.some((c) => c[0] === ORGK && c[1]) && JSON.stringify(s0.dlg) === JSON.stringify([NAMEK, CCK]),
+      JSON.stringify({ st: s0.st, prompts: m0.prompts.length, same: m0.prompts[0] && m0.prompts[0].text === read('minimal/prompt-chain.txt'), placed: s0.placed, choices: s0.choices, dlg: s0.dlg }));
+    check('W-PRO8-Δ34 (a), restated (S4 B): Split Name -> Split from ot:Organization holds Name: Open after the split (exactly), data-reopened split, cells Nothing selected with the split text, node open after the split, the outcome; Accept and Reject enabled; Keep as carried reads the reopened line (exactly); no stale text; Undo merge enabled',
+      JSON.stringify(a.split) === JSON.stringify([NAMEK]) && a.dec === OPEN_S(ND, ORG0) && a.reopened === 'split' &&
+      a.cells.length > 0 && a.cells.every((x) => x[0] === 'Nothing selected.' && x[1] === 'The carried value is not saved after the split: Save SDD lists it as open.') &&
+      a.node && a.node[0] === 'open after the split' && JSON.stringify(a.outcome) === JSON.stringify([OUT_OPEN, true, false]) && JSON.stringify(a.ctls) === JSON.stringify(['enabled', 'enabled']) &&
+      a.keep === SPLIT_KEEP && a.reconsider === null && a.cc === `Accepted by ${ND}` && a.stale === null && a.undo.present && !a.undo.disabled && a.undo.blocked === null,
+      JSON.stringify(a));
+    check('W-PRO8-Δ34 (a), restated: Save SDD -> open exactly Name; ot:Organization byte-identical to minimal/sdd.jsonld\'s; Cost Center about ot:Organization accepted by Aaron Damiano; no mapping for Name',
+      Boolean(v) && JSON.stringify(v.open) === JSON.stringify([NAMEK]) && JSON.stringify(v.mappings.find((y) => y.key === ORGK)) === JSON.stringify(prev.mappings.find((y) => y.key === ORGK)) &&
+      Boolean(cc) && cc.about === ORGK && cc.acceptance.by === ND && !v.mappings.some((y) => y.key === NAMEK),
+      JSON.stringify(v ? { open: v.open, keys: v.mappings.map((y) => [y.key, y.about]) } : out));
+  } catch (e) { check('W-PRO8-Δ34 (a) (driver)', false, e.stack || String(e)); }
+  try {
+    await d34('W-PRO8-Δ34 (b)');
+    await ev(`${HELPERS} click('Keep as carried', item(${JSON.stringify(NAMEK)}));`);
+    const b1 = await r20(`return { dec: dec(${JSON.stringify(NAMEK)}), reopened: reopened(${JSON.stringify(NAMEK)}), reconsider: ${effectOf(NAMEK, 'reconsider')}, keep: ${effectOf(NAMEK, 'keep')} };`);
+    const n0 = (await exportOf(`click('Export review details');`)).prompts.length;
+    await ev(`${HELPERS} click('Build prompt');`);
+    const m1 = await exportOf(`click('Export review details');`);
+    const want1 = fs.readFileSync(cliInputs('minimal-organization.json', 'minimal/sdd.jsonld', [ORGK, NAMEK]).prompt, 'utf8');
+    await ev(`${HELPERS} click('Clear decision', ${splitBlock});`);
+    const b2 = await r20(`const b = item(${JSON.stringify(NAMEK)}).closest('[data-testid="thing"]');
+      return { dec: dec(${JSON.stringify(NAMEK)}), reopened: reopened(${JSON.stringify(NAMEK)}), block: b ? [b.dataset.thing ?? null, b.dataset.splitFrom ?? null] : null, outcome: outcome(${JSON.stringify(NAMEK)}) };`);
+    await ev(`${HELPERS} click('Build prompt');`);
+    const m2 = await exportOf(`click('Export review details');`);
+    const want2 = fs.readFileSync(cliInputs('minimal-organization.json', 'minimal/sdd.jsonld', [ORGK]).prompt, 'utf8');
+    const acts = (m2.acts || []).map(actRow);
+    const nameLine = (t) => t.includes(`"key":${JSON.stringify(NAMEK)}`);
+    check('W-PRO8-Δ34 (b), restated (S4 B, S8): Keep as carried on Name -> still Open after the split, data-reopened split, its Reconsider line the reopened form (exactly); Build prompt -> one batch equal to C-S3 with --keys ot:Organization and Name (Name\'s line)',
+      b1.dec === OPEN_S(ND, ORG0) && b1.reopened === 'split' && b1.reconsider === SPLIT_RECONSIDER && b1.keep === null &&
+      m1.prompts.length === n0 + 1 && m1.prompts[n0].text === want1 && nameLine(m1.prompts[n0].text),
+      JSON.stringify({ b1, prompts: [n0, m1.prompts.length], same: m1.prompts[n0] && m1.prompts[n0].text === want1 }));
+    check('W-PRO8-Δ34 (b), restated: Clear decision on Split from ot:Organization -> Name Accepted by Aaron Damiano again, in the known block ot:Organization, no outcome; Build prompt -> no line for Name (C-S3 with --keys ot:Organization); the acts: three Reconsiders, Accept of Cost Center, Merge, Split, Keep as carried of Name, the Split\'s Clear decision',
+      b2.dec === `Accepted by ${ND}` && b2.reopened === null && JSON.stringify(b2.block) === JSON.stringify([ORGK, null]) && b2.outcome === null &&
+      m2.prompts.length === n0 + 2 && m2.prompts[n0 + 1].text === want2 && !nameLine(m2.prompts[n0 + 1].text) &&
+      JSON.stringify(acts.map((x) => x[0])) === JSON.stringify(['reconsider', 'reconsider', 'reconsider', 'decide', 'merge', 'split', 'keepCarried', 'clearSplit']) &&
+      JSON.stringify([0, 1, 2, 3, 6].map((i) => acts[i][1])) === JSON.stringify([ORGK, NAMEK, CCK, CCK, NAMEK]) && acts[3][2] === 'accept' &&
+      !acts.some((x) => x[1] === NAMEK && x[0] === 'decide'),
+      JSON.stringify({ b2, prompts: m2.prompts.length, same: m2.prompts[n0 + 1] && m2.prompts[n0 + 1].text === want2, acts }));
+  } catch (e) { check('W-PRO8-Δ34 (b) (driver)', false, e.stack || String(e)); }
+
+  // Second settlement S4 B (the builder's own): under a merge, Keep as carried's and Reconsider's reopened lines; Clear
+  // decision on an Accept that clearing would leave reopened.
+  try {
+    await d33('S4 (merge)');
+    const k = await r20(`return ${effectOf(CCK, 'keep')};`);
+    await ev(`${HELPERS} click('Keep as carried', item(${JSON.stringify(CCK)}));`);
+    const r = await r20(`return ${effectOf(CCK, 'reconsider')};`);
+    await ev(`${HELPERS} click('Reconsider', item(${JSON.stringify(CCK)}));`);
+    await acceptIn(CCK);
+    const c = await r20(`return ${effectOf(CCK, 'clear')};`);
+    await ev(`${HELPERS} click('Clear decision', item(${JSON.stringify(CCK)}));`);
+    const after = await r20(`return { dec: dec(${JSON.stringify(CCK)}), reopened: reopened(${JSON.stringify(CCK)}) };`);
+    check('S4 B (second settlement) under W-PRO8-Δ33\'s merge: Keep as carried, Reconsider and Clear decision on Cost Center read their reopened merge forms (exactly); Clear decision -> Open after the merge again',
+      k === 'Stops reconsidering. Nothing changes while the merge stands: Save SDD lists this attribute mapping as open, and the next Build prompt includes it. If the merge is undone before you decide, the carried value, with its acceptance, is saved again.' &&
+      r === 'Marks this attribute mapping for a new decision. Nothing changes while the merge stands: Save SDD lists this attribute mapping as open. If the merge is undone before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.' &&
+      c === 'Undoes your decision in this session. While the merge stands, the carried value is not saved: Save SDD lists this attribute mapping as open.' &&
+      after.reopened === 'merge' && after.dec === OPEN_M(ND, CCTT, ORGT),
+      JSON.stringify({ k, r, c, after }));
+  } catch (e) { check('S4 (merge) (driver)', false, e.stack || String(e)); }
+
+  // Second settlement S5 B (the builder's own): Name, carried and reconsidered, about the known ot:Organization, which an
+  // undetermined merge (two types' referents) puts into t1: it keeps its carried presentation.
+  try {
+    await fresh('S5');
+    await rerunInPage('minimal/sdd.jsonld', 'minimal-organization.json', [ORGK, NAMEK, CCK]);
+    await typeName(ND);
+    const st = await pasteText(read('minimal/proposal-org-process.txt'));
+    await mergeIn('t1', ORGK);
+    const a = await r20(`const n = document.querySelector('[data-testid="merge-note"]');
+      return { note: noteTxt(n), dec: dec(${JSON.stringify(NAMEK)}), reopened: reopened(${JSON.stringify(NAMEK)}), cells: selCells(${JSON.stringify(NAMEK)}), node: node(${JSON.stringify(NAMEK)}),
+        outcome: outcome(${JSON.stringify(NAMEK)}), keep: ${effectOf(NAMEK, 'keep')}, open: document.body.textContent.includes('Open after the merge') };`);
+    const out = await save();
+    check('S5 B (second settlement): under an undetermined merge that would reopen Name, Name reads the Reconsidering text, no data-reopened; its cells the carried value with the carried text; its node carried … reconsidered; no outcome; Keep as carried\'s carried line; no Open after the merge on the page; Save SDD refused',
+      st.startsWith('Validated:') && a.dec === RECONS && a.reopened === null && a.cells.length > 0 &&
+      a.cells.every((c) => c[0] !== 'Nothing selected.' && c[1] === "The previous SDD's value, carried. This is not a new acceptance.") &&
+      a.node && a.node[0] === 'carried from the previous SDD, reconsidered' && a.outcome === null &&
+      a.keep === 'Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD records does not change.' && !a.open && out.refused,
+      JSON.stringify({ st, a, out: out.refused }));
+  } catch (e) { check('S5 (driver)', false, e.stack || String(e)); }
 
   // W-PRO8-Δ35 (P-Q1): Undo merge waits for the split that depends on it.
   const d35 = async (step, moved) => {
@@ -3515,8 +3635,33 @@ try {
   try { await d37check('W-PRO8-Δ37 (N)', 0); } catch (e) { check('W-PRO8-Δ37 (N) (driver)', false, e.stack || String(e)); }
   try { await d37check('W-PRO8-Δ37 (K)', 1); } catch (e) { check('W-PRO8-Δ37 (K) (driver)', false, e.stack || String(e)); }
 
-  // W-PRO8-Δ38 (Q-M8-8 A) is a site test: its merge of B's t1 with A's t1 is a choice the Merge with… dialog does not
-  // offer across sections (question 2 of builder.md §23).
+  // W-PRO8-Δ38 (Q-M8-8 A; second settlement S2 A: the dialog lists every shown section's reply things): Reject thing
+  // reaches a type through a merge.
+  try {
+    await fresh('W-PRO8-Δ38');
+    await relayMinimal('minimal/proposal-things.txt');
+    await typeName(ND);
+    await acceptIn(ORGK);
+    await nextSecond();
+    const sB = await pasteText(read('minimal/proposal-things-mappings-first.txt'));
+    const two = await sectionsOf();
+    const shas = await ev(`${HELPERS} return $$('[data-testid="reply"]').map((g) => g.dataset.report);`);
+    const dlg = await ev(`${HELPERS} click('Merge with…', ${blockAt(1, 't1')}); const d = document.querySelector('[data-testid="dialog-merge"]');
+      const cs = $$('[data-testid="merge-choice"]', d).map((c) => { const r = c.querySelector('input[type="radio"]'); return [r.dataset.thing, r.dataset.report || null, txt(c.querySelector('[data-testid="choice-thing"]')), txt(c.querySelector('[data-testid="choice-reply"]'))]; });
+      $$('input[type="radio"]', d).find((r) => r.dataset.thing === 't1' && r.dataset.report === $$('[data-testid="reply"]')[0].dataset.report).click(); click('Merge', d); return cs;`);
+    const n0 = await actCount();
+    const w = await timed(`click('Reject thing', $$('[data-testid="merge-note"]')[0].closest('[data-testid="thing"]'))`);
+    const after = await r20(`return [${JSON.stringify(ORGK)}, ${JSON.stringify(NAMEK)}, ${JSON.stringify(CCK)}].map(dec);`);
+    const acts = await actsAfter(n0);
+    const hA = shas[0] ? shas[0].slice(0, 8) : '';
+    check('W-PRO8-Δ38 (Q-M8-8 A; S2 A) Accept ot:Organization on A; B -> ot:Organization in A\'s section, Name in B\'s t1, Cost Center in B\'s t2; Merge with… on B\'s t1 lists A\'s t1 (an organizational unit (Organization), In Reply {hA}); Merge; Reject thing on the block that shows the merge -> ot:Organization and Name rejected, Cost Center undecided; exactly two acts in key order at the click',
+      sB.startsWith('Validated:') && two.length === 2 && JSON.stringify(two[0].blocks.map((b) => [b.name, b.items])) === JSON.stringify([['t1', [ORGK]], ['t2', []]]) &&
+      JSON.stringify(two[1].blocks.map((b) => [b.name, b.items])) === JSON.stringify([['t1', [NAMEK]], ['t2', [CCK]]]) &&
+      dlg.some((c) => c[0] === 't1' && c[1] === shas[0] && c[2] === ORGT && c[3] === `In Reply ${hA}`) &&
+      JSON.stringify(after) === JSON.stringify([`Rejected by ${ND}`, `Rejected by ${ND}`, '']) &&
+      JSON.stringify(acts.map(actRow)) === JSON.stringify([['decide', NAMEK, 'reject', ND], ['decide', ORGK, 'reject', ND]]) && acts.every((x) => within(x.at, w)),
+      JSON.stringify({ sB, two: two.map((g) => g.blocks.map((b) => [b.name, b.items])), dlg, after, acts: acts.map(actRow) }));
+  } catch (e) { check('W-PRO8-Δ38 (driver)', false, e.stack || String(e)); }
 
   // W-PRO1-Δ38 (Q-M8-3 A): a rejected type takes every supplied reply's referent.
   try {

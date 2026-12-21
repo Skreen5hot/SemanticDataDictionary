@@ -2935,7 +2935,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
       const r = s.rejectThing(ORG_T, T(2));
       return all(expect(r.ok, JSON.stringify(r)), expect(eq(rowsOf(s, n), [['decide', NAMEK, 'reject'], ['decide', ORG, 'reject']]), `acts ${JSON.stringify(rowsOf(s, n))}`));
     });
-    test('W-PRO8-Δ38 (Q-M8-8 A), at the session (question 2 of builder.md §23: the dialog does not offer A\'s t1 in B\'s section): ot:Organization accepted on A; B\'s t1 merged with A\'s t1; Reject thing on either thing reaches ot:Organization by (a) through the merge, and Name, never Cost Center', () => {
+    test('W-PRO8-Δ38 (Q-M8-8 A; second settlement S2 A), at the session: ot:Organization accepted on A; B\'s t1 lists A\'s t1 among its choices (another shown section\'s thing); B\'s t1 merged with A\'s t1; Reject thing on either thing reaches ot:Organization by (a) through the merge, and Name, never Cost Center', () => {
       const out = [];
       for (const on of ['B', 'A']) {
         const s = fresh();
@@ -2947,6 +2947,10 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         s.decide(ORG, 'accept', T(1));
         const B = s.checkPaste(text(W('minimal/proposal-things-mappings-first.txt')));
         const bt1 = M.replyToken(B.reportId, 't1'), at1 = M.replyToken(A.reportId, 't1');
+        // Second settlement S2 (option A): the dialog on B's t1 lists the reply things of every shown section.
+        const optsOf = (R, tok) => s.review().groups.find((g) => g.reportId === R).blocks.find((b) => b.token === tok).mergeOptions.map((x) => [x.token, x.known ? null : x.reportSha]);
+        const opts = optsOf(B.reportId, bt1);
+        out.push(expect(eq(opts, [[at1, s.state.reports[A.reportId].sha256], [M.replyToken(A.reportId, 't2'), s.state.reports[A.reportId].sha256], [M.replyToken(B.reportId, 't2'), s.state.reports[B.reportId].sha256]]), `B's t1's choices: ${JSON.stringify(opts)}`));
         const m = s.mergeThings(bt1, at1, T(2), B.reportId);
         const n = actsOf(s).length;
         const r = s.rejectThing(on === 'B' ? bt1 : at1, T(3));
@@ -3012,7 +3016,7 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(it.reopened && it.reopened.kind === 'merge' && !it.canDecide && Boolean(acc.message), JSON.stringify([it.reopened, it.canDecide, acc])),
         expect(eq(s.openKeys(), [NAMEK, CC]) && prompts.length === 1 && !s.promptsStale(), JSON.stringify([s.openKeys(), prompts.length])));
     });
-    test('W-PRO8-Δ34 (Q-M8-13 A, splits): Name, carried and kept as carried, moved by a split, is reopened: Open after the split, open for Build prompt, its outcome; the save writes it open; Clear decision on the split restores its carried state', () => {
+    test('Q-M8-13 A, splits (the builder\'s own; W-PRO8-Δ34\'s earlier form, question 1 of builder.md §23): Name, carried and kept as carried, moved by a split, is reopened: Open after the split, open for Build prompt, its outcome; the save writes it open; Clear decision on the split restores its carried state', () => {
       const { s, prompt } = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization.json', [CC, NAMEK]);
       const R = s.checkPaste(replyText(skOf(prompt), [], [CC_M, NAME_M]));
       s.keepCarried(NAMEK, T(1));
@@ -3032,6 +3036,137 @@ test('CV-O3 filename pattern', () => expect(/^sdd-[0-9]{8}T[0-9]{6}Z\.jsonld$/.t
         expect(cm.items.get(NAMEK).rows.every((r) => C20.text(r.selected.source) === 'The carried value is not saved after the split: Save SDD lists it as open.') && C20.text(cm.items.get(NAMEK).outcome?.head) === 'If saved now, this attribute mapping is listed as open.', 'cells or outcome'),
         expect(eq(v.open, [NAMEK]) && v.mappings.find((x) => x.key === CC)?.about === ORG && !v.mappings.some((x) => x.key === NAMEK) && eq(open, [NAMEK]), JSON.stringify([v.refused ?? v.open, open])),
         expect(after.reopened === null && !after.reconsidered && !s.openKeys().includes(NAMEK), JSON.stringify(after.reopened)));
+    });
+    // ---------- The second settlement of 2026-12-20 (S1 to S11; the builder's own tests) ----------
+    const eff20 = (s, k) => { const m = C20.cardModel(s).items.get(k); return Object.fromEntries(Object.entries(m.effects).map(([a, v]) => [a, C20.text(v)])); };
+    const SDD0 = () => JSON.parse(text(W('minimal/sdd.jsonld')));
+    /** W-PRO8-Δ34's steps, restated (S1): minimal/sdd.jsonld, the three reconsidered, the chain reply; Cost Center accepted, t1 merged into ot:Organization, Name split. */
+    const d34 = (split = true) => {
+      const { s, prompt } = rerunNamed('minimal/sdd.jsonld', 'minimal-organization.json', [ORG, NAMEK, CC]);
+      const R = s.checkPaste(text(W('minimal/proposal-chain.txt')));
+      const t1 = M.replyToken(R.reportId, 't1');
+      const blocks0 = s.review().groups[0].blocks.map((b) => [b.token, b.items.map((x) => x.key)]);
+      const acc = s.decide(CC, 'accept', T(1));
+      const choices = s.review().groups[0].blocks.find((b) => b.token === t1).mergeOptions.map((x) => x.token);
+      const m = s.mergeThings(t1, ORG_T, T(2), R.reportId);
+      const cands = s.review().groups[0].blocks.find((b) => b.token === ORG_T)?.splitCandidates ?? null;
+      const sp = split ? s.splitThing(ORG_T, [NAMEK], T(3), R.reportId) : null;
+      return { s, R, t1, prompt, blocks0, choices, cands, ok: R.report.status === 'validated' && acc.ok && m.ok && (!split || sp.ok) };
+    };
+    const SPLIT_KEEP = 'Stops reconsidering. Nothing changes while the split stands: Save SDD lists this attribute mapping as open, and the next Build prompt includes it. If the split is cleared before you decide, the carried value, with its acceptance, is saved again.';
+    const SPLIT_RECONSIDER = 'Marks this attribute mapping for a new decision. Nothing changes while the split stands: Save SDD lists this attribute mapping as open. If the split is cleared before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.';
+    const inPrompt = (s, k) => { const { prompts } = s.buildPromptSet(''); return prompts.length === 1 && text(prompts[0].bytes).includes(`"key":${JSON.stringify(k)}`); };
+    test('W-PRO8-Δ34, restated (second settlement S1 A, S4 B, S8): the chain reply shows Name in the known block ot:Organization; t1 merged into it; Split… lists Name and Cost Center; Split Name -> reopened (Open after the split), Keep as carried\'s reopened line; Undo merge enabled; the save writes Name open', () => {
+      const { s, prompt, blocks0, choices, cands, ok } = d34();
+      const it = s.items().find((x) => x.key === NAMEK);
+      const dt = it.reopened ? C20.text(C20.reopenedDecision(it.reopened, it.decision.by, 'Save SDD')) : null;
+      const e = eff20(s, NAMEK);
+      const note = s.review().groups[0].blocks.flatMap((b) => b.mergeNotes)[0];
+      const v = savedOf(s);
+      const org0 = SDD0().mappings.find((x) => x.key === ORG);
+      return all(expect(ok && Buffer.from(prompt.bytes).equals(W('minimal/prompt-chain.txt')), 'a step failed, or the prompt is not minimal/prompt-chain.txt'),
+        expect(eq(blocks0.map((b) => b[1]), [[CC], [ORG, NAMEK]]), `the blocks: ${JSON.stringify(blocks0)}`),
+        expect(choices.includes(ORG_T) && eq(cands, [NAMEK, CC]), JSON.stringify([choices, cands])),
+        expect(it.reopened && it.reopened.kind === 'split' && it.canDecide && it.reconsidered && dt === "Open after the split: the previous SDD's acceptance by Aaron Damiano is about Organization (Organization), and the split moves this field to a new thing. A carried mapping is saved only as it was, so Save SDD lists this item as open. It is included in the next Build prompt: decide it on a reply that covers it, or clear the split to keep the carried acceptance.", dt),
+        expect(e.keep === SPLIT_KEEP && !('reconsider' in e), JSON.stringify(e)),
+        expect(note && note.blocked === null && !s.promptsStale() && s.openKeys().includes(NAMEK), JSON.stringify([note && note.blocked, s.promptsStale(), s.openKeys()])),
+        expect(eq(v.open, [NAMEK]) && eq(v.mappings.find((x) => x.key === ORG), org0) && v.mappings.find((x) => x.key === CC)?.about === ORG && v.mappings.find((x) => x.key === CC)?.acceptance.by === NAME && !v.mappings.some((x) => x.key === NAMEK), JSON.stringify(v.refused ?? v.open)));
+    });
+    test('W-PRO8-Δ34 (b), restated (S4 B, S8): Keep as carried on the reopened Name -> still reopened, the reopened Reconsider line; Build prompt includes Name; Clear decision on the split -> Accepted by Aaron Damiano again, in the known block; Build prompt does not include Name; the acts', () => {
+      const { s, ok } = d34();
+      const k = s.keepCarried(NAMEK, T(4));
+      const it = s.items().find((x) => x.key === NAMEK);
+      const e = eff20(s, NAMEK);
+      const p1 = inPrompt(s, NAMEK);
+      const sp = s.review().groups[0].blocks.find((b) => b.split);
+      const c = s.clearSplit(sp.split.thing, [NAMEK], T(5));
+      const after = s.items().find((x) => x.key === NAMEK);
+      const where = s.review().groups[0].blocks.find((b) => b.items.some((x) => x.key === NAMEK));
+      const p2 = inPrompt(s, NAMEK);
+      const acts = actsOf(s).map((x) => [x.act, x.key ?? null]);
+      return all(expect(ok && k.ok && c.ok, JSON.stringify([k, c])),
+        expect(it.reopened && it.reopened.kind === 'split' && !it.reconsidered && e.reconsider === SPLIT_RECONSIDER && !('keep' in e), JSON.stringify([it.reopened, e])),
+        expect(p1 && !p2, `Name in the prompts: ${p1}, then ${p2}`),
+        expect(after.reopened === null && eq(decOf(s, NAMEK), ['accept', true, false]) && where && where.token === ORG_T && !where.split && C20.cardModel(s).items.get(NAMEK).outcome === null, JSON.stringify([after.reopened, decOf(s, NAMEK), where && where.token])),
+        expect(eq(acts, [['reconsider', ORG], ['reconsider', NAMEK], ['reconsider', CC], ['decide', CC], ['merge', null], ['split', null], ['keepCarried', NAMEK], ['clearSplit', null]]), JSON.stringify(acts)));
+    });
+    test('S3 A (second settlement): in W-PRO8-Δ34\'s state, Reject thing on the split\'s block and on ot:Organization reaches no reopened attribute: Name keeps its reopened state and no act names it', () => {
+      const { s, ok } = d34();
+      const sp = s.review().groups[0].blocks.find((b) => b.split);
+      const n = actsOf(s).length;
+      const r1 = s.rejectThing(sp.token, T(4));
+      const r2 = s.rejectThing(ORG_T, T(5));
+      const rows = rowsOf(s, n);
+      const it = s.items().find((x) => x.key === NAMEK);
+      return all(expect(ok && r1.ok && r2.ok, JSON.stringify([r1, r2])),
+        expect(!rows.some((x) => x[1] === NAMEK) && eq(rows, [['decide', CC, 'reject'], ['decide', ORG, 'reject']]), JSON.stringify(rows)),
+        expect(it.reopened && it.reopened.kind === 'split', JSON.stringify(it.reopened)));
+    });
+    test('S4 B (second settlement): under a merge, the reopened Keep as carried and Reconsider lines; Clear decision on an Accept that clearing would leave reopened reads its reopened form; the control without the merge reads the carried form', () => {
+      const a = d33();
+      const e1 = eff20(a.s, CC);
+      a.s.keepCarried(CC, T(2));
+      const e2 = eff20(a.s, CC);
+      const b = d33();
+      b.s.decide(CC, 'accept', T(2));
+      const e3 = eff20(b.s, CC);
+      const c = rerunNamed('minimal/sdd-things.jsonld', 'minimal-organization.json', [CC]).s;
+      c.checkPaste(text(W('minimal/proposal-cost-center.txt')));
+      c.decide(CC, 'accept', T(2));
+      const e4 = eff20(c, CC);
+      return all(expect(e1.keep === 'Stops reconsidering. Nothing changes while the merge stands: Save SDD lists this attribute mapping as open, and the next Build prompt includes it. If the merge is undone before you decide, the carried value, with its acceptance, is saved again.', e1.keep),
+        expect(e2.reconsider === 'Marks this attribute mapping for a new decision. Nothing changes while the merge stands: Save SDD lists this attribute mapping as open. If the merge is undone before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.', e2.reconsider),
+        expect(e3.clear === 'Undoes your decision in this session. While the merge stands, the carried value is not saved: Save SDD lists this attribute mapping as open.', e3.clear),
+        expect(e4.clear === "Undoes your decision in this session: the previous SDD's value, with its acceptance, is selected again.", e4.clear));
+    });
+    test('S4 B (second settlement), the split form of Clear decision: in W-PRO8-Δ34\'s state, Accept Name -> its Clear decision line reads the split form; Clear decision -> Name is reopened again', () => {
+      const { s, ok } = d34();
+      const a = s.decide(NAMEK, 'accept', T(4));
+      const e = eff20(s, NAMEK);
+      s.clearDecision(NAMEK, T(5));
+      const it = s.items().find((x) => x.key === NAMEK);
+      return all(expect(ok && a.ok, JSON.stringify(a)),
+        expect(e.clear === 'Undoes your decision in this session. While the split stands, the carried value is not saved: Save SDD lists this attribute mapping as open.', e.clear),
+        expect(it.reopened && it.reopened.kind === 'split', JSON.stringify(it.reopened)));
+    });
+    test('S5 B (second settlement): a carried Name with no decision, about the known ot:Organization, which an undetermined merge (two referents) puts into t1: not reopened; its cells hold the carried value with the carried text; its effect lines the carried forms; the save is refused meanwhile', () => {
+      const { s } = rerunNamed('minimal/sdd.jsonld', 'minimal-organization.json', [ORG, NAMEK, CC]);
+      const R = s.checkPaste(text(W('minimal/proposal-org-process.txt')));
+      const m = s.mergeThings(M.replyToken(R.reportId, 't1'), ORG_T, T(1), R.reportId);
+      const note = s.review().groups[0].blocks.flatMap((b) => b.mergeNotes)[0];
+      const it = s.items().find((x) => x.key === NAMEK);
+      const cm = C20.cardModel(s).items.get(NAMEK);
+      const cells = cm.rows.map((r) => [C20.text(r.selected.value), C20.text(r.selected.source)]);
+      const prev = SDD0().mappings.find((x) => x.key === NAMEK);
+      const e = eff20(s, NAMEK);
+      const p = s.preview();
+      return all(expect(R.report.status === 'validated' && m.ok && note && !note.determined, JSON.stringify([R.report.status, m, note && note.determined])),
+        expect(it.reopened === null && eq(decOf(s, NAMEK), ['accept', true, true]) && cm.selection === 'carried' && cm.outcome === null, JSON.stringify([it.reopened, decOf(s, NAMEK), cm.selection])),
+        expect(cells.length === 3 && cells.every((c) => c[1] === "The previous SDD's value, carried. This is not a new acceptance.") && cells[0][0] !== 'Nothing selected.' && prev.about === ORG, JSON.stringify(cells)),
+        expect(e.keep === 'Stops reconsidering: the carried value, with its acceptance, stays selected, and what Save SDD records does not change.', JSON.stringify(e)),
+        expect(p && p.saves === false, JSON.stringify(p && [p.saves, p.code])));
+    });
+    test('S9 (second settlement): Reject thing on t1 reaching Name already rejected under the same name on the same reply changes nothing and records no act for it; under another name it rejects Name again, recorded among its acts', () => {
+      const s = fresh();
+      s.openSchema(minimal());
+      const { prompts } = s.buildPromptSet('');
+      s.activate(prompts[0].id);
+      const A = s.checkPaste(text(W('minimal/proposal-things.txt')));
+      const t1 = M.replyToken(A.reportId, 't1');
+      s.setName('Dana');
+      const d = s.decide(NAMEK, 'reject', T(1));
+      const n1 = actsOf(s).length;
+      const r1 = s.rejectThing(t1, T(2));
+      const rows1 = rowsOf(s, n1);
+      const nameBy1 = s.items().find((x) => x.key === NAMEK).decision.by;
+      s.setName(NAME);
+      const n2 = actsOf(s).length;
+      const r2 = s.rejectThing(t1, T(3));
+      const rows2 = rowsOf(s, n2);
+      const acts2 = actsOf(s, n2);
+      return all(expect(A.report.status === 'validated' && d.ok && r1.ok && r2.ok, JSON.stringify([d, r1, r2])),
+        expect(eq(rows1, [['decide', ORG, 'reject']]) && nameBy1 === 'Dana', `same name: ${JSON.stringify([rows1, nameBy1])}`),
+        expect(eq(rows2, [['decide', NAMEK, 'reject'], ['decide', ORG, 'reject']]) && acts2.every((x) => x.by === NAME && x.at === T(3)) && s.items().find((x) => x.key === NAMEK).decision.by === NAME, `another name: ${JSON.stringify(rows2)}`));
     });
     test('W-PRO8-Δ35 (P-Q1): a split that moved an attribute the merge brought holds Undo merge: the merge note says so, with the split\'s fields and its block; a split that did not (the control) does not; Clear decision on the split ends it', () => {
       const run = (moved) => {

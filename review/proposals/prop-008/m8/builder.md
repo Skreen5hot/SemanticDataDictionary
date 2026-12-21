@@ -2131,3 +2131,121 @@ Nothing in this change reaches U1–U5.
 | Browser scenes (Playwright's Chromium), three runs | 180/180, 180/180, 180/180 (164 and 16 new; two restated) |
 
 Page: `dist/index.html` 2,647,148 bytes, sha256 `f76ad230698b944d0b685dd91e7528256656f14e981c36ab50471c193ec9a8f4`.
+
+### 23.1 The second settlement (S1 to S11; prop-008 `1ae63e0` merged in)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano,
+registrar and product owner.
+
+**What was read.**
+- `m8/spec.md`, *Second settlement (builder and judge questions, 2026-12-20)*.
+- `spec/sdd-operator.md`, at each dated note "2026-12-20, second settlement, S{n}", and the restated W-PRO8-Δ34 and
+  the noted W-PRO8-Δ38.
+- `harness/UI-CONTRACT.md`, the two new rows (S4, S5).
+
+The judge's records, scenes and worktree were not read.
+
+**What changed, ruling by ruling.**
+- **S1 A (Split… lists the block's attribute items).** Already so: `splitCandidates` are the attribute items the block
+  shows. W-PRO8-Δ34 is now built as restated, on issued files: `minimal/sdd.jsonld`, `minimal/prompt-chain.txt`
+  (the prompt the page builds is byte-equal to it) and `minimal/proposal-chain.txt`. My earlier form of the scene is
+  kept as a builder's check, renamed `Q-M8-13 splits (builder)`.
+- **S2 A (Merge with… lists every shown section's reply things).** `review()` now fills `mergeOptions` once every
+  section's blocks are known. The choices are:
+  - the reply things of every section shown, in section order, each once;
+  - then the known things, as before.
+
+  The block's own thing, its survivor and any thing merged away are left out. A reply's thing from another section is
+  told apart by `In Reply {h}`, as before. W-PRO8-Δ38 is now a browser scene.
+- **S3 A.** Already so since §23: **Reject thing** skips a reopened attribute, on T and on the split's block alike. A
+  site test now checks both blocks in W-PRO8-Δ34's state.
+- **S4 B (the reopened effect lines).**
+  - **Reconsider** and **Keep as carried** on a reopened item read RV-O1's reopened forms, for a merge or for a split
+    (`card.mjs`: `reopenedReconsiderEffect`, `reopenedKeepEffect`).
+  - **Clear decision** reads its reopened form on a carried attribute with a decision in this session that clearing
+    would leave reopened (`reopenedClearEffect`).
+  - That is judged by `reopenedAfterClear` (session). It takes the decision out of the held map, makes the thing
+    model, asks `reopenedIn`, and puts the map back exactly as it was, in its order. This is needed because a decision
+    can change whether a merge is determined. It is read only and records nothing. `items()` gives it as
+    `reopenedOnClear`.
+- **S5 B (carried value under an undetermined merge).** In `card.mjs`'s `selectionOf`, a carried item with no
+  decision that is not reopened is `carried`, even when `finalMappings` leaves it out. That happens only while the
+  merge that would reopen it is undetermined. Its cells then hold the carried value with the carried text. Its node,
+  decision text and effect lines were already carried, because `reopenedIn` already waited for the survivor. The save
+  and `finalMappings` are unchanged, and the save is refused in that state.
+- **S6 A.** No change. Placement (iii) already follows where each act was made and the block that shows each merge.
+  `twoSections` reads only `known`, `mergeNotes` and `mergedFrom`, never whether the survivor is determined.
+- **S7 B.** Already so (§23: `dependentSplit` sorts the keys in skeleton order).
+- **S8.** Already so: `openKeys` counts a reopened item whether or not a reply covers it. W-PRO8-Δ34 (b) checks it on
+  the page, through **Build prompt** equal to C-S3.
+- **S9.** Already so: `decide` returns `unchanged` for a repeated Reject by the same name on the same reply, and
+  records a new act under another name. A site test checks both.
+- **S10 B.** Already so: an attribute **Reject thing** reaches that no reply covers is reconsidered, not written open
+  (W-PRO8-Δ37 checks it).
+- **S11.** Already so on `cb874f7`'s page and since: the relationship row reads `No relation` unquoted, and its details
+  `Saved relation: sdd:NoRelation (No relation)`, with the CURIE quoted.
+
+**CLI.** No change. No SDD output or witness outcome changes.
+
+**Failing checks first.**
+- **Browser scenes, on page `5826d9b0`** (prop-008 `cb874f7`'s page): 173/187. These new checks failed:
+  - W-PRO8-Δ34 (a), restated: the split's check (no reopened Keep as carried line);
+  - W-PRO8-Δ34 (b), restated: its first check;
+  - S4 (merge);
+  - S5;
+  - W-PRO8-Δ38, which stopped in its driver: the dialog had no radio for A's t1.
+
+  W-PRO8-Δ34 (a)'s setup and save checks, and (b)'s second check, already passed there. The other nine failures are
+  §23's checks, which failed there before as well.
+- **Site tests,** with `site/` put back from a copy:
+  - On `cb874f7`'s sources: 145/160.
+  - On §23's sources (`41cb85f`, page `f76ad230`): 154/160. The six that failed are W-PRO8-Δ38 (the choices), Δ34
+    restated, Δ34 (b) restated, the two S4 tests and S5.
+  - S9's test passes on both. S3's passes on `41cb85f` and fails on `cb874f7`.
+
+  `git stash` was not used.
+
+**Tests added.**
+- **Browser:**
+  - W-PRO8-Δ34 (a), restated (three checks);
+  - W-PRO8-Δ34 (b), restated (two checks);
+  - S4 (merge): Keep as carried, Reconsider and Clear decision lines on Cost Center under W-PRO8-Δ33's merge;
+  - S5: `minimal/sdd.jsonld`, the three reconsidered, `minimal/proposal-org-process.txt`, t1 merged with
+    `ot:Organization`. Two types' referents make the merge undetermined, so Name keeps its carried presentation;
+  - W-PRO8-Δ38.
+- **Site:**
+  - W-PRO8-Δ34 and Δ34 (b), restated;
+  - S3;
+  - S4, under a merge, with its control;
+  - S4, the split form of Clear decision;
+  - S5;
+  - S9.
+
+  W-PRO8-Δ38's session test now also checks B's t1's choices.
+
+**J-M8-5.** Unchanged by this section. With the confirmation, its case shows four Go to links:
+- `go-to-merge` from X to Y;
+- two `go-to-confirmation` in X, naming Y;
+- `go-to-merge` from Y to X.
+
+Its control shows two.
+
+**U1–U5.** Not reached.
+- U1–U3 make no merge or split.
+- U4's merge is made in one section with no previous SDD, so its dialog lists the same choices as before and nothing
+  is carried.
+- U4's split has no merge.
+- U5 is read-only, and `saved.mjs` is unchanged.
+
+**Questions.** None. The orchestrator's "noticed, not settled" point (a covered carried attribute about another thing,
+listed by **Split…**) is not reached by any scene of mine, and the page does not change for it.
+
+| Suite | After 23.1 |
+|---|---|
+| Witnesses | 281/281 |
+| Schemas | PASS |
+| Site | 160/160 (153 and 7 new) |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium), three runs | 188/188, 188/188, 188/188 (180 and 8 new) |
+
+Page: `dist/index.html` 2,651,562 bytes, sha256 `ff4167b8f8ba980f785c097319fdaf323bd8d7fc4a78871146343fd3329a680a`.

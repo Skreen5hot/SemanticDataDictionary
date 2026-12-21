@@ -545,10 +545,33 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         canReconsider: Boolean(c) && !reconsidered,
         canKeep: reconsidered && !d,
         canClear: Boolean(d),
+        // CV-O2 **Controls and effect lines** (2026-12-20, second settlement, S4, option B): on a carried item with a
+        // decision in this session, whether Clear decision would leave it reopened ({kind, …}), or null.
+        reopenedOnClear: d && c && slot.kind === 'attribute' ? reopenedAfterClear(key) : null,
         nullEquivalentsText: s.nullEquivalents.get(key) ?? '',
       });
     }
     return out;
+  }
+
+  /**
+   * 2026-12-20 (second settlement, S4): whether a carried attribute decided in this session would be reopened once its
+   * decision were cleared (reopenedIn, on the thing model of the state that Clear decision would leave: a decision can
+   * change which merges are determined). Read only: the session's decisions are put back exactly as they were.
+   */
+  function reopenedAfterClear(key) {
+    if (s.skeletonSha === null || (mergesHeld().length === 0 && splitsHeld().length === 0)) return null;
+    const c = carried().get(key);
+    const m = held();
+    if (!c || !m.has(key)) return null;
+    const entries = [...m];
+    m.delete(key);
+    try {
+      return reopenedIn(thingModel(), key, c);
+    } finally {
+      m.clear();
+      for (const [k, v] of entries) m.set(k, v);
+    }
   }
 
   /**
@@ -1448,15 +1471,11 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         const attrs = b.items.filter((x) => x.kind === 'attribute');
         b.splitCandidates = b.split ? [] : attrs.map((x) => x.key);
         b.canSplit = !b.split && attrs.length >= 2;
-        b.mergeOptions = b.split ? [] : [
-          ...list.filter((x) => !x.split && x.token !== b.token && !x.known).map((x) => ({ token: x.token, name: x.name })),
-          ...(s.previous ? s.previous.things : []).map((t) => knownToken(t.key)).filter((t) => model.find(t) !== b.token && t !== b.token)
-            .filter((t) => model.find(t) === t).map((t) => ({ token: t, name: parseToken(t).key })),
-        ].map((x) => ({ ...x, ...thingFace(x.token) }));
+        // The reply things are filled in once every section's blocks are known (below, second settlement S2).
+        b.mergeOptions = [];
         b.face = b.split ? null : thingFace(b.token);
         // CV-O2, Order (UAT3-B1 settled): the block's thing order, and each choice's (its group if Merge were pressed now).
         b.order = model.thingOrderOf(b.token).map(thingFace);
-        for (const x of b.mergeOptions) x.order = model.thingOrderOf(x.token);
       }
       const rep = s.reports[R].report;
       groups.push({
@@ -1467,6 +1486,24 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         notSaid: { n: a.mappings.filter((m) => m && !tk.has(m.key) && 'about' in m && m.about === null).length, items: notSaid },
         others,
       });
+    }
+    // CV-O2 **Merge with…, readable** (2026-12-20, second settlement, S2, option A): the other things of the review are
+    // the reply things of every section shown, whichever section holds the block whose Merge with… was pressed, other
+    // than that block's own thing and any thing merged away (it has no block); then the known things, as before. Each
+    // reply's thing is a choice of its own, told apart by `In Reply {h}` (W-PRO8-Δ38: reply B's t1 lists reply A's t1).
+    // Until this revision the choices were the reply things of the block's own section only.
+    {
+      const replyThings = [];
+      for (const g of groups) for (const x of g.blocks) if (!x.split && !x.known && model.find(x.token) === x.token && !replyThings.includes(x.token)) replyThings.push(x.token);
+      const knownThings = (s.previous ? s.previous.things : []).map((t) => knownToken(t.key)).filter((t) => model.find(t) === t);
+      for (const g of groups) {
+        for (const b of g.blocks) {
+          if (b.split) continue;
+          const own = (t) => t === b.token || t === model.find(b.token);
+          b.mergeOptions = [...replyThings, ...knownThings].filter((t) => !own(t))
+            .map((t) => ({ token: t, name: parseToken(t)?.known ? parseToken(t).key : model.info(t).name, ...thingFace(t), order: model.thingOrderOf(t) }));
+        }
+      }
     }
     // J-M8-6 (2026-12-17; Q-M8-12 (ii), placement A2, kept): a merge's authoritative block holds any confirmation of either
     // thing, so a confirmation made in one section may be shown only on that block, in another. A pointer's `{h}` names a
