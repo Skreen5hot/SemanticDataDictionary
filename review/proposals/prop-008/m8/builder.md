@@ -2293,3 +2293,106 @@ not the one it was rejected on, and Reject thing's per-item rejects go through i
 
 Page: unchanged, `dist/index.html` 2,651,562 bytes, sha256
 `ff4167b8f8ba980f785c097319fdaf323bd8d7fc4a78871146343fd3329a680a`.
+
+## 24. The fourth settlement (V1, V2) and J-M8-19 (branch `p8-m8build19`, from prop-008 `633780f`)
+
+By Claude, an agent, the SDD builder, at the direction of the SDD orchestrator (Claude, an agent), for Aaron Damiano,
+registrar and product owner.
+
+**What was read.** `m8/spec.md`, *Fourth settlement (2026-12-21)*; `spec/sdd-operator.md` at its dated notes of
+2026-12-21 (CV-O2's **Merge with…**, CV-O3's **A carried item that a merge or split reopens**) and the restated
+W-PRO8-Δ38; `harness/UI-CONTRACT.md`, its two rows of the fourth settlement; `m8/ISSUES.md`, J-M8-19. The judge's
+records, scenes and worktree were not read.
+
+**V1 (`site/session.mjs`, `review()`).** **Merge with…** lists the reply things of the block's own section, never the
+block's own thing, its survivor or a thing merged away, then the known things, as before. `In Reply {h}` is unchanged.
+This retires S2 (§23.1), which listed the reply things of every shown section. The S2 checks are restated: the site test
+and the browser scene W-PRO8-Δ38 now follow the restated scene, and a new check (site and browser, the UI-CONTRACT row
+*Merge with… candidates*) shows that with two reply sections each t1's dialog holds its own reply's t2 alone, with its
+reply's `data-report`.
+
+**V2 (`site/session.mjs`, `reopenedIn`).** A split reopens a carried attribute with no decision only when its carried
+record is about the thing split, in the SDD a save made now writes, after the session's merges. That means the known
+thing it names is in the split thing's group, or is the key the save gives that thing (a reply's thing written as a
+type's referent). An attribute carried about `record`, about `null` or about another thing is not reopened. Through the
+S5 rule in `site/card.mjs` (unchanged), it keeps its carried text, cells, node and effect lines and shows no reopened
+outcome; the save stays refused on the split (E-ACC-THING-ACT). Until this revision every carried attribute a split
+moved was reopened, and one about `record` read `… is about — (—) …`. The merge rule is unchanged.
+
+**J-M8-19: the page is unchanged; a question below.** The issued-fixture form of the judge's case is
+`minimal/sdd-org-cc-known.jsonld`, `minimal-organization-v2.json`, Reconsider `ot:Organization` and Cost Center,
+`minimal/proposal-org-cc-known.txt`, merge `th:at:Organization/Cost Center` into `ot:Organization`. Cost Center then
+reads `Open after the merge: …` (the merge is determined, the save writes it open).
+- **Reject thing on `ot:Organization`.** It records two acts: Reconsider Name, then Reject `ot:Organization`. It
+  records nothing for Cost Center and changes nothing in its decision, as S10 says.
+- **What then changes.** The rejected type's thing is not written. So the merge's survivor is no longer determined, its
+  note reads the undetermined text, and the save is refused on it (E-ACC-THING-ACT, as SDD R-S39 gives it).
+- **The S5 rule then applies.** CV-O3 says: "While a merge that would reopen it is undetermined, the save is refused
+  (R-S39), so the item is not reopened and keeps its carried text". Cost Center, reconsidered, reads the Reconsidering
+  text. That is what the judge saw.
+
+So Reject thing does not reach Cost Center. Its text changes because the merge it depends on becomes undetermined. A
+regression that fails on `ff4167b8` would need the page to keep Cost Center reopened under an undetermined merge, which
+S5 forbids. I did not decide between the two texts. The site test and browser scene J-M8-19 record the page as built
+and pass on `ff4167b8` too.
+- **The split form.** Reject thing on the split thing or on the `Split from` block, against a split-reopened attribute,
+  is the S3 test of §23.1 (unchanged, passing). A split's reopening does not depend on a survivor's being determined, so
+  the case does not arise there.
+
+**Failing checks first.** Run on `ff4167b8`: the browser scenes on the staged page, and the site tests with `site/`
+from `633780f`, then restored by copying back.
+- **Fail on `ff4167b8`, pass now:**
+  - site: V1 (two sections), V2 about another thing, V2 about `record`;
+  - browser: the same three.
+- **Pass on both:**
+  - the restated W-PRO8-Δ38, site and browser (its section holds no other reply thing, so S2's list and V1's agree);
+  - J-M8-19, site and browser (the page as built; see the question).
+
+**Tests added or restated.**
+- **Site:**
+  - W-PRO8-Δ38 (restated: the known-only choices, the undetermined merge, the refused save, the two acts, Name
+    Reconsidering, the stale state, Cost Center undecided);
+  - V1 (two sections);
+  - V2 about another thing (`minimal/sdd-things.jsonld`, v2, Reconsider `ot:Organization` and Name,
+    `minimal/proposal-org-name-cc-known-a.txt`, Split… of the known block `th:at:Organization/Cost Center` moving
+    Name);
+  - V2 about `record` (a previous SDD that the session saves with Name about `record`; in a new session on it, a reply
+    puts Name and Cost Center about t4, then Split t4 moving Name; Clear decision on the split ends it);
+  - J-M8-19.
+- **Browser:**
+  - W-PRO8-Δ38 restated as written (`Changed (1)`, the prompt equal to `minimal/prompt-org-cc-ice.txt`, Name carried
+    reading `Accepted by Aaron Damiano`, the dialog's choices `data-known` with no `data-report`, the undetermined
+    note, the refused save, the texts after Reject thing, the two acts at the click);
+  - V1 (two sections);
+  - V2 about another thing;
+  - V2 about `record` (session 1 saves, and session 2 opens the download as the previous SDD); no `Open after the split`
+    and no `— (—)` on the page;
+  - J-M8-19.
+
+**CLI.** No change: only `site/session.mjs` changed.
+
+**U1–U5.** Not reached.
+- V1 changes the dialog only where a block's section is not the only reply section shown. U4's merge (parts 1–6) is
+  made in one section, as before S2.
+- V2 changes only carried attributes. U1–U3 make no split, and U4's split moves Purchase Date, which is not carried.
+- U5 opens the prepared SDD read-only.
+
+**Questions.**
+1. **J-M8-19 against S5.** After Reject thing on the type into which a merge put a known thing, which text does an
+   attribute that the merge reopened show?
+   - **A (as built):** S5 governs. The rejected type's thing is not written, the merge is undetermined, the save is
+     refused on it, and the item keeps its carried presentation (here the Reconsidering text). Reject thing records
+     nothing for it either way.
+   - **B:** the item keeps `Open after the merge: …` while the merge stands, though the survivor is no longer
+     determined. This needs a note to S5, and the text would describe a save that is in fact refused on the merge.
+
+| Suite | After 24 |
+|---|---|
+| Witnesses | 281/281 |
+| Schemas | PASS |
+| Site | 165/165 (161; Δ38 restated; 4 new) |
+| Project mode | 46/46 |
+| Browser scenes (Playwright's Chromium) | 193/193, three runs (189; Δ38 restated; 4 new) |
+
+Page: `dist/index.html` 2,652,296 bytes, sha256
+`19c068c2f4a323fec5776d787a6f066cd76e38a43892bd5d7285ff68ed17cff6`, staged at `pages/19c068c2/dist/index.html`.

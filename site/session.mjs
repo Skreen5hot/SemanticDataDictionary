@@ -742,7 +742,15 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
       const r = model.find(t);
       if (r !== t && !model.undetermined(r)) return { kind: 'merge', thing: face(t), survivor: face(r) };
     }
-    if (model.splits.some((x) => x.attributes.includes(key))) return { kind: 'split', thing: face(t), survivor: null };
+    // 2026-12-21 (fourth settlement, V2, the judge's AP-Q1; CV-O3): a split reopens only a carried attribute that SDD
+    // R-S39 lets it move, one whose carried record is about the thing split in the SDD a save made now writes, after the
+    // session's merges: the known thing it names is in the split thing's group, or is the key the save gives that thing
+    // (a reply's thing written as a type's referent). One about `record`, about nothing or about another thing is not
+    // reopened: R-S39 refuses the split (E-ACC-THING-ACT), and it keeps its carried presentation. Until this revision
+    // every carried attribute a split moved was reopened, and one about `record` read `… is about — (—) …`.
+    if (t !== null && model.splits.some((x) => x.attributes.includes(key) && (model.find(t) === x.rep || model.savedKey(x.rep) === rec.about))) {
+      return { kind: 'split', thing: face(t), survivor: null };
+    }
     return null;
   }
 
@@ -1471,7 +1479,7 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         const attrs = b.items.filter((x) => x.kind === 'attribute');
         b.splitCandidates = b.split ? [] : attrs.map((x) => x.key);
         b.canSplit = !b.split && attrs.length >= 2;
-        // The reply things are filled in once every section's blocks are known (below, second settlement S2).
+        // The choices are filled in once every section's blocks are known (below).
         b.mergeOptions = [];
         b.face = b.split ? null : thingFace(b.token);
         // CV-O2, Order (UAT3-B1 settled): the block's thing order, and each choice's (its group if Merge were pressed now).
@@ -1487,16 +1495,16 @@ export function createSession({ termList, template, proposalSchema, atlassianSch
         others,
       });
     }
-    // CV-O2 **Merge with…, readable** (2026-12-20, second settlement, S2, option A): the other things of the review are
-    // the reply things of every section shown, whichever section holds the block whose Merge with… was pressed, other
-    // than that block's own thing and any thing merged away (it has no block); then the known things, as before. Each
-    // reply's thing is a choice of its own, told apart by `In Reply {h}` (W-PRO8-Δ38: reply B's t1 lists reply A's t1).
-    // Until this revision the choices were the reply things of the block's own section only.
+    // CV-O2 **Merge with…, readable**: the choices are filled in once every section's blocks are known. (2026-12-20,
+    // second settlement, S2, option A, widened them to the reply things of every shown section; retired below.)
+    // 2026-12-21 (fourth settlement, V1, the orchestrator's decision: S2 reversed to B): the reply things are those of
+    // the block's own section only; no thing of another reply section is a choice (merges across reply sections are a
+    // version 3 limitation, §15). The known things are listed as before.
     {
-      const replyThings = [];
-      for (const g of groups) for (const x of g.blocks) if (!x.split && !x.known && model.find(x.token) === x.token && !replyThings.includes(x.token)) replyThings.push(x.token);
       const knownThings = (s.previous ? s.previous.things : []).map((t) => knownToken(t.key)).filter((t) => model.find(t) === t);
       for (const g of groups) {
+        const replyThings = [];
+        for (const x of g.blocks) if (!x.split && !x.known && model.find(x.token) === x.token && !replyThings.includes(x.token)) replyThings.push(x.token);
         for (const b of g.blocks) {
           if (b.split) continue;
           const own = (t) => t === b.token || t === model.find(b.token);
