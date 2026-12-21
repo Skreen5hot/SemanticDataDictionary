@@ -2335,6 +2335,9 @@ async function runSession(i, browser, opts = {}) {
     countKnownAct('confirm', b);
     const w = await act('confirm', () => blockButton(b.ref, 'Confirm assessed', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref });
     if (w) { M.conf.set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, cls: termCls(b.cls) }); M.confHist.push({ by: M.name, t0: w.t0, t1: w.t1 });
+      // Task AS (judge-ar-19c068c2 session 113): each Confirm assessed act stands until a Clear decision names it, per thing,
+      // whatever merges are made (CV-O2: "Clear decision undoes it"; V-O1: confirmations change only for what the act names)
+      if (!b.splitFrom && b.id) (M.confActs ||= new Map()).set(b.ref, { by: M.name, t0: w.t0, t1: w.t1, thing: b.known ? { known: b.id } : { report: b.report, id: b.id } });
       if (!b.splitFrom && b.id && b.sec) { const m = madeOf(b); for (const z of M.made.filter((z) => z.kind === 'confirm' && z.id === m.id && z.known === m.known && z.report === m.report)) M.made.splice(M.made.indexOf(z), 1); // "The session holds one Confirm assessed act per thing, the latest"
         const e = { kind: 'confirm', sec: b.sec, ...m, step }; e.desc = madeDesc(e); M.made.push(e); } }
     return w;
@@ -2343,6 +2346,15 @@ async function runSession(i, browser, opts = {}) {
     const anPre = anBeforeUndo(); // Task AN
     const w = await act('clearConfirm', () => blockButton(b.ref, 'Clear decision', b.j), new Set(), { conf: new Set([b.ref]), ref: b.ref });
     if (w) { M.conf.delete(b.ref);
+      // Task AS (judge-ar-19c068c2 session 113): a merge's authoritative block "alone holds … any confirmation of either thing"
+      // (CV-O2). With both things confirmed it shows one; its Clear decision undoes that act only (the export's
+      // clearConfirmation names it), and the other thing's Confirm assessed act still stands, so the block shows it next.
+      // Until Task AS the model keyed confirmations by block alone, and took the block as unconfirmed after the clear
+      if (M.confActs && !b.splitFrom && b.id) { const T = b.known ? { known: b.id } : { report: b.report, id: b.id }; const mb = membersOf(T);
+        if (!mb.unknown) { const own = [...M.confActs].filter(([, a]) => a.thing && mb.mem.some((u) => sameThing(a.thing, u)));
+          const gone = own.find(([, a]) => CONFIRMED(a.by) === b.confirmation) ?? (own.length === 1 ? own[0] : null); if (gone) M.confActs.delete(gone[0]);
+          const rest = own.filter((x) => x !== gone).sort((x, y) => y[1].t0 - x[1].t0);
+          if (gone && rest.length) { M.conf.set(b.ref, { by: rest[0][1].by, t0: rest[0][1].t0, t1: rest[0][1].t1 }); anc('asConfStandsAfterClear'); } } }
       // Task O (CI 4ab8a6e, V-O session 61): two splits of one known thing made in one section show two blocks with one ref,
       // and the Clear decision pressed undoes the split whose block it is. Until Task O a split was taken as undone only when
       // no block Split from that thing stayed in the section, so with two splits neither left the model, and the attributes
