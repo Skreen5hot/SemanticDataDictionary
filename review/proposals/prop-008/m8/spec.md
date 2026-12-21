@@ -1873,3 +1873,100 @@ By the SDD orchestrator (Claude, an agent, at Aaron Damiano's direction). These 
    independent of V-O1.
 4. **Reject thing and a carried attribute reopened by a determined merge: A.** It is written open, so Reject thing
    does not reach it. This is what "Reject thing follows what would actually be saved" requires.
+
+### Second settlement (builder and judge questions, 2026-12-20)
+
+By Claude, an agent, the SDD spec author's delegate, at the SDD orchestrator's direction (the orchestrator is also
+Claude, an agent) for Aaron Damiano, registrar and product owner. Eleven questions on the decision-round text, raised
+independently by the builder (1 to 5) and the judge (AN-Q1 to AN-Q9). Each is settled from the direction of 2026-12-20
+or from the text; none needs a product choice the direction leaves open, so none is put to the registrar. Every ruling
+is in `spec/sdd-operator.md` with a dated note "2026-12-20, second settlement, S{n}".
+
+1. **S1 (builder 1 = AN-Q1), W-PRO8-Δ34: A.** **Split…**'s "those attributes" are the attribute items its block
+   shows. An item is shown exactly once, and a carried item that no reply covers is shown under `Carried from the
+   previous SDD`, in no block, so Split cannot list it. Under B a split would move an item that the page shows nowhere
+   near the split. CV-O2 **Split…** clarified. Δ34 is restated on issued fixtures (`minimal/sdd.jsonld`,
+   `minimal/prompt-chain.txt`, `minimal/proposal-chain.txt`, as in W-PRO8-Δ11). Name is reconsidered and covered,
+   so it is in the known block `ot:Organization`. Cost Center is accepted on t1, and t1 is merged into
+   `ot:Organization`, so the block holds two attributes. Splitting Name reopens it: its carried record is about
+   `ot:Organization` and it has no decision (SDD R-S39, as in W-CS6-Δ50). Part (b) adds **Keep as carried**, the
+   reopened **Reconsider** line, and **Build prompt** before and after clearing the split.
+2. **S2 (builder 2 = AN-Q2), W-PRO8-Δ38: A, the page is at fault.** The text decides it. The dialog lists "the
+   other things of the review", and UAT-3 labels a reply's thing with `In Reply {h}` "while more than one reply section
+   is shown". That label has no use unless choices come from other sections. CV-O2 **Merge with…, readable**
+   clarified: the choices are the things of every shown section, except the block's own thing and any thing merged
+   away. Δ38's steps are unchanged, with a dated note.
+3. **S3 (builder 3 = AN-Q5): A, not reached.** The direction decides it: Reject thing "follows what would actually be
+   saved", and a reopened attribute is saved in `open`, about no thing. The Task J clarification of 2026-12-14 ("the
+   split's block reaches it instead") is retired for a moved carried attribute with no decision. It still holds for a
+   moved attribute with a decision in this session, which a save writes about the split's new thing.
+4. **S4 (builder 4): B, reopened forms.** "Stays selected" breaks V-O1 (4) and Q-M8-13's "clearly show". Withholding
+   the acts (A) would take away acts the text offers, and they still matter: each one changes what the item becomes
+   once the merge is undone or the split cleared. **Clear decision** had the same defect: on a carried item whose
+   clearing would leave it reopened, its line said that the carried value "is selected again". It gets reopened forms
+   too. The exact texts are below.
+5. **S5 (builder 5): B, carried value until determined.** The text already decides it. Under an undetermined merge
+   the item "is not reopened and keeps its carried text", and the cell rule for a carried item with no decision shows
+   its carried value. Clarified in CV-O3 and in the cell rule. The page's `Nothing selected.` is at fault.
+6. **S6 (AN-Q3): A, as scripted.** Placement (iii) follows where each act was made and which block shows each merge
+   (CV-O2's as-proposed rule while the survivor is undetermined). It never follows what a save would write. This is
+   consistent with S5: the survivor's determination governs only what a save made now writes (the note's key, and
+   whether an item is reopened), and placement is not one of those.
+7. **S7 (AN-Q4): B, in skeleton order.** The order is the same as the merge status's `{fields}` and the dialog's
+   `Fields:`, whatever order the boxes were checked in. The splits themselves are still taken in the order made
+   (Y-Q1).
+8. **S8 (AN-Q6): yes.** The text decides it: a reopened item "counts as open for Build prompt (C-S3 `--keys`), as a
+   reconsidered item does", and a reconsidered key counts whether or not a reply covers it. Stated outright. Δ34 (b)
+   judges it.
+9. **S9 (AN-Q7): B under another name, A under the same name on the same reply.** The text decides it: Reject thing's
+   acts are per-item Rejects, and CV-O2 (2026-12-12) says that a repeated Reject "by the same name on the same reply,
+   changes nothing; with another name, it is a new decision". Stated in Reject thing's scope. The unchanged case
+   records no act.
+10. **S10 (AN-Q8): B, the clause narrowed.** A (write it open) would overturn the ruling of 2026-12-13 that such an
+    item "is saved as carried until it is decided". It would also drop a carried acceptance on an act that gave no
+    reply for it, against Q-M8-6 C ("a new proposal alone does not replace a carried acceptance"). Q-M8-13 reopens
+    only through a merge or split. The clause now says that reaching an attribute is not resolving it. V-O1 (1) said
+    "no save … is refused E-ACC-ABOUT on an attribute (b) reached". It is corrected to the attributes a reply covers.
+11. **S11 (AN-Q9): fixed text.** The existing checks decide it. The saved row's `{relation}` reads `No relation` as
+    RV-O1's text, not as a quoted element (the term list holds no label for it). The row's details read
+    `Saved relation: sdd:NoRelation (No relation)`, with the CURIE quoted and `No relation` not, as clarified on
+    S-Q1 (2026-12-18).
+
+**Exact new texts** (RV-O1; CV-O2 **Controls and effect lines**). In each pair below, the first line is for a reopened
+item that a merge reopens, and the second for one that a split reopens.
+
+- **Reconsider**:
+  - `Marks this {kind} for a new decision. Nothing changes while the merge stands: {save} lists this {kind} as open. If the merge is undone before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.`
+  - `Marks this {kind} for a new decision. Nothing changes while the split stands: {save} lists this {kind} as open. If the split is cleared before you decide, the carried value is what will be saved unless you decide again, and the next Build prompt includes it.`
+- **Keep as carried**:
+  - `Stops reconsidering. Nothing changes while the merge stands: {save} lists this {kind} as open, and the next Build prompt includes it. If the merge is undone before you decide, the carried value, with its acceptance, is saved again.`
+  - `Stops reconsidering. Nothing changes while the split stands: {save} lists this {kind} as open, and the next Build prompt includes it. If the split is cleared before you decide, the carried value, with its acceptance, is saved again.`
+- **Clear decision**, on a carried item whose clearing would leave it reopened:
+  - `Undoes your decision in this session. While the merge stands, the carried value is not saved: {save} lists this {kind} as open.`
+  - `Undoes your decision in this session. While the split stands, the carried value is not saved: {save} lists this {kind} as open.`
+
+**What changed.**
+
+- In `spec/sdd-operator.md`:
+  - CV-O2: **Split…** (S1); **Merge with…, readable** (S2); Reject thing's scope (S9), the Task J clarification
+    (S3), and **Reject thing follows what would be saved** (S10); the Q-M8-7 ruling (S6); the cell rule (S5);
+    **Controls and effect lines** (S4); P-Q1's `{fields}` (S7).
+  - CV-O3: the reopened paragraph's undetermined sentence (S5) and its **Build prompt** bullet (S8).
+  - CV-O4: the relationship row's `{relation}` (S11).
+  - RV-O1 (the six lines); V-O1's 2026-12-20 sentence, (1) and (4); the status line; §15.
+  - W-PRO8-Δ34 restated; W-PRO8-Δ38 noted, with its steps unchanged.
+- In `harness/UI-CONTRACT.md`, the decision-round section has two new rows: the reopened effect lines (S4), and an
+  item under an undetermined merge (S5).
+- Unchanged: no SDD output, CLI behaviour, witness or issued prompt changes, and no fixture is made. Δ34 uses issued
+  files only.
+
+**Noticed, not settled (for the orchestrator).** The text does not make **Split…** check that a listed attribute is
+about the block's thing in the save. Take a covered carried attribute with no decision whose carried record is about
+another thing, for example Name in W-PRO8-Δ19's setup. A reply shows it in the block of a thing it proposes, so S1's
+reading lists it there. But SDD R-S39 requires a split's attributes to be "about the thing in the SDD being written",
+so a save would refuse E-ACC-THING-ACT. No scene reaches this. It sits beside Q-M8-6 C (what a save writes decides
+"about"), and it is not raised here as a registrar question.
+
+**Tool results.** `node tools/citations.mjs`: ok, 344 cross-document citations. `node tools/registry-check.mjs`: ok,
+557 rows; `--write` updated the "Cited by" cells of `spec/sdd-service.md` for Δ34's new fixtures, and C-S3 is no
+longer cited by Δ34. `node tools/witness-check.mjs`: ok, 261 files and 5409 digests.
